@@ -13,6 +13,7 @@ import {
     type PartMesh,
     tappedHoles
 } from "../../../fs/src/cli/part-mesh.ts";
+import { stepFile } from "../../../fs/src/cli/part-step.ts";
 import { byPartNumber } from "../find.ts";
 import { buildPart, partEvaluator } from "../get.ts";
 import {
@@ -65,6 +66,7 @@ import {
     MM_IN,
     blankOf
 } from "./shapes.ts";
+import { readable } from "./step-file.ts";
 import { length } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
@@ -100,6 +102,15 @@ export interface Model {
     taps: { at: Frame; thread: string }[];
     /** Without, its loader only measures. */
     drawn?: Drawn;
+    /** Only where its loader exports. */
+    exact?: Exact;
+}
+
+/** A part's exact surfaces, as STEP files of a solid each. */
+export interface Exact {
+    solids: string[];
+    /** `#rrggbb`, where the files don't say themselves. */
+    color?: string;
 }
 
 /** How a part looks, which takes longer to make than what a check needs. */
@@ -173,6 +184,8 @@ export interface Assembly {
     /** What puts each of `parts` where it is, wherever the assembly has moved to. */
     places: Place[];
     positionIn: (pose: string) => Position;
+    /** Where each of `assemblies` is in a pose. */
+    placedAssemblies: (pose: string) => Frame[];
 }
 
 /** An assembly as it's built, without the game pieces shown in it. */
@@ -224,12 +237,16 @@ const MATERIALS: Record<string, { density: number; color: Color }> = {
 const UNKNOWN_COLOR: Color = [0.69, 0.72, 0.78, 1];
 const LB = 453.59237;
 
+type LibraryEntry = Extract<PartEntry, { part?: string; partNumber?: string }>;
+
 /** What a library part's connectors are for, by which it can be mounted. */
 const MAIN = "main";
 
 interface LoaderOptions {
     /** Off, its parts can be checked but not shown, and load faster. */
     isDrawn?: boolean;
+    /** Whether it keeps each part's exact surfaces, which few need. */
+    isExact?: boolean;
 }
 
 /** Loads assemblies, keeping each part built for the next time one is read. */
@@ -239,12 +256,14 @@ export class Loader {
     readonly operations: Operations;
 
     private readonly isDrawn: boolean;
+    private readonly isExact: boolean;
 
     constructor(
         private readonly library: PartLibrary,
-        { isDrawn = true }: LoaderOptions = {}
+        { isDrawn = true, isExact = false }: LoaderOptions = {}
     ) {
         this.isDrawn = isDrawn;
+        this.isExact = isExact;
         this.evaluator = partEvaluator(library);
         this.operations = new Operations(this.evaluator);
     }
@@ -366,8 +385,21 @@ export class Loader {
                 ),
             motion,
             places,
-            positionIn
+            positionIn,
+            placedAssemblies: (pose) =>
+                assemblies.map(
+                    ({ id }) => framesOf(held.get(id)![0], positionIn(pose))[0]
+                )
         };
+    }
+
+    /** A library part, or nothing where its choices don't make one. */
+    modelOf(entry: LibraryEntry): Model | undefined {
+        try {
+            return this.libraryPart(entry.part!, entry);
+        } catch {
+            return undefined;
+        }
     }
 
     private read(
@@ -472,10 +504,7 @@ export class Loader {
         return model;
     }
 
-    private libraryPart(
-        id: string,
-        entry: Extract<PartEntry, { part?: string; partNumber?: string }>
-    ): Model {
+    private libraryPart(id: string, entry: LibraryEntry): Model {
         const { library } = this;
         const fromNumber =
             entry.partNumber === undefined || entry.part !== undefined
@@ -540,6 +569,13 @@ export class Loader {
                         })),
                         drawn: this.isDrawn
                             ? drawnAs(meshPart(model))
+                            : undefined,
+                        exact: this.isExact
+                            ? {
+                                  solids: [
+                                      new TextDecoder().decode(stepFile(model))
+                                  ]
+                              }
                             : undefined
                     };
                 } finally {
@@ -645,7 +681,7 @@ export class Loader {
             try {
                 let handles: number[];
                 try {
-                    handles = solids.fromStep(text);
+                    handles = solids.fromStep(readable(text));
                 } catch (error) {
                     throw new PartsError(
                         `${id}: ${entry.step} can't be read: ${String(error)}`
@@ -721,9 +757,24 @@ export class Loader {
                 ? drawnAs(
                       meshSolids(solids, handles, looks, isMetal ? 0.55 : 0)
                   )
+                : undefined,
+            exact: this.isExact
+                ? {
+                      solids: handles.map((handle) => solids.step(handle)),
+                      color: hexOf(looks)
+                  }
                 : undefined
         };
     }
+}
+
+function hexOf(color: Color): string {
+    const channels = color.slice(0, 3).map((each) =>
+        Math.round(each * 255)
+            .toString(16)
+            .padStart(2, "0")
+    );
+    return `#${channels.join("")}`;
 }
 
 function ownConnectors(

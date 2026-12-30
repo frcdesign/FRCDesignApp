@@ -465,6 +465,19 @@ errors.
   Assembly's FeatureScript parts rely on all of these
   ([auto-assembly.md](./architecture/auto-assembly.md)).
 
+## STEP files
+
+- **A Part Studio's export** is AP242, written by ST-Developer. Lengths are in
+  meters. A part's name is its `PRODUCT`'s, its solid is in an
+  `ADVANCED_BREP_SHAPE_REPRESENTATION` tied to the product's own by a
+  `SHAPE_REPRESENTATION_RELATIONSHIP`, and there's no material or part number —
+  _observed_ in the vendors' files kept in `featurescripts/`.
+- **An assembly's export** keeps its tree as `NEXT_ASSEMBLY_USAGE_OCCURRENCE`s,
+  with each part once, as other programs' do — _unverified_. `assembly import`
+  relies on it.
+- **Importing a STEP assembly** makes an assembly of it, with the subassemblies
+  and names in the file — _unverified_. `assembly export` relies on it.
+
 ## Selection messages
 
 What the panel's window messages say about what's picked, in `SELECTION` and

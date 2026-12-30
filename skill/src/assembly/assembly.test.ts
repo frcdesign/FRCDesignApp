@@ -28,10 +28,13 @@ import type { PartLibrary } from "../library.ts";
 import { command } from "../main.ts";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
+import { readStep } from "../../../fs/tests/step-reader.ts";
 import { partLibrary } from "../../part-library.ts";
 import { check } from "./checks.ts";
+import { entryName, importStep } from "./import-step.ts";
 import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
+import { exportStep } from "./export-step.ts";
 import { fix } from "./fix.ts";
 import { type Assembly, Loader } from "./load.ts";
 import type { Finding } from "./report.ts";
@@ -49,7 +52,7 @@ import {
 } from "./outline.ts";
 import type { Point } from "./footprint.ts";
 import { overlap, overlaps } from "./overlap.ts";
-import { type Vec3, WORLD } from "./frames.ts";
+import { pointFrom, type Vec3, WORLD } from "./frames.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
@@ -5196,5 +5199,176 @@ describe("a game piece", () => {
         expect(() => posed({ start: { Arm: 1 } })).toThrow(
             "Pose start moves Arm"
         );
+    });
+});
+
+describe("a STEP file of a whole assembly", () => {
+    const SCREW = {
+        part: "fasteners/screw",
+        choices: { size: "NO_10_32", length: "IN_0_5" }
+    };
+    const Plate = {
+        shape: "plate",
+        outline: [
+            [0, 0],
+            [4, 0],
+            [4, 2],
+            [0, 2]
+        ],
+        thickness: 0.25,
+        material: "aluminum"
+    };
+    let exact: Loader;
+    beforeAll(() => {
+        exact = new Loader(library, { isDrawn: false, isExact: true });
+    });
+
+    const saveAs = (name: string, parts: object, rest: object = {}) =>
+        save(
+            `${name}.assembly.json`,
+            JSON.stringify({ format: 1, name, units: "in", parts, ...rest })
+        );
+    const exported = (path: string, pose = "start") =>
+        exportStep(exact.load(path), path, { pose, out: join(folder, "cad") });
+    const imported = (path: string, out: string) =>
+        importStep(loader, library, path, {
+            out: join(folder, out),
+            units: "in",
+            isForced: false
+        });
+    /** The middle of each part's box, in millimeters, however the parts are named. */
+    const middles = (path: string, pose = "start") => {
+        const assembly = loader.load(path);
+        const frames = assembly.placed(pose);
+        return assembly.parts
+            .map(({ model }, i) => {
+                const [low, high] = model.geometry.bounds;
+                const middle = low.map(
+                    (each, axis) => (each + high[axis]) / 2
+                ) as Vec3;
+                return pointFrom(frames[i], middle).map((value) =>
+                    (Math.round(value * 100) / 100 + 0).toFixed(1)
+                );
+            })
+            .map(String)
+            .sort();
+    };
+
+    it("comes back as it was, with the library's parts", async () => {
+        saveAs("Side", {
+            Plate,
+            Screw: { ...SCREW, on: "Plate", at: [1, 1, 0.25] }
+        });
+        const side = { assembly: "Side.assembly.json" };
+        const path = saveAs("Frame", {
+            Left: side,
+            Right: { ...side, at: [0, 5, 1], zAxis: [0, 1, 0] },
+            Post: {
+                shape: "box",
+                size: [1, 1, 6],
+                at: [2, 3, 0],
+                turn: 30,
+                gamePiece: false
+            },
+            Ball: { shape: "box", size: [9, 9, 9], gamePiece: true }
+        });
+        const answer = exported(path);
+        expect(answer).toMatchObject({ parts: 5, distinct: 3 });
+
+        const read = await readStep(readFileSync(answer.file));
+        expect(read.isValid).toBe(true);
+        expect(read.bounds[1][2]).toBeCloseTo(6 * 25.4, 3);
+
+        const back = imported(answer.file, "back");
+        expect(back).toMatchObject({
+            parts: 5,
+            fromLibrary: 2,
+            asBoxes: [],
+            leftOut: []
+        });
+        // Both sides are one file, as they were
+        expect(back.assemblies).toEqual([
+            join(folder, "back/Side.assembly.json")
+        ]);
+        const { parts } = JSON.parse(
+            readFileSync(back.assemblies[0], "utf-8")
+        ) as { parts: Record<string, object> };
+        expect(Object.values(parts)).toContainEqual(
+            expect.objectContaining({ part: "fasteners/screw" })
+        );
+        const isPiece = (middle: string) => middle === "0.0,0.0,114.3";
+        expect(middles(back.file)).toEqual(
+            middles(path).filter((each) => !isPiece(each))
+        );
+        expect(() => imported(answer.file, "back")).toThrow("already there");
+    });
+
+    it("is of the pose asked for", () => {
+        const path = saveAs(
+            "Slide",
+            {
+                Plate,
+                Block: {
+                    shape: "box",
+                    size: [1, 1, 1],
+                    moves: { type: "slide" }
+                }
+            },
+            { poses: { Up: { Block: 10 } } }
+        );
+        const back = imported(exported(path, "Up").file, "up");
+        expect(middles(back.file)).toEqual(middles(path, "Up"));
+        expect(() => exported(path, "Down")).toThrow("No pose Down");
+    });
+
+    it("can be SolidWorks', with parts turned in it", async () => {
+        const path = join(
+            ROOT,
+            "featurescripts/shaftHardware/vendor/WCP-2502.step"
+        );
+        const back = imported(path, "sw");
+        expect(back).toMatchObject({ parts: 4, asBoxes: [], leftOut: [] });
+        // What goes in is what another program sees come out
+        const again = await readStep(readFileSync(exported(back.file).file));
+        const first = await readStep(readFileSync(path));
+        expect(again.volume).toBeCloseTo(first.volume, 0);
+        first.bounds.flat().forEach((value, i) => {
+            expect(again.bounds.flat()[i]).toBeCloseTo(value, 1);
+        });
+    });
+
+    it("says which parts it couldn't read", () => {
+        const { file } = exported(saveAs("Odd", { Plate, Block: Plate }));
+        const text = readFileSync(file, "utf-8");
+        const torn = save(
+            "torn.step",
+            text.replace(
+                /=ADVANCED_FACE\([^;]*;/,
+                "=ADVANCED_FACE('',(),$,.T.);"
+            )
+        );
+        const back = imported(torn, "torn");
+        expect(back).toMatchObject({ parts: 2, asBoxes: ["Plate"] });
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, { shape: string; size: number[] }>;
+        };
+        expect(parts.Plate).toMatchObject({ shape: "box", size: [4, 2, 0.25] });
+
+        const hollow = save(
+            "hollow.step",
+            text.replace("MANIFOLD_SOLID_BREP(", "SHELL_BASED_SURFACE_MODEL(")
+        );
+        expect(() => imported(hollow, "hollow")).toThrow("no solid parts");
+        expect(() => imported(save("no.step", "Hello"), "no")).toThrow(
+            "isn't a STEP file"
+        );
+    });
+
+    it("names parts as an assembly file does", () => {
+        expect(
+            ['#10-32 x 1/2" SHCS', "left_rail (1)", "Pièce", "???"].map(
+                entryName
+            )
+        ).toEqual(["10 32 X 1 2 SHCS", "Left Rail 1", "Piece", "Part"]);
     });
 });

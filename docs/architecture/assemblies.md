@@ -49,6 +49,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   it's kept. Whoever asked decides if they understand, or what to do.
 - One module, `motion.ts`, says where everything goes as it moves. The checks and the
   viewer both use it, so a part is dragged to where its pose would be checked.
+- An import never guesses: a part is the library's only if its name, size, place and volume are, a
+  shape that can't be read is a box that's named in the answer, and one left out is named too.
+- A part or assembly that's in a STEP file many times is in it once, and is one file when it's imported.
+  Importing the same export again gives the same file names, since other things refer to an assembly by its own.
 - Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
@@ -128,5 +132,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An energy chain is laid out, not simulated**: straight, half a turn, and
   straight, between ends that slide past each other. One that twists or goes to
   an arm isn't drawn.
+- **STEP both ways, not Onshape's API.** It works offline, for every CAD program, and takes none of
+  anyone's API calls. What it costs is mates, configurations and part numbers.
+- **We write and take apart STEP's structure ourselves.** brepkit reads and writes solids, and places none. A file is
+  indexed and read a part at a time, since a robot's is too large to take apart whole.
+- **Vendors' STEP is tidied before brepkit reads it** (`readable`). It takes a `#` in a name for a reference, and refuses a
+  number with a space after it, as SolidWorks writes every one.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long.
