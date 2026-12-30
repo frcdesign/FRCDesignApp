@@ -9,12 +9,7 @@
             "thickness": 0.25,
             "material": "aluminum",
             "corner": 0.25,
-            "outline": [
-                [-3.99, -0.5],
-                [3.99, -0.5],
-                [3.99, 8],
-                [-3.99, 8]
-            ],
+            "outline": { "wall": 0.4 },
             "holes": {
                 "strips": {
                     "at": [

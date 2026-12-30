@@ -113,7 +113,7 @@ function checked(loader: Loader, path: string): Report | undefined {
     }
 }
 
-function nameOf({ check, parts, pose, inFile }: Finding): string {
+export function nameOf({ check, parts, pose, inFile }: Finding): string {
     // Those have no parts to tell them apart by
     const own = check === "accept" ? inFile : undefined;
     // Fixing some of an entry's copies leaves the rest named apart

@@ -37,6 +37,9 @@ It is not a way to try a fork's pull request: forks get no Preview.
   one. It reads staging's buckets, and never writes them.
 - A new Preview's D1 is staging's, less its webhooks,
   `preview_settings`, accounts and invite links.
+- Every statement of that copy stands alone: under D1's 100 KB, and after the
+  rows it references. A D1 import commits part-way, checking foreign keys each
+  time, and D1's own export heeds neither.
 - A Preview whose pull request isn't open is deleted by the next cleanup, at
   most a day later.
 - Only jobs running from the default branch can read the Cloudflare token: the

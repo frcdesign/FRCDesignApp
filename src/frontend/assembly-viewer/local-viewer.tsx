@@ -4,12 +4,16 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import type { PlacedComment } from "../../../skill/src/assembly/comment.ts";
 import type { Report } from "../../../skill/src/assembly/report.ts";
 import type { SceneUpdate } from "../../../skill/src/assembly/scene.ts";
+import { TOPICS } from "../../../skill/src/assembly/topics.ts";
+import { AppLink } from "../components/app-link";
 import { Callout } from "../components/callout";
 import { AssemblyViewer } from "../features/assemblies/components/assembly-viewer";
 import type { CommentStore } from "../features/assemblies/comments";
 import { Status } from "../lib/status";
 import { m } from "../paraglide/messages";
 import { FileError } from "./file-error";
+
+const PROVEN_URL = "https://app.frcdesign.org/aster/proven";
 
 type Shown = Extract<SceneUpdate, { file: string }>;
 
@@ -156,7 +160,16 @@ export function LocalViewer(): ReactNode {
                 onOpen={(next) =>
                     setHash(new URLSearchParams({ file: next }).toString())
                 }
-                provenUrl="https://app.frcdesign.org/aster/proven"
+                renderMethods={(topic) => (
+                    <AppLink
+                        href={`${PROVEN_URL}?topic=${topic}`}
+                        size="sm"
+                        display="block"
+                        pb="sm"
+                    >
+                        {m.asterMethodsOfTopic({ topic: TOPICS[topic] })}
+                    </AppLink>
+                )}
                 comments={store}
                 notice={notice}
             />
