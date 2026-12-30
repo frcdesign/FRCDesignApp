@@ -369,12 +369,13 @@ async function answerOf(
         const job = await findJob(db, design.id, userId, id);
         const state = stateOf(job);
         const waited = Date.now() - asked;
-        if (job.answer && "error" in job.answer) {
-            throw handledError(job.answer.error, HttpStatus.CONFLICT);
+        if (job.answer) {
+            if ("error" in job.answer) {
+                throw handledError(job.answer.error, HttpStatus.CONFLICT);
+            }
+            return { job: id, result: job.answer.result };
         }
         switch (state) {
-            case "done":
-                return { job: id, ...(job.answer as { result: object }) };
             case "stopped":
                 throw handledError(
                     "The tab stopped while it worked on this, twice. The robot may take more memory than the browser has: check one assembly with `only`, or ask the person to use a computer with more.",

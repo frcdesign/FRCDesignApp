@@ -51,7 +51,8 @@ part modeled by hand needs Onshape to export it, so it isn't there.
   person's computer. Rendering on Cloudflare would cost us for every part, and
   could not build a team's own FeatureScript.
 - **A command, not an MCP server.** A skill can run a script, and nothing here
-  has to keep running but the assembly viewer, which a command starts too.
+  has to keep running but the assembly viewer, which a command starts too. Aster itself has an MCP server, for agents
+  with nothing installed ([aster.md](./aster.md)), which is meant to take the plugin's place. Until it does all the plugin does, both are kept.
 - **Installed from the app, not a repository.** Teams use the one we run, always at the version the site
   is. A team that wants its own forks this repository. Claude Code takes a list of plugins by url. Codex
   takes only Git or npm, so it and other agents are asked to unpack the zip themselves.

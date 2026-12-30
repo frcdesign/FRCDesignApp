@@ -1,20 +1,25 @@
-import { SegmentedControl, Stack, Text, Title } from "@mantine/core";
+import { Button, SegmentedControl, Stack, Text, Title } from "@mantine/core";
 import { type ReactNode, useState } from "react";
 import {
+    ASTER_MCP_PATH,
     PLUGIN_MARKETPLACE_PATH,
     PLUGIN_ZIP_PATH
 } from "@backend/features/agents/contract";
 import { AppModalBody } from "../../../components/app-modal";
 import { m } from "../../../paraglide/messages";
 import { CopyField } from "../../../components/copy-field";
+import { StatusColor } from "../../../lib/style-constants";
+import { useNewAgentKeyMutation } from "../queries";
 import { useAiStatus } from "../use-ai-status";
 import { AgentList } from "./agent-list";
 
 /** What `parts login` signs in to unless it's told otherwise. */
 const DEFAULT_APP = "https://app.frcdesign.org";
 
-const AGENTS = ["claude", "other"] as const;
+const AGENTS = ["claude", "other", "direct"] as const;
 type AgentKind = (typeof AGENTS)[number];
+/** The agents that install the plugin. */
+type PluginAgent = Exclude<AgentKind, "direct">;
 
 function agentName(kind: AgentKind): string {
     switch (kind) {
@@ -22,10 +27,12 @@ function agentName(kind: AgentKind): string {
             return "Claude Code";
         case "other":
             return m.asterAiOther();
+        case "direct":
+            return m.asterAiDirect();
     }
 }
 
-function installHelp(kind: AgentKind): string {
+function installHelp(kind: PluginAgent): string {
     switch (kind) {
         case "claude":
             return m.asterAiInstall();
@@ -34,7 +41,7 @@ function installHelp(kind: AgentKind): string {
     }
 }
 
-function installSteps(kind: AgentKind, origin: string): string[] {
+function installSteps(kind: PluginAgent, origin: string): string[] {
     switch (kind) {
         case "claude":
             return [
@@ -50,11 +57,6 @@ function installSteps(kind: AgentKind, origin: string): string[] {
 export function AiSetup(): ReactNode {
     const status = useAiStatus();
     const [kind, setKind] = useState<AgentKind>("claude");
-    const { origin } = window.location;
-    const signIn =
-        origin === DEFAULT_APP
-            ? m.asterAiSignIn()
-            : m.asterAiSignInAt({ origin });
     return (
         <AppModalBody gap="lg">
             <AgentList isEmptyShown={false} isTitled={false} />
@@ -73,18 +75,75 @@ export function AiSetup(): ReactNode {
                         label: agentName(value)
                     }))}
                 />
-                <Step
-                    text={`1. ${installHelp(kind)}`}
-                    copied={installSteps(kind, origin)}
-                />
-                <Step text={`2. ${m.asterAiAsk()}`} copied={[signIn]} />
-                <Step text={`3. ${m.asterAiOpenLink()}`} />
-                <Step
-                    text={`4. ${m.asterAiListen()}`}
-                    copied={[m.asterAiListenPrompt()]}
-                />
+                {kind === "direct" ? (
+                    <ConnectDirectly />
+                ) : (
+                    <InstallPlugin kind={kind} />
+                )}
             </Stack>
         </AppModalBody>
+    );
+}
+
+interface InstallPluginProps {
+    kind: PluginAgent;
+}
+
+function InstallPlugin(props: InstallPluginProps): ReactNode {
+    const { kind } = props;
+    const { origin } = window.location;
+    const signIn =
+        origin === DEFAULT_APP
+            ? m.asterAiSignIn()
+            : m.asterAiSignInAt({ origin });
+    return (
+        <>
+            <Step
+                text={`1. ${installHelp(kind)}`}
+                copied={installSteps(kind, origin)}
+            />
+            <Step text={`2. ${m.asterAiAsk()}`} copied={[signIn]} />
+            <Step text={`3. ${m.asterAiOpenLink()}`} />
+            <Step
+                text={`4. ${m.asterAiListen()}`}
+                copied={[m.asterAiListenPrompt()]}
+            />
+        </>
+    );
+}
+
+/** Connects an agent with a key made here, which is shown once. */
+function ConnectDirectly(): ReactNode {
+    const newKey = useNewAgentKeyMutation();
+    const { origin } = window.location;
+    const key = newKey.data;
+    if (key === undefined) {
+        return (
+            <>
+                <Text>{m.asterAiDirectHelp()}</Text>
+                <Button
+                    loading={newKey.isPending}
+                    onClick={() => newKey.mutate()}
+                >
+                    {m.asterAiNewKey()}
+                </Button>
+            </>
+        );
+    }
+    const url = `${origin}/api${ASTER_MCP_PATH}`;
+    const header = `Authorization: Bearer ${key}`;
+    return (
+        <>
+            <Step
+                text={`1. ${m.asterAiAddServer()}`}
+                copied={[
+                    `claude mcp add --transport http aster ${url} --header "${header}"`
+                ]}
+            />
+            <Step text={m.asterAiAddServerOther()} copied={[url, header]} />
+            <Text c={StatusColor.DIMMED}>{m.asterAiKeyOnce()}</Text>
+            <Step text={`2. ${m.asterAiKeepOpen()}`} />
+        </>
     );
 }
 
