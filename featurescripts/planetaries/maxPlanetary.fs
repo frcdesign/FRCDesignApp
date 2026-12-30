@@ -5,7 +5,6 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 export import(path : "blockPlanetaries/blockPlanetaryTables.gen.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/decals.fs", version : "");
-import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
@@ -180,7 +179,7 @@ function buildCartridges(context is Context, id is Id, count is number)
         // On each side, `along` it from its middle to its right as it's seen
         for (var side in [[X_DIRECTION, 1], [X_DIRECTION, -1], [Y_DIRECTION, 1], [Y_DIRECTION, -1]])
         {
-            const box = function(depth, reach, along, z)
+            const onSide = function(depth, reach, along, z)
                 {
                     const from = side[1] * (HALF_WIDTH - depth);
                     const to = side[1] * (HALF_WIDTH + reach);
@@ -192,13 +191,13 @@ function buildCartridges(context is Context, id is Id, count is number)
                                 side[0] == X_DIRECTION ? rectangle([low, z[0]], [high, z[1]]) : rectangle([z[0], low], [z[1], high])
                             ]);
                 };
-            panels = append(panels, box(1, -PANEL_INSET, [-PANEL_HALF_WIDTH, PANEL_HALF_WIDTH], [top - 11.43, top + 0.9]));
+            panels = append(panels, onSide(1, -PANEL_INSET, [-PANEL_HALF_WIDTH, PANEL_HALF_WIDTH], [top - 11.43, top + 0.9]));
             for (var clip in [[[-13.97, -11.43], [-10.87, -9.6]], [[11.43, 13.97], [-3.1, -1.83]]])
             {
                 const across = [clip[0][0] - 0.15, clip[0][1] + 0.15];
                 const up = [top + clip[1][0] - 0.7, top + clip[1][1] + 0.7];
-                clips = append(clips, box(3, -0.15, across, up));
-                windows = append(windows, box(0.6, 1, [clip[0][0] + 0.45, clip[0][1] - 0.45], [top + clip[1][0], top + clip[1][1]]));
+                clips = append(clips, onSide(3, -0.15, across, up));
+                windows = append(windows, onSide(0.6, 1, [clip[0][0] + 0.45, clip[0][1] - 0.45], [top + clip[1][0], top + clip[1][1]]));
             }
         }
     }

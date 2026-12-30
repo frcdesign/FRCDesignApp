@@ -87,9 +87,9 @@ function buildPorts(context is Context, id is Id)
             ], 26, 44);
     const out = 36 * degree;
     const at = (along, across) => [along * cos(out) - across * sin(out), along * sin(out) + across * cos(out)];
-    const box = (from, to, half) => [at(from, -half), at(to, -half), at(to, half), at(from, half)];
+    const opening = (from, to, half) => [at(from, -half), at(to, -half), at(to, half), at(from, half)];
     buildPiece(context, id + "data", MEDIUM_GRAY, [
-                [prism(Z_DIRECTION, -23.9, -17.5, [box(27, 35, 6.5)])],
-                [prism(Z_DIRECTION, -22.6, -18.8, [box(31, 36, 5.6)])]
+                [prism(Z_DIRECTION, -23.9, -17.5, [opening(27, 35, 6.5)])],
+                [prism(Z_DIRECTION, -22.6, -18.8, [opening(31, 36, 5.6)])]
             ], millimeter);
 }
