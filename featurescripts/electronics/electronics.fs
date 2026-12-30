@@ -64,7 +64,14 @@ export const libraryElectronicDevice = defineFeature(function(context is Context
         setDeviceProperties(context, body, device);
         for (var i, decal in device.decals == undefined ? [] : device.decals)
         {
-            printFlat(context, id + "decal" + i, body, decal.on, decal.image, decal.size, decal.system);
+            if (decal.radius == undefined)
+            {
+                printFlat(context, id + "decal" + i, body, decal.on, decal.image, decal.size, decal.system);
+            }
+            else
+            {
+                printRound(context, id + "decal" + i, body, decal.on, decal.image, decal.size, decal.system, decal.radius, false);
+            }
         }
     });
 

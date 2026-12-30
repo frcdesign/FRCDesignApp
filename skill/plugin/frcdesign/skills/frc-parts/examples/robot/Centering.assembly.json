@@ -794,7 +794,7 @@
         },
         "Centering Motor": {
             "part": "motors/krakenX44",
-            "choices": { "powerpoleBoard": "false" },
+            "choices": { "wiring": "RING_TERMINALS" },
             "on": "Top Plate.left",
             "flip": true
         },

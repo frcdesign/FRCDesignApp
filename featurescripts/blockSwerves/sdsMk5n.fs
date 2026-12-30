@@ -12,7 +12,7 @@ const DRIVE_CENTER = vector(-2.183, 6.317) * inch;
 const STEER_CENTER = vector(-4.13386, 5.69) * inch;
 const DRIVE_DIRECTION = vector(cos(110 * degree), sin(110 * degree));
 const STEER_DIRECTION = vector(cos(113 * degree), sin(113 * degree));
-const STEER_MOTORS = { SdsMk5nSteerMotor.KRAKEN_X44 : BlockMotorType.KRAKEN_X44 };
+const STEER_MOTORS = { SdsMk5nSteerMotor.KRAKEN_X44 : BlockMotorType.KRAKEN_X44, SdsMk5nSteerMotor.THRIFTY_PULSAR : BlockMotorType.THRIFTY_PULSAR };
 
 /** Builds an MK5n. `definition` holds its feature's parameters (blockSwerves.fs). */
 export function buildSdsMk5n(context is Context, id is Id, definition is map)

@@ -10,6 +10,7 @@ import { build, configuration, partSetStudios, type StudioRef } from "../../src/
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
+import { MOTORS } from "../../../featurescripts/blockMotors/blockMotorTables.ts";
 import { expectHolesMarked } from "./block-modules.ts";
 
 const INCH = 0.0254;
@@ -71,9 +72,29 @@ describe("block planetaries", () => {
 
     it("offers each planetary's inputs, stages and outputs", () => {
         const { maxPlanetary, planetaryX } = DEFINITION.STUDIOS;
-        expect(maxPlanetary.combinations()).toHaveLength(4 * 4 * 2);
-        expect(maxPlanetary.defaults()).toEqual({ inputKit: "STANDARD", stages: "STAGES_3", output: "HEX_BORE" });
-        expect(planetaryX.combinations()).toHaveLength(4 * 3);
-        expect(planetaryX.defaults()).toEqual({ input: "MOTOR", stages: "STAGES_1" });
+        expect(maxPlanetary.combinations().filter(({ motor }) => motor === "NONE")).toHaveLength(4 * 4 * 2);
+        expect(maxPlanetary.defaults()).toEqual({ inputKit: "STANDARD", stages: "STAGES_3", output: "HEX_BORE", motor: "NONE", wiring: "POWERPOLE_BOARD" });
+        expect(planetaryX.combinations().filter(({ motor }) => (motor ?? "NONE") === "NONE")).toHaveLength(4 * 3);
+        expect(planetaryX.defaults()).toEqual({ input: "MOTOR", stages: "STAGES_1", motor: "NONE", wiring: "POWERPOLE_BOARD" });
     });
+
+    it("offers the motors each input kit takes", () => {
+        const motor = DEFINITION.STUDIOS.maxPlanetary.inputs.find(({ id }) => id === "motor")!;
+        const offered = (inputKit: string) =>
+            motor.options.filter(({ shownWhen }) => shownWhen === undefined || shownWhen.some((when) => when.inputKit === inputKit)).map(({ id }) => id);
+        expect(offered("STANDARD")).toEqual(["NONE", "KRAKEN_X60", "NEO_VORTEX", "NEO_2_0", "FALCON_500_V1_V2", "FALCON_500_V3", "NEO", "NEO_1_0"]);
+        expect(offered("X44_MINION")).toEqual(["NONE", "KRAKEN_X44"]);
+    });
+
+    it.each([
+        ["maxPlanetary", { inputKit: "X44_MINION", motor: "KRAKEN_X44" }, 1.125 * INCH + 0.075],
+        ["planetaryX", { input: "MOTOR", motor: "NEO" }, MOTORS.NEO!.shape.frontLength / 1000 + (MOTORS.NEO!.shape.back?.length ?? 0) / 1000]
+    ] as const)("%s %j has its motor on its input, in the same part", (name, choices, top) => {
+        const ref = studios.get(name)!;
+        const model = build(evaluator, ref, configuration(ref.studio, choices));
+        const [part, ...others] = model.parts();
+        expect(others).toEqual([]);
+        expect(model.solids.pieces(part!.shape!.solid!)).toHaveLength(1);
+        expect(model.solids.bounds([part!.shape!.solid!])[1][2]).toBeCloseTo(top, 3);
+    }, 60_000);
 });

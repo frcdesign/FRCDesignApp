@@ -1,7 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
-import(path : "blockMotors/blockMotor.fs", version : "");
 import(path : "blockSwerves/sdsAccessories.fs", version : "");
 export import(path : "blockSwerves/sdsMk5.fs", version : "");
 import(path : "blockSwerves/sdsShapes.fs", version : "");
@@ -9,8 +8,8 @@ import(path : "color/colorTables.gen.fs", version : "");
 import(path : "core/decals.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
-import(path : "motors/krakenX44.fs", version : "");
-import(path : "motors/krakenX60.fs", version : "");
+// Also exports the enums its feature's motors are of
+export import(path : "motors/libraryMotor.fs", version : "");
 import(path : "swerves/swerveTables.gen.fs", version : "");
 Logo::import(path : "swerves/mk5nLogo.png", version : "");
 
@@ -77,30 +76,25 @@ export function buildMk5n(context is Context, id is Id, definition is map)
     }
     opTransform(context, id + "place", { "bodies" : solidsOf(id), "transform" : PLACE });
 
-    const motors = [
-            { "id" : "drive", "motor" : definition.driveMotor, "powerpoleBoard" : definition.drivePowerpoleBoard, "center" : DRIVE, "bump" : DRIVE_BUMP },
-            { "id" : "steer", "motor" : definition.steerMotor, "powerpoleBoard" : definition.steerPowerpoleBoard, "center" : STEER, "bump" : STEER_BUMP }
-        ];
-    var printed = [];
-    for (var motor in motors)
+    var motors = {};
+    for (var name, each in {
+            "drive" : { "motor" : definition.driveMotor, "wiring" : definition.driveWiring, "center" : DRIVE, "bump" : DRIVE_BUMP },
+            "steer" : { "motor" : definition.steerMotor, "wiring" : definition.steerWiring, "center" : STEER, "bump" : STEER_BUMP }
+        })
     {
-        if (toString(motor.motor) == "NONE")
+        if (each.motor == LibraryMotor.NONE)
         {
             continue;
         }
-        const bump = flipped ? -90 * degree - motor.bump : motor.bump;
-        const center = flipped ? [-motor.center[1], -motor.center[0]] : motor.center;
-        const placed = toWorld(coordSystem(PLACE * (vector(center[0], center[1], SEAT) * millimeter), vector(cos(bump), sin(bump), 0), Z_DIRECTION));
-        const detailed = DETAILED_MOTORS[toString(motor.motor)];
-        const motorId = id + motor.id;
-        const body = detailed == undefined ?
-            buildBlockMotor(context, motorId, { "motor" : MK5_DRIVE_MOTORS[motor.motor], "powerpoleBoard" : false, "spacer" : false, "pinion" : undefined }) :
-            detailed.build(context, motorId, motor.powerpoleBoard, true);
-        opTransform(context, motorId + "place", { "bodies" : body, "transform" : placed });
-        if (detailed != undefined)
-        {
-            printed = append(printed, mergeMaps(motor, { "print" : detailed.print, "place" : placed }));
-        }
+        const bump = flipped ? -90 * degree - each.bump : each.bump;
+        const center = flipped ? [-each.center[1], -each.center[0]] : each.center;
+        motors[name] = {
+                "motor" : each.motor,
+                "wiring" : each.wiring,
+                "mounted" : true,
+                "place" : toWorld(coordSystem(PLACE * (vector(center[0], center[1], SEAT) * millimeter), vector(cos(bump), sin(bump), 0), Z_DIRECTION))
+            };
+        buildLibraryMotor(context, id + name, motors[name]);
     }
 
     const origin = PLACE * (zeroVector(3) * meter);
@@ -115,18 +109,13 @@ export function buildMk5n(context is Context, id is Id, definition is map)
             }, holes);
 
     const body = solidsOf(id);
-    for (var motor in printed)
+    for (var name, motor in motors)
     {
-        motor.print(context, id + "print" + motor.id, body, motor.powerpoleBoard, motor.place);
+        printLibraryMotor(context, id + "print" + name, body, motor);
     }
     const cap = PLACE * coordSystem(vector(CENTER[0], CENTER[1], CAP_TOP) * millimeter, X_DIRECTION, Z_DIRECTION);
     printFlat(context, id + "print" + "logo", body, cap.origin, Logo::BLOB_DATA, MK5N_LOGO, cap);
 }
-
-const DETAILED_MOTORS = {
-        "KRAKEN_X60" : { "build" : buildKrakenX60, "print" : printKrakenX60 },
-        "KRAKEN_X44" : { "build" : buildKrakenX44, "print" : printKrakenX44 }
-    };
 
 // Its mirror image across the module's diagonal
 const acrossDiagonal = function(solid is map) returns map

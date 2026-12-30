@@ -13,7 +13,8 @@ generate `blockPlanetaryTables.gen.fs` and the manifest `blockPlanetaries.gen.js
 
 Every size is measured from FRCDesignLib's block document
 (https://cad.onshape.com/documents/5e3874e07384706ec3840340/v/02eddefbbbe47c0aa22dae87), tabs Block MAXPlanetary and
-Block PlanetaryX. The inputs and options have the same names, without its `Differentiation_Variable`.
+Block PlanetaryX. The inputs and options have the same names, without its `Differentiation_Variable`, but
+for Motor and Wiring, which are the library's shared choice (`motors/lib/motorInputs.ts`).
 
 Unreleased. It's a part set (`[parts.blockPlanetaries]`, see docs/featurescripts/parts.md), for FRCDesignLib's Block
 Models.
@@ -27,8 +28,12 @@ Its labels, descriptions and messages are in [blockPlanetaries.strings.txt](bloc
 | Block MAXPlanetary | Input Kit | **Standard**, Vortex, X44 & Minion, 775 & 550 |
 | | Stages | 1, 2, **3**, 4 |
 | | Output | **1/2" Hex Bore**, MAX 90 Degree Gearbox |
+| | Motor | **None**, and those its input kit takes |
+| | Wiring | **Powerpole board**, Ring terminals: with a Kraken |
 | Block PlanetaryX | Input | **Motor**, 1/2" Hex Male, 1/2" Hex Female, 180 Degree Gearbox |
 | | Stages | **1**, 2, 3 |
+| | Motor | **None**, and any on a 2 in circle: with the Motor and 180 Degree Gearbox inputs |
+| | Wiring | **Powerpole board**, Ring terminals: with a Kraken |
 
 The parts are MAXPlanetary (Block), by REV Robotics, and PlanetaryX (Block), by West Coast Products. Each is one black
 aluminum solid. Aluminum is the solid block's weight, not the gearbox's.
@@ -42,6 +47,8 @@ Each planetary's axis is Z, with its output facing down:
 3. A seam 0.01 in deep is cut round the housing between its input, stages and output.
 4. Its mounting holes are cut, 0.159 in, and marked as #10-32 tapped, with threads (`tapHoles`): those in its sides, its
    output's face, and PlanetaryX's input face. The holes in PlanetaryX's output carrier are its own, so aren't marked.
+5. The motor's block motor (`blockMotors/`) is joined to its input, sunk 0.1 mm into it so that they don't only touch.
+   PlanetaryX's input face then has no holes, since the motor covers them.
 
 The holes' places and depths are the block document's. REV's drawing of the MAXPlanetary (REV-21-2100-DR) and WCP's page
 for the PlanetaryX say they're #10-32. The four in PlanetaryX's input face are assumed to be, from their size.

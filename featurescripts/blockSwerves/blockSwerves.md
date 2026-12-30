@@ -139,16 +139,17 @@ coincide.
 The motors are either side of the wheel, one along each leg of the frame. The origin is on the ground under the frame
 corner, 3.75 in. below the frame's top face.
 
-- Drive motor: Kraken X60, NEO Vortex, NEO V1.1 or None.
-- Steer motor: Kraken X60, Kraken X44, NEO Vortex, NEO V1.1 or None.
+- Drive motor: Kraken X60, NEO Vortex, NEO V1.1, NEO V2.0, a Falcon 500 or None.
+- Steer motor: Kraken X60, Kraken X44, NEO Vortex, NEO V1.1, NEO V2.0, a Falcon 500, Thrifty Pulsar or None.
 
 ### MK5n
 
 Both motors are along one leg of the frame. Module type B is type A's mirror image. The origin is on the L plate's
 corner hole, level with the bottom of the pad inside the frame.
 
-- Drive motor: Kraken X60, NEO Vortex, NEO V1.1 or None. A Kraken X60 can have a powerpole board.
-- Steer motor: Kraken X44 or None. Its powerpole board is on by default.
+- Drive motor: Kraken X60, NEO Vortex, NEO V1.1, NEO V2.0, a Falcon 500 or None. A Kraken X60's powerpole board is on by
+  default.
+- Steer motor: Kraken X44, Thrifty Pulsar or None. The X44's powerpole board is on by default.
 
 ### Differences from the reference
 

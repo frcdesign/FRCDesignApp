@@ -286,7 +286,7 @@
         },
         "Roller Motor": {
             "part": "motors/krakenX60",
-            "choices": { "powerpoleBoard": "false" },
+            "choices": { "wiring": "RING_TERMINALS" },
             "at": [11.75, -5.4036, 2.4362],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0.9692, -0.2463]

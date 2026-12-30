@@ -505,6 +505,13 @@ folder = "swerves"
 definition = "swerveTables.ts"
 frontend = "frcdesignlib-swerve"
 
+# Vendors' planetaries in full detail, their motors built by the motors' functions and their labels as decals
+[parts.planetaries]
+title = "Planetaries"
+folder = "planetaries"
+definition = "planetaryTables.ts"
+frontend = "frcdesignlib-gearboxes"
+
 # Vendors' swerve modules as low-detail blocks, for block CAD, their motors built by the block motors' function
 [parts.blockSwerves]
 title = "Block Swerves"

@@ -66,7 +66,7 @@ A Part Studio's one input, the device, is fixed, so it has no configuration and 
 name.
 
 A device sits with its mounting face on the XY plane, centered on the origin and up along +Z, with a mate connector
-there. The signal light's is its panel's top face, with its stem through the panel.
+there. The signal light's is its panel's top face, with its stem through the panel and its washer and nut below.
 
 Each power terminal has a mate connector named for what goes there, such as `batteryPositive`, pointing the way its wire
 leaves. The manifest names them, says what each device does in a robot, and gives the room its wires need to bend, for
@@ -75,7 +75,7 @@ FRCDesign's assembly checks.
 1. The device's builder makes its pieces, one for each color, with `buildPiece` in millimeters.
 2. The pieces are united into one part. Each runs into the next rather than only touching it, so the union leaves one
    solid. Two pieces' sides are never flush, as the union would merge them into one face of one color.
-3. Its `decals` are printed: each an image drawn from outlines, on the flat face at a point. The CTRE, REV and roboRIO
+3. Its `decals` are printed: each an image drawn from outlines, on the flat or round face at a point. The CTRE, REV and roboRIO
    ones are traced from their makers' CAD where it has them, and the rest are drawn from the makers' pictures, their
    lettering in Inter. The logos are their makers'.
 4. A sensor's mounting holes are cut last, from the table's `holes`, and marked with their size as the Hole feature marks

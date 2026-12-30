@@ -18,16 +18,22 @@ export const mk5nSwerve = defineFeature(function(context is Context, id is Id, d
         definition.moduleType is SdsMk5nType;
 
         annotation { "Name" : "Drive motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.driveMotor is SdsMk5DriveMotor;
+        definition.driveMotor is LibraryMotor;
 
-        annotation { "Name" : "Drive powerpole board", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.drivePowerpoleBoard is boolean;
+        if (definition.driveMotor == LibraryMotor.KRAKEN_X60 || definition.driveMotor == LibraryMotor.KRAKEN_X44)
+        {
+            annotation { "Name" : "Drive wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.driveWiring is MotorWiring;
+        }
 
         annotation { "Name" : "Steer motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.steerMotor is SdsMk5nSteerMotor;
+        definition.steerMotor is LibraryMotor;
 
-        annotation { "Name" : "Steer powerpole board", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
-        definition.steerPowerpoleBoard is boolean;
+        if (definition.steerMotor == LibraryMotor.KRAKEN_X60 || definition.steerMotor == LibraryMotor.KRAKEN_X44)
+        {
+            annotation { "Name" : "Steer wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.steerWiring is MotorWiring;
+        }
 
         annotation { "Name" : "L plate", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.lPlate is SdsLPlate;

@@ -96,6 +96,16 @@ builds whatever is chosen in it, and as Onshape's configuration panels, rather t
 look at a change. Its page is titled a part audit (`Bearing hat part audit`), apart
 from the FeatureScripts' (`Robot bearing retention audit`).
 
+## Detailed models
+
+Parts in full detail follow these, beside what's above:
+
+- **Decals wherever the real part has markings**: its logos, labels, port names and part numbers. Draw them as outlines in
+  `lib/` (`fs/src/cli/decal-art.ts`), from the maker's model or, failing that, its photographs.
+- **Reuse a model, never copy it.** A part with a motor offers `motors/lib/motorInputs.ts`'s choice and builds it with
+  `motors/libraryMotor.fs`, so a Kraken has the same options everywhere. Connectors are `motors/connectors.fs`'s.
+- **Offer every motor that fits**, not only the usual one.
+
 ## Trying a change
 
 Push it, then build the set's test Part Studios in the backend document:

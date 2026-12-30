@@ -1,12 +1,14 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
+import(path : "blockMotors/blockMotor.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "blockPlanetaries/blockPlanetaryTables.gen.fs", version : "");
+export import(path : "motors/libraryMotorTables.gen.fs", version : "");
 
 // Marks the seams between stages and the bores: a cut deep enough to draw an edge
 const MARK = 0.01 * inch;
@@ -102,6 +104,15 @@ export const blockMaxPlanetary = defineFeature(function(context is Context, id i
 
         annotation { "Name" : "Output", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.output is MaxPlanetaryOutput;
+
+        annotation { "Name" : "Motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.motor is LibraryMotor;
+
+        if (definition.motor == LibraryMotor.KRAKEN_X60 || definition.motor == LibraryMotor.KRAKEN_X44)
+        {
+            annotation { "Name" : "Wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.wiring is MotorWiring;
+        }
     }
     {
         const kit = MAX_INPUT_KITS[definition.inputKit];
@@ -170,13 +181,15 @@ export const blockMaxPlanetary = defineFeature(function(context is Context, id i
             cutBothSides(context, id + "outputHoles", body, Y_DIRECTION, MAX_HALF_WIDTH, housingBottom + MAX_OUTPUT_HOLE_HEIGHT, xOffsets, MAX_OUTPUT_HOLE_DEPTH);
             mount = coordSystem(face);
         }
+        const input = coordSystem(vector(0 * inch, 0 * inch, inputTop), X_DIRECTION, Z_DIRECTION);
+        addMotor(context, id + "motor", body, definition, input);
 
         finish(context, id, body, {
                     "name" : "MAXPlanetary (Block)",
                     "vendor" : "REV Robotics",
                     "url" : "https://www.revrobotics.com/maxplanetary-system-kit/",
                     "mount" : mount,
-                    "input" : coordSystem(vector(0 * inch, 0 * inch, inputTop), X_DIRECTION, Z_DIRECTION)
+                    "input" : input
                 });
     });
 
@@ -197,6 +210,18 @@ export const blockPlanetaryX = defineFeature(function(context is Context, id is 
 
         annotation { "Name" : "Stages", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.stages is PlanetaryXStages;
+
+        if (definition.input == PlanetaryXInput.MOTOR || definition.input == PlanetaryXInput.GEARBOX_180_DEGREE)
+        {
+            annotation { "Name" : "Motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.motor is LibraryMotor;
+
+            if (definition.motor == LibraryMotor.KRAKEN_X60)
+            {
+                annotation { "Name" : "Wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+                definition.wiring is MotorWiring;
+            }
+        }
     }
     {
         const stages = PX_STAGE_COUNTS[definition.stages];
@@ -230,9 +255,10 @@ export const blockPlanetaryX = defineFeature(function(context is Context, id is 
             cutSeam(context, id + ("seam" ~ i), body, -i * PX_BLOCK_HEIGHT, (sketch, name, inset) => drawPxOutline(sketch, name, inset));
         }
 
-        // 3. Its input's holes, which the gearbox's plate covers on its face
+        // 3. Its input's holes, which the gearbox's plate or a motor covers on its face
         const inputFace = plane(WORLD_ORIGIN, -Z_DIRECTION, X_DIRECTION);
-        if (!hasGearbox)
+        const hasMotor = definition.input == PlanetaryXInput.MOTOR && definition.motor != LibraryMotor.NONE;
+        if (!hasGearbox && !hasMotor)
         {
             const y = PX_INPUT_FACE_HOLES.length;
             tapHoles(context, id + "inputFaceHoles", body, inputFace,
@@ -249,14 +275,20 @@ export const blockPlanetaryX = defineFeature(function(context is Context, id is 
         cutPxSideHoles(context, id + "outputHoles", body, outputTop, PX_OUTPUT_HOLES);
         cutPxOutput(context, id + "output", body, bottom);
 
+        // The gearbox's motor hangs below its plate, its bump away from the stages
+        const input = hasGearbox ? coordSystem(vector(-PX_180.motorDistance, 0 * inch, 0 * inch), -X_DIRECTION, -Z_DIRECTION) :
+            coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION);
+        if (hasGearbox || definition.input == PlanetaryXInput.MOTOR)
+        {
+            addMotor(context, id + "motor", body, definition, input);
+        }
+
         finish(context, id, body, {
                     "name" : "PlanetaryX (Block)",
                     "vendor" : "West Coast Products",
                     "url" : "https://wcproducts.com/products/wcp-planetaryx",
                     "mount" : coordSystem(vector(0 * inch, 0 * inch, bottom), X_DIRECTION, Z_DIRECTION),
-                    // The gearbox's motor hangs below its plate
-                    "input" : hasGearbox ? coordSystem(vector(-PX_180.motorDistance, 0 * inch, 0 * inch), X_DIRECTION, -Z_DIRECTION) :
-                    coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION)
+                    "input" : hasGearbox ? coordSystem(input.origin, X_DIRECTION, input.zAxis) : input
                 });
     });
 
@@ -525,6 +557,26 @@ function cutSeam(context is Context, id is Id, body is Query, height is ValueWit
             drawOutline(sketch, "outer", 0 * inch);
             drawOutline(sketch, "inner", MARK);
         });
+}
+
+// Joins the motor chosen to its motor face, `input`, whose Z points out: its bump toward `input`'s X
+function addMotor(context is Context, id is Id, body is Query, definition is map, input is CoordSystem)
+{
+    if (definition.motor == LibraryMotor.NONE)
+    {
+        return;
+    }
+    const motor = buildBlockMotor(context, id + "build", {
+                "motor" : BLOCK_MOTOR_TYPES[definition.motor],
+                "powerpoleBoard" : definition.wiring == MotorWiring.POWERPOLE_BOARD,
+                "spacer" : false,
+                "pinion" : undefined,
+                "nose" : false
+            });
+    // Sunk a little, so that the two overlap rather than only touch
+    const origin = input.origin - 0.1 * millimeter * input.zAxis;
+    opTransform(context, id + "place", { "bodies" : motor, "transform" : toWorld(coordSystem(origin, input.xAxis, -input.zAxis)) });
+    join(context, id + "join", body, motor);
 }
 
 function finish(context is Context, id is Id, body is Query, planetary is map)
