@@ -41,7 +41,8 @@ interface RoundFace {
 
 export function geometryOf(
     solids: Solids,
-    handles: readonly number[]
+    handles: readonly number[],
+    { deflection, turn } = { deflection: DEFLECTION, turn: MAX_TURN }
 ): Geometry {
     const triangles: number[] = [];
     const normals: number[] = [];
@@ -49,7 +50,7 @@ export function geometryOf(
     const least: Vec3 = [Infinity, Infinity, Infinity];
     const most: Vec3 = [-Infinity, -Infinity, -Infinity];
     for (const handle of handles) {
-        const meshed = solids.mesh(handle, DEFLECTION / 1000, MAX_TURN);
+        const meshed = solids.mesh(handle, deflection / 1000, turn);
         for (const [face, mesh] of meshed) {
             const points: Vec3[] = [];
             for (let i = 0; i < mesh.positions.length; i += 3) {

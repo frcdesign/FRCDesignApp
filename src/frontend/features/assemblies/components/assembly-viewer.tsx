@@ -96,6 +96,8 @@ interface AssemblyViewerProps {
     comments?: CommentStore;
     /** None where there's nothing to compare it with. */
     versions?: VersionsShown;
+    /** Where proven methods are listed, for guidance to link to. */
+    provenUrl?: string;
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
 }
@@ -132,6 +134,7 @@ type Look =
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
+    const { provenUrl } = props;
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
     const isTouchscreen = useIsTouchscreen();
@@ -644,6 +647,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             severity !== "consideration"
                                     )}
                                     guides={guides}
+                                    provenUrl={provenUrl}
                                     empty={m.assemblyViewerNoProblems()}
                                     onShow={showFindings}
                                 />
@@ -663,6 +667,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     )}
                                     off={off}
                                     guides={guides}
+                                    provenUrl={provenUrl}
                                     empty={m.assemblyViewerNoGuidance()}
                                     onShow={showFindings}
                                 />

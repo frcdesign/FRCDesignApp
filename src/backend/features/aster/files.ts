@@ -87,6 +87,20 @@ export async function deleteAllFiles(
     );
 }
 
+export async function deleteWithPrefix(
+    bucket: R2Bucket,
+    prefix: string
+): Promise<void> {
+    const keys: string[] = [];
+    let cursor: string | undefined;
+    do {
+        const listed = await bucket.list({ prefix, cursor });
+        keys.push(...listed.objects.map(({ key }) => key));
+        cursor = listed.truncated ? listed.cursor : undefined;
+    } while (cursor);
+    await deleteObjects(bucket, keys);
+}
+
 /** R2 deletes at most this many at a time. */
 const MAX_DELETES = 1000;
 
