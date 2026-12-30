@@ -308,13 +308,22 @@ export function checkPlateSizes(assembly: Assembly, findings: Finding[]): void {
                 }))
             );
             if (covered < joining * SPREAD) continue;
+            const tight = { ...entry.outline, tight: true as const };
+            const canBeTight =
+                !entry.outline.tight &&
+                !entry.outline.links &&
+                areaOf(outlineOf({ ...entry, outline: tight }).outline) <
+                    joining * SPREAD;
             findings.push({
                 check: "plate-size",
                 severity: "consideration",
                 parts: [id],
                 message: `${labelOf(id)} has a lot of plate between its holes.`,
                 fix: `Consider arms from one to the next. It covers ${size(covered)}, and joining them takes about ${size(joining)}.`,
-                inFile: "Give its outline links of only the holes next to each other"
+                inFile: "Give its outline links of only the holes next to each other",
+                ...(canBeTight && {
+                    changes: [changeTo(part, ["outline", "tight"], true)]
+                })
             });
             continue;
         }
@@ -336,7 +345,7 @@ export function checkPlateSizes(assembly: Assembly, findings: Finding[]): void {
             parts: [id],
             message: `${labelOf(id)} reaches well past its holes.`,
             fix: `Consider drawing its outline around them. It covers ${size(own)}, and they need about ${size(needed)}.`,
-            inFile: 'Give its outline as { "wall": 0.25 }, with links for the holes to join'
+            inFile: 'Give its outline as { "wall": 0.25, "tight": true }, or with links for the holes to join'
         });
     }
 }
@@ -570,6 +579,8 @@ export function checkPlateDips(assembly: Assembly, findings: Finding[]): void {
         if (categoryOf(part) !== "plate" || Array.isArray(entry.outline)) {
             continue;
         }
+        // Each of its dips is worth it
+        if (entry.outline.tight) continue;
         if (
             findings.some(
                 ({ check, parts }) =>

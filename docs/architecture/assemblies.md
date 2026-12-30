@@ -83,6 +83,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **A sub-assembly is isolated in place**, so it's seen where it is on the robot.
   Only the list of files opens one by itself, for its own origin, poses, limits
   and checks.
+- **A truss's ribs are searched for, not trained.** A search tries ribs for the layout that's stiffest between holes, for
+  pockets of a fair size, so each rib has a reason a student can be told. What it's compared by is a frame pinned at its
+  joints, which leads to triangles. It isn't a strength check.
+- **A tight outline doesn't look at what's around the plate**, only at its holes, so the same plate is the same shape
+  wherever it's used.
 - **A file, not a program.** An agent and a person both edit it, a diff reads as
   the change to the robot, and it can be opened without running anyone's code. Checking
   it does run its team's checks.

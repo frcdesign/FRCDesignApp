@@ -42,7 +42,10 @@ import { commentsFolder } from "./comments.ts";
 import { diffScenes, groupChanges, groupMove } from "./diff.ts";
 import {
     areaOf,
+    cornersOf,
     isInside,
+    nearestTo,
+    outlineOf,
     squarePockets,
     trussOf,
     trussPockets
@@ -1618,7 +1621,47 @@ describe("considering how it's made and put together", () => {
             found(parts).filter((each) => /^plate-(rib|flimsy)/.test(each));
         const one = [["tube#1", "tube#2"]];
         const more = [...one, ["tube#1", "clamp#3"], ["tube#2", "clamp#1"]];
-        expect(about(pocketed(one))).toEqual(["plate-rib Plate"]);
+        // A cutout around all of its middle hole but for a way in
+        const [inner, outer, half] = [0.32, 0.9, 0.125];
+        const cutAround = plate({
+            corner: undefined,
+            fixedTo: ["Plate"],
+            outline: { wall: 0.4 },
+            holes: {
+                screws: {
+                    at: [-4, 4].flatMap((x) => [-4, 4].map((y) => [x, y])),
+                    diameter: 0.201
+                },
+                middle: { at: [0, 0], diameter: 0.201 }
+            },
+            cutouts: [
+                {
+                    outline: [
+                        [-outer, -outer],
+                        [outer, -outer],
+                        [outer, outer],
+                        [-outer, outer],
+                        [-outer, half],
+                        [-inner, half],
+                        [-inner, inner],
+                        [inner, inner],
+                        [inner, -inner],
+                        [-inner, -inner],
+                        [-inner, -half],
+                        [-outer, -half]
+                    ]
+                }
+            ],
+            lighten: {
+                pattern: "truss",
+                wall: 0.25,
+                tab: 0.2,
+                rib: 0.25,
+                corner: 0.1875
+            }
+        });
+        expect(about({ Plate: cutAround })).toEqual(["plate-rib Plate"]);
+        expect(about(pocketed(one))).toEqual([]);
         expect(about(pocketed(more))).toEqual([]);
         expect(about(pocketed(more, "polycarbonate"))).toEqual([
             "plate-flimsy Plate"
@@ -1866,7 +1909,7 @@ describe("considering how it's made and put together", () => {
         expect(isInside(pocket, [0.5, 0.4])).toBe(false);
     });
 
-    it("only puts a rib where there's room for a pocket on both sides", () => {
+    it("only puts ribs side by side where a bit fits between them", () => {
         const sizes = { wall: 0.25, tab: 0.2, rib: 0.25, corner: 0.125 };
         const long = (apart: number) => {
             const holes = [0, 5].flatMap((x) =>
@@ -1885,7 +1928,127 @@ describe("considering how it's made and put together", () => {
             return ribs.filter(([a, b]) => Math.abs(a[0] - b[0]) > 4).length;
         };
         expect(long(1)).toBe(2);
-        expect(long(0.7)).toBe(1);
+        expect(long(0.5)).toBe(1);
+    });
+
+    it("holds a bearing from every side, with pockets a bit can cut", () => {
+        const screws: Point[] = [
+            [0, 0],
+            [6, 0],
+            [6, 6],
+            [0, 6]
+        ];
+        const bearing: Point = [2.5, 3.2];
+        const plate = {
+            loops: [
+                [
+                    [-0.4, -0.4],
+                    [6.4, -0.4],
+                    [6.4, 6.4],
+                    [-0.4, 6.4]
+                ] as Point[]
+            ],
+            holes: [
+                { center: bearing, radius: 0.5625 },
+                ...screws.map((center) => ({ center, radius: 0.1 }))
+            ],
+            wall: 0.25,
+            tab: 0.2,
+            rib: 0.25,
+            corner: 0.1875
+        };
+        const { ribs, pockets } = trussOf(plate);
+        const ways = ribs
+            .filter((rib) => rib.includes(bearing))
+            .map(([a, b]) => {
+                const to = a === bearing ? b : a;
+                return Math.atan2(to[1] - bearing[1], to[0] - bearing[0]);
+            })
+            .sort((a, b) => a - b);
+        const gaps = ways.map(
+            (way, i) => (ways[i + 1] ?? ways[0] + 2 * Math.PI) - way
+        );
+        expect(ways.length).toBeGreaterThan(2);
+        expect(Math.max(...gaps)).toBeLessThan(Math.PI);
+        for (const pocket of pockets) {
+            expect(cornersOf({ outline: pocket, ears: [] }, 15)).toEqual([]);
+            for (const { center, radius } of plate.holes) {
+                expect(nearestTo(pocket, center)).toBeGreaterThan(
+                    (radius + plate.tab) * 0.99
+                );
+            }
+        }
+    });
+
+    it("goes back and forth along an arm with nothing in its middle", () => {
+        const { ribs } = trussOf({
+            loops: [
+                [
+                    [-1, -1.5],
+                    [15, -1.5],
+                    [15, 1.5],
+                    [-1, 1.5]
+                ]
+            ],
+            holes: [
+                { center: [0, 0], radius: 0.5625 },
+                { center: [14, 0], radius: 0.5625 }
+            ],
+            wall: 0.25,
+            tab: 0.2,
+            rib: 0.25,
+            corner: 0.125
+        });
+        const sloped = ribs.filter(
+            ([a, b]) => Math.abs(a[0] - b[0]) > 0.5 && a[1] * b[1] < 0
+        );
+        expect(sloped.length).toBeGreaterThan(3);
+    });
+
+    it("draws a tight outline that dips in, and keeps its wall", () => {
+        const wall = 0.25;
+        const drawnAround = (at: Point[], tight: boolean) => {
+            const entry = plate({
+                corner: undefined,
+                holes: { m: { at, diameter: 1 } },
+                outline: { wall, tight }
+            }) as unknown as Parameters<typeof outlineOf>[0];
+            const { outline } = outlineOf(entry);
+            for (const each of at) {
+                expect(isInside(outline, each)).toBe(true);
+                expect(nearestTo(outline, each)).toBeGreaterThan(
+                    (0.5 + wall) * 0.995
+                );
+            }
+            expect(cornersOf({ outline, ears: [] })).toEqual([]);
+            return outline;
+        };
+        const saved = (at: Point[]) =>
+            1 - areaOf(drawnAround(at, true)) / areaOf(drawnAround(at, false));
+        const triangle: Point[] = [
+            [0, 0],
+            [10, 0],
+            [0, 10]
+        ];
+        expect(saved(triangle)).toBeGreaterThan(0.15);
+        // Where a dip would save little, it stays straight
+        expect(
+            saved([
+                [0, 0],
+                [1.6, 0]
+            ])
+        ).toBeCloseTo(0);
+        const even = drawnAround(
+            [
+                [-6, 0],
+                [6, 0],
+                [0, 9]
+            ],
+            true
+        );
+        for (const [x, y] of even) {
+            expect(nearestTo(even, [-x, y])).toBeLessThan(0.02);
+        }
     });
 
     it("puts ribs around a motor whose bore is most of its size", () => {
@@ -1935,7 +2098,9 @@ describe("considering how it's made and put together", () => {
             corner: 0.1875
         });
         for (const x of [1, 6]) {
-            expect(pockets.some((each) => isInside(each, [x, 0.9]))).toBe(true);
+            expect(pockets.some((each) => isInside(each, [x, 0.55]))).toBe(
+                true
+            );
         }
     });
 

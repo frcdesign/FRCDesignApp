@@ -1,6 +1,10 @@
 import { PartsError } from "../library.ts";
 import type { PartEntry } from "./file.ts";
 import { footprint, type Point } from "./footprint.ts";
+import { layOutRibs } from "./ribs.ts";
+import { tightAround } from "./tight.ts";
+
+export type { Point };
 
 type Plate = Extract<PartEntry, { shape: "plate" }>;
 
@@ -94,6 +98,14 @@ export function outlineOf(plate: Plate): Drawn {
         throw new PartsError(
             `no link of its outline has its hole ${missed.name}`
         );
+    }
+    if (outline.tight) {
+        const discs = groups
+            .flat()
+            .map((hole) => ({ at: hole.at, radius: reach(hole) }));
+        const tight = { outline: tightAround(discs, wall), windows: [] };
+        drawn.set(plate, tight);
+        return tight;
     }
     const loops = union(
         groups.flatMap((group, i) => {
@@ -437,7 +449,7 @@ function without(
 }
 
 /** How far along a side another crosses it, from 0 to 1. */
-function crossing(
+export function crossing(
     [a, b]: [Point, Point],
     [c, d]: [Point, Point]
 ): number | undefined {
@@ -636,10 +648,10 @@ function distance(a: Point, b: Point): number {
 }
 
 /** Where a loop turns more than a curve does at each of its points, but for these dog ears, and by how many degrees. */
-export function cornersOf({
-    outline,
-    ears
-}: Pick<Edge, "outline" | "ears">): { at: Point; turn: number }[] {
+export function cornersOf(
+    { outline, ears }: Pick<Edge, "outline" | "ears">,
+    least = KINK
+): { at: Point; turn: number }[] {
     return outline.flatMap((at, i) => {
         const [ax, ay] = outline.at(i - 1)!;
         const [bx, by] = outline[(i + 1) % outline.length];
@@ -652,7 +664,7 @@ export function cornersOf({
         const isEar = ears.some(
             (ear) => distance(ear.at, at) < ear.radius * 1.05
         );
-        return Math.abs(turn) > KINK && !isEar ? [{ at, turn }] : [];
+        return Math.abs(turn) > least && !isEar ? [{ at, turn }] : [];
     });
 }
 
@@ -736,9 +748,7 @@ function filleted(
     radius: number,
     isOne: (corner: Point) => boolean = () => true,
     /** How far from a corner a circle can go to fit, in its radii. */
-    reach = 8,
-    /** Told of what a circle leaves behind it, and the way across there. */
-    onFill?: (behind: Point[], across: [Point, Point]) => void
+    reach = 8
 ): Point[] {
     let left = [...loop];
     const isSharp = (points: readonly Point[], i: number) => {
@@ -761,8 +771,7 @@ function filleted(
         for (let size = radius; size > radius / 64; size /= 1.5) {
             const filled = rolled(from, size, reach);
             if (!filled) continue;
-            onFill?.(filled.behind, filled.across);
-            left = filled.loop;
+            left = filled;
             i = -1;
             break;
         }
@@ -775,7 +784,7 @@ function rolled(
     loop: readonly Point[],
     radius: number,
     reach: number
-): { loop: Point[]; behind: Point[]; across: [Point, Point] } | undefined {
+): Point[] | undefined {
     const sides = sidesOf(loop);
     const total = sides.reduce((sum, [a, b]) => sum + distance(a, b), 0);
     const clear = (center: Point) =>
@@ -839,18 +848,9 @@ function rolled(
         ];
     });
     const rest = loop.slice(next + 1, last + 1);
-    return {
-        loop: [...arc, ...rest].filter(
-            (point, i, all) => distance(point, all.at(i - 1)!) > SAME
-        ),
-        behind: [
-            start,
-            ...loop.slice(last + 1),
-            ...loop.slice(0, next + 1),
-            end
-        ],
-        across: [start, end]
-    };
+    return [...arc, ...rest].filter(
+        (point, i, all) => distance(point, all.at(i - 1)!) > SAME
+    );
 }
 
 function nearestOn([x, y]: Point, [a, b]: [Point, Point]): Point {
@@ -868,7 +868,7 @@ function fromSide(point: Point, side: [Point, Point]): number {
     return distance(point, nearestOn(point, side));
 }
 
-interface Ribbed {
+export interface Ribbed {
     /** The plate's outline, then each cutout's. */
     loops: Point[][];
     holes: { center: Point; radius: number }[];
@@ -1033,18 +1033,8 @@ export function squarePockets(plate: Ribbed & { spacing: number }): Point[][] {
 
 /** Pockets smaller than this many times their corner's square aren't worth cutting. */
 const SMALL_POCKET = 10;
-/** Ribs closer together than this, in degrees, leave only a sliver between them. */
-const RIBS_APART = 30;
-/** A second rib that steadies a hole comes at least this far around from its first, as a cosine: 60 degrees. */
-const SPREAD_RIBS = 0.5;
-/** How many times the longest rib needed another can be. */
-const LONG_RIB = 1.5;
 /** An arc that turns this far, in degrees, has a middle for ribs to meet at. */
 const TURNS = 10;
-/** How big a circle has to fit beside a rib to an edge, in ribs across. Beside one between holes, it's 1. */
-const EDGE_ROOM = 1.5;
-/** How many times to look for places too narrow for a pocket to go through. */
-const MOST_NECKS = 3;
 /** An arc given as points can turn this far at each, in degrees. */
 const COARSE = 25;
 /** How many ribs wide a straight edge has to be for one to end on it. */
@@ -1130,17 +1120,18 @@ function inward(at: Point, middle: Point, isLeft: boolean, by: number): Point {
     return along([at, middle], toward);
 }
 
-interface Arc {
+export interface Arc {
     middle: Point;
     radius: number;
     /** The point halfway along it. */
     halfway: Point;
     /** Whether the loop turns left around it. */
     isLeft: boolean;
+    points: Point[];
 }
 
 /** The arcs in a loop, each drawn as short sides that turn a little. */
-function arcsOf(loop: readonly Point[]): Arc[] {
+export function arcsOf(loop: readonly Point[]): Arc[] {
     const count = loop.length;
     const at = (i: number) => loop[(i + count) % count];
     const turns = loop.map((b, i) => {
@@ -1181,7 +1172,10 @@ function arcsOf(loop: readonly Point[]): Arc[] {
         ]);
         if (!circle) continue;
         const { middle, radius } = circle;
-        arcs.push({ middle, radius, halfway, isLeft: turned > 0 });
+        const points = Array.from({ length: i + 2 - from }, (_, k) =>
+            at(from + k)
+        );
+        arcs.push({ middle, radius, halfway, isLeft: turned > 0, points });
     }
     return arcs;
 }
@@ -1199,7 +1193,7 @@ export function trussOf(plate: Ribbed): {
     ribs: [Point, Point][];
     pockets: Point[][];
 } {
-    const ribs = ribsOf(plate).map(([from, to]): [Point, Point] => [
+    const ribs = layOutRibs(plate).map(([from, to]): [Point, Point] => [
         from.at,
         to.at
     ]);
@@ -1210,209 +1204,16 @@ export function trussOf(plate: Ribbed): {
     return { ribs, pockets };
 }
 
-/** Where a rib from here meets a place: a line at its nearest point, which is square to it. */
-function squareTo(from: Point, to: Connection): Connection {
-    return to.line ? { ...to, at: nearestOn(from, to.line) } : to;
-}
-
-type Pair = [Connection, Connection];
-
-function gapOf([a, b]: Pair): number {
-    return distance(a.at, b.at) - a.radius - b.radius;
-}
-
 /**
- * Ribs between places, the shortest first, and then to edges. Each has room for a pocket on both sides, but for those that
- * nothing else holds.
+ * The gaps in a plate between ribs, a wall along its edges, and a tab around each hole, as a bit with the corners' radius cuts
+ * them: everywhere it fits, and so with no slivers.
  */
-function ribsOf(plate: Ribbed): Pair[] {
-    const { loops, rib, tab, wall, named = [] } = plate;
-    const places = connectionsOf(plate);
-    const circles = places.filter(({ kind }) => kind === "circle");
-    const byGap = (a: Pair, b: Pair) => gapOf(a) - gapOf(b);
-    const pairs = circles
-        .flatMap((from, i) =>
-            circles.slice(i + 1).map((to): Pair => [from, to])
-        )
-        .sort(byGap);
-    const toEdges = circles
-        .flatMap((from) =>
-            places
-                .filter(({ kind }) => kind !== "circle")
-                .map((to): Pair => [from, squareTo(from.at, to)])
-        )
-        .sort(byGap);
-    // Much longer than what it takes to join them all, and a rib looks out of place
-    const longest = LONG_RIB * longestJoin(circles, pairs);
-
-    const kept: Pair[] = [];
-    const isAtEdge = ({ at, radius }: Connection) =>
-        loops.some((loop) => nearestTo(loop, at) < radius + tab + wall);
-    const held = new Set(circles.filter(isAtEdge));
-    const isHeld = (place: Connection) =>
-        place.kind !== "circle" || held.has(place);
-    const keep = (pair: Pair) => {
-        kept.push(pair);
-        // What joins something held is held, and so is all that's joined to it
-        for (let size = -1; size !== held.size; ) {
-            size = held.size;
-            for (const each of kept) {
-                if (each.some(isHeld)) each.forEach((end) => held.add(end));
-            }
-        }
-    };
-    const fits = (pair: Pair) => canJoin(plate, circles, kept, pair);
-    const placeAt = (at: Point): Connection =>
-        circles.find((each) =>
-            each.holes.some(({ center }) => distance(center, at) < SAME)
-        ) ?? { kind: "circle", at, radius: 0, holes: [] };
-    named.forEach(([from, to]) => keep([placeAt(from), placeAt(to)]));
-    // Too narrow between two tabs for a pocket to go through, so a rib there takes nothing from one
-    const isNeck = (pair: Pair) => gapOf(pair) - 2 * tab < 2 * rib;
-    for (const pair of pairs) {
-        if (isNeck(pair) && fits(pair)) keep(pair);
-    }
-    for (const pair of pairs) {
-        if (gapOf(pair) > longest) break;
-        if (isNeck(pair) || !fits(pair)) continue;
-        if (hasRoom(plate, kept, pair, rib)) keep(pair);
-    }
-    for (const pair of toEdges) {
-        if (gapOf(pair) > longest) break;
-        if (fits(pair) && hasRoom(plate, kept, pair, EDGE_ROOM * rib)) {
-            keep(pair);
-        }
-    }
-    for (const pair of [...pairs, ...toEdges].sort(byGap)) {
-        if (pair.every(isHeld) || !pair.some(isHeld)) continue;
-        if (fits(pair)) keep(pair);
-    }
-    // On one rib, it only hangs there
-    for (const circle of circles) {
-        const isOn = (pair: Pair) => pair.includes(circle);
-        const [first, ...others] = kept.filter(isOn);
-        if (isAtEdge(circle) || !first || others.length) continue;
-        const wayOf = ([a, b]: Pair) => {
-            const { at } = a === circle ? b : a;
-            const size = distance(at, circle.at);
-            return at.map((value, i) => (value - circle.at[i]) / size);
-        };
-        const [x, y] = wayOf(first);
-        const second = [...pairs, ...toEdges].sort(byGap).find((pair) => {
-            if (!isOn(pair) || !fits(pair)) return false;
-            const [toX, toY] = wayOf(pair);
-            return x * toX + y * toY < SPREAD_RIBS;
-        });
-        if (second) keep(second);
-    }
-    return kept;
-}
-
-/** Whether a circle fits against both sides of a rib, clear of walls, tabs and other ribs, so that it divides two pockets. */
-function hasRoom(
-    { loops, holes, wall, tab, rib }: Ribbed,
-    kept: readonly Pair[],
-    [from, to]: Pair,
-    radius: number
-): boolean {
-    const size = distance(from.at, to.at);
-    const [x, y] = [0, 1].map((i) => (to.at[i] - from.at[i]) / size);
-    const out = rib / 2 + radius;
-    const isClear = (at: Point) =>
-        holes.every(
-            (hole) => distance(hole.center, at) >= hole.radius + tab + radius
-        ) &&
-        kept.every(([a, b]) => fromSide(at, [a.at, b.at]) >= out) &&
-        loops.every((loop) => nearestTo(loop, at) >= wall + radius);
-    const steps = Math.ceil(size / (radius / 2));
-    return [-out, out].every((off) =>
-        Array.from({ length: steps + 1 }, (_, i) =>
-            along([from.at, to.at], i / steps)
-        ).some(([ax, ay]) => isClear([ax - y * off, ay + x * off]))
-    );
-}
-
-/** Whether a rib fits: in the plate, clear of other places, and neither across another nor close beside it. */
-function canJoin(
-    { loops, wall, tab, rib, corner }: Ribbed,
-    places: readonly Connection[],
-    kept: readonly Pair[],
-    pair: Pair
-): boolean {
-    const [outline, ...cutouts] = loops;
-    const [from, to] = pair;
-    const side: [Point, Point] = [from.at, to.at];
-    const isBlocked = places.some((other) => {
-        if (other === from || other === to) return false;
-        // Past either end, it isn't in the way
-        const near = nearestOn(other.at, side);
-        if (side.some((end) => distance(end, near) < SAME)) return false;
-        return (
-            distance(other.at, near) < rib ||
-            other.holes.some(
-                ({ center, radius }) =>
-                    fromSide(center, side) < radius + tab + rib / 2
-            )
-        );
-    });
-    const isCrossed = kept.some(([a, b]) => {
-        const shared = [from, to].find((each) => each === a || each === b);
-        if (!shared) {
-            return (
-                crossing(side, [a.at, b.at]) !== undefined &&
-                crossing([a.at, b.at], side) !== undefined
-            );
-        }
-        const ways = [pair, [a, b]].map(([one, two]) => {
-            const end = one === shared ? two : one;
-            return Math.atan2(
-                end.at[1] - shared.at[1],
-                end.at[0] - shared.at[0]
-            );
-        });
-        const apart = Math.abs(ways[0] - ways[1]);
-        return (
-            Math.min(apart, 2 * Math.PI - apart) < (RIBS_APART * Math.PI) / 180
-        );
-    });
-    const isIn = Array.from({ length: 19 }, (_, i) =>
-        along(side, (i + 1) / 20)
-    ).every(
-        (at) =>
-            [from, to].some((end) => distance(end.at, at) <= end.radius) ||
-            (isInside(outline, at) &&
-                !cutouts.some((cutout) => isInside(cutout, at)))
-    );
-    // One along the edge only makes the wall thicker
-    const isWall =
-        nearestTo(outline, along(side, 0.5)) < wall + rib / 2 + 2 * corner;
-    return !isBlocked && !isCrossed && isIn && !isWall;
-}
-
-/** The longest of the shortest ribs that would join every place. */
-function longestJoin(
-    places: readonly Connection[],
-    pairs: readonly Pair[]
-): number {
-    const joined = new Map(places.map((each, i) => [each, i]));
-    let longest = 0;
-    for (const pair of pairs) {
-        const [a, b] = pair.map((each) => joined.get(each)!);
-        if (a === b) continue;
-        longest = Math.max(longest, gapOf(pair));
-        for (const [each, i] of joined) if (i === b) joined.set(each, a);
-    }
-    return longest;
-}
-
-/** The gaps in a plate between ribs, a wall along its edges, and a tab around each hole. */
 function between(
     {
         loops,
         holes,
         wall,
         tab,
-        rib,
         corner,
         tabs = holes.map(({ center, radius }) => coarse(center, radius + tab))
     }: Ribbed,
@@ -1420,29 +1221,39 @@ function between(
 ): Point[][] {
     const [outline, ...cutouts] = loops;
     const walls = loops.flatMap((loop) =>
-        sidesOf(loop).map(([a, b]) => strapped(a, b, wall))
+        sidesOf(loop).map(([a, b]) => strapped(a, b, wall + corner))
     );
-    const solid = [...ribs, ...walls, ...tabs];
-    for (let tries = 0; ; tries++) {
-        const necks: [Point, Point][] = [];
-        const pockets = union(solid)
-            .filter((loop) => areaOf(loop) < 0)
-            .map((loop) =>
-                filleted(loop, corner, undefined, undefined, (behind, neck) => {
-                    const size = Math.abs(areaOf(behind));
-                    if (size > SMALL_POCKET * corner ** 2) necks.push(neck);
-                })
-            )
-            .filter((loop) => {
-                const inside = (each: readonly Point[]) =>
-                    isInside(each, loop[0]);
-                return inside(outline) && !cutouts.some(inside);
-            })
-            .map((loop) => [...loop].reverse());
-        if (!necks.length || tries === MOST_NECKS) return pockets;
-        // Closed there, so that what's past it is a pocket of its own
-        solid.push(...necks.map(([a, b]) => strapped(a, b, rib / 2)));
-    }
+    const others = [...ribs, ...tabs].map((shape) => grown(shape, corner));
+    // Where the middle of the bit can go
+    return union([...walls, ...others])
+        .filter((loop) => {
+            const inside = (each: readonly Point[]) => isInside(each, loop[0]);
+            return areaOf(loop) < 0 && inside(outline) && !cutouts.some(inside);
+        })
+        .map((loop) => swept([...loop].reverse(), corner));
+}
+
+/** A convex shape with this much more all around it. */
+function grown(shape: readonly Point[], by: number): Point[] {
+    if (!by) return [...shape];
+    return hullOf(shape.flatMap((point) => coarse(point, by)));
+}
+
+/** What a bit cuts with its middle anywhere in a loop. */
+function swept(loop: readonly Point[], radius: number): Point[] {
+    if (!radius) return [...loop];
+    const isConvex = cornersOf({ outline: [...loop], ears: [] }, 0).every(
+        ({ turn }) => turn > -1e-3
+    );
+    const whole = isConvex
+        ? grown(loop, radius)
+        : union(sidesOf(loop).map(([a, b]) => strapped(a, b, radius))).sort(
+              (a, b) => areaOf(b) - areaOf(a)
+          )[0];
+    return whole.filter((at, i) => {
+        const [from, to] = [whole.at(i - 1)!, whole[(i + 1) % whole.length]];
+        return fromSide(at, [from, to]) > SAME;
+    });
 }
 
 function coarse([x, y]: Point, radius: number): Point[] {

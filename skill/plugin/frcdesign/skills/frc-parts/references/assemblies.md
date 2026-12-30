@@ -300,7 +300,9 @@ Each entry in `parts` is one of:
 - **A shape to make**: `"shape"`, with a `material`, or for a tube, shaft or nut strip, `stock`, the part number of what it's
   cut from. `parts stock 2x1` lists it, prepunched tube included:
     - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
-      `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. Where it has to dip in, `links` pulls one around each group
+      `{ "wall": 0.25 }`: a string pulled around them all, with that much around each. Add `"tight": true` to
+      have it dip in, in one long arc, wherever that leaves out much of the plate. It doesn't know what's beside the plate, so look at it after.
+      Where it has to go a way of its own, `links` pulls a string around each group
       instead, and joins them: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
       Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
       through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. It's tangent to the circles around all three. `corner` then rounds where links meet, so a large one
@@ -339,7 +341,8 @@ Each entry in `parts` is one of:
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.
 
 `"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,
-with short straight ribs from each hole to those near it, and to its edge where a pocket would be too big. A rib too close to a wall or another rib is left out. It keeps `wall` along its
+with straight ribs from hole to hole and to its edge. They're where they hold the holes stiffest against each other, for a few pockets of about one size
+that a bit with the `corner` radius can cut. Say which holes they join, and why, when you show it. It keeps `wall` along its
 edges, and `tab` around its holes. It isn't a strength check, so say so. A big plate can have a pattern instead, with a `spacing`
 from rib to rib: `"squares"` on their corners, such as for a belly pan, or `"triangles"`. Where a truss leaves out a rib
 that a hole needs, `ribs` names pairs of holes to have one between: `[["standoffs#2", "axle"]]`.

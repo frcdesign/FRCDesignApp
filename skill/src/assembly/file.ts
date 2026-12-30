@@ -170,24 +170,34 @@ const plate = z.strictObject({
      */
     outline: z.union([
         outline,
-        z.strictObject({
-            wall: positive,
-            /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
-            links: z
-                .array(
-                    z.union([
-                        z.array(z.union([z.string(), point3])).min(1),
-                        /** A strip bent along the arc through three of them. */
-                        z.strictObject({
-                            arc: z
-                                .array(z.union([z.string(), point3]))
-                                .length(3)
-                        })
-                    ])
-                )
-                .min(1)
-                .optional()
-        })
+        z
+            .strictObject({
+                wall: positive,
+                /** Whether it dips in between them, in a long arc wherever that leaves out much of the plate. */
+                tight: z.boolean().optional(),
+                /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
+                links: z
+                    .array(
+                        z.union([
+                            z.array(z.union([z.string(), point3])).min(1),
+                            /** A strip bent along the arc through three of them. */
+                            z.strictObject({
+                                arc: z
+                                    .array(z.union([z.string(), point3]))
+                                    .length(3)
+                            })
+                        ])
+                    )
+                    .min(1)
+                    .optional()
+            })
+            .refine(
+                ({ tight, links }) =>
+                    !tight ||
+                    !links ||
+                    (links.length === 1 && Array.isArray(links[0])),
+                "a tight one goes around one link of holes, or all of them"
+            )
     ]),
     corner: positive.optional(),
     thickness: positive,

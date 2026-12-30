@@ -124,7 +124,9 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Leave plastic plates whole. Pockets save little there, and make them bend far more.",
             "Run at least two ribs, from different sides, to each hole that isn't at the edge. On one rib, it bends with every load.",
             "Run ribs from hole to hole, or to the middle of an arc on the edge. Where that middle is somewhere odd, end one halfway along the arc, or square to a straight edge. Ribs that meet at a point with nothing there look wrong.",
-            "Keep ribs short. Join what's next to each other, and don't cross a plate with one long rib.",
+            "Make triangles. A pocket with four sides leans over when it's pushed on, and one with three can't.",
+            "Tie each bearing to the screws around it, and to the bearings it's geared to. That's where the load goes. A rib that ends partway along a straight edge, by itself, only pushes on a weak spot.",
+            "Cut what's outside the holes before you pocket what's inside. It saves more weight, for less strength.",
             "Go by how the ribs look first, and the load second. Each rib divides two pockets. One too close to a wall or another rib only leaves a solid patch between them, so leave it out. Leave nothing much bigger than the rest.",
             "Run a belly pan's edges square to the frame, and cut square notches for the swerve modules.",
             "Only a big plate needs a pattern, such as squares on their corners for a belly pan, ribs side by side, or arcs around a shooter's pivot. Give each hole a round tab no bigger than its screw needs."
