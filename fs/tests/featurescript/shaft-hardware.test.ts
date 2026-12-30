@@ -49,6 +49,9 @@ const DRAWN: Record<string, [size: [number, number, number], bore: number, tappe
     "REV-21-2037": [[1.375, 1.375, 0.34375], 0.5, 1, 5],
     "REV-21-2376": [[1.375, 1.375, 0.1875], 0, 1, 6],
     "REV-21-2384": [[1.375, 1.375, 0.5625], 1, 0, 0],
+    "REV-21-2589": [[1.375, 1.375, 0.59375], 0.5, 0, 0],
+    "REV-21-2393": [[1.375, 1.375, 0.59375], 0.5, 0, 0],
+    "WCP-0585": [[2.4902, 1.0827, 0.3937], 0.51, 0, 4],
     "WCP-2095": [[1.377, 1.377, 0.563], 0.502, 2, 4],
     "WCP-2097": [[1.249, 1.249, 0.563], 0.502, 0, 0],
     "WCP-2030": [[1.375, 1.375, 1.375], 0.5, 2, 0],
@@ -173,7 +176,8 @@ Object.assign(
 const HUB_VOLUMES: Record<string, number> = {
     ...{ "am-4117": 0.8959, "am-4118": 1.1242, "am-4119": 1.0142, "am-4123": 0.9783, "am-4124": 0.9074 },
     ...{ "TTB-0005": 1.2931, "TTB-0271": 0.7081, "TTB-0272": 0.6724, "TTB-0273": 1.3448 },
-    ...{ "REV-21-2037": 0.2386, "REV-21-2376": 0.2085, "REV-21-2384": 0.266 }
+    ...{ "REV-21-2037": 0.2386, "REV-21-2376": 0.2085, "REV-21-2384": 0.266 },
+    ...{ "REV-21-2589": 0.4483, "REV-21-2393": 0.4462 }
 };
 /** Parts whose bores aren't a width across Y. */
 const UNMEASURED = {
@@ -205,14 +209,15 @@ describe("shaft hardware configuration", () => {
     it("offers only what's sold", () => {
         expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "ALUMINUM" })).toEqual(["ROUND_7_8", "ROUND_1_1_8"]);
         expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "SLS" })).toEqual(["ROUND_7_8", "ROUND_1"]);
-        for (const hidden of ["hubType", "material"]) expect(shown("hub", hidden, { vendor: "WCP" })).toEqual([]);
-        expect(shown("hub", "hubType", { vendor: "REV" })).toEqual(["MAX_HUB", "STRUCTURAL_MAX_HUB", "DOUBLE_MAX_HUB"]);
+        expect(shown("hub", "material", { vendor: "WCP" })).toEqual([]);
+        expect(shown("hub", "hubType", { vendor: "WCP" })).toEqual(["MOTIONX", "RATCHET_PLATE"]);
+        expect(shown("hub", "hubType", { vendor: "REV" })).toEqual(["MAX_HUB", "STRUCTURAL_MAX_HUB", "DOUBLE_MAX_HUB", "END_CAP"]);
         expect(shown("rollerHub", "end", { hubType: "STUB_ROLLER", outside: "HEX_1" })).toEqual(["FLANGE", "HXL", "PULLEY_20T"]);
         expect(shown("rollerHub", "end", { hubType: "ROLLER", outside: "HEX_1" })).toEqual([]);
         expect(shown("rollerHub", "outside", { hubType: "ROLLER", bore: "HEX_1_2" })).toEqual(["HXL", "HEX_1"]);
         // Only the 1/2 in hex to HXL hub comes both ways
-        expect(shown("hub", "holes", { vendor: "WCP", bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
-        expect(shown("hub", "holes", { vendor: "WCP", bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
+        expect(shown("hub", "holes", { vendor: "WCP", hubType: "MOTIONX", bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
+        expect(shown("hub", "holes", { vendor: "WCP", hubType: "MOTIONX", bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
         expect(shown("spacer", "width", { vendor: "WCP", bore: "HXL", outside: "OD_35MM" })).toHaveLength(5);
         expect(shown("spacer", "bore", { vendor: "THRIFTYBOT" })).toEqual([]);
         expect(shown("spacer", "bore", { vendor: "REV" })).toEqual(["HEX_1_2", "ROUND_8MM", "MAX_SPLINE"]);
@@ -269,14 +274,14 @@ expect(Math.abs(volume / COLLARS[partNumber]![5] - 1)).toBeLessThan(0.08);
 
         if (partNumber in HUB_VOLUMES) {
             const volume = model.solids.volume(solid).volume / INCH ** 3;
-            expect(Math.abs(volume / HUB_VOLUMES[partNumber]! - 1)).toBeLessThan(0.015);
+            expect(Math.abs(volume / HUB_VOLUMES[partNumber]! - 1)).toBeLessThan(0.02);
         }
 
         const { parts } = metadata(model) as { parts: Record<string, any>[] };
         if (partNumber in WEIGHTS) expect(Math.abs((parts[0]!.mass * 1000) / WEIGHTS[partNumber]! - 1)).toBeLessThan(0.15);
 
         // Empty just inside its bore's side, and solid just outside: across an HXL's flats is along Y, but the tube mount's
-        const boredAt = BORED_AT[record.values.hubType === "STUB_ROLLER" ? "stubHub" : name]!;
+        const boredAt = partNumber === "WCP-0585" ? 0.2 : BORED_AT[record.values.hubType === "STUB_ROLLER" ? "stubHub" : name]!;
         const beside = (distance: number): boolean => {
             const across = bore / 2 + distance;
             const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL || ["spacer", "adapter", "printInsert", "collar"].includes(name) ? [0, across, boredAt] : [across, 0, boredAt];

@@ -47,7 +47,11 @@ type Shape = keyof typeof SHAPES;
 export const GussetShape = new Enum("GussetShape", Object.keys(SHAPES), SHAPES);
 export const GussetScrew = new Enum("GussetScrew", ["NO_10", "NO_8"], { NO_10: "#10", NO_8: "#8" });
 type Screw = "NO_10" | "NO_8";
-export const BracketType = new Enum("BracketType", ["LIGHT_DUTY", "INSIDE_CORNER"], { LIGHT_DUTY: "Light duty", INSIDE_CORNER: "Inside corner" });
+export const BracketType = new Enum("BracketType", ["LIGHT_DUTY", "INSIDE_CORNER", "CONE_MOUNT"], {
+    LIGHT_DUTY: "Light duty",
+    INSIDE_CORNER: "Inside corner",
+    CONE_MOUNT: "Cone bumper mount"
+});
 
 /** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_5052: "Aluminum - 5052", ALUMINUM_6063: "Aluminum - 6063" };
@@ -73,8 +77,8 @@ export interface Gusset extends Part {
     slot?: { radius: number; from: number; to: number };
 }
 export interface Bracket extends Part {
-    type: "LIGHT_DUTY" | "INSIDE_CORNER";
-    /** A light duty one's, in inches. An inside corner's shape is in gussets.fs. */
+    type: "LIGHT_DUTY" | "INSIDE_CORNER" | "CONE_MOUNT";
+    /** A light duty one's, in inches. The others' shapes are in gussets.fs. */
     bent?: {
         width: number;
         thickness: number;
@@ -240,6 +244,11 @@ const lightDuty = (vendor: VendorId, screw: Screw, partNumber: string, hole: num
 const WCP_BENT = { width: 0.75, thickness: 0.06, holeAt: 0.5, bend: 0.12 };
 
 const BRACKETS = [
+    {
+        key: ["WCP", "CONE_MOUNT", "NO_10"],
+        // TODO: its material is assumed
+        part: { partNumber: "WCP-1576", name: "Cone Bumper Mount Bracket", material: "ALUMINUM_5052", type: "CONE_MOUNT", screw: "NO_10", hole: 0.196 }
+    } satisfies { key: Key; part: Bracket },
     lightDuty("WCP", "NO_10", "WCP-0697", 0.196, { bent: WCP_BENT }),
     lightDuty("WCP", "NO_8", "WCP-0340", 0.169, { bent: WCP_BENT }),
     lightDuty("THRIFTYBOT", "NO_8", "TTB-0019", 0.163, { bent: { width: 1, thickness: 1.5 / 25.4, holeAt: 0.5, bend: 0.1216 } }),
@@ -356,6 +365,7 @@ const gussetFields = (key: Key, part: Gusset): string =>
 
 const bracketFields = (key: Key, part: Bracket): string =>
     fsFields({
+        kind: string(part.type),
         ...(part.bent === undefined ? {} : { bent: fsFields(Object.fromEntries(Object.entries(part.bent).map(([field, value]) => [field, String(value)]))) }),
         ...shared(key, part)
     });

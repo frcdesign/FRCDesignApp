@@ -231,7 +231,7 @@ export function checkPlugs(
 ): void {
     for (const plug of worlds) {
         const { id, model } = plug.part;
-        if (!model.part?.startsWith("tubePlugs/")) continue;
+        if (model.part !== "tubePlugs/tubePlug") continue;
         if (welds.some((pair) => pair.includes(id))) continue;
         const middle = pointFrom(plug.at, middleOf(model.geometry.mesh));
         const tube = worlds.find(({ part, at }) => {

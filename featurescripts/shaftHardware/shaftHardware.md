@@ -85,6 +85,8 @@ Hubs that bolt on by a flange, beside WCP's MotionX ones:
 | REV-21-2037, REV-21-2036 | MAXHub, aluminum and plastic | 1/2 hex | MAXSpline | 0.344 | 1 tapped, 5 counterbored |
 | REV-21-2376 | Structural MAXHub | none | MAXSpline | 0.188 | 1 tapped, 6 clearance |
 | REV-21-2384 | Double-sided MAXHub | 1 round | MAXSpline | 0.563 | none |
+| REV-21-2589, REV-21-2393 | Endcap, aluminum and plastic | 1/2 hex | inside a MAXSpline | 0.594 | none |
+| WCP-0585 | Ratchet plate | 1/2 hex | none | 0.394 | 4 clearance, 1.5 and 2 apart |
 
 Clamping shaft collars, by outside. HXL's are above, with their holes:
 
@@ -163,7 +165,8 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
 - A hub (`buildHub`) has its flange above the origin, and its boss below, in its tube. A roller hub also has a raised ring
   for a bearing's inner race; a roller sleeve has a bearing's seat, and a recess for its flange.
 - A bolt circle hub or MAXHub (`buildSteppedHub`) has its flange above the origin too, and is joined from that and the
-  cylinders or spline along its axis. A MAXHub has a tooth on X.
+  cylinders or spline along its axis. A MAXHub has a tooth on X. An endcap's spline is the inside of a MAXSpline shaft's profile, as it goes in its
+  end, and a ratchet plate is only a flange, drawn out to a round end each way along X.
 - A stub roller hub (`buildStubHub`) has its boss below the origin too, and above its flange an HXL with a snap ring past
   it, or a 20t pulley. Its two WCP-0777 bearings are part of it, plain rings, so it's one part whose bore takes a shaft.
 - A stub shaft (`buildStubShaft`) has the face its hub's lower bearing sits on at the origin, 0.099 in up from the hub's
@@ -226,6 +229,8 @@ Assumed (`TODO: assumed` in the source):
   printed bushings and HXL pulleys are SLS.
 - Where the HXL collars' clamping screws' heads and ends are, and how wide their pockets are: WCP's drawings leave them out,
   though its pictures show them.
+- The ratchet plate's material. Its ratchet, a ring round the hex in a pocket, is solid with it here, so it's 4% over its STEP
+  file's volume.
 - The collars' and blocks' material, and the roller hubs' and sleeves' alloy (WCP says aluminum): Aluminum - 6061.
 
 Left out:

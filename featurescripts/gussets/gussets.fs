@@ -59,7 +59,19 @@ export const libraryBracket = defineFeature(function(context is Context, id is I
     }
     {
         const bracket = chosenPart(BRACKETS, definition, ["vendor", "bracketType", "screw"]);
-        const holes = bracket.bent == undefined ? buildInsideCorner(context, id + "piece", bracket) : buildBent(context, id + "piece", bracket);
+        var holes;
+        if (bracket.kind == "LIGHT_DUTY")
+        {
+            holes = buildBent(context, id + "piece", bracket);
+        }
+        else if (bracket.kind == "INSIDE_CORNER")
+        {
+            holes = buildInsideCorner(context, id + "piece", bracket);
+        }
+        else
+        {
+            holes = buildConeMount(context, id + "piece", bracket);
+        }
         finishPart(context, id, bracket, holes);
     });
 
@@ -173,6 +185,35 @@ function buildBent(context is Context, id is Id, bracket is map) returns array
                             ends(X_DIRECTION, point => size(point) == 4 ? [point[1], point[0], point[3], point[2]] : [point[1], point[0]])
                         ])
             ]);
+    return holes;
+}
+
+/** WCP-1576: a long angle, one leg taking a row of #10 screws and the other its bumpers' pegs. */
+function buildConeMount(context is Context, id is Id, bracket is map) returns array
+{
+    const half = 3;
+    const thickness = 0.0984;
+    const inside = 0.03;
+    // The screws' leg, up Z, and the pegs', along X
+    const up = 1.25;
+    const along = 1.125;
+    // Across X, a point is [y, z], and across Y, [z, x]
+    const holes = mapArray(range(-5, 5), i => clearanceHole(bracket, X_DIRECTION, [i * 0.5, up - 0.5], thickness, 0));
+    const pegs = mapArray([-2, 0, 2], y => cylinder(Z_DIRECTION, [along - 0.5, y], 0.56, -OVERRUN, thickness + OVERRUN));
+    const section = roundedLoop([
+                    [0, 0],
+                    [up, 0],
+                    [up, thickness],
+                    [thickness, thickness],
+                    [thickness, along],
+                    [0, along]
+                ], [inside + thickness, 0, 0, inside, 0, 0]);
+    const radius = 0.25;
+    const corners = concatenateArrays(mapArray([-1, 1], side => [
+                        prism(X_DIRECTION, -OVERRUN, thickness + OVERRUN, [roundingCut([side * (half - radius), up - radius], [side, 1], radius)]),
+                        prism(Z_DIRECTION, -OVERRUN, thickness + OVERRUN, [roundingCut([along - radius, side * (half - radius)], [1, side], radius)])
+                    ]));
+    buildPiece(context, id, LIGHT_GRAY, [[prism(Y_DIRECTION, -half, half, [section])], concatenateArrays([through(holes), pegs, corners])]);
     return holes;
 }
 

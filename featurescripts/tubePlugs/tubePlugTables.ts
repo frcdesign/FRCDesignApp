@@ -1,6 +1,7 @@
 /**
  * FRCDesign's library tube plugs, generated for FRCDesignApp: WCP's, REV's, The Thrifty Bot's, Swyft's, SDS's and Last
- * Anvil's plugs for the end of box tube, each modeled from what its vendor publishes (`PLUGS`).
+ * Anvil's plugs for the end of box tube, each modeled from what its vendor publishes (`PLUGS`), and WCP's sleeves
+ * (`SLEEVES`), which fit its 1/8 in wall plugs to thinner tube.
  *
  * The studio asks Vendor, Dimensions and Wall, each offering only what's made with the choices above it, and shown only
  * where that's more than one (`LookupTable`). A plug for a thinner wall than its vendor machines it for comes with a
@@ -137,7 +138,7 @@ function wcp(tube: string, wall: string, partNumber: string): [Key, Plug] {
         TUBE_2X2: five(1)
     };
     // WCP calls its fit slip to light press
-    return [["WCP", tube, wall], new Plug(partNumber, fits(tube, wall, 0.005), ends[tube]!, sides(tube), "LIGHT_GRAY")];
+    return [["WCP", tube, wall], new Plug(partNumber, fits(tube, wall, 0.01), ends[tube]!, sides(tube), "LIGHT_GRAY")];
 }
 
 function rev(tube: string, wall: string, partNumber: string, section: [number, number]): [Key, Plug] {
@@ -177,7 +178,7 @@ function lai(tube: string, wall: string, partNumber: string, section: [number, n
 
 /**
  * Every plug, by (vendor, dimensions, wall). Sources:
- * - WCP: https://docs.wcproducts.com/welcome/system-and-structure/tube-plugs (no section published)
+ * - WCP: https://docs.wcproducts.com/welcome/system-and-structure/tube-plugs, and its drawing, Web-WCP Tube Plugs
  * - REV: each part's drawing, https://www.revrobotics.com/content/docs/<part number>-DR.pdf
  * - The Thrifty Bot: https://cdn.shopify.com/s/files/1/0795/8446/1099/files/TTB-0259-61.pdf
  * - Swyft: https://swyftrobotics.com/structure/swyft-tube-endcaps (no drawings; holes from its photos)
@@ -290,7 +291,7 @@ export const DEFAULTS = ["WCP", "TUBE_2X1", "WALL_1_16"];
 
 export const TABLE = new LookupTable(COLUMNS, PLUGS.keys());
 
-export const STUDIOS = {
+export const STUDIOS: Record<string, ConfiguredStudio> = {
     tubePlug: new ConfiguredStudio({
         name: "tubePlug",
         feature: "libraryTubePlug",
@@ -329,14 +330,87 @@ export class Record_ {
 }
 export { Record_ as Record };
 
-export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
-    tubePlug: new KeyMap(
-        keyOf,
-        PLUGS.items().map(([key, plug]): [Key, Record_] => [key, new Record_(TABLE.shown(key), key, plug)])
-    )
+export const PLUG_RECORDS = new KeyMap<Key, Record_>(
+    keyOf,
+    PLUGS.items().map(([key, plug]): [Key, Record_] => [key, new Record_(TABLE.shown(key), key, plug)])
+);
+export const RECORDS: Record<string, KeyMap<Key, Record_ | SleeveRecord>> = {
+    tubePlug: PLUG_RECORDS
 };
 
-// Where the studio was last released: `fs release tubePlugs` records it beside this file
+// Sleeves
+
+interface Sleeve {
+    partNumber: string;
+    /** Half its outside, its cavity and its lip's opening, each width by height, in inches. */
+    outside: [number, number];
+    cavity: [number, number];
+    opening: [number, number];
+}
+
+/** Half the outside of the 1/8 in wall plug each tube's sleeves take, less a little room. */
+const CAVITIES: Record<string, [number, number]> = {
+    TUBE_1X1: [0.3725, 0.3725],
+    TUBE_2X1: [0.8725, 0.3725],
+    TUBE_1_5X1_5: [0.62, 0.62],
+    TUBE_2X2: [0.8725, 0.8725]
+};
+
+const sleeve = (tube: string, wall: string, partNumber: string, width: number, height: number, lip: number): [Key, Sleeve] => {
+    const cavity = CAVITIES[tube]!;
+    return [["WCP", tube, wall], { partNumber, outside: [width, height], cavity, opening: [pyRound(cavity[0] - lip, 4), pyRound(cavity[1] - lip, 4)] }];
+};
+
+/** WCP's sleeves, from their STEP files (https://wcproducts.info/files/frc/cad/<part number>.step). */
+export const SLEEVES = new KeyMap<Key, Sleeve>(keyOf, [
+    sleeve("TUBE_1X1", "MAXTUBE_CLASSIC", "WCP-0384", 0.4525, 0.4525, 0.0625),
+    sleeve("TUBE_1X1", "WALL_1_16", "WCP-0383", 0.43, 0.43, 0.0625),
+    sleeve("TUBE_1X1", "WALL_3_32", "WCP-0382", 0.3925, 0.3925, 0.0625),
+    sleeve("TUBE_2X1", "VERSATUBE_0_05", "WCP-0380", 0.9425, 0.4425, 0.06),
+    sleeve("TUBE_2X1", "WALL_1_16", "WCP-0379", 0.93, 0.43, 0.0675),
+    sleeve("TUBE_2X1", "WALL_3_32", "WCP-0378", 0.895, 0.395, 0.06),
+    sleeve("TUBE_1_5X1_5", "WALL_1_16", "WCP-0381", 0.6825, 0.6825, 0.0625),
+    sleeve("TUBE_2X2", "WALL_1_16", "WCP-0377", 0.93, 0.93, 0.0675)
+]);
+
+const SLEEVE_TABLE = new LookupTable(COLUMNS, SLEEVES.keys());
+const sleeveName = ([, tube, wall]: Key): string => `Tube Plug Sleeve (${TUBES[tube]![0]}, ${wallName(wall)})`;
+
+class SleeveRecord {
+    constructor(
+        readonly values: Record<string, string>,
+        readonly key: Key,
+        readonly sleeve: Sleeve
+    ) {}
+
+    get name(): string {
+        return sleeveName(this.key);
+    }
+
+    manifest(): Record<string, unknown> {
+        const { partNumber } = this.sleeve;
+        return partManifest(this.values, { name: this.name, vendor: company(this.key), partNumber, material: "ABS", url: productPage(this.key[0], partNumber) });
+    }
+}
+
+STUDIOS.sleeve = new ConfiguredStudio({
+    name: "sleeve",
+    feature: "libraryTubePlugSleeve",
+    inputs: COLUMNS.map((id, index) => {
+        const [name, enumeration] = ENUMS[id]!;
+        return SLEEVE_TABLE.input(listInput({ id, name, enumeration, default: DEFAULTS[index]! }));
+    }),
+    tab: "Tube Plug Sleeve",
+    mateConnector: "mateConnector",
+    bottomMateConnector: "bottomMateConnector"
+});
+export const SLEEVE_RECORDS = new KeyMap<Key, SleeveRecord>(
+    keyOf,
+    SLEEVES.items().map(([key, each]): [Key, SleeveRecord] => [key, new SleeveRecord(SLEEVE_TABLE.shown(key), key, each)])
+);
+RECORDS.sleeve = SLEEVE_RECORDS;
+
+// Where each studio was last released: `fs release tubePlugs` records it beside this file
 export const LOCATIONS = readLocations(FILES, modulePath(import.meta.url));
 
 // FeatureScript
@@ -361,6 +435,23 @@ function plugFields(key: Key, plug: Plug): string {
     });
 }
 
+/** A sleeve's lengths are plain inches, as blockShapes.fs takes them. */
+function sleeveFields(key: Key, { partNumber, outside, cavity, opening }: Sleeve): string {
+    const [, width, height] = TUBES[key[1]]!;
+    return fsFields({
+        outside: list(outside.map(number)),
+        cavity: list(cavity.map(number)),
+        opening: list(opening.map(number)),
+        // Where its holes are along its width and its height
+        across: list(row(width).map(number)),
+        up: list(row(height).map(number)),
+        name: string(sleeveName(key)),
+        vendor: string(company(key)),
+        partNumber: string(partNumber),
+        url: string(productPage(key[0], partNumber)!)
+    });
+}
+
 export const CONTENTS = [
     TubePlugVendor,
     TubePlugDimensions,
@@ -370,6 +461,15 @@ export const CONTENTS = [
             "export const TUBE_PLUGS = " +
             nested(
                 PLUGS.items().map(([key, plug]): [Key, string] => [key, plugFields(key, plug)]),
+                [TubePlugVendor, TubePlugDimensions, TubePlugWall]
+            ) +
+            ";"
+    ),
+    new Code(
+        "/** The sleeves each vendor sells, by vendor, dimensions and wall, in inches. */\n" +
+            "export const TUBE_PLUG_SLEEVES = " +
+            nested(
+                SLEEVES.items().map(([key, each]): [Key, string] => [key, sleeveFields(key, each)]),
                 [TubePlugVendor, TubePlugDimensions, TubePlugWall]
             ) +
             ";"

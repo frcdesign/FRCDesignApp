@@ -160,7 +160,43 @@
         },
         {
           "values": {
+            "vendor": "REV",
+            "hubType": "END_CAP",
+            "material": "ALUMINUM"
+          },
+          "name": "MAXSpline Shaft Endcap - 1/2in Hex - Aluminum",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2589",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/maxspline-shaft-endcaps/"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "hubType": "END_CAP",
+            "material": "PLASTIC"
+          },
+          "name": "MAXSpline Shaft Endcap - 1/2in Hex - Plastic",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2393",
+          "material": "Nylon 6/6",
+          "url": "https://www.revrobotics.com/maxspline-shaft-endcaps/"
+        },
+        {
+          "values": {
             "vendor": "WCP",
+            "hubType": "RATCHET_PLATE"
+          },
+          "name": "Ratchet Plate (1/2\" Hex)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0585",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-0585"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "ROUND_0_159",
             "outside": "HXL"
           },
@@ -173,6 +209,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "HEX_1_2",
             "outside": "HXL",
             "holes": "CLEARANCE"
@@ -186,6 +223,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "HEX_1_2",
             "outside": "HXL",
             "holes": "TAPPED"
@@ -199,6 +237,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "HEX_1_2",
             "outside": "HEX_1"
           },
@@ -211,6 +250,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "HXL"
           },
           "name": "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)",
@@ -222,6 +262,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "ROUND_0_159",
             "outside": "SPLINE_XL"
           },
@@ -234,6 +275,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "HEX_1_2",
             "outside": "SPLINE_XL"
           },
@@ -246,6 +288,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "hubType": "MOTIONX",
             "bore": "HEX_1_2",
             "outside": "ROUND_1_1_8"
           },

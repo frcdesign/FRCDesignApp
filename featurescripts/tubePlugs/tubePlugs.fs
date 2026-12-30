@@ -6,6 +6,7 @@ import(path : "core/coreUtils.fs", version : "");
 import(path : "core/choices.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "tubePlugs/tubePlugTables.gen.fs", version : "");
 
@@ -75,6 +76,69 @@ export const libraryTubePlug = defineFeature(function(context is Context, id is 
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
         setTubePlugProperties(context, body, plug);
     });
+
+annotation { "Feature Type Name" : "Tube plug sleeve",
+        "Feature Type Description" : "A sleeve that fits a tube plug to thinner tube." ~ CREDIT }
+export const libraryTubePlugSleeve = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is TubePlugVendor;
+
+        annotation { "Name" : "Dimensions", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.dimensions is TubePlugDimensions;
+
+        annotation { "Name" : "Wall", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.wall is TubePlugWall;
+    }
+    {
+        const choices = resolveChoices(TUBE_PLUG_SLEEVES, definition, ["vendor", "dimensions", "wall"]);
+        if (choices.unmade != undefined)
+        {
+            throw regenError("Selected vendor does not sell this combination, change the highlighted input.", [choices.unmade]);
+        }
+        const sleeve = choices.made;
+        const plugLength = LENGTH / inch;
+        const holeHeight = -SIDE_HOLE_DEPTH / inch;
+        const rounded = half => roundedRectangle([-half[0], -half[1]], half, SLEEVE_CORNER_RADIUS);
+        // Each only through its own wall: brepkit can't cut round holes crossing in the middle
+        var cuts = [];
+        for (var side in [-1, 1])
+        {
+            const from = function(axis is number) returns array
+                {
+                    return sort([side * (sleeve.cavity[axis] - PAST), side * (sleeve.outside[axis] + PAST)], (a, b) => a - b);
+                };
+            // Across X, a point is [y, z], and across Y, [z, x]
+            cuts = concatenateArrays([
+                        cuts,
+                        mapArray(sleeve.up, y => cylinder(X_DIRECTION, [y, holeHeight], SLEEVE_HOLE, from(0)[0], from(0)[1])),
+                        mapArray(sleeve.across, x => cylinder(Y_DIRECTION, [holeHeight, x], SLEEVE_HOLE, from(1)[0], from(1)[1]))
+                    ]);
+        }
+        buildPiece(context, id + "piece", BLACK, [
+                    [prism(Z_DIRECTION, -plugLength - SLEEVE_LIP, 0, [rounded(sleeve.outside)])],
+                    concatenateArrays([[
+                                    prism(Z_DIRECTION, -plugLength, PAST, [rounded(sleeve.cavity)]),
+                                    prism(Z_DIRECTION, -plugLength - SLEEVE_LIP - PAST, -plugLength + PAST, [rounded(sleeve.opening)])
+                                ], cuts])
+                ]);
+        const body = qCreatedBy(id + "piece", EntityType.BODY)->qBodyType(BodyType.SOLID);
+        opMateConnector(context, id + "mateConnector", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : body });
+        opMateConnector(context, id + "bottomMateConnector", {
+                    "coordSystem" : coordSystem(-LENGTH * Z_DIRECTION, X_DIRECTION, -Z_DIRECTION),
+                    "owner" : body
+                });
+        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        setTubePlugProperties(context, body, mergeMaps(sleeve, { "appearance" : "BLACK", "material" : ABS }));
+    });
+
+// A sleeve's sizes, in inches: the lip its plug stops on, its side holes, and its corners
+const SLEEVE_LIP = 0.0625;
+const SLEEVE_HOLE = 0.25;
+const SLEEVE_CORNER_RADIUS = 0.1;
+// How far a cut runs past what it cuts, in inches
+const PAST = 0.01;
 
 // Every plug's length, and how far into the tube its side holes are
 const LENGTH = 0.75 * inch;
@@ -251,7 +315,7 @@ function setTubePlugProperties(context is Context, body is Query, plug is map)
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : plug.partNumber });
     }
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : plugMaterial(plug) });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : plug.material ?? plugMaterial(plug) });
     if (plug.mass != undefined)
     {
         setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : plug.mass });

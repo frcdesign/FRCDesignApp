@@ -12,7 +12,8 @@ import(path : "released/belt/robotPulleyCommon.fs", version : "");
 // Each belt's teeth, as vendors cut them
 const BELT_TYPES = {
         PulleyBelt.HTD_5MM : BeltType._5_MM_HTD,
-        PulleyBelt.GT2_3MM : BeltType._3_MM_GT2
+        PulleyBelt.GT2_3MM : BeltType._3_MM_GT2,
+        PulleyBelt.RT25 : BeltType.RT25
     };
 
 // How far inside the teeth's roots the hub reaches, and twice as far, where the teeth start: they overlap between
@@ -62,6 +63,39 @@ export function buildPulley(context is Context, id is Id, pulley is map) returns
     {
         markHoles(context, id + ("markHoles" ~ i), body, holes, pulley.halfWidth);
     }
+    return body;
+}
+
+/** A pulley without teeth (an entry of `PLAIN_PULLEYS`), centered on the origin along Z: turned, then bored. */
+export function buildPlainPulley(context is Context, id is Id, pulley is map) returns Query
+{
+    const half = pulley.length / 2;
+    const outline = concatenateArrays([
+                [vector(0 * meter, 0 * meter)],
+                pulley.outline,
+                [vector(0 * meter, pulley.length)]
+            ]);
+    const body = revolvePolygons(context, id + "turned", [mapArray(outline, point => point - vector(0 * meter, half))]);
+    const past = half + 1 * millimeter;
+    var cuts = [pulleyBoreTool(context, id + "bore", { "shape" : "hex", "across" : pulley.across }, past)];
+    if (pulley.holes != undefined)
+    {
+        const sketch = newSketchOnPlane(context, id + "holes", { "sketchPlane" : XY_PLANE });
+        for (var side in [-1, 1])
+        {
+            skCircle(sketch, "hole" ~ side, { "center" : vector(side * pulley.holes.circle / 2, 0 * meter), "radius" : pulley.holes.diameter / 2 });
+        }
+        skSolve(sketch);
+        opExtrude(context, id + "extrudeHoles", {
+                    "entities" : qSketchRegion(id + "holes"),
+                    "direction" : -Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : past
+                });
+        cuts = append(cuts, qCreatedBy(id + "extrudeHoles", EntityType.BODY)->qBodyType(BodyType.SOLID));
+    }
+    subtract(context, id + "cut", body, qUnion(cuts));
+    cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
     return body;
 }
 
