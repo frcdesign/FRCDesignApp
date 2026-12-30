@@ -23,7 +23,7 @@ const CODE_FOLDER = dirname(dirname(modulePath(import.meta.url)));
 const productPage = productPages(definitionFiles(), CODE_FOLDER);
 const isDiscontinued = discontinuedParts(definitionFiles(), CODE_FOLDER);
 
-export const SpacerVendor = vendorEnum("SpacerVendor", ["WCP", "ANDYMARK", "REV", "SWYFT"]);
+export const SpacerVendor = vendorEnum("SpacerVendor", ["WCP", "ANDYMARK", "REV", "SWYFT", "MCMASTER"]);
 
 /** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_7075: "Aluminum - 7075", NYLON: "Nylon 6/6", STEEL: "Steel", BRASS: "Brass" };
@@ -166,12 +166,55 @@ const ANDYMARK_SPACERS: [partNumber: string, bore: number, outside: number, leng
     ["am-3720", 0.257, 0.625, 0.5, "ALUMINUM"]
 ];
 
+// McMaster-Carr's, as FRCDesignLib has them: 0.192 in through, 3/8 in outside
+const MCMASTER_SPACERS: [length: number, partNumber: string][] = [
+    [1 / 16, "92510A392"],
+    [3 / 32, "92510A559"],
+    [1 / 8, "92510A640"],
+    [5 / 32, "92510A257"],
+    [3 / 16, "92510A641"],
+    [7 / 32, "92510A261"],
+    [1 / 4, "92510A642"],
+    [9 / 32, "92510A265"],
+    [5 / 16, "92510A643"],
+    [11 / 32, "92510A269"],
+    [3 / 8, "92510A644"],
+    [13 / 32, "92510A273"],
+    [7 / 16, "92510A277"],
+    [15 / 32, "92510A281"],
+    [1 / 2, "92510A645"],
+    [9 / 16, "92510A285"],
+    [5 / 8, "92510A646"],
+    [11 / 16, "92510A289"],
+    [3 / 4, "92510A647"],
+    [13 / 16, "92510A293"],
+    [7 / 8, "92510A648"],
+    [15 / 16, "92511A004"],
+    [1, "92510A649"],
+    [1 + 1 / 8, "92511A008"],
+    [1 + 3 / 16, "92511A012"],
+    [1 + 1 / 4, "92510A650"],
+    [1 + 5 / 16, "92511A016"],
+    [1 + 3 / 8, "92511A020"],
+    [1 + 7 / 16, "92511A024"],
+    [1 + 1 / 2, "92510A651"],
+    [1 + 5 / 8, "92510A672"],
+    [1 + 3 / 4, "92511A028"],
+    [1 + 7 / 8, "92510A673"],
+    [2, "92511A032"],
+    [2 + 1 / 4, "92510A434"],
+    [2 + 1 / 2, "92510A438"],
+    [2 + 3 / 4, "92510A572"],
+    [3, "92510A573"]
+];
+
 const SPACER_LIST: Spacer[] = [
     ...WCP_SPACERS.map(([length, partNumber, outside = 3 / 8]) => spacer("WCP", partNumber, "NO_10", 0.196, outside, length, "ALUMINUM")),
     ...ANDYMARK_SPACERS.map(([partNumber, bore, outside, length, material]) =>
         spacer("ANDYMARK", partNumber, bore < 0.2 ? "NO_10" : "QUARTER", bore, exact(outside), exact(length), material)
     ),
-    ...REV_SPACERS.map(([length, partNumber]) => spacer("REV", partNumber, "NO_10", REV_BORE, 3 / 8, length, "NYLON"))
+    ...REV_SPACERS.map(([length, partNumber]) => spacer("REV", partNumber, "NO_10", REV_BORE, 3 / 8, length, "NYLON")),
+    ...MCMASTER_SPACERS.map(([length, partNumber]) => spacer("MCMASTER", partNumber, "NO_10", 0.192, 3 / 8, length, "ALUMINUM"))
 ];
 export const ScrewSpacerOutside = sizeEnum("ScrewSpacerOutside", SPACER_LIST.map(({ outside }) => outside));
 export const ScrewSpacerLength = sizeEnum("ScrewSpacerLength", SPACER_LIST.map(({ length }) => length));
@@ -242,6 +285,43 @@ const SWYFT_STANDOFFS = [0.75, 1, 1.25, 1.5, 2, 2.5, 3, 3.5, 4].map((length): St
     ...(length === 0.75 ? {} : { threadDepth: 3 / 8 })
 }));
 
+// McMaster-Carr's, as FRCDesignLib has them: tapped right through up to 1 in long, and past it 1/2 in from each end
+const MCMASTER_STANDOFFS: [length: number, partNumber: string][] = [
+    [1 / 8, "91780A652"],
+    [3 / 16, "91780A670"],
+    [1 / 4, "91780A272"],
+    [5 / 16, "91780A653"],
+    [3 / 8, "91780A280"],
+    [7 / 16, "91780A654"],
+    [1 / 2, "91780A284"],
+    [9 / 16, "91780A655"],
+    [5 / 8, "91780A288"],
+    [11 / 16, "91780A656"],
+    [3 / 4, "91780A292"],
+    [13 / 16, "91780A598"],
+    [7 / 8, "91780A599"],
+    [15 / 16, "91780A657"],
+    [1, "91780A300"],
+    [1 + 1 / 8, "91780A600"],
+    [1 + 1 / 4, "91780A304"],
+    [1 + 3 / 8, "91780A601"],
+    [1 + 1 / 2, "91780A308"],
+    [1 + 5 / 8, "91780A602"],
+    [1 + 3 / 4, "91780A658"],
+    [1 + 7 / 8, "91780A603"],
+    [2, "91780A343"],
+    [2 + 1 / 4, "91780A659"],
+    [2 + 1 / 2, "91780A078"],
+    [2 + 3 / 4, "91780A660"],
+    [3, "91780A082"],
+    [3 + 1 / 2, "91780A086"],
+    [4, "91780A090"],
+    [4 + 1 / 2, "91780A661"],
+    [5, "91780A662"],
+    [5 + 1 / 2, "91780A564"],
+    [6, "91780A094"]
+];
+
 const STANDOFF_LIST: Standoff[] = [
     ...["WCP-0230", "WCP-0312", "WCP-0313", "WCP-0314", "WCP-0315", "WCP-0316", "WCP-0317"].map((partNumber, index) =>
         standoff("WCP", partNumber, index + 2, 3 / 8)
@@ -261,7 +341,10 @@ const STANDOFF_LIST: Standoff[] = [
     ...REV_SHAFTS.map(
         ([length, partNumber]): Standoff => ({ ...standoff("REV", partNumber, length, 1 / 2), material: "ALUMINUM_7075", roundedDiameter: 13.75 / 25.4 })
     ),
-    ...SWYFT_STANDOFFS
+    ...SWYFT_STANDOFFS,
+    ...MCMASTER_STANDOFFS.map(
+        ([length, partNumber]): Standoff => ({ ...standoff("MCMASTER", partNumber, length, 3 / 8), ...(length > 1 ? { threadDepth: 1 / 2 } : {}) })
+    )
 ];
 export const StandoffOutside = sizeEnum("StandoffOutside", STANDOFF_LIST.map(({ outside }) => outside));
 export const StandoffLength = sizeEnum("StandoffLength", STANDOFF_LIST.map(({ length }) => length));
@@ -333,7 +416,7 @@ export const STUDIOS: Record<string, ConfiguredStudio> = Object.fromEntries(
 );
 
 function propertiesOf([vendor]: Key, { partNumber, name }: Part): { name: string; vendor: string; partNumber: string; url: string } {
-    const url = productPage(vendor!, partNumber);
+    const url = vendor === "MCMASTER" ? `https://www.mcmaster.com/${partNumber}/` : productPage(vendor!, partNumber);
     if (url === undefined) throw new Error(`${vendor}'s store has no page for ${partNumber}`);
     return { name, vendor: VENDORS[vendor as VendorId].company, partNumber, url };
 }

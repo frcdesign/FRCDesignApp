@@ -84,6 +84,8 @@ export enum HubOutside
 {
     annotation { "Name" : "HXL" }
     HXL,
+    annotation { "Name" : "SplineXL" }
+    SPLINE_XL,
     annotation { "Name" : "MAXSpline" }
     MAX_SPLINE,
     annotation { "Name" : "1 in hex" }
@@ -417,6 +419,9 @@ export const SHAFT_HUBS = {
                 HubBore.ROUND_0_159 : {
                     HubOutside.HXL : {
                         HubHoles.CLEARANCE : { "bore" : 0.159 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2011", "name" : ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2011" }
+                    },
+                    HubOutside.SPLINE_XL : {
+                        HubHoles.CLEARANCE : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.375 * inch, "slotWidth" : 0.196 * inch, "slotCircle" : 1.875 * inch, "slotEnd" : 0.17 * inch, "bore" : 0.159 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-1122", "name" : ".159\" ID x SplineXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-1122" }
                     }
                 },
                 HubBore.HEX_1_2 : {
@@ -426,6 +431,12 @@ export const SHAFT_HUBS = {
                     },
                     HubOutside.HEX_1 : {
                         HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2014", "name" : "1/2\" Hex ID x 1\" Hex OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2014" }
+                    },
+                    HubOutside.SPLINE_XL : {
+                        HubHoles.TAPPED : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.375 * inch, "slotWidth" : 0.196 * inch, "bore" : 0.502 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-1124", "name" : "1/2\" Hex ID x SplineXL OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-1124" }
+                    },
+                    HubOutside.ROUND_1_1_8 : {
+                        HubHoles.CLEARANCE : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.375 * inch, "slotWidth" : 0.196 * inch, "slotCircle" : 1.875 * inch, "slotEnd" : 0.17 * inch, "bore" : 0.502 * inch, "bossDiameter" : 1.124 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-1388", "name" : "1/2\" Hex ID x 1-1/8\" OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-1388" }
                     }
                 },
                 HubBore.HXL : {

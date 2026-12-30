@@ -12,7 +12,9 @@ export enum SpacerVendor
     annotation { "Name" : "REV" }
     REV,
     annotation { "Name" : "Swyft" }
-    SWYFT
+    SWYFT,
+    annotation { "Name" : "McMaster-Carr" }
+    MCMASTER
 }
 
 export enum SpacerMaterial
@@ -53,36 +55,68 @@ export enum ScrewSpacerLength
 {
     annotation { "Name" : "0.06 in" }
     IN_0_06,
+    annotation { "Name" : "1/16 in" }
+    IN_0_0625,
+    annotation { "Name" : "3/32 in" }
+    IN_0_09375,
     annotation { "Name" : "1/8 in" }
     IN_0_125,
+    annotation { "Name" : "5/32 in" }
+    IN_0_15625,
+    annotation { "Name" : "3/16 in" }
+    IN_0_1875,
+    annotation { "Name" : "7/32 in" }
+    IN_0_21875,
     annotation { "Name" : "1/4 in" }
     IN_0_25,
     annotation { "Name" : "9/32 in" }
     IN_0_28125,
+    annotation { "Name" : "5/16 in" }
+    IN_0_3125,
+    annotation { "Name" : "11/32 in" }
+    IN_0_34375,
     annotation { "Name" : "3/8 in" }
     IN_0_375,
+    annotation { "Name" : "13/32 in" }
+    IN_0_40625,
     annotation { "Name" : "7/16 in" }
     IN_0_4375,
+    annotation { "Name" : "15/32 in" }
+    IN_0_46875,
     annotation { "Name" : "1/2 in" }
     IN_0_5,
+    annotation { "Name" : "9/16 in" }
+    IN_0_5625,
     annotation { "Name" : "5/8 in" }
     IN_0_625,
     annotation { "Name" : "11/16 in" }
     IN_0_6875,
     annotation { "Name" : "3/4 in" }
     IN_0_75,
+    annotation { "Name" : "13/16 in" }
+    IN_0_8125,
+    annotation { "Name" : "7/8 in" }
+    IN_0_875,
+    annotation { "Name" : "15/16 in" }
+    IN_0_9375,
     annotation { "Name" : "1 in" }
     IN_1,
     annotation { "Name" : "1-1/8 in" }
     IN_1_125,
+    annotation { "Name" : "1-3/16 in" }
+    IN_1_1875,
     annotation { "Name" : "1-1/4 in" }
     IN_1_25,
     annotation { "Name" : "1-5/16 in" }
     IN_1_3125,
     annotation { "Name" : "1-3/8 in" }
     IN_1_375,
+    annotation { "Name" : "1-7/16 in" }
+    IN_1_4375,
     annotation { "Name" : "1-1/2 in" }
     IN_1_5,
+    annotation { "Name" : "1-5/8 in" }
+    IN_1_625,
     annotation { "Name" : "1.746 in" }
     IN_1_746,
     annotation { "Name" : "1-3/4 in" }
@@ -125,18 +159,50 @@ export enum StandoffOutside
 
 export enum StandoffLength
 {
+    annotation { "Name" : "1/8 in" }
+    IN_0_125,
+    annotation { "Name" : "3/16 in" }
+    IN_0_1875,
+    annotation { "Name" : "1/4 in" }
+    IN_0_25,
+    annotation { "Name" : "5/16 in" }
+    IN_0_3125,
+    annotation { "Name" : "3/8 in" }
+    IN_0_375,
+    annotation { "Name" : "7/16 in" }
+    IN_0_4375,
+    annotation { "Name" : "1/2 in" }
+    IN_0_5,
+    annotation { "Name" : "9/16 in" }
+    IN_0_5625,
+    annotation { "Name" : "5/8 in" }
+    IN_0_625,
+    annotation { "Name" : "11/16 in" }
+    IN_0_6875,
     annotation { "Name" : "3/4 in" }
     IN_0_75,
+    annotation { "Name" : "13/16 in" }
+    IN_0_8125,
     annotation { "Name" : "7/8 in" }
     IN_0_875,
+    annotation { "Name" : "15/16 in" }
+    IN_0_9375,
     annotation { "Name" : "1 in" }
     IN_1,
+    annotation { "Name" : "1-1/8 in" }
+    IN_1_125,
     annotation { "Name" : "1-1/4 in" }
     IN_1_25,
+    annotation { "Name" : "1-3/8 in" }
+    IN_1_375,
     annotation { "Name" : "1-1/2 in" }
     IN_1_5,
+    annotation { "Name" : "1-5/8 in" }
+    IN_1_625,
     annotation { "Name" : "1-3/4 in" }
     IN_1_75,
+    annotation { "Name" : "1-7/8 in" }
+    IN_1_875,
     annotation { "Name" : "2 in" }
     IN_2,
     annotation { "Name" : "2-1/4 in" }
@@ -155,6 +221,8 @@ export enum StandoffLength
     IN_4_5,
     annotation { "Name" : "5 in" }
     IN_5,
+    annotation { "Name" : "5-1/2 in" }
+    IN_5_5,
     annotation { "Name" : "6 in" }
     IN_6,
     annotation { "Name" : "7 in" }
@@ -280,6 +348,52 @@ export const SPACERS = {
                 }
             }
         }
+    },
+    SpacerVendor.MCMASTER : {
+        SpacerScrew.NO_10 : {
+            SpacerMaterial.ALUMINUM : {
+                ScrewSpacerOutside.IN_0_375 : {
+                    ScrewSpacerLength.IN_0_0625 : { "length" : 0.0625 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A392/", "name" : "1/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A392" },
+                    ScrewSpacerLength.IN_0_09375 : { "length" : 0.09375 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A559/", "name" : "3/32\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A559" },
+                    ScrewSpacerLength.IN_0_125 : { "length" : 0.125 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A640/", "name" : "1/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A640" },
+                    ScrewSpacerLength.IN_0_15625 : { "length" : 0.15625 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A257/", "name" : "5/32\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A257" },
+                    ScrewSpacerLength.IN_0_1875 : { "length" : 0.1875 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A641/", "name" : "3/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A641" },
+                    ScrewSpacerLength.IN_0_21875 : { "length" : 0.21875 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A261/", "name" : "7/32\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A261" },
+                    ScrewSpacerLength.IN_0_25 : { "length" : 0.25 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A642/", "name" : "1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A642" },
+                    ScrewSpacerLength.IN_0_28125 : { "length" : 0.28125 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A265/", "name" : "9/32\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A265" },
+                    ScrewSpacerLength.IN_0_3125 : { "length" : 0.3125 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A643/", "name" : "5/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A643" },
+                    ScrewSpacerLength.IN_0_34375 : { "length" : 0.34375 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A269/", "name" : "11/32\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A269" },
+                    ScrewSpacerLength.IN_0_375 : { "length" : 0.375 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A644/", "name" : "3/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A644" },
+                    ScrewSpacerLength.IN_0_40625 : { "length" : 0.40625 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A273/", "name" : "13/32\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A273" },
+                    ScrewSpacerLength.IN_0_4375 : { "length" : 0.4375 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A277/", "name" : "7/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A277" },
+                    ScrewSpacerLength.IN_0_46875 : { "length" : 0.46875 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A281/", "name" : "15/32\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A281" },
+                    ScrewSpacerLength.IN_0_5 : { "length" : 0.5 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A645/", "name" : "1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A645" },
+                    ScrewSpacerLength.IN_0_5625 : { "length" : 0.5625 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A285/", "name" : "9/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A285" },
+                    ScrewSpacerLength.IN_0_625 : { "length" : 0.625 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A646/", "name" : "5/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A646" },
+                    ScrewSpacerLength.IN_0_6875 : { "length" : 0.6875 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A289/", "name" : "11/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A289" },
+                    ScrewSpacerLength.IN_0_75 : { "length" : 0.75 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A647/", "name" : "3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A647" },
+                    ScrewSpacerLength.IN_0_8125 : { "length" : 0.8125 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A293/", "name" : "13/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A293" },
+                    ScrewSpacerLength.IN_0_875 : { "length" : 0.875 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A648/", "name" : "7/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A648" },
+                    ScrewSpacerLength.IN_0_9375 : { "length" : 0.9375 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A004/", "name" : "15/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A004" },
+                    ScrewSpacerLength.IN_1 : { "length" : 1 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A649/", "name" : "1\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A649" },
+                    ScrewSpacerLength.IN_1_125 : { "length" : 1.125 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A008/", "name" : "1-1/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A008" },
+                    ScrewSpacerLength.IN_1_1875 : { "length" : 1.1875 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A012/", "name" : "1-3/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A012" },
+                    ScrewSpacerLength.IN_1_25 : { "length" : 1.25 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A650/", "name" : "1-1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A650" },
+                    ScrewSpacerLength.IN_1_3125 : { "length" : 1.3125 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A016/", "name" : "1-5/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A016" },
+                    ScrewSpacerLength.IN_1_375 : { "length" : 1.375 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A020/", "name" : "1-3/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A020" },
+                    ScrewSpacerLength.IN_1_4375 : { "length" : 1.4375 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A024/", "name" : "1-7/16\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A024" },
+                    ScrewSpacerLength.IN_1_5 : { "length" : 1.5 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A651/", "name" : "1-1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A651" },
+                    ScrewSpacerLength.IN_1_625 : { "length" : 1.625 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A672/", "name" : "1-5/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A672" },
+                    ScrewSpacerLength.IN_1_75 : { "length" : 1.75 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A028/", "name" : "1-3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A028" },
+                    ScrewSpacerLength.IN_1_875 : { "length" : 1.875 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A673/", "name" : "1-7/8\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A673" },
+                    ScrewSpacerLength.IN_2 : { "length" : 2 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92511A032/", "name" : "2\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92511A032" },
+                    ScrewSpacerLength.IN_2_25 : { "length" : 2.25 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A434/", "name" : "2-1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A434" },
+                    ScrewSpacerLength.IN_2_5 : { "length" : 2.5 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A438/", "name" : "2-1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A438" },
+                    ScrewSpacerLength.IN_2_75 : { "length" : 2.75 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A572/", "name" : "2-3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A572" },
+                    ScrewSpacerLength.IN_3 : { "length" : 3 * inch, "outside" : 0.375 * inch, "bore" : 0.192 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/92510A573/", "name" : "3\" L x #10 ID x 3/8\" OD Aluminum Spacer", "vendor" : "McMaster-Carr", "partNumber" : "92510A573" }
+                }
+            }
+        }
     }
 };
 
@@ -370,6 +484,45 @@ export const STANDOFFS = {
                 StandoffLength.IN_3 : { "length" : 3 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "3\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-30" },
                 StandoffLength.IN_3_5 : { "length" : 3.5 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "3-1/2\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-35" },
                 StandoffLength.IN_4 : { "length" : 4 * inch, "outside" : 7 * millimeter, "threadDepth" : 0.375 * inch, "isBlack" : true, "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/structure/10-32-threaded-standoffs", "name" : "4\" L x #10-32 x 7mm OD Aluminum Standoff", "vendor" : "SWYFT Robotics", "partNumber" : "SR-STANDOFF-1032-40" }
+            }
+        }
+    },
+    SpacerVendor.MCMASTER : {
+        StandoffShape.HEX : {
+            StandoffOutside.IN_0_375 : {
+                StandoffLength.IN_0_125 : { "length" : 0.125 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A652/", "name" : "1/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A652" },
+                StandoffLength.IN_0_1875 : { "length" : 0.1875 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A670/", "name" : "3/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A670" },
+                StandoffLength.IN_0_25 : { "length" : 0.25 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A272/", "name" : "1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A272" },
+                StandoffLength.IN_0_3125 : { "length" : 0.3125 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A653/", "name" : "5/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A653" },
+                StandoffLength.IN_0_375 : { "length" : 0.375 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A280/", "name" : "3/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A280" },
+                StandoffLength.IN_0_4375 : { "length" : 0.4375 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A654/", "name" : "7/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A654" },
+                StandoffLength.IN_0_5 : { "length" : 0.5 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A284/", "name" : "1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A284" },
+                StandoffLength.IN_0_5625 : { "length" : 0.5625 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A655/", "name" : "9/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A655" },
+                StandoffLength.IN_0_625 : { "length" : 0.625 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A288/", "name" : "5/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A288" },
+                StandoffLength.IN_0_6875 : { "length" : 0.6875 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A656/", "name" : "11/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A656" },
+                StandoffLength.IN_0_75 : { "length" : 0.75 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A292/", "name" : "3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A292" },
+                StandoffLength.IN_0_8125 : { "length" : 0.8125 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A598/", "name" : "13/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A598" },
+                StandoffLength.IN_0_875 : { "length" : 0.875 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A599/", "name" : "7/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A599" },
+                StandoffLength.IN_0_9375 : { "length" : 0.9375 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A657/", "name" : "15/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A657" },
+                StandoffLength.IN_1 : { "length" : 1 * inch, "outside" : 0.375 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A300/", "name" : "1\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A300" },
+                StandoffLength.IN_1_125 : { "length" : 1.125 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A600/", "name" : "1-1/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A600" },
+                StandoffLength.IN_1_25 : { "length" : 1.25 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A304/", "name" : "1-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A304" },
+                StandoffLength.IN_1_375 : { "length" : 1.375 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A601/", "name" : "1-3/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A601" },
+                StandoffLength.IN_1_5 : { "length" : 1.5 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A308/", "name" : "1-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A308" },
+                StandoffLength.IN_1_625 : { "length" : 1.625 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A602/", "name" : "1-5/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A602" },
+                StandoffLength.IN_1_75 : { "length" : 1.75 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A658/", "name" : "1-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A658" },
+                StandoffLength.IN_1_875 : { "length" : 1.875 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A603/", "name" : "1-7/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A603" },
+                StandoffLength.IN_2 : { "length" : 2 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A343/", "name" : "2\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A343" },
+                StandoffLength.IN_2_25 : { "length" : 2.25 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A659/", "name" : "2-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A659" },
+                StandoffLength.IN_2_5 : { "length" : 2.5 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A078/", "name" : "2-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A078" },
+                StandoffLength.IN_2_75 : { "length" : 2.75 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A660/", "name" : "2-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A660" },
+                StandoffLength.IN_3 : { "length" : 3 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A082/", "name" : "3\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A082" },
+                StandoffLength.IN_3_5 : { "length" : 3.5 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A086/", "name" : "3-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A086" },
+                StandoffLength.IN_4 : { "length" : 4 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A090/", "name" : "4\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A090" },
+                StandoffLength.IN_4_5 : { "length" : 4.5 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A661/", "name" : "4-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A661" },
+                StandoffLength.IN_5 : { "length" : 5 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A662/", "name" : "5\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A662" },
+                StandoffLength.IN_5_5 : { "length" : 5.5 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A564/", "name" : "5-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A564" },
+                StandoffLength.IN_6 : { "length" : 6 * inch, "outside" : 0.375 * inch, "threadDepth" : 0.5 * inch, "material" : "ALUMINUM", "url" : "https://www.mcmaster.com/91780A094/", "name" : "6\" L x #10-32 x 3/8\" Hex Aluminum Standoff", "vendor" : "McMaster-Carr", "partNumber" : "91780A094" }
             }
         }
     }

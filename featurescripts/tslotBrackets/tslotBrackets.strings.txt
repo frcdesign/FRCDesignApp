@@ -1,0 +1,22 @@
+Generated from tslotBrackets.fs by `fs gen` -- DO NOT EDIT
+
+T-slot bracket
+==============
+A bracket that joins T-slot extrusions at a right angle.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: 80/20
+    Type: Gusset | Inside corner
+    Size:
+        | 1 x 1 x 1 in
+        | 1 x 2 x 1 in
+        | 1 x 2 x 2 in
+        | 1 x 3 x 3 in
+        | 2 x 1 x 1 in
+        | 2 x 2 x 1 in
+        | 2 x 2 x 2 in
+        | 2 x 3 x 3 in
+        | 3 x 1 x 1 in
+        | 3 x 2 x 2 in
+        | 3 x 3 x 3 in
