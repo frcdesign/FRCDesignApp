@@ -1,5 +1,6 @@
 import { createApp } from "@backend/app";
 import { AccessLevel } from "@backend/features/auth/access-level";
+import type { Account } from "@backend/features/accounts/contract";
 import type { LibraryId } from "@backend/features/library/library-id";
 import { MOCK_ONSHAPE_API, MockOnshapeApi } from "./mock-onshape-api";
 
@@ -8,6 +9,8 @@ export interface TestAppOptions {
     userId?: string;
     /** Their name in Onshape (default none). */
     userName?: string;
+    /** Signs them in by email instead of to Onshape, as this account. */
+    account?: Account;
     /** Default `ADMIN`; a function sets it per library. */
     accessLevel?: AccessLevel | ((libraryId: LibraryId) => AccessLevel);
     /** Onshape mock returned by `c.var.getOnshapeApi()` (default a fresh mock). */
@@ -20,14 +23,17 @@ export interface TestAppOptions {
 
 /** The real app, with auth from `options` instead of `productionAuth`. */
 export function createTestApp(options: TestAppOptions = {}) {
-    const signedIn = options.signedIn ?? true;
+    const { account } = options;
+    const signedIn = options.signedIn ?? account === undefined;
     return createApp(() => ({
         getOnshapeApi: () =>
             signedIn
                 ? Promise.resolve(options.onshapeApi ?? MOCK_ONSHAPE_API)
                 : Promise.reject(new Error("Not signed in")),
-        getUserId: () => Promise.resolve(options.userId ?? "test-user"),
-        getUserName: () => Promise.resolve(options.userName),
+        getUserId: () =>
+            Promise.resolve(account?.id ?? options.userId ?? "test-user"),
+        getUserName: () => Promise.resolve(account?.name ?? options.userName),
+        getAccount: () => Promise.resolve(account),
         getAccessLevel: (libraryId) => {
             const level = options.accessLevel ?? AccessLevel.ADMIN;
             return Promise.resolve(

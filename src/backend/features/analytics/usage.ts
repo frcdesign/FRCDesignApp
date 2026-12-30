@@ -44,6 +44,10 @@ export enum EventType {
     ASTER_PROPOSAL = "aster_proposal",
     /** A proposal merged into its robot. Not a use. */
     ASTER_MERGE = "aster_merge",
+    /** A team somebody created to invite people to. Not a use. */
+    TEAM_CREATE = "team_create",
+    /** Someone joining a team by its link. Not a use. */
+    TEAM_JOIN = "team_join",
     /** Proven methods looked up, by a person or their AI agent. Not a use. */
     ASTER_LOOKUP = "aster_lookup",
     /** A past robot's proven method added or changed. Not a use. */

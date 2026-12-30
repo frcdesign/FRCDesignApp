@@ -3,7 +3,7 @@ import { type ReactNode } from "react";
 import { AppModalBody, AppModalFooter } from "../../../components/app-modal";
 import { useAppModal } from "../../../components/open-app-modal";
 import { m } from "../../../paraglide/messages";
-import { CopyField } from "./copy-field";
+import { CopyField } from "../../../components/copy-field";
 
 interface UploadKeyProps {
     uploadKey: string;

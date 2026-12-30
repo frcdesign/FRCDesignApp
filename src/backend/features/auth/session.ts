@@ -47,10 +47,22 @@ const sessions = kvStore<Session>("session", { ttlSeconds: SESSION_TTL });
 export async function endSession(c: AppContext): Promise<void> {
     const sessionId = getCookie(c, SESSION_COOKIE);
     if (sessionId) {
-        await sessions.delete(c.env.KV, sessionId);
+        await deleteSession(c.env.KV, sessionId);
     }
     clearAuthCookie(c, SESSION_COOKIE);
 }
+
+async function deleteSession(kv: KVNamespace, sessionId: string) {
+    await Promise.all([
+        sessions.delete(kv, sessionId),
+        accountSessions.delete(kv, sessionId)
+    ]);
+}
+
+/** Someone signed in by email, under the same cookie. Kept apart, so that nothing takes it for an Onshape session. */
+const accountSessions = kvStore<{ accountId: string }>("account-session", {
+    ttlSeconds: SESSION_TTL
+});
 
 /** Minted here, so a session is only replaced by a sign-in that finished. */
 export async function beginSession(
@@ -62,8 +74,30 @@ export async function beginSession(
     setAuthCookie(c, SESSION_COOKIE, sessionId, SESSION_TTL);
     await saveSession(c.env.KV, sessionId, tokens);
     if (previousSessionId) {
-        await sessions.delete(c.env.KV, previousSessionId);
+        await deleteSession(c.env.KV, previousSessionId);
     }
+}
+
+/** As {@link beginSession}, for an account signed in by email. */
+export async function beginAccountSession(
+    c: AppContext,
+    accountId: string
+): Promise<void> {
+    const previousSessionId = getCookie(c, SESSION_COOKIE);
+    const sessionId = crypto.randomUUID();
+    setAuthCookie(c, SESSION_COOKIE, sessionId, SESSION_TTL);
+    await accountSessions.put(c.env.KV, sessionId, { accountId });
+    if (previousSessionId) {
+        await deleteSession(c.env.KV, previousSessionId);
+    }
+}
+
+export async function getAccountSession(
+    c: AppContext
+): Promise<string | undefined> {
+    const sessionId = getCookie(c, SESSION_COOKIE);
+    if (!sessionId) return undefined;
+    return (await accountSessions.get(c.env.KV, sessionId))?.accountId;
 }
 
 export async function saveSession(

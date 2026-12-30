@@ -1,5 +1,4 @@
 /** `createApp` binds `productionAuth` onto every request; routes ask through `c.var`. */
-import { env as processEnv } from "process";
 import { HttpStatus } from "http-status-ts";
 import { OAuthApi } from "../../lib/onshape/client";
 import { tokenFromStaging } from "../preview-auth/staging-token";
@@ -20,12 +19,17 @@ import {
 } from "./onshape-oauth";
 import {
     type AuthTokens,
+    getAccountSession,
     getSession,
     getSessionId,
     type Session,
     saveSession
 } from "./session";
 import { cookieNames } from "./cookie-options";
+import { isDevelopment } from "./development";
+import { getDb } from "../../db/client";
+import type { Account } from "../accounts/contract";
+import { getAccountById } from "../accounts/store";
 import { getDocumentCompanyId, getSessionCompanyId } from "./company";
 import { PERSONAL_COMPANY_ID } from "./personal-company";
 import { EMULATION_HEADER } from "../../lib/onshape/emulated/ids";
@@ -206,11 +210,6 @@ async function findAuthProblem(c: AppContext): Promise<string | undefined> {
     }
 }
 
-/** The dev-only escape hatches are ignored in production. */
-function isDevelopment(): boolean {
-    return processEnv.NODE_ENV !== "production";
-}
-
 function isForceSignedIn(c: AppContext): boolean {
     return !!c.env.FORCE_SIGNED_IN && isDevelopment();
 }
@@ -258,7 +257,7 @@ async function hasOnshapeSession(c: AppContext): Promise<boolean> {
     }
 }
 
-/** Memoized on the request. */
+/** Whether the caller has an Onshape session, which an account signed in by email hasn't. Memoized on the request. */
 export async function isSignedIn(c: AppContext): Promise<boolean> {
     const cached = c.get("signedIn");
     if (cached !== undefined) return cached;
@@ -266,6 +265,20 @@ export async function isSignedIn(c: AppContext): Promise<boolean> {
     const signedIn = isForceSignedIn(c) || (await hasOnshapeSession(c));
     c.set("signedIn", signedIn);
     return signedIn;
+}
+
+/** Signed in to Onshape, or with an email address. */
+export async function isIdentified(c: AppContext): Promise<boolean> {
+    return (await isSignedIn(c)) || (await c.var.getAccount()) !== undefined;
+}
+
+/** Looked up each time, so that a deleted account is signed out everywhere. */
+async function getSessionAccount(c: AppContext): Promise<Account | undefined> {
+    if (await isSignedIn(c)) return undefined;
+    const accountId = await getAccountSession(c);
+    return accountId === undefined
+        ? undefined
+        : getAccountById(getDb(c.env.DB), accountId);
 }
 
 /** The owner's anywhere; otherwise the library's admin team as last synced. */
@@ -316,6 +329,8 @@ async function rememberOverriddenUser(
 export const productionAuth: AuthResolver = (c) => {
     let sessionless: Promise<boolean> | undefined;
     const isSessionlessOnce = () => (sessionless ??= isSessionless(c));
+    let account: Promise<Account | undefined> | undefined;
+    const getAccount = () => (account ??= getSessionAccount(c));
     return {
         getOnshapeApi: async () =>
             (await isSessionlessOnce())
@@ -324,9 +339,13 @@ export const productionAuth: AuthResolver = (c) => {
         getUserId: async () =>
             (await isSessionlessOnce())
                 ? SESSIONLESS_USER_ID
-                : getCachedUserId(c),
-        getUserName: async () =>
-            (await isSessionlessOnce()) ? undefined : getCachedUserName(c),
+                : ((await getAccount())?.id ?? getCachedUserId(c)),
+        getUserName: async () => {
+            if (await isSessionlessOnce()) return undefined;
+            const signedIn = await getAccount();
+            return signedIn ? signedIn.name || undefined : getCachedUserName(c);
+        },
+        getAccount,
         getAccessLevel: async (libraryId) => {
             const override = getAccessLevelOverride(c);
             if (override) {
