@@ -5,7 +5,7 @@ import * as CUSTOM from "../../../featurescripts/customSpacers/customSpacerTable
 import { type Part, RECORDS, STUDIOS } from "../../../featurescripts/spacers/spacerTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { inputShows, shows } from "../../src/cli/configured-studios.ts";
-import { metadata } from "../../src/cli/part-mesh.ts";
+import { markedHoles, metadata } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
 import { FeatureError } from "../../src/cli/render-part.ts";
 import { loadStore } from "../../src/cli/stores.ts";
@@ -15,7 +15,7 @@ import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 
 const INCH = 0.0254;
-const PARTS = Object.entries(RECORDS).flatMap(([studio, records]) =>
+const PARTS = Object.entries({ spacer: RECORDS.spacer!, standoff: RECORDS.standoff! }).flatMap(([studio, records]) =>
     records.values().map((record) => [record.part.partNumber, studio, record] as const)
 );
 /** What REV's pages say theirs weigh, in grams: enough to tell a standoff drilled right through. */
@@ -102,6 +102,25 @@ describe("spacers", () => {
         expect(holes.every((attribute) => attribute!.isTappedHole === (name === "standoff"))).toBe(true);
     });
 });
+
+/** Each motor spacer's volume in its STEP file, fillets and all, in cubic inches, and its hole count. */
+it.each([
+    ["CIRCLE_2", "TTB-0286", 0.2401, 9],
+    ["KRAKEN_X44", "TTB-0293", 0.1915, 7]
+] as const)("a motor spacer on %s is %s", async (boltCircle, partNumber, volume, holes) => {
+    const config = loadConfig(nodeFiles, process.cwd());
+    await loadGeometryKernel();
+    const evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
+    const studio = (await partSetStudios(config, "spacers")).find((ref) => ref.studio.name === "motorSpacer")!;
+    const model = build(evaluator, studio, configuration(studio.studio, { boltCircle }));
+    expect(model.solids.pieces(model.parts()[0]!.shape!.solid!)).toHaveLength(1);
+    const { parts } = metadata(model) as { parts: Record<string, any>[] };
+    expect(parts).toHaveLength(1);
+    expect(parts[0]).toMatchObject({ partNumber, vendor: "The Thrifty Bot" });
+    expect(Math.abs(parts[0]!.volume / INCH ** 3 / volume - 1)).toBeLessThan(0.025);
+    expect(markedHoles(model)).toHaveLength(holes);
+    model.solids.dispose();
+}, 60_000);
 
 describe("custom spacers", () => {
     let evaluator: Evaluator;

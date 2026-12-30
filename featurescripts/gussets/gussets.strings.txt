@@ -30,6 +30,14 @@ Dialog
         | External 3-4-5 steep
     Screw: #10 | #8
 
+Motor plate
+===========
+A flat plate that mounts a motor on box tube.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | ThriftyBot | REV
+
 Corner bracket
 ==============
 A bracket that joins two parts at a right angle.

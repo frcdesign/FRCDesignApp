@@ -6,7 +6,7 @@ A round spacer for a screw.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | Swyft | McMaster-Carr
+    Vendor: WCP | AndyMark | REV | Swyft | McMaster-Carr | ThriftyBot
     Screw: #10 | 1/4 in
     Material: Aluminum | Nylon | Steel | Brass
     Outside: 1/4 in | 5/16 in | 3/8 in | 1/2 in | 5/8 in
@@ -58,7 +58,7 @@ A standoff with a #10-32 thread in each end.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | Swyft | McMaster-Carr
+    Vendor: WCP | AndyMark | REV | Swyft | McMaster-Carr | ThriftyBot
     Shape: Hex | Round
     Outside: 1/4 in | 7 mm | 5/16 in | 3/8 in | 1/2 in
     Length:
@@ -99,3 +99,12 @@ Dialog
         | 8 in
         | 10 in
         | 12 in
+
+Motor spacer
+============
+A spacer that holds a motor off what it's screwed to.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV | Swyft | McMaster-Carr | ThriftyBot
+    Bolt circle: 2 in | 1.375 in (Kraken X44)

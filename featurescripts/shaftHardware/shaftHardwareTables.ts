@@ -68,10 +68,11 @@ export const HubOutside = new Enum("HubOutside", ["HXL", "SPLINE_XL", "MAX_SPLIN
     ROUND_1_1_2: "1-1/2 in round",
     NONE: "None"
 });
-export const HubEnd = new Enum("HubEnd", ["FLANGE", "HXL", "PULLEY_20T"], {
+export const HubEnd = new Enum("HubEnd", ["FLANGE", "HXL", "PULLEY_20T", "PULLEY_24T"], {
     FLANGE: "Flange",
     HXL: "HXL",
-    PULLEY_20T: "20t pulley (HTD 5mm)"
+    PULLEY_20T: "20t pulley (HTD 5mm)",
+    PULLEY_24T: "24t pulley (HTD 5mm)"
 });
 export const HubHoles = new Enum("HubHoles", ["TAPPED", "CLEARANCE", "CLEARANCE_8", "NONE"], {
     TAPPED: "#10-32 tapped",
@@ -174,11 +175,18 @@ export const SpacerWidth = new Enum(
         IN_2: "2 in"
     }
 );
-export const ShaftBlockType = new Enum("ShaftBlockType", ["MOTION_BLOCK", "TUBE_MOUNT"], {
+export const ShaftBlockType = new Enum("ShaftBlockType", ["MOTION_BLOCK", "TUBE_MOUNT", "BEARING_BLOCK_1X1", "BEARING_BLOCK_2X1"], {
     MOTION_BLOCK: "Motion block",
-    TUBE_MOUNT: "Box tube mount"
+    TUBE_MOUNT: "Box tube mount",
+    BEARING_BLOCK_1X1: "1x1 bearing block",
+    BEARING_BLOCK_2X1: "2x1 bearing block"
 });
-export const ShaftBlockBore = new Enum("ShaftBlockBore", ["HXL"], { HXL: "HXL" });
+export const ShaftBlockBore = new Enum("ShaftBlockBore", ["HXL", "MAX_SPLINE"], { HXL: "HXL", MAX_SPLINE: "MAXSpline" });
+export const CouplerBore = new Enum("CouplerBore", ["HEX_1_2", "HEX_3_8", "ROUND_1_4"], {
+    HEX_1_2: "1/2 in hex",
+    HEX_3_8: "3/8 in hex",
+    ROUND_1_4: "1/4 in round"
+});
 
 export type Material = "ALUMINUM" | "ALUMINUM_7075" | "SLS_PLASTIC" | "ACETAL" | "POLYCARBONATE" | "STAINLESS_STEEL" | "STEEL" | "NYLON";
 /** `core/robotProperties.fs`'s names. */
@@ -216,6 +224,9 @@ export interface Part {
     /** What a hub is joined from beside its flange, and what's cut out of it beside its bore */
     steps?: readonly Step[];
     seats?: readonly Step[];
+    /** How far along a coupler its rows of screws are, and which way they face */
+    screwRows?: readonly number[];
+    screwsFace?: "ONE_SIDE" | "BY_SIDE" | "BY_END";
     /** Whether a collar's hex bore has its corners on Y, for its gap to cross its flats */
     boreTurned?: boolean;
     /** Uncoated, where aluminum is otherwise black */
@@ -522,6 +533,54 @@ const ROLLER_HUBS = table([
     [
         ["WCP", "STUB_ROLLER", "ALUMINUM", "ROUND_1_2", "ROUND_1_1_8", "HXL", "TAPPED"],
         stubHub("WCP-2034", 'HXL OD to 1-1/8" OD', 81, { ...STUB_HUB_HXL, roundDiameter: 1.124 })
+    ],
+    [
+        ["THRIFTYBOT", "ROLLER", "ALUMINUM", "HEX_1_2", "ROUND_1_1_8", "FLANGE", "TAPPED"],
+        {
+            partNumber: "TTB-0097",
+            name: 'Thrifty Live Axle Tube Roller Hub (1/2" Hex)',
+            material: "ALUMINUM",
+            // Its drawing
+            dimensions: { bore: 0.504, flangeWidth: 0.0825, flangeDiameter: 1.25, length: 0.625, top: 0.1138, sideHoleDepth: 0.375, sideHoleFrom: 1.123 },
+            steps: [
+                [1.123, -0.625, 0.04],
+                [0.75, 0.04, 0.1138]
+            ]
+        }
+    ],
+    [
+        ["THRIFTYBOT", "ROLLER", "ALUMINUM", "ROUND_1_1_8", "ROUND_1_1_8", "PULLEY_24T", "TAPPED"],
+        {
+            partNumber: "TTB-0098",
+            name: "Thrifty Metahub (1-1/8\" OD, 24t HTD 5mm Pulley)",
+            material: "ALUMINUM",
+            // Its drawing and STEP file
+            dimensions: {
+                flangeWidth: 0.0825,
+                flangeDiameter: 1.6163,
+                length: 0.875,
+                top: 0.8933,
+                sideHoleDepth: 0.375,
+                sideHoleFrom: 1.1225,
+                sideHoleTo: 0.76,
+                teeth: 24,
+                rootDiameter: 1.3008,
+                teethTop: 0.8108
+            },
+            steps: [
+                [1.1225, -0.875, 0.04],
+                [1.2811, 0.04, 0.85],
+                [1.6163, 0.8108, 0.8933]
+            ],
+            // Bearings' at each end, and a needle roller's between
+            seats: [
+                [0.76, -1, 1],
+                [0.876, -1, -0.594],
+                [1.01, 0.1413, 1],
+                [1.126, 0.5173, 1],
+                [1.228, 0.8183, 1]
+            ]
+        }
     ],
     [["WCP", "ROLLER_SLEEVE", "SLS", "ROUND_7_8", "HEX_1", "FLANGE", "NONE"], slsSleeve("WCP-2773", '7/8" ID x 1"', 0.875, 0.9946, 0.128)],
     [["WCP", "ROLLER_SLEEVE", "SLS", "ROUND_1", "HEX_1_1_16", "FLANGE", "NONE"], slsSleeve("WCP-2599", '1" ID x 1-1/16"', 1, 1.057, 0.158)],
@@ -1182,6 +1241,97 @@ const BLOCKS = table([
     ]
 ]);
 
+/** REV's bearing blocks: a plate on each side of a tube, held by the screws between them (their STEP files). */
+function bearingBlock(partNumber: string, title: string, mass: number, dimensions: Record<string, number>): Part {
+    return {
+        partNumber,
+        name: `MAXSpline ${title} Bearing Block`,
+        material: "ALUMINUM",
+        dimensions: { thickness: 1.5, plateWidth: 0.25, lip: 0.125, cornerRadius: 0.1875, filletRadius: 0.375, cornerY: 0.6875, tubeY: 0.5, ...dimensions },
+        // Its product page's
+        mass
+    };
+}
+BLOCKS.set(["REV", "BEARING_BLOCK_1X1", "MAX_SPLINE"], bearingBlock("REV-21-2551", "1x1", 41.5, { edgeX: 0.75, edgeY: 0.75, cornerX: 0.6875, tubeX: 0.5, offset: 0, screws: 2 }));
+BLOCKS.set(["REV", "BEARING_BLOCK_2X1", "MAX_SPLINE"], bearingBlock("REV-21-2550", "2x1", 84, { edgeX: 1.25, edgeY: 0.8125, cornerX: 1.1875, tubeX: 1, offset: 0.0625, screws: 4, tubeHole: 1 }));
+
+/**
+ * Couplers, which clamp the ends of two shafts. Each row of screws is `screwRows` along the shaft; a balanced one's two
+ * screws in a row face opposite ways, and an alternating one's rows do.
+ */
+const COUPLERS = table([
+    [
+        ["WCP", "HEX_1_2"],
+        {
+            partNumber: "WCP-0801",
+            name: '1/2" Hex Shaft Coupler',
+            material: "ALUMINUM",
+            // Web-WCP-0801.pdf and its STEP file
+            dimensions: {
+                ...{ outside: 1, flats: 0.8788, width: 1.5, gap: 0.0394, bore: 0.505, screwSpacing: 0.772, screwDiameter: 0.112 },
+                ...{ screwHeadDiameter: 0.1875, screwHeadEnd: 0.2104, screwKey: 0.0938, screwEnd: 0.2766, screwHoleDiameter: 0.089, crossHole: 0.165, crossHoleAt: 0.375 }
+            },
+            screwRows: [-0.5625, -0.1875, 0.1875, 0.5625],
+            screwsFace: "BY_END",
+            // Its store's
+            mass: 33.6
+        }
+    ],
+    [
+        ["WCP", "ROUND_1_4"],
+        {
+            partNumber: "WCP-0043",
+            name: '1/4" ID to 1/4" ID Helical Beam Coupler',
+            material: "ALUMINUM",
+            // Web-WCP-0043.pdf and its STEP file
+            dimensions: {
+                ...{ outside: 1, width: 1, gap: 0.04, gapEnd: 0.255, bore: 0.25, screwSpacing: 0.66, screwDiameter: 0.112 },
+                ...{ screwHeadDiameter: 0.1908, screwHeadEnd: 0.247, screwKey: 0.0938, screwEnd: 0.236, screwHoleDiameter: 0.12, beamSlot: 0.015, beamWall: 0.1 }
+            },
+            screwRows: [-0.3775, 0.3775],
+            screwsFace: "ONE_SIDE",
+            // Its store's
+            mass: 30.4
+        }
+    ],
+    [
+        ["ANDYMARK", "HEX_1_2"],
+        {
+            partNumber: "am-1560",
+            name: "0.5 in. Hex and Keyed Shaft Coupling",
+            material: "ALUMINUM",
+            silver: true,
+            // Its drawing
+            dimensions: {
+                ...{ outside: 1.25, width: 1.5, gap: 0.08, bossHeight: 0.03, bossDiameter: 0.75, bore: 0.515, keyWidth: 0.129, keyReach: 0.632 },
+                ...{ screwSpacing: 0.876, screwDiameter: 0.19, screwHeadDiameter: 0.33, screwHeadEnd: 0.355, screwKey: 0.1563, screwEnd: 0.335, screwHoleDiameter: 0.159 }
+            },
+            screwRows: [-0.375, 0.375],
+            screwsFace: "BY_SIDE",
+            // Its store's
+            mass: 63
+        }
+    ],
+    [
+        ["ANDYMARK", "HEX_3_8"],
+        {
+            partNumber: "am-1716",
+            name: "0.375 in. Hex Shaft Coupling",
+            material: "ALUMINUM",
+            silver: true,
+            // Its drawing
+            dimensions: {
+                ...{ outside: 1, width: 1, gap: 0.08, bossHeight: 0.03, bossDiameter: 0.53, bore: 0.385 },
+                ...{ screwSpacing: 0.7, screwDiameter: 0.19, screwHeadDiameter: 0.33, screwHeadEnd: 0.36, screwKey: 0.1563, screwEnd: 0.33, screwHoleDiameter: 0.159 }
+            },
+            screwRows: [-0.25, 0.25],
+            screwsFace: "BY_SIDE",
+            // Its STEP file's volume, its screws' in steel
+            mass: 33
+        }
+    ]
+]);
+
 const storePage = productPages(definitionFiles(), dirname(dirname(modulePath(import.meta.url))));
 
 export function productUrl(vendor: string, partNumber: string): string {
@@ -1284,6 +1434,12 @@ const SPECS: Record<string, StudioSpec> = {
         tab: "Shaft block",
         parts: BLOCKS,
         inputs: { vendor: VENDOR_INPUT, blockType: ["Type", ShaftBlockType, "MOTION_BLOCK"], bore: ["Bore", ShaftBlockBore, "HXL"] }
+    },
+    coupler: {
+        feature: "libraryShaftCoupler",
+        tab: "Shaft coupler",
+        parts: COUPLERS,
+        inputs: { vendor: VENDOR_INPUT, bore: ["Bore", CouplerBore, "HEX_1_2"] }
     }
 };
 
@@ -1350,7 +1506,7 @@ export function studiosNamed(names: readonly string[]): { studios: typeof ALL_ST
     };
 }
 
-export const { studios: STUDIOS, records: RECORDS } = studiosNamed(["hub", "adapter", "printInsert", "collar", "block"]);
+export const { studios: STUDIOS, records: RECORDS } = studiosNamed(["hub", "adapter", "printInsert", "collar", "block", "coupler"]);
 
 // Where each studio was last released: `fs release shaftHardware` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
@@ -1370,10 +1526,13 @@ function lengthOf(value: number): string {
     return metric === undefined ? inch(value) : mm(metric);
 }
 
-function partFields(key: Key, { partNumber, name, material, dimensions, profile, holes, steps, seats, boreTurned, silver, mass }: Part): string {
+/** What of a part's dimensions are counts. */
+const COUNTS = new Set(["teeth", "screws"]);
+
+function partFields(key: Key, { partNumber, name, material, dimensions, profile, holes, steps, seats, screwRows, screwsFace, boreTurned, silver, mass }: Part): string {
     const lengths = Object.entries(dimensions).map(([field, value]): [string, string] => [
         field,
-        field === "teeth" ? String(value) : lengthOf(value)
+        COUNTS.has(field) ? String(value) : lengthOf(value)
     ]);
     return fsFields({
         ...Object.fromEntries(lengths),
@@ -1381,6 +1540,7 @@ function partFields(key: Key, { partNumber, name, material, dimensions, profile,
         holes: `[${(holes ?? []).map(holesFields).join(", ")}]`,
         ...(steps ? { steps: stepsField(steps) } : {}),
         ...(seats ? { seats: stepsField(seats) } : {}),
+        ...(screwRows ? { screwRows: `[${screwRows.map((each) => inch(each)).join(", ")}]`, screwsFace: string(screwsFace!) } : {}),
         ...(boreTurned ? { boreTurned: "true" } : {}),
         ...(silver ? { silver: "true" } : {}),
         material: string(material),
@@ -1424,6 +1584,7 @@ export const CONTENTS = [
     SpacerWidth,
     ShaftBlockType,
     ShaftBlockBore,
+    CouplerBore,
     partsTable("SHAFT_HUBS", "The hubs each vendor sells, by the hub feature's parameters in order.", "hub"),
     partsTable("ROLLER_HUBS", "The roller hubs each vendor sells, by the roller hub feature's parameters in order.", "rollerHub"),
     partsTable("STUB_SHAFTS", "The stub shafts each vendor sells, by the stub shaft feature's parameters in order.", "stubShaft"),
@@ -1431,7 +1592,8 @@ export const CONTENTS = [
     partsTable("PRINT_INSERTS", "The 3D print inserts each vendor sells, by the insert feature's parameters in order.", "printInsert"),
     partsTable("SHAFT_COLLARS", "The shaft collars each vendor sells, by the collar feature's parameters in order.", "collar"),
     partsTable("SHAFT_SPACERS", "The shaft spacers each vendor sells, by the spacer feature's parameters in order.", "spacer"),
-    partsTable("SHAFT_BLOCKS", "The shaft blocks each vendor sells, by the block feature's parameters in order.", "block")
+    partsTable("SHAFT_BLOCKS", "The shaft blocks each vendor sells, by the block feature's parameters in order.", "block"),
+    partsTable("SHAFT_COUPLERS", "The shaft couplers each vendor sells, by the coupler feature's parameters in order.", "coupler")
 ];
 
 // FRCDesign's manifest

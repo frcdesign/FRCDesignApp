@@ -1,0 +1,121 @@
+{
+  "source": "featurescripts/shaftsAndFoam/shaftsAndFoamTables.ts",
+  "studios": {
+    "outputShaft": {
+      "name": "Output shaft",
+      "feature": "libraryOutputShaft",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "end": "HEX",
+            "length": "IN_4"
+          },
+          "name": "4\" Long x 1/2\" Rounded Hex Shaft (1/2\" Snapring Groove)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1367",
+          "url": "https://wcproducts.com/products/wcp-1367",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "end": "HEX",
+            "length": "IN_6"
+          },
+          "name": "6\" Long x 1/2\" Rounded Hex Shaft (1/2\" Snapring Groove)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1368",
+          "url": "https://wcproducts.com/products/wcp-1368",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "end": "HEX",
+            "length": "IN_8"
+          },
+          "name": "8\" Long x 1/2\" Rounded Hex Shaft (1/2\" Snapring Groove)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1369",
+          "url": "https://wcproducts.com/products/wcp-1369",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "end": "ROUND",
+            "length": "IN_4"
+          },
+          "name": "4\" Long x 1/2\" Rounded Hex Shaft (1/2\" Round, 1/2\" Snapring Groove)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1504",
+          "url": "https://wcproducts.com/products/wcp-1504",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "end": "ROUND",
+            "length": "IN_6"
+          },
+          "name": "6\" Long x 1/2\" Rounded Hex Shaft (1/2\" Round, 1/2\" Snapring Groove)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1505",
+          "url": "https://wcproducts.com/products/wcp-1505",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "end": "ROUND",
+            "length": "IN_8"
+          },
+          "name": "8\" Long x 1/2\" Rounded Hex Shaft (1/2\" Round, 1/2\" Snapring Groove)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1506",
+          "url": "https://wcproducts.com/products/wcp-1506",
+          "material": "Aluminum - 7075"
+        }
+      ]
+    },
+    "bumperFoam": {
+      "name": "Bumper foam",
+      "feature": "libraryBumperFoam",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "THRIFTYBOT"
+          },
+          "name": "Thrifty Bumper Foam - 3lb Cross-Linked XPE (3\" x 4.5\")",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0326",
+          "url": "https://www.thethriftybot.com/products/thrifty-bumper-foam-qty-4",
+          "material": "Cross-linked polyethylene foam"
+        },
+        {
+          "values": {
+            "vendor": "WCP"
+          },
+          "name": "Sharp Corner Crosslinked Polyethylene Bumper Foam (3lb, 2.5\" x 5\" x 36\")",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2497",
+          "url": "https://wcproducts.com/products/wcp-2497",
+          "material": "Cross-linked polyethylene foam"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    },
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}

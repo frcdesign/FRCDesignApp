@@ -518,3 +518,17 @@ title = "Block Swerves"
 folder = "blockSwerves"
 definition = "blockSwerveTables.ts"
 frontend = "frcdesignlib-block-models"
+
+# WCP's and AndyMark's constant force springs
+[parts.springs]
+title = "Springs"
+folder = "springs"
+definition = "springTables.ts"
+frontend = "frcdesignlib-linear-mechanism-components"
+
+# WCP's output shafts, and The Thrifty Bot's and WCP's bumper foam
+[parts.shaftsAndFoam]
+title = "Output shafts and bumper foam"
+folder = "shaftsAndFoam"
+definition = "shaftsAndFoamTables.ts"
+frontend = "frcdesignlib-extrusions"

@@ -1,0 +1,91 @@
+{
+  "source": "featurescripts/springs/springTables.ts",
+  "studios": {
+    "constantForceSpring": {
+      "name": "Constant force spring",
+      "feature": "libraryConstantForceSpring",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "width": "IN_1_2"
+          },
+          "name": "0.50\" Width, 4 lbs Constant Force Spring (48\" Extension)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0438",
+          "url": "https://wcproducts.com/products/wcp-0438",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "width": "IN_3_4"
+          },
+          "name": "0.75\" Width, 6 lbs Constant Force Spring (48\" Extension)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0439",
+          "url": "https://wcproducts.com/products/wcp-0439",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "width": "IN_1"
+          },
+          "name": "1\" Width, 8 lbs Constant Force Spring (48\" Extension)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0440",
+          "url": "https://wcproducts.com/products/wcp-0440",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "width": "IN_1_1_4"
+          },
+          "name": "1.25\" Width, 10 lbs Constant Force Spring (48\" Extension)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0441",
+          "url": "https://wcproducts.com/products/wcp-0441",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "width": "IN_1_2"
+          },
+          "name": "0.5 in. Wide 30 in. Long Constant Force Spring",
+          "vendor": "AndyMark",
+          "partNumber": "am-4666",
+          "url": "https://andymark.com/products/0-5-in-wide-30-in-long-constant-force-spring",
+          "material": "Stainless Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "width": "IN_5_8"
+          },
+          "name": "0.625 in. Wide 30 in. Long Constant Force Spring",
+          "vendor": "AndyMark",
+          "partNumber": "am-4657",
+          "url": "https://andymark.com/products/0-625-in-wide-30-in-long-constant-force-spring",
+          "material": "Stainless Steel"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    }
+  ]
+}

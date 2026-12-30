@@ -1,0 +1,11 @@
+Generated from springs.fs by `fs gen` -- DO NOT EDIT
+
+Constant force spring
+=====================
+A coiled strip that pulls back with the same force at any length.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark
+    Width: 1/2 in | 5/8 in | 3/4 in | 1 in | 1-1/4 in
+    Extension

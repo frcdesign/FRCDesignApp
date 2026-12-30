@@ -92,7 +92,9 @@ export const libraryRollerHub = defineFeature(function(context is Context, id is
         const hub = chosen.made;
         const body = chosen.definition.hubType == RollerHubType.STUB_ROLLER ?
             buildStubHub(context, id + "hub", hub, chosen.definition.outside) :
-            buildHub(context, id + "hub", hub, chosen.definition.bore, chosen.definition.outside);
+            (hub.steps != undefined ?
+                buildSteppedHub(context, id + "hub", hub, chosen.definition.bore) :
+                buildHub(context, id + "hub", hub, chosen.definition.bore, chosen.definition.outside));
         addEndConnectors(context, id, body, 0 * meter, -hub.length, hub.top ?? hub.flangeWidth + (hub.ringHeight ?? 0 * meter));
         finishPart(context, id, body, hub);
     });
@@ -278,6 +280,11 @@ export const libraryShaftBlock = defineFeature(function(context is Context, id i
             body = buildMotionBlock(context, id + "block", block);
             addEndConnectors(context, id, body, 0 * meter, -block.padHeight, block.thickness);
         }
+        else if (chosen.definition.blockType != ShaftBlockType.TUBE_MOUNT)
+        {
+            body = buildBearingBlock(context, id + "block", block);
+            addEndConnectors(context, id, body, 0 * meter, -block.thickness / 2, block.thickness / 2);
+        }
         else
         {
             body = buildTubeMount(context, id + "block", block);
@@ -293,6 +300,25 @@ export const libraryShaftBlock = defineFeature(function(context is Context, id i
                     });
         }
         finishPart(context, id, body, block);
+    });
+
+annotation { "Feature Type Name" : "Shaft coupler",
+        "Feature Type Description" : "A coupler that joins two shafts end to end." ~ CREDIT }
+export const libraryShaftCoupler = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is ShaftHardwareVendor;
+
+        annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.bore is CouplerBore;
+    }
+    {
+        const chosen = chosenPart(SHAFT_COUPLERS, definition, ["vendor", "bore"]);
+        const coupler = chosen.made;
+        const body = buildCoupler(context, id + "coupler", coupler, chosen.definition.bore);
+        addEndConnectors(context, id, body, 0 * meter, -coupler.width / 2, coupler.width / 2);
+        finishPart(context, id, body, coupler);
     });
 
 const HXL_BORE = hxlBore(undefined, ["bore"]);
@@ -439,8 +465,8 @@ function buildHub(context is Context, id is Id, hub is map, bore is HubBore, out
 const HEX_1_WIDTH = 0.999 * inch;
 
 /**
- * A hub joined from its flange, above the origin, and what's along its axis either side of it: its `steps`, and a
- * MAXHub's spline.
+ * A hub joined from its flange, above the origin, and what's along its axis either side of it: its `steps`, a MAXHub's
+ * spline, and a pulley's teeth.
  */
 function buildSteppedHub(context is Context, id is Id, hub is map, bore is HubBore) returns Query
 {
@@ -468,6 +494,10 @@ function buildSteppedHub(context is Context, id is Id, hub is map, bore is HubBo
                     skDataArray(sketch, "outside", { "sketchDataArray" : hub.profile ?? MAX_SPLINE_HOLE });
                 }));
     }
+    if (hub.teeth != undefined)
+    {
+        pieces = append(pieces, pulleyTeeth(context, id + "teeth", mergeMaps(hub, { "outerFlangeFlat" : hub.top })));
+    }
     pieces = concatenateArrays([pieces, stepTools(context, id + "steps", hub.steps ?? [])]);
     if (size(pieces) > 1)
     {
@@ -488,7 +518,23 @@ function buildSteppedHub(context is Context, id is Id, hub is map, bore is HubBo
         cuts = append(cuts, circleTools(context, id + "counterbores", base, hub.counterboreDepth + OVERRUN,
                     filter(hub.holes, holes => !holes.tapped), hub.counterboreDiameter));
     }
+    if (hub.sideHoleDepth != undefined)
+    {
+        const base = plane(vector(-hub.sideHoleFrom, 0 * meter, -hub.sideHoleDepth), X_DIRECTION, Y_DIRECTION);
+        cuts = append(cuts, cylinder(context, id + "sideHoles", base, 2 * hub.sideHoleFrom, TAPPED_HOLE_10_32.holeDiameter));
+    }
     subtract(context, id + "cut", body, qUnion(cuts));
+    if (hub.sideHoleDepth != undefined)
+    {
+        markHolesAt(context, id + "markSide", body, mapArray([1, -1], function(side)
+                {
+                    return {
+                            "start" : vector(side * hub.sideHoleFrom / 2, 0 * meter, -hub.sideHoleDepth),
+                            "direction" : -side * X_DIRECTION,
+                            "length" : (hub.sideHoleFrom - (hub.sideHoleTo ?? hub.bore)) / 2
+                        };
+                }), TAPPED_HOLE_10_32);
+    }
 
     // Bolts go through a bolt circle hub's flange, and a MAXHub's whole length
     const markBase = hub.splineBottom == undefined ? XY_PLANE : plane(hub.splineBottom * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
@@ -1001,8 +1047,8 @@ function clampingScrewTools(context is Context, id is Id, collar is map, sides i
     for (var side in sides)
     {
         const screwId = id + (side > 0 ? "plus" : "minus");
-        const center = side * collar.screwSpacing / 2 * X_DIRECTION;
-        const toHead = (balanced && side < 0 ? 1 : -1) * Y_DIRECTION;
+        const center = side * collar.screwSpacing / 2 * X_DIRECTION + (collar.row ?? 0 * meter) * Z_DIRECTION;
+        const toHead = ((balanced && side < 0) != (collar.flipped ?? false) ? 1 : -1) * Y_DIRECTION;
         const head = plane(center + collar.screwHeadEnd * toHead, toHead, X_DIRECTION);
         const end = plane(center - collar.screwEnd * toHead, -toHead, X_DIRECTION);
         const keyDepth = collar.screwDiameter / 2;
@@ -1018,6 +1064,274 @@ function clampingScrewTools(context is Context, id is Id, collar is map, sides i
                 }));
     }
     return qUnion(tools);
+}
+
+/**
+ * A coupler, clamped on two shafts by its rows of screws, which are part of it: its halves are joined across its gap by
+ * their shanks, or by the beam between a beam coupler's ends.
+ */
+function buildCoupler(context is Context, id is Id, coupler is map, bore is CouplerBore) returns Query
+{
+    const half = coupler.width / 2;
+    const base = plane(-half * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    const body = cylinder(context, id + "body", base, coupler.width, coupler.outside);
+    const below = plane(-(half + OVERRUN) * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    const through = coupler.width + 2 * OVERRUN;
+    const isHex = bore != CouplerBore.ROUND_1_4;
+    var cuts = [boreTool(context, id + "bore", {
+                    "shape" : isHex ? BoreShape.HEX : BoreShape.ROUND,
+                    "across" : coupler.bore,
+                    "clearance" : 0 * meter,
+                    "parameters" : ["bore"],
+                    "chamferParameters" : []
+                } as Bore, XY_PLANE)];
+    if (coupler.keyWidth != undefined)
+    {
+        cuts = append(cuts, prism(context, id + "key", below, through, function(sketch is Sketch)
+                {
+                    skBox(sketch, "key", vector(0, 0) * meter, coupler.keyWidth / 2, coupler.keyReach / 2);
+                }));
+    }
+    if (coupler.flats != undefined)
+    {
+        cuts = append(cuts, prism(context, id + "flats", below, through, function(sketch is Sketch)
+                {
+                    for (var side in [1, -1])
+                    {
+                        skBox(sketch, "flat" ~ side, vector(0 * meter, side * coupler.flats), coupler.outside, coupler.flats / 2);
+                    }
+                }));
+    }
+    if (coupler.crossHole != undefined)
+    {
+        const across = plane(-coupler.outside * Y_DIRECTION, Y_DIRECTION, X_DIRECTION);
+        const points = [vector(0 * meter, coupler.crossHoleAt), vector(0 * meter, -coupler.crossHoleAt)];
+        cuts = append(cuts, pointTools(context, id + "crossHoles", across, 2 * coupler.outside, points, coupler.crossHole));
+    }
+    if (coupler.beamSlot != undefined)
+    {
+        // Straight slots from alternate sides, where the coupler's own are helical
+        for (var i, height in [-0.15, -0.05, 0.05, 0.15])
+        {
+            const at = plane((height * inch - coupler.beamSlot / 2) * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+            const side = i % 2 == 0 ? 1 : -1;
+            cuts = append(cuts, prism(context, id + ("beam" ~ i), at, coupler.beamSlot, function(sketch is Sketch)
+                    {
+                        skBox(sketch, "slot", vector(0 * meter, side * coupler.beamWall), coupler.outside, coupler.outside / 2);
+                    }));
+        }
+    }
+    for (var i, row in coupler.screwRows)
+    {
+        const flipped = coupler.screwsFace == "BY_END" && row > 0 * meter;
+        cuts = append(cuts, clampingScrewTools(context, id + ("screws" ~ i), mergeMaps(coupler, { "row" : row, "flipped" : flipped }), [1, -1], coupler.screwsFace == "BY_SIDE"));
+    }
+    cuts = append(cuts, prism(context, id + "gap", plane(-coupler.gap / 2 * Y_DIRECTION, Y_DIRECTION, X_DIRECTION), coupler.gap, function(sketch is Sketch)
+            {
+                if (coupler.gapEnd == undefined)
+                {
+                    skBox(sketch, "gap", vector(0, 0) * meter, coupler.outside, coupler.width);
+                }
+                else
+                {
+                    const middle = (coupler.gapEnd + coupler.width) / 2;
+                    skBox(sketch, "upper", vector(0 * meter, middle), coupler.outside, coupler.width - middle);
+                    skBox(sketch, "lower", vector(0 * meter, -middle), coupler.outside, coupler.width - middle);
+                }
+                for (var i, row in coupler.screwRows)
+                {
+                    for (var side in [1, -1])
+                    {
+                        skCircle(sketch, "screw" ~ i ~ "x" ~ side, { "center" : vector(side * coupler.screwSpacing / 2, -row), "radius" : coupler.screwDiameter / 2 });
+                    }
+                }
+            }));
+    if (coupler.bossHeight != undefined)
+    {
+        cuts = append(cuts, collarFaceTools(context, id + "faces", coupler, half - coupler.bossHeight));
+    }
+    // One at a time, as a collar's are
+    for (var i, cut in cuts)
+    {
+        subtract(context, id + ("cut" ~ i), body, cut);
+    }
+    if (coupler.crossHole != undefined)
+    {
+        const wall = coupler.flats / 2 - coupler.bore / 2;
+        var holes = [];
+        for (var side in [1, -1])
+        {
+            for (var end in [1, -1])
+            {
+                holes = append(holes, {
+                            "start" : vector(0 * meter, side * coupler.flats / 2, end * coupler.crossHoleAt),
+                            "direction" : -side * Y_DIRECTION,
+                            "length" : wall
+                        });
+            }
+        }
+        markHolesAt(context, id + "mark", body, holes, { "holeDiameter" : coupler.crossHole, "size" : "#8" });
+    }
+    return body;
+}
+
+/** A rectangle by its center and half its width and height. */
+function skBox(sketch is Sketch, sketchId is string, center is Vector, halfX is ValueWithUnits, halfY is ValueWithUnits)
+{
+    const corner = vector(halfX, halfY);
+    skRectangle(sketch, sketchId, { "firstCorner" : center - corner, "secondCorner" : center + corner });
+}
+
+// REV-29-2955's button head, and its clearance hole
+const BUTTON_HEAD = { "diameter" : 0.361 * inch, "height" : 0.1005 * inch, "shank" : 0.19 * inch, "hole" : 0.1969 * inch };
+
+/**
+ * REV's bearing block: a plate against each face of a tube along X, a lip at each corner beside it, and the screws that
+ * clamp them, which join it into one part. Its shaft is at the origin, `offset` along X from the tube's middle on a 2x1.
+ */
+function buildBearingBlock(context is Context, id is Id, block is map) returns Query
+{
+    const middle = -block.offset;
+    const inside = block.thickness / 2 - block.plateWidth;
+    const corners = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+    const at = corner => vector(middle + corner[0] * block.cornerX, corner[1] * block.cornerY);
+    var plates = [];
+    for (var side in [1, -1])
+    {
+        const sideId = id + (side > 0 ? "top" : "bottom");
+        const base = plane(side * (inside - block.lip) * Z_DIRECTION, side * Z_DIRECTION, X_DIRECTION);
+        const plate = prism(context, sideId + "plate", base, block.plateWidth + block.lip, function(sketch is Sketch)
+            {
+                skBearingPlate(sketch, block, middle);
+            });
+        // Cut from past the lips, clear of them
+        const under = plane(base.origin - side * OVERRUN * Z_DIRECTION, base.normal, X_DIRECTION);
+        const depth = block.lip + OVERRUN;
+        subtract(context, sideId + "cutTube", plate, qUnion([
+                        prism(context, sideId + "alongX", under, depth, sketch => skBox(sketch, "box", vector(middle, 0 * meter), 2 * block.edgeX, block.tubeY)),
+                        prism(context, sideId + "alongY", under, depth, sketch => skBox(sketch, "box", vector(middle, 0 * meter), block.tubeX, 2 * block.edgeY))
+                    ]));
+        plates = append(plates, plate);
+    }
+
+    // Each goes through the plate it's put in from and into the other
+    var screws = [];
+    var tapped = [];
+    var clearance = [];
+    for (var i, corner in corners)
+    {
+        const isScrew = block.screws == 4 || i % 2 == 0;
+        // The other two corners' holes are the other way round
+        const facing = isScrew ? 1 : -1;
+        const point = at(corner);
+        clearance = append(clearance, { "point" : point, "side" : facing });
+        if (isScrew)
+        {
+            const shank = plane(vector(point[0], point[1], -block.thickness / 2), Z_DIRECTION, X_DIRECTION);
+            const head = plane(vector(point[0], point[1], block.thickness / 2 - 0.02 * inch), Z_DIRECTION, X_DIRECTION);
+            screws = concatenateArrays([screws, [
+                            cylinder(context, id + ("shank" ~ i), shank, block.thickness, BUTTON_HEAD.shank),
+                            cylinder(context, id + ("head" ~ i), head, BUTTON_HEAD.height + 0.02 * inch, BUTTON_HEAD.diameter)
+                        ]]);
+        }
+        else
+        {
+            tapped = append(tapped, { "point" : point, "side" : -facing });
+        }
+    }
+    const holeAt = hole => ({ "start" : vector(hole.point[0], hole.point[1], hole.side * block.thickness / 2), "direction" : -hole.side * Z_DIRECTION, "length" : block.plateWidth + block.lip });
+    const holeTool = function(name is string, hole is map, diameter is ValueWithUnits) returns Query
+        {
+            const base = plane(vector(hole.point[0], hole.point[1], hole.side * (inside - block.lip - OVERRUN)), hole.side * Z_DIRECTION, X_DIRECTION);
+            return cylinder(context, id + name, base, block.plateWidth + block.lip + 2 * OVERRUN, diameter);
+        };
+    var tools = [];
+    for (var i, hole in clearance)
+    {
+        tools = append(tools, holeTool("clearance" ~ i, hole, BUTTON_HEAD.hole));
+    }
+    for (var i, hole in tapped)
+    {
+        tools = append(tools, holeTool("tapped" ~ i, hole, TAPPED_HOLE_10_32.holeDiameter));
+    }
+    const under = plane(-block.thickness * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    if (block.tubeHole != undefined)
+    {
+        const points = [vector(middle + block.tubeHole, 0 * meter), vector(middle - block.tubeHole, 0 * meter)];
+        tools = append(tools, pointTools(context, id + "tubeHoles", under, 2 * block.thickness, points, BUTTON_HEAD.hole));
+    }
+    tools = append(tools, prism(context, id + "bore", under, 2 * block.thickness, function(sketch is Sketch)
+            {
+                skDataArray(sketch, "bore", { "sketchDataArray" : MAX_SPLINE_HOLE });
+            }));
+    for (var i, tool in tools)
+    {
+        subtract(context, id + ("cut" ~ i), qUnion(plates), tool);
+    }
+    opBoolean(context, id + "union", { "tools" : qUnion(concatenateArrays([plates, screws])), "operationType" : BooleanOperationType.UNION });
+    const body = qUnion(concatenateArrays([plates, screws]));
+    markHolesAt(context, id + "markTapped", body, mapArray(tapped, holeAt), TAPPED_HOLE_10_32);
+    // The others are filled by their screws' heads
+    if (block.screws == 2)
+    {
+        markHolesAt(context, id + "markClearance", body, mapArray(filter(clearance, hole => hole.side < 0), holeAt), mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : BUTTON_HEAD.hole }));
+    }
+    if (block.tubeHole != undefined)
+    {
+        var tubeHoles = [];
+        for (var side in [1, -1])
+        {
+            for (var end in [1, -1])
+            {
+                tubeHoles = append(tubeHoles, {
+                            "start" : vector(middle + end * block.tubeHole, 0 * meter, side * block.thickness / 2),
+                            "direction" : -side * Z_DIRECTION,
+                            "length" : block.plateWidth
+                        });
+            }
+        }
+        markHolesAt(context, id + "markTube", body, tubeHoles, mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : BUTTON_HEAD.hole }));
+    }
+    return body;
+}
+
+/** A bearing block's plate's outline: straight along each side, and filleted out round the screw at each corner. */
+function skBearingPlate(sketch is Sketch, block is map, middle is ValueWithUnits)
+{
+    const radius = block.cornerRadius;
+    const fillet = block.filletRadius;
+    const x = block.cornerX;
+    const y = block.cornerY;
+    // Where the fillets into a corner are centered: off the side along Y, and off the one along X
+    const sideY = y - sqrt((radius + fillet) ^ 2 - (block.edgeX + fillet - x) ^ 2);
+    const sideX = x - sqrt((radius + fillet) ^ 2 - (block.edgeY + fillet - y) ^ 2);
+    const corner = vector(x, y);
+    const fromSide = vector(block.edgeX + fillet, sideY);
+    const fromTop = vector(sideX, block.edgeY + fillet);
+    const touches = center => corner + radius * normalize(center - corner);
+    const middleOf = function(center is Vector, from is Vector, to is Vector) returns Vector
+        {
+            return center + fillet * normalize(normalize(from - center) + normalize(to - center));
+        };
+    const quarter = [
+            [vector(block.edgeX, sideY), middleOf(fromSide, vector(block.edgeX, sideY), touches(fromSide)), touches(fromSide)],
+            [touches(fromSide), corner + radius * normalize(vector(1, 1)), touches(fromTop)],
+            [touches(fromTop), middleOf(fromTop, vector(sideX, block.edgeY), touches(fromTop)), vector(sideX, block.edgeY)]
+        ];
+    for (var i, signs in [[1, 1], [-1, 1], [-1, -1], [1, -1]])
+    {
+        const place = point => vector(middle + signs[0] * point[0], signs[1] * point[1]);
+        for (var j, arc in quarter)
+        {
+            skArc(sketch, "arc" ~ i ~ "x" ~ j, { "start" : place(arc[0]), "mid" : place(arc[1]), "end" : place(arc[2]) });
+        }
+    }
+    for (var side in [1, -1])
+    {
+        const across = side * block.edgeX;
+        skLineSegment(sketch, "side" ~ side, { "start" : vector(middle + across, -sideY), "end" : vector(middle + across, sideY) });
+        skLineSegment(sketch, "edge" ~ side, { "start" : vector(middle - sideX, side * block.edgeY), "end" : vector(middle + sideX, side * block.edgeY) });
+    }
 }
 
 /**

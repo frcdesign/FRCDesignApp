@@ -175,7 +175,24 @@ const MEASURED: Record<string, Measured> = {
         high: [22.48, 24.6, 12.95],
         diameter: 3.264,
         holes: [[-14.478, 14.478], [14.478, -14.478]]
-    }
+    },
+    // WCP-1692.step, with its mounting plate
+    talonFxs: {
+        low: [-57.15, -18.16, 0],
+        high: [57.15, 18.16, 27.15],
+        diameter: 5.334,
+        holes: [[-50.8, 0], [50.8, 0]]
+    },
+    // WCP-1484.step
+    canCoder: {
+        low: [-10.87, -18.6, 0],
+        high: [10.87, 10.27, 13.54],
+        diameter: 2.642,
+        holes: [[-6.452, -3.713], [6.452, 3.713]]
+    },
+    // REV-31-1462.pdf
+    magneticLimitSwitch: { low: [-20.75, -7.5, 0], high: [20.75, 7.5, 17.02], diameter: 3.4, holes: [[-16, 0], [16, 0]] },
+    limitSwitchMagnet: { low: [-11.3, -4.55, 0], high: [11.3, 4.55, 6.15], diameter: 3.4, holes: [[-8, 0], [8, 0]], height: 1 }
 };
 
 it("measures every device", () => {

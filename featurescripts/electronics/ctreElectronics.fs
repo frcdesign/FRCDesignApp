@@ -168,3 +168,81 @@ export const buildWcpThroughBoreEncoder = function(context is Context, id is Id)
                     [prism(X_DIRECTION, 39.5, 47, [rectangle([-8, 8], [8, 12.1])])]
                 ], millimeter);
     };
+
+/** The CANcoder, from WCP-1484.step: over its magnet's axis, its housing's mounting face down, and its wires toward -Y. */
+export const buildCanCoder = function(context is Context, id is Id)
+    {
+        const HEIGHT = 12.87;
+        // The housing `inset` from its outside, which its cover's edges round in to
+        const outline = function(from is number, to is number, inset is number) returns array
+            {
+                return [
+                        prism(Z_DIRECTION, from, to, [circle([0, 0], 2 * (10.27 - inset))]),
+                        prism(Z_DIRECTION, from, to, [hull([[-6.452, -3.713, 4.42 - inset], [6.452, 3.713, 4.42 - inset]])]),
+                        prism(Z_DIRECTION, from, to, [roundedLoop(rectangle([inset - 8.38, inset - 16.64], [8.38 - inset, 0]), [1.4, 1.4, 0, 0])])
+                    ];
+            };
+        const wirePorts = [rectangle([-5.4, 3.2], [-0.45, 6.9]), rectangle([0.45, 3.2], [5.4, 6.9])];
+        buildPiece(context, id + "housing", CLEAR, [
+                    concatenateArrays([outline(0, 11.6, 0), outline(11, 12.3, 0.45), outline(12, HEIGHT, 1.05), [prism(Z_DIRECTION, 11, 13.54, [rectangle([-1.35, 5], [1.35, 9.1])])]]),
+                    [
+                        // Over its magnet, then its screw's
+                        prism(Z_DIRECTION, -1, 0.72, [circle([0, 0], 6.73)]),
+                        prism(Z_DIRECTION, 11.4, HEIGHT + 1, [circle([0, -5.715], 4.06)]),
+                        prism(Y_DIRECTION, -17, -13, mapArray(wirePorts, port => mapArray(port, point => [point[1], point[0]])))
+                    ]
+                ], millimeter);
+        buildPiece(context, id + "screw", STEEL_GRAY, [[prism(Z_DIRECTION, 11, 12.4, [circle([0, -5.715], 3.4)])]], millimeter);
+        // CTRE's pictures show two of each CAN wire, twisted together. TODO: assumed: their order
+        const wires = { "black" : [[-4.6], LABEL], "green" : [[-3.05, 3.05], GREEN], "yellow" : [[-1.5, 1.5], YELLOW], "red" : [[4.6], RED] };
+        for (var color, cable in wires)
+        {
+            buildPiece(context, id + color, cable[1], [mapArray(cable[0], x => cylinder(Y_DIRECTION, [4.9, x], 1.3, -18.6, -12.5))], millimeter);
+        }
+    };
+
+/**
+ * The Talon FXS on its mounting plate, from WCP-1692.step and its drawing, in inches: its label up, its data port toward +X
+ * and its power terminals toward -X.
+ */
+export const buildTalonFxs = function(context is Context, id is Id)
+    {
+        const LABEL_HEIGHT = 0.976;
+        const stud = (at, diameter, top) => prism(Z_DIRECTION, 0.8, top, [circle(at, diameter), circle(at, 0.1)]);
+        buildPiece(context, id + "plate", LABEL, [[prism(Z_DIRECTION, 0, 0.126, [hull([[-2, 0, 0.25], [-1.53, -0.465, 0.25], [1.53, -0.465, 0.25], [2, 0, 0.25], [1.53, 0.465, 0.25], [-1.53, 0.465, 0.25]])])]]);
+        buildPiece(context, id + "housing", BLACK, [
+                    [prism(Z_DIRECTION, 0.1, 0.705, [roundedRectangle([-1.531, -0.711], [1.531, 0.711], 0.265)])],
+                    // TODO: assumed: where its motor's sensor port is, from CTRE's picture
+                    [prism(X_DIRECTION, 1.3, 1.6, [rectangle([-0.33, 0.36], [0.33, 0.63])])]
+                ]);
+        buildPiece(context, id + "sensorPort", WHITE, [
+                    [prism(X_DIRECTION, 1.25, 1.5, [rectangle([-0.34, 0.35], [0.34, 0.64])])],
+                    [prism(X_DIRECTION, 1.3, 1.6, [rectangle([-0.29, 0.4], [0.29, 0.59])])]
+                ]);
+        const labelLoop = roundedRectangle([-0.742, -0.635], [1.447, 0.635], 0.14);
+        buildPiece(context, id + "cover", CLEAR, [
+                    [prism(Z_DIRECTION, 0.69, 0.985, [roundedRectangle([-1.527, -0.708], [1.527, 0.708], 0.262)])],
+                    [
+                        prism(Z_DIRECTION, 0.86, 1.1, [roundedLoop([[-2, -0.52], [-1.45, -0.5], [-1.122, -0.3], [-1.122, 0.3], [-1.45, 0.5], [-2, 0.52]], [0, 0.1, 0.1, 0.1, 0.1, 0])]),
+                        prism(Z_DIRECTION, 0.95, 1.1, [labelLoop])
+                    ]
+                ]);
+        buildPiece(context, id + "label", LABEL, [[prism(Z_DIRECTION, 0.9, LABEL_HEIGHT, [roundedRectangle([-0.745, -0.638], [1.45, 0.638], 0.143)])]]);
+        // Its data port's, its two screws' and its lights' windows
+        buildPiece(context, id + "portCover", CLEAR, [[
+                    prism(Z_DIRECTION, 0.9, 1.045, [roundedRectangle([0.786, -0.304], [1.096, 0.304], 0.05)]),
+                    prism(Z_DIRECTION, 0.9, 1.025, [slot([0.735, -0.184], [0.9, -0.184], 0.22)]),
+                    prism(Z_DIRECTION, 0.9, 1.025, [slot([0.98, 0.184], [1.19, 0.184], 0.22)]),
+                    prism(Z_DIRECTION, 0.9, 0.995, [slot([0.75, -0.58], [0.75, -0.49], 0.055)]),
+                    prism(Z_DIRECTION, 0.9, 0.995, [slot([0.75, 0.49], [0.75, 0.58], 0.055)])
+                ]]);
+        buildPiece(context, id + "screws", STANDARD_COLORS[StandardColor.LIGHTER_BLACK], [[prism(Z_DIRECTION, 1, 1.06, [circle([0.735, -0.184], 0.15), circle([1.19, 0.184], 0.15)])]]);
+        buildPiece(context, id + "terminals", ZINC_COATED_STEEL, [[
+                    stud([0.14, 0.4], 0.262, 1.0687), stud([0.14, 0], 0.262, 1.0687), stud([0.14, -0.4], 0.262, 1.0687),
+                    stud([-0.96, 0.4], 0.262, 1.0687), stud([-0.96, -0.4], 0.262, 1.0687),
+                    stud([-1.26, 0.15], 0.213, 0.928), stud([-1.26, -0.15], 0.213, 0.928)
+                ]]);
+        buildPiece(context, id + "inserts", BRASS_YELLOW, [[
+                    stud([-0.2, 0], 0.2, 1), stud([-0.93, 0], 0.2, 1), stud([-1.27, 0.46], 0.17, 0.995), stud([-1.27, -0.46], 0.17, 0.995)
+                ]]);
+    };

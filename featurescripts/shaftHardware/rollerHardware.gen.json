@@ -11,6 +11,7 @@
       "records": [
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "ROLLER",
             "outside": "HXL"
           },
@@ -22,6 +23,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "ROLLER",
             "outside": "HEX_1"
           },
@@ -33,6 +35,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "STUB_ROLLER",
             "outside": "HEX_1",
             "end": "FLANGE"
@@ -45,6 +48,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "STUB_ROLLER",
             "outside": "HEX_1",
             "end": "PULLEY_20T"
@@ -57,6 +61,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "STUB_ROLLER",
             "outside": "HEX_1",
             "end": "HXL"
@@ -69,6 +74,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "STUB_ROLLER",
             "outside": "ROUND_1_1_8"
           },
@@ -80,6 +86,29 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
+            "bore": "HEX_1_2"
+          },
+          "name": "Thrifty Live Axle Tube Roller Hub (1/2\" Hex)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0097",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/thrifty-live-axle-tube-roller-kit"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "bore": "ROUND_1_1_8"
+          },
+          "name": "Thrifty Metahub (1-1/8\" OD, 24t HTD 5mm Pulley)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0098",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/thrifty-dead-axle-tube-roller-kit"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
             "hubType": "ROLLER_SLEEVE",
             "material": "SLS",
             "bore": "ROUND_7_8"
@@ -92,6 +121,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "ROLLER_SLEEVE",
             "material": "SLS",
             "bore": "ROUND_1"
@@ -104,6 +134,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "ROLLER_SLEEVE",
             "material": "ALUMINUM",
             "bore": "ROUND_7_8"
@@ -116,6 +147,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "hubType": "ROLLER_SLEEVE",
             "material": "ALUMINUM",
             "bore": "ROUND_1_1_8"
@@ -209,6 +241,10 @@
     {
       "id": "WCP",
       "name": "WCP"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
     }
   ]
 }

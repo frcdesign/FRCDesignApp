@@ -45,8 +45,8 @@ describe("pulleys, built", () => {
     }, 60_000);
 
     /** The one part a pulley's configuration makes. */
-    function part(partNumber: string) {
-        const [key, { spec }] = PULLEYS.items().find(([, pulley]) => pulley.spec.partNumber === partNumber)!;
+    function part(partNumber: string, width?: string) {
+        const [key, { spec }] = PULLEYS.items().find(([, pulley]) => pulley.spec.partNumber === partNumber && (width ?? pulley.spec.width) === pulley.spec.width)!;
         const model = build(evaluator, studio, configuration(studio.studio, Object.fromEntries(COLUMNS.map((column, i) => [column, key[i]!]))));
         expect(model.parts()).toHaveLength(1);
         const [made] = model.parts();
@@ -77,9 +77,20 @@ describe("pulleys, built", () => {
         ["am-2361a", 6],
         ["WCP-2044", 16],
         ["WCP-2041", 12],
-        ["WCP-0564", 0]
+        ["WCP-0564", 0],
+        ["REV-25-2224", 0],
+        ["REV-25-2284", 22]
     ])("%s has its #10 screws' holes marked", (partNumber, count) => {
         expect(part(partNumber).holes.get("clearance") ?? 0).toBe(count);
+    }, 60_000);
+
+    it.each([
+        ["REV-25-2224", "IN_1_2", 50.439, 17.4625],
+        ["REV-25-2248", "IN_1", 82.779, 30.1625]
+    ])("%s's kit makes the %s one its drawing's size", (partNumber, madeWidth, across, width) => {
+        const { size } = part(partNumber, madeWidth);
+        expect(size[0]).toBeCloseTo(across, 2);
+        expect(size[2]).toBeCloseTo(width, 2);
     }, 60_000);
 
     it.each([
@@ -112,9 +123,9 @@ describe("pulleys manifest", () => {
         expect(STUDIOS.pulley.defaults()).toEqual({ vendor: "WCP", belt: "HTD_5MM", bore: "HEX_1_2", teeth: "T24_ALUMINUM", width: "MM_9" });
     });
 
-    it("lists every pulley once, by part number", () => {
+    it("lists every pulley once, by part number, but for REV's kits, which make two widths", () => {
         const { pulleys } = manifest() as { pulleys: { partNumber: string }[] };
-        expect(pulleys).toHaveLength(78);
-        expect(new Set(pulleys.map((pulley) => pulley.partNumber)).size).toBe(78);
+        expect(pulleys).toHaveLength(90);
+        expect(new Set(pulleys.map((pulley) => pulley.partNumber)).size).toBe(84);
     });
 });

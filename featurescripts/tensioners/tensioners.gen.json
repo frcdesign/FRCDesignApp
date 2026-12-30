@@ -69,6 +69,18 @@
         },
         {
           "values": {
+            "vendor": "WCP",
+            "tensioner": "CAM"
+          },
+          "name": "WCP Cam",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0882",
+          "material": "Aluminum - 6061",
+          "mass": 0.006,
+          "url": "https://wcproducts.com/products/wcp-0882"
+        },
+        {
+          "values": {
             "vendor": "REV",
             "tensioner": "TURNBUCKLE_25"
           },
@@ -149,6 +161,12 @@
       "tensioner": "TURNBUCKLE_35",
       "kind": "turnbuckle",
       "partNumber": "WCP-0963"
+    },
+    {
+      "vendor": "WCP",
+      "tensioner": "CAM",
+      "kind": "cam",
+      "partNumber": "WCP-0882"
     },
     {
       "vendor": "REV",
