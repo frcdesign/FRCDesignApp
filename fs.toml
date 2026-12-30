@@ -390,6 +390,13 @@ folder = "crushBlocks"
 definition = "crushBlockTables.ts"
 frontend = "frcdesignlib-structure"
 
+# Custom sprockets, the Custom vendor's: a #25 or #35 sprocket with any teeth and bore, and a hub or a circle of holes
+[parts.customSprockets]
+title = "Custom Sprockets"
+folder = "customSprockets"
+definition = "customSprocketTables.ts"
+frontend = "frcdesignlib-sprockets"
+
 # Custom spacers, the Custom vendor's: a round spacer of any size, with a round, hex or spline bore
 [parts.customSpacers]
 title = "Custom Spacers"

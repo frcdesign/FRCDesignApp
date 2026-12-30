@@ -1,0 +1,996 @@
+{
+  "source": "featurescripts/customSprockets/customSprocketTables.ts",
+  "studios": {
+    "customSprocket": {
+      "name": "Custom Sprocket (Custom)",
+      "feature": "customSprocket",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "groups": [
+        {
+          "name": "Hub",
+          "driver": "hub",
+          "inputs": [
+            "hub",
+            "hubDiameter",
+            "hubLength"
+          ]
+        },
+        {
+          "name": "Holes",
+          "driver": "holes",
+          "inputs": [
+            "holes",
+            "holeCircle",
+            "holeDiameter",
+            "holeCount"
+          ]
+        }
+      ],
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_1_2_IN",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_1_2_IN",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_1_2_IN",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_1_2_IN",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_1_2_IN",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_1_2_IN",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_3_8_IN",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_3_8_IN",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_3_8_IN",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_3_8_IN",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_3_8_IN",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_3_8_IN",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XS",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XS",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XS",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XS",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XS",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XS",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XL",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XL",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XL",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XL",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XL",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "SPLINE_XL",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "MAX_SPLINE",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "MAX_SPLINE",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "MAX_SPLINE",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "MAX_SPLINE",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "MAX_SPLINE",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "MAX_SPLINE",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "ROUND",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "ROUND",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "ROUND",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "ROUND",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "ROUND",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "ROUND",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_CUSTOM",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_CUSTOM",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_CUSTOM",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_CUSTOM",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_CUSTOM",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "HEX_CUSTOM",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "NONE",
+            "material": "PLA"
+          },
+          "name": "#25 PLA Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "NONE",
+            "material": "PETG"
+          },
+          "name": "#25 PETG Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "NONE",
+            "material": "ABS"
+          },
+          "name": "#25 ABS Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "NONE",
+            "material": "ONYX"
+          },
+          "name": "#25 Onyx Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "NONE",
+            "material": "ALUMINUM"
+          },
+          "name": "#25 Aluminum Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_25",
+            "boreType": "NONE",
+            "material": "STEEL"
+          },
+          "name": "#25 Steel Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_1_2_IN",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_1_2_IN",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_1_2_IN",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_1_2_IN",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_1_2_IN",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_1_2_IN",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_3_8_IN",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_3_8_IN",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_3_8_IN",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_3_8_IN",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_3_8_IN",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_3_8_IN",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XS",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XS",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XS",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XS",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XS",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XS",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XL",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XL",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XL",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XL",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XL",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "SPLINE_XL",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "MAX_SPLINE",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "MAX_SPLINE",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "MAX_SPLINE",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "MAX_SPLINE",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "MAX_SPLINE",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "MAX_SPLINE",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "ROUND",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "ROUND",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "ROUND",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "ROUND",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "ROUND",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "ROUND",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_CUSTOM",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_CUSTOM",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_CUSTOM",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_CUSTOM",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_CUSTOM",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "HEX_CUSTOM",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "NONE",
+            "material": "PLA"
+          },
+          "name": "#35 PLA Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "NONE",
+            "material": "PETG"
+          },
+          "name": "#35 PETG Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "NONE",
+            "material": "ABS"
+          },
+          "name": "#35 ABS Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "NONE",
+            "material": "ONYX"
+          },
+          "name": "#35 Onyx Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "NONE",
+            "material": "ALUMINUM"
+          },
+          "name": "#35 Aluminum Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "chain": "ANSI_35",
+            "boreType": "NONE",
+            "material": "STEEL"
+          },
+          "name": "#35 Steel Sprocket (Custom)",
+          "vendor": "Custom",
+          "material": "Steel"
+        }
+      ]
+    }
+  }
+}
