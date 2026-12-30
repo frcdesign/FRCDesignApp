@@ -273,7 +273,9 @@ export async function command(
         case "proven": {
             const [topic] = rest;
             if (topic === undefined) return listTopics();
-            return provenMethods(topic, () => agentSender(values.app));
+            return provenMethods(topic, values.app, () =>
+                agentSender(values.app)
+            );
         }
         case "robots":
             return listRobots(agentSender(values.app));

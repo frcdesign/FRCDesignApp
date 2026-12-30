@@ -2,13 +2,17 @@
 import type { MethodsOut } from "../../../src/backend/features/aster/methods-contract.ts";
 import { TOPIC_IDS, TOPICS } from "../assembly/topics.ts";
 import { PartsError } from "../library.ts";
-import { ask, type Send } from "./client.ts";
+import { ask, originOf, type Send } from "./client.ts";
 
 export function listTopics() {
     return TOPIC_IDS.map((topic) => ({ topic, title: TOPICS[topic] }));
 }
 
-export async function provenMethods(topic: string, sender: () => Send) {
+export async function provenMethods(
+    topic: string,
+    app: string,
+    sender: () => Send
+) {
     if (!TOPIC_IDS.some((each) => each === topic)) {
         throw new PartsError(
             `There's no topic ${topic}. There are: ${TOPIC_IDS.join(", ")}`
@@ -33,9 +37,17 @@ export async function provenMethods(topic: string, sender: () => Send) {
             robot: robot.name,
             robotId: robot.id,
             assembly: file,
+            model: modelUrl(app, robot.id, file),
             season: robot.season,
             results: robot.results,
             cad: url ?? robot.cadUrl
         }))
     };
+}
+
+/** The page of the model that shows a method, or of its robot. */
+function modelUrl(app: string, robotId: string, file?: string): string {
+    const url = new URL(`/aster/${robotId}`, originOf(app));
+    if (file) url.searchParams.set("assembly", file);
+    return url.href;
 }

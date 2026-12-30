@@ -1,5 +1,5 @@
 import { Divider, NavLink, Stack, Text } from "@mantine/core";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import {
     type Guide,
     GUIDES
@@ -9,8 +9,10 @@ import {
     type Report,
     titleOf
 } from "../../../../../skill/src/assembly/report.ts";
-import { TOPICS, topicsFor } from "../../../../../skill/src/assembly/topics.ts";
-import { AppLink } from "../../../components/app-link";
+import {
+    type TopicId,
+    topicsFor
+} from "../../../../../skill/src/assembly/topics.ts";
 import { StatusIcon } from "../../../components/status-icon";
 import { Status } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
@@ -26,8 +28,8 @@ interface FindingsListProps {
     off?: Report["off"];
     /** Those of the team's own checks, by check. */
     guides?: Report["guides"];
-    /** Where proven methods are listed, if there's a link to them. */
-    provenUrl?: string;
+    /** Links to how teams solved something. */
+    renderMethods?: (topic: TopicId) => ReactNode;
     /** Said where there are none. */
     empty: string;
     /** Shows the parts of findings that are the same but for the copy, in the pose they're in. */
@@ -37,7 +39,7 @@ interface FindingsListProps {
 /** What the checks found, in their own words, with more to go on where there is any. */
 export function FindingsList(props: FindingsListProps): ReactNode {
     const { findings, accepted, off = [], guides, empty, onShow } = props;
-    const { provenUrl } = props;
+    const { renderMethods } = props;
     const shownGuides: Record<string, Guide | undefined> = {
         ...GUIDES,
         ...guides
@@ -60,7 +62,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
             {groupCopies(findings).map(({ message, fix, group }) => {
                 const [{ check, guide: name }] = group;
                 const guide = name && shownGuides[name];
-                const topics = provenUrl ? topicsFor(check, name) : [];
+                const topics = renderMethods ? topicsFor(check, name) : [];
                 return (
                     <NavLink
                         key={`${message} ${fix}`}
@@ -78,17 +80,9 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                             <>
                                 {guide && <GuideText guide={guide} />}
                                 {topics.map((topic) => (
-                                    <AppLink
-                                        key={topic}
-                                        href={`${provenUrl}?topic=${topic}`}
-                                        size="sm"
-                                        display="block"
-                                        pb="sm"
-                                    >
-                                        {m.asterMethodsOfTopic({
-                                            topic: TOPICS[topic]
-                                        })}
-                                    </AppLink>
+                                    <Fragment key={topic}>
+                                        {renderMethods?.(topic)}
+                                    </Fragment>
                                 ))}
                             </>
                         )}

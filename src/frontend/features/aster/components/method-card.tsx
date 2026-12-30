@@ -160,7 +160,9 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                                 />
                             )}
                         >
-                            {m.asterMethodOpen()}
+                            {file
+                                ? m.asterMethodOpenModel()
+                                : m.asterMethodOpen()}
                         </Button>
                     )}
                     {cadUrl && (

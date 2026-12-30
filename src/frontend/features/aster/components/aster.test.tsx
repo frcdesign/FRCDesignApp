@@ -94,6 +94,7 @@ const { openMethodForm } = await import("../open-method-forms");
 const { MethodForm } = await import("./method-form");
 const { MethodLibrary } = await import("./method-library");
 const { RobotMethods } = await import("./robot-methods");
+const { MethodLinks } = await import("./method-links");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
@@ -1036,6 +1037,24 @@ describe("proven methods", () => {
         screen.getByText("What it is");
         screen.getByText("What to weigh");
         expect(screen.queryByText("Why it worked")).toBeNull();
+    });
+
+    it("are linked to from guidance, each at the model that shows it", () => {
+        const queryClient = client();
+        const shown = { ...method, file: "Arm Drive.assembly.json" };
+        queryClient.setQueryData<MethodsOut>(methodsQueryKey(method.topic), {
+            methods: [shown],
+            canApprove: false
+        });
+        renderWithProviders(<MethodLinks topic="chain-tension" />, queryClient);
+        const linkOf = (text: RegExp) =>
+            screen.getByText(text).closest("a")!.getAttribute("href");
+        expect(linkOf(/Sliding idler .*2024/)).toBe(
+            "/aster/one?assembly=Arm+Drive.assembly.json"
+        );
+        expect(linkOf(/How teams did it/)).toBe(
+            "/aster/proven?topic=chain-tension"
+        );
     });
 
     it("are added from a file, but for those already there", async () => {
