@@ -13,7 +13,7 @@ import { forbiddenError, handledError } from "../../lib/api-error";
 import { type AppContext, getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
-import { agentSignInError, agentUserId, bearerOf } from "../agents/guards";
+import { agentSignInError, bearerOf, findAgent } from "../agents/guards";
 import { requireIdentified } from "../auth/guards";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
@@ -260,9 +260,9 @@ async function requireAgentPublisher(
     key: string,
     robot: string
 ): Promise<Publisher> {
-    const userId = await agentUserId(getDb(c.env.DB), key);
-    if (!userId) throw agentSignInError();
-    return requireManager(c, userId, robot);
+    const agent = await findAgent(getDb(c.env.DB), key);
+    if (!agent) throw agentSignInError();
+    return requireManager(c, agent.userId, robot);
 }
 
 /** A tab, signed in as whoever's agent asked for a publish, while it works on that. */

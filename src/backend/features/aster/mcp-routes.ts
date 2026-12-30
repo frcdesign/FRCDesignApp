@@ -22,7 +22,9 @@ import { designFileKey, filesId } from "./files";
 import { noDesignError, notManagedError } from "./guards";
 import { addJob, findJob, stateOf } from "./jobs";
 import type { FileChange, JobRequest } from "./jobs-contract";
+import { COMMENT_TOOLS } from "./mcp-comments";
 import INSTRUCTIONS from "./mcp-guide.md?raw";
+import { robotId as robot } from "./mcp-input";
 import {
     type DesignAccess,
     type DesignRow,
@@ -40,8 +42,6 @@ const LOOK_MS = 1000;
 const MAX_READ_LENGTH = 80_000;
 /** Letters of changed files in one job, as D1 holds 2 MB in a row. */
 const MAX_CHANGE_LENGTH = 1_000_000;
-
-const robot = z.string().describe("The robot's id, from list_robots");
 
 const fileChange: z.ZodType<FileChange, FileChange> = z.object({
     path: z
@@ -179,7 +179,8 @@ const TOOLS = {
         isReadOnly: true,
         run: async (c, { robot, job }) =>
             answerOf(c, await requireRobot(c, robot), job)
-    })
+    }),
+    ...COMMENT_TOOLS
 };
 
 export const asterMcpRoutes = getApp();

@@ -29,9 +29,10 @@ async function getExample(
 
 /** The one a route names, if it names one. */
 export function namedExample(
-    c: AppContext
+    c: AppContext,
+    id = getRequiredParam(c, "designId")
 ): Promise<DesignExample | undefined> {
-    return getExample(c, getRequiredParam(c, "designId"));
+    return getExample(c, id);
 }
 
 export function toExampleSummary(example: DesignExample): DesignSummary {

@@ -14,6 +14,8 @@ export interface CommentStore {
     pictureUrl: (comment: PlacedComment) => string;
     /** Whether a comment can ask for a proposal. */
     canPropose: boolean;
+    /** Whether an AI agent is told of new ones at once; absent where that isn't known. */
+    isHeard?: boolean;
     /** What was modeled for a comment; absent where proposals aren't kept. */
     proposalsFor?: (comment: PlacedComment) => CommentProposal[];
     /** The versions made for a comment, the oldest first; absent where there are none to look at. */

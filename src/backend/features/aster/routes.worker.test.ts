@@ -44,6 +44,7 @@ import {
 import { listComments } from "./comments";
 import type { MethodIn, MethodsOut, ProvenMethod } from "./methods-contract";
 import { filesOf, listFiles } from "./files";
+import { getClientRelay } from "../push/client-relay";
 import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
 import { designCommentMessages, designComments, designs } from "./schema";
 
@@ -1011,8 +1012,144 @@ describe("an AI agent", () => {
         const old = new Date(Date.now() - (WORKING_MINUTES + 1) * 60_000);
         await db.update(designComments).set({ workingAt: old });
         expect(await isWorking()).toBeUndefined();
+        expect(await workOn()).toBe(200);
+        await db.update(designComments).set({ workingAt: old });
         await post("maker", `${path}/${commentId}`, { status: "resolved" });
         expect(await workOn()).toBe(409);
+    });
+
+    it("has a comment to itself while it's on it", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        await connect("maker", "other");
+        const about = { file: "Robot.yaml", text: "Move it", parts: [] };
+        await post("maker", `/designs/${id}/comments`, about);
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        const route = `agent/robots/${id}/comments/${commentId}`;
+        const workOn = async (key: string, isAgain?: boolean) =>
+            (
+                await ask(
+                    key,
+                    `${route}/working`,
+                    jsonRequest("POST", { isAgain })
+                )
+            ).status;
+        const reply = async (key: string) =>
+            (await ask(key, route, jsonRequest("POST", { text: "Done" })))
+                .status;
+
+        const both = await Promise.all([workOn("key"), workOn("other")]);
+        expect(both.sort()).toEqual([200, 409]);
+        await db.update(designComments).set({ workingAt: null });
+        expect(await workOn("key")).toBe(200);
+        expect(await workOn("key")).toBe(409);
+        expect(await workOn("key", true)).toBe(200);
+        expect(await workOn("other", true)).toBe(409);
+        expect((await robotsOf("other")).robots[0].askedAt).toBeUndefined();
+        expect(await reply("other")).toBe(409);
+        expect(await reply("key")).toBe(200);
+        expect(await workOn("other")).toBe(200);
+    });
+
+    it("is told of a comment while it waits, but not of a note", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        await connect("outsider", "theirs");
+        const path = `/designs/${id}/comments`;
+        const about = { file: "Robot.yaml", text: "Move it", parts: [] };
+        const after = new Date(0).toISOString();
+        const wait = (key: string, seconds: number) =>
+            ask(
+                key,
+                `agent/robots/${id}/asked?after=${after}&seconds=${seconds}`
+            );
+        expect((await wait("theirs", 1)).status).toBe(404);
+
+        const waiting = wait("key", 30);
+        await vi.waitFor(async () => {
+            expect(await getClientRelay(env).isHeard(id)).toBe(true);
+        });
+        await post("maker", path, { ...about, type: "note" });
+        const told = Date.now();
+        await post("maker", path, about);
+        expect(await (await waiting).json()).toEqual({ isAsked: true });
+        expect(Date.now() - told).toBeLessThan(5000);
+
+        const [, asked] = await commentsFor("maker", id);
+        await post("maker", `${path}/${asked.id}`, { status: "resolved" });
+        expect(await (await wait("key", 0.2)).json()).toEqual({
+            isAsked: false
+        });
+        await vi.waitFor(async () => {
+            expect(await getClientRelay(env).isHeard(id)).toBe(false);
+        });
+    });
+
+    it("hears of a comment, takes it and answers it with nothing installed", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        const call = async (name: string, given: object, _meta?: object) => {
+            const params = { name, arguments: { robot: id, ...given }, _meta };
+            const body = {
+                jsonrpc: "2.0",
+                id: 1,
+                method: "tools/call",
+                params
+            };
+            const { headers, ...request } = jsonRequest("POST", body);
+            const answered = await ask("key", "agent/mcp", {
+                ...request,
+                headers: {
+                    ...(headers as Record<string, string>),
+                    Accept: "application/json, text/event-stream"
+                }
+            });
+            const text = await answered.text();
+            const last = text.trim().split("\ndata: ").at(-1)!;
+            const { result } = JSON.parse(last) as {
+                result: { content: { text: string }[]; isError?: boolean };
+            };
+            const [{ text: said }] = result.content;
+            return { said, isError: result.isError, text };
+        };
+        const waiting = call(
+            "wait_for_comments",
+            { minutes: 5 },
+            { progressToken: 7 }
+        );
+        await vi.waitFor(async () => {
+            expect(await getClientRelay(env).isHeard(id)).toBe(true);
+        });
+        const about = { file: "Robot.yaml", text: "Move it", parts: [] };
+        await post("maker", `/designs/${id}/comments`, about);
+        const { said, text } = await waiting;
+        expect(text).toContain("notifications/progress");
+        const { found, after } = JSON.parse(said) as {
+            found: { robot: string; comments: { id: string }[] }[];
+            after: string;
+        };
+        expect(found).toMatchObject([
+            { robot: id, comments: [{ messages: [{ text: "Move it" }] }] }
+        ]);
+        const comment = found[0].comments[0].id;
+        await call("start_comment", { comment });
+        expect(await call("start_comment", { comment })).toMatchObject({
+            isError: true
+        });
+        await call("answer_comment", { comment, text: "Moved" });
+        await call("add_comment", { text: "This may bend" });
+        expect(await commentsFor("maker", id)).toMatchObject([
+            { status: "open", messages: [{ by: "team" }, { by: "ai" }] },
+            { messages: [{ by: "ai", text: "This may bend" }] }
+        ]);
+        const nothing = await call("wait_for_comments", {
+            after,
+            minutes: 0.001
+        });
+        expect(JSON.parse(nothing.said)).toMatchObject({ found: [], after });
     });
 
     it("reaches nothing but its own routes", async () => {

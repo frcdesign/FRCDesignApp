@@ -1,15 +1,18 @@
 /** The robots hosted in Aster, and what their teams say about them. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type {
-    AgentProposal,
-    AgentRobotsOut,
-    NewProposalIn,
-    NewProposalOut,
-    NewDesignComment,
-    DesignCommentsOut,
-    DesignOut,
-    DesignProposalsOut
+import {
+    MAX_WAIT_SECONDS,
+    type AgentProposal,
+    type AgentRobotsOut,
+    type AskedOut,
+    type NewProposalIn,
+    type NewProposalOut,
+    type NewDesignComment,
+    type DesignCommentsOut,
+    type DesignOut,
+    type DesignProposalsOut,
+    type WorkOnIn
 } from "../../../src/backend/features/aster/contract.ts";
 import {
     answerOf,
@@ -147,6 +150,20 @@ export async function lookAtRobot(
     };
 }
 
+/** Waits until the team has asked something that's still to be answered, or the app has held on for long enough. */
+export function waitForAsked(
+    send: Send,
+    robot: string,
+    after: number,
+    atMostMs: number
+): Promise<AskedOut> {
+    const query = new URLSearchParams({
+        after: new Date(after).toISOString(),
+        seconds: String(Math.min(MAX_WAIT_SECONDS, Math.ceil(atMostMs / 1000)))
+    });
+    return ask(send, "GET", `${robotPath(robot)}/asked?${query.toString()}`);
+}
+
 /** Comments on parts of one of a robot's assemblies: the top one, unless it's named. */
 export async function commentOnRobot(
     send: Send,
@@ -255,12 +272,14 @@ export async function replyOnRobot(
 export async function workOnRobotComment(
     send: Send,
     robot: string,
-    id: string
+    id: string,
+    isAgain: boolean
 ): Promise<unknown> {
     const { comments } = await ask<DesignCommentsOut>(
         send,
         "POST",
-        `${robotPath(robot)}/comments/${encodeURIComponent(id)}/working`
+        `${robotPath(robot)}/comments/${encodeURIComponent(id)}/working`,
+        { isAgain } satisfies WorkOnIn
     );
     return brief(comments.find((each) => each.id === id)!);
 }

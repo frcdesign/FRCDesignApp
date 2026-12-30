@@ -335,16 +335,19 @@ open again without waiting for you: leave it until they say why.
 
 ### Listening for comments
 
-When the person asks you to watch for comments, answer them as they come:
+You're only told of a comment while `listen` is running, so once you've finished what you were asked on a robot, and you can run a
+command in the background, start it and say that you're listening. Don't if the person said not to. If you can't run it in the
+background, do it only when they ask.
 
-1. Run `robot listen <robot>`, or `assembly listen <file>` for the `view` page's, in the background if you can, so that you're
-   told when it ends. It ends once the team has written something you haven't answered, and gives those comments.
+1. Run `robot listen <robot>`, or `assembly listen <file>` for the `view` page's, so that you're told when it ends. It ends as soon
+   as the team has written something for an agent, and gives those comments. Notes, and what agents write, don't count.
 2. Answer each one as above, starting with `work-on`. `robot pull` first, then publish each change as you make it. Nobody may be
    watching, so for an `auto`, change only what's small and clear, and propose the rest.
 3. Run the command in `next`, which listens for what's written after those. With nothing new for an hour, or `--minutes`, it
    ends too: listen again unless the person has said to stop.
 
-Only one agent should listen to a robot, or each will answer.
+Others' agents may be listening to the same robot. `work-on` gives a comment to one agent, and is refused to the rest: leave that
+comment to whoever has it. If it takes you longer than 30 minutes, keep it with `work-on --again`.
 
 ## The file
 

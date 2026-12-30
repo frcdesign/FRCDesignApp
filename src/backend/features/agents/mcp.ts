@@ -8,6 +8,9 @@ import { ApiError, ApiErrorKind } from "../../lib/api-error";
 import type { AppContext } from "../../lib/context";
 import { describeError } from "../../lib/error-text";
 
+/** Under what clients and what sits between take for a dead connection. */
+const PROGRESS_MS = 15_000;
+
 /** The newest first, which is offered to a client that asks for one we don't have. */
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 
@@ -23,8 +26,25 @@ export interface McpTool<Input = unknown> {
     input: z.ZodType<Input>;
     /** Whether it changes nothing. */
     isReadOnly?: boolean;
-    /** Answers with text, or with what's written as JSON. */
-    run: (c: AppContext, input: Input) => Promise<unknown>;
+    /** Whether it can hold on past the minute or so that clients give a call, which it's told in `isLong`. */
+    canBeLong?: (input: Input) => boolean;
+    /** Answers with text, with a picture, or with what's written as JSON. */
+    run: (c: AppContext, input: Input, call: McpCall) => Promise<unknown>;
+}
+
+interface McpCall {
+    /** Ends once the client has gone, where that's known. */
+    signal?: AbortSignal;
+    /** Whether the client is kept on the line, so that it doesn't give up. */
+    isLong: boolean;
+}
+
+/** An answer's picture, a PNG, beside what's written as JSON. */
+export class McpPicture {
+    constructor(
+        readonly about: unknown,
+        readonly png: Uint8Array
+    ) {}
 }
 
 /** Keeps each tool's own type of input while it's written. */
@@ -104,7 +124,28 @@ export async function answerMcp(
                     `There's no tool ${String(name)}`
                 );
             }
-            return answer(await runTool(c, tool, given));
+            const token = progressToken(params);
+            const parsed = tool.input.safeParse(given);
+            if (!parsed.success) {
+                return answer(failed(z.prettifyError(parsed.error)));
+            }
+            if (
+                token !== undefined &&
+                tool.canBeLong?.(parsed.data) &&
+                c.req.header("Accept")?.includes("text/event-stream")
+            ) {
+                return keepOnLine(token, async (signal) => ({
+                    jsonrpc: "2.0",
+                    id,
+                    result: await runTool(c, tool, parsed.data, {
+                        signal,
+                        isLong: true
+                    })
+                }));
+            }
+            return answer(
+                await runTool(c, tool, parsed.data, { isLong: false })
+            );
         }
         default:
             return refuse(
@@ -117,14 +158,18 @@ export async function answerMcp(
 }
 
 /** What goes wrong in a tool is told to the agent as its answer, so that it can try again. */
-async function runTool(c: AppContext, tool: McpTool, given: unknown) {
-    const parsed = tool.input.safeParse(given);
-    if (!parsed.success) return failed(z.prettifyError(parsed.error));
+async function runTool(
+    c: AppContext,
+    tool: McpTool,
+    input: unknown,
+    call: McpCall
+) {
     try {
-        const result = await tool.run(c, parsed.data);
-        const text =
-            typeof result === "string" ? result : JSON.stringify(result);
-        return { content: [{ type: "text", text }] };
+        const result = await tool.run(c, input, call);
+        if (result instanceof McpPicture) {
+            return { content: [textOf(result.about), pictureOf(result.png)] };
+        }
+        return { content: [textOf(result)] };
     } catch (error) {
         if (
             error instanceof ApiError &&
@@ -137,8 +182,69 @@ async function runTool(c: AppContext, tool: McpTool, given: unknown) {
     }
 }
 
+function textOf(result: unknown) {
+    const text = typeof result === "string" ? result : JSON.stringify(result);
+    return { type: "text", text };
+}
+
+function pictureOf(png: Uint8Array) {
+    const data = Buffer.from(png).toString("base64");
+    return { type: "image", data, mimeType: "image/png" };
+}
+
 function failed(text: string) {
-    return { content: [{ type: "text", text }], isError: true };
+    return { content: [textOf(text)], isError: true };
+}
+
+function progressToken(params: Record<string, unknown>) {
+    const parsed = z
+        .object({ progressToken: z.union([z.string(), z.number()]) })
+        .safeParse(params._meta);
+    return parsed.data?.progressToken;
+}
+
+/** Answers as a stream that says it's still going until there's an answer, for clients that give up on silence. */
+function keepOnLine(
+    token: string | number,
+    run: (signal: AbortSignal) => Promise<object>
+): Response {
+    const gone = new AbortController();
+    const encoder = new TextEncoder();
+    let timer: ReturnType<typeof setInterval>;
+    const stream = new ReadableStream<Uint8Array>({
+        start: async (controller) => {
+            const send = (message: object) => {
+                const data = JSON.stringify(message);
+                controller.enqueue(
+                    encoder.encode(`event: message\ndata: ${data}\n\n`)
+                );
+            };
+            let progress = 0;
+            const stillGoing = () =>
+                send({
+                    jsonrpc: "2.0",
+                    method: "notifications/progress",
+                    params: { progressToken: token, progress: ++progress }
+                });
+            stillGoing();
+            timer = setInterval(stillGoing, PROGRESS_MS);
+            const answer = await run(gone.signal);
+            clearInterval(timer);
+            if (gone.signal.aborted) return;
+            send(answer);
+            controller.close();
+        },
+        cancel: () => {
+            clearInterval(timer);
+            gone.abort();
+        }
+    });
+    return new Response(stream, {
+        headers: {
+            "Content-Type": "text/event-stream",
+            "Cache-Control": "no-store"
+        }
+    });
 }
 
 function refuse(
