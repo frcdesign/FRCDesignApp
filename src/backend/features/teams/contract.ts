@@ -304,9 +304,10 @@ export function teamLabel(first: FirstTeam): string {
     return `${first.program} ${first.number} ${first.name}`.trimEnd();
 }
 
-/** `POST /api/teams/refresh-first`: the programs whose list couldn't be read, and why. */
+/** `POST /api/teams/refresh-first`: what kept a program's list from being read. */
 export interface FirstRefreshOut {
-    withoutKey: Program[];
+    /** The names of the settings the environment lacks. */
+    missing: string[];
     /** FIRST refused its key. */
     refused: Program[];
     failed: Program[];

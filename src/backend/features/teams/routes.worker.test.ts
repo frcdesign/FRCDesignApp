@@ -905,7 +905,7 @@ describe("refreshFirstTeams", () => {
 
         // FTC has no credentials here, so only FRC's two pages.
         expect(result).toEqual({
-            withoutKey: [Program.FTC],
+            missing: ["FIRST_FTC_API_USERNAME", "FIRST_FTC_API_TOKEN"],
             refused: [],
             failed: []
         });
@@ -938,7 +938,7 @@ it("says whose key FIRST refused, and still reads the other's list", async () =>
         FIRST_FTC_API_TOKEN: "token"
     });
     expect(result).toEqual({
-        withoutKey: [],
+        missing: [],
         refused: [Program.FRC],
         failed: []
     });
