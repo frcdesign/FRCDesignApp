@@ -93,6 +93,7 @@ const BUILDERS = {
         "buildBreakBeamEmitter3" : buildBreakBeamEmitter3,
         "buildBreakBeamReceiver3" : buildBreakBeamReceiver3,
         "buildThroughBoreEncoder" : buildThroughBoreEncoder,
+        "buildWcpThroughBoreEncoder" : buildWcpThroughBoreEncoder,
         "buildPigeon" : buildPigeon
     };
 

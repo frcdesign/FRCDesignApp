@@ -161,6 +161,14 @@ const MEASURED: Record<string, Measured> = {
         holes: [[19.73, 16], [-19.73, -16]],
         isSlotted: true
     },
+    // Web-WCP-1655.pdf
+    wcpThroughBoreEncoder: {
+        low: [-12.7, -12.7, 0],
+        high: [46.03, 12.7, 15.875],
+        diameter: 4.978,
+        holes: [[25.4, 0]],
+        height: 7
+    },
     // CTRE's Pigeon 2.0 guide, with its wires' sleeves
     pigeon: {
         low: [-22.48, -22.48, 0],

@@ -16,7 +16,7 @@ import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
 import { listedPartNumber } from "../core/lib/pages.ts";
-import { CANIVORE_LABEL, CANRANGE_LABEL, PIGEON_LABEL } from "./lib/ctreArt.ts";
+import { CANIVORE_LABEL, CANRANGE_LABEL, PIGEON_LABEL, THROUGH_BORE_LABEL } from "./lib/ctreArt.ts";
 import { LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
 import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
@@ -611,6 +611,25 @@ export const SENSORS: Device[] = [
         terminals: [{ id: "wires", name: "6-pin JST PH plug", at: [0, -36.1, 8.5], out: [0, -1, 0] }],
         // Its ears' slots, at their far ends: 2 in apart, as its drawing gives
         holes: { spec: clearance(5, "#10"), at: [[19.73, 16], [-19.73, -16]], from: 0, length: 5 }
+    },
+    {
+        id: "WCP_THROUGH_BORE_ENCODER",
+        studio: "wcpThroughBoreEncoder",
+        tab: "WCP ThroughBore",
+        name: 'WCP ThroughBore Powered by CANcoder (1/2" Hex)',
+        vendor: "WCP",
+        partNumber: "WCP-1655",
+        url: "https://wcproducts.com/products/wcp-1655",
+        builder: "buildWcpThroughBoreEncoder",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.0265,
+        terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [46.03, 0, 10.5], out: [1, 0, 0] }],
+        // Between its hex pockets
+        holes: { spec: clearance(4.978, "#10"), at: [[25.4, 0]], from: 4.763, length: 4.763 },
+        decals: { label: { art: THROUGH_BORE_LABEL, on: { origin: [0, 12.7, 7.938], across: [-1, 0, 0], out: [0, 1, 0] } } }
     },
     ...breakBeam(5, "2168", 500, 12.5),
     ...breakBeam(3, "2167", 250, 11.5),
