@@ -35,7 +35,8 @@ import {
 import { listComments } from "./comments";
 import type { MethodIn, MethodsOut, ProvenMethod } from "./methods-contract";
 import { filesOf, listFiles } from "./files";
-import { designCommentMessages, designs } from "./schema";
+import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
+import { designCommentMessages, designComments, designs } from "./schema";
 
 /** The app's static files, by path; any other is answered with `index.html`. */
 const assets: Record<string, Response> = {};
@@ -909,6 +910,43 @@ describe("an AI agent", () => {
         expect(await askedAt()).toBeUndefined();
     });
 
+    it("shows which comment it's on until it answers, or has long said nothing", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        await connect("outsider", "theirs");
+        const path = `/designs/${id}/comments`;
+        const about = { file: "Robot.yaml", text: "Move it", parts: [] };
+        await post("maker", path, about);
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        const route = `robots/${id}/comments/${commentId}`;
+        const workOn = async (key = "key") =>
+            (await ask(key, `agent/${route}/working`, { method: "POST" }))
+                .status;
+        const isWorking = async () =>
+            (await commentsFor("maker", id))[0].isWorking;
+
+        expect(await isWorking()).toBeUndefined();
+        expect(await workOn("theirs")).toBe(404);
+        expect(await workOn()).toBe(200);
+        expect(await isWorking()).toBe(true);
+        await post("maker", `${path}/${commentId}`, { text: "By 1 in" });
+        expect(await isWorking()).toBe(true);
+        await ask(
+            "key",
+            `agent/${route}`,
+            jsonRequest("POST", { text: "Moved" })
+        );
+        expect(await isWorking()).toBeUndefined();
+
+        expect(await workOn()).toBe(200);
+        const old = new Date(Date.now() - (WORKING_MINUTES + 1) * 60_000);
+        await db.update(designComments).set({ workingAt: old });
+        expect(await isWorking()).toBeUndefined();
+        await post("maker", `${path}/${commentId}`, { status: "resolved" });
+        expect(await workOn()).toBe(409);
+    });
+
     it("reaches nothing but its own routes", async () => {
         const { id } = await create();
         await connect("admin", "key");
@@ -972,6 +1010,8 @@ describe("an AI agent", () => {
         const old = new Date(Date.now() - (AGENT_KEY_DAYS + 1) * 86_400_000);
         await db.update(agentKeys).set({ lastUsedAt: old });
         expect((await ask("key", "agent/robots")).status).toBe(401);
+        const listed = await as("member").request("/api/agents", {}, env);
+        expect(await listed.json()).toEqual({ agents: [] });
         expect(await connect("member", "key")).toBe(204);
         expect((await ask("key", "agent/robots")).status).toBe(200);
         expect(await connect("outsider", "key")).toBe(409);

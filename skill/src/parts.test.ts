@@ -416,6 +416,12 @@ describe("a hosted robot", () => {
         expect(parts).toEqual(["Arm/Plate"]);
         expect(readFileSync(picture, "utf-8")).toBe("png");
 
+        await run("robot", "work-on", "bot", "one");
+        expect(asked.at(-1)).toEqual([
+            "POST",
+            "agent/robots/bot/comments/one/working",
+            undefined
+        ]);
         await run("robot", "reply", "bot", "one", "1/4 in now", "--resolve");
         expect(asked.at(-1)).toEqual([
             "POST",
@@ -458,6 +464,7 @@ describe("a hosted robot", () => {
         const listen = ["robot", "listen", "bot", "--out", config];
         expect(await run(...listen)).toMatchObject({
             needReply: 1,
+            beforeAnswering: expect.stringContaining("work-on"),
             comments: [{ id: "one", needsReply: true }],
             next: expect.stringContaining("--after 2026-01-01T")
         });

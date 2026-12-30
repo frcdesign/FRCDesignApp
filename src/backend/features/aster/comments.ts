@@ -1,10 +1,12 @@
 /** What's said about hosted robots and the examples: words in D1, and pictures in R2 apart from the robot's files, which publishing clears. */
-import { asc, count, eq, ne } from "drizzle-orm";
+import { and, asc, count, eq, ne } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import {
     type Author,
     type CommentMessage,
+    isStillWorking,
     isTeamsToResolve,
+    NOT_OPEN,
     type PlacedComment,
     TEAMS_TO_RESOLVE
 } from "../../../../skill/src/assembly/comment.ts";
@@ -88,7 +90,8 @@ export async function listComments(
         .orderBy(asc(designCommentMessages.id));
     const comments = new Map<string, PlacedComment>();
     for (const { comment, message, name } of rows) {
-        const { id, file, status, type, about, hasPicture } = comment;
+        const { id, file, status, type, about, hasPicture, workingAt } =
+            comment;
         const found = comments.get(id) ?? {
             ...about,
             id,
@@ -96,6 +99,11 @@ export async function listComments(
             status,
             type,
             hasPicture,
+            isWorking:
+                (status === "open" &&
+                    workingAt !== null &&
+                    isStillWorking(workingAt)) ||
+                undefined,
             messages: [] as CommentMessage[]
         };
         found.messages.push({
@@ -194,10 +202,14 @@ export async function replyTo(
             throw handledError(TEAMS_TO_RESOLVE, HttpStatus.CONFLICT);
         }
     }
-    const update = db
-        .update(designComments)
-        .set({ status: status ?? comment.status })
-        .where(eq(designComments.id, comment.id));
+    // One written while someone else resolves it leaves it resolved
+    const update =
+        by === "ai" || status
+            ? db
+                  .update(designComments)
+                  .set({ status, workingAt: null })
+                  .where(eq(designComments.id, comment.id))
+            : undefined;
     if (text === undefined) {
         await update;
         return;
@@ -222,8 +234,19 @@ export async function replyTo(
         extras: extras.parts || extras.options ? extras : undefined,
         version: newestNumber(comment.designId)
     });
-    // One written while someone else resolves it leaves it resolved
-    await (status === undefined ? message : db.batch([message, update]));
+    await (update ? db.batch([message, update]) : message);
+}
+
+/** Shows a robot's team that an AI is on a comment, until it answers. */
+export async function workOn(db: Db, { id }: CommentRow): Promise<void> {
+    const working = await db
+        .update(designComments)
+        .set({ workingAt: new Date() })
+        .where(
+            and(eq(designComments.id, id), eq(designComments.status, "open"))
+        )
+        .returning({ id: designComments.id });
+    if (!working.length) throw handledError(NOT_OPEN, HttpStatus.CONFLICT);
 }
 
 export async function openPicture(

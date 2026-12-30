@@ -10,13 +10,7 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import {
-    type Icon,
-    LightbulbIcon,
-    PlusIcon,
-    RobotIcon,
-    SparkleIcon
-} from "@phosphor-icons/react";
+import { LightbulbIcon, PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { DesignSummary } from "@backend/features/aster/contract";
@@ -71,19 +65,8 @@ export function DesignList(): ReactNode {
                     <Title order={3}>{m.asterYours()}</Title>
                     {!needsSignIn && (
                         <Group gap="xs">
-                            <LinkButton
-                                label={m.asterMethods()}
-                                icon={LightbulbIcon}
-                                to={PROVEN_URL}
-                            />
-                            {teams.length > 0 && (
-                                <LinkButton
-                                    label={m.asterAgents()}
-                                    icon={SparkleIcon}
-                                    to="/aster/connect"
-                                />
-                            )}
-                            {mine.length > 0 && teams.length > 0 && newRobot}
+                            <MethodsButton />
+                            {teams.length > 0 && mine.length > 0 && newRobot}
                         </Group>
                     )}
                 </Group>
@@ -121,35 +104,28 @@ export function DesignList(): ReactNode {
     );
 }
 
-interface LinkButtonProps {
-    label: string;
-    icon: Icon;
-    to: string;
-}
-
-function LinkButton(props: LinkButtonProps): ReactNode {
-    const { label, icon: LinkIcon, to } = props;
+function MethodsButton(): ReactNode {
     const isNarrow = useIsNarrow();
     // Its words would wrap the title beside it
     if (isNarrow) {
         return (
             <ActionIcon
-                title={label}
+                title={m.asterMethods()}
                 variant="default"
                 size="input-sm"
-                renderRoot={(others) => <Link to={to} {...others} />}
+                renderRoot={(others) => <Link to={PROVEN_URL} {...others} />}
             >
-                <LinkIcon size={IconSize.CONTROL} />
+                <LightbulbIcon size={IconSize.CONTROL} />
             </ActionIcon>
         );
     }
     return (
         <Button
             variant="default"
-            leftSection={<LinkIcon />}
-            renderRoot={(others) => <Link to={to} {...others} />}
+            leftSection={<LightbulbIcon />}
+            renderRoot={(others) => <Link to={PROVEN_URL} {...others} />}
         >
-            {label}
+            {m.asterMethods()}
         </Button>
     );
 }

@@ -14,6 +14,7 @@ import {
 } from "@backend/features/auth/access-level";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
+import type { AgentsOut } from "@backend/features/agents/contract";
 import type {
     OpenedProposal,
     DesignOut,
@@ -92,6 +93,7 @@ const { designQueryKey, designsQueryKey, methodsQueryKey } =
 const { openMethodForm } = await import("../open-method-forms");
 const { MethodForm } = await import("./method-form");
 const { MethodLibrary } = await import("./method-library");
+const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
 const { AsterNavbar } = await import("./aster-navbar");
@@ -207,6 +209,47 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
         "Settings"
     ]);
     vi.mocked(window.matchMedia).mockRestore();
+});
+
+describe("the navbar's AI button", () => {
+    const renderNavbar = (agents: AgentsOut["agents"], signedIn = true) => {
+        const queryClient = client(signedIn);
+        queryClient.setQueryData<AgentsOut>(agentsQueryKey, { agents });
+        renderWithProviders(
+            <ModalsProvider>
+                <AsterNavbar />
+            </ModalsProvider>,
+            queryClient
+        );
+    };
+
+    it("shows how to connect one, for the site it's opened on", async () => {
+        renderNavbar([]);
+        await userEvent.click(
+            screen.getByRole("button", { name: "Connect AI" })
+        );
+        await screen.findByText("Set up your AI agent");
+        screen.getByDisplayValue("/plugin install frcdesign@frcdesign");
+        screen.getByDisplayValue(
+            `Sign in to FRCDesignApp with --app ${window.location.origin}`
+        );
+        await userEvent.click(screen.getByText("Codex"));
+        screen.getByDisplayValue(/^codex plugin/);
+    });
+
+    it("says when one is connected, and lists it", async () => {
+        renderNavbar([{ id: "a", name: "Laptop", lastUsedAt: 0 }]);
+        await userEvent.click(
+            screen.getByRole("button", { name: "AI connected" })
+        );
+        await screen.findByText("Laptop");
+        screen.getByText("Connect another agent");
+    });
+
+    it("isn't there for somebody signed out", () => {
+        renderNavbar([], false);
+        expect(screen.queryByText("Connect AI")).toBeNull();
+    });
 });
 
 it("makes a robot, then shows its key and page", async () => {
@@ -963,6 +1006,8 @@ describe("proven methods", () => {
         at: "2026-01-01T00:00:00.000Z"
     };
     const renderLibrary = (canApprove: boolean) => {
+        // Read again after a change, which another test's answers would break
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const queryClient = client();
         queryClient.setQueryData<MethodsOut>(methodsQueryKey(undefined), {
             methods: [method],

@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "f79e24a0-8acb-4b9f-9a6e-8a04bcbc0410",
+    "id": "511e9a83-7818-4b14-a8a7-3da13df6ef67",
     "prevId": "f7bcaa28-269f-4653-bc14-5e13544f1652",
     "tables": {
         "configurations": {
@@ -3109,6 +3109,13 @@
                     "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
+                },
+                "working_at": {
+                    "name": "working_at",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
                 }
             },
             "indexes": {
@@ -3119,121 +3126,6 @@
                 }
             },
             "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "design_methods": {
-            "name": "design_methods",
-            "columns": {
-                "id": {
-                    "name": "id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "design_id": {
-                    "name": "design_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "topic": {
-                    "name": "topic",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "title": {
-                    "name": "title",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "works": {
-                    "name": "works",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "change": {
-                    "name": "change",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "url": {
-                    "name": "url",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "file": {
-                    "name": "file",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "picture": {
-                    "name": "picture",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "written_by": {
-                    "name": "written_by",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "written_at": {
-                    "name": "written_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "approved_by": {
-                    "name": "approved_by",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "design_methods_design_idx": {
-                    "name": "design_methods_design_idx",
-                    "columns": ["design_id"],
-                    "isUnique": false
-                },
-                "design_methods_topic_idx": {
-                    "name": "design_methods_topic_idx",
-                    "columns": ["topic"],
-                    "isUnique": false
-                }
-            },
-            "foreignKeys": {
-                "design_methods_design_id_designs_id_fk": {
-                    "name": "design_methods_design_id_designs_id_fk",
-                    "tableFrom": "design_methods",
-                    "tableTo": "designs",
-                    "columnsFrom": ["design_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
             "compositePrimaryKeys": {},
             "uniqueConstraints": {},
             "checkConstraints": {}
@@ -3291,54 +3183,6 @@
                     "tableFrom": "design_proposals",
                     "tableTo": "designs",
                     "columnsFrom": ["id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "design_records": {
-            "name": "design_records",
-            "columns": {
-                "design_id": {
-                    "name": "design_id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "season": {
-                    "name": "season",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "results": {
-                    "name": "results",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "cad_url": {
-                    "name": "cad_url",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {},
-            "foreignKeys": {
-                "design_records_design_id_designs_id_fk": {
-                    "name": "design_records_design_id_designs_id_fk",
-                    "tableFrom": "design_records",
-                    "tableTo": "designs",
-                    "columnsFrom": ["design_id"],
                     "columnsTo": ["id"],
                     "onDelete": "cascade",
                     "onUpdate": "no action"

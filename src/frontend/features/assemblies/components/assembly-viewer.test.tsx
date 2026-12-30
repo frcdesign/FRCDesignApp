@@ -718,6 +718,34 @@ it("shows a comment's parts and replies, and resolves it", async () => {
     );
 });
 
+it("shows that an AI is on a comment, opened or not", () => {
+    const comment: PlacedComment = {
+        id: "abcdefgh",
+        file: "robot.assembly.json",
+        status: "open",
+        type: "change",
+        parts: [],
+        hasPicture: false,
+        isWorking: true,
+        messages: [
+            { by: "team", at: "2026-12-01T12:00:00.000Z", text: "Too thin" }
+        ]
+    };
+    show([], {
+        comments: [comment],
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    fireEvent.click(screen.getByText("Comments"));
+    const spinners = () => document.querySelectorAll(".mantine-Loader-root");
+    expect(spinners()).toHaveLength(1);
+    fireEvent.click(screen.getByText("Too thin"));
+    screen.getByText("AI is working on this");
+    expect(spinners()).toHaveLength(1);
+});
+
 it("marks what's gone from a comment, and highlights the rest again once let go of", async () => {
     const comment: PlacedComment = {
         id: "abcdefgh",

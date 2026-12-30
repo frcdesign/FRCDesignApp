@@ -111,7 +111,9 @@ export const designComments = sqliteTable(
         about: text("about", { mode: "json" })
             .$type<Omit<NewComment, "text" | "type">>()
             .notNull(),
-        hasPicture: integer("has_picture", { mode: "boolean" }).notNull()
+        hasPicture: integer("has_picture", { mode: "boolean" }).notNull(),
+        // When an AI last said it was on it. Null once it answers.
+        workingAt: integer("working_at", { mode: "timestamp_ms" })
     },
     (t) => [index("design_comments_design_idx").on(t.designId)]
 );
