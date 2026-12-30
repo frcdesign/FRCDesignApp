@@ -10,8 +10,7 @@ import {
     decodePng,
     encodePng,
     pngOf,
-    pngSize,
-    withDensity
+    pngSize
 } from "../../../../fs/src/util/png.ts";
 import { fromBase64 } from "../../../../skill/src/assembly/mesh-pack.ts";
 
@@ -286,8 +285,25 @@ export interface FusionDecal {
     transform: number[];
 }
 
-/** Fusion sizes an image by its pixels' density; this is what it takes one without any to be. */
-const PIXELS_PER_METER = 96 / 0.0254;
+/** 96 to the inch: what Fusion takes an image to be when it doesn't say. */
+const PIXELS_PER_METER = 3780;
+
+/** A PNG's `pHYs` chunk saying {@link PIXELS_PER_METER}, checksum and all. */
+const DENSITY_CHUNK = [
+    0x00, 0x00, 0x00, 0x09, 0x70, 0x48, 0x59, 0x73, 0x00, 0x00, 0x0e, 0xc4,
+    0x00, 0x00, 0x0e, 0xc4, 0x01, 0x95, 0x2b, 0x0e, 0x1b
+];
+
+/** Past a PNG's signature and header, where `pHYs` may go. */
+const HEADER_END = 33;
+
+function withDensity(png: Uint8Array): Uint8Array {
+    return Uint8Array.from([
+        ...png.subarray(0, HEADER_END),
+        ...DENSITY_CHUNK,
+        ...png.subarray(HEADER_END)
+    ]);
+}
 
 function toFusion(decal: PlacedDecal): FusionDecal {
     const [pixelsWide, pixelsHigh] = pngSize(decal.image);
@@ -301,7 +317,7 @@ function toFusion(decal: PlacedDecal): FusionDecal {
         point
     ];
     return {
-        image: base64(withDensity(decal.image, Math.round(PIXELS_PER_METER))),
+        image: base64(withDensity(decal.image)),
         point,
         transform: [
             ...[0, 1, 2].flatMap((row) => columns.map((column) => column[row])),

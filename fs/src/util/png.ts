@@ -53,22 +53,6 @@ export function encodePng({ width, height, rgba }: Pixels): Uint8Array {
     return out;
 }
 
-/** A PNG saying how large its pixels print, for programs that size an image by it. It mustn't say so already. */
-export function withDensity(png: Uint8Array, pixelsPerMeter: number): Uint8Array {
-    const data = new Uint8Array(9);
-    const view = new DataView(data.buffer);
-    view.setUint32(0, pixelsPerMeter);
-    view.setUint32(4, pixelsPerMeter);
-    data[8] = 1; // The unit is the meter
-    const density = chunk("pHYs", data);
-    const headerEnd = SIGNATURE.length + 25;
-    const out = new Uint8Array(png.length + density.length);
-    out.set(png.subarray(0, headerEnd));
-    out.set(density, headerEnd);
-    out.set(png.subarray(headerEnd), headerEnd + density.length);
-    return out;
-}
-
 /** A PNG's width and height, from its header alone. */
 export function pngSize(png: Uint8Array): [number, number] {
     if (SIGNATURE.some((byte, i) => png[i] !== byte)) throw new Error("It isn't a PNG");

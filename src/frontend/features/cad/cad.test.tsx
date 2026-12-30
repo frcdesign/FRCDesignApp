@@ -318,7 +318,7 @@ describe("cadDecals", () => {
     it("sizes Fusion's in centimeters, from an image 96 pixels to the inch", () => {
         const [decal] = cadDecals(CadHost.FUSION, flatMesh()) as FusionDecal[];
         // 40 pixels are 40 mm, and at 96 to the inch would be 10.58 mm
-        const scale = 96 / 25.4;
+        const scale = 3.78;
         expect(decal.transform).toEqual(
             close([
                 ...[0, scale, 0, 11],
