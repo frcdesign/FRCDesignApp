@@ -1,0 +1,31 @@
+Generated from bevelGears.fs by `fs gen` -- DO NOT EDIT
+
+Bevel gear
+==========
+A bevel gear, standing on its back.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | ThriftyBot
+    Bore: 1/2 in hex | 3/8 in hex | 3/8 in rounded hex | 1 in round | 3/4 in round | 8 mm keyed
+    Teeth:
+        | 15T Aluminum (12 DP, 1:1)
+        | 15T Steel (12 DP, 1:1)
+        | 15T Steel (12 DP, 2:1)
+        | 15T Steel (12 DP, 3:1)
+        | 15T Steel (1.5 Module, 3:1)
+        | 15T Steel (1.25 Module, 3:1, v1)
+        | 15T Steel (1.25 Module, 3:1, v2)
+        | 20T Steel (1.5 Module, 1:1)
+        | 20T Steel (1.25 Module, 1:1)
+        | 20T Steel (1.25 Module, 2:1)
+        | 30T Aluminum (12 DP, 2:1)
+        | 30T Steel (12 DP, 2:1)
+        | 40T Steel (1.25 Module, 2:1)
+        | 45T Aluminum (12 DP, 3:1)
+        | 45T Aluminum (1.5 Module, 3:1)
+        | 45T Steel (12 DP, 3:1)
+        | 45T Steel (1.5 Module, 3:1)
+        | 45T Steel (1.25 Module, 3:1)
+        | 45T Steel (1.25 Module, 3:1, v1)
+        | 45T Steel (1.25 Module, 3:1, v2)

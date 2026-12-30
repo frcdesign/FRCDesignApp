@@ -421,6 +421,20 @@ folder = "gears"
 definition = "gearTables.ts"
 frontend = "frcdesignlib-gears"
 
+# WCP's, AndyMark's and The Thrifty Bot's bevel gears
+[parts.bevelGears]
+title = "Bevel Gears"
+folder = "bevelGears"
+definition = "bevelGearTables.ts"
+frontend = "frcdesignlib-gears"
+
+# WCP's gear racks, whole or cut to length
+[parts.gearRacks]
+title = "Gear Racks"
+folder = "gearRacks"
+definition = "gearRackTables.ts"
+frontend = "frcdesignlib-gears"
+
 # WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys
 [parts.pulleys]
 title = "Pulleys"

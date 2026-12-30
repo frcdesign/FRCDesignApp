@@ -35,10 +35,12 @@ class Places<T> {
     }
 }
 
-/** A function called once, when its answer's first wanted. */
-/** How many solids are united all at once */
+/** How many solids are united all at once, or tools are cut in groups */
 const MANY = 8;
+/** How many tools are cut at once, where there are many: a group that fails is cut one at a time */
+const GROUP = 15;
 
+/** A function called once, when its answer's first wanted. */
 function lazy<T>(find: () => T): () => T {
     let found: { value: T } | undefined;
     return () => (found ??= { value: find() }).value;
@@ -195,6 +197,12 @@ class History {
         return solid;
     }
 
+    cutTogether(solid: number, tools: readonly number[]): number {
+        const { solid: cut, origins } = this.model.solids.cutAll(solid, tools);
+        this.stand(origins);
+        return cut;
+    }
+
     /** A solid made by changing `from`, whose faces then stand for those of its they came from. */
     changed(from: number, solid: number): number {
         this.stand(this.model.solids.origins(solid, [from]));
@@ -310,8 +318,18 @@ function combine(model: GeometryModel, op: FeatureId, kind: BooleanKind, group: 
     const solids = group.map((body) => body.shape!.solid!);
     // Each step of a boolean costs as much as what's made so far has faces, so many are done at once
     const together = kind === "UNION" && solids.length >= MANY;
-    const inTurn = () => solids.reduce((made, each) => history.boolean(kind, made, each));
-    const solid = together ? attempt(() => history.together(solids)) ?? inTurn() : inTurn();
+    const inTurn = (some: readonly number[]) => some.reduce((made, each) => history.boolean(kind, made, each));
+    const inGroups = () => {
+        let made = solids[0]!;
+        for (let i = 1; i < solids.length; i += GROUP) {
+            const tools = solids.slice(i, i + GROUP);
+            const from = made;
+            made = attempt(() => history.cutTogether(from, tools)) ?? inTurn([from, ...tools]);
+        }
+        return made;
+    };
+    const cut = kind === "SUBTRACTION" && solids.length > MANY;
+    const solid = cut ? inGroups() : (together ? attempt(() => history.together(solids)) : undefined) ?? inTurn(solids);
     const pieces = model.solids.pieces(solid);
     // A subtraction's tools are the caller's to remove, once every target is cut
     replace(model, op, pieces, history, keep, kind === "SUBTRACTION" ? [] : group);
