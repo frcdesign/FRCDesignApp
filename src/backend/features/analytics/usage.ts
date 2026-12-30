@@ -99,7 +99,9 @@ export enum UseSource {
     /** Imported from the legacy app's log, which never recorded where a use started. */
     UNKNOWN = "unknown",
     /** An edit, which inserts each copy it changes again; see `features/edit-parts`. */
-    EDIT = "edit"
+    EDIT = "edit",
+    /** An AI agent, downloading for whoever connected it. */
+    AGENT = "agent"
 }
 
 /** What a client may send: the import is the only writer of `UNKNOWN`. */

@@ -17,7 +17,7 @@ import { byPartNumber, find } from "./find.ts";
 import { chosen, getPart } from "./get.ts";
 import { findPart, type PartLibrary, recordOf } from "./library.ts";
 import { format } from "./format.ts";
-import { command } from "./main.ts";
+import { command, type Installed } from "./main.ts";
 import { options } from "./options.ts";
 
 // Building parts takes a CI machine far longer, as in the fs project
@@ -524,5 +524,161 @@ describe("a hosted robot", () => {
         await expect(
             run("robot", "diff", "bot", "--from", "first")
         ).rejects.toThrow("A version is a number");
+    });
+});
+
+describe("the library's parts in Onshape", () => {
+    const APP = "http://localhost:2";
+    const pulley = {
+        id: "pulley",
+        elementId: "e1",
+        microversionId: "m1",
+        groupId: "pulleys",
+        name: "HTD Pulley",
+        vendors: ["AM"],
+        isVisible: true,
+        isGenerated: false,
+        isConfigurable: true
+    };
+    const parameters = [
+        {
+            id: "teeth",
+            name: "Tooth Count",
+            type: "enum",
+            default: "t18",
+            options: [
+                { id: "t18", name: "18T" },
+                { id: "t24", name: "24T" }
+            ],
+            optionConditions: []
+        },
+        {
+            id: "width",
+            name: "Width",
+            type: "quantity",
+            default: "9 mm",
+            quantityType: "LENGTH",
+            defaultValue: 9,
+            min: 1,
+            max: 50,
+            unit: "millimeter"
+        }
+    ];
+    let folder: string;
+    let isAllowed: boolean;
+    let sent: [string, unknown][];
+
+    beforeEach(() => {
+        folder = mkdtempSync(join(tmpdir(), "frcdesign-"));
+        vi.stubEnv("FRCDESIGN_CONFIG_DIR", join(folder, "config"));
+        vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true });
+        isAllowed = true;
+        sent = [];
+        let looks = 0;
+        const answer = (path: string): Response => {
+            if (path.startsWith("library-version/")) {
+                return Response.json({ version: 7 });
+            }
+            if (path.startsWith("library-data/")) {
+                const screw = {
+                    ...pulley,
+                    id: "screw",
+                    name: "Screw",
+                    isGenerated: true
+                };
+                return Response.json({
+                    groups: { pulleys: { name: "Pulleys" } },
+                    insertables: { pulley, screw }
+                });
+            }
+            if (path.startsWith("configuration/")) {
+                return Response.json({ parameters, records: [] });
+            }
+            if (!isAllowed) {
+                return Response.json({ message: "No" }, { status: 401 });
+            }
+            if (path.endsWith("/file")) return new Response("ISO-10303-21;");
+            return Response.json(
+                path.includes("/insertable/")
+                    ? { translationId: "tr" }
+                    : { state: looks++ ? "done" : "active" }
+            );
+        };
+        vi.stubGlobal("fetch", (url: string, init: RequestInit) => {
+            const path = url.replace(`${APP}/api/`, "");
+            if (path.startsWith("agent/")) {
+                sent.push([path, init.body && JSON.parse(init.body as string)]);
+            }
+            return Promise.resolve(answer(path));
+        });
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+        vi.unstubAllEnvs();
+        rmSync(folder, { recursive: true });
+    });
+
+    const run = async (...words: string[]) => {
+        const answer = command(
+            ["library", ...words, "--app", APP, "--out", folder],
+            { library } as Installed
+        );
+        const settled = answer.then(
+            () => undefined,
+            () => undefined
+        );
+        await Promise.race([settled, vi.advanceTimersByTimeAsync(60_000)]);
+        return (await answer) as Record<string, unknown> & {
+            files: { step: string };
+        };
+    };
+
+    it("finds parts, and what's left to choose", async () => {
+        expect(await run("find", "htd", "am")).toMatchObject({
+            found: 1,
+            parts: [{ part: "pulley", isInPlugin: false }]
+        });
+        expect(
+            await run("options", "htd pulley", "tooth count=24t")
+        ).toMatchObject({
+            choices: { "Tooth Count": "24T" },
+            defaulted: ["Width"],
+            inputs: [{ options: ["18T", "24T"] }, { input: "Width" }]
+        });
+        await expect(run("options", "pulley", "teeth=30T")).rejects.toThrow(
+            "Tooth Count=30T isn't one of 18T, 24T"
+        );
+        await expect(run("options", "pulley", "bore=1")).rejects.toThrow(
+            "no input bore"
+        );
+        expect(sent).toEqual([]);
+    });
+
+    it("downloads one in what's chosen, and never the same one twice", async () => {
+        const first = await run("download", "pulley", "teeth=24T");
+        expect(readFileSync(first.files.step, "utf8")).toBe("ISO-10303-21;");
+        expect(first.onshapeCalls).toBe(5);
+        expect(sent.map(([path]) => path)).toEqual([
+            "agent/step-export/insertable/pulley",
+            "agent/step-export/tr",
+            "agent/step-export/tr",
+            "agent/step-export/tr/file"
+        ]);
+        expect(sent[0][1]).toEqual({
+            selection: { teeth: "t24", width: "9 mm" }
+        });
+        const again = await run("download", "pulley", "teeth=24T");
+        expect(again).toMatchObject({ files: first.files, onshapeCalls: 0 });
+        expect(sent).toHaveLength(4);
+        await expect(run("download", "screw")).rejects.toThrow("find and get");
+    });
+
+    it("says how a person allows it", async () => {
+        isAllowed = false;
+        expect(await run("download", "pulley")).toMatchObject({
+            allowed: false,
+            url: expect.stringContaining(`${APP}/aster/connect?key=`) as string
+        });
     });
 });

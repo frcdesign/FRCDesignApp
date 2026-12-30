@@ -276,7 +276,10 @@ the app makes of them.
   of a public document answer without credentials, but a translation doesn't
   ("Unauthenticated API request", 401) — _observed_. Listing a public or
   link-shared document's tabs is one of them: `fs` lists them so —
-  _observed_.
+  _observed_. A public version's Part Studio `/features` is another. Its
+  `/parasolid`, `/stl`, `/gltf`, `/tessellatededges` and `/bodydetails`, and an
+  assembly's definition and `/features`, all answer 401 — _observed_,
+  2026-12-30.
 - **A private OAuth app can be shared with a team,** whose members then see its
   extensions; nobody else does — _observed_ by the owner, 2026-12-01.
 - **Teams** are owned by a company, or by a person (an old kind Onshape no

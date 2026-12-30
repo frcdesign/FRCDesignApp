@@ -2,7 +2,7 @@
 name: frc-parts
 description: Finds and builds real FRC and FTC robot parts from FRCDesignLib and ConfigLib, such as screws, nuts, bearings, tube, shaft and nut strip stock, bushings, pulleys, belts, tube plugs, elevator blocks, tensioners, gears, sprockets, wheels, motors, planetary gearboxes, swerve modules and electronics. Gives each part's STEP file, picture, vendor part number, mass, size and mate connectors. Also writes, checks and shows whole assemblies: screw and hole sizes, screw lengths, loose parts, overlaps, and the game's size, reach and weight limits. Use when designing or changing an FRC or FTC robot or mechanism, when a design needs a vendor (COTS) part, or when someone asks for a part's STEP file, part number, size or weight.
 license: AGPL-3.0-only
-compatibility: Needs Node 22 or later and a shell. Works offline, but for robots hosted in Aster, FRCDesignApp's site for robot designs.
+compatibility: Needs Node 22 or later and a shell. Works offline, but for robots hosted in Aster, FRCDesignApp's site for robot designs, and library parts downloaded from Onshape.
 ---
 
 # FRC parts
@@ -63,6 +63,9 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly comments <file>`         | What people asked in `view`, with any screenshots                 |
 | `assembly listen <file>`           | Waits for the next comment there, for you to answer               |
 | `proven [topic]`                   | How other teams solved it on robots that played, or every topic   |
+| `library find <words>`             | FRCDesignLib parts that are modeled in Onshape, not in this skill |
+| `library options <part>`           | What there is to choose in one                                    |
+| `library download <part>`          | Its STEP file, exported by Onshape as the person                  |
 | `login`                            | Signs in to FRCDesignApp, for the team's robots in Aster          |
 | `robots`                           | Those robots, and how many comments are open on each              |
 | `robot pull <robot>`               | The files one is designed in, to change and publish               |
@@ -89,7 +92,14 @@ Custom parts, such as printed pulleys and belts, have typed inputs that `find` c
 `unmatched` words, look in the parts under `without`, and use `options` to set them: `teeth=24`, `width=0.5 in`. Quote a
 choice holding a space.
 
-**Never invent a part.** If the library doesn't have it, say so. Omni and mecanum wheels, sensors, and most
+**Look in Onshape for what isn't here.** FRCDesignLib has more parts than this skill builds. `library find`, then
+`library options` to choose, as `"Tooth Count=24T"`, and `library download` for its STEP file, which an assembly can use as
+`step`. `--library config` or `mkcad` looks in those instead. Prefer `get` where a part `isInPlugin`. A download spends about
+5 to 10 of the person's own Onshape API calls, which are limited each year, so say what you'll download and why, and get
+their yes first. One already in the folder isn't downloaded again. If it answers `allowed: false`, give them its `url` and `code`, and stop
+until they've allowed it. Its answer has no mass or connectors.
+
+**Never invent a part.** If the library doesn't have it either, say so. Omni and mecanum wheels, sensors, and most
 gearboxes aren't in it yet. Offer a plain box or cylinder, call it a mockup, and don't give it a part
 number. Don't quote a size, mass or part number from memory for a part the library has: `get` it.
 

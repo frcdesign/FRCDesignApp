@@ -1225,8 +1225,23 @@ it("connects an agent only once someone chooses to", async () => {
     screen.getByText("7F3A-99C1");
     expect(mocks.apiPost).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Connect" }));
-    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", { body: agent });
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", {
+        body: { ...agent, canDownload: false }
+    });
     await screen.findByText("Agent connected.");
+});
+
+it("lets an agent download from Onshape only when someone turns it on", async () => {
+    mocks.apiPost.mockResolvedValue(undefined);
+    const agent = { keyHash: "0".repeat(64), name: "Laptop" };
+    renderWithProviders(<ConnectAgent agent={agent} />, client());
+    await userEvent.click(
+        screen.getByLabelText("Let it download parts from Onshape")
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Connect" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", {
+        body: { ...agent, canDownload: true }
+    });
 });
 
 it("keeps only a published part's links to websites", () => {

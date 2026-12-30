@@ -16,6 +16,11 @@ import {
 } from "./app/robots.ts";
 import { libraryMethodsOn } from "./assembly/library-robots.ts";
 import { relinkRobot, renamesFrom } from "./app/links.ts";
+import {
+    downloadPart,
+    findInLibrary,
+    libraryOptions
+} from "./app/library-parts.ts";
 import { listTopics, modelsOn, modelUrl, provenMethods } from "./app/proven.ts";
 import { agentSender, agentSenderIfAny, login, logout } from "./app/session.ts";
 import {
@@ -108,6 +113,9 @@ const USAGE = `Usage:
   parts assembly work-on <file> <comment>
   parts assembly relink <file> "Old Name=New Name"...
   parts assembly listen <file> [--after TIME] [--minutes 60]
+  parts library find <words...> [--library frc|config|mkcad] [--limit 10]
+  parts library options <part> [INPUT=OPTION...] [--library frc]
+  parts library download <part> [INPUT=OPTION...] [--library frc] [--out DIR] [--force]
   parts login
   parts logout
   parts robots
@@ -151,6 +159,12 @@ function versionNumber(text: string | undefined): number {
     throw new PartsError(
         `A version is a number, from robot versions\n\n${USAGE}`
     );
+}
+
+function limitOf(text: string): number {
+    const limit = Number(text);
+    if (Number.isInteger(limit) && limit > 0) return limit;
+    throw new PartsError("--limit takes a number from 1");
 }
 
 function numberIfGiven(text: string | undefined): number | undefined {
@@ -276,10 +290,7 @@ export async function command(
                     })
             };
         case "find": {
-            const limit = Number(values.limit);
-            if (!Number.isInteger(limit) || limit < 1) {
-                throw new PartsError("--limit takes a number from 1");
-            }
+            const limit = limitOf(values.limit);
             return find(library, rest.join(" "), {
                 program,
                 vendor: values.vendor,
@@ -334,6 +345,28 @@ export async function command(
             };
             writeFileSync(files.json, JSON.stringify(answer, null, 4) + "\n");
             return answer;
+        }
+        case "library": {
+            const [action, ...words] = rest;
+            const from = { app: values.app, library: values.library };
+            if (action === "find") {
+                return findInLibrary(
+                    from,
+                    words.join(" "),
+                    limitOf(values.limit)
+                );
+            }
+            const [part, ...choices] = words;
+            if (!part) throw new PartsError(USAGE);
+            const picked = parseChoices(choices);
+            if (action === "options") return libraryOptions(from, part, picked);
+            if (action === "download") {
+                return downloadPart(from, part, picked, {
+                    out: values.out ?? PARTS_FOLDER,
+                    isForced: values.force
+                });
+            }
+            throw new PartsError(USAGE);
         }
         case "login":
             return login(values.app);
@@ -722,6 +755,7 @@ function parse(argv: readonly string[]) {
                 port: { type: "string", default: "4310" },
                 units: { type: "string", default: "in" },
                 app: { type: "string", default: "https://app.frcdesign.org" },
+                library: { type: "string", default: "frc" },
                 robot: { type: "string" },
                 file: { type: "string" },
                 on: { type: "string" },

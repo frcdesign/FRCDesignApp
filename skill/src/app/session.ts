@@ -55,25 +55,52 @@ export function agentSenderIfAny(app: string): Send | undefined {
 /** Says who's signed in, or where a person signs this computer's agents in. */
 export async function login(app: string): Promise<unknown> {
     const origin = originOf(app);
-    const keys = readKeys();
-    let key = keys[origin];
-    if (!key) {
-        key = randomBytes(32).toString("base64url");
-        saveKeys({ ...keys, [origin]: key });
-    }
+    const key = ownKey(origin);
     try {
         await senderTo(origin, key)("GET", "agent/robots");
         return { signedIn: true };
     } catch (error) {
         if (!(error instanceof AppRefusal && error.status === 401)) throw error;
     }
-    const keyHash = createHash("sha256").update(key).digest("hex");
     return {
         signedIn: false,
-        url: origin + connectPath(keyHash, hostname().slice(0, 60)),
-        code: agentCode(keyHash),
+        ...connecting(origin, key),
         next: "Have the person open the url, check that it shows this code, and choose Connect. Then run login again."
     };
+}
+
+/** This computer's key to an app, made the first time. */
+function ownKey(origin: string): string {
+    const keys = readKeys();
+    if (keys[origin]) return keys[origin];
+    const key = randomBytes(32).toString("base64url");
+    saveKeys({ ...keys, [origin]: key });
+    return key;
+}
+
+/** Where a person connects this computer's agents, or changes what they're allowed. */
+function connecting(origin: string, key: string) {
+    const keyHash = createHash("sha256").update(key).digest("hex");
+    return {
+        url: origin + connectPath(keyHash, hostname().slice(0, 60)),
+        code: agentCode(keyHash)
+    };
+}
+
+/** Does something as whoever connected this computer's agents, or says how a person allows it. */
+export async function ifAllowed<T>(
+    app: string,
+    work: (send: Send) => Promise<T>,
+    next: string
+): Promise<T | { allowed: false; url: string; code: string; next: string }> {
+    const origin = originOf(app);
+    const key = ownKey(origin);
+    try {
+        return await work(senderTo(origin, key));
+    } catch (error) {
+        if (!(error instanceof AppRefusal && error.status === 401)) throw error;
+        return { allowed: false, ...connecting(origin, key), next };
+    }
 }
 
 export async function logout(app: string): Promise<unknown> {
