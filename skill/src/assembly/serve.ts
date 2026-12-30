@@ -25,6 +25,8 @@ import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
 
 const HOST = "127.0.0.1";
 const POLL_MS = 300;
+/** How often a comment an AI is on is sent again, since nothing says that it stopped. */
+const WORKING_POLL_MS = 60_000;
 /** Past any drawing on a large screen, in base 64. */
 const MOST_BYTES = 30_000_000;
 
@@ -120,9 +122,15 @@ export async function serveViewer(
         if (!inner) throw new PartsError(`No assembly ${file}`);
         return inner.path;
     };
+    let lookAgain: NodeJS.Timeout | undefined;
     const comments = (file: string | null): PlacedComment[] => {
         const path = pathOf(file);
-        return commentsIn(loader.load(path), path).map(({ path, ...each }) => ({
+        const found = commentsIn(loader.load(path), path);
+        if (found.some(({ isWorking }) => isWorking)) {
+            clearTimeout(lookAgain);
+            lookAgain = setTimeout(onComment, WORKING_POLL_MS);
+        }
+        return found.map(({ path, ...each }) => ({
             ...each,
             folder: undefined,
             file: fileOf(path)
@@ -254,6 +262,7 @@ export async function serveViewer(
         close: () => {
             watch([]);
             watchComments([]);
+            clearTimeout(lookAgain);
             for (const each of watchers) each.end();
             server.close();
         }

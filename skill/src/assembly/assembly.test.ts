@@ -38,7 +38,7 @@ import { type Assembly, Loader } from "./load.ts";
 import type { Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
 import type { AssemblyScene, SceneUpdate } from "./scene.ts";
-import type { PlacedComment } from "./comment.ts";
+import { type PlacedComment, WORKING_MINUTES } from "./comment.ts";
 import { commentsFolder } from "./comments.ts";
 import { diffScenes, groupChanges, groupMove } from "./diff.ts";
 import {
@@ -5146,6 +5146,32 @@ describe("comments", () => {
         const answered = await listed();
         expect(answered.needReply).toBe(0);
         expect(answered.howToAnswer).toBeUndefined();
+    });
+
+    it("show which one an agent is on, until it answers", async () => {
+        const grip = "comments?file=grip.assembly.json";
+        await post(grip, { text: "Wider", parts: ["Base"] });
+        const [{ id }] = await comments();
+        const isWorking = async () => (await comments())[0].isWorking;
+        expect(await isWorking()).toBeUndefined();
+        await run("work-on", robot, id);
+        expect(await isWorking()).toBe(true);
+        await run("reply", robot, id, "Now 3 in", "--resolve");
+        expect(await isWorking()).toBeUndefined();
+        await expect(run("work-on", robot, id)).rejects.toThrow("resolved");
+
+        await post(`comments/${id}?file=grip.assembly.json`, {
+            status: "open"
+        });
+        const started = new Date(Date.now() - (WORKING_MINUTES + 1) * 60_000);
+        writeFileSync(
+            join(
+                commentsFolder(join(folder, "grip.assembly.json")),
+                `${id}.working`
+            ),
+            started.toISOString()
+        );
+        expect(await isWorking()).toBeUndefined();
     });
 
     it("saved before they had types are changes to make", async () => {

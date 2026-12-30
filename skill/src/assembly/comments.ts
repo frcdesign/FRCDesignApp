@@ -5,6 +5,7 @@ import {
     readdirSync,
     readFileSync,
     renameSync,
+    rmSync,
     writeFileSync
 } from "node:fs";
 import { basename, join } from "node:path";
@@ -13,8 +14,10 @@ import { PartsError } from "../library.ts";
 import {
     type Author,
     type Comment,
+    isStillWorking,
     isTeamsToResolve,
     type NewComment,
+    NOT_OPEN,
     TEAMS_TO_RESOLVE
 } from "./comment.ts";
 import { about, commentType, extras, type Reply } from "./comment-schema.ts";
@@ -132,7 +135,29 @@ export function replyTo(
         ]
     };
     save(path, id, comment);
+    if (by === "ai" || status) rmSync(workingPath(path, id), { force: true });
     return withId(path, id, comment);
+}
+
+/** Shows that an AI is on a comment, until it answers. */
+export function workOn(path: string, id: string): Comment {
+    const comment = readSaved(path, id);
+    if (comment.status !== "open") throw new PartsError(NOT_OPEN);
+    writeFileSync(workingPath(path, id), new Date().toISOString());
+    return withId(path, id, comment);
+}
+
+/** Holds when an AI said it was on a comment. Apart from the comment, which teams commit. */
+function workingPath(path: string, id: string): string {
+    return join(commentsFolder(path), `${id}.working`);
+}
+
+function isWorkingOn(path: string, id: string): boolean {
+    const file = workingPath(path, id);
+    return (
+        existsSync(file) &&
+        isStillWorking(new Date(readFileSync(file, "utf-8")))
+    );
 }
 
 /** An assembly's comments, and those of each assembly in it, by the file each is on. */
@@ -195,6 +220,7 @@ function withId(path: string, id: string, comment: Saved): Comment {
         moved,
         view,
         hasPicture,
+        isWorking: isWorkingOn(path, id) || undefined,
         messages
     };
 }
