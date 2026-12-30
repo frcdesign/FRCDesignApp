@@ -175,8 +175,9 @@ function aroundMotor(motor: World, plate: World): Finding[] {
     const mm = MM_IN[units];
     const { origin } = within(inverse(plate.at), motor.at);
     const center: Point = [origin[0] / mm, origin[1] / mm];
-    // Its connectors stick out along X
-    const radius = motor.part.model.geometry.bounds[1][1] / mm;
+    // Its connectors stick out along X, and a NEO 550's leads past +Y
+    const [least, most] = motor.part.model.geometry.bounds;
+    const radius = Math.min(-least[1], most[1]) / mm;
     const { outline } = edgeOf(entry);
     const isAround = nearestTo(outline, center) >= radius * ALL_OF_IT;
     if (!isInside(outline, center) || isAround) return [];

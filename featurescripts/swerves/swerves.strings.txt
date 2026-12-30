@@ -7,10 +7,32 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Module type: A | B
-    Drive motor: Kraken X60 | NEO Vortex | NEO V1.1 | None
-    Drive powerpole board
-    Steer motor: Kraken X44 | None
-    Steer powerpole board
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+        | None
+    Drive wiring: Powerpole board | Ring terminals
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+        | None
+    Steer wiring: Powerpole board | Ring terminals
     L plate:
         | Below frame
         | Below frame + TTB corner block

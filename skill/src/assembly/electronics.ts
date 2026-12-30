@@ -39,7 +39,11 @@ const CONTROLLERS: Record<string, string | undefined> = {
 const OWN_MOTORS: Record<string, string | undefined> = {
     "blockSwerves/revMaxSwerve": "NEO_550",
     "motors/krakenX60": "KRAKEN_X60",
-    "motors/krakenX44": "KRAKEN_X44"
+    "motors/krakenX44": "KRAKEN_X44",
+    "motors/neoVortex": "NEO_VORTEX",
+    "motors/neo20": "NEO_2_0",
+    "motors/neo": "NEO",
+    "motors/neo550": "NEO_550"
 };
 
 /**

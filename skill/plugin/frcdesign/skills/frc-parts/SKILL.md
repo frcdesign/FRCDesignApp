@@ -130,9 +130,10 @@ number: `find` one, then choose its motors with `options`. Use `electronics/` or
 have: only their parts have the terminals `check` reads.
 
 **Use the full-detail part where the library has one**, even for laying out, as it's what the team will buy, down to its
-connectors and labels: `motors/` for a Kraken X60 or X44, and `swerves/mk5n` for an MK5n. They sit where the block ones do, with
-the same mounting holes and connectors, but for the block motor's pinion, which is a part of its own. An MK5n takes about 10
-seconds to build.
+connectors and labels: `motors/` for a Kraken or a NEO, `swerves/mk5n` for an MK5n, and `planetaries/` for a MAXPlanetary. They sit
+where the block ones do, with the same mounting holes and connectors, but for the block motor's pinion, which is a part of
+its own. A Kraken's `wiring` is a Powerpole board or ring terminals: ask which the team uses. An MK5n takes about 10 seconds
+to build.
 
 `blockElevatorBlocks/` has WCP's elevator blocks the same way, for laying out an elevator; `elevatorBlocks/` has them in
 full detail.

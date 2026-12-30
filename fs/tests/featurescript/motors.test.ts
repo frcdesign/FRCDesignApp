@@ -1,4 +1,4 @@
-/** The motors part set: each Kraken built offline once, its connectors, and its decals on the faces they're printed on. */
+/** The motors part set: its motors built offline once, its connectors, and its decals on the faces they're printed on. */
 
 import { beforeAll, expect, it } from "vitest";
 import { MOTORS } from "../../../featurescripts/blockMotors/blockMotorTables.ts";
@@ -17,6 +17,7 @@ import { expectHolesMarked } from "./block-modules.ts";
 let model: GeometryModel;
 let x44: GeometryModel;
 let mesh: PartMesh;
+let make: (name: string, choices?: Record<string, string>) => GeometryModel;
 
 beforeAll(async () => {
     const config = loadConfig(nodeFiles, process.cwd());
@@ -27,12 +28,12 @@ beforeAll(async () => {
     const source = JSON.parse(JSON.stringify(await unbuiltSource(config, partSet, "motors/v1")));
     expect(source).toEqual(await renderSource(config, partSet, "motors/v1"));
     const evaluator = sourceEvaluator(source);
-    const make = (name: string, choices?: Record<string, string>) => {
+    make = (name: string, choices?: Record<string, string>) => {
         const ref = refs.find(({ studio }) => studio.name === name)!;
         return build(evaluator, { ...ref, featureModule: `/${source.studios[name].featureModule}` }, configuration(ref.studio, choices));
     };
     model = make("krakenX60");
-    x44 = make("krakenX44", { powerpoleBoard: "false" });
+    x44 = make("krakenX44", { wiring: "RING_TERMINALS" });
     mesh = meshPart(model);
 }, 60_000);
 
@@ -79,7 +80,23 @@ it("its decals are drawn, over the color of the face they're on", () => {
     expect(pageMesh(mesh).decals).toHaveLength(5);
 });
 
-it("a Kraken X44 without its Powerpole board is one part, with its own weight and decals", () => {
+it.each([
+    ["neoVortex", "NEO_VORTEX", 6, 1],
+    ["neo20", "NEO_2_0", 6, 2],
+    ["neo", "NEO", 7, 2],
+    ["neo550", "NEO_550", 4, 1]
+])("%s is one part with its published weight, its maker's mounting holes, its block motor's shaft, and its decals", (studio, id, holes, decals) => {
+    const motor = MOTORS[id]!;
+    const built = make(studio);
+    const { parts, bounds } = metadata(built) as { parts: { mass: number }[]; bounds: { max: number[] } };
+    expect(parts).toHaveLength(1);
+    expect(parts[0]!.mass).toBeCloseTo(motor.mass, 4);
+    expect(bounds.max[2]! * 1000).toBeCloseTo(motor.shape.shaft.end, 0);
+    expect([...expectHolesMarked(built).values()]).toEqual([holes]);
+    expect(meshPart(built).decals).toHaveLength(decals);
+}, 60_000);
+
+it("a Kraken X44 with ring terminals is one part, with its own weight and decals", () => {
     const { parts, bounds } = metadata(x44) as { parts: { mass: number }[]; bounds: { min: number[]; max: number[] } };
     expect(parts).toHaveLength(1);
     expect(parts[0]!.mass).toBeCloseTo(MOTORS.KRAKEN_X44!.mass, 4);

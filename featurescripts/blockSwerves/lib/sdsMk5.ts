@@ -2,15 +2,12 @@
 
 import { Input, Option } from "../../../fs/src/cli/configured-studios.ts";
 import { Enum } from "../../../fs/src/cli/tables.ts";
+import { BlockMotorType } from "../../blockMotors/blockMotorTables.ts";
 import { lPlateInputs } from "./sdsAccessories.ts";
 
-/** By `BlockMotorType`, with the names the reference shows. */
-export const SdsMk5DriveMotor = new Enum("SdsMk5DriveMotor", ["KRAKEN_X60", "NEO_VORTEX", "NEO", "NONE"], {
-    KRAKEN_X60: "Kraken X60",
-    NEO_VORTEX: "NEO Vortex",
-    NEO: "NEO V1.1",
-    NONE: "None"
-});
+/** By `BlockMotorType`: those SDS supplies pinions for, then the rest its bolt circle fits. */
+const NAMES = { ...BlockMotorType.names, NONE: "None" };
+export const SdsMk5DriveMotor = new Enum("SdsMk5DriveMotor", ["KRAKEN_X60", "NEO_VORTEX", "NEO", "NEO_2_0", "FALCON_500_V3", "FALCON_500_V1_V2", "NONE"], NAMES);
 
 /** A List of all an enum's values, the first its default. */
 export function enumInput(id: string, name: string, enumeration: Enum): Input {

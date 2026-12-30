@@ -60,6 +60,9 @@ try them in) or a frontend (user facing: what releases go to); see
 FeatureScript-backed parts (FRCDesign's fasteners) are part sets, built by `fs build SET` and released by
 `fs release SET`, each into its own frontend document; see `docs/featurescripts/parts.md`.
 
+A detailed part has decals where the real one has markings, and reuses the library's motors and connectors rather than
+copying them: see `docs/featurescripts/parts.md#detailed-models`.
+
 Give every new part set its `frontend` in `fs.toml` as you make it: the FRCDesignLib or ConfigLib group its parts belong
 in. Choose it yourself, as `docs/featurescripts/parts.md#choosing-its-group` says, and tell the user which. Naming one
 releases nothing. Before moving or splitting a released set, read `docs/featurescripts/parts.md#moving-parts-between-sets`,

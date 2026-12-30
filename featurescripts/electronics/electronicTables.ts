@@ -22,6 +22,7 @@ import { ROBORIO_LABELS } from "./lib/niArt.ts";
 import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
 import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
 import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
+import { SIGNAL_LIGHT_BAND } from "./lib/signalLightArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 
 export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF"]);
@@ -63,7 +64,7 @@ export interface Device {
 
 type Point = [number, number, number];
 
-/** A decal on a flat face. */
+/** A decal on a flat face, or round a device's axis. */
 export interface Print {
     /** Across then up as it's read, from `on`'s origin along its axes. */
     art: ArtLayer[];
@@ -71,7 +72,13 @@ export interface Print {
     touching?: [number, number];
     pixelsPerMm?: number;
     /** The face: how high it is, for one facing up, its art read from -Y. Otherwise where its art's axes are. */
-    on: number | { origin: Point; across: Point; out: Point };
+    on: number | { origin: Point; across: Point; out: Point } | Band;
+}
+
+/** Round Z, on -Y: its art's axes' height, and its radius. */
+interface Band {
+    height: number;
+    radius: number;
 }
 
 export interface Terminal {
@@ -346,7 +353,8 @@ export const CONTROL_DEVICES: Device[] = [
         color: "BLACK",
         // AndyMark's product page, with its bulb: Werma's data sheet says 39 g without
         mass: 0.1085 * POUND,
-        role: "signal-light"
+        role: "signal-light",
+        decals: { band: { art: SIGNAL_LIGHT_BAND, on: { height: 7.25, radius: 28.5 } } }
     },
     {
         id: "SPARK_MAX",
@@ -707,6 +715,7 @@ interface PlacedPrint {
     on: { origin: Point; across: Point; out: Point };
     /** A point on its face. */
     at: Point;
+    radius?: number;
 }
 
 const DECALS = new Map<ArtLayer[], Decal>();
@@ -721,6 +730,14 @@ function printsOf(prints: Record<string, Print>): Record<string, PlacedPrint> {
         Object.entries(prints).map(([name, print]) => {
             const { on, touching } = print;
             const decal = decalOf(print);
+            if (typeof on !== "number" && "radius" in on) {
+                const { height, radius } = on;
+                const angle = decal.center[0] / radius - Math.PI / 2;
+                const across = [Math.cos(angle), Math.sin(angle), 0].map((value) => Number(value.toFixed(9))) as Point;
+                const middle = Number((height + decal.center[1]).toFixed(4));
+                const at = [radius * across[0], radius * across[1], middle].map((value) => Number(value.toFixed(6))) as Point;
+                return [name, { decal, on: { origin: [0, 0, middle], across, out: [0, 0, 1] }, at, radius }];
+            }
             const place = typeof on === "number" ? { origin: [0, 0, on] as Point, across: [1, 0, 0] as Point, out: [0, 0, 1] as Point } : on;
             const [x, y] = touching ?? decal.center;
             const [ax, ay, az] = place.across;
@@ -764,12 +781,13 @@ function deviceFields({ builder, name, vendor, partNumber, url, material, color,
         }),
         ...(device.decals && {
             decals: `[${Object.entries(printsOf(device.decals))
-                .map(([name, { decal, at, on }]) =>
+                .map(([name, { decal, at, on, radius }]) =>
                     fsFields({
                         image: `${imageName(device.studio, name)}::BLOB_DATA`,
                         size: decal.placement(),
                         on: `${vector(at)} * millimeter`,
-                        system: `coordSystem(${vector(on.origin)} * millimeter, ${vector(on.across)}, ${vector(on.out)})`
+                        system: `coordSystem(${vector(on.origin)} * millimeter, ${vector(on.across)}, ${vector(on.out)})`,
+                        ...(radius !== undefined && { radius: `${number(radius)} * millimeter` })
                     })
                 )
                 .join(", ")}]`

@@ -30,6 +30,66 @@
           "url": "https://wcproducts.com/products/wcp-0941"
         }
       ]
+    },
+    "neoVortex": {
+      "name": "NEO Vortex",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "NEO Vortex Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1652",
+          "url": "https://www.revrobotics.com/rev-21-1652/"
+        }
+      ]
+    },
+    "neo20": {
+      "name": "NEO V2.0",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "NEO 2.0 Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1653",
+          "url": "https://www.revrobotics.com/rev-21-1653/"
+        }
+      ]
+    },
+    "neo": {
+      "name": "NEO V1.1",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "NEO Brushless Motor V1.1",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1650 (Discontinued)",
+          "url": "https://www.revrobotics.com/rev-21-1650/"
+        }
+      ]
+    },
+    "neo550": {
+      "name": "NEO 550",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "NEO 550 Brushless Motor",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-1651",
+          "url": "https://www.revrobotics.com/rev-21-1651/"
+        }
+      ]
     }
   }
 }

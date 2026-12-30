@@ -18,7 +18,10 @@ export import(path : "blockSwerves/blockSwerveTables.gen.fs", version : "");
 export const MK5_DRIVE_MOTORS = {
         SdsMk5DriveMotor.KRAKEN_X60 : BlockMotorType.KRAKEN_X60,
         SdsMk5DriveMotor.NEO_VORTEX : BlockMotorType.NEO_VORTEX,
-        SdsMk5DriveMotor.NEO : BlockMotorType.NEO
+        SdsMk5DriveMotor.NEO : BlockMotorType.NEO,
+        SdsMk5DriveMotor.NEO_2_0 : BlockMotorType.NEO_2_0,
+        SdsMk5DriveMotor.FALCON_500_V3 : BlockMotorType.FALCON_500_V3,
+        SdsMk5DriveMotor.FALCON_500_V1_V2 : BlockMotorType.FALCON_500_V1_V2
     };
 
 export const WHEEL_CENTER = vector(-2.625, 2.625) * inch;

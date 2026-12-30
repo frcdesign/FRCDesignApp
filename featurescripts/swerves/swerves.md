@@ -3,8 +3,8 @@
 ## Summary
 
 Swerve modules in full detail, generated for FRCDesignApp: `mk5nSwerve`, SDS's MK5n, sides A and B. Each is one part, each
-piece in its own color, with SDS's logo on its cap and its motors' own decals. Each configures as its block swerve
-(`blockSwerves/`) does, sits where that does, and has the same mate connectors, so one can stand in for the other.
+piece in its own color, with SDS's logo on its cap and its motors' own decals. Each sits where its block swerve
+(`blockSwerves/`) does, and has the same mate connectors, so one can stand in for the other.
 
 | File | Holds |
 | --- | --- |
@@ -28,7 +28,9 @@ Its labels, descriptions and messages are in [swerves.strings.txt](swerves.strin
 Side B is side A's mirror image across the module's diagonal, but for its motors and wheel, which are only moved: a mirrored
 motor would have its logos backward.
 
-The Krakens are `motors/`' own, built `mounted`. The NEOs are the block motors.
+The motors are `motors/`' own, built `mounted`, and offered by its shared choice: any that bolts on a 2 in circle to drive, and
+a Kraken X44 or Thrifty Pulsar to steer. SDS sells the MK5n's pinions for a Kraken X60, NEO Vortex or NEO to drive and a
+Kraken X44 to steer. The rest are there for teams that make their own. A Falcon 500 and a Thrifty Pulsar are block motors.
 
 Every piece runs into the next rather than only touching it. Faces that only touch, such as the turret's on its plate, made
 uniting the module take minutes.

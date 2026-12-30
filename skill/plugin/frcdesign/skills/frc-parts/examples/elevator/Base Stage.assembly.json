@@ -396,7 +396,7 @@
         },
         "Left Motor": {
             "part": "motors/krakenX60",
-            "choices": { "powerpoleBoard": "false" },
+            "choices": { "wiring": "RING_TERMINALS" },
             "on": "Left Planetary.inputMateConnector",
             "flip": true,
             "fixedTo": ["Left Planetary"]
@@ -903,7 +903,7 @@
         },
         "Right Motor": {
             "part": "motors/krakenX60",
-            "choices": { "powerpoleBoard": "false" },
+            "choices": { "wiring": "RING_TERMINALS" },
             "on": "Right Planetary.inputMateConnector",
             "flip": true,
             "fixedTo": ["Right Planetary"]

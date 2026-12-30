@@ -1,5 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
+import(path : "blockMotors/blockMotorTables.gen.fs", version : "");
 
 /* Generated from libraryMotorTables.ts by `fs gen` -- DO NOT EDIT */
 
@@ -8,13 +9,57 @@ export enum LibraryMotor
     annotation { "Name" : "Kraken X60" }
     KRAKEN_X60,
     annotation { "Name" : "Kraken X44" }
-    KRAKEN_X44
+    KRAKEN_X44,
+    annotation { "Name" : "NEO Vortex" }
+    NEO_VORTEX,
+    annotation { "Name" : "NEO V2.0" }
+    NEO_2_0,
+    annotation { "Name" : "Thrifty Pulsar" }
+    THRIFTY_PULSAR,
+    annotation { "Name" : "Falcon 500 V1/2" }
+    FALCON_500_V1_V2,
+    annotation { "Name" : "Falcon 500 V3" }
+    FALCON_500_V3,
+    annotation { "Name" : "NEO V1.1" }
+    NEO,
+    annotation { "Name" : "NEO V1.0" }
+    NEO_1_0,
+    annotation { "Name" : "NEO 550" }
+    NEO_550,
+    annotation { "Name" : "None" }
+    NONE
 }
 
-/** Each motor's properties. */
+export enum MotorWiring
+{
+    annotation { "Name" : "Powerpole board" }
+    POWERPOLE_BOARD,
+    annotation { "Name" : "Ring terminals" }
+    RING_TERMINALS
+}
+
+/** Each motor's block motor: its low-detail model, whose weight it has. */
+export const BLOCK_MOTOR_TYPES = {
+    LibraryMotor.KRAKEN_X60 : BlockMotorType.KRAKEN_X60,
+    LibraryMotor.KRAKEN_X44 : BlockMotorType.KRAKEN_X44,
+    LibraryMotor.NEO_VORTEX : BlockMotorType.NEO_VORTEX,
+    LibraryMotor.NEO_2_0 : BlockMotorType.NEO_2_0,
+    LibraryMotor.THRIFTY_PULSAR : BlockMotorType.THRIFTY_PULSAR,
+    LibraryMotor.FALCON_500_V1_V2 : BlockMotorType.FALCON_500_V1_V2,
+    LibraryMotor.FALCON_500_V3 : BlockMotorType.FALCON_500_V3,
+    LibraryMotor.NEO : BlockMotorType.NEO,
+    LibraryMotor.NEO_1_0 : BlockMotorType.NEO_1_0,
+    LibraryMotor.NEO_550 : BlockMotorType.NEO_550
+};
+
+/** The properties of each in full detail. */
 export const LIBRARY_MOTORS = {
-    LibraryMotor.KRAKEN_X60 : { "name" : "Kraken X60 Brushless Motor", "vendor" : "West Coast Products", "partNumber" : "WCP-0940", "url" : "https://wcproducts.com/products/wcp-0940", "mass" : 0.5443 * kilogram, "boardMass" : 0.02 * kilogram },
-    LibraryMotor.KRAKEN_X44 : { "name" : "Kraken X44 Brushless Motor", "vendor" : "West Coast Products", "partNumber" : "WCP-0941", "url" : "https://wcproducts.com/products/wcp-0941", "mass" : 0.3402 * kilogram, "boardMass" : 0.0186 * kilogram }
+    LibraryMotor.KRAKEN_X60 : { "name" : "Kraken X60 Brushless Motor", "vendor" : "West Coast Products", "partNumber" : "WCP-0940", "url" : "https://wcproducts.com/products/wcp-0940" },
+    LibraryMotor.KRAKEN_X44 : { "name" : "Kraken X44 Brushless Motor", "vendor" : "West Coast Products", "partNumber" : "WCP-0941", "url" : "https://wcproducts.com/products/wcp-0941" },
+    LibraryMotor.NEO_VORTEX : { "name" : "NEO Vortex Brushless Motor", "vendor" : "REV Robotics", "partNumber" : "REV-21-1652", "url" : "https://www.revrobotics.com/rev-21-1652/" },
+    LibraryMotor.NEO_2_0 : { "name" : "NEO 2.0 Brushless Motor", "vendor" : "REV Robotics", "partNumber" : "REV-21-1653", "url" : "https://www.revrobotics.com/rev-21-1653/" },
+    LibraryMotor.NEO : { "name" : "NEO Brushless Motor V1.1", "vendor" : "REV Robotics", "partNumber" : "REV-21-1650 (Discontinued)", "url" : "https://www.revrobotics.com/rev-21-1650/" },
+    LibraryMotor.NEO_550 : { "name" : "NEO 550 Brushless Motor", "vendor" : "REV Robotics", "partNumber" : "REV-21-1651", "url" : "https://www.revrobotics.com/rev-21-1651/" }
 };
 
 /** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
@@ -33,4 +78,26 @@ export const KRAKEN_X44_DECALS = {
     "talon" : { "width" : 36.95 * millimeter, "height" : 3.65 * millimeter, "center" : vector(0.005, 3.445) * millimeter },
     "board" : { "width" : 38.55 * millimeter, "height" : 17.4 * millimeter, "center" : vector(-0.325, -18.99) * millimeter },
     "cover" : { "width" : 20.35 * millimeter, "height" : 7.8 * millimeter, "center" : vector(0.015, -6.76) * millimeter }
+};
+
+/** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
+export const NEO_DECALS = {
+    "side" : { "width" : 20.65 * millimeter, "height" : 11.15 * millimeter, "center" : vector(0.0092, 29.165) * millimeter },
+    "back" : { "width" : 30.9 * millimeter, "height" : 27.2 * millimeter, "center" : vector(0, -0.02) * millimeter }
+};
+
+/** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
+export const NEO_550_DECALS = {
+    "side" : { "width" : 19.4 * millimeter, "height" : 17 * millimeter, "center" : vector(0.0021, -22.05) * millimeter }
+};
+
+/** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
+export const NEO_2_0_DECALS = {
+    "side" : { "width" : 21.35 * millimeter, "height" : 22.6 * millimeter, "center" : vector(0.075, 28.02) * millimeter },
+    "plate" : { "width" : 20.7 * millimeter, "height" : 3.35 * millimeter, "center" : vector(0, 5.075) * millimeter }
+};
+
+/** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
+export const NEO_VORTEX_DECALS = {
+    "side" : { "width" : 25.1 * millimeter, "height" : 31.25 * millimeter, "center" : vector(6.42, 55.865) * millimeter }
 };

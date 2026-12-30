@@ -6,6 +6,7 @@ import(path : "core/decals.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
+import(path : "motors/motorShapes.fs", version : "");
 import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
 
 /** What the Krakens share, in millimeters: each sits with its mounting face on the XY plane, its shaft up, its bump toward +X. */
@@ -14,6 +15,8 @@ import(path : "released/splineProfile/splineProfileCommon.fs", version : "");
 const BUMP_ANGLE = 42.5 * degree;
 const MOUNTING_ANGLES = mapArray(range(1, 11), i => i * 30 * degree);
 const MOUNTING_DEPTH = 6.35;
+// How far off +X its wires leave its terminals: clear of its screws, and of a motor beside it
+const RING_ANGLE = 40 * degree;
 
 /** A Kraken's outline around its shaft: round, with its bump on +X. */
 export function krakenOutline(radius is number, bump is number) returns array
@@ -48,20 +51,21 @@ export function buildKrakenBody(context is Context, id is Id, outline is array, 
                 [tube([0, 0, 4.1], Z_DIRECTION, 9, 14, 1)]], millimeter);
 }
 
-export function buildKrakenShaft(context is Context, id is Id)
+/** An 8 mm SplineXS shaft between two heights, tapped. */
+export function buildKrakenShaft(context is Context, id is Id, from is number, to is number)
 {
-    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(vector(0, 0, 4) * millimeter, Z_DIRECTION, X_DIRECTION) });
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(vector(0, 0, from) * millimeter, Z_DIRECTION, X_DIRECTION) });
     skSplineProfile(sketch, "spline", { "splineType" : SplineType.SPLINE_XS });
     skSolve(sketch);
     opExtrude(context, id + "extrude", {
                 "entities" : qSketchRegion(id + "sketch", true),
                 "direction" : Z_DIRECTION,
                 "endBound" : BoundingType.BLIND,
-                "endDepth" : 33.3625 * millimeter
+                "endDepth" : (to - from) * millimeter
             });
     const shaft = qCreatedBy(id + "extrude", EntityType.BODY);
     // The screw that holds its pinion on goes in its end
-    buildPiece(context, id + "tapped", STEEL_GRAY, [[cylinder(Z_DIRECTION, [0, 0], 4.04, 22, 40)]], millimeter);
+    buildPiece(context, id + "tapped", STEEL_GRAY, [[cylinder(Z_DIRECTION, [0, 0], 4.04, to - 15.36, to + 1)]], millimeter);
     cutPieces(context, id + "cut", id + "tapped", shaft);
     colorFaces(context, shaft, STEEL_GRAY);
 }
@@ -103,6 +107,33 @@ export function buildKrakenTerminals(context is Context, id is Id, power is arra
     buildKrakenScrews(context, id + "can", mapArray(bothSides(can), at => [at[0], at[1]]), can[2] - 0.45);
 }
 
+/** The wires crimped to its terminals: power's, `power` as in `buildKrakenTerminals`, and CAN's, all out past its cover toward its bump. `drop` is how much lower CAN's leave than they start. */
+export function buildKrakenRings(context is Context, id is Id, power is array, can is array, drop is number)
+{
+    const rings = { "red" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 23, "side" : 1, "color" : STANDARD_COLORS[StandardColor.RED] },
+            "black" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 23, "side" : -1, "color" : BLACK },
+            "yellow" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : 21, "side" : 1, "color" : WIRE_YELLOW },
+            "green" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : 21, "side" : -1, "color" : WIRE_GREEN } };
+    for (var name, ring in rings)
+    {
+        const ringId = id + name;
+        const radius = ring.wire / 2;
+        // Built along +X from its screw, its barrel and wire below its ring
+        const axis = -0.9 - radius - (ring.at == can ? drop : 0);
+        const barrelStart = ring.ring / 2 + 1.5;
+        buildPiece(context, ringId + "ring", STEEL_GRAY, [[
+                        prism(Z_DIRECTION, -1.1, -0.2, [circle([0, 0], ring.ring), rectangle([0, -radius], [barrelStart + 1, radius])]),
+                        prism(Z_DIRECTION, axis, -0.25, [rectangle([barrelStart + 0.2, -radius * 0.9], [barrelStart + 1.1, radius * 0.9])]),
+                        cylinder(X_DIRECTION, [0, axis], ring.wire + 0.6, barrelStart, barrelStart + 5)
+                    ]], millimeter);
+        buildPiece(context, ringId + "wire", ring.color, [[cylinder(X_DIRECTION, [0, axis], ring.wire, barrelStart + 4.9, ring.length)]], millimeter);
+        opTransform(context, ringId + "place", {
+                    "bodies" : qCreatedBy(ringId, EntityType.BODY)->qBodyType(BodyType.SOLID),
+                    "transform" : toWorld(coordSystem(vector(ring.at[0], ring.side * ring.at[1], ring.at[2]) * millimeter, vector(cos(RING_ANGLE), ring.side * sin(RING_ANGLE), 0), Z_DIRECTION))
+                });
+    }
+}
+
 /** Unites every piece under `id`, and marks its mounting holes, `mountingRadius` out where it has them. */
 export function finishKraken(context is Context, id is Id, mountingRadius) returns Query
 {
@@ -127,12 +158,6 @@ export function cutPieces(context is Context, id is Id, tools is Id, targets is 
                 "targets" : targets,
                 "operationType" : BooleanOperationType.SUBTRACTION
             });
-}
-
-/** Prints `image` on the face through `on`, in millimeters, at `decal`'s place in `system`: both on a Kraken where it's built, before `place`. */
-export function printKraken(context is Context, id is Id, body is Query, on is array, image is map, decal is map, system is CoordSystem, place is Transform)
-{
-    printFlat(context, id, body, place * (vector(on) * millimeter), image, decal, place * system);
 }
 
 /** Prints a Kraken's logo on both of its round sides, upside down on +Y, so each reads the same way from the bump. */

@@ -144,7 +144,7 @@
         },
         "Arm Motor": {
             "part": "motors/krakenX44",
-            "choices": { "powerpoleBoard": "false" },
+            "choices": { "wiring": "RING_TERMINALS" },
             "on": "Back Plate.motor.back",
             "flip": true
         },
