@@ -9,8 +9,9 @@ const ORIGIN = vector(0, 0, -0.1875) * inch;
 const CENTER = vector(-2.625, 2.625) * inch;
 const STEP_LENGTH = 4.1875 * inch;
 
-const DRIVE_MOTOR = vector(-2.225, 6.25) * inch;
-const STEER_MOTOR = mirrorPoint(DRIVE_MOTOR);
+// The motor along each of the plate's legs. The one that steers is along Y
+const Y_LEG_MOTOR = vector(-2.225, 6.25) * inch;
+const X_LEG_MOTOR = mirrorPoint(Y_LEG_MOTOR);
 // Radius of the top plate over each motor, and of the clearance round it below
 const MOTOR_HOUSING_RADIUS = 1.225 * inch;
 // Just inside the top plate's, so their sides don't coincide
@@ -20,8 +21,8 @@ const MOTOR_FACE = 0.9375 * inch;
 const TOP = 2.3125 * inch;
 const INSIDE_CORNER_RADIUS = 1.625 * inch;
 // Where the housing's sides below the top plate meet the motors' circles, and its corner between them
-const DRIVE_SIDE = { "start" : vector(-1.102, 5.7605) * inch, "end" : vector(-2.9574, 5.268) * inch };
-const STEER_SIDE = { "start" : vector(-5.4525, 3.1549) * inch, "end" : vector(-5.7605, 1.102) * inch };
+const Y_LEG_SIDE = { "start" : vector(-1.102, 5.7605) * inch, "end" : vector(-2.9574, 5.268) * inch };
+const X_LEG_SIDE = { "start" : vector(-5.4525, 3.1549) * inch, "end" : vector(-5.7605, 1.102) * inch };
 const HOUSING_CORNER = vector(-5.0578, 5.0762) * inch;
 const HOUSING_LEG_LENGTH = 5.75 * inch;
 
@@ -59,17 +60,17 @@ export function buildSdsMk4i(context is Context, id is Id, definition is map)
 
     const outward = vector(-1, 1) / sqrt(2) * MOTOR_HOUSING_RADIUS;
     // Below their mounting faces the housing goes round the motors, and above, across to the cylinders over them
-    const lower = housingOutline(insideStart, arcTo(DRIVE_MOTOR, DRIVE_SIDE.end), arcTo(STEER_MOTOR, STEER_SIDE.end));
-    const middle = housingOutline(insideStart, DRIVE_SIDE.end, STEER_SIDE.end);
+    const lower = housingOutline(insideStart, arcTo(Y_LEG_MOTOR, Y_LEG_SIDE.end), arcTo(X_LEG_MOTOR, X_LEG_SIDE.end));
+    const middle = housingOutline(insideStart, Y_LEG_SIDE.end, X_LEG_SIDE.end);
     const upper = [
             insideStart,
-            vector(insideStart[0], DRIVE_MOTOR[1]),
-            arcTo(DRIVE_MOTOR, DRIVE_MOTOR + outward)
+            vector(insideStart[0], Y_LEG_MOTOR[1]),
+            arcTo(Y_LEG_MOTOR, Y_LEG_MOTOR + outward)
         ];
     extrudeOutline(context, id + "housing" + "lower", ORIGIN, lower, -SDS_STEP_DEPTH, MOTOR_FACE);
     extrudeOutline(context, id + "housing" + "middle", ORIGIN, middle, MOTOR_FACE, TOP - TOP_PLATE_THICKNESS);
     extrudeOutline(context, id + "housing" + "top", ORIGIN, symmetricOutline(upper, { "close" : { "center" : CENTER } }), TOP - TOP_PLATE_THICKNESS, TOP);
-    extrudeCylinders(context, id + "housing" + "overMotors", ORIGIN, [DRIVE_MOTOR, STEER_MOTOR], OVER_MOTOR_RADIUS, MOTOR_FACE, TOP - TOP_PLATE_THICKNESS);
+    extrudeCylinders(context, id + "housing" + "overMotors", ORIGIN, [Y_LEG_MOTOR, X_LEG_MOTOR], OVER_MOTOR_RADIUS, MOTOR_FACE, TOP - TOP_PLATE_THICKNESS);
     uniteSolids(context, id + "uniteHousing", solidsOf(id + "housing"));
     cutSdsTopScrews(context, id + "topScrews", solidsOf(id + "housing"), ORIGIN, append(withMirrored(TOP_SCREWS), TOP_CORNER_SCREW), TOP);
     extrudeCylinders(context, id + "bearing", ORIGIN, [CENTER], BEARING_RADIUS, SDS_PLATE_THICKNESS, BEARING_TOP);
@@ -79,18 +80,18 @@ export function buildSdsMk4i(context is Context, id is Id, definition is map)
     buildSdsMotor(context, id + "driveMotor", ORIGIN, {
                 "motor" : definition.driveMotor,
                 "powerpoleBoard" : definition.drivePowerpoleBoard,
-                "center" : DRIVE_MOTOR,
+                "center" : X_LEG_MOTOR,
                 "height" : MOTOR_FACE,
                 "upright" : false,
-                "bump" : vector(-1, 0)
+                "bump" : vector(0, 1)
             });
     buildSdsMotor(context, id + "steerMotor", ORIGIN, {
                 "motor" : definition.steerMotor,
                 "powerpoleBoard" : definition.steerPowerpoleBoard,
-                "center" : STEER_MOTOR,
+                "center" : Y_LEG_MOTOR,
                 "height" : MOTOR_FACE,
                 "upright" : false,
-                "bump" : vector(0, 1)
+                "bump" : vector(-1, 0)
             });
     buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
     const accessoryHoles = buildSdsAccessories(context, id + "accessories", {
@@ -102,17 +103,17 @@ export function buildSdsMk4i(context is Context, id is Id, definition is map)
 }
 
 // The housing's outline below the top plate, its side by each motor an arc or straight
-function housingOutline(insideStart is Vector, driveSide, steerSide) returns array
+function housingOutline(insideStart is Vector, yLegSide, xLegSide) returns array
 {
     const legEnd = vector(-SDS_LEG_WIDTH, HOUSING_LEG_LENGTH);
     return [
             insideStart,
             legEnd,
-            DRIVE_SIDE.start,
-            driveSide,
+            Y_LEG_SIDE.start,
+            yLegSide,
             HOUSING_CORNER,
-            STEER_SIDE.start,
-            steerSide,
+            X_LEG_SIDE.start,
+            xLegSide,
             mirrorPoint(legEnd),
             mirrorPoint(insideStart),
             arcTo(CENTER, insideStart)

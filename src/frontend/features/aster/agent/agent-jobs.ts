@@ -130,7 +130,10 @@ async function answerTo(
             request,
             base,
             libraryUrl: LIBRARY_PATH,
-            buildId: import.meta.env.VITE_BUILD_ID
+            // A dev server's code changes under the same build
+            buildId: import.meta.env.DEV
+                ? undefined
+                : import.meta.env.VITE_BUILD_ID
         });
         if ("result" in reply) return { result: reply.result };
         if ("error" in reply) {
@@ -199,39 +202,61 @@ async function readBase(
     };
 }
 
-/** Whether it builds what's drawn. Apart, so that checking never waits on it, or shares its memory. */
+/** Whether it builds what's drawn, which takes several times the memory of what's only measured. */
 type Purpose = "measure" | "draw";
 
-const workers = new Map<Purpose, { worker: Worker; idle?: number }>();
+interface KeptWorker {
+    purpose: Purpose;
+    worker: Worker;
+    /** Ends it once it's been idle. */
+    timer?: number;
+}
 
-async function inWorker(request: WorkRequest): Promise<WorkReply> {
-    const purpose = request.request.kind === "publish" ? "draw" : "measure";
-    const kept = workers.get(purpose) ?? {
+/** The only one, since a tab hasn't the memory for a robot built both ways. */
+let kept: KeptWorker | undefined;
+
+function stopWorker(): void {
+    window.clearTimeout(kept?.timer);
+    kept?.worker.terminate();
+    kept = undefined;
+}
+
+function workerFor(purpose: Purpose): KeptWorker {
+    if (kept?.purpose !== purpose) stopWorker();
+    kept ??= {
+        purpose,
         worker: new Worker(new URL("./agent-worker.ts", import.meta.url), {
             type: "module"
         })
     };
-    workers.set(purpose, kept);
-    window.clearTimeout(kept.idle);
-    const { worker } = kept;
-    const stop = () => {
-        worker.terminate();
-        workers.delete(purpose);
-    };
-    try {
-        const reply = await new Promise<WorkReply>((resolve, reject) => {
-            worker.onmessage = ({ data }: MessageEvent<WorkReply>) =>
-                resolve(data);
-            worker.onerror = ({ message }) =>
-                reject(new Error(message || "The build stopped"));
-            worker.postMessage(request);
-        });
-        kept.idle = window.setTimeout(stop, IDLE_MS);
-        // Whatever broke could have left it without memory
-        if ("error" in reply && !reply.isExpected) stop();
-        return reply;
-    } catch (error) {
-        stop();
-        throw error;
-    }
+    window.clearTimeout(kept.timer);
+    return kept;
+}
+
+/** One at a time across the robots that were open in this tab. */
+const inWorkerTurn = takeTurns(1);
+
+function inWorker(request: WorkRequest): Promise<WorkReply> {
+    return inWorkerTurn(async () => {
+        const using = workerFor(
+            request.request.kind === "publish" ? "draw" : "measure"
+        );
+        const { worker } = using;
+        try {
+            const reply = await new Promise<WorkReply>((resolve, reject) => {
+                worker.onmessage = ({ data }: MessageEvent<WorkReply>) =>
+                    resolve(data);
+                worker.onerror = ({ message }) =>
+                    reject(new Error(message || "The build stopped"));
+                worker.postMessage(request);
+            });
+            // Whatever broke could have left it without memory
+            if ("error" in reply && !reply.isExpected) stopWorker();
+            else using.timer = window.setTimeout(stopWorker, IDLE_MS);
+            return reply;
+        } catch (error) {
+            stopWorker();
+            throw error;
+        }
+    });
 }

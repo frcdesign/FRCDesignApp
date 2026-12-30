@@ -15,7 +15,8 @@ a robot or a proposal for one a design.
 - The server never builds, draws or checks an assembly, or opens a published
   file. The command does all of it on the computer it runs on, and sends the
   finished scenes, reports and picture, with the files they were made from. For a
-  robot that's imported on the website, the browser does it, with the same code.
+  robot that's imported on the website, or changed by an agent connected to Aster itself, the browser does it, with
+  the same code. A design file is unzipped only to hand its text to its team's agent.
 - An imported robot says that it needs cleaning up until `imported` is taken out of its
   file, which only happens in the files, by whoever cleaned it up. Until then the browser's reports say
   it wasn't checked, and never that nothing was found.
@@ -83,11 +84,17 @@ a robot or a proposal for one a design.
 - A comment is under the name of whoever wrote it, or whose agent did, as Onshape
   or their account last gave it when they opened the robot's comments. Only its team is sent
   names: an agent is told only whether a person or an AI wrote it.
+- **What an agent asks of a tab is done only by its own person's**, signed in, with that robot open. Being told that
+  something waits says nothing of what, or whose. A tab publishes for an agent only while a job that asks
+  it to is under way, and only what its person could.
+- One job goes to one tab. A tab that goes quiet loses it to another, and one that stops its tab twice isn't handed
+  out again. One nobody took in ten minutes is dropped, so opening a robot later does nothing unexpected.
+- An agent publishes only what a tab has built and checked, and a check publishes nothing.
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/aster-upload`, and nowhere else. There it does what whoever connected it
   could, asked again each time, so leaving the team ends it. It never reaches
   Onshape, and reaches no library's routes.
-- The key is made on the agent's computer. The app is sent only its hash until a
+- The key is made on the agent's computer, or for one with nothing installed, in the browser of whoever connects it. The app is sent only its hash until a
   signed-in person connects it, and keeps only that. One unused for
   `AGENT_KEY_DAYS` stops working.
 - A proposal is a design of its own, whose first version is its robot's newest when it
@@ -136,6 +143,13 @@ a robot or a proposal for one a design.
   has, and the plugin's importer already runs wherever brepkit does. `scripts/node-in-browser.ts` gives it the few of Node's modules it uses.
 - **From Onshape by its STEP export, not its API.** One call starts it, a few look whether it's done, and one downloads it,
   however many parts there are. They're the person's own, so the looks are spaced further and further apart.
+- **An agent with nothing installed works through an open tab.** A whole robot takes minutes and gigabytes to build, which
+  we'd pay for on a server and the person's own computer does for nothing. So we store files and pass jobs on, and nothing is built while
+  no tab is open: the agent is told to ask for one.
+- **A check only measures, and publishing draws.** What's measured takes far less memory, and is kept in the
+  browser for next time. A tab holds only one of the two at once.
+- **Jobs are in D1, and an agent's request waits on them.** A push only says to look, so one that's missed is found when the
+  tab next connects. KV can be a minute behind.
 - **Agents sign in through the website.** The person is already signed in
   there, and their team is known from it. The command shows a url and a
   code and ends, rather than waiting, since an agent only sees what a command

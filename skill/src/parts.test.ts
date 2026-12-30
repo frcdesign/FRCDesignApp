@@ -101,12 +101,12 @@ describe("find", () => {
 describe("block parts", () => {
     beforeAll(loadGeometryKernel);
 
-    it("finds a swerve module by its name and a motor it takes", () => {
+    it("finds a swerve module by its name and a motor it takes, the detailed one first", () => {
         const { results } = find(library, "MK4i Kraken swerve module", FRC);
-        expect(results[0]).toMatchObject({
-            part: "blockSwerves/sdsMk4i",
-            offers: [{ choices: {} }]
-        });
+        expect(results.slice(0, 2)).toMatchObject([
+            { part: "swerves/mk4i" },
+            { part: "blockSwerves/sdsMk4i", offers: [{ choices: {} }] }
+        ]);
     });
 
     it("gives a motor's published mass, and none for a solid swerve", () => {

@@ -124,15 +124,10 @@ export async function answerJob(
         .where(and(eq(designJobs.id, id), isNull(designJobs.answer)));
 }
 
-export type JobState = "waiting" | "working" | "stopped" | "expired" | "done";
+export type JobState = "waiting" | "working" | "stopped" | "expired";
 
-export function stateOf({
-    answer,
-    beatAt,
-    tries,
-    createdAt
-}: JobRow): JobState {
-    if (answer) return "done";
+/** How one with no answer yet stands. */
+export function stateOf({ beatAt, tries, createdAt }: JobRow): JobState {
     if (beatAt && beatAt > ago(JOB_LEASE_MS)) return "working";
     if (tries >= MAX_TRIES) return "stopped";
     return createdAt > ago(WAITING_MS) ? "waiting" : "expired";

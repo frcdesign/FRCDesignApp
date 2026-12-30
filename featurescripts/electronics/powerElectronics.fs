@@ -3,9 +3,10 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "color/colorTables.gen.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "electronics/ports.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
-/** The battery and the main breaker, in millimeters, from their datasheets and their makers' pictures. */
+/** The battery, the main breaker and the terminal block, in millimeters, from their datasheets, CAD and pictures. */
 
 const RED = STANDARD_COLORS[StandardColor.RED];
 
@@ -79,4 +80,53 @@ export const buildMainBreaker = function(context is Context, id is Id)
                     prism(Z_DIRECTION, 27, 31.5, [[[-15.4, -5], [-14.6, -8.2], [-10.5, -8.9], [2.6, -13.2], [4.3, -8.1], [-6, -4.6], [-6, -4]]]),
                     prism(Z_DIRECTION, 31, 33, [[[-10.5, -8.9], [2.6, -13.2], [4.3, -8.1], [-8.8, -3.7]]])
                 ]], millimeter);
+    };
+
+/**
+ * CZH-LABS' 2x12 position module, the one with push-in terminals, its board and terminals sized as in Citrus Circuits' 2022
+ * CAD. TODO: assumed: its terminals' insides and its colors.
+ */
+export const buildTerminalBlock = function(context is Context, id is Id)
+    {
+        const top = 1.6;
+        const green = color(0.24, 0.6, 0.36);
+        buildPiece(context, id + "board", STANDARD_COLORS[StandardColor.PCB_GREEN], [[prism(Z_DIRECTION, 0, top, [roundedRectangle([-34, -18], [34, 18], 1)])]], millimeter);
+
+        // Its ends' screw terminals, for 12 AWG
+        for (var side in [-1, 1])
+        {
+            const end = id + ("end" ~ (side + 1));
+            const wires = [-3.75, 3.75];
+            buildPiece(context, end + "block", green, [
+                        [prism(Y_DIRECTION, -7.99, 7.99, [mapArray([[21.8, 1.3], [33, 1.3], [33, 11.5], [31.2, 18.87], [23.4, 18.87], [21.8, 13]], point => [point[1], side * point[0]])])],
+                        [
+                            prism(X_DIRECTION, min(side * 26, side * 34), max(side * 26, side * 34), mapArray(wires, y => rectangle([y - 2.5, 4.6], [y + 2.5, 10.6]))),
+                            prism(Z_DIRECTION, 16.5, 20, mapArray(wires, y => circle([side * 27.3, y], 4.6)))
+                        ]
+                    ], millimeter);
+            // Each wire's cage, and the screw that closes it
+            buildPiece(context, end + "cages", MEDIUM_GRAY, [
+                        [
+                            prism(X_DIRECTION, min(side * 25, side * 32.4), max(side * 25, side * 32.4), mapArray(wires, y => rectangle([y - 2.7, 4.4], [y + 2.7, 10.8]))),
+                            prism(Z_DIRECTION, 10.5, 17.6, mapArray(wires, y => circle([side * 27.3, y], 4))),
+                            prism(Z_DIRECTION, -1.9, 5, mapArray(wires, y => circle([side * 27.3, y], 1.2)))
+                        ],
+                        [
+                            prism(X_DIRECTION, min(side * 26.5, side * 34), max(side * 26.5, side * 34), mapArray(wires, y => rectangle([y - 1.9, 5.2], [y + 1.9, 10]))),
+                            prism(Z_DIRECTION, 16.8, 20, mapArray(wires, y => rectangle([side * 27.3 - 2.5, y - 0.35], [side * 27.3 + 2.5, y + 0.35])))
+                        ]
+                    ], millimeter);
+        }
+
+        // Its 24 outputs, 3.5 mm apart in two rows
+        const height = 16.51;
+        for (var side in [-1, 1])
+        {
+            const row = id + ("row" ~ (side + 1));
+            const at = portAt([0, side * 17.15, top - 0.1 + height / 2], vector(-side, 0, 0), vector(0, side, 0));
+            buildPushTerminals(context, row, at, 12, 3.5, height, green);
+            buildLevers(context, id + ("reach" ~ (side + 1)), at, 12, 3.5, height, 1.4);
+            buildPiece(context, row + "back", green, [[prism(Y_DIRECTION, min(side * 4.6, side * 11), max(side * 4.6, side * 11), [rectangle([top - 0.1, -21.4], [top - 0.1 + height, 21.4])])]], millimeter);
+            buildPins(context, row + "pins", -1.9, 2, grid(spread(0, 12, 3.5), [side * 7.9]));
+        }
     };

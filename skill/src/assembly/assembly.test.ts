@@ -1,3 +1,4 @@
+import { Mechanism } from "./motion.ts";
 import {
     existsSync,
     mkdirSync,
@@ -6440,6 +6441,37 @@ describe("moving", () => {
             B: slide({ follows: { part: "A", ratio: 1 } })
         };
         expect(() => load(circle)).toThrow("in a circle");
+    });
+
+    it("goes only as far as where another part is lets it", () => {
+        const limits = [
+            { while: { part: "Arm", range: [0, 5] }, range: [-90, 20] }
+        ];
+        const parts = {
+            Arm: slide({ range: [0, 10] }),
+            Wrist: { ...box, moves: { ...turn, range: [-90, 100], limits } }
+        };
+        const { motion } = load(parts, {
+            poses: { Out: { Arm: 5, Wrist: 60 } }
+        });
+        const mechanism = new Mechanism(motion);
+        const rangeAt = (index: number, arm: number, wrist: number) =>
+            mechanism.rangeIn(
+                index,
+                mechanism.moveTo({ Arm: arm, Wrist: wrist }).position
+            );
+        expect(rangeAt(1, 0, 0)).toEqual([-90, 20]);
+        expect(rangeAt(1, 6, 0)).toEqual([-90, 100]);
+        // Pulled in, the arm stops where the wrist would hit it
+        expect(rangeAt(0, 8, 60)).toEqual([5, 10]);
+        expect(rangeAt(0, 8, 10)).toEqual([0, 10]);
+        expect(() =>
+            load(parts, { poses: { Out: { Arm: 4, Wrist: 60 } } })
+        ).toThrow("it only goes -90 to 20 while Arm is at 4");
+        const missing = {
+            Wrist: { ...box, moves: { ...turn, limits } }
+        };
+        expect(() => load(missing)).toThrow("isn't a part that poses move");
     });
 
     it("goes as far as the poses take it, unless it has a range", () => {
