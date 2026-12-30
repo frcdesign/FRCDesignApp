@@ -28,6 +28,36 @@ export function useConnectAgentMutation() {
     });
 }
 
+/** Makes a key in this browser and connects it. Only its hash is sent, as with one an agent makes. */
+export function useNewAgentKeyMutation() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: async () => {
+            const key = toHex(crypto.getRandomValues(new Uint8Array(32)));
+            const digest = await crypto.subtle.digest(
+                "SHA-256",
+                new TextEncoder().encode(key)
+            );
+            const body: ConnectAgentIn = {
+                keyHash: toHex(new Uint8Array(digest)),
+                name: m.asterAiDirectName()
+            };
+            await apiPost("/agents", { body });
+            return key;
+        },
+        onError: (error) =>
+            showReportableErrorToast(m.asterConnectFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: agentsQueryKey })
+    });
+}
+
+function toHex(bytes: Uint8Array): string {
+    return [...bytes]
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
 export function useDisconnectAgentMutation() {
     const queryClient = useQueryClient();
     return useMutation({

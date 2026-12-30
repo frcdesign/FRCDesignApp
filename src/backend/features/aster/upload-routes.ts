@@ -1,18 +1,20 @@
 /**
  * What `parts assembly publish` calls, with a robot's upload key, which names
  * the robot and grants nothing else, or as an agent, naming a robot whoever
- * connected it manages. The files are never opened here.
+ * connected it manages. A tab an agent asked to publish calls it too, as the
+ * person signed in there. The files are never opened here.
  */
 import { eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import type { Author } from "../../../../skill/src/assembly/comment.ts";
 import { getDb } from "../../db/client";
-import { handledError } from "../../lib/api-error";
+import { forbiddenError, handledError } from "../../lib/api-error";
 import { type AppContext, getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
 import { validate } from "../../lib/validate";
 import { agentSignInError, agentUserId, bearerOf } from "../agents/guards";
+import { requireIdentified } from "../auth/guards";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { pushDesignChanged } from "../push/notify";
@@ -45,6 +47,8 @@ import {
     designFileKey
 } from "./files";
 import { noDesignError, notManagedError } from "./guards";
+import { findJob } from "./jobs";
+import { JOB_PARAM } from "./jobs-contract";
 import {
     requireUndecided,
     requireUpdatable,
@@ -230,6 +234,8 @@ interface Publisher {
 }
 
 async function requirePublisher(c: AppContext): Promise<Publisher> {
+    const job = c.req.query(JOB_PARAM);
+    if (job !== undefined) return requireJobPublisher(c, job);
     const key = bearerOf(c);
     const robot = c.req.query("robot");
     if (key && robot !== undefined) return requireAgentPublisher(c, key, robot);
@@ -254,9 +260,36 @@ async function requireAgentPublisher(
     key: string,
     robot: string
 ): Promise<Publisher> {
-    const db = getDb(c.env.DB);
-    const userId = await agentUserId(db, key);
+    const userId = await agentUserId(getDb(c.env.DB), key);
     if (!userId) throw agentSignInError();
+    return requireManager(c, userId, robot);
+}
+
+/** A tab, signed in as whoever's agent asked for a publish, while it works on that. */
+async function requireJobPublisher(
+    c: AppContext,
+    id: string
+): Promise<Publisher> {
+    await requireIdentified(c);
+    const userId = await c.var.getUserId();
+    const publisher = await requireManager(
+        c,
+        userId,
+        c.req.query("robot") ?? ""
+    );
+    const job = await findJob(getDb(c.env.DB), publisher.design.id, userId, id);
+    if (job.request.kind !== "publish" || job.answer !== null) {
+        throw forbiddenError("That job doesn't publish anything.");
+    }
+    return publisher;
+}
+
+async function requireManager(
+    c: AppContext,
+    userId: string,
+    robot: string
+): Promise<Publisher> {
+    const db = getDb(c.env.DB);
     const design = await getDesign(db, robot);
     const access =
         design && (await getDesignAccess(db, design, userId, undefined));

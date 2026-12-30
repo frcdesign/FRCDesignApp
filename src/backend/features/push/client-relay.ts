@@ -58,6 +58,7 @@ function toTag(message: PushMessage): string | undefined {
         case PushType.ASSEMBLY_JOB:
             return message.workspaceKey;
         case PushType.DESIGN:
+        case PushType.DESIGN_JOB:
             return message.designId;
         default:
             return message.libraryId;

@@ -50,3 +50,6 @@ export interface PluginRelease {
     /** Changes only when what's in it does. */
     version: string;
 }
+
+/** Under `/api`: where an agent with nothing installed connects. People's agents keep this url, so it never changes. */
+export const ASTER_MCP_PATH = "/agent/mcp";

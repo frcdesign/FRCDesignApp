@@ -1,7 +1,4 @@
-import type {
-    DesignManifest,
-    DesignSource
-} from "@backend/features/aster/contract";
+import type { UploadedRobot } from "../uploaded-robot";
 
 /** What `import-worker.ts` is asked to make a robot of. */
 export interface ImportRequest {
@@ -15,16 +12,9 @@ export interface ImportRequest {
 /** What's going on: each takes a while. */
 export type ImportStage = "reading" | "matching" | "building" | "uploading";
 
-/** A robot ready to publish, and what became of its parts. */
-export interface ImportedRobot {
-    manifest: DesignManifest;
-    source: DesignSource;
-    files: Map<string, Uint8Array<ArrayBuffer>>;
-}
-
 export type ImportReply =
     | { stage: ImportStage }
-    | { robot: ImportedRobot }
+    | { robot: UploadedRobot }
     | {
           error: string;
           /** Whether it's about the file, in words for whoever chose it. */

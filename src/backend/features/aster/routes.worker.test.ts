@@ -45,7 +45,14 @@ import { listComments } from "./comments";
 import type { MethodIn, MethodsOut, ProvenMethod } from "./methods-contract";
 import { filesOf, listFiles } from "./files";
 import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
-import { designCommentMessages, designComments, designs } from "./schema";
+import { addJob } from "./jobs";
+import type { JobAnswer, JobRequest, NextJobOut } from "./jobs-contract";
+import {
+    designCommentMessages,
+    designComments,
+    designJobs,
+    designs
+} from "./schema";
 
 /** The app's static files, by path; any other is answered with `index.html`. */
 const assets: Record<string, Response> = {};
@@ -1071,6 +1078,190 @@ describe("an AI agent", () => {
         const { files } = await sourceOf(id);
         const file = `agent/robots/${id}/files/${files["Robot.yaml"]}`;
         expect((await ask("theirs", file)).status).toBe(200);
+    });
+
+    describe("with nothing installed", () => {
+        const call = async (key: string, method: string, params: object = {}) =>
+            ask(
+                key,
+                "agent/mcp",
+                jsonRequest("POST", { jsonrpc: "2.0", id: 1, method, params })
+            );
+        const use = async (key: string, name: string, given: object) => {
+            const response = await call(key, "tools/call", {
+                name,
+                arguments: given
+            });
+            const { result } = await response.json<{
+                result: { isError?: true; content: [{ text: string }] };
+            }>();
+            const [{ text }] = result.content;
+            return { isError: result.isError, text };
+        };
+        const next = async (userId: string, id: string) =>
+            (
+                await post(userId, `/designs/${id}/jobs/next`, {})
+            ).json<NextJobOut>();
+        /** Does what's waiting, as an open tab does. */
+        const work = async (userId: string, id: string, answer: JobAnswer) => {
+            const { job } = await vi.waitFor(async () => {
+                const taken = await next(userId, id);
+                expect(taken.job).toBeDefined();
+                return taken;
+            });
+            await as(userId).request(
+                `/api/designs/${id}/jobs/${job!.id}/answer`,
+                jsonRequest("PUT", answer),
+                env
+            );
+            return job!;
+        };
+
+        it("is told its tools, and is let in by its key alone", async () => {
+            await connect("member", "key");
+            expect((await call("wrong", "tools/list")).status).toBe(401);
+            const hello = await call("key", "initialize", {
+                protocolVersion: "2025-06-18"
+            });
+            expect(await hello.json()).toMatchObject({
+                result: { protocolVersion: "2025-06-18" }
+            });
+            const { result } = await (
+                await call("key", "tools/list")
+            ).json<{ result: { tools: { name: string }[] } }>();
+            expect(result.tools.map(({ name }) => name)).toContain(
+                "check_change"
+            );
+            const started = await ask(
+                "key",
+                "agent/mcp",
+                jsonRequest("POST", {
+                    jsonrpc: "2.0",
+                    method: "notifications/initialized"
+                })
+            );
+            expect(started.status).toBe(202);
+        });
+
+        it("has its person's tab check a change, then publish that same one", async () => {
+            const { id, uploadKey } = await create();
+            await publish(uploadKey);
+            await connect("maker", "key");
+            const files = [{ path: "Robot.yaml", content: "longer" }];
+            const checking = use("key", "check_change", {
+                robot: id,
+                version: 1,
+                files
+            });
+            const checked = await work("maker", id, {
+                result: { findings: [] }
+            });
+            expect(checked.request).toMatchObject({ base: 1, files });
+            const { job } = JSON.parse((await checking).text) as {
+                job: string;
+            };
+
+            const publishing = use("key", "publish_change", {
+                robot: id,
+                job,
+                note: "Longer"
+            });
+            const { request } = await work("maker", id, {
+                result: { version: 2 }
+            });
+            expect(request).toMatchObject({
+                kind: "publish",
+                files,
+                note: "Longer"
+            });
+            expect(JSON.parse((await publishing).text)).toMatchObject({
+                result: { version: 2 }
+            });
+        });
+
+        it("gives work to nobody's tab but its person's, and to one of theirs", async () => {
+            const { id, uploadKey } = await create();
+            await publish(uploadKey);
+            await connect("maker", "key");
+            const asking = use("key", "find_parts", {
+                robot: id,
+                words: "bearing"
+            });
+            await vi.waitFor(async () =>
+                expect(await db.select().from(designJobs)).toHaveLength(1)
+            );
+            expect((await next("member", id)).job).toBeUndefined();
+            expect(
+                (await post("outsider", `/designs/${id}/jobs/next`, {})).status
+            ).toBe(404);
+            const both = await Promise.all([
+                next("maker", id),
+                next("maker", id)
+            ]);
+            const [{ job }, ...others] = both.filter(({ job }) => job);
+            expect(others).toEqual([]);
+            await as("maker").request(
+                `/api/designs/${id}/jobs/${job!.id}/answer`,
+                jsonRequest("PUT", { error: "No such part" }),
+                env
+            );
+            expect(await asking).toEqual({
+                isError: true,
+                text: "No such part"
+            });
+        });
+
+        it("publishes from a tab only for a job that asks it, while it's under way", async () => {
+            const { id } = await create();
+            const missing = (userId: string, job: string) =>
+                as(userId).request(
+                    `/api/aster-upload/missing?robot=${id}&job=${job}`,
+                    jsonRequest("POST", { files: [] }),
+                    env
+                );
+            const add = (request: JobRequest) =>
+                addJob(db, id, "maker", request);
+            const check = await add({ kind: "check", base: 0, files: [] });
+            const job = await add({
+                kind: "publish",
+                base: 0,
+                files: [],
+                note: "New"
+            });
+            expect((await missing("maker", check)).status).toBe(403);
+            expect((await missing("admin", job)).status).toBe(404);
+            expect((await missing("maker", job)).status).toBe(200);
+            await as("maker").request(
+                `/api/designs/${id}/jobs/${job}/answer`,
+                jsonRequest("PUT", { result: {} }),
+                env
+            );
+            expect((await missing("maker", job)).status).toBe(403);
+        });
+
+        it("reads the files of its person's robots, and no other team's", async () => {
+            const { id, uploadKey } = await create();
+            await publish(uploadKey);
+            await connect("member", "key");
+            await connect("outsider", "theirs");
+            const read = { robot: id };
+            expect(
+                JSON.parse((await use("key", "read_robot", read)).text)
+            ).toMatchObject({
+                version: 1,
+                canPublish: false,
+                files: ["Robot.yaml"]
+            });
+            expect((await use("theirs", "read_robot", read)).isError).toBe(
+                true
+            );
+            const { isError } = await use("key", "publish_change", {
+                robot: id,
+                job: "any",
+                note: "Mine"
+            });
+            expect(isError).toBe(true);
+        });
     });
 
     it("stops working once it's long unused, and can be connected again", async () => {

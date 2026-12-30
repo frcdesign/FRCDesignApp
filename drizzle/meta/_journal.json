@@ -281,6 +281,13 @@
             "when": 1798646532995,
             "tag": "0039_version_reviews",
             "breakpoints": true
+        },
+        {
+            "idx": 40,
+            "version": "6",
+            "when": 1798665672620,
+            "tag": "0040_agent_jobs",
+            "breakpoints": true
         }
     ]
 }

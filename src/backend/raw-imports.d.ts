@@ -15,3 +15,9 @@ declare module "*.fs?raw" {
     const source: string;
     export default source;
 }
+
+/** The plugin's references, which agents connected to Aster read too. */
+declare module "*.md?raw" {
+    const source: string;
+    export default source;
+}

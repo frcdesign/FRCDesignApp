@@ -10,7 +10,8 @@ export enum PushType {
     VERSION_JOB = "version-job",
     ASSEMBLY_JOB = "assembly-job",
     FEATURESCRIPTS = "featurescripts",
-    DESIGN = "design"
+    DESIGN = "design",
+    DESIGN_JOB = "design-job"
 }
 
 /** A library's load jobs started or finished. */
@@ -61,8 +62,15 @@ export interface DesignPush {
     designId: string;
 }
 
+/** Someone's agent asked something of a hosted robot's tabs; each asks whether it's theirs to do. */
+export interface DesignJobPush {
+    type: PushType.DESIGN_JOB;
+    designId: string;
+}
+
 export type PushMessage =
     | DesignPush
+    | DesignJobPush
     | FeatureScriptsPush
     | JobsPush
     | LibraryPush

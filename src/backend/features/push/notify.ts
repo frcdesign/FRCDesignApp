@@ -77,3 +77,11 @@ export function pushDesignChanged(
 ): Promise<void> {
     return broadcast(env, { type: PushType.DESIGN, designId });
 }
+
+/** Has the tabs showing a hosted robot ask for what an agent wants done. */
+export function pushDesignJob(
+    env: AppBindings,
+    designId: string
+): Promise<void> {
+    return broadcast(env, { type: PushType.DESIGN_JOB, designId });
+}
