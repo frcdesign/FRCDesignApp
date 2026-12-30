@@ -13,11 +13,13 @@ import { useAgentsQuery, useDisconnectAgentMutation } from "../queries";
 interface AgentListProps {
     /** Whether to say so when there are none. */
     isEmptyShown: boolean;
+    /** Whether it's headed, where nothing above says what it lists. @default true */
+    isTitled?: boolean;
 }
 
 /** The agents that act for whoever is signed in. */
 export function AgentList(props: AgentListProps): ReactNode {
-    const { isEmptyShown } = props;
+    const { isEmptyShown, isTitled = true } = props;
     const agentsQuery = useAgentsQuery();
     const disconnect = useDisconnectAgentMutation();
     if (agentsQuery.isPending) {
@@ -44,7 +46,7 @@ export function AgentList(props: AgentListProps): ReactNode {
     }
     return (
         <Stack>
-            <Title order={3}>{m.asterAgents()}</Title>
+            {isTitled && <Title order={3}>{m.asterAgents()}</Title>}
             {agents.map(({ id, name, lastUsedAt }) => (
                 <Card key={id}>
                     <Group justify="space-between" wrap="nowrap">

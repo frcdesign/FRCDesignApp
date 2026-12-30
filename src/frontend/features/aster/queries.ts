@@ -27,6 +27,7 @@ import type {
     UploadKeyOut,
     VersionNameIn
 } from "@backend/features/aster/contract";
+import { needsReply } from "../../../../skill/src/assembly/comment.ts";
 import {
     type PackedMesh,
     unpackMeshes
@@ -249,6 +250,8 @@ export function useReportQuery(
 
 /** How often a page left open looks for what teammates and agents wrote. */
 const COMMENTS_REFRESH_MS = 60_000;
+/** The same, while an AI is on one or could soon be. */
+const WAITING_REFRESH_MS = 15_000;
 
 function commentsQueryKey(designId: string) {
     return [DESIGNS_KEY, designId, "comments"];
@@ -265,7 +268,10 @@ export function useCommentsQuery(designId: string, isEnabled: boolean) {
         queryFn: () =>
             apiGet<DesignCommentsOut>(`${toDesignPath(designId)}/comments`),
         enabled: isEnabled,
-        refetchInterval: COMMENTS_REFRESH_MS
+        refetchInterval: ({ state }) =>
+            state.data?.comments.some(needsReply)
+                ? WAITING_REFRESH_MS
+                : COMMENTS_REFRESH_MS
     });
 }
 

@@ -1,5 +1,5 @@
 /** Connecting AI agents to an account, and disconnecting them; see docs/architecture/aster.md. */
-import { and, count, desc, eq, lt } from "drizzle-orm";
+import { and, count, desc, eq, gte, lt } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb } from "../../db/client";
@@ -22,11 +22,23 @@ import { agentKeys } from "./schema";
 
 export const agentRoutes = getApp();
 
+/** When a key that still works was last used, at the earliest. */
+function oldestWorking(): Date {
+    const oldest = new Date();
+    oldest.setUTCDate(oldest.getUTCDate() - AGENT_KEY_DAYS);
+    return oldest;
+}
+
 agentRoutes.get("/agents", requireViewerMiddleware, async (c) => {
     const rows = await getDb(c.env.DB)
         .select()
         .from(agentKeys)
-        .where(eq(agentKeys.userId, await c.var.getUserId()))
+        .where(
+            and(
+                eq(agentKeys.userId, await c.var.getUserId()),
+                gte(agentKeys.lastUsedAt, oldestWorking())
+            )
+        )
         .orderBy(desc(agentKeys.lastUsedAt));
     return c.json({
         agents: rows.map(({ id, name, lastUsedAt }) => ({
@@ -51,14 +63,12 @@ agentRoutes.post(
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
         const now = new Date();
-        const oldest = new Date(now);
-        oldest.setUTCDate(oldest.getUTCDate() - AGENT_KEY_DAYS);
         await db
             .delete(agentKeys)
             .where(
                 and(
                     eq(agentKeys.userId, userId),
-                    lt(agentKeys.lastUsedAt, oldest)
+                    lt(agentKeys.lastUsedAt, oldestWorking())
                 )
             );
         const connected = await db
