@@ -34,6 +34,9 @@ const DRAWN: Record<string, [size: [number, number, number], bore: number, tappe
     "WCP-2013": [[2.5, 2.5, 0.75], 0.5, 8, 0],
     "WCP-2014": [[2.5, 2.5, 0.75], 0.5, 8, 0],
     "WCP-2015": [[2.5, 2.5, 0.75], HXL, 8, 0],
+    "WCP-1122": [[2.5, 2.5, 0.5], 0.159, 0, 8],
+    "WCP-1124": [[2.5, 2.5, 0.625], 0.502, 8, 0],
+    "WCP-1388": [[2.5, 2.5, 0.5], 0.502, 0, 8],
     ...Object.fromEntries(
         Object.entries({ "am-4124": 0.501, "am-4123": 0.376, "am-4119": 0.315, "am-4118": 0 }).map(([number, bore]) => [number, [[2.0538, 2.305, 1], bore, 0, 6]])
     ),
@@ -178,6 +181,7 @@ const UNMEASURED = {
     "REV-21-2376": true, ...SPLINE_SPACERS, ...SPLINE_ADAPTERS, ...SPLINE_INSERTS, ...Object.fromEntries(Object.entries(COLLARS).filter(([, each]) => each[4] === 0)) };
 /** What their stores' pages say some weigh, in grams. */
 const WEIGHTS: Record<string, number> = {
+    ...{ "WCP-1122": 44.9, "WCP-1124": 64.4, "WCP-1388": 36.3 },
     ...{ "REV-21-2006": 1.9, "REV-21-2543": 5.3 },
     ...{ "am-3832_short": 5.67, "am-3832_long": 11.34, "TTB-0044": 15.9, "TTB-0130": 18.1, "TTB-0043": 18.6, "TTB-0439": 6.39, "TTB-0438": 2.54, "TTB-0437": 1.73 },
     ...{ "REV-21-2581": 81, "REV-21-3476": 15, "TTB-0013": 14.1 }

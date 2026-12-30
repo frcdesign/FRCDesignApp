@@ -54,8 +54,9 @@ export const HubBore = new Enum("HubBore", ["HEX_1_2", "HEX_3_8", "KEY_8MM", "HX
     ROUND_1_1_8: "1-1/8 in bearing",
     NONE: "None"
 });
-export const HubOutside = new Enum("HubOutside", ["HXL", "MAX_SPLINE", "HEX_1", "HEX_1_1_16", "ROUND_7_8", "ROUND_1_1_8", "ROUND_1_3_8", "ROUND_1_1_2"], {
+export const HubOutside = new Enum("HubOutside", ["HXL", "SPLINE_XL", "MAX_SPLINE", "HEX_1", "HEX_1_1_16", "ROUND_7_8", "ROUND_1_1_8", "ROUND_1_3_8", "ROUND_1_1_2"], {
     HXL: "HXL",
+    SPLINE_XL: "SplineXL",
     MAX_SPLINE: "MAXSpline",
     HEX_1: "1 in hex",
     HEX_1_1_16: "1-1/16 in hex",
@@ -238,6 +239,16 @@ function motionXHub(partNumber: string, name: string, width: number, tapped: boo
         dimensions: { ...(bore ? { bore } : {}), flangeDiameter: 2.5, flangeWidth: width, length: 0.5, slotWidth: 0.214 },
         holes: [{ ...MOTIONX_HOLES, tapped }]
     };
+}
+
+/**
+ * A MotionX hub whose boss is 3/8 in. long, SplineXL or round (WCP's STEP files). Its clearance holes but those on Y are
+ * slots, reaching in to the smaller circle.
+ */
+function splineXLHub(partNumber: string, name: string, tapped: boolean, dimensions: Record<string, number>): Part {
+    const hub = motionXHub(partNumber, name, tapped ? 0.25 : 0.125, tapped);
+    const slots: Record<string, number> = tapped ? {} : { slotCircle: 1.875, slotEnd: 0.17 };
+    return { ...hub, dimensions: { ...hub.dimensions, length: 0.375, slotWidth: 0.196, ...slots, ...dimensions } };
 }
 
 /** A roller hub's flange, and its raised ring which a bearing's inner race sits on (Web-WCP-2095.pdf, Web-WCP-2097.pdf). */
@@ -427,7 +438,13 @@ const HUBS = table([
     [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HXL", "CLEARANCE"], motionXHub("WCP-2012", '1/2" Hex ID x HXL OD', 0.125, false, 0.5)],
     [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HXL", "TAPPED"], motionXHub("WCP-2013", '1/2" Hex ID x HXL OD', 0.25, true, 0.5)],
     [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HEX_1", "TAPPED"], motionXHub("WCP-2014", '1/2" Hex ID x 1" Hex OD', 0.25, true, 0.5)],
-    [["WCP", "MOTIONX", "ALUMINUM", "HXL", "ROUND_1_1_2", "TAPPED"], motionXHub("WCP-2015", 'HXL Bore x 1-1/2" OD', 0.25, true)]
+    [["WCP", "MOTIONX", "ALUMINUM", "HXL", "ROUND_1_1_2", "TAPPED"], motionXHub("WCP-2015", 'HXL Bore x 1-1/2" OD', 0.25, true)],
+    [["WCP", "MOTIONX", "ALUMINUM", "ROUND_0_159", "SPLINE_XL", "CLEARANCE"], splineXLHub("WCP-1122", '.159" ID x SplineXL OD', false, { bore: 0.159 })],
+    [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "SPLINE_XL", "TAPPED"], splineXLHub("WCP-1124", '1/2" Hex ID x SplineXL OD', true, { bore: 0.502 })],
+    [
+        ["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "ROUND_1_1_8", "CLEARANCE"],
+        splineXLHub("WCP-1388", '1/2" Hex ID x 1-1/8" OD', false, { bore: 0.502, bossDiameter: 1.124 })
+    ]
 ]);
 
 const ROLLER_HUBS = table([

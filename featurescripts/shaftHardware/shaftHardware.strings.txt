@@ -22,6 +22,7 @@ Dialog
         | None
     Outside:
         | HXL
+        | SplineXL
         | MAXSpline
         | 1 in hex
         | 1-1/16 in hex
@@ -53,6 +54,7 @@ Dialog
         | None
     Outside:
         | HXL
+        | SplineXL
         | MAXSpline
         | 1 in hex
         | 1-1/16 in hex

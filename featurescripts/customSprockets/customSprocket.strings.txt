@@ -1,0 +1,27 @@
+Generated from customSprocket.fs by `fs gen` -- DO NOT EDIT
+
+Custom sprocket
+===============
+A chain sprocket of any size.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Chain: #25 | #35
+    Teeth
+    Bore type: 1/2 in. hex | 3/8 in. hex | SplineXS | SplineXL | MAXSpline | Round | Custom hex | None
+    Bore diameter
+    Hex width
+        "Across the hex's flats."
+    Fit: Free | Close | None | Custom
+    Clearance
+    Material: PLA | PETG | ABS | Onyx | Aluminum | Steel
+    Color
+    Hub
+    Hub diameter
+    Hub length
+        "From end to end, centered on the teeth."
+    Holes
+    Hole circle
+        "The diameter of the circle the holes are on."
+    Hole diameter
+    Hole count

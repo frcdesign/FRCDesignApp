@@ -50,6 +50,9 @@ The parts in this table are WCP's, each one's Description `https://wcproducts.co
 | WCP-2013 | MotionX hub | 1/2 hex | HXL | 0.750 | 8 tapped |
 | WCP-2014 | MotionX hub | 1/2 hex | 1 hex | 0.750 | 8 tapped |
 | WCP-2015 | MotionX hub | HXL | 1.5 round | 0.750 | 8 tapped |
+| WCP-1122 | MotionX hub | 0.159 round | SplineXL | 0.500 | 8 clearance |
+| WCP-1124 | MotionX hub | 1/2 hex | SplineXL | 0.625 | 8 tapped |
+| WCP-1388 | MotionX hub | 1/2 hex | 1.125 round | 0.500 | 8 clearance |
 | WCP-2095 | Roller hub | 1/2 hex | HXL | 0.563 | 2 tapped, 4 counterbored |
 | WCP-2097 | Roller hub | 1/2 hex | 1 hex | 0.563 | none |
 | WCP-2030 | Stub roller hub | 0.5 round | 1 hex | 1.375 | 2 tapped, in its sides |
@@ -194,6 +197,9 @@ hubs, stub shafts, SLS roller sleeves, MotionX spacers and the box tube mount's 
 was compared with its STEP file: the rest were within 4% of its volume, but where pockets
 are left out.
 
+The SplineXL MotionX hubs, and WCP-1388, are from their STEP files too, which aren't in `vendor/`. Their 0.01 in chamfers and
+engraving are left out.
+
 The drawings are to scale, and what they show but don't dimension was measured off their outlines:
 
 - The MotionX hubs' hole positions and slots, and WCP-2095's hole circle and counterbores.
@@ -229,6 +235,7 @@ Left out:
   AndyMark's 5 mm, 5/16 in and 6 mm ones, its colored ones and The Thrifty Bot's 8 mm ones and nylon pack.
 - The collars' bores' entrance chamfers, and the reliefs beside the gap in REV's MAXSpline ones. Each one's volume is within
   8% of its STEP file's.
+- WCP-1123 and WCP-1815, the other SplineXL MotionX hubs, which WCP has discontinued.
 - WCP-0282, the Falcon spline adapter, which WCP's store doesn't list, and am-5680, the plastic 3/8 in hex one.
 - REV-21-2547, its MAXSpline spacer with the MAX pattern, and AndyMark's 5 mm hex spacers, whose outside its page doesn't give.
 - The 1/8 in and thicker MotionX spacers' lightening pockets, and the motion block's. The nut pockets of the 1/4 in and

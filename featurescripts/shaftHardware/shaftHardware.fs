@@ -349,13 +349,17 @@ function buildHub(context is Context, id is Id, hub is map, bore is HubBore, out
             {
                 skHxlOutside(sketch, "outside", HXL_WIDTH, HXL_CORNER_DIAMETER);
             }
+            else if (outside == HubOutside.SPLINE_XL)
+            {
+                skSplineProfile(sketch, "outside", { "splineType" : SplineType.SPLINE_XL });
+            }
             else if (outside == HubOutside.HEX_1 || outside == HubOutside.HEX_1_1_16)
             {
                 skFilletedHex(sketch, hub.hexWidth ?? HEX_1_WIDTH, hub.cornerRadius ?? HEX_CORNER_RADIUS);
             }
             else
             {
-                skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : 0.75 * inch });
+                skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : (hub.bossDiameter ?? 1.5 * inch) / 2 });
             }
         });
     var pieces = [body, boss];
@@ -399,6 +403,11 @@ function buildHub(context is Context, id is Id, hub is map, bore is HubBore, out
     {
         cuts = append(cuts, slotTools(context, id + "slots", hub.slotWidth, hub.flangeDiameter, 0 * meter, hub.flangeWidth));
     }
+    if (hub.slotCircle != undefined)
+    {
+        const inward = [{ "circle" : hub.slotCircle, "angles" : [0, 60, 120, 180, 240, 300] }];
+        cuts = append(cuts, circleTools(context, id + "slotEnds", holeBase, holeLength, inward, hub.slotEnd));
+    }
     const counterbored = hub.counterboreDiameter == undefined ? [] : filter(hub.holes, holes => !holes.tapped);
     if (counterbored != [])
     {
@@ -406,7 +415,16 @@ function buildHub(context is Context, id is Id, hub is map, bore is HubBore, out
         cuts = append(cuts, circleTools(context, id + "counterbores", base, hub.counterboreDepth + OVERRUN, counterbored, hub.counterboreDiameter));
     }
     subtract(context, id + "cut", body, qUnion(cuts));
-    if (counterbored == [])
+    if (hub.slotCircle != undefined)
+    {
+        // Their walls are only sure to be there on the far side from the smaller circle
+        markHolesAt(context, id + "mark", body, mapArray(concatenateArrays(mapArray(hub.holes, holes => holePoints(holes))), function(point)
+                {
+                    const outward = vector(point[0], point[1], 0 * meter);
+                    return { "start" : planeToWorld(holeBase, point), "direction" : holeBase.normal, "length" : holeLength, "wallDirection" : normalize(outward) };
+                }), WCP_CLEARANCE_HOLE);
+    }
+    else if (counterbored == [])
     {
         markHoles(context, id + "mark", body, holeBase, holeLength, hub.holes);
     }

@@ -67,7 +67,7 @@ A 30 degree gusset's second hole is a slot, as its two legs' would run together.
 - REV-21-1203's web has two round cuts across each other, for the inner screws' heads. They're one slot here
   (`cutHeadRoom`), since brepkit can't cut the two. The small grooves in its legs are left out.
 
-Left out: REV's V1 brackets and its lap joint brackets, AndyMark's gussets, which FRCDesignLib doesn't have, 80/20's
-brackets, whose sizes its site doesn't give without a browser, and VEX's, which are discontinued.
+Left out: REV's V1 brackets and its lap joint brackets, AndyMark's gussets, which FRCDesignLib doesn't have, and VEX's, which
+are discontinued. 80/20's brackets are the `tslotBrackets` set's.
 
 None of the geometry has run in Onshape.

@@ -1,0 +1,25 @@
+Generated from crushBlock.fs by `fs gen` -- DO NOT EDIT
+
+Crush block
+===========
+A block that fills box tube, so bolts through it don't crush it.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Tube:
+        | 2 x 1 in
+        | 1 x 1 in
+        | 2 x 2 in
+        | 2 x 1 in MAXTube Classic
+        | 2 x 1 in MAXTube Classic Light
+        | 1 x 1 in MAXTube Classic
+        | 2 x 2 in MAXTube
+    Wall: 1/8 in | 1/16 in | 3/32 in | 3/16 in | 1 mm | Custom
+    Wall thickness
+    Length
+    First hole
+        "From the block's end to its first hole."
+    Clearance
+        "How much narrower than the tube's inside it is."
+    Material: PLA | PETG | ABS | Onyx | Acetal | Aluminum
+    Color
