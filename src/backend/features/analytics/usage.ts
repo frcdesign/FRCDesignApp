@@ -55,7 +55,11 @@ export enum EventType {
     /** Proven methods looked up, by a person or their AI agent. Not a use. */
     ASTER_LOOKUP = "aster_lookup",
     /** A past robot's proven method added or changed. Not a use. */
-    ASTER_METHOD = "aster_method"
+    ASTER_METHOD = "aster_method",
+    /** A change checked in a person's tab for their AI agent, without what it was or what was found. Not a use. */
+    ASTER_AGENT_CHECK = "aster_agent_check",
+    /** Parts, or one's options, looked up in a person's tab for their AI agent, without which. Not a use. */
+    ASTER_AGENT_PARTS = "aster_agent_parts"
 }
 
 /** A use is an insert, into Onshape or another CAD program, or a download: each counts toward a part's usage. */
