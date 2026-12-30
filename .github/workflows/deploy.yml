@@ -50,6 +50,8 @@ jobs:
 
             - uses: ./.github/actions/aster-examples
 
+            - run: npm run skill:build
+
             # The @cloudflare/vite-plugin picks the Worker at build time from
             # CLOUDFLARE_ENV, and writes the config `wrangler deploy` reads.
             - name: Build

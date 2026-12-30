@@ -268,8 +268,11 @@ describe("the navbar's AI button", () => {
         screen.getByDisplayValue(
             `Sign in to FRCDesignApp with --app ${window.location.origin}`
         );
-        await userEvent.click(screen.getByText("Codex"));
-        screen.getByDisplayValue(/^codex plugin/);
+        screen.getByDisplayValue(
+            `/plugin marketplace add ${window.location.origin}/api/agent-plugin/marketplace.json`
+        );
+        await userEvent.click(screen.getByText("Codex or other"));
+        screen.getByDisplayValue(/\/agent-plugin\/frcdesign\.zip/);
     });
 
     it("says when one is connected, and lists it", async () => {
