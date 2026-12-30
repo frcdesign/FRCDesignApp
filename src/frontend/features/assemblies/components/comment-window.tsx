@@ -4,6 +4,7 @@ import {
     Image,
     Pill,
     SegmentedControl,
+    Select,
     Stack,
     Text,
     Textarea
@@ -27,8 +28,9 @@ import {
 import { m } from "../../../paraglide/messages";
 import {
     commentPrompt,
-    commentTypeName,
-    proposalDetailName
+    proposalDetailName,
+    responseHelp,
+    responseName
 } from "../comment-type-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
@@ -61,7 +63,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     const { names, onRemove, onCapture, mouse } = props;
     const { canPropose, onSave, onClose } = props;
     const [text, setText] = useState("");
-    const [type, setType] = useState<CommentType>("change");
+    const [type, setType] = useState<CommentType>("auto");
     const [detail, setDetail] = useState<ProposalDetail>("blocks");
     const [screenshot, setScreenshot] = useState<Screenshot>();
     const [shapes, setShapes] = useState<Shape[]>([]);
@@ -115,16 +117,18 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                 onClose={onClose}
             >
                 <Stack gap="sm" p="sm" pt={0}>
-                    <SegmentedControl
-                        fullWidth
+                    <Select
+                        label={m.assemblyViewerResponse()}
+                        description={responseHelp(type)}
                         value={type}
-                        onChange={setType}
+                        onChange={(value) => value !== null && setType(value)}
                         data={COMMENT_TYPES.filter(
                             (value) => canPropose || value !== "proposal"
                         ).map((value) => ({
                             value,
-                            label: commentTypeName(value)
+                            label: responseName(value)
                         }))}
+                        allowDeselect={false}
                     />
                     {type === "proposal" && (
                         <SegmentedControl

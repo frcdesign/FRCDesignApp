@@ -495,6 +495,12 @@ it("moves the view as each program does", () => {
     );
 });
 
+/** Picks what a new comment's response is to be. */
+const respondWith = async (name: string) => {
+    fireEvent.click(screen.getByRole("combobox", { name: "Response" }));
+    fireEvent.click(await screen.findByRole("option", { name }));
+};
+
 it("comments on what's picked, with no screenshot", async () => {
     const add = vi.fn(() => Promise.resolve());
     show([], {
@@ -506,8 +512,8 @@ it("comments on what's picked, with no screenshot", async () => {
     });
     expand("Arm");
     await choose("Screws", "Comment");
-    screen.getByPlaceholderText("What should change?");
-    fireEvent.click(screen.getByRole("radio", { name: "Question" }));
+    screen.getByPlaceholderText("What do you want to change or ask?");
+    await respondWith("Answer");
     fireEvent.change(
         screen.getByPlaceholderText("What do you want to understand?"),
         { target: { value: "Use longer ones" } }
@@ -989,7 +995,7 @@ it.each(["blocks", "full"])("asks for a proposal in %s", async (detail) => {
         canPropose: true
     });
     await choose("Drivetrain", "Comment");
-    fireEvent.click(screen.getByText("Proposal"));
+    await respondWith("Propose");
     if (detail === "full") fireEvent.click(screen.getByText("Detailed"));
     fireEvent.change(
         screen.getByPlaceholderText("What should your AI agent model?"),
@@ -1012,8 +1018,8 @@ it("asks for no proposal where none can be made", async () => {
         canPropose: false
     });
     await choose("Drivetrain", "Comment");
-    screen.getByText("Question");
-    expect(screen.queryByText("Proposal")).toBeNull();
+    await respondWith("Answer");
+    expect(screen.queryByText("Propose")).toBeNull();
 });
 
 it("closes a part's card on a phone when it's swiped down", () => {
@@ -1084,7 +1090,9 @@ it("keeps a half-written comment and the drawing when a phone is turned", async 
     const [drawing, list] = panes();
     expect(list.contains(row("Drivetrain"))).toBe(true);
     await choose("Drivetrain", "Comment");
-    const input = screen.getByPlaceholderText("What should change?");
+    const input = screen.getByPlaceholderText(
+        "What do you want to change or ask?"
+    );
     fireEvent.change(input, { target: { value: "Shorter" } });
 
     turn();

@@ -15,6 +15,7 @@ import {
     workOnRobotComment
 } from "./app/robots.ts";
 import { libraryMethodsOn } from "./assembly/library-robots.ts";
+import { relinkRobot, renamesFrom } from "./app/links.ts";
 import { listTopics, modelsOn, modelUrl, provenMethods } from "./app/proven.ts";
 import { agentSender, agentSenderIfAny, login, logout } from "./app/session.ts";
 import {
@@ -39,6 +40,7 @@ import {
     checkParts,
     commentsIn,
     picturePath,
+    relinkComments,
     replyTo,
     workOn
 } from "./assembly/comments.ts";
@@ -93,11 +95,12 @@ const USAGE = `Usage:
   parts assembly view <file> [--port 4310]
   parts assembly export <file> [--pose start] [--out DIR]
   parts assembly import <STEP file> [--units in] [--out DIR] [--force]
-  parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--force]
+  parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--for COMMENT,COMMENT] [--force]
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
   parts assembly reply <file> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts assembly work-on <file> <comment>
+  parts assembly relink <file> "Old Name=New Name"...
   parts assembly listen <file> [--after TIME] [--minutes 60]
   parts login
   parts logout
@@ -114,6 +117,7 @@ const USAGE = `Usage:
   parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts robot work-on <robot> <comment>
+  parts robot relink <robot> "Old Name=New Name"... [--file FILE] [--to FILE]
   parts robot listen <robot> [--after TIME] [--minutes 60] [--out DIR]
   parts robot diff <robot> [--from 1] [--to 2]`;
 
@@ -207,6 +211,7 @@ const MEASURING = [
     "comment",
     "reply",
     "work-on",
+    "relink",
     "listen"
 ];
 
@@ -427,6 +432,11 @@ export async function command(
                 case "work-on":
                     if (!first) throw new PartsError(USAGE);
                     return workOnRobotComment(send, robot, first);
+                case "relink":
+                    return relinkRobot(send, robot, rest.slice(2), {
+                        file: values.file,
+                        toFile: values.to
+                    });
                 default:
                     throw new PartsError(USAGE);
             }
@@ -480,6 +490,7 @@ export async function command(
                     note: values.note,
                     onto: numberIfGiven(values.onto),
                     about: values.about,
+                    comments: values.for?.split(","),
                     isForced: values.force
                 });
             }
@@ -593,6 +604,16 @@ export async function command(
                     );
                     return workOn(on?.path ?? resolve(path), only);
                 }
+                case "relink": {
+                    const renamed = renamesFrom(rest.slice(2));
+                    return {
+                        relinked: relinkComments(
+                            assembly,
+                            resolve(path),
+                            renamed
+                        )
+                    };
+                }
                 case "show": {
                     const shown = describe(assembly, values.pose, only);
                     const folder = resolve(values.out ?? PARTS_FOLDER);
@@ -628,6 +649,7 @@ function shownOf(
             const { path, id, type, detail, status, needsReply } = comment;
             const { parts, drawnOn, pose, moved, messages, isWorking } =
                 comment;
+            const { gone } = comment;
             return {
                 id,
                 file: path,
@@ -637,6 +659,7 @@ function shownOf(
                 needsReply,
                 isWorking,
                 parts,
+                gone,
                 drawnOn,
                 pose,
                 moved,
