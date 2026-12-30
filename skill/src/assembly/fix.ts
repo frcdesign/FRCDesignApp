@@ -116,7 +116,9 @@ function checked(loader: Loader, path: string): Report | undefined {
 function nameOf({ check, parts, pose, inFile }: Finding): string {
     // Those have no parts to tell them apart by
     const own = check === "accept" ? inFile : undefined;
-    return JSON.stringify([check, parts, pose, own]);
+    // Fixing some of an entry's copies leaves the rest named apart
+    const entries = parts.map((id) => id.replace(/#\d+$/, ""));
+    return JSON.stringify([check, entries, pose, own]);
 }
 
 function told({ path, at, to, finding }: Edit): Fixed {

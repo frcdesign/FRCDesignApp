@@ -93,6 +93,8 @@ const place = {
             "what it follows has the range"
         )
         .optional(),
+    /** For a gearbox: how many times what drives it turns for each turn of its output. */
+    reduction: positive.optional(),
     /** Parts it's welded, glued or pressed to. */
     fixedTo: z.array(z.string()).optional(),
     /** Places to mount on it, besides its own. A real part keeps those of the mockup it takes over from. */

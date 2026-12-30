@@ -23,7 +23,7 @@ import {
     saveVersion
 } from "./app/versions.ts";
 import { answerOf, listen, lookAt } from "./assembly/answering.ts";
-import { check } from "./assembly/checks.ts";
+import { check, drives, sweep } from "./assembly/checks.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
 import {
@@ -63,6 +63,8 @@ const USAGE = `Usage:
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
   parts assembly fix <file>
+  parts assembly drives <file>
+  parts assembly sweep <file>
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
   parts assembly checks
@@ -138,6 +140,8 @@ function guideNamed(name: string | undefined): unknown {
 const MEASURING = [
     "check",
     "fix",
+    "drives",
+    "sweep",
     "bom",
     "comments",
     "comment",
@@ -405,6 +409,10 @@ export async function command(
                         needReply: comments.filter(needsReply).length
                     };
                 }
+                case "drives":
+                    return drives(assembly);
+                case "sweep":
+                    return sweep(assembly);
                 case "bom":
                     return billOfMaterials(assembly);
                 case "comments": {

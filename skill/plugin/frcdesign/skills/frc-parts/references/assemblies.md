@@ -401,7 +401,11 @@ A loop of parts, such as a four bar, needs one more thing: which connectors its 
 - `joins`: the two connectors that share the last pivot's axis. They have to be together at the start.
 - `solves`: the two parts that go wherever keeps them together. Poses, `range` and `follows` move only the others, here the crank.
 
-`fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it.
+`fixedTo` lists parts it's welded, glued, pressed or keyed to, which counts as holding it. List what each gear, pulley and
+sprocket is keyed to, since that's also how `check` follows a motor to what it moves.
+
+`reduction` on a gearbox, such as a planetary, is how many times its motor turns for each turn of its output: `"reduction": 12`.
+The library's don't say, since it depends on the stages in it. Without one, nothing past the gearbox can be worked out.
 
 ## Chains, encoders and wiring
 
@@ -555,6 +559,25 @@ think again, and copy the new `state` only if the reason still holds.
 screws that thread into the frame, or a shaft that another mechanism's bearing holds. On the robot it's found again if
 nothing does.
 
+One finding stands for all of an entry's copies with the same problem, and names the entry. `inFile` says which copies.
+
+### Whether it can move
+
+`assembly drives <file>` follows each motor through its gears, belts, chains and gearboxes, and answers with the numbers:
+
+- `moves`: each arm or lift, with its `reduction` and the `steps` that make it, the most that `holdingTakes`, the
+  `ampsToHold` it for each motor, and `secondsAtFreeSpeed` for its whole travel.
+- `rolls`: each other motor, with the wheels it turns, their `freeRpm` and their `surfaceSpeed`.
+- `notes`: what it couldn't tell.
+
+`check` uses the same numbers for `motor-load`. Go through them with the person as they choose a gear ratio, since more gearing
+holds more and moves slower: that's the trade-off to decide. A real mechanism is slower than at free speed, and needs more than
+it takes to hold still. Masses nobody knows are left out, so the load is at least this much.
+
+`assembly sweep <file>` looks for what hits on the way from the start to each pose, with everything moving at once. `check`
+only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
+whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
+
 ### Getting to fasteners
 
 An assembly is taken to be built by itself, then put on what it's in. So for `tool-access`:
@@ -569,5 +592,5 @@ A nut in a printed part's pocket needs no tool.
 
 ### What it can't see
 
-`joints` counts the screws between each pair of parts. Poses are checked where they end, not on the way there: for a move
-that could hit something, add poses partway.
+`joints` counts the screws between each pair of parts. Poses are checked where they end, not on the way there: use
+`assembly sweep` for that. Nothing here says whether a part is strong enough, so say so when it matters.

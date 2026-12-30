@@ -169,6 +169,8 @@ export interface Assembly {
     isLeftOut: (part: Part, pose: string) => boolean;
     /** Where they are with entries moved this far, and nothing else. */
     placedAt: (amounts: Record<string, number>) => Frame[];
+    /** The same, taking along what follows them and their linkages. None where a linkage can't go. */
+    movedTo: (amounts: Record<string, number>) => Frame[] | undefined;
     motion: Motion;
     /** What puts each of `parts` where it is, wherever the assembly has moved to. */
     places: Place[];
@@ -177,7 +179,7 @@ export interface Assembly {
 
 /** An assembly as it's built, without the game pieces shown in it. */
 export function withoutPieces(assembly: Assembly): Assembly {
-    const { parts, places, placed, placedAt } = assembly;
+    const { parts, places, placed, placedAt, movedTo } = assembly;
     const isKept = parts.map((part) => !isGamePiece(part));
     if (isKept.every(Boolean)) return assembly;
     const kept = <T>(list: readonly T[]) => list.filter((_, i) => isKept[i]);
@@ -186,7 +188,11 @@ export function withoutPieces(assembly: Assembly): Assembly {
         parts: kept(parts),
         places: kept(places),
         placed: (pose) => kept(placed(pose)),
-        placedAt: (amounts) => kept(placedAt(amounts))
+        placedAt: (amounts) => kept(placedAt(amounts)),
+        movedTo: (amounts) => {
+            const frames = movedTo(amounts);
+            return frames && kept(frames);
+        }
     };
 }
 
@@ -364,6 +370,10 @@ export class Loader {
                         movers.map(({ id }) => amounts[id] ?? 0)
                     )
                 ),
+            movedTo: (amounts) => {
+                const { position, isThere } = mechanism.moveTo(amounts);
+                return isThere ? framesAt(position) : undefined;
+            },
             motion,
             places,
             positionIn

@@ -26,7 +26,12 @@ import {
 import { longer, resized } from "./changes.ts";
 import { clearanceFor } from "./clearance.ts";
 import { accept } from "./accept.ts";
-import { checkArms, checkJackshafts, checkRuns } from "./drives.ts";
+import {
+    checkArms,
+    checkJackshafts,
+    checkOverhang,
+    checkRuns
+} from "./drives.ts";
 import {
     checkEnergyChains,
     isLaterLink,
@@ -76,9 +81,11 @@ import {
     type Report
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
+import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
-import { checkRunFit, checkTensioners } from "./runs.ts";
+import { Power, powerReport } from "./power.ts";
+import { checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkToolAccess } from "./tool-access.ts";
@@ -166,10 +173,13 @@ export function check(whole: Assembly): Report {
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
+    checkWrap(assembly, findings);
     checkTensioners(assembly, worlds, findings);
     checkEnergyChains(assembly, findings);
-    checkArms(assembly, worlds, joints, findings);
-    checkJackshafts(assembly, worlds, file.units, findings);
+    const power = new Power(assembly, worlds, fixed(assembly));
+    checkArms(assembly, worlds, joints, power, findings);
+    checkJackshafts(assembly, worlds, power, findings);
+    checkOverhang(worlds, turning, file.units, findings);
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
@@ -187,33 +197,7 @@ export function check(whole: Assembly): Report {
     checkPockets(assembly, findings);
     checkPocketed(worlds, findings);
     checkStandoffs(fastened, turning, findings);
-    for (const { id, around, run } of assembly.runs) {
-        const [own] = worlds.filter(({ part }) => part.id === id);
-        for (const world of worlds) {
-            const isOn =
-                around.some(({ part }) => part === world.part) ||
-                [run.tensioner, ...(run.fixedTo ?? [])].some(
-                    (each) =>
-                        each !== undefined &&
-                        isPartOf(world.part, own.part.entry.folder + each)
-                );
-            if (!isOn) continue;
-            settled.add(own, world);
-            // The coil is drawn with some of its strip, in one place
-            if (run.type !== "spring") continue;
-            const [coil] = worlds.filter(({ part }) => part === around[0].part);
-            settled.add(coil, world);
-        }
-    }
-    settleLinks(worlds, settled);
-    // Its race turns to meet a hex shaft's flats, so only its size matters
-    for (const [bearing, shaft] of turning) {
-        const { origin, z } = bearing.at;
-        const turned = worldOf(bearing.part, frame(origin, z, shaft.at.x));
-        if (overlap(turned.placed, shaft.placed) === undefined) {
-            settled.add(bearing, shaft);
-        }
-    }
+    settleOthers(assembly, worlds, turning, settled);
     checkOverlaps(assembly, worlds, settled, findings);
     checkPieces(whole, assembly, worlds, findings);
     const sizeMm = checkSizes(assembly, findings);
@@ -226,11 +210,13 @@ export function check(whole: Assembly): Report {
         outside,
         welds: fixed(assembly)
     });
-    const { kept, accepted } = accept(whole, [
+    const answered = accept(whole, [
         ...findings,
         ...scripts.findings,
         ...scripted
     ]);
+    const kept = gathered(whole, answered.kept);
+    const accepted = gathered(whole, answered.accepted);
     const said = new Set([...kept, ...accepted].map(({ check }) => check));
     const rank = { error: 0, warning: 1, consideration: 2 };
     const subject = (finding: Finding) => guideOf(finding) ?? finding.check;
@@ -262,6 +248,151 @@ export function check(whole: Assembly): Report {
             poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
         )
     };
+}
+
+/** Settles what's meant to touch: runs and what they're around, energy chains, and shafts that turn in their bearings. */
+function settleOthers(
+    assembly: Assembly,
+    worlds: readonly World[],
+    turning: readonly [World, World][],
+    settled: Pairs
+): void {
+    for (const { id, around, run } of assembly.runs) {
+        const [own] = worlds.filter(({ part }) => part.id === id);
+        for (const world of worlds) {
+            const isOn =
+                around.some(({ part }) => part === world.part) ||
+                [run.tensioner, ...(run.fixedTo ?? [])].some(
+                    (each) =>
+                        each !== undefined &&
+                        isPartOf(world.part, own.part.entry.folder + each)
+                );
+            if (!isOn) continue;
+            settled.add(own, world);
+            // The coil is drawn with some of its strip, in one place
+            if (run.type !== "spring") continue;
+            const [coil] = worlds.filter(({ part }) => part === around[0].part);
+            settled.add(coil, world);
+        }
+    }
+    settleLinks(worlds, settled);
+    // Its race turns to meet a hex shaft's flats, so only its size matters
+    for (const [bearing, shaft] of turning) {
+        const { origin, z } = bearing.at;
+        const turned = worldOf(bearing.part, frame(origin, z, shaft.at.x));
+        if (overlap(turned.placed, shaft.placed) === undefined) {
+            settled.add(bearing, shaft);
+        }
+    }
+}
+
+/** Two or more parts that meet on the way. */
+interface Hit {
+    parts: string[];
+    /** How far along it is when they first do. */
+    atPercent: number;
+    atMm?: number[];
+}
+
+/** How many places between two poses to look for what's hit on the way. */
+const ON_THE_WAY = 8;
+
+/**
+ * What hits something on the way from the start to each pose, with everything that moves going there at once. What it
+ * hits at either end is for `check`.
+ */
+export function sweep(whole: Assembly): {
+    looked: string;
+    hits: { way: string; pairs: Hit[] }[];
+    about: string;
+} {
+    const poses = whole.poses.filter((pose) => pose !== "start");
+    const between = new Map(
+        poses.flatMap((pose) =>
+            Array.from({ length: ON_THE_WAY - 1 }, (_, i) => {
+                const share = (i + 1) / ON_THE_WAY;
+                const name = `${Math.round(share * 100)}% of the way to ${pose}`;
+                return [name, { pose, share }] as const;
+            })
+        )
+    );
+    const frames = new Map(
+        [...between].map(([name, { pose, share }]) => {
+            const amounts = Object.fromEntries(
+                Object.entries(whole.file.poses?.[pose] ?? {}).flatMap(
+                    ([id, to]) => {
+                        const from = Number(whole.file.poses?.start?.[id]) || 0;
+                        return typeof to === "number"
+                            ? [[id, from + (to - from) * share]]
+                            : [];
+                    }
+                )
+            );
+            return [name, whole.movedTo(amounts) ?? whole.placed(pose)];
+        })
+    );
+    const along: Assembly = {
+        ...whole,
+        poses: [...whole.poses, ...between.keys()],
+        placed: (pose) => frames.get(pose) ?? whole.placed(pose),
+        isLeftOut: (part, pose) => {
+            const way = between.get(pose);
+            return way
+                ? whole.isLeftOut(part, way.pose) ||
+                      whole.isLeftOut(part, "start")
+                : whole.isLeftOut(part, pose);
+        }
+    };
+    const assembly = withoutPieces(along);
+    const worlds = assembly.parts.map((part, i) =>
+        worldOf(part, assembly.placed("start")[i])
+    );
+    const settled = new Pairs();
+    const ignored: Finding[] = [];
+    const { units } = whole.file;
+    checkFasteners(worlds, units, settled, ignored);
+    checkBearings(worlds, units, settled, ignored);
+    settleOthers(assembly, worlds, shaftsInBearings(worlds), settled);
+    const findings: Finding[] = [];
+    checkOverlaps(assembly, worlds, settled, findings);
+    checkPieces(along, assembly, worlds, findings);
+    const { kept } = accept(whole, findings);
+    const hits = kept.flatMap(({ parts, pose, atMm }) => {
+        const way = pose === undefined ? undefined : between.get(pose);
+        return way
+            ? [
+                  {
+                      way: `start to ${way.pose}`,
+                      hit: {
+                          parts,
+                          atPercent: Math.round(way.share * 100),
+                          atMm: atMm?.map(rounded)
+                      }
+                  }
+              ]
+            : [];
+    });
+    return {
+        looked: `At ${ON_THE_WAY - 1} places on the way from start to each of ${poses.length} poses`,
+        hits: [...Map.groupBy(hits, ({ way }) => way)].map(([way, some]) => ({
+            way,
+            pairs: some.map(({ hit }) => hit)
+        })),
+        about: "Everything is taken to move at once, at an even speed. Where something hits, the robot has to move one part before another, so tell whoever writes its code, or change the design. Something thin can still be missed between two places."
+    };
+}
+
+/** How everything that moves or rolls in an assembly is driven, and what that adds up to. */
+export function drives(whole: Assembly) {
+    const assembly = withoutPieces(whole);
+    const worlds = assembly.parts.map((part, i) =>
+        worldOf(part, assembly.placed("start")[i])
+    );
+    return powerReport(
+        assembly,
+        worlds,
+        new Power(assembly, worlds, fixed(assembly))
+    );
 }
 
 /** A list that never takes what these checks find, so the checks that go by what's in it don't see it either. */

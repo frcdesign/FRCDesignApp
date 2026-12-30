@@ -1,4 +1,5 @@
 import { isGamePiece, type Assembly } from "./load.ts";
+import { isWheel } from "./names.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import { near, type World, worldOf, worldsIn } from "./world.ts";
@@ -58,10 +59,7 @@ function folderOf(id: string): string {
     return id.slice(0, id.lastIndexOf("/") + 1);
 }
 
-function isGrip({ part: { entry, model } }: World): boolean {
-    if ("around" in entry.entry || "links" in entry.entry) return true;
-    const bought = "buy" in entry.entry ? entry.entry.buy?.name : undefined;
-    return (
-        (model.part ?? "").startsWith("wheels/") || /wheel/i.test(bought ?? "")
-    );
+function isGrip({ part }: World): boolean {
+    const { entry } = part.entry;
+    return "around" in entry || "links" in entry || isWheel(part);
 }

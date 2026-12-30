@@ -129,4 +129,12 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   straight, between ends that slide past each other. One that twists or goes to
   an arm isn't drawn.
 - **Poses are checked where they end**, not on the way, which would take many
-  times as long.
+  times as long. `assembly sweep` looks on the way, when someone asks.
+- **A motor is checked by its weight alone.** What holding something up takes is
+  known from the file, but not friction, acceleration or what a spring gives, so
+  the check only speaks up where the weight by itself is too much. `assembly drives`
+  shows the numbers, so that students choose a ratio rather than being given one.
+- **What drives what is worked out from the parts**: gears that mesh, runs, and what
+  turns on one axis. Only a gearbox has to say its `reduction`.
+- **Copies with one problem are one finding**, put together after `accept`, so a file
+  that accepts a single copy still means the same.
