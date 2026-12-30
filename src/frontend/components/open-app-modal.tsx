@@ -25,7 +25,8 @@ export function openAppModal(props: OpenAppModalProps): () => void {
         title,
         size,
         children: (
-            <ModalIdContext value={modalId}>
+            // One opened as another closes would otherwise take over its state
+            <ModalIdContext key={modalId} value={modalId}>
                 <AppModalContent>{children}</AppModalContent>
             </ModalIdContext>
         ),

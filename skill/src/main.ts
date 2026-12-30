@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
 import { RenderError } from "../../fs/src/cli/render-part.ts";
 import { byPartNumber, find } from "./find.ts";
+import { format } from "./format.ts";
 import {
     commentOnRobot,
     listProposals,
@@ -13,6 +14,7 @@ import {
     robotComments,
     workOnRobotComment
 } from "./app/robots.ts";
+import { listTopics, provenMethods } from "./app/proven.ts";
 import { agentSender, login, logout } from "./app/session.ts";
 import {
     deleteVersion,
@@ -37,7 +39,10 @@ import {
 } from "./assembly/comments.ts";
 import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { copyCheck, listChecks } from "./assembly/copy-check.ts";
+import { exportStep } from "./assembly/export-step.ts";
+import type { Units } from "./assembly/file.ts";
 import { fix } from "./assembly/fix.ts";
+import { importStep } from "./assembly/import-step.ts";
 import { arcFrom, drawPlate } from "./assembly/plate.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
@@ -46,6 +51,7 @@ import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
+import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -69,10 +75,13 @@ const USAGE = `Usage:
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
+  parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
+  parts assembly export <file> [--pose start] [--out DIR]
+  parts assembly import <STEP file> [--units in] [--out DIR] [--force]
   parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--force]
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
@@ -144,7 +153,7 @@ function guideNamed(name: string | undefined): unknown {
             `There's no guide ${name}. There are: ${Object.keys(GUIDES).join(", ")}`
         );
     }
-    return GUIDES[name as GuideId];
+    return { ...GUIDES[name as GuideId], proven: topicsOfGuide(name) };
 }
 
 /** What an assembly is only measured for, which loads it faster. */
@@ -153,12 +162,19 @@ const MEASURING = [
     "fix",
     "plate",
     "bom",
+    "export",
+    "import",
     "comments",
     "comment",
     "reply",
     "work-on",
     "listen"
 ];
+
+function unitsNamed(name: string): Units {
+    if (name === "in" || name === "mm") return name;
+    throw new PartsError(`--units is in or mm, not ${name}`);
+}
 
 function typeNamed(name: string | undefined) {
     const parsed = commentType.optional().safeParse(name);
@@ -264,6 +280,11 @@ export async function command(
             return login(values.app);
         case "logout":
             return logout(values.app);
+        case "proven": {
+            const [topic] = rest;
+            if (topic === undefined) return listTopics();
+            return provenMethods(topic, () => agentSender(values.app));
+        }
         case "robots":
             return listRobots(agentSender(values.app));
         case "robot": {
@@ -377,7 +398,15 @@ export async function command(
             checkView(values.view);
             await Promise.all([loadKernel(), loadSandbox()]);
             const isDrawn = !MEASURING.includes(action);
-            const loader = new Loader(library, { isDrawn });
+            const isExact = action === "export";
+            const loader = new Loader(library, { isDrawn, isExact });
+            if (action === "import") {
+                return importStep(loader, library, path, {
+                    out: values.out ?? ".",
+                    units: unitsNamed(values.units),
+                    isForced: values.force
+                });
+            }
             if (action === "view") {
                 const { url } = await serveViewer(
                     loader,
@@ -433,6 +462,11 @@ export async function command(
                 }
                 case "bom":
                     return billOfMaterials(assembly);
+                case "export":
+                    return exportStep(assembly, path, {
+                        pose: values.pose,
+                        out: values.out ?? PARTS_FOLDER
+                    });
                 case "comments": {
                     const all = commentsIn(assembly, resolve(path));
                     return shownOf(
@@ -558,6 +592,7 @@ function parse(argv: readonly string[]) {
                 view: { type: "string", default: "iso" },
                 pose: { type: "string", default: "start" },
                 port: { type: "string", default: "4310" },
+                units: { type: "string", default: "in" },
                 app: { type: "string", default: "https://app.frcdesign.org" },
                 robot: { type: "string" },
                 file: { type: "string" },
@@ -586,27 +621,6 @@ function parse(argv: readonly string[]) {
     } catch (error) {
         throw new PartsError(`${(error as Error).message}\n\n${USAGE}`);
     }
-}
-
-const LINE = 160;
-
-/** JSON with whatever fits a line on one, since an agent reads it. */
-export function format(value: unknown, indent = ""): string {
-    const line = JSON.stringify(value);
-    const isOpen = typeof value === "object" && value !== null;
-    if (!isOpen || line.length <= LINE) return line;
-    const inner = `${indent}  `;
-    const isList = Array.isArray(value);
-    const entries = isList
-        ? value.map((each) => format(each, inner))
-        : Object.entries(value)
-              .filter(([, each]) => each !== undefined)
-              .map(
-                  ([key, each]) =>
-                      `${JSON.stringify(key)}: ${format(each, inner)}`
-              );
-    const [open, close] = isList ? "[]" : "{}";
-    return `${open}\n${inner}${entries.join(`,\n${inner}`)}\n${indent}${close}`;
 }
 
 /** Runs a command, printing its answer, and returns the exit code. */

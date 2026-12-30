@@ -16,6 +16,10 @@ const LONG_DRIVE = 102;
 /** A tube shaft at least this wide is stiff enough to turn an arm by, in millimeters: 1 in. */
 const STIFF_SHAFT = 25.4;
 const IN_LB = 0.112985;
+/** How far a chain can be from a whole, even number of links, in links, and still go on its sprockets snugly. Assumed. */
+const SNUG = 0.1;
+/** A chain up to this long, in millimeters, wears too little to need a tensioner: 30 in. Assumed. */
+const SHORT_CHAIN = 762;
 
 /** Chain with nothing to take up its slack, and sprockets nobody has said the chain of. */
 export function checkRuns(assembly: Assembly, findings: Finding[]): void {
@@ -27,12 +31,20 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
                 .map(({ part }) => part);
             around.forEach((part) => inRun.add(part));
             if (run.type !== "chain" || run.tensioner) continue;
+            const drawn = assembly.runs.find(({ id }) => id === folder + name);
+            const links = drawn && drawn.length / drawn.band.pitch;
+            const isSnug =
+                links !== undefined &&
+                drawn!.length <= SHORT_CHAIN &&
+                Math.abs(links - 2 * Math.round(links / 2)) <= SNUG;
             findings.push({
                 check: "chain-run",
-                severity: "warning",
+                severity: isSnug ? "consideration" : "warning",
                 parts: around.map(({ id }) => id),
                 message: `${name} has no tensioner.`,
-                fix: "Add one, or a way to slide a sprocket. Chain gets longer as it wears.",
+                fix: isSnug
+                    ? `Its sprockets are spaced for ${Math.round(links)} links, so a short chain can do without. Consider a way to tighten it if slop there matters.`
+                    : "Add one, or a way to slide a sprocket. Chain gets longer as it wears.",
                 inFile: `Name the part that tensions it as the tensioner of the run ${folder}${name}`
             });
         }

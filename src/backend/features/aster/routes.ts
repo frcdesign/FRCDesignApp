@@ -33,10 +33,13 @@ import { deleteAllFiles, deleteStaleFiles, filesId } from "./files";
 import {
     requireManagedDesign,
     requireDesign,
+    requireRobot,
     requireViewerMiddleware,
     requireViewerOrExampleMiddleware,
     designRoute
 } from "./guards";
+import { designRecord } from "./method-routes";
+import { deleteMethodPictures, saveRecord } from "./methods";
 import { requireRobotManager } from "./proposals";
 import { designComments, designs } from "./schema";
 import { serveFile, serveJson } from "./serve-file";
@@ -63,7 +66,8 @@ asterRoutes.get("/designs", async (c) => {
 
 const createType: z.ZodType<CreateDesignIn> = z.object({
     teamId: z.string(),
-    name: nameType
+    name: nameType,
+    record: designRecord.optional()
 });
 
 asterRoutes.post(
@@ -71,7 +75,7 @@ asterRoutes.post(
     requireViewerMiddleware,
     validate("json", createType),
     async (c) => {
-        const { teamId, name } = c.req.valid("json");
+        const { teamId, name, record } = c.req.valid("json");
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
         if ((await getRole(db, teamId, userId)) === undefined) {
@@ -94,6 +98,7 @@ asterRoutes.post(
             uploadKeyHash: await sha256Hex(uploadKey),
             uploadKeyBy: userId
         });
+        if (record) await saveRecord(db, id, record);
         return c.json({ id, uploadKey } satisfies UploadKeyOut);
     }
 );
@@ -132,7 +137,8 @@ asterRoutes.post(
     async (c) => {
         const design = await requireManagedDesign(c);
         const { name, isPublic, link } = c.req.valid("json");
-        if (isPublic !== undefined || link !== undefined) requireRobot(design);
+        if (isPublic !== undefined || link !== undefined)
+            requireRobot(design, NOT_SHARED);
         const changed: DesignRow = {
             ...design,
             name: name ?? design.name,
@@ -172,13 +178,7 @@ function nextToken(
 }
 
 /** A proposal is its team's alone, and only agents publish to it. */
-function requireRobot({ proposalFor }: DesignRow): void {
-    if (proposalFor === null) return;
-    throw handledError(
-        "A proposal can't be shared outside your team.",
-        HttpStatus.BAD_REQUEST
-    );
-}
+const NOT_SHARED = "A proposal can't be shared outside your team.";
 
 /** Replaces the key the command publishes with. */
 asterRoutes.post(
@@ -186,7 +186,7 @@ asterRoutes.post(
     requireViewerMiddleware,
     async (c) => {
         const design = await requireManagedDesign(c);
-        requireRobot(design);
+        requireRobot(design, NOT_SHARED);
         const { id } = design;
         const uploadKey = randomToken();
         await getDb(c.env.DB)
@@ -231,6 +231,7 @@ asterRoutes.delete(designRoute(), requireViewerMiddleware, async (c) => {
         }
         for (const each of [{ id }, ...proposals]) {
             await deletePictures(c.env.BLOB, each.id);
+            await deleteMethodPictures(c.env.BLOB, each.id);
         }
     });
     return c.body(null, 204);

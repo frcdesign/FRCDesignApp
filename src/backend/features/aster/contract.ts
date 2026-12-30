@@ -4,6 +4,7 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { FirstTeam } from "../teams/contract";
+import type { DesignRecord } from "./methods-contract";
 
 export const MAX_DESIGN_NAME_LENGTH = 80;
 export const MAX_TEAM_DESIGNS = 50;
@@ -166,6 +167,8 @@ export interface DesignSummary {
     /** Absent for an example, which is nobody's. */
     team?: FirstTeam;
     isPublic: boolean;
+    /** Absent for one that hasn't played. */
+    record?: DesignRecord;
     /** Absent until it's first published. */
     published?: Omit<DesignManifest, "documents">;
 }
@@ -256,6 +259,8 @@ export interface ProposalStatusIn {
 export interface CreateDesignIn {
     teamId: string;
     name: string;
+    /** For a past robot. */
+    record?: DesignRecord;
 }
 
 export interface UploadKeyOut {
