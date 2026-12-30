@@ -1,0 +1,393 @@
+{
+  "source": "featurescripts/crushBlocks/crushBlockTables.ts",
+  "studios": {
+    "crushBlock": {
+      "name": "Crush Block (Custom)",
+      "feature": "crushBlock",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "tube": "TUBE_2X1",
+            "material": "PLA"
+          },
+          "name": "PLA Crush Block, 2 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X1",
+            "material": "PETG"
+          },
+          "name": "PETG Crush Block, 2 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X1",
+            "material": "ABS"
+          },
+          "name": "ABS Crush Block, 2 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X1",
+            "material": "ONYX"
+          },
+          "name": "Onyx Crush Block, 2 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X1",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Crush Block, 2 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X1",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Crush Block, 2 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "tube": "TUBE_1X1",
+            "material": "PLA"
+          },
+          "name": "PLA Crush Block, 1 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "tube": "TUBE_1X1",
+            "material": "PETG"
+          },
+          "name": "PETG Crush Block, 1 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "tube": "TUBE_1X1",
+            "material": "ABS"
+          },
+          "name": "ABS Crush Block, 1 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "tube": "TUBE_1X1",
+            "material": "ONYX"
+          },
+          "name": "Onyx Crush Block, 1 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "tube": "TUBE_1X1",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Crush Block, 1 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "tube": "TUBE_1X1",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Crush Block, 1 x 1 in (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X2",
+            "material": "PLA"
+          },
+          "name": "PLA Crush Block, 2 x 2 in (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X2",
+            "material": "PETG"
+          },
+          "name": "PETG Crush Block, 2 x 2 in (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X2",
+            "material": "ABS"
+          },
+          "name": "ABS Crush Block, 2 x 2 in (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X2",
+            "material": "ONYX"
+          },
+          "name": "Onyx Crush Block, 2 x 2 in (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X2",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Crush Block, 2 x 2 in (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "tube": "TUBE_2X2",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Crush Block, 2 x 2 in (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1",
+            "material": "PLA"
+          },
+          "name": "PLA Crush Block, 2 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1",
+            "material": "PETG"
+          },
+          "name": "PETG Crush Block, 2 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1",
+            "material": "ABS"
+          },
+          "name": "ABS Crush Block, 2 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1",
+            "material": "ONYX"
+          },
+          "name": "Onyx Crush Block, 2 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Crush Block, 2 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Crush Block, 2 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1_LIGHT",
+            "material": "PLA"
+          },
+          "name": "PLA Crush Block, 2 x 1 in MAXTube Classic Light (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1_LIGHT",
+            "material": "PETG"
+          },
+          "name": "PETG Crush Block, 2 x 1 in MAXTube Classic Light (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1_LIGHT",
+            "material": "ABS"
+          },
+          "name": "ABS Crush Block, 2 x 1 in MAXTube Classic Light (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1_LIGHT",
+            "material": "ONYX"
+          },
+          "name": "Onyx Crush Block, 2 x 1 in MAXTube Classic Light (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1_LIGHT",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Crush Block, 2 x 1 in MAXTube Classic Light (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X1_LIGHT",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Crush Block, 2 x 1 in MAXTube Classic Light (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_1X1",
+            "material": "PLA"
+          },
+          "name": "PLA Crush Block, 1 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_1X1",
+            "material": "PETG"
+          },
+          "name": "PETG Crush Block, 1 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_1X1",
+            "material": "ABS"
+          },
+          "name": "ABS Crush Block, 1 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_1X1",
+            "material": "ONYX"
+          },
+          "name": "Onyx Crush Block, 1 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_1X1",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Crush Block, 1 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_1X1",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Crush Block, 1 x 1 in MAXTube Classic (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X2",
+            "material": "PLA"
+          },
+          "name": "PLA Crush Block, 2 x 2 in MAXTube (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X2",
+            "material": "PETG"
+          },
+          "name": "PETG Crush Block, 2 x 2 in MAXTube (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X2",
+            "material": "ABS"
+          },
+          "name": "ABS Crush Block, 2 x 2 in MAXTube (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X2",
+            "material": "ONYX"
+          },
+          "name": "Onyx Crush Block, 2 x 2 in MAXTube (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X2",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Crush Block, 2 x 2 in MAXTube (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "tube": "MAXTUBE_2X2",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Crush Block, 2 x 2 in MAXTube (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    }
+  }
+}

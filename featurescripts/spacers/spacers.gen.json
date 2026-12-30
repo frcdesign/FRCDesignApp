@@ -685,6 +685,424 @@
           "partNumber": "REV-21-2092",
           "url": "https://www.revrobotics.com/10-spacers/",
           "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_0625"
+          },
+          "name": "1/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A392",
+          "url": "https://www.mcmaster.com/92510A392/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_09375"
+          },
+          "name": "3/32\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A559",
+          "url": "https://www.mcmaster.com/92510A559/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_125"
+          },
+          "name": "1/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A640",
+          "url": "https://www.mcmaster.com/92510A640/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_15625"
+          },
+          "name": "5/32\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A257",
+          "url": "https://www.mcmaster.com/92510A257/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_1875"
+          },
+          "name": "3/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A641",
+          "url": "https://www.mcmaster.com/92510A641/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_21875"
+          },
+          "name": "7/32\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A261",
+          "url": "https://www.mcmaster.com/92510A261/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A642",
+          "url": "https://www.mcmaster.com/92510A642/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_28125"
+          },
+          "name": "9/32\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A265",
+          "url": "https://www.mcmaster.com/92510A265/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_3125"
+          },
+          "name": "5/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A643",
+          "url": "https://www.mcmaster.com/92510A643/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_34375"
+          },
+          "name": "11/32\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A269",
+          "url": "https://www.mcmaster.com/92510A269/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_375"
+          },
+          "name": "3/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A644",
+          "url": "https://www.mcmaster.com/92510A644/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_40625"
+          },
+          "name": "13/32\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A273",
+          "url": "https://www.mcmaster.com/92510A273/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_4375"
+          },
+          "name": "7/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A277",
+          "url": "https://www.mcmaster.com/92510A277/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_46875"
+          },
+          "name": "15/32\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A281",
+          "url": "https://www.mcmaster.com/92510A281/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A645",
+          "url": "https://www.mcmaster.com/92510A645/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_5625"
+          },
+          "name": "9/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A285",
+          "url": "https://www.mcmaster.com/92510A285/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_625"
+          },
+          "name": "5/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A646",
+          "url": "https://www.mcmaster.com/92510A646/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_6875"
+          },
+          "name": "11/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A289",
+          "url": "https://www.mcmaster.com/92510A289/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A647",
+          "url": "https://www.mcmaster.com/92510A647/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_8125"
+          },
+          "name": "13/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A293",
+          "url": "https://www.mcmaster.com/92510A293/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_875"
+          },
+          "name": "7/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A648",
+          "url": "https://www.mcmaster.com/92510A648/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_9375"
+          },
+          "name": "15/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A004",
+          "url": "https://www.mcmaster.com/92511A004/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A649",
+          "url": "https://www.mcmaster.com/92510A649/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_125"
+          },
+          "name": "1-1/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A008",
+          "url": "https://www.mcmaster.com/92511A008/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_1875"
+          },
+          "name": "1-3/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A012",
+          "url": "https://www.mcmaster.com/92511A012/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_25"
+          },
+          "name": "1-1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A650",
+          "url": "https://www.mcmaster.com/92510A650/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_3125"
+          },
+          "name": "1-5/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A016",
+          "url": "https://www.mcmaster.com/92511A016/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_375"
+          },
+          "name": "1-3/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A020",
+          "url": "https://www.mcmaster.com/92511A020/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_4375"
+          },
+          "name": "1-7/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A024",
+          "url": "https://www.mcmaster.com/92511A024/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A651",
+          "url": "https://www.mcmaster.com/92510A651/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_625"
+          },
+          "name": "1-5/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A672",
+          "url": "https://www.mcmaster.com/92510A672/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_75"
+          },
+          "name": "1-3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A028",
+          "url": "https://www.mcmaster.com/92511A028/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_875"
+          },
+          "name": "1-7/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A673",
+          "url": "https://www.mcmaster.com/92510A673/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92511A032",
+          "url": "https://www.mcmaster.com/92511A032/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_25"
+          },
+          "name": "2-1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A434",
+          "url": "https://www.mcmaster.com/92510A434/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A438",
+          "url": "https://www.mcmaster.com/92510A438/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_75"
+          },
+          "name": "2-3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A572",
+          "url": "https://www.mcmaster.com/92510A572/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "McMaster-Carr",
+          "partNumber": "92510A573",
+          "url": "https://www.mcmaster.com/92510A573/",
+          "material": "Aluminum - 6061"
         }
       ]
     },
@@ -1313,6 +1731,369 @@
           "partNumber": "SR-STANDOFF-1032-40",
           "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_125"
+          },
+          "name": "1/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A652",
+          "url": "https://www.mcmaster.com/91780A652/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_1875"
+          },
+          "name": "3/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A670",
+          "url": "https://www.mcmaster.com/91780A670/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A272",
+          "url": "https://www.mcmaster.com/91780A272/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_3125"
+          },
+          "name": "5/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A653",
+          "url": "https://www.mcmaster.com/91780A653/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_375"
+          },
+          "name": "3/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A280",
+          "url": "https://www.mcmaster.com/91780A280/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_4375"
+          },
+          "name": "7/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A654",
+          "url": "https://www.mcmaster.com/91780A654/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A284",
+          "url": "https://www.mcmaster.com/91780A284/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_5625"
+          },
+          "name": "9/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A655",
+          "url": "https://www.mcmaster.com/91780A655/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_625"
+          },
+          "name": "5/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A288",
+          "url": "https://www.mcmaster.com/91780A288/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_6875"
+          },
+          "name": "11/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A656",
+          "url": "https://www.mcmaster.com/91780A656/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A292",
+          "url": "https://www.mcmaster.com/91780A292/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_8125"
+          },
+          "name": "13/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A598",
+          "url": "https://www.mcmaster.com/91780A598/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_875"
+          },
+          "name": "7/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A599",
+          "url": "https://www.mcmaster.com/91780A599/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_0_9375"
+          },
+          "name": "15/16\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A657",
+          "url": "https://www.mcmaster.com/91780A657/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A300",
+          "url": "https://www.mcmaster.com/91780A300/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_125"
+          },
+          "name": "1-1/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A600",
+          "url": "https://www.mcmaster.com/91780A600/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_25"
+          },
+          "name": "1-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A304",
+          "url": "https://www.mcmaster.com/91780A304/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_375"
+          },
+          "name": "1-3/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A601",
+          "url": "https://www.mcmaster.com/91780A601/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A308",
+          "url": "https://www.mcmaster.com/91780A308/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_625"
+          },
+          "name": "1-5/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A602",
+          "url": "https://www.mcmaster.com/91780A602/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_75"
+          },
+          "name": "1-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A658",
+          "url": "https://www.mcmaster.com/91780A658/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_1_875"
+          },
+          "name": "1-7/8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A603",
+          "url": "https://www.mcmaster.com/91780A603/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A343",
+          "url": "https://www.mcmaster.com/91780A343/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_25"
+          },
+          "name": "2-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A659",
+          "url": "https://www.mcmaster.com/91780A659/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A078",
+          "url": "https://www.mcmaster.com/91780A078/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_2_75"
+          },
+          "name": "2-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A660",
+          "url": "https://www.mcmaster.com/91780A660/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A082",
+          "url": "https://www.mcmaster.com/91780A082/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_3_5"
+          },
+          "name": "3-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A086",
+          "url": "https://www.mcmaster.com/91780A086/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A090",
+          "url": "https://www.mcmaster.com/91780A090/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_4_5"
+          },
+          "name": "4-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A661",
+          "url": "https://www.mcmaster.com/91780A661/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_5"
+          },
+          "name": "5\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A662",
+          "url": "https://www.mcmaster.com/91780A662/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_5_5"
+          },
+          "name": "5-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A564",
+          "url": "https://www.mcmaster.com/91780A564/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "length": "IN_6"
+          },
+          "name": "6\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "McMaster-Carr",
+          "partNumber": "91780A094",
+          "url": "https://www.mcmaster.com/91780A094/",
+          "material": "Aluminum - 6061"
         }
       ]
     }
@@ -1333,6 +2114,10 @@
     {
       "id": "SWYFT",
       "name": "Swyft"
+    },
+    {
+      "id": "MCMASTER",
+      "name": "McMaster-Carr"
     }
   ]
 }

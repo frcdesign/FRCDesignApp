@@ -376,6 +376,13 @@ folder = "gussets"
 definition = "gussetTables.ts"
 frontend = "frcdesignlib-structure"
 
+# Custom crush blocks, the Custom vendor's: a block that fills box tube so its bolts don't crush it
+[parts.crushBlocks]
+title = "Crush Blocks"
+folder = "crushBlocks"
+definition = "crushBlockTables.ts"
+frontend = "frcdesignlib-structure"
+
 # Custom spacers, the Custom vendor's: a round spacer of any size, with a round, hex or spline bore
 [parts.customSpacers]
 title = "Custom Spacers"
