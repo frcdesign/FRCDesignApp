@@ -7,6 +7,7 @@ import { PartsError } from "../library.ts";
  */
 export type AssemblyFile = z.infer<typeof assemblyFile>;
 export type PartEntry = AssemblyFile["parts"][string];
+export type Bought = NonNullable<z.infer<typeof buy>>;
 export type Limits = NonNullable<AssemblyFile["limits"]>;
 export type Units = AssemblyFile["units"];
 export type Run = NonNullable<AssemblyFile["runs"]>[string];

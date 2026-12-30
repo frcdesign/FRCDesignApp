@@ -5,7 +5,12 @@ import type { JSONPath } from "jsonc-parser";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { choiceArguments } from "../find.ts";
 import { type PartLibrary, PartsError, type Row } from "../library.ts";
-import { type AssemblyFile, parseAssembly, type PartEntry } from "./file.ts";
+import {
+    type AssemblyFile,
+    type Bought,
+    parseAssembly,
+    type PartEntry
+} from "./file.ts";
 import { changed } from "./fix.ts";
 import {
     add,
@@ -22,6 +27,8 @@ import { type Geometry, geometryOf, together } from "./geometry.ts";
 import { MOST_PIECES, placeOf, ROUGHLY, SUFFIX } from "./import-step.ts";
 import type { Loader } from "./load.ts";
 import type { Named } from "./matching.ts";
+import { asOne, type Piece, type Whole, wholesIn } from "./device-pieces.ts";
+import { boughtBelt } from "./made-to-size.ts";
 import { type Recognized, Recognizer } from "./recognize.ts";
 import { MM_IN } from "./shapes.ts";
 import { readable } from "./step-file.ts";
@@ -33,6 +40,11 @@ interface Use {
     name: string;
     entry: PartEntry;
     file: AssemblyFile;
+}
+
+/** A place, with the shape that's there. */
+interface PlacedUse extends Piece {
+    use: Use;
 }
 
 /** One imported shape, everywhere it is. */
@@ -63,11 +75,15 @@ interface Swap extends Listed {
     to: Offer;
     /** Whether the shape was only an outline of it, so that it's worth a look. */
     isOutline: boolean;
+    /** Whether `parts` are loose pieces of one, which go in its place. */
+    isInPieces?: boolean;
 }
 
 export interface SwapReport {
     /** Those whose name and shape are a library part's, which `--apply` swaps. */
     fits: Swap[];
+    /** Belts, which stay as drawn but say what to buy, and `--apply` writes. */
+    belts: (Listed & { buy: Bought })[];
     /** Those whose name could be one's, but whose shape isn't, for a person to choose. */
     maybe: (Listed & { couldBe: Offer[] })[];
     /** Those nothing in the library is called, to look for with `parts find` or leave. */
@@ -90,12 +106,15 @@ export function swaps(
     const recognizer = new Recognizer(loader, library);
     const report: SwapReport = {
         fits: [],
+        belts: [],
         maybe: [],
         unknown: [],
         left: [],
         isApplied
     };
     const found: { shape: Shape; own: Recognized }[] = [];
+    const bought: { shape: Shape; buy: Bought }[] = [];
+    const others: { shape: Shape; geometry?: Geometry }[] = [];
     const inside = new Set<string>();
     for (const shape of shapesIn(resolve(path))) {
         const { name, source, uses } = shape;
@@ -121,7 +140,35 @@ export function swaps(
             report.fits.push({ ...listed, ...swapOf(own) });
             continue;
         }
-        const sized = { ...listed, sizeIn: geometry && sizeOf(geometry) };
+        const buy = geometry && boughtBelt(name, geometry);
+        if (buy) {
+            bought.push({ shape, buy });
+            report.belts.push({ ...listed, buy });
+        } else {
+            others.push({ shape, geometry });
+        }
+    }
+    const wholes = wholesAmong(loader, recognizer, others);
+    const inPieces = new Set<Use>();
+    for (const { named, others: rest, own } of wholes) {
+        const uses = [named, ...rest].map(({ use }) => use);
+        uses.forEach((use) => inPieces.add(use));
+        report.fits.push({
+            name: named.name,
+            parts: uses.map((use) => told(use, path)),
+            ...swapOf(own),
+            isInPieces: true
+        });
+    }
+    for (const { shape, geometry } of others) {
+        const { name } = shape;
+        const uses = shape.uses.filter((use) => !inPieces.has(use));
+        if (!uses.length) continue;
+        const sized = {
+            name,
+            parts: uses.map((use) => told(use, path)),
+            sizeIn: geometry && sizeOf(geometry)
+        };
         const couldBe = offersFor(recognizer, name);
         if (couldBe.length) report.maybe.push({ ...sized, couldBe });
         else report.unknown.push(sized);
@@ -129,8 +176,25 @@ export function swaps(
     if (isApplied) {
         report.left = write(
             path,
-            found.flatMap(({ shape, own }) =>
-                shape.uses.map((use) => ({ use, to: own.entry, by: own.by }))
+            [
+                ...found.flatMap(({ shape, own }) =>
+                    shape.uses.map((use) => ({ use, own, pieces: [] }))
+                ),
+                ...wholes.map(({ named, others: rest, own }) => ({
+                    use: named.use,
+                    own,
+                    pieces: rest.map(({ use }) => use)
+                }))
+            ].map(({ use, own, pieces }) => ({
+                use,
+                to: own.entry,
+                by: own.by,
+                pieces
+            }))
+        );
+        writeBuys(
+            bought.flatMap(({ shape, buy }) =>
+                shape.uses.map((use) => ({ use, buy }))
             )
         );
         loader.load(path);
@@ -138,25 +202,39 @@ export function swaps(
     return report;
 }
 
-/** Swaps one imported part, and every other of its shape, for the library part someone chose. */
+/**
+ * Swaps one imported part, and every other of its shape, for the library part someone chose. With the rest of its pieces,
+ * it swaps only those, for one.
+ */
 export function swapFor(
     loader: Loader,
     path: string,
     name: string,
-    to: { part: string; choices: Row }
+    to: { part: string; choices: Row },
+    rest: readonly string[] = []
 ): { swapped: string[]; left: string[]; isPlacedByShape: boolean } {
-    const shape = shapesIn(resolve(path)).find(({ uses }) =>
-        uses.some((use) => use.name === name || told(use, path) === name)
-    );
-    if (!shape) {
+    const shapes = shapesIn(resolve(path));
+    const [named, ...pieces] = [name, ...rest].map((each) => {
+        for (const { source, uses } of shapes) {
+            const use = uses.find(
+                (use) => use.name === each || told(use, path) === each
+            );
+            if (use) return { source, uses, use };
+        }
         throw new PartsError(
-            `No imported part ${JSON.stringify(name)}. "assembly swaps" lists them`
+            `No imported part ${JSON.stringify(each)}. "assembly swaps" lists them`
         );
+    });
+    if (pieces.some(({ use }) => use.path !== named.use.path)) {
+        throw new PartsError("Its pieces have to be in one assembly file");
     }
-    const { source, uses } = shape;
-    const target = source.endsWith(SUFFIX)
-        ? wholeOf(loader, source)
-        : shapeOf(source);
+    const { source } = named;
+    const uses = pieces.length ? [named.use] : named.uses;
+    const target = pieces.length
+        ? piecesAsOne(loader, [named, ...pieces])
+        : source.endsWith(SUFFIX)
+          ? wholeOf(loader, source)
+          : shapeOf(source);
     if (!target) throw new PartsError(`${name} has no shape to go by`);
     const entry = { part: to.part, choices: { ...to.choices } };
     const model = loader.modelOf(entry);
@@ -175,7 +253,12 @@ export function swapFor(
     const [main] = model.connectors.get("main") ?? [WORLD];
     const left = write(
         path,
-        uses.map((use) => ({ use, to: entry, by: within(at, main) }))
+        uses.map((use) => ({
+            use,
+            to: entry,
+            by: within(at, main),
+            pieces: pieces.map((each) => each.use)
+        }))
     );
     loader.load(path);
     return {
@@ -185,6 +268,46 @@ export function swapFor(
         left,
         isPlacedByShape: fit !== undefined
     };
+}
+
+/** The devices that shapes nothing else was found for are pieces of. */
+function wholesAmong(
+    loader: Loader,
+    recognizer: Recognizer,
+    shapes: readonly { shape: Shape; geometry?: Geometry }[]
+): Whole<PlacedUse>[] {
+    const byFile = new Map<string, PlacedUse[]>();
+    for (const { shape, geometry } of shapes) {
+        if (!geometry) continue;
+        for (const use of shape.uses) {
+            const at = frameOf(loader, use);
+            const known = byFile.get(use.path) ?? [];
+            known.push({ name: shape.name, geometry, at, use });
+            byFile.set(use.path, known);
+        }
+    }
+    return [...byFile.values()].flatMap((pieces) =>
+        wholesIn(loader, recognizer, pieces)
+    );
+}
+
+function piecesAsOne(
+    loader: Loader,
+    pieces: readonly { source: string; use: Use }[]
+): Geometry | undefined {
+    const placed = pieces.flatMap(({ source, use }) => {
+        const geometry = shapeOf(source);
+        const at = frameOf(loader, use);
+        return geometry ? [{ name: use.name, geometry, at }] : [];
+    });
+    const [first, ...rest] = placed;
+    return placed.length === pieces.length ? asOne(first, rest) : undefined;
+}
+
+/** Where a part is in its own file. */
+function frameOf(loader: Loader, { path, name }: Use): Frame {
+    const { parts, placed } = loader.load(path);
+    return placed("start")[parts.findIndex(({ id }) => id === name)];
 }
 
 function middleOf({ bounds: [low, high] }: Geometry): Vec3 {
@@ -309,16 +432,31 @@ const OWN_FIELDS = ["step", "assembly", "color", "material", "buy", "mockup"];
 /** Writes each swap in the file it's in, and says which it couldn't. */
 function write(
     top: string,
-    all: readonly { use: Use; to: Recognized["entry"]; by: Frame }[]
+    all: readonly {
+        use: Use;
+        to: Recognized["entry"];
+        by: Frame;
+        /** The rest of it, which it takes the place of. */
+        pieces: readonly Use[];
+    }[]
 ): string[] {
     const left: string[] = [];
     for (const path of new Set(all.map(({ use }) => use.path))) {
         const text = readFileSync(path, "utf8");
         const edits: { at: JSONPath; to?: unknown }[] = [];
-        for (const { use, to, by } of all) {
+        for (const { use, to, by, pieces } of all) {
             const { name, entry, file } = use;
             if (use.path !== path) continue;
-            if (isPlacedFrom(file, name) || !isPlain(entry)) {
+            if (
+                isPlacedFrom(file, name) ||
+                !isPlain(entry) ||
+                // Its name is there once where nothing else says it
+                pieces.some(
+                    (piece) =>
+                        text.split(JSON.stringify(piece.name)).length > 2 ||
+                        isPlacedFrom(file, piece.name)
+                )
+            ) {
                 left.push(told(use, top));
                 continue;
             }
@@ -333,6 +471,9 @@ function write(
                     !OWN_FIELDS.includes(field) &&
                     !["at", "zAxis", "xAxis"].includes(field)
             );
+            for (const piece of pieces) {
+                edits.push({ at: ["parts", piece.name] });
+            }
             edits.push({
                 at: ["parts", name],
                 to: {
@@ -345,6 +486,26 @@ function write(
         if (edits.length) writeFileSync(path, changed(text, edits));
     }
     return left;
+}
+
+/** Says what to buy for each, unless it says already. */
+function writeBuys(all: readonly { use: Use; buy: Bought }[]): void {
+    for (const path of new Set(all.map(({ use }) => use.path))) {
+        const edits = all
+            .filter(
+                ({ use: { path: own, entry } }) =>
+                    own === path &&
+                    "step" in entry &&
+                    !entry.buy &&
+                    !entry.category
+            )
+            .map(({ use, buy }) => ({
+                at: ["parts", use.name, "buy"],
+                to: buy
+            }));
+        if (!edits.length) continue;
+        writeFileSync(path, changed(readFileSync(path, "utf8"), edits));
+    }
 }
 
 /** Whether it's only somewhere, with nothing that its axes changing would move. */

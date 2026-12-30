@@ -40,7 +40,11 @@
         1,
         0,
         0
-      ]
+    ],
+    "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "12t 3mm GT2 500 Motor Pinion REV 21 1908": {
       "part": "pulleys/pulley",
@@ -252,7 +256,11 @@
         1,
         0,
         0
-      ]
+    ],
+    "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "1678 23 P 1003": {
       "step": "step/1678-23-P-1003.step",

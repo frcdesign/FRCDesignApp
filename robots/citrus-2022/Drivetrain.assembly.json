@@ -16,10 +16,6 @@
       "step": "step/1678-22-P-0706.step",
       "color": "#adb3ba"
     },
-    "LED 1": {
-      "step": "step/LED_1.step",
-      "color": "#3d9e6e"
-    },
     "1678 22 P 0722": {
       "step": "step/1678-22-P-0722.step",
       "color": "#7f7f7f"
@@ -32,41 +28,55 @@
       "step": "step/Belt.step",
       "color": "#212124"
     },
-    "1824440000 1824440000": {
-      "step": "step/1824440000_1824440000.step",
-      "color": "#d2d2ff"
-    },
-    "USBC 16 8 USB4105GFA": {
-      "step": "step/USBC_16_8__USB4105GFA.step",
-      "color": "#cad1ee"
-    },
     "Canivore 1 1": {
-      "step": "step/canivore 1.1.step",
-      "color": "#008000"
+        "part": "electronics/canivore",
+        "choices": {},
+        "at": [
+            -3.016039,
+            10.35,
+            3.749921
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            0,
+            1,
+            0
+        ]
     },
     "25 Chain": {
       "step": "step/#25 Chain.step",
       "color": "#8c9199"
-    },
-    "Bot Housing": {
-      "step": "step/Bot Housing.step",
-      "color": "#cad1ee"
     },
     "1678 22 P 0712": {
       "step": "step/1678-22-P-0712.step",
       "color": "#adb3ba"
     },
     "Pigeon PCB": {
-      "step": "step/Pigeon PCB.step",
-      "color": "#cad1ee"
+        "part": "sensors/pigeon",
+        "choices": {},
+        "at": [
+            -0.004252,
+            -2.8,
+            3.24
+        ],
+        "zAxis": [
+            0,
+            0,
+            1
+        ],
+        "xAxis": [
+            0,
+            -1,
+            0
+        ]
     },
     "1678 22 P 0705 125 6061 X1": {
       "step": "step/1678-22-P-0705-.125-6061-x1.step",
       "color": "#adb3ba"
-    },
-    "Top Housing": {
-      "step": "step/Top Housing.step",
-      "color": "#cad1ee"
     },
     "1678 22 P 0717": {
       "step": "step/1678-22-P-0717.step",
@@ -99,10 +109,6 @@
     "Singulator Sheet Metal": {
       "step": "step/Singulator Sheet Metal.step",
       "color": "#adb3ba"
-    },
-    "Top Housing 2": {
-      "step": "step/Top Housing 2.step",
-      "color": "#cad1ee"
     },
     "1 8 LG 1 2 Hex Acetal Spacer": {
         "part": "shaftSpacers/spacer",
@@ -169,10 +175,6 @@
       "step": "step/1678-22-P-0714.step",
       "color": "#adb3ba"
     },
-    "Bot Housing 2": {
-      "step": "step/Bot Housing 2.step",
-      "color": "#cad1ee"
-    },
     "Robot Signal Light": {
       "step": "step/Robot Signal Light.step",
       "color": "#4d4d4d"
@@ -204,10 +206,6 @@
             0
         ]
     },
-    "LED": {
-      "step": "step/LED.step",
-      "color": "#3d9e6e"
-    },
     "Part 22": {
       "step": "step/Part 22.step",
       "color": "#e6e0cf"
@@ -233,22 +231,54 @@
       "color": "#adb3ba"
     },
     "1 136 Gear Spacers": {
-      "step": "step/1.136- Gear Spacers.step",
-      "color": "#666b75",
-      "at": [
-        5.4566,
-        -5.79854,
-        3.54237
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.1363 in",
+            "color": "666b75"
+        },
+        "at": [
+            5.456758,
+            -5.7983,
+            4.678676
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "1 969 Omni Wheel Spacers": {
-      "step": "step/1.969- Omni wheel spacers.step",
-      "color": "#666b75",
-      "at": [
-        6.53293,
-        -6.53293,
-        6.1275
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.969 in",
+            "color": "666b75"
+        },
+        "at": [
+            6.533088,
+            -6.53269,
+            8.0965
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "1678 21o P 0211": {
       "step": "step/1678-21o-P-0211.step",
@@ -316,13 +346,29 @@
       ]
     },
     "1 969 Omni Wheel Spacers 2": {
-      "step": "step/1.969- Omni wheel spacers.step",
-      "color": "#666b75",
-      "at": [
-        6.53293,
-        -6.53293,
-        8.0965
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.969 in",
+            "color": "666b75"
+        },
+        "at": [
+            6.533088,
+            -6.53269,
+            10.0655
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "26t 20dp Aluminum 1 2 Hex Bore Gear 217 5465": {
       "part": "gears/gear",
@@ -382,23 +428,29 @@
       ]
     },
     "1 136 Gear Spacers 2": {
-      "step": "step/1.136- Gear Spacers.step",
-      "color": "#666b75",
-      "at": [
-        5.4566,
-        -5.79854,
-        5.815
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.1363 in",
+            "color": "666b75"
+        },
+        "at": [
+            5.456758,
+            -5.79878,
+            4.678694
+        ],
+        "zAxis": [
+            0,
+            0,
+            1
+        ],
+        "xAxis": [
+            -0.499997434,
+            0.866026885,
+            0
+        ]
     },
     "1678 22 P 0708": {
       "step": "step/1678-22-P-0708.step",
@@ -470,32 +522,54 @@
       "color": "#adb3ba"
     },
     "1 136 Gear Spacers 3": {
-      "step": "step/1.136- Gear Spacers.step",
-      "color": "#666b75",
-      "at": [
-        6.53293,
-        -6.53293,
-        4.67869
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.1363 in",
+            "color": "666b75"
+        },
+        "at": [
+            6.533088,
+            -6.53269,
+            5.814996
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "1 136 Gear Spacers 4": {
-      "step": "step/1.136- Gear Spacers.step",
-      "color": "#666b75",
-      "at": [
-        5.4566,
-        -5.79854,
-        3.54237
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.1363 in",
+            "color": "666b75"
+        },
+        "at": [
+            5.456758,
+            -5.79878,
+            2.406064
+        ],
+        "zAxis": [
+            0,
+            0,
+            1
+        ],
+        "xAxis": [
+            -0.499997434,
+            0.866026885,
+            0
+        ]
     },
     "Part 1": {
       "step": "step/Part 1 2.step",
@@ -517,13 +591,29 @@
       ]
     },
     "1 625 Omni Wheel Spacers": {
-      "step": "step/1.625- Omni wheel spacers.step",
-      "color": "#666b75",
-      "at": [
-        -6.53293,
-        -6.53293,
-        8.44
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.625 in",
+            "color": "666b75"
+        },
+        "at": [
+            -6.532772,
+            -6.53269,
+            10.065
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642": {
       "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
@@ -590,23 +680,29 @@
       ]
     },
     "1 136 Gear Spacers 5": {
-      "step": "step/1.136- Gear Spacers.step",
-      "color": "#666b75",
-      "at": [
-        6.53293,
-        -6.53293,
-        4.67869
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.1363 in",
+            "color": "666b75"
+        },
+        "at": [
+            6.533088,
+            -6.53317,
+            3.542384
+        ],
+        "zAxis": [
+            0,
+            0,
+            1
+        ],
+        "xAxis": [
+            -0.499997434,
+            0.866026885,
+            0
+        ]
     },
     "1678 22 P 0708 4": {
       "step": "step/1678-22-P-0708.step",
@@ -618,13 +714,29 @@
       ]
     },
     "0 5 Omni Wheel Spacers": {
-      "step": "step/0.5- Omni wheel spacers.step",
-      "color": "#666b75",
-      "at": [
-        6.53293,
-        -6.53293,
-        11.5655
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "0.5 in",
+            "color": "666b75"
+        },
+        "at": [
+            6.533088,
+            -6.53269,
+            12.0655
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "5 Hex ID 1 125 OD Flanged Bearing 217 2734": {
       "part": "bearings/bearing",
@@ -850,13 +962,29 @@
       "color": "#0b3767"
     },
     "1 136 Gear Spacers 6": {
-      "step": "step/1.136- Gear Spacers.step",
-      "color": "#666b75",
-      "at": [
-        6.53293,
-        -6.53293,
-        2.40606
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.1363 in",
+            "color": "666b75"
+        },
+        "at": [
+            6.533088,
+            -6.53269,
+            3.542366
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "1 2 Hex Bore Plastic Versahub 217 4009 3": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -906,13 +1034,29 @@
       "color": "#e6e0cf"
     },
     "0 5 Omni Wheel Spacers 2": {
-      "step": "step/0.5- Omni wheel spacers.step",
-      "color": "#666b75",
-      "at": [
-        -6.53293,
-        -6.53293,
-        11.565
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "0.5 in",
+            "color": "666b75"
+        },
+        "at": [
+            -6.532772,
+            -6.53269,
+            12.065
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "5 Hex ID 1 125 OD Flanged Bearing 217 2734 5": {
       "part": "bearings/bearing",
@@ -957,13 +1101,29 @@
       ]
     },
     "1 625 Omni Wheel Spacers 2": {
-      "step": "step/1.625- Omni wheel spacers.step",
-      "color": "#666b75",
-      "at": [
-        -6.53293,
-        -6.53293,
-        6.815
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.625 in",
+            "color": "666b75"
+        },
+        "at": [
+            -6.532772,
+            -6.53269,
+            8.44
+        ],
+        "zAxis": [
+            0,
+            0,
+            -1
+        ],
+        "xAxis": [
+            -0.499997434,
+            -0.866026885,
+            0
+        ]
     },
     "1678 22 P 0708 6": {
       "step": "step/1678-22-P-0708.step",

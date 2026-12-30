@@ -100,7 +100,7 @@ const USAGE = `Usage:
   parts assembly export <file> [--pose start] [--out DIR]
   parts assembly import <STEP file> [--units in] [--out DIR] [--force]
   parts assembly swaps <file> [--apply]
-  parts assembly swap <file> <part> <library part or part number> [INPUT=OPTION...]
+  parts assembly swap <file> <part> <library part or part number> [INPUT=OPTION...] [--with PART]...
   parts assembly publish <file> --robot ID [--name NAME] [--note TEXT] [--about TEXT] [--onto N] [--for COMMENT,COMMENT] [--force]
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
@@ -512,7 +512,8 @@ export async function command(
                     loader,
                     path,
                     only,
-                    partChosen(library, text, rest.slice(4))
+                    partChosen(library, text, rest.slice(4)),
+                    values.with
                 );
             }
             if (action === "plate") {
@@ -741,6 +742,7 @@ function parse(argv: readonly string[]) {
                 option: { type: "string", multiple: true },
                 wall: { type: "string" },
                 arc: { type: "string", multiple: true },
+                with: { type: "string", multiple: true },
                 lighten: { type: "boolean", default: false },
                 note: { type: "string" },
                 after: { type: "string" },
