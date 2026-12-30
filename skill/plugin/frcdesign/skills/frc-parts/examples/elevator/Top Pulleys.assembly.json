@@ -12,7 +12,14 @@
             "outline": {
                 "wall": 0.25,
                 "links": [
-                    ["legs#1", "pulleys", "spring", "legs#4"],
+                    [
+                        "legs#1",
+                        [-4.8645, 0, 0.3505],
+                        "pulleys",
+                        "spring",
+                        [4.8645, 0, 0.3505],
+                        "legs#4"
+                    ],
                     ["legs#1", "legs#2", "legs#3"],
                     ["legs#4", "legs#5", "legs#6"]
                 ]
@@ -61,7 +68,14 @@
             "outline": {
                 "wall": 0.25,
                 "links": [
-                    ["legs#1", "pulleys", "spring", "legs#4"],
+                    [
+                        "legs#1",
+                        [-4.8645, 0, 0.3505],
+                        "pulleys",
+                        "spring",
+                        [4.8645, 0, 0.3505],
+                        "legs#4"
+                    ],
                     ["legs#1", "legs#2", "legs#3"],
                     ["legs#4", "legs#5", "legs#6"]
                 ]

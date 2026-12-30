@@ -5,19 +5,32 @@ import { m } from "../../../paraglide/messages";
 
 interface PosePickerProps {
     poses: string[];
+    /** The one it starts a match in, where that isn't how it's drawn. */
+    startingPose?: string;
     /** Absent once something was dragged from it. */
     pose?: string;
     onChange: (pose: string) => void;
 }
 
+function labelOf(pose: string, startingPose: string): string {
+    if (pose !== "start") {
+        return pose === startingPose
+            ? m.assemblyViewerPoseStarting({ pose })
+            : pose;
+    }
+    return pose === startingPose
+        ? m.assemblyViewerPoseStart()
+        : m.assemblyViewerPoseDrawn();
+}
+
 /** Which pose is drawn, in the drawing's corner; nothing where there's only one. */
 export function PosePicker(props: PosePickerProps): ReactNode {
-    const { poses, pose, onChange } = props;
+    const { poses, startingPose = "start", pose, onChange } = props;
     const isPhone = useIsPhone();
     if (poses.length < 2 && pose) return null;
     const data = poses.map((value) => ({
         value,
-        label: value === "start" ? m.assemblyViewerPoseStart() : value
+        label: labelOf(value, startingPose)
     }));
     return isPhone ? (
         <Select

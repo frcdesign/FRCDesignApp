@@ -313,7 +313,8 @@
                 "finish": "BLACK",
                 "length": "IN_0_3125"
             },
-            "on": "Left Top Bearing Plate.retention"
+            "on": "Left Top Bearing Plate.retention.back",
+            "at": [0, 0, 0.063]
         },
         "Left Planetary Plate": {
             "part": "elevatorPlates/elevatorPlate",
@@ -397,7 +398,9 @@
         },
         "Left Motor": {
             "part": "motors/krakenX60",
-            "choices": { "wiring": "RING_TERMINALS" },
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
             "on": "Left Planetary.inputMateConnector",
             "flip": true,
             "fixedTo": ["Left Planetary"]
@@ -821,7 +824,8 @@
                 "finish": "BLACK",
                 "length": "IN_0_3125"
             },
-            "on": "Right Top Bearing Plate.retention"
+            "on": "Right Top Bearing Plate.retention.back",
+            "at": [0, 0, 0.063]
         },
         "Right Planetary Plate": {
             "part": "elevatorPlates/elevatorPlate",
@@ -905,7 +909,9 @@
         },
         "Right Motor": {
             "part": "motors/krakenX60",
-            "choices": { "wiring": "RING_TERMINALS" },
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
             "on": "Right Planetary.inputMateConnector",
             "flip": true,
             "fixedTo": ["Right Planetary"]
@@ -1520,18 +1526,6 @@
             "parts": ["Right Rail Plug", "Bottom Rail"],
             "why": "Its screws go through the frame and belly pan, so they're in the robot",
             "alone": true
-        },
-        {
-            "check": "bearing-retention",
-            "parts": ["Left Top Bearing"],
-            "why": "The Thrifty Bot puts these screws where their heads just lap the bearing",
-            "state": "74b4a328"
-        },
-        {
-            "check": "bearing-retention",
-            "parts": ["Right Top Bearing"],
-            "why": "The Thrifty Bot puts these screws where their heads just lap the bearing",
-            "state": "74b4a328"
         }
     ]
 }
