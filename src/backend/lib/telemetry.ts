@@ -19,6 +19,7 @@ export type Feature =
     | "auth"
     | "auto-assembly"
     | "build-checker"
+    | "cad"
     | "configurations"
     | "download"
     | "edit-parts"

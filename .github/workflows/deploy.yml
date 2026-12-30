@@ -50,6 +50,10 @@ jobs:
 
             - uses: ./.github/actions/aster-examples
 
+            - uses: ./.github/actions/cad-addins
+              with:
+                  target: ${{ env.TARGET }}
+
             - run: npm run skill:build
 
             # The @cloudflare/vite-plugin picks the Worker at build time from

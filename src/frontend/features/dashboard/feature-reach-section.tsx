@@ -421,6 +421,8 @@ function formatTimes(count: number, feature: AppFeature): string {
         case AppFeature.AUTO_ASSEMBLY:
         case AppFeature.INSERT_LOCATION:
         case AppFeature.DOWNLOAD:
+        case AppFeature.SOLIDWORKS:
+        case AppFeature.FUSION:
         case AppFeature.TEAM_FAVORITES:
         case AppFeature.TEAM_RECENTS:
             return m.dashboardFeatureReachUses({ count });

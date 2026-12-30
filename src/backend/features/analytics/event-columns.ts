@@ -18,6 +18,7 @@ import type {
     AssemblyCheckSummary,
     AssemblyRunSummary
 } from "../auto-assembly/run-summary";
+import type { CadHost } from "../cad/contract";
 import { EventType, UseSource } from "./usage";
 
 /**
@@ -65,6 +66,8 @@ export const eventColumns = sqliteTable("events", {
     preselected: integer("preselected", { mode: "boolean" }),
     // Placed at the assembly's insert location marker; null before schema version 4.
     atInsertLocation: integer("at_insert_location", { mode: "boolean" }),
+    // The CAD program a part went into; null for any other event, and before schema version 8.
+    cadHost: text("cad_host").$type<CadHost>(),
     // A version run's own columns: how it was aimed, and what it did.
     versionKind: text("version_kind").$type<VersionJobKind>(),
     versionScope: text("version_scope").$type<PushScopeKind | PullScopeKind>(),

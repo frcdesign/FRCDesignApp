@@ -23,6 +23,8 @@ import { LibraryId } from "@backend/features/library/library-id";
 import { useAccessData, useIsSignedIn } from "../auth/access-level";
 import { toLibraryPath } from "../../lib/api-paths";
 import { useLibraryId } from "../../lib/library";
+import { useCadHost } from "../../lib/cad-host";
+import { onlyGenerated } from "../cad/library";
 import {
     documentChangesQueryKey,
     holdNewVersionsQueryKey,
@@ -97,7 +99,11 @@ export function getLibraryQuery(libraryId: LibraryId, cacheVersion: number) {
 export function useLibraryQuery() {
     const libraryId = useLibraryId();
     const cacheVersion = useCacheVersion();
-    return useQuery(getLibraryQuery(libraryId, cacheVersion));
+    const cadHost = useCadHost();
+    return useQuery({
+        ...getLibraryQuery(libraryId, cacheVersion),
+        select: cadHost && onlyGenerated
+    });
 }
 
 /** A library's cache version, which keys the `?v=` on every request for it. */

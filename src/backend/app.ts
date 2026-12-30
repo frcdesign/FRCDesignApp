@@ -33,6 +33,7 @@ import { adminTeamRoutes } from "./features/admin-team/routes";
 import { loadRoutes } from "./features/load/routes";
 import { hintRoutes } from "./features/hints/routes";
 import { feedbackRoutes } from "./features/feedback/routes";
+import { cadRoutes } from "./features/cad/routes";
 import { downloadRoutes } from "./features/download/routes";
 import { renderRoutes } from "./features/generated-parts/render-routes";
 import { releaseRoutes } from "./features/releases/routes";
@@ -90,6 +91,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["frcshaper", frcShaperRoutes],
     ["edit-parts", editPartsRoutes],
     ["download", downloadRoutes],
+    ["cad", cadRoutes],
     ["generated-parts", renderRoutes],
     ["releases", releaseRoutes],
     ["featurescripts", featureScriptRoutes],

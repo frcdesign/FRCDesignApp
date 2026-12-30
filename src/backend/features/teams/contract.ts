@@ -250,12 +250,14 @@ export type TeamCategory = typeof ALL_USES | AppFeature;
 
 export const ALL_USES = "uses";
 
-/** Lists one person keeps for themselves aren't something a team does better or worse. */
+/** Lists one person keeps for themselves aren't something a team does better or worse, and nobody in another CAD program is on a team. */
 const UNRANKED_FEATURES: readonly AppFeature[] = [
     AppFeature.SAVED,
     AppFeature.RECENTS,
     AppFeature.TEAM_FAVORITES,
-    AppFeature.TEAM_RECENTS
+    AppFeature.TEAM_RECENTS,
+    AppFeature.SOLIDWORKS,
+    AppFeature.FUSION
 ];
 
 export const TEAM_CATEGORIES: TeamCategory[] = [

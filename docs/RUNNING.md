@@ -47,7 +47,9 @@ in by email at `/aster`: the code is printed in the dev server's log.
 
 Aster's examples are missing until `npm run aster:examples`, which takes a few
 minutes. The plugin that **Connect AI** installs is missing until
-`npm run skill:build`.
+`npm run skill:build`, and the CAD add-ins that `/solidworks` and `/fusion` offer
+until `npm run cad:build`, which needs the .NET SDK and NSIS. An add-in opens
+another address than its own when `FRCDESIGN_APP_ORIGIN` is set.
 
 Local D1 starts empty, so a library renders "No groups found". Copy staging's
 in, as a new Preview's is, rather than reloading from Onshape, which spends the

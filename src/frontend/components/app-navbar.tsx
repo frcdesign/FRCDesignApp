@@ -50,6 +50,7 @@ import { getLibraryName, useLibraryId } from "../lib/library";
 import { useNeedsSignIn } from "../features/auth/access-level";
 import { startSignIn } from "../features/auth/sign-in";
 import { getVersionsQuery } from "../lib/versions";
+import { useCadHost } from "../lib/cad-host";
 import { LibraryId } from "@backend/features/library/library-id";
 import { LIBRARY_PROGRAM, Program } from "@backend/features/library/program";
 import { getLibraryColor, toShade } from "../theme";
@@ -170,8 +171,9 @@ export function AppNavbar(): ReactNode {
 
 export function SignInButton(): ReactNode {
     const needsSignIn = useNeedsSignIn();
+    const cadHost = useCadHost();
     // Otherwise the button flashes on every load for someone signed in.
-    if (!needsSignIn) return null;
+    if (!needsSignIn || cadHost) return null;
 
     return (
         <Button variant="outline" size="sm" my="auto" onClick={startSignIn}>
@@ -198,6 +200,7 @@ function useAppPages(): AppPage[] {
     const isAutoAssemblyNew = useIsAutoAssemblyNew();
     const isFrcShaperNew = useIsFrcShaperNew();
     const program = useUiState((state) => state.program);
+    const cadHost = useCadHost();
 
     const libraries = programLibraries(program).map((libraryId) => ({
         tab: libraryId,
@@ -223,6 +226,8 @@ function useAppPages(): AppPage[] {
         isNew
     });
 
+    // The utilities all act on Onshape.
+    if (cadHost) return libraries;
     return [
         ...libraries,
         // Listed everywhere: a page without what it acts on says what it needs.
