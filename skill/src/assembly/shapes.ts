@@ -971,3 +971,128 @@ function punched(
         }
     }
 }
+
+/** An energy chain's link, in millimeters. */
+export interface LinkSize {
+    pitch: number;
+    /** Across it, then its height, from outside. */
+    size: [number, number];
+    inside: [number, number];
+}
+
+/** How far a link stays off the next one. */
+const LINK_GAP = 0.3;
+/** How much of its pitch each bar across a link takes up, so that none meet where it bends. */
+const LINK_BAR = 0.45;
+/** The slit that wires are pushed in through. */
+const LINK_SLIT = 0.8;
+
+/**
+ * A link along X from 0, Y across it and Z out of its bend, as solids that touch. Each side is two layers, so that its
+ * round front goes over the back of the next link, and turns about a pin through both.
+ */
+export function chainLink(
+    solids: Solids,
+    { pitch, size: [across, height], inside }: LinkSize
+): number[] {
+    const radius = height / 2;
+    const [back, front] = [radius, radius + pitch];
+    const wall = (across - inside[0]) / 2;
+    const layer = wall / 2;
+    /** Round one way at its `convex` end, and cut away around the next link's at the other. */
+    const side = (convex: number, concave: number): RegionLoop => {
+        const way = Math.sign(convex - concave);
+        const room = radius + LINK_GAP;
+        // Level with where the next link's round end starts
+        const corner = concave + way * Math.sqrt(room ** 2 - radius ** 2);
+        const at = (x: number, z: number): Point => [x * METERS, z * METERS];
+        const half = Math.atan2(radius, corner - concave);
+        const [a, b, c, d] = [
+            at(corner, -way * radius),
+            at(convex, -way * radius),
+            at(convex, way * radius),
+            at(corner, way * radius)
+        ];
+        return [
+            { kind: "line", start: a, end: b },
+            {
+                kind: "arc",
+                start: b,
+                end: c,
+                center: at(convex, 0),
+                radius: radius * METERS,
+                sweep: Math.PI
+            },
+            { kind: "line", start: c, end: d },
+            {
+                kind: "arc",
+                start: d,
+                end: a,
+                center: at(concave, 0),
+                radius: room * METERS,
+                sweep: way > 0 ? -2 * half : -2 * (Math.PI - half)
+            }
+        ];
+    };
+    const upright = (y: number): Frame => ({
+        origin: [0, y, 0],
+        x: [1, 0, 0],
+        y: [0, 0, 1],
+        z: [0, -1, 0]
+    });
+    const pin = (x: number, diameter: number): RegionLoop =>
+        circle([x, 0], diameter);
+    const pinned = radius * 0.62;
+    const sides = [1, -1].flatMap((way) => {
+        /** Where a layer starts, whichever side it's on, `from` how far in from outside. */
+        const layerAt = (from: number, thick: number) =>
+            upright(way > 0 ? across / 2 - from : -across / 2 + from + thick);
+        return [
+            extruded(
+                solids,
+                layerAt(0, layer),
+                side(front, back),
+                [pin(front, pinned + 2 * LINK_GAP)],
+                layer
+            ),
+            extruded(
+                solids,
+                layerAt(layer, layer),
+                side(back, front),
+                [],
+                layer
+            ),
+            extruded(
+                solids,
+                layerAt(LINK_GAP, layer),
+                pin(back, pinned),
+                [],
+                layer
+            )
+        ];
+    });
+    const bar = pitch * LINK_BAR;
+    const thick = (height - inside[1]) / 2;
+    const middle = radius + pitch / 2;
+    const box = (y: [number, number], z: number) =>
+        extruded(
+            solids,
+            { ...WORLD, origin: [middle, 0, z] },
+            polygon("link", [
+                [-bar / 2, y[0]],
+                [bar / 2, y[0]],
+                [bar / 2, y[1]],
+                [-bar / 2, y[1]]
+            ]),
+            [],
+            thick
+        );
+    const [low, high] = [-inside[0] / 2, inside[0] / 2];
+    const slit = inside[0] / 6;
+    return [
+        ...sides,
+        box([low, high], -radius),
+        box([low, slit - LINK_SLIT / 2], radius - thick),
+        box([slit + LINK_SLIT / 2, high], radius - thick)
+    ];
+}

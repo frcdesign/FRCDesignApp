@@ -91,5 +91,13 @@
         ]
       }
     }
+  },
+  "energyChains": {
+    "Energy Chain": {
+      "from": "Outer Stage/Part 91.echain",
+      "to": "Inner Stage/1678 23 P 0909.echain",
+      "links": 32,
+      "partNumber": "E08-30-028-0"
+    }
   }
 }

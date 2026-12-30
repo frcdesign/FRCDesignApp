@@ -59,7 +59,9 @@ import { aroundNamed, eachFile } from "./names.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
 import { middleOfPulley, type RunPart, runParts } from "./runs.ts";
 import {
+    chainLink,
     isOperation,
+    type LinkSize,
     makeShape,
     operationConnectors,
     operationShape,
@@ -324,12 +326,7 @@ export class Loader {
         const links = energyChainParts(
             { file, assemblies },
             heldBy,
-            (id, size, wall, length, units) =>
-                this.shape(
-                    id,
-                    { shape: "tube", size, wall, length, color: "#26282b" },
-                    units
-                )
+            (id, size) => this.chainLink(id, size)
         );
         const parts = [...made, ...runs, ...links];
         const places = [...ownPlaces, ...runs.map(placeOfRun(heldOf))];
@@ -681,6 +678,30 @@ export class Loader {
                     ]),
                     connectors: made.connectors,
                     taps: made.taps
+                };
+            } finally {
+                solids.dispose();
+            }
+        });
+    }
+
+    private chainLink(id: string, size: LinkSize): Model {
+        const key = JSON.stringify(["energy chain link", size]);
+        return this.kept(key, () => {
+            const solids = new Solids();
+            try {
+                return {
+                    key,
+                    name: "Energy chain",
+                    isStandIn: false,
+                    ...this.madeOf(
+                        id,
+                        { color: "#26282b" },
+                        solids,
+                        chainLink(solids, size)
+                    ),
+                    connectors: new Map(),
+                    taps: []
                 };
             } finally {
                 solids.dispose();
