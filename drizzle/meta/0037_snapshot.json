@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "46750a17-baf7-4f83-b309-6a0800dcd5db",
+    "id": "b3102cea-e94c-4954-b836-d32eb22bf523",
     "prevId": "511e9a83-7818-4b14-a8a7-3da13df6ef67",
     "tables": {
         "configurations": {
@@ -1016,126 +1016,6 @@
             "uniqueConstraints": {},
             "checkConstraints": {}
         },
-        "team_invited_members": {
-            "name": "team_invited_members",
-            "columns": {
-                "team_id": {
-                    "name": "team_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "user_id": {
-                    "name": "user_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "name": {
-                    "name": "name",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "role": {
-                    "name": "role",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "joined_at": {
-                    "name": "joined_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "team_invited_members_user_idx": {
-                    "name": "team_invited_members_user_idx",
-                    "columns": ["user_id"],
-                    "isUnique": false
-                }
-            },
-            "foreignKeys": {
-                "team_invited_members_team_id_teams_id_fk": {
-                    "name": "team_invited_members_team_id_teams_id_fk",
-                    "tableFrom": "team_invited_members",
-                    "tableTo": "teams",
-                    "columnsFrom": ["team_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
-            "compositePrimaryKeys": {
-                "team_invited_members_team_id_user_id_pk": {
-                    "columns": ["team_id", "user_id"],
-                    "name": "team_invited_members_team_id_user_id_pk"
-                }
-            },
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "team_invites": {
-            "name": "team_invites",
-            "columns": {
-                "team_id": {
-                    "name": "team_id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "token": {
-                    "name": "token",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "created_by": {
-                    "name": "created_by",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "expires_at": {
-                    "name": "expires_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "team_invites_token_unique": {
-                    "name": "team_invites_token_unique",
-                    "columns": ["token"],
-                    "isUnique": true
-                }
-            },
-            "foreignKeys": {
-                "team_invites_team_id_teams_id_fk": {
-                    "name": "team_invites_team_id_teams_id_fk",
-                    "tableFrom": "team_invites",
-                    "tableTo": "teams",
-                    "columnsFrom": ["team_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
         "team_members": {
             "name": "team_members",
             "columns": {
@@ -1494,13 +1374,6 @@
                     "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
-                },
-                "solo_user_id": {
-                    "name": "solo_user_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
                 }
             },
             "indexes": {
@@ -1508,11 +1381,6 @@
                     "name": "teams_first_idx",
                     "columns": ["program", "number"],
                     "isUnique": false
-                },
-                "teams_solo_user_idx": {
-                    "name": "teams_solo_user_idx",
-                    "columns": ["solo_user_id"],
-                    "isUnique": true
                 }
             },
             "foreignKeys": {},
@@ -3262,6 +3130,121 @@
             "uniqueConstraints": {},
             "checkConstraints": {}
         },
+        "design_methods": {
+            "name": "design_methods",
+            "columns": {
+                "id": {
+                    "name": "id",
+                    "type": "text",
+                    "primaryKey": true,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "design_id": {
+                    "name": "design_id",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "topic": {
+                    "name": "topic",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "title": {
+                    "name": "title",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "works": {
+                    "name": "works",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "change": {
+                    "name": "change",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "url": {
+                    "name": "url",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                },
+                "file": {
+                    "name": "file",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                },
+                "picture": {
+                    "name": "picture",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                },
+                "written_by": {
+                    "name": "written_by",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "written_at": {
+                    "name": "written_at",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "approved_by": {
+                    "name": "approved_by",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                }
+            },
+            "indexes": {
+                "design_methods_design_idx": {
+                    "name": "design_methods_design_idx",
+                    "columns": ["design_id"],
+                    "isUnique": false
+                },
+                "design_methods_topic_idx": {
+                    "name": "design_methods_topic_idx",
+                    "columns": ["topic"],
+                    "isUnique": false
+                }
+            },
+            "foreignKeys": {
+                "design_methods_design_id_designs_id_fk": {
+                    "name": "design_methods_design_id_designs_id_fk",
+                    "tableFrom": "design_methods",
+                    "tableTo": "designs",
+                    "columnsFrom": ["design_id"],
+                    "columnsTo": ["id"],
+                    "onDelete": "cascade",
+                    "onUpdate": "no action"
+                }
+            },
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "checkConstraints": {}
+        },
         "design_proposals": {
             "name": "design_proposals",
             "columns": {
@@ -3315,6 +3298,61 @@
                     "tableFrom": "design_proposals",
                     "tableTo": "designs",
                     "columnsFrom": ["id"],
+                    "columnsTo": ["id"],
+                    "onDelete": "cascade",
+                    "onUpdate": "no action"
+                }
+            },
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "checkConstraints": {}
+        },
+        "design_records": {
+            "name": "design_records",
+            "columns": {
+                "design_id": {
+                    "name": "design_id",
+                    "type": "text",
+                    "primaryKey": true,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "season": {
+                    "name": "season",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "built_by": {
+                    "name": "built_by",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                },
+                "results": {
+                    "name": "results",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                },
+                "cad_url": {
+                    "name": "cad_url",
+                    "type": "text",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
+                }
+            },
+            "indexes": {},
+            "foreignKeys": {
+                "design_records_design_id_designs_id_fk": {
+                    "name": "design_records_design_id_designs_id_fk",
+                    "tableFrom": "design_records",
+                    "tableTo": "designs",
+                    "columnsFrom": ["design_id"],
                     "columnsTo": ["id"],
                     "onDelete": "cascade",
                     "onUpdate": "no action"
@@ -3595,115 +3633,6 @@
                 "agent_keys_user_idx": {
                     "name": "agent_keys_user_idx",
                     "columns": ["user_id"],
-                    "isUnique": false
-                }
-            },
-            "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "accounts": {
-            "name": "accounts",
-            "columns": {
-                "id": {
-                    "name": "id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "email": {
-                    "name": "email",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "name": {
-                    "name": "name",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": "''"
-                },
-                "created_at": {
-                    "name": "created_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "accounts_email_idx": {
-                    "name": "accounts_email_idx",
-                    "columns": ["email"],
-                    "isUnique": true
-                }
-            },
-            "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "sign_in_codes": {
-            "name": "sign_in_codes",
-            "columns": {
-                "id": {
-                    "name": "id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "email": {
-                    "name": "email",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "code_hash": {
-                    "name": "code_hash",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "ip_hash": {
-                    "name": "ip_hash",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "attempts": {
-                    "name": "attempts",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": 0
-                },
-                "sent_at": {
-                    "name": "sent_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "sign_in_codes_email_idx": {
-                    "name": "sign_in_codes_email_idx",
-                    "columns": ["email", "sent_at"],
-                    "isUnique": false
-                },
-                "sign_in_codes_ip_idx": {
-                    "name": "sign_in_codes_ip_idx",
-                    "columns": ["ip_hash", "sent_at"],
                     "isUnique": false
                 }
             },

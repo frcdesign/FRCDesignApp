@@ -16,7 +16,8 @@ import { partLibrary } from "../part-library.ts";
 import { byPartNumber, find } from "./find.ts";
 import { chosen, getPart } from "./get.ts";
 import { findPart, type PartLibrary, recordOf } from "./library.ts";
-import { command, format } from "./main.ts";
+import { format } from "./format.ts";
+import { command } from "./main.ts";
 import { options } from "./options.ts";
 
 // Building parts takes a CI machine far longer, as in the fs project
@@ -230,6 +231,25 @@ describe("a hosted robot", () => {
     let connected: Set<string>;
     let asked: [string, string, unknown][];
 
+    const method = {
+        title: "Sliding idler",
+        works: "It can't tilt",
+        change: "Easier to reach",
+        robot: {
+            id: "old",
+            name: "Lockdown",
+            team: { number: 254 },
+            season: 2024,
+            cadUrl: "https://a.com"
+        }
+    };
+    const readFromCad = {
+        title: "Fixed spacing",
+        works: "64 links",
+        change: "It can't be moved",
+        robot: { ...method.robot, builtBy: 9999 }
+    };
+
     beforeEach(() => {
         config = mkdtempSync(join(tmpdir(), "frcdesign-"));
         vi.stubEnv("FRCDESIGN_CONFIG_DIR", config);
@@ -299,23 +319,25 @@ describe("a hosted robot", () => {
                                     }
                                 ]
                             })
-                          : path.includes("/comments")
-                            ? Response.json({ comments })
-                            : Response.json({
-                                  robots: [
-                                      {
-                                          id: "bot",
-                                          askedAt: "2026-01-01",
-                                          proposals: []
-                                      }
-                                  ],
-                                  documents: [
-                                      {
-                                          file: "Robot.assembly.json",
-                                          scene: "abc"
-                                      }
-                                  ]
-                              })
+                          : path.includes("/methods")
+                            ? Response.json({ methods: [method, readFromCad] })
+                            : path.includes("/comments")
+                              ? Response.json({ comments })
+                              : Response.json({
+                                    robots: [
+                                        {
+                                            id: "bot",
+                                            askedAt: "2026-01-01",
+                                            proposals: []
+                                        }
+                                    ],
+                                    documents: [
+                                        {
+                                            file: "Robot.assembly.json",
+                                            scene: "abc"
+                                        }
+                                    ]
+                                })
             );
         });
     });
@@ -352,6 +374,46 @@ describe("a hosted robot", () => {
         await run("logout");
         expect(asked.at(-1)).toEqual(["DELETE", "agent/key", undefined]);
         await expect(run("robots")).rejects.toThrow(/login/);
+    });
+
+    it("gives what other teams did on a topic, and the topics without signing in", async () => {
+        const topics = (await run("proven")) as unknown as object[];
+        expect(topics).toContainEqual({
+            topic: "chain-tension",
+            title: "Tensioning chain"
+        });
+        expect(await run("assembly", "guide", "arm-drives")).toMatchObject({
+            proven: expect.arrayContaining(["chain-tension"]) as unknown
+        });
+        await expect(run("proven", "chains")).rejects.toThrow(/chain-tension/);
+        await expect(run("proven", "chain-tension")).rejects.toThrow(/login/);
+
+        const { url } = await run("login");
+        connected.add(new URL(url as string).searchParams.get("key")!);
+        const { methods } = await run("proven", "chain-tension");
+        expect(methods).toEqual([
+            {
+                title: "Sliding idler",
+                works: "It can't tilt",
+                change: "Easier to reach",
+                team: 254,
+                robot: "Lockdown",
+                robotId: "old",
+                season: 2024,
+                cad: "https://a.com"
+            },
+            {
+                title: "Fixed spacing",
+                works: "64 links",
+                change: "It can't be moved",
+                team: 9999,
+                readFromCadBy: 254,
+                robot: "Lockdown",
+                robotId: "old",
+                season: 2024,
+                cad: "https://a.com"
+            }
+        ]);
     });
 
     it("gives its comments with their pictures, and takes answers", async () => {

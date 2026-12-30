@@ -148,6 +148,18 @@ export function getMemberships(db: Db, userId: string) {
         .all();
 }
 
+/** Every team whose robots are theirs, with the hidden one that holds their own. */
+export async function getRobotTeamIds(
+    db: Db,
+    userId: string
+): Promise<string[]> {
+    const rows = await db
+        .select({ teamId: teamMembers.teamId })
+        .from(teamMembers)
+        .where(eq(teamMembers.userId, userId));
+    return rows.map(({ teamId }) => teamId);
+}
+
 export async function getRole(
     db: Db,
     teamId: string,

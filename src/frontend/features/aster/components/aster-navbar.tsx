@@ -6,6 +6,7 @@ import {
     GearIcon,
     GitBranchIcon,
     type Icon,
+    LightbulbIcon,
     MoonIcon,
     ShareNetworkIcon,
     SignInIcon,
@@ -31,7 +32,12 @@ import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
 import { openSettingsMenu } from "../../settings/open-settings-menu";
 import { openTeamPanel } from "../../teams/open-team-panel";
-import { openProposals, openShare, openVersions } from "../open-modals";
+import {
+    openMethods,
+    openProposals,
+    openShare,
+    openVersions
+} from "../open-modals";
 import { useDesignQuery } from "../queries";
 import { AsterBrand } from "./aster-brand";
 
@@ -150,9 +156,18 @@ function useRobotActions(designId: string): NavbarAction[] {
     const { link } = useSearch({ strict: false });
     const { data: design } = useDesignQuery(designId, link);
     if (!design) return [];
-    const { isExample, canComment, published, proposal, manage } = design;
+    const { isExample, canComment, published, proposal, manage, record } =
+        design;
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
+    // One with nothing published has them on its page
+    if (!isExample && published && !proposal && (record || canManage)) {
+        actions.push({
+            label: m.asterMethods(),
+            icon: LightbulbIcon,
+            onClick: () => openMethods(designId, link)
+        });
+    }
     // For the robot's team, once there's something to change
     const isTeams = !isExample && canComment && published;
     if (isTeams && !proposal) {

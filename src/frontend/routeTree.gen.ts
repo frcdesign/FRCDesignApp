@@ -18,6 +18,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as AsterIndexRouteImport } from './routes/aster/index'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
+import { Route as AsterProvenRouteImport } from './routes/aster/proven'
 import { Route as AsterConnectRouteImport } from './routes/aster/connect'
 import { Route as AsterDesignIdRouteImport } from './routes/aster/$designId'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
@@ -88,6 +89,11 @@ const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
   id: '/auto-assembly',
   path: '/auto-assembly',
   getParentRoute: () => DashboardRouteRoute,
+} as any)
+const AsterProvenRoute = AsterProvenRouteImport.update({
+  id: '/proven',
+  path: '/proven',
+  getParentRoute: () => AsterRouteRoute,
 } as any)
 const AsterConnectRoute = AsterConnectRouteImport.update({
   id: '/connect',
@@ -244,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/app/version-manager': typeof AppVersionManagerRoute
   '/aster/$designId': typeof AsterDesignIdRoute
   '/aster/connect': typeof AsterConnectRoute
+  '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -277,6 +284,7 @@ export interface FileRoutesByTo {
   '/app/version-manager': typeof AppVersionManagerRoute
   '/aster/$designId': typeof AsterDesignIdRoute
   '/aster/connect': typeof AsterConnectRoute
+  '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/aster': typeof AsterIndexRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -312,6 +320,7 @@ export interface FileRoutesById {
   '/app/version-manager': typeof AppVersionManagerRoute
   '/aster/$designId': typeof AsterDesignIdRoute
   '/aster/connect': typeof AsterConnectRoute
+  '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -350,6 +359,7 @@ export interface FileRouteTypes {
     | '/app/version-manager'
     | '/aster/$designId'
     | '/aster/connect'
+    | '/aster/proven'
     | '/dashboard/auto-assembly'
     | '/aster/'
     | '/dashboard/'
@@ -383,6 +393,7 @@ export interface FileRouteTypes {
     | '/app/version-manager'
     | '/aster/$designId'
     | '/aster/connect'
+    | '/aster/proven'
     | '/dashboard/auto-assembly'
     | '/aster'
     | '/dashboard'
@@ -417,6 +428,7 @@ export interface FileRouteTypes {
     | '/app/version-manager'
     | '/aster/$designId'
     | '/aster/connect'
+    | '/aster/proven'
     | '/dashboard/auto-assembly'
     | '/aster/'
     | '/dashboard/'
@@ -513,6 +525,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/auto-assembly'
       preLoaderRoute: typeof DashboardAutoAssemblyRouteImport
       parentRoute: typeof DashboardRouteRoute
+    }
+    '/aster/proven': {
+      id: '/aster/proven'
+      path: '/proven'
+      fullPath: '/aster/proven'
+      preLoaderRoute: typeof AsterProvenRouteImport
+      parentRoute: typeof AsterRouteRoute
     }
     '/aster/connect': {
       id: '/aster/connect'
@@ -748,6 +767,7 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 interface AsterRouteRouteChildren {
   AsterDesignIdRoute: typeof AsterDesignIdRoute
   AsterConnectRoute: typeof AsterConnectRoute
+  AsterProvenRoute: typeof AsterProvenRoute
   AsterIndexRoute: typeof AsterIndexRoute
   AsterJoinTokenRoute: typeof AsterJoinTokenRoute
 }
@@ -755,6 +775,7 @@ interface AsterRouteRouteChildren {
 const AsterRouteRouteChildren: AsterRouteRouteChildren = {
   AsterDesignIdRoute: AsterDesignIdRoute,
   AsterConnectRoute: AsterConnectRoute,
+  AsterProvenRoute: AsterProvenRoute,
   AsterIndexRoute: AsterIndexRoute,
   AsterJoinTokenRoute: AsterJoinTokenRoute,
 }

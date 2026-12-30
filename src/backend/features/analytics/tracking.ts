@@ -536,9 +536,11 @@ export function trackAster(
         | EventType.ASTER_VERSION
         | EventType.ASTER_COMPARE
         | EventType.ASTER_PROPOSAL
-        | EventType.ASTER_MERGE,
+        | EventType.ASTER_MERGE
+        | EventType.ASTER_LOOKUP
+        | EventType.ASTER_METHOD,
     userId: string,
-    /** Absent for an example. Someone on their own counts for no team. */
+    /** Absent for an example, and for what's of no one robot. Someone on their own counts for no team. */
     teamId: string | undefined
 ): Promise<void> {
     return runInBackground(c, "record a hosted robot's use", async () => {
