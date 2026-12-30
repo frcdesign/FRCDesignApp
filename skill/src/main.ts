@@ -10,7 +10,8 @@ import {
     listRobots,
     lookAtRobot,
     replyOnRobot,
-    robotComments
+    robotComments,
+    workOnRobotComment
 } from "./app/robots.ts";
 import { agentSender, login, logout } from "./app/session.ts";
 import {
@@ -31,7 +32,8 @@ import {
     checkParts,
     commentsIn,
     picturePath,
-    replyTo
+    replyTo,
+    workOn
 } from "./assembly/comments.ts";
 import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { copyCheck, listChecks } from "./assembly/copy-check.ts";
@@ -73,6 +75,7 @@ const USAGE = `Usage:
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
   parts assembly reply <file> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
+  parts assembly work-on <file> <comment>
   parts assembly listen <file> [--after TIME] [--minutes 60]
   parts login
   parts logout
@@ -88,6 +91,7 @@ const USAGE = `Usage:
   parts robot comments <robot> [--all] [--out DIR]
   parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
+  parts robot work-on <robot> <comment>
   parts robot listen <robot> [--after TIME] [--minutes 60] [--out DIR]
   parts robot diff <robot> [--from 1] [--to 2]`;
 
@@ -142,6 +146,7 @@ const MEASURING = [
     "comments",
     "comment",
     "reply",
+    "work-on",
     "listen"
 ];
 
@@ -338,6 +343,9 @@ export async function command(
                         parts: values.on?.split(","),
                         options: optionsOf(values.option)
                     });
+                case "work-on":
+                    if (!first) throw new PartsError(USAGE);
+                    return workOnRobotComment(send, robot, first);
                 default:
                     throw new PartsError(USAGE);
             }
@@ -458,6 +466,13 @@ export async function command(
                         "ai"
                     );
                 }
+                case "work-on": {
+                    if (!only) throw new PartsError(USAGE);
+                    const on = commentsIn(assembly, resolve(path)).find(
+                        ({ id }) => id === only
+                    );
+                    return workOn(on?.path ?? resolve(path), only);
+                }
                 case "show": {
                     const shown = describe(assembly, values.pose, only);
                     const folder = resolve(values.out ?? PARTS_FOLDER);
@@ -491,7 +506,8 @@ function shownOf(
         ...answer,
         comments: answer.comments.map((comment) => {
             const { path, id, type, detail, status, needsReply } = comment;
-            const { parts, drawnOn, pose, moved, messages } = comment;
+            const { parts, drawnOn, pose, moved, messages, isWorking } =
+                comment;
             return {
                 id,
                 file: path,
@@ -499,6 +515,7 @@ function shownOf(
                 detail,
                 status,
                 needsReply,
+                isWorking,
                 parts,
                 drawnOn,
                 pose,

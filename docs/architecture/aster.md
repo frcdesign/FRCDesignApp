@@ -123,4 +123,7 @@ a robot or a proposal for one a design.
   waiting. Each mesh is in one pack, whose meshes are all drawn by the same
   assemblies, so opening one reads nothing it doesn't draw. The first packs have the
   largest parts.
+- **An agent says which comment it's on**, rather than being taken to be on all it
+  was given, since it answers them one at a time. That ends when it replies, or by itself
+  after `WORKING_MINUTES`, as one that's stopped says nothing.
 - **An opening is counted for the team only from its members**, as any use is.
