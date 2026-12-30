@@ -32,7 +32,7 @@ export interface McpTool<Input = unknown> {
     run: (c: AppContext, input: Input, call: McpCall) => Promise<unknown>;
 }
 
-interface McpCall {
+export interface McpCall {
     /** Ends once the client has gone, where that's known. */
     signal?: AbortSignal;
     /** Whether the client is kept on the line, so that it doesn't give up. */
