@@ -9,7 +9,9 @@
             "thickness": 0.25,
             "material": "aluminum",
             "corner": 0.25,
-            "outline": { "wall": 0.4 },
+            "outline": {
+                "wall": 0.4
+            },
             "holes": {
                 "strips": {
                     "at": [
@@ -112,15 +114,14 @@
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
-            "corner": 0.125,
-            "outline": [
-                [-0.75, -0.5],
-                [1, -0.5],
-                [2.46, 0.25],
-                [2.46, 7.25],
-                [1, 8],
-                [-0.75, 8]
-            ],
+            "corner": 0.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["blocks", "back", "middle"],
+                    ["middle", "front"]
+                ]
+            },
             "holes": {
                 "blocks": {
                     "at": [
@@ -129,21 +130,35 @@
                         [-0.502, 7.5],
                         [0.502, 7.5]
                     ],
-                    "diameter": 0.201
+                    "diameter": 0.201,
+                    "wall": 0.1475
                 },
-                "strips": {
+                "back": {
                     "at": [
                         [-0.5, 2.5],
-                        [-0.5, 5],
+                        [-0.5, 5]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                },
+                "middle": {
+                    "at": [
                         [0.75, 1.25],
                         [0.75, 3.75],
-                        [0.75, 6.25],
+                        [0.75, 6.25]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                },
+                "front": {
+                    "at": [
                         [2.21, 2],
                         [2.21, 3],
                         [2.21, 5],
                         [2.21, 5.5]
                     ],
-                    "diameter": 0.201
+                    "diameter": 0.201,
+                    "wall": 0.1495
                 }
             },
             "lighten": {
@@ -221,15 +236,14 @@
             "shape": "plate",
             "thickness": 0.25,
             "material": "aluminum",
-            "corner": 0.125,
-            "outline": [
-                [-0.75, -0.5],
-                [1, -0.5],
-                [2.46, 0.25],
-                [2.46, 7.25],
-                [1, 8],
-                [-0.75, 8]
-            ],
+            "corner": 0.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["blocks", "back", "middle"],
+                    ["middle", "front"]
+                ]
+            },
             "holes": {
                 "blocks": {
                     "at": [
@@ -238,21 +252,35 @@
                         [-0.502, 7.5],
                         [0.502, 7.5]
                     ],
-                    "diameter": 0.201
+                    "diameter": 0.201,
+                    "wall": 0.1475
                 },
-                "strips": {
+                "back": {
                     "at": [
                         [-0.5, 2.5],
-                        [-0.5, 5],
+                        [-0.5, 5]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                },
+                "middle": {
+                    "at": [
                         [0.75, 1.25],
                         [0.75, 3.75],
-                        [0.75, 6.25],
+                        [0.75, 6.25]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                },
+                "front": {
+                    "at": [
                         [2.21, 2],
                         [2.21, 3],
                         [2.21, 5],
                         [2.21, 5.5]
                     ],
-                    "diameter": 0.201
+                    "diameter": 0.201,
+                    "wall": 0.1495
                 }
             },
             "lighten": {
@@ -381,7 +409,14 @@
                 "finish": "BLACK",
                 "length": "IN_0_75"
             },
-            "on": ["Left Side Plate.strips.back", "Right Side Plate.strips"]
+            "on": [
+                "Left Side Plate.back.back",
+                "Left Side Plate.middle.back",
+                "Left Side Plate.front.back",
+                "Right Side Plate.back",
+                "Right Side Plate.middle",
+                "Right Side Plate.front"
+            ]
         },
         "Back Plate Screws": {
             "part": "fasteners/screw",
@@ -691,5 +726,19 @@
             "tensioner": "Right Top Cable Cam",
             "fixedTo": ["Cable Washers"]
         }
-    }
+    },
+    "accept": [
+        {
+            "check": "plate-dips",
+            "parts": ["Left Side Plate"],
+            "why": "The bearing blocks' ribs hook over a tube's edge there",
+            "state": "5e6d053b"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Right Side Plate"],
+            "why": "The bearing blocks' ribs hook over a tube's edge there",
+            "state": "5e6d053b"
+        }
+    ]
 }

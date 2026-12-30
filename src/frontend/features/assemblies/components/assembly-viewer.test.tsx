@@ -58,7 +58,9 @@ const tight = (copy: number): Finding => ({
 function show(
     findings: Finding[] | undefined,
     comments?: CommentStore,
-    rest?: Partial<Pick<AssemblyScene, "limits" | "poses" | "motion">>,
+    rest?: Partial<
+        Pick<AssemblyScene, "limits" | "poses" | "motion" | "startingPose">
+    >,
     team?: Pick<Report, "off" | "guides">
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
@@ -395,6 +397,24 @@ it("leaves out of its menu what there's nothing to do with", async () => {
     fireEvent.contextMenu(row("Plate"));
     await screen.findByRole("menuitem", { name: "Collapse all" });
     expect(screen.queryByRole("menuitem", { name: "Expand" })).toBeNull();
+});
+
+it("opens on the starting configuration, and says which pose it is", () => {
+    show([], undefined, {
+        poses: ["start", "Stowed", "Up"],
+        startingPose: "Stowed"
+    });
+    expect(
+        screen.getByRole<HTMLInputElement>("radio", { name: "Stowed (start)" })
+            .checked
+    ).toBe(true);
+    expect(screen.getByRole("radio", { name: "As drawn" })).toBeDefined();
+    cleanup();
+
+    show([], undefined, { poses: ["start", "Up"] });
+    expect(
+        screen.getByRole<HTMLInputElement>("radio", { name: "Start" }).checked
+    ).toBe(true);
 });
 
 it("offers the extension limits only where the assembly has them", async () => {

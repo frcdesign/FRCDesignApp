@@ -141,7 +141,9 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Make triangles. A pocket with four sides leans over when it's pushed on, and one with three can't.",
             "Ask what each rib holds still. A truss's are placed so that no two holes move much against each other when one is pushed on, so take away any that wouldn't change that.",
             "Cut what's outside the holes before you pocket what's inside. It saves more weight, for less strength.",
+            "Keep a long side straight from end to end. Give everything along it circles of one size, and put fillets only at its corners.",
             "Go by how the ribs look first, and the load second. Each rib divides two pockets. One too close to a wall or another rib only leaves a solid patch between them, so leave it out. Leave nothing much bigger than the rest.",
+            "Fill in any pocket that's hardly bigger than the bit. It takes time to cut, and saves nothing.",
             "Run a belly pan's edges square to the frame, and cut square notches for the swerve modules.",
             "Only a big plate needs a pattern, such as squares on their corners for a belly pan, ribs side by side, or arcs around a shooter's pivot. Give each hole a round tab no bigger than its screw needs."
         ]
@@ -208,6 +210,7 @@ export const GUIDES: Record<GuideId, Guide> = {
         title: "Using tube",
         points: [
             "Use prepunched tube. Its holes fit most parts, and let you move things later.",
+            "Cut tubes to whole or half inches. Before you settle on another length, see if what's around it could move instead. A block's lip isn't a good reason, since the block can go without.",
             "Where a tube ends at a plate, put a tube plug in its end and screw through the plate into it. It's quick, square and stiff, and comes apart.",
             "A tube with a plug in each end, across between two plates, keeps them square and is somewhere to mount things.",
             "Leave a plug out where every screw into it goes through the tube's side. A short 3D printed block in the tube's end, with screws through it into nuts, does the same job and is cheaper and lighter. Give it a lip as wide as the tube, so that it can't slide in.",
@@ -241,6 +244,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "shaft-overhang": "bearings",
     "no-mechanism": "mechanisms",
     "paired-collars": "simple",
+    "small-pocket": "plates",
     "strip-thread": "fastening",
     "tapped-plate": "fastening",
     "tensioner-place": "arm-drives",
@@ -255,6 +259,8 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "thin-jackshaft": "arm-drives",
     lookalike: "symmetry",
     "loose-plug": "tubes",
+    "starting-configuration": "outside-frame",
+    "tube-length": "tubes",
     "tube-plug": "tubes",
     "uneven-pair": "symmetry",
     "uneven-sides": "symmetry",
