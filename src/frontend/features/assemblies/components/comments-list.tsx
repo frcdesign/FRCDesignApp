@@ -6,6 +6,7 @@ import {
     Divider,
     Group,
     Image,
+    Loader,
     NavLink,
     Stack,
     Text,
@@ -101,11 +102,23 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                             )
                         }
                         rightSection={
-                            comment.type !== "change" && (
-                                <Badge variant="light" color={CATEGORY_COLOR}>
-                                    {commentTypeName(comment.type)}
-                                </Badge>
-                            )
+                            <Group gap="xs" wrap="nowrap">
+                                {comment.isWorking && !isActive && (
+                                    <Tooltip
+                                        label={m.assemblyViewerAiWorking()}
+                                    >
+                                        <Loader size="xs" />
+                                    </Tooltip>
+                                )}
+                                {comment.type !== "change" && (
+                                    <Badge
+                                        variant="light"
+                                        color={CATEGORY_COLOR}
+                                    >
+                                        {commentTypeName(comment.type)}
+                                    </Badge>
+                                )}
+                            </Group>
                         }
                         styles={{
                             description: {
@@ -227,6 +240,14 @@ function Thread(props: ThreadProps): ReactNode {
                     {name}
                 </Button>
             ))}
+            {comment.isWorking && (
+                <Group gap="xs">
+                    <Loader size="xs" />
+                    <Text size="sm" c={StatusColor.DIMMED}>
+                        {m.assemblyViewerAiWorking()}
+                    </Text>
+                </Group>
+            )}
             <Textarea
                 ref={inputRef}
                 autosize

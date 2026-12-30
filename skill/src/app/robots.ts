@@ -63,7 +63,8 @@ export async function robotComments(
             answer.comments.map(async (comment) => {
                 const { id, file, status, type, parts, drawnOn } = comment;
                 const { needsReply, detail } = comment;
-                const { pose, moved, messages, hasPicture } = comment;
+                const { pose, moved, messages, hasPicture, isWorking } =
+                    comment;
                 let picture: string | undefined;
                 if (hasPicture) {
                     const found = await send("GET", `${path}/${id}/picture`);
@@ -81,6 +82,7 @@ export async function robotComments(
                     detail,
                     status,
                     needsReply,
+                    isWorking,
                     parts,
                     drawnOn,
                     pose,
@@ -124,6 +126,7 @@ export async function lookAtRobot(
     return {
         open: sum("open"),
         needReply: sum("needReply"),
+        beforeAnswering: answers[0].beforeAnswering,
         howToAnswer: Object.assign(
             {},
             ...answers.map(({ howToAnswer }) => howToAnswer)
@@ -240,6 +243,20 @@ export async function replyOnRobot(
         "POST",
         `${path}/${encodeURIComponent(id)}`,
         { text, status: isResolved ? "resolved" : undefined, parts, options }
+    );
+    return brief(comments.find((each) => each.id === id)!);
+}
+
+/** Shows a robot's team that an AI is on a comment, until it answers. */
+export async function workOnRobotComment(
+    send: Send,
+    robot: string,
+    id: string
+): Promise<unknown> {
+    const { comments } = await ask<DesignCommentsOut>(
+        send,
+        "POST",
+        `${robotPath(robot)}/comments/${encodeURIComponent(id)}/working`
     );
     return brief(comments.find((each) => each.id === id)!);
 }

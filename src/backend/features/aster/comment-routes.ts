@@ -23,7 +23,8 @@ import {
     listComments,
     openPicture,
     replyTo,
-    saveUserName
+    saveUserName,
+    workOn
 } from "./comments";
 import {
     MAX_COMMENT_BYTES,
@@ -127,6 +128,16 @@ export function commentRoutes(
             return list(c, design);
         }
     );
+
+    if (by === "ai") {
+        routes.post(`${base}/comments/:commentId/working`, guard, async (c) => {
+            const design = await requireCommentedDesign(c);
+            const db = getDb(c.env.DB);
+            const commentId = getRequiredParam(c, "commentId");
+            await workOn(db, await getComment(db, design, commentId));
+            return list(c, design);
+        });
+    }
 
     routes.get(`${base}/comments/:commentId/picture`, guard, async (c) => {
         const design = await requireCommentedDesign(c);

@@ -21,6 +21,9 @@ const HOW_TO_ANSWER: Record<CommentType, string> = {
     change: "If it's clear what they want and it's a good idea, change it, say what you changed, by how much and why that works, and resolve it. If you're unsure, or there's more than one good way, change nothing: reply with what you'd do, or with --option for each way, and leave it open. If it's major, such as a redesign or a different mechanism, make a proposal of it first and wait for their approval, unless the robot is at an early stage or they said clearly what to build."
 };
 
+const BEFORE_ANSWERING =
+    "As you start on each one, run work-on with its id, as you would reply. Its team then sees that you're on it, for 30 minutes or until you reply. Run it again if it takes longer.";
+
 type Shown = Pick<Comment, "type" | "status" | "messages">;
 
 /** Comments as a command answers them. */
@@ -29,6 +32,7 @@ export function answerOf<T extends Shown>(all: readonly T[], shown: T[]) {
     return {
         open: all.filter(({ status }) => status === "open").length,
         needReply: all.filter(needsReply).length,
+        beforeAnswering: waiting.size ? BEFORE_ANSWERING : undefined,
         howToAnswer: waiting.size
             ? Object.fromEntries(
                   COMMENT_TYPES.filter((type) => waiting.has(type)).map(

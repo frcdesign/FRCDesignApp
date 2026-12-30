@@ -9,6 +9,7 @@ import {
     MoonIcon,
     ShareNetworkIcon,
     SignInIcon,
+    SparkleIcon,
     SunIcon,
     UsersThreeIcon
 } from "@phosphor-icons/react";
@@ -26,6 +27,9 @@ import { IconSize, StatusColor } from "../../../lib/style-constants";
 import styles from "../../../lib/styles.module.css";
 import { useThemeToggle } from "../../../lib/theme-toggle";
 import { m } from "../../../paraglide/messages";
+import { openAiSetup } from "../../agents/open-ai-setup";
+import { useAiStatus } from "../../agents/use-ai-status";
+import { AiButton } from "../../agents/components/ai-button";
 import { useIsSignedIn, useNeedsSignIn } from "../../auth/access-level";
 import { startSignIn } from "../../auth/sign-in";
 import { openSettingsMenu } from "../../settings/open-settings-menu";
@@ -48,6 +52,7 @@ export function AsterNavbar(): ReactNode {
             )}
             <Group gap="xs" ml="auto" className={styles.noShrink}>
                 {designId && <RobotButtons designId={designId} />}
+                <AiButton />
                 <SettingsControls />
             </Group>
         </NavbarRow>
@@ -208,7 +213,17 @@ function RobotMenu(props: RobotProps): ReactNode {
     const themeToggle = useThemeToggle();
     const isSignedIn = useIsSignedIn();
     const needsSignIn = useNeedsSignIn();
+    const aiStatus = useAiStatus();
     const appActions: NavbarAction[] = [
+        ...(aiStatus
+            ? [
+                  {
+                      label: aiStatus.label,
+                      icon: SparkleIcon,
+                      onClick: openAiSetup
+                  }
+              ]
+            : []),
         ...(design && needsSignIn
             ? [
                   {
