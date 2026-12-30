@@ -106,6 +106,7 @@ const { ConnectAgent } = await import("../../agents/components/connect-agent");
 
 afterEach(() => {
     vi.clearAllMocks();
+    mocks.apiGet.mockReset();
     sessionStorage.clear();
 });
 
