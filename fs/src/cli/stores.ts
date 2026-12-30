@@ -135,6 +135,7 @@ const UNLISTED_PAGES: Record<string, Record<string, string>> = {
         ["REV-41-1660", "https://www.revrobotics.com/550-motor-pinions/"]
     ]),
     SWYFT: Object.fromEntries([
+        ...["SR-HEXto3DPRINT-01", "SR-AXLE-HEXtoSPLINE-0.5in-1in-AL6061"].map((sku) => [sku, "https://swyftrobotics.com/motion/frc-axle-adapters"]),
         ...["BRG-1001", "BRG-1002", "BRG-8mm-14mm-01"].map((sku) => [sku, "https://swyftrobotics.com/motion/bearings"]),
         ...["1.5", "2.5", "3.5", "4.5"].map((size) => [
             `SR-INTAKEWHEEL-${size}IN-0.5INHEX-02`,
@@ -143,9 +144,10 @@ const UNLISTED_PAGES: Record<string, Record<string, string>> = {
         ...["4in", "72mm", "96mm"].map((size) => [`SR-FLYWHEEL-${size}`, "https://swyftrobotics.com/motion/steel-flywheels"]),
         ...["01", "11", "12", "13"].map((size) => [`SR-TUBEBLOCK-${size}`, "https://swyftrobotics.com/structure/swyft-tube-endcaps"])
     ]),
-    LAI: Object.fromEntries(
-        ["240102", "240103", "240104", "240105"].map((sku) => [sku, "https://lastanvil.com/products/1-x-1-x-0-0625-end-cap"])
-    )
+    LAI: Object.fromEntries([
+        ...["240102", "240103", "240104", "240105"].map((sku) => [sku, "https://lastanvil.com/products/1-x-1-x-0-0625-end-cap"]),
+        ...["260160", "260161"].map((sku) => [sku, "https://lastanvil.com/products/3dp-hex-inserts"])
+    ])
 };
 
 /** A part number however it's cased and packed: REV-21-2286-PK10 is a pack of REV-21-2286. */

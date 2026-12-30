@@ -6,7 +6,7 @@ A shaft hub or roller sleeve.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | ThriftyBot
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
     Type: MotionX hub | Roller hub | Stub roller hub | Roller sleeve
     Material: Aluminum | SLS plastic
     Bore: 1/2 in hex | HXL | 0.159 in round | 1/2 in round | 7/8 in bearing | 1 in bearing | 1-1/8 in bearing
@@ -20,7 +20,7 @@ A short shaft that a stub roller hub turns on.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | ThriftyBot
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
     Diameter: 1/2 in | 3/8 in
     Length: 1-3/4 in | 2-1/4 in | 2-3/4 in
 
@@ -30,9 +30,18 @@ An adapter from a motor's or smaller shaft to a 1/2 in hex.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | ThriftyBot
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
     Bore: SplineXS | 8 mm keyed | Falcon spline | 3/8 in hex | 7 mm hex
     Length: 1/2 in | 20 mm | 1 in
+
+3D-print insert
+===============
+An insert that gives a 3D print a metal bore.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
+    Bore: 1/2 in hex | 3/8 in hex | 7 mm hex | SplineXS | 8 mm keyed
 
 Shaft collar
 ============
@@ -40,9 +49,22 @@ A shaft collar.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | ThriftyBot
-    Bore: HXL
-    Outside: 2 in | 2-1/2 in
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
+    Bore: 1/2 in hex | 3/8 in hex | 1/2 in round | 3/8 in round | 8 mm round | MAXSpline | HXL
+    Outside:
+        | 0.709 in
+        | 22 mm
+        | 7/8 in
+        | 1 in
+        | 1.1 in
+        | 1-1/8 in
+        | 1-1/4 in
+        | 1-3/8 in
+        | 1-7/8 in
+        | 2 in
+        | 2-1/2 in
+        | 2-5/8 in
+    Type: One piece | Split | Balanced split
 
 Shaft spacer
 ============
@@ -50,7 +72,7 @@ A shaft spacer.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | ThriftyBot
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
     Bore: 1/2 in hex | 3/8 in hex | 8 mm round | SplineXS | MAXSpline | HXL
     Outside: 0.56 in | 15 mm | 5/8 in | 0.72 in | 3/4 in | 0.76 in | 0.787 in | 35 mm | 1-1/2 in | 2-1/2 in
     Width: 1/32 in | 1.5 mm | 1/16 in | 0.1 in | 1/8 in | 3/16 in | 1/4 in | 3/8 in | 1/2 in | 1 in | 2 in
@@ -61,6 +83,6 @@ A block that holds a shaft to box tube.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: WCP | AndyMark | REV | ThriftyBot
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
     Type: Motion block | Box tube mount
     Bore: HXL

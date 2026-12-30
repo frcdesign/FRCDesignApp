@@ -12,7 +12,7 @@
 
 import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
-import { Code } from "../../fs/src/cli/gen.ts";
+import { Code, Import } from "../../fs/src/cli/gen.ts";
 import { fsFields, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, VENDORS } from "../../fs/src/cli/vendors.ts";
@@ -20,8 +20,9 @@ import { productPages } from "../../fs/src/cli/stores.ts";
 import { basename, dirname } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { ADAPTERS as PRINT_ADAPTERS } from "../released/printAdapter/printAdapterProfiles.ts";
 
-export const ShaftHardwareVendor = vendorEnum("ShaftHardwareVendor", ["WCP", "ANDYMARK", "REV", "THRIFTYBOT"]);
+export const ShaftHardwareVendor = vendorEnum("ShaftHardwareVendor", ["WCP", "ANDYMARK", "REV", "THRIFTYBOT", "SWYFT", "LAI"]);
 
 export const HubType = new Enum("HubType", ["MOTIONX", "ROLLER", "STUB_ROLLER", "ROLLER_SLEEVE"], {
     MOTIONX: "MotionX hub",
@@ -70,8 +71,45 @@ export const AdapterBore = new Enum("AdapterBore", ["SPLINE_XS", "KEY_8MM", "FAL
     HEX_7MM: "7 mm hex"
 });
 export const AdapterLength = new Enum("AdapterLength", ["IN_1_2", "MM_20", "IN_1"], { IN_1_2: "1/2 in", MM_20: "20 mm", IN_1: "1 in" });
-export const CollarBore = new Enum("CollarBore", ["HXL"], { HXL: "HXL" });
-export const CollarOutside = new Enum("CollarOutside", ["OD_2", "OD_2_1_2"], { OD_2: "2 in", OD_2_1_2: "2-1/2 in" });
+export const PrintInsertBore = new Enum("PrintInsertBore", ["HEX_1_2", "HEX_3_8", "HEX_7MM", "SPLINE_XS", "KEY_8MM"], {
+    HEX_1_2: "1/2 in hex",
+    HEX_3_8: "3/8 in hex",
+    HEX_7MM: "7 mm hex",
+    SPLINE_XS: "SplineXS",
+    KEY_8MM: "8 mm keyed"
+});
+export const CollarBore = new Enum("CollarBore", ["HEX_1_2", "HEX_3_8", "ROUND_1_2", "ROUND_3_8", "ROUND_8MM", "MAX_SPLINE", "HXL"], {
+    HEX_1_2: "1/2 in hex",
+    HEX_3_8: "3/8 in hex",
+    ROUND_1_2: "1/2 in round",
+    ROUND_3_8: "3/8 in round",
+    ROUND_8MM: "8 mm round",
+    MAX_SPLINE: "MAXSpline",
+    HXL: "HXL"
+});
+export const CollarOutside = new Enum(
+    "CollarOutside",
+    ["OD_0_709", "OD_22MM", "OD_7_8", "OD_1", "OD_1_1", "OD_1_1_8", "OD_1_1_4", "OD_1_3_8", "OD_1_7_8", "OD_2", "OD_2_1_2", "OD_2_5_8"],
+    {
+        OD_0_709: "0.709 in",
+        OD_22MM: "22 mm",
+        OD_7_8: "7/8 in",
+        OD_1: "1 in",
+        OD_1_1: "1.1 in",
+        OD_1_1_8: "1-1/8 in",
+        OD_1_1_4: "1-1/4 in",
+        OD_1_3_8: "1-3/8 in",
+        OD_1_7_8: "1-7/8 in",
+        OD_2: "2 in",
+        OD_2_1_2: "2-1/2 in",
+        OD_2_5_8: "2-5/8 in"
+    }
+);
+export const CollarType = new Enum("CollarType", ["ONE_PIECE", "SPLIT", "BALANCED"], {
+    ONE_PIECE: "One piece",
+    SPLIT: "Split",
+    BALANCED: "Balanced split"
+});
 export const SpacerBore = new Enum("SpacerBore", ["HEX_1_2", "HEX_3_8", "ROUND_8MM", "SPLINE_XS", "MAX_SPLINE", "HXL"], {
     HEX_1_2: "1/2 in hex",
     HEX_3_8: "3/8 in hex",
@@ -119,7 +157,7 @@ export const ShaftBlockType = new Enum("ShaftBlockType", ["MOTION_BLOCK", "TUBE_
 });
 export const ShaftBlockBore = new Enum("ShaftBlockBore", ["HXL"], { HXL: "HXL" });
 
-export type Material = "ALUMINUM" | "ALUMINUM_7075" | "SLS_PLASTIC" | "ACETAL" | "POLYCARBONATE" | "STAINLESS_STEEL" | "STEEL";
+export type Material = "ALUMINUM" | "ALUMINUM_7075" | "SLS_PLASTIC" | "ACETAL" | "POLYCARBONATE" | "STAINLESS_STEEL" | "STEEL" | "NYLON";
 /** `core/robotProperties.fs`'s names. */
 const MATERIAL_NAMES: Record<Material, string> = {
     ALUMINUM: "Aluminum - 6061",
@@ -128,7 +166,8 @@ const MATERIAL_NAMES: Record<Material, string> = {
     ACETAL: "Acetal",
     POLYCARBONATE: "Polycarbonate",
     STAINLESS_STEEL: "Stainless Steel",
-    STEEL: "Steel"
+    STEEL: "Steel",
+    NYLON: "Nylon 6/6"
 };
 
 /** #10 holes along a part's axis: the diameter of the circle they're on, and where on it, in degrees. */
@@ -144,7 +183,13 @@ export interface Part {
     name: string;
     material: Material;
     dimensions: Readonly<Record<string, number>>;
+    /** The constant its outline is, in printAdapterProfiles.gen.fs */
+    profile?: string;
     holes?: readonly Holes[];
+    /** Whether a collar's hex bore has its corners on Y, for its gap to cross its flats */
+    boreTurned?: boolean;
+    /** Uncoated, where aluminum is otherwise black */
+    silver?: boolean;
     mass?: number;
 }
 
@@ -401,8 +446,18 @@ const ADAPTER_BORES: Record<AdapterBoreId, [name: string, dimensions: Record<str
 };
 const ADAPTER_LENGTHS: Record<string, [string, number]> = { IN_1_2: ['1/2"', 1 / 2], MM_20: ["20mm", 20 / 25.4], IN_1: ['1"', 1] };
 
-/** What turns a motor's or smaller shaft into a 1/2 in hex: 0.499 in across its flats, its corners rounded to 13.75 mm. */
-function adapter(vendor: string, bore: AdapterBoreId, length: string, partNumber: string, material: Material): [Key, Part] {
+// WCP-0794's and WCP-0063's STEP files
+const WCP_ADAPTER_OUTSIDE = { outside: 0.501, cornerRadius: 0.02 };
+
+/** What turns a motor's or smaller shaft into a 1/2 in hex: 0.499 in across its flats, its corners rounded to 13.75 mm, but for WCP's. */
+function adapter(
+    vendor: string,
+    bore: AdapterBoreId,
+    length: string,
+    partNumber: string,
+    material: Material,
+    outside: Record<string, number> = { outside: 0.499, roundedDiameter: 13.75 / 25.4 }
+): [Key, Part] {
     const [boreName, dimensions] = ADAPTER_BORES[bore];
     const [lengthName, inches] = ADAPTER_LENGTHS[length]!;
     return [
@@ -411,15 +466,15 @@ function adapter(vendor: string, bore: AdapterBoreId, length: string, partNumber
             partNumber,
             name: `${boreName} to 1/2" Hex Adapter (${lengthName} WD)`,
             material,
-            dimensions: { ...dimensions, outside: 0.499, roundedDiameter: 13.75 / 25.4, length: inches }
+            dimensions: { ...dimensions, ...outside, length: inches }
         }
     ];
 }
 
 const ADAPTERS = table([
     adapter("WCP", "SPLINE_XS", "IN_1", "WCP-1118", "STEEL"), // TODO: assumed steel, as WCP-0063 is
-    adapter("WCP", "KEY_8MM", "IN_1", "WCP-0794", "STEEL"), // TODO: assumed steel, as WCP-0063 is
-    adapter("WCP", "HEX_3_8", "IN_1_2", "WCP-0063", "STEEL"),
+    adapter("WCP", "KEY_8MM", "IN_1", "WCP-0794", "STEEL", WCP_ADAPTER_OUTSIDE), // TODO: assumed steel, as WCP-0063 is
+    adapter("WCP", "HEX_3_8", "IN_1_2", "WCP-0063", "STEEL", WCP_ADAPTER_OUTSIDE),
     adapter("ANDYMARK", "SPLINE_XS", "IN_1_2", "am-5687_short", "STEEL"),
     adapter("ANDYMARK", "SPLINE_XS", "IN_1", "am-5687_long", "STEEL"),
     adapter("ANDYMARK", "KEY_8MM", "IN_1_2", "am-0588_short", "STEEL"),
@@ -433,37 +488,267 @@ const ADAPTERS = table([
     adapter("THRIFTYBOT", "SPLINE_XS", "IN_1", "TTB-0130", "STAINLESS_STEEL"),
     adapter("THRIFTYBOT", "KEY_8MM", "IN_1", "TTB-0044", "STAINLESS_STEEL"),
     adapter("THRIFTYBOT", "FALCON", "IN_1", "TTB-0043", "STAINLESS_STEEL"),
-    adapter("THRIFTYBOT", "HEX_7MM", "IN_1", "TTB-0439", "ALUMINUM")
+    adapter("THRIFTYBOT", "HEX_7MM", "IN_1", "TTB-0439", "ALUMINUM"),
+    adapter("SWYFT", "SPLINE_XS", "IN_1", "SR-AXLE-HEXtoSPLINE-0.5in-1in-AL6061", "ALUMINUM")
 ]);
 
-/** A split clamping collar: two halves, held together by a #10 screw each side (Web-WCP-2207.pdf, Web-WCP-2208.pdf). */
-function collar(partNumber: string, od: string, outside: number, screwSpacing: number, holes: Holes): Part {
+/** An insert that's pressed into a 3D print, its outline Robot print adapter's (printAdapterProfiles.ts). */
+function printInsert(vendor: string, bore: string, partNumber: string, dimensions: Record<string, number> = {}): [Key, Part] {
+    const { profile, depth, boss } = PRINT_ADAPTERS.find((each) => each.partNumber === partNumber)!;
+    return [
+        [vendor, bore],
+        {
+            partNumber,
+            name: `${PRINT_INSERT_BORES[bore]} 3D-Print Insert`,
+            material: "ALUMINUM", // TODO: assumed for WCP's, SWYFT's and Last Anvil's
+            profile,
+            dimensions: { ...dimensions, width: depth, ...(boss === null ? {} : { bossHeight: boss }) }
+        }
+    ];
+}
+const PRINT_INSERT_BORES: Record<string, string> = {
+    HEX_1_2: '1/2" Hex',
+    HEX_3_8: '3/8" Hex',
+    HEX_7MM: "7mm Hex",
+    SPLINE_XS: "8mm SplineXS",
+    KEY_8MM: "8mm Keyed"
+};
+
+// AndyMark's bores and bosses are its drawings', the middles of their tolerances (printAdapter/vendor/)
+const PRINT_INSERTS = table([
+    printInsert("WCP", "HEX_1_2", "WCP-1121", { bore: 0.5035 }), // TODO: assumed, as AndyMark's
+    printInsert("WCP", "SPLINE_XS", "WCP-1021"),
+    printInsert("ANDYMARK", "HEX_1_2", "am-5654", { bore: 0.5035, bossDiameter: 0.7 }),
+    printInsert("ANDYMARK", "HEX_3_8", "am-5655", { bore: 0.3785, bossDiameter: 0.53 }),
+    printInsert("ANDYMARK", "SPLINE_XS", "am-5657", { bossDiameter: 0.45 }),
+    printInsert("ANDYMARK", "KEY_8MM", "am-5656", {
+        bore: 8.065 / 25.4,
+        keyWidth: 2.08 / 25.4,
+        keyHeight: (8.9 - 8.065 / 2) / 25.4,
+        bossDiameter: 0.51
+    }),
+    printInsert("THRIFTYBOT", "HEX_1_2", "TTB-0034", { bore: 0.5035 }), // TODO: assumed, as AndyMark's
+    printInsert("THRIFTYBOT", "HEX_3_8", "TTB-0438", { bore: 0.3785 }), // TODO: assumed, as AndyMark's
+    printInsert("THRIFTYBOT", "HEX_7MM", "TTB-0437", { bore: 0.28 }), // TODO: assumed
+    printInsert("THRIFTYBOT", "SPLINE_XS", "TTB-0356"),
+    printInsert("SWYFT", "HEX_1_2", "SR-HEXto3DPRINT-01", { bore: 0.5035 }), // TODO: assumed, as AndyMark's
+    printInsert("LAI", "HEX_1_2", "260161", { bore: 0.5035 }), // TODO: assumed, as AndyMark's
+    printInsert("LAI", "HEX_3_8", "260160", { bore: 0.3785 }) // TODO: assumed, as AndyMark's
+]);
+
+/** Clamping screws, in inches: the diameters of the screw, its head and the hole it threads into, and its head's height and hex key. */
+const CLAMPING_SCREWS = {
+    "#4-40": { diameter: 0.112, headHeight: 0.112, key: 3 / 32, tapped: 0.089 },
+    M3: { diameter: 3 / 25.4, headHeight: 3 / 25.4, key: 2.5 / 25.4, tapped: 2.5 / 25.4 },
+    "#8-32": { diameter: 0.164, headHeight: 0.164, key: 9 / 64, tapped: 0.136 },
+    "#10-32": { diameter: 0.19, headHeight: 0.19, key: 5 / 32, tapped: 0.159 }
+};
+
+/**
+ * A clamping collar's shape, in inches. Its screws run along Y, each `x` from its shaft: its head's pocket is `pocket` in
+ * diameter, down to `seat` from the middle of its gap. A one-piece collar's gap ends at `gapEnd`, past its shaft.
+ */
+interface CollarShape {
+    outside: number;
+    width: number;
+    gap: number;
+    gapEnd?: number;
+    bore?: number;
+    boss?: { diameter: number; height: number };
+    chamfer?: number;
+    screw: { size: keyof typeof CLAMPING_SCREWS; length: number; x: number; seat: number; pocket: number };
+}
+
+const COLLAR_BORES: Record<string, string> = {
+    HEX_1_2: '1/2" Hex',
+    HEX_3_8: '3/8" Hex',
+    ROUND_1_2: '1/2" Round',
+    ROUND_3_8: '3/8" Round',
+    ROUND_8MM: "8mm Round",
+    MAX_SPLINE: "MAXSpline"
+};
+
+function collarDimensions({ gapEnd, bore, boss, chamfer, screw, ...shape }: CollarShape): Record<string, number> {
+    const { diameter, headHeight, key, tapped } = CLAMPING_SCREWS[screw.size];
+    return {
+        outside: shape.outside,
+        width: shape.width,
+        gap: shape.gap,
+        ...(gapEnd === undefined ? {} : { gapEnd }),
+        ...(bore === undefined ? {} : { bore }),
+        ...(boss === undefined ? {} : { bossDiameter: boss.diameter, bossHeight: boss.height }),
+        ...(chamfer === undefined ? {} : { chamfer }),
+        screwSpacing: 2 * screw.x,
+        screwDiameter: diameter,
+        screwHeadDiameter: screw.pocket,
+        screwHeadEnd: Number((screw.seat + headHeight).toFixed(4)),
+        screwKey: key,
+        screwEnd: Number((screw.length - screw.seat).toFixed(4)),
+        screwHoleDiameter: tapped
+    };
+}
+
+/** WCP's split HXL collar, with holes for bolting to it (Web-WCP-2207.pdf, Web-WCP-2208.pdf). */
+function hxlCollar(partNumber: string, od: string, outside: number, screwSpacing: number, holes: Holes): Part {
     return {
         partNumber,
         name: `HXL Bore x ${od}" OD Clamping Shaft Collar (Split)`,
         material: "ALUMINUM", // TODO: assumed
         dimensions: {
-            outside,
-            width: 0.5,
-            gap: 0.063,
-            screwSpacing,
-            screwDiameter: 0.19,
+            ...collarDimensions({
+                outside,
+                width: 0.5,
+                gap: 0.063,
+                // TODO: assumed: its drawing leaves out where its screws go in and come out
+                screw: { size: "#10-32", length: 0.6, x: screwSpacing / 2, seat: 0.25, pocket: 0.33 }
+            }),
             counterboreDiameter: 0.196,
-            counterboreDepth: 0.063,
-            // TODO: assumed: its drawing leaves out where its screws go in and come out
-            screwHeadDiameter: 0.33,
-            screwHeadEnd: 0.44,
-            screwKey: 5 / 32,
-            screwEnd: 0.35,
-            screwHoleDiameter: 0.159
+            counterboreDepth: 0.063
         },
         holes: [holes]
     };
 }
 
+/**
+ * A clamping collar, its shape its STEP file's. It weighs what that file's collar does, `volume` cubic inches, with its
+ * steel screws, unless `mass` gives its store's weight in grams.
+ */
+function collar(
+    [vendor, bore, outside, type]: [vendor: string, bore: string, outside: string, type: string],
+    partNumber: string,
+    kind: string | undefined,
+    volume: number,
+    shape: CollarShape,
+    rest: Partial<Part> = {}
+): [Key, Part] {
+    const details = [kind, ...(type === "ONE_PIECE" ? [] : ["Split"]), ...(type === "BALANCED" ? ["Balanced"] : [])].filter((each) => each !== undefined);
+    const screws = (type === "ONE_PIECE" ? 1 : 2) * COLLAR_SCREW_VOLUMES[shape.screw.size];
+    const { dimensions, ...others } = rest;
+    return [
+        [vendor, bore, outside, type],
+        {
+            partNumber,
+            name: `${COLLAR_BORES[bore]} Clamping Shaft Collar${details.length === 0 ? "" : ` (${details.join(", ")})`}`,
+            material: "ALUMINUM",
+            dimensions: { ...collarDimensions(shape), ...dimensions },
+            mass: (volume * 2.7 + screws * 7.85) * 25.4 ** 3 * 1e-3,
+            ...others
+        }
+    ];
+}
+/** A screw's volume in the vendors' STEP files, in cubic inches. */
+const COLLAR_SCREW_VOLUMES: Record<keyof typeof CLAMPING_SCREWS, number> = { "#4-40": 0.0051, M3: 0.0085, "#8-32": 0.0147, "#10-32": 0.0263 };
+
+// WCP's with a #4-40 screw, 1/4 in wide
+const WCP_COLLAR = { width: 0.25, gap: 0.0394, chamfer: 0.02 };
+const wcpScrew = (x: number, seat = 0.1) => ({ size: "#4-40", length: 0.375, x, seat, pocket: 0.1875 }) as const;
+// WCP's high strength ones, and The Thrifty Bot's
+const WCP_STRONG: CollarShape = {
+    outside: 1.125,
+    width: 0.375,
+    gap: 0.0394,
+    bore: 0.51,
+    boss: { diameter: 0.7874, height: 0.0075 },
+    chamfer: 0.02,
+    screw: { size: "#8-32", length: 0.375, x: 0.408, seat: 0.098, pocket: 0.275 }
+};
+const THRIFTY_COLLAR: CollarShape = {
+    outside: 1.125,
+    width: 0.406,
+    gap: 0.0625,
+    bore: 0.5,
+    chamfer: 0.02,
+    screw: { size: "#8-32", length: 0.5, x: 0.406, seat: 0.166, pocket: 0.2812 }
+};
+
+/** AndyMark's collars, each kind in one piece and in two: heavy duty, 1/2 in wide, or thin, 1/4 in wide. */
+function andyMarkCollars(
+    bore: string,
+    [outsideId, outside]: [string, number],
+    heavy: boolean,
+    { across, boss, x, seat, gap = 0.08 }: { across: number; boss: number; x: number; seat: number; gap?: number },
+    // Its one-piece collar's, where its gap ends, and its split one's
+    parts: [partNumber: string, volume: number, gapEnd: number, splitPartNumber: string, splitVolume: number]
+): [Key, Part][] {
+    const shape: CollarShape = {
+        outside,
+        width: heavy ? 0.5 : 0.25,
+        gap,
+        bore: across,
+        boss: { diameter: boss, height: heavy ? 0.03 : 0.015 },
+        chamfer: heavy ? 0.03 : 0.015,
+        screw: heavy ? { size: "#10-32", length: 0.5, x, seat, pocket: 0.33 } : { size: "#4-40", length: 0.375, x, seat, pocket: 0.19 }
+    };
+    const kind = heavy ? "Heavy Duty" : "Thin";
+    const [partNumber, volume, gapEnd, splitPartNumber, splitVolume] = parts;
+    return [
+        collar(["ANDYMARK", bore, outsideId, "ONE_PIECE"], partNumber, kind, volume, { ...shape, gapEnd }, { silver: true }),
+        collar(["ANDYMARK", bore, outsideId, "SPLIT"], splitPartNumber, kind, splitVolume, { ...shape, gap: 0.08 }, { silver: true })
+    ];
+}
+
+/** REV's nylon collars: a thin disc around a hub, and a boss around each screw. A one-piece one has a block where its gap ends. */
+const REV_NYLON: CollarShape = {
+    outside: 1.375,
+    width: 0.5,
+    gap: 0.08,
+    bore: 0.5,
+    screw: { size: "#10-32", length: 0.5, x: 0.45, seat: 0.125, pocket: 0.3126 }
+};
+const REV_NYLON_WEB = { webWidth: 0.078, hubDiameter: 0.72, screwBossDiameter: 0.4376, screwBossTop: 0.315, screwBossBottom: 0.331 };
+const REV_MAX_SPLINE_HOLES: Holes[] = [
+    { circle: 2, angles: [90, 270], tapped: false },
+    { circle: Math.sqrt(5), angles: [63.435, 116.565, 243.435, 296.565], tapped: false }
+];
+
 const COLLARS = table([
-    [["WCP", "HXL", "OD_2"], collar("WCP-2207", "2", 2, 1.5, { circle: 1.5, angles: [90, 270], tapped: true })],
-    [["WCP", "HXL", "OD_2_1_2"], collar("WCP-2208", "2-1/2", 2.5, 2, { circle: 2, angles: MOTIONX_ANGLES, tapped: true })]
+    collar(["WCP", "HEX_1_2", "OD_1", "ONE_PIECE"], "WCP-0799", undefined, 0.1254, { ...WCP_COLLAR, outside: 1, bore: 0.51, gapEnd: 0.375, screw: wcpScrew(0.377) }),
+    collar(["WCP", "HEX_1_2", "OD_1", "SPLIT"], "WCP-0071", undefined, 0.1249, { ...WCP_COLLAR, outside: 1, bore: 0.51, screw: wcpScrew(0.377) }),
+    collar(["WCP", "HEX_1_2", "OD_1_1_8", "SPLIT"], "WCP-0800", "High Strength", 0.2226, WCP_STRONG),
+    collar(["WCP", "HEX_1_2", "OD_1_1_8", "BALANCED"], "WCP-0324", "High Strength", 0.2228, WCP_STRONG),
+    collar(["WCP", "HEX_3_8", "OD_7_8", "ONE_PIECE"], "WCP-0797", undefined, 0.1052, { ...WCP_COLLAR, outside: 0.875, bore: 0.385, gapEnd: 0.3125, screw: wcpScrew(0.314) }),
+    collar(["WCP", "ROUND_1_2", "OD_1", "ONE_PIECE"], "WCP-0798", undefined, 0.1308, { ...WCP_COLLAR, outside: 1, bore: 0.51, gapEnd: 0.375, screw: wcpScrew(0.377) }),
+    collar(["WCP", "ROUND_3_8", "OD_7_8", "ONE_PIECE"], "WCP-0796", undefined, 0.1079, { ...WCP_COLLAR, outside: 0.875, bore: 0.385, gapEnd: 0.3125, screw: wcpScrew(0.314) }),
+    collar(["WCP", "ROUND_8MM", "OD_0_709", "ONE_PIECE"], "WCP-0795", undefined, 0.0664, { ...WCP_COLLAR, outside: 0.7087, bore: 0.3248, gapEnd: 0.2687, screw: { ...wcpScrew(0.23, 0.08), length: 0.25 } }),
+    [["WCP", "HXL", "OD_2", "SPLIT"], hxlCollar("WCP-2207", "2", 2, 1.5, { circle: 1.5, angles: [90, 270], tapped: true })],
+    [["WCP", "HXL", "OD_2_1_2", "SPLIT"], hxlCollar("WCP-2208", "2-1/2", 2.5, 2, { circle: 2, angles: MOTIONX_ANGLES, tapped: true })],
+    ...andyMarkCollars("HEX_1_2", ["OD_1_1_4", 1.25], true, { across: 0.51, boss: 0.75, x: 0.4375, seat: 0.159, gap: 0.067 }, ["am-1526", 0.3997, 0.4375, "am-1634", 0.3558]),
+    ...andyMarkCollars("HEX_1_2", ["OD_1", 1], false, { across: 0.51, boss: 0.75, x: 0.385, seat: 0.115 }, ["am-1635", 0.1142, 0.31, "am-1636", 0.1026]),
+    ...andyMarkCollars("HEX_3_8", ["OD_1", 1], true, { across: 0.385, boss: 0.525, x: 0.349, seat: 0.164 }, ["am-1637", 0.2526, 0.33, "am-1638", 0.2216]),
+    ...andyMarkCollars("HEX_3_8", ["OD_22MM", 22 / 25.4], false, { across: 0.385, boss: 0.525, x: 0.315, seat: 0.114 }, ["am-1639", 0.091, 0.243, "am-1640", 0.0802]),
+    ...andyMarkCollars("ROUND_1_2", ["OD_1_1_4", 1.25], true, { across: 0.51, boss: 0.75, x: 0.4375, seat: 0.165 }, ["am-1641", 0.4063, 0.4375, "am-1642", 0.3656]),
+    ...andyMarkCollars("ROUND_1_2", ["OD_1", 1], false, { across: 0.51, boss: 0.75, x: 0.375, seat: 0.165 }, ["am-1643", 0.1209, 0.3125, "am-1644", 0.1096]),
+    collar(["REV", "HEX_1_2", "OD_1_3_8", "ONE_PIECE"], "REV-21-1911", undefined, 0.2271, { ...REV_NYLON, gapEnd: 0.53 }, {
+        material: "NYLON",
+        mass: 8.6,
+        dimensions: { ...REV_NYLON_WEB, blockEnd: 0.68, blockHeight: 0.264, blockWidth: 0.438 }
+    }),
+    collar(["REV", "HEX_1_2", "OD_1_3_8", "SPLIT"], "REV-21-1912", undefined, 0.2316, REV_NYLON, { material: "NYLON", mass: 11.8, dimensions: REV_NYLON_WEB }),
+    collar(["REV", "HEX_1_2", "OD_1_1", "ONE_PIECE"], "REV-21-2900", "Narrow", 0.1339, {
+        outside: 1.1,
+        width: 0.25,
+        gap: 0.0625,
+        gapEnd: 0.37,
+        bore: 0.5,
+        boss: { diameter: 0.75, height: 0.025 },
+        screw: { size: "M3", length: 12 / 25.4, x: 0.36, seat: 0.161, pocket: 0.236 }
+    }),
+    collar(["REV", "MAX_SPLINE", "OD_2_5_8", "SPLIT"], "REV-21-2581", undefined, 1.705, {
+        outside: 2.625,
+        width: 0.5,
+        gap: 0.125,
+        chamfer: 0.06,
+        screw: { size: "#10-32", length: 0.625, x: 0.9375, seat: 0.1875, pocket: 0.332 }
+    }, { holes: REV_MAX_SPLINE_HOLES }),
+    collar(["REV", "MAX_SPLINE", "OD_1_7_8", "SPLIT"], "REV-21-3476", "Narrow", 0.2838, {
+        outside: 1.875,
+        width: 0.25,
+        gap: 0.0625,
+        boss: { diameter: 1.51, height: 0.031 },
+        screw: { size: "M3", length: 10 / 25.4, x: 0.778, seat: 0.189, pocket: 0.226 }
+    }),
+    collar(["THRIFTYBOT", "HEX_1_2", "OD_1_1_8", "SPLIT"], "TTB-0002", undefined, 0.2518, THRIFTY_COLLAR, { boreTurned: true }),
+    collar(["THRIFTYBOT", "HEX_1_2", "OD_1_1_8", "BALANCED"], "TTB-0013", undefined, 0.2518, THRIFTY_COLLAR, { boreTurned: true })
 ]);
 
 const SPACER_WIDTHS: Record<string, [string, number]> = {
@@ -758,11 +1043,22 @@ const SPECS: Record<string, StudioSpec> = {
             length: ["Length", AdapterLength, "IN_1"]
         }
     },
+    printInsert: {
+        feature: "libraryPrintInsert",
+        tab: "3D-print insert",
+        parts: PRINT_INSERTS,
+        inputs: { vendor: VENDOR_INPUT, bore: ["Bore", PrintInsertBore, "HEX_1_2"] }
+    },
     collar: {
         feature: "libraryShaftCollar",
         tab: "Shaft collar",
         parts: COLLARS,
-        inputs: { vendor: VENDOR_INPUT, bore: ["Bore", CollarBore, "HXL"], outside: ["Outside", CollarOutside, "OD_2"] }
+        inputs: {
+            vendor: VENDOR_INPUT,
+            bore: ["Bore", CollarBore, "HEX_1_2"],
+            outside: ["Outside", CollarOutside, "OD_1"],
+            collarType: ["Type", CollarType, "ONE_PIECE"]
+        }
     },
     spacer: {
         feature: "libraryShaftSpacer",
@@ -846,7 +1142,7 @@ export function studiosNamed(names: readonly string[]): { studios: typeof ALL_ST
     };
 }
 
-export const { studios: STUDIOS, records: RECORDS } = studiosNamed(["hub", "adapter", "collar", "block"]);
+export const { studios: STUDIOS, records: RECORDS } = studiosNamed(["hub", "adapter", "printInsert", "collar", "block"]);
 
 // Where each studio was last released: `fs release shaftHardware` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
@@ -857,21 +1153,24 @@ const holesFields = ({ circle, angles, tapped }: Holes): string =>
     `{ "circle" : ${inch(circle)}, "angles" : [${angles.join(", ")}], "tapped" : ${tapped} }`;
 
 /** Lengths given in millimeters, which stay in them. */
-const METRIC = [1.5, 2, 5.02, 8.04, 8.4, 13.75, 15, 20, 35];
+const METRIC = [1.5, 2, 5.02, 8.04, 8.4, 13.75, 15, 20, 22, 35];
 
 function lengthOf(value: number): string {
     const metric = METRIC.find((each) => each / 25.4 === value);
     return metric === undefined ? inch(value) : mm(metric);
 }
 
-function partFields(key: Key, { partNumber, name, material, dimensions, holes, mass }: Part): string {
+function partFields(key: Key, { partNumber, name, material, dimensions, profile, holes, boreTurned, silver, mass }: Part): string {
     const lengths = Object.entries(dimensions).map(([field, value]): [string, string] => [
         field,
         field === "teeth" ? String(value) : lengthOf(value)
     ]);
     return fsFields({
         ...Object.fromEntries(lengths),
+        ...(profile === undefined ? {} : { profile }),
         holes: `[${(holes ?? []).map(holesFields).join(", ")}]`,
+        ...(boreTurned ? { boreTurned: "true" } : {}),
+        ...(silver ? { silver: "true" } : {}),
         material: string(material),
         ...(mass === undefined ? {} : { mass: `${Number(mass.toFixed(1))} * gram` }),
         url: string(productUrl(key[0]!, partNumber)),
@@ -889,6 +1188,7 @@ function partsTable(constant: string, doc: string, name: string, parts = SPECS[n
 }
 
 export const CONTENTS = [
+    new Import("released/printAdapter/printAdapterProfiles.gen.fs"),
     ShaftHardwareVendor,
     HubType,
     HubMaterial,
@@ -900,8 +1200,10 @@ export const CONTENTS = [
     StubShaftLength,
     AdapterBore,
     AdapterLength,
+    PrintInsertBore,
     CollarBore,
     CollarOutside,
+    CollarType,
     SpacerBore,
     SpacerOutside,
     SpacerWidth,
@@ -910,6 +1212,7 @@ export const CONTENTS = [
     partsTable("SHAFT_HUBS", "The hubs each vendor sells, by the hub feature's parameters in order.", "hub", HUBS),
     partsTable("STUB_SHAFTS", "The stub shafts each vendor sells, by the stub shaft feature's parameters in order.", "stubShaft"),
     partsTable("SHAFT_ADAPTERS", "The shaft adapters each vendor sells, by the adapter feature's parameters in order.", "adapter"),
+    partsTable("PRINT_INSERTS", "The 3D print inserts each vendor sells, by the insert feature's parameters in order.", "printInsert"),
     partsTable("SHAFT_COLLARS", "The shaft collars each vendor sells, by the collar feature's parameters in order.", "collar"),
     partsTable("SHAFT_SPACERS", "The shaft spacers each vendor sells, by the spacer feature's parameters in order.", "spacer"),
     partsTable("SHAFT_BLOCKS", "The shaft blocks each vendor sells, by the block feature's parameters in order.", "block")

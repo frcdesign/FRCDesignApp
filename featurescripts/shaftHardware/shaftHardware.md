@@ -2,9 +2,9 @@
 
 ## Summary
 
-The hubs, stub shafts, shaft adapters, shaft collars, spacers and blocks that go on or in a shaft, generated for FRCDesignApp, each one
+The hubs, stub shafts, shaft adapters, 3D-print inserts, shaft collars, spacers and blocks that go on or in a shaft, generated for FRCDesignApp, each one
 part built from its vendor's drawing, CAD or product page. The spacers are WCP's, AndyMark's, REV's and The Thrifty
-Bot's, for hex, spline, 8 mm and HXL shafts, and so are the adapters. The rest is so far what WCP sells for HXL, its 1-1/8 in hex tube; another
+Bot's, for hex, spline, 8 mm and HXL shafts, and so are the adapters and shaft collars. The rest is so far what WCP sells for HXL, its 1-1/8 in hex tube; another
 vendor's join its tables. Spacers and standoffs for screws are the `spacers` set's (`featurescripts/spacers/`).
 Files: `shaftHardware.fs` (the features), `shaftHardwareTables.ts` (the catalog and its dimensions: the enums and data in
 `shaftHardwareTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `shaftHardware.gen.json`), and
@@ -17,7 +17,8 @@ in:
 | --- | --- | --- | --- | --- |
 | `shaftHardware` | Shaft & Bearing Accessories | `hub` | `libraryShaftHub` | Bore, Outside, Holes |
 | | | `adapter` | `libraryShaftAdapter` | Bore, Length |
-| | | `collar` | `libraryShaftCollar` | Bore, Outside |
+| | | `printInsert` | `libraryPrintInsert` | Bore |
+| | | `collar` | `libraryShaftCollar` | Bore, Outside, Type |
 | | | `block` | `libraryShaftBlock` | Type, Bore |
 | `rollerHardware` | Wheels | `rollerHub` | `libraryShaftHub` | Type, Material, Bore, Outside, Other end, Holes |
 | | | `stubShaft` | `libraryStubShaft` | Diameter, Length |
@@ -71,7 +72,18 @@ Every part here is WCP's, its Description `https://wcproducts.com/products/<part
 | WCP-2023 | Motion block | HXL | 2 by 2.75 | 0.375 | 6 tapped, 4 clearance |
 | WCP-2392 | Box tube mount | HXL | 2 by 1 by 3.25 | 1 | 22 tapped openings |
 
-Adapters to a 1/2 in hex, its corners rounded to 13.75 mm:
+Clamping shaft collars, by outside. HXL's are above, with their holes:
+
+| Bore | WCP | AndyMark, 1/2 in wide | AndyMark, 1/4 in wide | REV | The Thrifty Bot |
+| --- | --- | --- | --- | --- | --- |
+| 1/2 in hex | WCP-0799, 1; WCP-0071, 1, split; WCP-0800, 1-1/8, split; WCP-0324, 1-1/8, balanced | am-1526, am-1634 split, 1-1/4 | am-1635, am-1636 split, 1 | REV-21-1911, REV-21-1912 split, 1-3/8, nylon; REV-21-2900, 1.1 | TTB-0002 split, TTB-0013 balanced, 1-1/8 |
+| 3/8 in hex | WCP-0797, 7/8 | am-1637, am-1638 split, 1 | am-1639, am-1640 split, 22 mm | | |
+| 1/2 in round | WCP-0798, 1 | am-1641, am-1642 split, 1-1/4 | am-1643, am-1644 split, 1 | | |
+| 3/8 in round | WCP-0796, 7/8 | | | | |
+| 8 mm round | WCP-0795, 0.709 | | | | |
+| MAXSpline | | | | REV-21-2581, 2-5/8, split; REV-21-3476, 1-7/8, split | |
+
+Adapters to a 1/2 in hex, its corners rounded to 13.75 mm, but for WCP-0794 and WCP-0063, filleted to 0.02 in:
 
 | Bore | WCP | AndyMark | REV | The Thrifty Bot |
 | --- | --- | --- | --- | --- |
@@ -80,6 +92,18 @@ Adapters to a 1/2 in hex, its corners rounded to 13.75 mm:
 | Falcon spline | | am-4187_short, 1/2; am-4187, 1 | | TTB-0043, 1 |
 | 3/8 in hex | WCP-0063, 1/2 | am-3832_short, 1/2; am-3832_long, 1 | | |
 | 7 mm hex | | | | TTB-0439, 1 |
+
+SWYFT's SR-AXLE-HEXtoSPLINE-0.5in-1in-AL6061 is a SplineXS one too, 1 in long.
+
+3D-print inserts, 1/4 in thick, their outlines Robot print adapter's (`released/printAdapter/printAdapterProfiles.ts`):
+
+| Bore | WCP | AndyMark | The Thrifty Bot | SWYFT | Last Anvil |
+| --- | --- | --- | --- | --- | --- |
+| 1/2 in hex | WCP-1121 | am-5654 | TTB-0034 | SR-HEXto3DPRINT-01 | 260161 |
+| 3/8 in hex | | am-5655 | TTB-0438 | | 260160 |
+| 7 mm hex | | | TTB-0437 | | |
+| SplineXS | WCP-1021 | am-5657 | TTB-0356 | | |
+| 8 mm keyed | | am-5656 | | | |
 
 Plain spacers, each a round one with a bore, linked to its store's page:
 
@@ -101,6 +125,7 @@ Tapped holes are #10-32 and clearance holes 0.196 in, for #10. Each is marked wi
 
 A part's mass is its volume at its material's density, but for:
 
+- The collars, but HXL's: their STEP files' volume, with their screws' in steel. REV's nylon ones weigh what its store says.
 - The stub roller hubs, whose bearings are steel: what WCP's store lists.
 - The 1/8 in and thicker MotionX spacers and the motion block, which are lightened by pockets left out here: their STEP
   files' volumes.
@@ -127,15 +152,19 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
 - A stub shaft (`buildStubShaft`) has the face its hub's lower bearing sits on at the origin, 0.099 in up from the hub's
   bottom. Its snap ring is part of it. The #10 screw and nut it's sold with aren't, as the screw's length depends on
   the plate.
-- A collar (`buildCollar`) and a spacer are centered on the origin. A collar is two halves, joined across their gap by the
-  shanks of its two clamping screws, so it's one part. Its side is open to each screw's head on one half, and to its
-  tapped hole on the other (`clampingScrewTools`).
+- A collar (`buildCollar`) and a spacer are centered on the origin. A collar's gap runs along X and its clamping screws along
+  Y. The screws are part of it, so a split one is one part, its halves joined across the gap by their shanks. Its side is
+  open to each screw's head on one half, and to its tapped hole on the other (`clampingScrewTools`); a balanced one's screws
+  face opposite ways. A one-piece one's gap ends past its shaft. REV's nylon ones are a thin web around a hub, with a boss
+  around each screw (`moldedCollar`).
 - The motion block (`buildMotionBlock`) has its tube's face at the origin, and a pad at each corner below, past the tube's
   edges: a 2 in tube along X, or a 1 in one along Y. Its bearing's recess is in that face.
 - The box tube mount (`buildTubeMount`) has its tube's end at the origin, its hollow plug below, and its shaft along Y above. Its
   top and bottom mate connectors are on its bore.
 
 ## Sources
+
+The collars but HXL's are from their vendors' STEP files, and AndyMark's and REV's drawings, on their product pages.
 
 WCP's drawings, at `https://wcproducts.info/files/frc/drawings/`: `Web-HexTube MotionX Hubs.pdf`, and
 `Web-WCP-<number>.pdf` for 2023, 2095, 2097, 2099, 2100, 2207, 2208 and 2392. The motion block's recess's depth is from
@@ -151,7 +180,7 @@ The drawings are to scale, and what they show but don't dimension was measured o
 
 - The MotionX hubs' hole positions and slots, and WCP-2095's hole circle and counterbores.
 - The roller hubs' rings' outsides, and the roller sleeves' through bores.
-- The collars' gap, and where their screws are.
+- The HXL collars' gap, and where their screws are.
 - The motion block's outline, notches and corner holes.
 
 ## Issues found
@@ -162,19 +191,26 @@ Assumed (`TODO: assumed` in the source):
   wide spacers come out 11% (hex) and 12% (MAXSpline) heavier than its pages say, so theirs may be a little bigger.
 - The MAXSpline spacers' clearance, 0.01 in, and REV-21-2078's bore, REV-21-4483's.
 - WCP's hex and SplineXS spacers' material, acetal: its store says only plastic, but FRCDesignLib's own say acetal.
-- The adapters' outside, 0.499 in across flats with rounded corners, where only AndyMark gives the width and only REV and
-  The Thrifty Bot the rounding; their bores, but for AndyMark's 3/8 in hex; and WCP-1118's and WCP-0794's material, steel.
+- AndyMark's, SWYFT's and The Thrifty Bot's adapters' outside, 0.499 in across flats with rounded corners, where only
+  AndyMark gives the width and The Thrifty Bot the rounding (WCP's and REV's match their STEP files within 0.002 in); the
+  adapters' bores, but for AndyMark's 3/8 in hex; and WCP-1118's and WCP-0794's material, steel.
   All six whose pages give a weight are within 15% of it.
+- The inserts' hex bores, where only AndyMark's drawings give theirs, and WCP's, SWYFT's and Last Anvil's material,
+  aluminum. TTB-0437 and TTB-0438 are within 15% of the weights their pages give.
 - The HXL spacers' material, Plastic - SLS: WCP lists them with its black plastic washers and doesn't say which plastic. Its
   printed bushings and HXL pulleys are SLS.
-- Where the collars' clamping screws' heads and ends are, and how wide their pockets are: WCP's drawings leave them out,
+- Where the HXL collars' clamping screws' heads and ends are, and how wide their pockets are: WCP's drawings leave them out,
   though its pictures show them.
 - The collars' and blocks' material, and the roller hubs' and sleeves' alloy (WCP says aluminum): Aluminum - 6061.
 
 Left out:
 
-- WCP-0282, the Falcon spline adapter, which WCP's store doesn't list; SWYFT's, whose store has no snapshot; and
-  am-5680, the plastic 3/8 in hex one.
+- AndyMark's 3/8 in round collars, am-1645 to am-1648, which it has discontinued.
+- WCP-1125, the SplineXS collar, and am-1649, the 8 mm one, which had no STEP file to measure; SWYFT's collars, whose store
+  isn't read; and AndyMark's 5 mm, 5/16 in and 6 mm ones, its colored ones and The Thrifty Bot's 8 mm ones and nylon pack.
+- The collars' bores' entrance chamfers, and the reliefs beside the gap in REV's MAXSpline ones. Each one's volume is within
+  8% of its STEP file's.
+- WCP-0282, the Falcon spline adapter, which WCP's store doesn't list, and am-5680, the plastic 3/8 in hex one.
 - REV-21-2547, its MAXSpline spacer with the MAX pattern, and AndyMark's 5 mm hex spacers, whose outside its page doesn't give.
 - The 1/8 in and thicker MotionX spacers' lightening pockets, and the motion block's. The nut pockets of the 1/4 in and
   1/2 in spacers are there.

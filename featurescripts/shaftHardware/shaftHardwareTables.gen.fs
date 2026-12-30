@@ -1,5 +1,6 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
+import(path : "released/printAdapter/printAdapterProfiles.gen.fs", version : "");
 
 /* Generated from shaftHardwareTables.ts by `fs gen` -- DO NOT EDIT */
 
@@ -12,7 +13,11 @@ export enum ShaftHardwareVendor
     annotation { "Name" : "REV" }
     REV,
     annotation { "Name" : "ThriftyBot" }
-    THRIFTYBOT
+    THRIFTYBOT,
+    annotation { "Name" : "Swyft" }
+    SWYFT,
+    annotation { "Name" : "LAI" }
+    LAI
 }
 
 export enum HubType
@@ -129,18 +134,74 @@ export enum AdapterLength
     IN_1
 }
 
+export enum PrintInsertBore
+{
+    annotation { "Name" : "1/2 in hex" }
+    HEX_1_2,
+    annotation { "Name" : "3/8 in hex" }
+    HEX_3_8,
+    annotation { "Name" : "7 mm hex" }
+    HEX_7MM,
+    annotation { "Name" : "SplineXS" }
+    SPLINE_XS,
+    annotation { "Name" : "8 mm keyed" }
+    KEY_8MM
+}
+
 export enum CollarBore
 {
+    annotation { "Name" : "1/2 in hex" }
+    HEX_1_2,
+    annotation { "Name" : "3/8 in hex" }
+    HEX_3_8,
+    annotation { "Name" : "1/2 in round" }
+    ROUND_1_2,
+    annotation { "Name" : "3/8 in round" }
+    ROUND_3_8,
+    annotation { "Name" : "8 mm round" }
+    ROUND_8MM,
+    annotation { "Name" : "MAXSpline" }
+    MAX_SPLINE,
     annotation { "Name" : "HXL" }
     HXL
 }
 
 export enum CollarOutside
 {
+    annotation { "Name" : "0.709 in" }
+    OD_0_709,
+    annotation { "Name" : "22 mm" }
+    OD_22MM,
+    annotation { "Name" : "7/8 in" }
+    OD_7_8,
+    annotation { "Name" : "1 in" }
+    OD_1,
+    annotation { "Name" : "1.1 in" }
+    OD_1_1,
+    annotation { "Name" : "1-1/8 in" }
+    OD_1_1_8,
+    annotation { "Name" : "1-1/4 in" }
+    OD_1_1_4,
+    annotation { "Name" : "1-3/8 in" }
+    OD_1_3_8,
+    annotation { "Name" : "1-7/8 in" }
+    OD_1_7_8,
     annotation { "Name" : "2 in" }
     OD_2,
     annotation { "Name" : "2-1/2 in" }
-    OD_2_1_2
+    OD_2_1_2,
+    annotation { "Name" : "2-5/8 in" }
+    OD_2_5_8
+}
+
+export enum CollarType
+{
+    annotation { "Name" : "One piece" }
+    ONE_PIECE,
+    annotation { "Name" : "Split" }
+    SPLIT,
+    annotation { "Name" : "Balanced split" }
+    BALANCED
 }
 
 export enum SpacerBore
@@ -355,10 +416,10 @@ export const SHAFT_ADAPTERS = {
             AdapterLength.IN_1 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-1118", "name" : "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-1118" }
         },
         AdapterBore.KEY_8MM : {
-            AdapterLength.IN_1 : { "bore" : 8.04 * millimeter, "keyWidth" : 2 * millimeter, "keyHeight" : 5.02 * millimeter, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-0794", "name" : "8mm Keyed to 1/2\" Hex Adapter (1\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-0794" }
+            AdapterLength.IN_1 : { "bore" : 8.04 * millimeter, "keyWidth" : 2 * millimeter, "keyHeight" : 5.02 * millimeter, "outside" : 0.501 * inch, "cornerRadius" : 0.02 * inch, "length" : 1 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-0794", "name" : "8mm Keyed to 1/2\" Hex Adapter (1\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-0794" }
         },
         AdapterBore.HEX_3_8 : {
-            AdapterLength.IN_1_2 : { "bore" : 0.376 * inch, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 0.5 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-0063", "name" : "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-0063" }
+            AdapterLength.IN_1_2 : { "bore" : 0.376 * inch, "outside" : 0.501 * inch, "cornerRadius" : 0.02 * inch, "length" : 0.5 * inch, "holes" : [], "material" : "STEEL", "url" : "https://wcproducts.com/products/wcp-0063", "name" : "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)", "vendor" : "West Coast Products", "partNumber" : "WCP-0063" }
         }
     },
     ShaftHardwareVendor.ANDYMARK : {
@@ -400,15 +461,140 @@ export const SHAFT_ADAPTERS = {
         AdapterBore.HEX_7MM : {
             AdapterLength.IN_1 : { "bore" : 0.28 * inch, "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/7mm-to-1-2-hex-aluminum-adapter", "name" : "7mm Hex to 1/2\" Hex Adapter (1\" WD)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0439" }
         }
+    },
+    ShaftHardwareVendor.SWYFT : {
+        AdapterBore.SPLINE_XS : {
+            AdapterLength.IN_1 : { "outside" : 0.499 * inch, "roundedDiameter" : 13.75 * millimeter, "length" : 1 * inch, "holes" : [], "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/motion/frc-axle-adapters", "name" : "8mm SplineXS to 1/2\" Hex Adapter (1\" WD)", "vendor" : "SWYFT Robotics", "partNumber" : "SR-AXLE-HEXtoSPLINE-0.5in-1in-AL6061" }
+        }
+    }
+};
+
+/** The 3D print inserts each vendor sells, by the insert feature's parameters in order. */
+export const PRINT_INSERTS = {
+    ShaftHardwareVendor.WCP : {
+        PrintInsertBore.HEX_1_2 : { "bore" : 0.5035 * inch, "width" : 0.25 * inch, "profile" : WCP_HEX_ADAPTER_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-1121", "name" : "1/2\" Hex 3D-Print Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-1121" },
+        PrintInsertBore.SPLINE_XS : { "width" : 0.25 * inch, "profile" : WCP_SPLINE_ADAPTER_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-1021", "name" : "8mm SplineXS 3D-Print Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-1021" }
+    },
+    ShaftHardwareVendor.ANDYMARK : {
+        PrintInsertBore.HEX_1_2 : { "bore" : 0.5035 * inch, "bossDiameter" : 0.7 * inch, "width" : 0.25 * inch, "bossHeight" : 0.03 * inch, "profile" : ANDYMARK_HEX_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts", "name" : "1/2\" Hex 3D-Print Insert", "vendor" : "AndyMark", "partNumber" : "am-5654" },
+        PrintInsertBore.HEX_3_8 : { "bore" : 0.3785 * inch, "bossDiameter" : 0.53 * inch, "width" : 0.25 * inch, "bossHeight" : 0.03 * inch, "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts", "name" : "3/8\" Hex 3D-Print Insert", "vendor" : "AndyMark", "partNumber" : "am-5655" },
+        PrintInsertBore.SPLINE_XS : { "bossDiameter" : 0.45 * inch, "width" : 0.25 * inch, "bossHeight" : 0.03 * inch, "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts", "name" : "8mm SplineXS 3D-Print Insert", "vendor" : "AndyMark", "partNumber" : "am-5657" },
+        PrintInsertBore.KEY_8MM : { "bore" : 0.31751968503937006 * inch, "keyWidth" : 0.08188976377952757 * inch, "keyHeight" : 0.19163385826771656 * inch, "bossDiameter" : 0.51 * inch, "width" : 0.25 * inch, "bossHeight" : 0.03 * inch, "profile" : ANDYMARK_SMALL_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://andymark.com/products/bore-inserts-for-3d-printed-parts", "name" : "8mm Keyed 3D-Print Insert", "vendor" : "AndyMark", "partNumber" : "am-5656" }
+    },
+    ShaftHardwareVendor.THRIFTYBOT : {
+        PrintInsertBore.HEX_1_2 : { "bore" : 0.5035 * inch, "width" : 0.25 * inch, "profile" : TTB_HEX_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/qty-5-aluminum-insert-for-3d-printed-parts", "name" : "1/2\" Hex 3D-Print Insert", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0034" },
+        PrintInsertBore.HEX_3_8 : { "bore" : 0.3785 * inch, "width" : 0.25 * inch, "profile" : TTB_HEX_3_8_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/3-8-hex-3d-print-insert", "name" : "3/8\" Hex 3D-Print Insert", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0438" },
+        PrintInsertBore.HEX_7MM : { "bore" : 0.28 * inch, "width" : 0.25 * inch, "profile" : TTB_HEX_7MM_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/7mm-hex-3d-print-insert", "name" : "7mm Hex 3D-Print Insert", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0437" },
+        PrintInsertBore.SPLINE_XS : { "width" : 0.25 * inch, "profile" : WCP_SPLINE_ADAPTER_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/spline-xs-3d-print-insert", "name" : "8mm SplineXS 3D-Print Insert", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0356" }
+    },
+    ShaftHardwareVendor.SWYFT : {
+        PrintInsertBore.HEX_1_2 : { "bore" : 0.5035 * inch, "width" : 0.25 * inch, "profile" : SWYFT_HEX_ADAPTER_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://swyftrobotics.com/motion/frc-axle-adapters", "name" : "1/2\" Hex 3D-Print Insert", "vendor" : "SWYFT Robotics", "partNumber" : "SR-HEXto3DPRINT-01" }
+    },
+    ShaftHardwareVendor.LAI : {
+        PrintInsertBore.HEX_1_2 : { "bore" : 0.5035 * inch, "width" : 0.25 * inch, "profile" : LAST_ANVIL_HEX_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://lastanvil.com/products/3dp-hex-inserts", "name" : "1/2\" Hex 3D-Print Insert", "vendor" : "Last Anvil Innovations", "partNumber" : "260161" },
+        PrintInsertBore.HEX_3_8 : { "bore" : 0.3785 * inch, "width" : 0.25 * inch, "profile" : LAST_ANVIL_HEX_3_8_INSERT_PROFILE, "holes" : [], "material" : "ALUMINUM", "url" : "https://lastanvil.com/products/3dp-hex-inserts", "name" : "3/8\" Hex 3D-Print Insert", "vendor" : "Last Anvil Innovations", "partNumber" : "260160" }
     }
 };
 
 /** The shaft collars each vendor sells, by the collar feature's parameters in order. */
 export const SHAFT_COLLARS = {
     ShaftHardwareVendor.WCP : {
+        CollarBore.HEX_1_2 : {
+            CollarOutside.OD_1 : {
+                CollarType.ONE_PIECE : { "outside" : 1 * inch, "width" : 0.25 * inch, "gap" : 0.0394 * inch, "gapEnd" : 0.375 * inch, "bore" : 0.51 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.754 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.212 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.275 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 6.2 * gram, "url" : "https://wcproducts.com/products/wcp-0799", "name" : "1/2\" Hex Clamping Shaft Collar", "vendor" : "West Coast Products", "partNumber" : "WCP-0799" },
+                CollarType.SPLIT : { "outside" : 1 * inch, "width" : 0.25 * inch, "gap" : 0.0394 * inch, "bore" : 0.51 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.754 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.212 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.275 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 6.8 * gram, "url" : "https://wcproducts.com/products/wcp-0071", "name" : "1/2\" Hex Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-0071" }
+            },
+            CollarOutside.OD_1_1_8 : {
+                CollarType.SPLIT : { "outside" : 1.125 * inch, "width" : 0.375 * inch, "gap" : 0.0394 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.7874 * inch, "bossHeight" : 0.0075 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.816 * inch, "screwDiameter" : 0.164 * inch, "screwHeadDiameter" : 0.275 * inch, "screwHeadEnd" : 0.262 * inch, "screwKey" : 0.140625 * inch, "screwEnd" : 0.277 * inch, "screwHoleDiameter" : 0.136 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 13.6 * gram, "url" : "https://wcproducts.com/products/wcp-0800", "name" : "1/2\" Hex Clamping Shaft Collar (High Strength, Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-0800" },
+                CollarType.BALANCED : { "outside" : 1.125 * inch, "width" : 0.375 * inch, "gap" : 0.0394 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.7874 * inch, "bossHeight" : 0.0075 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.816 * inch, "screwDiameter" : 0.164 * inch, "screwHeadDiameter" : 0.275 * inch, "screwHeadEnd" : 0.262 * inch, "screwKey" : 0.140625 * inch, "screwEnd" : 0.277 * inch, "screwHoleDiameter" : 0.136 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 13.6 * gram, "url" : "https://wcproducts.com/products/wcp-0324", "name" : "1/2\" Hex Clamping Shaft Collar (High Strength, Split, Balanced)", "vendor" : "West Coast Products", "partNumber" : "WCP-0324" }
+            }
+        },
+        CollarBore.HEX_3_8 : {
+            CollarOutside.OD_7_8 : {
+                CollarType.ONE_PIECE : { "outside" : 0.875 * inch, "width" : 0.25 * inch, "gap" : 0.0394 * inch, "gapEnd" : 0.3125 * inch, "bore" : 0.385 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.628 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.212 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.275 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 5.3 * gram, "url" : "https://wcproducts.com/products/wcp-0797", "name" : "3/8\" Hex Clamping Shaft Collar", "vendor" : "West Coast Products", "partNumber" : "WCP-0797" }
+            }
+        },
+        CollarBore.ROUND_1_2 : {
+            CollarOutside.OD_1 : {
+                CollarType.ONE_PIECE : { "outside" : 1 * inch, "width" : 0.25 * inch, "gap" : 0.0394 * inch, "gapEnd" : 0.375 * inch, "bore" : 0.51 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.754 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.212 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.275 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 6.4 * gram, "url" : "https://wcproducts.com/products/wcp-0798", "name" : "1/2\" Round Clamping Shaft Collar", "vendor" : "West Coast Products", "partNumber" : "WCP-0798" }
+            }
+        },
+        CollarBore.ROUND_3_8 : {
+            CollarOutside.OD_7_8 : {
+                CollarType.ONE_PIECE : { "outside" : 0.875 * inch, "width" : 0.25 * inch, "gap" : 0.0394 * inch, "gapEnd" : 0.3125 * inch, "bore" : 0.385 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.628 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.212 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.275 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 5.4 * gram, "url" : "https://wcproducts.com/products/wcp-0796", "name" : "3/8\" Round Clamping Shaft Collar", "vendor" : "West Coast Products", "partNumber" : "WCP-0796" }
+            }
+        },
+        CollarBore.ROUND_8MM : {
+            CollarOutside.OD_0_709 : {
+                CollarType.ONE_PIECE : { "outside" : 0.7087 * inch, "width" : 0.25 * inch, "gap" : 0.0394 * inch, "gapEnd" : 0.2687 * inch, "bore" : 0.3248 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.46 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.192 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.17 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 3.6 * gram, "url" : "https://wcproducts.com/products/wcp-0795", "name" : "8mm Round Clamping Shaft Collar", "vendor" : "West Coast Products", "partNumber" : "WCP-0795" }
+            }
+        },
         CollarBore.HXL : {
-            CollarOutside.OD_2 : { "outside" : 2 * inch, "width" : 0.5 * inch, "gap" : 0.063 * inch, "screwSpacing" : 1.5 * inch, "screwDiameter" : 0.19 * inch, "counterboreDiameter" : 0.196 * inch, "counterboreDepth" : 0.063 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.44 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.35 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [90, 270], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2207", "name" : "HXL Bore x 2\" OD Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-2207" },
-            CollarOutside.OD_2_1_2 : { "outside" : 2.5 * inch, "width" : 0.5 * inch, "gap" : 0.063 * inch, "screwSpacing" : 2 * inch, "screwDiameter" : 0.19 * inch, "counterboreDiameter" : 0.196 * inch, "counterboreDepth" : 0.063 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.44 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.35 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2208", "name" : "HXL Bore x 2-1/2\" OD Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-2208" }
+            CollarOutside.OD_2 : {
+                CollarType.SPLIT : { "outside" : 2 * inch, "width" : 0.5 * inch, "gap" : 0.063 * inch, "screwSpacing" : 1.5 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.44 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.35 * inch, "screwHoleDiameter" : 0.159 * inch, "counterboreDiameter" : 0.196 * inch, "counterboreDepth" : 0.063 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [90, 270], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2207", "name" : "HXL Bore x 2\" OD Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-2207" }
+            },
+            CollarOutside.OD_2_1_2 : {
+                CollarType.SPLIT : { "outside" : 2.5 * inch, "width" : 0.5 * inch, "gap" : 0.063 * inch, "screwSpacing" : 2 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.44 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.35 * inch, "screwHoleDiameter" : 0.159 * inch, "counterboreDiameter" : 0.196 * inch, "counterboreDepth" : 0.063 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [60, 90, 120, 240, 270, 300], "tapped" : true }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-2208", "name" : "HXL Bore x 2-1/2\" OD Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-2208" }
+            }
+        }
+    },
+    ShaftHardwareVendor.ANDYMARK : {
+        CollarBore.HEX_1_2 : {
+            CollarOutside.OD_1_1_4 : {
+                CollarType.ONE_PIECE : { "outside" : 1.25 * inch, "width" : 0.5 * inch, "gap" : 0.067 * inch, "gapEnd" : 0.4375 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.03 * inch, "chamfer" : 0.03 * inch, "screwSpacing" : 0.875 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.349 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.341 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 21.1 * gram, "url" : "https://andymark.com/products/1-2-in-hex-collar-clamps", "name" : "1/2\" Hex Clamping Shaft Collar (Heavy Duty)", "vendor" : "AndyMark", "partNumber" : "am-1526" },
+                CollarType.SPLIT : { "outside" : 1.25 * inch, "width" : 0.5 * inch, "gap" : 0.08 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.03 * inch, "chamfer" : 0.03 * inch, "screwSpacing" : 0.875 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.349 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.341 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 22.5 * gram, "url" : "https://andymark.com/products/1-2-in-hex-collar-clamps", "name" : "1/2\" Hex Clamping Shaft Collar (Heavy Duty, Split)", "vendor" : "AndyMark", "partNumber" : "am-1634" }
+            },
+            CollarOutside.OD_1 : {
+                CollarType.ONE_PIECE : { "outside" : 1 * inch, "width" : 0.25 * inch, "gap" : 0.08 * inch, "gapEnd" : 0.31 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.015 * inch, "chamfer" : 0.015 * inch, "screwSpacing" : 0.77 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.19 * inch, "screwHeadEnd" : 0.227 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.26 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 5.7 * gram, "url" : "https://andymark.com/products/1-2-in-hex-collar-clamps", "name" : "1/2\" Hex Clamping Shaft Collar (Thin)", "vendor" : "AndyMark", "partNumber" : "am-1635" },
+                CollarType.SPLIT : { "outside" : 1 * inch, "width" : 0.25 * inch, "gap" : 0.08 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.015 * inch, "chamfer" : 0.015 * inch, "screwSpacing" : 0.77 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.19 * inch, "screwHeadEnd" : 0.227 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.26 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 5.9 * gram, "url" : "https://andymark.com/products/1-2-in-hex-collar-clamps", "name" : "1/2\" Hex Clamping Shaft Collar (Thin, Split)", "vendor" : "AndyMark", "partNumber" : "am-1636" }
+            }
+        },
+        CollarBore.HEX_3_8 : {
+            CollarOutside.OD_1 : {
+                CollarType.ONE_PIECE : { "outside" : 1 * inch, "width" : 0.5 * inch, "gap" : 0.08 * inch, "gapEnd" : 0.33 * inch, "bore" : 0.385 * inch, "bossDiameter" : 0.525 * inch, "bossHeight" : 0.03 * inch, "chamfer" : 0.03 * inch, "screwSpacing" : 0.698 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.354 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.336 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 14.6 * gram, "url" : "https://andymark.com/products/3-8-in-hex-collar-clamps", "name" : "3/8\" Hex Clamping Shaft Collar (Heavy Duty)", "vendor" : "AndyMark", "partNumber" : "am-1637" },
+                CollarType.SPLIT : { "outside" : 1 * inch, "width" : 0.5 * inch, "gap" : 0.08 * inch, "bore" : 0.385 * inch, "bossDiameter" : 0.525 * inch, "bossHeight" : 0.03 * inch, "chamfer" : 0.03 * inch, "screwSpacing" : 0.698 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.354 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.336 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 16.6 * gram, "url" : "https://andymark.com/products/3-8-in-hex-collar-clamps", "name" : "3/8\" Hex Clamping Shaft Collar (Heavy Duty, Split)", "vendor" : "AndyMark", "partNumber" : "am-1638" }
+            },
+            CollarOutside.OD_22MM : {
+                CollarType.ONE_PIECE : { "outside" : 22 * millimeter, "width" : 0.25 * inch, "gap" : 0.08 * inch, "gapEnd" : 0.243 * inch, "bore" : 0.385 * inch, "bossDiameter" : 0.525 * inch, "bossHeight" : 0.015 * inch, "chamfer" : 0.015 * inch, "screwSpacing" : 0.63 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.19 * inch, "screwHeadEnd" : 0.226 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.261 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 4.7 * gram, "url" : "https://andymark.com/products/3-8-in-hex-collar-clamps", "name" : "3/8\" Hex Clamping Shaft Collar (Thin)", "vendor" : "AndyMark", "partNumber" : "am-1639" },
+                CollarType.SPLIT : { "outside" : 22 * millimeter, "width" : 0.25 * inch, "gap" : 0.08 * inch, "bore" : 0.385 * inch, "bossDiameter" : 0.525 * inch, "bossHeight" : 0.015 * inch, "chamfer" : 0.015 * inch, "screwSpacing" : 0.63 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.19 * inch, "screwHeadEnd" : 0.226 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.261 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 4.9 * gram, "url" : "https://andymark.com/products/3-8-in-hex-collar-clamps", "name" : "3/8\" Hex Clamping Shaft Collar (Thin, Split)", "vendor" : "AndyMark", "partNumber" : "am-1640" }
+            }
+        },
+        CollarBore.ROUND_1_2 : {
+            CollarOutside.OD_1_1_4 : {
+                CollarType.ONE_PIECE : { "outside" : 1.25 * inch, "width" : 0.5 * inch, "gap" : 0.08 * inch, "gapEnd" : 0.4375 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.03 * inch, "chamfer" : 0.03 * inch, "screwSpacing" : 0.875 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.355 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.335 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 21.4 * gram, "url" : "https://andymark.com/products/1-2-in-round-collar-clamps", "name" : "1/2\" Round Clamping Shaft Collar (Heavy Duty)", "vendor" : "AndyMark", "partNumber" : "am-1641" },
+                CollarType.SPLIT : { "outside" : 1.25 * inch, "width" : 0.5 * inch, "gap" : 0.08 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.03 * inch, "chamfer" : 0.03 * inch, "screwSpacing" : 0.875 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.355 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.335 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 22.9 * gram, "url" : "https://andymark.com/products/1-2-in-round-collar-clamps", "name" : "1/2\" Round Clamping Shaft Collar (Heavy Duty, Split)", "vendor" : "AndyMark", "partNumber" : "am-1642" }
+            },
+            CollarOutside.OD_1 : {
+                CollarType.ONE_PIECE : { "outside" : 1 * inch, "width" : 0.25 * inch, "gap" : 0.08 * inch, "gapEnd" : 0.3125 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.015 * inch, "chamfer" : 0.015 * inch, "screwSpacing" : 0.75 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.19 * inch, "screwHeadEnd" : 0.277 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.21 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 6 * gram, "url" : "https://andymark.com/products/1-2-in-round-collar-clamps", "name" : "1/2\" Round Clamping Shaft Collar (Thin)", "vendor" : "AndyMark", "partNumber" : "am-1643" },
+                CollarType.SPLIT : { "outside" : 1 * inch, "width" : 0.25 * inch, "gap" : 0.08 * inch, "bore" : 0.51 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.015 * inch, "chamfer" : 0.015 * inch, "screwSpacing" : 0.75 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.19 * inch, "screwHeadEnd" : 0.277 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.21 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "silver" : true, "material" : "ALUMINUM", "mass" : 6.2 * gram, "url" : "https://andymark.com/products/1-2-in-round-collar-clamps", "name" : "1/2\" Round Clamping Shaft Collar (Thin, Split)", "vendor" : "AndyMark", "partNumber" : "am-1644" }
+            }
+        }
+    },
+    ShaftHardwareVendor.REV : {
+        CollarBore.HEX_1_2 : {
+            CollarOutside.OD_1_3_8 : {
+                CollarType.ONE_PIECE : { "outside" : 1.375 * inch, "width" : 0.5 * inch, "gap" : 0.08 * inch, "gapEnd" : 0.53 * inch, "bore" : 0.5 * inch, "screwSpacing" : 0.9 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.3126 * inch, "screwHeadEnd" : 0.315 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.375 * inch, "screwHoleDiameter" : 0.159 * inch, "webWidth" : 0.078 * inch, "hubDiameter" : 0.72 * inch, "screwBossDiameter" : 0.4376 * inch, "screwBossTop" : 0.315 * inch, "screwBossBottom" : 0.331 * inch, "blockEnd" : 0.68 * inch, "blockHeight" : 0.264 * inch, "blockWidth" : 0.438 * inch, "holes" : [], "material" : "NYLON", "mass" : 8.6 * gram, "url" : "https://www.revrobotics.com/Shaft-Collars-0.5in-Hex-Bore/", "name" : "1/2\" Hex Clamping Shaft Collar", "vendor" : "REV Robotics", "partNumber" : "REV-21-1911" },
+                CollarType.SPLIT : { "outside" : 1.375 * inch, "width" : 0.5 * inch, "gap" : 0.08 * inch, "bore" : 0.5 * inch, "screwSpacing" : 0.9 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.3126 * inch, "screwHeadEnd" : 0.315 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.375 * inch, "screwHoleDiameter" : 0.159 * inch, "webWidth" : 0.078 * inch, "hubDiameter" : 0.72 * inch, "screwBossDiameter" : 0.4376 * inch, "screwBossTop" : 0.315 * inch, "screwBossBottom" : 0.331 * inch, "holes" : [], "material" : "NYLON", "mass" : 11.8 * gram, "url" : "https://www.revrobotics.com/Shaft-Collars-0.5in-Hex-Bore/", "name" : "1/2\" Hex Clamping Shaft Collar (Split)", "vendor" : "REV Robotics", "partNumber" : "REV-21-1912" }
+            },
+            CollarOutside.OD_1_1 : {
+                CollarType.ONE_PIECE : { "outside" : 1.1 * inch, "width" : 0.25 * inch, "gap" : 0.0625 * inch, "gapEnd" : 0.37 * inch, "bore" : 0.5 * inch, "bossDiameter" : 0.75 * inch, "bossHeight" : 0.025 * inch, "screwSpacing" : 0.72 * inch, "screwDiameter" : 0.11811023622047245 * inch, "screwHeadDiameter" : 0.236 * inch, "screwHeadEnd" : 0.2791 * inch, "screwKey" : 0.0984251968503937 * inch, "screwEnd" : 0.3114 * inch, "screwHoleDiameter" : 0.0984251968503937 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 7 * gram, "url" : "https://www.revrobotics.com/Shaft-Collars-0.5in-Hex-Bore/", "name" : "1/2\" Hex Clamping Shaft Collar (Narrow)", "vendor" : "REV Robotics", "partNumber" : "REV-21-2900" }
+            }
+        },
+        CollarBore.MAX_SPLINE : {
+            CollarOutside.OD_2_5_8 : {
+                CollarType.SPLIT : { "outside" : 2.625 * inch, "width" : 0.5 * inch, "gap" : 0.125 * inch, "chamfer" : 0.06 * inch, "screwSpacing" : 1.875 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.332 * inch, "screwHeadEnd" : 0.3775 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.4375 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [90, 270], "tapped" : false }, { "circle" : 2.23606797749979 * inch, "angles" : [63.435, 116.565, 243.435, 296.565], "tapped" : false }], "material" : "ALUMINUM", "mass" : 82.2 * gram, "url" : "https://www.revrobotics.com/ION-MAXSpline-Shaft-Collars", "name" : "MAXSpline Clamping Shaft Collar (Split)", "vendor" : "REV Robotics", "partNumber" : "REV-21-2581" }
+            },
+            CollarOutside.OD_1_7_8 : {
+                CollarType.SPLIT : { "outside" : 1.875 * inch, "width" : 0.25 * inch, "gap" : 0.0625 * inch, "bossDiameter" : 1.51 * inch, "bossHeight" : 0.031 * inch, "screwSpacing" : 1.556 * inch, "screwDiameter" : 0.11811023622047245 * inch, "screwHeadDiameter" : 0.226 * inch, "screwHeadEnd" : 0.3071 * inch, "screwKey" : 0.0984251968503937 * inch, "screwEnd" : 0.2047 * inch, "screwHoleDiameter" : 0.0984251968503937 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 14.7 * gram, "url" : "https://www.revrobotics.com/ION-MAXSpline-Shaft-Collars", "name" : "MAXSpline Clamping Shaft Collar (Narrow, Split)", "vendor" : "REV Robotics", "partNumber" : "REV-21-3476" }
+            }
+        }
+    },
+    ShaftHardwareVendor.THRIFTYBOT : {
+        CollarBore.HEX_1_2 : {
+            CollarOutside.OD_1_1_8 : {
+                CollarType.SPLIT : { "outside" : 1.125 * inch, "width" : 0.406 * inch, "gap" : 0.0625 * inch, "bore" : 0.5 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.812 * inch, "screwDiameter" : 0.164 * inch, "screwHeadDiameter" : 0.2812 * inch, "screwHeadEnd" : 0.33 * inch, "screwKey" : 0.140625 * inch, "screwEnd" : 0.334 * inch, "screwHoleDiameter" : 0.136 * inch, "holes" : [], "boreTurned" : true, "material" : "ALUMINUM", "mass" : 14.9 * gram, "url" : "https://www.thethriftybot.com/products/qty-5-aluminum-1-2-inch-hex-bore-split-clamping-collar", "name" : "1/2\" Hex Clamping Shaft Collar (Split)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0002" },
+                CollarType.BALANCED : { "outside" : 1.125 * inch, "width" : 0.406 * inch, "gap" : 0.0625 * inch, "bore" : 0.5 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.812 * inch, "screwDiameter" : 0.164 * inch, "screwHeadDiameter" : 0.2812 * inch, "screwHeadEnd" : 0.33 * inch, "screwKey" : 0.140625 * inch, "screwEnd" : 0.334 * inch, "screwHoleDiameter" : 0.136 * inch, "holes" : [], "boreTurned" : true, "material" : "ALUMINUM", "mass" : 14.9 * gram, "url" : "https://www.thethriftybot.com/products/qty-5-balanced-1-2-inch-hex-bore-split-clamping-collar", "name" : "1/2\" Hex Clamping Shaft Collar (Split, Balanced)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0013" }
+            }
         }
     }
 };
