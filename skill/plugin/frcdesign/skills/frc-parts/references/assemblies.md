@@ -23,6 +23,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                     |
 | `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too    |
 | `assembly comment <file> <text>`                   | A comment of your own. `--on PART,PART` and `--type question` too                  |
+| `assembly work-on <file> <id>`                     | Shows that you're on a comment, until you reply                                    |
 | `assembly listen <file> [--after TIME]`            | Waits until there's a comment for you to answer                                    |
 
 ## Working on one
@@ -189,7 +190,9 @@ wait for you as `needReply`. After a person says they've left some, and before y
    `needsReply` marks those where the team spoke last.
 2. `parts` are those they picked. A comment can also have a `picture`, a screenshot they may have drawn on: open it. `drawnOn`
    lists the parts under their drawing, which can include some they didn't mean, so go by the words, `parts` and picture first.
-3. Answer each one by its `type`, as below. Name the parts you mean with `--on <part>,<part>`, which shows them to whoever reads it.
+3. As you start on each one, run `assembly work-on <file> <id>`. The team then sees that you're on it, until you reply or 30
+   minutes pass, so run it again if it takes longer.
+4. Answer it by its `type`, as below. Name the parts you mean with `--on <part>,<part>`, which shows them to whoever reads it.
 
 | `type`     | They want             | You                                                                                      |
 | ---------- | --------------------- | ---------------------------------------------------------------------------------------- |
@@ -231,6 +234,7 @@ look at both. `robots` says how many are open on each, and `askedAt` when the te
 | Command                           | Does                                                                              |
 | --------------------------------- | --------------------------------------------------------------------------------- |
 | `robot comments <robot> [--all]`  | Lists the open ones, and saves their pictures                                     |
+| `robot work-on <robot> <id>`      | Shows its team that you're on one, until you reply                                |
 | `robot reply <robot> <id> <text>` | Answers one. `--on`, `--option` and `--resolve` as above                          |
 | `robot comment <robot> <text>`    | Adds one, on the top assembly unless you name a `--file`. `--on` and `--type` too |
 | `robot listen <robot>`            | Waits until there's one for you to answer                                         |
@@ -244,7 +248,7 @@ When the person asks you to watch for comments, answer them as they come:
 
 1. Run `robot listen <robot>`, or `assembly listen <file>` for the `view` page's, in the background if you can, so that you're
    told when it ends. It ends once the team has written something you haven't answered, and gives those comments.
-2. Answer each one as above. Nobody may be watching, so be slower to change things: make only a small `change` that's clear, and
+2. Answer each one as above, starting with `work-on`. Nobody may be watching, so be slower to change things: make only a small `change` that's clear, and
    propose the rest. `robot pull` first, and publish only if the person said you could while you listen.
 3. Run the command in `next`, which listens for what's written after those. With nothing new for an hour, or `--minutes`, it
    ends too: listen again unless the person has said to stop.
