@@ -141,7 +141,7 @@ It is not:
 - **Team favorites and recents in tables of their own.** A user's rows are keyed
   and trimmed by user; the team's are keyed and trimmed by team, and each list
   stays one indexed query.
-- **A weekly FIRST refresh into D1.** Registration searches the list as someone
+- **A nightly FIRST refresh into D1.** Registration searches the list as someone
   types, and FIRST's API is rate limited and changes only as teams register.
 - **One Color control.** Parts spell a color as channels or text, and a person
   picking one shouldn't need to know which. Named-option lists are left alone,

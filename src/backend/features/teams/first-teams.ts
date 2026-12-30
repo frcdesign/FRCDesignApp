@@ -1,4 +1,4 @@
-/** FIRST's lists of FRC and FTC teams, copied weekly into `first_teams` for registration's search. */
+/** FIRST's lists of FRC and FTC teams, copied nightly into `first_teams` for registration's search. */
 import type { BatchItem } from "drizzle-orm/batch";
 import { sql } from "drizzle-orm";
 import { getDb, type Db } from "../../db/client";
@@ -61,12 +61,18 @@ const PROGRAM_APIS: Record<Program, ProgramApi> = {
 /** A runaway paging loop stops here; FTC, the larger, lists under 150 pages. */
 const MAX_PAGES = 400;
 
+class KeyRefusedError extends Error {}
+
 /** Every program whose credentials are set; one failing leaves the other's refresh. */
 export async function refreshFirstTeams(
     env: AppBindings,
     now = new Date()
 ): Promise<FirstRefreshOut> {
-    const result: FirstRefreshOut = { withoutKey: [], failed: [] };
+    const result: FirstRefreshOut = {
+        withoutKey: [],
+        refused: [],
+        failed: []
+    };
     for (const program of Object.values(Program)) {
         try {
             const count = await refreshProgram(env, program, now);
@@ -77,7 +83,8 @@ export async function refreshFirstTeams(
                 console.log(`Refreshed ${count} ${program} teams`);
             }
         } catch (error) {
-            result.failed.push(program);
+            if (error instanceof KeyRefusedError) result.refused.push(program);
+            else result.failed.push(program);
             console.error(
                 `Failed to refresh ${program} teams: ${describeError(error)}`
             );
@@ -109,6 +116,11 @@ async function refreshProgram(
                     Accept: "application/json"
                 }
             });
+            if (response.status === 401 || response.status === 403) {
+                throw new KeyRefusedError(
+                    `FIRST refused the ${program} key: ${response.status}`
+                );
+            }
             if (!response.ok) {
                 throw new Error(
                     `FIRST answered ${response.status} for ${program} ${season} page ${page}`

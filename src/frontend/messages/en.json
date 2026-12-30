@@ -1709,6 +1709,7 @@
     "teamFirstTeams": "FIRST teams",
     "teamRefreshFirst": "Refresh",
     "teamRefreshedFirst": "FIRST teams refreshed",
+    "teamRefreshFirstRefused": "FIRST refused the API key for {programs}",
     "teamRefreshFirstNoKey": "No FIRST API key for {programs}",
     "teamRefreshFirstFailed": "Failed to refresh FIRST teams",
     "teamFavorite": "Team favorite",

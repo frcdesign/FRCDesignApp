@@ -359,7 +359,7 @@ export const onshapeWebhooks = sqliteTable(
     (t) => [primaryKey({ columns: [t.subject, t.subjectId] })]
 );
 
-/** FIRST's list of teams, refreshed weekly; a team FIRST stops listing keeps its row. */
+/** FIRST's list of teams, refreshed nightly; a team FIRST stops listing keeps its row. */
 export const firstTeams = sqliteTable(
     "first_teams",
     {

@@ -307,5 +307,7 @@ export function teamLabel(first: FirstTeam): string {
 /** `POST /api/teams/refresh-first`: the programs whose list couldn't be read, and why. */
 export interface FirstRefreshOut {
     withoutKey: Program[];
+    /** FIRST refused its key. */
+    refused: Program[];
     failed: Program[];
 }

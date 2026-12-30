@@ -426,7 +426,7 @@ teamRoutes.get(
     }
 );
 
-/** POST /api/teams/refresh-first: the weekly refresh, on demand. */
+/** POST /api/teams/refresh-first: the nightly refresh, on demand. */
 teamRoutes.post("/teams/refresh-first", requireOwnerMiddleware, async (c) => {
     return c.json(await refreshFirstTeams(c.env));
 });
