@@ -2,9 +2,11 @@
 import { stepString } from "../../../fs/src/cli/part-step.ts";
 import { PartsError } from "../library.ts";
 import {
+    dot,
     type Frame,
     frame,
     inverse,
+    sub,
     type Vec3,
     within,
     WORLD
@@ -31,6 +33,11 @@ export interface StepPlacement {
     at: Frame;
 }
 
+/** How near two solids of one part are, in millimeters. */
+const TOUCHING = 0.1;
+const ARC_POINTS = 16;
+/** In millimeters. */
+const HAIR = 0.05;
 const STRING = /'(?:[^']|'')*'/;
 const NAMES = new RegExp(`${STRING.source}|#(\\d+)`, "g");
 const SOLIDS = ["MANIFOLD_SOLID_BREP", "BREP_WITH_VOIDS"];
@@ -69,12 +76,46 @@ function tidy(text: string): string {
     );
 }
 
+/** Without surfaces a hair off another, as where a cut leaves a sliver, which brepkit can't read. */
+function withoutOffsets(text: string): string {
+    if (!text.includes(".MILLI.")) return text;
+    const from = new Map<string, string>();
+    for (const [, id, basis, distance] of text.matchAll(
+        /#(\d+)=OFFSET_SURFACE\('[^']*',#(\d+),([^,]+),/g
+    )) {
+        if (Math.abs(Number(distance)) < HAIR) from.set(id, basis);
+    }
+    if (!from.size) return text;
+    return text
+        .replace(/#\d+=OFFSET_SURFACE\([^;]*;/g, (entity) =>
+            from.has(/\d+/.exec(entity)![0]) ? "" : entity
+        )
+        .replace(
+            /(=ADVANCED_FACE\([^;]*,#)(\d+)(,\.[TF]\.\))/g,
+            (_, start: string, surface: string, end: string) =>
+                `${start}${from.get(surface) ?? surface}${end}`
+        );
+}
+
 /**
- * The file as brepkit can read it. It takes a `#` in a name for a reference, and misses numbers with a space after them,
- * as SolidWorks writes.
+ * The file as brepkit can read it. It takes a `#` in a name for a reference, misses numbers with a space after them, as
+ * SolidWorks writes, and takes every angle for radians, where Onshape writes degrees.
  */
 export function readable(text: string): string {
-    return tidy(text)
+    const tidied = withoutOffsets(tidy(text));
+    const isDegrees = tidied.includes("CONVERSION_BASED_UNIT('DEGREE'");
+    return tidied
+        .replace(
+            /(=CONICAL_SURFACE\('(?:[^']|'')*',#\d+,[^,]+,)([^)]+)\)/g,
+            (whole, start: string, angle: string) =>
+                isDegrees
+                    ? `${start}${(Number(angle) * Math.PI) / 180})`
+                    : whole
+        )
+        .replace(
+            /=DEGENERATE_TOROIDAL_SURFACE\((.*?),\.[TF]\.\)/g,
+            "=TOROIDAL_SURFACE($1)"
+        )
         .replace(
             /'(?:[^']|'')*'/g,
             (name) => `'${name.slice(1, -1).replace(/[^\w .]/g, "_")}'`
@@ -110,6 +151,19 @@ function referencesIn(entity: string): number[] {
     );
 }
 
+/** A part's name, from one of its solids', which are numbered. */
+const bodyName = (name: string) => name.replace(/_\d{1,2}$/, "");
+
+type Box = [Vec3, Vec3];
+
+function doTouch(a: Box, b: Box): boolean {
+    return [0, 1, 2].every(
+        (axis) =>
+            a[0][axis] < b[1][axis] + TOUCHING &&
+            b[0][axis] < a[1][axis] + TOUCHING
+    );
+}
+
 const reference = (argument: string) => Number(argument.slice(1));
 
 /** A name as it's read, from how STEP spells quotes and letters past ASCII. */
@@ -136,6 +190,8 @@ export class StepFile {
     private readonly ends: number[] = [];
     private readonly listed = new Map<string, number[]>();
     private readonly scales = new Map<number, number>();
+    private readonly boxes = new Map<number, Box>();
+    private readonly joined = new Map<string, StepProduct>();
 
     constructor(private readonly text: string) {
         const start = text.search(/\bDATA\s*(\([^;]*\))?\s*;/);
@@ -214,9 +270,14 @@ export class StepFile {
         const products = new Map<number, StepProduct>();
         const shapes = new Map<number, number>();
         const uses = new Map<number, [number, number]>();
+        const usedAs = new Map<number, string>();
         for (const id of this.all("NEXT_ASSEMBLY_USAGE_OCCURRENCE")) {
             const [, , , parent, child] = this.argumentsAt(id);
             uses.set(id, [reference(parent), reference(child)]);
+            const name = textOf(this.argumentsAt(id)[1]);
+            // Onshape numbers each copy of an assembly
+            const plain = name.replace(/ <\d+>$/, "");
+            if (plain) usedAs.set(reference(child), plain);
         }
         const definedBy = (shape: number) =>
             reference(this.argumentsAt(shape)[2]);
@@ -248,23 +309,47 @@ export class StepFile {
             }
             return found;
         };
+        const loose = new Map<number, StepProduct[]>();
+        const named = new Map<number, string>();
         for (const id of this.all("PRODUCT_DEFINITION")) {
+            named.set(id, this.nameOf(id));
             const items = itemsOf(shapes.get(id)).map((each) => ({
                 ...each,
                 type: this.typeOf(each.item)
             }));
             const made = items.filter(({ type }) => SOLIDS.includes(type));
             const solids = made.map(({ item }) => item);
+            const others = items.filter(({ type }) =>
+                NOT_SOLIDS.includes(type)
+            );
+            loose.set(id, [
+                ...made.map(({ item, context }) => ({
+                    id: item,
+                    name: this.itemName(item),
+                    solids: [item],
+                    context,
+                    color: colors.get(item),
+                    children: [],
+                    hasOther: false
+                })),
+                ...others.map(({ item }) => ({
+                    id: item,
+                    name: this.itemName(item),
+                    solids: [],
+                    children: [],
+                    hasOther: true
+                }))
+            ]);
             products.set(id, {
                 id,
-                name: this.nameOf(id),
+                name: named.get(id) || (usedAs.get(id) ?? ""),
                 solids,
                 context: made.at(0)?.context,
                 color: solids
                     .map((solid) => colors.get(solid))
                     .find((color) => color !== undefined),
                 children: [],
-                hasOther: items.some(({ type }) => NOT_SOLIDS.includes(type))
+                hasOther: others.length > 0
             });
         }
         const placed = new Map<number, number>();
@@ -286,6 +371,22 @@ export class StepFile {
                         : this.placement(relation, shapes.get(child))
             });
         }
+        for (const product of products.values()) {
+            const { id, solids, children } = product;
+            const isAssembly = children.length > 0 || !named.get(id);
+            if (!isAssembly || (!children.length && solids.length < 2)) {
+                continue;
+            }
+            // Onshape puts a part used once straight in the assembly it's in
+            const own = loose.get(id)!;
+            children.unshift(
+                ...own.map((each) => ({ product: each, at: WORLD }))
+            );
+            Object.assign(product, { solids: [], hasOther: false });
+        }
+        for (const { children } of products.values()) {
+            this.joinBodies(children);
+        }
         return [...products.values()].filter(
             ({ id, solids, children, hasOther }) =>
                 !inside.has(id) &&
@@ -293,11 +394,76 @@ export class StepFile {
         );
     }
 
+    /** Makes one part of the solids that were one, which Onshape writes as parts of the same name in the same place. */
+    private joinBodies(children: StepPlacement[]): void {
+        const groups = new Map<string, StepPlacement[]>();
+        for (const child of children) {
+            const { product, at } = child;
+            if (!product.solids.length || !product.name) continue;
+            const place = [at.origin, at.x, at.z]
+                .flat()
+                .map((each) => each.toFixed(4));
+            const key = [bodyName(product.name), ...place].join();
+            groups.set(key, [...(groups.get(key) ?? []), child]);
+        }
+        for (const group of groups.values()) {
+            const loose = group.map((child) => ({
+                child,
+                box: this.boxOf(child.product)
+            }));
+            for (let next = loose.pop(); next; next = loose.pop()) {
+                const bodies = [next];
+                for (const body of bodies) {
+                    for (let i = loose.length - 1; i >= 0; i--) {
+                        if (doTouch(loose[i].box, body.box)) {
+                            bodies.push(...loose.splice(i, 1));
+                        }
+                    }
+                }
+                if (bodies.length < 2) continue;
+                const [first, ...others] = children.filter((child) =>
+                    bodies.some((body) => body.child === child)
+                );
+                const parts = [first, ...others].map(({ product }) => product);
+                const key = parts
+                    .map(({ id }) => id)
+                    .sort((a, b) => a - b)
+                    .join();
+                let whole = this.joined.get(key);
+                if (!whole) {
+                    whole = {
+                        ...first.product,
+                        name: bodyName(first.product.name),
+                        solids: parts.flatMap(({ solids }) => solids)
+                    };
+                    this.joined.set(key, whole);
+                }
+                first.product = whole;
+                for (const other of others) {
+                    children.splice(children.indexOf(other), 1);
+                }
+            }
+        }
+    }
+
+    private boxOf({ id, solids, context }: StepProduct): Box {
+        const known = this.boxes.get(id);
+        if (known) return known;
+        const box = this.boxAround(solids, this.millimeters(context!));
+        this.boxes.set(id, box);
+        return box;
+    }
+
+    private itemName(item: number): string {
+        return textOf(this.argumentsAt(item)[0] ?? "");
+    }
+
     private nameOf(definition: number): string {
         const [, , formation] = this.argumentsAt(definition);
         const [, , product] = this.argumentsAt(reference(formation));
         const [id, name] = this.argumentsAt(reference(product)).map(textOf);
-        return name || id;
+        // Onshape calls every one "0", and names them where they're used
+        return [name, id].find((each) => each && each !== "0") ?? "";
     }
 
     /** Where a relationship puts a product's own representation in the one it's in. */
@@ -310,15 +476,25 @@ export class StepFile {
             ) ?? [];
         if (!related || operator === undefined) return WORLD;
         const [first, second] = related.slice(2).map(reference);
+        const isTurned = second === own && first !== own;
+        const [child, parent] = isTurned ? [second, first] : [first, second];
         const [, , a, b] = this.argumentsAt(reference(operator)).map((each) =>
             each.startsWith("#") ? reference(each) : 0
         );
-        const from = this.axes(a, this.millimetersIn(first));
-        const to = this.axes(b, this.millimetersIn(second));
-        // Most programs give the child's first, but not all
-        return second === own && first !== own
-            ? within(from, inverse(to))
-            : within(to, inverse(from));
+        // They should be in the representations' order, but Onshape gives the parent's first
+        const isIn = (item: number, representation: number) =>
+            referencesIn(this.argumentsAt(representation)[1] ?? "").includes(
+                item
+            );
+        const isSwapped = isIn(a, parent) && isIn(b, child);
+        const isPlain = isIn(a, child) && isIn(b, parent);
+        const [from, to] = (isPlain === isSwapped ? isTurned : isSwapped)
+            ? [b, a]
+            : [a, b];
+        return within(
+            this.axes(to, this.millimetersIn(parent)),
+            inverse(this.axes(from, this.millimetersIn(child)))
+        );
     }
 
     private axes(id: number, scale: number): Frame {
@@ -415,26 +591,45 @@ export class StepFile {
     boxAround(solids: readonly number[], scale: number): [Vec3, Vec3] {
         const low: Vec3 = [Infinity, Infinity, Infinity];
         const high: Vec3 = [-Infinity, -Infinity, -Infinity];
-        const reach = (middle: Vec3, by: Vec3) => {
+        const reach = (point: Vec3) => {
             for (const axis of [0, 1, 2]) {
-                const [at, out] = [middle[axis] * scale, by[axis] * scale];
-                low[axis] = Math.min(low[axis], at - out);
-                high[axis] = Math.max(high[axis], at + out);
+                const at = point[axis] * scale;
+                low[axis] = Math.min(low[axis], at);
+                high[axis] = Math.max(high[axis], at);
             }
         };
+        const pointAt = (vertex: string) =>
+            this.numbers(reference(this.argumentsAt(reference(vertex))[1]));
         for (const id of this.closure(solids)) {
             const entity = this.entity(id);
-            if (entity.startsWith("VERTEX_POINT(")) {
-                const [, point] = argumentsOf(entity);
-                reach(this.numbers(reference(point)), [0, 0, 0]);
-            } else if (entity.startsWith("CIRCLE(")) {
-                const [, at, radius] = argumentsOf(entity);
-                const { origin, z } = this.axes(reference(at), 1);
-                const across = z.map(
-                    (each) =>
-                        Number(radius) * Math.sqrt(Math.max(0, 1 - each * each))
-                ) as Vec3;
-                reach(origin, across);
+            if (!entity.startsWith("EDGE_CURVE(")) continue;
+            const [, from, to, curve, isForward] = argumentsOf(entity);
+            const [start, end] = [pointAt(from), pointAt(to)];
+            reach(start);
+            reach(end);
+            const line = this.entity(reference(curve));
+            if (!line.startsWith("CIRCLE(")) continue;
+            const [, at, radius] = argumentsOf(line);
+            const { origin, x, y } = this.axes(reference(at), 1);
+            const angleOf = (point: Vec3) => {
+                const out = sub(point, origin);
+                return Math.atan2(dot(out, y), dot(out, x));
+            };
+            const first = angleOf(start);
+            const way = isForward === ".F." ? -1 : 1;
+            const turn = (angleOf(end) - first) * way;
+            const whole = from === to ? 2 * Math.PI : turn;
+            const swept = whole > 0 ? whole : whole + 2 * Math.PI;
+            for (let i = 1; i < ARC_POINTS; i++) {
+                const angle = first + (way * swept * i) / ARC_POINTS;
+                const [across, up] = [Math.cos(angle), Math.sin(angle)];
+                reach(
+                    origin.map(
+                        (each, axis) =>
+                            each +
+                            Number(radius) * (across * x[axis] + up * y[axis])
+                    ) as Vec3
+                );
             }
         }
         return [low, high];

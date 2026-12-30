@@ -35,6 +35,7 @@ import {
     frame,
     inverse,
     turnedAbout,
+    scale,
     type Vec3,
     within,
     WORLD
@@ -737,10 +738,11 @@ export class Loader {
                 `${id}: no density for ${material}. There are: ${Object.keys(MATERIALS).join(", ")}. For another, leave material out and give massLb or massKg`
             );
         }
-        const volume = handles.reduce(
-            (sum, handle) => sum + solids.volume(handle).volume,
-            0
-        );
+        const volume = () =>
+            handles.reduce(
+                (sum, handle) => sum + solids.volume(handle).volume,
+                0
+            );
         const looks: Color = color
             ? ([1, 3, 5]
                   .map((at) => parseInt(color.slice(at, at + 2), 16) / 255)
@@ -749,13 +751,22 @@ export class Loader {
               ? known.color
               : UNKNOWN_COLOR;
         const isMetal = known && known.density > 2500;
+        const geometry = geometryOf(solids, handles);
         return {
             material,
-            massGrams: known ? volume * known.density * 1000 : undefined,
-            geometry: geometryOf(solids, handles),
+            massGrams: known ? volume() * known.density * 1000 : undefined,
+            geometry,
             drawn: this.isDrawn
                 ? drawnAs(
-                      meshSolids(solids, handles, looks, isMetal ? 0.55 : 0)
+                      meshSolids(
+                          solids,
+                          handles,
+                          looks,
+                          isMetal ? 0.55 : 0,
+                          geometry.bounds.map((each) =>
+                              scale(each, 1 / 1000)
+                          ) as [Vec3, Vec3]
+                      )
                   )
                 : undefined,
             exact: this.isExact

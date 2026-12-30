@@ -100,6 +100,14 @@ writes a file for each assembly, and each part's shape in `step/`. SolidWorks an
 3. If it's a robot, its origin is wherever the CAD had it. The limits need it in the middle of the frame, on the floor, with its front
    toward -Y. Make a file with it as one part, moved and turned to there.
 
+**To make an import move,** work out its joints from its shape, and have the person confirm them:
+
+1. Find each pivot from the bearings, sprocket or shaft that share an axis, and each slide from the tubes that run along each other.
+2. Split the file into one assembly for what stays put, and one for each group that moves together. A roller bearing goes with
+   the tube it's bolted to, not the one it rolls on. Put each group's origin on its joint, then give it `moves`.
+3. Find how far it goes from its own hard stops: where two blocks meet, or a rack ends. Say which limits you measured and which you guessed.
+4. `show` each pose. A part left behind, or dragged along, is in the wrong group.
+
 **An import knows where parts are, and not why.** A STEP file has no mates, materials or part numbers, so nothing is mounted on
 anything, most masses are unknown, and `check` says a lot is loose. It's for looking at, measuring and learning from. To design from one, rebuild
 the mechanism you want with real parts beside it, and ask the person how theirs worked: that's what the file can't say. If

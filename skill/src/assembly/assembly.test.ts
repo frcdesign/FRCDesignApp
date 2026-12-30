@@ -52,7 +52,15 @@ import {
 } from "./outline.ts";
 import type { Point } from "./footprint.ts";
 import { overlap, overlaps } from "./overlap.ts";
-import { pointFrom, type Vec3, WORLD } from "./frames.ts";
+import {
+    directionFrom,
+    type Frame,
+    frame,
+    pointFrom,
+    type Vec3,
+    WORLD
+} from "./frames.ts";
+import { Fitter } from "./fit.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
@@ -5331,14 +5339,168 @@ describe("a STEP file of a whole assembly", () => {
         // What goes in is what another program sees come out
         const again = await readStep(readFileSync(exported(back.file).file));
         const first = await readStep(readFileSync(path));
-        expect(again.volume).toBeCloseTo(first.volume, 0);
+        // Its screws are the library's now, a hair off the vendor's
+        expect(again.volume / first.volume).toBeCloseTo(1, 2);
         first.bounds.flat().forEach((value, i) => {
             expect(again.bounds.flat()[i]).toBeCloseTo(value, 1);
         });
     });
 
+    it("can be Onshape's", () => {
+        const body = (from: number, to: number) => ({
+            ...Plate,
+            outline: [
+                [from, 0],
+                [to, 0],
+                [to, 2],
+                [from, 2]
+            ]
+        });
+        const { file } = exported(
+            saveAs("Robot", {
+                Rail: body(0, 4),
+                "Rail 1": body(4, 6),
+                Post: {
+                    shape: "cylinder",
+                    diameter: 1,
+                    length: 2,
+                    at: [1, 2, 3],
+                    zAxis: [1, 0, 0]
+                },
+                Screw: { ...SCREW, at: [9, 0, 0], zAxis: [0, 1, 0] }
+            })
+        );
+        let text = readFileSync(file, "utf-8");
+        // A part used once is a solid of the assembly's, and one of several bodies is several solids
+        const folded: string[] = [];
+        for (const [name, called] of [
+            ["Rail", "Rail"],
+            ["Rail 1", "Rail_1"]
+        ]) {
+            const solid = new RegExp(
+                `ADVANCED_BREP_SHAPE_REPRESENTATION\\('${name}',\\(#\\d+,(#\\d+)\\)`
+            ).exec(text)![1];
+            folded.push(solid);
+            text = text
+                .replace(
+                    `${solid}=MANIFOLD_SOLID_BREP(''`,
+                    `${solid}=MANIFOLD_SOLID_BREP('${called}'`
+                )
+                .replace(
+                    new RegExp(
+                        `#\\d+=PRODUCT\\('${name}',[^]*?SHAPE_DEFINITION_REPRESENTATION.*\\n`
+                    ),
+                    ""
+                )
+                .replace(
+                    new RegExp(
+                        `#\\d+=NEXT_ASSEMBLY_USAGE_OCCURRENCE\\('${name}'.*\\n.*\\n.*\\n`
+                    ),
+                    ""
+                );
+        }
+        const screw = /=PRODUCT\('([^']*10-32[^']*)'/.exec(text)![1];
+        // The assembly's own place comes first
+        const places: string[] = [];
+        text = text.replace(
+            /(ITEM_DEFINED_TRANSFORMATION\('','',)(#\d+),(#\d+)/g,
+            (_, start: string, part: string, place: string) => {
+                places.push(place);
+                return `${start}${place},${part}`;
+            }
+        );
+        text = text
+            .replace(
+                /=SHAPE_REPRESENTATION\('Robot',\(#\d+\)/,
+                `=SHAPE_REPRESENTATION('Robot',(${[...places, ...folded].join()})`
+            )
+            .replace(/=PRODUCT\('[^']*','[^']*'/g, "=PRODUCT('0','0'")
+            .replace("('Screw','Screw'", `('Screw','${screw}'`)
+            .replace(
+                /(=NEXT_ASSEMBLY_USAGE_OCCURRENCE\('[^']*','[^']*)'/g,
+                "$1 <1>'"
+            )
+            .replace(
+                "=(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.));",
+                "=(CONVERSION_BASED_UNIT('DEGREE',#1)NAMED_UNIT(*)PLANE_ANGLE_UNIT());"
+            )
+            .replace(
+                /(=CONICAL_SURFACE\('',#\d+,[^,]+,)([^)]+)/g,
+                (_, start: string, angle: string) =>
+                    `${start}${(Number(angle) * 180) / Math.PI}`
+            );
+        expect(text).toContain("CONICAL_SURFACE");
+
+        const back = imported(save("onshape.step", text), "onshape");
+        expect(back).toMatchObject({
+            parts: 3,
+            fromLibrary: 1,
+            asBoxes: [],
+            leftOut: []
+        });
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(Object.keys(parts)).toContain("Post");
+        expect(Object.keys(parts)).toContain("Rail");
+        const found = middles(back.file);
+        // The rail is one part again, and the post is where it was
+        expect(found).toContain("76.2,25.4,3.2");
+        expect(found).toContain("50.8,50.8,76.2");
+    });
+
+    it("finds a library part however it's turned", () => {
+        const solid = loader.load(
+            saveAs("Corner", {
+                Plate: {
+                    ...Plate,
+                    outline: [
+                        [0, 0],
+                        [4, 0],
+                        [4, 1],
+                        [1, 1],
+                        [1, 2],
+                        [0, 2]
+                    ]
+                }
+            })
+        ).parts[0].model.geometry;
+        const at = frame([5, -8, 13], [0.6, 0, 0.8], [0, 1, 0]);
+        const each = (
+            values: Float64Array,
+            turn: (of: Frame, value: Vec3) => Vec3
+        ) =>
+            Float64Array.from({ length: values.length }, (_, i) => {
+                const first = i - (i % 3);
+                const value = [...values.slice(first, first + 3)] as Vec3;
+                return turn(at, value)[i % 3];
+            });
+        const triangles = each(solid.mesh.triangles, pointFrom);
+        const along = [0, 1, 2].map((axis) =>
+            triangles.filter((_, i) => i % 3 === axis)
+        );
+        const turned = {
+            ...solid,
+            mesh: {
+                triangles,
+                normals: each(solid.mesh.normals, directionFrom)
+            },
+            bounds: [Math.min, Math.max].map((pick) =>
+                along.map((values) => pick(...values))
+            ) as [Vec3, Vec3]
+        };
+        const fit = new Fitter(turned).fit(solid)!;
+        expect(fit.off).toBeLessThan(0.05);
+        const corner: Vec3 = [101.6, 25.4, 6.35];
+        pointFrom(at, corner).forEach((value, axis) => {
+            expect(pointFrom(fit.at, corner)[axis]).toBeCloseTo(value, 0);
+        });
+    });
+
     it("says which parts it couldn't read", () => {
-        const { file } = exported(saveAs("Odd", { Plate, Block: Plate }));
+        const { file } = exported(
+            saveAs("Odd", { Plate, Block: { ...Plate, at: [0, 5, 0] } })
+        );
         const text = readFileSync(file, "utf-8");
         const torn = save(
             "torn.step",

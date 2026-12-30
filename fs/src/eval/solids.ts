@@ -912,7 +912,8 @@ export class Solids {
         if (length === 0) return [];
         const turned = steps.slice(1).reduce((total, step, i) => total + angleBetween(step, steps[i]!), 0) || 1e-9;
         const radius = length / turned;
-        const widest = 2 * Math.acos(Math.max(-1, 1 - deflection / radius));
+        // None at all, for a straight spline
+        const widest = 2 * Math.acos(Math.max(-1, 1 - deflection / radius)) || angle;
         return this.samples(edge, Math.max(2, Math.ceil(turned / Math.min(angle, widest))));
     }
 

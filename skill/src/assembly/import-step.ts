@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { format } from "../format.ts";
-import { type PartLibrary, PartsError } from "../library.ts";
+import { type PartLibrary, type PartRecord, PartsError } from "../library.ts";
 import { type AssemblyFile, type PartEntry, type Units } from "./file.ts";
 import {
     type Frame,
@@ -14,21 +14,17 @@ import {
     within,
     WORLD
 } from "./frames.ts";
+import { Fitter } from "./fit.ts";
 import { type Geometry, geometryOf } from "./geometry.ts";
 import type { Loader } from "./load.ts";
+import { RENUMBERED } from "./renumbered.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     readable,
     StepFile,
-    type StepPlacement,
     type StepProduct,
     StepWriter
 } from "./step-file.ts";
-
-/** How far apart two parts' sizes can be and be the same part, in millimeters. */
-const SAME_SIZE = 0.05;
-/** And how different their volumes, of the whole. */
-const SAME_VOLUME = 0.01;
 
 interface Imported {
     /** The top assembly's. */
@@ -89,6 +85,8 @@ export function importStep(
     };
 }
 
+/** Near enough to find where a part is, and many times quicker. */
+const ROUGHLY = { deflection: 0.1, turn: 0.5 };
 const SUFFIX = ".assembly.json";
 
 function readFile(path: string): { file: StepFile; roots: StepProduct[] } {
@@ -110,7 +108,9 @@ function readFile(path: string): { file: StepFile; roots: StepProduct[] } {
 /** The one assembly everything is in. A file of loose parts, or of only one, is given one. */
 function topOf(name: string, roots: readonly StepProduct[]): StepProduct {
     if (!roots.length) throw new PartsError(`${name} has no parts in it`);
-    if (roots.length === 1 && !roots[0].solids.length) return roots[0];
+    if (roots.length === 1 && !roots[0].solids.length) {
+        return { ...roots[0], name: roots[0].name || name };
+    }
     return {
         id: 0,
         name,
@@ -134,6 +134,7 @@ class Import {
     >();
     private readonly made = new Map<number, Made | undefined>();
     private readonly taken = new Set<string>();
+    private numbered?: Numbered;
 
     constructor(
         private readonly loader: Loader,
@@ -163,14 +164,7 @@ class Import {
                 ...placeOf(at, this.units)
             };
         };
-        const placed: StepPlacement[] = [...product.children];
-        if (product.solids.length) {
-            placed.unshift({
-                product: { ...product, children: [] },
-                at: WORLD
-            });
-        }
-        for (const { product: child, at } of placed) {
+        for (const { product: child, at } of product.children) {
             if (child.children.length) {
                 const inner = this.assembly(child);
                 counted.parts += inner.parts;
@@ -205,20 +199,32 @@ class Import {
     }
 
     private makePart(product: StepProduct): Made | undefined {
-        const { name, solids, context, color } = product;
-        if (!solids.length) {
-            this.leftOut.push(name);
+        const { name, context, color } = product;
+        if (!product.solids.length) {
+            if (!this.leftOut.includes(name)) this.leftOut.push(name);
             return undefined;
         }
         const text = this.fileOf(product);
-        const geometry = measured(text);
-        if (!geometry) {
+        const named = this.named(name);
+        const solids = new Solids();
+        try {
+            const handles = solids.fromStep(readable(text));
+            if (!handles.every((handle) => isDrawable(solids, handle))) {
+                throw new Error(`${name} has no surface`);
+            }
+            const own =
+                named.length > 0 &&
+                libraryPart(this.loader, named, product, () =>
+                    geometryOf(solids, handles, ROUGHLY)
+                );
+            if (own) return own;
+        } catch {
             this.asBoxes.push(name);
             const mm = this.step.millimeters(context!);
-            return this.box(this.step.boxAround(solids, mm));
+            return this.box(this.step.boxAround(product.solids, mm));
+        } finally {
+            solids.dispose();
         }
-        const own = this.libraryPart(name, geometry);
-        if (own) return own;
         const path = this.pathFor("step", name || "Part", ".step");
         this.files.set(path, text);
         const entry = { step: `step/${basename(path)}`, color };
@@ -250,21 +256,15 @@ class Import {
         };
     }
 
-    /** The library's own part of this name, if it's the same shape in the same place. */
-    private libraryPart(name: string, geometry: Geometry): Made | undefined {
-        const wanted = plain(name);
-        for (const [part, { records }] of Object.entries(this.library.parts)) {
-            for (const record of records) {
-                if (plain(record.name) !== wanted) continue;
-                const { values: choices } = record;
-                const entry = { part, choices };
-                const model = this.loader.modelOf(entry);
-                if (!model || !isSame(model.geometry, geometry)) continue;
-                const [by] = model.connectors.get("main") ?? [WORLD];
-                return { entry, by, isLibrary: true };
-            }
-        }
-        return undefined;
+    /** The library's parts of this name, or of a part number in it. */
+    private named(name: string): Named[] {
+        const found = (this.numbered ??= numbersIn(this.library));
+        const words = name.toLowerCase().split(/[^a-z0-9-]+/);
+        const now = words.flatMap((word) => RENUMBERED[word] ?? []);
+        const all = [plain(name), ...words, ...now].flatMap(
+            (each) => found.get(each.toLowerCase()) ?? []
+        );
+        return [...new Set(all)];
     }
 
     private pathFor(folder: string, name: string, end: string): string {
@@ -286,46 +286,88 @@ class Import {
     }
 }
 
-/** What brepkit makes of a file, or nothing if it can't read it. */
-function measured(text: string): Geometry | undefined {
-    const solids = new Solids();
-    try {
-        const handles = solids.fromStep(readable(text));
-        const geometry = handles.length && geometryOf(solids, handles);
-        return geometry && geometry.mesh.triangles.length
-            ? geometry
-            : undefined;
-    } catch {
-        return undefined;
-    } finally {
-        solids.dispose();
-    }
+/** Whether brepkit can draw a solid, found roughly since a robot has hundreds. */
+function isDrawable(solids: Solids, handle: number): boolean {
+    const faces = [...solids.mesh(handle, 1e-3, 1).values()];
+    return faces.some(({ indices }) => indices.length > 0);
 }
 
-function isSame(a: Geometry, b: Geometry): boolean {
-    const isSized = a.bounds.every((corner, i) =>
-        corner.every(
-            (value, axis) => Math.abs(value - b.bounds[i][axis]) < SAME_SIZE
-        )
-    );
-    if (!isSized) return false;
-    const [first, second] = [volumeOf(a), volumeOf(b)];
-    return Math.abs(first - second) < first * SAME_VOLUME;
+/** Whichever of the library's parts is the shape in the file, turned to be where it is. */
+function libraryPart(
+    loader: Loader,
+    named: readonly Named[],
+    { name, color }: StepProduct,
+    shape: () => Geometry
+): Made | undefined {
+    const fitter = new Fitter(shape());
+    let best: { made: Made; score: number } | undefined;
+    for (const { part, record } of named) {
+        const entry = { part, choices: record.values };
+        const model = loader.modelOf(entry);
+        const fit = model && fitter.fit(model.geometry);
+        if (!fit) continue;
+        const score = fit.volume + durometerOff(name, color, record);
+        if (best && best.score <= score) continue;
+        const [by] = model.connectors.get("main") ?? [WORLD];
+        best = {
+            made: { entry, by: within(fit.at, by), isLibrary: true },
+            score
+        };
+    }
+    return best?.made;
 }
 
-function volumeOf({ mesh: { triangles } }: Geometry): number {
-    let sum = 0;
-    for (let i = 0; i < triangles.length; i += 9) {
-        const [ax, ay, az, bx, by, bz, cx, cy, cz] = triangles.subarray(
-            i,
-            i + 9
-        );
-        sum +=
-            ax * (by * cz - bz * cy) +
-            ay * (bz * cx - bx * cz) +
-            az * (bx * cy - by * cx);
+interface Named {
+    part: string;
+    record: PartRecord;
+}
+
+type Numbered = Map<string, Named[]>;
+
+/** The library's parts by name and by part number, in lower case. */
+function numbersIn(library: PartLibrary): Numbered {
+    const found: Numbered = new Map();
+    for (const [part, { records }] of Object.entries(library.parts)) {
+        for (const record of records) {
+            // AndyMark's end in a color their CAD leaves out, and some in a note
+            const number = record.partNumber
+                ?.toLowerCase()
+                .replace(/(_[a-z]+| \(.*\))$/, "");
+            for (const key of [plain(record.name), number]) {
+                if (!key) continue;
+                const known = found.get(key);
+                if (known) known.push({ part, record });
+                else found.set(key, [{ part, record }]);
+            }
+        }
     }
-    return Math.abs(sum / 6);
+    return found;
+}
+
+/** AndyMark's durometers, by how their part numbers end. */
+const DUROMETERS: Record<string, Vec3> = {
+    green: [40, 160, 70],
+    orange: [240, 130, 40],
+    blue: [30, 90, 190],
+    black: [30, 30, 30],
+    gray: [140, 140, 140]
+};
+
+/** How unlikely a record's durometer is a part's, going by its name and then by its color. */
+function durometerOff(
+    name: string,
+    color: string | undefined,
+    { partNumber, name: recordName }: PartRecord
+): number {
+    const wanted = DUROMETERS[partNumber?.split("_").at(-1) ?? ""];
+    if (!wanted) return 0;
+    const [said] = /\b\d\dA\b/i.exec(name) ?? [];
+    if (said) return recordName.includes(said.toUpperCase()) ? 0 : 1;
+    if (!color) return 0;
+    const own = [1, 3, 5].map((at) =>
+        parseInt(color.slice(at, at + 2), 16)
+    ) as Vec3;
+    return norm(sub(own, wanted)) / 1000;
 }
 
 function plain(name: string): string {

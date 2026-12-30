@@ -137,6 +137,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **We write and take apart STEP's structure ourselves.** brepkit reads and writes solids, and places none. A file is
   indexed and read a part at a time, since a robot's is too large to take apart whole.
 - **Vendors' STEP is tidied before brepkit reads it** (`readable`). It takes a `#` in a name for a reference, and refuses a
-  number with a space after it, as SolidWorks writes every one.
+  number with a space after it, as SolidWorks writes every one. It takes angles for radians, so Onshape's degrees are converted.
+- **An imported part is the library's when its name or part number is, and its shape fits.** Other CAD draws the same part in its
+  own axes and detail, so the shape is fitted, not compared: a name alone would put a wrong part in, and shape alone would
+  guess. One that doesn't fit stays as it was drawn.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long.
