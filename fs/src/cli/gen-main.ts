@@ -10,8 +10,8 @@ export interface GenOptions {
     files: Files;
     config: Config;
     dryRun?: boolean;
-    /** Writes a generated file (exactly its text: `\n` line endings on every platform). */
-    write: (path: string, text: string) => void;
+    /** Writes a generated file (exactly its text: `\n` line endings on every platform), or a PNG's bytes. */
+    write: (path: string, code: string | Uint8Array) => void;
     print?: (line: string) => void;
     /** Prints an error, to stderr. */
     error?: (line: string) => void;
@@ -50,7 +50,7 @@ export async function runGen(options: GenOptions): Promise<number> {
     for (const result of changed) {
         if (dryRun) print(`Would update ${show(result.output)}`);
         else {
-            write(result.output, result.code);
+            write(result.output, result.png ?? result.code);
             print(`Updated ${show(result.output)}`);
         }
     }

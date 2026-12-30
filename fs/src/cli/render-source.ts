@@ -9,6 +9,7 @@ import type { FileStat, Files } from "../util/files.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { relativeTo } from "../util/path.ts";
 import type { Config, PartSet } from "./config.ts";
+import { pngUrl } from "../util/png.ts";
 import { partSetStudios } from "./render.ts";
 import { buildStudio, configuration, type RenderSource } from "./render-part.ts";
 
@@ -27,6 +28,11 @@ class RecordingFiles implements Files {
     readText(path: string): string {
         this.read.add(nodeFiles.resolve(path));
         return nodeFiles.readText(path);
+    }
+
+    readPng(path: string): Uint8Array {
+        this.read.add(nodeFiles.resolve(path));
+        return nodeFiles.readPng(path);
     }
 
     walk(dir: string, suffix: string): string[] {
@@ -63,6 +69,10 @@ function packed(config: Config, files: RecordingFiles): Omit<RenderSource, "rele
     return {
         codeDir: relativeTo(config.codeDir, config.root),
         stdDir: relativeTo(config.stdDir, config.root),
-        files: Object.fromEntries(read.filter((path) => path !== "fs.toml").map((path) => [path, nodeFiles.readText(`${config.root}/${path}`)]))
+        files: Object.fromEntries(read.filter((path) => path !== "fs.toml").map((path) => [path, contents(`${config.root}/${path}`)]))
     };
+}
+
+function contents(path: string): string {
+    return path.endsWith(".png") ? pngUrl(nodeFiles.readPng(path)) : nodeFiles.readText(path);
 }

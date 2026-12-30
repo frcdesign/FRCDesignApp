@@ -1,0 +1,9 @@
+Generated from motors.fs by `fs gen` -- DO NOT EDIT
+
+Motor
+=====
+A motor in full detail.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Motor: Kraken X60

@@ -8,7 +8,7 @@
 import type { Value } from "../eval/values.ts";
 import { toPlain, type Body, type GeometryModel, type Shown } from "../eval/geometry.ts";
 import type { FaceMesh, Solids } from "../eval/solids.ts";
-import { norm, sub, unit, type Vec3 } from "../eval/vectors.ts";
+import { cross, dot, norm, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import type { CosmeticThread } from "./cosmetic-thread.ts";
 
 export type Color = [number, number, number, number];
@@ -32,6 +32,16 @@ export interface Primitive {
     thread?: CosmeticThread;
 }
 
+/** An image printed on faces (std's `associateDecalAttribute`), over their triangles: every three vertices are one. */
+export interface MeshDecal {
+    /** A PNG's data URL */
+    image: string;
+    positions: number[];
+    normals: number[];
+    /** Across the image, then up it, each 0 to 1 */
+    uvs: number[];
+}
+
 export interface MateConnector {
     id: string;
     origin: Vec3;
@@ -49,6 +59,7 @@ export interface Highlights {
 
 export interface PartMesh {
     primitives: Primitive[];
+    decals?: MeshDecal[] | undefined;
     edges: Vec3[][];
     highlights?: Highlights | undefined;
     mateConnectors: MateConnector[];
@@ -96,6 +107,87 @@ function cosmeticThreads(model: GeometryModel): Map<string, CosmeticThread> {
         found.set(entity, { origin, axis: unit(zAxis), xAxis: unit(xAxis), pitch: data.threadPitch, depth: data.tappedDepth });
     }
     return found;
+}
+
+interface System {
+    origin: Vec3;
+    xAxis: Vec3;
+    zAxis: Vec3;
+}
+
+/** Decal data as std's `createPlanarDecal` and `createCylindricalDecal` make it. */
+interface DecalData {
+    image: { dataUrl?: string };
+    planeSystem?: { coordSystem: System };
+    cylinderSystem?: { coordSystem: System };
+    cylinder?: { radius: number };
+    uvTransform: { linear: [[number, number], [number, number]]; translation: [number, number] };
+}
+
+/** Each face's decals, in the order they're drawn, by the face's transient id. */
+function decalsOf(model: GeometryModel): Map<string, DecalData[]> {
+    const found = model.attributes.filter(({ name }) => name === "decals");
+    return new Map(found.map(({ entity, value }) => [entity, toPlain(value) as DecalData[]]));
+}
+
+/** A point of a face a decal's on: where it is across and up the image, then its place and normal. */
+type PrintedPoint = number[];
+
+const vectorAt = (values: ArrayLike<number>, i: number): Vec3 => [values[i * 3]!, values[i * 3 + 1]!, values[i * 3 + 2]!];
+
+/** A polygon cut off at the image's four edges, past which a viewer would smear them. */
+function insideImage(polygon: PrintedPoint[]): PrintedPoint[] {
+    for (const k of [0, 1]) {
+        for (const sign of [1, -1]) {
+            const depth = (point: PrintedPoint) => (sign > 0 ? point[k]! : 1 - point[k]!);
+            polygon = polygon.flatMap((point, i) => {
+                const next = polygon[(i + 1) % polygon.length]!;
+                const [here, there] = [depth(point), depth(next)];
+                const kept = here >= 0 ? [point] : [];
+                if (here >= 0 !== there >= 0) {
+                    const share = here / (here - there);
+                    kept.push(point.map((value, j) => value + (next[j]! - value) * share));
+                }
+                return kept;
+            });
+        }
+    }
+    return polygon;
+}
+
+/** A decal over the part of its face it reaches, or undefined for an image that can't be drawn, or one off its face. */
+function meshDecal({ image, planeSystem, cylinderSystem, cylinder, uvTransform }: DecalData, face: FaceMesh): MeshDecal | undefined {
+    const system = (planeSystem ?? cylinderSystem)?.coordSystem;
+    if (image.dataUrl === undefined || system === undefined) return undefined;
+    const { origin, xAxis, zAxis } = system;
+    const yAxis = cross(zAxis, xAxis);
+    const drawn: MeshDecal = { image: image.dataUrl, positions: [], normals: [], uvs: [] };
+    const { linear, translation } = uvTransform;
+    for (let t = 0; t < face.indices.length; t += 3) {
+        const corners = [face.indices[t]!, face.indices[t + 1]!, face.indices[t + 2]!];
+        const local = corners.map((i): Vec3 => {
+            const from = sub(vectorAt(face.positions, i), origin);
+            return [dot(from, xAxis), dot(from, yAxis), dot(from, zAxis)];
+        });
+        // Each way round a cylinder is within half a turn of the triangle's middle's
+        const middle = Math.atan2(local[0]![1] + local[1]![1] + local[2]![1], local[0]![0] + local[1]![0] + local[2]![0]);
+        const printed = corners.map((corner, i): PrintedPoint => {
+            const [x, y, z] = local[i]!;
+            const turn = Math.atan2(y, x) - middle;
+            const [across, up] = cylinder ? [(middle + turn - 2 * Math.PI * Math.round(turn / (2 * Math.PI))) * cylinder.radius, z] : [x, y];
+            const [u, v] = linear.map((row, k) => row[0] * across + row[1] * up + translation[k]!) as [number, number];
+            return [u, v, ...vectorAt(face.positions, corner), ...vectorAt(face.normals, corner)];
+        });
+        const inside = insideImage(printed);
+        for (let i = 1; i + 1 < inside.length; i++) {
+            for (const [u, v, x, y, z, ...normal] of [inside[0]!, inside[i]!, inside[i + 1]!]) {
+                drawn.uvs.push(u!, v!);
+                drawn.positions.push(x!, y!, z!);
+                drawn.normals.push(...normal);
+            }
+        }
+    }
+    return drawn.uvs.length ? drawn : undefined;
 }
 
 /** A tapped hole: where it starts, in meters, its axis into it, and its thread, as `#10-32`. */
@@ -281,6 +373,8 @@ export function meshPart(model: GeometryModel, quality = 1, defaults: readonly C
     const deflection = (norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075 / quality;
     const groups = new Primitives();
     const threads = cosmeticThreads(model);
+    const printed = decalsOf(model);
+    const decals: MeshDecal[] = [];
     const edges: Vec3[][] = [];
     let uncolored = 0;
     for (const body of parts) {
@@ -289,7 +383,9 @@ export function meshPart(model: GeometryModel, quality = 1, defaults: readonly C
         const bodyColor = colorOf(body.properties.get("APPEARANCE")) ?? defaults[uncolored++ % defaults.length]!;
         for (const tid of body.faces) {
             const color = colorOf(model.faceProperties.get(tid)?.get("APPEARANCE")) ?? bodyColor;
-            groups.add(color, meshes.get(model.entities.get(tid)!.handle)!, threads.get(tid));
+            const face = meshes.get(model.entities.get(tid)!.handle)!;
+            groups.add(color, face, threads.get(tid));
+            decals.push(...(printed.get(tid) ?? []).flatMap((decal) => meshDecal(decal, face) ?? []));
         }
         edges.push(...drawnEdges(model, solid, deflection, quality));
     }
@@ -297,6 +393,7 @@ export function meshPart(model: GeometryModel, quality = 1, defaults: readonly C
     const name = String(material?.name ?? "").toLowerCase();
     return {
         primitives: groups.all(),
+        ...(decals.length ? { decals } : {}),
         edges,
         mateConnectors: mateConnectors(model),
         bounds,

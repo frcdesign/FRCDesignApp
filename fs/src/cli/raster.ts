@@ -5,12 +5,12 @@
  * No browser or GPU, so it draws the same anywhere, a cloud session's container included.
  */
 
-import { zlibSync } from "fflate";
 import { add, cross, dot, scale, sub, unit, type Vec3 } from "../eval/vectors.ts";
 import { type CosmeticThread, threadAt, threadStrength } from "./cosmetic-thread.ts";
 import { type Drawing, drawManipulator, type Manipulator } from "./manipulators.ts";
 import { MATE_GLYPH, MATE_GLYPH_REACH } from "./mate-glyph.ts";
-import { type Color, EDGE_COLOR, type PartMesh, type Primitive } from "./part-mesh.ts";
+import { type Color, EDGE_COLOR, type MeshDecal, type PartMesh, type Primitive } from "./part-mesh.ts";
+import { decodePng, encodePng, pngOf, type Pixels } from "../util/png.ts";
 
 /** Where each view looks from (toward the part), Z up: Onshape's named views */
 export const VIEWS: Record<string, Vec3> = {
@@ -326,6 +326,8 @@ function draw(
         }
     }
 
+    const painted = mesh.decals && paintDecals(mesh.decals, toScreen, nx, ny, depths, 0.5 / fit);
+
     // Written out by component: this runs for every sample of every thumbnail
     for (let index = 0; index < nearest.length; index++) {
         if (nearest[index]! < 0) continue;
@@ -372,9 +374,11 @@ function draw(
         const highlight4 = highlight * highlight * highlight * highlight;
         // To the 24th power on metal, and the 40th on the rest
         const specular = metallic ? highlight4 ** 3 * 0.45 : highlight4 ** 5 * 0.22;
+        const ink = painted ? painted[index * 4 + 3]! : 0;
         for (let k = 0; k < 3; k++) {
-            const base = color[k]! * shade * (ambient + diffuse * (1 - 0.35 * metallic));
-            const tint = color[k]! * metallic + (1 - metallic);
+            const own = ink > 0 ? color[k]! * (1 - ink) + painted![index * 4 + k]! * ink : color[k]!;
+            const base = own * shade * (ambient + diffuse * (1 - 0.35 * metallic));
+            const tint = own * metallic + (1 - metallic);
             image[index * 3 + k] = encoded(clamp(base + specular * tint));
         }
     }
@@ -446,6 +450,70 @@ function draw(
     return { width, height, pixels, alpha };
 }
 
+/** Half as wide and high, each pixel the average of the four it covers. */
+function halved({ width, height, rgba }: Pixels): Pixels {
+    const half = { width: Math.max(width >> 1, 1), height: Math.max(height >> 1, 1) };
+    const out = new Uint8Array(half.width * half.height * 4);
+    for (let y = 0; y < half.height; y++) {
+        for (let x = 0; x < half.width; x++) {
+            const sum = [0, 0, 0, 0];
+            for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) {
+                const at = (Math.min(y * 2 + dy, height - 1) * width + Math.min(x * 2 + dx, width - 1)) * 4;
+                const alpha = rgba[at + 3]!;
+                for (let k = 0; k < 3; k++) sum[k]! += rgba[at + k]! * alpha;
+                sum[3]! += alpha;
+            }
+            const to = (y * half.width + x) * 4;
+            for (let k = 0; k < 3; k++) out[to + k] = sum[3] ? sum[k]! / sum[3] : 0;
+            out[to + 3] = sum[3]! / 4;
+        }
+    }
+    return { ...half, rgba: out };
+}
+
+/** What decals color the samples they show on: linear light, and how much of it covers the face's own color. */
+function paintDecals(decals: readonly MeshDecal[], toScreen: (p: Vec3) => Vec3, nx: number, ny: number, depths: Float32Array, bias: number): Float32Array {
+    const painted = new Float32Array(nx * ny * 4);
+    for (const { image, positions, uvs } of decals) {
+        const levels = [decodePng(pngOf(image))];
+        for (let t = 0; t < uvs.length / 2; t += 3) {
+            const corners = [t, t + 1, t + 2].map((i) => {
+                const [x, y, z] = toScreen([positions[i * 3]!, positions[i * 3 + 1]!, positions[i * 3 + 2]!]);
+                return { x, y, z, u: uvs[i * 2]!, v: uvs[i * 2 + 1]! };
+            });
+            const [a, b, c] = corners as [(typeof corners)[0], (typeof corners)[0], (typeof corners)[0]];
+            const area = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+            if (Math.abs(area) < 1e-9) continue;
+            // As many of the image's pixels as samples, or it would sparkle
+            const texels = Math.abs((b.u - a.u) * (c.v - a.v) - (b.v - a.v) * (c.u - a.u)) * levels[0]!.width * levels[0]!.height;
+            const level = Math.min(Math.max(Math.round(Math.log2(texels / Math.abs(area)) / 2), 0), 8);
+            while (levels.length <= level) levels.push(halved(levels[levels.length - 1]!));
+            const { width, height, rgba } = levels[level]!;
+            const across = [a.x, b.x, c.x];
+            const down = [a.y, b.y, c.y];
+            eachPixel(nx, ny, [Math.min(...across), Math.max(...across)], [Math.min(...down), Math.max(...down)], (index, gx, gy) => {
+                const w0 = ((b.x - gx) * (c.y - gy) - (b.y - gy) * (c.x - gx)) / area;
+                const w1 = ((c.x - gx) * (a.y - gy) - (c.y - gy) * (a.x - gx)) / area;
+                const w2 = 1 - w0 - w1;
+                if (w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6) return;
+                if (w0 * a.z + w1 * b.z + w2 * c.z + bias < depths[index]!) return;
+                const u = w0 * a.u + w1 * b.u + w2 * c.u;
+                const v = w0 * a.v + w1 * b.v + w2 * c.v;
+                if (u < 0 || u >= 1 || v <= 0 || v > 1) return;
+                const at = (Math.floor((1 - v) * height) * width + Math.floor(u * width)) * 4;
+                const ink = rgba[at + 3]! / 255;
+                if (ink === 0) return;
+                const under = painted[index * 4 + 3]! * (1 - ink);
+                for (let k = 0; k < 3; k++) {
+                    painted[index * 4 + k] = ((rgba[at + k]! / 255) ** 2.2 * ink + painted[index * 4 + k]! * under) / (ink + under);
+                }
+                painted[index * 4 + 3] = ink + under;
+            });
+        }
+    }
+    return painted;
+}
+
 /** Draws a mate connector over what's drawn: its fill (solid where nothing's behind it), then its strokes. */
 function drawGlyph(image: Float32Array, covered: Uint8Array, nx: number, ny: number, place: (p: Vec3) => [number, number], scaled: number): void {
     const paint = (index: number, color: Vec3, alpha: number) => {
@@ -500,50 +568,13 @@ function encoded(value: number): number {
     return GAMMA[i]! + (GAMMA[i + 1]! - GAMMA[i]!) * (at - i);
 }
 
-const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
-    let c = n;
-    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    return c >>> 0;
-});
-
-function crc32(bytes: Uint8Array): number {
-    let crc = 0xffffffff;
-    for (const byte of bytes) crc = CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 8);
-    return (crc ^ 0xffffffff) >>> 0;
-}
-
-function chunk(kind: string, data: Uint8Array): Uint8Array {
-    const out = new Uint8Array(12 + data.length);
-    const view = new DataView(out.buffer);
-    view.setUint32(0, data.length);
-    out.set(new TextEncoder().encode(kind), 4);
-    out.set(data, 8);
-    view.setUint32(8 + data.length, crc32(out.subarray(4, 8 + data.length)));
-    return out;
-}
-
 /** The image as a PNG's bytes (8-bit RGBA). */
 export function png(image: Image): Uint8Array {
     const { width, height, pixels, alpha } = image;
-    const raw = new Uint8Array((width * 4 + 1) * height);
-    for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-            const at = y * (width * 4 + 1) + 1 + x * 4;
-            for (let k = 0; k < 3; k++) raw[at + k] = Math.round(clamp(pixels[(y * width + x) * 3 + k]!) * 255);
-            raw[at + 3] = Math.round(clamp(alpha[y * width + x]!) * 255);
-        }
+    const rgba = new Uint8Array(width * height * 4);
+    for (let i = 0; i < alpha.length; i++) {
+        for (let k = 0; k < 3; k++) rgba[i * 4 + k] = Math.round(clamp(pixels[i * 3 + k]!) * 255);
+        rgba[i * 4 + 3] = Math.round(clamp(alpha[i]!) * 255);
     }
-    const header = new Uint8Array(13);
-    const view = new DataView(header.buffer);
-    view.setUint32(0, width);
-    view.setUint32(4, height);
-    header.set([8, 6, 0, 0, 0], 8);
-    const parts = [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", zlibSync(raw, { level: 6 })), chunk("IEND", new Uint8Array())];
-    const out = new Uint8Array(parts.reduce((total, part) => total + part.length, 0));
-    let offset = 0;
-    for (const part of parts) {
-        out.set(part, offset);
-        offset += part.length;
-    }
-    return out;
+    return encodePng({ width, height, rgba });
 }

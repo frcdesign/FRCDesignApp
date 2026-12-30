@@ -2,6 +2,7 @@
 
 import * as fs from "node:fs";
 import * as os from "node:os";
+import { zlibSync } from "fflate";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/cli/config.ts";
 import { GenerateError, Import, generate, render } from "../src/cli/gen.ts";
@@ -12,6 +13,7 @@ import { Enum, Node, Table, Value, inch, number, string } from "../src/cli/table
 import { pyFloatRepr, pyFormatG, pyRound } from "../src/util/pyformat.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { toPosix } from "../src/util/path.ts";
+import { decodePng, encodePng } from "../src/util/png.ts";
 
 const TABLES = new URL("../src/cli/tables.ts", import.meta.url).href;
 const GEN = new URL("../src/cli/gen.ts", import.meta.url).href;
@@ -369,4 +371,42 @@ describe("part sets", () => {
     it("leaves a record's missing properties out of its manifest", () => {
         expect(partManifest({ size: "A" }, { name: "Part", partNumber: undefined })).toEqual({ values: { size: "A" }, name: "Part" });
     });
+});
+
+// Images
+
+const ART = new URL("../src/cli/decal-art.ts", import.meta.url).href;
+
+it("writes a decal's image, and leaves it once it's written", async () => {
+    write(
+        `${tmp}/logoTables.ts`,
+        `import { Decal } from "${ART}";\nconst square = "0,0 200,0 200,200 0,200|50,50 150,50 150,150 50,150";\n` +
+            `const decal = new Decal([{ color: "#0072CE", shapes: [square] }], { place: ([x, y]) => [-x, y], pixelsPerMm: 10 });\n` +
+            `export const CONTENTS = [{ render: () => decal.placement() }];\nexport const EXPORTS = { "logo.png": decal.png };\n`
+    );
+    const image = (await generate(nodeFiles, tmp, "2960")).find(({ output }) => output.endsWith("logo.png"))!;
+    expect(image.changed).toBe(true);
+    const { width, height, rgba } = decodePng(image.png!);
+    expect([width, height]).toEqual([24, 24]);
+    const pixel = (x: number, y: number) => [...rgba.subarray((y * width + x) * 4, (y * width + x + 1) * 4)];
+    expect(pixel(4, 4)).toEqual([0, 0x72, 0xce, 255]);
+    expect(pixel(12, 12)[3]).toBe(0);
+    fs.writeFileSync(image.output, image.png!);
+    const again = await generate(nodeFiles, tmp, "2960");
+    expect(again.find(({ output }) => output === image.output)!.changed).toBe(false);
+    // Turned to how it's seen, its middle is a millimeter to the left
+    expect(again[0]!.code).toContain('"center" : vector(-1, 1) * millimeter');
+});
+
+it("reads a PNG another program filtered", () => {
+    // Each row: a filter, then its bytes: left, above, average, Paeth
+    const rows = [[1, 10, 20, 30, 1, 1, 1], [2, 5, 5, 5, 5, 5, 5], [3, 0, 0, 0, 0, 0, 0], [4, 1, 1, 1, 1, 1, 1]];
+    const png = Buffer.from(encodePng({ width: 2, height: 4, rgba: new Uint8Array(32) }));
+    png[25] = 2;
+    const data = zlibSync(Uint8Array.from(rows.flat()));
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(data.length);
+    const file = Buffer.concat([png.subarray(0, 33), length, Buffer.from("IDAT"), data, Buffer.alloc(4), png.subarray(-12)]);
+    const { rgba } = decodePng(file);
+    expect([...rgba].filter((_, i) => i % 4 === 0)).toEqual([10, 11, 15, 16, 7, 11, 8, 12]);
 });

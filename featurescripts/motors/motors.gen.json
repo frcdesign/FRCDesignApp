@@ -1,0 +1,20 @@
+{
+  "source": "featurescripts/motors/libraryMotorTables.ts",
+  "studios": {
+    "krakenX60": {
+      "name": "Kraken X60",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Kraken X60 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0940",
+          "url": "https://wcproducts.com/products/wcp-0940"
+        }
+      ]
+    }
+  }
+}

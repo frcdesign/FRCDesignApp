@@ -3,11 +3,14 @@ import {
     BufferGeometry,
     type Camera,
     Color,
+    DataTexture,
     DirectionalLight,
     DoubleSide,
     Group,
     HemisphereLight,
     LineBasicMaterial,
+    LinearFilter,
+    LinearMipmapLinearFilter,
     LineSegments,
     type Material,
     Mesh,
@@ -22,7 +25,8 @@ import {
     type CosmeticThread,
     THREAD_SHADER
 } from "../../../../fs/src/cli/cosmetic-thread.ts";
-import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
+import type { PageDecal, PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
+import { decodePng, pngOf } from "../../../../fs/src/util/png.ts";
 import {
     fromBase64,
     type PackedMesh
@@ -86,6 +90,34 @@ function faceGeometry(primitive: DrawnMesh["primitives"][number]) {
             : indices;
     geometry.setIndex(new BufferAttribute(corners, 1));
     return geometry;
+}
+
+/** An image printed on a face. */
+function decalMesh({ image, positions, normals, uvs }: PageDecal): Mesh {
+    const geometry = lineGeometry(positions);
+    geometry.setAttribute("normal", vectors(normals));
+    // Its first row is the image's top
+    const places = new Float32Array(fromBase64(uvs)).map((value, i) =>
+        i % 2 ? 1 - value : value
+    );
+    geometry.setAttribute("uv", new BufferAttribute(places, 2));
+    const { width, height, rgba } = decodePng(pngOf(image));
+    const map = new DataTexture(rgba, width, height);
+    map.colorSpace = SRGBColorSpace;
+    map.generateMipmaps = true;
+    map.minFilter = LinearMipmapLinearFilter;
+    map.magFilter = LinearFilter;
+    map.anisotropy = 8;
+    map.needsUpdate = true;
+    return new Mesh(
+        geometry,
+        new MeshStandardMaterial({
+            map,
+            roughness: 0.42,
+            transparent: true,
+            depthWrite: false
+        })
+    );
 }
 
 /** Keeps the edges drawn over the faces they bound. */
@@ -180,6 +212,9 @@ export function buildPart(mesh: DrawnMesh): Group {
         }
         part.add(new Mesh(faceGeometry(primitive), material));
     }
+    if ("decals" in mesh) {
+        mesh.decals?.forEach((decal) => part.add(decalMesh(decal)));
+    }
     if (mesh.edges) {
         part.add(
             new LineSegments(
@@ -200,6 +235,9 @@ export function dispose(object: Object3D): void {
         if (child instanceof Mesh || child instanceof LineSegments) {
             const drawn = child as Mesh<BufferGeometry, Material>;
             drawn.geometry.dispose();
+            if (drawn.material instanceof MeshStandardMaterial) {
+                drawn.material.map?.dispose();
+            }
             drawn.material.dispose();
         }
     });

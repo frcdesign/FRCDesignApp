@@ -11,7 +11,8 @@
  *
  * A definition configuring Part Studios from another's tables exports STUDIOS (and EXPORTS) without CONTENTS, and
  * writes no Feature Studio. A definition may also export EXPORTS, a map of file names to their text, for what reads its
- * data outside Onshape (like fasteners/fastenerTables.ts's manifest for FRCDesign); each is written beside it.
+ * data outside Onshape (like fasteners/fastenerTables.ts's manifest for FRCDesign), or to a PNG's bytes (a decal's image,
+ * from decal-art.ts); each is written beside it.
  */
 
 import type { Files } from "../util/files.ts";
@@ -96,6 +97,8 @@ export interface Generated {
     source: string;
     output: string;
     code: string;
+    /** Its bytes instead, for an image. */
+    png?: Uint8Array;
     changed: boolean;
     /** Why it wasn't generated (an icon, with no geometry engine), leaving the output as it is. */
     skipped?: string;
@@ -144,7 +147,8 @@ export async function generate(files: Files, codeDir: string, defaultVersion: st
             if (exported.endsWith(".fs")) {
                 throw new GenerateError(`${basename(source)} exports ${name}, a Feature Studio: put it in CONTENTS.`);
             }
-            results.push({ source, output: exported, code: text, changed: text !== readIfFile(files, exported) });
+            const code = typeof text === "string" ? { code: text } : { code: "", png: text };
+            results.push({ source, output: exported, ...code, changed: !isSaved(files, exported, text) });
         }
     }
     return results;
@@ -166,10 +170,17 @@ function checkGeneric(source: string, definition: Definition): void {
     );
 }
 
-function exportsOf(definition: Definition): [string, string][] {
-    const exports = definition.EXPORTS as Record<string, string> | Map<string, string> | undefined;
+function exportsOf(definition: Definition): [string, string | Uint8Array][] {
+    const exports = definition.EXPORTS as Record<string, string | Uint8Array> | Map<string, string | Uint8Array> | undefined;
     if (exports === undefined) return [];
     return exports instanceof Map ? [...exports] : Object.entries(exports);
+}
+
+function isSaved(files: Files, path: string, code: string | Uint8Array): boolean {
+    if (typeof code === "string") return code === readIfFile(files, path);
+    if (!files.stat(path)?.isFile) return false;
+    const saved = files.readPng(path);
+    return saved.length === code.length && saved.every((byte, i) => byte === code[i]);
 }
 
 /** A file's text with its line endings read as `\n` (as Python's `read_text` reads them: git may check out `\r\n`). */

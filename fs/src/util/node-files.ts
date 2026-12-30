@@ -32,6 +32,10 @@ export class NodeFiles implements Files {
         return new TextDecoder("utf-8", { fatal: false }).decode(fs.readFileSync(path));
     }
 
+    readPng(path: string): Uint8Array {
+        return new Uint8Array(fs.readFileSync(path));
+    }
+
     walk(dir: string, suffix: string): string[] {
         const found: string[] = [];
         const visit = (current: string): void => {
