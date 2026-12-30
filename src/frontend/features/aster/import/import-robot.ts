@@ -3,9 +3,7 @@ import {
     type CreateDesignIn,
     type ImportStarted,
     LIBRARY_PATH,
-    type MissingFilesOut,
     type OnshapeImportIn,
-    type PublishIn,
     type UploadKeyOut
 } from "@backend/features/aster/contract";
 import {
@@ -13,21 +11,16 @@ import {
     type StepExportStatus
 } from "@backend/features/download/contract";
 import { apiGet, apiPost } from "../../../lib/api-client";
-import { appError, fromApiErrorBody } from "../../../lib/errors";
-import { takeTurns } from "../../../lib/take-turns";
+import { appError } from "../../../lib/errors";
 import { m } from "../../../paraglide/messages";
-import type {
-    ImportedRobot,
-    ImportReply,
-    ImportRequest,
-    ImportStage
-} from "./protocol";
+import { checked, uploadRobot } from "../upload-robot";
+import type { UploadedRobot } from "../uploaded-robot";
+import type { ImportReply, ImportRequest, ImportStage } from "./protocol";
 
 /** Each look is one of the person's Onshape API calls, and a whole robot takes Onshape minutes. */
 const FIRST_LOOK_MS = 4000;
 const LAST_LOOK_MS = 30_000;
 const EXPORT_TIMEOUT_MS = 20 * 60 * 1000;
-const UPLOADS_AT_ONCE = 4;
 
 /** What a robot is made of. */
 export type ImportFrom = { step: Blob } | { onshape: OnshapeImportIn };
@@ -47,7 +40,7 @@ export async function importRobot(
     const { id, uploadKey } = await apiPost<UploadKeyOut>("/designs", {
         body: robot
     });
-    await publish(built, uploadKey);
+    await uploadRobot(built, { key: uploadKey });
     return id;
 }
 
@@ -70,8 +63,7 @@ async function exported(
         const { state } = await apiGet<StepExportStatus>(path);
         if (state === StepExportState.FAILED) break;
         if (state === StepExportState.ACTIVE) continue;
-        const response = await fetch(`/api${path}/file`);
-        return (await checked(response)).blob();
+        return (await checked(await fetch(`/api${path}/file`))).blob();
     }
     throw appError(m.asterImportOnshapeFailed());
 }
@@ -79,11 +71,11 @@ async function exported(
 function buildInWorker(
     { name, step }: Pick<ImportRequest, "name" | "step">,
     onProgress: (progress: ImportProgress) => void
-): Promise<ImportedRobot> {
+): Promise<UploadedRobot> {
     const worker = new Worker(new URL("./import-worker.ts", import.meta.url), {
         type: "module"
     });
-    return new Promise<ImportedRobot>((resolve, reject) => {
+    return new Promise<UploadedRobot>((resolve, reject) => {
         worker.onmessage = ({ data }: MessageEvent<ImportReply>) => {
             if ("stage" in data) {
                 onProgress(data.stage);
@@ -103,42 +95,4 @@ function buildInWorker(
         const request: ImportRequest = { name, step, libraryUrl: LIBRARY_PATH };
         worker.postMessage(request);
     }).finally(() => worker.terminate());
-}
-
-/** As `assembly publish` does, with the robot's own key. */
-async function publish(
-    { manifest, source, files }: ImportedRobot,
-    uploadKey: string
-): Promise<void> {
-    const send = async (method: string, path: string, body: BodyInit) => {
-        const isJson = typeof body === "string";
-        const response = await fetch(`/api/aster-upload/${path}`, {
-            method,
-            headers: {
-                Authorization: `Bearer ${uploadKey}`,
-                "Content-Type": isJson
-                    ? "application/json"
-                    : "application/octet-stream"
-            },
-            body
-        });
-        return checked(response);
-    };
-    const asked = JSON.stringify({ files: [...files.keys()] });
-    const response = await send("POST", "missing", asked);
-    const { missing } = (await response.json()) as MissingFilesOut;
-    const inTurn = takeTurns(UPLOADS_AT_ONCE);
-    await Promise.all(
-        missing.map((hash) =>
-            inTurn(() => send("PUT", `files/${hash}`, files.get(hash)!))
-        )
-    );
-    const version: PublishIn = { ...manifest, source };
-    await send("POST", "publish", JSON.stringify(version));
-}
-
-async function checked(response: Response): Promise<Response> {
-    if (response.ok) return response;
-    const body: unknown = await response.json().catch(() => undefined);
-    throw fromApiErrorBody(body);
 }

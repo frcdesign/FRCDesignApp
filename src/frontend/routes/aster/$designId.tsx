@@ -8,6 +8,7 @@ import {
     PageLoading,
     PageNotice
 } from "../../components/app-notice";
+import { useAgentJobs } from "../../features/aster/agent/agent-jobs";
 import { HostedRobot } from "../../features/aster/components/hosted-robot";
 import { SignInNotice } from "../../features/aster/components/sign-in-notice";
 import { useDesignPushes, useDesignQuery } from "../../features/aster/queries";
@@ -48,7 +49,9 @@ function RobotPage(): ReactNode {
         Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
     useDesignPushes(designId);
-    useAiChanges(designId, designQuery.data?.canComment ?? false);
+    const { canComment = false, isExample } = designQuery.data ?? {};
+    useAiChanges(designId, canComment);
+    useAgentJobs(designId, canComment && !isExample);
     if (designQuery.isPending) {
         return <PageLoading title={m.asterRobotLoading()} />;
     }

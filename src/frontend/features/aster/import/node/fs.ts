@@ -24,8 +24,19 @@ export function writeFileSync(
     );
 }
 
+/** What's in a folder, at any depth. */
+function pathsIn(folder: string): string[] {
+    const start = folder.endsWith("/") ? folder : `${folder}/`;
+    return [...files.keys()].filter((path) => path.startsWith(start));
+}
+
 export function existsSync(path: string): boolean {
-    return files.has(path);
+    return files.has(path) || pathsIn(path).length > 0;
+}
+
+/** A file, or a folder with all that's in it. */
+export function rmSync(path: string): void {
+    for (const each of [path, ...pathsIn(path)]) files.delete(each);
 }
 
 /** Folders are only in the names of what's in them. */
@@ -33,6 +44,11 @@ export function mkdirSync(): undefined {
     return undefined;
 }
 
-export function readdirSync(): string[] {
-    return [];
+export function readdirSync(folder: string): string[] {
+    const from = folder.replace(/\/$/, "").length + 1;
+    return [
+        ...new Set(
+            pathsIn(folder).map((path) => path.slice(from).split("/")[0])
+        )
+    ];
 }

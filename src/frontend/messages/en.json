@@ -1930,6 +1930,8 @@
     "asterVersionViewing": "You're viewing {name}.",
     "asterVersionBack": "Back to current",
     "asterRetry": "Retry",
+    "asterAiChecking": "AI is checking a change",
+    "asterAiPublishing": "AI is publishing a change",
     "asterAiChanged": "AI changed this robot",
     "asterSeeChanges": "See changes",
     "asterUndoChange": "Undo this change",

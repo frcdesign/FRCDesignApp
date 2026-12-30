@@ -28,6 +28,8 @@
     "exclude": [
         "src/frontend/**/*.test.ts",
         "src/frontend/**/*.test.tsx",
-        "src/frontend/features/aster/import/import-worker.ts"
+        "src/frontend/features/aster/import/import-worker.ts",
+        "src/frontend/features/aster/agent/agent-worker.ts",
+        "src/frontend/features/aster/agent/saved-models.ts"
     ]
 }

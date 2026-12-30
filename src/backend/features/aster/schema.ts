@@ -18,6 +18,7 @@ import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { teams } from "../../db/schema";
 import type { ProposalStatus, DesignManifest, DesignSource } from "./contract";
+import type { JobAnswer, JobRequest } from "./jobs-contract";
 
 /** A robot hosted for a team, or a proposal for one. A robot's files, and its proposals', are in R2 under its id; see `files.ts`. */
 export const designs = sqliteTable(
@@ -192,4 +193,30 @@ export const designMethods = sqliteTable(
         index("design_methods_design_idx").on(t.designId),
         index("design_methods_topic_idx").on(t.topic)
     ]
+);
+
+/** What an agent asked of its person's open tab, kept an hour; see `jobs.ts`. */
+export const designJobs = sqliteTable(
+    "design_jobs",
+    {
+        id: text("id")
+            .primaryKey()
+            .$defaultFn(() => crypto.randomUUID()),
+        designId: text("design_id")
+            .notNull()
+            .references(() => designs.id, { onDelete: "cascade" }),
+        // Whoever connected the agent, and whose tab does it.
+        userId: text("user_id").notNull(),
+        createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+        request: text("request", { mode: "json" })
+            .$type<JobRequest>()
+            .notNull(),
+        // When a tab last said it's on it. Null until one takes it.
+        beatAt: integer("beat_at", { mode: "timestamp_ms" }),
+        // How many times a tab took it.
+        tries: integer("tries").notNull().default(0),
+        // Null until it's done.
+        answer: text("answer", { mode: "json" }).$type<JobAnswer>()
+    },
+    (t) => [index("design_jobs_design_idx").on(t.designId, t.userId)]
 );
