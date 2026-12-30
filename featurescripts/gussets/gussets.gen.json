@@ -522,6 +522,39 @@
           "partNumber": "REV-21-2804",
           "url": "https://www.revrobotics.com/ION-Motor-Brackets/",
           "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "plateType": "MOTOR"
+          },
+          "name": "Motor Megaplate (#10, 0.157\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0035",
+          "url": "https://www.thethriftybot.com/products/qty-2-thrifty-motor-megaplate",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "plateType": "BEARING"
+          },
+          "name": "Bearing Megaplate (#10, 0.157\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0042",
+          "url": "https://www.thethriftybot.com/products/qty-2-thrifty-bearing-megaplate",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "plateType": "BEARING_PAIR"
+          },
+          "name": "2\" Vertical Mount Plate (#10, 0.157\" Thick)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0102",
+          "url": "https://www.thethriftybot.com/products/qty-2-2-inch-vertical-mount-plate",
+          "material": "Aluminum - 6061"
         }
       ]
     },

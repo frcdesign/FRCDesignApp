@@ -32,11 +32,12 @@ Dialog
 
 Motor plate
 ===========
-A flat plate that mounts a motor on box tube.
+A flat plate that mounts a motor or a bearing on box tube.
 FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP | ThriftyBot | REV
+    Type: Motor | Bearing | Two bearings
 
 MAX Pattern plate
 =================

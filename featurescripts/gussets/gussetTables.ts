@@ -74,6 +74,9 @@ const SPLINE_BRACKETS = {
 };
 export const SplineBracketType = new Enum("SplineBracketType", Object.keys(SPLINE_BRACKETS), SPLINE_BRACKETS);
 
+const PLATES = { MOTOR: "Motor", BEARING: "Bearing", BEARING_PAIR: "Two bearings" };
+export const PlateType = new Enum("PlateType", Object.keys(PLATES), PLATES);
+
 /** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_5052: "Aluminum - 5052", ALUMINUM_6063: "Aluminum - 6063" };
 type Material = keyof typeof MATERIALS;
@@ -99,9 +102,11 @@ export interface Gusset extends Part {
     /** A slot along an arc about the corner hole, for a second screw at any angle in between, in degrees */
     slot?: { radius: number; from: number; to: number };
 }
-/** Its motor's center is its corner hole, `center` across. */
+/** Its motor's or bearing's center is its corner hole, `center` across. */
 export interface MotorPlate extends Gusset {
     center: number;
+    /** Where a second one, as wide, is */
+    second?: Point;
     /** Holes that open into it, so take no mark */
     openHoles: { hole: number; at: readonly Point[] };
     metricHoles: readonly { size: "M3" | "M4"; hole: number; at: readonly Point[] }[];
@@ -273,9 +278,28 @@ const GUSSETS = [
 const onCircle = (diameter: number, angles: readonly number[]): Point[] =>
     angles.map((angle) => at((diameter / 2) * Math.cos((angle * Math.PI) / 180), (diameter / 2) * Math.sin((angle * Math.PI) / 180)));
 
+/** The Thrifty Bot's 4 mm plates, from their STEP files. Its two megaplates share an outline and two rows of holes for a tube. */
+const thriftyPlate = (type: string, partNumber: string, name: string, plate: Pick<MotorPlate, "center" | "corners" | "holes"> & Partial<MotorPlate>): { key: Key; part: MotorPlate } => ({
+    key: ["THRIFTYBOT", type],
+    part: {
+        partNumber,
+        name: `${name} (#10, 0.157" Thick)`,
+        material: "ALUMINUM",
+        black: true,
+        screw: "NO_10",
+        hole: 5 / 25.4,
+        thickness: 4 / 25.4,
+        openHoles: { hole: 3.4 / 25.4, at: [] },
+        metricHoles: [],
+        ...plate
+    }
+});
+const MEGAPLATE_CORNERS = ([[-1, -2.275], [1, -2.275], [1, 0.225], [0.8677, 0.975], [-0.8677, 0.975], [-1, 0.225]] as const).map(([x, y]): Corner => [x, y, 3 / 25.4]);
+const MEGAPLATE_ROWS = [-1.775, -1.275].flatMap((y) => Array.from({ length: 7 }, (_, index) => at(index / 4 - 0.75, y)));
+
 const MOTOR_PLATES: { key: Key; part: MotorPlate }[] = [
     {
-        key: ["WCP"],
+        key: ["WCP", "MOTOR"],
         part: {
             partNumber: "WCP-1410",
             name: 'Universal Motor Plate (#10, 0.118" Thick)',
@@ -294,7 +318,7 @@ const MOTOR_PLATES: { key: Key; part: MotorPlate }[] = [
         }
     },
     {
-        key: ["REV"],
+        key: ["REV", "MOTOR"],
         part: {
             partNumber: "REV-21-2804",
             name: 'Universal Motor Bracket (#10, 0.188" Thick)',
@@ -316,7 +340,30 @@ const MOTOR_PLATES: { key: Key; part: MotorPlate }[] = [
                 { size: "M4", hole: 4.5 / 25.4, at: onCircle(29 / 25.4, [60, 240]) }
             ]
         }
-    }
+    },
+    // Its STEP file still has #8 holes for its tube, which its page says are #10 since January 2025
+    thriftyPlate("MOTOR", "TTB-0035", "Motor Megaplate", {
+        hole: 0.201,
+        corners: MEGAPLATE_CORNERS,
+        holes: [...onCircle(2, [45, 225]), ...MEGAPLATE_ROWS],
+        center: 0.874,
+        openHoles: { hole: 3.4 / 25.4, at: onCircle(24.9 / 25.4, [0, 180]) },
+        metricHoles: [
+            { size: "M3", hole: 3.4 / 25.4, at: onCircle(32 / 25.4, [30, 90, 150, 210, 270, 330]) },
+            { size: "M4", hole: 4.5 / 25.4, at: [...onCircle(29 / 25.4, [120, 300]), ...onCircle(2, [135, 315])] }
+        ]
+    }),
+    thriftyPlate("BEARING", "TTB-0042", "Bearing Megaplate", {
+        corners: MEGAPLATE_CORNERS,
+        holes: [...onCircle(2, [45, 135, 225, 315]), at(-0.74, 0), at(0.74, 0), ...MEGAPLATE_ROWS],
+        center: 1.1254
+    }),
+    thriftyPlate("BEARING_PAIR", "TTB-0102", '2" Vertical Mount Plate', {
+        corners: [[-1, -1.25, 0.25], [3, -1.25, 0.25], [3, 1.25, 0.25], [-1, 1.25, 0.25]],
+        holes: [...[0, 2].flatMap((x) => onCircle(1.875, [45, 135, 225, 315]).map(([dx, dy]) => at(x + dx, dy))), ...[-0.5, 0, 0.5, 1.5, 2, 2.5].flatMap((x) => [at(x, -1), at(x, 1)])],
+        center: 1.126,
+        second: [2, 0]
+    })
 ];
 
 // REV's MAXSpline plates and brackets: the first cutout is at the origin
@@ -489,7 +536,7 @@ const SPECS = {
         feature: "libraryMotorPlate",
         tab: "Motor plate",
         parts: table<MotorPlate>(MOTOR_PLATES),
-        inputs: { vendor: ["Vendor", GussetVendor, "WCP"] }
+        inputs: { vendor: ["Vendor", GussetVendor, "WCP"], plateType: ["Type", PlateType, "MOTOR"] }
     },
     maxPatternPlate: {
         feature: "libraryMaxPatternPlate",
@@ -594,6 +641,7 @@ const gussetFields = (key: Key, part: Gusset, others: Record<string, string> = {
 const motorPlateFields = (key: Key, part: MotorPlate): string =>
     gussetFields(key, part, {
         center: String(part.center),
+        ...(part.second === undefined ? {} : { second: list(part.second) }),
         openHoles: fsFields({ hole: String(part.openHoles.hole), at: list(part.openHoles.at.map(list)) }),
         metricHoles: list(part.metricHoles.map((each) => fsFields({ size: string(each.size), hole: String(each.hole), at: list(each.at.map(list)) })))
     });
@@ -646,6 +694,7 @@ export const CONTENTS = [
     BracketType,
     MaxPatternPositions,
     SplineBracketType,
+    PlateType,
     new Code(`/** The pillow block's lettering, from its cutout's middle. */\nexport const PILLOW_BLOCK_LABEL = ${PILLOW_BLOCK_DECAL.placement()};`),
     new Code(`/** REV's MAXSpline cutout, a tooth along X, in inches. */\nexport const MAX_SPLINE = ${splineLoop()};`),
     partsTable("GUSSETS", "The gussets each vendor sells, by the gusset feature's parameters in order, in inches.", SPECS.gusset, (key, part) => gussetFields(key, part)),

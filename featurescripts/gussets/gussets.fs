@@ -47,25 +47,29 @@ export const libraryGusset = defineFeature(function(context is Context, id is Id
     });
 
 annotation { "Feature Type Name" : "Motor plate",
-        "Feature Type Description" : "A flat plate that mounts a motor on box tube." ~ CREDIT }
+        "Feature Type Description" : "A flat plate that mounts a motor or a bearing on box tube." ~ CREDIT }
 export const libraryMotorPlate = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
         annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.vendor is GussetVendor;
+
+        annotation { "Name" : "Type", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.plateType is PlateType;
     }
     {
-        const motorPlate = chosenPart(MOTOR_PLATES, definition, ["vendor"]);
+        const motorPlate = chosenPart(MOTOR_PLATES, definition, ["vendor", "plateType"]);
         var holes = mapArray(motorPlate.holes, point => clearanceHole(motorPlate, Z_DIRECTION, point, motorPlate.thickness, 0));
         for (var each in motorPlate.metricHoles)
         {
             holes = concatenateArrays([holes, mapArray(each.at, point => clearanceHole(each, Z_DIRECTION, point, motorPlate.thickness, 0))]);
         }
         const open = mapArray(motorPlate.openHoles.at, point => cylinder(Z_DIRECTION, point, motorPlate.openHoles.hole, 0, motorPlate.thickness));
-        const center = cylinder(Z_DIRECTION, [0, 0], motorPlate.center, -OVERRUN, motorPlate.thickness + OVERRUN);
+        const centers = mapArray(motorPlate.second == undefined ? [[0, 0]] : [[0, 0], motorPlate.second], point =>
+                cylinder(Z_DIRECTION, point, motorPlate.center, -OVERRUN, motorPlate.thickness + OVERRUN));
         buildPiece(context, id + "piece", finish(motorPlate), [
                     [prism(Z_DIRECTION, 0, motorPlate.thickness, [roundedLoop(motorPlate.corners, motorPlate.radii)])],
-                    append(through(concatenateArrays([holes, open])), center)
+                    concatenateArrays([through(concatenateArrays([holes, open])), centers])
                 ]);
         finishPart(context, id, motorPlate, holes);
     });
