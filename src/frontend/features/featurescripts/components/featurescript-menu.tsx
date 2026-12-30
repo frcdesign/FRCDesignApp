@@ -16,6 +16,7 @@ import { RequireSignIn } from "../../auth/components/require-access";
 import { useExampleUrl } from "../queries";
 import { AutoAssemblyNotice } from "./auto-assembly-notice";
 import { FeatureScriptAddButton } from "./featurescript-add-button";
+import { FeatureScriptDialog } from "./featurescript-dialog";
 import { FeatureScriptStatus } from "./featurescript-status";
 import { FeatureScriptMenuItems } from "./featurescript-menu-items";
 import { MenuButton } from "../../../components/app-menu";
@@ -77,6 +78,7 @@ export function FeatureScriptMenu(props: FeatureScriptMenuProps): ReactNode {
                 {feature.autoAssembly && (
                     <AutoAssemblyNotice onOpen={modal.close} />
                 )}
+                <FeatureScriptDialog featureType={feature.featureType} />
                 <FeatureScriptTips featureType={feature.featureType} />
             </AppModalBody>
             <AppModalFooter>

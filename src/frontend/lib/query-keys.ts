@@ -202,6 +202,10 @@ export function featureScriptFavoritesQueryKey() {
     return ["featurescripts", "favorites"];
 }
 
+export function featureScriptDialogQueryKey(featureType: string) {
+    return ["featurescripts", "dialog", featureType];
+}
+
 export function featureScriptStatsQueryKey() {
     return ["featurescripts", "stats"];
 }

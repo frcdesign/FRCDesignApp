@@ -1254,6 +1254,8 @@
     "featureScriptsAutoAssembly": "Auto Assembly can place its parts.",
     "featureScriptsAutoAssemblyTitle": "Auto assembly enabled",
     "featureScriptsAutoAssemblyDescription": "This FeatureScript can define parts that can be placed automatically in an assembly using the Assemble FeatureScript parts button in the Auto Assembly tab.",
+    "featureScriptsParameters": "Parameters",
+    "featureScriptsParametersFailed": "Failed to load the parameters.",
     "featureScriptsTips": "Tips",
     "featureScriptsFrameNinePointsTitle": "Move the frame",
     "featureScriptsFrameNinePoints": "Click one of its nine points.",

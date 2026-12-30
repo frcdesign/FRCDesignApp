@@ -306,11 +306,34 @@ function replaceFirst(text: string, find: string, replacement: string): string {
 
 /** A dialog, in a frame of its own (its styles are Onshape's), drawn by `script` in `shell`, opening at `settings`. */
 function frame(label: string, shell: string, script: string, settings: Readonly<Record<string, string>>): string {
-    let page = shell.replaceAll("\0", "");
+    return `<iframe class="dialog-frame" title="${htmlEscape(label)}" srcdoc="${htmlEscape(dialogDocument(shell, script, settings), true)}"></iframe>\n`;
+}
+
+/** A dialog's page, for a frame: it posts its parent its height, as `fsAuditHeight`, and what's set in it, as `fsChosen`. */
+function dialogDocument(shell: string, script: string, settings: Readonly<Record<string, string>>): string {
+    const page = shell.replaceAll("\0", "");
     const open = `const OPEN_SETTINGS = ${safe(JSON.stringify(settings))};`;
-    page = replaceFirst(page, "</body>", `<script>${script}\n${safe(DIALOG_PAGE_SCRIPT)}\n${open}\n${DIALOG_SCRIPT}</script></body>`);
-    page = replaceFirst(page, "<style>", "<style>" + DIALOG_STYLE);
-    return `<iframe class="dialog-frame" title="${htmlEscape(label)}" srcdoc="${htmlEscape(page, true)}"></iframe>\n`;
+    return replaceFirst(
+        replaceFirst(page, "</body>", `<script>${script}\n${safe(DIALOG_PAGE_SCRIPT)}\n${open}\n${DIALOG_SCRIPT}</script></body>`),
+        "<style>",
+        "<style>" + DIALOG_STYLE
+    );
+}
+
+/**
+ * A feature's working dialog alone, for FRCDesignApp to show in a frame (scripts/featurescript-dialogs.ts): the audit
+ * page's, without the UI hints its tooltips tell a feature's author.
+ */
+export function featureDialogDocument(config: Config, project: Project, path: string, feature: string, theme: string): string {
+    return project.snapshot(() => {
+        const [rendered] = renderFeature(project, config.stdDir, path, feature, new Map(), { theme });
+        const [data, conditions] = dialogData(project, config.stdDir, path, feature, theme);
+        for (const parameter of data.parameters.values()) {
+            parameter.tip = parameter.tip.replace(/ data-tip-hints='[^']*'/, "");
+        }
+        const shell = replaceFirst(splitPage(rendered)[0], "</head>", `<style>${APP_DIALOG_STYLE}</style></head>`);
+        return dialogDocument(shell, pageScript(data, conditions), {});
+    });
 }
 
 /** A script, safe in a page's script element. */
@@ -348,6 +371,15 @@ const DIALOG_STYLE = `
 #feature-dialog .ns-parameter-list { overflow: visible; }
 /* By touch, typed values' fields are taller, to tap */
 @media (pointer: coarse) { #feature-dialog .os-param-number { min-height: 34px; } }
+`;
+
+/** On the app's own background, in its color scheme */
+const APP_DIALOG_STYLE = `
+html { color-scheme: light; }
+html[data-os-theme="dark"] { color-scheme: dark; }
+html, body { background: transparent !important; }
+html[data-os-theme] body { padding: 4px; }
+#feature-dialog { margin-inline: auto; }
 `;
 
 /** The page's glue (audit-dialog.js): clicks set settings, and the dialog is drawn again (`renderList`) */

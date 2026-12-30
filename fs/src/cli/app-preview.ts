@@ -80,7 +80,13 @@ export async function appPage(root: string, entry: string): Promise<{ page: stri
                 strategy: ["baseLocale"],
                 emitTsDeclarations: true
             }),
-            react()
+            react(),
+            {
+                // The app's build adds them (scripts/featurescript-dialogs.ts); these pages list no FeatureScripts
+                name: "no-featurescript-dialogs",
+                resolveId: (id: string) => (id === "virtual:featurescript-dialogs" ? "\0" + id : undefined),
+                load: (id: string) => (id === "\0virtual:featurescript-dialogs" ? "export default {};" : undefined)
+            }
         ],
         build: {
             write: false,
