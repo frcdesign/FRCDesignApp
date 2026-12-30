@@ -1,8 +1,13 @@
 import { env } from "cloudflare:workers";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AccessLevel } from "./access-level";
 import { createTestApp, jsonRequest, resetDb } from "../../../__test_utils__";
+import { eq } from "drizzle-orm";
+import { createApp } from "../../app";
 import { getDb } from "../../db/client";
+import type { Account } from "../accounts/contract";
+import { accounts, signInCodes } from "../accounts/schema";
+import { productionAuth } from "./request-auth";
 
 const db = getDb(env.DB);
 
@@ -24,6 +29,7 @@ describe("GET /access-data", () => {
         expect(await res.json()).toEqual({
             maxAccessLevel: AccessLevel.EDITOR,
             signedIn: true,
+            canSignInByEmail: true,
             seenHints: []
         });
     });
@@ -44,6 +50,7 @@ describe("GET /access-data", () => {
         expect(await res.json()).toEqual({
             maxAccessLevel: AccessLevel.USER,
             signedIn: false,
+            canSignInByEmail: true,
             seenHints: []
         });
     });
@@ -281,5 +288,166 @@ describe("GET /auth/callback", () => {
         expect(to.pathname).toBe("/sign-in-error");
         expect(to.searchParams.get("error")).toBe("invalid_scope");
         expect(to.searchParams.has("redirectUrl")).toBe(false);
+    });
+});
+
+describe("signing in by email", () => {
+    const EMAIL = "student@school.org";
+    const send = vi.fn();
+    const emailEnv = { ...env, EMAIL: { send } };
+    const realApp = createApp(productionAuth);
+
+    beforeEach(async () => {
+        await db.delete(signInCodes);
+        await db.delete(accounts);
+        send.mockReset().mockResolvedValue({ messageId: "1" });
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    function request(
+        method: string,
+        path: string,
+        body?: unknown,
+        cookie?: string
+    ) {
+        const init = jsonRequest(method, body);
+        return realApp.request(
+            `/api${path}`,
+            {
+                ...init,
+                headers: {
+                    ...init.headers,
+                    ...(cookie && { Cookie: cookie })
+                }
+            },
+            emailEnv
+        );
+    }
+
+    /** The code emailed. */
+    async function sendCode(email = EMAIL): Promise<string> {
+        const res = await request("POST", "/account/sign-in-code", { email });
+        expect(res.status).toBe(204);
+        const [{ to, subject }] = send.mock.lastCall as [
+            { to: string; subject: string }
+        ];
+        expect(to).toBe(email.toLowerCase());
+        return /^\d{6}/.exec(subject)![0];
+    }
+
+    const wrong = (code: string) => (code === "000000" ? "000001" : "000000");
+
+    async function signIn(email = EMAIL) {
+        const res = await request("POST", "/account/sign-in", {
+            email,
+            code: await sendCode(email)
+        });
+        expect(res.status).toBe(200);
+        const cookie = res.headers.get("Set-Cookie")!.split(";")[0];
+        return { account: await res.json<Account>(), cookie };
+    }
+
+    it("signs the address in to one account, however it's typed", async () => {
+        const { account, cookie } = await signIn();
+        expect(account).toMatchObject({ email: EMAIL, name: "" });
+        await request("PUT", "/account", { name: "Sam" }, cookie);
+        const res = await request(
+            "GET",
+            "/access-data/library/frc-design-lib",
+            undefined,
+            cookie
+        );
+        expect(await res.json()).toMatchObject({
+            maxAccessLevel: AccessLevel.USER,
+            signedIn: false,
+            account: { email: EMAIL, name: "Sam" }
+        });
+        await db.delete(signInCodes);
+        const again = await signIn("Student@School.org");
+        expect(again.account).toMatchObject({ id: account.id, name: "Sam" });
+    });
+
+    it("opens Aster and teams, and nothing that needs Onshape", async () => {
+        const { cookie } = await signIn();
+        const status = async (method: string, path: string, body?: unknown) =>
+            (await request(method, path, body, cookie)).status;
+        expect(await status("GET", "/teams/context")).toBe(200);
+        expect(await status("GET", "/agents")).toBe(200);
+        expect(
+            await status("POST", "/teams/register", { documentId: "a" })
+        ).toBe(401);
+        expect(await status("GET", "/saved-parts/library/frc-design-lib")).toBe(
+            401
+        );
+    });
+
+    it("spends a code once", async () => {
+        const code = await sendCode();
+        const body = { email: EMAIL, code };
+        const attempt = async () =>
+            (await request("POST", "/account/sign-in", body)).status;
+        expect(await attempt()).toBe(200);
+        expect(await attempt()).toBe(400);
+    });
+
+    it("stops taking a code after five wrong ones, or ten minutes", async () => {
+        const code = await sendCode();
+        const attempt = async (code: string) =>
+            (await request("POST", "/account/sign-in", { email: EMAIL, code }))
+                .status;
+        for (let i = 0; i < 5; i++) await attempt(wrong(code));
+        expect(await attempt(code)).toBe(400);
+
+        await db.delete(signInCodes);
+        const late = await sendCode();
+        await db
+            .update(signInCodes)
+            .set({ sentAt: new Date(Date.now() - 11 * 60 * 1000) });
+        expect(await attempt(late)).toBe(400);
+    });
+
+    it("limits how many codes an address is sent", async () => {
+        await sendCode();
+        const again = () =>
+            request("POST", "/account/sign-in-code", { email: EMAIL });
+        expect((await again()).status).toBe(429);
+        for (let i = 0; i < 9; i++) {
+            await db
+                .update(signInCodes)
+                .set({ sentAt: new Date(Date.now() - 60 * 60 * 1000) });
+            await sendCode();
+        }
+        await db
+            .update(signInCodes)
+            .set({ sentAt: new Date(Date.now() - 60 * 60 * 1000) });
+        expect((await again()).status).toBe(429);
+    });
+
+    it("signs a deleted account out everywhere", async () => {
+        const { account, cookie } = await signIn();
+        const { status } = await request(
+            "DELETE",
+            "/account",
+            undefined,
+            cookie
+        );
+        expect(status).toBe(204);
+        expect(
+            await db.select().from(accounts).where(eq(accounts.id, account.id))
+        ).toHaveLength(0);
+        // As another browser's session would be, which nothing deletes
+        await env.KV.put(
+            "account-session:other",
+            JSON.stringify({ accountId: account.id })
+        );
+        const res = await request(
+            "GET",
+            "/teams/context",
+            undefined,
+            `${SESSION_COOKIE}=other`
+        );
+        expect(res.status).toBe(401);
     });
 });

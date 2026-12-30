@@ -559,6 +559,30 @@ export function trackAster(
     });
 }
 
+/** A team created, or joined by its link, by one of its members. */
+export function trackTeam(
+    c: AppContext,
+    type: EventType.TEAM_CREATE | EventType.TEAM_JOIN,
+    userId: string,
+    teamId: string
+): Promise<void> {
+    return runInBackground(c, "record a team", async () => {
+        await record(
+            c.env,
+            {
+                ...eventCore(type, null, userId, teamId),
+                ...NO_ELEMENT,
+                ...NOT_A_USE,
+                ...NOT_A_VERSION_RUN,
+                ...NOT_A_REPORT,
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
+            },
+            []
+        );
+    });
+}
+
 /** Batched so neither half lands without the other. */
 function record(
     env: TrackingBindings,

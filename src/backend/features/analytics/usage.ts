@@ -43,7 +43,11 @@ export enum EventType {
     /** A proposal for a hosted robot made by an AI agent, closed or reopened. Not a use. */
     ASTER_PROPOSAL = "aster_proposal",
     /** A proposal merged into its robot. Not a use. */
-    ASTER_MERGE = "aster_merge"
+    ASTER_MERGE = "aster_merge",
+    /** A team somebody created to invite people to. Not a use. */
+    TEAM_CREATE = "team_create",
+    /** Someone joining a team by its link. Not a use. */
+    TEAM_JOIN = "team_join"
 }
 
 /** A use is an insert or a download: each counts toward a part's usage. */

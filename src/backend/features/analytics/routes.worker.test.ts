@@ -88,6 +88,7 @@ function anonymousGet(path: string) {
         getOnshapeApi: () => Promise.reject(new Error("no session")),
         getUserId: () => Promise.reject(new Error("no session")),
         getUserName: () => Promise.resolve(undefined),
+        getAccount: () => Promise.resolve(undefined),
         getAccessLevel: () => Promise.reject(new Error("no session")),
         // Not a throw: an anonymous caller is simply not authenticated.
         isAuthenticated: () => Promise.resolve(false)

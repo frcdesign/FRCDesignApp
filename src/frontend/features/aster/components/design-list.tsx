@@ -29,7 +29,8 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { formatMass } from "../../assemblies/format-mass";
-import { useNeedsSignIn } from "../../auth/access-level";
+import { useNeedsIdentity } from "../../auth/access-level";
+import { openCreateTeam } from "../../teams/open-create-team";
 import { useTeamContextQuery } from "../../teams/queries";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useDesignsQuery } from "../queries";
@@ -39,7 +40,7 @@ const PICTURE_HEIGHT = 200;
 
 /** Your teams' robots, then the examples, then everyone's public ones. Signed out, only the examples. */
 export function DesignList(): ReactNode {
-    const needsSignIn = useNeedsSignIn();
+    const needsSignIn = useNeedsIdentity();
     const designsQuery = useDesignsQuery();
     const teamsQuery = useTeamContextQuery();
     if (designsQuery.isPending || (teamsQuery.isPending && !needsSignIn)) {
@@ -76,6 +77,14 @@ export function DesignList(): ReactNode {
                         icon={<RobotIcon size={IconSize.SECTION} />}
                         title={m.asterNoTeam()}
                         description={m.asterNoTeamDescription()}
+                        action={
+                            <Button
+                                leftSection={<PlusIcon />}
+                                onClick={openCreateTeam}
+                            >
+                                {m.teamCreate()}
+                            </Button>
+                        }
                     />
                 ) : mine.length === 0 ? (
                     <SectionNotice

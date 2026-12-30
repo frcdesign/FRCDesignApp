@@ -1,8 +1,9 @@
 /** Reads and writes of who is on which team, and what each document's organization is. */
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import {
     firstTeams,
+    teamInvitedMembers,
     teamMembers,
     teamOrganizations,
     teams
@@ -103,6 +104,7 @@ export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
                       id: found.team.id,
                       first: found.first,
                       role: membership.role,
+                      isInvited: membership.isInvited,
                       settings: toSettings(found.team)
                   }
               ]
@@ -112,8 +114,22 @@ export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
 
 export function getMemberships(db: Db, userId: string) {
     return db
-        .select({ teamId: teamMembers.teamId, role: teamMembers.role })
+        .select({
+            teamId: teamMembers.teamId,
+            role: teamMembers.role,
+            isInvited:
+                sql<boolean>`${teamInvitedMembers.userId} is not null`.mapWith(
+                    Boolean
+                )
+        })
         .from(teamMembers)
+        .leftJoin(
+            teamInvitedMembers,
+            and(
+                eq(teamInvitedMembers.teamId, teamMembers.teamId),
+                eq(teamInvitedMembers.userId, teamMembers.userId)
+            )
+        )
         .where(eq(teamMembers.userId, userId))
         .orderBy(desc(teamMembers.lastSeenAt))
         .all();

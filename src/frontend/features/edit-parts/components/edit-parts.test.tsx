@@ -36,7 +36,10 @@ import { openEditMenu } from "../open-edit-menu";
 import { openAssembleDialog } from "../../auto-assembly/open-assemble-dialog";
 import { EditMenuContent } from "./edit-menu";
 
-vi.mock("../../auth/access-level", () => ({ useIsSignedIn: () => true }));
+vi.mock("../../auth/access-level", () => ({
+    useIsSignedIn: () => true,
+    useIsIdentified: () => true
+}));
 vi.mock("../open-edit-menu", () => ({ openEditMenu: vi.fn() }));
 vi.mock("../../auto-assembly/open-assemble-dialog", () => ({
     openAssembleDialog: vi.fn()

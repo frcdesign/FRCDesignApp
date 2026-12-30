@@ -11,7 +11,7 @@ import { validate } from "../../lib/validate";
 import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
-import { isSignedIn } from "../auth/request-auth";
+import { isIdentified } from "../auth/request-auth";
 import { getRole } from "../teams/store";
 import {
     type CreateDesignIn,
@@ -55,7 +55,7 @@ const nameType = z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH);
 /** GET /api/designs — only the examples for somebody signed out. */
 asterRoutes.get("/designs", async (c) => {
     const examples = (await getExamples(c)).map(toExampleSummary);
-    const robots = (await isSignedIn(c))
+    const robots = (await isIdentified(c))
         ? await listDesigns(getDb(c.env.DB), await c.var.getUserId())
         : { mine: [], shared: [] };
     return c.json({ ...robots, examples } satisfies DesignsOut);
@@ -104,7 +104,7 @@ asterRoutes.get(designRoute(), requireViewerOrExampleMiddleware, async (c) => {
         await trackAster(
             c,
             EventType.ASTER_OPEN,
-            (await isSignedIn(c))
+            (await isIdentified(c))
                 ? await c.var.getUserId()
                 : SIGNED_OUT_USER_ID,
             undefined

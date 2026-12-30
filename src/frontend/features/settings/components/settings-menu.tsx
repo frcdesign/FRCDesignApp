@@ -27,6 +27,7 @@ import {
     RequireAccessLevel,
     RequireSignIn
 } from "../../auth/components/require-access";
+import { AccountSettings } from "../../accounts/components/account-settings";
 import { startSignOut } from "../../auth/sign-out";
 import {
     SectionId,
@@ -173,6 +174,7 @@ function UserSettings(): ReactNode {
                     </InputRow>
                 </RequireSignIn>
             )}
+            <AccountSettings />
         </Stack>
     );
 }

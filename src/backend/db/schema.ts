@@ -462,7 +462,7 @@ export const teamMembers = sqliteTable(
             .notNull()
             .references(() => teams.id, { onDelete: "cascade" }),
         userId: text("user_id").notNull(),
-        // Synced from Onshape: the union of its organizations' rosters, and its admin team.
+        // What `applyRosters` makes of its organizations' rosters, its admin team and those invited.
         role: text("role").$type<TeamRole>().notNull(),
         joinedAt: integer("joined_at", { mode: "timestamp_ms" }).notNull(),
         // Their latest launch from one of its organizations' documents, or when they joined; orders their teams.
@@ -473,6 +473,36 @@ export const teamMembers = sqliteTable(
         index("team_members_user_idx").on(t.userId)
     ]
 );
+
+/** Someone who joined by the team's link or created it, which no sync from Onshape changes. */
+export const teamInvitedMembers = sqliteTable(
+    "team_invited_members",
+    {
+        teamId: text("team_id")
+            .notNull()
+            .references(() => teams.id, { onDelete: "cascade" }),
+        userId: text("user_id").notNull(),
+        // As Onshape had it when they joined; an account's own name is shown over it.
+        name: text("name"),
+        role: text("role").$type<TeamRole>().notNull(),
+        joinedAt: integer("joined_at", { mode: "timestamp_ms" }).notNull()
+    },
+    (t) => [
+        primaryKey({ columns: [t.teamId, t.userId] }),
+        index("team_invited_members_user_idx").on(t.userId)
+    ]
+);
+
+/** The link that joins a team: one at a time, for anyone it's sent to. */
+export const teamInvites = sqliteTable("team_invites", {
+    teamId: text("team_id")
+        .primaryKey()
+        .references(() => teams.id, { onDelete: "cascade" }),
+    // Kept whole, so that an admin can copy the link again.
+    token: text("token").notNull().unique(),
+    createdBy: text("created_by").notNull(),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull()
+});
 
 /** A team's favorites: a user's favorite's shape, owned by the team. */
 export const teamFavorites = sqliteTable(

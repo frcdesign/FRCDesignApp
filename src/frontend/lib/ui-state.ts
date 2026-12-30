@@ -44,6 +44,7 @@ export enum SectionId {
     ADMIN_SETTINGS = "admin-settings",
     TESTING = "testing",
     /** The Team panel's, for a team's admins. */
+    TEAM_MEMBERS = "team-members",
     TEAM_SETTINGS = "team-settings",
     TEAM_COLORS = "team-colors",
     TEAM_ORGANIZATIONS = "team-organizations"
@@ -62,6 +63,7 @@ const OPENED_BY_DEFAULT: Record<SectionId, boolean> = {
     [SectionId.USAGE]: true,
     [SectionId.ADMIN_SETTINGS]: true,
     [SectionId.TESTING]: false,
+    [SectionId.TEAM_MEMBERS]: true,
     [SectionId.TEAM_SETTINGS]: true,
     [SectionId.TEAM_COLORS]: true,
     [SectionId.TEAM_ORGANIZATIONS]: true

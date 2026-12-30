@@ -7,8 +7,8 @@ import {
 } from "@mantine/core";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
-import { IconSize } from "../../../lib/style-constants";
-import { m } from "../../../paraglide/messages";
+import { IconSize } from "../lib/style-constants";
+import { m } from "../paraglide/messages";
 
 interface CopyFieldProps {
     label: string;

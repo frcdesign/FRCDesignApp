@@ -16,18 +16,15 @@ import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { OpenedProposal } from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
-import {
-    NavbarRow,
-    SettingsControls,
-    SignInButton
-} from "../../../components/app-navbar";
+import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
 import { useIsNarrow } from "../../../lib/layout";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import styles from "../../../lib/styles.module.css";
 import { useThemeToggle } from "../../../lib/theme-toggle";
 import { m } from "../../../paraglide/messages";
-import { useIsSignedIn, useNeedsSignIn } from "../../auth/access-level";
-import { startSignIn } from "../../auth/sign-in";
+import { useIsIdentified, useNeedsIdentity } from "../../auth/access-level";
+import { SignInButton } from "../../accounts/components/sign-in-button";
+import { useSignIn } from "../../accounts/use-sign-in";
 import { openSettingsMenu } from "../../settings/open-settings-menu";
 import { openTeamPanel } from "../../teams/open-team-panel";
 import { openProposals, openShare, openVersions } from "../open-modals";
@@ -206,15 +203,16 @@ function RobotMenu(props: RobotProps): ReactNode {
     const { data: design } = useDesignQuery(designId, link);
     const robotActions = useRobotActions(designId);
     const themeToggle = useThemeToggle();
-    const isSignedIn = useIsSignedIn();
-    const needsSignIn = useNeedsSignIn();
+    const isIdentified = useIsIdentified();
+    const needsIdentity = useNeedsIdentity();
+    const signIn = useSignIn();
     const appActions: NavbarAction[] = [
-        ...(design && needsSignIn
+        ...(design && needsIdentity
             ? [
                   {
                       label: m.asterSignInButton(),
                       icon: SignInIcon,
-                      onClick: startSignIn
+                      onClick: signIn
                   }
               ]
             : []),
@@ -223,7 +221,7 @@ function RobotMenu(props: RobotProps): ReactNode {
             icon: themeToggle.isDark ? SunIcon : MoonIcon,
             onClick: themeToggle.onClick
         },
-        ...(isSignedIn
+        ...(isIdentified
             ? [
                   {
                       label: m.teamButton(),

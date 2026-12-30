@@ -16,7 +16,8 @@ import {
     type FirstTeam,
     type MyTeam,
     type TeamAdminOut,
-    type TeamContextOut
+    type TeamContextOut,
+    type TeamMembersOut
 } from "@backend/features/teams/contract";
 import {
     createTestQueryClient,
@@ -27,12 +28,14 @@ import { useOnshapeLaunch } from "../../../lib/onshape-params";
 
 const mocks = vi.hoisted(() => ({
     apiPost: vi.fn(),
+    apiPut: vi.fn(),
     apiGet: vi.fn(() => new Promise(() => undefined))
 }));
 
 vi.mock("../../../lib/api-client", () => ({
     apiGet: mocks.apiGet,
     apiPost: mocks.apiPost,
+    apiPut: mocks.apiPut,
     apiDelete: vi.fn()
 }));
 
@@ -43,7 +46,7 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
     useLibraryId: () => LibraryId.FRC_DESIGN_LIB
 }));
 
-const { teamContextQueryKey } = await import("../queries");
+const { teamContextQueryKey, teamMembersQueryKey } = await import("../queries");
 const { TeamPanelContent } = await import("./team-panel");
 const { RegisterTeamForm } = await import("./register-team-form");
 
@@ -52,11 +55,16 @@ function team(role = TeamRole.MEMBER): MyTeam {
         id: "team-1",
         first: { program: Program.FRC, number: 254, name: "Poofs" },
         role,
+        isInvited: false,
         settings: DEFAULT_TEAM_SETTINGS
     };
 }
 
-function renderPanel(context: TeamContextOut, documentId?: string) {
+function renderPanel(
+    context: TeamContextOut,
+    documentId?: string,
+    members: TeamMembersOut = { members: [] }
+) {
     useOnshapeLaunch.setState({ documentId });
     const queryClient = createTestQueryClient();
     for (const libraryId of Object.values(LibraryId)) {
@@ -78,6 +86,7 @@ function renderPanel(context: TeamContextOut, documentId?: string) {
             }
         ]
     });
+    queryClient.setQueryData(teamMembersQueryKey("team-1"), members);
     renderWithProviders(<TeamPanelContent />, queryClient);
 }
 
@@ -133,6 +142,38 @@ describe("the Team panel", () => {
             "doc"
         );
         screen.getByRole("button", { name: "Register team" });
+    });
+
+    it("gives an admin the invite link, and each invited member's role", async () => {
+        const user = userEvent.setup();
+        mocks.apiPut.mockResolvedValue({});
+        renderPanel(
+            {
+                teams: [{ ...team(TeamRole.ADMIN), isInvited: true }],
+                current: { teamId: "team-1", source: TeamContextSource.CHOSEN }
+            },
+            undefined,
+            {
+                members: [
+                    {
+                        userId: "sam",
+                        name: "Sam",
+                        role: TeamRole.MEMBER,
+                        isYou: false
+                    }
+                ],
+                invite: { token: "secret", expiresAt: 0 }
+            }
+        );
+        expect(
+            screen.getByLabelText<HTMLInputElement>("Invite link").value
+        ).toMatch(/\/aster\/join\/secret$/);
+        screen.getByRole("button", { name: "Leave team" });
+        await user.click(screen.getByDisplayValue("Member"));
+        await user.click(await screen.findByRole("option", { name: "Admin" }));
+        expect(mocks.apiPut).toHaveBeenCalledWith("/teams/team-1/members/sam", {
+            body: { role: TeamRole.ADMIN }
+        });
     });
 
     it("lets an admin choose who edits favorites, and name a color", async () => {

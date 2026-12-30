@@ -85,6 +85,7 @@ const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
 const { VersionList } = await import("./version-list");
 const { ProposalList } = await import("./proposal-list");
+const { SignInForm } = await import("../../accounts/components/sign-in-form");
 const { ConnectAgent } = await import("../../agents/components/connect-agent");
 
 afterEach(() => {
@@ -97,6 +98,7 @@ const TEAM = {
     id: "team-1",
     first: FIRST,
     role: TeamRole.MEMBER,
+    isInvited: false,
     settings: DEFAULT_TEAM_SETTINGS
 };
 
@@ -194,6 +196,30 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     vi.mocked(window.matchMedia).mockRestore();
 });
 
+it("signs in with an emailed code, and asks a new account for its name", async () => {
+    mocks.apiPost.mockResolvedValue({ id: "a", email: "a@b.org", name: "" });
+    mocks.apiPut.mockResolvedValue({});
+    renderWithProviders(<SignInForm />, client(false));
+    screen.getByRole("button", { name: "Sign in with Onshape" });
+    await userEvent.type(screen.getByLabelText("Email"), "a@b.org");
+    await userEvent.click(
+        screen.getByRole("button", { name: "Email me a code" })
+    );
+    expect(mocks.apiPost).toHaveBeenLastCalledWith("/account/sign-in-code", {
+        body: { email: "a@b.org" }
+    });
+    await userEvent.type(await screen.findByLabelText("Code"), "123 456");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(mocks.apiPost).toHaveBeenLastCalledWith("/account/sign-in", {
+        body: { email: "a@b.org", code: "123456" }
+    });
+    await userEvent.type(await screen.findByLabelText("Your name"), "Sam");
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(mocks.apiPut).toHaveBeenCalledWith("/account", {
+        body: { name: "Sam" }
+    });
+});
+
 it("makes a robot, then shows its key and page", async () => {
     mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
     renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
@@ -234,7 +260,7 @@ it("shows the examples to somebody signed out, and asks them to sign in for the 
     });
     renderWithProviders(<DesignList />, queryClient);
     screen.getByText("Robot a");
-    screen.getByText("Sign in to Onshape to see your team's robots");
+    screen.getByText("Sign in to see your team's robots");
     screen.getByRole("button", { name: "Sign in" });
     expect(screen.queryByText(/aren't on a team/)).toBeNull();
 });

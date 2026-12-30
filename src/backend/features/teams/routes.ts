@@ -9,9 +9,12 @@ import { getApp } from "../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
 import {
+    requireIdentifiedMiddleware,
     requireOwnerMiddleware,
+    requireSignIn,
     requireSignInMiddleware
 } from "../auth/guards";
+import { isSignedIn } from "../auth/request-auth";
 import { toDayKey } from "../analytics/day";
 import { Vendor } from "../library/vendors";
 import { resolveTeamContext } from "./context";
@@ -36,7 +39,13 @@ import {
 import { getTeamRecents } from "./recents";
 import { registerOrganization } from "./register";
 import { isCompanyAdmin } from "./membership";
-import { applyRosters, readAdminTeam, syncTeam } from "./roster";
+import {
+    applyRosters,
+    readAdminTeam,
+    readRosters,
+    requireAdminLeft,
+    syncTeam
+} from "./roster";
 import { getTeamReport } from "./report";
 import {
     chosenTeamStore,
@@ -56,7 +65,7 @@ const ONSHAPE_ID = /^[0-9a-f]{24}$/;
 /** GET /api/teams/context?documentId= */
 teamRoutes.get(
     "/teams/context",
-    requireSignInMiddleware,
+    requireIdentifiedMiddleware,
     cacheMiddleware(),
     async (c) => {
         const userId = await c.var.getUserId();
@@ -72,7 +81,7 @@ teamRoutes.get(
         ]);
 
         let organization: TeamContextOut["organization"];
-        if (owner?.kind !== undefined) {
+        if (owner?.kind !== undefined && (await isSignedIn(c))) {
             const registrations = await getOrganizationRegistrations(
                 db,
                 owner.companyId
@@ -106,7 +115,7 @@ const SEARCH_LIMIT = 20;
 /** GET /api/teams/first?q=&program=: by number's leading digits, or name; every program without one. */
 teamRoutes.get(
     "/teams/first",
-    requireSignInMiddleware,
+    requireIdentifiedMiddleware,
     validate(
         "query",
         z.object({
@@ -166,7 +175,7 @@ teamRoutes.post(
 /** POST /api/teams/chosen: a team of the caller's, `personal`, or none for the default. */
 teamRoutes.post(
     "/teams/chosen",
-    requireSignInMiddleware,
+    requireIdentifiedMiddleware,
     validate("json", z.object({ teamId: z.string().min(1).optional() })),
     async (c) => {
         const { teamId } = c.req.valid("json");
@@ -287,14 +296,21 @@ teamRoutes.delete(
     async (c) => {
         const db = getDb(c.env.DB);
         const teamId = getTeamParam(c);
+        const organizationId = getRequiredParam(c, "organizationId");
+        const rosters = await readRosters(db, teamId);
+        if (rosters) {
+            requireAdminLeft({
+                ...rosters,
+                organizations: rosters.organizations.filter(
+                    ({ id }) => id !== organizationId
+                )
+            });
+        }
         await db
             .delete(teamOrganizations)
             .where(
                 and(
-                    eq(
-                        teamOrganizations.id,
-                        getRequiredParam(c, "organizationId")
-                    ),
+                    eq(teamOrganizations.id, organizationId),
                     eq(teamOrganizations.teamId, teamId)
                 )
             );
@@ -306,6 +322,7 @@ teamRoutes.delete(
 /** POST /api/teams/:teamId/sync: reads every roster and the admin team again, under the caller's session. */
 teamRoutes.post(
     teamRoute() + "/sync",
+    requireSignInMiddleware,
     requireTeamAdminMiddleware,
     async (c) => {
         const failed = await syncTeam(
@@ -337,6 +354,8 @@ teamRoutes.post(
         const db = getDb(c.env.DB);
         const teamId = getTeamParam(c);
         if (adminTeamId === undefined) {
+            const rosters = await readRosters(db, teamId);
+            if (rosters) requireAdminLeft({ ...rosters, adminTeam: undefined });
             await db
                 .update(teams)
                 .set({
@@ -346,6 +365,7 @@ teamRoutes.post(
                 })
                 .where(eq(teams.id, teamId));
         } else {
+            await requireSignIn(c);
             const api = await c.var.getOnshapeApi();
             const [team, members] = await Promise.all([
                 getTeam(api, adminTeamId),

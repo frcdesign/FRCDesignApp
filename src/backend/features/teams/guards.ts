@@ -5,7 +5,7 @@ import type { AppContext, AppContextEnv } from "../../lib/context";
 import { getDb } from "../../db/client";
 import { teams } from "../../db/schema";
 import { eq } from "drizzle-orm";
-import { requireSignIn } from "../auth/guards";
+import { requireIdentified } from "../auth/guards";
 import { TeamRole } from "./contract";
 import { getRole } from "./store";
 
@@ -32,7 +32,7 @@ export async function getCallerRole(
 
 function requireRole(roles: TeamRole[]): MiddlewareHandler<AppContextEnv> {
     return async (c, next) => {
-        await requireSignIn(c);
+        await requireIdentified(c);
         const role = await getCallerRole(c);
         if (role === undefined || !roles.includes(role)) {
             throw forbiddenError(
@@ -56,7 +56,7 @@ export const requireTeamAdminMiddleware = requireRole([TeamRole.ADMIN]);
 export const requireTeamFavoritesEditorMiddleware: MiddlewareHandler<
     AppContextEnv
 > = async (c, next) => {
-    await requireSignIn(c);
+    await requireIdentified(c);
     const role = await getCallerRole(c);
     if (role === TeamRole.ADMIN) {
         await next();

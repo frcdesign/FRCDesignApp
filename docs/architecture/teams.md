@@ -2,8 +2,8 @@
 
 ## Purpose
 
-A **team** is a FIRST robotics team, FRC or FTC, as one or more Onshape
-**organizations** registered it. An organization is an enterprise or an
+A **team** is a FIRST robotics team, FRC or FTC. Onshape **organizations**
+register one, or anybody signed in creates one, and either can invite people. An organization is an enterprise or an
 educator plan's classroom. Teams are anonymous and unverified: a team is its
 own id, which claims a FIRST number, and several teams may claim one number.
 
@@ -26,23 +26,32 @@ It is not:
 - **Library editing.** A library's admin team (see [auth.md](./auth.md)) is an
   Onshape team that decides who edits a library. Nothing here grants a library
   access level. In this document and its code, "team" means a FIRST team.
-- **An account system.** Membership and roles are synced from Onshape: an
-  organization's people are the team's members, and its admins the team's
-  admins, unless the team names an Onshape team as its admin team. Nobody
-  edits them here.
-- **A member list.** The app knows a member only by Onshape user id, and shows
-  nobody a team's members. A robot's comments name whoever wrote them, to its
-  team alone.
+- **A second roster for an organization.** An organization's people are the
+  team's members, and its admins the team's admins, unless the team names an
+  Onshape team as its admin team. Those are synced from Onshape, and nobody
+  edits them here. Only whoever was invited is managed here.
+- **A list of Onshape's people.** The app knows them only by Onshape user id,
+  and shows nobody who they are. A team's admins see who was invited, by name.
+  A robot's comments name whoever wrote them, to its team alone.
 
 ## Invariants
 
 - A company and subteam belong to at most one team; a company joins a team at
   most once.
 - Only a company's admin, as Onshape reports it, registers that company.
-- Roles and membership come only from Onshape's lists: `applyRosters` is the
-  only writer of `team_members`, from rosters and an admin team Onshape
-  listed. No route sets a role or names a member.
-- With an admin team, its members are the team's admins and nobody else is.
+- `applyRosters` is the only writer of `team_members`, from the rosters and
+  admin team Onshape listed and from `team_invited_members`. A sync never
+  changes who was invited or their role, and no route changes who Onshape
+  listed.
+- A team with anyone invited always has an admin: `requireAdminLeft` refuses
+  what would leave it none, since nobody could then make one.
+- A team has one invite link at most. It makes members, never admins, stops
+  working after `INVITE_DAYS`, and ends when anyone is removed, who could
+  otherwise come back by it.
+- Whoever creates a team is its admin. The last one out deletes it, but not
+  while it has robots or an organization.
+- With an admin team, its members and invited admins are the team's admins and
+  nobody else is.
   Without one, a team's admins administer one of its organizations or a
   subteam, as Onshape last listed.
 - Setting an admin team needs the caller in it, so an admin can't lock
@@ -59,7 +68,8 @@ It is not:
 - Team favorites, recents and the report are read only by the team's members.
 - The report never names another team, and never ranks or draws a distribution
   among fewer than `MIN_RANKED_TEAMS`.
-- No route lists or counts a team's members.
+- No route lists or counts the members Onshape listed. Only a team's admins see
+  those invited, and nobody is shown an account's email address but its owner.
 - Every global rollup counts a use the same with a team or without.
 - Every team rollup is derivable from the event log alone.
 - Vendor ranking orders results; it never filters them.
@@ -85,8 +95,14 @@ It is not:
 - **An admin team, optionally.** A company's admins are often IT staff or one
   teacher, not the team's leads. An Onshape team the team names decides its
   admins instead, and is still Onshape's word.
-- **No adding members by hand.** Being in the organization is what makes a
-  member, so the app keeps no invites or roster of its own.
+- **Invites beside Onshape's lists, not in place of them.** A team with no
+  organization of its own, or with students outside it, couldn't otherwise
+  share a robot. Kept apart, neither can undo the other.
+- **One link, not an invitation each.** A team posts it where it already
+  talks, and nobody types forty addresses. Admins are made from the member
+  list, so a link that leaks never gives away the team.
+- **A created team still names a FIRST team.** Its program decides its vendors
+  and who it's ranked among.
 - **A Team button, not a settings section.** A team is something people switch
   and run, not a preference, and registering opens straight from it in the
   document that needs it.

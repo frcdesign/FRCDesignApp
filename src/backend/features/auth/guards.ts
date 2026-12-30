@@ -4,7 +4,7 @@ import type { AppContext, AppContextEnv } from "../../lib/context";
 import { getLibraryParam } from "../../lib/route-params";
 import { DEFAULT_LIBRARY } from "../library/library-id";
 import { AccessLevel, isWithinAccessLevel } from "./access-level";
-import { isSessionless, isSignedIn } from "./request-auth";
+import { isIdentified, isSessionless, isSignedIn } from "./request-auth";
 
 export async function requireSignIn(c: AppContext): Promise<void> {
     if (!(await isSignedIn(c))) {
@@ -19,6 +19,22 @@ export const requireSignInMiddleware: MiddlewareHandler<AppContextEnv> = async (
     next
 ) => {
     await requireSignIn(c);
+    await next();
+};
+
+/** For a route that needs to know who is calling, but not Onshape: an account signed in by email will do. */
+export async function requireIdentified(c: AppContext): Promise<void> {
+    if (!(await isIdentified(c))) {
+        throw signInRequiredError(
+            "You must be signed in to use this functionality."
+        );
+    }
+}
+
+export const requireIdentifiedMiddleware: MiddlewareHandler<
+    AppContextEnv
+> = async (c, next) => {
+    await requireIdentified(c);
     await next();
 };
 

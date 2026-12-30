@@ -25,7 +25,7 @@ a robot or a proposal for one a design.
   its link's token. Its files are asked for by the same rule as its page. One the
   caller can't see is answered as if it didn't exist.
 - An example is seen by anyone, signed in or not, but only seen. Everything else asks for
-  an Onshape sign-in, public robots included. `guards.ts` alone says which, and a robot
+  a sign-in, to Onshape or by email, public robots included. `guards.ts` alone says which, and a robot
   that isn't an example is refused the same whether or not it exists.
 - An upload key publishes to its one robot and does nothing else: it reads
   nothing back, and changes neither name nor sharing. Only its hash is kept.
@@ -60,7 +60,7 @@ a robot or a proposal for one a design.
   that's gone is still listed. Their pictures are in R2 apart from the robot's
   files, since publishing clears those.
 - A comment is under the name of whoever wrote it, or whose agent did, as Onshape
-  last gave it when they opened the robot's comments. Only its team is sent
+  or their account last gave it when they opened the robot's comments. Only its team is sent
   names: an agent is told only whether a person or an AI wrote it.
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/aster-upload`, and nowhere else. There it does what whoever connected it
@@ -96,8 +96,8 @@ a robot or a proposal for one a design.
 - **Published by a command.** What builds an assembly is the plugin that wrote it.
   An agent someone connected publishes as them. An upload key needs nobody signed
   in, so a team's CI can publish too.
-- **Agents sign in through the website.** The person is already signed in to
-  Onshape there, and their team is known from it. The command shows a url and a
+- **Agents sign in through the website.** The person is already signed in
+  there, and their team is known from it. The command shows a url and a
   code and ends, rather than waiting, since an agent only sees what a command
   says once it's done. The url holds the key's hash, so nothing is stored for an
   agent nobody connects.

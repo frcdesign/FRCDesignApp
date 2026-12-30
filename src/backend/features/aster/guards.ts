@@ -7,8 +7,8 @@ import {
     handledError
 } from "../../lib/api-error";
 import type { AppContext, AppContextEnv } from "../../lib/context";
-import { requireSignIn, requireSignInMiddleware } from "../auth/guards";
-import { isSignedIn } from "../auth/request-auth";
+import { requireIdentified, requireIdentifiedMiddleware } from "../auth/guards";
+import { isIdentified } from "../auth/request-auth";
 import { getRequiredParam } from "../teams/guards";
 import type { Commented } from "./comments";
 import { canCommentOnExamples, namedExample } from "./examples";
@@ -20,14 +20,14 @@ import {
 } from "./store";
 
 /** Who may look at a robot at all, before whose it is. */
-export const requireViewerMiddleware = requireSignInMiddleware;
+export const requireViewerMiddleware = requireIdentifiedMiddleware;
 
 /** As {@link requireViewerMiddleware}, for what only shows a robot: an example is anyone's to see. */
 export const requireViewerOrExampleMiddleware: MiddlewareHandler<
     AppContextEnv
 > = async (c, next) => {
-    if (!(await isSignedIn(c)) && !(await namedExample(c))) {
-        await requireSignIn(c);
+    if (!(await isIdentified(c)) && !(await namedExample(c))) {
+        await requireIdentified(c);
     }
     await next();
 };
