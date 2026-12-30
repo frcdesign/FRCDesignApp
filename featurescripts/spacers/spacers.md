@@ -2,7 +2,7 @@
 
 ## Summary
 
-Round spacers for #10 and 1/4 in screws, #10-32 standoffs, and motor spacers, generated for FRCDesignApp from what WCP, AndyMark,
+Round spacers for #10 to 1/2 in screws and shafts, #10-32 standoffs, and motor spacers, generated for FRCDesignApp from what WCP, AndyMark,
 REV, SWYFT, McMaster-Carr and The Thrifty Bot sell, each one part. Files: `spacers.fs` (the features), `spacerTables.ts` (the catalog: the enums and data in
 `spacerTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `spacers.gen.json`).
 
@@ -30,13 +30,15 @@ The configurations only offer what's sold, so this shows only in the features' o
 | Vendor | Spacers | Standoffs |
 | --- | --- | --- |
 | WCP | 20, aluminum, 0.196 in hole | 7 of 3/8 in hex, 4 of 1/2 in hex |
-| AndyMark | 26, aluminum, nylon, steel or brass: 21 for #10, 5 for 1/4 in | 2 hex, 4 round |
+| AndyMark | 30, aluminum, nylon, steel or brass: 21 for #10, 5 for 1/4 in, 3 for 3/8 in, 1 for 1/2 in | 2 hex, 4 round |
 | REV | 8, nylon | 14 of 3/8 in hex, 12 of 1/2 in rounded hex |
 | SWYFT | | 9 of 7 mm round |
-| McMaster-Carr | 38, aluminum, 0.192 in hole | 33 of 3/8 in hex |
+| McMaster-Carr | 38, aluminum, 0.192 in hole | 33 of 3/8 in hex, 25 of 1/4 in hex, 24 of 1/4 in round |
 
 The motor spacers are The Thrifty Bot's: TTB-0286, 1-1/8 in long on a 2 in bolt circle, and TTB-0293, 1 in long on a Kraken
 X44's. TTB-0286 comes in pairs, and it's one here.
+
+AndyMark's am-1519 is a shoulder spacer, with a flange at its bottom.
 
 A size a store rounds to three places is the 32nd it's nearest. Parts their stores mark discontinued are left out, and
 `spacerTables.ts` refuses one that becomes so.
@@ -68,7 +70,10 @@ Assumed (`TODO: assumed` in the source):
 - McMaster-Carr's are FRCDesignLib's sizes, not checked against its pages: spacers 3/8 in outside, and standoffs tapped
   right through up to 1 in long and 1/2 in from each end past it.
 
-Left out: AndyMark's spacers for other screws, its Churro spacers, REV's 36 in standoff stock.
+- McMaster-Carr's 1/4 in standoffs are tapped as its 3/8 in ones. FRCDesignLib gives 93330A474 for both a 3/4 in and a 1/8 in round
+  one. It's taken as 3/4 in, between its neighbors' numbers, and the 1/8 in one is left out.
+
+Left out: AndyMark's #8 spacers and most of its 3/8 in ones, which it discontinued, its Churro spacers, REV's 36 in standoff stock.
 Custom ones are the `customSpacers` set's.
 
 None of the geometry has run in Onshape.

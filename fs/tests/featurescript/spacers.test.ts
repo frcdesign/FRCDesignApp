@@ -41,7 +41,7 @@ function titled(title: string): Pick<Part, "length" | "outside"> {
 describe("spacers configuration", () => {
     it("asks vendor first, and offers only what's sold", () => {
         for (const studio of Object.values(STUDIOS)) expect(studio.inputs[0]!.id).toBe("vendor");
-        expect(shown("spacer", "screw", { vendor: "ANDYMARK" })).toEqual(["NO_10", "QUARTER"]);
+        expect(shown("spacer", "screw", { vendor: "ANDYMARK" })).toEqual(["NO_10", "QUARTER", "THREE_EIGHTHS", "HALF"]);
         expect(shown("spacer", "screw", { vendor: "WCP" })).toEqual([]);
         expect(shown("spacer", "outside", { vendor: "WCP" })).toEqual(["IN_0_375", "IN_0_5"]);
         expect(shown("standoff", "shape", { vendor: "ANDYMARK" })).toEqual(["HEX", "ROUND"]);
@@ -77,11 +77,17 @@ describe("spacers", () => {
         const solid = bodies[0]!.shape!.solid!;
         expect(model.solids.pieces(solid)).toHaveLength(1);
 
-        const { length, outside, bore, isHex, roundedDiameter, threadDepth } = record.part;
+        const { length, outside: barrel, bore, flange, isHex, roundedDiameter, threadDepth } = record.part;
+        const outside = flange?.diameter ?? barrel;
         const [lo, hi] = model.solids.bounds([solid]);
         const size = [roundedDiameter ?? (isHex ? (outside * 2) / Math.sqrt(3) : outside), outside, length];
         size.forEach((each, i) => expect((hi[i]! - lo[i]!) / INCH).toBeCloseTo(each, 3));
         expect(lo[2]).toBeCloseTo(0, 6);
+
+        if (flange) {
+            const past = (z: number) => model.solids.holds(solid, [(barrel / 2 + 0.01) * INCH, 0, z * INCH], 1e-7);
+            expect([past(flange.thickness - 0.01), past(flange.thickness + 0.01)]).toEqual([true, false]);
+        }
 
         // Solid in its middle only where its holes don't meet
         const holds = (x: number, z: number) => model.solids.holds(solid, [x * INCH, 0, z * INCH], 1e-7);
