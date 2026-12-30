@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "blockMotors/blockMotor.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
+import(path : "motors/falcon500.fs", version : "");
 import(path : "motors/krakenX44.fs", version : "");
 import(path : "motors/krakenX60.fs", version : "");
 // Also exports the enums used as parameter types
@@ -24,7 +25,9 @@ const DETAILED_MOTORS = {
         LibraryMotor.NEO_VORTEX : { "build" : buildNeoVortex, "print" : printNeoVortex },
         LibraryMotor.NEO_2_0 : { "build" : buildNeo20, "print" : printNeo20 },
         LibraryMotor.NEO : { "build" : buildNeo, "print" : printNeo },
-        LibraryMotor.NEO_550 : { "build" : buildNeo550, "print" : printNeo550 }
+        LibraryMotor.NEO_550 : { "build" : buildNeo550, "print" : printNeo550 },
+        LibraryMotor.FALCON_500_V3 : { "build" : buildFalcon500V3, "print" : printFalcon500V3 },
+        LibraryMotor.FALCON_500_V1_V2 : { "build" : buildFalcon500V1V2, "print" : printFalcon500V1V2 }
     };
 
 /**

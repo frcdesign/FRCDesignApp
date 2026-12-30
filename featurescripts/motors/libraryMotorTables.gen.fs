@@ -59,7 +59,9 @@ export const LIBRARY_MOTORS = {
     LibraryMotor.NEO_VORTEX : { "name" : "NEO Vortex Brushless Motor", "vendor" : "REV Robotics", "partNumber" : "REV-21-1652", "url" : "https://www.revrobotics.com/rev-21-1652/" },
     LibraryMotor.NEO_2_0 : { "name" : "NEO 2.0 Brushless Motor", "vendor" : "REV Robotics", "partNumber" : "REV-21-1653", "url" : "https://www.revrobotics.com/rev-21-1653/" },
     LibraryMotor.NEO : { "name" : "NEO Brushless Motor V1.1", "vendor" : "REV Robotics", "partNumber" : "REV-21-1650 (Discontinued)", "url" : "https://www.revrobotics.com/rev-21-1650/" },
-    LibraryMotor.NEO_550 : { "name" : "NEO 550 Brushless Motor", "vendor" : "REV Robotics", "partNumber" : "REV-21-1651", "url" : "https://www.revrobotics.com/rev-21-1651/" }
+    LibraryMotor.NEO_550 : { "name" : "NEO 550 Brushless Motor", "vendor" : "REV Robotics", "partNumber" : "REV-21-1651", "url" : "https://www.revrobotics.com/rev-21-1651/" },
+    LibraryMotor.FALCON_500_V3 : { "name" : "Falcon 500 Brushless Motor (V3)", "vendor" : "VEXpro", "partNumber" : "217-6515 (Discontinued)", "url" : "https://wcproducts.com/products/brushless-motors" },
+    LibraryMotor.FALCON_500_V1_V2 : { "name" : "Falcon 500 Brushless Motor (V1/2)", "vendor" : "VEXpro", "partNumber" : "217-6515 (Discontinued)", "url" : "https://wcproducts.com/products/brushless-motors" }
 };
 
 /** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
@@ -100,4 +102,10 @@ export const NEO_2_0_DECALS = {
 /** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
 export const NEO_VORTEX_DECALS = {
     "side" : { "width" : 25.1 * millimeter, "height" : 31.25 * millimeter, "center" : vector(6.42, 55.865) * millimeter }
+};
+
+/** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */
+export const FALCON_500_DECALS = {
+    "talon" : { "width" : 40.45 * millimeter, "height" : 3.95 * millimeter, "center" : vector(-0.245, 0.325) * millimeter },
+    "cover" : { "width" : 10.6 * millimeter, "height" : 3.05 * millimeter, "center" : vector(0.01, 9.955) * millimeter }
 };
