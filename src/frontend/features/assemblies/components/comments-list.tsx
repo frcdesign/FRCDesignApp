@@ -31,6 +31,7 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { tagName } from "../tag-name";
 import { commentTypeName } from "../comment-type-name";
 import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
@@ -248,6 +249,11 @@ export function Thread(props: ThreadProps): ReactNode {
                     }
                 />
             ))}
+            {comment.tagged && (
+                <Text size="sm" c={StatusColor.DIMMED}>
+                    {comment.tagged.map(tagName).join(", ")}
+                </Text>
+            )}
             {store.proposalsFor?.(comment).map(({ id, name, onOpen }) => (
                 <Button
                     key={id}

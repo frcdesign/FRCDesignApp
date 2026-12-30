@@ -240,6 +240,8 @@ wait for you as `needReply`. After a person says they've left some, and before y
    `needsReply` marks those where the team spoke last.
 2. `parts` are those they picked. A comment can also have a `picture`, a screenshot they may have drawn on: open it. `drawnOn`
    lists the parts under their drawing, which can include some they didn't mean, so go by the words, `parts` and picture first.
+   `tagged` are edges, circles and faces they picked out on a part, such as one hole: `atMm` is where, in the part's own axes,
+   and `acrossMm` how wide a circle is. What they say is about those first.
 3. As you start on each one, run `assembly work-on <file> <id>`. The team then sees that you're on it, until you reply or 30
    minutes pass, so run it again if it takes longer.
 4. Answer it by its `type`, as below. Name the parts you mean with `--on <part>,<part>`, which shows them to whoever reads it.

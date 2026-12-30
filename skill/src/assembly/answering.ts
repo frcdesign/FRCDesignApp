@@ -32,6 +32,18 @@ export const PUBLISH_CHANGES =
 
 type Shown = Pick<Comment, "type" | "status" | "messages">;
 
+/** What someone tagged, in millimeters, as connectors are. */
+export function taggedOf({ tagged }: Pick<Comment, "tagged">) {
+    const mm = (meters: number) => Number((meters * 1000).toFixed(2));
+    return tagged?.map(({ part, kind, at, normal, radius }) => ({
+        part,
+        kind,
+        atMm: at.map(mm),
+        normal: normal?.map((each) => Number(each.toFixed(3))),
+        acrossMm: radius && mm(2 * radius)
+    }));
+}
+
 /** Comments as a command answers them. */
 export function answerOf<T extends Shown>(all: readonly T[], shown: T[]) {
     const waiting = new Set(shown.filter(needsReply).map(({ type }) => type));

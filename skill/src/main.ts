@@ -27,7 +27,7 @@ import {
     robotDiff,
     saveVersion
 } from "./app/versions.ts";
-import { answerOf, listen, lookAt } from "./assembly/answering.ts";
+import { answerOf, listen, lookAt, taggedOf } from "./assembly/answering.ts";
 import { check, drives, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
@@ -661,6 +661,7 @@ function shownOf(
                 parts,
                 gone,
                 drawnOn,
+                tagged: taggedOf(comment),
                 pose,
                 moved,
                 picture: picturePath(path, id),

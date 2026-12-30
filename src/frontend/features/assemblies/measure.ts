@@ -11,6 +11,8 @@ import {
 const SAME = 2e-6;
 /** The furthest a circle's drawn pieces turn from one to the next, in radians: a hexagon's, whose middle is a shaft's. */
 const MOST_TURN = Math.PI / 3 + 0.01;
+/** The furthest an edge turns and is still one edge, in radians. */
+const MOST_BEND = Math.PI / 5;
 /** The most pieces a circle's drawn in. */
 const MOST_PIECES = 500;
 
@@ -23,16 +25,10 @@ export function measuredAt(
     edges: ArrayLike<number>,
     reach: number
 ): Vec3 {
-    let nearest: { at: Vec3; piece: number; away: number } | undefined;
-    for (let piece = 0; piece * 6 < edges.length; piece++) {
-        const at = closest(point, start(edges, piece), end(edges, piece));
-        const away = apart(point, at);
-        if (away > reach || (nearest && away >= nearest.away)) continue;
-        nearest = { at, piece, away };
-    }
+    const nearest = nearestPiece(point, edges, reach);
     if (!nearest) return point;
-    const middle = middleOf(edges, nearest.piece);
-    if (middle) return middle;
+    const circle = circleOf(edges, nearest.piece);
+    if (circle) return circle.middle;
     const corner = [
         start(edges, nearest.piece),
         end(edges, nearest.piece)
@@ -46,8 +42,33 @@ export function lengthsBetween(a: Vec3, b: Vec3) {
     return { straight: apart(a, b), x, y, z };
 }
 
-/** The middle of the circle a piece of an edge is part of, if following it comes all the way around one. */
-function middleOf(edges: ArrayLike<number>, piece: number): Vec3 | undefined {
+/** The piece of an edge that's closest to a point, within `reach`. */
+export function nearestPiece(
+    point: Vec3,
+    edges: ArrayLike<number>,
+    reach: number
+): { at: Vec3; piece: number } | undefined {
+    let nearest: { at: Vec3; piece: number; away: number } | undefined;
+    for (let piece = 0; piece * 6 < edges.length; piece++) {
+        const at = closest(point, start(edges, piece), end(edges, piece));
+        const away = apart(point, at);
+        if (away > reach || (nearest && away >= nearest.away)) continue;
+        nearest = { at, piece, away };
+    }
+    return nearest;
+}
+
+export interface Circle {
+    middle: Vec3;
+    radius: number;
+    pieces: [Vec3, Vec3][];
+}
+
+/** The circle a piece of an edge is part of, if following it comes all the way around one. */
+export function circleOf(
+    edges: ArrayLike<number>,
+    piece: number
+): Circle | undefined {
     const first = start(edges, piece);
     const round: [Vec3, Vec3][] = [[first, end(edges, piece)]];
     while (apart(round.at(-1)![1], first) > SAME) {
@@ -63,16 +84,41 @@ function middleOf(edges: ArrayLike<number>, piece: number): Vec3 | undefined {
     );
     const radii = round.map(([a]) => apart(a, middle));
     const uneven = Math.max(...radii) - Math.min(...radii);
-    return uneven < Math.max(5 * SAME, radii[0] / 200) ? middle : undefined;
+    return uneven < Math.max(5 * SAME, radii[0] / 200)
+        ? { middle, radius: radii[0], pieces: round }
+        : undefined;
+}
+
+/** The edge a piece is part of: all of a curve, whose pieces are about as long as each other. */
+export function edgeOf(
+    edges: ArrayLike<number>,
+    piece: number
+): [Vec3, Vec3][] {
+    const [a, b] = [start(edges, piece), end(edges, piece)];
+    const length = apart(a, b);
+    const follow = (from: Vec3, to: Vec3) => {
+        const found: [Vec3, Vec3][] = [];
+        let last: [Vec3, Vec3] = [from, to];
+        while (found.length < MOST_PIECES) {
+            const next = nextPiece(edges, last, MOST_BEND);
+            const ratio = next && apart(...next) / length;
+            if (!next || !ratio || ratio > 1.5 || ratio < 1 / 1.5) break;
+            found.push(next);
+            last = next;
+        }
+        return found;
+    };
+    return [[a, b], ...follow(a, b), ...follow(b, a)];
 }
 
 /** The piece that goes on the straightest from another's end, unless it turns a corner. */
 function nextPiece(
     edges: ArrayLike<number>,
-    [from, to]: [Vec3, Vec3]
+    [from, to]: [Vec3, Vec3],
+    mostTurn = MOST_TURN
 ): [Vec3, Vec3] | undefined {
     let next: [Vec3, Vec3] | undefined;
-    let straightest = Math.cos(MOST_TURN);
+    let straightest = Math.cos(mostTurn);
     for (let piece = 0; piece * 6 < edges.length; piece++) {
         const ends = [start(edges, piece), end(edges, piece)];
         const near = ends.findIndex((each) => apart(each, to) < SAME);
