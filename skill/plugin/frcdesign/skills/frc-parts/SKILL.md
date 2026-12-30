@@ -42,6 +42,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `stock [words]`                    | Tube, shaft and nut strip that's cut to length, by part number    |
 | `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
 | `get <part number>`                | The same, for a vendor's part number                              |
+| `gearing <gears, belt or chain>`   | Pairs sold for a ratio, and how far apart they go                 |
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
 | `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD               |
