@@ -1,5 +1,5 @@
 /** Teams people create themselves, and who is invited to them. Every change ends in `applyRosters`. */
-import { and, count, eq, gt } from "drizzle-orm";
+import { and, count, eq, gt, isNull } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { Db } from "../../db/client";
 import {
@@ -19,9 +19,9 @@ import {
     MAX_CREATED_TEAMS,
     MAX_INVITED_MEMBERS,
     type TeamMembersOut,
+    Program,
     TeamRole
 } from "./contract";
-import { requireListed } from "./register";
 import { applyRosters, readRosters, requireAdminLeft } from "./roster";
 
 /** Whoever is creating or joining a team. */
@@ -37,11 +37,10 @@ export async function createTeam(
     { userId, name }: Joiner,
     now: Date
 ): Promise<string> {
-    await requireListed(db, first);
     const created = await db
         .select({ value: count() })
         .from(teams)
-        .where(eq(teams.registeredBy, userId))
+        .where(and(eq(teams.registeredBy, userId), isNull(teams.soloUserId)))
         .get();
     if ((created?.value ?? 0) >= MAX_CREATED_TEAMS) {
         throw handledError(
@@ -68,6 +67,42 @@ export async function createTeam(
     ]);
     await applyRosters(db, teamId, now);
     return teamId;
+}
+
+/** The hidden team that holds the robots of someone on their own, made with their first. */
+export async function soloTeamOf(
+    db: Db,
+    { userId, name }: Joiner,
+    now: Date
+): Promise<string> {
+    await db
+        .insert(teams)
+        .values({
+            program: Program.FRC,
+            number: 0,
+            registeredAt: now,
+            registeredBy: userId,
+            soloUserId: userId
+        })
+        .onConflictDoNothing();
+    const solo = await db
+        .select({ id: teams.id })
+        .from(teams)
+        .where(eq(teams.soloUserId, userId))
+        .get();
+    if (!solo) throw new Error("Failed to make a solo team");
+    await db
+        .insert(teamInvitedMembers)
+        .values({
+            teamId: solo.id,
+            userId,
+            name,
+            role: TeamRole.ADMIN,
+            joinedAt: now
+        })
+        .onConflictDoNothing();
+    await applyRosters(db, solo.id, now);
+    return solo.id;
 }
 
 /** Those invited, the first to join first, and the link that works now. */
@@ -241,7 +276,7 @@ export async function leaveTeam(
         .get();
     if (robot) {
         throw handledError(
-            "Delete the team's robots first, since you're the last one on it.",
+            "Delete your robots first, since nobody else has them.",
             HttpStatus.CONFLICT
         );
     }

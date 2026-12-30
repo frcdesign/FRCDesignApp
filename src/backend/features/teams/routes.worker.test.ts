@@ -56,6 +56,7 @@ import { applyRosters } from "./roster";
 import { designs } from "../aster/schema";
 import { writeTeamRecentInsert } from "./recents";
 import { refreshFirstTeams, upsertTeams } from "./first-teams";
+import { getTeamsById } from "./store";
 import { toDayKey } from "../analytics/day";
 import type { RecentsData } from "../recents/contract";
 
@@ -587,13 +588,19 @@ describe("POST /api/teams/register", () => {
         expect(await db.select().from(teams)).toHaveLength(2);
     });
 
-    it("refuses a team FIRST doesn't list", async () => {
+    it("takes a team FIRST doesn't list, which gets its name once it does", async () => {
         asCompanyAdmin();
         const res = await register({
             documentId: ORG_DOC,
-            first: { program: Program.FRC, number: 99999 }
+            first: { program: Program.FRC, number: 254 }
         });
-        expect(res.status).toBe(400);
+        expect(res.status).toBe(200);
+        const { teamId } = await res.json<{ teamId: string }>();
+        const nameOf = async () =>
+            (await getTeamsById(db, [teamId])).get(teamId)?.first.name;
+        expect(await nameOf()).toBe("");
+        await seedFirst(254);
+        expect(await nameOf()).toBeTruthy();
     });
 
     it("adds a second organization to the caller's team", async () => {
@@ -887,7 +894,7 @@ describe("refreshFirstTeams", () => {
                     })
                 );
             });
-        await refreshFirstTeams(
+        const result = await refreshFirstTeams(
             {
                 ...env,
                 FIRST_FRC_API_USERNAME: "user",
@@ -897,6 +904,7 @@ describe("refreshFirstTeams", () => {
         );
 
         // FTC has no credentials here, so only FRC's two pages.
+        expect(result).toEqual({ withoutKey: [Program.FTC], failed: [] });
         expect(fetchSpy).toHaveBeenCalledTimes(2);
         const header = new Headers(fetchSpy.mock.calls[0][1]?.headers);
         expect(header.get("Authorization")).toBe(`Basic ${btoa("user:token")}`);
@@ -993,7 +1001,6 @@ describe("a team people are invited to", () => {
     }
 
     async function createTeam(userId = LEAD): Promise<string> {
-        await seedFirst();
         const res = await call("POST", "/teams", userId, {
             first: { program: Program.FRC, number: 254 }
         });

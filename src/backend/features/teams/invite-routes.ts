@@ -20,6 +20,7 @@ import {
     getTeamParam,
     requireTeamAdminMiddleware,
     requireTeamMemberMiddleware,
+    teamNumberType,
     teamRoute
 } from "./guards";
 import {
@@ -48,7 +49,7 @@ async function getJoiner(c: AppContext): Promise<Joiner> {
 const createType: z.ZodType<CreateTeamIn> = z.object({
     first: z.object({
         program: z.enum(Program),
-        number: z.number().int().positive()
+        number: teamNumberType
     })
 });
 

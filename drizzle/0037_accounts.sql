@@ -36,4 +36,6 @@ CREATE TABLE `sign_in_codes` (
 );
 --> statement-breakpoint
 CREATE INDEX `sign_in_codes_email_idx` ON `sign_in_codes` (`email`,`sent_at`);--> statement-breakpoint
-CREATE INDEX `sign_in_codes_ip_idx` ON `sign_in_codes` (`ip_hash`,`sent_at`);
+CREATE INDEX `sign_in_codes_ip_idx` ON `sign_in_codes` (`ip_hash`,`sent_at`);--> statement-breakpoint
+ALTER TABLE `teams` ADD `solo_user_id` text;--> statement-breakpoint
+CREATE UNIQUE INDEX `teams_solo_user_idx` ON `teams` (`solo_user_id`);

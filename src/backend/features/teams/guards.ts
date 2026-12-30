@@ -1,12 +1,13 @@
 /** Route middleware for routes under `teamRoute()`: membership is a D1 read, never an Onshape call. */
 import type { MiddlewareHandler } from "hono";
+import { z } from "zod";
 import { forbiddenError } from "../../lib/api-error";
 import type { AppContext, AppContextEnv } from "../../lib/context";
 import { getDb } from "../../db/client";
 import { teams } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import { requireIdentified } from "../auth/guards";
-import { TeamRole } from "./contract";
+import { MAX_TEAM_NUMBER, TeamRole } from "./contract";
 import { getRole } from "./store";
 
 export function teamRoute(): string {
@@ -23,6 +24,9 @@ export function getRequiredParam(c: AppContext, name: string): string {
     if (!value) throw new Error(`Missing ${name} route param`);
     return value;
 }
+
+/** Any number, since FIRST's list can be behind. */
+export const teamNumberType = z.number().int().positive().max(MAX_TEAM_NUMBER);
 
 export async function getCallerRole(
     c: AppContext

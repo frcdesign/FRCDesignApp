@@ -15,8 +15,8 @@ a robot or a proposal for one a design.
 - The server never builds, draws or checks an assembly, or opens a published
   file. The command does all of it on the computer it runs on, and sends the
   finished scenes, reports and picture, with the files they were made from.
-- Only a member of a team ([teams.md](./teams.md)) adds a robot, and it's the
-  team's. Its creator, while on the team, and the team's admins change it.
+- Anyone signed in adds a robot of their own, and a member of a team
+  ([teams.md](./teams.md)) adds one that's the team's. Its creator, while on the team, and the team's admins change it.
 - The example robots come with the app: `npm run build` makes them from the
   repository's own assemblies, listed in `scripts/aster-examples.ts`, and they're
   served as static files. Nobody's account or key is behind one, and nobody
@@ -123,4 +123,7 @@ a robot or a proposal for one a design.
   waiting. Each mesh is in one pack, whose meshes are all drawn by the same
   assemblies, so opening one reads nothing it doesn't draw. The first packs have the
   largest parts.
+- **An agent says which comment it's on**, rather than being taken to be on all it
+  was given, since it answers them one at a time. That ends when it replies, or by itself
+  after `WORKING_MINUTES`, as one that's stopped says nothing.
 - **An opening is counted for the team only from its members**, as any use is.

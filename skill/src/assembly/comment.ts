@@ -67,6 +67,8 @@ export interface Comment extends Omit<NewComment, "text"> {
     status: "open" | "resolved";
     /** Whether it has a screenshot, drawn on or not. */
     hasPicture: boolean;
+    /** Whether an AI has said it's on it, and hasn't answered yet. */
+    isWorking?: boolean;
     /** The first is the comment, and the rest replies. */
     messages: CommentMessage[];
 }
@@ -84,6 +86,15 @@ export function needsReply({
 }: Pick<Comment, "status" | "messages">): boolean {
     return status === "open" && messages.at(-1)?.by === "team";
 }
+
+/** How long an AI is taken to be on a comment once it says so, since one that stops says nothing. */
+export const WORKING_MINUTES = 30;
+
+export function isStillWorking(since: Date): boolean {
+    return Date.now() - since.getTime() < WORKING_MINUTES * 60_000;
+}
+
+export const NOT_OPEN = "That comment is resolved.";
 
 /** Whether only the team can resolve it, since whoever asked decides if they understand, or what to do. */
 export function isTeamsToResolve(type: CommentType, askedBy: Author): boolean {

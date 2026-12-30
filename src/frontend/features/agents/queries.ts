@@ -9,10 +9,11 @@ import { m } from "../../paraglide/messages";
 
 export const agentsQueryKey = ["agents"];
 
-export function useAgentsQuery() {
+export function useAgentsQuery(isEnabled = true) {
     return useQuery({
         queryKey: agentsQueryKey,
-        queryFn: () => apiGet<AgentsOut>("/agents")
+        queryFn: () => apiGet<AgentsOut>("/agents"),
+        enabled: isEnabled
     });
 }
 

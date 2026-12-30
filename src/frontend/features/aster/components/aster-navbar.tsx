@@ -9,6 +9,7 @@ import {
     MoonIcon,
     ShareNetworkIcon,
     SignInIcon,
+    SparkleIcon,
     SunIcon,
     UsersThreeIcon
 } from "@phosphor-icons/react";
@@ -25,6 +26,9 @@ import { m } from "../../../paraglide/messages";
 import { useIsIdentified, useNeedsIdentity } from "../../auth/access-level";
 import { SignInButton } from "../../accounts/components/sign-in-button";
 import { useSignIn } from "../../accounts/use-sign-in";
+import { openAiSetup } from "../../agents/open-ai-setup";
+import { useAiStatus } from "../../agents/use-ai-status";
+import { AiButton } from "../../agents/components/ai-button";
 import { openSettingsMenu } from "../../settings/open-settings-menu";
 import { openTeamPanel } from "../../teams/open-team-panel";
 import { openProposals, openShare, openVersions } from "../open-modals";
@@ -45,6 +49,7 @@ export function AsterNavbar(): ReactNode {
             )}
             <Group gap="xs" ml="auto" className={styles.noShrink}>
                 {designId && <RobotButtons designId={designId} />}
+                <AiButton />
                 <SettingsControls />
             </Group>
         </NavbarRow>
@@ -85,7 +90,9 @@ function RobotName(props: RobotProps): ReactNode {
             {!isNarrow && (
                 <Text span inherit c={StatusColor.DIMMED}>
                     {" "}
-                    {design.team ? teamLabel(design.team) : m.asterExample()}
+                    {design.isExample
+                        ? m.asterExample()
+                        : design.team && teamLabel(design.team)}
                 </Text>
             )}
         </Text>
@@ -143,11 +150,11 @@ function useRobotActions(designId: string): NavbarAction[] {
     const { link } = useSearch({ strict: false });
     const { data: design } = useDesignQuery(designId, link);
     if (!design) return [];
-    const { team, canComment, published, proposal, manage } = design;
+    const { isExample, canComment, published, proposal, manage } = design;
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
     // For the robot's team, once there's something to change
-    const isTeams = team && canComment && published;
+    const isTeams = !isExample && canComment && published;
     if (isTeams && !proposal) {
         actions.push({
             label: m.asterProposals(),
@@ -206,7 +213,17 @@ function RobotMenu(props: RobotProps): ReactNode {
     const isIdentified = useIsIdentified();
     const needsIdentity = useNeedsIdentity();
     const signIn = useSignIn();
+    const aiStatus = useAiStatus();
     const appActions: NavbarAction[] = [
+        ...(aiStatus
+            ? [
+                  {
+                      label: aiStatus.label,
+                      icon: SparkleIcon,
+                      onClick: openAiSetup
+                  }
+              ]
+            : []),
         ...(design && needsIdentity
             ? [
                   {

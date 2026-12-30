@@ -34,6 +34,7 @@ import {
     getTeamParam,
     requireTeamAdminMiddleware,
     requireTeamMemberMiddleware,
+    teamNumberType,
     teamRoute
 } from "./guards";
 import { getTeamRecents } from "./recents";
@@ -160,7 +161,7 @@ teamRoutes.post(
             first: z
                 .object({
                     program: z.enum(Program),
-                    number: z.number().int().positive()
+                    number: teamNumberType
                 })
                 .optional(),
             teamId: z.string().min(1).optional()
@@ -427,6 +428,5 @@ teamRoutes.get(
 
 /** POST /api/teams/refresh-first: the weekly refresh, on demand. */
 teamRoutes.post("/teams/refresh-first", requireOwnerMiddleware, async (c) => {
-    await refreshFirstTeams(c.env);
-    return c.json({ success: true });
+    return c.json(await refreshFirstTeams(c.env));
 });

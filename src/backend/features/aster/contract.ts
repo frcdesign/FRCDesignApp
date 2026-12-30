@@ -163,8 +163,9 @@ export function exampleFilePath(hash: string): string {
 export interface DesignSummary {
     id: string;
     name: string;
-    /** Absent for an example, which is nobody's. */
+    /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
+    isExample?: true;
     isPublic: boolean;
     /** Absent until it's first published. */
     published?: Omit<DesignManifest, "documents">;
@@ -254,7 +255,8 @@ export interface ProposalStatusIn {
 }
 
 export interface CreateDesignIn {
-    teamId: string;
+    /** Absent for someone on their own. */
+    teamId?: string;
     name: string;
 }
 
@@ -305,7 +307,7 @@ export interface AgentRobotsOut {
 }
 
 export interface AgentRobot extends AgentProposal {
-    /** Absent for an example. */
+    /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
     isPublished: boolean;
     /** The open ones. */

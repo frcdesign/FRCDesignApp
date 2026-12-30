@@ -6,7 +6,8 @@ import {
     unique,
     customType,
     primaryKey,
-    index
+    index,
+    uniqueIndex
 } from "drizzle-orm/sqlite-core";
 import { ElementType } from "../lib/onshape/element-type";
 import { FastenInfo } from "../features/library/insertables/fasten";
@@ -412,9 +413,14 @@ export const teams = sqliteTable(
         registeredAt: integer("registered_at", {
             mode: "timestamp_ms"
         }).notNull(),
-        registeredBy: text("registered_by").notNull()
+        registeredBy: text("registered_by").notNull(),
+        // Whose robots it holds, for someone on their own; its program and number then mean nothing.
+        soloUserId: text("solo_user_id")
     },
-    (t) => [index("teams_first_idx").on(t.program, t.number)]
+    (t) => [
+        index("teams_first_idx").on(t.program, t.number),
+        uniqueIndex("teams_solo_user_idx").on(t.soloUserId)
+    ]
 );
 
 /**

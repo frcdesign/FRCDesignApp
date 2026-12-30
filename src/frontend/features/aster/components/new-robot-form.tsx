@@ -9,8 +9,10 @@ import { m } from "../../../paraglide/messages";
 import { openUploadKey } from "../open-upload-key";
 import { useCreateDesignMutation } from "../queries";
 
+/** Picks no team. */
+const SOLO = "solo";
+
 interface NewRobotFormProps {
-    /** At least one. */
     teams: MyTeam[];
 }
 
@@ -20,12 +22,15 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
     const navigate = useNavigate();
     const create = useCreateDesignMutation();
     const [name, setName] = useState("");
-    const [teamId, setTeamId] = useState(teams[0].id);
+    const [teamId, setTeamId] = useState(teams[0]?.id ?? SOLO);
 
     const submit = (event: SubmitEvent) => {
         event.preventDefault();
         create.mutate(
-            { teamId, name: name.trim() },
+            {
+                teamId: teamId === SOLO ? undefined : teamId,
+                name: name.trim()
+            },
             {
                 onSuccess: ({ id, uploadKey }) => {
                     modal.close();
@@ -49,15 +54,18 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                     onChange={(event) => setName(event.currentTarget.value)}
                     data-autofocus
                 />
-                {teams.length > 1 && (
+                {teams.length > 0 && (
                     <Select
                         label={m.asterTeam()}
                         value={teamId}
                         onChange={(value) => value && setTeamId(value)}
-                        data={teams.map(({ id, first }) => ({
-                            value: id,
-                            label: teamLabel(first)
-                        }))}
+                        data={[
+                            ...teams.map(({ id, first }) => ({
+                                value: id,
+                                label: teamLabel(first)
+                            })),
+                            { value: SOLO, label: m.asterSolo() }
+                        ]}
                         allowDeselect={false}
                     />
                 )}

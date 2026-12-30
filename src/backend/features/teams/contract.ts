@@ -99,11 +99,13 @@ export interface TeamFavoritesData {
     favoriteOrder: string[];
 }
 
-/** A team as FIRST lists it. */
+export const MAX_TEAM_NUMBER = 99_999;
+
+/** A team as FIRST lists it, or its number alone while it doesn't. */
 export interface FirstTeam {
     program: Program;
     number: number;
-    /** FIRST's short name, such as "The Cheesy Poofs". */
+    /** FIRST's short name, such as "The Cheesy Poofs"; empty for a team not listed. */
     name: string;
     city?: string;
     stateProvince?: string;
@@ -299,5 +301,11 @@ export interface TeamReportOut {
 }
 
 export function teamLabel(first: FirstTeam): string {
-    return `${first.program} ${first.number} ${first.name}`;
+    return `${first.program} ${first.number} ${first.name}`.trimEnd();
+}
+
+/** `POST /api/teams/refresh-first`: the programs whose list couldn't be read, and why. */
+export interface FirstRefreshOut {
+    withoutKey: Program[];
+    failed: Program[];
 }

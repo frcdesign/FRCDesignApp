@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "ca55ef18-8504-4b9f-a6cc-690a80f9cb14",
+    "id": "511e9a83-7818-4b14-a8a7-3da13df6ef67",
     "prevId": "f7bcaa28-269f-4653-bc14-5e13544f1652",
     "tables": {
         "configurations": {
@@ -1007,126 +1007,6 @@
                     "tableFrom": "team_favorites",
                     "tableTo": "insertables",
                     "columnsFrom": ["insertable_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "team_invited_members": {
-            "name": "team_invited_members",
-            "columns": {
-                "team_id": {
-                    "name": "team_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "user_id": {
-                    "name": "user_id",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "name": {
-                    "name": "name",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": false,
-                    "autoincrement": false
-                },
-                "role": {
-                    "name": "role",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "joined_at": {
-                    "name": "joined_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "team_invited_members_user_idx": {
-                    "name": "team_invited_members_user_idx",
-                    "columns": ["user_id"],
-                    "isUnique": false
-                }
-            },
-            "foreignKeys": {
-                "team_invited_members_team_id_teams_id_fk": {
-                    "name": "team_invited_members_team_id_teams_id_fk",
-                    "tableFrom": "team_invited_members",
-                    "tableTo": "teams",
-                    "columnsFrom": ["team_id"],
-                    "columnsTo": ["id"],
-                    "onDelete": "cascade",
-                    "onUpdate": "no action"
-                }
-            },
-            "compositePrimaryKeys": {
-                "team_invited_members_team_id_user_id_pk": {
-                    "columns": ["team_id", "user_id"],
-                    "name": "team_invited_members_team_id_user_id_pk"
-                }
-            },
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "team_invites": {
-            "name": "team_invites",
-            "columns": {
-                "team_id": {
-                    "name": "team_id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "token": {
-                    "name": "token",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "created_by": {
-                    "name": "created_by",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "expires_at": {
-                    "name": "expires_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "team_invites_token_unique": {
-                    "name": "team_invites_token_unique",
-                    "columns": ["token"],
-                    "isUnique": true
-                }
-            },
-            "foreignKeys": {
-                "team_invites_team_id_teams_id_fk": {
-                    "name": "team_invites_team_id_teams_id_fk",
-                    "tableFrom": "team_invites",
-                    "tableTo": "teams",
-                    "columnsFrom": ["team_id"],
                     "columnsTo": ["id"],
                     "onDelete": "cascade",
                     "onUpdate": "no action"
@@ -3229,6 +3109,13 @@
                     "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
+                },
+                "working_at": {
+                    "name": "working_at",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": false,
+                    "autoincrement": false
                 }
             },
             "indexes": {
@@ -3576,115 +3463,6 @@
                 "agent_keys_user_idx": {
                     "name": "agent_keys_user_idx",
                     "columns": ["user_id"],
-                    "isUnique": false
-                }
-            },
-            "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "accounts": {
-            "name": "accounts",
-            "columns": {
-                "id": {
-                    "name": "id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "email": {
-                    "name": "email",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "name": {
-                    "name": "name",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": "''"
-                },
-                "created_at": {
-                    "name": "created_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "accounts_email_idx": {
-                    "name": "accounts_email_idx",
-                    "columns": ["email"],
-                    "isUnique": true
-                }
-            },
-            "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "checkConstraints": {}
-        },
-        "sign_in_codes": {
-            "name": "sign_in_codes",
-            "columns": {
-                "id": {
-                    "name": "id",
-                    "type": "text",
-                    "primaryKey": true,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "email": {
-                    "name": "email",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "code_hash": {
-                    "name": "code_hash",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "ip_hash": {
-                    "name": "ip_hash",
-                    "type": "text",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                },
-                "attempts": {
-                    "name": "attempts",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": 0
-                },
-                "sent_at": {
-                    "name": "sent_at",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false
-                }
-            },
-            "indexes": {
-                "sign_in_codes_email_idx": {
-                    "name": "sign_in_codes_email_idx",
-                    "columns": ["email", "sent_at"],
-                    "isUnique": false
-                },
-                "sign_in_codes_ip_idx": {
-                    "name": "sign_in_codes_ip_idx",
-                    "columns": ["ip_hash", "sent_at"],
                     "isUnique": false
                 }
             },

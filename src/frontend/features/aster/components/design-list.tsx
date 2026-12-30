@@ -1,5 +1,4 @@
 import {
-    ActionIcon,
     Badge,
     Button,
     Card,
@@ -10,7 +9,7 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { PlusIcon, RobotIcon, SparkleIcon } from "@phosphor-icons/react";
+import { PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { DesignSummary } from "@backend/features/aster/contract";
@@ -20,7 +19,6 @@ import {
     PageLoading,
     SectionNotice
 } from "../../../components/app-notice";
-import { useIsNarrow } from "../../../lib/layout";
 import {
     FontWeight,
     IconSize,
@@ -63,34 +61,34 @@ export function DesignList(): ReactNode {
             <Stack>
                 <Group justify="space-between">
                     <Title order={3}>{m.asterYours()}</Title>
-                    {teams.length > 0 && (
-                        <Group gap="xs">
-                            <AgentsButton />
-                            {mine.length > 0 && newRobot}
-                        </Group>
-                    )}
+                    {mine.length > 0 && newRobot}
                 </Group>
                 {needsSignIn ? (
                     <SignInNotice title={m.asterSignIn()} />
-                ) : teams.length === 0 ? (
-                    <SectionNotice
-                        icon={<RobotIcon size={IconSize.SECTION} />}
-                        title={m.asterNoTeam()}
-                        description={m.asterNoTeamDescription()}
-                        action={
-                            <Button
-                                leftSection={<PlusIcon />}
-                                onClick={openCreateTeam}
-                            >
-                                {m.teamCreate()}
-                            </Button>
-                        }
-                    />
                 ) : mine.length === 0 ? (
                     <SectionNotice
                         icon={<RobotIcon size={IconSize.SECTION} />}
                         title={m.asterNoRobots()}
-                        action={newRobot}
+                        description={
+                            teams.length === 0
+                                ? m.asterNoTeamDescription()
+                                : undefined
+                        }
+                        action={
+                            teams.length === 0 ? (
+                                <Group gap="xs">
+                                    {newRobot}
+                                    <Button
+                                        variant="default"
+                                        onClick={openCreateTeam}
+                                    >
+                                        {m.teamCreate()}
+                                    </Button>
+                                </Group>
+                            ) : (
+                                newRobot
+                            )
+                        }
                     />
                 ) : (
                     <DesignCards designs={mine} isOwn />
@@ -109,34 +107,6 @@ export function DesignList(): ReactNode {
                 </Stack>
             )}
         </Stack>
-    );
-}
-
-function AgentsButton(): ReactNode {
-    const isNarrow = useIsNarrow();
-    // Its words would wrap the title beside it
-    if (isNarrow) {
-        return (
-            <ActionIcon
-                title={m.asterAgents()}
-                variant="default"
-                size="input-sm"
-                renderRoot={(others) => (
-                    <Link to="/aster/connect" {...others} />
-                )}
-            >
-                <SparkleIcon size={IconSize.CONTROL} />
-            </ActionIcon>
-        );
-    }
-    return (
-        <Button
-            variant="default"
-            leftSection={<SparkleIcon />}
-            renderRoot={(others) => <Link to="/aster/connect" {...others} />}
-        >
-            {m.asterAgents()}
-        </Button>
     );
 }
 

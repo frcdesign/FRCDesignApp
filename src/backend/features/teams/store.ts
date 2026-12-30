@@ -1,5 +1,5 @@
 /** Reads and writes of who is on which team, and what each document's organization is. */
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { type Db } from "../../db/client";
 import {
     firstTeams,
@@ -38,6 +38,17 @@ export const chosenTeamStore = kvStore<string>("chosen-team");
 
 type TeamRow = typeof teams.$inferSelect;
 type FirstTeamRow = typeof firstTeams.$inferSelect;
+
+/** What a robot says of its team: nothing for someone on their own. */
+export function shownTeam({
+    team,
+    first
+}: {
+    team: TeamRow;
+    first: FirstTeam;
+}): FirstTeam | undefined {
+    return team.soloUserId === null ? first : undefined;
+}
 
 /** Falls back to the number alone for a team FIRST hasn't listed. */
 export function toFirstTeam(
@@ -112,6 +123,7 @@ export async function getMyTeams(db: Db, userId: string): Promise<MyTeam[]> {
     });
 }
 
+/** Every team of theirs but the hidden one that holds their own robots. */
 export function getMemberships(db: Db, userId: string) {
     return db
         .select({
@@ -123,6 +135,7 @@ export function getMemberships(db: Db, userId: string) {
                 )
         })
         .from(teamMembers)
+        .innerJoin(teams, eq(teams.id, teamMembers.teamId))
         .leftJoin(
             teamInvitedMembers,
             and(
@@ -130,7 +143,7 @@ export function getMemberships(db: Db, userId: string) {
                 eq(teamInvitedMembers.userId, teamMembers.userId)
             )
         )
-        .where(eq(teamMembers.userId, userId))
+        .where(and(eq(teamMembers.userId, userId), isNull(teams.soloUserId)))
         .orderBy(desc(teamMembers.lastSeenAt))
         .all();
 }

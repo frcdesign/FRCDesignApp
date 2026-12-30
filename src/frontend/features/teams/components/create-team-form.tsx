@@ -1,11 +1,12 @@
 import { Button, Select } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { type ReactNode, useState } from "react";
-import { type FirstTeam, teamLabel } from "@backend/features/teams/contract";
+import { type FirstTeam } from "@backend/features/teams/contract";
 import { AppModalBody, AppModalFooter } from "../../../components/app-modal";
 import { useAppModal } from "../../../components/open-app-modal";
 import { showSuccessToast } from "../../../lib/notifications";
 import { m } from "../../../paraglide/messages";
+import { firstTeamLabel, unlistedTeams } from "../first-team-options";
 import {
     useChooseTeamMutation,
     useCreateTeamMutation,
@@ -16,7 +17,7 @@ function valueOf(first: FirstTeam): string {
     return `${first.program}:${first.number}`;
 }
 
-/** A team whose people are invited, for a FIRST team. */
+/** A team whose people are invited, for a FIRST team, listed or not. */
 export function CreateTeamForm(): ReactNode {
     const modal = useAppModal();
     const create = useCreateTeamMutation();
@@ -24,10 +25,15 @@ export function CreateTeamForm(): ReactNode {
     const [picked, setPicked] = useState<FirstTeam>();
     const [search, setSearch] = useState("");
     // Picking fills the field with the pick's label, which isn't a search
-    const typed = picked && search === teamLabel(picked) ? "" : search.trim();
+    const typed =
+        picked && search === firstTeamLabel(picked) ? "" : search.trim();
     const [debounced] = useDebouncedValue(typed, 250);
     const searchQuery = useFirstTeamSearch(debounced);
-    const found = (typed && searchQuery.data) || [];
+    const listedByFirst = (typed && searchQuery.data) || [];
+    const isSearched = typed === debounced && !searchQuery.isFetching;
+    const found = isSearched
+        ? [...listedByFirst, ...unlistedTeams(typed, listedByFirst)]
+        : listedByFirst;
     const listed =
         picked && !found.some((first) => valueOf(first) === valueOf(picked))
             ? [picked, ...found]
@@ -61,7 +67,7 @@ export function CreateTeamForm(): ReactNode {
                     filter={({ options }) => options}
                     data={listed.map((first) => ({
                         value: valueOf(first),
-                        label: teamLabel(first)
+                        label: firstTeamLabel(first)
                     }))}
                     value={picked ? valueOf(picked) : null}
                     checkIconPosition="right"

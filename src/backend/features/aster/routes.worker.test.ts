@@ -10,7 +10,7 @@ import { getDb } from "../../db/client";
 import { teamMembers, teams } from "../../db/schema";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
-import { Program, TeamRole } from "../teams/contract";
+import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
 import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
 import { agentKeys } from "../agents/schema";
 import {
@@ -34,7 +34,8 @@ import {
 } from "./contract";
 import { listComments } from "./comments";
 import { filesOf, listFiles } from "./files";
-import { designCommentMessages, designs } from "./schema";
+import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
+import { designCommentMessages, designComments, designs } from "./schema";
 
 /** The app's static files, by path; any other is answered with `index.html`. */
 const assets: Record<string, Response> = {};
@@ -76,7 +77,14 @@ async function seedTeam(id: string, members: Record<string, TeamRole>) {
     );
 }
 
-async function create(userId = "maker", teamId = TEAM): Promise<UploadKeyOut> {
+function create(userId = "maker", teamId = TEAM): Promise<UploadKeyOut> {
+    return createFor(userId, teamId);
+}
+
+async function createFor(
+    userId: string,
+    teamId: string | undefined
+): Promise<UploadKeyOut> {
     const response = await as(userId).request(
         "/api/designs",
         jsonRequest("POST", { teamId, name: "Robot" }),
@@ -290,6 +298,35 @@ describe("a robot", () => {
 
         await settings("maker", id, { isPublic: false });
         expect((await listFor("outsider")).shared).toEqual([]);
+    });
+
+    it("needs no team, and then is its maker's alone and counts for none", async () => {
+        const { id, uploadKey } = await createFor("loner", undefined);
+        await publish(uploadKey);
+        const { id: second } = await createFor("loner", undefined);
+        const listFor = async (userId: string): Promise<DesignsOut> =>
+            (await as(userId).request("/api/designs", {}, env)).json();
+        const { mine } = await listFor("loner");
+        expect(mine.map((each) => each.id)).toEqual([id, second]);
+        expect(await status("loner", `/designs/${id}`)).toBe(200);
+        expect(await status("member", `/designs/${id}`)).toBe(404);
+
+        const context: TeamContextOut = await (
+            await as("loner").request("/api/teams/context", {}, env)
+        ).json();
+        expect(context.teams).toEqual([]);
+        expect(context.current).toBeUndefined();
+        expect(loggedEvents().map(({ teamId }) => teamId)).toEqual([
+            null,
+            null
+        ]);
+
+        // Shared, it names nobody
+        await settings("loner", id, { isPublic: true });
+        const [shown] = (await listFor("member")).shared;
+        expect(shown).toMatchObject({ id, name: "Robot" });
+        expect(shown.team).toBeUndefined();
+        expect(shown.isExample).toBeUndefined();
     });
 
     it("is changed only by whoever made it and the team's admins", async () => {
@@ -908,6 +945,43 @@ describe("an AI agent", () => {
         expect(await askedAt()).toBeUndefined();
     });
 
+    it("shows which comment it's on until it answers, or has long said nothing", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey);
+        await connect("member", "key");
+        await connect("outsider", "theirs");
+        const path = `/designs/${id}/comments`;
+        const about = { file: "Robot.yaml", text: "Move it", parts: [] };
+        await post("maker", path, about);
+        const [{ id: commentId }] = await commentsFor("maker", id);
+        const route = `robots/${id}/comments/${commentId}`;
+        const workOn = async (key = "key") =>
+            (await ask(key, `agent/${route}/working`, { method: "POST" }))
+                .status;
+        const isWorking = async () =>
+            (await commentsFor("maker", id))[0].isWorking;
+
+        expect(await isWorking()).toBeUndefined();
+        expect(await workOn("theirs")).toBe(404);
+        expect(await workOn()).toBe(200);
+        expect(await isWorking()).toBe(true);
+        await post("maker", `${path}/${commentId}`, { text: "By 1 in" });
+        expect(await isWorking()).toBe(true);
+        await ask(
+            "key",
+            `agent/${route}`,
+            jsonRequest("POST", { text: "Moved" })
+        );
+        expect(await isWorking()).toBeUndefined();
+
+        expect(await workOn()).toBe(200);
+        const old = new Date(Date.now() - (WORKING_MINUTES + 1) * 60_000);
+        await db.update(designComments).set({ workingAt: old });
+        expect(await isWorking()).toBeUndefined();
+        await post("maker", `${path}/${commentId}`, { status: "resolved" });
+        expect(await workOn()).toBe(409);
+    });
+
     it("reaches nothing but its own routes", async () => {
         const { id } = await create();
         await connect("admin", "key");
@@ -971,6 +1045,8 @@ describe("an AI agent", () => {
         const old = new Date(Date.now() - (AGENT_KEY_DAYS + 1) * 86_400_000);
         await db.update(agentKeys).set({ lastUsedAt: old });
         expect((await ask("key", "agent/robots")).status).toBe(401);
+        const listed = await as("member").request("/api/agents", {}, env);
+        expect(await listed.json()).toEqual({ agents: [] });
         expect(await connect("member", "key")).toBe(204);
         expect((await ask("key", "agent/robots")).status).toBe(200);
         expect(await connect("outsider", "key")).toBe(409);

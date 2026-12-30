@@ -8,6 +8,7 @@ import {
 } from "@backend/features/auth/access-level";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
+import type { AgentsOut } from "@backend/features/agents/contract";
 import type {
     OpenedProposal,
     DesignOut,
@@ -78,6 +79,7 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
 
 const { teamContextQueryKey } = await import("../../teams/queries");
 const { designQueryKey, designsQueryKey } = await import("../queries");
+const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
 const { AsterNavbar } = await import("./aster-navbar");
@@ -144,10 +146,10 @@ function renderShare(manage: DesignOut["manage"], isPublic = false) {
 }
 
 describe("the robots listed", () => {
-    it("offers a new one only to somebody on a team", () => {
+    it("offers a new one, or a team, to somebody on none", () => {
         renderList({ mine: [], examples: [], shared: [robot("a")] }, []);
-        screen.getByText(/aren't on a team/);
-        expect(screen.queryByText("New robot")).toBeNull();
+        screen.getByRole("button", { name: "New robot" });
+        screen.getByRole("button", { name: "Create team" });
         screen.getByText("Robot a");
     });
 
@@ -220,6 +222,47 @@ it("signs in with an emailed code, and asks a new account for its name", async (
     });
 });
 
+describe("the navbar's AI button", () => {
+    const renderNavbar = (agents: AgentsOut["agents"], signedIn = true) => {
+        const queryClient = client(signedIn);
+        queryClient.setQueryData<AgentsOut>(agentsQueryKey, { agents });
+        renderWithProviders(
+            <ModalsProvider>
+                <AsterNavbar />
+            </ModalsProvider>,
+            queryClient
+        );
+    };
+
+    it("shows how to connect one, for the site it's opened on", async () => {
+        renderNavbar([]);
+        await userEvent.click(
+            screen.getByRole("button", { name: "Connect AI" })
+        );
+        await screen.findByText("Set up your AI agent");
+        screen.getByDisplayValue("/plugin install frcdesign@frcdesign");
+        screen.getByDisplayValue(
+            `Sign in to FRCDesignApp with --app ${window.location.origin}`
+        );
+        await userEvent.click(screen.getByText("Codex"));
+        screen.getByDisplayValue(/^codex plugin/);
+    });
+
+    it("says when one is connected, and lists it", async () => {
+        renderNavbar([{ id: "a", name: "Laptop", lastUsedAt: 0 }]);
+        await userEvent.click(
+            screen.getByRole("button", { name: "AI connected" })
+        );
+        await screen.findByText("Laptop");
+        screen.getByText("Connect another agent");
+    });
+
+    it("isn't there for somebody signed out", () => {
+        renderNavbar([], false);
+        expect(screen.queryByText("Connect AI")).toBeNull();
+    });
+});
+
 it("makes a robot, then shows its key and page", async () => {
     mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
     renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
@@ -236,6 +279,30 @@ it("makes a robot, then shows its key and page", async () => {
         to: "/aster/$designId",
         params: { designId: "new" }
     });
+});
+
+it("makes a robot of one's own, with a team or without", async () => {
+    mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "secret" });
+    const { unmount } = renderWithProviders(
+        <NewRobotForm teams={[]} />,
+        client()
+    );
+    expect(screen.queryByLabelText("Team")).toBeNull();
+    await userEvent.type(screen.getByLabelText("Name"), "Mine");
+    await userEvent.click(screen.getByRole("button", { name: "Create" }));
+    unmount();
+
+    renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
+    await userEvent.type(screen.getByLabelText("Name"), "Mine");
+    await userEvent.click(screen.getByRole("combobox", { name: "Team" }));
+    await userEvent.click(
+        await screen.findByRole("option", { name: "Just me" })
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Create" }));
+    expect(mocks.apiPost.mock.calls).toEqual([
+        ["/designs", { body: { teamId: undefined, name: "Mine" } }],
+        ["/designs", { body: { teamId: undefined, name: "Mine" } }]
+    ]);
 });
 
 it("shows the examples to somebody on no team", () => {
@@ -262,7 +329,7 @@ it("shows the examples to somebody signed out, and asks them to sign in for the 
     screen.getByText("Robot a");
     screen.getByText("Sign in to see your team's robots");
     screen.getByRole("button", { name: "Sign in" });
-    expect(screen.queryByText(/aren't on a team/)).toBeNull();
+    expect(screen.queryByText("New robot")).toBeNull();
 });
 
 describe("sharing", () => {

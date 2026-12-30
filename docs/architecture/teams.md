@@ -56,6 +56,9 @@ It is not:
   subteam, as Onshape last listed.
 - Setting an admin team needs the caller in it, so an admin can't lock
   themselves out.
+- A solo team is never shown, named, credited with a use or ranked, and nobody
+  but its owner is on it. `getMemberships` leaves it out, and only a robot's own
+  access and list read it.
 - `resolveTeamContext` is the one place that decides a use's team.
 - A use is credited to a team only while the user is its member.
 - Team context never changes what a request does, only where it is counted.
@@ -101,8 +104,13 @@ It is not:
 - **One link, not an invitation each.** A team posts it where it already
   talks, and nobody types forty addresses. Admins are made from the member
   list, so a link that leaks never gives away the team.
-- **A created team still names a FIRST team.** Its program decides its vendors
-  and who it's ranked among.
+- **A team names a FIRST team, listed or not.** Its program decides its vendors
+  and who it's ranked among. FIRST's list can be behind, or never read for want
+  of a key, and nobody should wait on it: a number is enough, and its name shows
+  once FIRST lists it.
+- **Someone on their own has a hidden team.** `teams.solo_user_id` marks it, and
+  it holds their robots, so that every rule about who sees and changes a robot
+  stays one rule.
 - **A Team button, not a settings section.** A team is something people switch
   and run, not a preference, and registering opens straight from it in the
   document that needs it.

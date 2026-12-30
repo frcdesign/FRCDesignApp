@@ -11,7 +11,7 @@ import { IconSize } from "../lib/style-constants";
 import { m } from "../paraglide/messages";
 
 interface CopyFieldProps {
-    label: string;
+    label?: string;
     description?: string;
     value: string;
 }

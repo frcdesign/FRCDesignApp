@@ -2,38 +2,16 @@
 import { and, eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { BatchItem } from "drizzle-orm/batch";
-import { type Db, getDb } from "../../db/client";
-import { firstTeams, teamOrganizations, teams } from "../../db/schema";
+import { getDb } from "../../db/client";
+import { teamOrganizations, teams } from "../../db/schema";
 import { forbiddenError, handledError } from "../../lib/api-error";
 import { type AppContext } from "../../lib/context";
 import { getCompany } from "../../lib/onshape/endpoints/companies";
 import { getDocument } from "../../lib/onshape/endpoints/documents";
-import { type CreateTeamIn, type RegisterTeamIn, TeamRole } from "./contract";
+import { type RegisterTeamIn, TeamRole } from "./contract";
 import { applyRosters, readRoster } from "./roster";
 import { toDocumentOwner } from "./membership";
 import { documentOwnerStore, getRole } from "./store";
-
-export async function requireListed(
-    db: Db,
-    first: CreateTeamIn["first"]
-): Promise<void> {
-    const listed = await db
-        .select({ number: firstTeams.number })
-        .from(firstTeams)
-        .where(
-            and(
-                eq(firstTeams.program, first.program),
-                eq(firstTeams.number, first.number)
-            )
-        )
-        .get();
-    if (!listed) {
-        throw handledError(
-            "FIRST doesn't list that team.",
-            HttpStatus.BAD_REQUEST
-        );
-    }
-}
 
 /** Returns the team the organization joined. */
 export async function registerOrganization(
@@ -109,7 +87,6 @@ export async function registerOrganization(
         }
         teamId = request.teamId;
     } else if (request.first) {
-        await requireListed(db, request.first);
         teamId = crypto.randomUUID();
         writes.push(
             db.insert(teams).values({

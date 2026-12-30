@@ -240,6 +240,7 @@ describe("registering an organization", () => {
             ["teams", "first", "1678"],
             [{ program: Program.FRC, number: 1678, name: "Citrus Circuits" }]
         );
+        queryClient.setQueryData<FirstTeam[]>(["teams", "first", "9999"], []);
         renderWithProviders(
             <RegisterTeamForm
                 documentId="doc"
@@ -275,6 +276,26 @@ describe("registering an organization", () => {
         await user.click(screen.getByRole("button", { name: "Register team" }));
         expect(mocks.apiPost).toHaveBeenCalledWith("/teams/register", {
             body: { documentId: "doc", teamId: "team-1" }
+        });
+    });
+
+    it("claims a number FIRST doesn't list", async () => {
+        const user = userEvent.setup();
+        mocks.apiPost.mockResolvedValue({ teamId: "team-3" });
+        renderForm([]);
+
+        await user.type(screen.getByRole("combobox", { name: "Team" }), "9999");
+        await user.click(
+            await screen.findByRole("option", {
+                name: "FTC 9999 (not on FIRST's list)"
+            })
+        );
+        await user.click(screen.getByRole("button", { name: "Register team" }));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/teams/register", {
+            body: {
+                documentId: "doc",
+                first: { program: Program.FTC, number: 9999 }
+            }
         });
     });
 

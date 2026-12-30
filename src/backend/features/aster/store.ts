@@ -10,8 +10,9 @@ import {
     sql
 } from "drizzle-orm";
 import type { Db } from "../../db/client";
+import { teamMembers } from "../../db/schema";
 import { TeamRole } from "../teams/contract";
-import { getMemberships, getRole, getTeamsById } from "../teams/store";
+import { getRole, getTeamsById, shownTeam } from "../teams/store";
 import type { DesignManifest, DesignsOut, DesignSummary } from "./contract";
 import { designCommentMessages, designComments, designs } from "./schema";
 
@@ -69,7 +70,11 @@ export async function listDesigns(
     db: Db,
     userId: string
 ): Promise<Omit<DesignsOut, "examples">> {
-    const memberships = await getMemberships(db, userId);
+    // Not `getMemberships`, which leaves out the one that holds their own robots
+    const memberships = await db
+        .select({ teamId: teamMembers.teamId })
+        .from(teamMembers)
+        .where(eq(teamMembers.userId, userId));
     const teamIds = memberships.map(({ teamId }) => teamId);
     const mine = await db
         .select()
@@ -97,7 +102,7 @@ export async function listDesigns(
     const summaries = (rows: DesignRow[]) =>
         rows.flatMap((row) => {
             const team = teams.get(row.teamId);
-            return team ? [toSummary(row, team.first)] : [];
+            return team ? [toSummary(row, shownTeam(team))] : [];
         });
     return { mine: summaries(mine), shared: summaries(shared) };
 }

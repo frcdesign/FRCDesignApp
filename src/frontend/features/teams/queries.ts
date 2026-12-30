@@ -3,6 +3,7 @@ import { produce } from "immer";
 import { useMemo } from "react";
 import {
     type CreateTeamIn,
+    type FirstRefreshOut,
     type FirstTeam,
     type InviteOut,
     type MyTeam,
@@ -30,7 +31,7 @@ import { useLibraryId } from "../../lib/library";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
 import { recentsQueryKey, libraryQueryKey } from "../../lib/query-keys";
 import { handleAppError, showReportableErrorToast } from "../../lib/errors";
-import { showSuccessToast } from "../../lib/notifications";
+import { showErrorToast, showSuccessToast } from "../../lib/notifications";
 import { useIsIdentified } from "../auth/access-level";
 import { m } from "../../paraglide/messages";
 
@@ -384,8 +385,20 @@ export function useTeamRecentsQuery(enabled: boolean) {
 
 export function useRefreshFirstTeamsMutation() {
     return useMutation({
-        mutationFn: () => apiPost("/teams/refresh-first"),
-        onSuccess: () => showSuccessToast(m.teamRefreshedFirst()),
+        mutationFn: () => apiPost<FirstRefreshOut>("/teams/refresh-first"),
+        onSuccess: ({ withoutKey, failed }) => {
+            if (failed.length > 0) {
+                showReportableErrorToast(m.teamRefreshFirstFailed());
+            } else if (withoutKey.length > 0) {
+                showErrorToast(
+                    m.teamRefreshFirstNoKey({
+                        programs: withoutKey.join(", ")
+                    })
+                );
+            } else {
+                showSuccessToast(m.teamRefreshedFirst());
+            }
+        },
         onError: (error) =>
             showReportableErrorToast(m.teamRefreshFirstFailed(), error)
     });

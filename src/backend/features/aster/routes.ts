@@ -12,6 +12,7 @@ import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { isIdentified } from "../auth/request-auth";
+import { soloTeamOf } from "../teams/invited";
 import { getRole } from "../teams/store";
 import {
     type CreateDesignIn,
@@ -62,7 +63,7 @@ asterRoutes.get("/designs", async (c) => {
 });
 
 const createType: z.ZodType<CreateDesignIn> = z.object({
-    teamId: z.string(),
+    teamId: z.string().optional(),
     name: nameType
 });
 
@@ -71,15 +72,24 @@ asterRoutes.post(
     requireViewerMiddleware,
     validate("json", createType),
     async (c) => {
-        const { teamId, name } = c.req.valid("json");
+        const { teamId: givenTeamId, name } = c.req.valid("json");
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
+        const teamId =
+            givenTeamId ??
+            (await soloTeamOf(
+                db,
+                { userId, name: await c.var.getUserName() },
+                new Date()
+            ));
         if ((await getRole(db, teamId, userId)) === undefined) {
             throw forbiddenError("You must be on the team to add its robot.");
         }
         if ((await countTeamDesigns(db, teamId)) >= MAX_TEAM_DESIGNS) {
             throw handledError(
-                `A team can have ${MAX_TEAM_DESIGNS} robots. Delete one first.`,
+                givenTeamId
+                    ? `A team can have ${MAX_TEAM_DESIGNS} robots. Delete one first.`
+                    : `You can have ${MAX_TEAM_DESIGNS} robots. Delete one first.`,
                 HttpStatus.CONFLICT
             );
         }
