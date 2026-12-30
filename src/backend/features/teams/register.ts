@@ -3,7 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { BatchItem } from "drizzle-orm/batch";
 import { getDb } from "../../db/client";
-import { firstTeams, teamOrganizations, teams } from "../../db/schema";
+import { teamOrganizations, teams } from "../../db/schema";
 import { forbiddenError, handledError } from "../../lib/api-error";
 import { type AppContext } from "../../lib/context";
 import { getCompany } from "../../lib/onshape/endpoints/companies";
@@ -87,22 +87,6 @@ export async function registerOrganization(
         }
         teamId = request.teamId;
     } else if (request.first) {
-        const listed = await db
-            .select({ number: firstTeams.number })
-            .from(firstTeams)
-            .where(
-                and(
-                    eq(firstTeams.program, request.first.program),
-                    eq(firstTeams.number, request.first.number)
-                )
-            )
-            .get();
-        if (!listed) {
-            throw handledError(
-                "FIRST doesn't list that team.",
-                HttpStatus.BAD_REQUEST
-            );
-        }
         teamId = crypto.randomUUID();
         writes.push(
             db.insert(teams).values({

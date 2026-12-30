@@ -8,7 +8,8 @@ export default defineConfig({
         "./src/backend/features/featurescripts/schema.ts",
         "./src/backend/features/environments/schema.ts",
         "./src/backend/features/aster/schema.ts",
-        "./src/backend/features/agents/schema.ts"
+        "./src/backend/features/agents/schema.ts",
+        "./src/backend/features/accounts/schema.ts"
     ],
     out: "./drizzle",
     dialect: "sqlite",

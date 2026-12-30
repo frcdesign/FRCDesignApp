@@ -29,7 +29,8 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { formatMass } from "../../assemblies/format-mass";
-import { useNeedsSignIn } from "../../auth/access-level";
+import { useNeedsIdentity } from "../../auth/access-level";
+import { openCreateTeam } from "../../teams/open-create-team";
 import { useTeamContextQuery } from "../../teams/queries";
 import { PROVEN_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
@@ -40,7 +41,7 @@ const PICTURE_HEIGHT = 200;
 
 /** Your teams' robots, then the examples, then everyone's public ones. Signed out, only the examples. */
 export function DesignList(): ReactNode {
-    const needsSignIn = useNeedsSignIn();
+    const needsSignIn = useNeedsIdentity();
     const designsQuery = useDesignsQuery();
     const teamsQuery = useTeamContextQuery();
     if (designsQuery.isPending || (teamsQuery.isPending && !needsSignIn)) {
@@ -66,23 +67,36 @@ export function DesignList(): ReactNode {
                     {!needsSignIn && (
                         <Group gap="xs">
                             <MethodsButton />
-                            {teams.length > 0 && mine.length > 0 && newRobot}
+                            {mine.length > 0 && newRobot}
                         </Group>
                     )}
                 </Group>
                 {needsSignIn ? (
                     <SignInNotice title={m.asterSignIn()} />
-                ) : teams.length === 0 ? (
-                    <SectionNotice
-                        icon={<RobotIcon size={IconSize.SECTION} />}
-                        title={m.asterNoTeam()}
-                        description={m.asterNoTeamDescription()}
-                    />
                 ) : mine.length === 0 ? (
                     <SectionNotice
                         icon={<RobotIcon size={IconSize.SECTION} />}
                         title={m.asterNoRobots()}
-                        action={newRobot}
+                        description={
+                            teams.length === 0
+                                ? m.asterNoTeamDescription()
+                                : undefined
+                        }
+                        action={
+                            teams.length === 0 ? (
+                                <Group gap="xs">
+                                    {newRobot}
+                                    <Button
+                                        variant="default"
+                                        onClick={openCreateTeam}
+                                    >
+                                        {m.teamCreate()}
+                                    </Button>
+                                </Group>
+                            ) : (
+                                newRobot
+                            )
+                        }
                     />
                 ) : (
                     <DesignCards designs={mine} isOwn />

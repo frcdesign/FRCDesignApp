@@ -14,6 +14,7 @@ import { showSuccessToast } from "../../../lib/notifications";
 import { showReportableErrorToast } from "../../../lib/errors";
 import { m } from "../../../paraglide/messages";
 import { useFirstTeamSearch, useRegisterTeamMutation } from "../queries";
+import { firstTeamLabel, unlistedTeams } from "../first-team-options";
 import { parseOnshapeTeamId } from "../onshape-team";
 
 /** What the Team select picked. */
@@ -26,7 +27,9 @@ function pickValue(pick: Pick): string {
 }
 
 function pickLabel(pick: Pick): string {
-    return teamLabel("team" in pick ? pick.team.first : pick.first);
+    return "team" in pick
+        ? teamLabel(pick.team.first)
+        : firstTeamLabel(pick.first);
 }
 
 interface RegisterTeamFormProps {
@@ -65,7 +68,12 @@ export function RegisterTeamForm(props: RegisterTeamFormProps): ReactNode {
                 Number(a.role === TeamRole.ADMIN)
         )
         .map((team) => ({ team }));
-    const found: Pick[] = (typed ? (searchQuery.data ?? []) : [])
+    const listed = (typed && searchQuery.data) || [];
+    const isSearched = typed === debounced && !searchQuery.isFetching;
+    const found: Pick[] = [
+        ...listed,
+        ...(isSearched ? unlistedTeams(typed, listed) : [])
+    ]
         .filter((first) => !isYours(first))
         .map((first) => ({ first }));
     // The pick stays listed whatever the search shows.

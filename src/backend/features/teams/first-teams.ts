@@ -5,7 +5,7 @@ import { getDb, type Db } from "../../db/client";
 import { firstTeams } from "../../db/schema";
 import { type AppBindings } from "../../lib/context";
 import { describeError } from "../../lib/error-text";
-import { Program } from "./contract";
+import { type FirstRefreshOut, Program } from "./contract";
 
 /** One team as FIRST's Events APIs list it, FRC's v3 and FTC's v2 alike. */
 interface FirstApiTeam {
@@ -65,30 +65,38 @@ const MAX_PAGES = 400;
 export async function refreshFirstTeams(
     env: AppBindings,
     now = new Date()
-): Promise<void> {
+): Promise<FirstRefreshOut> {
+    const result: FirstRefreshOut = { withoutKey: [], failed: [] };
     for (const program of Object.values(Program)) {
         try {
             const count = await refreshProgram(env, program, now);
-            console.log(`Refreshed ${count} ${program} teams`);
+            if (count === undefined) {
+                result.withoutKey.push(program);
+                console.warn(`No FIRST API credentials for ${program}`);
+            } else {
+                console.log(`Refreshed ${count} ${program} teams`);
+            }
         } catch (error) {
+            result.failed.push(program);
             console.error(
                 `Failed to refresh ${program} teams: ${describeError(error)}`
             );
         }
     }
+    return result;
 }
 
+/** How many it lists, or undefined without credentials. */
 async function refreshProgram(
     env: AppBindings,
     program: Program,
     now: Date
-): Promise<number> {
+): Promise<number | undefined> {
     const api = PROGRAM_APIS[program];
     const username = env[api.username];
     const token = env[api.token];
     if (typeof username !== "string" || typeof token !== "string") {
-        console.warn(`No FIRST API credentials for ${program}; skipped`);
-        return 0;
+        return undefined;
     }
     const authorization = `Basic ${btoa(`${username}:${token}`)}`;
     const db = getDb(env.DB);

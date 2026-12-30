@@ -13,10 +13,13 @@ import {
 } from "@mantine/core";
 import {
     ArrowsClockwiseIcon,
+    PlusIcon,
+    SignOutIcon,
     TrashIcon,
     UsersThreeIcon,
     XIcon
 } from "@phosphor-icons/react";
+import { modals } from "@mantine/modals";
 import { ReactNode, useId, useState } from "react";
 import {
     GenericVendorPolicy,
@@ -46,18 +49,23 @@ import {
 import { useOnshapeLaunch } from "../../../lib/onshape-params";
 import { useAppModal } from "../../../components/open-app-modal";
 import { m } from "../../../paraglide/messages";
+import { StatusColor } from "../../../lib/style-constants";
+import { RequireSignIn } from "../../auth/components/require-access";
+import { openCreateTeam } from "../open-create-team";
 import { openRegisterTeam } from "../open-register";
 import {
     teamApi,
     useChooseTeamMutation,
     useRefreshFirstTeamsMutation,
     useCurrentTeam,
+    useLeaveTeamMutation,
     useTeamAdminMutation,
     useTeamAdminQuery,
     useTeamContextQuery,
     useSyncTeamMutation,
     useTeamSettingsMutation
 } from "../queries";
+import { TeamMembers } from "./team-members";
 import { parseOnshapeTeamId } from "../onshape-team";
 
 /** The Team panel: which team, its dashboard, registering, and the current team's settings for its admins. */
@@ -66,6 +74,7 @@ export function TeamPanelContent(): ReactNode {
         <Stack gap="md">
             <TeamSection />
             <TeamAdminSettings />
+            <LeaveTeam />
         </Stack>
     );
 }
@@ -131,6 +140,17 @@ function TeamSection(): ReactNode {
                     />
                 </InputRow>
             )}
+            <InputRow label={m.teamNew()}>
+                <Button
+                    leftSection={<PlusIcon />}
+                    onClick={() => {
+                        modal.close();
+                        openCreateTeam();
+                    }}
+                >
+                    {m.teamCreate()}
+                </Button>
+            </InputRow>
             {organization && documentId && (
                 <InputRow label={m.teamOrganization()}>
                     <Button
@@ -189,7 +209,48 @@ function favoritesEditorsLabel(editors: FavoritesEditors): string {
     }
 }
 
+/** For whoever joined by a link; Onshape's people leave there. */
+function LeaveTeam(): ReactNode {
+    const team = useCurrentTeam();
+    if (!team?.isInvited) return null;
+    return <LeaveTeamRow team={team} />;
+}
+
+interface LeaveTeamRowProps {
+    team: MyTeam;
+}
+
+function LeaveTeamRow(props: LeaveTeamRowProps): ReactNode {
+    const { team } = props;
+    const leave = useLeaveTeamMutation(team.id);
+    const confirmLeave = () =>
+        modals.openConfirmModal({
+            title: m.teamLeave(),
+            children: (
+                <Text>
+                    {m.teamLeaveConfirm({ team: teamLabel(team.first) })}
+                </Text>
+            ),
+            labels: { confirm: m.teamLeave(), cancel: m.teamCancel() },
+            confirmProps: { color: StatusColor.ERROR },
+            onConfirm: () => leave.mutate()
+        });
+    return (
+        <InputRow label={m.teamLeave()}>
+            <Button
+                leftSection={<SignOutIcon />}
+                color={StatusColor.ERROR}
+                loading={leave.isPending}
+                onClick={confirmLeave}
+            >
+                {m.teamLeave()}
+            </Button>
+        </InputRow>
+    );
+}
+
 const TEAM_SECTION_IDS = [
+    SectionId.TEAM_MEMBERS,
     SectionId.TEAM_SETTINGS,
     SectionId.TEAM_COLORS,
     SectionId.TEAM_ORGANIZATIONS
@@ -207,6 +268,10 @@ function TeamAdminForm(props: TeamAdminFormProps): ReactNode {
             opened={opened}
             onChange={(next) => setOpenedSections(TEAM_SECTION_IDS, next)}
         >
+            <AppSection value={SectionId.TEAM_MEMBERS} name={m.teamMembers()}>
+                <TeamMembers teamId={team.id} />
+            </AppSection>
+            <Divider my="sm" />
             <AppSection value={SectionId.TEAM_SETTINGS} name={m.teamSettings()}>
                 <Stack gap="sm">
                     <SettingSelect
@@ -257,13 +322,15 @@ function TeamAdminForm(props: TeamAdminFormProps): ReactNode {
                     onChange={(colors) => settingsMutation.mutate({ colors })}
                 />
             </AppSection>
-            <Divider my="sm" />
-            <AppSection
-                value={SectionId.TEAM_ORGANIZATIONS}
-                name={m.teamOrganizations()}
-            >
-                <TeamOrganizations teamId={team.id} />
-            </AppSection>
+            <RequireSignIn>
+                <Divider my="sm" />
+                <AppSection
+                    value={SectionId.TEAM_ORGANIZATIONS}
+                    name={m.teamOrganizations()}
+                >
+                    <TeamOrganizations teamId={team.id} />
+                </AppSection>
+            </RequireSignIn>
         </AppSections>
     );
 }

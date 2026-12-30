@@ -5,7 +5,7 @@ import * as z from "zod";
 import { TOPIC_IDS } from "../../../../skill/src/assembly/topics.ts";
 import { MethodLibrary } from "../../features/aster/components/method-library";
 import { SignInNotice } from "../../features/aster/components/sign-in-notice";
-import { useNeedsSignIn } from "../../features/auth/access-level";
+import { useNeedsIdentity } from "../../features/auth/access-level";
 import { parseSearch } from "../../lib/search-params";
 import { m } from "../../paraglide/messages";
 
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/aster/proven")({
 function MethodsPage(): ReactNode {
     const { topic } = Route.useSearch();
     const navigate = useNavigate();
-    const needsSignIn = useNeedsSignIn();
+    const needsSignIn = useNeedsIdentity();
     if (needsSignIn) {
         return <SignInNotice title={m.asterMethodsSignIn()} isPage />;
     }

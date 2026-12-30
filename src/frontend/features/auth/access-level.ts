@@ -109,6 +109,18 @@ export function useNeedsSignIn(): boolean {
     return !signedIn && !isPending;
 }
 
+/** Signed in to Onshape, or by email, which is enough for Aster and teams. */
+export function useIsIdentified(): boolean {
+    const { signedIn, account } = useAccessData();
+    return signedIn || account !== undefined;
+}
+
+/** {@link useNeedsSignIn}, for what either sign-in will do for. */
+export function useNeedsIdentity(): boolean {
+    const { signedIn, account, isPending } = useAccessData();
+    return !signedIn && account === undefined && !isPending;
+}
+
 export function useShowHidden(): boolean {
     const accessData = useAccessData();
     return hasEditorAccess(accessData.currentAccessLevel);

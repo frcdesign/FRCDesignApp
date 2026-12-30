@@ -2,13 +2,18 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { produce } from "immer";
 import { useMemo } from "react";
 import {
+    type CreateTeamIn,
+    type FirstRefreshOut,
     type FirstTeam,
+    type InviteOut,
     type MyTeam,
     type RegisterTeamIn,
     type TeamAdminOut,
     type TeamContextOut,
     type TeamFavoritesData,
+    type TeamMembersOut,
     type TeamReportOut,
+    type TeamRole,
     type TeamSettings,
     toVendorPreferences,
     type VendorPreferences
@@ -20,14 +25,14 @@ import type {
     PartialSelection
 } from "@backend/features/configurations/contract";
 import type { LibraryId } from "@backend/features/library/library-id";
-import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
+import { apiDelete, apiGet, apiPost, apiPut } from "../../lib/api-client";
 import { toLibraryPath } from "../../lib/api-paths";
 import { useLibraryId } from "../../lib/library";
 import { useOnshapeLaunch } from "../../lib/onshape-params";
 import { recentsQueryKey, libraryQueryKey } from "../../lib/query-keys";
-import { showReportableErrorToast } from "../../lib/errors";
-import { showSuccessToast } from "../../lib/notifications";
-import { useIsSignedIn } from "../auth/access-level";
+import { handleAppError, showReportableErrorToast } from "../../lib/errors";
+import { showErrorToast, showSuccessToast } from "../../lib/notifications";
+import { useIsIdentified } from "../auth/access-level";
 import { m } from "../../paraglide/messages";
 
 const TEAMS_KEY = "teams";
@@ -64,14 +69,14 @@ function useLaunchDocumentId(): string | undefined {
 /** Pending, and never fetched, while signed out. */
 export function useTeamContextQuery() {
     const documentId = useLaunchDocumentId();
-    const isSignedIn = useIsSignedIn();
+    const isIdentified = useIsIdentified();
     return useQuery({
         queryKey: teamContextQueryKey(documentId),
         queryFn: () =>
             apiGet<TeamContextOut>("/teams/context", {
                 query: documentId ? { documentId } : {}
             }),
-        enabled: isSignedIn
+        enabled: isIdentified
     });
 }
 
@@ -113,12 +118,12 @@ export function useChooseTeamMutation() {
 
 /** Both programs' teams, by number or name. */
 export function useFirstTeamSearch(query: string) {
-    const isSignedIn = useIsSignedIn();
+    const isIdentified = useIsIdentified();
     return useQuery({
         queryKey: [TEAMS_KEY, "first", query],
         queryFn: () =>
             apiGet<FirstTeam[]>("/teams/first", { query: { q: query } }),
-        enabled: isSignedIn && query.trim().length > 0,
+        enabled: isIdentified && query.trim().length > 0,
         staleTime: 5 * 60 * 1000
     });
 }
@@ -161,12 +166,12 @@ export function useTeamSettingsMutation(teamId: string) {
     });
 }
 
-/** Member and organization edits, each refetching the admin view. */
+/** Organization and admin team edits, each refetching the admin view. */
 export function useTeamAdminMutation<T>(run: (input: T) => Promise<unknown>) {
     const invalidate = useInvalidateTeams();
     return useMutation({
         mutationFn: run,
-        onError: (error) => showReportableErrorToast(m.teamEditFailed(), error),
+        onError: (error) => handleAppError(error, m.teamEditFailed()),
         onSettled: invalidate
     });
 }
@@ -185,6 +190,95 @@ export function useSyncTeamMutation(teamId: string) {
         mutationFn: () => apiPost(`${toTeamPath(teamId)}/sync`),
         onError: (error) => showReportableErrorToast(m.teamSyncFailed(), error),
         onSettled: invalidate
+    });
+}
+
+export function useCreateTeamMutation() {
+    const invalidate = useInvalidateTeams();
+    return useMutation({
+        mutationFn: (body: CreateTeamIn) =>
+            apiPost<{ teamId: string }>("/teams", { body }),
+        onError: (error) => handleAppError(error, m.teamCreateFailed()),
+        onSettled: invalidate
+    });
+}
+
+export function teamMembersQueryKey(teamId: string) {
+    return [TEAMS_KEY, teamId, "members"];
+}
+
+/** Those invited, for the team's admins. */
+export function useTeamMembersQuery(teamId: string) {
+    return useQuery({
+        queryKey: teamMembersQueryKey(teamId),
+        queryFn: () => apiGet<TeamMembersOut>(toTeamPath(teamId) + "/members")
+    });
+}
+
+export function useSetMemberRoleMutation(teamId: string) {
+    const invalidate = useInvalidateTeams();
+    return useMutation({
+        mutationFn: ({ userId, role }: { userId: string; role: TeamRole }) =>
+            apiPut(`${toTeamPath(teamId)}/members/${userId}`, {
+                body: { role }
+            }),
+        onError: (error) => handleAppError(error, m.teamEditFailed()),
+        onSettled: invalidate
+    });
+}
+
+export function useRemoveMemberMutation(teamId: string) {
+    const invalidate = useInvalidateTeams();
+    return useMutation({
+        mutationFn: (userId: string) =>
+            apiDelete(`${toTeamPath(teamId)}/members/${userId}`),
+        onError: (error) => handleAppError(error, m.teamEditFailed()),
+        onSettled: invalidate
+    });
+}
+
+/** A new link in place of the last, or none. */
+export function useTeamInviteMutation(teamId: string) {
+    const invalidate = useInvalidateTeams();
+    return useMutation({
+        mutationFn: (change: "new" | "none") => {
+            const path = toTeamPath(teamId) + "/invite";
+            return change === "new" ? apiPut(path) : apiDelete(path);
+        },
+        onError: (error) => handleAppError(error, m.teamInviteFailed()),
+        onSettled: invalidate
+    });
+}
+
+export function useLeaveTeamMutation(teamId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: () => apiDelete(toTeamPath(teamId) + "/membership"),
+        onError: (error) => handleAppError(error, m.teamLeaveFailed()),
+        // Its robots go from Aster too
+        onSettled: () => queryClient.invalidateQueries()
+    });
+}
+
+export function inviteQueryKey(token: string) {
+    return [TEAMS_KEY, "invite", token];
+}
+
+/** The team a link joins, signed in or not. */
+export function useInviteQuery(token: string) {
+    return useQuery({
+        queryKey: inviteQueryKey(token),
+        queryFn: () =>
+            apiGet<InviteOut>(`/invites/${encodeURIComponent(token)}`)
+    });
+}
+
+export function useJoinTeamMutation(token: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: () => apiPut(`/invites/${encodeURIComponent(token)}`),
+        onError: (error) => handleAppError(error, m.teamJoinMutationFailed()),
+        onSettled: () => queryClient.invalidateQueries()
     });
 }
 
@@ -291,8 +385,20 @@ export function useTeamRecentsQuery(enabled: boolean) {
 
 export function useRefreshFirstTeamsMutation() {
     return useMutation({
-        mutationFn: () => apiPost("/teams/refresh-first"),
-        onSuccess: () => showSuccessToast(m.teamRefreshedFirst()),
+        mutationFn: () => apiPost<FirstRefreshOut>("/teams/refresh-first"),
+        onSuccess: ({ withoutKey, failed }) => {
+            if (failed.length > 0) {
+                showReportableErrorToast(m.teamRefreshFirstFailed());
+            } else if (withoutKey.length > 0) {
+                showErrorToast(
+                    m.teamRefreshFirstNoKey({
+                        programs: withoutKey.join(", ")
+                    })
+                );
+            } else {
+                showSuccessToast(m.teamRefreshedFirst());
+            }
+        },
         onError: (error) =>
             showReportableErrorToast(m.teamRefreshFirstFailed(), error)
     });
