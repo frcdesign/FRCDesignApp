@@ -1,15 +1,27 @@
 /** What's said about hosted robots and the examples: words in D1, and pictures in R2 apart from the robot's files, which publishing clears. */
-import { and, asc, count, eq, isNotNull, ne } from "drizzle-orm";
+import {
+    and,
+    asc,
+    count,
+    eq,
+    isNotNull,
+    isNull,
+    lte,
+    ne,
+    or
+} from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { HttpStatus } from "http-status-ts";
 import {
     type Author,
     type CommentMessage,
+    IS_TAKEN,
     isStillWorking,
     isTeamsToResolve,
     NOT_OPEN,
     type PlacedComment,
-    TEAMS_TO_RESOLVE
+    TEAMS_TO_RESOLVE,
+    workingSince
 } from "../../../../skill/src/assembly/comment.ts";
 import type { Reply } from "../../../../skill/src/assembly/comment-schema.ts";
 import {
@@ -48,6 +60,8 @@ export interface Commented {
 export interface Writer {
     by: Author;
     userId: string;
+    /** Which of their agents, when it's one. */
+    agentId?: string;
 }
 
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -196,8 +210,17 @@ export async function replyTo(
     db: Db,
     comment: CommentRow,
     { text, status, ...extras }: Reply,
-    { by, userId }: Writer
+    { by, userId, agentId }: Writer
 ): Promise<void> {
+    const { workingAt, workingBy } = comment;
+    if (
+        by === "ai" &&
+        workingAt &&
+        isStillWorking(workingAt) &&
+        workingBy !== agentId
+    ) {
+        throw handledError(IS_TAKEN, HttpStatus.CONFLICT);
+    }
     if (by === "ai" && status === "resolved") {
         const first = await db
             .select({ by: designCommentMessages.by })
@@ -214,7 +237,7 @@ export async function replyTo(
         by === "ai" || status
             ? db
                   .update(designComments)
-                  .set({ status, workingAt: null })
+                  .set({ status, workingAt: null, workingBy: null })
                   .where(eq(designComments.id, comment.id))
             : undefined;
     if (text === undefined) {
@@ -244,16 +267,32 @@ export async function replyTo(
     await (update ? db.batch([message, update]) : message);
 }
 
-/** Shows a robot's team that an AI is on a comment, until it answers. */
-export async function workOn(db: Db, { id }: CommentRow): Promise<void> {
+/** Gives a comment to one agent, which its robot's team is shown, until it answers. */
+export async function workOn(
+    db: Db,
+    { id, status }: CommentRow,
+    agentId: string | undefined,
+    isAgain = false
+): Promise<void> {
+    if (status !== "open") throw handledError(NOT_OPEN, HttpStatus.CONFLICT);
     const working = await db
         .update(designComments)
-        .set({ workingAt: new Date() })
+        .set({ workingAt: new Date(), workingBy: agentId })
         .where(
-            and(eq(designComments.id, id), eq(designComments.status, "open"))
+            and(
+                eq(designComments.id, id),
+                or(
+                    isNull(designComments.workingAt),
+                    lte(designComments.workingAt, workingSince()),
+                    // Two can share a key, so one says it's the same one
+                    isAgain && agentId
+                        ? eq(designComments.workingBy, agentId)
+                        : undefined
+                )
+            )
         )
         .returning({ id: designComments.id });
-    if (!working.length) throw handledError(NOT_OPEN, HttpStatus.CONFLICT);
+    if (!working.length) throw handledError(IS_TAKEN, HttpStatus.CONFLICT);
 }
 
 /** Points a robot's comments, and what links to its assemblies, at what's been renamed. */

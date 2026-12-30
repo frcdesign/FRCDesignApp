@@ -8,6 +8,7 @@ import type { AppBindings } from "../../lib/context";
 import { LibraryId } from "../library/library-id";
 import {
     PUSH_DESIGN_PARAM,
+    PUSH_LISTENING_PARAM,
     PUSH_LIBRARY_PARAM,
     PUSH_WORKSPACE_PARAM,
     type PushMessage,
@@ -29,16 +30,22 @@ export class ClientRelay extends DurableObject<AppBindings> {
             // The Onshape workspace this client was launched in, so a push or
             // pull started there reaches the people in it and nobody else.
             ...(workspaceKey ? [workspaceKey] : []),
-            ...(designId && DESIGN_ID.test(designId) ? [designId] : [])
+            ...(designId && DESIGN_ID.test(designId) ? [designId] : []),
+            ...params.getAll(PUSH_LISTENING_PARAM).map(listeningTag)
         ]);
         return new Response(null, { status: 101, webSocket: client });
     }
 
     /** To the clients tagged with what the message is about, or to all. */
     broadcast(message: PushMessage): void {
-        const tag = toTag(message);
         const data = JSON.stringify(message);
-        for (const socket of this.ctx.getWebSockets(tag)) {
+        const sockets = this.ctx.getWebSockets(toTag(message));
+        if (message.type === PushType.DESIGN) {
+            sockets.push(
+                ...this.ctx.getWebSockets(listeningTag(message.designId))
+            );
+        }
+        for (const socket of sockets) {
             try {
                 socket.send(data);
             } catch {
@@ -46,6 +53,16 @@ export class ClientRelay extends DurableObject<AppBindings> {
             }
         }
     }
+
+    /** Whether an agent waits for this robot's comments. */
+    isHeard(designId: string): boolean {
+        return this.ctx.getWebSockets(listeningTag(designId)).length > 0;
+    }
+}
+
+/** Apart from who has the robot open, so that they can be told whether one is listening. */
+function listeningTag(designId: string): string {
+    return `listening:${designId}`;
 }
 
 /** Which sockets a message is for; undefined is every one of them. */

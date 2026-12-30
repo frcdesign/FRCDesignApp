@@ -85,3 +85,7 @@ export const PUSH_LIBRARY_PARAM = "library";
 export const PUSH_WORKSPACE_PARAM = "workspace";
 /** The hosted robot, or proposal for one, that the client is showing. */
 export const PUSH_DESIGN_PARAM = "design";
+/** A robot whose comments an agent waits for. Set by the server alone. */
+export const PUSH_LISTENING_PARAM = "listening";
+/** How many robots one socket can listen to, as it holds 10 tags. */
+export const MAX_LISTENING = 10;

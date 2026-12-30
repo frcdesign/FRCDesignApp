@@ -14,6 +14,7 @@ import { PartsError } from "../library.ts";
 import {
     type Author,
     type Comment,
+    IS_TAKEN,
     isStillWorking,
     isTeamsToResolve,
     type NewComment,
@@ -143,9 +144,10 @@ export function replyTo(
 }
 
 /** Shows that an AI is on a comment, until it answers. */
-export function workOn(path: string, id: string): Comment {
+export function workOn(path: string, id: string, isAgain: boolean): Comment {
     const comment = readSaved(path, id);
     if (comment.status !== "open") throw new PartsError(NOT_OPEN);
+    if (!isAgain && isWorkingOn(path, id)) throw new PartsError(IS_TAKEN);
     writeFileSync(workingPath(path, id), new Date().toISOString());
     return withId(path, id, comment);
 }

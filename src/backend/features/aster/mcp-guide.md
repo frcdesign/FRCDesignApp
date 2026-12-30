@@ -21,3 +21,14 @@ Building and checking a robot happens in the person's own browser, in a tab that
 5. `publish_change` makes the checked change the robot's newest version. Its team is told, sees what changed and why, and can undo it.
 
 A finding is there to explain to the person, not only to clear. Never turn off or accept one without them.
+
+# Comments
+
+People comment on a robot in Aster, and most comments want something of you. `list_robots` says with `askedAt` which robots have one waiting. Look when you start on a robot, and tell your person what's there.
+
+1. `read_comments`, or `wait_for_comments` to be told of the next. `howToAnswer` in the answer says how far to go for each type.
+2. `start_comment` before you work on one. The team sees that you're on it, and no other agent takes it. If another has it, leave it.
+3. If the fix is a change, `publish_change` it with the comment's id. Then `answer_comment`.
+4. `add_comment` for a problem you notice yourself, such as while you review. It never starts another agent.
+
+You're only told of a comment while you're waiting in `wait_for_comments`: nothing reaches you once your turn has ended. In Claude Code, call it with `minutes` at 60 once you've finished what you were asked. It carries on in the background, and you're woken when someone comments. Say that you're listening, and stop if your person asks. With any other client, wait only when your person asks you to, since each call holds you for less than a minute.

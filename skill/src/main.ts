@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { ConfigureError } from "../../fs/src/cli/configured-studios.ts";
 import { RenderError } from "../../fs/src/cli/render-part.ts";
@@ -12,6 +13,7 @@ import {
     lookAtRobot,
     replyOnRobot,
     robotComments,
+    waitForAsked,
     workOnRobotComment
 } from "./app/robots.ts";
 import { libraryMethodsOn } from "./assembly/library-robots.ts";
@@ -27,7 +29,8 @@ import {
     robotDiff,
     saveVersion
 } from "./app/versions.ts";
-import { answerOf, listen, lookAt, taggedOf } from "./assembly/answering.ts";
+import { answerOf, taggedOf } from "./assembly/answering.ts";
+import { listen, lookAt } from "./assembly/listening.ts";
 import { check, drives, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
@@ -105,7 +108,7 @@ const USAGE = `Usage:
   parts assembly comments <file> [--all]
   parts assembly comment <file> <text> [--type question] [--detail blocks] [--on PART,PART]
   parts assembly reply <file> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
-  parts assembly work-on <file> <comment>
+  parts assembly work-on <file> <comment> [--again]
   parts assembly relink <file> "Old Name=New Name"...
   parts assembly listen <file> [--after TIME] [--minutes 60]
   parts login
@@ -122,14 +125,13 @@ const USAGE = `Usage:
   parts robot comments <robot> [--all] [--out DIR]
   parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
-  parts robot work-on <robot> <comment>
+  parts robot work-on <robot> <comment> [--again]
   parts robot relink <robot> "Old Name=New Name"... [--file FILE] [--to FILE]
   parts robot listen <robot> [--after TIME] [--minutes 60] [--out DIR]
   parts robot diff <robot> [--from 1] [--to 2]`;
 
-/** How often a listener looks: a hosted robot less, since each look is a request. */
+/** How often a listener looks at the files on this computer. */
 const LOCAL_POLL_MS = 2000;
-const HOSTED_POLL_MS = 20_000;
 
 /** Where files are put, unless a command says. */
 const PARTS_FOLDER = "parts";
@@ -411,7 +413,11 @@ export async function command(
                                 after,
                                 out: values.out ?? PARTS_FOLDER
                             }),
-                        { ...values, pollMs: HOSTED_POLL_MS }
+                        {
+                            ...values,
+                            wait: (after, atMostMs) =>
+                                waitForAsked(send, robot, after, atMostMs)
+                        }
                     );
                 case "diff":
                     return robotDiff(send, robot, {
@@ -437,7 +443,7 @@ export async function command(
                     });
                 case "work-on":
                     if (!first) throw new PartsError(USAGE);
-                    return workOnRobotComment(send, robot, first);
+                    return workOnRobotComment(send, robot, first, values.again);
                 case "relink":
                     return relinkRobot(send, robot, rest.slice(2), {
                         file: values.file,
@@ -537,7 +543,11 @@ export async function command(
                         const asked = look(after);
                         return Promise.resolve(shownOf(asked, asked));
                     },
-                    { ...values, pollMs: LOCAL_POLL_MS }
+                    {
+                        ...values,
+                        wait: (_, atMostMs) =>
+                            sleep(Math.min(LOCAL_POLL_MS, atMostMs))
+                    }
                 );
             }
             const assembly = loader.load(path);
@@ -625,7 +635,11 @@ export async function command(
                     const on = commentsIn(assembly, resolve(path)).find(
                         ({ id }) => id === only
                     );
-                    return workOn(on?.path ?? resolve(path), only);
+                    return workOn(
+                        on?.path ?? resolve(path),
+                        only,
+                        values.again
+                    );
                 }
                 case "relink": {
                     const renamed = renamesFrom(rest.slice(2));
@@ -728,6 +742,7 @@ function parse(argv: readonly string[]) {
                 name: { type: "string" },
                 version: { type: "string" },
                 force: { type: "boolean", default: false },
+                again: { type: "boolean", default: false },
                 ratio: { type: "string" },
                 apart: { type: "string" },
                 hold: { type: "string" },

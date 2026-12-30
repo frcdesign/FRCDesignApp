@@ -1,7 +1,7 @@
 import { HttpStatus } from "http-status-ts";
 import { getApp } from "../../lib/context";
 import { handledError } from "../../lib/api-error";
-import { PUSH_ROUTE } from "./contract";
+import { PUSH_LISTENING_PARAM, PUSH_ROUTE } from "./contract";
 import { getClientRelay } from "./client-relay";
 
 export const pushRoutes = getApp();
@@ -14,5 +14,7 @@ pushRoutes.get(PUSH_ROUTE, (c) => {
             HttpStatus.UPGRADE_REQUIRED
         );
     }
-    return getClientRelay(c.env).fetch(c.req.raw);
+    const url = new URL(c.req.url);
+    url.searchParams.delete(PUSH_LISTENING_PARAM);
+    return getClientRelay(c.env).fetch(new Request(url, c.req.raw));
 });

@@ -8,7 +8,7 @@ import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
 import { type AppContext, getApp } from "../../lib/context";
 import { requireAgentMiddleware } from "../agents/guards";
-import { answerMcp, mcpTool } from "../agents/mcp";
+import { answerMcp, type McpCall, mcpTool } from "../agents/mcp";
 import { ASTER_MCP_PATH } from "../agents/contract";
 import { pushDesignJob } from "../push/notify";
 import { getRobotSummaries } from "./agent-robots";
@@ -22,7 +22,9 @@ import { designFileKey, filesId } from "./files";
 import { noDesignError, notManagedError } from "./guards";
 import { addJob, findJob, stateOf } from "./jobs";
 import type { FileChange, JobRequest } from "./jobs-contract";
+import { COMMENT_TOOLS } from "./mcp-comments";
 import INSTRUCTIONS from "./mcp-guide.md?raw";
+import { robotId as robot } from "./mcp-input";
 import {
     type DesignAccess,
     type DesignRow,
@@ -33,6 +35,8 @@ import { findVersion, getVersion } from "./versions";
 
 /** Clients give up on a call after a minute or more, so a longer job is asked after again. */
 const ANSWER_WAIT_MS = 45_000;
+/** For a client kept on the line. A whole robot takes minutes to publish. */
+const LONG_ANSWER_WAIT_MS = 10 * 60_000;
 /** An open tab takes a job at once, so by now there's none. */
 const TAB_WAIT_MS = 10_000;
 const LOOK_MS = 1000;
@@ -40,8 +44,6 @@ const LOOK_MS = 1000;
 const MAX_READ_LENGTH = 80_000;
 /** Letters of changed files in one job, as D1 holds 2 MB in a row. */
 const MAX_CHANGE_LENGTH = 1_000_000;
-
-const robot = z.string().describe("The robot's id, from list_robots");
 
 const fileChange: z.ZodType<FileChange, FileChange> = z.object({
     path: z
@@ -150,6 +152,7 @@ const TOOLS = {
                 )
         }),
         isReadOnly: true,
+        canBeLong: () => true,
         run: checkChange
     }),
     publish_change: mcpTool({
@@ -171,15 +174,18 @@ const TOOLS = {
                 .optional()
                 .describe("The ids of the comments it answers")
         }),
+        canBeLong: () => true,
         run: publishChange
     }),
     get_result: mcpTool({
         description: "Waits for a job that was still going.",
         input: z.object({ robot, job: z.string() }),
         isReadOnly: true,
-        run: async (c, { robot, job }) =>
-            answerOf(c, await requireRobot(c, robot), job)
-    })
+        canBeLong: () => true,
+        run: async (c, { robot, job }, call) =>
+            answerOf(c, await requireRobot(c, robot), job, call)
+    }),
+    ...COMMENT_TOOLS
 };
 
 export const asterMcpRoutes = getApp();
@@ -276,7 +282,8 @@ interface CheckIn {
 
 async function checkChange(
     c: AppContext,
-    { robot, version, after, files, only }: CheckIn
+    { robot, version, after, files, only }: CheckIn,
+    call: McpCall
 ) {
     const opened = await requireRobot(c, robot);
     const earlier =
@@ -288,12 +295,17 @@ async function checkChange(
             HttpStatus.BAD_REQUEST
         );
     }
-    return ask(c, opened, {
-        kind: "check",
-        base,
-        files: [...(earlier?.files ?? []), ...files],
-        only
-    });
+    return ask(
+        c,
+        opened,
+        {
+            kind: "check",
+            base,
+            files: [...(earlier?.files ?? []), ...files],
+            only
+        },
+        call
+    );
 }
 
 /** What an earlier check was of. */
@@ -320,7 +332,8 @@ async function publishChange(
         job,
         note,
         comments
-    }: { robot: string; job: string; note: string; comments?: string[] }
+    }: { robot: string; job: string; note: string; comments?: string[] },
+    call: McpCall
 ) {
     const opened = await requireRobot(c, robot);
     if (!opened.access.canManage) throw notManagedError();
@@ -331,14 +344,20 @@ async function publishChange(
             HttpStatus.CONFLICT
         );
     }
-    return ask(c, opened, { kind: "publish", base, files, note, comments });
+    return ask(
+        c,
+        opened,
+        { kind: "publish", base, files, note, comments },
+        call
+    );
 }
 
 /** Passes a job to the person's tab, and waits a while for its answer. */
 async function ask(
     c: AppContext,
     opened: OpenedRobot,
-    request: JobRequest
+    request: JobRequest,
+    call?: McpCall
 ): Promise<unknown> {
     const { design, userId } = opened;
     const db = getDb(c.env.DB);
@@ -354,17 +373,19 @@ async function ask(
     }
     const id = await addJob(db, design.id, userId, request);
     await pushDesignJob(c.env, design.id);
-    return answerOf(c, opened, id);
+    return answerOf(c, opened, id, call);
 }
 
 async function answerOf(
     c: AppContext,
     { design, userId }: OpenedRobot,
-    id: string
+    id: string,
+    { signal, isLong }: McpCall = { isLong: false }
 ): Promise<unknown> {
     const db = getDb(c.env.DB);
     const asked = Date.now();
     const url = urlOf(c, design);
+    const longest = isLong ? LONG_ANSWER_WAIT_MS : ANSWER_WAIT_MS;
     for (;;) {
         const job = await findJob(db, design.id, userId, id);
         const state = stateOf(job);
@@ -394,7 +415,7 @@ async function answerOf(
                     next: `No tab has taken this yet. Ask the person to open ${url} in a browser where they're signed in, and to leave it open. It starts by itself then: call get_result.`
                 };
             case "working":
-                if (waited < ANSWER_WAIT_MS) break;
+                if (waited < longest && !signal?.aborted) break;
                 return {
                     job: id,
                     state,

@@ -1,11 +1,13 @@
 /** Comments on hosted robots, which the team's members read and write, or the app's admins on an example, and their agents. */
 import { bodyLimit } from "hono/body-limit";
+import { validator } from "hono/validator";
 import type { MiddlewareHandler } from "hono";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import type { Author } from "../../../../skill/src/assembly/comment.ts";
 import {
     newComment,
+    type Reply,
     reply
 } from "../../../../skill/src/assembly/comment-schema.ts";
 import { getDb } from "../../db/client";
@@ -15,6 +17,7 @@ import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { getClientRelay } from "../push/client-relay";
 import { pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
@@ -29,16 +32,20 @@ import {
     workOn
 } from "./comments";
 import {
+    type AskedOut,
     type CommentLinksIn,
     MAX_COMMENT_BYTES,
+    MAX_WAIT_SECONDS,
     type NewDesignComment,
-    type DesignCommentsOut
+    type DesignCommentsOut,
+    type WorkOnIn
 } from "./contract";
 import {
     requireCommentedDesign,
     requireViewerMiddleware,
     designRoute
 } from "./guards";
+import { waitForAsked } from "./listening";
 import { noteRenames } from "./versions";
 
 /** All but its words and picture. */
@@ -54,6 +61,15 @@ const newDesignComment: z.ZodType<NewDesignComment> = newComment
         "It's about too much"
     );
 
+const workOnType: z.ZodType<WorkOnIn> = z.object({
+    isAgain: z.boolean().optional()
+});
+
+const askedQuery = z.object({
+    after: z.iso.datetime(),
+    seconds: z.coerce.number().min(0).max(MAX_WAIT_SECONDS)
+});
+
 const partName = z.string().min(1).max(300);
 const fileName = z.string().min(1).max(300);
 
@@ -65,6 +81,67 @@ export const renameType = z.object({
         .refine((parts) => Object.keys(parts).length <= MAX_RENAMED)
 }) satisfies z.ZodType<CommentLinksIn>;
 
+/** So that what they've already written is under their name too. */
+async function rememberName(c: AppContext): Promise<void> {
+    const name = await c.var.getUserName();
+    if (name === undefined) return;
+    await saveUserName(getDb(c.env.DB), await c.var.getUserId(), name);
+}
+
+const writerOf = async (c: AppContext, by: Author) => ({
+    by,
+    userId: await c.var.getUserId(),
+    agentId: c.var.agentId
+});
+
+/** What follows anything said on a robot, whoever said it. */
+async function told(c: AppContext, design: Commented): Promise<void> {
+    await rememberName(c);
+    await pushDesignChanged(c.env, design.id);
+    await trackAster(
+        c,
+        EventType.ASTER_COMMENT,
+        await c.var.getUserId(),
+        design.teamId
+    );
+}
+
+export async function comment(
+    c: AppContext,
+    design: Commented,
+    said: NewDesignComment,
+    by: Author
+): Promise<void> {
+    const db = getDb(c.env.DB);
+    await addComment(db, c.env.BLOB, design, said, await writerOf(c, by));
+    await told(c, design);
+}
+
+export async function answer(
+    c: AppContext,
+    design: Commented,
+    commentId: string,
+    said: Reply,
+    by: Author
+): Promise<void> {
+    const db = getDb(c.env.DB);
+    const row = await getComment(db, design, commentId);
+    await replyTo(db, row, said, await writerOf(c, by));
+    await told(c, design);
+}
+
+export async function startOn(
+    c: AppContext,
+    design: Commented,
+    commentId: string,
+    isAgain?: boolean
+): Promise<void> {
+    const db = getDb(c.env.DB);
+    const row = await getComment(db, design, commentId);
+    await workOn(db, row, c.var.agentId, isAgain);
+    await pushDesignChanged(c.env, design.id);
+}
+
 /** The same routes for people and their agents, who are told apart in what they write. */
 export function commentRoutes(
     base: string,
@@ -74,21 +151,12 @@ export function commentRoutes(
     const routes = getApp();
     const list = async (c: AppContext, design: Commented) =>
         c.json({
-            comments: await listComments(getDb(c.env.DB), design, by)
+            comments: await listComments(getDb(c.env.DB), design, by),
+            isHeard:
+                by === "team"
+                    ? await getClientRelay(c.env).isHeard(design.id)
+                    : undefined
         } satisfies DesignCommentsOut);
-    /** So that what they've already written is under their name too. */
-    const rememberName = async (c: AppContext) => {
-        const name = await c.var.getUserName();
-        if (name === undefined) return;
-        await saveUserName(getDb(c.env.DB), await c.var.getUserId(), name);
-    };
-    const track = async (c: AppContext, design: Commented) =>
-        trackAster(
-            c,
-            EventType.ASTER_COMMENT,
-            await c.var.getUserId(),
-            design.teamId
-        );
 
     routes.get(`${base}/comments`, guard, async (c) => {
         const design = await requireCommentedDesign(c);
@@ -111,17 +179,7 @@ export function commentRoutes(
         validate("json", newDesignComment),
         async (c) => {
             const design = await requireCommentedDesign(c);
-            const userId = await c.var.getUserId();
-            await addComment(
-                getDb(c.env.DB),
-                c.env.BLOB,
-                design,
-                c.req.valid("json"),
-                { by, userId }
-            );
-            await rememberName(c);
-            await pushDesignChanged(c.env, design.id);
-            await track(c, design);
+            await comment(c, design, c.req.valid("json"), by);
             return list(c, design);
         }
     );
@@ -132,30 +190,44 @@ export function commentRoutes(
         validate("json", reply),
         async (c) => {
             const design = await requireCommentedDesign(c);
-            const db = getDb(c.env.DB);
-            const userId = await c.var.getUserId();
-            await replyTo(
-                db,
-                await getComment(db, design, getRequiredParam(c, "commentId")),
-                c.req.valid("json"),
-                { by, userId }
-            );
-            await rememberName(c);
-            await pushDesignChanged(c.env, design.id);
-            await track(c, design);
+            const commentId = getRequiredParam(c, "commentId");
+            await answer(c, design, commentId, c.req.valid("json"), by);
             return list(c, design);
         }
     );
 
     if (by === "ai") {
-        routes.post(`${base}/comments/:commentId/working`, guard, async (c) => {
-            const design = await requireCommentedDesign(c);
-            const db = getDb(c.env.DB);
-            const commentId = getRequiredParam(c, "commentId");
-            await workOn(db, await getComment(db, design, commentId));
-            await pushDesignChanged(c.env, design.id);
-            return list(c, design);
-        });
+        routes.post(
+            `${base}/comments/:commentId/working`,
+            guard,
+            // A plugin from before this sends nothing
+            validator("json", (body) => workOnType.catch({}).parse(body)),
+            async (c) => {
+                const design = await requireCommentedDesign(c);
+                const commentId = getRequiredParam(c, "commentId");
+                const { isAgain } = c.req.valid("json");
+                await startOn(c, design, commentId, isAgain);
+                return list(c, design);
+            }
+        );
+
+        routes.get(
+            `${base}/asked`,
+            guard,
+            validate("query", askedQuery),
+            async (c) => {
+                const design = await requireCommentedDesign(c);
+                const { after, seconds } = c.req.valid("query");
+                const asked = await waitForAsked(c.env, design.id, {
+                    after: new Date(after),
+                    ms: seconds * 1000,
+                    allow: () => requireCommentedDesign(c)
+                });
+                return c.json({
+                    isAsked: asked.length > 0
+                } satisfies AskedOut);
+            }
+        );
 
         routes.post(
             `${base}/comment-links`,
@@ -167,8 +239,7 @@ export function commentRoutes(
                 const rename = c.req.valid("json");
                 await relinkComments(db, design.id, [rename]);
                 await noteRenames(db, design.id, [rename]);
-                await pushDesignChanged(c.env, design.id);
-                await track(c, design);
+                await told(c, design);
                 return list(c, design);
             }
         );

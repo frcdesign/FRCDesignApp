@@ -30,6 +30,7 @@ export function useHostedComments(
     const versionsQuery = useVersionsQuery(id, canComment);
     const versions = versionsQuery.data?.versions ?? NONE;
     const comments = data?.comments ?? NONE;
+    const isHeard = data?.isHeard;
     const proposals = proposalsQuery.data?.proposals ?? NONE;
     return useMemo(() => {
         if (!canComment || !shown) return undefined;
@@ -47,6 +48,7 @@ export function useHostedComments(
             },
             pictureUrl: (comment) => commentPictureUrl(id, comment.id),
             canPropose,
+            isHeard,
             changesFor: (comment) =>
                 versions
                     .flatMap(({ number, at, note, comments }, i) => {
@@ -82,6 +84,7 @@ export function useHostedComments(
         comments,
         documents,
         id,
+        isHeard,
         mutateAsync,
         navigate,
         proposals,

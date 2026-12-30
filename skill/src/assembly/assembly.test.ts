@@ -6266,6 +6266,8 @@ describe("comments", () => {
         expect(await isWorking()).toBeUndefined();
         await run("work-on", robot, id);
         expect(await isWorking()).toBe(true);
+        await expect(run("work-on", robot, id)).rejects.toThrow("already");
+        await run("work-on", robot, id, "--again");
         await run("reply", robot, id, "Now 3 in", "--resolve");
         expect(await isWorking()).toBeUndefined();
         await expect(run("work-on", robot, id)).rejects.toThrow("resolved");

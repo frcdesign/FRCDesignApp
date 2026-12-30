@@ -55,6 +55,8 @@ a robot or a proposal for one a design.
   or merging a proposal moves the links on comments too.
 - An agent's own comment waits for nobody's agent. Only what a person writes does, and not
   a note they left themselves (`needsReply`, and `getOpenComments` for the server).
+- One agent is on a comment at a time. Another is refused it, and refused a reply to it, until the first answers
+  or `WORKING_MINUTES` pass.
 - A robot's versions, and the files it's designed in, are its team's alone, however
   the robot is shared. Only what's drawn is public, and only the newest.
 - A design file's path stays inside the folder it's pulled to. Both the server and
@@ -173,9 +175,11 @@ a robot or a proposal for one a design.
 - **Versions are compared where they're shown**, by the browser or the command,
   from the two scenes. A part is the same if what made it is, not its mesh, so a
   new release of the plugin doesn't change every part.
-- **Agents ask, and aren't told.** Each asks for its robots every so often while
-  it listens. Its computer can't be reached from outside, and the answer is one small
-  query.
+- **Agents ask, and are answered once there's something to say.** An agent's computer can't be reached from outside,
+  so it holds a request open, which the same push that updates people's pages ends. An idle one hears nothing.
+  MCP's own events would reach one, but few clients take them yet, and only on a newer version of the protocol than ours.
+- **A comment is taken when an agent starts on it, not when it's told.** One that's told may do nothing, and would
+  keep it from the others. Two agents can share a key, so taking one again has to be asked for.
 - **One file to each assembly inside, not one for the robot.** Opening one reads
   it alone, and publishing sends only those that changed.
 - **Meshes are apart from the assemblies, in packs.** They're nearly all of a robot's

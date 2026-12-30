@@ -10,6 +10,7 @@ import {
     or,
     sql
 } from "drizzle-orm";
+import { workingSince } from "../../../../skill/src/assembly/comment.ts";
 import type { Db } from "../../db/client";
 import { TeamRole } from "../teams/contract";
 import {
@@ -121,7 +122,7 @@ export async function listDesigns(
     return { mine: summaries(mine), shared: summaries(shared) };
 }
 
-/** A robot's open comments, and when the team last wrote one no AI has answered; see `needsReply`. */
+/** A robot's open comments, and when the team last wrote one no AI has answered or is on; see `needsReply`. */
 interface OpenComments {
     count: number;
     askedAt?: Date;
@@ -138,7 +139,7 @@ export async function getOpenComments(
             count: count(),
             askedAt: sql<
                 number | null
-            >`max(case when ${designCommentMessages.by} = 'team' then ${designCommentMessages.at} end)`
+            >`max(case when ${designCommentMessages.by} = 'team' and coalesce(${designComments.workingAt}, 0) <= ${workingSince().getTime()} then ${designCommentMessages.at} end)`
         })
         .from(designComments)
         .innerJoin(
