@@ -22,7 +22,8 @@ on:
 
 # One at a time, so two runs can't both version a document
 concurrency:
-    group: onshape
+    # Apart for what a run of it pushed, which would replace a merge's run that's waiting
+    group: ${{ github.ref_name == 'staging' && github.event.head_commit.author.name == 'github-actions[bot]' && format('onshape-{0}', github.run_id) || 'onshape' }}
     cancel-in-progress: false
 
 permissions:
@@ -76,8 +77,15 @@ jobs:
               run: npm run fs -- releases --run
               env:
                   RELEASE_TOKEN_STAGING: ${{ secrets.RELEASE_TOKEN_STAGING }}
+            # Merged with what reached staging since, not rebased, so a release's commits keep their ids
             - name: Push what releasing committed
-              run: git push origin HEAD:staging
+              run: |
+                  for attempt in 1 2 3; do
+                      git push origin HEAD:staging && exit 0
+                      git fetch origin staging
+                      git merge --no-edit FETCH_HEAD
+                  done
+                  exit 1
 
     publish:
         if: github.ref_name == 'main'
