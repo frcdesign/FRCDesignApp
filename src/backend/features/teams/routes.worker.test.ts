@@ -904,7 +904,11 @@ describe("refreshFirstTeams", () => {
         );
 
         // FTC has no credentials here, so only FRC's two pages.
-        expect(result).toEqual({ withoutKey: [Program.FTC], failed: [] });
+        expect(result).toEqual({
+            missing: ["FIRST_FTC_API_USERNAME", "FIRST_FTC_API_TOKEN"],
+            refused: [],
+            failed: []
+        });
         expect(fetchSpy).toHaveBeenCalledTimes(2);
         const header = new Headers(fetchSpy.mock.calls[0][1]?.headers);
         expect(header.get("Authorization")).toBe(`Basic ${btoa("user:token")}`);
@@ -912,6 +916,34 @@ describe("refreshFirstTeams", () => {
         expect(rows.map((row) => row.number).sort()).toEqual([1, 2]);
         expect(rows[0].lastSeason).toBe(2026);
     });
+});
+
+it("says whose key FIRST refused, and still reads the other's list", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) =>
+        Promise.resolve(
+            new URL(input as string).host.startsWith("frc")
+                ? new Response("", { status: 401 })
+                : Response.json({
+                      teams: [{ teamNumber: 7, nameShort: "Seven" }],
+                      pageCurrent: 1,
+                      pageTotal: 1
+                  })
+        )
+    );
+    const result = await refreshFirstTeams({
+        ...env,
+        FIRST_FRC_API_USERNAME: "user",
+        FIRST_FRC_API_TOKEN: "wrong",
+        FIRST_FTC_API_USERNAME: "user",
+        FIRST_FTC_API_TOKEN: "token"
+    });
+    expect(result).toEqual({
+        missing: [],
+        refused: [Program.FRC],
+        failed: []
+    });
+    const rows = await db.select().from(firstTeams);
+    expect(rows.map(({ program }) => program)).toEqual([Program.FTC]);
 });
 
 describe("vendor preferences on insert", () => {

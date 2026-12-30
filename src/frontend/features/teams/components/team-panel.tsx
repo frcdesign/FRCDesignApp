@@ -525,7 +525,7 @@ function AdminTeamRow(props: AdminTeamRowProps): ReactNode {
     );
 }
 
-/** The owner's: FIRST's lists now, rather than at the weekly refresh. */
+/** The owner's: FIRST's lists now, rather than at the nightly refresh. */
 export function RefreshFirstTeamsButton(): ReactNode {
     const mutation = useRefreshFirstTeamsMutation();
     return (

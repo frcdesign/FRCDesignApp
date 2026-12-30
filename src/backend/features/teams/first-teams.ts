@@ -1,4 +1,4 @@
-/** FIRST's lists of FRC and FTC teams, copied weekly into `first_teams` for registration's search. */
+/** FIRST's lists of FRC and FTC teams, copied nightly into `first_teams` for registration's search. */
 import type { BatchItem } from "drizzle-orm/batch";
 import { sql } from "drizzle-orm";
 import { getDb, type Db } from "../../db/client";
@@ -26,8 +26,8 @@ interface FirstApiPage {
 
 interface ProgramApi {
     url: (season: number, page: number) => string;
-    username: keyof AppBindings;
-    token: keyof AppBindings;
+    username: "FIRST_FRC_API_USERNAME" | "FIRST_FTC_API_USERNAME";
+    token: "FIRST_FRC_API_TOKEN" | "FIRST_FTC_API_TOKEN";
     /** The seasons worth listing on a day, as FIRST numbers them. */
     seasons: (now: Date) => number[];
 }
@@ -61,23 +61,32 @@ const PROGRAM_APIS: Record<Program, ProgramApi> = {
 /** A runaway paging loop stops here; FTC, the larger, lists under 150 pages. */
 const MAX_PAGES = 400;
 
+class KeyRefusedError extends Error {}
+
 /** Every program whose credentials are set; one failing leaves the other's refresh. */
 export async function refreshFirstTeams(
     env: AppBindings,
     now = new Date()
 ): Promise<FirstRefreshOut> {
-    const result: FirstRefreshOut = { withoutKey: [], failed: [] };
+    const result: FirstRefreshOut = {
+        missing: [],
+        refused: [],
+        failed: []
+    };
     for (const program of Object.values(Program)) {
+        const { username, token } = PROGRAM_APIS[program];
+        const missing = [username, token].filter((name) => !env[name]);
+        if (missing.length > 0) {
+            result.missing.push(...missing);
+            console.warn(`Skipped ${program} teams without ${missing.join()}`);
+            continue;
+        }
         try {
             const count = await refreshProgram(env, program, now);
-            if (count === undefined) {
-                result.withoutKey.push(program);
-                console.warn(`No FIRST API credentials for ${program}`);
-            } else {
-                console.log(`Refreshed ${count} ${program} teams`);
-            }
+            console.log(`Refreshed ${count} ${program} teams`);
         } catch (error) {
-            result.failed.push(program);
+            if (error instanceof KeyRefusedError) result.refused.push(program);
+            else result.failed.push(program);
             console.error(
                 `Failed to refresh ${program} teams: ${describeError(error)}`
             );
@@ -86,19 +95,14 @@ export async function refreshFirstTeams(
     return result;
 }
 
-/** How many it lists, or undefined without credentials. */
+/** How many it lists. */
 async function refreshProgram(
     env: AppBindings,
     program: Program,
     now: Date
-): Promise<number | undefined> {
+): Promise<number> {
     const api = PROGRAM_APIS[program];
-    const username = env[api.username];
-    const token = env[api.token];
-    if (typeof username !== "string" || typeof token !== "string") {
-        return undefined;
-    }
-    const authorization = `Basic ${btoa(`${username}:${token}`)}`;
+    const authorization = `Basic ${btoa(`${env[api.username]}:${env[api.token]}`)}`;
     const db = getDb(env.DB);
     let count = 0;
     for (const season of api.seasons(now)) {
@@ -109,6 +113,11 @@ async function refreshProgram(
                     Accept: "application/json"
                 }
             });
+            if (response.status === 401 || response.status === 403) {
+                throw new KeyRefusedError(
+                    `FIRST refused the ${program} key: ${response.status}`
+                );
+            }
             if (!response.ok) {
                 throw new Error(
                     `FIRST answered ${response.status} for ${program} ${season} page ${page}`

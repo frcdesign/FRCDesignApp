@@ -386,13 +386,17 @@ export function useTeamRecentsQuery(enabled: boolean) {
 export function useRefreshFirstTeamsMutation() {
     return useMutation({
         mutationFn: () => apiPost<FirstRefreshOut>("/teams/refresh-first"),
-        onSuccess: ({ withoutKey, failed }) => {
+        onSuccess: ({ missing, refused, failed }) => {
             if (failed.length > 0) {
                 showReportableErrorToast(m.teamRefreshFirstFailed());
-            } else if (withoutKey.length > 0) {
+            } else if (refused.length > 0) {
                 showErrorToast(
-                    m.teamRefreshFirstNoKey({
-                        programs: withoutKey.join(", ")
+                    m.teamRefreshFirstRefused({ programs: refused.join(", ") })
+                );
+            } else if (missing.length > 0) {
+                showErrorToast(
+                    m.teamRefreshFirstMissing({
+                        names: missing.join(", ")
                     })
                 );
             } else {

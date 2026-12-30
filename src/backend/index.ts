@@ -34,7 +34,7 @@ const app = createApp(productionAuth);
 export default {
     fetch: (request, env, ctx) =>
         app.fetch(request, withStagingReads(withPreviewWorkflows(env)), ctx),
-    // The only cron, weekly; see `wrangler.jsonc`.
+    // The only cron, nightly; see `wrangler.jsonc`.
     scheduled: (_controller, env, ctx) => {
         ctx.waitUntil(refreshFirstTeams(env));
     }
