@@ -13,7 +13,7 @@ configuration sets every parameter. `libraryPlainPulley`, in a second, has the o
   the Part Studio's configuration, and FRCDesign's manifest `pulleys.gen.json`.
 - `vendor/`: WCP's drawings of its aluminum HTD pulleys.
 
-Every dimension is measured from its vendor's STEP file, which isn't kept. WCP's download from
+Every dimension is measured from its vendor's STEP file, which isn't kept, but for AndyMark's 24T and 42T plastic ones, below. WCP's download from
 `https://wcproducts.info/files/frc/cad/<part number>.step`, and the rest from their product pages.
 
 It's a part set (`[parts.pulleys]`, see docs/featurescripts/parts.md), not released yet. Its Part Studios, Pulley and
@@ -51,7 +51,8 @@ number, and its product page as its Description. Bores are labeled and ordered a
 The configuration asks Vendor, Belt, Bore, Teeth and Width, laid out by `LookupTable` as the bearings' are, so each
 offers only what's made with the choices before it, and is shown only where more than one is. Teeth names the
 material, as `24T Aluminum`. Where a vendor makes two alike, the other says how it differs (`VARIANT_NAMES`): Last
-Anvil's reinforced ones, as `24T Aluminum (Reinforced)`, and WCP's older 12T SplineXS pinions, with longer teeth, as
+Anvil's reinforced ones, as `24T Aluminum (Reinforced)`, AndyMark's 42T without flanges that goes
+beside its flanged one, as `42T Plastic (Extension)`, and WCP's older 12T SplineXS pinions, with longer teeth, as
 `12T Aluminum (Long)`. The default is FRCDesign's most used, WCP's 24T, 9 mm wide, hex pulley (WCP-0564).
 
 What each vendor makes:
@@ -62,7 +63,8 @@ What each vendor makes:
 - WCP, GT2 3mm: 1/2 in hex 24T, 36T, 48T and 60T, 9 mm; SplineXS and Falcon spline 16T, 9 and 15 mm; 550 and 775
   motor 12T, 9 mm.
 - AndyMark, HTD 5mm: 1/2 in hex 24T aluminum, 9 and 18 mm; 39T plastic (its kit, two halves) for two 15 mm belts, its
-  bore taking AndyMark's hubs (Hub); 3/8 in hex 14T plastic, 9 mm.
+  bore taking AndyMark's hubs (Hub); 3/8 in hex 14T plastic, 9 mm; 3/8 in and
+  1/2 in hex 24T plastic, 9 mm; 42T plastic with a 1.125 in bearing's pocket in each end, 15 mm, and its extension.
 - Last Anvil (LAI), HTD 5mm: 1/2 in hex 18T to 36T, 9 mm, and reinforced (thicker flanges) 24T to 36T, 9 mm.
 - REV, GT2 3mm: 550 motor 12T, 9 mm; 8 mm keyed 16T, 15 mm.
 - REV, RT25: 1/2 in hex 12T, 1/2 in wide, and 16T, 1/2 in and 1 in wide; its MAXSpline plastic kits, 24T to 64T, each of which
@@ -103,8 +105,9 @@ slice without. Every other pulley has its own entry in `SHAPES`.
 
 - FRCDesignLib also carries these, which aren't here: their vendors' sites have no STEP file of them.
   - The Thrifty Bot's 1/2 in hex (15T to 36T) and SplineXS (18T to 48T) pulleys: their pages have a drawing only.
-  - AndyMark's 24T plastic pulleys come as separate halves and an extension, with a STEP file of each, and its 42T
-    only as the extension: neither is one model to measure.
+  - AndyMark's 24T plastic pulley with a nub bore (am-3401) and its extension (am-3404): its page doesn't give their bores.
+- AndyMark's 24T and 42T plastic pulleys (am-3402, am-3403, am-2234b and am-2813) are its pages' tooth count, flange, width, bore
+  and bolt circle. Their flanges' thickness, the 42T's bearing pockets' depth and all their windows are assumed from its photos.
 - FRCDesignLib's Width options for AndyMark's plastic pulleys (single and double) aren't AndyMark's: here each is the
   kit AndyMark sells.
 - WCP sells its Falcon spline HTD 12T 15 mm wide (WCP-0319), not 9 mm as FRCDesignLib lists it.

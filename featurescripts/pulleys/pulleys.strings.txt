@@ -43,6 +43,7 @@ Dialog
         | 39T Plastic
         | 40T Plastic
         | 42T Plastic
+        | 42T Plastic (Extension)
         | 48T Aluminum
         | 48T Plastic
         | 56T Plastic
