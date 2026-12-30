@@ -9,6 +9,11 @@
       "Middle Stage": 3,
       "Wrist": 35
     },
+    "Climbing": {
+      "Outer Stage": -56,
+      "Middle Stage": 3,
+      "Wrist": -20
+    },
     "Reaching": {
       "Outer Stage": 18,
       "Middle Stage": 19.75,
@@ -30,8 +35,8 @@
         "type": "turn",
         "axis": "x",
         "range": [
-          0,
-          65
+          -56,
+          60
         ]
       }
     },
@@ -87,7 +92,7 @@
         "axis": "x",
         "range": [
           -20,
-          150
+          100
         ]
       }
     }

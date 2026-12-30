@@ -328,8 +328,8 @@ export class AssemblyStage {
             color: threeColor(colors.selected),
             roughness: 0.5,
             polygonOffset: true,
-            polygonOffsetFactor: 1,
-            polygonOffsetUnits: 1
+            polygonOffsetFactor: 0.5,
+            polygonOffsetUnits: 0.5
         });
         this.selectedEdge = new LineBasicMaterial({
             color: threeColor(colors.line)

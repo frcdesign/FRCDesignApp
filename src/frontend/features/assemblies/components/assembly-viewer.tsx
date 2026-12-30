@@ -606,7 +606,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             ) : (
                                                 findings.length > 0 && (
                                                     <Badge
-                                                        miw="fit-content"
                                                         size={
                                                             isPhone
                                                                 ? "xs"
@@ -635,7 +634,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             guidance.length > 0 && (
                                                 <Badge
                                                     color={StatusColor.INFO}
-                                                    miw="fit-content"
                                                     size={
                                                         isPhone
                                                             ? "xs"
@@ -658,7 +656,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                         openOf(comments).length > 0 && (
                                             <Badge
                                                 color={StatusColor.INFO}
-                                                miw="fit-content"
                                                 size={
                                                     isPhone ? "xs" : undefined
                                                 }

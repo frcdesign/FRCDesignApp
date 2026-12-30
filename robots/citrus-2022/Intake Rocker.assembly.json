@@ -5,7 +5,7 @@
   "parts": {
     "Part 26": {
       "step": "step/Part 26.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         4,
@@ -14,7 +14,7 @@
     },
     "Belt": {
       "step": "step/belt 2.step",
-      "color": "#4d4d4d",
+      "color": "#212124",
       "at": [
         0,
         4,
@@ -23,7 +23,7 @@
     },
     "1678 22 P 1009": {
       "step": "step/1678-22-P-1009.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         -0.125,
         7.09002,
@@ -42,7 +42,7 @@
     },
     "1678 22 P 1012": {
       "step": "step/1678-22-P-1012.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -24.85,
         7.09002,
@@ -61,7 +61,7 @@
     },
     "1678 22 P 1012 2": {
       "step": "step/1678-22-P-1012.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -24.85,
         7.69815,
@@ -80,7 +80,7 @@
     },
     "1678 22 P 1009 2": {
       "step": "step/1678-22-P-1009.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         -25.75,
         7.09002,
@@ -99,7 +99,7 @@
     },
     "1678 22 P 1012 3": {
       "step": "step/1678-22-P-1012.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -24.85,
         8.79859,

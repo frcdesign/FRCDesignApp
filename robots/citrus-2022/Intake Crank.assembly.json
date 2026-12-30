@@ -5,7 +5,7 @@
   "parts": {
     "1678 22 P 1008": {
       "step": "step/1678-22-P-1008.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         -25.6875,
         11.15184,
@@ -110,7 +110,7 @@
     },
     "1678 22 P 1008 2": {
       "step": "step/1678-22-P-1008.step",
-      "color": "#e6e6e6",
+      "material": "polycarbonate",
       "at": [
         -0.1125,
         11.15184,

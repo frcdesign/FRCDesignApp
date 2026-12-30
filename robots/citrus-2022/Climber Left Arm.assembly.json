@@ -283,7 +283,7 @@
     },
     "Part 29": {
       "step": "step/Part 29.step",
-      "color": "#eaeaea",
+      "color": "#666b75",
       "at": [
         -7.12,
         4.13756,
@@ -340,7 +340,7 @@
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
-      "color": "#eaeaea",
+      "color": "#a9824c",
       "at": [
         0.005,
         1.3775,
@@ -383,7 +383,7 @@
     },
     "Part 28": {
       "step": "step/Part 28.step",
-      "color": "#eaeaea",
+      "color": "#666b75",
       "at": [
         -7.14566,
         2.7275,
@@ -416,7 +416,7 @@
     },
     "1678 22 P 0622": {
       "step": "step/1678-22-P-0622.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.75906,
@@ -491,7 +491,7 @@
     },
     "1678 22 P 0601": {
       "step": "step/1678-22-P-0601.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -500,7 +500,7 @@
     },
     "1678 22 P 0606": {
       "step": "step/1678-22-P-0606.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -534,7 +534,7 @@
     },
     "1678 22 P 0624": {
       "step": "step/1678-22-P-0624.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.11908,
         2.69,
@@ -553,7 +553,7 @@
     },
     "1678 22 P 0633": {
       "step": "step/1678-22-P-0633.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -9.245,
         2.69,
@@ -562,7 +562,7 @@
     },
     "1678 22 P 0602": {
       "step": "step/1678-22-P-0602.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -613,7 +613,7 @@
     },
     "1678 22 P 0611": {
       "step": "step/1678-22-P-0611.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -7.12,
         2.69,
@@ -727,7 +727,7 @@
     },
     "1678 22 P 0604 2": {
       "step": "step/1678-22-P-0604.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -9.62,
         2.69,
@@ -736,7 +736,7 @@
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing 3": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
-      "color": "#eaeaea",
+      "color": "#a9824c",
       "at": [
         0.005,
         -1.3625,
@@ -843,7 +843,7 @@
     },
     "1678 22 P 0611 2": {
       "step": "step/1678-22-P-0611.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -7.12,
         4.6175,
@@ -852,7 +852,7 @@
     },
     "1678 22 P 0609": {
       "step": "step/1678-22-P-0609.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.14566,
         2.69,
@@ -928,7 +928,7 @@
     },
     "1678 22 P 0609 3": {
       "step": "step/1678-22-P-0609.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.14566,
         2.69,
@@ -956,7 +956,7 @@
     },
     "1678 22 P 0605": {
       "step": "step/1678-22-P-0605.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -989,7 +989,7 @@
     },
     "1678 22 P 0607 2": {
       "step": "step/1678-22-P-0607.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -1065,7 +1065,7 @@
     },
     "1678 22 P 0628 3": {
       "step": "step/1678-22-P-0628.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -1147,7 +1147,7 @@
     },
     "Part 28 3": {
       "step": "step/Part 28.step",
-      "color": "#eaeaea",
+      "color": "#666b75",
       "at": [
         -7.12,
         2.7275,
@@ -1179,7 +1179,7 @@
     },
     "1678 22 P 0604 5": {
       "step": "step/1678-22-P-0604.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -9.62,
         2.69,
@@ -1213,7 +1213,7 @@
     },
     "1678 22 P 0628 4": {
       "step": "step/1678-22-P-0628.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,
@@ -1290,7 +1290,7 @@
     },
     "1678 22 P 0604 6": {
       "step": "step/1678-22-P-0604.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -9.62,
         2.69,
@@ -1323,7 +1323,7 @@
     },
     "1678 22 P 0633 4": {
       "step": "step/1678-22-P-0633.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -7.12,
         2.69,

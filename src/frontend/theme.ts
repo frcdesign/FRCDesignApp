@@ -177,7 +177,12 @@ export function createAppTheme(primaryColor: string) {
                 defaultProps: { variant: "subtle", color: StatusColor.NEUTRAL }
             }),
             Badge: Badge.extend({
-                defaultProps: { variant: "light", size: "sm" }
+                // It clips its own text rather than let a row wrap or overflow
+                defaultProps: {
+                    variant: "light",
+                    size: "sm",
+                    miw: "max-content"
+                }
             }),
             Menu: Menu.extend({
                 defaultProps: { shadow: "md" },
