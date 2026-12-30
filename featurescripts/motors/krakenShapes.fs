@@ -110,8 +110,8 @@ export function buildKrakenTerminals(context is Context, id is Id, power is arra
 /** The wires crimped to its terminals: power's, `power` as in `buildKrakenTerminals`, and CAN's, all out past its cover toward its bump. `drop` is how much lower CAN's leave than they start. */
 export function buildKrakenRings(context is Context, id is Id, power is array, can is array, drop is number)
 {
-    const rings = { "red" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 23, "side" : 1, "color" : STANDARD_COLORS[StandardColor.RED] },
-            "black" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 23, "side" : -1, "color" : BLACK },
+    const rings = { "red" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 21.5, "side" : 1, "color" : STANDARD_COLORS[StandardColor.RED] },
+            "black" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 21.5, "side" : -1, "color" : BLACK },
             "yellow" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : 21, "side" : 1, "color" : WIRE_YELLOW },
             "green" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : 21, "side" : -1, "color" : WIRE_GREEN } };
     for (var name, ring in rings)

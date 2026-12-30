@@ -146,7 +146,8 @@
             "part": "motors/krakenX44",
             "choices": { "wiring": "RING_TERMINALS" },
             "on": "Back Plate.motor.back",
-            "flip": true
+            "flip": true,
+            "turn": 180
         },
         "Motor Screws": {
             "part": "fasteners/screw",
