@@ -5,31 +5,31 @@
   "parts": {
     "1678 23 P 0209": {
       "step": "step/1678-23-P-0209.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0207": {
       "step": "step/1678-23-P-0207.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 23 P 0226": {
       "step": "step/1678-23-P-0226.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0226 2": {
       "step": "step/1678-23-P-0226 2.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0225": {
       "step": "step/1678-23-P-0225.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0225 2": {
       "step": "step/1678-23-P-0225 2.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0237": {
       "step": "step/1678-23-P-0237.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1 16 LG 1 2 Hex Acetal Spacer": {
         "part": "shaftSpacers/spacer",
@@ -56,7 +56,7 @@
     },
     "1678 23 P 0201": {
       "step": "step/1678-23-P-0201.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         1.09,
         0,
@@ -65,7 +65,7 @@
     },
     "1678 23 P 0104": {
       "step": "step/1678-23-P-0104.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1 4 LG 1 2 Hex Acetal Spacer": {
         "part": "shaftSpacers/spacer",
@@ -101,7 +101,7 @@
     },
     "1678 23 P 0205": {
       "step": "step/1678-23-P-0205.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         11.294,
         3.81049,
@@ -153,7 +153,7 @@
     },
     "1678 23 P 204": {
       "step": "step/1678-23-P-204.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Part 1 2": {
       "step": "step/Part 1 3.step",
@@ -176,7 +176,7 @@
     },
     "Chain Mockup": {
       "step": "step/Chain Mockup.step",
-      "color": "#707980"
+      "color": "#8c9199"
     },
     "12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662": {
       "step": "step/12t 1-2- Hex Bore 35 Chain Aluminum Hub Sprocket (217-2662).step",
@@ -199,7 +199,7 @@
     },
     "Chain Mockup 2": {
       "step": "step/Chain Mockup.step",
-      "color": "#707980",
+      "color": "#8c9199",
       "at": [
         11.419,
         0,
@@ -208,11 +208,11 @@
     },
     "1678 23 P 0201 2": {
       "step": "step/1678-23-P-0201.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0238": {
       "step": "step/1678-23-P-0238.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         14.713,
         0,
@@ -221,7 +221,7 @@
     },
     "1678 23 P 0205 2": {
       "step": "step/1678-23-P-0205.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         11.294,
         0,
@@ -230,7 +230,7 @@
     },
     "1678 23 P 0256": {
       "step": "step/1678-23-P-0256.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         13.588,
         0,
@@ -239,7 +239,7 @@
     },
     "1678 23 P 204 2": {
       "step": "step/1678-23-P-204.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         10.25,
         0,
@@ -248,7 +248,7 @@
     },
     "2938T25 High Load Oil Embedded Sleeve Bearing": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#e6e6e6",
+      "color": "#a9824c",
       "at": [
         6.919,
         9.2396,
@@ -271,7 +271,7 @@
     },
     "1678 23 P 203": {
       "step": "step/1678-23-P-203.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         12.338,
         0,
@@ -331,7 +331,7 @@
     },
     "1678 23 P 0205 3": {
       "step": "step/1678-23-P-0205.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Part 3": {
       "step": "step/Part 3 2.step",
@@ -354,11 +354,11 @@
     },
     "1678 23 P 0233": {
       "step": "step/1678-23-P-0233.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0201 3": {
       "step": "step/1678-23-P-0201.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         13.588,
         0,
@@ -367,7 +367,7 @@
     },
     "1678 23 P 0228": {
       "step": "step/1678-23-P-0228.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -11.294,
         0,
@@ -386,7 +386,7 @@
     },
     "1678 23 P 203 2": {
       "step": "step/1678-23-P-203.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0235 4": {
       "step": "step/1678-23-P-0235.step",
@@ -399,15 +399,15 @@
     },
     "1678 23 P 0238 2": {
       "step": "step/1678-23-P-0238.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 23 P 0202": {
       "step": "step/1678-23-P-0202.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "2938T25 High Load Oil Embedded Sleeve Bearing 2": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#e6e6e6",
+      "color": "#a9824c",
       "at": [
         -6.669,
         9.2396,
@@ -426,7 +426,7 @@
     },
     "2938T25 High Load Oil Embedded Sleeve Bearing 3": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#e6e6e6",
+      "color": "#a9824c",
       "at": [
         6.679,
         9.2396,
@@ -445,7 +445,7 @@
     },
     "1678 23 P 0256 2": {
       "step": "step/1678-23-P-0256.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122": {
       "part": "gears/gear",
@@ -473,7 +473,7 @@
     },
     "1678 23 P 0228 2": {
       "step": "step/1678-23-P-0228.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         11.294,
         0,
@@ -501,7 +501,7 @@
     },
     "2938T25 High Load Oil Embedded Sleeve Bearing 4": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#e6e6e6",
+      "color": "#a9824c",
       "at": [
         -6.909,
         9.2396,
@@ -520,7 +520,7 @@
     },
     "1678 23 P 0202 2": {
       "step": "step/1678-23-P-0202.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         0,
@@ -539,7 +539,7 @@
     },
     "1678 23 P 0201 4": {
       "step": "step/1678-23-P-0201.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         14.678,
         0,
@@ -572,7 +572,7 @@
     },
     "1678 23 P 0104 2": {
       "step": "step/1678-23-P-0104.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         26.1875,
@@ -591,7 +591,7 @@
     },
     "1678 23 P 0233 2": {
       "step": "step/1678-23-P-0233.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         13.588,
         0,
@@ -638,7 +638,7 @@
     },
     "1678 23 P 0205 4": {
       "step": "step/1678-23-P-0205.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         3.81049,

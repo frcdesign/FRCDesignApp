@@ -205,9 +205,7 @@ function DesignCard(props: DesignCardProps): ReactNode {
                 <Text fw={FontWeight.SEMI_BOLD} size="md" truncate>
                     {name}
                 </Text>
-                {isPublicShown && (
-                    <Badge miw="fit-content">{m.asterPublic()}</Badge>
-                )}
+                {isPublicShown && <Badge>{m.asterPublic()}</Badge>}
             </Group>
             {whose && <Text c={StatusColor.DIMMED}>{whose}</Text>}
             {record && (

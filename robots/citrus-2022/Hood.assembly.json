@@ -6,7 +6,7 @@
   "parts": {
     "Bottom Right For The New Pulley": {
       "step": "step/Bottom right for the new pulley.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0,
         0,
@@ -15,7 +15,7 @@
     },
     "1678 22 P 0902": {
       "step": "step/1678-22-P-0902.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         0,
@@ -24,7 +24,7 @@
     },
     "1 40625": {
       "step": "step/1.40625.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0,
         0,
@@ -33,7 +33,7 @@
     },
     "1678 22 P 0905": {
       "step": "step/1678-22-P-0905.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         0,
@@ -42,7 +42,7 @@
     },
     "1678 22 P 0903": {
       "step": "step/1678-22-P-0903.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         0,
@@ -51,7 +51,7 @@
     },
     "130 T Belt": {
       "step": "step/130 t belt.step",
-      "color": "#4d4d4d",
+      "color": "#212124",
       "at": [
         0,
         0,
@@ -60,7 +60,7 @@
     },
     "1678 22 P 0901": {
       "step": "step/1678-22-P-0901.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         0,
@@ -69,7 +69,7 @@
     },
     "1678 22 P 0907": {
       "step": "step/1678-22-P-0907.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         0,
@@ -78,7 +78,7 @@
     },
     "Middle Middle Replacement": {
       "step": "step/Middle middle replacement.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0,
         0,
@@ -87,7 +87,7 @@
     },
     "Bottom Middle Replacement": {
       "step": "step/bottom middle replacement.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0,
         0,
@@ -96,7 +96,7 @@
     },
     "1678 22 P 0909": {
       "step": "step/1678-22-P-0909.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0,
         0,
@@ -105,7 +105,7 @@
     },
     "Top Right Middle Replacement": {
       "step": "step/Top right middle replacement.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0,
         0,
@@ -123,7 +123,7 @@
     },
     "Part 1": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -1.27709,
         -10.39278,
@@ -186,7 +186,7 @@
     },
     "1678 22 P 0904": {
       "step": "step/1678-22-P-0904.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01,
         -20.48603,
@@ -224,7 +224,7 @@
     },
     "1678 22 P 0908": {
       "step": "step/1678-22-P-0908.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -21.94119,
@@ -243,7 +243,7 @@
     },
     "1678 22 P 0906": {
       "step": "step/1678-22-P-0906.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -12.81693,
         -22.03343,
@@ -262,7 +262,7 @@
     },
     "Part 1 2": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -0.02709,
         -10.39278,
@@ -342,7 +342,7 @@
     },
     "Gear Standoffs": {
       "step": "step/Gear Standoffs.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         3,
         -10.22381,
@@ -361,7 +361,7 @@
     },
     "1678 22 P 0906 2": {
       "step": "step/1678-22-P-0906.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -12.81693,
         -20.48603,
@@ -447,7 +447,7 @@
     },
     "Gear Standoffs 2": {
       "step": "step/Gear Standoffs.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         3,
         -10.19026,
@@ -514,7 +514,7 @@
     },
     "1 25": {
       "step": "step/1.25.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         1.85291,
         -6.6794,
@@ -576,7 +576,7 @@
     },
     "1 523622": {
       "step": "step/1.523622.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -6.43795,
         -6.09983,
@@ -595,7 +595,7 @@
     },
     "1 523622 2": {
       "step": "step/1.523622.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -4.91433,
         -6.09983,
@@ -652,7 +652,7 @@
     },
     "Part 1 3": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -1.25709,
         -8.83028,
@@ -671,7 +671,7 @@
     },
     "Part 1 4": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         1.22291,
         -10.39278,
@@ -690,7 +690,7 @@
     },
     "1 75": {
       "step": "step/1.75.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -5.38709,
         -6.49133,
@@ -709,7 +709,7 @@
     },
     "45 T Belt": {
       "step": "step/45 t belt.step",
-      "color": "#4d4d4d",
+      "color": "#212124",
       "at": [
         -0.23844,
         -20.48603,
@@ -789,7 +789,7 @@
     },
     "Part 1 5": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         1.24291,
         -8.83028,
@@ -808,7 +808,7 @@
     },
     "1 75 2": {
       "step": "step/1.75.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -5.36709,
         -5.85774,
@@ -827,7 +827,7 @@
     },
     "1678 22 P 0906 3": {
       "step": "step/1678-22-P-0906.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -12.81693,
         -19.96255,
@@ -846,7 +846,7 @@
     },
     "1678 22 P 0908 2": {
       "step": "step/1678-22-P-0908.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -21.90764,
@@ -984,7 +984,7 @@
     },
     "1678 22 P 0913": {
       "step": "step/1678-22-P-0913.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -20.48603,
@@ -1003,7 +1003,7 @@
     },
     "Part 1 6": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         1.24291,
         -9.75919,
@@ -1022,7 +1022,7 @@
     },
     "1 75 3": {
       "step": "step/1.75.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -3.63709,
         -6.49133,
@@ -1041,7 +1041,7 @@
     },
     "1678 22 P 0913 2": {
       "step": "step/1678-22-P-0913.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         8.375,
         -20.48603,
@@ -1060,7 +1060,7 @@
     },
     "Part 1 7": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -0.00709,
         -8.83028,
@@ -1098,7 +1098,7 @@
     },
     "1678 22 P 0908 3": {
       "step": "step/1678-22-P-0908.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -20.48603,
@@ -1141,7 +1141,7 @@
     },
     "45 T Belt 2": {
       "step": "step/45 t belt.step",
-      "color": "#4d4d4d",
+      "color": "#212124",
       "at": [
         9.67713,
         -23.52287,
@@ -1160,7 +1160,7 @@
     },
     "Part 1 8": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -0.00709,
         -9.75919,
@@ -1202,7 +1202,7 @@
     },
     "Gear Standoffs 3": {
       "step": "step/Gear Standoffs.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -5.375,
         -10.19026,
@@ -1221,7 +1221,7 @@
     },
     "Part 1 9": {
       "step": "step/Part 1.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -1.25709,
         -9.75919,
@@ -1240,7 +1240,7 @@
     },
     "1 75 4": {
       "step": "step/1.75.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -3.61709,
         -5.85774,
@@ -1297,7 +1297,7 @@
     },
     "1678 22 P 0904 2": {
       "step": "step/1678-22-P-0904.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0.01,
         -19.85243,
@@ -1341,7 +1341,7 @@
     },
     "1 523622 3": {
       "step": "step/1.523622.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -3.39071,
         -6.09983,
@@ -1385,7 +1385,7 @@
     },
     "1678 22 P 0908 4": {
       "step": "step/1678-22-P-0908.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -21.89729,
@@ -1404,7 +1404,7 @@
     },
     "Gear Standoffs 4": {
       "step": "step/Gear Standoffs.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -5.375,
         -10.22381,
@@ -1423,7 +1423,7 @@
     },
     "1 25 2": {
       "step": "step/1.25.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         1.83291,
         -16.41282,
