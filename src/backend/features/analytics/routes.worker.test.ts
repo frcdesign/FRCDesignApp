@@ -369,7 +369,9 @@ describe("analytics routes", () => {
                 targets: {
                     [UseTarget.ASSEMBLY]: 5,
                     [UseTarget.PART_STUDIO]: 5,
-                    [UseTarget.DOWNLOAD]: 0
+                    [UseTarget.DOWNLOAD]: 0,
+                    [UseTarget.SOLIDWORKS]: 0,
+                    [UseTarget.FUSION]: 0
                 }
             });
             expect(body.metricSeries[0]).toEqual({
@@ -381,7 +383,9 @@ describe("analytics routes", () => {
                 targets: {
                     [UseTarget.ASSEMBLY]: 5,
                     [UseTarget.PART_STUDIO]: 5,
-                    [UseTarget.DOWNLOAD]: 0
+                    [UseTarget.DOWNLOAD]: 0,
+                    [UseTarget.SOLIDWORKS]: 0,
+                    [UseTarget.FUSION]: 0
                 }
             });
         });
@@ -1800,7 +1804,9 @@ describe("analytics routes", () => {
             expect(body.targets).toEqual({
                 [UseTarget.PART_STUDIO]: 3,
                 [UseTarget.ASSEMBLY]: 1,
-                [UseTarget.DOWNLOAD]: 0
+                [UseTarget.DOWNLOAD]: 0,
+                [UseTarget.SOLIDWORKS]: 0,
+                [UseTarget.FUSION]: 0
             });
         });
 

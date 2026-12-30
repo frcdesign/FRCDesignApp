@@ -31,6 +31,10 @@ jobs:
 
             - uses: ./.github/actions/aster-examples
 
+            - uses: ./.github/actions/cad-addins
+              with:
+                  target: staging
+
             - run: npm run skill:build
 
             - name: Build

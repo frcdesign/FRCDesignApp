@@ -10,6 +10,8 @@ import {
 } from "./insert-hooks";
 import { useFastenCircularEdgesTip } from "./insert-tips";
 import { useInsertMutation } from "./queries";
+import { useCadHost } from "../../lib/cad-host";
+import { useCadInsertMutation } from "../cad/queries";
 
 export interface QuickInsertOptions {
     insertable: InsertableOut;
@@ -28,8 +30,8 @@ export interface QuickInsert {
 
 /**
  * Inserting a row's part without its menu, which fastens wherever the part can
- * be, whatever the insert menu's Fasten is set to. Undefined standalone, where
- * there is nothing to insert into.
+ * be, whatever the insert menu's Fasten is set to. In another CAD program it
+ * only inserts. Undefined standalone, where there is nothing to insert into.
  */
 export function useQuickInsert(
     options: QuickInsertOptions
@@ -47,6 +49,15 @@ export function useQuickInsert(
     const showFastenCircularEdgesTip = useFastenCircularEdgesTip();
     const hold = useRateLimitHold(HoldScope.INSERT);
 
+    const cadHost = useCadHost();
+    const cadInsert = useCadInsertMutation(insertable, selection, { source });
+
+    if (cadHost) {
+        return {
+            insert: () => cadInsert.mutate(),
+            isPending: cadInsert.isPending
+        };
+    }
     if (!targetElementType) {
         return undefined;
     }

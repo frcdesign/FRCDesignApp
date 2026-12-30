@@ -13,12 +13,19 @@ import {
     NOT_A_VERSION_RUN,
     NOT_AN_ASSEMBLY_RUN,
     SIGNED_OUT_USER_ID,
+    installUserId,
     type ElementColumns,
     type EventCore
 } from "./logged-event";
 import { namesPerson, rollupWrites } from "./rollups";
 import { libraries, users } from "../../db/schema";
-import { EVENT_SCHEMA_VERSION, EventType, UseSource } from "./usage";
+import type { CadHost } from "../cad/contract";
+import {
+    EVENT_SCHEMA_VERSION,
+    EventType,
+    type USE_EVENT_TYPES,
+    UseSource
+} from "./usage";
 import {
     failedTaskCount,
     jobOutcome,
@@ -121,7 +128,8 @@ export async function recordInserts(
                 fasten: event.fasten,
                 fastenable: event.fastenable,
                 preselected: event.preselected,
-                atInsertLocation: event.atInsertLocation
+                atInsertLocation: event.atInsertLocation,
+                cadHost: null
             },
             parameters: event.parameters
         }))
@@ -156,16 +164,50 @@ export function trackDownload(
                 fasten: null,
                 fastenable: null,
                 preselected: null,
-                atInsertLocation: null
+                atInsertLocation: null,
+                cadHost: null
             },
             event.parameters
         );
     });
 }
 
+export interface CadInsertEvent extends UseEvent {
+    host: CadHost;
+    installId: string;
+}
+
+/** As `trackInsert`, for a part its add-in put into SOLIDWORKS or Fusion. */
+export function trackCadInsert(
+    c: AppContext,
+    event: CadInsertEvent
+): Promise<void> {
+    return runInBackground(c, "record a CAD insert", () =>
+        record(
+            c.env,
+            {
+                ...columnsOfUse(
+                    EventType.CAD_INSERT,
+                    event,
+                    installUserId(event.installId),
+                    null
+                ),
+                targetElementType: null,
+                isQuickInsert: null,
+                fasten: null,
+                fastenable: null,
+                preselected: null,
+                atInsertLocation: null,
+                cadHost: event.host
+            },
+            event.parameters
+        )
+    );
+}
+
 /** The columns every use fills in; its kind adds the rest. */
 function columnsOfUse(
-    type: EventType.INSERT | EventType.DOWNLOAD,
+    type: (typeof USE_EVENT_TYPES)[number],
     event: UseEvent,
     userId: string,
     teamId: string | null

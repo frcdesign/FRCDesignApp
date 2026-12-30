@@ -1,0 +1,31 @@
+name: CAD add-ins
+description: Builds the SOLIDWORKS and Fusion add-ins into public/, or takes them from the last build of the same sources
+
+inputs:
+    target:
+        description: The environment they open, one of wrangler.jsonc's
+        required: true
+
+runs:
+    using: composite
+    steps:
+        - uses: actions/cache@v4
+          id: addins
+          with:
+              path: public/cad
+              # Everything scripts/cad-addins.ts reads
+              key: cad-addins-${{ inputs.target }}-${{ hashFiles('scripts/cad-addins.ts', 'cad/**', 'src/backend/features/cad/contract.ts', 'wrangler.jsonc') }}
+
+        - if: steps.addins.outputs.cache-hit != 'true'
+          uses: actions/setup-dotnet@v4
+          with:
+              dotnet-version: 8.0.x
+
+        - if: steps.addins.outputs.cache-hit != 'true'
+          shell: bash
+          run: |
+              sudo apt-get update
+              sudo apt-get install --yes --no-install-recommends nsis
+              npm run cad:build
+          env:
+              CLOUDFLARE_ENV: ${{ inputs.target }}

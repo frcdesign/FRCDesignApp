@@ -13,11 +13,17 @@ import type {
     AssemblyCheckSummary,
     AssemblyRunSummary
 } from "../auto-assembly/run-summary";
+import { CadHost } from "../cad/contract";
 import { EventType, UseTarget, type UseSource } from "./usage";
 import { type LoggedEvent } from "./schema";
 
 /** Who sent a report, downloaded a generated part or opened an example robot, when they weren't signed in. */
 export const SIGNED_OUT_USER_ID = "signed-out";
+
+/** Somebody in SOLIDWORKS or Fusion: their copy of the add-in, by the random id it made, and nothing about them. */
+export function installUserId(installId: string): string {
+    return `install:${installId}`;
+}
 
 /** What every event carries, whatever kind of event it is. */
 export type EventCore = Pick<
@@ -62,7 +68,7 @@ type FeatureAddColumns = Pick<LoggedEvent, "featureType">;
 /** What only an Auto Assembly run, or a check of its picks, fills in. */
 type AssemblyRunColumns = Pick<LoggedEvent, "assemblyRun" | "assemblyCheck">;
 
-/** What only a use, an insert or a download, fills in. */
+/** What only a use fills in. */
 type UseColumns = Omit<
     LoggedEvent,
     | keyof EventCore
@@ -84,7 +90,8 @@ export const NOT_A_USE: UseColumns = {
     fasten: null,
     fastenable: null,
     preselected: null,
-    atInsertLocation: null
+    atInsertLocation: null,
+    cadHost: null
 };
 
 export const NO_ELEMENT: ElementColumns = {
@@ -176,7 +183,7 @@ export function asVersionRun(event: LoggedEvent): LoggedVersionRun | undefined {
     return isRun ? (event as LoggedVersionRun) : undefined;
 }
 
-/** A logged insert or download, whose own columns a reader can then count on. */
+/** A logged use, whose own columns a reader can then count on. */
 export type LoggedUse = LoggedEvent & {
     /** A use is always from a library, whatever the column allows. */
     libraryId: LibraryId;
@@ -206,8 +213,19 @@ function targetOf(event: LoggedEvent): UseTarget | undefined {
             return (event.targetElementType ?? undefined) as
                 | UseTarget
                 | undefined;
+        case EventType.CAD_INSERT:
+            return event.cadHost ? cadTarget(event.cadHost) : undefined;
         default:
             return undefined;
+    }
+}
+
+function cadTarget(host: CadHost): UseTarget {
+    switch (host) {
+        case CadHost.SOLIDWORKS:
+            return UseTarget.SOLIDWORKS;
+        case CadHost.FUSION:
+            return UseTarget.FUSION;
     }
 }
 

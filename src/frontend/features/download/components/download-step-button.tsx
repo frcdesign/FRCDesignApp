@@ -3,6 +3,7 @@ import { Button, Tooltip } from "@mantine/core";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { type InsertableOut } from "@backend/features/library/contract";
 import { type PartialSelection } from "@backend/features/configurations/contract";
+import { useCadHost } from "../../../lib/cad-host";
 import { useIsConnectedToOnshape } from "../../../lib/onshape-params";
 import { useAccessData } from "../../auth/access-level";
 import { startSignIn } from "../../auth/sign-in";
@@ -17,10 +18,11 @@ interface DownloadStepButtonProps extends DownloadArgs {
     refusal?: string;
 }
 
-/** Standalone only: inside Onshape the part is inserted, and Onshape exports it. */
+/** Standalone only: inside Onshape or another CAD program the part is inserted instead. */
 export function DownloadStepButton(props: DownloadStepButtonProps): ReactNode {
     const { insertable, selection, isSaved, source, fromList, refusal } = props;
     const isConnected = useIsConnectedToOnshape();
+    const cadHost = useCadHost();
     const { signedIn, isPending } = useAccessData();
     const exportMutation = useStepExportMutation(insertable, selection, {
         isSaved,
@@ -32,7 +34,7 @@ export function DownloadStepButton(props: DownloadStepButtonProps): ReactNode {
         insertable.microversionId
     );
 
-    if (isConnected || isPending) {
+    if (isConnected || cadHost || isPending) {
         return null;
     }
 

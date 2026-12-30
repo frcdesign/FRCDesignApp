@@ -21,6 +21,7 @@ import { updateUiState, useUiState } from "../lib/ui-state";
 import { Hint } from "@backend/features/hints/contract";
 import { useHasSeenScreen, useMarkHintSeen } from "../features/hints/queries";
 import { m } from "../paraglide/messages";
+import { useCadHost } from "../lib/cad-host";
 import { useShownAgain } from "./splash-screen-again";
 import styles from "../lib/styles.module.css";
 
@@ -158,6 +159,7 @@ export function SplashScreen(): ReactNode {
     const markSeen = useMarkHintSeen(Hint.SAW_SPLASH_SCREEN);
     const shownAgain = useShownAgain((state) => state.shown);
     const navigateToTab = useNavigateToTab();
+    const cadHost = useCadHost();
 
     const close = () => {
         markSeen();
@@ -169,6 +171,9 @@ export function SplashScreen(): ReactNode {
         updateUiState({ tabId });
         navigateToTab(tabId);
     };
+
+    // Most of what it offers acts on Onshape.
+    if (cadHost) return null;
 
     return (
         <AppModal
