@@ -1,4 +1,11 @@
-import { Button, SegmentedControl, Stack, Text, Title } from "@mantine/core";
+import {
+    Button,
+    Divider,
+    SegmentedControl,
+    Stack,
+    Text,
+    Title
+} from "@mantine/core";
 import { type ReactNode, useState } from "react";
 import {
     ASTER_MCP_PATH,
@@ -112,16 +119,35 @@ function InstallPlugin(props: InstallPluginProps): ReactNode {
     );
 }
 
-/** Connects an agent with a key made here, which is shown once. */
+/** Connects an agent to the app itself, by signing in or with a key. */
 function ConnectDirectly(): ReactNode {
+    const url = `${window.location.origin}/api${ASTER_MCP_PATH}`;
+    return (
+        <>
+            <Step text={`1. ${m.asterAiAddApp()}`} copied={[url]} />
+            <Step text={`2. ${m.asterAiKeepOpen()}`} />
+            <Divider />
+            <ConnectWithKey url={url} />
+        </>
+    );
+}
+
+interface ConnectWithKeyProps {
+    /** Where the agent connects. */
+    url: string;
+}
+
+/** Connects an agent with a key made here, which is shown once. */
+function ConnectWithKey(props: ConnectWithKeyProps): ReactNode {
+    const { url } = props;
     const newKey = useNewAgentKeyMutation();
-    const { origin } = window.location;
     const key = newKey.data;
     if (key === undefined) {
         return (
             <>
                 <Text>{m.asterAiDirectHelp()}</Text>
                 <Button
+                    variant="default"
                     loading={newKey.isPending}
                     onClick={() => newKey.mutate()}
                 >
@@ -130,19 +156,17 @@ function ConnectDirectly(): ReactNode {
             </>
         );
     }
-    const url = `${origin}/api${ASTER_MCP_PATH}`;
     const header = `Authorization: Bearer ${key}`;
     return (
         <>
             <Step
-                text={`1. ${m.asterAiAddServer()}`}
+                text={m.asterAiAddServer()}
                 copied={[
                     `claude mcp add --transport http aster ${url} --header "${header}"`
                 ]}
             />
             <Step text={m.asterAiAddServerOther()} copied={[url, header]} />
             <Text c={StatusColor.DIMMED}>{m.asterAiKeyOnce()}</Text>
-            <Step text={`2. ${m.asterAiKeepOpen()}`} />
         </>
     );
 }

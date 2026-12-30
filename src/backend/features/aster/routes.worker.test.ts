@@ -1159,6 +1159,263 @@ describe("an AI agent", () => {
         expect(JSON.parse(nothing.said)).toMatchObject({ found: [], after });
     });
 
+    describe("that signs in", () => {
+        const origin = env.APP_URL;
+        const resource = `${origin}/api/agent/mcp`;
+        const VERIFIER = "v".repeat(43);
+        const CLAUDE = {
+            client_id: "https://claude.ai/oauth/mcp-oauth-client-metadata",
+            redirect_uri: "https://claude.ai/api/mcp/auth_callback"
+        };
+        const signedOut = createTestApp({ signedIn: false, userId: "nobody" });
+
+        const asked = async (changed: object = {}) => {
+            const digest = await crypto.subtle.digest(
+                "SHA-256",
+                bytesOf(VERIFIER)
+            );
+            return new URLSearchParams({
+                ...CLAUDE,
+                response_type: "code",
+                code_challenge: Buffer.from(digest).toString("base64url"),
+                code_challenge_method: "S256",
+                state: "12345678901234567890",
+                resource,
+                ...changed
+            });
+        };
+        /** Where the app's own link leads. */
+        const open = async (query: URLSearchParams) => {
+            const response = await signedOut.request(
+                `/api/agent/oauth/authorize?${query}`,
+                {},
+                env
+            );
+            expect(response.status).toBe(302);
+            return new URL(response.headers.get("Location")!);
+        };
+        /** Where the app is sent once its person has answered. */
+        const answer = async (query: URLSearchParams, isAllowed = true) => {
+            const page = await open(query);
+            expect(page.origin + page.pathname).toBe(`${origin}/aster/allow`);
+            const request = page.searchParams.get("request");
+            return post("member", "/agents/sign-in", { request, isAllowed });
+        };
+        const codeFor = async () => {
+            const { url } = await (
+                await answer(await asked())
+            ).json<{
+                url: string;
+            }>();
+            return new URL(url).searchParams.get("code")!;
+        };
+        const trade = async (form: Record<string, string>) => {
+            const response = await signedOut.request(
+                "/api/agent/oauth/token",
+                {
+                    method: "POST",
+                    body: new URLSearchParams({
+                        client_id: CLAUDE.client_id,
+                        resource,
+                        ...form
+                    })
+                },
+                env
+            );
+            const body = await response.json<Record<string, string>>();
+            expect(response.status).toBe(body.error ? 400 : 200);
+            expect(response.headers.get("Cache-Control")).toContain("no-store");
+            return body;
+        };
+        const tradeCode = (code: string, changed = {}) =>
+            trade({
+                grant_type: "authorization_code",
+                code,
+                code_verifier: VERIFIER,
+                redirect_uri: CLAUDE.redirect_uri,
+                ...changed
+            });
+        const refresh = (token: string, changed = {}) =>
+            trade({
+                grant_type: "refresh_token",
+                refresh_token: token,
+                ...changed
+            });
+        const ping = (token: string) =>
+            ask(
+                token,
+                "agent/mcp",
+                jsonRequest("POST", { jsonrpc: "2.0", id: 1, method: "ping" })
+            );
+
+        afterEach(() => vi.useRealTimers());
+        const later = (minutes: number) =>
+            vi.useFakeTimers({
+                now: Date.now() + minutes * 60_000,
+                toFake: ["Date"]
+            });
+
+        it("finds its way from being refused to acting for its person, until they disconnect it", async () => {
+            const refused = await ping("nothing");
+            expect(refused.status).toBe(401);
+            const found = /resource_metadata="(.+)"/.exec(
+                refused.headers.get("WWW-Authenticate")!
+            )![1];
+            const get = async (url: string) =>
+                (await signedOut.request(new URL(url).pathname, {}, env)).json<
+                    Record<string, unknown>
+                >();
+            expect(await get(found)).toMatchObject({
+                resource,
+                authorization_servers: [origin]
+            });
+            expect(
+                await get(`${origin}/.well-known/oauth-authorization-server`)
+            ).toMatchObject({
+                issuer: origin,
+                authorization_endpoint: `${origin}/api/agent/oauth/authorize`,
+                token_endpoint: `${origin}/api/agent/oauth/token`,
+                code_challenge_methods_supported: ["S256"],
+                client_id_metadata_document_supported: true
+            });
+
+            const { url } = await (
+                await answer(await asked())
+            ).json<{
+                url: string;
+            }>();
+            const back = new URL(url);
+            expect(back.origin + back.pathname).toBe(CLAUDE.redirect_uri);
+            expect(back.searchParams.get("state")).toBe("12345678901234567890");
+            expect(back.searchParams.get("iss")).toBe(origin);
+            const tokens = await tradeCode(back.searchParams.get("code")!);
+            expect(tokens).toMatchObject({
+                token_type: "Bearer",
+                expires_in: 3600
+            });
+            expect((await ping(tokens.access_token)).status).toBe(200);
+            // They're for that address alone
+            expect(
+                (await ask(tokens.access_token, "agent/robots")).status
+            ).toBe(401);
+            expect((await ping(tokens.refresh_token)).status).toBe(401);
+
+            const { agents } = await (
+                await as("member").request("/api/agents", {}, env)
+            ).json<AgentsOut>();
+            expect(agents).toMatchObject([{ name: "Claude" }]);
+            await as("member").request(
+                `/api/agents/${agents[0].id}`,
+                { method: "DELETE" },
+                env
+            );
+            expect((await ping(tokens.access_token)).status).toBe(401);
+            expect(await refresh(tokens.refresh_token)).toEqual({
+                error: "invalid_grant"
+            });
+        });
+
+        it("is sent nowhere but its own app's address", async () => {
+            for (const changed of [
+                { redirect_uri: "https://evil.example/callback" },
+                { redirect_uri: `${CLAUDE.redirect_uri}/../evil` },
+                { client_id: "https://evil.example/client.json" },
+                { client_id: "constructor" }
+            ]) {
+                const query = await asked(changed);
+                expect((await answer(query)).status).toBe(400);
+                expect((await answer(query, false)).status).toBe(400);
+                // Nor is what's wrong with it said to them
+                query.delete("code_challenge");
+                expect((await open(query)).origin).toBe(origin);
+            }
+        });
+
+        it("is told no when its person says so, or it asked wrongly", async () => {
+            const { url } = await (
+                await answer(await asked(), false)
+            ).json<{
+                url: string;
+            }>();
+            const { searchParams } = new URL(url);
+            expect(searchParams.get("error")).toBe("access_denied");
+            expect(searchParams.has("code")).toBe(false);
+            for (const [changed, error] of [
+                [{ response_type: "token" }, "unsupported_response_type"],
+                [{ code_challenge: "" }, "invalid_request"],
+                [{ code_challenge_method: "plain" }, "invalid_request"],
+                [{ resource: "https://evil.example" }, "invalid_target"]
+            ] as const) {
+                const back = await open(await asked(changed));
+                expect(back.origin).toBe("https://claude.ai");
+                expect(back.searchParams.get("error")).toBe(error);
+                expect(back.searchParams.get("iss")).toBe(origin);
+            }
+        });
+
+        it("needs a signed-in person to allow it", async () => {
+            const page = await open(await asked());
+            const response = await signedOut.request(
+                "/api/agents/sign-in",
+                jsonRequest("POST", {
+                    request: page.searchParams.get("request"),
+                    isAllowed: true
+                }),
+                env
+            );
+            expect(response.status).toBe(401);
+        });
+
+        it("trades a code once, soon, and only as the app that asked", async () => {
+            const refused = { error: "invalid_grant" };
+            const code = await codeFor();
+            expect((await tradeCode(code)).access_token).toBeDefined();
+            expect(await tradeCode(code)).toEqual(refused);
+            for (const changed of [
+                { code_verifier: "w".repeat(43) },
+                { client_id: "https://chatgpt.com/oauth/client.json" },
+                { redirect_uri: "https://claude.ai/other" }
+            ]) {
+                expect(await tradeCode(await codeFor(), changed)).toEqual(
+                    refused
+                );
+            }
+            expect(
+                await tradeCode(await codeFor(), {
+                    resource: "https://evil.example"
+                })
+            ).toEqual({ error: "invalid_target" });
+            const old = await codeFor();
+            later(6);
+            expect(await tradeCode(old)).toEqual(refused);
+        });
+
+        it("stays signed in by refreshing, and is signed out when an old token comes back", async () => {
+            const first = await tradeCode(await codeFor());
+            later(61);
+            expect((await ping(first.access_token)).status).toBe(401);
+            expect(
+                await refresh(first.refresh_token, {
+                    client_id: "https://chatgpt.com/oauth/client.json"
+                })
+            ).toEqual({ error: "invalid_grant" });
+            const second = await refresh(first.refresh_token);
+            expect((await ping(second.access_token)).status).toBe(200);
+            // Its answer got lost
+            const third = await refresh(first.refresh_token);
+            expect((await ping(third.access_token)).status).toBe(200);
+            expect((await ping(second.access_token)).status).toBe(200);
+            later(2);
+            expect(await refresh(first.refresh_token)).toEqual({
+                error: "invalid_grant"
+            });
+            expect((await ping(third.access_token)).status).toBe(401);
+            expect(await refresh(third.refresh_token)).toEqual({
+                error: "invalid_grant"
+            });
+        });
+    });
+
     it("reaches nothing but its own routes", async () => {
         const { id } = await create();
         await connect("admin", "key");

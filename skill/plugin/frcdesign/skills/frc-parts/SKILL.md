@@ -63,7 +63,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly comments <file>`         | What people asked in `view`, with any screenshots                 |
 | `assembly listen <file>`           | Waits for the next comment there, for you to answer               |
 | `proven [topic]`                   | How other teams solved it on robots that played, or every topic   |
-| `login`                            | Signs in to FRCDesignApp, for the team's robots in Aster          |
+| `login`                            | Signs in to FRCDesignApp. `--wait` ends once the person connects  |
 | `robots`                           | Those robots, and how many comments are open on each              |
 | `robot pull <robot>`               | The files one is designed in, to change and publish               |
 | `robot propose <robot> <title>`    | A copy of one to model an idea in, for the team to decide on      |

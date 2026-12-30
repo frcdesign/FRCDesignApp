@@ -152,8 +152,9 @@ https://app.frcdesign.org/aster. Building and checking happen on this computer f
 
 1. Put a design there for the first time only when the person asks. It leaves their computer, and a public robot is seen by
    everyone. Once a robot is there, publish each change you make to it yourself, as under [Versions](#versions).
-2. Sign in with `login`, once on each computer. It answers with a `url` and a `code`. Give the person both, and once they've
-   chosen Connect there, run `login` again. Don't connect it yourself.
+2. Sign in with `login`, once on each computer. It answers with a `url` and a `code`. Give the person both, then
+   run `login --wait` straight away, in the background if you can. It ends once they've chosen Connect there, so carry on then
+   without waiting to be told. Don't connect it yourself.
 3. `robots` lists their teams' robots, by `id`. Someone on the team makes a new one in Aster, under **New robot**.
 4. `assembly publish <file> --robot <id>`. Give them the `url` it answers. Who can see it is set on that page, under **Share**.
 

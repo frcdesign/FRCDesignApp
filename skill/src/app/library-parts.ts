@@ -29,7 +29,7 @@ import type {
 import { LibraryId } from "../../../src/backend/features/library/library-id.ts";
 import { PartsError, type Row } from "../library.ts";
 import { ask, originOf, type Send, senderTo } from "./client.ts";
-import { ifAllowed } from "./session.ts";
+import { ifAllowed, waitHelp, type WaitOptions } from "./session.ts";
 
 const LIBRARIES: Record<string, LibraryId> = {
     frc: LibraryId.FRC_DESIGN_LIB,
@@ -42,8 +42,7 @@ const FIRST_LOOK_MS = 3000;
 const LAST_LOOK_MS = 30_000;
 const EXPORT_TIMEOUT_MS = 10 * 60 * 1000;
 
-const ALLOW =
-    "Only an admin of FRCDesignLib can allow this. Have them open the url, check that it shows this code, turn on Let it download parts from Onshape, and choose Connect. Then run this again. If it still asks, wait a minute.";
+const ALLOW = `Only an admin of FRCDesignLib can allow this. Have them open the url, check that it shows this code, turn on Let it download parts from Onshape, and choose Connect. ${waitHelp("this again with --wait")} It can take a minute to hear.`;
 
 export interface From {
     app: string;
@@ -298,7 +297,11 @@ export async function downloadPart(
     from: From,
     name: string,
     choices: Row,
-    { out, isForced }: { out: string; isForced: boolean }
+    {
+        out,
+        isForced,
+        ...waiting
+    }: { out: string; isForced: boolean } & WaitOptions
 ): Promise<unknown> {
     const listing = await readLibrary(from);
     const configured = await configure(listing, name, choices);
@@ -325,7 +328,8 @@ export async function downloadPart(
             writeFileSync(path, step);
             return { ...answer, files: { step: path }, onshapeCalls };
         },
-        ALLOW
+        ALLOW,
+        waiting
     );
 }
 

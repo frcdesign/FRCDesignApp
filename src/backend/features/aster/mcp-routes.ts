@@ -7,7 +7,7 @@ import { type GuideId, GUIDES } from "../../../../skill/src/assembly/guides.ts";
 import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
 import { type AppContext, getApp } from "../../lib/context";
-import { requireAgentMiddleware } from "../agents/guards";
+import { requireMcpAgentMiddleware } from "../agents/guards";
 import { answerMcp, type McpCall, mcpTool } from "../agents/mcp";
 import { ASTER_MCP_PATH } from "../agents/contract";
 import { pushDesignJob } from "../push/notify";
@@ -190,7 +190,7 @@ const TOOLS = {
 
 export const asterMcpRoutes = getApp();
 
-asterMcpRoutes.post(ASTER_MCP_PATH, requireAgentMiddleware, (c) =>
+asterMcpRoutes.post(ASTER_MCP_PATH, requireMcpAgentMiddleware, (c) =>
     answerMcp(c, { instructions: INSTRUCTIONS, tools: TOOLS })
 );
 
