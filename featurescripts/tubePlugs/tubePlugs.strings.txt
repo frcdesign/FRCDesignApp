@@ -19,3 +19,23 @@ Dialog
         | VersaTube 0.1 in
         | 1/8 in
         | 3/16 in
+
+Tube plug sleeve
+================
+A sleeve that fits a tube plug to thinner tube.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | REV | ThriftyBot | Swyft | SDS | LAI
+    Dimensions: 1 x 1 in | 2 x 1 in | 1.5 x 1.5 in | 2 x 2 in
+    Wall:
+        | 0.035 in
+        | MAXTube Classic Light
+        | MAXTube Classic
+        | VersaTube 0.05 in
+        | 1/16 in
+        | VersaTube 0.08 in
+        | 3/32 in
+        | VersaTube 0.1 in
+        | 1/8 in
+        | 3/16 in

@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "color/colorTables.gen.fs", version : "");
+import(path : "core/robotProperties.fs", version : "");
 import(path : "electronics/ports.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
@@ -120,4 +121,50 @@ export const buildCanRange = function(context is Context, id is Id)
         buildPiece(context, id + "sensor", STANDARD_COLORS[StandardColor.LIMELIGHT_LENS], [[prism(Z_DIRECTION, HEIGHT - 2.6, HEIGHT - 1.4, [rectangle([-3.8, -2.5], [3.8, 2.5])])]], millimeter);
         buildPushTerminals(context, id + "terminals", terminals, 4, 3.5, 8.45, STANDARD_COLORS[StandardColor.LIGHTER_BLACK]);
         buildLevers(context, id + "levers", terminals, 4, 3.5, 8.45, 2.286);
+    };
+
+/**
+ * WCP's Through Bore Encoder, from WCP-1655.step and its drawing: its shaft up through the origin, its plug toward +X, and
+ * a hex pocket on each side of its mounting hole for a #10 screw's nut.
+ */
+export const buildWcpThroughBoreEncoder = function(context is Context, id is Id)
+    {
+        const HEIGHT = 15.875;
+        const END = 46.03;
+        const SIDE = 12.7;
+        const past = HEIGHT + 1;
+        const outline = [
+                [0, -SIDE], [END - 1.8, -SIDE], [END, 1.8 - SIDE, END - 0.53, 0.53 - SIDE], [END, SIDE - 1.8], [END - 1.8, SIDE, END - 0.53, SIDE - 0.53],
+                [0, SIDE], [0, -SIDE, -SIDE, 0]
+            ];
+        // Corners along Y
+        const hex = function(x is number, across is number) returns array
+            {
+                return mapArray(range(0, 5), i => [x + across / sqrt(3) * sin(60 * degree * i), across / sqrt(3) * cos(60 * degree * i)]);
+            };
+        const screws = mapArray([[14.25, -8.46], [14.25, 8.46], [28.75, -8.46], [28.75, 8.46]], center => circle(center, 5));
+        buildPiece(context, id + "housing", BLACK, [
+                    [prism(Z_DIRECTION, 0, HEIGHT, [outline])],
+                    [
+                        prism(Z_DIRECTION, -1, past, [circle([0, 0], 18.6)]),
+                        prism(Z_DIRECTION, -1, 0.9, [circle([0, 0], 21)]),
+                        prism(Z_DIRECTION, HEIGHT - 0.9, past, [circle([0, 0], 21)]),
+                        prism(Z_DIRECTION, -1, 4.763, [hex(25.4, 9.652)]),
+                        prism(Z_DIRECTION, HEIGHT - 6.35, past, [hex(25.4, 9.652)]),
+                        prism(Z_DIRECTION, HEIGHT - 1.1, past, screws),
+                        // Its plug's pocket, and the notch over its latch
+                        prism(X_DIRECTION, 38, END + 1, [rectangle([-9.5, 7.3], [9.5, 13.6])]),
+                        prism(Z_DIRECTION, 12, past, [rectangle([36.6, -4.4], [END + 1, 4.4])])
+                    ]
+                ], millimeter);
+        // Its hub, which turns with its shaft
+        buildPiece(context, id + "hub", STANDARD_COLORS[StandardColor.LIGHTER_BLACK], [
+                    [prism(Z_DIRECTION, 0.27, HEIGHT - 0.27, [circle([0, 0], 17)]), prism(Z_DIRECTION, 3, HEIGHT - 3, [circle([0, 0], 19)])],
+                    [prism(Z_DIRECTION, -1, past, [hex(0, 12.8)])]
+                ], millimeter);
+        buildPiece(context, id + "screws", STANDARD_COLORS[StandardColor.DARK_BLACK], [[prism(Z_DIRECTION, HEIGHT - 2, HEIGHT - 0.6, mapArray([[14.25, -8.46], [14.25, 8.46], [28.75, -8.46], [28.75, 8.46]], center => circle(center, 4.2)))]], millimeter);
+        buildPiece(context, id + "plug", WHITE, [
+                    [prism(X_DIRECTION, 37.5, 45.6, [rectangle([-9.1, 7.2], [9.1, 12.9])])],
+                    [prism(X_DIRECTION, 39.5, 47, [rectangle([-8, 8], [8, 12.1])])]
+                ], millimeter);
     };

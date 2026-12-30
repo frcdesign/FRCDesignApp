@@ -506,6 +506,18 @@
         {
           "values": {
             "vendor": "WCP",
+            "bracketType": "CONE_MOUNT"
+          },
+          "name": "Cone Bumper Mount Bracket",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1576",
+          "url": "https://wcproducts.com/products/wcp-1576",
+          "material": "Aluminum - 5052"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bracketType": "LIGHT_DUTY",
             "screw": "NO_10"
           },
           "name": "90 Degree Mounting Bracket (#10)",
@@ -517,6 +529,7 @@
         {
           "values": {
             "vendor": "WCP",
+            "bracketType": "LIGHT_DUTY",
             "screw": "NO_8"
           },
           "name": "90 Degree Mounting Bracket (#8)",

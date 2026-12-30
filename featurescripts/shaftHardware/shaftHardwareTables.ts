@@ -24,13 +24,15 @@ import { ADAPTERS as PRINT_ADAPTERS } from "../released/printAdapter/printAdapte
 
 export const ShaftHardwareVendor = vendorEnum("ShaftHardwareVendor", ["WCP", "ANDYMARK", "REV", "THRIFTYBOT", "SWYFT", "LAI"]);
 
-export const HubType = new Enum("HubType", ["MOTIONX", "BOLT_CIRCLE", "THIN_BOLT_CIRCLE", "MAX_HUB", "STRUCTURAL_MAX_HUB", "DOUBLE_MAX_HUB"], {
+export const HubType = new Enum("HubType", ["MOTIONX", "BOLT_CIRCLE", "THIN_BOLT_CIRCLE", "MAX_HUB", "STRUCTURAL_MAX_HUB", "DOUBLE_MAX_HUB", "END_CAP", "RATCHET_PLATE"], {
     MOTIONX: "MotionX hub",
     BOLT_CIRCLE: "Bolt circle hub",
     THIN_BOLT_CIRCLE: "Thin bolt circle hub",
     MAX_HUB: "MAXHub",
     STRUCTURAL_MAX_HUB: "Structural MAXHub",
-    DOUBLE_MAX_HUB: "Double-sided MAXHub"
+    DOUBLE_MAX_HUB: "Double-sided MAXHub",
+    END_CAP: "Endcap",
+    RATCHET_PLATE: "Ratchet plate"
 });
 export const RollerHubType = new Enum("RollerHubType", ["ROLLER", "STUB_ROLLER", "ROLLER_SLEEVE"], {
     ROLLER: "Roller hub",
@@ -54,7 +56,7 @@ export const HubBore = new Enum("HubBore", ["HEX_1_2", "HEX_3_8", "KEY_8MM", "HX
     ROUND_1_1_8: "1-1/8 in bearing",
     NONE: "None"
 });
-export const HubOutside = new Enum("HubOutside", ["HXL", "SPLINE_XL", "MAX_SPLINE", "HEX_1", "HEX_1_1_16", "ROUND_7_8", "ROUND_1_1_8", "ROUND_1_3_8", "ROUND_1_1_2"], {
+export const HubOutside = new Enum("HubOutside", ["HXL", "SPLINE_XL", "MAX_SPLINE", "HEX_1", "HEX_1_1_16", "ROUND_7_8", "ROUND_1_1_8", "ROUND_1_3_8", "ROUND_1_1_2", "NONE"], {
     HXL: "HXL",
     SPLINE_XL: "SplineXL",
     MAX_SPLINE: "MAXSpline",
@@ -63,7 +65,8 @@ export const HubOutside = new Enum("HubOutside", ["HXL", "SPLINE_XL", "MAX_SPLIN
     ROUND_7_8: "7/8 in round",
     ROUND_1_1_8: "1-1/8 in round",
     ROUND_1_3_8: "1-3/8 in round",
-    ROUND_1_1_2: "1-1/2 in round"
+    ROUND_1_1_2: "1-1/2 in round",
+    NONE: "None"
 });
 export const HubEnd = new Enum("HubEnd", ["FLANGE", "HXL", "PULLEY_20T"], {
     FLANGE: "Flange",
@@ -354,6 +357,16 @@ const MAX_HUB_HOLES: readonly Holes[] = [
 ];
 const MAX_HUB = { bore: 0.5, flangeWidth: 0.0625, flangeDiameter: 1.375, counterboreDiameter: 0.3284, counterboreDepth: 0.189, splineBottom: -0.25, splineTop: 0.03, length: 0.25, top: 0.09375 };
 
+/** REV's endcaps: a MAXHub's flange, on a longer spline that fits inside a MAXSpline shaft. */
+const endCap = (partNumber: string, title: string, material: Part["material"], raised: number): Part => ({
+    partNumber,
+    name: `MAXSpline Shaft Endcap - 1/2in Hex - ${title}`,
+    material,
+    dimensions: { bore: 0.5, flangeWidth: 0.0625, flangeDiameter: 1.375, splineBottom: -0.5, splineTop: 0.03, length: 0.5, top: 0.09375 },
+    profile: "MAX_SPLINE[ProfileSide.INSIDE]",
+    steps: [[raised, 0, 0.09375]]
+});
+
 const HUBS = table([
     [["ANDYMARK", "BOLT_CIRCLE", "ALUMINUM", "HEX_1_2", "ROUND_7_8", "CLEARANCE"], andyMarkHub("am-4124", '1/2" Hex', 0.75, { bore: 0.501 })],
     [["ANDYMARK", "BOLT_CIRCLE", "ALUMINUM", "HEX_3_8", "ROUND_7_8", "CLEARANCE"], andyMarkHub("am-4123", '3/8" Hex', 0.5625, { bore: 0.376 })],
@@ -432,6 +445,19 @@ const HUBS = table([
             name: "Double-Sided MAXHub",
             material: "NYLON",
             dimensions: { bore: 1, flangeWidth: 0.0625, flangeDiameter: 1.375, splineBottom: -0.25, splineTop: 0.3125, length: 0.25, top: 0.3125 }
+        }
+    ],
+    [["REV", "END_CAP", "ALUMINUM", "HEX_1_2", "MAX_SPLINE", "NONE"], endCap("REV-21-2589", "Aluminum", "ALUMINUM", 0.72)],
+    [["REV", "END_CAP", "PLASTIC", "HEX_1_2", "MAX_SPLINE", "NONE"], endCap("REV-21-2393", "Plastic", "NYLON", 0.75)],
+    [
+        ["WCP", "RATCHET_PLATE", "ALUMINUM", "HEX_1_2", "NONE", "CLEARANCE"],
+        {
+            partNumber: "WCP-0585",
+            name: 'Ratchet Plate (1/2" Hex)',
+            material: "ALUMINUM", // TODO: assumed
+            // Web-WCP-0585.pdf, and its ends' radius from its STEP file
+            dimensions: { bore: 0.51, flangeWidth: 10 / 25.4, flangeDiameter: 27.5 / 25.4, wingSpan: 2, wingDiameter: 0.4902, length: 0 },
+            holes: [1.5, 2].map((circle) => ({ circle, angles: [0, 180], tapped: false }))
         }
     ],
     [["WCP", "MOTIONX", "ALUMINUM", "ROUND_0_159", "HXL", "CLEARANCE"], motionXHub("WCP-2011", '.159" ID x HXL OD', 0.125, false, 0.159)],
@@ -1184,7 +1210,7 @@ const SPECS: Record<string, StudioSpec> = {
         parts: HUBS,
         inputs: {
             vendor: VENDOR_INPUT,
-            hubType: ["Type", HubType, "BOLT_CIRCLE"],
+            hubType: ["Type", HubType, "MOTIONX"],
             material: ["Material", HubMaterial, "ALUMINUM"],
             bore: ["Bore", HubBore, "HEX_1_2"],
             outside: ["Outside", HubOutside, "HXL"],
@@ -1375,6 +1401,8 @@ function partsTable(constant: string, doc: string, name: string): Code {
 
 export const CONTENTS = [
     new Import("released/printAdapter/printAdapterProfiles.gen.fs"),
+    new Import("released/splineProfile/splineProfiles.gen.fs"),
+    new Import("core/profileSide.fs"),
     ShaftHardwareVendor,
     HubType,
     RollerHubType,

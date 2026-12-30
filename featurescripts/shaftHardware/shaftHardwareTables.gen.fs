@@ -1,6 +1,8 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "released/printAdapter/printAdapterProfiles.gen.fs", version : "");
+import(path : "released/splineProfile/splineProfiles.gen.fs", version : "");
+import(path : "core/profileSide.fs", version : "");
 
 /* Generated from shaftHardwareTables.ts by `fs gen` -- DO NOT EDIT */
 
@@ -33,7 +35,11 @@ export enum HubType
     annotation { "Name" : "Structural MAXHub" }
     STRUCTURAL_MAX_HUB,
     annotation { "Name" : "Double-sided MAXHub" }
-    DOUBLE_MAX_HUB
+    DOUBLE_MAX_HUB,
+    annotation { "Name" : "Endcap" }
+    END_CAP,
+    annotation { "Name" : "Ratchet plate" }
+    RATCHET_PLATE
 }
 
 export enum RollerHubType
@@ -99,7 +105,9 @@ export enum HubOutside
     annotation { "Name" : "1-3/8 in round" }
     ROUND_1_3_8,
     annotation { "Name" : "1-1/2 in round" }
-    ROUND_1_1_2
+    ROUND_1_1_2,
+    annotation { "Name" : "None" }
+    NONE
 }
 
 export enum HubEnd
@@ -411,9 +419,34 @@ export const SHAFT_HUBS = {
                     }
                 }
             }
+        },
+        HubType.END_CAP : {
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.MAX_SPLINE : {
+                        HubHoles.NONE : { "bore" : 0.5 * inch, "flangeWidth" : 0.0625 * inch, "flangeDiameter" : 1.375 * inch, "splineBottom" : -0.5 * inch, "splineTop" : 0.03 * inch, "length" : 0.5 * inch, "top" : 0.09375 * inch, "profile" : MAX_SPLINE[ProfileSide.INSIDE], "holes" : [], "steps" : [[0.72 * inch, 0 * inch, 0.09375 * inch]], "material" : "ALUMINUM", "url" : "https://www.revrobotics.com/maxspline-shaft-endcaps/", "name" : "MAXSpline Shaft Endcap - 1/2in Hex - Aluminum", "vendor" : "REV Robotics", "partNumber" : "REV-21-2589" }
+                    }
+                }
+            },
+            HubMaterial.PLASTIC : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.MAX_SPLINE : {
+                        HubHoles.NONE : { "bore" : 0.5 * inch, "flangeWidth" : 0.0625 * inch, "flangeDiameter" : 1.375 * inch, "splineBottom" : -0.5 * inch, "splineTop" : 0.03 * inch, "length" : 0.5 * inch, "top" : 0.09375 * inch, "profile" : MAX_SPLINE[ProfileSide.INSIDE], "holes" : [], "steps" : [[0.75 * inch, 0 * inch, 0.09375 * inch]], "material" : "NYLON", "url" : "https://www.revrobotics.com/maxspline-shaft-endcaps/", "name" : "MAXSpline Shaft Endcap - 1/2in Hex - Plastic", "vendor" : "REV Robotics", "partNumber" : "REV-21-2393" }
+                    }
+                }
+            }
         }
     },
     ShaftHardwareVendor.WCP : {
+        HubType.RATCHET_PLATE : {
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.NONE : {
+                        HubHoles.CLEARANCE : { "bore" : 0.51 * inch, "flangeWidth" : 0.3937007874015748 * inch, "flangeDiameter" : 1.0826771653543308 * inch, "wingSpan" : 2 * inch, "wingDiameter" : 0.4902 * inch, "length" : 0 * inch, "holes" : [{ "circle" : 1.5 * inch, "angles" : [0, 180], "tapped" : false }, { "circle" : 2 * inch, "angles" : [0, 180], "tapped" : false }], "material" : "ALUMINUM", "url" : "https://wcproducts.com/products/wcp-0585", "name" : "Ratchet Plate (1/2\" Hex)", "vendor" : "West Coast Products", "partNumber" : "WCP-0585" }
+                    }
+                }
+            }
+        },
         HubType.MOTIONX : {
             HubMaterial.ALUMINUM : {
                 HubBore.ROUND_0_159 : {

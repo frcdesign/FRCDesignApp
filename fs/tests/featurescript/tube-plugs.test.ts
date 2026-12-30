@@ -11,8 +11,8 @@ import { toPlain } from "../../src/eval/geometry.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 
-const STUDIO = DEFINITION.STUDIOS.tubePlug;
-const RECORDS = DEFINITION.RECORDS.tubePlug!.values();
+const STUDIO = DEFINITION.STUDIOS.tubePlug!;
+const RECORDS = DEFINITION.PLUG_RECORDS.values();
 const INCH = 0.0254;
 
 function shown(inputId: string, selection: Record<string, string>): string[] {
@@ -38,12 +38,13 @@ describe("tube plugs configuration", () => {
 describe("tube plugs", () => {
     let evaluator: Evaluator;
     let studio: StudioRef;
+    let sleeves: StudioRef;
 
     beforeAll(async () => {
         const config = loadConfig(nodeFiles, process.cwd());
         await loadGeometryKernel();
         evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-        [studio] = (await partSetStudios(config, "tubePlugs")) as [StudioRef];
+        [studio, sleeves] = (await partSetStudios(config, "tubePlugs")) as [StudioRef, StudioRef];
     }, 60_000);
 
     it.each(RECORDS.map((record) => [record.key.join(" "), record] as const))("%s is one solid filling its tube, with its vendor's properties", (_, record) => {
@@ -77,6 +78,27 @@ describe("tube plugs", () => {
         expect(holes.size - tapped).toBe(endHoles.filter(([, , each]) => !each).length);
     });
 
+    /** Their STEP files' volumes, in mm³. */
+    const SLEEVE_VOLUMES: Record<string, number> = {
+        ...{ "WCP-0377": 5370, "WCP-0378": 1625.1, "WCP-0379": 3901.9, "WCP-0380": 4700.1 },
+        ...{ "WCP-0381": 4192.4, "WCP-0382": 901.5, "WCP-0383": 2421.3, "WCP-0384": 3405.1 }
+    };
+
+    it.each(DEFINITION.SLEEVE_RECORDS.values().map((record) => [record.sleeve.partNumber, record] as const))("%s, a sleeve, is one solid of WCP's volume, with room for its plug", (partNumber, record) => {
+        const model = build(evaluator, sleeves, configuration(sleeves.studio, record.values));
+        const bodies = model.parts();
+        expect(bodies).toHaveLength(1);
+        const solid = bodies[0]!.shape!.solid!;
+        expect(model.solids.pieces(solid)).toHaveLength(1);
+        const [lo, hi] = model.solids.bounds([solid]);
+        [-0.8125, 0].forEach((z, i) => expect([lo, hi][i]![2]! / INCH).toBeCloseTo(z, 4));
+        expect(Math.abs((model.solids.volume(solid).volume * 1e9) / SLEEVE_VOLUMES[partNumber]! - 1)).toBeLessThan(0.05);
+        // It takes the 1/8 in wall plug of its tube
+        const plug = DEFINITION.PLUGS.get(["WCP", record.key[1], "WALL_1_8"])!;
+        plug.section.forEach((width, i) => expect(2 * record.sleeve.cavity[i]!).toBeGreaterThanOrEqual(width));
+        expect(metadata(model)).toMatchObject({ parts: [{ partNumber, vendor: "West Coast Products", material: "ABS" }] });
+    });
+
     it("taps #10-32 through the end and along Y, and in from each side along X", () => {
         const model = build(evaluator, studio, configuration(studio.studio, { vendor: "WCP", dimensions: "TUBE_2X1", wall: "WALL_1_16" }));
         const { parts } = metadata(model) as { parts: { threads: { size: string; through: boolean; depth?: number }[] }[] };
@@ -84,7 +106,7 @@ describe("tube plugs", () => {
         expect(threads).toHaveLength(2);
         expect(threads[0]).toEqual({ size: "#10-32", external: false, through: true });
         expect(threads[1]).toMatchObject({ size: "#10-32", through: false });
-        // The tube's inside, less WCP's 0.005 in, to 0.1 in short of the outermost holes along Y
-        expect(threads[1]!.depth! / INCH).toBeCloseTo(1.87 / 2 - 0.5 - 0.1, 6);
+        // The tube's inside, less WCP's 0.01 in, to 0.1 in short of the outermost holes along Y
+        expect(threads[1]!.depth! / INCH).toBeCloseTo(1.865 / 2 - 0.5 - 0.1, 6);
     });
 });
