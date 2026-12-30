@@ -16,9 +16,10 @@ import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
 import { listedPartNumber } from "../core/lib/pages.ts";
-import { CANIVORE_LABEL } from "./lib/ctreArt.ts";
+import { CANIVORE_LABEL, PIGEON_LABEL } from "./lib/ctreArt.ts";
 import { LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
+import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 
 export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF"]);
@@ -66,6 +67,7 @@ export interface Print {
     art: ArtLayer[];
     /** A point on its face within the decal's middle, in the device's millimeters, where that's not its middle. */
     touching?: [number, number];
+    pixelsPerMm?: number;
     /** The face: how high it is, for one facing up, its art read from -Y. Otherwise where its art's axes are. */
     on: number | { origin: Point; across: Point; out: Point };
 }
@@ -218,7 +220,12 @@ export const CONTROL_DEVICES: Device[] = [
             { name: "battery", from: [13, -115 - HEAVY_BEND, 8], to: [40, -115, 36] },
             { name: "channels 10 to 23", from: [-56 - BEND, -87, 6], to: [-56, 100, 36] },
             { name: "channels 0 to 9", from: [56, -55, 6], to: [56 + BEND, 100, 36] }
-        ]
+        ],
+        decals: {
+            labels: { art: PDH_LABELS, on: 17.96, touching: [0, 60], pixelsPerMm: 15 },
+            terminals: { art: PDH_TERMINALS, on: 39.69, touching: [30, -75] },
+            digits: { art: PDH_DIGITS, on: 37.8 }
+        }
     },
     {
         id: "BATTERY",
@@ -350,7 +357,12 @@ export const CONTROL_DEVICES: Device[] = [
         wireRoom: [
             { name: "power", from: [-41 - BEND, -10, 3], to: [-41, 10, 13] },
             { name: "motor", from: [41, -13, 3], to: [41 + BEND, 13, 13] }
-        ]
+        ],
+        decals: {
+            label: { art: SPARK_MAX_LABEL, on: { origin: [-2.5, 0, 25], across: [0, -1, 0], out: [0, 0, 1] } },
+            phases: { art: SPARK_MAX_PHASES, on: { origin: [23.5, 0, 24.95], across: [0, -1, 0], out: [0, 0, 1] } },
+            power: { art: SPARK_MAX_POWER, on: { origin: [-25.5, 0, 24.95], across: [0, -1, 0], out: [0, 0, 1] } }
+        }
     },
     {
         id: "MINI_POWER_MODULE",
@@ -372,7 +384,8 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "positive", name: "Input +", at: [-4.1, -43, 13], out: [0, -1, 0] },
             { id: "negative", name: "Input -", at: [3.4, -43, 13], out: [0, -1, 0] }
         ],
-        wireRoom: [{ name: "input", from: [-9, -43 - BEND, 6], to: [9, -43, 26] }]
+        wireRoom: [{ name: "input", from: [-9, -43 - BEND, 6], to: [9, -43, 26] }],
+        decals: { labels: { art: MPM_LABELS, on: 17, touching: [5, 28] } }
     }
 ];
 
@@ -602,7 +615,8 @@ export const SENSORS: Device[] = [
         mass: 0.03039,
         role: "imu",
         terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, 24.6, 4.5], out: [0, 1, 0] }],
-        holes: { spec: clearance(3.264, "#4"), at: [[-14.478, 14.478], [14.478, -14.478]], from: 0, length: 9.398 }
+        holes: { spec: clearance(3.264, "#4"), at: [[-14.478, 14.478], [14.478, -14.478]], from: 0, length: 9.398 },
+        decals: { label: { art: PIGEON_LABEL, on: { origin: [0, 0, 12.95], across: [-1, 0, 0], out: [0, 0, 1] } } }
     }
 ];
 
@@ -681,16 +695,17 @@ interface PlacedPrint {
 }
 
 const DECALS = new Map<ArtLayer[], Decal>();
-const decalOf = (art: ArtLayer[]) => {
-    const decal = DECALS.get(art) ?? new Decal(art);
+const decalOf = ({ art, pixelsPerMm }: Print) => {
+    const decal = DECALS.get(art) ?? new Decal(art, { pixelsPerMm });
     DECALS.set(art, decal);
     return decal;
 };
 
 function printsOf(prints: Record<string, Print>): Record<string, PlacedPrint> {
     return Object.fromEntries(
-        Object.entries(prints).map(([name, { art, on, touching }]) => {
-            const decal = decalOf(art);
+        Object.entries(prints).map(([name, print]) => {
+            const { on, touching } = print;
+            const decal = decalOf(print);
             const place = typeof on === "number" ? { origin: [0, 0, on] as Point, across: [1, 0, 0] as Point, out: [0, 0, 1] as Point } : on;
             const [x, y] = touching ?? decal.center;
             const [ax, ay, az] = place.across;
@@ -706,7 +721,7 @@ function printsOf(prints: Record<string, Print>): Record<string, PlacedPrint> {
 export function imagesOf(devices: Device[]): Record<string, Uint8Array> {
     return Object.fromEntries(
         devices.flatMap(({ studio, decals = {} }) =>
-            Object.entries(decals).map(([name, { art }]) => [`${studio}${capitalize(name)}.png`, decalOf(art).png])
+            Object.entries(decals).map(([name, print]) => [`${studio}${capitalize(name)}.png`, decalOf(print).png])
         )
     );
 }
