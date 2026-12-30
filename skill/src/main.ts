@@ -44,6 +44,7 @@ import { exportStep } from "./assembly/export-step.ts";
 import type { Units } from "./assembly/file.ts";
 import { fix } from "./assembly/fix.ts";
 import { importStep } from "./assembly/import-step.ts";
+import { arcFrom, drawPlate } from "./assembly/plate.ts";
 import { Loader } from "./assembly/load.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
@@ -72,6 +73,7 @@ const USAGE = `Usage:
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
   parts assembly fix <file>
+  parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
   parts assembly sweep <file>
   parts assembly shafts <file> [shaft] [--fill]
@@ -136,6 +138,13 @@ function numberIfGiven(text: string | undefined): number | undefined {
     return text === undefined ? undefined : versionNumber(text);
 }
 
+function sizeIfGiven(text: string | undefined): number | undefined {
+    if (text === undefined) return undefined;
+    const size = Number(text);
+    if (size > 0) return size;
+    throw new PartsError(`--wall is a size, such as 0.25, not ${text}`);
+}
+
 function guideNamed(name: string | undefined): unknown {
     if (name === undefined) {
         return Object.entries(GUIDES).map(([guide, { title }]) => ({
@@ -155,6 +164,7 @@ function guideNamed(name: string | undefined): unknown {
 const MEASURING = [
     "check",
     "fix",
+    "plate",
     "drives",
     "sweep",
     "shafts",
@@ -427,6 +437,14 @@ export async function command(
                 });
             }
             if (action === "fix") return fix(loader, library, resolve(path));
+            if (action === "plate") {
+                if (!only) throw new PartsError(USAGE);
+                return drawPlate(loader, resolve(path), only, {
+                    wall: sizeIfGiven(values.wall),
+                    arcs: values.arc?.map(arcFrom),
+                    lighten: values.lighten
+                });
+            }
             if (action === "shafts" && values.fill) {
                 return fillShaft(loader, resolve(path), only);
             }
@@ -605,6 +623,9 @@ function parse(argv: readonly string[]) {
                 onto: { type: "string" },
                 about: { type: "string" },
                 option: { type: "string", multiple: true },
+                wall: { type: "string" },
+                arc: { type: "string", multiple: true },
+                lighten: { type: "boolean", default: false },
                 note: { type: "string" },
                 after: { type: "string" },
                 minutes: { type: "string", default: "60" },

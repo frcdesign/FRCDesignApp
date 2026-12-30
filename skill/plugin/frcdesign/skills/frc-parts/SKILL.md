@@ -44,6 +44,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `get <part number>`                | The same, for a vendor's part number                              |
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
 | `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
+| `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD               |
 | `assembly drives <file>`           | How each motor is geared, what it has to hold up, and its speed   |
 | `assembly sweep <file>`            | What hits on the way from one pose to another                     |
 | `assembly shafts <file>`           | What's on each shaft in order, and the room its spacers fill      |
