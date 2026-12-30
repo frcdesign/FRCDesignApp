@@ -369,6 +369,13 @@ folder = "spacers"
 definition = "spacerTables.ts"
 frontend = "frcdesignlib-spacers"
 
+# Gussets that join box tube, and corner brackets, from WCP, The Thrifty Bot and REV
+[parts.gussets]
+title = "Gussets"
+folder = "gussets"
+definition = "gussetTables.ts"
+frontend = "frcdesignlib-structure"
+
 # Custom spacers, the Custom vendor's: a round spacer of any size, with a round, hex or spline bore
 [parts.customSpacers]
 title = "Custom Spacers"
