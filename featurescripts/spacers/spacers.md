@@ -13,7 +13,7 @@ Standoffs. Spacers for shafts are the `shaftSpacers` set's (`featurescripts/shaf
 | --- | --- | --- |
 | `spacer` | `librarySpacer` | Screw, Material, Outside, Length |
 | `standoff` | `libraryStandoff` | Shape, Outside, Length |
-| `motorSpacer` | `libraryMotorSpacer` | Bolt circle |
+| `motorSpacer` | `libraryMotorSpacer` | Bolt circle, Length |
 
 ## Strings
 
@@ -36,7 +36,8 @@ The configurations only offer what's sold, so this shows only in the features' o
 | McMaster-Carr | 38, aluminum, 0.192 in hole | 33 of 3/8 in hex, 25 of 1/4 in hex, 24 of 1/4 in round |
 
 The motor spacers are The Thrifty Bot's: TTB-0286, 1-1/8 in long on a 2 in bolt circle, and TTB-0293, 1 in long on a Kraken
-X44's. TTB-0286 comes in pairs, and it's one here.
+X44's. TTB-0286 comes in pairs, and it's one here. WCP's are for Krakens: WCP-1465 and WCP-1462 for the X60, WCP-2082 and
+WCP-2083 for the X44, and WCP-1733 for both.
 
 AndyMark's am-1519 is a shoulder spacer, with a flange at its bottom.
 
@@ -49,7 +50,10 @@ Each part runs from the origin up along Z, with a `mateConnector` at the origin,
 `bottomMateConnector` at its ends, pointing out of it. A hex's corner is on X. Its holes are marked with their sizes
 (`markHolesAt`).
 
-A motor spacer is half a ring, 1/8 in thick, with a post at each end and in its middle, on the bolt circle about Z. Its STEP
+WCP's motor spacers lie on what they're screwed to at the origin, their boss below. Their outlines and pockets are their STEP
+files' (`lib/wcpMotorSpacers.ts`), but a flare which ends touching the outside is cut 15° short of it. Their black finish is assumed.
+
+The Thrifty Bot's is half a ring, 1/8 in thick, with a post at each end and in its middle, on the bolt circle about Z. Its STEP
 file's fillets at the posts' feet are left out, and the X44's reliefs for its screws' heads.
 
 REV's 1/2 in rounded hex ones are its shafts with tapped ends, in Aluminum - 7075, their corners rounded to 13.75 mm. It

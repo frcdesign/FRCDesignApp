@@ -202,7 +202,13 @@ const MEASURED: Record<string, Measured> = {
     },
     // REV-31-1462.pdf
     magneticLimitSwitch: { low: [-20.75, -7.5, 0], high: [20.75, 7.5, 17.02], diameter: 3.4, holes: [[-16, 0], [16, 0]] },
-    limitSwitchMagnet: { low: [-11.3, -4.55, 0], high: [11.3, 4.55, 6.15], diameter: 3.4, holes: [[-8, 0], [8, 0]], height: 1 }
+    limitSwitchMagnet: { low: [-11.3, -4.55, 0], high: [11.3, 4.55, 6.15], diameter: 3.4, holes: [[-8, 0], [8, 0]], height: 1 },
+    // Their sizes in WCP's store
+    encoderMagnetLong: { low: [-3.175, -3.175, 0], high: [3.175, 3.175, 12.7] },
+    encoderMagnetFlat: { low: [-3, -3, 0], high: [3, 3, 2.5] },
+    encoderMagnetRing: { low: [-6.35, -6.35, 0], high: [6.35, 6.35, 5] },
+    // FRCDesignLib's CAD
+    usbCamera38: { low: [-19, -19, -4.5], high: [19, 19, 19.1], diameter: 2.8, holes: corners(14, 14), height: 0.8 }
 };
 
 it("measures every device", () => {

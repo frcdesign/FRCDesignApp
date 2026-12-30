@@ -301,6 +301,10 @@
     {
       "id": "SWYFT",
       "name": "Swyft"
+    },
+    {
+      "id": "ARDUCAM",
+      "name": "Arducam"
     }
   ],
   "electronics": [

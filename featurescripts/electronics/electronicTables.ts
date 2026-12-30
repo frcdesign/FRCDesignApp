@@ -38,10 +38,10 @@ import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 import { CANNECT_DIRECT, CANNECT_INJECT } from "./lib/swyftArt.ts";
 import { TERMINAL_BLOCK_LABELS } from "./lib/terminalBlockArt.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT", "ARDUCAM"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
-const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4" };
+const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4", NEODYMIUM: "Neodymium magnet" };
 
 export interface Device {
     /** Its option of the feature's Device. */
@@ -889,6 +889,64 @@ export const SENSORS: Device[] = [
         terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, 24.6, 5.8], out: [0, 1, 0] }],
         holes: { spec: clearance(3.264, "#4"), at: [[-14.478, 14.478], [14.478, -14.478]], from: 0, length: 9.398 },
         decals: { label: { art: PIGEON_LABEL, on: { origin: [0, 0, 12.834], across: [-1, 0, 0], out: [0, 0, 1] }, touching: [5, -5] } }
+    },
+    {
+        id: "ENCODER_MAGNET_LONG",
+        studio: "encoderMagnetLong",
+        tab: "Encoder Magnet 1/4 x 1/2 in",
+        name: "Encoder Magnet (1/4 in OD x 1/2 in)",
+        vendor: "WCP",
+        partNumber: "WCP-0156",
+        url: "https://wcproducts.com/products/wcp-0156",
+        builder: "buildLongEncoderMagnet",
+        material: "NEODYMIUM",
+        color: "LIGHT_GRAY",
+        // From its volume
+        mass: 0.003
+    },
+    {
+        id: "ENCODER_MAGNET_FLAT",
+        studio: "encoderMagnetFlat",
+        tab: "Encoder Magnet 6 x 2.5 mm",
+        name: "Encoder Magnet (6 mm OD x 2.5 mm)",
+        vendor: "WCP",
+        partNumber: "WCP-0035",
+        url: "https://wcproducts.com/products/wcp-0035",
+        builder: "buildFlatEncoderMagnet",
+        material: "NEODYMIUM",
+        color: "LIGHT_GRAY",
+        // From its volume
+        mass: 0.00053
+    },
+    {
+        id: "ENCODER_MAGNET_RING",
+        studio: "encoderMagnetRing",
+        tab: "Encoder Ring Magnet",
+        name: "Encoder Ring Magnet (1/2 in OD x 1/8 in ID)",
+        vendor: "WCP",
+        partNumber: "WCP-0030",
+        url: "https://wcproducts.com/products/wcp-0030",
+        builder: "buildRingEncoderMagnet",
+        material: "NEODYMIUM",
+        color: "LIGHT_GRAY",
+        // From its volume
+        mass: 0.0045
+    },
+    {
+        id: "USB_CAMERA_38",
+        studio: "usbCamera38",
+        tab: "USB Camera (38 mm)",
+        name: "OV9281 USB Camera (38 mm Square)",
+        vendor: "ARDUCAM",
+        partNumber: "B0332",
+        url: "https://www.arducam.com/product/arducam-100fps-global-shutter-usb-camera-board-1mp-720p-ov9281-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi/",
+        builder: "buildUsbCamera38",
+        material: "CIRCUIT_BOARD",
+        color: "BLACK",
+        // TODO: weigh one: estimated from its volume
+        mass: 0.02,
+        terminals: [{ id: "plug", name: "USB", at: [-7.15, -13.7, -4.5], out: [0, 0, -1] }],
+        holes: { spec: clearance(2.8, "M2.5"), at: [[-14, -14], [14, -14], [-14, 14], [14, 14]], from: 0, length: 1.6 }
     }
 ];
 

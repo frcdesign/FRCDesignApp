@@ -77,6 +77,36 @@
         }
       ]
     },
+    "liveAxleInsert": {
+      "name": "Live axle insert",
+      "feature": "libraryLiveAxleInsert",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "length": "IN_1_25"
+          },
+          "name": "1-1/4\" Long x 1/2\" Hex OD Live Axle Insert",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1397",
+          "url": "https://wcproducts.com/products/wcp-1397",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "length": "IN_3"
+          },
+          "name": "3\" Long x 1/2\" Hex OD Live Axle Insert",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1396",
+          "url": "https://wcproducts.com/products/wcp-1396",
+          "material": "Aluminum - 7075"
+        }
+      ]
+    },
     "bumperFoam": {
       "name": "Bumper foam",
       "feature": "libraryBumperFoam",

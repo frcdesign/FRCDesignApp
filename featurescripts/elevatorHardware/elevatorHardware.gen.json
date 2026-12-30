@@ -9,6 +9,7 @@
       "records": [
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "PULLEY"
           },
           "name": "4mm Dyneema Cable Pulley Assembly",
@@ -19,6 +20,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "PULLEY_BRACKET"
           },
           "name": "4mm Dyneema Cable Pulley Bracket",
@@ -29,6 +31,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "TENSIONING_CAM"
           },
           "name": "Dyneema Tensioning CAM",
@@ -39,6 +42,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "CLAMP_BASE"
           },
           "name": "Cable Clamp Base Plate",
@@ -49,6 +53,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "CLAMP_TOP"
           },
           "name": "Cable Clamp Top Plate",
@@ -59,6 +64,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "SPRING"
           },
           "name": "Constant Force Spring 50\" Travel 16.5 lbs",
@@ -69,6 +75,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "SPRING_BRACKET"
           },
           "name": "Constant Force Spring Holder",
@@ -79,6 +86,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "SPRING_SPOOL"
           },
           "name": "Constant Force Spring Spool",
@@ -89,6 +97,7 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "hardwareType": "SPRING_RETAINER"
           },
           "name": "Constant Force Spring Retainer",
@@ -96,6 +105,16 @@
           "partNumber": "ELEV-SPRING-004",
           "material": "Onyx",
           "url": "https://www.thethriftybot.com/products/constant-force-spring-kit"
+        },
+        {
+          "values": {
+            "vendor": "WCP"
+          },
+          "name": "Elevator Belt in Tube Block Hardstop",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2169",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/elevator-components"
         }
       ]
     }
@@ -104,6 +123,10 @@
     {
       "id": "THRIFTYBOT",
       "name": "ThriftyBot"
+    },
+    {
+      "id": "WCP",
+      "name": "WCP"
     }
   ]
 }

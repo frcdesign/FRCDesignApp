@@ -7,6 +7,7 @@ import(path : "core/libraryPart.fs", version : "");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
+import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "spacers/spacerTables.gen.fs", version : "");
 
@@ -101,9 +102,17 @@ export const libraryMotorSpacer = defineFeature(function(context is Context, id 
 
         annotation { "Name" : "Bolt circle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.boltCircle is MotorSpacerPattern;
+
+        annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.length is MotorSpacerLength;
     }
     {
-        const spacer = chosenPart(MOTOR_SPACERS, definition, ["vendor", "boltCircle"]).made;
+        const spacer = chosenPart(MOTOR_SPACERS, definition, ["vendor", "boltCircle", "length"]).made;
+        if (spacer.shape != undefined)
+        {
+            buildRoundMotorSpacer(context, id, spacer, spacer.shape);
+            return;
+        }
         // The posts are at each end of the half ring and its middle, as wide as it is
         const at = degrees => spacer.boltRadius * vector(cos(degrees * degree), sin(degrees * degree));
         const postRadius = spacer.outside / 2 - spacer.boltRadius;
@@ -151,6 +160,48 @@ export const libraryMotorSpacer = defineFeature(function(context is Context, id 
 const MOTOR_SPACER_PLATE = 0.125 * inch;
 // fs check: ignore small-constant: keeps a post's side off the plate's edges, which it would only just touch
 const POST_INSET = 0.001 * inch;
+
+/** A motor spacer turned or cut to an outline, with its pockets and holes cut from it. */
+function buildRoundMotorSpacer(context is Context, id is Id, spacer is map, shape is map)
+{
+    const overrun = OVERRUN / inch;
+    const top = spacer.length / inch;
+    const holeDiameter = spacer.bore / inch;
+    var solids = [turned([0, 0, 0], Z_DIRECTION, shape.profile)];
+    var cuts = [];
+    if (shape.outline != undefined)
+    {
+        solids = append(solids, prism(Z_DIRECTION, 0, top, [shape.outline.loop]));
+        cuts = [cylinder(Z_DIRECTION, [0, 0], shape.outline.bore, -1, 1)];
+    }
+    for (var pocket in shape.pockets)
+    {
+        for (var turn in pocket.turns)
+        {
+            cuts = append(cuts, prism(Z_DIRECTION, pocket.from, pocket.to, [turnLoop(pocket.loop, turn)]));
+        }
+    }
+    const holes = mapArray(shape.holes, center => cylinder(Z_DIRECTION, [center[0], center[1]], holeDiameter, -overrun, top + overrun));
+    buildPiece(context, id + "piece", BLACK, [solids, concatenateArrays([cuts, holes])]);
+    const body = qCreatedBy(id + "piece", EntityType.BODY)->qBodyType(BodyType.SOLID);
+    markHolesAt(context, id + "mark", body, mapArray(shape.holes, function(center is array) returns map
+                {
+                    return { "start" : vector(center[0], center[1], 0) * inch, "direction" : Z_DIRECTION, "length" : (size(center) == 3 ? center[2] : top) * inch };
+                }), { "holeDiameter" : spacer.bore, "size" : "#10" });
+    finishPart(context, id, body, spacer);
+}
+
+/** A loop turned `degrees` about the origin, each of its points one or two pairs. */
+function turnLoop(loop is array, degrees is number) returns array
+{
+    const x = cos(degrees * degree);
+    const y = sin(degrees * degree);
+    return mapArray(loop, function(point is array) returns array
+        {
+            const ends = [point[0] * x - point[1] * y, point[0] * y + point[1] * x];
+            return size(point) == 2 ? ends : concatenateArrays([ends, [point[2] * x - point[3] * y, point[2] * y + point[3] * x]]);
+        });
+}
 
 /** A cylinder along Z at each of `centers`. */
 function extrudeCircles(context is Context, id is Id, centers is array, radius is ValueWithUnits, from is ValueWithUnits, to is ValueWithUnits)

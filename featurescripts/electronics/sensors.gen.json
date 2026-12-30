@@ -355,6 +355,74 @@
           "url": "https://wcproducts.com/products/wcp-1521"
         }
       ]
+    },
+    "encoderMagnetLong": {
+      "name": "Encoder Magnet 1/4 x 1/2 in",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Encoder Magnet (1/4 in OD x 1/2 in)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0156",
+          "material": "Neodymium magnet",
+          "mass": 0.003,
+          "url": "https://wcproducts.com/products/wcp-0156"
+        }
+      ]
+    },
+    "encoderMagnetFlat": {
+      "name": "Encoder Magnet 6 x 2.5 mm",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Encoder Magnet (6 mm OD x 2.5 mm)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0035",
+          "material": "Neodymium magnet",
+          "mass": 0.00053,
+          "url": "https://wcproducts.com/products/wcp-0035"
+        }
+      ]
+    },
+    "encoderMagnetRing": {
+      "name": "Encoder Ring Magnet",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Encoder Ring Magnet (1/2 in OD x 1/8 in ID)",
+          "vendor": "WCP",
+          "partNumber": "WCP-0030",
+          "material": "Neodymium magnet",
+          "mass": 0.0045,
+          "url": "https://wcproducts.com/products/wcp-0030"
+        }
+      ]
+    },
+    "usbCamera38": {
+      "name": "USB Camera (38 mm)",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "OV9281 USB Camera (38 mm Square)",
+          "vendor": "Arducam",
+          "partNumber": "B0332",
+          "material": "FR-4",
+          "mass": 0.02,
+          "url": "https://www.arducam.com/product/arducam-100fps-global-shutter-usb-camera-board-1mp-720p-ov9281-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi/"
+        }
+      ]
     }
   },
   "vendors": [
@@ -401,6 +469,10 @@
     {
       "id": "SWYFT",
       "name": "Swyft"
+    },
+    {
+      "id": "ARDUCAM",
+      "name": "Arducam"
     }
   ],
   "electronics": [
@@ -964,6 +1036,51 @@
         {
           "id": "wires",
           "name": "Power, and CAN in and out"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "ENCODER_MAGNET_LONG",
+      "studio": "encoderMagnetLong",
+      "vendor": "WCP",
+      "partNumber": "WCP-0156",
+      "role": null,
+      "terminals": null,
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "ENCODER_MAGNET_FLAT",
+      "studio": "encoderMagnetFlat",
+      "vendor": "WCP",
+      "partNumber": "WCP-0035",
+      "role": null,
+      "terminals": null,
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "ENCODER_MAGNET_RING",
+      "studio": "encoderMagnetRing",
+      "vendor": "WCP",
+      "partNumber": "WCP-0030",
+      "role": null,
+      "terminals": null,
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "USB_CAMERA_38",
+      "studio": "usbCamera38",
+      "vendor": "ARDUCAM",
+      "partNumber": "B0332",
+      "role": null,
+      "terminals": [
+        {
+          "id": "plug",
+          "name": "USB"
         }
       ],
       "wireRoom": null,

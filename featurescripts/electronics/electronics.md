@@ -64,6 +64,8 @@ messages of its own.
 | Talon FXS | Talon FXS Motor Controller | WCP | WCP-1692 | 136 g, with its mounting plate | CTRE's guide, and WCP's STEP file |
 | CANcoder | CANcoder Magnetic Encoder | WCP | WCP-1484 | 32 g, with its wires and magnet | WCP's STEP file, from [its page](https://wcproducts.com/products/wcp-1484) |
 | Magnetic Limit Switch, Limit Switch Magnet | Magnetic Limit Switch, Magnetic Limit Switch Magnet | REV | REV-31-1462 | 7 g and 1.4 g, assumed | REV's drawing and STEP file, from [its page](https://www.revrobotics.com/rev-31-1462/) |
+| Encoder Magnet 1/4 x 1/2 in, Encoder Magnet 6 x 2.5 mm, Encoder Ring Magnet | The same, with their sizes | WCP | WCP-0156, WCP-0035, WCP-0030 | 3 g, 0.53 g and 4.5 g, from their volumes | Their names in WCP's store |
+| USB Camera (38 mm) | OV9281 USB Camera (38 mm Square) | Arducam | B0332 | 20 g, assumed | FRCDesignLib's CAD |
 
 Names are FRCDesignLib's, but for the sensors', and each Description is its product page. The mass is always an override: a
 simplified device's volume doesn't give its weight.
@@ -123,6 +125,8 @@ number, so a robot's parts list counts it twice for a pair.
   - Limelight 3, 3G and 4, and CANivore: their weights, and what the Limelight 3's housing is made of.
   - Voltage Regulator Module: its mounting holes, 47.75 by 42.93 mm apart and 3.81 mm across, are from FRCDesignLib's sketch of it, and
     its ears' height is scaled off CTRE's pictures. CTRE's guide gives only its overall size.
+  - USB Camera (38 mm): FRCDesignLib's names no maker. It's taken as Arducam's B0332, whose 70° lens fits the view drawn in
+    that CAD, and its markings are left out until there's a photo to draw them from.
   - LaserCAN: it's the bare board, as Grapple sells it. The case The Thrifty Bot adds (TTB-0112) has no published
     dimensions. Its thickness, 1.6 mm, and its parts' heights are assumed; Grapple's page gives 7.5 mm in all.
   - CAN Lidar Sensor: its windows are scaled off the IMU's drawing, which AndyMark's lidar page shows. That drawing's

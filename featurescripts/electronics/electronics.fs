@@ -112,7 +112,11 @@ const BUILDERS = {
         "buildBreakBeamReceiver3" : buildBreakBeamReceiver3,
         "buildThroughBoreEncoder" : buildThroughBoreEncoder,
         "buildWcpThroughBoreEncoder" : buildWcpThroughBoreEncoder,
-        "buildPigeon" : buildPigeon
+        "buildPigeon" : buildPigeon,
+        "buildLongEncoderMagnet" : buildLongEncoderMagnet,
+        "buildFlatEncoderMagnet" : buildFlatEncoderMagnet,
+        "buildRingEncoderMagnet" : buildRingEncoderMagnet,
+        "buildUsbCamera38" : buildUsbCamera38
     };
 
 function makeMountingHoles(context is Context, id is Id, body is Query, device is map)

@@ -270,14 +270,15 @@ function maxSplineShape(teeth: number, width: string): Shape {
     return { teethWidth, flange: { diameter: RT25_FLANGES[teeth]!, thickness: (overall - teethWidth) / 2 }, holes };
 }
 
-// AndyMark's 24T and 42T plastic ones, from its pages' dimensions, and the rest scaled off its photos: a ring between ribs in
-// each side of the 24T, and the 42T's windows
-// TODO: measure them, or their STEP files
+// AndyMark's plastic ones: the 24T from FRCDesignLib's CAD of a half, with a ring between ribs in each side
 const AM_24T: Shape = {
-    teethWidth: 10.4,
-    flange: { diameter: 42, thickness: 1.8 },
-    windows: [{ inner: 12.6, outer: 15.8, sweep: 38, angles: every(45), floor: 2 }]
+    teethWidth: 10,
+    flange: { diameter: 42, thickness: 1.27 },
+    faces: [[22.8, 7.0025]],
+    windows: [{ inner: 11.5, outer: 15, sweep: 38, angles: every(45), floor: 2.032 }]
 };
+// The 42T extension's windows are scaled off its page's photos
+// TODO: measure one
 const AM_42T_HOLES: Holes = { radius: 23.8125, diameter: 5.08, angles: every(60, 30) };
 const AM_42T_WINDOWS: Windows = { inner: 19.5, outer: 27, sweep: 22, angles: every(60) };
 
@@ -387,11 +388,13 @@ const SHAPES: Record<string, Shape> = {
     "am-2234b": {
         teethWidth: 17.272,
         flange: { diameter: 74.168, thickness: 2.159 },
-        // TODO: measure one: the pockets' depth, 1/4 in, is assumed
-        faces: [[28.575, 4.445]],
+        // FRCDesignLib's CAD of a half
+        faces: [
+            [28.575, 1.918],
+            [51.37, 7.315]
+        ],
         holes: [AM_42T_HOLES],
-        windows: [AM_42T_WINDOWS],
-        bore: { diameter: 24.13 }
+        bore: { diameter: 24.409 }
     },
     "am-2813": { teethWidth: 15, holes: [AM_42T_HOLES], windows: [AM_42T_WINDOWS], bore: { diameter: 24.511 } },
     "TTB-0061": { ...TTB_11T, bore: { diameter: 8.025, keyWidth: 2.108, keyHeight: 5.08 } },

@@ -6,7 +6,7 @@ A plate, bracket, pulley or spring for an elevator.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Vendor: ThriftyBot
+    Vendor: ThriftyBot | WCP
     Type:
         | Top bearing plate
         | Planetary mount plate
@@ -24,3 +24,4 @@ Dialog
         | Spring bracket
         | Spring spool
         | Spring retainer
+        | Belt in tube hardstop

@@ -77,6 +77,17 @@ it.each(SHAFTS.outputShaft!.values().map((record) => [record.part.partNumber, re
     expect(holes).toHaveLength(1);
 });
 
+it.each([
+    ["WCP-1397", "IN_1_25", 0.2993, 1.87],
+    ["WCP-1396", "IN_3", 0.6548, 3.495]
+])("%s is WCP's live axle insert, of its STEP file's volume", (partNumber, length, sold, long) => {
+    const { part, volume, size, holes } = made("liveAxleInsert", { length });
+    expect(part).toMatchObject({ partNumber, vendor: "West Coast Products", material: "Aluminum - 7075" });
+    expect(Math.abs(volume / sold - 1)).toBeLessThan(0.005);
+    expect(size[2]).toBeCloseTo(long, 4);
+    expect(holes).toHaveLength(1);
+});
+
 it("cuts bumper foam to length, at its weight", () => {
     const { part, size } = made("bumperFoam", { vendor: "THRIFTYBOT", length: "36 in" });
     size.forEach((each, i) => expect(each).toBeCloseTo([3, 4.5, 36][i]!, 5));

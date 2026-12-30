@@ -87,7 +87,8 @@ const BUILDERS = {
         "buildSpring" : buildSpring,
         "buildSpringBracket" : buildSpringBracket,
         "buildSpringSpool" : buildSpringSpool,
-        "buildSpringRetainer" : buildSpringRetainer
+        "buildSpringRetainer" : buildSpringRetainer,
+        "buildHardstop" : buildHardstop
     };
 
 const TAPPED_HOLE_8_32 = {
@@ -261,6 +262,55 @@ function buildGussetPlate(context is Context, id is Id, appearance is Color, out
     buildPiece(context, id, appearance, [[prism(Z_DIRECTION, 0, GUSSET_THICKNESS, [outline])], through(holes)]);
     return { "holes" : holes };
 }
+
+/** WCP's, whose belt runs in the tube: one of its row of holes at the origin, the rest along X, and what it stops on toward +Y. */
+const buildHardstop = function(context is Context, id is Id, appearance is Color) returns map
+    {
+        const outline = [
+                [-0.24, 0.74],
+                [-0.25, 0.73, -0.2471, 0.7371],
+                [-0.25, 0.4375],
+                [-0.5, 0.1875, -0.3232, 0.2607],
+                [-0.5, -0.1875, -0.6875, -0],
+                [0.25, -0.1875],
+                [0.278, -0.1854, 0.264, -0.187],
+                [1.0884, -0.0632],
+                [1.1363, 0.4191, 1.3, 0.1593],
+                [0.2706, 0.7325],
+                [0.2281, 0.74, 0.2497, 0.7381]
+            ];
+        const windows = [[
+                [0.3125, 0.449, 0.3529, 0.5268],
+                [0.3125, 0.2345],
+                [0.3545, 0.1557, 0.3237, 0.1898],
+                [0.431, 0.0491, 0.4024, 0.1093],
+                [0.5226, -0.021, 0.4649, -0.0015],
+                [0.5368, -0.02, 0.5297, -0.0208],
+                [0.73, 0.0092],
+                [0.8082, 0.1254, 0.7946, 0.0501],
+                [0.8244, 0.2892, 0.8024, 0.2087],
+                [0.7706, 0.4185, 0.8259, 0.3657],
+                [0.4398, 0.5383]
+            ], [
+                [-0.0388, 0.1834, -0.0486, 0.1819],
+                [0.0614, 0.1772, 0.0117, 0.1871],
+                [0.0925, 0.1719, 0.0767, 0.1732],
+                [0.1875, 0.2669, 0.1597, 0.1998],
+                [0.1875, 0.52],
+                [0.0925, 0.615, 0.1597, 0.5872],
+                [-0.03, 0.615],
+                [-0.125, 0.52, -0.0972, 0.5872],
+                [-0.125, 0.4375],
+                [-0.1477, 0.3089, -0.1307, 0.3722],
+                [-0.0585, 0.1814, -0.1363, 0.2219]
+            ]];
+        const holes = plateHoles([[-0.5, 0], [-0.25, 0], [0, 0], [0.25, 0], [1.0512, 0.184]], 0.25, undefined);
+        buildPiece(context, id, appearance, [
+                    [prism(Z_DIRECTION, 0, 0.25, [outline])],
+                    concatenateArrays([through(holes), mapArray(windows, window => prism(Z_DIRECTION, -0.1, 0.35, [window]))])
+                ]);
+        return { "holes" : holes };
+    };
 
 /** Centered on its bolt's axis, with its two bearings side by side. */
 const buildPulley = function(context is Context, id is Id, appearance is Color) returns map

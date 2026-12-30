@@ -16,7 +16,7 @@ import { basename } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
-export const ElevatorHardwareVendor = vendorEnum("ElevatorHardwareVendor", ["THRIFTYBOT"]);
+export const ElevatorHardwareVendor = vendorEnum("ElevatorHardwareVendor", ["THRIFTYBOT", "WCP"]);
 
 const TYPES = {
     TOP_BEARING_PLATE: "Top bearing plate",
@@ -34,7 +34,8 @@ const TYPES = {
     SPRING: "Constant force spring",
     SPRING_BRACKET: "Spring bracket",
     SPRING_SPOOL: "Spring spool",
-    SPRING_RETAINER: "Spring retainer"
+    SPRING_RETAINER: "Spring retainer",
+    HARDSTOP: "Belt in tube hardstop"
 };
 export const ElevatorHardwareType = new Enum("ElevatorHardwareType", Object.keys(TYPES), TYPES);
 
@@ -49,7 +50,7 @@ export interface Part {
     name: string;
     material: Material;
     finish: Finish;
-    /** The kit it's sold in, as its product page is named. */
+    /** The kit it's sold in, as its product page is named, or that page. */
     kit: string;
 }
 
@@ -57,13 +58,23 @@ export interface Part {
 export type Key = readonly string[];
 const keyOf = (key: Key): string => key.join("\u0000");
 
+const STORES = { THRIFTYBOT: "https://www.thethriftybot.com/products/", WCP: "https://wcproducts.com/products/" };
+
 const DRIVE = "elevator-25h-chain-drive-kit";
 const PULLEYS = "elevator-dyneema-pulley-kit";
 const SPRING = "constant-force-spring-kit";
 const GUSSETS = "elevator-gusset-kit";
 
-const part = (type: keyof typeof TYPES, partNumber: string, name: string, material: Material, finish: Finish, kit: string): [Key, Part] => [
-    ["THRIFTYBOT", type],
+const part = (
+    type: keyof typeof TYPES,
+    partNumber: string,
+    name: string,
+    material: Material,
+    finish: Finish,
+    kit: string,
+    vendor: keyof typeof STORES = "THRIFTYBOT"
+): [Key, Part] => [
+    [vendor, type],
     { partNumber, name, material, finish, kit }
 ];
 
@@ -85,10 +96,11 @@ export const PARTS = new KeyMap<Key, Part>(keyOf, [
     part("SPRING", "ELEV-SPRING-002", 'Constant Force Spring 50" Travel 16.5 lbs', "STEEL", "GOLD", SPRING),
     part("SPRING_BRACKET", "ELEV-SPRING-001", "Constant Force Spring Holder", "ALUMINUM", "BLACK", SPRING),
     part("SPRING_SPOOL", "ELEV-SPRING-003", "Constant Force Spring Spool", "PRINTED", "BLACK", SPRING),
-    part("SPRING_RETAINER", "ELEV-SPRING-004", "Constant Force Spring Retainer", "PRINTED", "BLACK", SPRING)
+    part("SPRING_RETAINER", "ELEV-SPRING-004", "Constant Force Spring Retainer", "PRINTED", "BLACK", SPRING),
+    part("HARDSTOP", "WCP-2169", "Elevator Belt in Tube Block Hardstop", "ALUMINUM", "BLACK", "elevator-components", "WCP")
 ]);
 
-export const productUrl = ({ kit }: Part): string => `https://www.thethriftybot.com/products/${kit}`;
+export const productUrl = ([vendor]: Key, { kit }: Part): string => STORES[vendor as keyof typeof STORES] + kit;
 
 const COLUMNS = ["vendor", "hardwareType"];
 
@@ -110,7 +122,7 @@ export class Record_ {
             vendor: VENDORS[this.key[0] as keyof typeof VENDORS].company,
             partNumber: this.part.partNumber,
             material: MATERIAL_NAMES[this.part.material],
-            url: productUrl(this.part)
+            url: productUrl(this.key, this.part)
         });
     }
 }
@@ -173,14 +185,14 @@ const builderOf = (type: string): string =>
         .map((word) => word[0] + word.slice(1).toLowerCase())
         .join("")}`;
 
-const fields = ([vendor, type]: Key, each: Part): string =>
+const fields = (key: Key, each: Part): string =>
     fsFields({
-        builder: string(builderOf(type!)),
+        builder: string(builderOf(key[1]!)),
         material: string(each.material),
         finish: string(each.finish),
-        url: string(productUrl(each)),
+        url: string(productUrl(key, each)),
         name: string(each.name),
-        vendor: string(VENDORS[vendor as keyof typeof VENDORS].company),
+        vendor: string(VENDORS[key[0] as keyof typeof VENDORS].company),
         partNumber: string(each.partNumber)
     });
 
