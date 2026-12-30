@@ -49,7 +49,8 @@ export interface Device {
     tab: string;
     name: string;
     vendor: VendorId;
-    partNumber: string;
+    /** Without one where its vendor lists none. */
+    partNumber?: string;
     url: string;
     /** The function that builds it. */
     builder: string;
@@ -174,7 +175,6 @@ function limelight3(version: "3" | "3G", { material, mass, x }: { material: Devi
         tab: `Limelight ${version}`,
         name: `Limelight ${version} Camera`,
         vendor: "LIMELIGHT",
-        partNumber: "",
         url: `https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-${version.toLowerCase()}`,
         builder: `buildLimelight${version}`,
         // The 3G's from its page
@@ -935,7 +935,7 @@ function deviceFields({ builder, name, vendor, partNumber, url, material, color,
         builder: string(builder),
         name: string(name),
         vendor: string(ElectronicVendor.names![vendor]!),
-        partNumber: string(partNumber),
+        ...(partNumber !== undefined && { partNumber: string(partNumber) }),
         url: string(url),
         material,
         color,

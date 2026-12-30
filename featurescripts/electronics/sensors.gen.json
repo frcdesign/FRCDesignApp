@@ -28,7 +28,6 @@
           "values": {},
           "name": "Limelight 3G Camera",
           "vendor": "Limelight",
-          "partNumber": "",
           "material": "Aluminum - 6061",
           "mass": 0.17,
           "url": "https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3g"
@@ -45,7 +44,6 @@
           "values": {},
           "name": "Limelight 3 Camera",
           "vendor": "Limelight",
-          "partNumber": "",
           "material": "Nylon 6/6",
           "mass": 0.12,
           "url": "https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3"
@@ -448,7 +446,7 @@
       "device": "LIMELIGHT_3G",
       "studio": "limelight3G",
       "vendor": "LIMELIGHT",
-      "partNumber": "",
+      "partNumber": null,
       "role": null,
       "terminals": [
         {
@@ -494,7 +492,7 @@
       "device": "LIMELIGHT_3",
       "studio": "limelight3",
       "vendor": "LIMELIGHT",
-      "partNumber": "",
+      "partNumber": null,
       "role": null,
       "terminals": [
         {
