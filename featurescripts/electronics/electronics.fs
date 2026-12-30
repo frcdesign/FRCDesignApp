@@ -85,6 +85,7 @@ const BUILDERS = {
         "buildSparkMax" : buildSparkMax,
         "buildBattery" : buildBattery,
         "buildMainBreaker" : buildMainBreaker,
+        "buildTerminalBlock" : buildTerminalBlock,
         "buildRadio" : buildRadio,
         "buildSignalLight" : buildSignalLight,
         "buildCanRange" : buildCanRange,

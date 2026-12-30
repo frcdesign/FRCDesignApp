@@ -24,8 +24,9 @@ import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
 import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
 import { SIGNAL_LIGHT_BAND } from "./lib/signalLightArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
+import { TERMINAL_BLOCK_LABELS } from "./lib/terminalBlockArt.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4" };
@@ -409,6 +410,33 @@ export const CONTROL_DEVICES: Device[] = [
         ],
         wireRoom: [{ name: "input", from: [-9, -43 - BEND, 6], to: [9, -43, 26] }],
         decals: { labels: { art: MPM_LABELS, on: 17, touching: [5, 28] } }
+    },
+    {
+        id: "TERMINAL_BLOCK",
+        studio: "terminalBlock",
+        tab: "Terminal Block",
+        name: "2x12 Position Terminal Block (16A)",
+        vendor: "CZH_LABS",
+        // Amazon's: its listing gives no part number of its maker's
+        partNumber: "B091F9CGQF",
+        url: "https://www.amazon.com/dp/B091F9CGQF",
+        builder: "buildTerminalBlock",
+        // TODO: assumed
+        material: "NYLON",
+        color: "BLACK",
+        // TODO: weigh one: its terminals' volume as nylon, with its board's
+        mass: 0.038,
+        // Its two ends are joined, so either is its input. Every A is joined to A, and every B to B.
+        terminals: [
+            { id: "inputA", name: "Input A", at: [-33, 3.75, 7.6], out: [-1, 0, 0] },
+            { id: "inputB", name: "Input B", at: [-33, -3.75, 7.6], out: [-1, 0, 0] },
+            { id: "onA", name: "A, on to the next device", at: [33, 3.75, 7.6], out: [1, 0, 0] },
+            { id: "onB", name: "B, on to the next device", at: [33, -3.75, 7.6], out: [1, 0, 0] },
+            { id: "outputs1", name: "A and B by turns, 1 to 6", at: [0, -17.2, 7], out: [0, -1, 0] },
+            { id: "outputs7", name: "A and B by turns, 7 to 12", at: [0, 17.2, 7], out: [0, 1, 0] }
+        ],
+        holes: { spec: clearance(3.5, "M3"), at: [[-30.5, -14.5], [30.5, -14.5], [-30.5, 14.5], [30.5, 14.5]], from: 0, length: 1.6 },
+        decals: { labels: { art: TERMINAL_BLOCK_LABELS, on: 1.6, touching: [0, 1], pixelsPerMm: 24 } }
     }
 ];
 

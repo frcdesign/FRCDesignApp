@@ -1,6 +1,6 @@
-/** The MK5n in full detail, built offline against the block MK5n it stands in for. */
+/** The detailed modules, built offline against the block ones they stand in for. */
 
-import { beforeAll, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { loadConfig } from "../../src/cli/config.ts";
 import { meshPart } from "../../src/cli/part-mesh.ts";
 import { build, configuration, partSetStudios } from "../../src/cli/render.ts";
@@ -9,7 +9,14 @@ import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 
-const CHOICES = { moduleType: "B", lPlate: "BELOW_FRAME" };
+// Each with how many decals it has of its own, past its two motors'
+const MODULES = [
+    { studio: "mk5n", blockStudio: "sdsMk5n", choices: { moduleType: "B", lPlate: "BELOW_FRAME" }, ownDecals: 1 },
+    { studio: "mk4i", blockStudio: "sdsMk4i", choices: { lPlate: "BELOW_FRAME" }, ownDecals: 0 }
+];
+const MOTOR_DECALS = 10;
+
+describe.each(MODULES)("$studio", ({ studio, blockStudio, choices, ownDecals }) => {
 let detailed: GeometryModel;
 let block: GeometryModel;
 
@@ -19,13 +26,13 @@ beforeAll(async () => {
     const evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
     const make = async (set: string, name: string) => {
         const ref = (await partSetStudios(config, set)).find(({ studio }) => studio.name === name)!;
-        return build(evaluator, ref, configuration(ref.studio, CHOICES));
+        return build(evaluator, ref, configuration(ref.studio, choices));
     };
-    detailed = await make("swerves", "mk5n");
-    block = await make("blockSwerves", "sdsMk5n");
-}, 120_000);
+    detailed = await make("swerves", studio);
+    block = await make("blockSwerves", blockStudio);
+}, 240_000);
 
-it("is one part where the block MK5n is, with its mate connectors", () => {
+it("is one part where the block one is, with its mate connectors", () => {
     const [part, ...others] = detailed.parts();
     expect(others).toEqual([]);
     const solid = part!.shape!.solid!;
@@ -38,9 +45,9 @@ it("is one part where the block MK5n is, with its mate connectors", () => {
     bounds(detailed).forEach((value, i) => expect(Math.abs(value - bounds(block)[i]!)).toBeLessThan(0.003));
 });
 
-it("has its own logo, and its two motors' decals, none of them backward", () => {
+it("has its own decals and its two motors', none of them backward", () => {
     const decals = meshPart(detailed).decals!;
-    expect(decals).toHaveLength(11);
+    expect(decals).toHaveLength(MOTOR_DECALS + ownDecals);
     for (const { positions, normals, uvs } of decals) {
         const [a, b, c] = [0, 1, 2].map((i) => positions.slice(i * 3, i * 3 + 3));
         const [across, up] = [b!, c!].map((point) => point.map((value, i) => value - a![i]!));
@@ -49,4 +56,5 @@ it("has its own logo, and its two motors' decals, none of them backward", () => 
         // An image's v runs up, as a decal's does
         expect(Math.sign(facing * inImage)).toBe(1);
     }
+});
 });
