@@ -93,15 +93,15 @@ Hubs that bolt on by a flange, beside WCP's MotionX ones:
 
 Clamping shaft collars, by outside. HXL's are above, with their holes:
 
-| Bore | WCP | AndyMark, 1/2 in wide | AndyMark, 1/4 in wide | REV | The Thrifty Bot |
-| --- | --- | --- | --- | --- | --- |
-| 1/2 in hex | WCP-0799, 1; WCP-0071, 1, split; WCP-0800, 1-1/8, split; WCP-0324, 1-1/8, balanced | am-1526, am-1634 split, 1-1/4 | am-1635, am-1636 split, 1 | REV-21-1911, REV-21-1912 split, 1-3/8, nylon; REV-21-2900, 1.1 | TTB-0002 split, TTB-0013 balanced, 1-1/8 |
-| 3/8 in hex | WCP-0797, 7/8 | am-1637, am-1638 split, 1 | am-1639, am-1640 split, 22 mm | | |
-| 1/2 in round | WCP-0798, 1 | am-1641, am-1642 split, 1-1/4 | am-1643, am-1644 split, 1 | | |
-| 3/8 in round | WCP-0796, 7/8 | | | | |
-| 8 mm round | WCP-0795, 0.709 | | | | |
-| SplineXS | WCP-1125, 0.709, split | | | | |
-| MAXSpline | | | | REV-21-2581, 2-5/8, split; REV-21-3476, 1-7/8, split | |
+| Bore | WCP | AndyMark, 1/2 in wide | AndyMark, 1/4 in wide | REV | The Thrifty Bot | SWYFT |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1/2 in hex | WCP-0799, 1; WCP-0071, 1, split; WCP-0800, 1-1/8, split; WCP-0324, 1-1/8, balanced | am-1526, am-1634 split, 1-1/4 | am-1635, am-1636 split, 1 | REV-21-1911, REV-21-1912 split, 1-3/8, nylon; REV-21-2900, 1.1 | TTB-0002 split, TTB-0013 balanced, 1-1/8 | SR-HUB-01, 1-3/8, balanced; SR-HUB-03, 0.84 |
+| 3/8 in hex | WCP-0797, 7/8 | am-1637, am-1638 split, 1 | am-1639, am-1640 split, 22 mm | | | SHC-0005, 0.87 |
+| 1/2 in round | WCP-0798, 1 | am-1641, am-1642 split, 1-1/4 | am-1643, am-1644 split, 1 | | | SHC-0003, 1-1/8 |
+| 3/8 in round | WCP-0796, 7/8 | | | | | SHC-0004, 0.87 |
+| 8 mm round | WCP-0795, 0.709 | | | | | SR-COLLAR-8mm-SETSCREW, 0.55 |
+| SplineXS | WCP-1125, 0.709, split | | | | | SR-COLLAR-HEXSPLINE-CLAMP-01, 0.52 |
+| MAXSpline | | | | REV-21-2581, 2-5/8, split; REV-21-3476, 1-7/8, split | | |
 
 Couplers, which clamp the ends of two shafts:
 
@@ -191,7 +191,8 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
   Y. The screws are part of it, so a split one is one part, its halves joined across the gap by their shanks. Its side is
   open to each screw's head on one half, and to its tapped hole on the other (`clampingScrewTools`); a balanced one's screws
   face opposite ways. A one-piece one's gap ends past its shaft. REV's nylon ones are a thin web around a hub, with a boss
-  around each screw (`moldedCollar`).
+  around each screw (`moldedCollar`). SWYFT's two light ones are wider around their screw (`widenCollar`), and its set screw
+  one's two screws are shown against an 8 mm shaft.
 - A coupler (`buildCoupler`) is centered on the origin, its gap along X and its screws along Y, and they're part of it, as a
   collar's are.
 - A bearing block (`buildBearingBlock`) has its shaft at the origin and its tube along X, centered on both. A 2x1's shaft
@@ -260,8 +261,7 @@ Left out:
 - The metahub's bearings, spacers and bolts, which its kit has for three kinds of axle.
 
 - AndyMark's 3/8 in round collars, am-1645 to am-1648, and its 8 mm one, am-1649, which it has discontinued.
-- SWYFT's collars, which have no STEP file or drawing to measure; and
-  AndyMark's 5 mm, 5/16 in and 6 mm ones, its colored ones and The Thrifty Bot's 8 mm ones and nylon pack.
+- AndyMark's 5 mm, 5/16 in and 6 mm ones, its colored ones and The Thrifty Bot's 8 mm ones and nylon pack.
 - The collars' bores' entrance chamfers, and the reliefs beside the gap in REV's MAXSpline ones. Each one's volume is within
   8% of its STEP file's.
 - WCP-1123 and WCP-1815, the other SplineXL MotionX hubs, which WCP has discontinued.

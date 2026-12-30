@@ -135,6 +135,10 @@ const UNLISTED_PAGES: Record<string, Record<string, string>> = {
         ["REV-41-1660", "https://www.revrobotics.com/550-motor-pinions/"]
     ]),
     SWYFT: Object.fromEntries([
+        ...["SR-HUB-01", "SR-HUB-03", "SR-COLLAR-HEXSPLINE-CLAMP-01", "SR-COLLAR-8mm-SETSCREW", "SHC-0003", "SHC-0004", "SHC-0005"].map((sku) => [
+            sku,
+            "https://swyftrobotics.com/structure/shaft-collars"
+        ]),
         ...["SR-HEXto3DPRINT-01", "SR-AXLE-HEXtoSPLINE-0.5in-1in-AL6061"].map((sku) => [sku, "https://swyftrobotics.com/motion/frc-axle-adapters"]),
         ...["BRG-1001", "BRG-1002", "BRG-8mm-14mm-01"].map((sku) => [sku, "https://swyftrobotics.com/motion/bearings"]),
         ...["1.5", "2.5", "3.5", "4.5"].map((size) => [
