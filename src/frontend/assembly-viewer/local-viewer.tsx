@@ -156,6 +156,7 @@ export function LocalViewer(): ReactNode {
                 onOpen={(next) =>
                     setHash(new URLSearchParams({ file: next }).toString())
                 }
+                provenUrl="https://app.frcdesign.org/aster/proven"
                 comments={store}
                 notice={notice}
             />

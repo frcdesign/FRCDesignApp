@@ -14,6 +14,7 @@ import type {
     NewComment,
     ReplyExtras
 } from "../../../../skill/src/assembly/comment.ts";
+import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { teams } from "../../db/schema";
 import type { ProposalStatus, DesignManifest, DesignSource } from "./contract";
 
@@ -141,3 +142,43 @@ export const designCommenters = sqliteTable("design_commenters", {
     userId: text("user_id").primaryKey(),
     name: text("name").notNull()
 });
+
+/** What a robot that was built and played did. Only one with this has methods. */
+export const designRecords = sqliteTable("design_records", {
+    designId: text("design_id")
+        .primaryKey()
+        .references(() => designs.id, { onDelete: "cascade" }),
+    season: integer("season").notNull(),
+    results: text("results"),
+    cadUrl: text("cad_url")
+});
+
+/** One way a past robot's team solved something. Its picture is in R2; see `methods.ts`. */
+export const designMethods = sqliteTable(
+    "design_methods",
+    {
+        id: text("id")
+            .primaryKey()
+            .$defaultFn(() => crypto.randomUUID()),
+        designId: text("design_id")
+            .notNull()
+            .references(() => designs.id, { onDelete: "cascade" }),
+        topic: text("topic").$type<TopicId>().notNull(),
+        title: text("title").notNull(),
+        works: text("works").notNull(),
+        change: text("change").notNull(),
+        url: text("url"),
+        // The assembly that shows it, as the manifest names it.
+        file: text("file"),
+        // Its SHA-256.
+        picture: text("picture"),
+        writtenBy: text("written_by").notNull(),
+        writtenAt: integer("written_at", { mode: "timestamp_ms" }).notNull(),
+        // Null until an admin lets every team see it, and again once it's changed.
+        approvedBy: text("approved_by")
+    },
+    (t) => [
+        index("design_methods_design_idx").on(t.designId),
+        index("design_methods_topic_idx").on(t.topic)
+    ]
+);

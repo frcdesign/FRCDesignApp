@@ -521,7 +521,8 @@ lasts is there, not here, and much of it is about choices to make early, such as
 goes. So `check` a rough layout too, and act on its guidance before adding detail.
 
 One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
-`assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. A team's own check has its
+`assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its
+`proven` names topics to look up with `proven <topic>`, for how other teams did it. A team's own check has its
 guide in the answer's `guides`, by its name, starting with why the team has it.
 
 `off` lists the checks the team turned off, and why. A `check-script` finding is about a check itself: [checks.md](checks.md) says

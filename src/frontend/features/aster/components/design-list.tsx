@@ -10,7 +10,13 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { PlusIcon, RobotIcon, SparkleIcon } from "@phosphor-icons/react";
+import {
+    type Icon,
+    LightbulbIcon,
+    PlusIcon,
+    RobotIcon,
+    SparkleIcon
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { DesignSummary } from "@backend/features/aster/contract";
@@ -31,6 +37,7 @@ import { m } from "../../../paraglide/messages";
 import { formatMass } from "../../assemblies/format-mass";
 import { useNeedsSignIn } from "../../auth/access-level";
 import { useTeamContextQuery } from "../../teams/queries";
+import { PROVEN_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useDesignsQuery } from "../queries";
 import { SignInNotice } from "./sign-in-notice";
@@ -62,10 +69,21 @@ export function DesignList(): ReactNode {
             <Stack>
                 <Group justify="space-between">
                     <Title order={3}>{m.asterYours()}</Title>
-                    {teams.length > 0 && (
+                    {!needsSignIn && (
                         <Group gap="xs">
-                            <AgentsButton />
-                            {mine.length > 0 && newRobot}
+                            <LinkButton
+                                label={m.asterMethods()}
+                                icon={LightbulbIcon}
+                                to={PROVEN_URL}
+                            />
+                            {teams.length > 0 && (
+                                <LinkButton
+                                    label={m.asterAgents()}
+                                    icon={SparkleIcon}
+                                    to="/aster/connect"
+                                />
+                            )}
+                            {mine.length > 0 && teams.length > 0 && newRobot}
                         </Group>
                     )}
                 </Group>
@@ -103,30 +121,35 @@ export function DesignList(): ReactNode {
     );
 }
 
-function AgentsButton(): ReactNode {
+interface LinkButtonProps {
+    label: string;
+    icon: Icon;
+    to: string;
+}
+
+function LinkButton(props: LinkButtonProps): ReactNode {
+    const { label, icon: LinkIcon, to } = props;
     const isNarrow = useIsNarrow();
     // Its words would wrap the title beside it
     if (isNarrow) {
         return (
             <ActionIcon
-                title={m.asterAgents()}
+                title={label}
                 variant="default"
                 size="input-sm"
-                renderRoot={(others) => (
-                    <Link to="/aster/connect" {...others} />
-                )}
+                renderRoot={(others) => <Link to={to} {...others} />}
             >
-                <SparkleIcon size={IconSize.CONTROL} />
+                <LinkIcon size={IconSize.CONTROL} />
             </ActionIcon>
         );
     }
     return (
         <Button
             variant="default"
-            leftSection={<SparkleIcon />}
-            renderRoot={(others) => <Link to="/aster/connect" {...others} />}
+            leftSection={<LinkIcon />}
+            renderRoot={(others) => <Link to={to} {...others} />}
         >
-            {m.asterAgents()}
+            {label}
         </Button>
     );
 }
@@ -159,7 +182,7 @@ interface DesignCardProps {
 
 function DesignCard(props: DesignCardProps): ReactNode {
     const { design, isPublicShown } = props;
-    const { id, name, team, published } = design;
+    const { id, name, team, record, published } = design;
     return (
         <Card
             c="inherit"
@@ -190,9 +213,16 @@ function DesignCard(props: DesignCardProps): ReactNode {
                 )}
             </Group>
             {team && <Text c={StatusColor.DIMMED}>{teamLabel(team)}</Text>}
-            <Text c={StatusColor.DIMMED}>
-                {published ? factsOf(published) : m.asterNotPublished()}
-            </Text>
+            {record && (
+                <Text c={StatusColor.DIMMED}>
+                    {m.asterSeasonOf({ season: String(record.season) })}
+                </Text>
+            )}
+            {(published || !record) && (
+                <Text c={StatusColor.DIMMED}>
+                    {published ? factsOf(published) : m.asterNotPublished()}
+                </Text>
+            )}
         </Card>
     );
 }

@@ -27,6 +27,13 @@ import type {
     UploadKeyOut,
     VersionNameIn
 } from "@backend/features/aster/contract";
+import type {
+    DesignRecord,
+    MethodApprovalIn,
+    MethodIn,
+    MethodsOut
+} from "@backend/features/aster/methods-contract";
+import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import {
     type PackedMesh,
     unpackMeshes
@@ -488,5 +495,119 @@ export function useDeleteProposalMutation(proposalId: string) {
             showReportableErrorToast(m.asterProposalDeleteFailed(), error),
         onSettled: () =>
             queryClient.invalidateQueries({ queryKey: designsQueryKey })
+    });
+}
+
+const METHODS_KEY = "methods";
+
+function toMethodsPath(designId: string): string {
+    return `${toDesignPath(designId)}/methods`;
+}
+
+export function methodPictureUrl(
+    designId: string,
+    hash: string,
+    link?: string
+): string {
+    const query = link ? `?link=${encodeURIComponent(link)}` : "";
+    return `/api${toDesignPath(designId)}/method-pictures/${hash}${query}`;
+}
+
+export function methodsQueryKey(topic: TopicId | undefined) {
+    return [METHODS_KEY, "topic", topic];
+}
+
+/** Every team's, on one topic or all. Read once a visit, since each read is counted. */
+export function useMethodsQuery(topic: TopicId | undefined) {
+    return useQuery({
+        queryKey: methodsQueryKey(topic),
+        queryFn: () =>
+            apiGet<MethodsOut>("/methods", { query: topic ? { topic } : {} }),
+        staleTime: Infinity
+    });
+}
+
+export function robotMethodsQueryKey(
+    designId: string,
+    link: string | undefined
+) {
+    return [METHODS_KEY, "robot", designId, link ?? ""];
+}
+
+export function useRobotMethodsQuery(
+    designId: string,
+    link: string | undefined
+) {
+    return useQuery({
+        queryKey: robotMethodsQueryKey(designId, link),
+        queryFn: () =>
+            apiGet<MethodsOut>(toMethodsPath(designId), {
+                query: linkQuery(link)
+            })
+    });
+}
+
+/** Adds a method to a robot, or changes the one named. */
+export function useSaveMethodMutation(designId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, body }: { id?: string; body: MethodIn }) =>
+            id === undefined
+                ? apiPost<MethodsOut>(toMethodsPath(designId), { body })
+                : apiPut<MethodsOut>(`${toMethodsPath(designId)}/${id}`, {
+                      body
+                  }),
+        onError: (error) =>
+            showReportableErrorToast(m.asterSaveFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: [METHODS_KEY] })
+    });
+}
+
+export function useDeleteMethodMutation(designId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) =>
+            apiDelete(`${toMethodsPath(designId)}/${id}`),
+        onError: (error) =>
+            showReportableErrorToast(m.asterMethodDeleteFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: [METHODS_KEY] })
+    });
+}
+
+export function useApproveMethodMutation(id: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (body: MethodApprovalIn) =>
+            apiPost(`/methods/${id}/approval`, { body }),
+        onError: (error) =>
+            showReportableErrorToast(m.asterSaveFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: [METHODS_KEY] })
+    });
+}
+
+/** Says when a robot played, which makes it a past one. */
+export function useSaveRecordMutation(
+    designId: string,
+    link: string | undefined
+) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (body: DesignRecord) =>
+            apiPut<DesignOut>(`${toDesignPath(designId)}/record`, { body }),
+        onSuccess: (design) =>
+            queryClient.setQueryData(designQueryKey(designId, link), design),
+        onError: (error) =>
+            showReportableErrorToast(m.asterSaveFailed(), error),
+        onSettled: () =>
+            Promise.all([
+                queryClient.invalidateQueries({ queryKey: [METHODS_KEY] }),
+                queryClient.invalidateQueries({
+                    queryKey: designsQueryKey,
+                    exact: true
+                })
+            ])
     });
 }

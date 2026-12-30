@@ -125,6 +125,7 @@ function show(
                 { file: "arm.assembly.json", name: "Arm" }
             ]}
             onOpen={onOpen}
+            provenUrl="/aster/proven"
             comments={comments}
         />
     );
@@ -183,6 +184,10 @@ it("lists what's a matter of judgment apart, with more about it", () => {
     fireEvent.click(screen.getByText("Guidance"));
     fireEvent.click(screen.getByText("Only a tight fit holds Plate in."));
     expect(screen.getByText("Holding bearings in")).toBeDefined();
+    const proven = screen.getByText("How teams did it: Holding bearings in");
+    expect(proven.closest("a")!.getAttribute("href")).toBe(
+        "/aster/proven?topic=bearing-retention"
+    );
     expect(screen.getByText("0.25 in aluminum plate")).toBeDefined();
 });
 
