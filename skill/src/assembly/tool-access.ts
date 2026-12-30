@@ -90,8 +90,10 @@ export function checkToolAccess(
             for (const pose of assembly.poses) {
                 const worlds = inPose(pose);
                 const at = (one: World) => worlds[indexOf.get(one)!];
+                // Most of a robot is out of any tool's reach
+                const reach = reachOf(at(each), at(screw));
                 const others = worlds.filter(
-                    (each, i) => !own.has(i) && !isOff(each)
+                    (one, i) => near(reach, one) && !own.has(i) && !isOff(one)
                 );
                 const present = heldAt.map((i) => worlds[i]);
                 const least = (ways: Iterable<Way>, so?: Blocked) =>
@@ -121,6 +123,19 @@ export function checkToolAccess(
             findings.push(findingFor(each, best, isMotors));
         }
     }
+}
+
+/** All that a tool on a screw or its nut could touch. */
+function reachOf(each: World, screw: World): Pick<World, "box"> {
+    const [low, high] = screw.part.model.geometry.bounds;
+    const far = 2 * WRENCH + 2 * norm(sub(high, low)) + 14 * high[0];
+    const { box } = each;
+    return {
+        box: [
+            box[0].map((value) => value - far) as Vec3,
+            box[1].map((value) => value + far) as Vec3
+        ]
+    };
 }
 
 /** Whether what's on its own assembly leaves room for only a key's short end. */

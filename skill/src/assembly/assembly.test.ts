@@ -2,6 +2,7 @@ import {
     existsSync,
     mkdirSync,
     mkdtempSync,
+    readdirSync,
     readFileSync,
     rmSync,
     writeFileSync
@@ -36,6 +37,7 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { exportStep } from "./export-step.ts";
 import { fix } from "./fix.ts";
+import { ModelCache } from "./model-cache.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { type Assembly, Loader } from "./load.ts";
@@ -1534,7 +1536,8 @@ describe("considering how it's made and put together", () => {
             Screws: screw("IN_0_5", "Top.m")
         };
         const asked = "tapped-plate Screws#1 Screws#2 Bottom";
-        expect(found(tapped)).toEqual([asked]);
+        // Only their holes tell them apart
+        expect(found(tapped)).toEqual([asked, "lookalike Bottom Top"]);
         const Behind = {
             shape: "box",
             size: [6, 6, 1],
@@ -3619,6 +3622,127 @@ describe("symmetry", () => {
             { check: "uneven-pair", parts: ["Left Hand", "Right Hand"] }
         ]);
         expect(uneven(parts(9))).toEqual([]);
+    });
+});
+
+describe("parts that are easy to mix up", () => {
+    /** A printed block to keep a tube from being crushed, with two holes through it. */
+    const block = (holes: number[][], more: object = {}) => ({
+        shape: "plate",
+        material: "PLA",
+        category: "print",
+        thickness: 0.9,
+        outline: [
+            [0, 0],
+            [2, 0],
+            [2, 1],
+            [0, 1]
+        ],
+        holes: { bolts: { at: holes, diameter: 0.201 } },
+        ...more
+    });
+    const EVEN = [
+        [0.5, 0.5],
+        [1.5, 0.5]
+    ];
+    const told = (parts: object, check: string) =>
+        allOf(load(parts)).filter((each) => each.check === check);
+
+    it("finds two that are nearly the same", () => {
+        const pair = (more: object, holes = EVEN) =>
+            told(
+                {
+                    One: block(EVEN),
+                    Two: block(holes, { at: [0, 5, 0], ...more })
+                },
+                "lookalike"
+            );
+        expect(pair({ thickness: 0.95 })).toMatchObject([
+            {
+                severity: "consideration",
+                parts: ["One", "Two"],
+                message:
+                    "One and Two are easy to mix up: they're only 0.05 in different."
+            }
+        ]);
+        // The same part, a plainly thinner one, and one in its own color
+        expect(pair({})).toEqual([]);
+        expect(pair({ thickness: 0.5 })).toEqual([]);
+        expect(pair({ thickness: 0.95, color: "#ff0000" })).toEqual([]);
+        // Drawn from its other end, it's still the same part
+        const [one, other] = [
+            [0.4, 0.5],
+            [1.5, 0.5]
+        ];
+        const turned = [
+            [0.5, 0.5],
+            [1.6, 0.5]
+        ];
+        expect(
+            told(
+                {
+                    One: block([one, other]),
+                    Two: block(turned, { at: [0, 5, 0] })
+                },
+                "lookalike"
+            )
+        ).toEqual([]);
+    });
+
+    it("finds a hole that's only right one way around", () => {
+        const wrong = (holes: number[][]) =>
+            told({ Block: block(holes) }, "wrong-way");
+        expect(wrong(EVEN)).toEqual([]);
+        const [first] = EVEN;
+        // Off the middle one way, it's off the other way when it's turned over
+        const [found] = [
+            ...wrong([first, [1.5, 0.56]]),
+            ...told({ Block: block([first, [1.5, 0.56]]) }, "uneven-sides")
+        ];
+        expect(found).toMatchObject({ parts: ["Block"] });
+        expect(found.message).toContain("wrong way around");
+        // Anyone sees which end this one is
+        expect(wrong([first, [1.1, 0.5]])).toEqual([]);
+    });
+
+    it("checks a part it kept just as one it builds", () => {
+        const cache = mkdtempSync(join(tmpdir(), "parts-"));
+        try {
+            const path = save(
+                "kept.assembly.json",
+                JSON.stringify({
+                    format: 1,
+                    name: "Test",
+                    units: "in",
+                    parts: {
+                        Block: block(EVEN),
+                        Bolts: screw("IN_1", "Block.bolts")
+                    }
+                })
+            );
+            const checked = (made: string) =>
+                check(
+                    new Loader(library, {
+                        isDrawn: false,
+                        cache: ModelCache.in(cache, made)
+                    }).load(path)
+                );
+            const built = checked("one");
+            const [folder] = readdirSync(cache);
+            const files = readdirSync(join(cache, folder));
+            expect(files.length).toBeGreaterThan(1);
+            expect(checked("one")).toEqual(built);
+            // What can't be read is built again
+            files.forEach((name) =>
+                writeFileSync(join(cache, folder, name), "broken")
+            );
+            expect(checked("one")).toEqual(built);
+            // Another plugin starts over
+            expect(checked("two")).toEqual(built);
+            expect(readdirSync(cache)).not.toContain(folder);
+        } finally {
+            rmSync(cache, { recursive: true });
+        }
     });
 });
 

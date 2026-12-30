@@ -32,6 +32,8 @@ const BESIDE = 1.5;
 const MOST_OPEN = 2.5;
 /** How far past an axle's ends to look for what holds them, in millimeters. */
 const PAST_END = 6;
+/** The library's own spacers. */
+const SOLD = /^(shaftSpacers|spacers|customSpacers|spacerStock)\/(?!standoff)/;
 /** The least room between two parts worth filling, in millimeters. */
 const LEAST_GAP = 0.25;
 /** The most room beside a spacer that still counts as filled, in millimeters: 1/32 in. */
@@ -428,7 +430,7 @@ function grown({ box: [least, most] }: World): Pick<World, "box"> {
 /** One sold as a spacer, or a round tube with a shaft or a screw through it. */
 function isSpacer(world: World, axles: readonly Axle[]): boolean {
     const { part, at, holes } = world;
-    if (part.model.part?.startsWith("shaftSpacers/")) return true;
+    if (SOLD.test(part.model.part ?? "")) return true;
     const { entry } = part.entry;
     if (!("shape" in entry) || entry.shape !== "shaft" || entry.moves) {
         return false;

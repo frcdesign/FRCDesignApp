@@ -103,6 +103,7 @@
             "bore": 0.64,
             "length": 0.99,
             "material": "PLA",
+            "color": "#4dd188",
             "on": "Axle",
             "at": [0, 0, 0.318],
             "fixedTo": ["Axle"]
