@@ -23,6 +23,11 @@ export interface Mover {
     units: "in" | "mm";
     /** How far it can go. Any distance without. */
     range?: [number, number];
+    /** How far it can go while another mover, by index, is in a range of its own. */
+    limits?: {
+        while: { mover: number; range: [number, number] };
+        range: [number, number];
+    }[];
     /** The mover it goes along with, by index, and how far it goes for each of that one's. */
     follows?: { mover: number; ratio: number };
 }
@@ -120,6 +125,24 @@ export function sizeOfAmount({
     return type === "slide" ? MM[units] : Math.PI / 180;
 }
 
+/** Every limit a mover is under, by where the others are. */
+export function limitsNow(
+    movers: readonly Mover[],
+    { limits = [] }: Mover,
+    amounts: readonly number[]
+): NonNullable<Mover["limits"]> {
+    return limits.filter(({ while: { mover, range } }) => {
+        const amount = amounts[mover];
+        const [least, most] = movers[mover].range ?? [];
+        // One stops where the next starts, but for the ends of how far it goes
+        const isPast =
+            amount > range[0] || (amount === least && amount === range[0]);
+        const isShort =
+            amount < range[1] || (amount === most && amount === range[1]);
+        return isPast && isShort;
+    });
+}
+
 /** Moves an assembly, and says where that puts its parts. */
 export class Mechanism {
     readonly start: Position;
@@ -143,6 +166,33 @@ export class Mechanism {
         this.gaps = linkages.map((linkage) =>
             gapOf(linkage, this.start.joints)
         );
+    }
+
+    /** How far a mover can go from where everything is, or undefined for any distance. */
+    rangeIn(
+        index: number,
+        { amounts }: Position
+    ): [number, number] | undefined {
+        const { movers } = this.motion;
+        const now = amounts[index];
+        let [from, to] = movers[index].range ?? [-Infinity, Infinity];
+        for (const { range } of limitsNow(movers, movers[index], amounts)) {
+            from = Math.max(from, range[0]);
+            to = Math.min(to, range[1]);
+        }
+        // Where another's limit doesn't let that one be, this can't go
+        for (const [i, { limits = [] }] of movers.entries()) {
+            for (const { while: zone, range } of limits) {
+                const isWithin =
+                    amounts[i] >= range[0] && amounts[i] <= range[1];
+                if (zone.mover !== index || isWithin) continue;
+                if (now >= zone.range[1]) from = Math.max(from, zone.range[1]);
+                else if (now <= zone.range[0]) to = Math.min(to, zone.range[0]);
+            }
+        }
+        if (from === -Infinity && to === Infinity) return undefined;
+        // Somewhere it can't be already, it can still go back
+        return [Math.min(from, now), Math.max(to, now)];
     }
 
     /** Whether someone says how far it goes, and nothing else does. */

@@ -45,6 +45,7 @@ import { energyChainParts, isLink } from "./energy-chains.ts";
 import {
     framesOf,
     type Held,
+    limitsNow,
     type Linkage,
     Mechanism,
     type Motion,
@@ -1028,6 +1029,19 @@ function checkRanges(
                 `Pose ${pose} moves ${id} to ${amount}, and its range is ${range.join(" to ")}`
             );
         }
+        const all = movers.map(({ id }) => amounts[id] || 0);
+        for (const [i, mover] of movers.entries()) {
+            for (const { while: zone, range } of limitsNow(
+                movers,
+                mover,
+                all
+            )) {
+                if (all[i] >= range[0] && all[i] <= range[1]) continue;
+                throw new PartsError(
+                    `Pose ${pose} moves ${mover.id} to ${all[i]}, and it only goes ${range.join(" to ")} while ${movers[zone.mover].id} is at ${all[zone.mover]}`
+                );
+            }
+        }
     }
 }
 
@@ -1208,7 +1222,18 @@ function moversIn(file: AssemblyFile, entries: Map<string, Entry>): Mover[] {
         )
     ];
     const movers = moving.map(({ id, folder, units, entry }): Mover => {
-        const { type, range, follows } = entry.moves!;
+        const { type, range, limits, follows } = entry.moves!;
+        const indexOf = (part: string) =>
+            moving.findIndex((each) => each.id === folder + part);
+        const leaderOf = (part: string) => {
+            const mover = indexOf(part);
+            if (mover < 0 || moving[mover].entry.moves!.follows) {
+                throw new PartsError(
+                    `${id} has limits by where ${part} is, which isn't a part that poses move`
+                );
+            }
+            return mover;
+        };
         if (!follows) {
             const gone = files.flatMap(({ file: { poses }, folder: inside }) =>
                 Object.values(poses ?? {}).flatMap((pose) =>
@@ -1226,12 +1251,14 @@ function moversIn(file: AssemblyFile, entries: Map<string, Entry>): Mover[] {
                 id,
                 type,
                 units,
-                range: range ?? (isMoved ? reached : undefined)
+                range: range ?? (isMoved ? reached : undefined),
+                limits: limits?.map(({ while: zone, range }) => ({
+                    while: { mover: leaderOf(zone.part), range: zone.range },
+                    range
+                }))
             };
         }
-        const mover = moving.findIndex(
-            (each) => each.id === folder + follows.part
-        );
+        const mover = indexOf(follows.part);
         if (mover < 0) {
             throw new PartsError(
                 `${id} follows ${follows.part}, which isn't a part with moves`
