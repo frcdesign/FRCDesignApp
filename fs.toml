@@ -383,6 +383,13 @@ folder = "customSpacers"
 definition = "customSpacerTables.ts"
 frontend = "frcdesignlib-spacers"
 
+# AndyMark's hex spacer stock, cut to length
+[parts.spacerStock]
+title = "Spacer stock"
+folder = "spacerStock"
+definition = "spacerStockTables.ts"
+frontend = "frcdesignlib-spacers"
+
 # FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, each
 # one simplified part
 [parts.electronics]

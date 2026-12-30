@@ -17,6 +17,8 @@ export enum CustomSpacerBore
     SPLINE_XL,
     annotation { "Name" : "MAXSpline" }
     MAX_SPLINE,
+    annotation { "Name" : "Falcon spline" }
+    FALCON,
     annotation { "Name" : "Custom hex" }
     HEX_CUSTOM
 }
@@ -45,6 +47,7 @@ export const SPACER_BORE_NAMES = {
     CustomSpacerBore.SPLINE_XS : "SplineXS bore",
     CustomSpacerBore.SPLINE_XL : "SplineXL bore",
     CustomSpacerBore.MAX_SPLINE : "MAXSpline bore",
+    CustomSpacerBore.FALCON : "Falcon spline bore",
     CustomSpacerBore.HEX_CUSTOM : "hex bore"
 };
 

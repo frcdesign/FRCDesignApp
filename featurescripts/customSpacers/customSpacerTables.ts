@@ -11,10 +11,10 @@ import { Enum } from "../../fs/src/cli/tables.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { colorText, standardColor } from "../color/colorTables.ts";
 
-// The five fitted ones are a shaft's size, with a fit on it; the others are the size typed in
+// The five fitted ones are a shaft's size, with a fit on it. The Falcon's (and Kraken's) is one size, and the others typed in
 export const CustomSpacerBore = new Enum(
     "CustomSpacerBore",
-    ["HEX_1_2_IN", "ROUND", "HEX_3_8_IN", "SPLINE_XS", "SPLINE_XL", "MAX_SPLINE", "HEX_CUSTOM"],
+    ["HEX_1_2_IN", "ROUND", "HEX_3_8_IN", "SPLINE_XS", "SPLINE_XL", "MAX_SPLINE", "FALCON", "HEX_CUSTOM"],
     {
         HEX_1_2_IN: "1/2 in. hex",
         ROUND: "Round",
@@ -22,10 +22,11 @@ export const CustomSpacerBore = new Enum(
         SPLINE_XS: "SplineXS",
         SPLINE_XL: "SplineXL",
         MAX_SPLINE: "MAXSpline",
+        FALCON: "Falcon spline",
         HEX_CUSTOM: "Custom hex"
     }
 );
-const FITTED_BORES = CustomSpacerBore.values.filter((bore) => bore !== "ROUND" && bore !== "HEX_CUSTOM");
+const FITTED_BORES = CustomSpacerBore.values.filter((bore) => !["ROUND", "FALCON", "HEX_CUSTOM"].includes(bore));
 
 // Each bore as a spacer's name says it (`customSpacerName`)
 const BORE_NAMES: Record<string, string> = {
@@ -35,6 +36,7 @@ const BORE_NAMES: Record<string, string> = {
     SPLINE_XS: "SplineXS bore",
     SPLINE_XL: "SplineXL bore",
     MAX_SPLINE: "MAXSpline bore",
+    FALCON: "Falcon spline bore",
     HEX_CUSTOM: "hex bore"
 };
 
@@ -87,6 +89,7 @@ export const STUDIOS: Record<string, ConfiguredStudio> = {
             inches("fitClearance", "Clearance", 0.01, -0.1, 0.1, FITTED_BORES.map((boreType) => ({ boreType, fit: "CUSTOM" }))),
             inches("outside", "Outside", 0.75, 0.05, 24),
             inches("length", "Length", 1, 0.01, 48),
+            inches("gap", "Snap-on gap", 0, 0, 24),
             list("material", "Material", CustomSpacerMaterial),
             new Input({ id: "color", name: "Color", parameter: "color", kind: "text", default: colorText(standardColor("PRINTED_GREEN")) })
         ],

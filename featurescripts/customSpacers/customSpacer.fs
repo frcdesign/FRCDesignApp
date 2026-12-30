@@ -9,6 +9,8 @@ import(path : "core/robotProperties.fs", version : "");
 export import(path : "core/bore.fs", version : "");
 // parseColor, which reads the Color text
 import(path : "color/colors.fs", version : "");
+// falconOutline
+import(path : "pulleys/pulleyBody.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "customSpacers/customSpacerTables.gen.fs", version : "");
 
@@ -21,6 +23,7 @@ export import(path : "customSpacers/customSpacerTables.gen.fs", version : "");
 const SIZE_BOUNDS = { (meter) : [1e-4, 0.0127, 10], (inch) : 0.5, (millimeter) : 12 } as LengthBoundSpec;
 const OUTSIDE_BOUNDS = { (meter) : [1e-4, 0.01905, 10], (inch) : 0.75, (millimeter) : 20 } as LengthBoundSpec;
 const SPACER_LENGTH_BOUNDS = { (meter) : [1e-4, 0.0254, 10], (inch) : 1, (millimeter) : 25 } as LengthBoundSpec;
+const GAP_BOUNDS = { (meter) : [0, 0, 10], (inch) : 0, (millimeter) : 0 } as LengthBoundSpec;
 
 /** Each bore, as `borePredicate`'s parameters. */
 const BORES = {
@@ -30,6 +33,7 @@ const BORES = {
         CustomSpacerBore.SPLINE_XS : { "boreShape" : BoreShape.SPLINE, "splineType" : SplineType.SPLINE_XS },
         CustomSpacerBore.SPLINE_XL : { "boreShape" : BoreShape.SPLINE, "splineType" : SplineType.SPLINE_XL },
         CustomSpacerBore.MAX_SPLINE : { "boreShape" : BoreShape.SPLINE, "splineType" : SplineType.MAX_SPLINE },
+        CustomSpacerBore.FALCON : { "boreShape" : BoreShape.ROUND },
         CustomSpacerBore.HEX_CUSTOM : { "boreShape" : BoreShape.HEX, "boreHexSize" : BoreHexSize.CUSTOM }
     };
 
@@ -71,6 +75,9 @@ export const customSpacer = defineFeature(function(context is Context, id is Id,
         annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.length, SPACER_LENGTH_BOUNDS);
 
+        annotation { "Name" : "Snap-on gap", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Description" : "An opening in its side, so it snaps onto a shaft." }
+        isLength(definition.gap, GAP_BOUNDS);
+
         annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.material is CustomSpacerMaterial;
 
@@ -81,6 +88,10 @@ export const customSpacer = defineFeature(function(context is Context, id is Id,
     {
         const body = extrudeCircle(context, id + "spacer", definition.outside, definition.length);
         cutSpacerBore(context, id, definition, body);
+        if (definition.gap > TOLERANCE.zeroLength * meter)
+        {
+            cutGap(context, id + "gap", definition, body);
+        }
         addEndConnectors(context, id, body, 0 * meter, 0 * meter, definition.length);
         cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
 
@@ -112,11 +123,31 @@ function extrudeCircle(context is Context, id is Id, diameter is ValueWithUnits,
     return qCreatedBy(id + "extrude", EntityType.BODY);
 }
 
+/** Cuts a slot from the bore out through its side, square to a hex bore's flats. */
+function cutGap(context is Context, id is Id, definition is map, body is Query)
+{
+    fCuboid(context, id + "slot", {
+                "corner1" : vector(-definition.gap / 2, 0 * meter, -definition.length / 8),
+                "corner2" : vector(definition.gap / 2, definition.outside, definition.length * 1.125)
+            });
+    const tool = qCreatedBy(id + "slot", EntityType.BODY);
+    if (definition.gap > definition.outside - 2 * TOLERANCE.zeroLength * meter)
+    {
+        addDebugEntities(context, body, DebugColor.BLUE);
+        throw regenError("Gap is wider than the spacer, shrink it.", ["gap"], tool);
+    }
+    opBoolean(context, id + "cut", { "tools" : tool, "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
+}
+
 /** Cuts the bore. Throws where it reaches the outside, or its clearance is more than its spline takes. */
 function cutSpacerBore(context is Context, id is Id, definition is map, body is Query)
 {
     const boreDefinition = mergeMaps(mergeMaps(definition, { "addBore" : true, "entranceChamfer" : false, "splineType" : SplineType.SPLINE_XS }), BORES[definition.boreType]);
     var bore = definitionBore(boreDefinition);
+    if (definition.boreType == CustomSpacerBore.FALCON)
+    {
+        bore.outline = falconOutline();
+    }
     bore.parameters = [BORE_SIZES[definition.boreType] ?? "boreType"];
     if (boreHasFit(boreDefinition) && definition.fit == Fit.CUSTOM && definition.fitClearance > 0 * meter)
     {

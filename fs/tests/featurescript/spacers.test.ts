@@ -138,6 +138,7 @@ describe("custom spacers", () => {
         ["a spline past its outside", { boreType: "MAX_SPLINE" }, "Bore is bigger than the spacer, shrink it or widen the outside.", ["boreType", "outside"]],
         ["a hex whose corners reach its outside", { outside: "0.58 in" }, "Bore is bigger than the spacer, shrink it or widen the outside.", ["boreType", "outside"]],
         ["a spline with too much clearance", { boreType: "SPLINE_XS", fit: "CUSTOM", fitClearance: "0.05 in" }, "Clearance is too large for this spline.", ["fitClearance"]],
+        ["a gap as wide as it is", { gap: "0.75 in" }, "Gap is wider than the spacer, shrink it.", ["gap"]],
         ["an unknown color", { color: "puce" }, "Unknown color, enter a hex code like 4DD188.", ["color"]]
     ])("says why it can't make %s", (_, choices, message, parameters) => {
         try {
@@ -150,4 +151,26 @@ describe("custom spacers", () => {
         }
         throw new Error("it was made");
     });
+
+    it("opens to one side to snap on", () => {
+        const model = build(evaluator, studio, configuration(studio.studio, { gap: "0.45 in" }));
+        const solid = model.parts()[0]!.shape!.solid!;
+        expect(model.parts()).toHaveLength(1);
+        expect(model.solids.pieces(solid)).toHaveLength(1);
+        expect(model.solids.holds(solid, [0, 0.33 * INCH, 0.005], 1e-7)).toBe(false);
+        expect(model.solids.holds(solid, [0, -0.33 * INCH, 0.005], 1e-7)).toBe(true);
+    });
 });
+
+it("cuts AndyMark's spacer stock to length, at its weight a foot", async () => {
+    const config = loadConfig(nodeFiles, process.cwd());
+    await loadGeometryKernel();
+    const evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
+    const studio = (await partSetStudios(config, "spacerStock"))[0]!;
+    const model = build(evaluator, studio, configuration(studio.studio, { color: "RED", length: "6 in" }));
+    const [lo, hi] = model.solids.bounds([model.parts()[0]!.shape!.solid!]);
+    [0.7, 0.7, 6].forEach((size, i) => expect((hi[i]! - lo[i]!) / INCH).toBeCloseTo(size, 3));
+    const part = (metadata(model) as { parts: { partNumber: string; mass: number }[] }).parts[0]!;
+    expect(part.partNumber).toBe("am-3896-3_red");
+    expect(part.mass).toBeCloseTo(0.113 * 0.45359237, 6);
+}, 60_000);

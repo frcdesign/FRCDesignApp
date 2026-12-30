@@ -335,6 +335,60 @@
         },
         {
           "values": {
+            "boreType": "FALCON",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
             "boreType": "HEX_CUSTOM",
             "material": "PLA"
           },
