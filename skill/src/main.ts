@@ -26,7 +26,8 @@ import {
     saveVersion
 } from "./app/versions.ts";
 import { answerOf, listen, lookAt } from "./assembly/answering.ts";
-import { check } from "./assembly/checks.ts";
+import { check, drives, sweep } from "./assembly/checks.ts";
+import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
 import {
@@ -71,6 +72,9 @@ const USAGE = `Usage:
   parts get <part number> [--out DIR] [--view iso]
   parts assembly check <file>
   parts assembly fix <file>
+  parts assembly drives <file>
+  parts assembly sweep <file>
+  parts assembly shafts <file> [shaft] [--fill]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
   parts proven [topic]
@@ -151,6 +155,9 @@ function guideNamed(name: string | undefined): unknown {
 const MEASURING = [
     "check",
     "fix",
+    "drives",
+    "sweep",
+    "shafts",
     "bom",
     "export",
     "import",
@@ -420,6 +427,9 @@ export async function command(
                 });
             }
             if (action === "fix") return fix(loader, library, resolve(path));
+            if (action === "shafts" && values.fill) {
+                return fillShaft(loader, resolve(path), only);
+            }
             if (action === "listen") {
                 const look = lookAt(loader, resolve(path));
                 return listen(
@@ -442,6 +452,12 @@ export async function command(
                         needReply: comments.filter(needsReply).length
                     };
                 }
+                case "drives":
+                    return drives(assembly);
+                case "sweep":
+                    return sweep(assembly);
+                case "shafts":
+                    return shaftLayouts(assembly, only);
                 case "bom":
                     return billOfMaterials(assembly);
                 case "export":
@@ -582,6 +598,7 @@ function parse(argv: readonly string[]) {
                 name: { type: "string" },
                 version: { type: "string" },
                 force: { type: "boolean", default: false },
+                fill: { type: "boolean", default: false },
                 type: { type: "string" },
                 detail: { type: "string" },
                 for: { type: "string" },

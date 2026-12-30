@@ -10,7 +10,7 @@ import { getDb } from "../../db/client";
 import { teamMembers, teams } from "../../db/schema";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
-import { Program, TeamRole } from "../teams/contract";
+import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
 import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
 import { agentKeys } from "../agents/schema";
 import {
@@ -78,7 +78,14 @@ async function seedTeam(id: string, members: Record<string, TeamRole>) {
     );
 }
 
-async function create(userId = "maker", teamId = TEAM): Promise<UploadKeyOut> {
+function create(userId = "maker", teamId = TEAM): Promise<UploadKeyOut> {
+    return createFor(userId, teamId);
+}
+
+async function createFor(
+    userId: string,
+    teamId: string | undefined
+): Promise<UploadKeyOut> {
     const response = await as(userId).request(
         "/api/designs",
         jsonRequest("POST", { teamId, name: "Robot" }),
@@ -292,6 +299,35 @@ describe("a robot", () => {
 
         await settings("maker", id, { isPublic: false });
         expect((await listFor("outsider")).shared).toEqual([]);
+    });
+
+    it("needs no team, and then is its maker's alone and counts for none", async () => {
+        const { id, uploadKey } = await createFor("loner", undefined);
+        await publish(uploadKey);
+        const { id: second } = await createFor("loner", undefined);
+        const listFor = async (userId: string): Promise<DesignsOut> =>
+            (await as(userId).request("/api/designs", {}, env)).json();
+        const { mine } = await listFor("loner");
+        expect(mine.map((each) => each.id)).toEqual([id, second]);
+        expect(await status("loner", `/designs/${id}`)).toBe(200);
+        expect(await status("member", `/designs/${id}`)).toBe(404);
+
+        const context: TeamContextOut = await (
+            await as("loner").request("/api/teams/context", {}, env)
+        ).json();
+        expect(context.teams).toEqual([]);
+        expect(context.current).toBeUndefined();
+        expect(loggedEvents().map(({ teamId }) => teamId)).toEqual([
+            null,
+            null
+        ]);
+
+        // Shared, it names nobody
+        await settings("loner", id, { isPublic: true });
+        const [shown] = (await listFor("member")).shared;
+        expect(shown).toMatchObject({ id, name: "Robot" });
+        expect(shown.team).toBeUndefined();
+        expect(shown.isExample).toBeUndefined();
     });
 
     it("is changed only by whoever made it and the team's admins", async () => {
@@ -1543,6 +1579,19 @@ describe("a proven method", () => {
         expect(await listed(reader("outsider"), "?topic=elevator")).toEqual([]);
 
         await settings("maker", id, { isPublic: false });
+        expect(await listed(reader("outsider"))).toEqual([]);
+    });
+
+    it("on the robot of someone on no team is theirs alone, and names no team", async () => {
+        const response = await post("loner", "/designs", {
+            name: "Old robot",
+            record: { season: 2024 }
+        });
+        const { id }: UploadKeyOut = await response.json();
+        expect((await add(id, {}, "loner")).status).toBe(200);
+        const [{ robot }] = await listed(reader("loner"));
+        expect(robot.id).toBe(id);
+        expect(robot.team).toBeUndefined();
         expect(await listed(reader("outsider"))).toEqual([]);
     });
 

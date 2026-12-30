@@ -142,4 +142,16 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   own axes and detail, so the shape is fitted, not compared: a name alone would put a wrong part in, and shape alone would
   guess. One that doesn't fit stays as it was drawn.
 - **Poses are checked where they end**, not on the way, which would take many
-  times as long.
+  times as long. `assembly sweep` looks on the way, when someone asks.
+- **A motor is checked by its weight alone.** What holding something up takes is
+  known from the file, but not friction, acceleration or what a spring gives, so
+  the check only speaks up where the weight by itself is too much. `assembly drives`
+  shows the numbers, so that students choose a ratio rather than being given one.
+- **What drives what is worked out from the parts**: gears that mesh, runs, and what
+  turns on one axis. Only a gearbox has to say its `reduction`.
+- **Copies with one problem are one finding**, put together after `accept`, so a file
+  that accepts a single copy still means the same.
+- **Spacers are filled by a command, not worked out as the file loads.** Their lengths stay in the file, so it says what to
+  cut, and a changed gear shows up as a gap rather than quietly changing a part that's already made.
+- **Symmetry is only asked about where it nearly holds.** What's far off is taken to be meant, since a motor or an encoder is
+  often on one side, and a hint about each would hide the real mistakes.

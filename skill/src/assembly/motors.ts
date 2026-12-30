@@ -20,7 +20,7 @@ import { type Finding, labelOf, listed } from "./report.ts";
 import { length, PARALLEL, type World } from "./world.ts";
 
 /** How far in front of a motor its pinion can be, in millimeters. */
-const SHAFT = 65;
+export const SHAFT = 65;
 /** How far past a pinion a plate still closes it in, in millimeters: 3 in. */
 const ACROSS = 76;
 /** What a pinion needs to slide through a hole, in millimeters, on each side. */
@@ -238,7 +238,7 @@ function shapeOf({ entry: { entry } }: World["part"]): string | undefined {
     return "shape" in entry ? entry.shape : undefined;
 }
 
-function isDrive({ entry: { entry }, model }: World["part"]): boolean {
+export function isDrive({ entry: { entry }, model }: World["part"]): boolean {
     const shape = "shape" in entry ? entry.shape : "";
     return (
         ["gear", "pulley", "hub"].includes(shape) ||

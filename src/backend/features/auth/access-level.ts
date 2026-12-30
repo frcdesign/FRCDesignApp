@@ -1,4 +1,5 @@
 /** The permission tiers the app grants, and the predicates routes gate on. */
+import type { Account } from "../accounts/contract";
 import type { Hint } from "../hints/contract";
 
 export enum AccessLevel {
@@ -31,7 +32,12 @@ export function isWithinAccessLevel(
 /** The level currently viewed is client-side; see useAccessData. */
 export interface AccessData {
     maxAccessLevel: AccessLevel;
+    /** To Onshape. */
     signedIn: boolean;
+    /** Who is signed in by email, while not to Onshape. */
+    account?: Pick<Account, "email" | "name">;
+    /** Whether signing in by email can be offered. */
+    canSignInByEmail?: boolean;
     /** Empty while signed out, there being nobody to remember them for. */
     seenHints: Hint[];
 }

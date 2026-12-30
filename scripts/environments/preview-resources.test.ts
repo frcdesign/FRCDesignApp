@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import {
     Cloudflare,
@@ -8,6 +9,7 @@ import {
     stalePreviews,
     teardown
 } from "./cloudflare";
+import { copyableDump } from "./copyable-dump";
 import {
     previewConfig,
     previewMigrationsConfig,
@@ -300,5 +302,50 @@ describe("cleaning up closed pull requests' Previews", () => {
         await expect(openPullRequests("a/b", "token", fetcher)).rejects.toThrow(
             /502/
         );
+    });
+});
+
+describe("copyableDump", () => {
+    const long = "it's\n\\n é".repeat(30_000);
+    const quoted = long.replaceAll("'", "''");
+    const DUMP = `PRAGMA defer_foreign_keys=TRUE;
+        CREATE TABLE configurations (part_id text PRIMARY KEY, records text NOT NULL, FOREIGN KEY (part_id) REFERENCES parts(id));
+        INSERT INTO configurations VALUES('a','${quoted}');
+        CREATE TABLE parts (id text PRIMARY KEY, replaced_by text REFERENCES parts(id), size real);
+        INSERT INTO parts VALUES('a','b',0.1);
+        INSERT INTO parts VALUES('b',NULL,NULL);
+        CREATE UNIQUE INDEX parts_size ON parts (size);`;
+
+    it("writes statements D1 can each commit alone, and loses nothing", () => {
+        const db = new DatabaseSync(":memory:");
+        for (const statement of copyableDump(DUMP)) {
+            expect(Buffer.byteLength(statement)).toBeLessThan(100_000);
+            db.exec(statement);
+        }
+        expect(
+            db.prepare("SELECT * FROM parts ORDER BY id").all()
+        ).toMatchObject([
+            { id: "a", replaced_by: "b", size: 0.1 },
+            { id: "b", replaced_by: null, size: null }
+        ]);
+        expect(
+            db.prepare("SELECT records FROM configurations").get()?.records ===
+                long
+        ).toBe(true);
+        expect(
+            db
+                .prepare(
+                    "SELECT 1 FROM sqlite_schema WHERE type = 'index' AND name = 'parts_size'"
+                )
+                .get()
+        ).toBeDefined();
+    });
+
+    it("refuses a row whose reference is missing", () => {
+        const dump = DUMP.replace(
+            "VALUES('b',NULL,NULL)",
+            "VALUES('c',NULL,NULL)"
+        );
+        expect(() => [...copyableDump(dump)]).toThrow("missing row of parts");
     });
 });

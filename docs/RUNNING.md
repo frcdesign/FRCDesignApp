@@ -42,6 +42,9 @@ doesn't cover fails naming the endpoint; add a function for it in
 `endpoints.ts`. A real launch always wins. **Add links** links the emulated
 document to a parent and a child, for the Version Manager.
 
+To try Aster as somebody without Onshape, leave out `FORCE_SIGNED_IN` and sign
+in by email at `/aster`: the code is printed in the dev server's log.
+
 Aster's examples are missing until `npm run aster:examples`, which takes a few
 minutes.
 

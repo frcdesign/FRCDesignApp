@@ -52,6 +52,14 @@ export function layersOf(entry: Part["entry"]["entry"]) {
     return "layers" in entry ? entry.layers : [];
 }
 
+/** Whether a part is a wheel, from the library or bought. */
+export function isWheel({ entry: { entry }, model }: Part): boolean {
+    const bought = "buy" in entry ? entry.buy?.name : undefined;
+    return (
+        (model.part ?? "").startsWith("wheels/") || /wheel/i.test(bought ?? "")
+    );
+}
+
 /** What starts the names of parts in bumpers: nothing, for a file of only bumpers. */
 export function bumperFolders(assembly: Assembly): string[] {
     return eachFile(assembly)
@@ -59,13 +67,16 @@ export function bumperFolders(assembly: Assembly): string[] {
         .map(({ folder }) => folder);
 }
 
-/** The teeth a gear's spaced as, its pitch, and how far they slant, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
+/** A gear's teeth, how many it's spaced as, its pitch, and how far they slant, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
 export function gearOf({
     model,
     entry: { entry }
-}: Part): { spaced: number; pitch: number; helix: number } | undefined {
+}: Part):
+    | { teeth: number; spaced: number; pitch: number; helix: number }
+    | undefined {
     if ("shape" in entry && entry.shape === "gear") {
         return {
+            teeth: entry.teeth,
             spaced: entry.teeth,
             pitch: entry.pitch,
             helix: entry.helix ?? 0
@@ -74,6 +85,7 @@ export function gearOf({
     for (const layer of layersOf(entry)) {
         if (!("pitch" in layer)) continue;
         return {
+            teeth: layer.teeth,
             spaced: layer.teeth,
             pitch: layer.pitch,
             helix: layer.helix ?? 0
@@ -83,5 +95,10 @@ export function gearOf({
     const [, teeth, pitch] = /^(\d+)t .*\((\d+) DP/.exec(model.name) ?? [];
     if (!pitch) return undefined;
     const [, spaced] = /(\d+)t Center Distance/.exec(model.name) ?? [];
-    return { spaced: Number(spaced ?? teeth), pitch: Number(pitch), helix: 0 };
+    return {
+        teeth: Number(teeth),
+        spaced: Number(spaced ?? teeth),
+        pitch: Number(pitch),
+        helix: 0
+    };
 }
