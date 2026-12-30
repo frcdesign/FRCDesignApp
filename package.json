@@ -15,7 +15,7 @@
         "pretsc": "npm run messages",
         "tsc": "tsc -b",
         "aster:examples": "tsx scripts/aster-examples.ts",
-        "build": "npm run messages && tsc -b && npm run aster:examples && npm run skill:build && npm run build:app",
+        "build": "npm run messages && tsc -b && npm run aster:examples && npm run build:app",
         "build:app": "vite build",
         "lint": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js .",
         "preview": "npm run build && vite preview",
