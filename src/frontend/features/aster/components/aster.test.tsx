@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    onTestFinished,
+    vi
+} from "vitest";
 import { modals, ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import {
@@ -15,7 +23,7 @@ import {
 } from "@backend/features/auth/access-level";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
-import type { AgentsOut } from "@backend/features/agents/contract";
+import { type AgentsOut, allowPath } from "@backend/features/agents/contract";
 import type {
     OpenedProposal,
     DesignOut,
@@ -110,6 +118,7 @@ const { VersionList } = await import("./version-list");
 const { ProposalList } = await import("./proposal-list");
 const { SignInForm } = await import("../../accounts/components/sign-in-form");
 const { ConnectAgent } = await import("../../agents/components/connect-agent");
+const { AllowAgent } = await import("../../agents/components/allow-agent");
 
 afterEach(() => {
     vi.clearAllMocks();
@@ -130,11 +139,11 @@ function robot(id: string, over: Partial<DesignSummary> = {}): DesignSummary {
     return { id, name: `Robot ${id}`, team: FIRST, isPublic: false, ...over };
 }
 
-function client(signedIn = true) {
+function client(signedIn = true, maxAccessLevel = AccessLevel.USER) {
     const queryClient = createTestQueryClient();
     for (const libraryId of Object.values(LibraryId)) {
         queryClient.setQueryData<AccessData>(accessDataQueryKey(libraryId), {
-            maxAccessLevel: AccessLevel.USER,
+            maxAccessLevel,
             signedIn,
             seenHints: []
         });
@@ -1225,8 +1234,67 @@ it("connects an agent only once someone chooses to", async () => {
     screen.getByText("7F3A-99C1");
     expect(mocks.apiPost).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Connect" }));
-    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", { body: agent });
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", {
+        body: { ...agent, canDownload: false }
+    });
     await screen.findByText("Agent connected.");
+});
+
+it("sends an app that asked to sign in back with its person's answer", async () => {
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+    onTestFinished(() => void vi.unstubAllGlobals());
+    const url = "https://claude.ai/api/mcp/auth_callback?code=1";
+    mocks.apiPost.mockResolvedValue({ url });
+    const query = new URLSearchParams({
+        client_id: "https://claude.ai/oauth/mcp-oauth-client-metadata",
+        redirect_uri: "https://claude.ai/api/mcp/auth_callback"
+    });
+    const requestOf = () =>
+        new URLSearchParams(allowPath(query.toString()).split("?")[1]).get(
+            "request"
+        )!;
+    const request = requestOf();
+    const { unmount } = renderWithProviders(
+        <AllowAgent request={request} />,
+        client()
+    );
+    screen.getByText("Connect Claude to Aster?");
+    screen.getByText("You'll go back to claude.ai.");
+    expect(mocks.apiPost).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents/sign-in", {
+        body: { request, isAllowed: false }
+    });
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(url));
+    unmount();
+
+    query.set("redirect_uri", "https://evil.example");
+    renderWithProviders(<AllowAgent request={requestOf()} />, client());
+    screen.getByText("This app can't connect to Aster.");
+    expect(screen.queryByRole("button", { name: "Connect" })).toBeNull();
+});
+
+it("lets an agent download from Onshape only when an admin turns it on", async () => {
+    mocks.apiPost.mockResolvedValue(undefined);
+    const agent = { keyHash: "0".repeat(64), name: "Laptop" };
+    const { unmount } = renderWithProviders(
+        <ConnectAgent agent={agent} />,
+        client()
+    );
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    unmount();
+    renderWithProviders(
+        <ConnectAgent agent={agent} />,
+        client(true, AccessLevel.ADMIN)
+    );
+    await userEvent.click(
+        screen.getByLabelText("Let it download parts from Onshape")
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Connect" }));
+    expect(mocks.apiPost).toHaveBeenCalledWith("/agents", {
+        body: { ...agent, canDownload: true }
+    });
 });
 
 it("keeps only a published part's links to websites", () => {

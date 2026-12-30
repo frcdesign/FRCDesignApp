@@ -9,13 +9,14 @@ connectors on the person's own computer. `skill/` holds it, and
 install and update it from.
 
 It holds only generated parts ([generated-parts.md](./generated-parts.md)). A
-part modeled by hand needs Onshape to export it, so it isn't there.
+part modeled by hand needs Onshape to export it, so it isn't there: for an admin building the library, `library download` gets one through the app
+([download.md](./download.md)).
 
 ## Invariants
 
 - The plugin runs offline, but for `assembly publish`, `login`, `logout`, `robots`,
-  `robot` and `proven`, which reach the app's hosted robots ([aster.md](./aster.md)) when
-  someone asks for it. It never calls Onshape, and needs nothing installed but
+  `robot` and `proven`, which reach the app's hosted robots ([aster.md](./aster.md)), and `library`, which reaches
+  its libraries, when someone asks for it. It never calls Onshape itself, and needs nothing installed but
   Node.
 - It keeps its key to the app in the person's home folder, never in the project,
   and shows it to nobody.

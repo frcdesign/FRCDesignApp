@@ -20,6 +20,7 @@ import { Route as AsterIndexRouteImport } from './routes/aster/index'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
 import { Route as AsterProvenRouteImport } from './routes/aster/proven'
 import { Route as AsterConnectRouteImport } from './routes/aster/connect'
+import { Route as AsterAllowRouteImport } from './routes/aster/allow'
 import { Route as AsterDesignIdRouteImport } from './routes/aster/$designId'
 import { Route as AppVersionManagerRouteImport } from './routes/app/version-manager'
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
@@ -100,6 +101,11 @@ const AsterProvenRoute = AsterProvenRouteImport.update({
 const AsterConnectRoute = AsterConnectRouteImport.update({
   id: '/connect',
   path: '/connect',
+  getParentRoute: () => AsterRouteRoute,
+} as any)
+const AsterAllowRoute = AsterAllowRouteImport.update({
+  id: '/allow',
+  path: '/allow',
   getParentRoute: () => AsterRouteRoute,
 } as any)
 const AsterDesignIdRoute = AsterDesignIdRouteImport.update({
@@ -263,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/aster/$designId': typeof AsterDesignIdRoute
+  '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
   '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
@@ -299,6 +306,7 @@ export interface FileRoutesByTo {
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/aster/$designId': typeof AsterDesignIdRoute
+  '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
   '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
@@ -337,6 +345,7 @@ export interface FileRoutesById {
   '/app/mass-analysis': typeof AppMassAnalysisRoute
   '/app/version-manager': typeof AppVersionManagerRoute
   '/aster/$designId': typeof AsterDesignIdRoute
+  '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
   '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
@@ -378,6 +387,7 @@ export interface FileRouteTypes {
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/aster/$designId'
+    | '/aster/allow'
     | '/aster/connect'
     | '/aster/proven'
     | '/dashboard/auto-assembly'
@@ -414,6 +424,7 @@ export interface FileRouteTypes {
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/aster/$designId'
+    | '/aster/allow'
     | '/aster/connect'
     | '/aster/proven'
     | '/dashboard/auto-assembly'
@@ -451,6 +462,7 @@ export interface FileRouteTypes {
     | '/app/mass-analysis'
     | '/app/version-manager'
     | '/aster/$designId'
+    | '/aster/allow'
     | '/aster/connect'
     | '/aster/proven'
     | '/dashboard/auto-assembly'
@@ -564,6 +576,13 @@ declare module '@tanstack/react-router' {
       path: '/connect'
       fullPath: '/aster/connect'
       preLoaderRoute: typeof AsterConnectRouteImport
+      parentRoute: typeof AsterRouteRoute
+    }
+    '/aster/allow': {
+      id: '/aster/allow'
+      path: '/allow'
+      fullPath: '/aster/allow'
+      preLoaderRoute: typeof AsterAllowRouteImport
       parentRoute: typeof AsterRouteRoute
     }
     '/aster/$designId': {
@@ -806,6 +825,7 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 
 interface AsterRouteRouteChildren {
   AsterDesignIdRoute: typeof AsterDesignIdRoute
+  AsterAllowRoute: typeof AsterAllowRoute
   AsterConnectRoute: typeof AsterConnectRoute
   AsterProvenRoute: typeof AsterProvenRoute
   AsterIndexRoute: typeof AsterIndexRoute
@@ -814,6 +834,7 @@ interface AsterRouteRouteChildren {
 
 const AsterRouteRouteChildren: AsterRouteRouteChildren = {
   AsterDesignIdRoute: AsterDesignIdRoute,
+  AsterAllowRoute: AsterAllowRoute,
   AsterConnectRoute: AsterConnectRoute,
   AsterProvenRoute: AsterProvenRoute,
   AsterIndexRoute: AsterIndexRoute,

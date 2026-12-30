@@ -25,6 +25,8 @@ export interface ConnectAgentIn {
     keyHash: string;
     /** The computer it's on. */
     name: string;
+    /** Whether it may download library parts from Onshape as them, which takes an admin of the main library. */
+    canDownload?: boolean;
 }
 
 export interface ConnectedAgent {
@@ -53,3 +55,64 @@ export interface PluginRelease {
 
 /** Under `/api`: where an agent with nothing installed connects. People's agents keep this url, so it never changes. */
 export const ASTER_MCP_PATH = "/agent/mcp";
+
+/** An app that connects by signing in, as its own client metadata document describes it. */
+interface OAuthClient {
+    name: string;
+    redirectUri: string;
+}
+
+/**
+ * The only apps that can sign in, by client id, which is the url of the document. Fixed here, so nobody can pass
+ * another site off as one, and the server fetches no url it's handed.
+ */
+const OAUTH_CLIENTS: Record<string, OAuthClient> = {
+    "https://claude.ai/oauth/mcp-oauth-client-metadata": {
+        name: "Claude",
+        redirectUri: "https://claude.ai/api/mcp/auth_callback"
+    },
+    "https://chatgpt.com/oauth/client.json": {
+        name: "ChatGPT",
+        redirectUri: "https://chatgpt.com/connector_platform_oauth_redirect"
+    }
+};
+
+/** The app asking to sign in, or undefined where it isn't one we know, or would send the answer elsewhere. */
+export function findOAuthClient(
+    query: URLSearchParams
+): OAuthClient | undefined {
+    const id = query.get("client_id") ?? "";
+    if (!Object.hasOwn(OAUTH_CLIENTS, id)) return undefined;
+    const client = OAUTH_CLIENTS[id];
+    return client.redirectUri === query.get("redirect_uri")
+        ? client
+        : undefined;
+}
+
+/** The page a person allows a sign-in on. What was asked is packed into one parameter, since the router would rewrite the rest. */
+export function allowPath(query: string): string {
+    const request = btoa(query).replaceAll("+", "-").replaceAll("/", "_");
+    return `/aster/allow?${new URLSearchParams({ request }).toString()}`;
+}
+
+/** What {@link allowPath} packed. */
+export function unpackRequest(request: string): URLSearchParams {
+    try {
+        return new URLSearchParams(
+            atob(request.replaceAll("-", "+").replaceAll("_", "/"))
+        );
+    } catch {
+        return new URLSearchParams();
+    }
+}
+
+/** `POST /api/agents/sign-in`. */
+export interface AllowAgentIn {
+    request: string;
+    isAllowed: boolean;
+}
+
+export interface AllowAgentOut {
+    /** Back to the app, with the answer. */
+    url: string;
+}

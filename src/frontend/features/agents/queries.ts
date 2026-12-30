@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
     AgentsOut,
+    AllowAgentIn,
+    AllowAgentOut,
     ConnectAgentIn
 } from "@backend/features/agents/contract";
 import { apiDelete, apiGet, apiPost } from "../../lib/api-client";
@@ -25,6 +27,17 @@ export function useConnectAgentMutation() {
             showReportableErrorToast(m.asterConnectFailed(), error),
         onSettled: () =>
             queryClient.invalidateQueries({ queryKey: agentsQueryKey })
+    });
+}
+
+/** Answers an app that asked to sign in, by going back to it. */
+export function useAllowAgentMutation() {
+    return useMutation({
+        mutationFn: (body: AllowAgentIn) =>
+            apiPost<AllowAgentOut>("/agents/sign-in", { body }),
+        onSuccess: ({ url }) => window.location.assign(url),
+        onError: (error) =>
+            showReportableErrorToast(m.asterConnectFailed(), error)
     });
 }
 

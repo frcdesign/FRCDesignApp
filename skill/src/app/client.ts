@@ -18,13 +18,14 @@ export function originOf(app: string): string {
     return origin;
 }
 
-export function senderTo(origin: string, key: string): Send {
+/** Without a key, for what anyone may ask. */
+export function senderTo(origin: string, key?: string): Send {
     return async (method, path, body, type = "application/json") => {
         const response = await fetch(`${origin}/api/${path}`, {
             method,
             body,
             headers: {
-                authorization: `Bearer ${key}`,
+                ...(key && { authorization: `Bearer ${key}` }),
                 ...(body !== undefined && { "content-type": type })
             }
         }).catch((error: Error) => {
@@ -58,6 +59,23 @@ export class AppRefusal extends PartsError {
         super(message);
         this.status = status;
     }
+}
+
+/** Throws unless it's a moment offline, which doesn't end a wait. */
+export function passing(error: unknown): undefined {
+    const isPassing =
+        error instanceof Unreachable ||
+        (error instanceof AppRefusal &&
+            (error.status >= 500 || error.status === 429));
+    if (!isPassing) throw error;
+    return undefined;
+}
+
+/** When a command that waits gives up, from its `--minutes`. */
+export function minutesFrom(minutes: string): number {
+    const limit = Number(minutes);
+    if (!(limit > 0)) throw new PartsError("--minutes takes a number over 0");
+    return Date.now() + limit * 60_000;
 }
 
 async function problemOf(response: Response): Promise<string> {

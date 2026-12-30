@@ -36,7 +36,11 @@ import {
 import { CadHost, type CadPartOut } from "../cad/contract";
 import { storePartSet } from "../releases/store";
 import { partSetRecord } from "../../../__test_utils__/release-fixtures";
-import { OnshapeApiError } from "../../lib/onshape/client";
+import { OAuthApi, OnshapeApiError } from "../../lib/onshape/client";
+import { sha256Hex } from "../../lib/sha256";
+import { agentKeys } from "../agents/schema";
+import { AccessLevel } from "../auth/access-level";
+import { saveSession } from "../auth/session";
 import { installUserId, SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import {
     dailyFeatureUsers,
@@ -421,5 +425,154 @@ describe("step export routes", () => {
 
         expect(res.status).toBe(409);
         expect(download).not.toHaveBeenCalled();
+    });
+
+    describe("by an AI agent", () => {
+        const KEY = "agent-key";
+        const EXPORT = "/api/agent/step-export";
+        const PART = `${EXPORT}/insertable/${TEST_PART_STUDIO_ID}`;
+
+        beforeEach(async () => {
+            await db.delete(agentKeys);
+            await saveSession(env.KV, "session", {
+                accessToken: "theirs",
+                refreshToken: "refresh",
+                expiresAt: Date.now() + 3_600_000
+            });
+        });
+
+        const connect = async (
+            canDownload: boolean,
+            accessLevel = AccessLevel.ADMIN
+        ) => {
+            const { headers, ...request } = jsonRequest("POST", {
+                keyHash: await sha256Hex(KEY),
+                name: "Laptop",
+                canDownload
+            });
+            return createTestApp({ userId: "admin", accessLevel }).request(
+                "/api/agents",
+                {
+                    ...request,
+                    headers: {
+                        ...headers,
+                        Cookie: "__Host-frc-design-app-session=session"
+                    }
+                },
+                env
+            );
+        };
+        const ask = (path: string, body?: object, owner = "admin") => {
+            const request = jsonRequest(body ? "POST" : "GET", body);
+            return createTestApp({ signedIn: false }).request(
+                path,
+                {
+                    ...request,
+                    headers: {
+                        ...request.headers,
+                        Authorization: `Bearer ${KEY}`
+                    }
+                },
+                { ...env, OWNER_USER_ID: owner }
+            );
+        };
+        const mockStart = () =>
+            vi
+                .spyOn(TranslationEndpoints, "startStepExport")
+                .mockResolvedValue(translation());
+
+        it("exports as whoever allowed it, as a use of theirs", async () => {
+            await seedConfiguration(db);
+            const start = mockStart();
+            expect((await connect(true)).status).toBe(204);
+
+            const res = await ask(PART, { selection: { boolean: "false" } });
+
+            expect(await res.json()).toEqual({
+                kind: StepExportKind.TRANSLATION,
+                translationId: "tr-1"
+            });
+            const [api, path, , { configuration }] = start.mock.calls[0];
+            expect(api).toBeInstanceOf(OAuthApi);
+            expect(path).toEqual(TEST_PART_STUDIO_PATH);
+            expect(configuration).toBe("boolean=false");
+            expect(loggedEvents()).toMatchObject([
+                {
+                    type: EventType.DOWNLOAD,
+                    userId: "admin",
+                    source: UseSource.AGENT
+                }
+            ]);
+
+            mockTranslation({
+                requestState: OnshapeTranslationState.DONE,
+                resultExternalDataIds: ["file-1"]
+            });
+            vi.spyOn(
+                TranslationEndpoints,
+                "downloadExternalData"
+            ).mockResolvedValue(new Response("ISO-10303-21;"));
+            const status = await ask(`${EXPORT}/tr-1`);
+            expect(await status.json()).toEqual({
+                state: StepExportState.DONE
+            });
+            const file = await ask(`${EXPORT}/tr-1/file`);
+            expect(await file.text()).toBe("ISO-10303-21;");
+
+            mockTranslation({ documentId: "someone-elses" });
+            expect((await ask(`${EXPORT}/tr-1`)).status).toBe(404);
+        });
+
+        it("asks Onshape nothing unless it's allowed to, and still signed in", async () => {
+            const start = mockStart();
+            const statuses = async () => [
+                (await ask(PART, {})).status,
+                (await ask(`${EXPORT}/tr-1`)).status,
+                (await ask(`${EXPORT}/tr-1/file`)).status
+            ];
+            expect(await statuses()).toEqual([401, 401, 401]);
+            await connect(false);
+            expect(await statuses()).toEqual([401, 401, 401]);
+
+            await connect(true);
+            expect((await ask(PART, {})).status).toBe(200);
+            // Its key reaches nothing else of theirs in Onshape
+            expect((await ask("/api/step-export/tr-1")).status).toBe(401);
+            await env.KV.delete("session:session");
+            expect((await ask(PART, {})).status).toBe(401);
+
+            await connect(true);
+            await connect(false);
+            expect((await ask(PART, {})).status).toBe(401);
+            expect(start).toHaveBeenCalledTimes(1);
+        });
+
+        it("is refused for anyone but an admin, and once they no longer are one", async () => {
+            const start = mockStart();
+            expect((await connect(true, AccessLevel.EDITOR)).status).toBe(403);
+            expect(await db.select().from(agentKeys)).toEqual([]);
+
+            await connect(true);
+            const get = vi.spyOn(TranslationEndpoints, "getTranslation");
+            const statuses = [
+                (await ask(PART, {}, "another")).status,
+                (await ask(`${EXPORT}/tr-1`, undefined, "another")).status,
+                (await ask(`${EXPORT}/tr-1/file`, undefined, "another")).status
+            ];
+            expect(statuses).toEqual([403, 403, 403]);
+            expect(start).not.toHaveBeenCalled();
+            expect(get).not.toHaveBeenCalled();
+        });
+
+        it("is told to build a generated part itself", async () => {
+            await connect(true);
+            await db
+                .update(insertables)
+                .set({ partSet: "fasteners", studioKey: "screw" })
+                .where(eq(insertables.id, TEST_PART_STUDIO_ID));
+            const res = await ask(PART, {});
+            expect(res.status).toBe(400);
+            expect(loggedEvents()).toEqual([]);
+        });
     });
 });

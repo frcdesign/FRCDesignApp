@@ -113,15 +113,18 @@ export async function beatJob(db: Db, { id }: JobRow): Promise<void> {
         .where(eq(designJobs.id, id));
 }
 
+/** Whether it's the first answer, which is the only one kept. */
 export async function answerJob(
     db: Db,
     { id }: JobRow,
     answer: JobAnswer
-): Promise<void> {
-    await db
+): Promise<boolean> {
+    const answered = await db
         .update(designJobs)
         .set({ answer })
-        .where(and(eq(designJobs.id, id), isNull(designJobs.answer)));
+        .where(and(eq(designJobs.id, id), isNull(designJobs.answer)))
+        .returning({ id: designJobs.id });
+    return answered.length > 0;
 }
 
 export type JobState = "waiting" | "working" | "stopped" | "expired";

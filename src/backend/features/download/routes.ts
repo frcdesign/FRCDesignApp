@@ -1,13 +1,14 @@
 import { and, eq, isNotNull } from "drizzle-orm";
+import type { MiddlewareHandler } from "hono";
 import { vendorPreferencesFor } from "../teams/context";
 import { NO_PREFERENCES } from "../teams/contract";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb, type Db } from "../../db/client";
 import { insertables } from "../../db/schema";
-import { internalError } from "../../lib/api-error";
+import { handledError, internalError } from "../../lib/api-error";
 import { cacheMiddleware } from "../../lib/cache";
-import { type AppContext, getApp } from "../../lib/context";
+import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
 import {
     getTranslation,
     downloadExternalData,
@@ -18,11 +19,16 @@ import {
 import { toElementPath } from "../../lib/onshape/path";
 import { getInsertableParam, insertableRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
+import { requireAgentOnshapeMiddleware } from "../agents/onshape-access";
 import { requireSignIn, requireSignInMiddleware } from "../auth/guards";
 import { isSignedIn } from "../auth/request-auth";
 import { trackDownload } from "../analytics/tracking";
 import { CLIENT_USE_SOURCES, UseSource } from "../analytics/usage";
-import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
+import {
+    type ConfigurationParameter,
+    DEFAULT_CONFIGURATION_KEY,
+    type Selection
+} from "../configurations/contract";
 import {
     normalizeSelection,
     onshapeOverrides,
@@ -46,6 +52,7 @@ export const downloadRoutes = getApp();
 
 downloadRoutes.use("/step-export/*", cacheMiddleware());
 downloadRoutes.use("/step-file/*", cacheMiddleware());
+downloadRoutes.use("/agent/step-export/*", cacheMiddleware());
 
 const stepExportBody = z.object({
     selection: selectionSchema,
@@ -61,23 +68,7 @@ downloadRoutes.post(
     async (c) => {
         const insertableId = getInsertableParam(c);
         const db = getDb(c.env.DB);
-        const row = await db
-            .select({
-                documentId: insertables.documentId,
-                versionId: insertables.versionId,
-                elementId: insertables.elementId,
-                elementType: insertables.elementType,
-                name: insertables.name,
-                libraryId: insertables.libraryId,
-                microversionId: insertables.microversionId,
-                isGenerated: isNotNull(insertables.partSet).mapWith(Boolean)
-            })
-            .from(insertables)
-            .where(eq(insertables.id, insertableId))
-            .get();
-        if (!row) {
-            throw internalError("Insertable not found", HttpStatus.NOT_FOUND);
-        }
+        const row = await findExported(db, insertableId);
         if (!row.isGenerated) {
             await requireSignIn(c);
         }
@@ -128,19 +119,7 @@ downloadRoutes.post(
             } satisfies StepExportOut);
         }
 
-        const translation = await startStepExport(
-            await c.var.getOnshapeApi(),
-            toElementPath(row),
-            row.elementType,
-            {
-                configuration: selection
-                    ? encodeConfiguration(
-                          onshapeOverrides(selection, parameters)
-                      )
-                    : "",
-                destinationName: row.name
-            }
-        );
+        const translation = await startExport(c, row, selection, parameters);
         await track();
         return c.json({
             kind: StepExportKind.TRANSLATION,
@@ -148,6 +127,91 @@ downloadRoutes.post(
         } satisfies StepExportOut);
     }
 );
+
+const agentExportBody = z.object({ selection: selectionSchema });
+
+/** POST /api/agent/step-export/insertable/:insertableId, for an agent someone allowed to download as them. */
+downloadRoutes.post(
+    "/agent/step-export" + insertableRoute(),
+    requireAgentOnshapeMiddleware,
+    validate("json", agentExportBody),
+    async (c) => {
+        const insertableId = getInsertableParam(c);
+        const db = getDb(c.env.DB);
+        const row = await findExported(db, insertableId);
+        if (row.isGenerated) {
+            throw handledError(
+                "This part isn't modeled in Onshape. Build it with get.",
+                HttpStatus.BAD_REQUEST
+            );
+        }
+        const { selection, parameters } = await readSelection(
+            db,
+            insertableId,
+            c.req.valid("json").selection
+        );
+        const { id } = await startExport(c, row, selection, parameters);
+        await trackDownload(
+            c,
+            {
+                libraryId: row.libraryId,
+                path: toElementPath(row),
+                insertableId,
+                selection,
+                parameters,
+                isSaved: false,
+                fromList: false,
+                source: UseSource.AGENT,
+                targetDocumentId: undefined
+            },
+            true
+        );
+        return c.json({
+            kind: StepExportKind.TRANSLATION,
+            translationId: id
+        } satisfies StepExportOut);
+    }
+);
+
+async function findExported(db: Db, insertableId: string) {
+    const row = await db
+        .select({
+            documentId: insertables.documentId,
+            versionId: insertables.versionId,
+            elementId: insertables.elementId,
+            elementType: insertables.elementType,
+            name: insertables.name,
+            libraryId: insertables.libraryId,
+            microversionId: insertables.microversionId,
+            isGenerated: isNotNull(insertables.partSet).mapWith(Boolean)
+        })
+        .from(insertables)
+        .where(eq(insertables.id, insertableId))
+        .get();
+    if (!row) {
+        throw internalError("Insertable not found", HttpStatus.NOT_FOUND);
+    }
+    return row;
+}
+
+async function startExport(
+    c: AppContext,
+    row: Awaited<ReturnType<typeof findExported>>,
+    selection: Selection | undefined,
+    parameters: ConfigurationParameter[]
+): Promise<OnshapeTranslation> {
+    return startStepExport(
+        await c.var.getOnshapeApi(),
+        toElementPath(row),
+        row.elementType,
+        {
+            configuration: selection
+                ? encodeConfiguration(onshapeOverrides(selection, parameters))
+                : "",
+            destinationName: row.name
+        }
+    );
+}
 
 const storedFileQuery = z.object({
     v: z.string().min(1),
@@ -186,23 +250,19 @@ downloadRoutes.get(
     }
 );
 
-/** GET /api/step-export/:translationId */
-downloadRoutes.get(
-    "/step-export/:translationId",
-    requireSignInMiddleware,
-    async (c) => {
+/** GET {base}/:translationId, and its /file. */
+function translationRoutes(
+    base: string,
+    guard: MiddlewareHandler<AppContextEnv>
+) {
+    const routes = getApp();
+    routes.get(`${base}/:translationId`, guard, async (c) => {
         const translation = await readLibraryTranslation(c);
         return c.json({
             state: toExportState(translation)
         } satisfies StepExportStatus);
-    }
-);
-
-/** GET /api/step-export/:translationId/file */
-downloadRoutes.get(
-    "/step-export/:translationId/file",
-    requireSignInMiddleware,
-    async (c) => {
+    });
+    routes.get(`${base}/:translationId/file`, guard, async (c) => {
         const translation = await readLibraryTranslation(c);
         const [externalDataId] = translation.resultExternalDataIds ?? [];
         if (
@@ -224,7 +284,17 @@ downloadRoutes.get(
                 "Cache-Control": "private, no-store"
             }
         });
-    }
+    });
+    return routes;
+}
+
+downloadRoutes.route(
+    "/",
+    translationRoutes("/step-export", requireSignInMiddleware)
+);
+downloadRoutes.route(
+    "/",
+    translationRoutes("/agent/step-export", requireAgentOnshapeMiddleware)
 );
 
 /**

@@ -5,11 +5,14 @@ import { getDb } from "../../db/client";
 import { forbiddenError, internalError } from "../../lib/api-error";
 import { type AppContext, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
+import { trackAster } from "../analytics/tracking";
+import { EventType } from "../analytics/usage";
 import { getRequiredParam } from "../teams/guards";
 import { designRoute, requireDesign, requireViewerMiddleware } from "./guards";
 import { answerJob, beatJob, findJob, takeJob } from "./jobs";
 import {
     type JobAnswer,
+    type JobRequest,
     MAX_ANSWER_LENGTH,
     type NextJobOut
 } from "./jobs-contract";
@@ -30,22 +33,38 @@ asterJobRoutes.post(`${ROUTE}/next`, requireViewerMiddleware, async (c) => {
 
 async function requireJob(c: AppContext) {
     const { design } = await requireDesign(c);
-    return findJob(
+    const job = await findJob(
         getDb(c.env.DB),
         design.id,
         await c.var.getUserId(),
         getRequiredParam(c, "jobId")
     );
+    return { job, teamId: design.teamId };
 }
 
 asterJobRoutes.put(
     `${ROUTE}/:jobId/beat`,
     requireViewerMiddleware,
     async (c) => {
-        await beatJob(getDb(c.env.DB), await requireJob(c));
+        const { job } = await requireJob(c);
+        await beatJob(getDb(c.env.DB), job);
         return c.body(null, 204);
     }
 );
+
+/** What a job is counted as once it's done. */
+function eventOf(kind: JobRequest["kind"]) {
+    switch (kind) {
+        case "check":
+            return EventType.ASTER_AGENT_CHECK;
+        case "find":
+        case "options":
+            return EventType.ASTER_AGENT_PARTS;
+        case "publish":
+            // Counted by the upload itself
+            return undefined;
+    }
+}
 
 const answerType: z.ZodType<JobAnswer> = z.union([
     z.strictObject({ result: z.json() }),
@@ -64,7 +83,12 @@ asterJobRoutes.put(
                 HttpStatus.PAYLOAD_TOO_LARGE
             );
         }
-        await answerJob(getDb(c.env.DB), await requireJob(c), answer);
+        const { job, teamId } = await requireJob(c);
+        const isFirst = await answerJob(getDb(c.env.DB), job, answer);
+        const event = eventOf(job.request.kind);
+        if (isFirst && "result" in answer && event) {
+            await trackAster(c, event, job.userId, teamId);
+        }
         return c.body(null, 204);
     }
 );

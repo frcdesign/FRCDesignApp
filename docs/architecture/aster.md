@@ -89,14 +89,21 @@ a robot or a proposal for one a design.
   it to is under way, and only what its person could.
 - One job goes to one tab. A tab that goes quiet loses it to another, and one that stops its tab twice isn't handed
   out again. One nobody took in ten minutes is dropped, so opening a robot later does nothing unexpected.
+- A check or a part lookup a tab did for an agent is counted by account and team, like any other use of Aster, and
+  never with what was asked, designed or found.
 - An agent publishes only what a tab has built and checked, and a check publishes nothing.
 - An agent's key works on `/api/agent` and, naming a robot, on
   `/api/aster-upload`, and nowhere else. There it does what whoever connected it
-  could, asked again each time, so leaving the team ends it. It never reaches
-  Onshape, and reaches no library's routes.
+  could, asked again each time, so leaving the team ends it. It reaches Onshape only to
+  download a library's part, on `/api/agent/step-export`, and only for an admin who allowed it
+  ([download.md](./download.md)). It changes nothing in a library.
 - The key is made on the agent's computer, or for one with nothing installed, in the browser of whoever connects it. The app is sent only its hash until a
   signed-in person connects it, and keeps only that. One unused for
   `AGENT_KEY_DAYS` stops working.
+- Claude and ChatGPT can sign in instead (`agents/oauth.ts`). Only the apps in `OAUTH_CLIENTS` can, each sent back to its own
+  address alone, once a signed-in person allows it. What they're given works on `/api/agent/mcp` and nowhere else, not even where
+  a key does. It's kept only as hashes, and ends when the agent is disconnected. A refresh token that comes back after it was
+  traded signs the agent out.
 - A proposal is a design of its own, whose first version is its robot's newest when it
   was made. It never changes the robot until it's merged, which makes its newest version
   the robot's. One made on an older version is refused until someone publishes it with
@@ -152,9 +159,12 @@ a robot or a proposal for one a design.
   tab next connects. KV can be a minute behind.
 - **Agents sign in through the website.** The person is already signed in
   there, and their team is known from it. The command shows a url and a
-  code and ends, rather than waiting, since an agent only sees what a command
-  says once it's done. The url holds the key's hash, so nothing is stored for an
+  code and ends, since an agent only sees what a command
+  says once it's done. A second one, `login --wait`, ends when the person connects it, so they needn't go back to say so. The url holds the key's hash, so nothing is stored for an
   agent nobody connects.
+- **The apps that can sign in are a fixed list.** Their protocol lets any site describe itself as an app, or register as one.
+  Anybody could then send a student a link that asks for their robots under a familiar name, and we'd have to fetch whatever url it
+  gave. An app whose address changes needs a change here. Any other agent connects with a key.
 - **Aster keeps the design, so a team needs no repository.** Few teams have one, and
   an agent on any teammate's computer can pull the robot and carry on.
 - **Every publish is a version, and naming one is separate.** Nobody has to remember

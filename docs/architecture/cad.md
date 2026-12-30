@@ -24,6 +24,7 @@ port of the rest: no fastening, saved parts, utilities or sign-in.
   selection, the program and the add-in's random id, and nothing about the
   person, their files or their designs. `/solidworks` and `/fusion` say so:
   change what is recorded only with that text.
+- A decal that can't be put back never costs somebody the part.
 - An add-in never replaces a part file it already made: somebody may have
   edited it.
 - The add-in's GUID and class name in `cad/solidworks/installer.nsi` are
@@ -37,11 +38,15 @@ port of the rest: no fastening, saved parts, utilities or sign-in.
   add-in, and links to it say what they are.
 - **The page sends the file.** A configuration nobody has drawn before is drawn
   in the page and exists nowhere else, so an address to download wouldn't do.
+- **The add-in puts decals back.** A STEP file holds no images, only its colors.
+  The page places each from the part's mesh, in the program's own units, so a
+  placement that reads wrong is put right without a new add-in.
 - **A random id, not an account.** Without one, everybody in these programs
   reads as one person. Somebody who also uses the app in Onshape counts twice.
 - **SOLIDWORKS parts are files beside the assembly**, in a `FRCDesignApp`
   folder, since an assembly holds only references. That is why it must be saved
-  first, and why sharing the robot's folder shares its parts.
+  first, and why sharing the robot's folder shares its parts. Decals' images are
+  files there too, as a part holds only where they are.
 - **Mass is set through the density**, as neither program takes a mass with a
   STEP file. A result that is off keeps the program's own.
 - **The installer needs an administrator.** SOLIDWORKS lists add-ins from the
@@ -54,4 +59,6 @@ port of the rest: no fastening, saved parts, utilities or sign-in.
 `npm run test:cad` runs the Fusion add-in against a stand-in for Fusion. The CAD
 add-ins workflow runs the SOLIDWORKS one on Windows against a stand-in too, with
 its real web view, then installs it and loads it as SOLIDWORKS would. Neither
-program runs in CI, so try a change to an import in the program itself.
+program runs in CI, so try a change to an import in the program itself: on
+staging, the Staging menu inserts a part with flat and round decals. Its two
+round ones wrap in two ways in SOLIDWORKS.
