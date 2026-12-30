@@ -49,7 +49,7 @@
             "firstHole": 0.1875
         },
         "Front Left Module": {
-            "part": "blockSwerves/sdsMk5n",
+            "part": "swerves/mk5n",
             "choices": {
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
@@ -74,7 +74,7 @@
             }
         },
         "Front Right Module": {
-            "part": "blockSwerves/sdsMk5n",
+            "part": "swerves/mk5n",
             "choices": {
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
@@ -99,7 +99,7 @@
             }
         },
         "Back Left Module": {
-            "part": "blockSwerves/sdsMk5n",
+            "part": "swerves/mk5n",
             "choices": {
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
@@ -124,7 +124,7 @@
             }
         },
         "Back Right Module": {
-            "part": "blockSwerves/sdsMk5n",
+            "part": "swerves/mk5n",
             "choices": {
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
@@ -255,7 +255,7 @@
                 "Electronics/Belly Pan"
             ],
             "why": "This season's field is flat, and these mount the ordinary way, with screws from above",
-            "state": "0508226e"
+            "state": "8272e06f"
         }
     ]
 }

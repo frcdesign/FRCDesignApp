@@ -47,7 +47,7 @@ import {
 import { parseReleaseRecord, RELEASE_RECORD_SCHEMA_VERSION, type ReleaseRecord } from "./release-record.ts";
 import type { Remote, RemoteStudio, Version } from "./remote.ts";
 import type { RenderSource } from "./render-part.ts";
-import { renderSource } from "./render-source.ts";
+import { renderSource, unbuiltSource } from "./render-source.ts";
 import {
     latestRelease,
     nextVersion,
@@ -76,10 +76,10 @@ async function run(path: string): Promise<Definition> {
     return loadDefinition(path, version);
 }
 
-function exportsOf(definition: Definition): Record<string, string> {
+function exportsOf(definition: Definition): Record<string, string | (() => Uint8Array)> {
     const exported = definition.EXPORTS;
-    if (exported instanceof Map) return Object.fromEntries(exported) as Record<string, string>;
-    return (exported ?? {}) as Record<string, string>;
+    if (exported instanceof Map) return Object.fromEntries(exported) as ReturnType<typeof exportsOf>;
+    return (exported ?? {}) as ReturnType<typeof exportsOf>;
 }
 
 /**
@@ -217,6 +217,8 @@ export async function writeExports(path: string): Promise<string[]> {
     const definition = await run(path);
     const changed: string[] = [];
     for (const [name, text] of Object.entries(exportsOf(definition))) {
+        // An image isn't changed by a location
+        if (typeof text !== "string") continue;
         const exported = join(dirname(path), name);
         if (!nodeFiles.stat(exported)?.isFile || nodeFiles.readText(exported) !== text) {
             fs.writeFileSync(exported, text);
@@ -518,7 +520,7 @@ async function manifestOf(definitions: readonly string[]): Promise<[Record<strin
     const manifests: Record<string, unknown>[] = [];
     for (const definition of definitions) {
         for (const [name, text] of Object.entries(exportsOf(await run(definition)))) {
-            if (name.endsWith(MANIFEST_SUFFIX)) manifests.push(parseJson(text));
+            if (typeof text === "string" && name.endsWith(MANIFEST_SUFFIX)) manifests.push(parseJson(text));
         }
     }
     if (manifests.length !== 1) {
@@ -543,7 +545,7 @@ export async function offlinePartSet(config: Config, partSet: PartSet, partFiles
     const definitions = await partSetDefinitions({ config }, partSet);
     const [studios, catalog] = await manifestOf(definitions.map(([definition]) => definition));
     for (const studio of Object.values(studios)) delete studio.location;
-    return { studios, catalog, renderSource: await releaseSources.renderSource(config, partSet, partFiles) };
+    return { studios, catalog, renderSource: await unbuiltSource(config, partSet, partFiles) };
 }
 
 /**

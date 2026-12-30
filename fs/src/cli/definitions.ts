@@ -78,6 +78,7 @@ function processFiles(): Files {
             return { key: `${stat.mtimeNs}:${stat.size}`, isFile: stat.isFile(), isDirectory: stat.isDirectory() };
         },
         readText: (path) => new TextDecoder().decode(fs.readFileSync(path)),
+        readPng: (path) => fs.readFileSync(path),
         walk: (dir, suffix) =>
             fs
                 .readdirSync(dir, { recursive: true })

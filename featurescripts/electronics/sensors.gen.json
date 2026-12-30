@@ -1,6 +1,23 @@
 {
   "source": "featurescripts/electronics/sensorTables.ts",
   "studios": {
+    "limelight4": {
+      "name": "Limelight 4",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Limelight 4 Camera",
+          "vendor": "AndyMark",
+          "partNumber": "am-3833_4",
+          "material": "Aluminum - 6061",
+          "mass": 0.2,
+          "url": "https://andymark.com/products/limelight-5"
+        }
+      ]
+    },
     "canRange": {
       "name": "CANrange",
       "feature": "libraryElectronicDevice",
@@ -12,7 +29,7 @@
           "name": "CANrange Distance Sensor",
           "vendor": "WCP",
           "partNumber": "WCP-1699",
-          "material": "ABS",
+          "material": "Polycarbonate",
           "mass": 0.01701,
           "url": "https://wcproducts.com/products/wcp-1699"
         }
@@ -272,6 +289,52 @@
   ],
   "electronics": [
     {
+      "device": "LIMELIGHT_4",
+      "studio": "limelight4",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-3833_4",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            40.1,
+            6,
+            9
+          ],
+          "to": [
+            78.2,
+            16,
+            19
+          ]
+        },
+        {
+          "name": "Ethernet",
+          "from": [
+            13,
+            -62.2,
+            9
+          ],
+          "to": [
+            30,
+            -24.1,
+            24
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
       "device": "CANRANGE",
       "studio": "canRange",
       "vendor": "WCP",
@@ -288,7 +351,7 @@
         "from": [
           0,
           0,
-          18.034
+          16.634
         ],
         "along": [
           0,

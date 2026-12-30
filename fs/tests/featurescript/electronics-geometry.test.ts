@@ -59,30 +59,36 @@ const breakBeam = (top: number): Measured => ({
 
 /** In mm: each device's lowest and highest corners, and its mounting holes' diameter and centers. */
 const MEASURED: Record<string, Measured> = {
+    // roboRIO-2.0.step
+    roboRio: { low: [-73.08, -71.59, 0], high: [73.08, 71.59, 34.71] },
+    // CANivore.STEP, with its terminals' levers
+    canivore: { low: [-19.69, -28.16, 0], high: [19.69, 27.56, 19.3], diameter: 3.26, holes: [[-11.43, -20.32], [11.43, 20.32]], height: 10 },
+    // Limelight-4.step
+    limelight4: { low: [-40.05, -24.15, 0], high: [40.65, 24.05, 32.61], diameter: 5.105, holes: corners(36, 20) },
     // SYSTEMCORE_SIMPLIFIED_STEP.step
     systemCore: { low: [-67.75, -35.75, 0], high: [67.75, 35.75, 28.62], diameter: 4.5, holes: corners(64, 32) },
     // REV-11-1850.STEP. Its levers' edges are drawn straight, so they stop 0.4 mm short of its bowed ones.
-    powerDistributionHub: { low: [-55.96, -114.41, 0], high: [55.96, 112.71, 39.72], diameter: 5, holes: corners(50.8, 107.95) },
+    powerDistributionHub: { low: [-55.96, -114.41, 0], high: [55.96, 112.71, 39.75], diameter: 5, holes: corners(50.8, 107.95) },
     // REV-11-1956.STEP, its levers likewise
-    miniPowerModule: { low: [-23.81, -43.26, 0], high: [23.81, 42.86, 29.5], diameter: 5, holes: corners(19.05, 38.1) },
+    miniPowerModule: { low: [-23.81, -43.26, 0], high: [23.81, 42.86, 29.52], diameter: 5, holes: corners(19.05, 38.1) },
     // REV-11-2158.STEP, without its data port's plug
     sparkMax: { low: [-40.62, -17.25, 0], high: [40.62, 17.25, 25] },
     // ES17-12.pdf
     battery: { low: [-90.5, -38, 0], high: [90.5, 38, 167] },
     // bussmann-series-180.pdf, its trip button above the 1.44 in it gives for its cover
-    mainBreaker: { low: [-24.13, -36.71, 0], high: [24.13, 36.71, 41.5], diameter: 6.6, holes: [[-13.34, 28.32], [15.4, -28.32]] },
+    mainBreaker: { low: [-24.13, -36.71, 0], high: [24.13, 36.71, 41.5], diameter: 6.86, holes: [[-13.34, 28.32], [13.34, -28.32]] },
     // VH-109-DR.pdf, with its power connector
-    radio: { low: [-57.47, -27, 0], high: [59.67, 27, 30.05] },
+    radio: { low: [-57.57, -27, 0], high: [59.67, 27, 30] },
     // werma-206-x00-00.pdf
     signalLight: { low: [-28.5, -28.5, -34], high: [28.5, 28.5, 53] },
     // CTRE's CANrange guide: 1.36 by 1.45 by 0.71 in, its #4 holes 1 in apart
     canRange: {
         low: [-17.27, -19.56, 0],
-        high: [17.27, 17.27, 18.07],
+        high: [17.27, 17.27, 18.03],
         diameter: 3.302,
         holes: [[-12.7, 0], [12.7, 0]],
         height: 9,
-        beam: { from: [0, 0, 18.034], along: UP }
+        beam: { from: [0, 0, 16.634], along: UP }
     },
     // LaserCAN-Major-Dimensions.pdf, its height assumed
     laserCan: {

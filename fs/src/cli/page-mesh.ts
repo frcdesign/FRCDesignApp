@@ -6,6 +6,7 @@
 import type { FeatureStatus } from "../eval/build-part.ts";
 import type { CosmeticThread } from "./cosmetic-thread.ts";
 import type { PartMesh, Primitive } from "./part-mesh.ts";
+import { base64 } from "../util/png.ts";
 
 interface PagePrimitive {
     color: number[];
@@ -15,9 +16,20 @@ interface PagePrimitive {
     thread?: CosmeticThread;
 }
 
+/** An image over the triangles it's printed on, every three vertices one of them. */
+export interface PageDecal {
+    /** A PNG's data URL */
+    image: string;
+    positions: string;
+    normals: string;
+    /** Across the image, then up it, each 0 to 1 */
+    uvs: string;
+}
+
 /** A mesh as the viewer loads it: each primitive's arrays, and its edges', base64 encoded. */
 export interface PageMesh {
     primitives: PagePrimitive[];
+    decals?: PageDecal[];
     edges: string;
     /** What the feature shows with its status, its colors with their opacity. */
     highlights?: { primitives: PagePrimitive[]; lines: { color: number[]; edges: string }[] };
@@ -26,12 +38,6 @@ export interface PageMesh {
     mateConnectors: PartMesh["mateConnectors"];
     bounds: PartMesh["bounds"];
     metallic: number;
-}
-
-function base64(bytes: Uint8Array): string {
-    let binary = "";
-    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    return btoa(binary);
 }
 
 // Positions to the micrometer and normals to 1e-4 compress better, and look the same
@@ -60,6 +66,14 @@ export function pageMesh(mesh: PartMesh, status?: FeatureStatus): PageMesh {
     const { highlights } = mesh;
     return {
         primitives: mesh.primitives.map(pagePrimitive),
+        ...(mesh.decals && {
+            decals: mesh.decals.map(({ image, positions, normals, uvs }) => ({
+                image,
+                positions: floats(positions, 1e-6),
+                normals: floats(normals, 1e-4),
+                uvs: floats(uvs, 1e-5)
+            }))
+        }),
         edges: segments(mesh.edges),
         ...(highlights === undefined
             ? {}

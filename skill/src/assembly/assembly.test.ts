@@ -67,7 +67,7 @@ import {
 } from "./frames.ts";
 import { Fitter } from "./fit.ts";
 import { moved, worldOf } from "./world.ts";
-import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
+import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
 import { serveViewer } from "./serve.ts";
 import type { PublishIn } from "../../../src/backend/features/aster/contract.ts";
@@ -95,6 +95,7 @@ beforeAll(async () => {
             "electronics",
             "fasteners",
             "gears",
+            "motors",
             "pulleys",
             "rollerHardware",
             "sensors",
@@ -5360,6 +5361,28 @@ describe("parts the operations make", () => {
         const inch = lost(1.5);
         // Two corners at the edge come off, and two inside are filled in
         expect(cut / inch).toBeCloseTo(0, 3);
+    });
+
+    it("draw a part's decals where it's placed, and send them with its mesh", () => {
+        const assembly = load({
+            A: { part: "motors/krakenX60" },
+            B: { part: "motors/krakenX60", at: [4, 0, 0] }
+        });
+        const { decals } = posedMesh(assembly, "start");
+        expect(decals).toHaveLength(10);
+        expect(decals![5].positions[0] - decals![0].positions[0]).toBeCloseTo(
+            4 * 0.0254,
+            6
+        );
+        const [{ mesh }] = toScene(assembly, (each) => each).models;
+        const [sent] = unpackMeshes(new Uint8Array(packMeshes([mesh!])).buffer);
+        expect(sent.decals).toHaveLength(5);
+        sent.decals!.forEach(({ image, uvs }, i) => {
+            const decal = mesh!.decals![i];
+            expect(image).toBe(decal.image);
+            const before = new Float32Array(fromBase64(decal.uvs));
+            uvs.forEach((value, k) => expect(value).toBeCloseTo(before[k], 4));
+        });
     });
 
     it("see through polycarbonate, and nothing else", () => {

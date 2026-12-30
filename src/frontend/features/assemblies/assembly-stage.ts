@@ -440,6 +440,8 @@ export class AssemblyStage {
                         : [material, material];
                 (child as Mesh).material =
                     child instanceof LineSegments ? edge : face;
+                // A see-through face would show where its decals lie
+                child.visible = !child.userData.isDecal || face === material;
             }
         }
         // Meshes still come while someone drags

@@ -3,6 +3,7 @@
  * the browser give the files they have to `MemoryFiles`.
  */
 
+import { pngOf } from "./png.ts";
 import { comparePaths, isInside, normalize } from "./path.ts";
 
 export interface FileStat {
@@ -17,11 +18,13 @@ export interface Files {
     resolve(path: string): string;
     stat(path: string): FileStat | null;
     readText(path: string): string;
+    /** A PNG's bytes. */
+    readPng(path: string): Uint8Array;
     /** Every file under `dir` (recursively) whose name ends with `suffix`, as absolute paths. */
     walk(dir: string, suffix: string): string[];
 }
 
-/** Files held in memory, by absolute path. */
+/** Files held in memory, by absolute path: a PNG as its data URL. */
 export class MemoryFiles implements Files {
     private files = new Map<string, { text: string; version: number }>();
     private version = 0;
@@ -60,6 +63,10 @@ export class MemoryFiles implements Files {
         const file = this.files.get(this.resolve(path));
         if (!file) throw new Error(`No such file: ${path}`);
         return file.text;
+    }
+
+    readPng(path: string): Uint8Array {
+        return pngOf(this.readText(path));
     }
 
     walk(dir: string, suffix: string): string[] {

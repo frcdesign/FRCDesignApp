@@ -149,7 +149,7 @@
 
   // Makes an entry's part, without moving the view
   function build(entry) {
-    if (part) { scene.remove(part); part.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+    if (part) { scene.remove(part); part.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
     part = new THREE.Group();
     const mesh = entry.mesh;
     for (const p of mesh.primitives) {
@@ -162,6 +162,17 @@
       const material = new THREE.MeshPhongMaterial({ color, ...shine,
         polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
       part.add(new THREE.Mesh(geometry, p.thread ? threaded(material, p.thread) : material));
+    }
+    // Images printed on its faces, nearer than them
+    for (const decal of mesh.decals || []) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(floats(decal.positions), 3));
+      geometry.setAttribute("normal", new THREE.BufferAttribute(floats(decal.normals), 3));
+      geometry.setAttribute("uv", new THREE.BufferAttribute(floats(decal.uvs), 2));
+      const map = new THREE.TextureLoader().load(decal.image);
+      map.encoding = THREE.sRGBEncoding;
+      map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      part.add(new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ map, transparent: true, depthWrite: false, specular: 0x262626, shininess: 30 })));
     }
     // What the feature's error, warning or info highlights: over the part, errors last. Each color's faces are measured on
     // their own first, so only its nearest surface is blended, as raster.ts does, and what's under it still shows.

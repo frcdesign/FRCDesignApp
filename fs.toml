@@ -470,6 +470,20 @@ folder = "blockMotors"
 definition = "blockMotorTables.ts"
 frontend = "frcdesignlib-block-models"
 
+# FRC's motors in full detail, their logos as decals
+[parts.motors]
+title = "Motors"
+folder = "motors"
+definition = "libraryMotorTables.ts"
+frontend = "frcdesignlib-motors"
+
+# Vendors' swerve modules in full detail, their motors built by the motors' functions and their logos as decals
+[parts.swerves]
+title = "Swerve Modules"
+folder = "swerves"
+definition = "swerveTables.ts"
+frontend = "frcdesignlib-swerve"
+
 # Vendors' swerve modules as low-detail blocks, for block CAD, their motors built by the block motors' function
 [parts.blockSwerves]
 title = "Block Swerves"

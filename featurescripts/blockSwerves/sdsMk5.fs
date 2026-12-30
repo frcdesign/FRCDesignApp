@@ -140,7 +140,7 @@ export function buildMk5(context is Context, id is Id, module is map, lPlate is 
 }
 
 // Its holes over the frame and in its top, and its L plate's and corner block's
-function mountingHoles(module is map, lPlate is SdsLPlate, spacing is ValueWithUnits) returns array
+export function mountingHoles(module is map, lPlate is SdsLPlate, spacing is ValueWithUnits) returns array
 {
     const origin = module.origin;
     var groups = [
@@ -255,7 +255,7 @@ function circleOutline(center is Vector, radius is ValueWithUnits) returns array
 }
 
 // Extrudes an outline from `bottom` up to `top`, its walls leaning in by `angle`
-function extrudeLeaning(context is Context, id is Id, origin is Vector, outline is array, bottom is ValueWithUnits, top is ValueWithUnits, angle is ValueWithUnits)
+export function extrudeLeaning(context is Context, id is Id, origin is Vector, outline is array, bottom is ValueWithUnits, top is ValueWithUnits, angle is ValueWithUnits)
 {
     extrudeOutline(context, id, origin, outline, bottom, top);
     leanWalls(context, id + "lean", id, origin + Z_DIRECTION * bottom, angle);
@@ -275,7 +275,7 @@ function leanWalls(context is Context, id is Id, outlineId is Id, base is Vector
 }
 
 // The turret's housing where it shows past the module's, with a corner reaching out toward the plate's
-function extrudeTurret(context is Context, id is Id, origin is Vector)
+export function extrudeTurret(context is Context, id is Id, origin is Vector)
 {
     // Where the corner's walls leave the circle
     const rise = WHEEL_CENTER[1] - TURRET_CORNER[1];
@@ -377,7 +377,7 @@ function slopeIn(context is Context, id is Id, origin is Vector, direction is Ve
 }
 
 // The L plate's face on the frame
-function lPlateFace(lPlate is SdsLPlate, spacing is ValueWithUnits) returns ValueWithUnits
+export function lPlateFace(lPlate is SdsLPlate, spacing is ValueWithUnits) returns ValueWithUnits
 {
     if (lPlate == SdsLPlate.ABOVE_FRAME)
     {
@@ -394,7 +394,7 @@ function lPlateSpan(lPlate is SdsLPlate, spacing is ValueWithUnits, from is Valu
 }
 
 // The plate bolted to the frame's other side, and the standoff or block to it at the frame's corner
-function extrudeLPlate(context is Context, id is Id, module is map, lPlate is SdsLPlate, spacing is ValueWithUnits)
+export function extrudeLPlate(context is Context, id is Id, module is map, lPlate is SdsLPlate, spacing is ValueWithUnits)
 {
     const above = lPlate == SdsLPlate.ABOVE_FRAME;
     const face = lPlateFace(lPlate, spacing);

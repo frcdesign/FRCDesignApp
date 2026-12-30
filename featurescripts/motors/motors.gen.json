@@ -1,0 +1,35 @@
+{
+  "source": "featurescripts/motors/libraryMotorTables.ts",
+  "studios": {
+    "krakenX60": {
+      "name": "Kraken X60",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Kraken X60 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0940",
+          "url": "https://wcproducts.com/products/wcp-0940"
+        }
+      ]
+    },
+    "krakenX44": {
+      "name": "Kraken X44",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Kraken X44 Brushless Motor",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0941",
+          "url": "https://wcproducts.com/products/wcp-0941"
+        }
+      ]
+    }
+  }
+}

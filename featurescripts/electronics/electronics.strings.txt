@@ -7,14 +7,17 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Device:
+        | roboRIO 2.0
         | SystemCore
         | Power Distribution Hub (PDH)
         | Robot Battery
         | 120A Main Breaker
         | Robot Radio (VH-109)
+        | CANivore CAN FD Adapter
         | Robot Signal Light (RSL)
         | SPARK MAX Brushless Motor Controller
         | Mini Power Module (MPM)
+        | Limelight 4 Camera
         | CANrange Distance Sensor
         | LaserCAN Distance Sensor
         | CAN Lidar Distance Sensor

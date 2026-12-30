@@ -9,6 +9,7 @@
 
 import type { Files } from "../util/files.ts";
 import { basename, dirname, extname, join, relativeTo } from "../util/path.ts";
+import { pngSize, pngUrl } from "../util/png.ts";
 import * as ast from "./ast.ts";
 import type { At } from "./ast.ts";
 import { BUILTINS, type BuiltinFunction } from "./builtins.ts";
@@ -241,7 +242,9 @@ export type ModuleSymbol = DeclFunction | Overloads | ConstSymbol | FSType;
 export class Namespace {
     constructor(
         public module: Module | undefined,
-        public path: string
+        public path: string,
+        /** The image's data, as Onshape gives it */
+        private readonly blob: () => Value
     ) {}
 
     resolve(name: string, at: At): Value {
@@ -250,7 +253,7 @@ export class Namespace {
             if (symbol === undefined) throw error(`${name} isn't exported by ${this.path}`, at);
             return symbolValue(symbol);
         }
-        if (name === "BLOB_DATA") return FSMap.of([["blob", this.path]]);
+        if (name === "BLOB_DATA") return this.blob();
         throw error(`${name} isn't defined by the image ${this.path}`, at);
     }
 }
@@ -453,11 +456,22 @@ export class Interpreter {
                 resolved !== undefined && extname(resolved) === ".fs" && this.exists(resolved)
                     ? this.load(resolved)
                     : undefined;
-            module.namespaces.set(decl.namespace, new Namespace(imported, decl.path));
+            module.namespaces.set(decl.namespace, new Namespace(imported, decl.path, () => this.imageData(decl.path, resolved)));
             return;
         }
         if (resolved === undefined || !this.exists(resolved)) throw error(`Can't find the import ${decl.path}`, decl.at);
         module.imports.push([this.load(resolved), decl.exported]);
+    }
+
+    /** An image's `ImageData`, with a PNG's bytes, which the renderer draws as a decal. */
+    private imageData(path: string, file: string | undefined): Value {
+        const data: [string, Value][] = [["blob", path]];
+        if (file !== undefined && extname(file) === ".png" && this.exists(file)) {
+            const png = this.files.readPng(file);
+            const [width, height] = pngSize(png);
+            data.push(["blobType", "IMAGE"], ["dataId", path], ["mediaType", "image/png"], ["imageWidth", width], ["imageHeight", height], ["dataUrl", pngUrl(png)]);
+        }
+        return FSMap.of(data);
     }
 
     // Running

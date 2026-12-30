@@ -6,6 +6,7 @@
  * The sensors' studios are a part set of their own (sensorTables.ts).
  */
 
+import { Decal, type ArtLayer } from "../../fs/src/cli/decal-art.ts";
 import { ConfiguredStudio, Input, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code, Import } from "../../fs/src/cli/gen.ts";
@@ -13,12 +14,20 @@ import { fsFields, keyOf, nested, partManifest, studiosManifest, vendorsManifest
 import { Enum, number, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, type VendorId } from "../../fs/src/cli/vendors.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
-import { jsonDumps } from "../../fs/src/util/text.ts";
+import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
+import { listedPartNumber } from "../core/lib/pages.ts";
+import { CANIVORE_LABEL, CANRANGE_LABEL, PIGEON_LABEL } from "./lib/ctreArt.ts";
+import { LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
+import { ROBORIO_LABELS } from "./lib/niArt.ts";
+import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
+import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
+import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
+import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 
 export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
-const MATERIALS = { ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4" };
+const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4" };
 
 export interface Device {
     /** Its option of the feature's Device. */
@@ -34,8 +43,8 @@ export interface Device {
     builder: string;
     /** What its housing is made of. */
     material: keyof typeof MATERIALS;
-    /** Its housing's color, as robotProperties.fs names it. */
-    color: "BLACK" | "LIGHT_GRAY" | "WHITE";
+    /** Its housing's color, as robotProperties.fs names it, or slate. */
+    color: "BLACK" | "LIGHT_GRAY" | "WHITE" | "SLATE";
     /** In kilograms. */
     mass: number;
     /** What it does in a robot, for FRCDesign's assembly checks. */
@@ -46,11 +55,24 @@ export interface Device {
     wireRoom?: { name: string; from: Point; to: Point }[];
     /** Its mounting holes, along Z, which the feature cuts and marks. */
     holes?: Holes;
+    /** Its lettering and logos, by name. */
+    decals?: Record<string, Print>;
     /** Where a sensor looks, with a mate connector named `beam`. */
     beam?: Beam;
 }
 
 type Point = [number, number, number];
+
+/** A decal on a flat face. */
+export interface Print {
+    /** Across then up as it's read, from `on`'s origin along its axes. */
+    art: ArtLayer[];
+    /** A point on its face within the decal's middle, in the device's millimeters, where that's not its middle. */
+    touching?: [number, number];
+    pixelsPerMm?: number;
+    /** The face: how high it is, for one facing up, its art read from -Y. Otherwise where its art's axes are. */
+    on: number | { origin: Point; across: Point; out: Point };
+}
 
 export interface Terminal {
     /** Its mate connector's. */
@@ -90,6 +112,9 @@ const clearance = (diameter: number, size?: string) =>
 const HEAVY_BEND = 50.8;
 const BEND = 38.1;
 
+/** How far its reset lever is turned from the main breaker's length. */
+const RESET_TURN = -Math.atan2(4.7, 14.1);
+
 const POUND = 0.45359237;
 
 /** Adafruit's IR break beam, by its lights' diameter: a studio for each half, since each is placed by itself. */
@@ -125,6 +150,35 @@ function breakBeam(light: 3 | 5, partNumber: string, rangeMm: number, tip: numbe
 /** FRCDesignLib's Control System. */
 export const CONTROL_DEVICES: Device[] = [
     {
+        id: "ROBORIO",
+        studio: "roboRio",
+        tab: "roboRIO 2.0",
+        name: "roboRIO 2.0",
+        vendor: "ANDYMARK",
+        partNumber: listedPartNumber("ANDYMARK", "am-3000a"),
+        url: "https://andymark.com/products/ni-roborio-2-0",
+        builder: "buildRoboRio",
+        // TODO: assumed
+        material: "ABS",
+        color: "SLATE",
+        // NI's specifications of the first roboRIO: the 2.0's give none
+        mass: 0.33,
+        role: "robot-controller",
+        // Its housing labels them
+        terminals: [
+            { id: "powerPositive", name: "V, power +", at: [-37.3, 60.85, 25], out: [1, 0, 0] },
+            { id: "powerNegative", name: "C, power -", at: [-37.3, 57.45, 25], out: [1, 0, 0] },
+            { id: "canLow", name: "CAN L, green", at: [-66.4, 53.6, 22.6], out: [0, 0, 1] },
+            { id: "canHigh", name: "CAN H, yellow", at: [-66.4, 50.1, 22.6], out: [0, 0, 1] }
+        ],
+        wireRoom: [
+            { name: "PWM and DIO", from: [-70, -56, 21], to: [-60, 21, 21 + BEND] },
+            { name: "PWM and DIO", from: [60, -55, 21], to: [70, 22, 21 + BEND] },
+            { name: "USB and Ethernet", from: [-32, 47, 35], to: [32, 70, 35 + BEND] }
+        ],
+        decals: { labels: { art: ROBORIO_LABELS, on: 20.91, touching: [0, -12] } }
+    },
+    {
         id: "SYSTEM_CORE",
         studio: "systemCore",
         tab: "SystemCore",
@@ -136,11 +190,16 @@ export const CONTROL_DEVICES: Device[] = [
         builder: "buildSystemCore",
         // TODO: assumed
         material: "ABS",
-        color: "BLACK",
+        color: "SLATE",
         // Limelight's alpha specification
         mass: 0.215,
-        // TODO: which of its connectors takes power: its STEP file doesn't say
-        role: "robot-controller"
+        role: "robot-controller",
+        // As its housing is labeled in Limelight's picture: its STEP file doesn't say
+        terminals: [
+            { id: "powerNegative", name: "Power -, black", at: [-51.45, 27, 23.6], out: [0, 0, 1] },
+            { id: "powerPositive", name: "Power +, red", at: [-48.55, 27, 23.6], out: [0, 0, 1] }
+        ],
+        decals: { labels: { art: SYSTEM_CORE_LABELS, on: 23.18, touching: [-37, 8.4] } }
     },
     {
         id: "POWER_DISTRIBUTION_HUB",
@@ -166,7 +225,12 @@ export const CONTROL_DEVICES: Device[] = [
             { name: "battery", from: [13, -115 - HEAVY_BEND, 8], to: [40, -115, 36] },
             { name: "channels 10 to 23", from: [-56 - BEND, -87, 6], to: [-56, 100, 36] },
             { name: "channels 0 to 9", from: [56, -55, 6], to: [56 + BEND, 100, 36] }
-        ]
+        ],
+        decals: {
+            labels: { art: PDH_LABELS, on: 17.96, touching: [0, 60], pixelsPerMm: 15 },
+            terminals: { art: PDH_TERMINALS, on: 39.69, touching: [30, -75] },
+            digits: { art: PDH_DIGITS, on: 37.8 }
+        }
     },
     {
         id: "BATTERY",
@@ -187,7 +251,8 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "positive", name: "+, to the main breaker", at: [70, -24.6, 163.3], out: [0, 0, 1] },
             { id: "negative", name: "-, to the power distribution's -", at: [-70, -24.6, 163.3], out: [0, 0, 1] }
         ],
-        wireRoom: [{ name: "battery", from: [-90, -38, 168], to: [90, -10, 168 + HEAVY_BEND] }]
+        wireRoom: [{ name: "battery", from: [-90, -38, 168], to: [90, -10, 168 + HEAVY_BEND] }],
+        decals: { label: { art: BATTERY_LABEL, on: { origin: [0, -38, 0], across: [1, 0, 0], out: [0, -1, 0] }, pixelsPerMm: 14 } }
     },
     {
         id: "MAIN_BREAKER",
@@ -212,7 +277,11 @@ export const CONTROL_DEVICES: Device[] = [
         wireRoom: [
             { name: "battery", from: [3, 37, 11], to: [24, 37 + HEAVY_BEND, 24] },
             { name: "battery", from: [-24, -37 - HEAVY_BEND, 11], to: [-3, -37, 24] }
-        ]
+        ],
+        decals: {
+            labels: { art: MAIN_BREAKER_LABELS, on: 27.69, touching: [0, 12] },
+            reset: { art: MAIN_BREAKER_RESET, on: { origin: [-3, -8.5, 33], across: [Math.cos(RESET_TURN), Math.sin(RESET_TURN), 0], out: [0, 0, 1] } }
+        }
     },
     {
         id: "RADIO",
@@ -234,7 +303,34 @@ export const CONTROL_DEVICES: Device[] = [
         wireRoom: [
             { name: "power and Ethernet", from: [60, -20, 5], to: [60 + BEND, 18, 20] },
             { name: "Ethernet", from: [-58 - BEND, -15, 5], to: [-58, 15, 20] }
-        ]
+        ],
+        decals: {
+            ports: { art: RADIO_PORTS, on: { origin: [57.47, 0, 0], across: [0, 1, 0], out: [1, 0, 0] } },
+            lights: { art: RADIO_LIGHTS, on: { origin: [-2.4, -21.45, 29.9], across: [1, 0, 0], out: [0, 0, 1] } },
+            name: { art: RADIO_NAME, on: { origin: [53, 9.5, 30], across: [0, 1, 0], out: [0, 0, 1] } }
+        }
+    },
+    {
+        id: "CANIVORE",
+        studio: "canivore",
+        tab: "CANivore",
+        name: "CANivore CAN FD Adapter",
+        vendor: "WCP",
+        partNumber: "WCP-1522",
+        url: "https://wcproducts.com/products/wcp-1522",
+        builder: "buildCanivore",
+        material: "POLYCARBONATE",
+        color: "WHITE",
+        // TODO: weigh one: its volume at the Pigeon's density
+        mass: 0.045,
+        // Its label gives them, from the left
+        terminals: [{ id: "wires", name: "CAN L, CAN H, V+ and V-", at: [0, -27.6, 10], out: [0, -1, 0] }],
+        wireRoom: [
+            { name: "power and CAN", from: [-8, -28 - BEND, 7], to: [8, -28, 17] },
+            { name: "USB", from: [-6, 28, 5], to: [6, 28 + BEND, 14] }
+        ],
+        holes: { spec: clearance(3.26, "#4"), at: [[-11.43, -20.32], [11.43, 20.32]], from: 4.31, length: 14.99 },
+        decals: { label: { art: CANIVORE_LABEL, on: 18.8, touching: [0, 4] } }
     },
     {
         id: "SIGNAL_LIGHT",
@@ -276,7 +372,12 @@ export const CONTROL_DEVICES: Device[] = [
         wireRoom: [
             { name: "power", from: [-41 - BEND, -10, 3], to: [-41, 10, 13] },
             { name: "motor", from: [41, -13, 3], to: [41 + BEND, 13, 13] }
-        ]
+        ],
+        decals: {
+            label: { art: SPARK_MAX_LABEL, on: { origin: [-2.5, 0, 25], across: [0, -1, 0], out: [0, 0, 1] } },
+            phases: { art: SPARK_MAX_PHASES, on: { origin: [23.5, 0, 24.95], across: [0, -1, 0], out: [0, 0, 1] } },
+            power: { art: SPARK_MAX_POWER, on: { origin: [-25.5, 0, 24.95], across: [0, -1, 0], out: [0, 0, 1] } }
+        }
     },
     {
         id: "MINI_POWER_MODULE",
@@ -298,12 +399,39 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "positive", name: "Input +", at: [-4.1, -43, 13], out: [0, -1, 0] },
             { id: "negative", name: "Input -", at: [3.4, -43, 13], out: [0, -1, 0] }
         ],
-        wireRoom: [{ name: "input", from: [-9, -43 - BEND, 6], to: [9, -43, 26] }]
+        wireRoom: [{ name: "input", from: [-9, -43 - BEND, 6], to: [9, -43, 26] }],
+        decals: { labels: { art: MPM_LABELS, on: 17, touching: [5, 28] } }
     }
 ];
 
 /** FRCDesignLib's Sensors & Cameras, which sensorTables.ts makes a part set of. */
 export const SENSORS: Device[] = [
+    {
+        id: "LIMELIGHT_4",
+        studio: "limelight4",
+        tab: "Limelight 4",
+        name: "Limelight 4 Camera",
+        vendor: "ANDYMARK",
+        partNumber: "am-3833_4",
+        url: "https://andymark.com/products/limelight-5",
+        builder: "buildLimelight4",
+        // Its drawing
+        material: "ALUMINUM",
+        color: "BLACK",
+        // TODO: weigh one: assumed
+        mass: 0.2,
+        // Its housing labels them
+        terminals: [
+            { id: "positive", name: "Power +", at: [40.1, 12.8, 13], out: [1, 0, 0] },
+            { id: "negative", name: "Power -", at: [40.1, 9.3, 13], out: [1, 0, 0] }
+        ],
+        wireRoom: [
+            { name: "power", from: [40.1, 6, 9], to: [40.1 + BEND, 16, 19] },
+            { name: "Ethernet", from: [13, -24.1 - BEND, 9], to: [30, -24.1, 24] }
+        ],
+        holes: { spec: "CLEARANCE_HOLE_10", at: [[-36, -20], [36, -20], [-36, 20], [36, 20]], from: 0, length: 26 },
+        decals: { name: { art: LIMELIGHT_4_NAME, on: 31 }, polarity: { art: LIMELIGHT_4_POLARITY, on: 26 } }
+    },
     {
         id: "CANRANGE",
         studio: "canRange",
@@ -313,16 +441,16 @@ export const SENSORS: Device[] = [
         partNumber: "WCP-1699",
         url: "https://wcproducts.com/products/wcp-1699",
         builder: "buildCanRange",
-        // TODO: assumed
-        material: "ABS",
-        color: "BLACK",
+        material: "POLYCARBONATE",
+        color: "WHITE",
         // TODO: weigh one: CTRE's guide gives this without its enclosure or wires
         mass: 0.01701,
         role: "sensor",
         // CTRE's guide names them, but not their order
         terminals: [{ id: "wires", name: "CAN L, CAN H, V+ and V-", at: [0, -19.558, 6.5], out: [0, -1, 0] }],
         holes: { spec: clearance(3.302, "#4"), at: [[-12.7, 0], [12.7, 0]], from: 3.302, length: 11.938 },
-        beam: { from: [0, 0, 18.034], along: [0, 0, 1], rangeMm: 3000, spreadDegrees: 27 }
+        beam: { from: [0, 0, 16.634], along: [0, 0, 1], rangeMm: 3000, spreadDegrees: 27 },
+        decals: { label: { art: CANRANGE_LABEL, on: 17.784, touching: [0, 9] } }
     },
     {
         id: "LASERCAN",
@@ -497,12 +625,13 @@ export const SENSORS: Device[] = [
         builder: "buildPigeon",
         // CTRE's product page
         material: "POLYCARBONATE",
-        color: "BLACK",
+        color: "WHITE",
         // CTRE's guide, with its wires
         mass: 0.03039,
         role: "imu",
-        terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, 24.6, 4.5], out: [0, 1, 0] }],
-        holes: { spec: clearance(3.264, "#4"), at: [[-14.478, 14.478], [14.478, -14.478]], from: 0, length: 9.398 }
+        terminals: [{ id: "wires", name: "Power, and CAN in and out", at: [0, 24.6, 5.8], out: [0, 1, 0] }],
+        holes: { spec: clearance(3.264, "#4"), at: [[-14.478, 14.478], [14.478, -14.478]], from: 0, length: 9.398 },
+        decals: { label: { art: PIGEON_LABEL, on: { origin: [0, 0, 12.834], across: [-1, 0, 0], out: [0, 0, 1] }, touching: [5, -5] } }
     }
 ];
 
@@ -571,7 +700,48 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 const vector = (point: Point) => `vector(${point.map(number).join(", ")})`;
 
-function deviceFields({ builder, name, vendor, partNumber, url, material, color, mass, terminals = [], holes, beam }: Device): string {
+const imageName = (studio: string, print: string) => capitalize(studio) + capitalize(print);
+
+interface PlacedPrint {
+    decal: Decal;
+    on: { origin: Point; across: Point; out: Point };
+    /** A point on its face. */
+    at: Point;
+}
+
+const DECALS = new Map<ArtLayer[], Decal>();
+const decalOf = ({ art, pixelsPerMm }: Print) => {
+    const decal = DECALS.get(art) ?? new Decal(art, { pixelsPerMm });
+    DECALS.set(art, decal);
+    return decal;
+};
+
+function printsOf(prints: Record<string, Print>): Record<string, PlacedPrint> {
+    return Object.fromEntries(
+        Object.entries(prints).map(([name, print]) => {
+            const { on, touching } = print;
+            const decal = decalOf(print);
+            const place = typeof on === "number" ? { origin: [0, 0, on] as Point, across: [1, 0, 0] as Point, out: [0, 0, 1] as Point } : on;
+            const [x, y] = touching ?? decal.center;
+            const [ax, ay, az] = place.across;
+            const [ox, oy, oz] = place.out;
+            const up = [oy * az - oz * ay, oz * ax - ox * az, ox * ay - oy * ax];
+            const at = place.origin.map((value, i) => Number((value + x * place.across[i]! + y * up[i]!).toFixed(4))) as Point;
+            return [name, { decal, on: place, at }];
+        })
+    );
+}
+
+/** Each of the devices' decals' images, by its file's name. */
+export function imagesOf(devices: Device[]): Record<string, () => Uint8Array> {
+    return Object.fromEntries(
+        devices.flatMap(({ studio, decals = {} }) =>
+            Object.entries(decals).map(([name, print]) => [`${studio}${capitalize(name)}.png`, decalOf(print).png])
+        )
+    );
+}
+
+function deviceFields({ builder, name, vendor, partNumber, url, material, color, mass, terminals = [], holes, beam, ...device }: Device): string {
     return fsFields({
         builder: string(builder),
         name: string(name),
@@ -592,15 +762,31 @@ function deviceFields({ builder, name, vendor, partNumber, url, material, color,
                 length: number(holes.length)
             })
         }),
+        ...(device.decals && {
+            decals: `[${Object.entries(printsOf(device.decals))
+                .map(([name, { decal, at, on }]) =>
+                    fsFields({
+                        image: `${imageName(device.studio, name)}::BLOB_DATA`,
+                        size: decal.placement(),
+                        on: `${vector(at)} * millimeter`,
+                        system: `coordSystem(${vector(on.origin)} * millimeter, ${vector(on.across)}, ${vector(on.out)})`
+                    })
+                )
+                .join(", ")}]`
+        }),
         ...(beam && { beam: fsFields({ from: `${vector(beam.from)} * millimeter`, along: vector(beam.along) }) })
     });
 }
 
 export const CONTENTS = [
+    new Import("color/colorTables.gen.fs"),
     new Import("core/robotProperties.fs"),
     new Import("core/tappedHole.fs"),
+    ...DEVICES.flatMap(({ studio, decals = {} }) =>
+        Object.keys(decals).map((name) => new Import(`electronics/${studio}${capitalize(name)}.png`, false, imageName(studio, name)))
+    ),
     ElectronicDevice,
-    new Code('const CIRCUIT_BOARD = material("FR-4", 1.85 * gram / centimeter ^ 3);'),
+    new Code('const SLATE = STANDARD_COLORS[StandardColor.DARK_GREY];\nconst CIRCUIT_BOARD = material("FR-4", 1.85 * gram / centimeter ^ 3);'),
     new Code(
         "/** What builds each device, and its properties. */\n" +
             `export const ELECTRONIC_DEVICES = ${nested(
@@ -631,4 +817,4 @@ export function manifest(devices: Device[], locations: ReturnType<typeof readLoc
     };
 }
 
-export const EXPORTS = { "electronics.gen.json": jsonDumps(manifest(CONTROL_DEVICES, LOCATIONS, "electronicTables.ts"), 2) + "\n" };
+export const EXPORTS = { "electronics.gen.json": jsonDumps(manifest(CONTROL_DEVICES, LOCATIONS, "electronicTables.ts"), 2) + "\n", ...imagesOf(DEVICES) };

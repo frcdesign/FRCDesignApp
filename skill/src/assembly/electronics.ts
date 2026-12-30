@@ -35,6 +35,13 @@ const CONTROLLERS: Record<string, string | undefined> = {
     THRIFTY_PULSAR: "a brushless motor controller"
 };
 
+/** The motors of parts that always have one, so it isn't a choice. */
+const OWN_MOTORS: Record<string, string | undefined> = {
+    "blockSwerves/revMaxSwerve": "NEO_550",
+    "motors/krakenX60": "KRAKEN_X60",
+    "motors/krakenX44": "KRAKEN_X44"
+};
+
 /**
  * How far an IMU can be from the middle, in millimeters: 8 in. It reads which way a robot faces as well anywhere, but this
  * far out, a robot spinning twice a second is 3 g to its accelerometer.
@@ -62,7 +69,7 @@ export function checkElectronics(
 ): void {
     const { file, parts } = assembly;
     const isDriven = parts.some(({ model }) =>
-        model.part?.startsWith("blockSwerves/")
+        /^(blockSwerves|swerves)\//.test(model.part ?? "")
     );
     const kind = file.kind ?? (isDriven ? "drivetrain" : "mechanism");
     if (kind === "mechanism" || kind === "bumpers") return;
@@ -361,10 +368,8 @@ function motorsIn({ model }: Part): string[] {
             ([input, value]) => /motor$/i.test(input) && value in CONTROLLERS
         )
         .map(([, value]) => value);
-    // Which it always has, so it isn't a choice
-    return model.part === "blockSwerves/revMaxSwerve"
-        ? [...chosen, "NEO_550"]
-        : chosen;
+    const own = OWN_MOTORS[model.part ?? ""];
+    return own ? [...chosen, own] : chosen;
 }
 
 function reachedFrom(

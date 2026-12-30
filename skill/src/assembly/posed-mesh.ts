@@ -1,5 +1,6 @@
 import type {
     Highlights,
+    MeshDecal,
     PartMesh,
     Primitive
 } from "../../../fs/src/cli/part-mesh.ts";
@@ -29,6 +30,7 @@ export function posedMesh(
 ): PartMesh {
     const frames = placed(pose);
     const primitives: Primitive[] = [];
+    const decals: MeshDecal[] = [];
     const edges: Vec3[][] = [];
     const clear: Highlights = { primitives: [], lines: [], occluded: true };
     const least: Vec3 = [Infinity, Infinity, Infinity];
@@ -52,6 +54,15 @@ export function posedMesh(
                 indices
             });
         }
+        for (const decal of mesh.decals ?? []) {
+            decals.push({
+                ...decal,
+                positions: each(decal.positions, point),
+                normals: each(decal.normals, (normal) =>
+                    directionFrom(at, normal)
+                )
+            });
+        }
         const drawn = mesh.edges.map((edge) => edge.map(point));
         edges.push(...drawn);
         const seen = mesh.primitives.find(({ color }) => color[3] < 1);
@@ -64,6 +75,7 @@ export function posedMesh(
     });
     return {
         primitives,
+        ...(decals.length ? { decals } : {}),
         edges,
         highlights: clear.primitives.length ? clear : undefined,
         mateConnectors: [],

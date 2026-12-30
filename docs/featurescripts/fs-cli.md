@@ -598,7 +598,8 @@ exports `CONTENTS`, a list of items:
 
 A definition can also export `EXPORTS`, a map of file names to their text, for what reads its data outside Onshape;
 `fs gen` writes each beside it (`fasteners/fastenerTables.ts` writes `fasteners.gen.json`, the catalog
-FRCDesignApp reads for its library fasteners).
+FRCDesignApp reads for its library fasteners). A PNG's bytes can be exported too: a decal's image, which `decal-art.ts`
+draws from outlines (`motors/libraryMotorTables.ts`), and `fs push` puts in an image tab.
 
 ### Configured Part Studios
 

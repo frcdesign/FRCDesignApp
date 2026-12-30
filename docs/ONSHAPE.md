@@ -195,6 +195,17 @@ the app makes of them.
   `unitsDisplayPrecision` under the unit's name — _unverified_. The app shows
   kilograms when it finds none it knows.
 
+## Decals
+
+- **A custom feature prints an image on a face** with std's `decalUtils.fs`: an
+  image tab's `BLOB_DATA`, a coordinate system, and the face's attribute.
+  Whether what one makes draws everywhere the Decal feature's do is
+  _unverified_.
+- They go on **planar and cylindrical faces only**, from a PNG, JPG, GIF or BMP
+  of at most 4096 by 4096 pixels, not an SVG. Transparency works — _documented_.
+- Drawings show them in shaded views only, and Render Studio shows them —
+  _documented_. A STEP export doesn't carry them — _unverified_.
+
 ## Bill of materials
 
 [mass-analysis.md](./architecture/mass-analysis.md) is built on these.
