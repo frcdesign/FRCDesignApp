@@ -20,6 +20,7 @@ in:
 | | | `printInsert` | `libraryPrintInsert` | Bore |
 | | | `collar` | `libraryShaftCollar` | Bore, Outside, Type |
 | | | `block` | `libraryShaftBlock` | Type, Bore |
+| | | `coupler` | `libraryShaftCoupler` | Bore |
 | `rollerHardware` | Wheels | `rollerHub` | `libraryRollerHub` | Type, Material, Bore, Outside, Other end, Holes |
 | | | `stubShaft` | `libraryStubShaft` | Diameter, Length |
 | `shaftSpacers` | Spacers & Standoffs | `spacer` | `libraryShaftSpacer` | Bore, Outside, Width |
@@ -86,6 +87,8 @@ Hubs that bolt on by a flange, beside WCP's MotionX ones:
 | REV-21-2376 | Structural MAXHub | none | MAXSpline | 0.188 | 1 tapped, 6 clearance |
 | REV-21-2384 | Double-sided MAXHub | 1 round | MAXSpline | 0.563 | none |
 | REV-21-2589, REV-21-2393 | Endcap, aluminum and plastic | 1/2 hex | inside a MAXSpline | 0.594 | none |
+| TTB-0097 | Roller hub | 1/2 hex | 1.123 round | 0.739 | 2 tapped, in its sides |
+| TTB-0098 | Roller hub, 24t HTD 5mm pulley | 1.126, 1.01 and 0.876 bearings | 1.1225 round | 1.768 | 2 tapped, in its sides |
 | WCP-0585 | Ratchet plate | 1/2 hex | none | 0.394 | 4 clearance, 1.5 and 2 apart |
 
 Clamping shaft collars, by outside. HXL's are above, with their holes:
@@ -99,6 +102,18 @@ Clamping shaft collars, by outside. HXL's are above, with their holes:
 | 8 mm round | WCP-0795, 0.709 | | | | |
 | SplineXS | WCP-1125, 0.709, split | | | | |
 | MAXSpline | | | | REV-21-2581, 2-5/8, split; REV-21-3476, 1-7/8, split | |
+
+Couplers, which clamp the ends of two shafts:
+
+| Part number | Bore | Outside | Length | Screws |
+| --- | --- | --- | --- | --- |
+| WCP-0801 | 1/2 hex | 1 round, 0.879 across its flats | 1.5 | 8 #4-40 |
+| WCP-0043 | 1/4 round | 1 round | 1 | 2 #4-40 |
+| am-1560 | 1/2 hex, with a 1/8 keyway | 1.25 round | 1.5 | 4 #10-32 |
+| am-1716 | 3/8 hex | 1 round | 1 | 4 #10-32 |
+
+REV's MAXSpline bearing blocks, REV-21-2551 for a 1x1 tube and REV-21-2550 for a 2x1, are two plates and the #10-32 screws
+that clamp them on the tube: two screws on the 1x1, four on the 2x1.
 
 Adapters to a 1/2 in hex, its corners rounded to 13.75 mm, but for WCP-0794 and WCP-0063, filleted to 0.02 in:
 
@@ -177,6 +192,10 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
   open to each screw's head on one half, and to its tapped hole on the other (`clampingScrewTools`); a balanced one's screws
   face opposite ways. A one-piece one's gap ends past its shaft. REV's nylon ones are a thin web around a hub, with a boss
   around each screw (`moldedCollar`).
+- A coupler (`buildCoupler`) is centered on the origin, its gap along X and its screws along Y, and they're part of it, as a
+  collar's are.
+- A bearing block (`buildBearingBlock`) has its shaft at the origin and its tube along X, centered on both. A 2x1's shaft
+  is 1/16 in off the tube's middle. Its screws are part of it, so it's one part.
 - The motion block (`buildMotionBlock`) has its tube's face at the origin, and a pad at each corner below, past the tube's
   edges: a 2 in tube along X, or a 1 in one along Y. Its bearing's recess is in that face.
 - The box tube mount (`buildTubeMount`) has its tube's end at the origin, its hollow plug below, and its shaft along Y above. Its
@@ -233,7 +252,12 @@ Assumed (`TODO: assumed` in the source):
   file's volume.
 - The collars' and blocks' material, and the roller hubs' and sleeves' alloy (WCP says aluminum): Aluminum - 6061.
 
+- The beam coupler's own beam, a helix here cut as four straight slots.
+
 Left out:
+
+- The bearing blocks' engraving, and the shallow recesses inside their plates.
+- The metahub's bearings, spacers and bolts, which its kit has for three kinds of axle.
 
 - AndyMark's 3/8 in round collars, am-1645 to am-1648, and its 8 mm one, am-1649, which it has discontinued.
 - SWYFT's collars, which have no STEP file or drawing to measure; and

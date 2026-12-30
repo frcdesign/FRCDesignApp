@@ -68,11 +68,20 @@ const DRAWN: Record<string, [size: [number, number, number], bore: number, tappe
     ...Object.fromEntries([1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2].map((width, i) => [`WCP-${2186 + i}`, [[35 / 25.4, 35 / 25.4, width], HXL, 0, 0]])),
     ...Object.fromEntries([1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2].map((width, i) => [`WCP-${2191 + i}`, [[2.5, 2.5, width], HXL, 0, 8]])),
     "WCP-2023": [[2, 2.75, 0.375], HXL, 6, 4],
-    "WCP-2392": [[2, 1, 3.25], HXL, 22, 0]
+    "WCP-2392": [[2, 1, 3.25], HXL, 22, 0],
+    "TTB-0097": [[1.25, 1.25, 0.7388], 0.504, 2, 0],
+    "TTB-0098": [[1.6163, 1.6163, 1.7683], 0.76, 2, 0],
+    "REV-21-2551": [[1.75, 1.75, 1.6005], 0, 2, 2],
+    "REV-21-2550": [[2.75, 1.75, 1.6005], 0, 0, 4],
+    // Across their gaps
+    "WCP-0801": [[splitWidth(1, 0.0394), 0.8788, 1.5], 0.505, 0, 4],
+    "WCP-0043": [[1, 1, 1], 0.25, 0, 0],
+    "am-1560": [[splitWidth(1.25, 0.08), 1.25, 1.5], 0.515, 0, 0],
+    "am-1716": [[splitWidth(1, 0.08), 1, 1], 0.385, 0, 0]
 };
 
 /** How far along Z each studio's parts are bored through and nothing else, in inches: a stub hub's bore is its bearings'. */
-const BORED_AT: Record<string, number> = { hub: -0.2, rollerHub: -0.2, stubHub: -0.75, stubShaft: 0.5, adapter: 0, printInsert: 0.1, collar: 0, spacer: 0, block: 0.2 };
+const BORED_AT: Record<string, number> = { hub: -0.2, rollerHub: -0.2, stubHub: -0.75, stubShaft: 0.5, adapter: 0, printInsert: 0.1, collar: 0, coupler: 0, spacer: 0, block: 0.2 };
 
 /** Plain spacers' sizes, from their stores' pages. */
 const plain = (numbers: readonly string[], bore: number, outside: number, widths: readonly number[]) =>
@@ -177,11 +186,17 @@ const HUB_VOLUMES: Record<string, number> = {
     ...{ "am-4117": 0.8959, "am-4118": 1.1242, "am-4119": 1.0142, "am-4123": 0.9783, "am-4124": 0.9074 },
     ...{ "TTB-0005": 1.2931, "TTB-0271": 0.7081, "TTB-0272": 0.6724, "TTB-0273": 1.3448 },
     ...{ "REV-21-2037": 0.2386, "REV-21-2376": 0.2085, "REV-21-2384": 0.266 },
+    ...{ "TTB-0097": 0.5567, "TTB-0098": 1.0635 },
     ...{ "REV-21-2589": 0.4483, "REV-21-2393": 0.4462 }
 };
 /** Parts whose bores aren't a width across Y. */
 const UNMEASURED = {
     "am-4118": true,
+    // Its sides at its middle are cut by its beam
+    "WCP-0043": true,
+    "REV-21-2550": true,
+    "REV-21-2551": true,
+    "am-1560": true,
     "REV-21-2376": true, ...SPLINE_SPACERS, ...SPLINE_ADAPTERS, ...SPLINE_INSERTS, ...Object.fromEntries(Object.entries(COLLARS).filter(([, each]) => each[4] === 0)) };
 /** What their stores' pages say some weigh, in grams. */
 const WEIGHTS: Record<string, number> = {
@@ -207,14 +222,14 @@ describe("shaft hardware configuration", () => {
     });
 
     it("offers only what's sold", () => {
-        expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "ALUMINUM" })).toEqual(["ROUND_7_8", "ROUND_1_1_8"]);
-        expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "SLS" })).toEqual(["ROUND_7_8", "ROUND_1"]);
+        expect(shown("rollerHub", "bore", { vendor: "WCP", hubType: "ROLLER_SLEEVE", material: "ALUMINUM" })).toEqual(["ROUND_7_8", "ROUND_1_1_8"]);
+        expect(shown("rollerHub", "bore", { vendor: "WCP", hubType: "ROLLER_SLEEVE", material: "SLS" })).toEqual(["ROUND_7_8", "ROUND_1"]);
         expect(shown("hub", "material", { vendor: "WCP" })).toEqual([]);
         expect(shown("hub", "hubType", { vendor: "WCP" })).toEqual(["MOTIONX", "RATCHET_PLATE"]);
         expect(shown("hub", "hubType", { vendor: "REV" })).toEqual(["MAX_HUB", "STRUCTURAL_MAX_HUB", "DOUBLE_MAX_HUB", "END_CAP"]);
-        expect(shown("rollerHub", "end", { hubType: "STUB_ROLLER", outside: "HEX_1" })).toEqual(["FLANGE", "HXL", "PULLEY_20T"]);
-        expect(shown("rollerHub", "end", { hubType: "ROLLER", outside: "HEX_1" })).toEqual([]);
-        expect(shown("rollerHub", "outside", { hubType: "ROLLER", bore: "HEX_1_2" })).toEqual(["HXL", "HEX_1"]);
+        expect(shown("rollerHub", "end", { vendor: "WCP", hubType: "STUB_ROLLER", outside: "HEX_1" })).toEqual(["FLANGE", "HXL", "PULLEY_20T"]);
+        expect(shown("rollerHub", "end", { vendor: "WCP", hubType: "ROLLER", outside: "HEX_1" })).toEqual([]);
+        expect(shown("rollerHub", "outside", { vendor: "WCP", hubType: "ROLLER", bore: "HEX_1_2" })).toEqual(["HXL", "HEX_1"]);
         // Only the 1/2 in hex to HXL hub comes both ways
         expect(shown("hub", "holes", { vendor: "WCP", hubType: "MOTIONX", bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
         expect(shown("hub", "holes", { vendor: "WCP", hubType: "MOTIONX", bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
@@ -284,7 +299,7 @@ expect(Math.abs(volume / COLLARS[partNumber]![5] - 1)).toBeLessThan(0.08);
         const boredAt = partNumber === "WCP-0585" ? 0.2 : BORED_AT[record.values.hubType === "STUB_ROLLER" ? "stubHub" : name]!;
         const beside = (distance: number): boolean => {
             const across = bore / 2 + distance;
-            const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL || ["spacer", "adapter", "printInsert", "collar"].includes(name) ? [0, across, boredAt] : [across, 0, boredAt];
+            const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL || ["spacer", "adapter", "printInsert", "collar", "coupler"].includes(name) ? [0, across, boredAt] : [across, 0, boredAt];
             return model.solids.holds(solid, at.map((each) => each * INCH) as [number, number, number], 1e-7);
         };
         if (!(partNumber in UNMEASURED)) expect([beside(-0.001), beside(0.001)]).toEqual([false, true]);
