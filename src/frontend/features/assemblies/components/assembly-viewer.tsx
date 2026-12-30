@@ -481,18 +481,18 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             setMeasuring(false);
             setIsCommenting(true);
         });
+    const editedPlace = picked.length
+        ? placeOf(savedScene, file, picked[0])
+        : { file, entry: "" };
     const showParameters = () => {
         setMeasuring(false);
         setIsShowingParameters(true);
-        partEditor?.start();
+        partEditor?.start(editedPlace);
     };
     const closeParameters = () => {
         setIsShowingParameters(false);
         editor?.preview(undefined);
     };
-    const editedPlace = picked.length
-        ? placeOf(savedScene, file, picked[0])
-        : { file, entry: "" };
     const hasParametersOpen =
         isShowingParameters &&
         !isMeasuring &&
@@ -912,6 +912,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     dialog={made.dialog}
                                     made={made.settings}
                                     units={units}
+                                    mounts={
+                                        savedPart ? savedPart.on : undefined
+                                    }
                                     editing={
                                         partEditor && {
                                             ...partEditor,

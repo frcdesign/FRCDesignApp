@@ -12,9 +12,12 @@ import type {
     AssemblyDocument,
     AssemblyScene,
     SceneLimits,
+    SceneMount,
     SceneModel
 } from "./scene.ts";
+import type { PartEntry } from "./file.ts";
 import { parametersOf } from "./parameters.ts";
+import { labelOf } from "./report.ts";
 import { MM_IN } from "./shapes.ts";
 
 /** Names files by their path from the top assembly's folder. */
@@ -43,7 +46,9 @@ export function documentsOf(
 /** `fileOf` names the file at a path, as its `AssemblyDocument` does. */
 export function toScene(
     assembly: Assembly,
-    fileOf: (path: string) => string
+    fileOf: (path: string) => string,
+    /** Worked out from every part of its frame, unless they're known. */
+    limits = limitsOf(assembly)
 ): AssemblyScene {
     const { file, parts, poses, placed, isLeftOut } = assembly;
     const { motion, places } = assembly;
@@ -115,6 +120,7 @@ export function toScene(
                 category: categoryOf(part),
                 ...(isBattery(part) && { isBattery: true }),
                 modified: modificationOf(part),
+                on: mountsOf(entry.entry),
                 model: index,
                 placed: Object.fromEntries(
                     frames.flatMap(({ pose, at }) => {
@@ -133,13 +139,25 @@ export function toScene(
                 entries: inside.map((entry) => folder + entry)
             }))
         ),
-        limits: limitsOf(assembly),
+        limits,
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,
             name,
             file: fileOf(path)
         }))
     };
+}
+
+/** Its copies are each on their own, such as `Plate.bearing#2`. */
+function mountsOf(entry: PartEntry): SceneMount[] {
+    const names = "on" in entry ? [entry.on ?? []].flat() : [];
+    return [...new Set(names.map((name) => name.split("#")[0]))].map((name) => {
+        const [part, ...at] = name.split(".");
+        return {
+            part: labelOf(part),
+            at: at.length > 0 ? at.join(".") : undefined
+        };
+    });
 }
 
 function placeOf(dialogs: Dialog[], dialog: Dialog): number {
@@ -151,7 +169,7 @@ function isMoved(place: Place): boolean {
     return !("at" in place) || place.joint !== undefined;
 }
 
-function limitsOf(assembly: Assembly): SceneLimits | undefined {
+export function limitsOf(assembly: Assembly): SceneLimits | undefined {
     const { limits, units } = assembly.file;
     if (!limits?.reach) return undefined;
     const meters = MM_IN[units] / 1000;

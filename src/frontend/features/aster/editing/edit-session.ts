@@ -101,7 +101,15 @@ export class EditSession {
     private readonly checking: OpenRobot;
     private toCheck: number | undefined;
     private isChecking = false;
+    /** The last save, which the next one waits for. */
+    private saving: Promise<unknown> = Promise.resolve();
+    /** Those being saved, in order. */
+    private unsaved: readonly PartEdit[] = [];
+    /** The last version saved here, which the page can be a moment behind. */
+    private saved = 0;
     private isClosed = false;
+    /** The files whose parts have been checked before. */
+    private readonly learned = new Set<string>();
 
     constructor(
         private readonly queryClient: QueryClient,
@@ -112,53 +120,89 @@ export class EditSession {
         this.checking = new OpenRobot(this.path);
     }
 
-    /** Has the robot ready for its first edit. */
-    async warm({ version, checking }: DesignOut): Promise<void> {
-        await this.editing.at(version!);
+    /** Has the robot ready for a part's first change, and for the check after it. */
+    async warm(
+        { version, checking }: DesignOut,
+        place: Pick<PartEdit, "file" | "entry">
+    ): Promise<void> {
+        const client = await this.editing.at(this.newest(version!));
+        await client.ask("warm", place);
         const since = checking && new Date(checking.since).getTime();
         if (since && Date.now() - since > ABANDONED_MS) this.check(version!);
+        else await this.learn(version!, place.file);
     }
 
+    /** What the robot is with what's being saved, and with an edit if there is one. */
     async preview(
         version: number,
-        edit: PartEdit,
+        edit: PartEdit | undefined,
         file: string
     ): Promise<AssemblyScene> {
-        const client = await this.editing.at(version);
-        return client.ask("preview", edit, file);
+        const client = await this.editing.at(this.newest(version));
+        const edits = edit ? [...this.unsaved, edit] : this.unsaved;
+        return client.ask("preview", edits, file);
     }
 
     /** Saves an edit as the robot's next version, over anything teammates have saved since. */
     async save(shown: number, edit: PartEdit): Promise<void> {
-        let base = shown;
-        for (let tries = 1; ; tries++) {
-            const client = await this.editing.at(base);
-            const { files, manifest, source } = await client.ask("save", edit);
-            try {
-                await this.upload(files, base);
-                const { version } = await apiPost<PublishOut>(
-                    `${this.path}/edit/publish`,
-                    { body: { ...manifest, source, base } satisfies EditIn }
-                );
-                await this.editing.saved(version);
-                this.check(version);
-                break;
-            } catch (error) {
-                const newest = isConflict(error)
-                    ? await this.newestVersion()
-                    : base;
-                if (newest === base || tries === MOST_TRIES) throw error;
-                base = newest;
-            }
-        }
+        this.unsaved = [...this.unsaved, edit];
+        const before = this.saving;
+        const done = before.then(() => this.saveNow(shown, edit));
+        this.saving = done.catch(() => undefined);
+        await done;
         await this.queryClient.invalidateQueries({
             queryKey: designQueryKey(this.designId, undefined)
         });
     }
 
-    /** Lets go of its workers, once what it's checking is done. */
-    close(): void {
+    private async saveNow(shown: number, edit: PartEdit): Promise<void> {
+        let base = this.newest(shown);
+        try {
+            for (let tries = 1; ; tries++) {
+                const client = await this.editing.at(base);
+                const { files, manifest, source } = await client.ask(
+                    "save",
+                    edit
+                );
+                try {
+                    await this.upload(files, base);
+                    const { version } = await apiPost<PublishOut>(
+                        `${this.path}/edit/publish`,
+                        { body: { ...manifest, source, base } satisfies EditIn }
+                    );
+                    await this.editing.saved(version);
+                    this.saved = version;
+                    this.check(version);
+                    return;
+                } catch (error) {
+                    const newest = isConflict(error)
+                        ? await this.newestVersion()
+                        : base;
+                    if (newest === base || tries === MOST_TRIES) throw error;
+                    base = newest;
+                }
+            }
+        } finally {
+            this.unsaved = this.unsaved.filter((each) => each !== edit);
+        }
+    }
+
+    private newest(version: number): number {
+        return Math.max(version, this.saved);
+    }
+
+    /** Checks what a part is in, so that checking it once it's changed only takes a few seconds. */
+    private async learn(version: number, file: string): Promise<void> {
+        if (this.learned.has(file)) return;
+        this.learned.add(file);
+        const client = await this.checking.at(this.newest(version));
+        await client.ask("learn", file);
+    }
+
+    /** Lets go of its workers, once what it's saving and checking is done. */
+    async close(): Promise<void> {
         this.isClosed = true;
+        await this.saving;
         this.editing.stop();
         if (!this.isChecking) this.checking.stop();
     }

@@ -17,6 +17,8 @@ import {
 } from "./frames.ts";
 import type { Assembly } from "./load.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
+import type { Body } from "./overlap.ts";
+import { Remembered } from "./remembered.ts";
 import { length, PARALLEL, type World } from "./world.ts";
 
 /** How far in front of a motor its pinion can be, in millimeters. */
@@ -265,7 +267,7 @@ function mountsOf(motor: World): number[] {
 
 /** Whether it's a spacer on one of a motor's screws, against its face. */
 function isBesideMotor(
-    { at: { origin }, placed: { whole }, holes: own }: World,
+    { at: { origin }, placed, holes: own }: World,
     motor: World,
     mounts: readonly number[]
 ): boolean {
@@ -274,6 +276,7 @@ function isBesideMotor(
     const away = norm(cross(from, z));
     if (!own.length || !mounts.some((m) => Math.abs(m - away) < 1))
         return false;
+    const { whole } = placed.body;
     const heights = Array.from({ length: whole.length / 3 }, (_, i) =>
         dot(sub(pointAt(whole, i), motor.at.origin), z)
     );
@@ -293,8 +296,19 @@ interface Sweep {
     to: number;
 }
 
+/** More than a robot has parts near its motors, in every pose. */
+const MOST_KEPT = 50_000;
+const sweeps = new Remembered<string, Sweep>(MOST_KEPT);
+const spans = new Remembered<string, [number, number]>(MOST_KEPT);
+
 /** The room something takes up around an axis. */
-function sweep({ placed: { whole } }: World, origin: Vec3, axis: Vec3): Sweep {
+function sweep({ placed }: World, origin: Vec3, axis: Vec3): Sweep {
+    return sweeps.get([placed.id, origin, axis].join(), () =>
+        sweepOf(placed.body, origin, axis)
+    );
+}
+
+function sweepOf({ whole }: Body, origin: Vec3, axis: Vec3): Sweep {
     let [least, most, from, to] = [Infinity, 0, Infinity, -Infinity];
     for (let i = 0; i < whole.length / 9; i++) {
         const corners = [0, 1, 2].map((k) => {
@@ -315,10 +329,16 @@ function sweep({ placed: { whole } }: World, origin: Vec3, axis: Vec3): Sweep {
 
 /** How far along an axis a part starts and ends. */
 function spanAlong(
-    { placed: { whole } }: World,
+    { placed }: World,
     origin: Vec3,
     axis: Vec3
 ): [number, number] {
+    return spans.get([placed.id, origin, axis].join(), () =>
+        spanOf(placed.body, origin, axis)
+    );
+}
+
+function spanOf({ whole }: Body, origin: Vec3, axis: Vec3): [number, number] {
     const start = dot(origin, axis);
     let [from, to] = [Infinity, -Infinity];
     for (let i = 0; i < whole.length; i += 3) {

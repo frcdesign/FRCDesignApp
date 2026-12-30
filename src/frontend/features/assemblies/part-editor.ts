@@ -17,17 +17,18 @@ import type {
 
 /** Changes the parts of the assembly that's shown. */
 export interface PartEditor {
-    /** The assembly without the edit being made. */
+    /** The assembly without the edit being made, but with those being saved. */
     saved: AssemblyScene;
-    /** Gets ready, which takes a few seconds, for a dialog that has opened. */
-    start: () => void;
+    /** Gets ready, which takes a few seconds, for a part whose dialog has opened. */
+    start: (place: Pick<PartEdit, "file" | "entry">) => void;
     /** Shows a part as it would be, or as it's saved without one. */
     preview: (edit: PartEdit | undefined) => void;
     isBuilding: boolean;
+    /** Making sure that it can be made, before it's saved. */
     isSaving: boolean;
     /** Why the part can't be made as it's set, or saved. */
     error?: string;
-    /** Answers whether it could be. */
+    /** Saves it, which goes on after this answers. Answers whether it can be made. */
     save: (edit: PartEdit) => Promise<boolean>;
 }
 

@@ -105,5 +105,8 @@ Parts modeled by hand aren't generated, whatever their configuration.
 - **A part that can't be modeled exactly fails.** brepkit falls back to a
   triangle mesh where two surfaces only just touch. `Solids` makes that an
   error, so a STEP file always holds real surfaces.
+- **Many round holes are written into the solid, not cut.** A tube has hundreds, and a
+  boolean tries each on every face, for seconds. `punched.ts` only makes those straight
+  through flat faces and clear of everything else. The rest are cut.
 - **brepkit is AGPL-3.0.** An app serving it has to offer its users the app's
   source, so the repository stays public.

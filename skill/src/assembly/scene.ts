@@ -119,8 +119,17 @@ export interface ScenePart {
     model: number;
     /** By pose, its X, Y and Z axes, then its origin in meters. A pose it's left out of isn't there. */
     placed: Partial<Record<string, number[]>>;
+    /** What it's mounted on, once each: none for the origin. Absent where an older command published it. */
+    on?: SceneMount[];
     /** What moves it, in millimeters. Absent where nothing does. */
     place?: Place;
+}
+
+export interface SceneMount {
+    /** The part's or assembly's name, without what it's in. */
+    part: string;
+    /** Its hole or connector. */
+    at?: string;
 }
 
 /** What can be moved, and how far each pose moves it, by its id. */

@@ -36,9 +36,11 @@ async function start(): Promise<EditorCalls> {
     return {
         missing: (source) => editor.missing(source),
         open: (robot) => editor.open(robot),
-        preview: (edit, file) => editor.preview(edit, file),
+        warm: (place) => editor.warm(place),
+        preview: (edits, file) => editor.preview(edits, file),
         save: (edit) => editor.save(edit, new Date()),
         saved: (version) => editor.saved(version),
+        learn: (file) => editor.learn(file),
         check: () => editor.check()
     };
 }

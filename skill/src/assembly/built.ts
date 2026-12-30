@@ -52,13 +52,13 @@ export function packBuilt(
         format: FORMAT,
         models: models.map(({ model, mesh: published }) => {
             const { geometry, connectors, made, drawn, ...rest } = model;
-            const { mesh, ...sizes } = geometry;
+            const { mesh, holes, shanks, bounds: size } = geometry;
             const { bounds, metallic, mateConnectors } = drawn!.page;
             const { points, corners } = sharedPoints(mesh.triangles);
             return {
                 model: {
                     ...rest,
-                    geometry: sizes,
+                    geometry: { holes, shanks, bounds: size },
                     connectors: [...connectors],
                     ...(made && {
                         made: { feature: made.feature, settings: made.settings }

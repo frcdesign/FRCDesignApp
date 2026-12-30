@@ -41,7 +41,6 @@ export function worldOf(part: Part, at: Frame): World {
     return laidOut(part, at, spanAt(mesh, at), () => placed(mesh, at));
 }
 
-/** Its triangles are only placed once something asks for them: most parts are never near enough to another to need it. */
 function laidOut(
     part: Part,
     at: Frame,
@@ -62,7 +61,8 @@ function laidOut(
     };
 }
 
-export function boxOf({ root: { box } }: Placed): [Vec3, Vec3] {
+export function boxOf({ body: { root } }: Placed): [Vec3, Vec3] {
+    const { box } = root;
     return [
         [box[0], box[1], box[2]],
         [box[3], box[4], box[5]]

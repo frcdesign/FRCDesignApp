@@ -61,7 +61,7 @@ import { moved, worldOf } from "./world.ts";
 import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
 import { RobotEditor } from "./robot-editor.ts";
-import { editedFile } from "./edit.ts";
+import { editedFile, type PartEdit } from "./edit.ts";
 import { serveViewer } from "./serve.ts";
 import type {
     DesignManifest,
@@ -1071,7 +1071,7 @@ describe("publishing", () => {
         const mine = editorIn("my browser");
         mine.open(opened(mine, 1, manifest!));
 
-        const { models } = mine.preview(tube("8 in"), file);
+        const { models } = mine.preview([tube("8 in")], file);
         const drawn = models.filter(({ mesh }) => mesh !== undefined);
         expect(drawn.map(({ name }) => name)).toEqual([
             expect.stringContaining("8 in long")
@@ -1114,12 +1114,30 @@ describe("publishing", () => {
         });
         expect(() =>
             theirs.preview(
-                { file, entry: "Gone", set: { depth: "1 in" } },
+                [{ file, entry: "Gone", set: { depth: "1 in" } }],
                 file
             )
         ).toThrow("Gone isn't in Edited anymore");
         // What's refused leaves the robot as it was
-        expect(theirs.preview(tube("9 in"), file).parts).toHaveLength(3);
+        expect(theirs.preview([tube("9 in")], file).parts).toHaveLength(3);
+
+        // Those still being saved are drawn too
+        const names = (edits: PartEdit[]) =>
+            theirs.preview(edits, file).models.map(({ name }) => name);
+        expect(names([thicker, tube("9 in")])).toEqual([
+            expect.stringContaining("0.5 in"),
+            expect.stringContaining("9 in long"),
+            expect.stringContaining("0.25 in")
+        ]);
+        const before = names([]);
+        theirs.warm({ file, entry: "Tube" });
+        theirs.learn(file);
+        expect(names([])).toEqual(before);
+        // What was only drawn is still there to be saved and checked
+        expect(names([tube("9 in")])).not.toEqual(before);
+        theirs.save(tube("9 in"), new Date());
+        theirs.saved(3);
+        expect(Object.keys(theirs.check().reports)).toEqual([file]);
     });
 
     it("sends only what changed the next time", async () => {

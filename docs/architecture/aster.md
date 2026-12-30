@@ -42,7 +42,8 @@ a robot or a proposal for one a design.
   newer one was made from other files, so nobody's work is replaced unseen. So does a
   part's edit.
 - An edit changes only what was set in one part's dialog. One that can't be built is
-  never saved.
+  never saved. It's saved after its dialog closes, so the page asks before it's left with
+  one unsaved, and one that fails says so.
 - A new version is told to every open page of its robot by the robot's id alone, and each
   asks for it as itself, so a push never says more than its viewer can see.
 - A robot's versions, the files it's designed in and its built parts are its team's alone, however
@@ -127,8 +128,9 @@ a robot or a proposal for one a design.
 - **Built parts are kept with the robot**, solids and all, since building a robot's
   takes minutes. Only the edited part is built, so it's ready to edit in a second. One
   published without them is built whole the first time it's edited.
-- **Checked after it's saved**, in a worker of its own, since checking a whole robot takes
-  half a minute. If the page closes first, the next one opened to edit it checks it.
+- **Checked after it's saved**, in a worker of its own, which checks the robot once as a
+  dialog opens. That takes half a minute, but every answer about two parts where they are
+  is remembered (`overlap.ts`), so checking an edit takes seconds. If the page closes first, the next one opened to edit it checks it.
 - **A file no version needs is kept for an hour**, so a publish under way keeps what
   it has sent.
 - **Versions are compared where they're shown**, by the browser or the command,

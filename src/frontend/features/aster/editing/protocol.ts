@@ -12,9 +12,11 @@ export interface EditorCalls {
     /** Which of a version's files it hasn't been given. */
     missing: (source: DesignSource) => string[];
     open: (robot: OpenedRobot) => void;
-    preview: (edit: PartEdit, file: string) => AssemblyScene;
+    warm: (place: Pick<PartEdit, "file" | "entry">) => void;
+    preview: (edits: readonly PartEdit[], file: string) => AssemblyScene;
     save: (edit: PartEdit) => EditedRobot;
     saved: (version: number) => void;
+    learn: (file: string) => void;
     check: () => {
         reports: Record<string, string>;
         files: EditedRobot["files"];

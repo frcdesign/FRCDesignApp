@@ -434,15 +434,17 @@ it("edits a part, showing it as it's set until it's saved or let go of", async (
     show([], undefined, undefined, undefined, editor);
     expand("Drivetrain");
     await choose("Plate", "Edit parameters");
-    expect(editor.start).toHaveBeenCalled();
+    const place = { file: "robot.assembly.json", entry: "Plate" };
+    expect(editor.start).toHaveBeenCalledWith(place);
     const type = async (text: string, over = "0.25 in") => {
         const input = await screen.findByDisplayValue(over);
         fireEvent.change(input, { target: { value: text } });
+        // It's shown as it's typed, before it's left
+        expect(editor.preview).toHaveBeenCalled();
         fireEvent.blur(input);
     };
     const edit = {
-        file: "robot.assembly.json",
-        entry: "Plate",
+        ...place,
         set: { "at:thickness": "0.375 in" }
     };
     await type("20");
@@ -462,6 +464,61 @@ it("edits a part, showing it as it's set until it's saved or let go of", async (
     await type("1/2");
     fireEvent.keyDown(document.body, { key: " " });
     expect(editor.preview).toHaveBeenLastCalledWith(undefined);
+});
+
+it("says what a part is mounted on, where its feature has it picked", async () => {
+    const pick = (label: string) => ({ kind: "query", name: label, label });
+    const dialog = {
+        title: "Robot shaft",
+        tree: ["location", "upTo"].map((k) => ({ t: "p", k })),
+        parameters: {
+            location: pick("Sketch point to place shaft"),
+            upTo: pick("Up to face")
+        }
+    };
+    const showOn = async (on?: object[]) => {
+        cleanup();
+        const [mesh] = [
+            {
+                primitives: [],
+                edges: "",
+                bounds: [
+                    [0, 0, 0],
+                    [1, 1, 1]
+                ]
+            }
+        ];
+        show([], undefined, {
+            dialogs: [dialog],
+            models: [
+                { name: "Hex Shaft", mesh, made: { dialog: 0, settings: {} } }
+            ],
+            parts: [
+                {
+                    id: "Shaft",
+                    entry: "Shaft",
+                    category: "stock",
+                    model: 0,
+                    placed: {},
+                    on
+                }
+            ],
+            assemblies: [],
+            folders: []
+        } as unknown as Partial<AssemblyScene>);
+        await choose("Shaft", "Show parameters");
+        await screen.findByText("Up to face");
+        expect(screen.getByText("None")).toBeDefined();
+    };
+    await showOn([{ part: "Back Plate", at: "pivot" }, { part: "Hub" }]);
+    expect(screen.getByText("Mounted on")).toBeDefined();
+    expect(screen.getByText("Back Plate, pivot")).toBeDefined();
+    expect(screen.getByText("Hub")).toBeDefined();
+    await showOn([]);
+    expect(screen.getByText("Origin")).toBeDefined();
+    // One an older command published doesn't say
+    await showOn(undefined);
+    expect(screen.queryByText("Mounted on")).toBeNull();
 });
 
 it("leaves out of its menu what there's nothing to do with", async () => {

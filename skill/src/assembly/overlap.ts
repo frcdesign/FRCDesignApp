@@ -1,5 +1,6 @@
 import { add, type Frame, type Vec3 } from "./frames.ts";
 import type { Mesh } from "./geometry.ts";
+import { Remembered } from "./remembered.ts";
 
 /**
  * How far each part is shrunk before they're compared, in millimeters, so that parts which touch, press together or are
@@ -11,8 +12,49 @@ const SAME = 1e-6;
 const SHORTEST = 0.02;
 const LEAF = 8;
 
+/** A robot's check asks a few hundred thousand questions of its parts. */
+const MOST_ANSWERS = 1_000_000;
+/** More than all its parts in all its poses. */
+const MOST_PLACES = 200_000;
+
+/**
+ * A mesh where it's placed. What's asked of two is remembered, so that checking a robot again only works out what's
+ * around the parts that changed, and most are never laid out.
+ */
+export class Placed {
+    /** The same for one mesh in one place, whichever check it's in. */
+    readonly id: number;
+    private laid: Body | undefined;
+
+    constructor(
+        place: string,
+        private readonly layOut: () => Body
+    ) {
+        this.id = ids.get(place, () => nextId++);
+    }
+
+    get body(): Body {
+        return (this.laid ??= this.layOut());
+    }
+}
+
+let nextId = 0;
+const ids = new Remembered<string, number>(MOST_PLACES);
+const meshIds = new WeakMap<Mesh, number>();
+
+function idOf(mesh: Mesh): number {
+    const id = meshIds.get(mesh) ?? nextId++;
+    meshIds.set(mesh, id);
+    return id;
+}
+
+/** One number for two, in order. */
+function pairOf(a: Placed, b: Placed): number {
+    return a.id * 2 ** 26 + b.id;
+}
+
 /** A part's triangles where it's placed, and a tree of boxes around them. */
-export interface Placed {
+export interface Body {
     /** As they are, with no gaps between them. */
     whole: Float64Array;
     /** Shrunk, each face on its own. */
@@ -39,6 +81,13 @@ interface Node {
 }
 
 export function placed(mesh: Mesh, at: Frame): Placed {
+    const { origin, x, y, z } = at;
+    return new Placed(`${idOf(mesh)} ${[origin, x, y, z].join()}`, () =>
+        laidOut(mesh, at)
+    );
+}
+
+export function laidOut(mesh: Mesh, at: Frame): Body {
     const { triangles, normals } = mesh;
     const whole = new Float64Array(triangles.length);
     const moved = new Float64Array(triangles.length);
@@ -74,6 +123,12 @@ export function placed(mesh: Mesh, at: Frame): Placed {
 
 /** A placed part moved without turning, which is far quicker than placing it again. */
 export function shifted(part: Placed, by: Vec3): Placed {
+    return new Placed(`${part.id} by ${by.join()}`, () =>
+        shiftedBody(part.body, by)
+    );
+}
+
+function shiftedBody(part: Body, by: Vec3): Body {
     const move = (points: Float64Array) => {
         const found = new Float64Array(points.length);
         for (let i = 0; i < points.length; i += 3) {
@@ -205,6 +260,12 @@ function reaches(t: Float64Array, i: number, box: Float64Array): boolean {
 
 /** The middle of where two parts run into each other, or undefined where they don't. */
 export function overlap(a: Placed, b: Placed): Vec3 | undefined {
+    return middles.get(pairOf(a, b), () => middleOf(a.body, b.body));
+}
+
+const middles = new Remembered<number, Vec3 | undefined>(MOST_ANSWERS);
+
+function middleOf(a: Body, b: Body): Vec3 | undefined {
     const least = [Infinity, Infinity, Infinity];
     const most = [-Infinity, -Infinity, -Infinity];
     someCrossing(a, b, (segment) => {
@@ -217,24 +278,30 @@ export function overlap(a: Placed, b: Placed): Vec3 | undefined {
     if (least[0] <= most[0]) {
         return least.map((value, i) => (value + most[i]) / 2) as Vec3;
     }
-    if (holds(b, a.inside)) return a.inside;
-    if (holds(a, b.inside)) return b.inside;
+    if (isAround(b, a.inside)) return a.inside;
+    if (isAround(a, b.inside)) return b.inside;
     return undefined;
 }
 
 /** Whether two parts run into each other: as `overlap`, but done at the first place they do. */
 export function overlaps(a: Placed, b: Placed): boolean {
+    return crossed.get(pairOf(a, b), () => runInto(a.body, b.body));
+}
+
+const crossed = new Remembered<number, boolean>(MOST_ANSWERS);
+
+function runInto(a: Body, b: Body): boolean {
     return (
         someCrossing(a, b, () => true) ||
-        holds(b, a.inside) ||
-        holds(a, b.inside)
+        isAround(b, a.inside) ||
+        isAround(a, b.inside)
     );
 }
 
 /** Gives each line two parts' triangles cross along to `isEnough`, until it is. */
 function someCrossing(
-    a: Placed,
-    b: Placed,
+    a: Body,
+    b: Body,
     isEnough: (segment: Float64Array) => boolean
 ): boolean {
     const segment = new Float64Array(6);
@@ -273,10 +340,18 @@ const RAYS: readonly Vec3[] = [
 
 /** Whether a point is inside a part. */
 export function holds(part: Placed, point: Vec3): boolean {
+    return held.get(`${part.id} ${point.join()}`, () =>
+        isAround(part.body, point)
+    );
+}
+
+const held = new Remembered<string, boolean>(MOST_ANSWERS);
+
+function isAround(part: Body, point: Vec3): boolean {
     return RAYS.filter((ray) => isInside(part, point, ray)).length > 1;
 }
 
-function isInside({ whole, root }: Placed, point: Vec3, ray: Vec3): boolean {
+function isInside({ whole, root }: Body, point: Vec3, ray: Vec3): boolean {
     let crossings = 0;
     const visit = (node: Node): void => {
         if (!rayMeets(node.box, point, ray)) return;
@@ -330,9 +405,9 @@ const ON_A = new Float64Array(6);
 
 /** Whether two triangles pass through each other, and the line they do along. Triangles in one plane don't. */
 function crossing(
-    a: Placed,
+    a: Body,
     one: number,
-    b: Placed,
+    b: Body,
     other: number,
     segment: Float64Array
 ): boolean {

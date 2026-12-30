@@ -30,6 +30,49 @@ export interface Geometry {
     bounds: [Vec3, Vec3];
 }
 
+/** Measured once something asks for more than its size, since drawing a part doesn't. */
+export class LateGeometry implements Geometry {
+    private measured: Geometry | undefined;
+
+    constructor(
+        private solids: Solids | undefined,
+        private readonly handles: readonly number[],
+        /** In meters. */
+        private readonly size: readonly [Vec3, Vec3]
+    ) {}
+
+    private get all(): Geometry {
+        if (!this.measured) {
+            if (!this.solids) throw new Error("The part was let go of");
+            this.measured = geometryOf(this.solids, this.handles);
+            this.letGo();
+        }
+        return this.measured;
+    }
+
+    get mesh() {
+        return this.all.mesh;
+    }
+
+    get holes() {
+        return this.all.holes;
+    }
+
+    get shanks() {
+        return this.all.shanks;
+    }
+
+    get bounds(): [Vec3, Vec3] {
+        const [low, high] = this.size;
+        return this.measured?.bounds ?? [scale(low, 1000), scale(high, 1000)];
+    }
+
+    letGo(): void {
+        this.solids?.dispose();
+        this.solids = undefined;
+    }
+}
+
 interface RoundFace {
     radius: number;
     axis: Vec3;

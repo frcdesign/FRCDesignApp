@@ -34,7 +34,9 @@ import {
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { compareScenes } from "../compare-scene";
 import { placeComments } from "../place-comments";
+import { EditSession } from "../editing/edit-session";
 import { withSafeLinks } from "../safe-links";
+import { AppError } from "../../../lib/errors";
 
 const mocks = vi.hoisted(() => ({
     apiPost: vi.fn(),
@@ -48,12 +50,23 @@ const mocks = vi.hoisted(() => ({
     apiGetGzipped: vi.fn(),
     navigate: vi.fn(),
     back: vi.fn(),
-    openUploadKey: vi.fn()
+    openUploadKey: vi.fn(),
+    askEditor: vi.fn<(call: string, ...given: unknown[]) => Promise<unknown>>()
+}));
+
+vi.mock("../editing/editor-client", () => ({
+    RefusedError: Error,
+    EditorClient: class {
+        ask = mocks.askEditor;
+        stop = vi.fn();
+    }
 }));
 
 vi.mock("../../../lib/api-client", () => ({
     apiGet: mocks.apiGet,
+    apiGetBytes: vi.fn(() => Promise.resolve(new ArrayBuffer(0))),
     apiGetGzipped: mocks.apiGetGzipped,
+    apiPutBytes: vi.fn(),
     apiPost: mocks.apiPost,
     apiPut: mocks.apiPut,
     apiDelete: vi.fn()
@@ -350,6 +363,64 @@ it("shows a robot before its meshes come, and asks again for one that didn't", a
     mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
     await userEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(mocks.apiGetGzipped).toHaveBeenCalledOnce();
+});
+
+it("saves edits in turn, each over the newest version, and shows them meanwhile", async () => {
+    const tube = { file: "a.json", entry: "Tube", set: { depth: "8 in" } };
+    const plate = { file: "a.json", entry: "Plate", set: { depth: "1 in" } };
+    let opened = 0;
+    mocks.askEditor.mockImplementation((call, given) => {
+        if (call === "open") opened = (given as { version: number }).version;
+        if (call === "saved") opened = given as number;
+        const answers: Record<string, unknown> = {
+            missing: [],
+            save: { files: new Map(), manifest: {}, source: given },
+            check: { reports: {}, files: new Map() }
+        };
+        return Promise.resolve(answers[call]);
+    });
+    mocks.apiGet.mockImplementation((path) =>
+        Promise.resolve(
+            path.includes("/versions/")
+                ? { manifest: {}, source: {} }
+                : { version: 5 }
+        )
+    );
+    const published: { base: number; source: unknown }[] = [];
+    const { promise: held, resolve: release } = Promise.withResolvers<void>();
+    mocks.apiPost.mockImplementation(
+        async (path: string, { body }: { body: (typeof published)[0] }) => {
+            if (path.endsWith("/missing")) return { missing: [] };
+            if (!path.endsWith("/publish")) return undefined;
+            await held;
+            // A teammate saved version 5 meanwhile
+            if (body.base < 5) {
+                throw new AppError(
+                    { kind: ApiErrorKind.HANDLED, message: "Changed" },
+                    { status: 409 } as never
+                );
+            }
+            published.push(body);
+            return { version: body.base + 1 };
+        }
+    );
+    const session = new EditSession(client(), "one");
+    const saves = [session.save(4, tube), session.save(4, plate)];
+    await session.preview(4, undefined, "a.json");
+    expect(mocks.askEditor).toHaveBeenCalledWith(
+        "preview",
+        [tube, plate],
+        "a.json"
+    );
+    const closed = session.close();
+    release();
+    // Leaving the page doesn't lose them
+    await Promise.all([...saves, closed]);
+    expect(published).toMatchObject([
+        { base: 5, source: tube },
+        { base: 6, source: plate }
+    ]);
+    expect(opened).toBe(7);
 });
 
 it("reads a robot again when a file it names is gone, and keeps what's shown", async () => {

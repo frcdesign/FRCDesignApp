@@ -5,6 +5,7 @@ import {
     cornersAt,
     footprint,
     frameOutline,
+    outlineAt,
     outsideBy,
     type Point
 } from "./footprint.ts";
@@ -66,8 +67,8 @@ function isPast(frame: readonly Point[], { part, at, box }: World): boolean {
         [x0, y1]
     ].every(([x, y]) => outsideBy(frame, [x, y]) <= MINOR);
     if (isNear) return false;
-    return footprint(cornersAt(part.model.geometry.mesh, at)).some(
-        (point) => outsideBy(frame, point) > MINOR
+    return outlineAt(part.model.geometry.mesh, at).some(
+        ([x, y]) => outsideBy(frame, [x, y]) > MINOR
     );
 }
 

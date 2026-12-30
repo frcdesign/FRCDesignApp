@@ -37,7 +37,10 @@ import {
     shownOptions,
     type ShownParameter
 } from "../../../../../fs/src/cli/dialog.ts";
-import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    SceneMount
+} from "../../../../../skill/src/assembly/scene.ts";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { trimmed } from "../part-editor";
@@ -52,19 +55,35 @@ interface ParameterRowsProps {
     dialog: Dialog;
     settings: DialogSettings;
     units: Units;
+    /** What the part is on, which its feature asks for in Onshape. */
+    mounts?: readonly SceneMount[];
     onChange: (settings: DialogSettings) => void;
 }
 
-const DialogContext = createContext<ParameterRowsProps | undefined>(undefined);
+interface DialogValue extends ParameterRowsProps {
+    /** The selection that says where the part goes. */
+    placedBy?: string;
+}
+
+const DialogContext = createContext<DialogValue | undefined>(undefined);
 
 /** A dialog's controls, showing what its choices show. */
 export function ParameterRows(props: ParameterRowsProps): ReactNode {
     const { dialog, settings } = props;
+    const items = shownItems(dialog, settings);
+    const placedBy = selectionsIn(items).at(0)?.key;
     return (
-        <DialogContext value={props}>
-            <ItemRows items={shownItems(dialog, settings)} />
+        <DialogContext value={{ ...props, placedBy }}>
+            <ItemRows items={items} />
         </DialogContext>
     );
+}
+
+function selectionsIn(items: readonly ShownItem[]): ShownParameter[] {
+    return items.flatMap((item) => {
+        if (item.t === "g") return selectionsIn(item.items);
+        return item.parameter.kind === "query" ? [item] : [];
+    });
 }
 
 /** One parameter's setting, and how to change it. */
@@ -470,16 +489,26 @@ function QuantityField(props: ParameterProps): ReactNode {
     const { item } = props;
     const { value, units, set } = useSetting(item.key);
     const [typed, setTyped] = useState<string>();
+    const [before, setBefore] = useState(value);
     const options = evaluateOptions(item.parameter, units);
     const { expression, display, errorMessage } = evaluateExpression(
         typed ?? value,
         options
     );
     const resting = hasHint(item, "SHOW_EXPRESSION") ? expression : display;
-    const submit = () => {
-        if (typed === undefined || errorMessage) return;
+    const type = (text: string) => {
+        setTyped(text);
+        const next = evaluateExpression(text, options);
+        if (!next.errorMessage && next.expression !== value) {
+            set(next.expression);
+        }
+    };
+    const stop = () => {
+        if (!errorMessage) setTyped(undefined);
+    };
+    const undo = () => {
         setTyped(undefined);
-        if (expression !== value) set(expression);
+        if (before !== value) set(before);
     };
     return (
         <Field item={item}>
@@ -491,12 +520,15 @@ function QuantityField(props: ParameterProps): ReactNode {
                 leftSection={
                     hasHint(item, "PLUS_MINUS") ? <Text fz="sm">±</Text> : null
                 }
-                onFocus={(event) => event.currentTarget.select()}
-                onChange={(event) => setTyped(event.currentTarget.value)}
-                onBlur={submit}
+                onFocus={(event) => {
+                    setBefore(value);
+                    event.currentTarget.select();
+                }}
+                onChange={(event) => type(event.currentTarget.value)}
+                onBlur={stop}
                 onKeyDown={(event) => {
                     if (event.key === "Enter") event.currentTarget.blur();
-                    if (event.key === "Escape") setTyped(undefined);
+                    if (event.key === "Escape") undo();
                 }}
             />
         </Field>
@@ -540,17 +572,36 @@ function evaluateOptions(
     }
 }
 
-/** What's picked in the model, which is only there in Onshape. */
+/** What a feature has picked in Onshape. The first is where it goes, which is what the part's mounted on here. */
 function SelectionField(props: ParameterProps): ReactNode {
-    const { parameter } = props.item;
+    const { key, parameter } = props.item;
+    const { mounts, placedBy } = use(DialogContext)!;
+    const isPlace = key === placedBy;
+    if (isPlace && !mounts) return null;
+    const picked = isPlace ? mounts!.map(mountName) : [];
+    const none = isPlace
+        ? m.assemblyViewerMountedOnOrigin()
+        : m.assemblyViewerNoSelection();
     return (
-        <div className={styles.selection}>
-            <Label parameter={parameter} />
-            <Text fz="xs" c={StatusColor.DIMMED}>
-                {m.assemblyViewerSelectionInOnshape()}
+        <div className={styles.field}>
+            {isPlace ? (
+                <span className={styles.label}>
+                    {m.assemblyViewerMountedOn()}
+                </span>
+            ) : (
+                <Label parameter={parameter} />
+            )}
+            <Text component="div" fz="xs" c={StatusColor.DIMMED}>
+                {picked.length > 0
+                    ? picked.map((name) => <div key={name}>{name}</div>)
+                    : none}
             </Text>
         </div>
     );
+}
+
+function mountName({ part, at }: SceneMount): string {
+    return at ? m.assemblyViewerMountedAt({ part, hole: at }) : part;
 }
 
 function ArrayField(props: ParameterProps): ReactNode {

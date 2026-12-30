@@ -41,7 +41,7 @@ import {
     within,
     WORLD
 } from "./frames.ts";
-import { type Geometry, geometryOf } from "./geometry.ts";
+import { type Geometry, geometryOf, LateGeometry } from "./geometry.ts";
 import { energyChainParts, isLink } from "./energy-chains.ts";
 import {
     framesOf,
@@ -254,6 +254,10 @@ interface LoaderOptions {
 }
 
 /** Loads assemblies, keeping each part built for the next time one is read. */
+function letGo({ geometry }: Model): void {
+    if (geometry instanceof LateGeometry) geometry.letGo();
+}
+
 export class Loader {
     private readonly models = new Map<string, Model>();
     /** Those the assembly being loaded is made of. */
@@ -264,6 +268,10 @@ export class Loader {
     readonly operations: Operations;
 
     private readonly isDrawn: boolean;
+    private isTrying = false;
+    /** What the last try built. */
+    private tried = new Set<Model>();
+    private readonly measuredLater = new WeakSet<Solids>();
 
     constructor(
         private readonly library: PartLibrary,
@@ -306,6 +314,48 @@ export class Loader {
             dialog: this.studioDialog(findPart(this.library, part)),
             settings
         };
+    }
+
+    /**
+     * Loads an assembly to look at while a part is changed. What's built for it is only drawn, and is let go of at the
+     * next try unless that uses it too.
+     */
+    tryOut(path: string): Assembly {
+        const last = this.tried;
+        this.tried = new Set();
+        this.isTrying = true;
+        try {
+            return this.load(path);
+        } finally {
+            this.isTrying = false;
+            for (const model of last) {
+                if (this.used.has(model)) {
+                    this.tried.add(model);
+                    continue;
+                }
+                this.models.delete(model.key);
+                letGo(model);
+            }
+        }
+    }
+
+    /** Makes a part that's in it again, and lets go of that. */
+    makeAgain(path: string, id: string): void {
+        const { parts } = this.load(path);
+        const key = parts.find(({ entry }) => entry.id === id)?.model.key;
+        const model = key && this.models.get(key);
+        if (!model) return;
+        this.models.delete(key);
+        try {
+            this.tryOut(path);
+        } finally {
+            const again = this.models.get(key);
+            this.models.set(key, model);
+            if (again) {
+                this.tried.delete(again);
+                letGo(again);
+            }
+        }
     }
 
     load(path: string): Assembly {
@@ -531,6 +581,7 @@ export class Loader {
         if (model === undefined) {
             model = make();
             this.models.set(key, model);
+            if (this.isTrying) this.tried.add(model);
         }
         this.used.add(model);
         return model;
@@ -730,7 +781,7 @@ export class Loader {
                     taps: made.taps
                 };
             } finally {
-                solids.dispose();
+                this.release(solids);
             }
         });
     }
@@ -806,7 +857,7 @@ export class Loader {
                         taps: []
                     };
                 } finally {
-                    run.solids.dispose();
+                    this.release(run.solids);
                 }
             })
         );
@@ -849,6 +900,11 @@ export class Loader {
         });
     }
 
+    /** Frees solids, unless they're still to be measured. */
+    private release(solids: Solids): void {
+        if (!this.measuredLater.has(solids)) solids.dispose();
+    }
+
     /** A model of a solid made by one of the operations, which it's done with after. */
     private modelFrom(
         key: string,
@@ -866,7 +922,7 @@ export class Loader {
                 taps: []
             };
         } finally {
-            solids.dispose();
+            this.release(solids);
         }
     }
 
@@ -894,15 +950,18 @@ export class Loader {
               ? known.color
               : UNKNOWN_COLOR;
         const isMetal = known && known.density > 2500;
+        const drawn = this.isDrawn
+            ? drawnAs(meshSolids(solids, handles, looks, isMetal ? 0.55 : 0))
+            : undefined;
+        const isLater = this.isTrying && drawn?.mesh !== undefined;
+        if (isLater) this.measuredLater.add(solids);
         return {
             material,
             massGrams: known ? volume * known.density * 1000 : undefined,
-            geometry: geometryOf(solids, handles),
-            drawn: this.isDrawn
-                ? drawnAs(
-                      meshSolids(solids, handles, looks, isMetal ? 0.55 : 0)
-                  )
-                : undefined
+            geometry: isLater
+                ? new LateGeometry(solids, handles, drawn.mesh!.bounds)
+                : geometryOf(solids, handles),
+            drawn
         };
     }
 }

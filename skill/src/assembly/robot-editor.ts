@@ -16,7 +16,7 @@ import {
     withPacks
 } from "./robot-files.ts";
 import type { AssemblyScene } from "./scene.ts";
-import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
+import { documentsOf, fileNamer, limitsOf, toScene } from "./to-scene.ts";
 
 /** Where the robot's files are read from. */
 interface Disk {
@@ -47,6 +47,8 @@ export class RobotEditor {
     private readonly known = new Map<string, Uint8Array<ArrayBuffer>>();
     private readonly kept = new Set<string>();
     private robot: Omit<OpenedRobot, "files"> | undefined;
+    /** Each document's in this version, once it's been asked for. */
+    private readonly limits = new Map<string, AssemblyScene["limits"]>();
     /** What {@link saved} is waited for. */
     private pending: { keep: () => void; next: EditedRobot } | undefined;
 
@@ -62,6 +64,7 @@ export class RobotEditor {
     /** Moves to a version of the robot, keeping the parts it has built. */
     open({ version, manifest, source, files }: OpenedRobot): void {
         this.pending = undefined;
+        this.limits.clear();
         this.robot = { version, manifest, source };
         for (const [hash, bytes] of files) {
             if (source.built?.includes(hash)) {
@@ -77,12 +80,19 @@ export class RobotEditor {
         }
     }
 
-    /** A document as it is with an edit, whose parts that aren't published are drawn in it. */
-    preview(edit: PartEdit, file: string): AssemblyScene {
+    /** Makes a part again as it is, so that what's slow only the first time is done before it's changed. */
+    warm({ file, entry }: Pick<PartEdit, "file" | "entry">): void {
+        this.loader.makeAgain(this.documentPath(file), entry);
+    }
+
+    /** A document as it is with some edits, whose parts that aren't published are drawn in it. */
+    preview(edits: readonly PartEdit[], file: string): AssemblyScene {
         const { manifest } = this.opened();
-        return this.withEdit(edit, () => {
-            const assembly = this.loader.load(this.documentPath(file));
-            const scene = toScene(assembly, fileNamer(this.top()));
+        const path = this.documentPath(file);
+        const limits = this.limitsIn(path);
+        return this.withEdits(edits, () => {
+            const assembly = this.loader.tryOut(path);
+            const scene = toScene(assembly, fileNamer(this.top()), limits);
             const places = new Map(
                 assembly.models.flatMap((model) => {
                     const { page, published } = drawnOf(model);
@@ -95,18 +105,44 @@ export class RobotEditor {
         });
     }
 
+    /** A document's limits as it was opened: a part being changed hardly moves them, and they take longer than it does. */
+    private limitsIn(path: string): AssemblyScene["limits"] {
+        if (!this.limits.has(path)) {
+            this.limits.set(path, limitsOf(this.loader.load(path)));
+        }
+        return this.limits.get(path);
+    }
+
     /** The next version, which {@link saved} moves to once it's stored. */
     save(edit: PartEdit, now: Date): EditedRobot {
         const { version, manifest, source } = this.opened();
-        return this.withEdit(edit, (text) => {
+        return this.withEdits([edit], (texts) => {
+            const text = texts.get(this.documentPath(edit.file))!;
             const files = new StoredFiles();
             const top = this.top();
+            const edited = this.documentPath(edit.file);
             const whole = this.loader.load(top);
             const documents = documentsOf(whole, top).map(
                 ({ file, name, path }, i) => {
                     const assembly = i === 0 ? whole : this.loader.load(path);
-                    const scene = toScene(assembly, fileNamer(top));
-                    return { file, name, assembly, scene };
+                    let scene: AssemblyScene | undefined;
+                    return {
+                        file,
+                        name,
+                        assembly,
+                        // Only drawn for one that's changed
+                        get scene() {
+                            return (scene ??= toScene(
+                                assembly,
+                                fileNamer(top)
+                            ));
+                        },
+                        published: assembly.paths.includes(edited)
+                            ? undefined
+                            : manifest.documents.find(
+                                  (each) => each.file === file
+                              )?.scene
+                    };
                 }
             );
             const { scenes, packs, built, keep } = storeRobot(
@@ -114,7 +150,6 @@ export class RobotEditor {
                 files,
                 { packs: manifest.packs ?? [], built: source.built ?? [] }
             );
-            const edited = this.documentPath(edit.file);
             const unchecked = documents.filter(
                 ({ file, assembly: { paths } }) =>
                     paths.includes(edited) ||
@@ -179,6 +214,16 @@ export class RobotEditor {
         return { reports, files: files.byHash };
     }
 
+    /** Checks what a file is in only to have what's found of its parts remembered, which makes the next check a quick one. */
+    learn(file: string): void {
+        const { manifest } = this.opened();
+        const changed = this.documentPath(file);
+        for (const document of manifest.documents) {
+            const assembly = this.loader.load(this.documentPath(document.file));
+            if (assembly.paths.includes(changed)) check(assembly);
+        }
+    }
+
     /** Which of a version's files it hasn't been given. */
     missing({ files, built = [] }: DesignSource): string[] {
         return [
@@ -187,27 +232,32 @@ export class RobotEditor {
         ];
     }
 
-    private withEdit<Value>(
-        edit: PartEdit,
-        make: (text: Uint8Array<ArrayBuffer>) => Value
+    private withEdits<Value>(
+        edits: readonly PartEdit[],
+        make: (texts: ReadonlyMap<string, Uint8Array<ArrayBuffer>>) => Value
     ): Value {
         const { source } = this.opened();
-        const path = this.documentPath(edit.file);
-        const before = this.bytesOf(source.files[this.sourcePath(path)]);
-        const text = new TextEncoder().encode(
-            editedFile(
-                new TextDecoder().decode(before),
+        const savedText = (path: string) =>
+            this.bytesOf(source.files[this.sourcePath(path)]);
+        const texts = new Map<string, Uint8Array<ArrayBuffer>>();
+        for (const edit of edits) {
+            const path = this.documentPath(edit.file);
+            const text = editedFile(
+                new TextDecoder().decode(texts.get(path) ?? savedText(path)),
                 path,
                 edit,
                 this.library,
                 this.loader.operations
-            )
-        );
-        this.disk.write(path, text);
+            );
+            texts.set(path, new TextEncoder().encode(text));
+        }
         try {
-            return make(text);
+            texts.forEach((text, path) => this.disk.write(path, text));
+            return make(texts);
         } finally {
-            this.disk.write(path, before);
+            for (const path of texts.keys()) {
+                this.disk.write(path, savedText(path));
+            }
         }
     }
 

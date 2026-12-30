@@ -13,7 +13,10 @@ import type {
     Dialog,
     DialogSettings
 } from "../../../../../fs/src/cli/dialog.ts";
-import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    SceneMount
+} from "../../../../../skill/src/assembly/scene.ts";
 import { Callout } from "../../../components/callout";
 import { Status } from "../../../lib/status";
 import {
@@ -33,6 +36,8 @@ interface ParametersWindowProps {
     /** Those it was made with. */
     made: DialogSettings;
     units: AssemblyScene["units"];
+    /** What the part is on. */
+    mounts?: readonly SceneMount[];
     /** Absent for whoever can only look. */
     editing?: Pick<PartEditor, "isBuilding" | "isSaving" | "error"> & {
         /** Shows what's set, or what's saved where nothing is. */
@@ -45,7 +50,7 @@ interface ParametersWindowProps {
 
 /** What a part was made with, which whoever can change the robot sets here. */
 export function ParametersWindow(props: ParametersWindowProps): ReactNode {
-    const { name, dialog, made, units, editing } = props;
+    const { name, dialog, made, units, mounts, editing } = props;
     const { onClose, onSaved } = props;
     /** Only what was changed, as someone else can save the rest meanwhile. */
     const [changes, setChanges] = useState<DialogSettings>({});
@@ -100,6 +105,7 @@ export function ParametersWindow(props: ParametersWindowProps): ReactNode {
                     dialog={editing ? dialog : locked}
                     settings={{ ...made, ...changes }}
                     units={units}
+                    mounts={mounts}
                     onChange={change}
                 />
             </ScrollArea.Autosize>

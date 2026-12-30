@@ -122,7 +122,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Parts mount on connectors.** Moving a part moves what's on it, and an agent
   gets far fewer positions wrong.
 - **Overlaps compare meshes shrunk a little.** brepkit's own intersection fails
-  on solids that touch, which bolted parts always do.
+  on solids that touch, which bolted parts always do. What's found of two meshes depends
+  only on them and where they are, so it's remembered by those and nothing else.
 - **Parts move one joint at a time, not by a mate solver.** Every part that moves
   says so, on what it's mounted on, so where it goes is worked out directly, and
   a drag can't pull anything apart. A drag moves the nearest joint, and a picked

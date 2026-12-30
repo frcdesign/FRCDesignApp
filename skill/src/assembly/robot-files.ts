@@ -52,6 +52,8 @@ export interface BuiltDocument {
     name: string;
     assembly: Assembly;
     scene: AssemblyScene;
+    /** Its scene as it's published, where nothing in it has changed. */
+    published?: string;
 }
 
 interface StoredRobot {
@@ -78,7 +80,6 @@ export function storeRobot(
     const before: typeof published = isScattered
         ? { packs: [], built: [] }
         : published;
-    const scenes = documents.map(({ scene }) => scene);
     const models = modelsOf(documents);
     const places = new Map<PageMesh, PublishedMesh>();
     for (const model of models) {
@@ -87,7 +88,14 @@ export function storeRobot(
             places.set(page, published);
         }
     }
-    const added = packsOf(scenes, places).map((meshes) => {
+    const isAsPublished = ({ assembly, published }: BuiltDocument) =>
+        published !== undefined &&
+        assembly.models.every((model) => places.has(drawnOf(model).page));
+    const kept = documents.map((each) =>
+        isAsPublished(each) ? each.published : undefined
+    );
+    const drawn = documents.flatMap((each, i) => (kept[i] ? [] : [each.scene]));
+    const added = packsOf(drawn, places).map((meshes) => {
         const pack = files.add(packMeshes(meshes));
         meshes.forEach((mesh, at) => places.set(mesh, { pack, at }));
         return pack;
@@ -111,16 +119,17 @@ export function storeRobot(
                   )
               )
             : undefined;
-    const kept = new Set(
+    const builtBefore = new Set(
         models.filter(isBuilt).map(({ drawn }) => drawn!.builtIn)
     );
     return {
-        scenes: scenes.map((scene) =>
-            files.addJson(withPacks(scene, places, packs))
+        scenes: documents.map(
+            (each, i) =>
+                kept[i] ?? files.addJson(withPacks(each.scene, places, packs))
         ),
         packs,
         built: [
-            ...before.built.filter((each) => kept.has(each)),
+            ...before.built.filter((each) => builtBefore.has(each)),
             ...(builtIn ? [builtIn] : [])
         ],
         keep: () => {
