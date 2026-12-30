@@ -19,7 +19,7 @@ import {
     type NewDesignComment,
     type DesignManifest
 } from "./contract";
-import { deleteObjects } from "./files";
+import { deleteWithPrefix } from "./files";
 import {
     designCommenters,
     designCommentMessages,
@@ -260,15 +260,7 @@ export async function deletePictures(
     bucket: R2Bucket,
     designId: string
 ): Promise<void> {
-    const prefix = picturePrefix(designId);
-    let cursor: string | undefined;
-    const keys: string[] = [];
-    do {
-        const listed = await bucket.list({ prefix, cursor });
-        keys.push(...listed.objects.map(({ key }) => key));
-        cursor = listed.truncated ? listed.cursor : undefined;
-    } while (cursor);
-    await deleteObjects(bucket, keys);
+    await deleteWithPrefix(bucket, picturePrefix(designId));
 }
 
 function toPng(base64: string): Uint8Array<ArrayBuffer> {
