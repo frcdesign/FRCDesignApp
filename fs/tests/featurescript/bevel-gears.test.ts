@@ -38,8 +38,8 @@ it.each([...SHAPES].map((record) => [record.part.partNumber, record] as const))(
     expect(Math.abs((hi[2] - lo[2]) / INCH - measured.height)).toBeLessThan(0.002);
     expect(Math.abs(model.solids.volume(solid).volume / INCH ** 3 / measured.volume - 1)).toBeLessThan(0.02);
 
-    const { name, vendor, material } = record.manifest();
+    const { name, vendor, material, partNumber: listed } = record.manifest();
     const part = (metadata(model) as { parts: { mass: number }[] }).parts[0]!;
-    expect(part).toMatchObject({ name, vendor, material, partNumber });
+    expect(part).toMatchObject({ name, vendor, material, partNumber: listed });
     if (record.part.pounds !== undefined) expect(part.mass).toBeCloseTo(record.part.pounds * 0.45359237, 6);
 }, 180_000);

@@ -14,7 +14,7 @@ Unreleased. It's a part set (see docs/featurescripts/parts.md) for FRCDesignLib'
   module gear on 3/4 in. round.
 - AndyMark: am-4869, its 20T 3/8 in. hex gear; am-2620 and am-2621, its 2:1 pair; and its miter gears am-3772 and
   am-3776. FRCDesignLib calls am-4869 1.25 module; AndyMark's page and STEP file make it 1.5 module (30 mm pitch
-  diameter), which it is here.
+  diameter), which it is here. The other four are discontinued, and their part numbers say so.
 - The Thrifty Bot: its v1 15T and 45T 1.25 module pair (TTB-S-015, TTB-S-016), and its v2 pair (TTB-S-08, TTB-S-07) from
   Thrifty Swerve's STEP file. Both 15Ts have a 3/8 in. rounded hex bore (0.202 in. to its corners), where FRCDesignLib says
   3/8 in. hex.

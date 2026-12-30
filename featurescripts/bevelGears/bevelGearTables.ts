@@ -13,7 +13,7 @@ import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/c
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields as fields, type Key, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
-import { productPages } from "../../fs/src/cli/stores.ts";
+import { discontinuedParts, productPages } from "../../fs/src/cli/stores.ts";
 import { Enum, inch, number, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, type VendorId, VENDORS } from "../../fs/src/cli/vendors.ts";
 import { dirname, join } from "../../fs/src/util/path.ts";
@@ -139,10 +139,12 @@ const PARTS = new KeyMap<Key, Listing>(
 );
 if (PARTS.size !== CATALOG.length) throw new Error("Two bevel gears have the same options");
 
+const isDiscontinued = discontinuedParts(definitionFiles(), dirname(FOLDER));
+
 const propertiesOf = ({ vendor, partNumber, title, url }: Listing) => ({
     name: title,
     vendor: VENDORS[vendor].company,
-    partNumber,
+    partNumber: `${partNumber}${isDiscontinued(vendor, partNumber) ? " (Discontinued)" : ""}`,
     url: url ?? productPage(vendor, partNumber)!
 });
 
