@@ -161,7 +161,8 @@
         {
           "values": {
             "vendor": "WCP",
-            "bore": "ROUND_0_159"
+            "bore": "ROUND_0_159",
+            "outside": "HXL"
           },
           "name": ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)",
           "vendor": "West Coast Products",
@@ -217,6 +218,42 @@
           "partNumber": "WCP-2015",
           "material": "Aluminum - 7075",
           "url": "https://wcproducts.com/products/wcp-2015"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "ROUND_0_159",
+            "outside": "SPLINE_XL"
+          },
+          "name": ".159\" ID x SplineXL OD MotionX Hub (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1122",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-1122"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "outside": "SPLINE_XL"
+          },
+          "name": "1/2\" Hex ID x SplineXL OD MotionX Hub (Aluminum, #10-32 Tapped)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1124",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-1124"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "outside": "ROUND_1_1_8"
+          },
+          "name": "1/2\" Hex ID x 1-1/8\" OD MotionX Hub (Aluminum, #10-32 Clearance)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1388",
+          "material": "Aluminum - 7075",
+          "url": "https://wcproducts.com/products/wcp-1388"
         }
       ]
     },
