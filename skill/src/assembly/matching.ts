@@ -14,6 +14,9 @@ export interface Named {
 const EXTRA =
     /^(simplified|simple|block|assembly|assy|model|mockup|placeholder|shrinkwrap|full|default|configurable|config|copy|rev\d*|v\d+|\d{1,2}|inch|in|mm|the|for|of|and|with|part)$/;
 
+/** Says a shape is only one piece of what it's named after. */
+const PIECE = /\b(pcba?|board|housing|enclosure|cover|case|shell)\b/gi;
+
 /** What names leave in that a description of the library's doesn't have. */
 const FILLER = /^(cap|bolt|hex|drive|lg|chain|thread|no|rev\d*)$/i;
 
@@ -30,7 +33,8 @@ export class Matcher {
             library.parts
         )) {
             for (const record of records) {
-                const isDevice = isBlock || set === "Electronics";
+                const isDevice =
+                    isBlock || set === "Electronics" || set === "Sensors";
                 const named = { part, record, isDevice };
                 // AndyMark's end in a color their CAD leaves out, and some in a note
                 const number = record.partNumber
@@ -74,6 +78,22 @@ export class Matcher {
         return this.devices
             .filter((device) => words.every((word) => device.words.has(word)))
             .map(({ named }) => named);
+    }
+
+    /** What a piece named so could be one of: a device, or what its number's start is, as in `WCP-0897-001`. */
+    wholes(name: string): Named[] {
+        const whole = name.replace(/\b([a-z]{2,4}-\d{4})-\d{3}\b/i, "$1");
+        const found =
+            whole === name
+                ? this.devicesCalled(name.replace(PIECE, " "))
+                : this.named(whole);
+        // A detailed model over an outline of the same thing
+        const [detailed, outlines] = [true, false].map((isNumbered) =>
+            found.filter(
+                ({ record }) => Boolean(record.partNumber) === isNumbered
+            )
+        );
+        return [...detailed, ...outlines];
     }
 
     /**

@@ -159,6 +159,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An imported part is the library's when its name or part number is, and its shape fits.** Other CAD draws the same part in its
   own axes and detail, so the shape is fitted, not compared: a name alone would put a wrong part in, and shape alone would
   guess. One that doesn't fit stays as it was drawn.
+- **A hex spacer is the one thing known by shape alone**, since nothing else is a plain round with a hex through it, and CAD
+  names them by their length or not at all.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks.
 - **A motor is checked by its weight alone.** What holding something up takes is

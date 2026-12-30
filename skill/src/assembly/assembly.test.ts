@@ -6954,6 +6954,92 @@ describe("a STEP file of a whole assembly", () => {
         expect(back).toMatchObject({ parts: 2, fromLibrary: 2 });
     });
 
+    it("knows pulleys made to order, and belts to buy", () => {
+        const pulley = (teeth: string, at: number[]) => ({
+            part: "customPulleys/customPulley",
+            choices: { teeth, boreType: "HEX_1_2_IN" },
+            at
+        });
+        const from = saveAs(
+            "Drive Belt",
+            {
+                Pulley: pulley("28", [0, 0, 0]),
+                "Other Pulley": pulley("28", [3, 0, 0])
+            },
+            {
+                runs: {
+                    "59t HTD Belt": {
+                        type: "belt",
+                        around: ["Pulley", "Other Pulley"]
+                    }
+                }
+            }
+        );
+        const { file } = exported(from);
+        const back = imported(file, "drive-belt");
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(Object.values(parts)).toMatchObject([
+            {
+                part: "customPulleys/customPulley",
+                choices: { teeth: "28", beltWidth: "_9_MM" }
+            },
+            { part: "customPulleys/customPulley" },
+            { buy: { name: "59T 5mm HTD Belt, 9 mm wide" } }
+        ]);
+    });
+
+    it("puts a device's loose pieces back together, and leaves one that others name", () => {
+        const { geometry } = loader.modelOf({
+            part: "sensors/pigeon",
+            choices: {}
+        })!;
+        const [low, high] = geometry.bounds.map((corner) =>
+            corner.map((each) => each / 25.4)
+        );
+        const size = low.map((each, i) => high[i] - each);
+        const slab = (share: number, at: number[]) => ({
+            shape: "box",
+            size: [size[0], size[1], size[2] * share],
+            at
+        });
+        const loose = {
+            "Pigeon PCB": slab(0.4, [0, 0, 0]),
+            "Top Housing": slab(0.6, [0, 0, size[2] * 0.4]),
+            Far: slab(0.3, [20, 0, 0])
+        };
+        const { file } = exported(saveAs("Loose", loose));
+        const back = imported(file, "loose");
+        const { fits } = swaps(loader, library, back.file, {
+            isApplied: true
+        });
+        expect(fits).toMatchObject([
+            {
+                parts: ["Pigeon PCB", "Top Housing"],
+                to: { part: "sensors/pigeon" },
+                isInPieces: true
+            }
+        ]);
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(Object.keys(parts)).toEqual(["Pigeon PCB", "Far"]);
+
+        const named = imported(file, "loose-named");
+        const text = readFileSync(named.file, "utf-8");
+        writeFileSync(
+            named.file,
+            text.replace(
+                /"parts": \{/,
+                `$& "Post": {"shape": "box", "size": [1, 1, 1], "on": "Top Housing"},`
+            )
+        );
+        expect(
+            swaps(loader, library, named.file, { isApplied: true }).left
+        ).toEqual(["Pigeon PCB"]);
+    });
+
     it("lists the parts to swap, and swaps them where they are", () => {
         const from = saveAs("Kit", {
             Plate,

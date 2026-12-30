@@ -4,7 +4,12 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { format } from "../format.ts";
 import { type PartLibrary, PartsError } from "../library.ts";
-import { type AssemblyFile, type PartEntry, type Units } from "./file.ts";
+import {
+    type AssemblyFile,
+    type Bought,
+    type PartEntry,
+    type Units
+} from "./file.ts";
 import {
     type Frame,
     norm,
@@ -16,6 +21,7 @@ import {
 } from "./frames.ts";
 import { type Geometry, geometryOf, together } from "./geometry.ts";
 import type { Loader } from "./load.ts";
+import { boughtBelt } from "./made-to-size.ts";
 import { Recognizer } from "./recognize.ts";
 import { MM_IN } from "./shapes.ts";
 import {
@@ -218,6 +224,7 @@ class Import {
         }
         const text = this.fileOf(product);
         const solids = new Solids();
+        let buy: Bought | undefined;
         try {
             const handles = solids.fromStep(readable(text));
             if (!handles.every((handle) => isDrawable(solids, handle))) {
@@ -228,6 +235,7 @@ class Import {
                 (known ??= geometryOf(solids, handles, ROUGHLY));
             const own = this.recognizer.part(name, color, shape);
             if (own) return { ...own, isLibrary: true };
+            buy = boughtBelt(name, shape());
         } catch {
             this.asBoxes.push(name);
             const mm = this.step.millimeters(context!);
@@ -237,7 +245,7 @@ class Import {
         }
         const path = this.pathFor("step", name || "Part", ".step");
         this.files.set(path, text);
-        const entry = { step: `step/${basename(path)}`, color };
+        const entry = { step: `step/${basename(path)}`, color, buy };
         return { entry, by: WORLD, isLibrary: false };
     }
 

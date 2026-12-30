@@ -4,6 +4,7 @@ import { Fitter } from "./fit.ts";
 import { type Frame, norm, sub, type Vec3, within, WORLD } from "./frames.ts";
 import type { Geometry } from "./geometry.ts";
 import type { Loader } from "./load.ts";
+import { madeToSize } from "./made-to-size.ts";
 import { Matcher, type Named } from "./matching.ts";
 
 export interface Recognized {
@@ -20,7 +21,7 @@ export class Recognizer {
 
     constructor(
         private readonly loader: Loader,
-        library: PartLibrary
+        private readonly library: PartLibrary
     ) {
         this.matcher = new Matcher(library);
     }
@@ -36,7 +37,13 @@ export class Recognizer {
         return (
             libraryPart(this.loader, this.matcher.named(name), own, shape) ??
             this.device(name, shape) ??
-            libraryPart(this.loader, isWhole ? named : [], own, shape)
+            libraryPart(this.loader, isWhole ? named : [], own, shape) ??
+            libraryPart(
+                this.loader,
+                madeToSize(this.library, own, shape()),
+                own,
+                shape
+            )
         );
     }
 
@@ -45,8 +52,16 @@ export class Recognizer {
         name: string,
         shape: () => Geometry | undefined
     ): Recognized | undefined {
-        const devices = this.matcher.devicesCalled(name);
-        return libraryPart(this.loader, devices, { name }, shape, true);
+        return this.fitted(this.matcher.devicesCalled(name), name, shape);
+    }
+
+    /** Whichever of these is about the shape's outline. */
+    fitted(
+        named: readonly Named[],
+        name: string,
+        shape: () => Geometry | undefined
+    ): Recognized | undefined {
+        return libraryPart(this.loader, named, { name }, shape, true);
     }
 }
 

@@ -122,9 +122,11 @@ number that a shape doesn't:
 1. `assembly swaps <file>` looks through it and every assembly inside. `fits` are the library's by name and shape. One with
    `isOutline` was only a block of it, such as a simplified PDH, so its place is close, and not exact.
 2. Show the person `fits`, then add `--apply`. Each part keeps its name and place. Any in `left` has others mounted on it: do that one by hand.
+   With `isInPieces`, `parts` were loose pieces of one device, which takes their place. `belts` stay as drawn, and `--apply`
+   writes what to buy. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
 3. `maybe` are named like something in the library, but aren't its shape: an older version, another vendor's, or a part drawn
    wrong. Ask the person which it is. Then `assembly swap <file> "<part>" <part number>` swaps it and every copy. When
-   `isPlacedByShape` is false, it only knew where the middle was, so `show` it and turn it.
+   it's in several pieces, name the rest with `--with "<part>"`, each on its own. When `isPlacedByShape` is false, it only knew where the middle was, so `show` it and turn it.
 4. `unknown` are mostly the team's own plates and prints. Ask what a few of the biggest are and name them. Look for one that's
    bought with `find`.
 5. Take `"imported": true` out of the file once the person agrees it's clean. That's what clears "Needs cleanup" when it's
