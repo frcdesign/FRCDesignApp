@@ -25,8 +25,8 @@ const PLACE = transform(vector(12.7, -12.7, 3.175) * millimeter);
 const CENTER = [-66.675, 66.675];
 const AXLE_HEIGHT = -44.45;
 // Its heights: its plate, over its turret's, then its motors' seat and its top
-const PAD_BOTTOM = -3.175;
-const PLATE_TOP = 4.7625;
+const PAD_FACE = -3.175;
+const PLATE_FACE = 4.7625;
 const SEAT = 21.43125;
 const TOP = 55.5625;
 const CAP_TOP = 57.94375;
@@ -72,7 +72,7 @@ export function buildMk5n(context is Context, id is Id, definition is map)
         if (definition.lPlate != SdsLPlate.ABOVE_FRAME)
         {
             // Its standoff or corner block stops short of the plate, where the block MK5n's is thicker
-            buildPiece(context, id + "collar", LIGHT_GRAY, [[tube([-12.7, 12.7, PAD_BOTTOM - 0.1], Z_DIRECTION, 6, 9.4, 0.15 - PAD_BOTTOM)]], millimeter);
+            buildPiece(context, id + "collar", LIGHT_GRAY, [[tube([-12.7, 12.7, PAD_FACE - 0.1], Z_DIRECTION, 6, 9.4, 0.15 - PAD_FACE)]], millimeter);
         }
     }
     opTransform(context, id + "place", { "bodies" : solidsOf(id), "transform" : PLACE });
@@ -173,17 +173,17 @@ function buildPlate(context is Context, id is Id, side is function)
     const along = [-152.4, -139.7, -127, -114.3, -101.6, -38.1, -25.4];
     const holes = concatenateArrays([[[-12.7, 12.7]], mapArray(along, x => [x, 12.7]), mapArray(along, x => [-12.7, -x])]);
     buildPiece(context, id, LIGHT_GRAY, [
-                side([prism(Z_DIRECTION, 0, PLATE_TOP, [outline]), prism(Z_DIRECTION, PAD_BOTTOM, 0, [pad])]),
+                side([prism(Z_DIRECTION, 0, PLATE_FACE, [outline]), prism(Z_DIRECTION, PAD_FACE, 0, [pad])]),
                 side([
-                        prism(Z_DIRECTION, PAD_BOTTOM - 1, 3.24, pockets),
-                        cylinder(Z_DIRECTION, CENTER, 101.6, PAD_BOTTOM - 1, -PAD_BOTTOM),
-                        cylinder(Z_DIRECTION, CENTER, 96, PAD_BOTTOM - 1, PLATE_TOP + 1),
-                        prism(Z_DIRECTION, PAD_BOTTOM - 1, PLATE_TOP + 1, mapArray(holes, center => circle(center, 4.04)))
+                        prism(Z_DIRECTION, PAD_FACE - 1, 3.24, pockets),
+                        cylinder(Z_DIRECTION, CENTER, 101.6, PAD_FACE - 1, -PAD_FACE),
+                        cylinder(Z_DIRECTION, CENTER, 96, PAD_FACE - 1, PLATE_FACE + 1),
+                        prism(Z_DIRECTION, PAD_FACE - 1, PLATE_FACE + 1, mapArray(holes, center => circle(center, 4.04)))
                     ])
             ], millimeter);
     buildPiece(context, id + "screws", SCREW_BLACK, [
-                side(mapArray(PLATE_SCREWS, center => turned(append(center, PAD_BOTTOM + 0.05), -Z_DIRECTION, [[0, 0], [4.58, 0], [4.58, 0.45], [2.6, 2.6], [0, 2.6]]))),
-                side(mapArray(PLATE_SCREWS, center => hexSocket(append(center, PAD_BOTTOM), -Z_DIRECTION, 3.18, 2.6, 1.6)))
+                side(mapArray(PLATE_SCREWS, center => turned(append(center, PAD_FACE + 0.05), -Z_DIRECTION, [[0, 0], [4.58, 0], [4.58, 0.45], [2.6, 2.6], [0, 2.6]]))),
+                side(mapArray(PLATE_SCREWS, center => hexSocket(append(center, PAD_FACE), -Z_DIRECTION, 3.18, 2.6, 1.6)))
             ], millimeter);
 }
 
@@ -193,10 +193,10 @@ function buildHousing(context is Context, id is Id, side is function, flipped is
     const walls = hullOf([[CENTER[0], CENTER[1], 41.275], [DRIVE[0], DRIVE[1], 30.048], [STEER[0], STEER[1], 22], [-118.237, 34.163, 8.763]], flipped);
     const rimHeight = TOP - 7.0612;
     const lean = 2 * degree;
-    const inset = (rimHeight - PLATE_TOP) * tan(lean);
+    const inset = (rimHeight - PLATE_FACE) * tan(lean);
     const rim = hullOf([[CENTER[0], CENTER[1], 41.275 - inset], [DRIVE[0], DRIVE[1], 30.048 - inset], [STEER[0], STEER[1], 22 - inset], [-118.237, 34.163, 8.763 - inset]], flipped);
     const origin = zeroVector(3) * meter;
-    extrudeLeaning(context, id + "walls", origin, walls, (PLATE_TOP - 0.1) * millimeter, rimHeight * millimeter, lean);
+    extrudeLeaning(context, id + "walls", origin, walls, (PLATE_FACE - 0.1) * millimeter, rimHeight * millimeter, lean);
     extrudeLeaning(context, id + "rim", origin, rim, rimHeight * millimeter, TOP * millimeter, 45 * degree);
     extrudeTurret(context, id + "turret", origin);
 
@@ -277,8 +277,8 @@ function buildTurret(context is Context, id is Id, side is function)
     buildPiece(context, id + "bearing", STANDARD_COLORS[StandardColor.ANDYMARK_ALUMINUM_GEARS], [[tube(append(CENTER, -2.67), Z_DIRECTION, 89, 101.7, 5.85)]], millimeter);
     // Hollow over the wheel, between where its forks bolt on
     buildPiece(context, id + "ring", LIGHT_GRAY, [
-                [cylinder(Z_DIRECTION, CENTER, 89.2, PAD_BOTTOM, PLATE_TOP)],
-                [prism(Z_DIRECTION, PAD_BOTTOM - 1, PLATE_TOP + 1, [[[-36.2, 37.67, CENTER[0], 24.765], [-36.2, 95.68], [-100.49, 91.45, CENTER[0], 108.585], [-100.49, 41.9]]])]
+                [cylinder(Z_DIRECTION, CENTER, 89.2, PAD_FACE, PLATE_FACE)],
+                [prism(Z_DIRECTION, PAD_FACE - 1, PLATE_FACE + 1, [[[-36.2, 37.67, CENTER[0], 24.765], [-36.2, 95.68], [-100.49, 91.45, CENTER[0], 108.585], [-100.49, 41.9]]])]
             ], millimeter);
 }
 
@@ -287,7 +287,7 @@ function buildSteerFork(context is Context, id is Id)
 {
     const inner = -34.6;
     buildPiece(context, id + "arm", LIGHT_GRAY, [[
-                    prism(Z_DIRECTION, -70.64, PAD_BOTTOM + 0.1, [[[inner, 40.9], [-28.16, 40.9], [-28.16, 92.45, -20.32, CENTER[1]], [inner, 92.45]]])
+                    prism(Z_DIRECTION, -70.64, PAD_FACE + 0.1, [[[inner, 40.9], [-28.16, 40.9], [-28.16, 92.45, -20.32, CENTER[1]], [inner, 92.45]]])
                 ]], millimeter);
     carve(context, id + "carve", solidsOf(id + "arm"), [
                     // Outside slopes in to its round end
@@ -320,7 +320,7 @@ function buildSteerFork(context is Context, id is Id)
 function buildFarFork(context is Context, id is Id)
 {
     const mirrorY = loop => mapArray(loop, point => [2 * CENTER[1] - point[0], point[1]]);
-    const edge = [[41.28, PAD_BOTTOM + 0.1], [41.28, -9.5], [47.6, -20.9], [58.6, -44], [60.3, -48.6], [CENTER[1], -52.4]];
+    const edge = [[41.28, PAD_FACE + 0.1], [41.28, -9.5], [47.6, -20.9], [58.6, -44], [60.3, -48.6], [CENTER[1], -52.4]];
     const headRoom = [[40, -20.9], [57.4, -20.9], [62.6, -44], [40, -44]];
     const pads = mapArray([53.2, 80.15], y => [y, -13]);
     buildPiece(context, id + "arm", LIGHT_GRAY, [[

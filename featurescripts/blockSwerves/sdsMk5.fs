@@ -27,16 +27,16 @@ const TOWARD_CORNER = vector(1, -1, 0) / sqrt(2);
 
 // The plate on the frame, and its pad inside the frame's corner
 export const PAD_BOTTOM = -0.125 * inch;
-export const PLATE_TOP = 0.1875 * inch;
+const PLATE_TOP = 0.1875 * inch;
 const SCREW_HOLE_RADIUS = 0.0795 * inch;
 // Along the frame rail on y; the other rail's are their mirror images
 const FRAME_HOLES = [-6, -5.5, -5, -4.5, -4, -1.5, -1];
 
-export const HOUSING_TOP = 2.1875 * inch;
+const HOUSING_TOP = 2.1875 * inch;
 const HOUSING_DRAFT = 2 * degree;
 const HOUSING_RIM = 0.278 * inch;
 // Motors mount to the underside of the housing over them
-export const MOTOR_FACE = 0.84375 * inch;
+const MOTOR_FACE = 0.84375 * inch;
 
 const TURRET_RADIUS = 2.25 * inch;
 const TURRET_TOP = 1.1875 * inch;
@@ -445,7 +445,7 @@ export function extrudeLPlate(context is Context, id is Id, module is map, lPlat
 }
 
 // SDS's block filling the frame's corner from `bottom` up, tapped in both sides
-export function extrudeCornerBlock(context is Context, id is Id, origin is Vector, bottom is ValueWithUnits)
+function extrudeCornerBlock(context is Context, id is Id, origin is Vector, bottom is ValueWithUnits)
 {
     const half = [
             vector(-CORNER_BLOCK_WIDTH, CORNER_BLOCK_WIDTH),

@@ -24,7 +24,7 @@ export const buildRoboRio = function(context is Context, id is Id)
             ];
         // SPI and MXP, each with a key's gap in a wall
         const boxes = [[[39, 47.3], [48.5, 68]], [[-25.5, -33.9], [26.1, -24.1]]];
-        const pocket = (box, inset) => rectangle([box[0][0] + inset, box[0][1] + inset], [box[1][0] - inset, box[1][1] - inset]);
+        const pocket = (bay, inset) => rectangle([bay[0][0] + inset, bay[0][1] + inset], [bay[1][0] - inset, bay[1][1] - inset]);
         const status = [57, 52, 44.5, 39.4, 34.4, 27];
         const buttons = [44.8, 54.9];
 
@@ -56,8 +56,8 @@ export const buildRoboRio = function(context is Context, id is Id)
         const up = solid => { "at" : WORLD_COORD_SYSTEM, "solid" : solid };
         cutPorts(context, id + "pockets", housing, [
                     up(prism(Z_DIRECTION, BOARD, 40, concatenateArrays([
-                                        mapArray(headers, box => pocket(box, 0)),
-                                        mapArray(boxes, box => pocket(box, PORT_WALL)),
+                                        mapArray(headers, bay => pocket(bay, 0)),
+                                        mapArray(boxes, bay => pocket(bay, PORT_WALL)),
                                         // CAN and power
                                         [rectangle([-68.6, 47.8], [-59.7, 55.8]), rectangle([-47.3, 50.2], [-39.6, 67.9])]
                                     ]))),
@@ -78,9 +78,9 @@ export const buildRoboRio = function(context is Context, id is Id)
 
         // The circuit board, and the headers' bases on it
         buildPiece(context, id + "board", STANDARD_COLORS[StandardColor.BLUE_NITRILE], [[
-                    prism(Z_DIRECTION, BOARD - 0.5, BOARD + 0.1, mapArray(headers, box => pocket(box, -PORT_WALL)))
+                    prism(Z_DIRECTION, BOARD - 0.5, BOARD + 0.1, mapArray(headers, bay => pocket(bay, -PORT_WALL)))
                 ]], millimeter);
-        const bases = mapArray(headers, box => pocket(box, 0.7));
+        const bases = mapArray(headers, bay => pocket(bay, 0.7));
         buildPiece(context, id + "headers", DARK, [[prism(Z_DIRECTION, BOARD, HEADER, bases)]], millimeter);
         const TRIPLE = 3 * HEADER_PITCH;
         buildPins(context, id + "pins", HEADER - 0.1, PIN_TOP, concatenateArrays([
@@ -93,8 +93,8 @@ export const buildRoboRio = function(context is Context, id is Id)
                         grid(spread(16.55, 4, TRIPLE), spread(-63.2, 3, HEADER_PITCH))
                     ]));
 
-        buildPiece(context, id + "boxes", DARK, [[prism(Z_DIRECTION, BOARD - 0.5, TOP - 0.4, mapArray(boxes, box => pocket(box, 0)))],
-                    [prism(Z_DIRECTION, BOARD + 1.5, TOP + 1, mapArray(boxes, box => pocket(box, 1.1)))]], millimeter);
+        buildPiece(context, id + "boxes", DARK, [[prism(Z_DIRECTION, BOARD - 0.5, TOP - 0.4, mapArray(boxes, bay => pocket(bay, 0)))],
+                    [prism(Z_DIRECTION, BOARD + 1.5, TOP + 1, mapArray(boxes, bay => pocket(bay, 1.1)))]], millimeter);
         buildPins(context, id + "boxPins", BOARD + 1.4, PIN_TOP, concatenateArrays([
                         grid(spread(43.75, 2, HEADER_PITCH), spread(57.7, 5, HEADER_PITCH)),
                         grid(spread(0.3, 17, HEADER_PITCH), spread(-29, 2, HEADER_PITCH))
