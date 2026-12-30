@@ -1,6 +1,7 @@
 import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
 import { categoryOf, isSpringStrip, modificationOf } from "./category.ts";
+import { CHAIN_STOCK } from "./energy-chain-stock.ts";
 import { isLaterLink, isLink } from "./energy-chains.ts";
 import type { Units } from "./file.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
@@ -224,7 +225,28 @@ export function billOfMaterials(assembly: Assembly): Bill {
     };
 }
 
-/** The tube, shaft and nut strip every word describes, to cut to length. Lengths are in inches, as they're sold. */
+/** The energy chains every word describes. In inches, as the rest of `stock` is. */
+function energyChainList(sought: readonly string[]): object[] {
+    const inches = (mm: number) => round(mm / MM_IN.in, 4);
+    return CHAIN_STOCK.filter(({ vendor, partNumber, name }) => {
+        const text = `energy chain ${vendor} ${partNumber} ${name}`;
+        return sought.every((word) => text.toLowerCase().includes(word));
+    }).map((chain) => ({
+        stock: chain.partNumber,
+        shape: "energyChain",
+        name: chain.name,
+        vendor: chain.vendor,
+        size: chain.size.map(inches),
+        inside: chain.inside.map(inches),
+        bend: inches(chain.bend),
+        pitch: inches(chain.pitch),
+        soldLinks: chain.soldLinks,
+        brackets: chain.brackets,
+        massGramsPerLink: chain.gramsPerLink && round(chain.gramsPerLink, 2)
+    }));
+}
+
+/** The tube, shaft, nut strip and energy chain every word describes, to cut to length. Lengths are in inches, as they're sold. */
 export function stockList(stock: readonly Stock[], words: string): object {
     const sought = words.toLowerCase().split(/\s+/).filter(Boolean);
     const found = stock.filter(({ kind, name, partNumber, material }) => {
@@ -233,21 +255,26 @@ export function stockList(stock: readonly Stock[], words: string): object {
     });
     return {
         units: "in",
-        stock: found.map(
-            ({ kind, name, partNumber, material, lengthMm, tube }) => ({
-                stock: partNumber,
-                shape: kind,
-                name,
-                material,
-                soldLength: round(lengthMm / MM_IN.in, 2),
-                ...(tube && {
-                    size: tube.size.map((side) => round(side / MM_IN.in, 3)),
-                    ...(tube.wall && {
-                        wall: round(tube.wall / MM_IN.in, 4),
-                        isPrepunched: tube.rows.length > 0
+        stock: [
+            ...energyChainList(sought),
+            ...found.map(
+                ({ kind, name, partNumber, material, lengthMm, tube }) => ({
+                    stock: partNumber,
+                    shape: kind,
+                    name,
+                    material,
+                    soldLength: round(lengthMm / MM_IN.in, 2),
+                    ...(tube && {
+                        size: tube.size.map((side) =>
+                            round(side / MM_IN.in, 3)
+                        ),
+                        ...(tube.wall && {
+                            wall: round(tube.wall / MM_IN.in, 4),
+                            isPrepunched: tube.rows.length > 0
+                        })
                     })
                 })
-            })
-        )
+            )
+        ]
     };
 }

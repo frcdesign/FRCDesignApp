@@ -39,7 +39,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `list`                             | Every kind of part                                                |
 | `find <words>`                     | Parts matching every word, and each vendor's part number for them |
 | `options <part> [INPUT=OPTION...]` | What's left to choose, given the choices so far                   |
-| `stock [words]`                    | Tube, shaft and nut strip that's cut to length, by part number    |
+| `stock [words]`                    | Tube, shaft, nut strip and energy chain, by part number           |
 | `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
 | `get <part number>`                | The same, for a vendor's part number                              |
 | `gearing <gears, belt or chain>`   | Pairs sold for a ratio, and how far apart they go                 |
@@ -50,6 +50,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly sweep <file>`            | What hits on the way from one pose to another                     |
 | `assembly shafts <file>`           | What's on each shaft in order, and the room its spacers fill      |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it          |
+| `assembly energy-chains <file>`    | Imported solids that are energy chains, and how to make them move |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |
 | `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one       |
 | `assembly show <file>`             | A picture of it, and where each part is                           |

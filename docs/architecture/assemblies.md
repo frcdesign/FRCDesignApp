@@ -145,6 +145,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An energy chain is laid out, not simulated**: straight, half a turn, and
   straight, between ends that slide past each other. One that twists or goes to
   an arm isn't drawn.
+- **Energy chains are a list in the code** (`energy-chain-stock.ts`), not a part set. Nobody needs one in Onshape, and a
+  link's shape follows from its sizes. An imported one is only named where its size is one that's sold, and is never
+  swapped by itself, since what its ends are on isn't in a STEP file.
 - **STEP both ways, not Onshape's API.** It works offline, for every CAD program, and takes none of
   anyone's API calls. What it costs is mates, configurations and part numbers.
 - **We write and take apart STEP's structure ourselves.** brepkit reads and writes solids, and places none. A file is
