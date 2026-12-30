@@ -371,7 +371,8 @@
             "choices": {
                 "inputKit": "STANDARD",
                 "stages": "STAGES_2",
-                "output": "HEX_BORE"
+                "output": "HEX_BORE",
+                "motor": "NONE"
             },
             "at": [-7, -2.7434, 1.3937],
             "zAxis": [-1, 0, 0],
@@ -878,7 +879,8 @@
             "choices": {
                 "inputKit": "STANDARD",
                 "stages": "STAGES_2",
-                "output": "HEX_BORE"
+                "output": "HEX_BORE",
+                "motor": "NONE"
             },
             "at": [7, -2.7434, 1.3937],
             "zAxis": [1, 0, 0],
