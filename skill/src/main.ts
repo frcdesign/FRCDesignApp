@@ -28,6 +28,7 @@ import {
 import { answerOf, listen, lookAt } from "./assembly/answering.ts";
 import { check, drives, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
+import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -78,6 +79,7 @@ const USAGE = `Usage:
   parts assembly drives <file>
   parts assembly sweep <file>
   parts assembly shafts <file> [shaft] [--fill]
+  parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
   parts proven [topic]
@@ -171,6 +173,7 @@ const MEASURING = [
     "drives",
     "sweep",
     "shafts",
+    "joints",
     "bom",
     "export",
     "import",
@@ -454,6 +457,9 @@ export async function command(
                     lighten: values.lighten
                 });
             }
+            if (action === "joints") {
+                return joints(loader, library, resolve(path), only, values);
+            }
             if (action === "shafts" && values.fill) {
                 return fillShaft(loader, resolve(path), only);
             }
@@ -625,6 +631,9 @@ function parse(argv: readonly string[]) {
                 name: { type: "string" },
                 version: { type: "string" },
                 force: { type: "boolean", default: false },
+                hold: { type: "string" },
+                size: { type: "string" },
+                head: { type: "string" },
                 fill: { type: "boolean", default: false },
                 type: { type: "string" },
                 detail: { type: "string" },

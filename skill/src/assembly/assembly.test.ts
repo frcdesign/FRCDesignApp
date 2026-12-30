@@ -37,6 +37,7 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { exportStep } from "./export-step.ts";
 import { fix } from "./fix.ts";
+import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
@@ -3622,6 +3623,90 @@ describe("symmetry", () => {
             { check: "uneven-pair", parts: ["Left Hand", "Right Hand"] }
         ]);
         expect(uneven(parts(9))).toEqual([]);
+    });
+});
+
+describe("bolting parts together", () => {
+    const { Bottom, Top } = JOINT;
+    const file = (parts: object) =>
+        save(
+            "joints.assembly.json",
+            JSON.stringify({ format: 1, name: "Test", units: "in", parts })
+        );
+    const at = (parts: object, holes?: string, given: JointOptions = {}) =>
+        joints(loader, library, file(parts), holes, given) as unknown as {
+            open?: object[];
+            joints: { at: string[]; ways: object[]; why?: string }[];
+            saved?: boolean;
+            added: Record<string, object>;
+        };
+
+    it("lists holes in line with no screws yet, from either side", () => {
+        expect(at({ Bottom, Top }).open).toEqual([
+            { from: ["Bottom.m.back", "Top.m"], joins: ["Bottom", "Top"] }
+        ]);
+        expect(at(JOINT).open).toEqual([]);
+    });
+
+    it("puts in the screws and nuts a person would", () => {
+        const {
+            joints: found,
+            added,
+            saved
+        } = at({ Bottom, Top }, "Top.m", { hold: "nut" });
+        expect(found).toMatchObject([
+            {
+                at: ["Top.m#1", "Top.m#2"],
+                ways: [{ hold: "nut", length: "0.75 in", behind: "Bottom" }]
+            }
+        ]);
+        expect(saved).toBe(true);
+        expect(added).toEqual({
+            "Top M Screws": JOINT.Screws,
+            "Top M Nuts": JOINT.Nuts
+        });
+        const { findings } = check(
+            loader.load(join(folder, "joints.assembly.json"))
+        );
+        expect(findings).toEqual([]);
+    });
+
+    it("threads into a plate that's tapped", () => {
+        const { m } = Bottom.holes;
+        const tapped = {
+            ...Bottom,
+            holes: { m: { ...m, diameter: 0.159, tap: "#10-32" } }
+        };
+        expect(at({ Bottom: tapped, Top }, "Top.m").joints[0].ways).toEqual([
+            {
+                hold: "threads",
+                length: "0.5 in",
+                into: "Bottom",
+                uses: "0.25 in of 0.25 in"
+            }
+        ]);
+    });
+
+    it("says what's in a screw's way, and leaves the file alone", () => {
+        const Wall = {
+            shape: "box",
+            size: [6, 6, 1],
+            at: [2, 1, -1],
+            category: "print"
+        };
+        const parts = { Bottom, Top, Wall };
+        const [{ ways, why }] = at(parts, "Top.m").joints;
+        expect(ways).toEqual([]);
+        expect(why).toBe("Wall is in the way after 0.5 in.");
+        const before = file(parts);
+        const text = readFileSync(before, "utf8");
+        expect(() => at(parts, "Top.m", { hold: "nut" })).toThrow(
+            "can't be held by a nut"
+        );
+        expect(() => at(parts, "Bottom.m")).toThrow("Top is on that face");
+        expect(() => at(JOINT, "Top.m", { hold: "nut" })).toThrow("already");
+        file(parts);
+        expect(readFileSync(before, "utf8")).toBe(text);
     });
 });
 

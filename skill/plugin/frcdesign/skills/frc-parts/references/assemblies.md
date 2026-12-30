@@ -17,6 +17,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly check <file>`                            | The problems found, screws between each pair of parts, mass, and size in each pose  |
 | `assembly fix <file>`                              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check   |
 | `assembly plate <file> <plate>`                    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too |
+| `assembly joints <file> [holes]`                   | What a screw there goes through, and the ways to hold it. `--hold` puts it in       |
 | `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too     |
 | `assembly bom <file>`                              | What to order, cut, print and make, counted                                         |
 | `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save               |
@@ -41,7 +42,8 @@ leave the choices to them.
    there can do its job.
 4. Add a few parts at a time. After each change run `check`, fix what it finds, then look at a `show` picture. A check
    can't tell that a part faces the wrong way.
-5. Choose fastener lengths from what `check` says, not by guessing: it names how far a screw is off.
+5. Put screws in with [`assembly joints`](#bolting-parts-together), which works out how long they are. `check` names how far a
+   screw is off after something changes.
 6. Before you call it done, `check` must find nothing, or only what's in `accept` with a reason: the person's for an
    error or warning, and yours or theirs for guidance.
 
@@ -657,6 +659,27 @@ Lay out a shaft with the person in this order, since each step decides the next:
 
 `--fill` needs the shaft's bearings, so use the file of the assembly that has them. `notFilled` lists spacers it left alone, such
 as two that share a room: which one to change is a choice.
+
+### Bolting parts together
+
+`assembly joints <file>` lists `open` holes: those of a plate that line up with another part's and have no screw yet.
+`assembly joints <file> "Side Plate.mount"` says what a screw in those holes would go through:
+
+- `joints`: the holes that one screw suits, the parts it goes `through` in order, and the `ways` to hold it. `closeTo` is a part
+  a nut there might touch, `gap` is room before the next part that nothing fills, and `stopsAt` is what the screw would hit.
+- `ways`: a `nut` behind, or the `threads` it reaches, each with the shortest screw that does it well.
+- `farthestApart`: how far apart the farthest two screws are.
+
+Go through it with the person, since how a joint is held is theirs to decide:
+
+1. Which side the heads go on. A driver gets to a head more easily than a wrench does to a nut. `NAME.back` is a plate's other side.
+2. A nut or threads. Where nothing is threaded, a nut is the only way: tap a plate, or put a nut strip or plug in a tube, for another.
+3. How many screws, and how far apart. Two keep parts from turning, and each takes less the farther apart they are.
+
+Then `--hold nut` or `--hold threads` puts the screws, and their nuts, in the file, and checks it. It changes nothing where that
+would cause an error. `--size "#10-32"` and `--head socket` choose another screw than the biggest button head that fits.
+
+Holes in line are only found in the file you name, so use the one that has every part of the joint.
 
 ### Getting to fasteners
 

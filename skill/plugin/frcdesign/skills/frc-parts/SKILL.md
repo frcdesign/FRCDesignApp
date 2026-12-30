@@ -48,6 +48,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly drives <file>`           | How each motor is geared, what it has to hold up, and its speed   |
 | `assembly sweep <file>`            | What hits on the way from one pose to another                     |
 | `assembly shafts <file>`           | What's on each shaft in order, and the room its spacers fill      |
+| `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it          |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |
 | `assembly checks`                  | Every check, and the team's own. `copy <check>` changes one       |
 | `assembly show <file>`             | A picture of it, and where each part is                           |
