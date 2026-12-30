@@ -8,6 +8,7 @@ import type { UseSource } from "@backend/features/analytics/usage";
 import type { PartialSelection } from "@backend/features/configurations/contract";
 import { PartFileKind } from "@backend/features/generated-parts/render-contract";
 import type { InsertableOut } from "@backend/features/library/contract";
+import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
 import { apiPost } from "../../lib/api-client";
 import { toInsertablePath } from "../../lib/api-paths";
 import { useCadLaunch } from "../../lib/cad-host";
@@ -15,11 +16,18 @@ import { handleAppError } from "../../lib/errors";
 import {
     showErrorToast,
     showLoadingToast,
-    showSuccessToast
+    showSuccessToast,
+    showWarningToast
 } from "../../lib/notifications";
 import { m } from "../../paraglide/messages";
-import { renderMissing, UnbuildableError } from "../generated-parts/renderer";
+import {
+    loadMesh,
+    type MissingFiles,
+    renderMissing,
+    UnbuildableError
+} from "../generated-parts/renderer";
 import { CadInsertError, CadProblem, insertIntoCad } from "./bridge";
+import { type CadDecal, cadDecals } from "./decals";
 
 interface CadInsertArgs {
     source: UseSource;
@@ -27,16 +35,35 @@ interface CadInsertArgs {
     fromList?: boolean;
 }
 
-async function fetchStep(url: string): Promise<string> {
+export async function fetchText(url: string): Promise<string> {
     const response = await fetch(url);
     if (!response.ok) {
-        throw new Error(`STEP file answered ${response.status}`);
+        throw new Error(`Part file answered ${response.status}`);
     }
     return response.text();
 }
 
+/** The part is still worth having without them, so a failure is only logged. */
+async function decalsOf(
+    host: CadHost,
+    insertableId: string,
+    selection: PartialSelection | undefined,
+    files: MissingFiles
+): Promise<CadDecal[]> {
+    try {
+        const rendered = files[PartFileKind.MESH];
+        const mesh = rendered
+            ? (JSON.parse(new TextDecoder().decode(rendered)) as PageMesh)
+            : await loadMesh(insertableId, selection ?? {});
+        return cadDecals(host, mesh);
+    } catch (error) {
+        console.error("Failed to place a part's decals", error);
+        return [];
+    }
+}
+
 /** What the person can put right; undefined for anything else. */
-function fixable(
+export function fixable(
     error: unknown,
     host: CadHost | undefined
 ): string | undefined {
@@ -87,16 +114,21 @@ export function useCadInsertMutation(
             const info = metadata
                 ? toCadPartInfo(JSON.parse(decoder.decode(metadata)))
                 : part.info;
-            await insertIntoCad(
-                host,
-                part.fileKey,
-                { ...info, name: info?.name ?? name },
-                step ? decoder.decode(step) : await fetchStep(part.stepUrl)
-            );
+            const [stepText, decals] = await Promise.all([
+                step ? decoder.decode(step) : fetchText(part.stepUrl),
+                decalsOf(host, id, selection, files)
+            ]);
+            const inserted = await insertIntoCad(host, {
+                fileKey: part.fileKey,
+                part: { ...info, name: info?.name ?? name },
+                step: stepText,
+                decals
+            });
             // The part is in, whatever happens to its record.
             void apiPost("/cad-insert" + toInsertablePath(id), {
                 body: { host, installId, selection, ...args }
             }).catch(() => undefined);
+            return inserted;
         },
         onError: (error) => {
             const message = fixable(error, launch?.host);
@@ -108,6 +140,13 @@ export function useCadInsertMutation(
                 part: { insertable, selection }
             });
         },
-        onSuccess: () => showSuccessToast(m.insertSucceeded({ name }), toastId)
+        onSuccess: ({ decalProblem }) => {
+            if (decalProblem === undefined) {
+                showSuccessToast(m.insertSucceeded({ name }), toastId);
+                return;
+            }
+            console.error("Decals missing from a part", decalProblem);
+            showWarningToast(m.cadInsertedWithoutDecals({ name }), toastId);
+        }
     });
 }

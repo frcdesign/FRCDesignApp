@@ -11,19 +11,22 @@ namespace FRCDesignApp.SolidWorks
     /// <summary>Something the person can put right; the page has the words.</summary>
     internal sealed class InsertProblem(string problem) : Exception(problem);
 
-    internal sealed class PartToInsert(string fileKey, PartInfo info)
+    internal sealed class PartToInsert(string fileKey, PartInfo info, PartDecal[] decals)
     {
         /// <summary>Names the configuration, the same in every release.</summary>
         public string FileKey { get; } = fileKey;
         public PartInfo Info { get; } = info;
+        public PartDecal[] Decals { get; } = decals;
     }
 
     /// <summary>Puts a STEP file into the open assembly, as a part file kept beside it.</summary>
     internal sealed class PartInserter(ISldWorks app)
     {
         private const string PartsFolder = "FRCDesignApp";
+        private const string DecalsFolder = "decals";
 
-        public void Insert(PartToInsert part, string step)
+        /// <returns>Why any of its decals are missing.</returns>
+        public string? Insert(PartToInsert part, string step)
         {
             var assembly = app.IActiveDoc2;
             if (assembly?.GetType() != (int)swDocumentTypes_e.swDocASSEMBLY)
@@ -55,8 +58,14 @@ namespace FRCDesignApp.SolidWorks
                 );
             }
             IModelDoc2 document = Open(file);
-            if (isNew) Describe(document, part.Info);
+            string? decalProblem = null;
+            if (isNew)
+            {
+                decalProblem = AddDecals(document, part.Decals, folder, part.FileKey);
+                Describe(document, part.Info);
+            }
             Place(assembly, file);
+            return decalProblem;
         }
 
         /// <summary>The file already made of this configuration, whatever it was called then.</summary>
@@ -165,6 +174,95 @@ namespace FRCDesignApp.SolidWorks
             {
                 app.DocumentVisible(true, part);
             }
+        }
+
+        /// <summary>
+        /// Puts back the decals a STEP file leaves out. SOLIDWORKS reads their images from beside the part each time it's
+        /// opened.
+        /// </summary>
+        /// <returns>Why any are missing.</returns>
+        private static string? AddDecals(
+            IModelDoc2 document,
+            PartDecal[] decals,
+            string folder,
+            string fileKey
+        )
+        {
+            string? problem = null;
+            for (int i = 0; i < decals.Length; i++)
+            {
+                try
+                {
+                    string images = Path.Combine(folder, DecalsFolder);
+                    Directory.CreateDirectory(images);
+                    string image = Path.Combine(images, $"{fileKey} {i + 1}.png");
+                    File.WriteAllBytes(image, Convert.FromBase64String(decals[i].image));
+                    AddDecal(document, decals[i], image);
+                }
+                catch (Exception error)
+                {
+                    Trace.TraceError($"FRCDesignApp: couldn't add a decal: {error}");
+                    problem ??= error.Message;
+                }
+            }
+            return problem;
+        }
+
+        private static void AddDecal(IModelDoc2 document, PartDecal decal, string image)
+        {
+            IModelDocExtension extension = document.Extension;
+            object made =
+                extension.CreateDecal()
+                ?? throw new InvalidOperationException("SOLIDWORKS didn't make it.");
+            var material = (IRenderMaterial)made;
+            if (!material.AddEntity(FaceAt((IPartDoc)document, decal.point)))
+            {
+                throw new InvalidOperationException("SOLIDWORKS didn't take its face.");
+            }
+            material.TextureFilename = image;
+            material.MappingType = decal.mapping;
+            material.FixedAspectRatio = false;
+            material.FitWidth = false;
+            material.FitHeight = false;
+            material.SetCenterPoint2(decal.point[0], decal.point[1], decal.point[2]);
+            material.SetUDirection2(decal.across[0], decal.across[1], decal.across[2]);
+            material.SetVDirection2(decal.up[0], decal.up[1], decal.up[2]);
+            material.Width = decal.width;
+            material.Height = decal.height;
+            // The image's own clear pixels
+            const int alphaChannel = 3;
+            ((IDecal)made).MaskType = alphaChannel;
+            if (!extension.AddDecal((Decal)made, out _))
+            {
+                throw new InvalidOperationException("SOLIDWORKS didn't add it.");
+            }
+        }
+
+        private static object FaceAt(IPartDoc part, double[] point)
+        {
+            // In meters. The page works from a mesh, which strays this far from the part
+            double distance = 1e-4;
+            object? nearest = null;
+            object? bodies = part.GetBodies2((int)swBodyType_e.swSolidBody, false);
+            foreach (IBody2 body in bodies as object[] ?? [])
+            {
+                object? faces = body.GetFaces();
+                foreach (IFace2 face in faces as object[] ?? [])
+                {
+                    object? closest = face.GetClosestPointOn(point[0], point[1], point[2]);
+                    if (closest is not double[] on) continue;
+                    double away = Math.Sqrt(
+                        Math.Pow(on[0] - point[0], 2)
+                            + Math.Pow(on[1] - point[1], 2)
+                            + Math.Pow(on[2] - point[2], 2)
+                    );
+                    if (away >= distance) continue;
+                    nearest = face;
+                    distance = away;
+                }
+            }
+            return nearest
+                ?? throw new InvalidOperationException("No face is where it goes.");
         }
 
         /// <summary>Its part number, supplier and mass. The part is worth having without them.</summary>

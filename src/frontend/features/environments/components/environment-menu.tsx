@@ -14,8 +14,10 @@ import { STAGING_URL } from "@backend/features/environments/names";
 import { MenuSection } from "../../../components/app-menu";
 import { AppError } from "../../../lib/errors";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
+import { useCadHost } from "../../../lib/cad-host";
 import { useIsSignedIn } from "../../auth/access-level";
 import { startSignIn } from "../../auth/sign-in";
+import { InsertTestPartItem } from "../../cad/components/insert-test-part";
 import {
     chooseEnvironment,
     useEnvironmentList,
@@ -64,12 +66,17 @@ function EnvironmentButton(props: EnvironmentButtonProps): ReactNode {
 }
 
 function StagingMenu(): ReactNode {
+    const cadHost = useCadHost();
     return (
         <Menu position="bottom-end" width={260}>
             <EnvironmentButton label={m.environmentMenuStaging()} />
             {/* Mounted on opening, so GitHub is asked only then. */}
             <Menu.Dropdown>
-                <StagingBuilds />
+                {cadHost ? (
+                    <InsertTestPartItem host={cadHost} />
+                ) : (
+                    <StagingBuilds />
+                )}
             </Menu.Dropdown>
         </Menu>
     );
