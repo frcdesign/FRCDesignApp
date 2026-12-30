@@ -30,7 +30,8 @@ const BORDER = 2;
 const MOST_PIXELS = 4096;
 
 export class Decal {
-    readonly png: Uint8Array;
+    /** Its image, drawn when it's asked for: what reads a definition for its tables doesn't need it. */
+    readonly png: () => Uint8Array;
     /** Its image's, in millimeters. */
     readonly width: number;
     readonly height: number;
@@ -47,24 +48,23 @@ export class Decal {
         const points = drawn.flatMap(({ shapes }) => shapes.flat(2));
         const [left, bottom] = [0, 1].map((k) => points.reduce((least, point) => Math.min(least, point[k]!), Infinity)) as Point;
         const [right, top] = [0, 1].map((k) => points.reduce((most, point) => Math.max(most, point[k]!), -Infinity)) as Point;
-        const image: Pixels = {
-            width: Math.ceil((right - left) * pixelsPerMm) + 2 * BORDER,
-            height: Math.ceil((top - bottom) * pixelsPerMm) + 2 * BORDER,
-            rgba: new Uint8Array()
-        };
-        if (Math.max(image.width, image.height) > MOST_PIXELS) throw new Error(`A decal can be at most ${MOST_PIXELS} pixels across`);
-        image.rgba = new Uint8Array(image.width * image.height * 4);
-        this.width = image.width / pixelsPerMm;
-        this.height = image.height / pixelsPerMm;
+        const width = Math.ceil((right - left) * pixelsPerMm) + 2 * BORDER;
+        const height = Math.ceil((top - bottom) * pixelsPerMm) + 2 * BORDER;
+        if (Math.max(width, height) > MOST_PIXELS) throw new Error(`A decal can be at most ${MOST_PIXELS} pixels across`);
+        this.width = width / pixelsPerMm;
+        this.height = height / pixelsPerMm;
         this.center = [left - BORDER / pixelsPerMm + this.width / 2, top + BORDER / pixelsPerMm - this.height / 2];
         const toPixel = ([x, y]: Point): Point => [(x - left) * pixelsPerMm + BORDER, (top - y) * pixelsPerMm + BORDER];
-        for (const { color, shapes } of drawn) {
-            const covered = new Float32Array(image.width * image.height);
-            for (const shape of shapes) cover(covered, image.width, shape.map((loop) => loop.map(toPixel)));
-            paint(image, color, covered);
-        }
-        bleed(image);
-        this.png = encodePng(image);
+        this.png = () => {
+            const image: Pixels = { width, height, rgba: new Uint8Array(width * height * 4) };
+            for (const { color, shapes } of drawn) {
+                const covered = new Float32Array(width * height);
+                for (const shape of shapes) cover(covered, width, shape.map((loop) => loop.map(toPixel)));
+                paint(image, color, covered);
+            }
+            bleed(image);
+            return encodePng(image);
+        };
     }
 
     /** Where it goes, as a FeatureScript map: its image's size, and its center on its face. */
@@ -105,17 +105,16 @@ function paint({ rgba }: Pixels, color: number[], covered: Float32Array): void {
 
 /** Colors the clear pixels beside the art as it is, or a viewer smoothing the image would edge it in black. */
 function bleed({ width, height, rgba }: Pixels): void {
-    const drawn = rgba.slice();
-    for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-            const at = (y * width + x) * 4;
-            if (drawn[at + 3]) continue;
-            for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
-                const beside = ((y + dy) * width + x + dx) * 4;
-                if (x + dx < 0 || x + dx >= width || !drawn[beside + 3]) continue;
-                rgba.set(drawn.subarray(beside, beside + 3), at);
-                break;
-            }
+    const isDrawn = Uint8Array.from({ length: width * height }, (_, i) => rgba[i * 4 + 3]!);
+    const beside = [-1, 1, -width, width, -width - 1, 1 - width, width - 1, width + 1];
+    // Its border is clear, so none of these is off its edge
+    for (let i = width + 1; i < isDrawn.length - width - 1; i++) {
+        if (isDrawn[i]) continue;
+        for (let k = 0; k < 8; k++) {
+            const from = i + beside[k]!;
+            if (!isDrawn[from]) continue;
+            for (let c = 0; c < 3; c++) rgba[i * 4 + c] = rgba[from * 4 + c]!;
+            break;
         }
     }
 }

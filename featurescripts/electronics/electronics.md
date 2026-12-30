@@ -3,16 +3,18 @@
 ## Summary
 
 The electronics FRC robots carry most, generated for FRCDesignApp: `libraryElectronicDevice`, with a Part Studio for each
-device. Each device is one simplified part: its housing with its mounting holes, and its connectors, levers and lights
-where they stand, each in its own color.
+device. Each device is one part: its housing with its mounting holes, its connectors, levers and lights where they stand,
+each in its own color, and its lettering and logos printed on it as decals.
 
 Files:
 
 - `electronics.fs`: the feature.
-- `limelightElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`, `sensorElectronics.fs`: a
+- `ports.fs`: Ethernet, USB, push-in terminals and pin headers, for any device that has them.
+- `limelightElectronics.fs`, `niElectronics.fs`, `ctreElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`, `sensorElectronics.fs`: a
   function for each device, building it from its dimensions with `elevatorBlocks/blockShapes.fs`.
 - `electronicTables.ts`: the devices and their properties. It generates `electronicTables.gen.fs` and FRCDesign's
-  manifest (`electronics.gen.json`).
+  manifest (`electronics.gen.json`), and each decal's PNG.
+- `lib/`: the outlines the decals are drawn from.
 - `sensorTables.ts`: the sensors' set and manifest (`sensors.gen.json`), from the same tables.
 - `vendor/`: the STEP files, drawings and data sheets the dimensions are from. Two of REV's STEP files are too big to
   keep: [REV-11-1850](https://www.revrobotics.com/content/cad/REV-11-1850.STEP) (70 MB) and
@@ -30,14 +32,17 @@ messages of its own.
 
 | Tab | Part's name | Vendor | Part number | Weight | From |
 | --- | --- | --- | --- | --- | --- |
+| roboRIO 2.0 | roboRIO 2.0 | AndyMark | am-3000a | 330 g, the first roboRIO's | NI's STEP file |
 | SystemCore | SystemCore | AndyMark | am-6000 | 215 g | Limelight's STEP file |
 | Power Distribution Hub | Power Distribution Hub (PDH) | REV | REV-11-1850 | 517 g | REV's STEP file |
 | Robot Battery | Robot Battery | MK Battery | ES17-12 | 5.86 kg | MK's data sheet |
-| 120A Main Breaker | 120A Main Breaker | AndyMark | am-0282a | 109 g | Bussmann's Series 185 sheet |
+| 120A Main Breaker | 120A Main Breaker | AndyMark | am-0282a | 109 g | Bussmann's Series 185 sheet, and AndyMark's STEP file of the 185 |
 | Robot Radio | Robot Radio (VH-109) | WCP | WCP-1538 | 181 g | Vivid-Hosting's drawing |
-| Robot Signal Light | Robot Signal Light (RSL) | AndyMark | am-3583 | 49 g | Werma's data sheet |
+| CANivore | CANivore CAN FD Adapter | WCP | WCP-1522 | 45 g, estimated | CTRE's STEP file |
+| Robot Signal Light | Robot Signal Light (RSL) | AndyMark | am-3583 | 49 g | Werma's data sheet and STEP file |
 | SPARK MAX | SPARK MAX Brushless Motor Controller | REV | REV-11-2158 | 113 g | REV's STEP file |
 | Mini Power Module | Mini Power Module (MPM) | REV | REV-11-1956 | 57 g, estimated | REV's STEP file |
+| Limelight 4 | Limelight 4 Camera | AndyMark | am-3833_4 | 200 g, assumed | Limelight's STEP file and drawing |
 | CANrange | CANrange Distance Sensor | WCP | WCP-1699 | 17 g, without its enclosure | [CTRE's guide](https://ctre.download/files/user-manual/CANrange%20User's%20Guide.pdf) |
 | LaserCAN | LaserCAN Distance Sensor | Grapple Robotics | lasercan | 1.9 g, estimated | [Grapple's drawing](https://github.com/GrappleRobotics/LaserCAN/blob/master/LaserCAN-Major-Dimensions.pdf) |
 | CAN Lidar Sensor | CAN Lidar Distance Sensor | AndyMark | am-5684 | 9.7 g, estimated | [AndyMark's specifications](https://docs.andymark.com/frc-electronics/can-sensors/can-lidar-am-5684/specifications) |
@@ -69,8 +74,13 @@ FRCDesign's assembly checks.
 1. The device's builder makes its pieces, one for each color, with `buildPiece` in millimeters.
 2. The pieces are united into one part. Each runs into the next rather than only touching it, so the union leaves one
    solid. Two pieces' sides are never flush, as the union would merge them into one face of one color.
-3. A sensor's mounting holes are cut last, from the table's `holes`, and marked with their size as the Hole feature marks
+3. Its `decals` are printed: each an image drawn from outlines, on the flat face at a point. The CTRE, REV and roboRIO
+   ones are traced from their makers' CAD where it has them, and the rest are drawn from the makers' pictures, their
+   lettering in Inter. The logos are their makers'.
+4. A sensor's mounting holes are cut last, from the table's `holes`, and marked with their size as the Hole feature marks
    them.
+
+A port's pocket is cut smaller than the port, whose walls then run into the pocket's: faces that only touch are slow to unite.
 
 What repeats, as levers and fuse slots do, is one sketch and one extrude, to regenerate quickly.
 
@@ -100,7 +110,8 @@ number, so a robot's parts list counts it twice for a pair.
 ## Issues found
 
 - **Sensors to measure:**
-  - CANrange: how high its wires' connectors stand, and its weight. CTRE's weight leaves out its enclosure.
+  - CANrange: its weight. CTRE's leaves out its enclosure.
+  - Limelight 4 and CANivore: their weights.
   - LaserCAN: it's the bare board, as Grapple sells it. The case The Thrifty Bot adds (TTB-0112) has no published
     dimensions. Its thickness, 1.6 mm, and its parts' heights are assumed; Grapple's page gives 7.5 mm in all.
   - CAN Lidar Sensor: its windows are scaled off the IMU's drawing, which AndyMark's lidar page shows. That drawing's
@@ -109,14 +120,11 @@ number, so a robot's parts list counts it twice for a pair.
   - 2m Distance Sensor: only its size, and its holes' size and spacing, are published. Its windows are from its picture, and the
     rest is the Color Sensor V3's.
   - Break beams: how far their lights stand out is assumed.
-  - Pigeon: how high its wires leave is assumed.
 - **Sensors left out:** the Canandcolor, as Redux Robotics is closing, with no new hardware, and gives no part number for it.
 - No sensor has room for its wires in the manifest, since no maker says how far they need to bend.
 
 - Not yet tried in Onshape: none of it has regenerated there.
-- **The main breaker's mounting holes need measuring.** The sheet is for Series 185, whose housing the 285 shares, and
-  gives only its studs' spacing, 1.05 by 2.23 in. The holes are scaled off its drawing. So is its trip button, whose top
-  at 1.63 in is over the 1.5 in AndyMark gives.
+- The main breaker's trip button tops out at 1.63 in, scaled off the sheet's drawing, where AndyMark gives 1.5 in.
 - **The Mini Power Module's weight is estimated.** REV's page says 18 g, under half what its parts could weigh.
 - The SystemCore's weight is from its alpha specification; its shape is the production one's. AndyMark sells it as
   am-6000_2GB and am-6000_4GB, alike but for their memory, so its part number is what they share.
@@ -124,8 +132,9 @@ number, so a robot's parts list counts it twice for a pair.
 - The battery's terminals and the recesses they stand in are scaled off MK's drawing, which gives only its size.
 - Only MK's battery is here. FRCDesignLib offers five others, which 14% of its inserts choose.
 - The radio is the first VH-109. V2 (WCP-2212) has another housing, whose dimensions aren't published.
-- **Terminals nobody has labeled:** which of the main breaker's studs is the battery's, the radio's polarity, and which of
-  the SystemCore's connectors takes power. Their drawings don't say.
+- **Terminals nobody has labeled:** which of the main breaker's studs is the battery's. The SystemCore's and the radio's are
+  as the pictures of them show.
+- The radio's two Ethernet ports on its other end have no labels here, as no picture found shows them.
 - The room wires need is assumed: 2 in. for the battery's 6 AWG, and 1.5 in. for the rest.
-- Left out: breakers and fuses in their slots, the signal light's nut, wires past their first few millimeters, text,
-  fillets, and the battery's vents. The SPARK MAX's data port is open, without its plug.
+- Left out: breakers and fuses in their slots, wires past their first few millimeters, and most of the battery's small print.
+  The SPARK MAX's data port is open, without its plug.

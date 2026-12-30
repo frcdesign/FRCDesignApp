@@ -148,16 +148,8 @@
             ]
         },
         "Arm Motor": {
-            "part": "blockMotors/blockMotor",
-            "choices": {
-                "motor": "KRAKEN_X44",
-                "powerpoleBoard": "false",
-                "spacer": "false",
-                "hasPinion": "false",
-                "pinionOffset": "0 in",
-                "pinionTeeth": "12",
-                "pinionLength": "0.75 in"
-            },
+            "part": "motors/krakenX44",
+            "choices": { "powerpoleBoard": "false" },
             "on": "Back Plate.motor.back",
             "flip": true
         },

@@ -10,7 +10,7 @@ import { nodeFiles } from "../util/node-files.ts";
 import { relativeTo } from "../util/path.ts";
 import type { Config, PartSet } from "./config.ts";
 import { pngUrl } from "../util/png.ts";
-import { partSetStudios } from "./render.ts";
+import { partSetStudios, type StudioRef } from "./render.ts";
 import { buildStudio, configuration, type RenderSource } from "./render-part.ts";
 
 /** Node's files, noting every file read. */
@@ -40,20 +40,35 @@ class RecordingFiles implements Files {
     }
 }
 
+const IMAGE_IMPORT = /import\(path : "([^"]+\.png)"/g;
+
+/** A part set's code, once each of its studios has built. */
 export async function renderSource(config: Config, partSet: PartSet, release: string): Promise<RenderSource> {
     const refs = await partSetStudios(config, partSet.name);
     await loadGeometryKernel();
     const files = new RecordingFiles();
     const evaluator = new Evaluator(files, config.root, { geometry: true });
-    const studios: RenderSource["studios"] = {};
-    for (const ref of refs) {
-        buildStudio(evaluator, ref.featureModule, ref.studio, configuration(ref.studio));
-        studios[ref.studio.name] = {
-            featureModule: relativeTo(ref.featureModule, config.root),
-            studio: JSON.parse(JSON.stringify(ref.studio))
-        };
-    }
-    return { release, ...packed(config, files), studios };
+    for (const ref of refs) buildStudio(evaluator, ref.featureModule, ref.studio, configuration(ref.studio));
+    return { release, ...packed(config, files), studios: studiosOf(config, refs) };
+}
+
+/** `renderSource`, without building the studios, which takes seconds for a detailed part. */
+export async function unbuiltSource(config: Config, partSet: PartSet, release: string): Promise<RenderSource> {
+    const refs = await partSetStudios(config, partSet.name);
+    await loadGeometryKernel();
+    const files = new RecordingFiles();
+    const evaluator = new Evaluator(files, config.root, { geometry: true });
+    for (const module of new Set(refs.map(({ featureModule }) => featureModule))) evaluator.eval("true", module);
+    return { release, ...packed(config, files), studios: studiosOf(config, refs) };
+}
+
+function studiosOf(config: Config, refs: readonly StudioRef[]): RenderSource["studios"] {
+    return Object.fromEntries(
+        refs.map(({ featureModule, studio }) => [
+            studio.name,
+            { featureModule: relativeTo(featureModule, config.root), studio: JSON.parse(JSON.stringify(studio)) }
+        ])
+    );
 }
 
 /** A module, from the repo root, and all it imports, to call it anywhere. */
@@ -65,6 +80,10 @@ export async function sourcesOf(config: Config, module: string): Promise<Omit<Re
 }
 
 function packed(config: Config, files: RecordingFiles): Omit<RenderSource, "release" | "studios"> {
+    // An image is read only when it's printed, which some configurations alone do
+    for (const module of [...files.read].filter((path) => path.endsWith(".fs"))) {
+        for (const [, image] of nodeFiles.readText(module).matchAll(IMAGE_IMPORT)) files.read.add(nodeFiles.resolve(`${config.codeDir}/${image}`));
+    }
     const read = [...files.read].map((path) => relativeTo(path, config.root)).sort();
     return {
         codeDir: relativeTo(config.codeDir, config.root),

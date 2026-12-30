@@ -158,7 +158,7 @@
                 "Arm/Arm Gearbox/Arm Motor"
             ],
             "why": "It goes on before the gearbox",
-            "state": "d4df8460"
+            "state": "d17eb501"
         },
         {
             "check": "outside-frame",

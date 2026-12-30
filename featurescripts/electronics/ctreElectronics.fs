@@ -72,7 +72,9 @@ export const buildPigeon = function(context is Context, id is Id)
                 ], [3.5, 2, 4, 2, 3.5, 2, 4, 2]);
         cutPorts(context, id + "labels", housing, [
                     { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 1, HEIGHT + 1, [label]) },
-                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, -1, 1, [label]) }
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, -1, 1, [label]) },
+                    // Its screws' heads
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, 9.398, HEIGHT + 1, [circle([-14.478, 14.478], 4.826), circle([14.478, -14.478], 4.826)]) }
                 ]);
         buildPiece(context, id + "label", LABEL, [[prism(Z_DIRECTION, HEIGHT - 1.2, LABEL_HEIGHT, [label])]], millimeter);
         buildPiece(context, id + "lights", CLEAR, [[
@@ -102,10 +104,13 @@ export const buildCanRange = function(context is Context, id is Id)
                     [-14.2, 3.7], [-8.7, 3.7], [-8.7, -3.7], [-14.2, -3.7]
                 ], [1.6, 1.6, 1, 3.6, 3.6, 1, 1.6, 1.6, 1, 3.6, 3.6, 1]);
         const window = roundedRectangle([-4.9, -3.65], [4.9, 3.65], 0.9);
+        const screws = [circle([-12.7, 0], 5.08), circle([12.7, 0], 5.08)];
         const terminals = portAt([0, -SIDE, 7.18], X_DIRECTION, -Y_DIRECTION);
         cutPorts(context, id + "ports", housing, [
                     { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 1.02, HEIGHT + 1, [label]) },
                     { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, -1, 1.02, [label]) },
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, -1, 3.302, screws) },
+                    { "at" : WORLD_COORD_SYSTEM, "solid" : prism(Z_DIRECTION, HEIGHT - 2.794, HEIGHT + 1, screws) },
                     { "at" : terminals, "solid" : portPocket(14.8, 8.45, 7) }
                 ]);
         buildPiece(context, id + "label", LABEL, [[prism(Z_DIRECTION, HEIGHT - 1.2, HEIGHT - 0.25, [label])]], millimeter);

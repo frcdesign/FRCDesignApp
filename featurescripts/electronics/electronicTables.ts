@@ -449,7 +449,7 @@ export const SENSORS: Device[] = [
         // CTRE's guide names them, but not their order
         terminals: [{ id: "wires", name: "CAN L, CAN H, V+ and V-", at: [0, -19.558, 6.5], out: [0, -1, 0] }],
         holes: { spec: clearance(3.302, "#4"), at: [[-12.7, 0], [12.7, 0]], from: 3.302, length: 11.938 },
-        beam: { from: [0, 0, 18.034], along: [0, 0, 1], rangeMm: 3000, spreadDegrees: 27 },
+        beam: { from: [0, 0, 16.634], along: [0, 0, 1], rangeMm: 3000, spreadDegrees: 27 },
         decals: { label: { art: CANRANGE_LABEL, on: 17.784, touching: [0, 9] } }
     },
     {
@@ -733,7 +733,7 @@ function printsOf(prints: Record<string, Print>): Record<string, PlacedPrint> {
 }
 
 /** Each of the devices' decals' images, by its file's name. */
-export function imagesOf(devices: Device[]): Record<string, Uint8Array> {
+export function imagesOf(devices: Device[]): Record<string, () => Uint8Array> {
     return Object.fromEntries(
         devices.flatMap(({ studio, decals = {} }) =>
             Object.entries(decals).map(([name, print]) => [`${studio}${capitalize(name)}.png`, decalOf(print).png])

@@ -11,8 +11,8 @@
  *
  * A definition configuring Part Studios from another's tables exports STUDIOS (and EXPORTS) without CONTENTS, and
  * writes no Feature Studio. A definition may also export EXPORTS, a map of file names to their text, for what reads its
- * data outside Onshape (like fasteners/fastenerTables.ts's manifest for FRCDesign), or to a PNG's bytes (a decal's image,
- * from decal-art.ts); each is written beside it.
+ * data outside Onshape (like fasteners/fastenerTables.ts's manifest for FRCDesign), or to what draws a PNG's bytes (a decal's
+ * image, from decal-art.ts); each is written beside it.
  */
 
 import type { Files } from "../util/files.ts";
@@ -142,7 +142,8 @@ export async function generate(files: Files, codeDir: string, defaultVersion: st
         }
         checkGeneric(source, definition);
         if (contents !== undefined) results.push(featureStudio(files, source, contents, defaultVersion, exportsOf(definition).map(([name]) => name)));
-        for (const [name, text] of exportsOf(definition)) {
+        for (const [name, made] of exportsOf(definition)) {
+            const text = typeof made === "string" ? made : made();
             const exported = join(dirname(source), name);
             if (exported.endsWith(".fs")) {
                 throw new GenerateError(`${basename(source)} exports ${name}, a Feature Studio: put it in CONTENTS.`);
@@ -170,8 +171,11 @@ function checkGeneric(source: string, definition: Definition): void {
     );
 }
 
-function exportsOf(definition: Definition): [string, string | Uint8Array][] {
-    const exports = definition.EXPORTS as Record<string, string | Uint8Array> | Map<string, string | Uint8Array> | undefined;
+/** A file's text, or what draws its image. */
+type Exported = string | (() => Uint8Array);
+
+function exportsOf(definition: Definition): [string, Exported][] {
+    const exports = definition.EXPORTS as Record<string, Exported> | Map<string, Exported> | undefined;
     if (exports === undefined) return [];
     return exports instanceof Map ? [...exports] : Object.entries(exports);
 }

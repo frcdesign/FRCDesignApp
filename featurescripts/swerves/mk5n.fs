@@ -69,6 +69,11 @@ export function buildMk5n(context is Context, id is Id, definition is map)
         extrudeLPlate(context, id + "lPlate", lPlate, definition.lPlate, definition.lPlateSpacing);
         cutLPlatePockets(context, id + "pockets", solidsOf(id + "lPlate" + "plate"), definition);
         colorFaces(context, solidsOf(id + "lPlate"), LIGHT_GRAY);
+        if (definition.lPlate != SdsLPlate.ABOVE_FRAME)
+        {
+            // Its standoff or corner block stops short of the plate, where the block MK5n's is thicker
+            buildPiece(context, id + "collar", LIGHT_GRAY, [[tube([-12.7, 12.7, PAD_BOTTOM - 0.1], Z_DIRECTION, 6, 9.4, 0.15 - PAD_BOTTOM)]], millimeter);
+        }
     }
     opTransform(context, id + "place", { "bodies" : solidsOf(id), "transform" : PLACE });
 

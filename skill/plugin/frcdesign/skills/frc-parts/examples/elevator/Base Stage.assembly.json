@@ -395,16 +395,8 @@
             ]
         },
         "Left Motor": {
-            "part": "blockMotors/blockMotor",
-            "choices": {
-                "motor": "KRAKEN_X60",
-                "spacer": "false",
-                "hasPinion": "false",
-                "pinionOffset": "0 in",
-                "pinionTeeth": "12",
-                "pinionLength": "0.75 in",
-                "powerpoleBoard": "false"
-            },
+            "part": "motors/krakenX60",
+            "choices": { "powerpoleBoard": "false" },
             "on": "Left Planetary.inputMateConnector",
             "flip": true,
             "fixedTo": ["Left Planetary"]
@@ -910,16 +902,8 @@
             ]
         },
         "Right Motor": {
-            "part": "blockMotors/blockMotor",
-            "choices": {
-                "motor": "KRAKEN_X60",
-                "spacer": "false",
-                "hasPinion": "false",
-                "pinionOffset": "0 in",
-                "pinionTeeth": "12",
-                "pinionLength": "0.75 in",
-                "powerpoleBoard": "false"
-            },
+            "part": "motors/krakenX60",
+            "choices": { "powerpoleBoard": "false" },
             "on": "Right Planetary.inputMateConnector",
             "flip": true,
             "fixedTo": ["Right Planetary"]

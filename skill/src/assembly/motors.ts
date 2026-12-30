@@ -37,7 +37,7 @@ const ALL_OF_IT = 0.98;
 const MANY = 3;
 
 export function isMotor({ model }: World["part"]): boolean {
-    return model.part === "blockMotors/blockMotor";
+    return /^(blockMotors|motors)\//.test(model.part ?? "");
 }
 
 /** Motors that don't come out of their plate with what's on their shaft, and those on a spacer for each screw. */
@@ -175,8 +175,8 @@ function aroundMotor(motor: World, plate: World): Finding[] {
     const mm = MM_IN[units];
     const { origin } = within(inverse(plate.at), motor.at);
     const center: Point = [origin[0] / mm, origin[1] / mm];
-    // Its power connector sticks out toward +X
-    const radius = -motor.part.model.geometry.bounds[0][0] / mm;
+    // Its connectors stick out along X
+    const radius = motor.part.model.geometry.bounds[1][1] / mm;
     const { outline } = edgeOf(entry);
     const isAround = nearestTo(outline, center) >= radius * ALL_OF_IT;
     if (!isInside(outline, center) || isAround) return [];

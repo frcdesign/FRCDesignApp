@@ -1,28 +1,38 @@
-/** The motors part set: the Kraken X60 built offline once, its connectors, and its decals on the faces they're printed on. */
+/** The motors part set: each Kraken built offline once, its connectors, and its decals on the faces they're printed on. */
 
 import { beforeAll, expect, it } from "vitest";
+import { MOTORS } from "../../../featurescripts/blockMotors/blockMotorTables.ts";
 import { loadConfig } from "../../src/cli/config.ts";
 import { pageMesh } from "../../src/cli/page-mesh.ts";
 import { type MeshDecal, meshPart, metadata, type PartMesh } from "../../src/cli/part-mesh.ts";
 import { render as draw } from "../../src/cli/raster.ts";
 import { build, configuration, partSetStudios } from "../../src/cli/render.ts";
 import { sourceEvaluator } from "../../src/cli/render-part.ts";
-import { renderSource } from "../../src/cli/render-source.ts";
+import { renderSource, unbuiltSource } from "../../src/cli/render-source.ts";
 import type { GeometryModel } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 import { expectHolesMarked } from "./block-modules.ts";
 
 let model: GeometryModel;
+let x44: GeometryModel;
 let mesh: PartMesh;
 
 beforeAll(async () => {
     const config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
-    const [ref] = await partSetStudios(config, "motors");
+    const refs = await partSetStudios(config, "motors");
     // Only its render source's files, as the browser and the renderer Container have, so its images are among them
-    const source = JSON.parse(JSON.stringify(await renderSource(config, config.parts.find(({ name }) => name === "motors")!, "motors/v1")));
-    model = build(sourceEvaluator(source), { ...ref!, featureModule: `/${source.studios.krakenX60.featureModule}` }, configuration(ref!.studio));
+    const partSet = config.parts.find(({ name }) => name === "motors")!;
+    const source = JSON.parse(JSON.stringify(await unbuiltSource(config, partSet, "motors/v1")));
+    expect(source).toEqual(await renderSource(config, partSet, "motors/v1"));
+    const evaluator = sourceEvaluator(source);
+    const make = (name: string, choices?: Record<string, string>) => {
+        const ref = refs.find(({ studio }) => studio.name === name)!;
+        return build(evaluator, { ...ref, featureModule: `/${source.studios[name].featureModule}` }, configuration(ref.studio, choices));
+    };
+    model = make("krakenX60");
+    x44 = make("krakenX44", { powerpoleBoard: "false" });
     mesh = meshPart(model);
 }, 60_000);
 
@@ -67,4 +77,12 @@ it("its decals are drawn, over the color of the face they're on", () => {
     expect(blues(draw(mesh, "front", 200))).toBeGreaterThan(300);
     expect(blues(draw({ ...mesh, decals: undefined }, "front", 200))).toBe(0);
     expect(pageMesh(mesh).decals).toHaveLength(5);
+});
+
+it("a Kraken X44 without its Powerpole board is one part, with its own weight and decals", () => {
+    const { parts, bounds } = metadata(x44) as { parts: { mass: number }[]; bounds: { min: number[]; max: number[] } };
+    expect(parts).toHaveLength(1);
+    expect(parts[0]!.mass).toBeCloseTo(MOTORS.KRAKEN_X44!.mass, 4);
+    expect(-bounds.min[0]!).toBeCloseTo(0.022, 4);
+    expect(meshPart(x44).decals).toHaveLength(5);
 });
