@@ -274,6 +274,13 @@
             "when": 1798640138012,
             "tag": "0038_accounts",
             "breakpoints": true
+        },
+        {
+            "idx": 39,
+            "version": "6",
+            "when": 1798646532995,
+            "tag": "0039_version_reviews",
+            "breakpoints": true
         }
     ]
 }

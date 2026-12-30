@@ -933,15 +933,24 @@ describe("publishing", () => {
     let manifest: PublishIn | undefined;
     let versions: PublishIn[] = [];
     let auth: (string | null)[] = [];
+    let comments: object[] = [];
 
     beforeEach(() => {
         sent.clear();
+        comments = [];
         auth = [];
         manifest = undefined;
         versions = [];
         vi.stubGlobal("fetch", async (sentTo: string, init: RequestInit) => {
             auth.push(new Headers(init.headers).get("authorization"));
             const url = sentTo.replace("?robot=one", "");
+            if (url.endsWith("agent/robots/one")) {
+                const documents = versions.at(-1)?.documents ?? [];
+                return Response.json({ documents });
+            }
+            if (url.endsWith("agent/robots/one/comments")) {
+                return Response.json({ comments });
+            }
             const [, part, last] =
                 /agent\/robots\/one\/(versions|files)\/?(\w*)$/.exec(url) ?? [];
             if (part === "files") {
@@ -987,6 +996,7 @@ describe("publishing", () => {
     afterEach(() => {
         vi.unstubAllGlobals();
         vi.unstubAllEnvs();
+        rmSync(join(folder, ".frcdesign-robots.json"), { force: true });
     });
 
     const write = (name: string, parts: object) =>
@@ -1130,6 +1140,50 @@ describe("publishing", () => {
         await publish(loader, theirs, to);
         await pull(send, "one", back);
         expect(readFileSync(mine, "utf8")).toBe(design("Three", 4));
+    });
+
+    it("says what it renamed, and which comments it leaves behind", async () => {
+        vi.stubEnv("FRCDESIGN_CONFIG_DIR", join(folder, "config"));
+        await login(APP).catch(() => undefined);
+        const block = (x: number) => ({
+            shape: "box",
+            size: [x, 1, 1],
+            massLb: 1
+        });
+        const arm = { assembly: "PublishedArm.assembly.json", at: [0, 0, 5] };
+        const placed = (x: number) => ({ ...plate(), at: [x, 0, 0] });
+        write("PublishedArm", { Base: plate(), Left: placed(20) });
+        const path = write("PublishedRobot", { Motor: block(3), Arm: arm });
+        const to = { app: APP, robot: "one", comments: ["c"] };
+        await publish(loader, path, to);
+        expect(versions[0].renames).toEqual([]);
+        expect(versions[0].comments).toEqual(["c"]);
+
+        const about = {
+            file: "PublishedRobot.assembly.json",
+            status: "open",
+            messages: [{ by: "team", at: "2026-01-01", text: "Hm" }]
+        };
+        comments = [
+            { ...about, id: "kept", parts: ["Lift/Rib"] },
+            { ...about, id: "lost", parts: ["Lift/Rib", "Motor"] }
+        ];
+        write("PublishedArm", { Base: plate(), Rib: placed(20) });
+        write("PublishedRobot", { Winch: block(2), Lift: arm });
+        const { renamed, lostLinks } = await publish(loader, path, to);
+        expect(renamed).toMatchObject({
+            Arm: "Lift",
+            "Arm/Left": "Lift/Rib",
+            Left: "Rib"
+        });
+        expect(renamed).not.toHaveProperty("Motor");
+        expect(versions[1].renames).toMatchObject([
+            { file: "PublishedRobot.assembly.json", isSameShape: true },
+            { file: "PublishedArm.assembly.json", parts: { Left: "Rib" } }
+        ]);
+        expect(lostLinks?.comments).toMatchObject([
+            { id: "lost", gone: ["Motor"] }
+        ]);
     });
 
     it("won't pull a file to anywhere outside the folder", async () => {
@@ -6036,6 +6090,23 @@ describe("comments", () => {
             started.toISOString()
         );
         expect(await isWorking()).toBeUndefined();
+    });
+
+    it("follow a part that's renamed, on an assembly inside too", async () => {
+        const grip = "comments?file=grip.assembly.json";
+        await post(grip, { text: "Wider", parts: ["Old"], pin: [0, 0, 1] });
+        const listed = async () =>
+            ((await run("comments", robot)) as { comments: object[] })
+                .comments[0];
+        expect(await listed()).toMatchObject({ gone: ["Left/Old"] });
+        await expect(run("relink", robot, "Left/Old=Left/Lid")).rejects.toThrow(
+            "No part Left/Lid"
+        );
+        await run("relink", robot, "Left/Old=Left/Base");
+        const [{ parts, pin }] = await comments();
+        expect(parts).toEqual(["Left/Base"]);
+        expect(pin).toBeUndefined();
+        expect(await listed()).not.toHaveProperty("gone", expect.anything());
     });
 
     it("saved before they had types are changes to make", async () => {

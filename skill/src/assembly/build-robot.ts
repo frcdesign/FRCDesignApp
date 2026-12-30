@@ -18,6 +18,7 @@ import { check, uncheckedReport } from "./checks.ts";
 import type { Assembly, Loader } from "./load.ts";
 import { packMeshes } from "./mesh-pack.ts";
 import { posedMesh } from "./posed-mesh.ts";
+import type { NamedDocument } from "./relink.ts";
 import type { AssemblyScene } from "./scene.ts";
 import { massOf } from "./scene-mass.ts";
 import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
@@ -32,6 +33,7 @@ interface BuiltRobot {
     problems: number;
     source: DesignSource;
     folder: SourceFiles;
+    documents: NamedDocument[];
 }
 
 /** Builds and checks an assembly, and each inside it. An import that's still to be cleaned up needn't be checked. */
@@ -122,7 +124,8 @@ export function buildRobot(
         files,
         problems: report.findings.length,
         source: { top: folder.top, files: sources },
-        folder
+        folder,
+        documents
     };
 }
 

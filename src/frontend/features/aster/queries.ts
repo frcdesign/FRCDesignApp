@@ -10,7 +10,7 @@ import {
     type UseQueryResult
 } from "@tanstack/react-query";
 import { HttpStatus } from "http-status-ts";
-import { useId } from "react";
+import { useEffect, useId } from "react";
 import type {
     ComparedVersionsOut,
     CreateDesignIn,
@@ -28,6 +28,7 @@ import type {
     UploadKeyOut,
     VersionNameIn
 } from "@backend/features/aster/contract";
+import { PushType } from "@backend/features/push/contract";
 import {
     KEEP_PICTURE,
     type DesignRecord,
@@ -61,6 +62,11 @@ import {
     showLoadingToast,
     showSuccessToast
 } from "../../lib/notifications";
+import {
+    connectPushes,
+    subscribePushConnection,
+    subscribePushes
+} from "../../lib/push-socket";
 import { retryUnexpected } from "../../lib/query-client";
 import { takeTurns } from "../../lib/take-turns";
 import { m } from "../../paraglide/messages";
@@ -82,7 +88,10 @@ export function designQueryKey(designId: string, link: string | undefined) {
     return [DESIGNS_KEY, designId, link ?? ""];
 }
 
-function toDesignPath(designId: string): string {
+/** What the keys of a robot's files' queries have after its id. */
+const FILE_KEYS = ["scene", "pack", "report", "compare"];
+
+export function toDesignPath(designId: string): string {
     return `/designs/${encodeURIComponent(designId)}`;
 }
 
@@ -105,18 +114,55 @@ export function useDesignsQuery() {
     });
 }
 
-/** Read once a visit, unless a file it names is gone, since each read is counted as an opening. */
+/** Read once a visit, and again only when it changes or a file it names is gone. */
 export function useDesignQuery(designId: string, link: string | undefined) {
     const { isPending } = useAccessData();
     return useQuery({
         queryKey: designQueryKey(designId, link),
-        queryFn: () =>
-            apiGet<DesignOut>(toDesignPath(designId), {
-                query: linkQuery(link)
-            }),
+        queryFn: ({ client, queryKey }) => {
+            const isOpen = client.getQueryData(queryKey) !== undefined;
+            return apiGet<DesignOut>(toDesignPath(designId), {
+                query: {
+                    ...linkQuery(link),
+                    // Counted as an opening without it
+                    ...(isOpen && { again: "" })
+                }
+            });
+        },
         enabled: !isPending,
         staleTime: Infinity
     });
+}
+
+/** Keeps a robot's page as the robot now is, for as long as it's open. */
+export function useDesignPushes(designId: string): void {
+    const queryClient = useQueryClient();
+    useEffect(() => {
+        // One under way when it changes could have read it from before
+        const readAgain = () =>
+            void queryClient.invalidateQueries({
+                queryKey: [DESIGNS_KEY, designId],
+                // A file's never changes
+                predicate: ({ queryKey: [, , what] }) =>
+                    !FILE_KEYS.includes(what as string)
+            });
+        const stops = [
+            subscribePushes((message) => {
+                if (
+                    message.type === PushType.DESIGN &&
+                    message.designId === designId
+                ) {
+                    readAgain();
+                }
+            }),
+            // It could have changed before this was listening
+            subscribePushConnection((isConnected) => {
+                if (isConnected) readAgain();
+            }),
+            connectPushes({ designId })
+        ];
+        return () => stops.forEach((stop) => stop());
+    }, [queryClient, designId]);
 }
 
 function isGone(error: unknown): boolean {
@@ -443,10 +489,11 @@ function toVersionsPath(designId: string): string {
 }
 
 /** For the robot's team alone. */
-export function useVersionsQuery(designId: string) {
+export function useVersionsQuery(designId: string, isEnabled = true) {
     return useQuery({
         queryKey: versionsQueryKey(designId),
-        queryFn: () => apiGet<DesignVersionsOut>(toVersionsPath(designId))
+        queryFn: () => apiGet<DesignVersionsOut>(toVersionsPath(designId)),
+        enabled: isEnabled
     });
 }
 

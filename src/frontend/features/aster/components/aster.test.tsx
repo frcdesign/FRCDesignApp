@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { modals, ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import {
@@ -105,6 +105,7 @@ const { NewRobotForm } = await import("./new-robot-form");
 const { AsterNavbar } = await import("./aster-navbar");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
+const { useAiChanges } = await import("../use-ai-changes");
 const { VersionList } = await import("./version-list");
 const { ProposalList } = await import("./proposal-list");
 const { SignInForm } = await import("../../accounts/components/sign-in-form");
@@ -644,6 +645,124 @@ it("replies to a comment on a hosted robot, for its team alone", async () => {
         body: { text: "Done", status: "resolved" }
     });
     await screen.findByText("Resolved");
+});
+
+describe("what an AI changed", () => {
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [],
+        parts: [],
+        assemblies: [],
+        folders: [],
+        packs: []
+    };
+    const versions = [
+        {
+            number: 3,
+            at: "2026-03-01T00:00:00Z",
+            by: "ai",
+            note: "Now 1/4 in",
+            comments: ["one"]
+        },
+        { number: 2, at: "2026-02-01T00:00:00Z" }
+    ];
+    const document = { file: "a.json", name: "Robot", scene: "s", report: "r" };
+    const design: DesignOut = {
+        ...robot("one"),
+        documents: [document],
+        canComment: true,
+        version: 3,
+        manage: {}
+    };
+    const comments = [
+        comment({ file: "a.json", parts: [], status: "resolved" })
+    ];
+    beforeEach(() => {
+        mocks.apiGet.mockImplementation((path) => {
+            if (path.endsWith("/files/s")) return Promise.resolve(scene);
+            if (path.endsWith("/comments")) {
+                return Promise.resolve({ comments });
+            }
+            if (path.endsWith("/proposals")) {
+                return Promise.resolve({ proposals: [] });
+            }
+            if (path.endsWith("/versions")) {
+                return Promise.resolve({ versions });
+            }
+            if (path.endsWith("/compare")) {
+                const [to, from] = versions;
+                return Promise.resolve({
+                    from: { ...from, document },
+                    to: { ...to, document }
+                });
+            }
+            return new Promise(() => undefined);
+        });
+    });
+    afterEach(() => {
+        localStorage.clear();
+    });
+
+    it("for a comment is opened from it", async () => {
+        renderWithProviders(
+            <HostedRobot design={design} link={undefined} />,
+            client()
+        );
+        await userEvent.click(await screen.findByText("Comments"));
+        await userEvent.click(await screen.findByText("Thicker"));
+        await screen.findByText("Changed in version 3");
+        screen.getByText("Now 1/4 in");
+        await userEvent.click(screen.getByText("See changes"));
+        expect(mocks.navigate).toHaveBeenCalledWith(
+            expect.objectContaining({ search: { compare: 2, to: 3 } })
+        );
+    });
+
+    it("is undone beside the comment, which is open again", async () => {
+        mocks.apiPost.mockImplementation((path: string) =>
+            Promise.resolve(
+                path.endsWith("/versions") ? { versions } : { comments }
+            )
+        );
+        renderWithProviders(
+            <HostedRobot design={design} link={undefined} compare={2} to={3} />,
+            client()
+        );
+        await screen.findByText("Thicker");
+        await userEvent.click(await screen.findByText("Undo this change"));
+        await waitFor(() => expect(mocks.back).toHaveBeenCalled());
+        expect(mocks.apiPost.mock.calls).toEqual([
+            ["/designs/one/versions", { body: { from: 2 } }],
+            ["/designs/one/comments/one", { body: { status: "open" } }]
+        ]);
+    });
+
+    it("is told once to whoever has seen the robot before", async () => {
+        const Told = () => {
+            useAiChanges("one", true);
+            return <Notifications />;
+        };
+        const show = () => renderWithProviders(<Told />, client());
+        const settled = () =>
+            waitFor(() =>
+                expect(localStorage.getItem("aster-seen-one")).toBe("3")
+            );
+        show().unmount();
+        const first = show();
+        await settled();
+        expect(screen.queryByText("AI changed this robot")).toBeNull();
+        first.unmount();
+
+        localStorage.setItem("aster-seen-one", "2");
+        show();
+        await screen.findByText("AI changed this robot");
+        await userEvent.click(screen.getByText("See changes"));
+        expect(mocks.navigate).toHaveBeenCalledWith(
+            expect.objectContaining({ search: { compare: 2, to: 3 } })
+        );
+    });
 });
 
 describe("versions", () => {

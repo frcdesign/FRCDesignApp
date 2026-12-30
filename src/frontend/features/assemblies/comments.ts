@@ -16,6 +16,17 @@ export interface CommentStore {
     canPropose: boolean;
     /** What was modeled for a comment; absent where proposals aren't kept. */
     proposalsFor?: (comment: PlacedComment) => CommentProposal[];
+    /** The versions made for a comment, the oldest first; absent where there are none to look at. */
+    changesFor?: (comment: PlacedComment) => CommentChange[];
+}
+
+export interface CommentChange {
+    number: number;
+    /** When, as an ISO time. */
+    at: string;
+    note?: string;
+    /** Shows what's different in it. */
+    onOpen: () => void;
 }
 
 export interface CommentProposal {

@@ -1,5 +1,6 @@
 import {
     Button,
+    Card,
     Center,
     CloseButton,
     ColorSwatch,
@@ -15,9 +16,16 @@ import {
     Title,
     useMantineTheme
 } from "@mantine/core";
-import { ArrowRightIcon, CornersOutIcon } from "@phosphor-icons/react";
+import {
+    ArrowCounterClockwiseIcon,
+    ArrowRightIcon,
+    CornersOutIcon
+} from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
-import type { DesignVersion } from "@backend/features/aster/contract";
+import type {
+    DesignOut,
+    DesignVersion
+} from "@backend/features/aster/contract";
 import {
     type ChangeKind,
     groupMove,
@@ -28,6 +36,7 @@ import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { PageError, PageLoading } from "../../../components/app-notice";
 import { Callout } from "../../../components/callout";
+import { showErrorToast } from "../../../lib/notifications";
 import { Status } from "../../../lib/status";
 import {
     FILLED_SHADE,
@@ -41,6 +50,7 @@ import {
     AssemblyCanvas,
     type CanvasHandle
 } from "../../assemblies/components/assembly-canvas";
+import { Thread } from "../../assemblies/components/comments-list";
 import { PosePicker } from "../../assemblies/components/pose-picker";
 import { ViewerLayout } from "../../assemblies/components/viewer-layout";
 import { formatLength } from "../../assemblies/format-length";
@@ -55,23 +65,32 @@ import {
 import {
     useComparedQuery,
     usePackQueries,
+    useRestoreVersionMutation,
     useSceneQuery,
+    useSendCommentMutation,
     useVersionsQuery
 } from "../queries";
+import { useSeenAiChanges } from "../use-ai-changes";
+import { useHostedComments } from "../use-hosted-comments";
 import { versionLabel } from "../version-label";
 
 interface CompareVersionsProps {
-    designId: string;
+    design: DesignOut;
     link: string | undefined;
     /** The older one's number, or the nearest before it if that's deleted. */
     from: number;
+    /** The newer one's; the newest without. */
+    to?: number;
     onClose: () => void;
+    /** Shows some of the robot's parts as it is now. */
+    onShowParts: (names: string[]) => void;
 }
 
 /** What changed between two of a robot's versions. */
 export function CompareVersions(props: CompareVersionsProps): ReactNode {
-    const { designId, link, from, onClose } = props;
-    const { data, isError, error } = useVersionsQuery(designId);
+    const { design, onClose } = props;
+    const { data, isError, error } = useVersionsQuery(design.id);
+    useSeenAiChanges(design.id);
     if (isError) {
         return (
             <PageError
@@ -82,26 +101,21 @@ export function CompareVersions(props: CompareVersionsProps): ReactNode {
         );
     }
     if (!data) return <PageLoading title={m.asterVersionsLoading()} />;
-    return (
-        <Comparison
-            designId={designId}
-            link={link}
-            versions={data.versions}
-            from={from}
-            onClose={onClose}
-        />
-    );
+    return <Comparison {...props} versions={data.versions} />;
 }
 
-interface ComparisonProps extends Omit<CompareVersionsProps, "from"> {
+interface ComparisonProps extends CompareVersionsProps {
     /** At least one, the newest first. */
     versions: DesignVersion[];
-    from: number;
 }
 
 function Comparison(props: ComparisonProps): ReactNode {
-    const { designId, link, versions, from, onClose } = props;
-    const [newer, setNewer] = useState(versions[0].number);
+    const { design, link, versions, from, to, onClose, onShowParts } = props;
+    const { id: designId } = design;
+    const [newer, setNewer] = useState(
+        () =>
+            (versions.find(({ number }) => number === to) ?? versions[0]).number
+    );
     const [older, setOlder] = useState(
         () =>
             (versions.find(({ number }) => number <= from) ?? versions.at(-1)!)
@@ -119,6 +133,8 @@ function Comparison(props: ComparisonProps): ReactNode {
         })
     }));
     const note = comparedQuery.data?.to.note;
+    const at = versions.findIndex(({ number }) => number === newer);
+    const isOneStep = versions.at(at + 1)?.number === older;
     return (
         <Changes
             designId={designId}
@@ -142,12 +158,99 @@ function Comparison(props: ComparisonProps): ReactNode {
                 allowDeselect={false}
             />
             {note && <Note text={note} />}
+            {isOneStep && (
+                <AnsweredComments
+                    design={design}
+                    link={link}
+                    version={versions[at]}
+                    before={older}
+                    isNewest={at === 0}
+                    onUndone={onClose}
+                    onShowParts={onShowParts}
+                />
+            )}
         </Changes>
     );
 }
 
-interface ProposalChangesProps extends Pick<
+interface AnsweredCommentsProps extends Pick<
     CompareVersionsProps,
+    "design" | "link" | "onShowParts"
+> {
+    version: DesignVersion;
+    /** The number of the version before it. */
+    before: number;
+    isNewest: boolean;
+    onUndone: () => void;
+}
+
+/** What a version was made for, to say whether it's right, and a way to take it back. */
+function AnsweredComments(props: AnsweredCommentsProps): ReactNode {
+    const { design, link, version, before, isNewest } = props;
+    const { onUndone, onShowParts } = props;
+    const sceneQuery = useSceneQuery(design.id, link, design.documents[0]);
+    const store = useHostedComments(design, sceneQuery.data);
+    const restoreMutation = useRestoreVersionMutation(design.id);
+    const sendMutation = useSendCommentMutation(design.id);
+    const isPending = restoreMutation.isPending || sendMutation.isPending;
+    const comments =
+        store?.comments.filter(({ id }) => version.comments?.includes(id)) ??
+        [];
+    const undo = async () => {
+        try {
+            await restoreMutation.mutateAsync(before);
+        } catch {
+            // Its mutation says so
+            return;
+        }
+        try {
+            for (const { id, status } of comments) {
+                if (status === "open") continue;
+                await sendMutation.mutateAsync({
+                    to: id,
+                    body: { status: "open" }
+                });
+            }
+        } catch (error) {
+            console.error(error);
+            showErrorToast(m.assemblyViewerCommentFailed());
+        }
+        onUndone();
+    };
+    const isAnswer = version.by === "ai" || comments.length > 0;
+    return (
+        <>
+            {store &&
+                comments.map((comment) => (
+                    <Card key={comment.id} withBorder p={0}>
+                        <Text p="sm" pb={0} style={{ whiteSpace: "pre-wrap" }}>
+                            {comment.messages[0].text}
+                        </Text>
+                        <Thread
+                            // The changes it links to are the ones shown
+                            store={{ ...store, changesFor: undefined }}
+                            parts={sceneQuery.data?.scene.parts ?? []}
+                            comment={comment}
+                            onShowParts={onShowParts}
+                        />
+                    </Card>
+                ))}
+            {isAnswer && isNewest && design.manage && (
+                <Button
+                    variant="default"
+                    leftSection={<ArrowCounterClockwiseIcon />}
+                    loading={isPending}
+                    onClick={() => void undo()}
+                >
+                    {m.asterUndoChange()}
+                </Button>
+            )}
+        </>
+    );
+}
+
+interface ProposalChangesProps extends Pick<
+    ChangesProps,
     "designId" | "onClose"
 > {
     /** What it's for. */
@@ -181,7 +284,8 @@ function Note(props: { text: string }): ReactNode {
 
 type Side = "before" | "both" | "after";
 
-interface ChangesProps extends Omit<CompareVersionsProps, "from"> {
+interface ChangesProps extends Pick<CompareVersionsProps, "link" | "onClose"> {
+    designId: string;
     title: string;
     comparedQuery: ReturnType<typeof useComparedQuery>;
     /** What's said above the changes. */
