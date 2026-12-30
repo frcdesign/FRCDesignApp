@@ -14,7 +14,7 @@ export interface Rename {
     isSameShape?: boolean;
 }
 
-type About = Pick<NewComment, "parts" | "drawnOn" | "moved" | "pin">;
+type About = Pick<NewComment, "parts" | "drawnOn" | "tagged" | "moved" | "pin">;
 
 /** A name can be a part's, one of its copies' (`Plate#2`), or an assembly's, which starts those of all in it. */
 function renamer({ parts }: Rename): (name: string) => string {
@@ -38,11 +38,14 @@ export function relinkAbout<T extends About>(
     rename: Rename
 ): T | undefined {
     const named = renamer(rename);
-    const { parts, drawnOn, moved, pin } = about;
+    const { parts, drawnOn, tagged, moved, pin } = about;
     const next = {
         ...about,
         parts: unique(parts.map(named)),
         ...(drawnOn && { drawnOn: unique(drawnOn.map(named)) }),
+        ...(tagged && {
+            tagged: tagged.map((each) => ({ ...each, part: named(each.part) }))
+        }),
         ...(moved && {
             moved: Object.fromEntries(
                 Object.entries(moved).map(([id, by]) => [named(id), by])

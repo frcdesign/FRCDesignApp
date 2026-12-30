@@ -19,7 +19,6 @@ export function ProgramBadges(props: ProgramBadgesProps): ReactNode {
                 <Badge
                     key={program}
                     color={StatusColor.INFO}
-                    miw="max-content"
                 >
                     {program}
                 </Badge>

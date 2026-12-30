@@ -27,7 +27,7 @@ import {
     robotDiff,
     saveVersion
 } from "./app/versions.ts";
-import { answerOf, listen, lookAt } from "./assembly/answering.ts";
+import { answerOf, listen, lookAt, taggedOf } from "./assembly/answering.ts";
 import { check, drives, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
@@ -44,6 +44,7 @@ import {
     replyTo,
     workOn
 } from "./assembly/comments.ts";
+import { findEnergyChains } from "./assembly/energy-chain-finder.ts";
 import { billOfMaterials, describe, stockList } from "./assembly/describe.ts";
 import { copyCheck, listChecks } from "./assembly/copy-check.ts";
 import { exportStep } from "./assembly/export-step.ts";
@@ -88,6 +89,7 @@ const USAGE = `Usage:
   parts assembly gearing <file>
   parts assembly shafts <file> [shaft] [--fill]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
+  parts assembly energy-chains <file> [--on PART,PART]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
   parts proven [topic]
@@ -210,6 +212,7 @@ const MEASURING = [
     "shafts",
     "joints",
     "gearing",
+    "energy-chains",
     "bom",
     "export",
     "import",
@@ -556,6 +559,8 @@ export async function command(
                     return gearingIn(assembly, loader.operations);
                 case "shafts":
                     return shaftLayouts(assembly, only);
+                case "energy-chains":
+                    return findEnergyChains(assembly, values.on);
                 case "bom":
                     return billOfMaterials(assembly);
                 case "export":
@@ -691,6 +696,7 @@ function shownOf(
                 parts,
                 gone,
                 drawnOn,
+                tagged: taggedOf(comment),
                 pose,
                 moved,
                 picture: picturePath(path, id),

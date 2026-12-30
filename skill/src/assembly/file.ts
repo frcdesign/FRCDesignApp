@@ -666,22 +666,32 @@ const run = z.strictObject({
     buy
 });
 
-const energyChain = z.strictObject({
-    /** The connector each end is on, as `Part.connector`. It leaves both along the connector's Z. */
-    from: z.string(),
-    to: z.string(),
-    links: z.int().min(4),
-    /** From one link to the next. */
-    pitch: positive,
-    /** Its bend radius, to the middle of its links. */
-    bend: positive,
-    /** Across a link, then its height, from outside. */
-    size: z.tuple([positive, positive]),
-    /** The whole chain's. */
-    massLb: positive.optional(),
-    massKg: positive.optional(),
-    buy
-});
+const energyChain = z
+    .strictObject({
+        /** The connector each end is on, as `Part.connector`. It leaves both along the connector's Z. */
+        from: z.string(),
+        to: z.string(),
+        links: z.int().min(4),
+        /** One that's sold, whose sizes, weight and page are known. */
+        partNumber: z.string().optional(),
+        /** From one link to the next. */
+        pitch: positive.optional(),
+        /** Its bend radius, to the middle of its links. */
+        bend: positive.optional(),
+        /** Across a link, then its height, from outside. */
+        size: z.tuple([positive, positive]).optional(),
+        /** The whole chain's. */
+        massLb: positive.optional(),
+        massKg: positive.optional(),
+        buy
+    })
+    .refine(
+        ({ partNumber, pitch, bend, size, buy }) =>
+            partNumber
+                ? !(pitch || bend || size || buy)
+                : pitch && bend && size,
+        "an energy chain has either a partNumber from `stock energy chain`, or its own pitch, bend and size"
+    );
 
 const linkage = z.strictObject({
     /** Two connectors that share an axis, such as those of a four bar's last pivot. */

@@ -207,13 +207,9 @@ function DesignCard(props: DesignCardProps): ReactNode {
                 </Text>
                 <Group gap="xs" wrap="nowrap">
                     {published?.isImported && (
-                        <Badge miw="fit-content" color="yellow">
-                            {m.asterCleanup()}
-                        </Badge>
+                        <Badge color="yellow">{m.asterCleanup()}</Badge>
                     )}
-                    {isPublicShown && (
-                        <Badge miw="fit-content">{m.asterPublic()}</Badge>
-                    )}
+                    {isPublicShown && <Badge>{m.asterPublic()}</Badge>}
                 </Group>
             </Group>
             {whose && <Text c={StatusColor.DIMMED}>{whose}</Text>}

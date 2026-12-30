@@ -259,6 +259,8 @@ wait for you as `needReply`. After a person says they've left some, and before y
    `needsReply` marks those where the team spoke last.
 2. `parts` are those they picked. A comment can also have a `picture`, a screenshot they may have drawn on: open it. `drawnOn`
    lists the parts under their drawing, which can include some they didn't mean, so go by the words, `parts` and picture first.
+   `tagged` are edges, circles and faces they picked out on a part, such as one hole: `atMm` is where, in the part's own axes,
+   and `acrossMm` how wide a circle is. What they say is about those first.
 3. As you start on each one, run `assembly work-on <file> <id>`. The team then sees that you're on it, until you reply or 30
    minutes pass, so run it again if it takes longer.
 4. Answer it by its `type`, as below. Name the parts you mean with `--on <part>,<part>`, which shows them to whoever reads it.
@@ -564,11 +566,14 @@ The library's don't say, since it depends on the stages in it. Without one, noth
 - `fixedTo` on a run lists what it's clamped, tied or hooked to, such as the block that a chain pulls a stage by. A run is only
   drawn around its pulleys, so it goes straight through these.
 - `energyChains`: each energy chain (cable carrier, e-chain) that holds wires to a part that slides:
-  `{ "from": "Base/Mount.chain", "to": "Carriage/Mount.chain", "links": 46, "pitch": 0.787, "bend": 1.102, "size": [1.043, 0.591],
-"massKg": 0.165, "buy": {...} }`. It leaves both connectors along their Z, so both point the way its loop hangs. `pitch` is from link
-  to link, `bend` is its bend radius to the middle of its links, and `size` is a link's width and height outside. Take them from
-  the vendor's page. The connectors have to be twice `bend` apart, across it. Put the fixed end near the middle of the travel, and
-  it needs about half the travel, plus 3.14 times `bend`, plus two links.
+  `{ "from": "Base/Mount.chain", "to": "Carriage/Mount.chain", "links": 46, "partNumber": "E08-30-028-0" }`. `parts stock energy chain` lists them, with the room inside, how tight each bends and what bolts its ends down. Its links roll as the part moves. It
+  leaves both connectors along their Z, so both point the way its loop hangs. The connectors have to be twice its `bend` apart,
+  across it. Put the fixed end near the middle of the travel, and it needs about half the travel, plus 3.14 times `bend`, plus two
+  links. For one that isn't listed, leave out `partNumber` and give `pitch` from link to link, `bend` to the middle of its links,
+  `size`, a link's width and height outside, `massKg` and `buy`, all from the vendor's page.
+- A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
+  shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with
+  `--on "PART,PART"`, for the connectors to add to them.
 - `wires`: each list is parts wired one to the next.
 - The battery isn't in the robot's weight, as FIRST weighs a robot without it, and comes out to get a tool to what's behind it.
 - The library's electronics know what they do, where their power terminals are (connectors such as `batteryPositive`, which

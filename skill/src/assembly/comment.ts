@@ -48,6 +48,19 @@ export interface CommentView {
     height: number;
 }
 
+/** An edge or a face someone picked out. In its part's own axes and meters, so that it's found again on a changed part. */
+export interface TaggedGeometry {
+    /** The part's id. */
+    part: string;
+    kind: "edge" | "circle" | "face";
+    /** A circle's middle, or a point on it. */
+    at: [number, number, number];
+    /** Which way a face points where `at` is. */
+    normal?: [number, number, number];
+    /** A circle's. */
+    radius?: number;
+}
+
 export interface NewComment {
     text: string;
     /** `auto` without. */
@@ -60,6 +73,8 @@ export interface NewComment {
     drawnOn?: string[];
     /** Where on its first part its pin is, in that part's axes and meters. */
     pin?: [number, number, number];
+    /** What of its parts it's about. */
+    tagged?: TaggedGeometry[];
     pose?: string;
     /** How far each part that moves had been dragged, where that wasn't to a pose. In its file's units, or degrees. */
     moved?: Record<string, number>;

@@ -15,7 +15,12 @@ import { OnshapeTranslationState } from "../../lib/onshape/endpoints/translation
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
 import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
-import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
+import {
+    AGENT_KEY_DAYS,
+    type AgentsOut,
+    PLUGIN_MARKETPLACE_PATH,
+    PLUGIN_RELEASE_PATH
+} from "../agents/contract";
 import { agentKeys } from "../agents/schema";
 import {
     type AgentRobotsOut,
@@ -1312,7 +1317,8 @@ describe("proposals", () => {
             file: "Robot.yaml",
             text: "Thicker",
             parts: ["Arm/Plate#2", "Base"],
-            pin: [0, 0, 1]
+            pin: [0, 0, 1],
+            tagged: [{ part: "Arm/Plate#2", kind: "face", at: [0, 0, 1] }]
         });
         const seen = async () => {
             const [{ file, parts, pin }] = await commentsFor("member", robot);
@@ -1332,6 +1338,8 @@ describe("proposals", () => {
         await merge("maker", id);
         const now = { ...was, parts: ["Lift/Rib#2", "Base"] };
         expect(await seen()).toEqual(now);
+        const [{ tagged }] = await commentsFor("member", robot);
+        expect(tagged?.[0].part).toBe("Lift/Rib#2");
 
         // What only an agent could tell goes back too
         const links = `agent/robots/${robot}/comment-links`;
@@ -1876,4 +1884,31 @@ it("says which robots were imported, and counts one as an import once", async ()
         EventType.ASTER_PUBLISH,
         EventType.ASTER_OPEN
     ]);
+});
+
+it("lists the plugin for anyone to install, at the site they asked", async () => {
+    const list = () =>
+        createTestApp({}).request(
+            `https://app.test${PLUGIN_MARKETPLACE_PATH}`,
+            {},
+            env
+        );
+    expect((await list()).status).toBe(404);
+    assets[PLUGIN_RELEASE_PATH] = Response.json({ version: "abc" });
+    const listed = await list();
+    delete assets[PLUGIN_RELEASE_PATH];
+    // Installs hold these, so a change here strands them
+    expect(await listed.json()).toMatchObject({
+        name: "frcdesign",
+        plugins: [
+            {
+                name: "frcdesign",
+                version: "abc",
+                source: {
+                    source: "archive",
+                    url: "https://app.test/agent-plugin/frcdesign.zip"
+                }
+            }
+        ]
+    });
 });

@@ -14,7 +14,8 @@ import type {
 import {
     answerOf,
     isAskedAfter,
-    PUBLISH_CHANGES
+    PUBLISH_CHANGES,
+    taggedOf
 } from "../assembly/answering.ts";
 import type {
     CommentType,
@@ -91,6 +92,7 @@ export async function robotComments(
                     isWorking,
                     parts,
                     drawnOn,
+                    tagged: taggedOf(comment),
                     pose,
                     moved,
                     picture,

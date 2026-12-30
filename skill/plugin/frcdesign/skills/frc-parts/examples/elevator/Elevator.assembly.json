@@ -138,16 +138,7 @@
             "from": "Base Stage/Chain Mount.chain",
             "to": "Carriage/Chain Mount.chain",
             "links": 41,
-            "pitch": 0.7874,
-            "bend": 1.1024,
-            "size": [1.0433, 0.5906],
-            "massKg": 0.147,
-            "buy": {
-                "name": "E06-20-028-0 energy chain, 41 links",
-                "vendor": "igus",
-                "partNumber": "E06-20-028-0",
-                "url": "https://www.igus.com/us/pdf/se06.pdf"
-            }
+            "partNumber": "E06-20-028-0"
         }
     },
     "accept": [

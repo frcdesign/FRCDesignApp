@@ -25,6 +25,10 @@ export function placeComments(
                 ...comment,
                 parts: comment.parts.map(named),
                 drawnOn: comment.drawnOn?.map(named),
+                tagged: comment.tagged?.map((each) => ({
+                    ...each,
+                    part: named(each.part)
+                })),
                 messages: comment.messages.map((message) => ({
                     ...message,
                     parts: message.parts?.map(named)

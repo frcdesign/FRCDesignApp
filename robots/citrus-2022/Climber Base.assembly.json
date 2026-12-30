@@ -30,7 +30,7 @@
     },
     "1678 22 P 0608": {
       "step": "step/1678-22-P-0608.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         0,
@@ -73,7 +73,7 @@
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
-      "color": "#eaeaea",
+      "color": "#a9824c",
       "at": [
         7.125,
         -1.375,
@@ -131,7 +131,7 @@
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing 2": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
-      "color": "#eaeaea",
+      "color": "#a9824c",
       "at": [
         7.125,
         1.375,
@@ -150,7 +150,7 @@
     },
     "4138T525 Gas Spring": {
       "step": "step/4138T525_Gas Spring.step",
-      "color": "#43484d",
+      "color": "#2b2b2e",
       "at": [
         8.75032,
         0.37186,
@@ -169,7 +169,7 @@
     },
     "1678 22 P 0627": {
       "step": "step/1678-22-P-0627.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         2.2625,
@@ -178,7 +178,7 @@
     },
     "4138T525 Gas Spring 2": {
       "step": "step/4138T525_Gas Spring 2.step",
-      "color": "#cfdbe5",
+      "color": "#8c9199",
       "at": [
         7.59015,
         0.37186,
@@ -197,7 +197,7 @@
     },
     "4138T525 Gas Spring 3": {
       "step": "step/4138T525_Gas Spring.step",
-      "color": "#43484d",
+      "color": "#2b2b2e",
       "at": [
         8.7472,
         -0.37185,
@@ -220,7 +220,7 @@
     },
     "4138T525 Gas Spring 4": {
       "step": "step/4138T525_Gas Spring 2.step",
-      "color": "#cfdbe5",
+      "color": "#8c9199",
       "at": [
         7.59642,
         -0.37185,
@@ -239,7 +239,7 @@
     },
     "1678 22 P 2": {
       "step": "step/1678-22-P-0608.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0631 2": {
       "step": "step/1678-22-P-0631.step",
@@ -252,7 +252,7 @@
     },
     "1678 22 P 0632": {
       "step": "step/1678-22-P-0632.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         1.825,
@@ -261,15 +261,15 @@
     },
     "1678 22 P 0627 2": {
       "step": "step/1678-22-P-0627.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0610": {
       "step": "step/1678-22-P-0610.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0603": {
       "step": "step/1678-22-P-0603.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0630": {
       "step": "step/1678-22-P-0630.step",
@@ -311,7 +311,7 @@
     },
     "1678 22 P 0610 2": {
       "step": "step/1678-22-P-0610.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         8.3425,
@@ -320,7 +320,7 @@
     },
     "1678 22 P 0632 2": {
       "step": "step/1678-22-P-0632.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "6338K572 2": {
       "part": "bushings/bushing",
@@ -349,7 +349,7 @@
     },
     "1678 22 P 0603 2": {
       "step": "step/1678-22-P-0603.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         2.25,

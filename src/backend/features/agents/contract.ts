@@ -38,3 +38,15 @@ export interface ConnectedAgent {
 export interface AgentsOut {
     agents: ConnectedAgent[];
 }
+
+/** The built plugin, among the app's static files (`skill/build.ts`). People's agents update from this url, so it never changes. */
+export const PLUGIN_ZIP_PATH = "/agent-plugin/frcdesign.zip";
+export const PLUGIN_RELEASE_PATH = "/agent-plugin/release.json";
+/** Claude Code's list of our plugins. People have added it by this url, so it never changes. */
+export const PLUGIN_MARKETPLACE_PATH = "/api/agent-plugin/marketplace.json";
+
+/** What `skill/build.ts` says of the zip beside it. */
+export interface PluginRelease {
+    /** Changes only when what's in it does. */
+    version: string;
+}

@@ -357,7 +357,7 @@ export function checkPrints(
         const { id, entry } = part.entry;
         if (categoryOf(part) !== "print") continue;
         const pitches = [entry, ...layersOf(entry)].flatMap((each) =>
-            "pitch" in each ? [each.pitch] : []
+            "pitch" in each && each.pitch ? [each.pitch] : []
         );
         const pitch = Math.max(...pitches);
         const bore =

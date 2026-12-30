@@ -6,7 +6,7 @@
   "parts": {
     "RSL Mount": {
       "step": "step/RSL Mount.step",
-      "color": "#707980"
+      "color": "#666b75"
     },
     "Part 21": {
       "step": "step/Part 21.step",
@@ -14,7 +14,7 @@
     },
     "1678 22 P 0706": {
       "step": "step/1678-22-P-0706.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "LED 1": {
       "step": "step/LED_1.step",
@@ -26,11 +26,11 @@
     },
     "1678 22 P 0704 125 6061 X1": {
       "step": "step/1678-22-P-0704-.125-6061-x1.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Belt": {
       "step": "step/Belt.step",
-      "color": "#4d4d4d"
+      "color": "#212124"
     },
     "1824440000 1824440000": {
       "step": "step/1824440000_1824440000.step",
@@ -46,7 +46,7 @@
     },
     "25 Chain": {
       "step": "step/#25 Chain.step",
-      "color": "#999999"
+      "color": "#8c9199"
     },
     "Bot Housing": {
       "step": "step/Bot Housing.step",
@@ -54,7 +54,7 @@
     },
     "1678 22 P 0712": {
       "step": "step/1678-22-P-0712.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "Pigeon PCB": {
       "step": "step/Pigeon PCB.step",
@@ -62,7 +62,7 @@
     },
     "1678 22 P 0705 125 6061 X1": {
       "step": "step/1678-22-P-0705-.125-6061-x1.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Top Housing": {
       "step": "step/Top Housing.step",
@@ -70,7 +70,7 @@
     },
     "1678 22 P 0717": {
       "step": "step/1678-22-P-0717.step",
-      "color": "#e6e6e6"
+      "material": "polycarbonate"
     },
     "16t GT2 3mm Falcon Pulley": {
         "part": "pulleys/pulley",
@@ -98,7 +98,7 @@
     },
     "Singulator Sheet Metal": {
       "step": "step/Singulator Sheet Metal.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Top Housing 2": {
       "step": "step/Top Housing 2.step",
@@ -163,11 +163,11 @@
     },
     "1678 22 P 0703 09 6061 X1": {
       "step": "step/1678-22-P-0703-.09-6061-x1.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0714": {
       "step": "step/1678-22-P-0714.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "Bot Housing 2": {
       "step": "step/Bot Housing 2.step",
@@ -179,11 +179,11 @@
     },
     "1678 22 P 0701 09 6061 X1": {
       "step": "step/1678-22-P-0701-.09-6061-x1.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Part 30": {
       "step": "step/Part 30.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "Simplified Battery": {
         "part": "electronics/battery",
@@ -214,7 +214,7 @@
     },
     "1678 22 P 0719": {
       "step": "step/1678-22-P-0719.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "217 5876 001 Rev3": {
       "step": "step/217-5876-001 Rev3.step",
@@ -222,7 +222,7 @@
     },
     "1678 22 P 0702 09 6061 X1": {
       "step": "step/1678-22-P-0702-.09-6061-x1.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0723": {
       "step": "step/1678-22-P-0723.step",
@@ -230,11 +230,11 @@
     },
     "1678 22 P 0713": {
       "step": "step/1678-22-P-0713.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1 136 Gear Spacers": {
       "step": "step/1.136- Gear Spacers.step",
-      "color": "#e6e6e6",
+      "color": "#666b75",
       "at": [
         5.4566,
         -5.79854,
@@ -243,7 +243,7 @@
     },
     "1 969 Omni Wheel Spacers": {
       "step": "step/1.969- Omni wheel spacers.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         6.53293,
         -6.53293,
@@ -252,7 +252,7 @@
     },
     "1678 21o P 0211": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -0.26,
         1.55719,
@@ -290,7 +290,7 @@
     },
     "Part 23": {
       "step": "step/Part 23.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "zAxis": [
         0,
         0,
@@ -304,11 +304,11 @@
     },
     "1678 22 P 0114": {
       "step": "step/1678-22-P-0114.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0709": {
       "step": "step/1678-22-P-0709.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         5.9125,
         1.1025,
@@ -317,7 +317,7 @@
     },
     "1 969 Omni Wheel Spacers 2": {
       "step": "step/1.969- Omni wheel spacers.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         6.53293,
         -6.53293,
@@ -350,7 +350,7 @@
     },
     "1678 22 P 0711": {
       "step": "step/1678-22-P-0711.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "zAxis": [
         0,
         0,
@@ -383,7 +383,7 @@
     },
     "1 136 Gear Spacers 2": {
       "step": "step/1.136- Gear Spacers.step",
-      "color": "#e6e6e6",
+      "color": "#666b75",
       "at": [
         5.4566,
         -5.79854,
@@ -402,7 +402,7 @@
     },
     "1678 22 P 0708": {
       "step": "step/1678-22-P-0708.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         7.04375,
         -3.165,
@@ -411,7 +411,7 @@
     },
     "Part 23 2": {
       "step": "step/Part 23.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "zAxis": [
         0,
         0,
@@ -425,7 +425,7 @@
     },
     "1678 22 P 0709 2": {
       "step": "step/1678-22-P-0709.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         7.6,
         0,
@@ -467,11 +467,11 @@
     },
     "1678 22 P 0711 2": {
       "step": "step/1678-22-P-0711.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1 136 Gear Spacers 3": {
       "step": "step/1.136- Gear Spacers.step",
-      "color": "#e6e6e6",
+      "color": "#666b75",
       "at": [
         6.53293,
         -6.53293,
@@ -480,7 +480,7 @@
     },
     "1 136 Gear Spacers 4": {
       "step": "step/1.136- Gear Spacers.step",
-      "color": "#e6e6e6",
+      "color": "#666b75",
       "at": [
         5.4566,
         -5.79854,
@@ -518,7 +518,7 @@
     },
     "1 625 Omni Wheel Spacers": {
       "step": "step/1.625- Omni wheel spacers.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -6.53293,
         -6.53293,
@@ -560,7 +560,7 @@
     },
     "1678 22 P 0708 2": {
       "step": "step/1678-22-P-0708.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -1.6875,
         -1.1025,
@@ -573,11 +573,11 @@
     },
     "1678 22 P 0708 3": {
       "step": "step/1678-22-P-0708.step",
-      "color": "#43484d"
+      "color": "#adb3ba"
     },
     "1678 22 P 0711 3": {
       "step": "step/1678-22-P-0711.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "zAxis": [
         0,
         0,
@@ -591,7 +591,7 @@
     },
     "1 136 Gear Spacers 5": {
       "step": "step/1.136- Gear Spacers.step",
-      "color": "#e6e6e6",
+      "color": "#666b75",
       "at": [
         6.53293,
         -6.53293,
@@ -610,7 +610,7 @@
     },
     "1678 22 P 0708 4": {
       "step": "step/1678-22-P-0708.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         -2.81875,
         -3.165,
@@ -619,7 +619,7 @@
     },
     "0 5 Omni Wheel Spacers": {
       "step": "step/0.5- Omni wheel spacers.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         6.53293,
         -6.53293,
@@ -652,7 +652,7 @@
     },
     "1678 22 P 0710": {
       "step": "step/1678-22-P-0710.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         13.06586,
         0,
@@ -661,7 +661,7 @@
     },
     "1678 22 P 0708 5": {
       "step": "step/1678-22-P-0708.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         4.225,
         0,
@@ -670,7 +670,7 @@
     },
     "1678 22 P 0709 3": {
       "step": "step/1678-22-P-0709.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         1.6875,
         1.1025,
@@ -698,11 +698,11 @@
     },
     "Part 23 3": {
       "step": "step/Part 23.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0114 2": {
       "step": "step/1678-22-P-0114.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         -26.1875,
@@ -711,7 +711,7 @@
     },
     "1678 22 P 0715": {
       "step": "step/1678-22-P-0715.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         -26.1875,
         0,
@@ -739,7 +739,7 @@
     },
     "1678 22 P 0710 2": {
       "step": "step/1678-22-P-0710.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         1.29132,
         2.50706,
@@ -748,7 +748,7 @@
     },
     "1678 22 P 0710 3": {
       "step": "step/1678-22-P-0710.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -16.21342,
@@ -767,11 +767,11 @@
     },
     "1678 22 P 0715 2": {
       "step": "step/1678-22-P-0715.step",
-      "color": "#cfdbe5"
+      "color": "#adb3ba"
     },
     "1678 22 P 0710 4": {
       "step": "step/1678-22-P-0710.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         14.03813,
         2.10931,
@@ -851,7 +851,7 @@
     },
     "1 136 Gear Spacers 6": {
       "step": "step/1.136- Gear Spacers.step",
-      "color": "#e6e6e6",
+      "color": "#666b75",
       "at": [
         6.53293,
         -6.53293,
@@ -907,7 +907,7 @@
     },
     "0 5 Omni Wheel Spacers 2": {
       "step": "step/0.5- Omni wheel spacers.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -6.53293,
         -6.53293,
@@ -958,7 +958,7 @@
     },
     "1 625 Omni Wheel Spacers 2": {
       "step": "step/1.625- Omni wheel spacers.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         -6.53293,
         -6.53293,
@@ -967,7 +967,7 @@
     },
     "1678 22 P 0708 6": {
       "step": "step/1678-22-P-0708.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         5.9125,
         -1.1025,
@@ -995,7 +995,7 @@
     },
     "1678 22 P 0711 4": {
       "step": "step/1678-22-P-0711.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "at": [
         0,
         25,
@@ -1004,7 +1004,7 @@
     },
     "Part 23 4": {
       "step": "step/Part 23.step",
-      "color": "#cfdbe5",
+      "color": "#adb3ba",
       "zAxis": [
         0,
         0,
@@ -1018,7 +1018,7 @@
     },
     "1678 22 P 0709 4": {
       "step": "step/1678-22-P-0709.step",
-      "color": "#43484d",
+      "color": "#adb3ba",
       "at": [
         0,
         -12.42,
@@ -1055,7 +1055,7 @@
     },
     "1678 21o P 0211 2": {
       "step": "step/1678-21o-P-0211.step",
-      "color": "#707980",
+      "color": "#666b75",
       "at": [
         0.26,
         1.55719,
