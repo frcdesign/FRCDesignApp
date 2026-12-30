@@ -1,0 +1,102 @@
+/** What the spacers part set offers, and each part built offline as `fs render` builds it: one solid its store's size, its holes marked. */
+
+import { beforeAll, describe, expect, it } from "vitest";
+import { type Part, RECORDS, STUDIOS } from "../../../featurescripts/spacers/spacerTables.ts";
+import { loadConfig } from "../../src/cli/config.ts";
+import { inputShows, shows } from "../../src/cli/configured-studios.ts";
+import { metadata } from "../../src/cli/part-mesh.ts";
+import { build, configuration, partSetStudios, type StudioRef } from "../../src/cli/render.ts";
+import { loadStore } from "../../src/cli/stores.ts";
+import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
+import { toPlain } from "../../src/eval/geometry.ts";
+import { Evaluator } from "../../src/eval/index.ts";
+import { nodeFiles } from "../../src/util/node-files.ts";
+
+const INCH = 0.0254;
+const PARTS = Object.entries(RECORDS).flatMap(([studio, records]) =>
+    records.values().map((record) => [record.part.partNumber, studio, record] as const)
+);
+/** What REV's pages say theirs weigh, in grams: enough to tell a standoff drilled right through. */
+const REV_WEIGHTS: Record<string, number> = { "REV-21-2092": 3.02, "REV-21-2074": 23, "REV-21-2075": 27, "REV-21-2553": 36 };
+
+function shown(studio: string, inputId: string, selection: Record<string, string>): string[] {
+    const input = STUDIOS[studio]!.inputs.find((each) => each.id === inputId)!;
+    if (input.fixed || !inputShows(input, selection)) return [];
+    return input.options.filter((option) => shows(option, selection)).map((option) => option.id);
+}
+
+/** WCP's titles give a length, then an outside: `1-1/8" WD x .196" ID x 3/8" OD ...`. */
+function titled(title: string): Pick<Part, "length" | "outside"> {
+    const value = (text: string): number =>
+        text.split("-").reduce((sum, each) => {
+            const [top, bottom = "1"] = each.split("/");
+            return sum + Number(top) / Number(bottom);
+        }, 0);
+    const [, length, outside] = /^([\d/-]+)" WD x .* x ([\d/-]+)" OD/.exec(title)!;
+    return { length: value(length!), outside: value(outside!) };
+}
+
+describe("spacers configuration", () => {
+    it("asks vendor first, and offers only what's sold", () => {
+        for (const studio of Object.values(STUDIOS)) expect(studio.inputs[0]!.id).toBe("vendor");
+        expect(shown("spacer", "screw", { vendor: "ANDYMARK" })).toEqual(["NO_10", "QUARTER"]);
+        expect(shown("spacer", "screw", { vendor: "WCP" })).toEqual([]);
+        expect(shown("spacer", "outside", { vendor: "WCP" })).toEqual(["IN_0_375", "IN_0_5"]);
+        expect(shown("standoff", "shape", { vendor: "ANDYMARK" })).toEqual(["HEX", "ROUND"]);
+        expect(shown("standoff", "length", { vendor: "WCP", outside: "IN_0_5" })).toEqual(["IN_2_5", "IN_3_5", "IN_4", "IN_4_5"]);
+    });
+
+    it("has the sizes in WCP's titles", () => {
+        const titles = new Map(
+            loadStore(nodeFiles, "featurescripts", "WCP")!.products.flatMap(({ title, variants }) => variants.map(({ sku }) => [sku, title] as const))
+        );
+        const wcp = PARTS.filter(([partNumber]) => partNumber.startsWith("WCP"));
+        expect(wcp).toHaveLength(31);
+        for (const [partNumber, , { part }] of wcp) expect(part, partNumber).toMatchObject(titled(titles.get(partNumber)!));
+    });
+});
+
+describe("spacers", () => {
+    let evaluator: Evaluator;
+    let studios: Map<string, StudioRef>;
+
+    beforeAll(async () => {
+        const config = loadConfig(nodeFiles, process.cwd());
+        await loadGeometryKernel();
+        evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
+        studios = new Map((await partSetStudios(config, "spacers")).map((ref) => [ref.studio.name, ref]));
+    }, 60_000);
+
+    it.each(PARTS)("%s (%s) is one solid its store's size, its holes marked", (partNumber, name, record) => {
+        const studio = studios.get(name)!;
+        const model = build(evaluator, studio, configuration(studio.studio, record.values));
+        const bodies = model.parts();
+        expect(bodies).toHaveLength(1);
+        const solid = bodies[0]!.shape!.solid!;
+        expect(model.solids.pieces(solid)).toHaveLength(1);
+
+        const { length, outside, bore, isHex, threadDepth } = record.part;
+        const [lo, hi] = model.solids.bounds([solid]);
+        const size = [isHex ? (outside * 2) / Math.sqrt(3) : outside, outside, length];
+        size.forEach((each, i) => expect((hi[i]! - lo[i]!) / INCH).toBeCloseTo(each, 3));
+        expect(lo[2]).toBeCloseTo(0, 6);
+
+        // Solid in its middle only where its holes don't meet
+        const holds = (x: number, z: number) => model.solids.holds(solid, [x * INCH, 0, z * INCH], 1e-7);
+        expect(holds(0, length / 2)).toBe(threadDepth !== undefined);
+        const hole = (bore ?? 0.159) / 2;
+        expect([holds(hole - 0.001, 0.02), holds(hole + 0.001, 0.02)]).toEqual([false, true]);
+
+        const { parts } = metadata(model) as { parts: Record<string, any>[] };
+        const { name: title, vendor, material } = record.manifest();
+        expect(parts[0]).toMatchObject({ name: title, vendor, material, partNumber });
+        if (partNumber in REV_WEIGHTS) expect(Math.abs((parts[0]!.mass * 1000) / REV_WEIGHTS[partNumber]! - 1)).toBeLessThan(0.03);
+
+        const holes = model.attributes
+            .map(({ value }) => toPlain(value) as Record<string, unknown> | undefined)
+            .filter((attribute) => attribute?.attributeId !== undefined);
+        const ids = new Set(holes.map((attribute) => JSON.stringify(attribute!.attributeId)));
+        expect(ids.size).toBe(threadDepth === undefined ? 1 : 2);
+        expect(holes.every((attribute) => attribute!.isTappedHole === (name === "standoff"))).toBe(true);
+    });
+});

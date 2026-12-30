@@ -355,11 +355,18 @@ folder = "shaftHardware"
 definition = "rollerHardwareTables.ts"
 frontend = "frcdesignlib-wheels"
 
-# The shaft hardware's spacers, released beside the library's other spacers
+# The shaft hardware's spacers, for hex, spline, HXL and 8 mm shafts, released beside the library's other spacers
 [parts.shaftSpacers]
 title = "Shaft spacers"
 folder = "shaftHardware"
 definition = "shaftSpacerTables.ts"
+frontend = "frcdesignlib-spacers"
+
+# Round spacers for #10 and 1/4 in screws, and #10-32 standoffs, from WCP, AndyMark and REV
+[parts.spacers]
+title = "Spacers"
+folder = "spacers"
+definition = "spacerTables.ts"
 frontend = "frcdesignlib-spacers"
 
 # FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, each

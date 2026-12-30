@@ -56,6 +56,34 @@ const DRAWN: Record<string, [size: [number, number, number], bore: number, tappe
 /** How far along Z each studio's parts are bored through and nothing else, in inches: a stub hub's bore is its bearings'. */
 const BORED_AT: Record<string, number> = { hub: -0.2, rollerHub: -0.2, stubHub: -0.75, stubShaft: 0.5, collar: 0, spacer: 0, block: 0.2 };
 
+/** Plain spacers' sizes, from their stores' pages. */
+const plain = (numbers: readonly string[], bore: number, outside: number, widths: readonly number[]) =>
+    Object.fromEntries(numbers.map((number, i) => [number, [[outside, outside, widths[i]!], bore, 0, 0]])) as typeof DRAWN;
+const counted = (prefix: string, first: number, count: number) =>
+    Array.from({ length: count }, (_, i) => `${prefix}${String(first + i).padStart(4, "0")}`);
+const WCP_WIDTHS = [1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2];
+const ANDYMARK_WIDTHS = { "063": 1 / 16, "100": 0.1, "125": 1 / 8, "188": 3 / 16, "250": 1 / 4, "375": 3 / 8, "500": 1 / 2, "1000": 1 };
+const andyMark = (part: string, bore: number, outside: number) =>
+    plain(Object.keys(ANDYMARK_WIDTHS).map((end) => `${part}-${end}`), bore, outside, Object.values(ANDYMARK_WIDTHS));
+/** Splines, whose bores aren't a width: only their sizes are compared. */
+const SPLINE_SPACERS = {
+    ...plain(counted("WCP-", 1403, 3), 0, 0.625, WCP_WIDTHS.slice(1)),
+    ...plain(counted("REV-21-", 2540, 4), 0, 1.5, WCP_WIDTHS.slice(1))
+};
+Object.assign(DRAWN, SPLINE_SPACERS, {
+    ...plain(counted("WCP-", 786, 7), 0.51, 0.75, WCP_WIDTHS),
+    ...plain(counted("WCP-", 955, 7), 0.385, 0.625, WCP_WIDTHS),
+    ...plain(counted("REV-21-", 2003, 4), 0.51, 0.72, WCP_WIDTHS.slice(1)),
+    ...plain(["1/16", "1/8", "1/4", "1/2"].map((end) => `TTB-0017-${end}`), 0.51, 0.76, WCP_WIDTHS.slice(1)),
+    ...andyMark("am-3948", 0.51, 0.787),
+    ...andyMark("am-3947a", 0.385, 0.625),
+    ...andyMark("am-3947", 0.385, 0.787),
+    ...plain(["REV-21-4483"], 8.4 / 25.4, 15 / 25.4, [1.5 / 25.4]),
+    ...plain(["REV-21-2078"], 8.4 / 25.4, 0.56, [1 / 8])
+});
+/** What REV's pages say theirs weigh, in grams. */
+const REV_WEIGHTS: Record<string, number> = { "REV-21-2006": 1.9, "REV-21-2543": 5.3 };
+
 const PARTS = Object.entries(RECORDS).flatMap(([studio, records]) =>
     records.values().map((record) => [record.part.partNumber, studio, record] as const)
 );
@@ -81,7 +109,9 @@ describe("shaft hardware configuration", () => {
         // Only the 1/2 in hex to HXL hub comes both ways
         expect(shown("hub", "holes", { bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
         expect(shown("hub", "holes", { bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
-        expect(shown("spacer", "width", { outside: "OD_35MM" })).toHaveLength(5);
+        expect(shown("spacer", "width", { vendor: "WCP", bore: "HXL", outside: "OD_35MM" })).toHaveLength(5);
+        expect(shown("spacer", "bore", { vendor: "THRIFTYBOT" })).toEqual([]);
+        expect(shown("spacer", "bore", { vendor: "REV" })).toEqual(["HEX_1_2", "ROUND_8MM", "MAX_SPLINE"]);
     });
 
     it("has every part drawn", () => {
@@ -116,7 +146,7 @@ describe("shaft hardware", () => {
         studios = new Map(sets.flat().map((ref) => [ref.studio.name, ref]));
     }, 60_000);
 
-    it.each(PARTS)("%s (%s) is one solid as WCP draws it, its holes marked", (partNumber, name, record) => {
+    it.each(PARTS)("%s (%s) is one solid its vendor's size, its holes marked", (partNumber, name, record) => {
         const studio = studios.get(name)!;
         const model = build(evaluator, studio, configuration(studio.studio, record.values));
         const bodies = model.parts();
@@ -128,16 +158,19 @@ describe("shaft hardware", () => {
         const [lo, hi] = model.solids.bounds([solid]);
         size.forEach((length, i) => expect((hi[i]! - lo[i]!) / INCH).toBeCloseTo(length, 3));
 
+
+        const { parts } = metadata(model) as { parts: Record<string, any>[] };
+        if (partNumber in REV_WEIGHTS) expect(Math.abs((parts[0]!.mass * 1000) / REV_WEIGHTS[partNumber]! - 1)).toBeLessThan(0.15);
+
         // Empty just inside its bore's side, and solid just outside: across an HXL's flats is along Y, but the tube mount's
         const boredAt = BORED_AT[record.values.hubType === "STUB_ROLLER" ? "stubHub" : name]!;
         const beside = (distance: number): boolean => {
             const across = bore / 2 + distance;
-            const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL ? [0, across, boredAt] : [across, 0, boredAt];
+            const at = partNumber === "WCP-2392" ? [0, 0, 1 + across] : bore === HXL || name === "spacer" ? [0, across, boredAt] : [across, 0, boredAt];
             return model.solids.holds(solid, at.map((each) => each * INCH) as [number, number, number], 1e-7);
         };
-        expect([beside(-0.001), beside(0.001)]).toEqual([false, true]);
+        if (!(partNumber in SPLINE_SPACERS)) expect([beside(-0.001), beside(0.001)]).toEqual([false, true]);
 
-        const { parts } = metadata(model) as { parts: Record<string, any>[] };
         const { name: title, vendor, material } = record.manifest();
         expect(parts[0]).toMatchObject({ name: title, vendor, material, partNumber });
 

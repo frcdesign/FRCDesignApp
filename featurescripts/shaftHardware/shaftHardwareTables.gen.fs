@@ -6,7 +6,13 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 export enum ShaftHardwareVendor
 {
     annotation { "Name" : "WCP" }
-    WCP
+    WCP,
+    annotation { "Name" : "AndyMark" }
+    ANDYMARK,
+    annotation { "Name" : "REV" }
+    REV,
+    annotation { "Name" : "ThriftyBot" }
+    THRIFTYBOT
 }
 
 export enum HubType
@@ -115,14 +121,40 @@ export enum CollarOutside
 
 export enum SpacerBore
 {
+    annotation { "Name" : "1/2 in hex" }
+    HEX_1_2,
+    annotation { "Name" : "3/8 in hex" }
+    HEX_3_8,
+    annotation { "Name" : "8 mm round" }
+    ROUND_8MM,
+    annotation { "Name" : "SplineXS" }
+    SPLINE_XS,
+    annotation { "Name" : "MAXSpline" }
+    MAX_SPLINE,
     annotation { "Name" : "HXL" }
     HXL
 }
 
 export enum SpacerOutside
 {
+    annotation { "Name" : "0.56 in" }
+    OD_0_56,
+    annotation { "Name" : "15 mm" }
+    OD_15MM,
+    annotation { "Name" : "5/8 in" }
+    OD_5_8,
+    annotation { "Name" : "0.72 in" }
+    OD_0_72,
+    annotation { "Name" : "3/4 in" }
+    OD_3_4,
+    annotation { "Name" : "0.76 in" }
+    OD_0_76,
+    annotation { "Name" : "0.787 in" }
+    OD_0_787,
     annotation { "Name" : "35 mm" }
     OD_35MM,
+    annotation { "Name" : "1-1/2 in" }
+    OD_1_1_2,
     annotation { "Name" : "2-1/2 in" }
     OD_2_1_2
 }
@@ -131,14 +163,26 @@ export enum SpacerWidth
 {
     annotation { "Name" : "1/32 in" }
     IN_1_32,
+    annotation { "Name" : "1.5 mm" }
+    MM_1_5,
     annotation { "Name" : "1/16 in" }
     IN_1_16,
+    annotation { "Name" : "0.1 in" }
+    IN_0_1,
     annotation { "Name" : "1/8 in" }
     IN_1_8,
+    annotation { "Name" : "3/16 in" }
+    IN_3_16,
     annotation { "Name" : "1/4 in" }
     IN_1_4,
+    annotation { "Name" : "3/8 in" }
+    IN_3_8,
     annotation { "Name" : "1/2 in" }
-    IN_1_2
+    IN_1_2,
+    annotation { "Name" : "1 in" }
+    IN_1,
+    annotation { "Name" : "2 in" }
+    IN_2
 }
 
 export enum ShaftBlockType
@@ -293,6 +337,35 @@ export const SHAFT_COLLARS = {
 /** The shaft spacers each vendor sells, by the spacer feature's parameters in order. */
 export const SHAFT_SPACERS = {
     ShaftHardwareVendor.WCP : {
+        SpacerBore.HEX_1_2 : {
+            SpacerOutside.OD_3_4 : {
+                SpacerWidth.IN_1_32 : { "bore" : 0.51 * inch, "outside" : 0.75 * inch, "width" : 0.03125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0786", "name" : "1/32\" WD x 1/2\" Hex ID x 3/4\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0786" },
+                SpacerWidth.IN_1_16 : { "bore" : 0.51 * inch, "outside" : 0.75 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0787", "name" : "1/16\" WD x 1/2\" Hex ID x 3/4\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0787" },
+                SpacerWidth.IN_1_8 : { "bore" : 0.51 * inch, "outside" : 0.75 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0788", "name" : "1/8\" WD x 1/2\" Hex ID x 3/4\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0788" },
+                SpacerWidth.IN_1_4 : { "bore" : 0.51 * inch, "outside" : 0.75 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0789", "name" : "1/4\" WD x 1/2\" Hex ID x 3/4\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0789" },
+                SpacerWidth.IN_1_2 : { "bore" : 0.51 * inch, "outside" : 0.75 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0790", "name" : "1/2\" WD x 1/2\" Hex ID x 3/4\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0790" },
+                SpacerWidth.IN_1 : { "bore" : 0.51 * inch, "outside" : 0.75 * inch, "width" : 1 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0791", "name" : "1\" WD x 1/2\" Hex ID x 3/4\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0791" },
+                SpacerWidth.IN_2 : { "bore" : 0.51 * inch, "outside" : 0.75 * inch, "width" : 2 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0792", "name" : "2\" WD x 1/2\" Hex ID x 3/4\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0792" }
+            }
+        },
+        SpacerBore.HEX_3_8 : {
+            SpacerOutside.OD_5_8 : {
+                SpacerWidth.IN_1_32 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.03125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0955", "name" : "1/32\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0955" },
+                SpacerWidth.IN_1_16 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0956", "name" : "1/16\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0956" },
+                SpacerWidth.IN_1_8 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0957", "name" : "1/8\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0957" },
+                SpacerWidth.IN_1_4 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0958", "name" : "1/4\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0958" },
+                SpacerWidth.IN_1_2 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0959", "name" : "1/2\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0959" },
+                SpacerWidth.IN_1 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 1 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0960", "name" : "1\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0960" },
+                SpacerWidth.IN_2 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 2 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-0961", "name" : "2\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-0961" }
+            }
+        },
+        SpacerBore.SPLINE_XS : {
+            SpacerOutside.OD_5_8 : {
+                SpacerWidth.IN_1_16 : { "outside" : 0.625 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-1403", "name" : "1/16\" WD x 8mm SplineXS ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-1403" },
+                SpacerWidth.IN_1_8 : { "outside" : 0.625 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-1404", "name" : "1/8\" WD x 8mm SplineXS ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-1404" },
+                SpacerWidth.IN_1_4 : { "outside" : 0.625 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://wcproducts.com/products/wcp-1405", "name" : "1/4\" WD x 8mm SplineXS ID x 5/8\" OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-1405" }
+            }
+        },
         SpacerBore.HXL : {
             SpacerOutside.OD_35MM : {
                 SpacerWidth.IN_1_32 : { "outside" : 35 * millimeter, "width" : 0.03125 * inch, "holes" : [], "material" : "SLS_PLASTIC", "url" : "https://wcproducts.com/products/wcp-2186", "name" : "1/32\" WD x HXL Bore x 35mm OD Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2186" },
@@ -307,6 +380,78 @@ export const SHAFT_SPACERS = {
                 SpacerWidth.IN_1_8 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "width" : 0.125 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "mass" : 5.4 * gram, "url" : "https://wcproducts.com/products/wcp-2193", "name" : "1/8\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2193" },
                 SpacerWidth.IN_1_4 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "nutWidth" : 0.375 * inch, "nutFloor" : 0.0787 * inch, "width" : 0.25 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "mass" : 8.9 * gram, "url" : "https://wcproducts.com/products/wcp-2194", "name" : "1/4\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2194" },
                 SpacerWidth.IN_1_2 : { "outside" : 2.5 * inch, "slotWidth" : 0.196 * inch, "nutWidth" : 0.375 * inch, "nutFloor" : 0.0787 * inch, "width" : 0.5 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "SLS_PLASTIC", "mass" : 15.6 * gram, "url" : "https://wcproducts.com/products/wcp-2195", "name" : "1/2\" WD x HXL Bore x 2-1/2\" OD MotionX Spacer", "vendor" : "West Coast Products", "partNumber" : "WCP-2195" }
+            }
+        }
+    },
+    ShaftHardwareVendor.ANDYMARK : {
+        SpacerBore.HEX_1_2 : {
+            SpacerOutside.OD_0_787 : {
+                SpacerWidth.IN_1_16 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/16\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-063" },
+                SpacerWidth.IN_0_1 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 0.1 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "0.1\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-100" },
+                SpacerWidth.IN_1_8 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/8\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-125" },
+                SpacerWidth.IN_3_16 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 0.1875 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "3/16\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-188" },
+                SpacerWidth.IN_1_4 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/4\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-250" },
+                SpacerWidth.IN_3_8 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 0.375 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "3/8\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-375" },
+                SpacerWidth.IN_1_2 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/2\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-500" },
+                SpacerWidth.IN_1 : { "bore" : 0.51 * inch, "outside" : 0.787 * inch, "width" : 1 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1\" WD x 1/2\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3948-1000" }
+            }
+        },
+        SpacerBore.HEX_3_8 : {
+            SpacerOutside.OD_5_8 : {
+                SpacerWidth.IN_1_16 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/16\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-063" },
+                SpacerWidth.IN_0_1 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.1 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "0.1\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-100" },
+                SpacerWidth.IN_1_8 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/8\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-125" },
+                SpacerWidth.IN_3_16 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.1875 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "3/16\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-188" },
+                SpacerWidth.IN_1_4 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/4\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-250" },
+                SpacerWidth.IN_3_8 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.375 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "3/8\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-375" },
+                SpacerWidth.IN_1_2 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/2\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-500" },
+                SpacerWidth.IN_1 : { "bore" : 0.385 * inch, "outside" : 0.625 * inch, "width" : 1 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1\" WD x 3/8\" Hex ID x 5/8\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947a-1000" }
+            },
+            SpacerOutside.OD_0_787 : {
+                SpacerWidth.IN_1_16 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/16\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-063" },
+                SpacerWidth.IN_0_1 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 0.1 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "0.1\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-100" },
+                SpacerWidth.IN_1_8 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/8\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-125" },
+                SpacerWidth.IN_3_16 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 0.1875 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "3/16\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-188" },
+                SpacerWidth.IN_1_4 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/4\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-250" },
+                SpacerWidth.IN_3_8 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 0.375 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "3/8\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-375" },
+                SpacerWidth.IN_1_2 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1/2\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-500" },
+                SpacerWidth.IN_1 : { "bore" : 0.385 * inch, "outside" : 0.787 * inch, "width" : 1 * inch, "holes" : [], "material" : "POLYCARBONATE", "url" : "https://andymark.com/products/hex-spacers", "name" : "1\" WD x 3/8\" Hex ID x 0.787\" OD Spacer", "vendor" : "AndyMark", "partNumber" : "am-3947-1000" }
+            }
+        }
+    },
+    ShaftHardwareVendor.REV : {
+        SpacerBore.HEX_1_2 : {
+            SpacerOutside.OD_0_72 : {
+                SpacerWidth.IN_1_16 : { "bore" : 0.51 * inch, "outside" : 0.72 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/.5in-Hex-Shaft-Spacers/", "name" : "1/16\" WD x 1/2\" Hex ID x 0.72\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2003" },
+                SpacerWidth.IN_1_8 : { "bore" : 0.51 * inch, "outside" : 0.72 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/.5in-Hex-Shaft-Spacers/", "name" : "1/8\" WD x 1/2\" Hex ID x 0.72\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2004" },
+                SpacerWidth.IN_1_4 : { "bore" : 0.51 * inch, "outside" : 0.72 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/.5in-Hex-Shaft-Spacers/", "name" : "1/4\" WD x 1/2\" Hex ID x 0.72\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2005" },
+                SpacerWidth.IN_1_2 : { "bore" : 0.51 * inch, "outside" : 0.72 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/.5in-Hex-Shaft-Spacers/", "name" : "1/2\" WD x 1/2\" Hex ID x 0.72\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2006" }
+            }
+        },
+        SpacerBore.MAX_SPLINE : {
+            SpacerOutside.OD_1_1_2 : {
+                SpacerWidth.IN_1_16 : { "outside" : 1.5 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/MAXSpline-Spacers/", "name" : "1/16\" WD x MAXSpline ID x 1-1/2\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2540" },
+                SpacerWidth.IN_1_8 : { "outside" : 1.5 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/MAXSpline-Spacers/", "name" : "1/8\" WD x MAXSpline ID x 1-1/2\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2541" },
+                SpacerWidth.IN_1_4 : { "outside" : 1.5 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/MAXSpline-Spacers/", "name" : "1/4\" WD x MAXSpline ID x 1-1/2\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2542" },
+                SpacerWidth.IN_1_2 : { "outside" : 1.5 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/MAXSpline-Spacers/", "name" : "1/2\" WD x MAXSpline ID x 1-1/2\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2543" }
+            }
+        },
+        SpacerBore.ROUND_8MM : {
+            SpacerOutside.OD_15MM : {
+                SpacerWidth.MM_1_5 : { "bore" : 8.4 * millimeter, "outside" : 15 * millimeter, "width" : 1.5 * millimeter, "holes" : [], "material" : "STAINLESS_STEEL", "url" : "https://www.revrobotics.com/rev-21-4483-pk50/", "name" : "1.5mm WD x 8mm ID x 15mm OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-4483" }
+            },
+            SpacerOutside.OD_0_56 : {
+                SpacerWidth.IN_1_8 : { "bore" : 8.4 * millimeter, "outside" : 0.56 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.revrobotics.com/rev-21-2078/", "name" : "1/8\" WD x 8mm ID x 0.56\" OD Spacer", "vendor" : "REV Robotics", "partNumber" : "REV-21-2078" }
+            }
+        }
+    },
+    ShaftHardwareVendor.THRIFTYBOT : {
+        SpacerBore.HEX_1_2 : {
+            SpacerOutside.OD_0_76 : {
+                SpacerWidth.IN_1_16 : { "bore" : 0.51 * inch, "outside" : 0.76 * inch, "width" : 0.0625 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.thethriftybot.com/products/qty-50-thrifty-1-2-hex-spacers", "name" : "1/16\" WD x 1/2\" Hex ID x 0.76\" OD Spacer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0017-1/16" },
+                SpacerWidth.IN_1_8 : { "bore" : 0.51 * inch, "outside" : 0.76 * inch, "width" : 0.125 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.thethriftybot.com/products/qty-50-thrifty-1-2-hex-spacers", "name" : "1/8\" WD x 1/2\" Hex ID x 0.76\" OD Spacer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0017-1/8" },
+                SpacerWidth.IN_1_4 : { "bore" : 0.51 * inch, "outside" : 0.76 * inch, "width" : 0.25 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.thethriftybot.com/products/qty-50-thrifty-1-2-hex-spacers", "name" : "1/4\" WD x 1/2\" Hex ID x 0.76\" OD Spacer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0017-1/4" },
+                SpacerWidth.IN_1_2 : { "bore" : 0.51 * inch, "outside" : 0.76 * inch, "width" : 0.5 * inch, "holes" : [], "material" : "ACETAL", "url" : "https://www.thethriftybot.com/products/qty-50-thrifty-1-2-hex-spacers", "name" : "1/2\" WD x 1/2\" Hex ID x 0.76\" OD Spacer", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0017-1/2" }
             }
         }
     }

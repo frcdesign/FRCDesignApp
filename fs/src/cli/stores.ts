@@ -130,6 +130,8 @@ const UNLISTED_PAGES: Record<string, Record<string, string>> = {
     REV: Object.fromEntries([
         ...["REV-21-2618", "REV-21-2634"].map((sku) => [sku, "https://www.revrobotics.com/MAXLift-Bearing-Blocks/"]),
         ...REV_35_SPROCKETS.map((sku) => [sku, "https://www.revrobotics.com/ION-35-Sprockets/"]),
+        ...[2003, 2004, 2005, 2006].map((number) => [`REV-21-${number}`, "https://www.revrobotics.com/.5in-Hex-Shaft-Spacers/"]),
+        ...[2085, 2086, 2087, 2088, 2089, 2090, 2092, 2095].map((number) => [`REV-21-${number}`, "https://www.revrobotics.com/10-spacers/"]),
         ["REV-41-1660", "https://www.revrobotics.com/550-motor-pinions/"]
     ]),
     SWYFT: Object.fromEntries([

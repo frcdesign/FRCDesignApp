@@ -1,0 +1,66 @@
+Generated from spacers.fs by `fs gen` -- DO NOT EDIT
+
+Spacer
+======
+A round spacer for a screw.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV
+    Screw: #10 | 1/4 in
+    Material: Aluminum | Nylon | Steel | Brass
+    Outside: 1/4 in | 5/16 in | 3/8 in | 1/2 in | 5/8 in
+    Length:
+        | 0.06 in
+        | 1/8 in
+        | 1/4 in
+        | 9/32 in
+        | 3/8 in
+        | 7/16 in
+        | 1/2 in
+        | 5/8 in
+        | 11/16 in
+        | 3/4 in
+        | 1 in
+        | 1-1/8 in
+        | 1-1/4 in
+        | 1-5/16 in
+        | 1-3/8 in
+        | 1-1/2 in
+        | 1.746 in
+        | 1-3/4 in
+        | 1-7/8 in
+        | 2 in
+        | 2-1/4 in
+        | 2-1/2 in
+        | 2-3/4 in
+        | 3 in
+
+Standoff
+========
+A standoff with a #10-32 thread in each end.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV
+    Shape: Hex | Round
+    Outside: 1/4 in | 5/16 in | 3/8 in | 1/2 in
+    Length:
+        | 3/4 in
+        | 7/8 in
+        | 1 in
+        | 1-1/4 in
+        | 1-1/2 in
+        | 1-3/4 in
+        | 2 in
+        | 2-1/4 in
+        | 2-1/2 in
+        | 2-3/4 in
+        | 3 in
+        | 3-1/2 in
+        | 4 in
+        | 4-1/2 in
+        | 5 in
+        | 6 in
+        | 7 in
+        | 8 in

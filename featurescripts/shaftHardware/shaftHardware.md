@@ -3,7 +3,9 @@
 ## Summary
 
 The hubs, stub shafts, shaft collars, spacers and blocks that go on or in a shaft, generated for FRCDesignApp, each one
-part built from its vendor's drawing or CAD. So far it's what WCP sells for HXL, its 1-1/8 in hex tube; another vendor's join its tables.
+part built from its vendor's drawing, CAD or product page. The spacers are WCP's, AndyMark's, REV's and The Thrifty
+Bot's, for hex, spline, 8 mm and HXL shafts. The rest is so far what WCP sells for HXL, its 1-1/8 in hex tube; another
+vendor's join its tables. Spacers and standoffs for screws are the `spacers` set's (`featurescripts/spacers/`).
 Files: `shaftHardware.fs` (the features), `shaftHardwareTables.ts` (the catalog and its dimensions: the enums and data in
 `shaftHardwareTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `shaftHardware.gen.json`), and
 `rollerHardwareTables.ts` and `shaftSpacerTables.ts` (the other two sets' studios and manifests).
@@ -40,7 +42,7 @@ The configurations only offer what's sold, so this shows only in the features' o
 
 ## Parts
 
-Every part is WCP's, its Description `https://wcproducts.com/products/<part number>`. Sizes are in inches.
+Every part here is WCP's, its Description `https://wcproducts.com/products/<part number>`. Sizes are in inches.
 
 | Part number | Part | Bore | Outside | Length | Holes |
 | --- | --- | --- | --- | --- | --- |
@@ -67,6 +69,22 @@ Every part is WCP's, its Description `https://wcproducts.com/products/<part numb
 | WCP-2191 to WCP-2195 | MotionX spacer | HXL | 2.5 round | 1/32, 1/16, 1/8, 1/4, 1/2 | 8 clearance |
 | WCP-2023 | Motion block | HXL | 2 by 2.75 | 0.375 | 6 tapped, 4 clearance |
 | WCP-2392 | Box tube mount | HXL | 2 by 1 by 3.25 | 1 | 22 tapped openings |
+
+Plain spacers, each a round one with a bore, linked to its store's page:
+
+| Part numbers | Bore | Outside | Widths | Material |
+| --- | --- | --- | --- | --- |
+| WCP-0786 to WCP-0792 | 1/2 hex | 3/4 | 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2 | Acetal |
+| WCP-0955 to WCP-0961 | 3/8 hex | 5/8 | 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2 | Acetal |
+| WCP-1403 to WCP-1405 | SplineXS | 5/8 | 1/16, 1/8, 1/4 | Acetal |
+| am-3948-xxx | 1/2 hex | 0.787 | 1/16, 0.1, 1/8, 3/16, 1/4, 3/8, 1/2, 1 | Polycarbonate |
+| am-3947a-xxx | 3/8 hex | 5/8 | 1/16, 0.1, 1/8, 3/16, 1/4, 3/8, 1/2, 1 | Polycarbonate |
+| am-3947-xxx | 3/8 hex | 0.787 | 1/16, 0.1, 1/8, 3/16, 1/4, 3/8, 1/2, 1 | Polycarbonate |
+| REV-21-2003 to REV-21-2006 | 1/2 hex | 0.72 | 1/16, 1/8, 1/4, 1/2 | Acetal |
+| REV-21-2540 to REV-21-2543 | MAXSpline | 1-1/2 | 1/16, 1/8, 1/4, 1/2 | Acetal |
+| REV-21-4483 | 8.4 mm round | 15 mm | 1.5 mm | Stainless Steel |
+| REV-21-2078 | 8.4 mm round | 0.56 | 1/8 | Acetal |
+| TTB-0017-xxx | 1/2 hex | 0.76 | 1/16, 1/8, 1/4, 1/2 | Acetal |
 
 Tapped holes are #10-32 and clearance holes 0.196 in, for #10. Each is marked with its size (`markHolesAt`).
 
@@ -129,7 +147,11 @@ The drawings are to scale, and what they show but don't dimension was measured o
 
 Assumed (`TODO: assumed` in the source):
 
-- The spacers' material, Plastic - SLS: WCP lists them with its black plastic washers and doesn't say which plastic. Its
+- The hex spacers' bores, 0.51 in and 0.385 in across flats: only The Thrifty Bot gives its own, 0.51 in. REV's 1/2 in
+  wide spacers come out 11% (hex) and 12% (MAXSpline) heavier than its pages say, so theirs may be a little bigger.
+- The MAXSpline spacers' clearance, 0.01 in, and REV-21-2078's bore, REV-21-4483's.
+- WCP's hex and SplineXS spacers' material, acetal: its store says only plastic, but FRCDesignLib's own say acetal.
+- The HXL spacers' material, Plastic - SLS: WCP lists them with its black plastic washers and doesn't say which plastic. Its
   printed bushings and HXL pulleys are SLS.
 - Where the collars' clamping screws' heads and ends are, and how wide their pockets are: WCP's drawings leave them out,
   though its pictures show them.
@@ -137,6 +159,7 @@ Assumed (`TODO: assumed` in the source):
 
 Left out:
 
+- REV-21-2547, its MAXSpline spacer with the MAX pattern, and AndyMark's 5 mm hex spacers, whose outside its page doesn't give.
 - The 1/8 in and thicker MotionX spacers' lightening pockets, and the motion block's. The nut pockets of the 1/4 in and
   1/2 in spacers are there.
 - The four grooves down the box tube mount's hollow, for its cross holes' screws.

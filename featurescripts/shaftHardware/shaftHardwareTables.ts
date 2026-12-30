@@ -1,7 +1,7 @@
 /**
  * Shaft hardware, generated for FRCDesignApp: the hubs, stub shafts, shaft collars, spacers and blocks that go on or in
- * a shaft, from their vendors' drawings and CAD (see shaftHardware.md). So far it's what WCP sells for HXL, its 1-1/8 in.
- * hex tube.
+ * a shaft, from their vendors' drawings, CAD and product pages (see shaftHardware.md). Its spacers are for every shaft;
+ * the rest is so far what WCP sells for HXL, its 1-1/8 in. hex tube.
  *
  * Every studio asks Vendor first, then what tells its parts apart, offering only what that vendor sells
  * (`LookupTable`).
@@ -16,11 +16,12 @@ import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
 import { Enum, inch, mm, string } from "../../fs/src/cli/tables.ts";
 import { vendorEnum, VENDORS } from "../../fs/src/cli/vendors.ts";
-import { basename } from "../../fs/src/util/path.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
+import { basename, dirname } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
-export const ShaftHardwareVendor = vendorEnum("ShaftHardwareVendor", ["WCP"]);
+export const ShaftHardwareVendor = vendorEnum("ShaftHardwareVendor", ["WCP", "ANDYMARK", "REV", "THRIFTYBOT"]);
 
 export const HubType = new Enum("HubType", ["MOTIONX", "ROLLER", "STUB_ROLLER", "ROLLER_SLEEVE"], {
     MOTIONX: "MotionX hub",
@@ -63,27 +64,62 @@ export const StubShaftLength = new Enum("StubShaftLength", ["IN_1_3_4", "IN_2_1_
 });
 export const CollarBore = new Enum("CollarBore", ["HXL"], { HXL: "HXL" });
 export const CollarOutside = new Enum("CollarOutside", ["OD_2", "OD_2_1_2"], { OD_2: "2 in", OD_2_1_2: "2-1/2 in" });
-export const SpacerBore = new Enum("SpacerBore", ["HXL"], { HXL: "HXL" });
-export const SpacerOutside = new Enum("SpacerOutside", ["OD_35MM", "OD_2_1_2"], { OD_35MM: "35 mm", OD_2_1_2: "2-1/2 in" });
-export const SpacerWidth = new Enum("SpacerWidth", ["IN_1_32", "IN_1_16", "IN_1_8", "IN_1_4", "IN_1_2"], {
-    IN_1_32: "1/32 in",
-    IN_1_16: "1/16 in",
-    IN_1_8: "1/8 in",
-    IN_1_4: "1/4 in",
-    IN_1_2: "1/2 in"
+export const SpacerBore = new Enum("SpacerBore", ["HEX_1_2", "HEX_3_8", "ROUND_8MM", "SPLINE_XS", "MAX_SPLINE", "HXL"], {
+    HEX_1_2: "1/2 in hex",
+    HEX_3_8: "3/8 in hex",
+    ROUND_8MM: "8 mm round",
+    SPLINE_XS: "SplineXS",
+    MAX_SPLINE: "MAXSpline",
+    HXL: "HXL"
 });
+export const SpacerOutside = new Enum(
+    "SpacerOutside",
+    ["OD_0_56", "OD_15MM", "OD_5_8", "OD_0_72", "OD_3_4", "OD_0_76", "OD_0_787", "OD_35MM", "OD_1_1_2", "OD_2_1_2"],
+    {
+        OD_0_56: "0.56 in",
+        OD_15MM: "15 mm",
+        OD_5_8: "5/8 in",
+        OD_0_72: "0.72 in",
+        OD_3_4: "3/4 in",
+        OD_0_76: "0.76 in",
+        OD_0_787: "0.787 in",
+        OD_35MM: "35 mm",
+        OD_1_1_2: "1-1/2 in",
+        OD_2_1_2: "2-1/2 in"
+    }
+);
+export const SpacerWidth = new Enum(
+    "SpacerWidth",
+    ["IN_1_32", "MM_1_5", "IN_1_16", "IN_0_1", "IN_1_8", "IN_3_16", "IN_1_4", "IN_3_8", "IN_1_2", "IN_1", "IN_2"],
+    {
+        IN_1_32: "1/32 in",
+        MM_1_5: "1.5 mm",
+        IN_1_16: "1/16 in",
+        IN_0_1: "0.1 in",
+        IN_1_8: "1/8 in",
+        IN_3_16: "3/16 in",
+        IN_1_4: "1/4 in",
+        IN_3_8: "3/8 in",
+        IN_1_2: "1/2 in",
+        IN_1: "1 in",
+        IN_2: "2 in"
+    }
+);
 export const ShaftBlockType = new Enum("ShaftBlockType", ["MOTION_BLOCK", "TUBE_MOUNT"], {
     MOTION_BLOCK: "Motion block",
     TUBE_MOUNT: "Box tube mount"
 });
 export const ShaftBlockBore = new Enum("ShaftBlockBore", ["HXL"], { HXL: "HXL" });
 
-export type Material = "ALUMINUM" | "ALUMINUM_7075" | "SLS_PLASTIC";
+export type Material = "ALUMINUM" | "ALUMINUM_7075" | "SLS_PLASTIC" | "ACETAL" | "POLYCARBONATE" | "STAINLESS_STEEL";
 /** `core/robotProperties.fs`'s names. */
 const MATERIAL_NAMES: Record<Material, string> = {
     ALUMINUM: "Aluminum - 6061",
     ALUMINUM_7075: "Aluminum - 7075",
-    SLS_PLASTIC: "Plastic - SLS"
+    SLS_PLASTIC: "Plastic - SLS",
+    ACETAL: "Acetal",
+    POLYCARBONATE: "Polycarbonate",
+    STAINLESS_STEEL: "Stainless Steel"
 };
 
 /** #10 holes along a part's axis: the diameter of the circle they're on, and where on it, in degrees. */
@@ -403,7 +439,146 @@ const SLS_DENSITY = 1.01 * 2.54 ** 3;
 /** The thicker MotionX spacers' volumes in their STEP files, in cubic inches: they're lightened by pockets left out here. */
 const POCKETED_VOLUMES: Record<string, number> = { IN_1_8: 0.3253, IN_1_4: 0.5378, IN_1_2: 0.9433 };
 
+/** Each spacer's width, as its key and name have it, and in inches. */
+const WIDTHS: Record<string, [string, number]> = {
+    ...SPACER_WIDTHS,
+    IN_0_1: ["0.1", 0.1],
+    IN_3_16: ["3/16", 3 / 16],
+    IN_3_8: ["3/8", 3 / 8],
+    IN_1: ["1", 1],
+    IN_2: ["2", 2]
+};
+/** How far across a hex spacer's flats is: The Thrifty Bot's page says so, and the others' are taken as its. */
+const HEX_BORE_WIDTHS = { HEX_1_2: 0.51, HEX_3_8: 0.385 }; // TODO: assumed, but for The Thrifty Bot's
+
+interface PlainSpacers {
+    vendor: string;
+    bore: "HEX_1_2" | "HEX_3_8" | "SPLINE_XS" | "MAX_SPLINE";
+    boreName: string;
+    outside: string;
+    outsideName: string;
+    diameter: number;
+    material: Material;
+    /** By width */
+    partNumbers: Record<string, string>;
+}
+
+/** A plain round spacer in each width it's sold in. */
+function plainSpacers({ vendor, bore, boreName, outside, outsideName, diameter, material, partNumbers }: PlainSpacers): [Key, Part][] {
+    return Object.entries(partNumbers).map(([id, partNumber]): [Key, Part] => {
+        const [label, width] = WIDTHS[id]!;
+        return [
+            [vendor, bore, outside, id],
+            {
+                partNumber,
+                name: `${label}" WD x ${boreName} ID x ${outsideName}" OD Spacer`,
+                material,
+                dimensions: {
+                    ...(bore === "HEX_1_2" || bore === "HEX_3_8" ? { bore: HEX_BORE_WIDTHS[bore] } : {}),
+                    outside: diameter,
+                    width
+                }
+            }
+        ];
+    });
+}
+
+const numbered = (prefix: string, first: number, widths: readonly string[]): Record<string, string> =>
+    Object.fromEntries(widths.map((id, index) => [id, `${prefix}${String(first + index).padStart(4, "0")}`]));
+const WCP_HEX_WIDTHS = ["IN_1_32", "IN_1_16", "IN_1_8", "IN_1_4", "IN_1_2", "IN_1", "IN_2"];
+const FOUR_WIDTHS = ["IN_1_16", "IN_1_8", "IN_1_4", "IN_1_2"];
+/** AndyMark's, by the end of its part numbers. */
+const andyMarkNumbers = (part: string): Record<string, string> =>
+    Object.fromEntries(
+        Object.entries({ IN_1_16: "063", IN_0_1: "100", IN_1_8: "125", IN_3_16: "188", IN_1_4: "250", IN_3_8: "375", IN_1_2: "500", IN_1: "1000" }).map(
+            ([id, suffix]) => [id, `${part}-${suffix}`]
+        )
+    );
+
+// Its store says only plastic, and FRCDesignLib's own are acetal
+const WCP_WASHER_PLASTIC: Material = "ACETAL";
+const HALF_HEX = { bore: "HEX_1_2", boreName: '1/2" Hex' } as const;
+const THREE_EIGHTHS_HEX = { bore: "HEX_3_8", boreName: '3/8" Hex' } as const;
+const OD_5_8 = { outside: "OD_5_8", outsideName: "5/8", diameter: 0.625 };
+const OD_0_787 = { outside: "OD_0_787", outsideName: "0.787", diameter: 0.787 };
+
 const SPACERS = table([
+    // Their stores' product pages
+    ...plainSpacers({
+        vendor: "WCP",
+        ...HALF_HEX,
+        outside: "OD_3_4",
+        outsideName: "3/4",
+        diameter: 0.75,
+        material: WCP_WASHER_PLASTIC,
+        partNumbers: numbered("WCP-", 786, WCP_HEX_WIDTHS)
+    }),
+    ...plainSpacers({
+        vendor: "WCP",
+        ...THREE_EIGHTHS_HEX,
+        ...OD_5_8,
+        material: WCP_WASHER_PLASTIC,
+        partNumbers: numbered("WCP-", 955, WCP_HEX_WIDTHS)
+    }),
+    ...plainSpacers({
+        vendor: "WCP",
+        bore: "SPLINE_XS",
+        boreName: "8mm SplineXS",
+        ...OD_5_8,
+        material: WCP_WASHER_PLASTIC,
+        partNumbers: numbered("WCP-", 1403, ["IN_1_16", "IN_1_8", "IN_1_4"])
+    }),
+    // The mixed hex spacer kit's page has their diameters
+    ...plainSpacers({ vendor: "ANDYMARK", ...HALF_HEX, ...OD_0_787, material: "POLYCARBONATE", partNumbers: andyMarkNumbers("am-3948") }),
+    ...plainSpacers({ vendor: "ANDYMARK", ...THREE_EIGHTHS_HEX, ...OD_5_8, material: "POLYCARBONATE", partNumbers: andyMarkNumbers("am-3947a") }),
+    ...plainSpacers({ vendor: "ANDYMARK", ...THREE_EIGHTHS_HEX, ...OD_0_787, material: "POLYCARBONATE", partNumbers: andyMarkNumbers("am-3947") }),
+    ...plainSpacers({
+        vendor: "REV",
+        ...HALF_HEX,
+        outside: "OD_0_72",
+        outsideName: "0.72",
+        diameter: 0.72,
+        material: "ACETAL",
+        partNumbers: numbered("REV-21-", 2003, FOUR_WIDTHS)
+    }),
+    ...plainSpacers({
+        vendor: "REV",
+        bore: "MAX_SPLINE",
+        boreName: "MAXSpline",
+        outside: "OD_1_1_2",
+        outsideName: "1-1/2",
+        diameter: 1.5,
+        material: "ACETAL",
+        partNumbers: numbered("REV-21-", 2540, FOUR_WIDTHS)
+    }),
+    [
+        ["REV", "ROUND_8MM", "OD_15MM", "MM_1_5"],
+        {
+            partNumber: "REV-21-4483",
+            name: "1.5mm WD x 8mm ID x 15mm OD Spacer",
+            material: "STAINLESS_STEEL",
+            dimensions: { bore: 8.4 / 25.4, outside: 15 / 25.4, width: 1.5 / 25.4 }
+        }
+    ],
+    [
+        ["REV", "ROUND_8MM", "OD_0_56", "IN_1_8"],
+        {
+            partNumber: "REV-21-2078",
+            name: '1/8" WD x 8mm ID x 0.56" OD Spacer',
+            material: "ACETAL",
+            // Its page doesn't give its bore, taken as REV-21-4483's
+            dimensions: { bore: 8.4 / 25.4, outside: 0.56, width: 1 / 8 } // TODO: assumed
+        }
+    ],
+    ...plainSpacers({
+        vendor: "THRIFTYBOT",
+        ...HALF_HEX,
+        outside: "OD_0_76",
+        outsideName: "0.76",
+        diameter: 0.76,
+        material: "ACETAL",
+        partNumbers: { IN_1_16: "TTB-0017-1/16", IN_1_8: "TTB-0017-1/8", IN_1_4: "TTB-0017-1/4", IN_1_2: "TTB-0017-1/2" }
+    }),
     ...spacers(2186, "OD_35MM", "35mm OD Spacer", () => ({ dimensions: { outside: 35 / 25.4 } })),
     // WCP-2191 to WCP-2195's STEP files. The two thickest take a #10 nut in each face
     ...spacers(2191, "OD_2_1_2", '2-1/2" OD MotionX Spacer', (id) => ({
@@ -462,7 +637,14 @@ const BLOCKS = table([
     ]
 ]);
 
-export const productUrl = (partNumber: string): string => `https://wcproducts.com/products/${partNumber.toLowerCase()}`;
+const storePage = productPages(definitionFiles(), dirname(dirname(modulePath(import.meta.url))));
+
+export function productUrl(vendor: string, partNumber: string): string {
+    if (vendor === "WCP") return `https://wcproducts.com/products/${partNumber.toLowerCase()}`;
+    const page = storePage(vendor, partNumber);
+    if (page === undefined) throw new Error(`${vendor}'s store has no page for ${partNumber}`);
+    return page;
+}
 
 // Studios
 
@@ -522,7 +704,7 @@ const SPECS: Record<string, StudioSpec> = {
         parts: SPACERS,
         inputs: {
             vendor: VENDOR_INPUT,
-            bore: ["Bore", SpacerBore, "HXL"],
+            bore: ["Bore", SpacerBore, "HEX_1_2"],
             outside: ["Outside", SpacerOutside, "OD_35MM"],
             width: ["Width", SpacerWidth, "IN_1_8"]
         }
@@ -574,7 +756,7 @@ export class Record_ {
             vendor: VENDORS[this.key[0] as keyof typeof VENDORS].company,
             partNumber: this.part.partNumber,
             material: MATERIAL_NAMES[this.part.material],
-            url: productUrl(this.part.partNumber)
+            url: productUrl(this.key[0]!, this.part.partNumber)
         });
     }
 }
@@ -608,17 +790,25 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 const holesFields = ({ circle, angles, tapped }: Holes): string =>
     `{ "circle" : ${inch(circle)}, "angles" : [${angles.join(", ")}], "tapped" : ${tapped} }`;
 
+/** Lengths given in millimeters, which stay in them. */
+const METRIC = [1.5, 8.4, 15, 35];
+
+function lengthOf(value: number): string {
+    const metric = METRIC.find((each) => each / 25.4 === value);
+    return metric === undefined ? inch(value) : mm(metric);
+}
+
 function partFields(key: Key, { partNumber, name, material, dimensions, holes, mass }: Part): string {
     const lengths = Object.entries(dimensions).map(([field, value]): [string, string] => [
         field,
-        field === "teeth" ? String(value) : value === 35 / 25.4 ? mm(35) : inch(value)
+        field === "teeth" ? String(value) : lengthOf(value)
     ]);
     return fsFields({
         ...Object.fromEntries(lengths),
         holes: `[${(holes ?? []).map(holesFields).join(", ")}]`,
         material: string(material),
         ...(mass === undefined ? {} : { mass: `${Number(mass.toFixed(1))} * gram` }),
-        url: string(productUrl(partNumber)),
+        url: string(productUrl(key[0]!, partNumber)),
         name: string(name),
         vendor: string(VENDORS[key[0] as keyof typeof VENDORS].company),
         partNumber: string(partNumber)
@@ -667,7 +857,12 @@ export function manifest(
     return {
         source: `featurescripts/shaftHardware/${source}`,
         studios: studiosManifest(studios, records, locations),
-        vendors: vendorsManifest(ShaftHardwareVendor)
+        vendors: vendorsManifest(
+            ShaftHardwareVendor,
+            ShaftHardwareVendor.values.filter((vendor) =>
+                Object.values(records).some((parts) => parts.keys().some(([each]) => each === vendor))
+            )
+        )
     };
 }
 

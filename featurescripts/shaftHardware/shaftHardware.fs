@@ -2,6 +2,8 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "core/bore.fs", version : "");
+// SPLINE_XS_BORE_CLEARANCES, its close fit
+import(path : "core/boreProfiles.gen.fs", version : "");
 import(path : "core/choices.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/libraryPart.fs", version : "");
@@ -117,10 +119,11 @@ export const libraryShaftSpacer = defineFeature(function(context is Context, id 
         definition.width is SpacerWidth;
     }
     {
-        const spacer = chosenPart(SHAFT_SPACERS, definition, ["vendor", "bore", "outside", "width"]).made;
+        const chosen = chosenPart(SHAFT_SPACERS, definition, ["vendor", "bore", "outside", "width"]);
+        const spacer = chosen.made;
         const base = plane(-spacer.width / 2 * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
         const body = cylinder(context, id + "spacer", base, spacer.width, spacer.outside);
-        const bore = boreTool(context, id + "bore", HXL_BORE, XY_PLANE);
+        const bore = boreTool(context, id + "bore", spacerBore(chosen.definition.bore, spacer), XY_PLANE);
         var cuts = [bore, holeTools(context, id + "holes", base, spacer.width, spacer.holes)];
         if (spacer.slotWidth != undefined)
         {
@@ -204,9 +207,12 @@ function finishPart(context is Context, id is Id, body is Query, part is map)
     const partMaterial = switch (part.material) {
                 "ALUMINUM" : ALUMINUM,
                 "ALUMINUM_7075" : ALUMINUM_7075,
-                "SLS_PLASTIC" : SLS_PLASTIC
+                "SLS_PLASTIC" : SLS_PLASTIC,
+                "ACETAL" : ACETAL,
+                "POLYCARBONATE" : POLYCARBONATE,
+                "STAINLESS_STEEL" : STAINLESS_STEEL
             };
-    setPartProperties(context, body, part, partMaterial, BLACK);
+    setPartProperties(context, body, part, partMaterial, part.material == "STAINLESS_STEEL" ? STEEL_GRAY : BLACK);
 }
 
 /**
@@ -735,6 +741,35 @@ function buildTubeMount(context is Context, id is Id, mount is map) returns Quer
 }
 
 const PLUG_CORNER_RADIUS = 0.1 * inch;
+
+/** A spacer's bore: a spline or HXL bore as core/bore.fs has it, or a hex or round one its table's `bore` across. */
+function spacerBore(bore is SpacerBore, spacer is map) returns Bore
+{
+    if (bore == SpacerBore.HXL)
+    {
+        return HXL_BORE;
+    }
+    const own = switch (bore) {
+                SpacerBore.SPLINE_XS : {
+                    "shape" : BoreShape.SPLINE,
+                    "across" : splineDiameter(SplineType.SPLINE_XS),
+                    "splineType" : SplineType.SPLINE_XS,
+                    "clearance" : SPLINE_XS_BORE_CLEARANCES[Fit.CLOSE],
+                    "fit" : Fit.CLOSE
+                },
+                SpacerBore.MAX_SPLINE : {
+                    "shape" : BoreShape.SPLINE,
+                    "across" : splineDiameter(SplineType.MAX_SPLINE),
+                    "splineType" : SplineType.MAX_SPLINE,
+                    "clearance" : MAX_SPLINE_CLEARANCE
+                },
+                SpacerBore.ROUND_8MM : { "shape" : BoreShape.ROUND, "across" : spacer.bore, "clearance" : 0 * meter }
+            } ?? { "shape" : BoreShape.HEX, "across" : spacer.bore, "clearance" : 0 * meter };
+    return mergeMaps(own, { "parameters" : ["bore"], "chamferParameters" : [] }) as Bore;
+}
+
+// TODO: assumed: REV's page doesn't give it
+const MAX_SPLINE_CLEARANCE = 0.01 * inch;
 
 /** A pocket for a #10 nut in both faces of a spacer over each of its holes, a flat of each toward the spacer's middle. */
 function nutPocketTools(context is Context, id is Id, spacer is map) returns Query
