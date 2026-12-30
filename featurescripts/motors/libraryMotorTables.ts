@@ -17,6 +17,7 @@ import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
 import { BlockMotorType, MOTORS } from "../blockMotors/blockMotorTables.ts";
 import { listedPartNumber, productPage } from "../core/lib/pages.ts";
 import { LibraryMotor, motorInputs, MotorWiring } from "./lib/motorInputs.ts";
+import * as falcon from "./lib/falcon500Art.ts";
 import * as neo from "./lib/neoArt.ts";
 import * as x44 from "./lib/krakenX44Art.ts";
 import * as x60 from "./lib/krakenX60Art.ts";
@@ -47,7 +48,9 @@ const DECALS: Record<string, Record<string, Decal>> = {
     NEO: { side: new Decal(neo.NEO_SIDE, { place: ([x, y]) => [x - (30 * 3 * Math.PI) / 4, y] }), back: new Decal(neo.NEO_BACK) },
     NEO_550: { side: new Decal(neo.NEO_550_SIDE, { place: ([x, y]) => [x - 17.5 * Math.PI, y] }) },
     NEO_2_0: { side: new Decal(neo.NEO_2_0_SIDE), plate: new Decal(neo.NEO_2_0_PLATE) },
-    NEO_VORTEX: { side: new Decal(neo.NEO_VORTEX_SIDE, { place: ([x, y]) => [x + 7.5, y] }) }
+    NEO_VORTEX: { side: new Decal(neo.NEO_VORTEX_SIDE, { place: ([x, y]) => [x + 7.5, y] }) },
+    // Both of its versions'
+    FALCON_500: { talon: new Decal(falcon.TALON_FX), cover: new Decal(falcon.COVER) }
 };
 
 /** Those in full detail: each one's Part Studio, and the store its page is on. */
@@ -57,13 +60,15 @@ const DETAILED: [id: string, studio: string, store: string][] = [
     ["NEO_VORTEX", "neoVortex", "REV"],
     ["NEO_2_0", "neo20", "REV"],
     ["NEO", "neo", "REV"],
-    ["NEO_550", "neo550", "REV"]
+    ["NEO_550", "neo550", "REV"],
+    ["FALCON_500_V3", "falcon500V3", "WCP"],
+    ["FALCON_500_V1_V2", "falcon500V1V2", "WCP"]
 ];
 export const LIBRARY_MOTORS = DETAILED.map(([id, studio, store]) => {
     const { label: tab, name, vendor, partNumber } = MOTORS[id]!;
     return { id, studio, tab, name, vendor, listed: { partNumber: listedPartNumber(store, partNumber), url: productPage(store, partNumber) } };
 });
-const imageOf = (id: string, decal: string) => `${LIBRARY_MOTORS.find((each) => each.id === id)!.studio}${capitalize(decal)}.png`;
+const imageOf = (id: string, decal: string) => `${LIBRARY_MOTORS.find((each) => each.id === id)?.studio ?? "falcon500"}${capitalize(decal)}.png`;
 
 export const STUDIOS = Object.fromEntries(
     LIBRARY_MOTORS.map(({ id, studio, tab }) => [
