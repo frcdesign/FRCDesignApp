@@ -87,7 +87,8 @@ Some cylinders are slightly smaller than what they meet: the motors' pads, and t
 
 ### MK4i
 
-Both motors hang beside the wheel, one along each leg of the frame. Each has a powerpole board option, for a Kraken
+Both motors hang beside the wheel, one along each leg of the frame: the one along X drives, and the one along Y steers, by
+the gears in SDS's CAD. Each has a powerpole board option, for a Kraken
 X60. The origin is on top of the plate, 3/16 in. above the frame. In the other SDS modules it's on the frame.
 
 ### MK4n

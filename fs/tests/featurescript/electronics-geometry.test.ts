@@ -77,6 +77,8 @@ const MEASURED: Record<string, Measured> = {
     battery: { low: [-90.5, -38, 0], high: [90.5, 38, 167] },
     // bussmann-series-180.pdf, its trip button above the 1.44 in it gives for its cover
     mainBreaker: { low: [-24.13, -36.71, 0], high: [24.13, 36.71, 41.5], diameter: 6.86, holes: [[-13.34, 28.32], [13.34, -28.32]] },
+    // Citrus Circuits' CAD, with its levers
+    terminalBlock: { low: [-34, -18.55, -1.9], high: [34, 18.55, 18.87], diameter: 3.5, holes: corners(30.5, 14.5), height: 0.8 },
     // VH-109-DR.pdf, with its power connector
     radio: { low: [-57.57, -27, 0], high: [59.67, 27, 30] },
     // werma-206-x00-00.pdf

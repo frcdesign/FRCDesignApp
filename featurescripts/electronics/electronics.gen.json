@@ -187,6 +187,23 @@
           "url": "https://www.revrobotics.com/rev-11-1956/"
         }
       ]
+    },
+    "terminalBlock": {
+      "name": "Terminal Block",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "2x12 Position Terminal Block (16A)",
+          "vendor": "CZH-LABS",
+          "partNumber": "B091F9CGQF",
+          "material": "Nylon 6/6",
+          "mass": 0.038,
+          "url": "https://www.amazon.com/dp/B091F9CGQF"
+        }
+      ]
     }
   },
   "vendors": [
@@ -217,6 +234,10 @@
     {
       "id": "PWF",
       "name": "Playing With Fusion"
+    },
+    {
+      "id": "CZH_LABS",
+      "name": "CZH-LABS"
     }
   ],
   "electronics": [
@@ -672,6 +693,41 @@
           ]
         }
       ],
+      "beam": null
+    },
+    {
+      "device": "TERMINAL_BLOCK",
+      "studio": "terminalBlock",
+      "vendor": "CZH_LABS",
+      "partNumber": "B091F9CGQF",
+      "role": null,
+      "terminals": [
+        {
+          "id": "inputA",
+          "name": "Input A"
+        },
+        {
+          "id": "inputB",
+          "name": "Input B"
+        },
+        {
+          "id": "onA",
+          "name": "A, on to the next device"
+        },
+        {
+          "id": "onB",
+          "name": "B, on to the next device"
+        },
+        {
+          "id": "outputs1",
+          "name": "A and B by turns, 1 to 6"
+        },
+        {
+          "id": "outputs7",
+          "name": "A and B by turns, 7 to 12"
+        }
+      ],
+      "wireRoom": null,
       "beam": null
     }
   ]

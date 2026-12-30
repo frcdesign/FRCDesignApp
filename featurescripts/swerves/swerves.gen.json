@@ -1,6 +1,12 @@
 {
   "source": "featurescripts/swerves/swerveTables.ts",
   "studios": {
+    "mk4i": {
+      "name": "MK4i",
+      "feature": "mk4iSwerve",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
     "mk5n": {
       "name": "MK5n",
       "feature": "mk5nSwerve",

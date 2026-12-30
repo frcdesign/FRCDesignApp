@@ -146,27 +146,27 @@
       ]
     },
     "217 3239 0 375 Radial Bearing": {
-        "part": "bearings/bearing",
-        "choices": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "IN_3_8"
-        },
-        "at": [
-            -0.559702,
-            0.47137,
-            33.64904
-        ],
-        "zAxis": [
-            0,
-            -1,
-            0
-        ],
-        "xAxis": [
-            0.257015706,
-            0,
-            0.966407226
-        ]
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -0.559702,
+        0.47137,
+        33.64904
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.257015706,
+        0,
+        0.966407226
+      ]
     },
     "375 Round ID 875 OD Flanged Bearing 217 2733": {
       "part": "bearings/bearing",
@@ -218,27 +218,27 @@
       ]
     },
     "WCP 0207 Rev1 2": {
-        "part": "spacers/spacer",
-        "choices": {
-            "vendor": "WCP",
-            "outside": "IN_0_375",
-            "length": "IN_2"
-        },
-        "at": [
-            1.819719,
-            -0.9975,
-            33.648768
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            0.000045963,
-            0,
-            0.999999999
-        ]
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "outside": "IN_0_375",
+        "length": "IN_2"
+      },
+      "at": [
+        1.819719,
+        -0.9975,
+        33.648768
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        4.5963e-05,
+        0,
+        0.999999999
+      ]
     },
     "5 Round ID 1 125 OD Flanged Bearing 217 2731 3": {
       "part": "bearings/bearing",
@@ -290,27 +290,27 @@
       ]
     },
     "WCP 0207 Rev1 4": {
-        "part": "spacers/spacer",
-        "choices": {
-            "vendor": "WCP",
-            "outside": "IN_0_375",
-            "length": "IN_2"
-        },
-        "at": [
-            -0.559719,
-            1.0025,
-            32.523768
-        ],
-        "zAxis": [
-            0,
-            -1,
-            0
-        ],
-        "xAxis": [
-            -0.000045963,
-            0,
-            0.999999999
-        ]
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "outside": "IN_0_375",
+        "length": "IN_2"
+      },
+      "at": [
+        -0.559719,
+        1.0025,
+        32.523768
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -4.5963e-05,
+        0,
+        0.999999999
+      ]
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing 2": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
@@ -347,27 +347,27 @@
       ]
     },
     "217 3239 0 375 Radial Bearing 2": {
-        "part": "bearings/bearing",
-        "choices": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "IN_3_8"
-        },
-        "at": [
-            1.819702,
-            0.75237,
-            33.64904
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            -0.257015706,
-            0,
-            0.966407226
-        ]
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_3_8"
+      },
+      "at": [
+        1.819702,
+        0.75237,
+        33.64904
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.257015706,
+        0,
+        0.966407226
+      ]
     },
     "WCP 0419 004 Rev1": {
       "step": "step/WCP-0419-004 Rev1.step",
@@ -398,29 +398,29 @@
       ]
     },
     "BOLT BHCS 10 32 2 500 2": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "BUTTON",
-            "finish": "BLACK",
-            "length": "IN_2_5"
-        },
-        "at": [
-            1.75415,
-            -1.109104,
-            26.979822
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.999999792,
-            0.000644763
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
+      "at": [
+        1.75415,
+        -1.109104,
+        26.979822
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999792,
+        0.000644763
+      ]
     },
     "20t 20dp Aluminum 1 2 Hex Bore Gear 217 2702 2": {
       "part": "gears/gear",
@@ -443,7 +443,7 @@
       "xAxis": [
         -1,
         0,
-        0.00003547
+        3.547e-05
       ]
     },
     "1678 22 P 0606 2": {
@@ -474,27 +474,27 @@
       ]
     },
     "10 32 Hex Nut 3": {
-        "part": "fasteners/nut",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "type": "HEX"
-        },
-        "at": [
-            -0.49535,
-            1.08267,
-            26.97952
-        ],
-        "zAxis": [
-            -1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.499989892,
-            0.86603124
-        ]
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -0.49535,
+        1.08267,
+        26.97952
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499989892,
+        0.86603124
+      ]
     },
     "217 3489 0 250 Radial Bearing 4": {
       "part": "bearings/bearing",
@@ -522,54 +522,54 @@
       ]
     },
     "BOLT BHCS 10 32 2 500 4": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "BUTTON",
-            "finish": "BLACK",
-            "length": "IN_2_5"
-        },
-        "at": [
-            1.75415,
-            -1.109104,
-            25.579822
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.999999792,
-            0.000644763
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
+      "at": [
+        1.75415,
+        -1.109104,
+        25.579822
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999792,
+        0.000644763
+      ]
     },
     "Part 28 2": {
-        "part": "customSpacers/customSpacer",
-        "choices": {
-            "boreType": "HEX_1_2_IN",
-            "fit": "NONE",
-            "outside": "0.75 in",
-            "length": "0.869 in",
-            "color": "666b75"
-        },
-        "at": [
-            3.029709,
-            -0.442,
-            3.221695
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            1,
-            0,
-            -0.000002947
-        ]
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.869 in",
+        "color": "666b75"
+      },
+      "at": [
+        3.029709,
+        -0.442,
+        3.221695
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        -2.947e-06
+      ]
     },
     "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing 4": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
@@ -591,50 +591,50 @@
       ]
     },
     "217 3239 0 375 Radial Bearing 6": {
-        "part": "bearings/bearing",
-        "choices": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "IN_3_8"
-        },
-        "at": [
-            -0.560298,
-            -0.47637,
-            33.64904
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            -0.257015706,
-            0,
-            0.966407226
-        ]
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -0.560298,
+        -0.47637,
+        33.64904
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.257015706,
+        0,
+        0.966407226
+      ]
     },
     "10 32 Hex Nut 4": {
-        "part": "fasteners/nut",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "type": "HEX"
-        },
-        "at": [
-            -0.49535,
-            1.08267,
-            25.57952
-        ],
-        "zAxis": [
-            -1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.499989892,
-            0.86603124
-        ]
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -0.49535,
+        1.08267,
+        25.57952
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499989892,
+        0.86603124
+      ]
     },
     "217 3489 0 250 Radial Bearing 5": {
       "part": "bearings/bearing",
@@ -680,29 +680,29 @@
       ]
     },
     "BOLT BHCS 10 32 2 500 5": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "BUTTON",
-            "finish": "BLACK",
-            "length": "IN_2_5"
-        },
-        "at": [
-            1.75415,
-            1.081896,
-            26.979822
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.999999792,
-            0.000644763
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
+      "at": [
+        1.75415,
+        1.081896,
+        26.979822
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999792,
+        0.000644763
+      ]
     },
     "1678 22 P 0633 2": {
       "step": "step/1678-22-P-0633.step",
@@ -784,27 +784,27 @@
       ]
     },
     "10 32 Hex Nut 6": {
-        "part": "fasteners/nut",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "type": "HEX"
-        },
-        "at": [
-            -0.49535,
-            -1.10833,
-            25.57952
-        ],
-        "zAxis": [
-            -1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.499989892,
-            0.86603124
-        ]
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -0.49535,
+        -1.10833,
+        25.57952
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499989892,
+        0.86603124
+      ]
     },
     "WCP 0419 005 Rev1 2": {
       "step": "step/WCP-0419-005 Rev1.step",
@@ -859,52 +859,52 @@
       ]
     },
     "WCP 0207 Rev1 7": {
-        "part": "spacers/spacer",
-        "choices": {
-            "vendor": "WCP",
-            "outside": "IN_0_375",
-            "length": "IN_2"
-        },
-        "at": [
-            1.819719,
-            -0.9975,
-            32.523768
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            0.000045963,
-            0,
-            0.999999999
-        ]
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "outside": "IN_0_375",
+        "length": "IN_2"
+      },
+      "at": [
+        1.819719,
+        -0.9975,
+        32.523768
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        4.5963e-05,
+        0,
+        0.999999999
+      ]
     },
     "Part 29 2": {
-        "part": "customSpacers/customSpacer",
-        "choices": {
-            "boreType": "HEX_1_2_IN",
-            "fit": "NONE",
-            "outside": "0.75 in",
-            "length": "0.427 in",
-            "color": "666b75"
-        },
-        "at": [
-            3.030158,
-            -0.513,
-            1.418442
-        ],
-        "zAxis": [
-            0,
-            -1,
-            0
-        ],
-        "xAxis": [
-            -0.499997434,
-            0,
-            0.866026885
-        ]
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.427 in",
+        "color": "666b75"
+      },
+      "at": [
+        3.030158,
+        -0.513,
+        1.418442
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.499997434,
+        0,
+        0.866026885
+      ]
     },
     "1678 22 P 0604 4": {
       "step": "step/1678-22-P-0604.step",
@@ -916,27 +916,27 @@
       ]
     },
     "217 3239 0 375 Radial Bearing 8": {
-        "part": "bearings/bearing",
-        "choices": {
-            "vendor": "WCP",
-            "type": "RADIAL",
-            "size": "IN_3_8"
-        },
-        "at": [
-            1.819702,
-            -0.47637,
-            33.64904
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            -0.257015706,
-            0,
-            0.966407226
-        ]
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_3_8"
+      },
+      "at": [
+        1.819702,
+        -0.47637,
+        33.64904
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.257015706,
+        0,
+        0.966407226
+      ]
     },
     "1678 22 P 0601 2": {
       "step": "step/1678-22-P-0601.step",
@@ -948,27 +948,27 @@
       ]
     },
     "WCP 0207 Rev1 8": {
-        "part": "spacers/spacer",
-        "choices": {
-            "vendor": "WCP",
-            "outside": "IN_0_375",
-            "length": "IN_2"
-        },
-        "at": [
-            -0.560281,
-            -0.9975,
-            33.648768
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            0.000045963,
-            0,
-            0.999999999
-        ]
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "outside": "IN_0_375",
+        "length": "IN_2"
+      },
+      "at": [
+        -0.560281,
+        -0.9975,
+        33.648768
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        4.5963e-05,
+        0,
+        0.999999999
+      ]
     },
     "1678 22 P 0624 2": {
       "step": "step/1678-22-P-0624.step",
@@ -998,52 +998,52 @@
       ]
     },
     "BOLT BHCS 1 4 20 1 375 2": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "QUARTER_20",
-            "head": "BUTTON",
-            "finish": "BLACK",
-            "length": "IN_1_375"
-        },
-        "at": [
-            1.879903,
-            -1.8775,
-            4.260479
-        ],
-        "zAxis": [
-            0,
-            -1,
-            0
-        ],
-        "xAxis": [
-            0.000359389,
-            0,
-            0.999999935
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        1.879903,
+        -1.8775,
+        4.260479
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.000359389,
+        0,
+        0.999999935
+      ]
     },
     "10 32 Hex Nut 7": {
-        "part": "fasteners/nut",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "type": "HEX"
-        },
-        "at": [
-            -0.49535,
-            -1.10833,
-            26.97952
-        ],
-        "zAxis": [
-            -1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.499989892,
-            0.86603124
-        ]
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -0.49535,
+        -1.10833,
+        26.97952
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499989892,
+        0.86603124
+      ]
     },
     "WCP 0419 004 Rev1 4": {
       "step": "step/WCP-0419-004 Rev1.step",
@@ -1113,29 +1113,29 @@
       ]
     },
     "BOLT BHCS 10 32 2 500 8": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "BUTTON",
-            "finish": "BLACK",
-            "length": "IN_2_5"
-        },
-        "at": [
-            1.75415,
-            1.081896,
-            25.579822
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.999999792,
-            0.000644763
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
+      "at": [
+        1.75415,
+        1.081896,
+        25.579822
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.999999792,
+        0.000644763
+      ]
     },
     "5 Round ID 1 125 OD Flanged Bearing 217 2731 8": {
       "part": "bearings/bearing",
@@ -1243,29 +1243,29 @@
       ]
     },
     "Part 28 4": {
-        "part": "customSpacers/customSpacer",
-        "choices": {
-            "boreType": "HEX_1_2_IN",
-            "fit": "NONE",
-            "outside": "0.75 in",
-            "length": "0.869 in",
-            "color": "666b75"
-        },
-        "at": [
-            3.055369,
-            -0.442,
-            4.924505
-        ],
-        "zAxis": [
-            0,
-            1,
-            0
-        ],
-        "xAxis": [
-            1,
-            0,
-            -0.000002947
-        ]
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.869 in",
+        "color": "666b75"
+      },
+      "at": [
+        3.055369,
+        -0.442,
+        4.924505
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        -2.947e-06
+      ]
     },
     "5 Round ID 1 125 OD Flanged Bearing 217 2731 12": {
       "part": "bearings/bearing",
@@ -1321,7 +1321,7 @@
       "xAxis": [
         -1,
         0,
-        -0.00003547
+        -3.547e-05
       ]
     },
     "Falcon 2": {
@@ -1362,6 +1362,15 @@
           0
         ]
       }
+    },
+    "1678 22 P 0627": {
+      "step": "step/1678-22-P-0627.step",
+      "color": "#adb3ba",
+      "at": [
+        -7.12,
+        -0.4275,
+        -2.75
+      ]
     }
   }
 }

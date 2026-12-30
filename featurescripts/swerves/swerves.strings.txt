@@ -1,5 +1,47 @@
 Generated from swerves.fs by `fs gen` -- DO NOT EDIT
 
+MK4i
+====
+An MK4i swerve module in full detail.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Drive motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+        | None
+    Drive wiring: Powerpole board | Ring terminals
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+        | None
+    Steer wiring: Powerpole board | Ring terminals
+    L plate:
+        | Below frame
+        | Below frame + TTB corner block
+        | Below frame + corner block
+        | Below frame + lowering kit
+        | Above frame
+        | Below frame custom
+        | None
+    Custom L plate spacing
+
 MK5n
 ====
 An MK5n swerve module in full detail.
