@@ -270,7 +270,18 @@ function maxSplineShape(teeth: number, width: string): Shape {
     return { teethWidth, flange: { diameter: RT25_FLANGES[teeth]!, thickness: (overall - teethWidth) / 2 }, holes };
 }
 
-/** Every other pulley's shape, by part number, from its STEP file. */
+// AndyMark's 24T and 42T plastic ones, from its pages' dimensions, and the rest scaled off its photos: a ring between ribs in
+// each side of the 24T, and the 42T's windows
+// TODO: measure them, or their STEP files
+const AM_24T: Shape = {
+    teethWidth: 10.4,
+    flange: { diameter: 42, thickness: 1.8 },
+    windows: [{ inner: 12.6, outer: 15.8, sweep: 38, angles: every(45), floor: 2 }]
+};
+const AM_42T_HOLES: Holes = { radius: 23.8125, diameter: 5.08, angles: every(60, 30) };
+const AM_42T_WINDOWS: Windows = { inner: 19.5, outer: 27, sweep: 22, angles: every(60) };
+
+/** Every other pulley's shape, by part number, from its STEP file but where it says otherwise. */
 const SHAPES: Record<string, Shape> = {
     "WCP-1017": { teethWidth: 14.94, flange: WCP_12T_FLANGE, faces: [[14, 9.525]] },
     "WCP-1018": { teethWidth: 27.508, flange: WCP_12T_FLANGE, faces: [[14, 15.869]] },
@@ -370,6 +381,19 @@ const SHAPES: Record<string, Shape> = {
         windows: [{ inner: 16.06, outer: 25.215, sweep: 22.4, angles: every(60) }],
         bore: { diameter: 24.333 }
     },
+    "am-3402": { ...AM_24T, bore: { across: 9.55 } },
+    "am-3403": { ...AM_24T, bore: { across: 12.7 } },
+    // Two halves, a bearing's pocket in each end, over a 0.95 in. bore
+    "am-2234b": {
+        teethWidth: 17.272,
+        flange: { diameter: 74.168, thickness: 2.159 },
+        // TODO: measure one: the pockets' depth, 1/4 in, is assumed
+        faces: [[28.575, 4.445]],
+        holes: [AM_42T_HOLES],
+        windows: [AM_42T_WINDOWS],
+        bore: { diameter: 24.13 }
+    },
+    "am-2813": { teethWidth: 15, holes: [AM_42T_HOLES], windows: [AM_42T_WINDOWS], bore: { diameter: 24.511 } },
     "TTB-0061": { ...TTB_11T, bore: { diameter: 8.025, keyWidth: 2.108, keyHeight: 5.08 } },
     "TTB-0062": TTB_11T,
     "TTB-0125": TTB_11T,
@@ -394,7 +418,7 @@ const SHAPES: Record<string, Shape> = {
 
 // Catalog
 
-const VARIANT_NAMES = { REINFORCED: "Reinforced", LONG: "Long" };
+const VARIANT_NAMES = { REINFORCED: "Reinforced", LONG: "Long", EXTENSION: "Extension" };
 
 /** A pulley as its vendor's page lists it. */
 interface Spec {
@@ -458,6 +482,17 @@ const OTHER_PULLEYS: Spec[] = [
     })),
     { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_9", partNumber: "am-4625", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-9-mm-wide-aluminum-pulley` },
     { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_18", partNumber: "am-4626", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 18 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-18-mm-wide-aluminum-pulley` },
+    ...(
+        [
+            ["HEX_3_8", "am-3402", "0.375"],
+            ["HEX_1_2", "am-3403", "0.500"]
+        ] as const
+    ).map(([bore, partNumber, across]) => ({
+        vendor: "AM", belt: "HTD_5MM", bore, teeth: 24, material: "PLASTIC", width: "MM_9", partNumber,
+        name: `24T Plastic HTD Pulley, ${across} in. Hex`, url: `${AM}24t-plastic-htd-pulleys`
+    })),
+    { vendor: "AM", belt: "HTD_5MM", bore: "BEARING", teeth: 42, material: "PLASTIC", width: "MM_15", partNumber: "am-2234b", name: "42 Tooth 5 mm HTD 15 mm Wide Bearing Bore Pulley", url: `${AM}42-tooth-5-mm-htd-15-mm-wide-bearing-bore-pulley` },
+    { vendor: "AM", belt: "HTD_5MM", bore: "BEARING", teeth: 42, material: "PLASTIC", width: "MM_15", partNumber: "am-2813", name: "42 Tooth HTD Pulley Extension", url: `${AM}42-tooth-htd-pulley-extension`, variant: "EXTENSION" },
     { vendor: "AM", belt: "HTD_5MM", bore: "HUB", teeth: 39, material: "PLASTIC", width: "MM_15_X2", partNumber: "am-2361a", name: "39 Tooth HTD Plastic Pulley Kit", url: `${AM}39-tooth-htd-plastic-pulley-kit` },
     { vendor: "AM", belt: "HTD_5MM", bore: "HEX_3_8", teeth: 14, material: "PLASTIC", width: "MM_9", partNumber: "am-4960", name: "14 Tooth 0.375 in. Hex Bore HTD Pulley", url: `${AM}14-tooth-0-375-in-hex-bore-htd-pulley` },
     { vendor: "TTB", belt: "HTD_5MM", bore: "KEY_8MM", teeth: 11, material: "ALUMINUM", width: "MM_18_5", partNumber: "TTB-0061", name: "11 Tooth HTD 8mm Keyed Motor Output Pulley", url: `${TTB}qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley` },
@@ -632,7 +667,12 @@ const PUBLISHED_WEIGHTS: Record<string, string> = {
     "240328": "1.37 * ounce",
     "240329": "2.29 * ounce",
     "240330": "3.34 * ounce",
+    "am-2234b": "0.12 * pound",
     "am-2361a": "0.32 * pound",
+    "am-2813": "0.082 * pound",
+    // Its page gives one for both
+    "am-3402": "0.03 * pound",
+    "am-3403": "0.03 * pound",
     "am-4625": "0.074 * pound",
     "am-4626": "0.119 * pound",
     "WCP-0076": "0.010 * pound",

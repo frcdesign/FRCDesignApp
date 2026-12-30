@@ -204,6 +204,23 @@
           "url": "https://www.amazon.com/dp/B091F9CGQF"
         }
       ]
+    },
+    "voltageRegulatorModule": {
+      "name": "Voltage Regulator Module",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Voltage Regulator Module (VRM)",
+          "vendor": "CTRE",
+          "partNumber": "14-868277",
+          "material": "ABS",
+          "mass": 0.051029141625,
+          "url": "https://store.ctr-electronics.com/products/voltage-regulator-module"
+        }
+      ]
     }
   },
   "vendors": [
@@ -238,6 +255,14 @@
     {
       "id": "CZH_LABS",
       "name": "CZH-LABS"
+    },
+    {
+      "id": "CTRE",
+      "name": "CTRE"
+    },
+    {
+      "id": "LIMELIGHT",
+      "name": "Limelight"
     }
   ],
   "electronics": [
@@ -728,6 +753,47 @@
         }
       ],
       "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "VOLTAGE_REGULATOR_MODULE",
+      "studio": "voltageRegulatorModule",
+      "vendor": "CTRE",
+      "partNumber": "14-868277",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Input +"
+        },
+        {
+          "id": "negative",
+          "name": "Input -"
+        },
+        {
+          "id": "twelveVolts",
+          "name": "12 V outputs"
+        },
+        {
+          "id": "fiveVolts",
+          "name": "5 V outputs"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "wires",
+          "from": [
+            -28,
+            -15,
+            19.9
+          ],
+          "to": [
+            28,
+            24,
+            58
+          ]
+        }
+      ],
       "beam": null
     }
   ]

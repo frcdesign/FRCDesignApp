@@ -7,9 +7,9 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP | AndyMark | REV | Swyft | McMaster-Carr | ThriftyBot
-    Screw: #10 | 1/4 in
+    Screw: #10 | 1/4 in | 3/8 in | 1/2 in
     Material: Aluminum | Nylon | Steel | Brass
-    Outside: 1/4 in | 5/16 in | 3/8 in | 1/2 in | 5/8 in
+    Outside: 1/4 in | 5/16 in | 3/8 in | 7/16 in | 1/2 in | 5/8 in
     Length:
         | 0.06 in
         | 1/16 in
@@ -21,6 +21,7 @@ Dialog
         | 1/4 in
         | 9/32 in
         | 5/16 in
+        | 0.32 in
         | 11/32 in
         | 3/8 in
         | 13/32 in
@@ -63,11 +64,17 @@ Dialog
     Outside: 1/4 in | 7 mm | 5/16 in | 3/8 in | 1/2 in
     Length:
         | 1/8 in
+        | 5/32 in
         | 3/16 in
+        | 7/32 in
         | 1/4 in
+        | 9/32 in
         | 5/16 in
+        | 11/32 in
         | 3/8 in
+        | 13/32 in
         | 7/16 in
+        | 15/32 in
         | 1/2 in
         | 9/16 in
         | 5/8 in

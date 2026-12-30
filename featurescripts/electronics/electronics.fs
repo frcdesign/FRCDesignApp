@@ -78,7 +78,10 @@ export const libraryElectronicDevice = defineFeature(function(context is Context
 const BUILDERS = {
         "buildRoboRio" : buildRoboRio,
         "buildSystemCore" : buildSystemCore,
+        "buildVoltageRegulatorModule" : buildVoltageRegulatorModule,
         "buildLimelight4" : buildLimelight4,
+        "buildLimelight3G" : buildLimelight3G,
+        "buildLimelight3" : buildLimelight3,
         "buildCanivore" : buildCanivore,
         "buildPowerDistributionHub" : buildPowerDistributionHub,
         "buildMiniPowerModule" : buildMiniPowerModule,
@@ -133,7 +136,10 @@ function setDeviceProperties(context is Context, body is Query, device is map)
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME, "value" : device.name });
     setDescription(context, body, device);
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.VENDOR, "value" : device.vendor });
-    setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : device.partNumber });
+    if (device.partNumber != undefined)
+    {
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.PART_NUMBER, "value" : device.partNumber });
+    }
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MATERIAL, "value" : device.material });
     // Its circuit boards and plates aren't modeled, so its volume doesn't give its weight
     setProperty(context, { "entities" : body, "propertyType" : PropertyType.MASS_OVERRIDE, "value" : device.mass });

@@ -810,6 +810,7 @@
           "values": {
             "vendor": "AM",
             "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM",
             "width": "MM_9"
           },
           "name": "24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley",
@@ -822,6 +823,7 @@
           "values": {
             "vendor": "AM",
             "bore": "HEX_1_2",
+            "teeth": "T24_ALUMINUM",
             "width": "MM_18"
           },
           "name": "24 Tooth 0.5 in. Hex Bore 5 mm HTD 18 mm Wide Aluminum Pulley",
@@ -833,12 +835,61 @@
         {
           "values": {
             "vendor": "AM",
-            "bore": "HEX_3_8"
+            "bore": "HEX_1_2",
+            "teeth": "T24_PLASTIC"
+          },
+          "name": "24T Plastic HTD Pulley, 0.500 in. Hex",
+          "vendor": "AndyMark",
+          "partNumber": "am-3403",
+          "url": "https://andymark.com/products/24t-plastic-htd-pulleys",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_3_8",
+            "teeth": "T14_PLASTIC"
           },
           "name": "14 Tooth 0.375 in. Hex Bore HTD Pulley",
           "vendor": "AndyMark",
           "partNumber": "am-4960",
           "url": "https://andymark.com/products/14-tooth-0-375-in-hex-bore-htd-pulley",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "HEX_3_8",
+            "teeth": "T24_PLASTIC"
+          },
+          "name": "24T Plastic HTD Pulley, 0.375 in. Hex",
+          "vendor": "AndyMark",
+          "partNumber": "am-3402",
+          "url": "https://andymark.com/products/24t-plastic-htd-pulleys",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "BEARING",
+            "teeth": "T42_PLASTIC"
+          },
+          "name": "42 Tooth 5 mm HTD 15 mm Wide Bearing Bore Pulley",
+          "vendor": "AndyMark",
+          "partNumber": "am-2234b",
+          "url": "https://andymark.com/products/42-tooth-5-mm-htd-15-mm-wide-bearing-bore-pulley",
+          "material": "Polycarbonate"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "bore": "BEARING",
+            "teeth": "T42_PLASTIC_EXTENSION"
+          },
+          "name": "42 Tooth HTD Pulley Extension",
+          "vendor": "AndyMark",
+          "partNumber": "am-2813",
+          "url": "https://andymark.com/products/42-tooth-htd-pulley-extension",
           "material": "Polycarbonate"
         },
         {
@@ -2111,6 +2162,20 @@
     {
       "vendor": "AM",
       "belt": "HTD_5MM",
+      "bore": "HEX_1_2",
+      "teeth": "T24_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "flangeDiameter": 0.042,
+      "overallWidth": 0.014,
+      "partNumber": "am-3403",
+      "url": "https://andymark.com/products/24t-plastic-htd-pulleys"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
       "bore": "HEX_3_8",
       "teeth": "T14_PLASTIC",
       "material": "PLASTIC",
@@ -2121,6 +2186,47 @@
       "overallWidth": 0.0127,
       "partNumber": "am-4960",
       "url": "https://andymark.com/products/14-tooth-0-375-in-hex-bore-htd-pulley"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
+      "bore": "HEX_3_8",
+      "teeth": "T24_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 24,
+      "width": "MM_9",
+      "pitchDiameter": 0.038197186,
+      "flangeDiameter": 0.042,
+      "overallWidth": 0.014,
+      "partNumber": "am-3402",
+      "url": "https://andymark.com/products/24t-plastic-htd-pulleys"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
+      "bore": "BEARING",
+      "teeth": "T42_PLASTIC",
+      "material": "PLASTIC",
+      "toothCount": 42,
+      "width": "MM_15",
+      "pitchDiameter": 0.066845076,
+      "flangeDiameter": 0.074168,
+      "overallWidth": 0.02159,
+      "partNumber": "am-2234b",
+      "url": "https://andymark.com/products/42-tooth-5-mm-htd-15-mm-wide-bearing-bore-pulley"
+    },
+    {
+      "vendor": "AM",
+      "belt": "HTD_5MM",
+      "bore": "BEARING",
+      "teeth": "T42_PLASTIC_EXTENSION",
+      "material": "PLASTIC",
+      "toothCount": 42,
+      "width": "MM_15",
+      "pitchDiameter": 0.066845076,
+      "overallWidth": 0.015,
+      "partNumber": "am-2813",
+      "url": "https://andymark.com/products/42-tooth-htd-pulley-extension"
     },
     {
       "vendor": "AM",

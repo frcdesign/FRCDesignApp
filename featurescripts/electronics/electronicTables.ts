@@ -25,9 +25,10 @@ import {
     TALON_FXS_LABEL,
     TALON_FXS_PLATE,
     TALON_FXS_SIDE,
-    THROUGH_BORE_LABEL
+    THROUGH_BORE_LABEL,
+    VRM_LABEL
 } from "./lib/ctreArt.ts";
-import { LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
+import { LIMELIGHT_3_NAME, LIMELIGHT_3_POLARITY, LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
 import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
 import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
@@ -36,7 +37,7 @@ import { SIGNAL_LIGHT_BAND } from "./lib/signalLightArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 import { TERMINAL_BLOCK_LABELS } from "./lib/terminalBlockArt.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4" };
@@ -49,7 +50,8 @@ export interface Device {
     tab: string;
     name: string;
     vendor: VendorId;
-    partNumber: string;
+    /** Without one where its vendor lists none. */
+    partNumber?: string;
     url: string;
     /** The function that builds it. */
     builder: string;
@@ -166,6 +168,36 @@ function breakBeam(light: 3 | 5, partNumber: string, rangeMm: number, tip: numbe
 
 /** Every device, the most used of each kind first. */
 /** FRCDesignLib's Control System. */
+/** The two Limelight 3s, whose power terminals are `x` out. Neither is in a store the tables read, and Limelight lists no part number. */
+function limelight3(version: "3" | "3G", { material, mass, x }: { material: Device["material"]; mass: number; x: number }): Device {
+    return {
+        id: `LIMELIGHT_${version}`,
+        studio: `limelight${version}`,
+        tab: `Limelight ${version}`,
+        name: `Limelight ${version} Camera`,
+        vendor: "LIMELIGHT",
+        url: `https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-${version.toLowerCase()}`,
+        builder: `buildLimelight${version}`,
+        // The 3G's from its page
+        // TODO: the 3's is assumed
+        material,
+        color: "BLACK",
+        // TODO: weigh one: assumed
+        mass,
+        // Its housing labels them
+        terminals: [
+            { id: "positive", name: "Power +", at: [x, 12.8, 13], out: [1, 0, 0] },
+            { id: "negative", name: "Power -", at: [x, 9.3, 13], out: [1, 0, 0] }
+        ],
+        wireRoom: [
+            { name: "power", from: [x, 6, 9], to: [x + BEND, 16, 19] },
+            { name: "Ethernet", from: [13, -24.6 - BEND, 9], to: [30, -24.6, 24] }
+        ],
+        holes: { spec: "CLEARANCE_HOLE_10", at: [[-36, -20], [36, -20], [-36, 20], [36, 20]], from: 0, length: 26 },
+        decals: { name: { art: LIMELIGHT_3_NAME, on: 26 }, polarity: { art: LIMELIGHT_3_POLARITY, on: 26 } }
+    };
+}
+
 export const CONTROL_DEVICES: Device[] = [
     {
         id: "ROBORIO",
@@ -480,6 +512,32 @@ export const CONTROL_DEVICES: Device[] = [
         ],
         holes: { spec: clearance(3.5, "M3"), at: [[-30.5, -14.5], [30.5, -14.5], [-30.5, 14.5], [30.5, 14.5]], from: 0, length: 1.6 },
         decals: { labels: { art: TERMINAL_BLOCK_LABELS, on: 1.6, touching: [0, 1], pixelsPerMm: 24 } }
+    },
+    {
+        id: "VOLTAGE_REGULATOR_MODULE",
+        studio: "voltageRegulatorModule",
+        tab: "Voltage Regulator Module",
+        name: "Voltage Regulator Module (VRM)",
+        vendor: "CTRE",
+        partNumber: "14-868277",
+        url: "https://store.ctr-electronics.com/products/voltage-regulator-module",
+        builder: "buildVoltageRegulatorModule",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // CTRE's guide
+        mass: 1.8 / 16 * POUND,
+        // Its label names them
+        terminals: [
+            { id: "positive", name: "Input +", at: [-1.75, 20, 19.4], out: [0, 0, 1] },
+            { id: "negative", name: "Input -", at: [1.75, 20, 19.4], out: [0, 0, 1] },
+            { id: "twelveVolts", name: "12 V outputs", at: [-23.2, 0, 19.4], out: [0, 0, 1] },
+            { id: "fiveVolts", name: "5 V outputs", at: [23.2, 0, 19.4], out: [0, 0, 1] }
+        ],
+        wireRoom: [{ name: "wires", from: [-28, -15, 19.9], to: [28, 24, 19.9 + BEND] }],
+        // TODO: measure one: scaled off CTRE's pictures, as its guide gives only its size
+        holes: { spec: clearance(4.4, "#8"), at: [[-22.86, -20.32], [22.86, -20.32], [-22.86, 20.32], [22.86, 20.32]], from: 0, length: 10 },
+        decals: { label: { art: VRM_LABEL, on: 18.6 } }
     }
 ];
 
@@ -511,6 +569,8 @@ export const SENSORS: Device[] = [
         holes: { spec: "CLEARANCE_HOLE_10", at: [[-36, -20], [36, -20], [-36, 20], [36, 20]], from: 0, length: 26 },
         decals: { name: { art: LIMELIGHT_4_NAME, on: 31 }, polarity: { art: LIMELIGHT_4_POLARITY, on: 26 } }
     },
+    limelight3("3G", { material: "ALUMINUM", mass: 0.17, x: 40.1 }),
+    limelight3("3", { material: "NYLON", mass: 0.12, x: 40.3 }),
     {
         id: "CANRANGE",
         studio: "canRange",
@@ -903,7 +963,7 @@ function deviceFields({ builder, name, vendor, partNumber, url, material, color,
         builder: string(builder),
         name: string(name),
         vendor: string(ElectronicVendor.names![vendor]!),
-        partNumber: string(partNumber),
+        ...(partNumber !== undefined && { partNumber: string(partNumber) }),
         url: string(url),
         material,
         color,

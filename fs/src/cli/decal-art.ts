@@ -15,6 +15,10 @@ export interface ArtLayer {
     shapes: string[];
 }
 
+/** Shapes scaled about their own origin, then moved, in hundredths of a millimeter. */
+export const placed = (shapes: string[], scale: number, x: number, y: number): string[] =>
+    shapes.map((shape) => shape.replace(/(-?\d+),(-?\d+)/g, (_, across: string, up: string) => `${Math.round(Number(across) * scale + x)},${Math.round(Number(up) * scale + y)}`));
+
 type Point = [number, number];
 
 export interface DecalOptions {

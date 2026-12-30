@@ -1,6 +1,6 @@
 /** Limelight's lettering, traced from its CAD (Limelight-4.step): across then up as it's read, from the middle of the device. */
 
-import type { ArtLayer } from "../../../fs/src/cli/decal-art.ts";
+import { placed, type ArtLayer } from "../../../fs/src/cli/decal-art.ts";
 
 /** On its heat sink */
 export const LIMELIGHT_4_NAME: ArtLayer[] = [
@@ -30,3 +30,11 @@ export const LIMELIGHT_4_POLARITY: ArtLayer[] = [
         ]
     }
 ];
+
+const NAME = LIMELIGHT_4_NAME[0]!;
+
+/** On the front of a Limelight 3 or 3G: the same name, larger and nearer its lens */
+export const LIMELIGHT_3_NAME: ArtLayer[] = [{ color: "#8C8C8A", shapes: placed(NAME.shapes, 1.19, 0, 815) }];
+
+/** Beside a Limelight 3's or 3G's power terminals */
+export const LIMELIGHT_3_POLARITY: ArtLayer[] = [{ color: "#8C8C8A", shapes: LIMELIGHT_4_POLARITY[0]!.shapes }];
