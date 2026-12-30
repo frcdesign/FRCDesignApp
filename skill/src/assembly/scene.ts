@@ -92,6 +92,8 @@ export interface AssemblyScene {
     name: string;
     units: "in" | "mm";
     poses: string[];
+    /** The pose it starts a match in, where that isn't the first. */
+    startingPose?: string;
     models: SceneModel[];
     parts: ScenePart[];
     /** Absent from a robot published before parts could be dragged. */

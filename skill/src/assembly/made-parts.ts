@@ -18,6 +18,7 @@ import {
     edgeOf,
     holesOf,
     isInside,
+    isWorthCutting,
     joinedArea,
     outlineOf,
     shortJoins
@@ -78,7 +79,17 @@ const SHARP_POINT = 60;
 /** What a plate leaves around a small hole, in millimeters: 1/4 in. */
 const HOLE_WALL = 6.35;
 /** How many times what its holes need a plate can cover. */
-const SPARE = 1.4;
+const SPARE = 1.08;
+/** What trimming a plate has to take off to be worth it, in square millimeters: 1 sq in. Assumed. */
+const WORTH_TRIMMING = 645;
+/** A bump on an edge that turns less than this, in degrees, could be straight. */
+const BUMP_TURN = 30;
+/** How far a bump sticks out to be seen, in millimeters. */
+const BUMP = 1;
+/** The lengths tube is best cut to, by units: where its holes are the same at both ends. */
+const EVEN = { in: 0.5, mm: 8 };
+/** What's left off a tube so that it fits between others, in millimeters. */
+const CUT_SHORT = 0.6;
 /** Half as wide as a strip of plate between two holes has to be, in millimeters: 3/4 in. Assumed. */
 const STRIP = 19.05;
 /** How many times what joining its holes takes a plate drawn around them can cover. */
@@ -161,9 +172,17 @@ export function checkTubes({ parts }: Assembly, findings: Finding[]): void {
 /** Tubes that end at something, with nothing in them to screw it to. */
 export function checkTubeEnds(
     worlds: readonly World[],
+    fastened: readonly Fastened[],
     welds: readonly (readonly string[])[],
     findings: Finding[]
 ): void {
+    /** Plates screwed or riveted to something. */
+    const platesOn = (world: World) =>
+        fastened
+            .filter(({ held }) => held.includes(world))
+            .flatMap(({ held }) =>
+                held.filter(({ part }) => plateOf(part) !== undefined)
+            );
     for (const tube of worlds) {
         const { part, at } = tube;
         const { entry } = part.entry;
@@ -209,7 +228,11 @@ export function checkTubeEnds(
                 ]),
                 2
             );
-            return isFilled ? [] : [met.part.id];
+            if (isFilled) return [];
+            // A plate on each side does as well
+            const own = new Set(platesOn(tube));
+            const both = new Set(platesOn(met).filter((each) => own.has(each)));
+            return both.size > 1 ? [] : [met.part.id];
         });
         if (!against.length) continue;
         findings.push({
@@ -330,12 +353,13 @@ export function checkPlateSizes(assembly: Assembly, findings: Finding[]): void {
         );
         const own = Math.abs(areaOf(entry.outline));
         if (own < needed * SPARE) continue;
+        if ((own - needed) * mm ** 2 < WORTH_TRIMMING) continue;
         findings.push({
             check: "plate-size",
             severity: "consideration",
             parts: [id],
-            message: `${labelOf(id)} reaches well past its holes.`,
-            fix: `Consider drawing its outline around them. It covers ${size(own)}, and they need about ${size(needed)}.`,
+            message: `${labelOf(id)} reaches past its holes further than it needs to.`,
+            fix: `Consider trimming its outline to go around them. It covers ${size(own)}, and they need about ${size(needed)}.`,
             inFile: "assembly plate draws it, and says which edges could bend in",
             changes: [
                 changeTo(part, ["outline"], { wall: pocketedAs(mm).wall })
@@ -582,6 +606,20 @@ export function checkPlateDips(assembly: Assembly, findings: Finding[]): void {
             ({ area, depth }) =>
                 depth * MM_IN[units] > DIP && area < whole * SMALL_DIP
         );
+        const bumps = bumpsOf(outline).filter(
+            (depth) => depth * MM_IN[units] > BUMP
+        );
+        if (bumps.length && small.length < 2) {
+            findings.push({
+                check: "plate-dips",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)}'s edge dips in at the ends of a side that could be straight.`,
+                fix: "Consider one straight side, with a fillet at each end.",
+                inFile: "Give what's along that side circles of one size: the holes at its ends the same wall as those between them"
+            });
+            continue;
+        }
         if (small.length < 2) continue;
         const added = small.reduce((sum, { area }) => sum + area, 0) / whole;
         findings.push({
@@ -619,6 +657,117 @@ function dipsOf(outline: readonly Point[]): { area: number; depth: number }[] {
         dip = [point];
     }
     return dips;
+}
+
+/** How far out an edge goes where it bulges a little between two fillets. */
+function bumpsOf(outline: readonly Point[]): number[] {
+    const count = outline.length;
+    const turns = outline.map(([x, y], i) => {
+        const [ax, ay] = outline[(i + count - 1) % count];
+        const [bx, by] = outline[(i + 1) % count];
+        const way = Math.atan2(by - y, bx - x) - Math.atan2(y - ay, x - ax);
+        return (Math.atan2(Math.sin(way), Math.cos(way)) * 180) / Math.PI;
+    });
+    const isIn = (i: number) => turns[i % count] < -0.01;
+    const start = turns.findIndex((_, i) => isIn(i) && !isIn(i + 1));
+    if (start < 0) return [];
+    const bumps: number[] = [];
+    let side = [start];
+    for (let i = start + 1; i <= start + count; i++) {
+        side.push(i % count);
+        if (!isIn(i)) continue;
+        const inner = side.slice(1, -1);
+        const turned = inner.reduce((sum, k) => sum + turns[k], 0);
+        if (inner.length && turned < BUMP_TURN) {
+            const [a, b] = [outline[side[0]], outline[i % count]];
+            bumps.push(
+                Math.max(...inner.map((k) => awayFrom(outline[k], a, b)))
+            );
+        }
+        side = [i % count];
+    }
+    return bumps;
+}
+
+function awayFrom([x, y]: Point, [ax, ay]: Point, [bx, by]: Point): number {
+    const size = Math.hypot(bx - ax, by - ay) || 1;
+    return Math.abs((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / size;
+}
+
+/** Cutouts too small for a router bit, or to save anything. */
+export function checkSmallPockets(
+    assembly: Assembly,
+    findings: Finding[]
+): void {
+    for (const part of eachEntry(assembly.parts)) {
+        const { id, units } = part.entry;
+        const plate = plateOf(part);
+        if (!plate || categoryOf(part) !== "plate") continue;
+        const bit = BIT_RADIUS / MM_IN[units];
+        const small = edgeOf(plate).cutouts.filter(
+            ({ outline }) =>
+                !isWorthCutting(outline, bit) || narrowest(outline) < 2 * bit
+        );
+        if (!small.length) continue;
+        const isMany = small.length > 1;
+        const near = small.map(({ outline: [[x, y]] }) => {
+            return `[${+x.toFixed(2)}, ${+y.toFixed(2)}]`;
+        });
+        findings.push({
+            check: "small-pocket",
+            severity: "warning",
+            parts: [id],
+            message: `${labelOf(id)} has ${isMany ? `${small.length} cutouts` : "a cutout"} too small for a 1/8 in router bit.`,
+            fix: `Leave ${isMany ? "them" : "it"} out, or make ${isMany ? "them" : "it"} bigger. Cutting one that small takes time and saves nothing.`,
+            inFile: `Near ${listed(near)}`
+        });
+    }
+}
+
+/** How wide a shape is at its narrowest, measured across each of its sides. */
+function narrowest(outline: readonly Point[]): number {
+    return Math.min(
+        ...outline.flatMap((a, i) => {
+            const b = outline[(i + 1) % outline.length];
+            if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-6) return [];
+            return [Math.max(...outline.map((point) => awayFrom(point, a, b)))];
+        })
+    );
+}
+
+/** Tubes cut to an odd length, but for those between swerve modules, which the frame's size sets. */
+export function checkTubeLengths(
+    assembly: Assembly,
+    worlds: readonly World[],
+    findings: Finding[]
+): void {
+    const swerves = worlds.filter(({ part }) =>
+        /^(blockSwerves|swerves)\//.test(part.model.part ?? "")
+    );
+    for (const part of eachEntry(assembly.parts)) {
+        const { id, entry, units } = part.entry;
+        if (!("shape" in entry) || entry.shape !== "tube") continue;
+        if (entry.mockup || !entry.stock) continue;
+        const step = EVEN[units];
+        const even = Math.round(entry.length / step) * step;
+        const off = Math.abs(entry.length - even) * MM_IN[units];
+        if (off <= CUT_SHORT) continue;
+        const own = worlds.filter((world) => world.part.entry.id === id);
+        const isInFrame = own.some((world) =>
+            swerves.some((swerve) => near(world, swerve))
+        );
+        if (isInFrame) continue;
+        const [less, more] = [Math.floor, Math.ceil].map(
+            (round) => +(round(entry.length / step) * step).toFixed(3)
+        );
+        findings.push({
+            check: "tube-length",
+            severity: "consideration",
+            parts: [id],
+            message: `${labelOf(id)} is an odd length, ${entry.length} ${units}.`,
+            fix: `Consider ${less} or ${more} ${units}. An even length is easy to measure and cut, and leaves the same holes at both ends.`
+        });
+    }
 }
 
 /** Whether a plate along one of its own axes has a flat face between its top and bottom. */

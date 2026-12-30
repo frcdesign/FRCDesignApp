@@ -145,7 +145,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const isTouchscreen = useIsTouchscreen();
     const canvasRef = useRef<CanvasHandle>(null);
     const dockRef = useRef<HTMLDivElement>(null);
-    const [chosenPose, setChosenPose] = useState(scene.poses[0]);
+    const firstPose = scene.startingPose ?? scene.poses[0];
+    const [chosenPose, setChosenPose] = useState(firstPose);
     const [draggedTo, setDraggedTo] = useState<Moved>();
     const [selected, setSelected] = useState<ReadonlySet<string>>(
         () =>
@@ -222,7 +223,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     });
 
     // A saved file can lose the pose being shown
-    const pose = scene.poses.includes(chosenPose) ? chosenPose : scene.poses[0];
+    const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const moved = scene.motion && draggedTo;
     const shown = useMemo(
         () => ({
@@ -770,6 +771,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                     <div className={styles.controls}>
                         <PosePicker
                             poses={scene.poses}
+                            startingPose={scene.startingPose}
                             pose={moved ? undefined : pose}
                             onChange={showPose}
                         />

@@ -702,7 +702,7 @@ const assemblyFile = z.strictObject({
             /** The parts whose outline is the frame perimeter; all of them without. */
             frame: z.array(z.string()).optional(),
             perimeter: positive.optional(),
-            /** The box it starts in: X, Y and Z, turned either way around Z. */
+            /** What it may be in its starting configuration: the box it starts in, X, Y and Z, turned either way around Z. */
             startSize: point3.optional(),
             startHeight: positive.optional(),
             /** The most it's ever past its frame perimeter, and tall. */
@@ -725,6 +725,8 @@ const assemblyFile = z.strictObject({
             z.record(z.string(), z.union([z.number(), z.literal(false)]))
         )
         .optional(),
+    /** The pose a robot starts a match in, its starting configuration: `start` without. */
+    startingPose: poseName.optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
     /** Each chain that holds wires between two parts as one slides past the other. */

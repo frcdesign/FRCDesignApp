@@ -294,6 +294,11 @@ export class Loader {
             ...Object.keys(file.poses ?? {}).filter((name) => name !== "start")
         ];
         checkPoses(file, entries);
+        if (!poses.includes(startingPoseOf(file))) {
+            throw new PartsError(
+                `startingPose is ${file.startingPose}, which isn't one of its poses`
+            );
+        }
         const made: Part[] = [];
         const { held, joints, movers, heldBy } = placements(file, entries);
         for (const entry of entries.values()) {
@@ -929,6 +934,13 @@ export function movedIn(
             amount === false ? [] : [[id, amount]]
         )
     );
+}
+
+/** The pose that's its starting configuration: how it is when a match starts. */
+export function startingPoseOf({
+    startingPose = "start"
+}: Pick<AssemblyFile, "startingPose">): string {
+    return startingPose;
 }
 
 function checkPoses(file: AssemblyFile, entries: Map<string, Entry>): void {

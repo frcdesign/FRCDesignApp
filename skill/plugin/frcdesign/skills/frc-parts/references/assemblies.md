@@ -37,7 +37,8 @@ The person should be able to explain the robot to a judge when it's done, so do 
 leave the choices to them.
 
 1. Agree the limits with the person: frame perimeter, starting size and height, reach past the frame, and weight. Take
-   them from this season's game manual, never from memory, since they change every year.
+   them from this season's game manual, never from memory, since they change every year. Then ask how the robot folds up to
+   start a match, its starting configuration, before designing anything that reaches out: each mechanism needs a way back in.
 2. Start `assembly view` in the background, since it runs until stopped, and give the person its `url`.
 3. Use the fewest parts and least material that do the job, and keep what's heavy low. Before adding a part, see if one that's
    there can do its job.
@@ -333,6 +334,9 @@ always in millimeters and grams.
   assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
   piece, or an assembly of them, such as `"start": { "Intake/Coral": false }`.
+- `startingPose`: the pose that's the robot's **starting configuration**, how it's folded up when a match starts. It's `start`
+  without one. There, everything but the bumpers has to be inside the frame perimeter, and `startSize` and `startHeight` are
+  what the season allows. A screw's head can stick out up to 1/4 in.
 - `accept`: findings to leave out, by `check` and `parts`, each with a `why`. See "Answering what `check` finds".
 
 A robot's origin is the middle of its frame, on the floor, with its front toward -Y and its right toward +X. Give a drivetrain

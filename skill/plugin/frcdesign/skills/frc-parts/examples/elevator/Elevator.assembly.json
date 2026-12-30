@@ -158,8 +158,6 @@
                 "Second Stage/Top Rail",
                 "Second Stage/Left Upright",
                 "Second Stage/Right Upright",
-                "Second Stage/Left End Block",
-                "Second Stage/Right End Block",
                 "Second Stage/Bottom Pulleys/Plate",
                 "Second Stage/Bottom Pulleys/Front Plate",
                 "Second Stage/Top Pulleys/Plate",
@@ -171,25 +169,25 @@
             "check": "tool-access",
             "parts": ["Carriage/Block Screws", "Second Stage/Left Upright"],
             "why": "They go in before the stages go together",
-            "state": "edc271ff"
+            "state": "591b124c"
         },
         {
             "check": "tool-access",
             "parts": ["Carriage/Block Screws", "Second Stage/Right Upright"],
             "why": "They go in before the stages go together",
-            "state": "f6a2c04a"
+            "state": "45911197"
         },
         {
             "check": "tool-access",
             "parts": ["Carriage/Block Bolts", "Second Stage/Left Upright"],
             "why": "They go in before the stages go together",
-            "state": "8d25d6d5"
+            "state": "93c7bd58"
         },
         {
             "check": "tool-access",
             "parts": ["Carriage/Block Bolts", "Second Stage/Right Upright"],
             "why": "They go in before the stages go together",
-            "state": "489313a8"
+            "state": "7313048e"
         },
         {
             "check": "tool-access",
@@ -198,7 +196,7 @@
                 "Second Stage/Left Upright"
             ],
             "why": "They go in before the stages go together",
-            "state": "04a153ee"
+            "state": "0c8c9234"
         },
         {
             "check": "tool-access",
@@ -207,7 +205,7 @@
                 "Second Stage/Right Upright"
             ],
             "why": "They go in before the stages go together",
-            "state": "96e3f233"
+            "state": "2f43fd85"
         },
         {
             "check": "loose-plug",

@@ -41,7 +41,12 @@ import {
 import { checkElectronics, checkWireRoom, isBattery } from "./electronics.ts";
 import { isMockup, isSpringStrip, modificationOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
-import { type Assembly, type Part, withoutPieces } from "./load.ts";
+import {
+    type Assembly,
+    type Part,
+    startingPoseOf,
+    withoutPieces
+} from "./load.ts";
 import {
     checkCorners,
     checkCrushBlocks,
@@ -49,6 +54,8 @@ import {
     checkStandoffs,
     checkTubes,
     checkPlateDips,
+    checkSmallPockets,
+    checkTubeLengths,
     checkPlateJoins,
     checkPlateSizes,
     checkPlugs,
@@ -65,7 +72,7 @@ import {
     checkTapped,
     isNutStrip
 } from "./hardware.ts";
-import { checkOutside } from "./outside.ts";
+import { checkOutside, checkStartingConfiguration } from "./outside.ts";
 import { guideFor } from "./guides.ts";
 import { isOurs, runScripts, scriptsFor } from "./scripts.ts";
 import { holesOf, outlineOf } from "./outline.ts";
@@ -183,13 +190,16 @@ export function check(whole: Assembly): Report {
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
+    checkStartingConfiguration(assembly, worlds, findings);
     checkMechanisms(assembly, findings);
     checkShop(assembly, findings);
     checkTubes(assembly, findings);
-    checkTubeEnds(worlds, fixed(assembly), findings);
+    checkTubeEnds(worlds, fastened, fixed(assembly), findings);
     checkPlugs(worlds, fastened, fixed(assembly), findings);
     checkPlateSizes(assembly, findings);
     checkPlateDips(assembly, findings);
+    checkSmallPockets(assembly, findings);
+    checkTubeLengths(assembly, worlds, findings);
     checkPlateJoins(assembly, findings);
     checkPrints(assembly, fixed(assembly), findings);
     checkMotors(assembly, worlds, findings);
@@ -1387,6 +1397,7 @@ function isStill(
 function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
     const { file, parts, poses, placed: placedIn } = assembly;
     const { limits = {}, units } = file;
+    const startingPose = startingPoseOf(file);
     const mm = MM_IN[units];
     const say = (value: number) => length(value, units);
     const atStart = placedIn("start");
@@ -1463,7 +1474,7 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
             return values[1] - values[0];
         }) as Vec3;
         const highest =
-            pose === "start"
+            pose === startingPose
                 ? Math.min(
                       limits.startHeight ?? Infinity,
                       limits.height ?? Infinity
@@ -1478,7 +1489,7 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
                 [tallest]
             );
         }
-        if (pose === "start" && limits.startSize) {
+        if (pose === startingPose && limits.startSize) {
             const [x, y, z] = limits.startSize.map((side) => side * mm);
             const around = footprint(
                 [

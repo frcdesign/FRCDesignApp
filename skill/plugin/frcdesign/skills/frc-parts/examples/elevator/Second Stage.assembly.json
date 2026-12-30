@@ -23,17 +23,17 @@
         "Left Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.375,
-            "at": [-4.995, 0, 1.155],
+            "length": 38.5,
+            "at": [-4.995, 0, 1.03],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.375,
+            "firstHole": 0.5,
             "holes": {
                 "access": {
                     "face": "+y",
                     "at": [
-                        [18.875, -0.5],
-                        [18.875, 0.5]
+                        [19, -0.5],
+                        [19, 0.5]
                     ],
                     "diameter": 0.4
                 }
@@ -42,17 +42,17 @@
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 38.375,
-            "at": [4.995, 0, 1.155],
+            "length": 38.5,
+            "at": [4.995, 0, 1.03],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
-            "firstHole": 0.375,
+            "firstHole": 0.5,
             "holes": {
                 "access": {
                     "face": "+y",
                     "at": [
-                        [18.875, -0.5],
-                        [18.875, 0.5]
+                        [19, -0.5],
+                        [19, 0.5]
                     ],
                     "diameter": 0.4
                 }
@@ -88,46 +88,6 @@
             },
             "on": ["Left Upright.right1#1", "Left Upright.right3#1"]
         },
-        "Left End Block": {
-            "shape": "plate",
-            "category": "print",
-            "material": "PETG",
-            "color": "#4dd188",
-            "thickness": 0.865,
-            "outline": [
-                [-0.125, -1.0],
-                [0, -1.0],
-                [0, -0.9325],
-                [1.8, -0.9325],
-                [1.8, 0.9325],
-                [0, 0.9325],
-                [0, 1.0],
-                [-0.125, 1.0]
-            ],
-            "drilled": {
-                "legs": {
-                    "at": [
-                        [0.875, 0.9325, 0.4325],
-                        [1.375, 0.9325, 0.4325]
-                    ],
-                    "zAxis": [0, 1, 0],
-                    "depth": 1.865,
-                    "diameter": 0.201
-                }
-            },
-            "holes": {
-                "bolts": {
-                    "at": [
-                        [0.375, -0.5],
-                        [0.375, 0.5]
-                    ],
-                    "diameter": 0.201
-                }
-            },
-            "at": [-5.4275, 0, 1.155],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 0, 1]
-        },
         "Right Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
             "choices": {
@@ -157,46 +117,6 @@
                 "type": "NYLOCK"
             },
             "on": ["Right Upright.right1#1", "Right Upright.right3#1"]
-        },
-        "Right End Block": {
-            "shape": "plate",
-            "category": "print",
-            "material": "PETG",
-            "color": "#4dd188",
-            "thickness": 0.865,
-            "outline": [
-                [-0.125, -1.0],
-                [0, -1.0],
-                [0, -0.9325],
-                [1.8, -0.9325],
-                [1.8, 0.9325],
-                [0, 0.9325],
-                [0, 1.0],
-                [-0.125, 1.0]
-            ],
-            "drilled": {
-                "legs": {
-                    "at": [
-                        [0.875, 0.9325, 0.4325],
-                        [1.375, 0.9325, 0.4325]
-                    ],
-                    "zAxis": [0, 1, 0],
-                    "depth": 1.865,
-                    "diameter": 0.201
-                }
-            },
-            "holes": {
-                "bolts": {
-                    "at": [
-                        [0.375, -0.5],
-                        [0.375, 0.5]
-                    ],
-                    "diameter": 0.201
-                }
-            },
-            "at": [4.5625, 0, 1.155],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 0, 1]
         },
         "Bottom Pulleys": {
             "assembly": "Bottom Pulleys.assembly.json",

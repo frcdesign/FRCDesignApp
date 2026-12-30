@@ -1595,6 +1595,8 @@
     "assemblyViewerCategoryMockup": "Mockup",
     "assemblyViewerCategoryGamePiece": "Game piece",
     "assemblyViewerPoseStart": "Start",
+    "assemblyViewerPoseStarting": "{pose} (start)",
+    "assemblyViewerPoseDrawn": "As drawn",
     "assemblyViewerMoved": "Moved",
     "assemblyViewerDegrees": "{value}°",
     "assemblyViewerInches": "{value} in",
