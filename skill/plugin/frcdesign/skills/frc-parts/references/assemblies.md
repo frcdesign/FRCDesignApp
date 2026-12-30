@@ -17,6 +17,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly check <file>`                            | The problems found, screws between each pair of parts, mass, and size in each pose  |
 | `assembly fix <file>`                              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check   |
 | `assembly plate <file> <plate>`                    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too |
+| `assembly gearing <file>`                          | Each pair of gears, belt and chain, its ratio, and the spacings that suit it        |
 | `assembly joints <file> [holes]`                   | What a screw there goes through, and the ways to hold it. `--hold` puts it in       |
 | `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too     |
 | `assembly bom <file>`                              | What to order, cut, print and make, counted                                         |
@@ -669,6 +670,23 @@ it takes to hold still. Masses nobody knows are left out, so the load is at leas
 `assembly sweep <file>` looks for what hits on the way from the start to each pose, with everything moving at once. `check`
 only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
 whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
+
+### Laying out gears, belts and chains
+
+Settle these with the person before drawing the plates, since they decide where every shaft goes. `gearing` needs no file:
+
+1. **The ratio.** `gearing gears --ratio 12` answers with `stages`, what each has to do if two or three share it, and `pairs`, those
+   sold for all of it in one, the most compact first.
+2. **The pair, for each stage.** `gearing gears --ratio 3.5`, or `belt` or `chain`, then compare: `drivenAcross` is how big the large one
+   is, and `apart` how far apart they go. `--size "10 DP"`, `"3mm GT2"` or `"#35"` is another size.
+3. **How far apart.** Gears go one distance apart: `gearing gears 12:54`. `orSpacedAs` is for those of that many teeth that are cut to
+   go where a larger one would. A belt or chain has one for each length: `gearing belt 18:36 --apart 5` gives those nearest 5 in, with
+   who sells each belt. `onSmall` is how many teeth of the small one it's on, and `mightSkip` marks too few.
+
+`assembly gearing <file>` answers the same for what's in a file, by the names of its parts, to see what moving a shaft or changing a
+belt would take. `fitsTeeth` and `fitsLinks` are what its spacing suits now, which is only a problem without a `tensioner`.
+
+Then `assembly drives` says how fast it moves and what it can hold.
 
 ### Laying out a shaft
 

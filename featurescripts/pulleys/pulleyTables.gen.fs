@@ -22,7 +22,9 @@ export enum PulleyBelt
     annotation { "Name" : "HTD 5mm" }
     HTD_5MM,
     annotation { "Name" : "GT2 3mm" }
-    GT2_3MM
+    GT2_3MM,
+    annotation { "Name" : "RT25" }
+    RT25
 }
 
 export enum PulleyBore
@@ -114,7 +116,29 @@ export enum PulleyWidth
     annotation { "Name" : "2x 15 mm" }
     MM_15_X2,
     annotation { "Name" : "5/16 in" }
-    IN_5_16
+    IN_5_16,
+    annotation { "Name" : "1/2 in" }
+    IN_1_2,
+    annotation { "Name" : "1 in" }
+    IN_1
+}
+
+export enum PlainPulleyType
+{
+    annotation { "Name" : "Belt idler" }
+    BELT_IDLER,
+    annotation { "Name" : "Winch spool" }
+    WINCH_SPOOL
+}
+
+export enum PlainPulleyLength
+{
+    annotation { "Name" : "7/8 in" }
+    IN_7_8,
+    annotation { "Name" : "1-3/16 in" }
+    IN_1_3_16,
+    annotation { "Name" : "1-11/16 in" }
+    IN_1_11_16
 }
 
 /** What each vendor makes, by vendor, belt, bore, teeth and width: each pulley's sizes and properties. */
@@ -328,6 +352,17 @@ export const PULLEYS = {
                     PulleyWidth.MM_9 : { "teeth" : 12, "belt" : PulleyBelt.GT2_3MM, "rootDiameter" : 8.267 * millimeter, "teethHalfWidth" : 5.94 * millimeter, "tipDiameter" : 10.6 * millimeter, "halfWidth" : 7.9375 * millimeter, "flange" : { "diameter" : 15 * millimeter, "thickness" : 1.5 * millimeter, "flatDiameter" : 12.91 * millimeter, "rise" : 0.35 * millimeter }, "faces" : [{ "diameter" : 8 * millimeter, "height" : 7.9375 * millimeter }], "bore" : { "shape" : "round", "diameter" : 3.15 * millimeter }, "name" : "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth", "vendor" : "REV Robotics", "partNumber" : "REV-21-1908", "url" : "https://www.revrobotics.com/550-motor-pinions/", "material" : "aluminum", "clear" : false }
                 }
             }
+        },
+        PulleyBelt.RT25 : {
+            PulleyBore.HEX_1_2 : {
+                PulleyTeeth.T12_ALUMINUM : {
+                    PulleyWidth.IN_1_2 : { "teeth" : 12, "belt" : PulleyBelt.RT25, "rootDiameter" : 18.312 * millimeter, "teethHalfWidth" : 7.144 * millimeter, "halfWidth" : 9.347 * millimeter, "flange" : { "diameter" : 26.188 * millimeter, "thickness" : 1 * millimeter, "flatDiameter" : 24.14 * millimeter, "rise" : 0.297 * millimeter }, "faces" : [{ "diameter" : 16.5 * millimeter, "height" : 9.347 * millimeter }, { "diameter" : 17.55 * millimeter, "height" : 8.712 * millimeter }], "bore" : { "shape" : "hex", "across" : 12.7 * millimeter }, "name" : "RT25 Aluminum Pulley - 1/2in Hex - 1/2in Width - 12 Tooth", "vendor" : "REV Robotics", "partNumber" : "REV-21-2201", "url" : "https://www.revrobotics.com/RT25-Pulleys/", "material" : "aluminum", "clear" : false }
+                },
+                PulleyTeeth.T16_ALUMINUM : {
+                    PulleyWidth.IN_1_2 : { "teeth" : 16, "belt" : PulleyBelt.RT25, "rootDiameter" : 26.397 * millimeter, "teethHalfWidth" : 7.144 * millimeter, "halfWidth" : 9.347 * millimeter, "flange" : { "diameter" : 34.27 * millimeter, "thickness" : 1 * millimeter, "flatDiameter" : 32.23 * millimeter, "rise" : 0.296 * millimeter }, "faces" : [{ "diameter" : 18.9 * millimeter, "height" : 9.347 * millimeter }, { "diameter" : 23.73 * millimeter, "height" : 8.712 * millimeter }], "bore" : { "shape" : "hex", "across" : 12.7 * millimeter }, "name" : "RT25 Aluminum Pulley - 1/2in Hex - 1/2in Width - 16 Tooth", "vendor" : "REV Robotics", "partNumber" : "REV-21-2205", "url" : "https://www.revrobotics.com/RT25-Pulleys/", "material" : "aluminum", "clear" : false },
+                    PulleyWidth.IN_1 : { "teeth" : 16, "belt" : PulleyBelt.RT25, "rootDiameter" : 26.397 * millimeter, "teethHalfWidth" : 13.494 * millimeter, "halfWidth" : 15.697 * millimeter, "flange" : { "diameter" : 34.27 * millimeter, "thickness" : 1 * millimeter, "flatDiameter" : 32.23 * millimeter, "rise" : 0.296 * millimeter }, "faces" : [{ "diameter" : 18.9 * millimeter, "height" : 15.697 * millimeter }, { "diameter" : 23.73 * millimeter, "height" : 15.062 * millimeter }], "bore" : { "shape" : "hex", "across" : 12.7 * millimeter }, "name" : "RT25 Aluminum Pulley - 1/2in Hex - 1in Width - 16 Tooth", "vendor" : "REV Robotics", "partNumber" : "REV-21-2206", "url" : "https://www.revrobotics.com/RT25-Pulleys/", "material" : "aluminum", "clear" : false }
+                }
+            }
         }
     },
     PulleyVendor.TTB : {
@@ -352,6 +387,21 @@ export const PULLEYS = {
                     PulleyWidth.MM_18_5 : { "teeth" : 11, "belt" : PulleyBelt.HTD_5MM, "rootDiameter" : 12.342 * millimeter, "teethHalfWidth" : 9.25 * millimeter, "halfWidth" : 10.838 * millimeter, "flange" : { "diameter" : 18.364 * millimeter, "thickness" : 1.588 * millimeter }, "faces" : [], "bore" : { "shape" : "keyed", "diameter" : 8.025 * millimeter, "keyWidth" : 2.108 * millimeter, "keyHeight" : 5.08 * millimeter }, "name" : "11 Tooth HTD 8mm Keyed Motor Output Pulley", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0061", "url" : "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley", "material" : "aluminum", "clear" : false }
                 }
             }
+        }
+    }
+};
+
+/** The pulleys without teeth each vendor makes, by vendor, type and length. */
+export const PLAIN_PULLEYS = {
+    PulleyVendor.WCP : {
+        PlainPulleyType.BELT_IDLER : {
+            PlainPulleyLength.IN_7_8 : { "length" : 0.875 * inch, "outline" : [vector(0.53125 * inch, 0 * inch), vector(0.53125 * inch, 0.0625 * inch), vector(0.366 * inch, 0.0625 * inch), vector(0.366 * inch, 0.8125 * inch), vector(0.53125 * inch, 0.8125 * inch), vector(0.53125 * inch, 0.875 * inch)], "across" : 0.502 * inch, "name" : ".732\" OD x .875\" WD Belt Idler Pulley (1/2\" Hex Bore)", "vendor" : "West Coast Products", "partNumber" : "WCP-1472", "url" : "https://wcproducts.com/products/wcp-1472", "clear" : false }
+        }
+    },
+    PulleyVendor.AM : {
+        PlainPulleyType.WINCH_SPOOL : {
+            PlainPulleyLength.IN_1_3_16 : { "length" : 1.1875 * inch, "outline" : [vector(0.315 * inch, 0 * inch), vector(0.375 * inch, 0.06 * inch), vector(0.375 * inch, 0.1875 * inch), vector(0.8125 * inch, 0.1875 * inch), vector(0.8125 * inch, 0.3125 * inch), vector(0.375 * inch, 0.3125 * inch), vector(0.375 * inch, 0.875 * inch), vector(0.8125 * inch, 0.875 * inch), vector(0.8125 * inch, 1 * inch), vector(0.375 * inch, 1 * inch), vector(0.375 * inch, 1.1275 * inch), vector(0.315 * inch, 1.1875 * inch)], "across" : 0.505 * inch, "holes" : { "circle" : 1.125 * inch, "diameter" : 0.25 * inch }, "name" : "Climber in a Box Winch Spool Pulley (1 Stage)", "vendor" : "AndyMark", "partNumber" : "am-4647_1500", "url" : "https://andymark.com/products/climber-in-a-box-winch-spool-pulley", "clear" : true },
+            PlainPulleyLength.IN_1_11_16 : { "length" : 1.6875 * inch, "outline" : [vector(0.315 * inch, 0 * inch), vector(0.375 * inch, 0.06 * inch), vector(0.375 * inch, 0.1875 * inch), vector(0.8125 * inch, 0.1875 * inch), vector(0.8125 * inch, 0.3125 * inch), vector(0.375 * inch, 0.3125 * inch), vector(0.375 * inch, 1.375 * inch), vector(0.8125 * inch, 1.375 * inch), vector(0.8125 * inch, 1.5 * inch), vector(0.375 * inch, 1.5 * inch), vector(0.375 * inch, 1.6275 * inch), vector(0.315 * inch, 1.6875 * inch)], "across" : 0.505 * inch, "holes" : { "circle" : 1.125 * inch, "diameter" : 0.25 * inch }, "name" : "Climber in a Box Winch Spool Pulley (2 Stage)", "vendor" : "AndyMark", "partNumber" : "am-4647_2000", "url" : "https://andymark.com/products/climber-in-a-box-winch-spool-pulley", "clear" : true }
         }
     }
 };

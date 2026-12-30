@@ -58,7 +58,7 @@ export function testEveryPulleyFits()
  */
 function expectPulleyFits(pulley is map)
 {
-    const beltType = pulley.belt == PulleyBelt.GT2_3MM ? BeltType._3_MM_GT2 : BeltType._5_MM_HTD;
+    const beltType = BELT_TYPES[pulley.belt];
     const belt = getBeltModelInfo(beltType);
     const pitch = getPulleyRadius(getBeltPitch(beltType), pulley.teeth);
     const groove = getPulleyGroove(beltType);

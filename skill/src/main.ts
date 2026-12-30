@@ -30,6 +30,7 @@ import {
 import { answerOf, listen, lookAt } from "./assembly/answering.ts";
 import { check, drives, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
+import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { needsReply } from "./assembly/comment.ts";
@@ -76,11 +77,13 @@ const USAGE = `Usage:
   parts stock [words...]
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
   parts get <part number> [--out DIR] [--view iso]
+  parts gearing <gears|belt|chain> [12:54] [--ratio 4.5] [--apart 5] [--size "20 DP"] [--units in]
   parts assembly check <file>
   parts assembly fix <file>
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
   parts assembly sweep <file>
+  parts assembly gearing <file>
   parts assembly shafts <file> [shaft] [--fill]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
@@ -200,6 +203,7 @@ const MEASURING = [
     "sweep",
     "shafts",
     "joints",
+    "gearing",
     "bom",
     "export",
     "import",
@@ -284,6 +288,15 @@ export async function command(
             return stockList(
                 new Loader(library).operations.stock(),
                 rest.join(" ")
+            );
+        case "gearing":
+            await loadKernel();
+            return gearing(
+                library,
+                new Loader(library).operations,
+                rest[0],
+                rest[1],
+                { ...values, units: unitsNamed(values.units) }
             );
         case "get": {
             const [target, ...choices] = rest;
@@ -522,6 +535,8 @@ export async function command(
                     return drives(assembly);
                 case "sweep":
                     return sweep(assembly);
+                case "gearing":
+                    return gearingIn(assembly, loader.operations);
                 case "shafts":
                     return shaftLayouts(assembly, only);
                 case "bom":
@@ -676,6 +691,8 @@ function parse(argv: readonly string[]) {
                 name: { type: "string" },
                 version: { type: "string" },
                 force: { type: "boolean", default: false },
+                ratio: { type: "string" },
+                apart: { type: "string" },
                 hold: { type: "string" },
                 size: { type: "string" },
                 head: { type: "string" },

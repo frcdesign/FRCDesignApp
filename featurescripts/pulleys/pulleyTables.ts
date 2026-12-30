@@ -1,6 +1,6 @@
 /**
  * FRCDesign's library timing pulleys, generated for FRCDesignApp: WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty
- * Bot's HTD 5mm and GT2 3mm pulleys, each built from a few dimensions measured from its vendor's STEP file (`Shape`).
+ * Bot's HTD 5mm, GT2 3mm and RT25 pulleys, each built from a few dimensions measured from its vendor's STEP file (`Shape`).
  *
  * The studio asks Vendor, Belt, Bore, Teeth and Width, each shown only where more than one is made with the choices
  * before it (`LookupTable`). FRCDesign stores its configurations in documents, so never rename or remove a released
@@ -11,7 +11,7 @@ import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/c
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest, type Key } from "../../fs/src/cli/part-sets.ts";
-import { Enum, mm, number, string } from "../../fs/src/cli/tables.ts";
+import { Enum, inch, mm, number, string } from "../../fs/src/cli/tables.ts";
 import { KeyMap, pyRound } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { boreEnum } from "../core/lib/bores.ts";
@@ -31,22 +31,25 @@ const VENDOR_NAMES: Record<string, string> = {
     REV: "REV Robotics",
     TTB: "The Thrifty Bot"
 };
-export const PulleyBelt = new Enum("PulleyBelt", ["HTD_5MM", "GT2_3MM"], { HTD_5MM: "HTD 5mm", GT2_3MM: "GT2 3mm" });
+export const PulleyBelt = new Enum("PulleyBelt", ["HTD_5MM", "GT2_3MM", "RT25"], { HTD_5MM: "HTD 5mm", GT2_3MM: "GT2 3mm", RT25: "RT25" });
 // Each belt's pitch, how far in from the pitch circle its pulleys' lands are, and their grooves' bottoms
 // (robotPulleyCommon.fs's `getPulleyGroove`), in mm
 const BELTS: Record<string, { pitch: number; land: number; tipDepth: number; tipSpread: number; tipRadius: number }> = {
     HTD_5MM: { pitch: 5, land: 0.5715, tipDepth: 0.8097, tipSpread: 0.3302, tipRadius: 1.1938 },
-    GT2_3MM: { pitch: 3, land: 0.381, tipDepth: 0.29, tipSpread: 0, tipRadius: 0.925 }
+    GT2_3MM: { pitch: 3, land: 0.381, tipDepth: 0.29, tipSpread: 0, tipRadius: 0.925 },
+    RT25: { pitch: 6.35, land: 0.5588, tipDepth: 0.6113, tipSpread: 0, tipRadius: 1.8017 }
 };
 export const PulleyBore = boreEnum("PulleyBore", ["SPLINE_XS", "HEX_1_2", "HEX_3_8", "HXL", "FALCON", "KEY_8MM", "RS550", "RS775", "BEARING", "HUB"]);
 export const PulleyMaterial = new Enum("PulleyMaterial", ["ALUMINUM", "PLASTIC"], { ALUMINUM: "Aluminum", PLASTIC: "Plastic" });
-export const PulleyWidth = new Enum("PulleyWidth", ["MM_9", "MM_15", "MM_18", "MM_18_5", "MM_15_X2", "IN_5_16"], {
+export const PulleyWidth = new Enum("PulleyWidth", ["MM_9", "MM_15", "MM_18", "MM_18_5", "MM_15_X2", "IN_5_16", "IN_1_2", "IN_1"], {
     MM_9: "9 mm",
     MM_15: "15 mm",
     MM_18: "18 mm",
     MM_18_5: "18.5 mm",
     MM_15_X2: "2x 15 mm",
-    IN_5_16: "5/16 in"
+    IN_5_16: "5/16 in",
+    IN_1_2: "1/2 in",
+    IN_1: "1 in"
 });
 
 // Shapes
@@ -233,6 +236,17 @@ const laiReinforcedShape = (diameter: number): Shape => ({
     bore: { across: 12.751 }
 });
 
+// REV's RT25 16T is the same at both widths but for its length
+const revRt25Shape = (teethWidth: number): Shape => ({
+    teethWidth,
+    flange: { diameter: 34.27, thickness: 1, flatDiameter: 32.23, rise: 0.296 },
+    faces: [
+        [18.9, teethWidth / 2 + 2.203],
+        [23.73, teethWidth / 2 + 1.568]
+    ],
+    bore: { across: 12.7 }
+});
+
 /** Every other pulley's shape, by part number, from its STEP file. */
 const SHAPES: Record<string, Shape> = {
     "WCP-1017": { teethWidth: 14.94, flange: WCP_12T_FLANGE, faces: [[14, 9.525]] },
@@ -289,6 +303,17 @@ const SHAPES: Record<string, Shape> = {
         faces: [[11.6, 12.7]],
         bore: { diameter: 8, keyWidth: 2, keyHeight: 5 }
     },
+    "REV-21-2201": {
+        teethWidth: 14.288,
+        flange: { diameter: 26.188, thickness: 1, flatDiameter: 24.14, rise: 0.297 },
+        faces: [
+            [16.5, 9.347],
+            [17.55, 8.712]
+        ],
+        bore: { across: 12.7 }
+    },
+    "REV-21-2205": revRt25Shape(14.288),
+    "REV-21-2206": revRt25Shape(26.988),
     "am-4625": {
         teethWidth: 9.5,
         flange: { diameter: 41.275, thickness: 0.787 },
@@ -396,6 +421,16 @@ const OTHER_PULLEYS: Spec[] = [
     { vendor: "WCP", belt: "HTD_5MM", bore: "FALCON", teeth: 12, material: "ALUMINUM", width: "MM_15", partNumber: "WCP-0319", name: "12t x 15mm Wide Aluminum Pulley (HTD 5mm, Falcon Bore)", url: WCP_HTD },
     { vendor: "REV", belt: "GT2_3MM", bore: "RS550", teeth: 12, material: "ALUMINUM", width: "MM_9", partNumber: "REV-21-1908", name: "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth", url: "https://www.revrobotics.com/550-motor-pinions/" },
     { vendor: "REV", belt: "GT2_3MM", bore: "KEY_8MM", teeth: 16, material: "ALUMINUM", width: "MM_15", partNumber: "REV-21-1909", name: "GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T", url: "https://www.revrobotics.com/neo-pinions/" },
+    ...(
+        [
+            [12, "IN_1_2", "REV-21-2201"],
+            [16, "IN_1_2", "REV-21-2205"],
+            [16, "IN_1", "REV-21-2206"]
+        ] as const
+    ).map(([teeth, width, partNumber]) => ({
+        vendor: "REV", belt: "RT25", bore: "HEX_1_2", teeth, material: "ALUMINUM", width, partNumber,
+        name: `RT25 Aluminum Pulley - 1/2in Hex - ${width === "IN_1" ? "1in" : "1/2in"} Width - ${teeth} Tooth`, url: "https://www.revrobotics.com/RT25-Pulleys/"
+    })),
     { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_9", partNumber: "am-4625", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 9 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-9-mm-wide-aluminum-pulley` },
     { vendor: "AM", belt: "HTD_5MM", bore: "HEX_1_2", teeth: 24, material: "ALUMINUM", width: "MM_18", partNumber: "am-4626", name: "24 Tooth 0.5 in. Hex Bore 5 mm HTD 18 mm Wide Aluminum Pulley", url: `${AM}24-tooth-0-5-in-hex-bore-5-mm-htd-18-mm-wide-aluminum-pulley` },
     { vendor: "AM", belt: "HTD_5MM", bore: "HUB", teeth: 39, material: "PLASTIC", width: "MM_15_X2", partNumber: "am-2361a", name: "39 Tooth HTD Plastic Pulley Kit", url: `${AM}39-tooth-htd-plastic-pulley-kit` },
@@ -653,6 +688,119 @@ const DEFAULTS = ["WCP", "HTD_5MM", "HEX_1_2", "T24_ALUMINUM", "MM_9"];
 
 export const TABLE = new LookupTable(COLUMNS, PULLEYS.keys());
 
+// Pulleys without teeth
+
+export const PlainPulleyType = new Enum("PlainPulleyType", ["BELT_IDLER", "WINCH_SPOOL"], { BELT_IDLER: "Belt idler", WINCH_SPOOL: "Winch spool" });
+export const PlainPulleyLength = new Enum("PlainPulleyLength", ["IN_7_8", "IN_1_3_16", "IN_1_11_16"], {
+    IN_7_8: "7/8 in",
+    IN_1_3_16: "1-3/16 in",
+    IN_1_11_16: "1-11/16 in"
+});
+
+/** A pulley without teeth, its dimensions in inches, from its vendor's STEP file. */
+interface PlainPulley {
+    partNumber: string;
+    name: string;
+    url: string;
+    length: number;
+    /** Half its section: points (radius, height) from its bottom up. */
+    outline: readonly (readonly [number, number])[];
+    /** Its hex bore, across flats. */
+    across: number;
+    /** Two holes opposite each other in its bottom flange, to tie a rope through. */
+    holes?: { circle: number; diameter: number };
+    clear: boolean;
+}
+
+const IDLER_FLANGE = 0.0625;
+const beltIdler: PlainPulley = {
+    partNumber: "WCP-1472",
+    name: '.732" OD x .875" WD Belt Idler Pulley (1/2" Hex Bore)',
+    url: "https://wcproducts.com/products/wcp-1472",
+    length: 0.875,
+    outline: [
+        [0.53125, 0],
+        [0.53125, IDLER_FLANGE],
+        [0.366, IDLER_FLANGE],
+        [0.366, 0.875 - IDLER_FLANGE],
+        [0.53125, 0.875 - IDLER_FLANGE],
+        [0.53125, 0.875]
+    ],
+    across: 0.502,
+    clear: false
+};
+
+function winchSpool(partNumber: string, stages: number, length: number): PlainPulley {
+    const [hub, flange, chamfer] = [0.375, 0.8125, 0.06];
+    const upper = length - 0.3125;
+    return {
+        partNumber,
+        name: `Climber in a Box Winch Spool Pulley (${stages} Stage)`,
+        url: `${AM}climber-in-a-box-winch-spool-pulley`,
+        length,
+        outline: [
+            [hub - chamfer, 0],
+            [hub, chamfer],
+            [hub, 0.1875],
+            [flange, 0.1875],
+            [flange, 0.3125],
+            [hub, 0.3125],
+            [hub, upper],
+            [flange, upper],
+            [flange, upper + 0.125],
+            [hub, upper + 0.125],
+            [hub, length - chamfer],
+            [hub - chamfer, length]
+        ],
+        across: 0.505,
+        holes: { circle: 1.125, diameter: 0.25 },
+        clear: true
+    };
+}
+
+export const PLAIN_PULLEYS = new KeyMap<Key, PlainPulley>(keyOf, [
+    [["WCP", "BELT_IDLER", "IN_7_8"], beltIdler],
+    [["AM", "WINCH_SPOOL", "IN_1_3_16"], winchSpool("am-4647_1500", 1, 1.1875)],
+    [["AM", "WINCH_SPOOL", "IN_1_11_16"], winchSpool("am-4647_2000", 2, 1.6875)]
+]);
+const PLAIN_INPUTS: [id: string, name: string, enumeration: Enum, fallback: string][] = [
+    ["vendor", "Vendor", PulleyVendor, "WCP"],
+    ["pulleyType", "Type", PlainPulleyType, "BELT_IDLER"],
+    ["length", "Length", PlainPulleyLength, "IN_1_3_16"]
+];
+const PLAIN_TABLE = new LookupTable(PLAIN_INPUTS.map(([id]) => id), PLAIN_PULLEYS.keys());
+
+class PlainRecord {
+    constructor(
+        readonly values: Record<string, string>,
+        readonly vendor: string,
+        readonly pulley: PlainPulley
+    ) {}
+
+    get name(): string {
+        return this.pulley.name;
+    }
+
+    manifest(): Record<string, unknown> {
+        const { partNumber, url } = this.pulley;
+        return partManifest(this.values, { name: this.name, vendor: VENDOR_NAMES[this.vendor], partNumber, url, material: MATERIALS.aluminum });
+    }
+}
+
+function plainPulleyFields([vendor]: Key, { partNumber, name, url, length, outline, across, holes, clear }: PlainPulley): string {
+    return fsFields({
+        length: inch(length),
+        outline: list(outline.map(([radius, height]) => `vector(${inch(radius)}, ${inch(pyRound(height, 4))})`)),
+        across: inch(across),
+        ...(holes ? { holes: fsFields(Object.fromEntries(Object.entries(holes).map(([field, value]) => [field, inch(value)]))) } : {}),
+        name: string(name),
+        vendor: string(VENDOR_NAMES[vendor!]!),
+        partNumber: string(partNumber),
+        url: string(url),
+        clear: String(clear)
+    });
+}
+
 export const STUDIOS = {
     pulley: new ConfiguredStudio({
         name: "pulley",
@@ -662,12 +810,25 @@ export const STUDIOS = {
         mateConnector: "mateConnector",
         topMateConnector: "topMateConnector",
         bottomMateConnector: "bottomMateConnector"
+    }),
+    plainPulley: new ConfiguredStudio({
+        name: "plainPulley",
+        feature: "libraryPlainPulley",
+        inputs: PLAIN_INPUTS.map(([id, name, enumeration, fallback]) => PLAIN_TABLE.input(listInput({ id, name, enumeration, default: fallback }))),
+        tab: "Toothless pulley",
+        mateConnector: "mateConnector",
+        topMateConnector: "topMateConnector",
+        bottomMateConnector: "bottomMateConnector"
     })
 };
-export const RECORDS: Record<string, KeyMap<Key, Record_>> = {
+export const RECORDS: Record<string, KeyMap<Key, Record_ | PlainRecord>> = {
     pulley: new KeyMap(
         keyOf,
         PULLEYS.items().map(([key, pulley]): [Key, Record_] => [key, new Record_(TABLE.shown(key), pulley)])
+    ),
+    plainPulley: new KeyMap(
+        keyOf,
+        PLAIN_PULLEYS.items().map(([key, pulley]): [Key, PlainRecord] => [key, new PlainRecord(PLAIN_TABLE.shown(key), key[0]!, pulley)])
     )
 };
 
@@ -733,9 +894,18 @@ function pulleyFields(pulley: Pulley): string {
 
 export const CONTENTS = [
     ...KEY_ENUMS,
+    PlainPulleyType,
+    PlainPulleyLength,
     new Code(
         "/** What each vendor makes, by vendor, belt, bore, teeth and width: each pulley's sizes and properties. */\n" +
             `export const PULLEYS = ${nested(PULLEYS.items(), KEY_ENUMS, pulleyFields)};`
+    ),
+    new Code(
+        "/** The pulleys without teeth each vendor makes, by vendor, type and length. */\n" +
+            `export const PLAIN_PULLEYS = ${nested(
+                PLAIN_PULLEYS.items().map(([key, pulley]): [Key, string] => [key, plainPulleyFields(key, pulley)]),
+                PLAIN_INPUTS.map(([, , enumeration]) => enumeration)
+            )};`
     )
 ];
 

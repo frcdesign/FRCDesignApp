@@ -463,7 +463,7 @@ folder = "gearRacks"
 definition = "gearRackTables.ts"
 frontend = "frcdesignlib-gears"
 
-# WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys
+# WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys, and REV's RT25 ones
 [parts.pulleys]
 title = "Pulleys"
 folder = "pulleys"

@@ -10,6 +10,9 @@ for the end of box tube. Files: `tubePlugs.fs` (the feature), `tubePlugTables.ts
 Unreleased. It's a part set (`[parts.tubePlugs]`, see docs/featurescripts/parts.md), for FRCDesignLib's Structure. Its
 Part Studio, Tube Plug, is built from its definition's `STUDIOS`, never by hand.
 
+A second Part Studio, Tube Plug Sleeve (`libraryTubePlugSleeve`), has WCP's eight plastic sleeves, WCP-0377 to WCP-0384,
+which fit its 1/8 in wall plugs to thinner tube.
+
 ## Strings
 
 Its labels and descriptions are in [tubePlugs.strings.txt](tubePlugs.strings.txt), which `fs gen` writes.
@@ -44,7 +47,7 @@ vendor publishes (`PLUGS`), not from its model:
 
 | Vendor | Source | Section | End face holes |
 | --- | --- | --- | --- |
-| WCP | Its tube plug docs | Not published: the tube's inside less 0.005 in | 5 on 1 x 1 and 1.5 x 1.5 and 2 x 2, 7 on 2 x 1 |
+| WCP | Its tube plug docs and drawing | As drawn: the tube's inside less 0.01 in | 5 on 1 x 1 and 1.5 x 1.5 and 2 x 2, 7 on 2 x 1 |
 | REV | Each part's drawing | As drawn | 1 on 1 x 1, 3 on 2 x 1 |
 | The Thrifty Bot | TTB-0259-61's drawing | As drawn, for 1/8 in wall | 3 tapped and 2 clearance on 1 x 1, 3 on 2 x 1, 9 on 2 x 2 |
 | Swyft | Its store page and photos | Not published: the tube's inside less 0.015 in | 5 on 1 x 1, 3 on 2 x 1 |
@@ -72,8 +75,15 @@ normal 2 x 1's broad sides, which are 1/8 in (`inside`).
 
 There are no `try`s.
 
+`libraryTubePlugSleeve` builds a sleeve from its STEP file's sizes (`SLEEVES`) with `blockShapes.fs`: open at the tube's end,
+0.75 in deep to a 1/16 in lip, with 1/4 in holes over its plug's side holes. Its connectors are where a plug's are. The
+tests check each against its STEP file's volume, within 5%.
+
 ## Issues found
 
+- The sleeves' material is assumed to be ABS: WCP says plastic. The 0.03 in chamfer round their lip is left out, and their
+  holes aren't marked, as no screw threads or seats in them. WCP sells them in pairs, and each here is one.
+- WCP lists WCP-0384 for 0.04 in wall, so it's under MAXTube Classic, the 1 x 1 in tube with that wall.
 - Every configuration builds offline as one solid (`fs/tests/featurescript/tube-plugs.test.ts`).
 - The real plugs' holes along X go through. They stop short here because brepkit can't cut three holes crossing at one
   point, so a plug without a published weight weighs a little more than it would.

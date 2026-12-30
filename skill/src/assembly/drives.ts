@@ -5,6 +5,7 @@ import { dot, sub } from "./frames.ts";
 import { aroundNamed, eachFile, partsNamed } from "./names.ts";
 import { type Driven, loadText, type Power, travelOf } from "./power.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
+import { pitchesIn } from "./runs.ts";
 import { isShaft, turnedBy } from "./shaft-slide.ts";
 import { length, type World } from "./world.ts";
 
@@ -40,7 +41,7 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
             around.forEach((part) => inRun.add(part));
             if (run.type !== "chain" || run.tensioner) continue;
             const drawn = assembly.runs.find(({ id }) => id === folder + name);
-            const links = drawn && drawn.length / drawn.band.pitch;
+            const links = drawn && pitchesIn(drawn);
             const isSnug =
                 links !== undefined &&
                 drawn!.length <= SHORT_CHAIN &&

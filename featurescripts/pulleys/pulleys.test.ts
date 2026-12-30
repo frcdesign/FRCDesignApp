@@ -10,7 +10,7 @@ import { build, configuration, geometryEvaluator, partSetStudios, type StudioRef
 import type { Evaluator } from "../../fs/src/eval/index.ts";
 import { nodeFiles } from "../../fs/src/util/node-files.ts";
 import { expectHolesMarked } from "../../fs/tests/featurescript/block-modules.ts";
-import { COLUMNS, manifest, PULLEYS, STUDIOS } from "./pulleyTables.ts";
+import { COLUMNS, manifest, PLAIN_PULLEYS, PULLEYS, RECORDS, STUDIOS } from "./pulleyTables.ts";
 
 /** Each one's size across and along its axis, in mm, its volume, in mm³, and how far off that it may be. */
 const MODELS: [what: string, partNumber: string, across: number, width: number, volume: number, tolerance: number][] = [
@@ -27,17 +27,21 @@ const MODELS: [what: string, partNumber: string, across: number, width: number, 
     ["a hub shorter than its teeth", "am-2361a", 66.9925, 37.338, 50213.3, 0.08],
     ["flanges alone", "TTB-0061", 18.364, 21.675, 2710.2, 0.1],
     ["bolt circles", "TTB-0128", 79.25, 22.69, 77706.3, 0.03],
-    ["thicker flanges, its screws left out", "240328", 41.702, 15.875, 13030.8, 0.08]
+    ["thicker flanges, its screws left out", "240328", 41.702, 15.875, 13030.8, 0.08],
+    ["RT25, its teeth nearly down to its bore", "REV-21-2201", 26.186, 18.694, 4018.7, 0.08],
+    ["RT25", "REV-21-2205", 34.271, 18.694, 9642.5, 0.04],
+    ["RT25, wide", "REV-21-2206", 34.271, 31.394, 16398.1, 0.04]
 ];
 
 describe("pulleys, built", () => {
     let evaluator: Evaluator;
     let studio: StudioRef;
+    let plain: StudioRef;
 
     beforeAll(async () => {
         const config = loadConfig(nodeFiles, process.cwd());
         evaluator = await geometryEvaluator(config);
-        [studio] = (await partSetStudios(config, "pulleys")) as [StudioRef];
+        [studio, plain] = (await partSetStudios(config, "pulleys")) as [StudioRef, StudioRef];
     }, 60_000);
 
     /** The one part a pulley's configuration makes. */
@@ -78,6 +82,23 @@ describe("pulleys, built", () => {
         expect(part(partNumber).holes.get("clearance") ?? 0).toBe(count);
     }, 60_000);
 
+    it.each([
+        ["WCP-1472", 26.9875, 22.225, 3859.3],
+        ["am-4647_1500", 41.275, 30.1625, 10406.2],
+        ["am-4647_2000", 41.275, 42.8625, 12216.4]
+    ])("%s, toothless, measures its vendor's model", (partNumber, across, width, volume) => {
+        const [key] = PLAIN_PULLEYS.items().find(([, pulley]) => pulley.partNumber === partNumber)!;
+        const model = build(evaluator, plain, configuration(plain.studio, RECORDS.plainPulley!.get(key)!.values));
+        expect(model.parts()).toHaveLength(1);
+        const made = model.parts()[0]!;
+        expect(made.properties.get("PART_NUMBER")).toBe(partNumber);
+        const solid = made.shape!.solid!;
+        const [lo, hi] = model.solids.bounds([solid]);
+        expect((hi[0]! - lo[0]!) * 1000).toBeCloseTo(across, 2);
+        expect((hi[2]! - lo[2]!) * 1000).toBeCloseTo(width, 2);
+        expect(Math.abs((model.solids.volume(solid).volume * 1e9) / volume - 1)).toBeLessThan(0.03);
+    }, 60_000);
+
     it("a slice is its teeth's width, with windows cut in it", () => {
         const { size, volume } = part("WCP-2041");
         expect(size[2]).toBeCloseTo(7.9375, 3);
@@ -93,7 +114,7 @@ describe("pulleys manifest", () => {
 
     it("lists every pulley once, by part number", () => {
         const { pulleys } = manifest() as { pulleys: { partNumber: string }[] };
-        expect(pulleys).toHaveLength(75);
-        expect(new Set(pulleys.map((pulley) => pulley.partNumber)).size).toBe(75);
+        expect(pulleys).toHaveLength(78);
+        expect(new Set(pulleys.map((pulley) => pulley.partNumber)).size).toBe(78);
     });
 });

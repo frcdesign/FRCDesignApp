@@ -7,7 +7,15 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
-    Type: MotionX hub | Bolt circle hub | Thin bolt circle hub | MAXHub | Structural MAXHub | Double-sided MAXHub
+    Type:
+        | MotionX hub
+        | Bolt circle hub
+        | Thin bolt circle hub
+        | MAXHub
+        | Structural MAXHub
+        | Double-sided MAXHub
+        | Endcap
+        | Ratchet plate
     Material: Aluminum | Plastic | SLS plastic
     Bore:
         | 1/2 in hex
@@ -30,6 +38,7 @@ Dialog
         | 1-1/8 in round
         | 1-3/8 in round
         | 1-1/2 in round
+        | None
     Holes: #10-32 tapped | #10 clearance | #8 clearance | None
 
 Roller hub
@@ -62,6 +71,7 @@ Dialog
         | 1-1/8 in round
         | 1-3/8 in round
         | 1-1/2 in round
+        | None
     Other end: Flange | HXL | 20t pulley (HTD 5mm)
     Holes: #10-32 tapped | #10 clearance | #8 clearance | None
 

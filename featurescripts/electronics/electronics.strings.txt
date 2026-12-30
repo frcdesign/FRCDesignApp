@@ -27,6 +27,7 @@ Dialog
         | Banner Retroreflective Sensor (DQ12AB6LV)
         | Banner Diffuse Sensor (Q20ND)
         | Through Bore Encoder
+        | WCP ThroughBore Powered by CANcoder (1/2" Hex)
         | 5mm IR Break Beam Emitter
         | 5mm IR Break Beam Receiver
         | 3mm IR Break Beam Emitter

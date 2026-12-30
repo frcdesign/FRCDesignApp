@@ -450,6 +450,10 @@ function buildSteppedHub(context is Context, id is Id, hub is map, bore is HubBo
             {
                 skLobedFlange(sketch, hub);
             }
+            else if (hub.wingSpan != undefined)
+            {
+                skWingedFlange(sketch, hub);
+            }
             else
             {
                 skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : hub.flangeDiameter / 2 });
@@ -461,7 +465,7 @@ function buildSteppedHub(context is Context, id is Id, hub is map, bore is HubBo
         const base = plane(hub.splineBottom * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
         pieces = append(pieces, prism(context, id + "spline", base, hub.splineTop - hub.splineBottom, function(sketch is Sketch)
                 {
-                    skDataArray(sketch, "outside", { "sketchDataArray" : MAX_SPLINE_HOLE });
+                    skDataArray(sketch, "outside", { "sketchDataArray" : hub.profile ?? MAX_SPLINE_HOLE });
                 }));
     }
     pieces = concatenateArrays([pieces, stepTools(context, id + "steps", hub.steps ?? [])]);
@@ -541,6 +545,34 @@ function skLobedFlange(sketch is Sketch, hub is map)
                     "mid" : radius * toward(angle + step / 2),
                     "end" : radius * toward(angle + step - between)
                 });
+    }
+}
+
+/** A round flange drawn out along X to a smaller round end each way, its sides tangent to both. */
+function skWingedFlange(sketch is Sketch, hub is map)
+{
+    const radius = hub.flangeDiameter / 2;
+    const end = hub.wingDiameter / 2;
+    const out = hub.wingSpan / 2;
+    // From X to where a side touches both circles
+    const angle = acos((radius - end) / out);
+    const toward = angle => vector(cos(angle), sin(angle));
+    for (var side in [0, 180])
+    {
+        const turn = side * degree;
+        const center = out * toward(turn);
+        skArc(sketch, "end" ~ side, {
+                    "start" : center + end * toward(turn - angle),
+                    "mid" : center + end * toward(turn),
+                    "end" : center + end * toward(turn + angle)
+                });
+        skArc(sketch, "middle" ~ side, {
+                    "start" : radius * toward(turn + angle),
+                    "mid" : radius * toward(turn + 90 * degree),
+                    "end" : radius * toward(turn + 180 * degree - angle)
+                });
+        skLineSegment(sketch, "from" ~ side, { "start" : center + end * toward(turn + angle), "end" : radius * toward(turn + angle) });
+        skLineSegment(sketch, "to" ~ side, { "start" : center + end * toward(turn - angle), "end" : radius * toward(turn - angle) });
     }
 }
 

@@ -46,7 +46,8 @@ Gussets are all 2.5 mm thick, with holes 1/2 in apart:
 | External 3-4-5 | WCP-1067, WCP-1068 | REV-21-2320, REV-21-2319 | |
 
 Corner brackets: WCP-0697 and WCP-0340, 3/4 in wide, for #10 and #8; TTB-0019, 1 in wide, for #8; and REV-21-1203, REV's 1
-in inside corner bracket.
+in inside corner bracket. WCP-1576, WCP's cone bumper mount, is a 6 in long angle with a row of eleven #10 holes in one leg and
+three 0.56 in holes for the bumpers' pegs in the other. WCP sells it in packs of 4, and it's one here.
 
 ## How it works
 
@@ -63,6 +64,7 @@ A 30 degree gusset's second hole is a slot, as its two legs' would run together.
 
 - FRCDesignLib names WCP-1067 the steep external 3-4-5 gusset and WCP-1068 the shallow one. WCP's store and STEP files
   have them the other way round, as here.
+- The cone bumper mount's peg holes aren't marked, as they take no screw.
 - WCP doesn't give its brackets' material: Aluminum - 5052, as its gussets are (`TODO: assumed` in the source).
 - REV-21-1203's web has two round cuts across each other, for the inner screws' heads. They're one slot here
   (`cutHeadRoom`), since brepkit can't cut the two. The small grooves in its legs are left out.

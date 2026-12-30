@@ -70,7 +70,9 @@ export enum BracketType
     annotation { "Name" : "Light duty" }
     LIGHT_DUTY,
     annotation { "Name" : "Inside corner" }
-    INSIDE_CORNER
+    INSIDE_CORNER,
+    annotation { "Name" : "Cone bumper mount" }
+    CONE_MOUNT
 }
 
 /** The gussets each vendor sells, by the gusset feature's parameters in order, in inches. */
@@ -214,19 +216,22 @@ export const GUSSETS = {
 /** The corner brackets each vendor sells, by the bracket feature's parameters in order, in inches. */
 export const BRACKETS = {
     GussetVendor.WCP : {
+        BracketType.CONE_MOUNT : {
+            GussetScrew.NO_10 : { "kind" : "CONE_MOUNT", "hole" : 0.196, "size" : "#10", "material" : "ALUMINUM_5052", "url" : "https://wcproducts.com/products/wcp-1576", "name" : "Cone Bumper Mount Bracket", "vendor" : "West Coast Products", "partNumber" : "WCP-1576" }
+        },
         BracketType.LIGHT_DUTY : {
-            GussetScrew.NO_10 : { "bent" : { "width" : 0.75, "thickness" : 0.06, "holeAt" : 0.5, "bend" : 0.12 }, "hole" : 0.196, "size" : "#10", "material" : "ALUMINUM_5052", "url" : "https://wcproducts.com/products/wcp-0697", "name" : "90 Degree Mounting Bracket (#10)", "vendor" : "West Coast Products", "partNumber" : "WCP-0697" },
-            GussetScrew.NO_8 : { "bent" : { "width" : 0.75, "thickness" : 0.06, "holeAt" : 0.5, "bend" : 0.12 }, "hole" : 0.169, "size" : "#8", "material" : "ALUMINUM_5052", "url" : "https://wcproducts.com/products/wcp-0340", "name" : "90 Degree Mounting Bracket (#8)", "vendor" : "West Coast Products", "partNumber" : "WCP-0340" }
+            GussetScrew.NO_10 : { "kind" : "LIGHT_DUTY", "bent" : { "width" : 0.75, "thickness" : 0.06, "holeAt" : 0.5, "bend" : 0.12 }, "hole" : 0.196, "size" : "#10", "material" : "ALUMINUM_5052", "url" : "https://wcproducts.com/products/wcp-0697", "name" : "90 Degree Mounting Bracket (#10)", "vendor" : "West Coast Products", "partNumber" : "WCP-0697" },
+            GussetScrew.NO_8 : { "kind" : "LIGHT_DUTY", "bent" : { "width" : 0.75, "thickness" : 0.06, "holeAt" : 0.5, "bend" : 0.12 }, "hole" : 0.169, "size" : "#8", "material" : "ALUMINUM_5052", "url" : "https://wcproducts.com/products/wcp-0340", "name" : "90 Degree Mounting Bracket (#8)", "vendor" : "West Coast Products", "partNumber" : "WCP-0340" }
         }
     },
     GussetVendor.THRIFTYBOT : {
         BracketType.LIGHT_DUTY : {
-            GussetScrew.NO_8 : { "bent" : { "width" : 1, "thickness" : 0.05905511811023623, "holeAt" : 0.5, "bend" : 0.1216 }, "hole" : 0.163, "size" : "#8", "material" : "ALUMINUM_5052", "url" : "https://www.thethriftybot.com/products/qty-10-light-duty-90-degree-bracket", "name" : "90 Degree Mounting Bracket (#8)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0019" }
+            GussetScrew.NO_8 : { "kind" : "LIGHT_DUTY", "bent" : { "width" : 1, "thickness" : 0.05905511811023623, "holeAt" : 0.5, "bend" : 0.1216 }, "hole" : 0.163, "size" : "#8", "material" : "ALUMINUM_5052", "url" : "https://www.thethriftybot.com/products/qty-10-light-duty-90-degree-bracket", "name" : "90 Degree Mounting Bracket (#8)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0019" }
         }
     },
     GussetVendor.REV : {
         BracketType.INSIDE_CORNER : {
-            GussetScrew.NO_10 : { "hole" : 0.221, "size" : "#10", "material" : "ALUMINUM_6063", "url" : "https://www.revrobotics.com/REV-21-1203/", "name" : "1\" Inside Corner Bracket", "vendor" : "REV Robotics", "partNumber" : "REV-21-1203" }
+            GussetScrew.NO_10 : { "kind" : "INSIDE_CORNER", "hole" : 0.221, "size" : "#10", "material" : "ALUMINUM_6063", "url" : "https://www.revrobotics.com/REV-21-1203/", "name" : "1\" Inside Corner Bracket", "vendor" : "REV Robotics", "partNumber" : "REV-21-1203" }
         }
     }
 };

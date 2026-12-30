@@ -54,6 +54,7 @@ messages of its own.
 | 5mm Break Beam Emitter, 5mm Break Beam Receiver | 5mm IR Break Beam Emitter, 5mm IR Break Beam Receiver | Adafruit | 2168 | 3 g each | [Adafruit's product page](https://www.adafruit.com/product/2168) |
 | 3mm Break Beam Emitter, 3mm Break Beam Receiver | 3mm IR Break Beam Emitter, 3mm IR Break Beam Receiver | Adafruit | 2167 | 3 g each, assumed | [Adafruit's diagram](https://cdn-shop.adafruit.com/product-files/2167/2167diagram.jpg) |
 | Through Bore Encoder | Through Bore Encoder | REV | REV-11-1271 | 23 g | [REV's drawing](https://www.revrobotics.com/content/docs/REV-11-1271-DR.pdf) and STEP file |
+| WCP ThroughBore | WCP ThroughBore Powered by CANcoder (1/2" Hex) | WCP | WCP-1655 | 26.5 g, assumed | WCP's drawing and STEP file, from [its page](https://wcproducts.com/products/wcp-1655) |
 | Pigeon 2.0 | Pigeon 2.0 IMU | WCP | WCP-1521 | 30 g | [CTRE's guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) |
 
 Names are FRCDesignLib's, but for the sensors', and each Description is its product page. The mass is always an override: a

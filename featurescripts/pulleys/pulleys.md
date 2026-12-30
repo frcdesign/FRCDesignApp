@@ -2,12 +2,13 @@
 
 ## Summary
 
-FRCDesign's library pulleys, generated for FRCDesignApp: `libraryPulley`, the HTD 5mm and GT2 3mm timing pulleys of
+FRCDesign's library pulleys, generated for FRCDesignApp: `libraryPulley`, the HTD 5mm, GT2 3mm and RT25 timing pulleys of
 WCP, AndyMark, Last Anvil, REV and The Thrifty Bot that FRCDesignLib carries. They're built in one Part Studio whose
-configuration sets every parameter. Files:
+configuration sets every parameter. `libraryPlainPulley`, in a second, has the ones without teeth: WCP's belt idler
+(WCP-1472) and AndyMark's winch spools (am-4647_1500 and am-4647_2000). Files:
 
 - `pulleys.fs`: the feature.
-- `pulleyBody.fs`: `buildPulley`, which builds every pulley.
+- `pulleyBody.fs`: `buildPulley`, which builds every pulley, and `buildPlainPulley`, which turns the ones without teeth.
 - `pulleyTables.ts`: the catalog and every pulley's dimensions. It makes the enums and data in `pulleyTables.gen.fs`,
   the Part Studio's configuration, and FRCDesign's manifest `pulleys.gen.json`.
 - `vendor/`: WCP's drawings of its aluminum HTD pulleys.
@@ -15,8 +16,8 @@ configuration sets every parameter. Files:
 Every dimension is measured from its vendor's STEP file, which isn't kept. WCP's download from
 `https://wcproducts.info/files/frc/cad/<part number>.step`, and the rest from their product pages.
 
-It's a part set (`[parts.pulleys]`, see docs/featurescripts/parts.md), not released yet. Its Part Studio, Pulley, is
-built from its definition's `STUDIOS`, never by hand.
+It's a part set (`[parts.pulleys]`, see docs/featurescripts/parts.md), not released yet. Its Part Studios, Pulley and
+Toothless pulley, are built from its definition's `STUDIOS`, never by hand.
 
 ## Strings
 
@@ -28,6 +29,7 @@ Its labels, descriptions and messages are in [pulleys.strings.txt](pulleys.strin
 | Selected vendor does not make this pulley with this bore, change the bore. | None for this belt with this bore | Bore | none |
 | Selected vendor does not make this pulley with these teeth, change the teeth. | None with this many teeth in this bore | Teeth | none |
 | Selected vendor does not make this pulley in this width, change the width. | None this wide | Width | none |
+| Selected vendor does not sell this combination, change the highlighted input. | A toothless pulley the vendor doesn't sell | The first input nothing is sold with | none |
 
 The configuration only offers what's made, so these show only in the feature's own dialog.
 
@@ -63,6 +65,7 @@ What each vendor makes:
   bore taking AndyMark's hubs (Hub); 3/8 in hex 14T plastic, 9 mm.
 - Last Anvil (LAI), HTD 5mm: 1/2 in hex 18T to 36T, 9 mm, and reinforced (thicker flanges) 24T to 36T, 9 mm.
 - REV, GT2 3mm: 550 motor 12T, 9 mm; 8 mm keyed 16T, 15 mm.
+- REV, RT25: 1/2 in hex 12T, 1/2 in wide, and 16T, 1/2 in and 1 in wide.
 - The Thrifty Bot, HTD 5mm: 11T 8 mm keyed, Falcon spline and SplineXS, and 48T with a 1.125 in bearing bore, each
   18.5 mm.
 
@@ -92,7 +95,7 @@ bigger boss, but the 15T, which has none. Its molded HXL ones (`HXL_SHAPES`) are
 slice without. Every other pulley has its own entry in `SHAPES`.
 
 `pulleys.test.ts` builds one of each shape and checks its size and volume against its vendor's model.
-`npm run fs -- render pulleys --check-all` builds all 75.
+`npm run fs -- render pulleys --check-all` builds them all.
 
 ## Issues found
 
@@ -118,7 +121,10 @@ slice without. Every other pulley has its own entry in `SHAPES`.
   to 10.6 mm (`tipDiameter`).
 - WCP's flanges on its 14T, 16T, 18T, 20T, 30T and 36T HTD pulleys bend right at the teeth's tips. Here they bend 0.5 mm
   past them, as brepkit can't unite a flange grazing the teeth. Their rims are as wide.
-- These publish no weight, so their mass is their material's: REV's (REV-21-1908, REV-21-1909), The Thrifty Bot's
+- REV's RT25 pulleys' lands are 0.31 mm inside the pitch circle, where the shared groove's are 0.56 mm. Their volumes are 3%
+  under their models', and the 12T's 6%.
+- AndyMark's winch spools' small cuts round their hubs are left out, so they're 3% over their models' volume.
+- These publish no weight, so their mass is their material's: REV's (REV-21-1908, REV-21-1909, and its RT25 ones), The Thrifty Bot's
   (TTB-0061, TTB-0062, TTB-0125, TTB-0128), and AndyMark's 14T (am-4960).
 - AndyMark's 39T kit's weight, 0.32 lb, is the kit's as sold, its screws included.
 - AndyMark's aluminum pulleys have steel flanges formed onto a 2024 aluminum body; here they're one part of 6061, and

@@ -37,5 +37,5 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP | ThriftyBot | REV
-    Type: Light duty | Inside corner
+    Type: Light duty | Inside corner | Cone bumper mount
     Screw: #10 | #8

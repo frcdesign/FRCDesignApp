@@ -171,6 +171,23 @@
         }
       ]
     },
+    "wcpThroughBoreEncoder": {
+      "name": "WCP ThroughBore",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "WCP ThroughBore Powered by CANcoder (1/2\" Hex)",
+          "vendor": "WCP",
+          "partNumber": "WCP-1655",
+          "material": "ABS",
+          "mass": 0.0265,
+          "url": "https://wcproducts.com/products/wcp-1655"
+        }
+      ]
+    },
     "breakBeamEmitter5": {
       "name": "5mm Break Beam Emitter",
       "feature": "libraryElectronicDevice",
@@ -570,6 +587,21 @@
         {
           "id": "wires",
           "name": "6-pin JST PH plug"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "WCP_THROUGH_BORE_ENCODER",
+      "studio": "wcpThroughBoreEncoder",
+      "vendor": "WCP",
+      "partNumber": "WCP-1655",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Power, and CAN in and out"
         }
       ],
       "wireRoom": null,

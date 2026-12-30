@@ -932,6 +932,7 @@
         {
           "values": {
             "vendor": "REV",
+            "belt": "GT2_3MM",
             "bore": "KEY_8MM"
           },
           "name": "GT2 3mm NEO Pinion Pulley - 8mm Keyed - 16T",
@@ -943,12 +944,51 @@
         {
           "values": {
             "vendor": "REV",
+            "belt": "GT2_3MM",
             "bore": "RS550"
           },
           "name": "GT2 3mm 550 Motor Pinion Pulley - 12 Tooth",
           "vendor": "REV Robotics",
           "partNumber": "REV-21-1908",
           "url": "https://www.revrobotics.com/550-motor-pinions/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "belt": "RT25",
+            "teeth": "T12_ALUMINUM"
+          },
+          "name": "RT25 Aluminum Pulley - 1/2in Hex - 1/2in Width - 12 Tooth",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2201",
+          "url": "https://www.revrobotics.com/RT25-Pulleys/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "belt": "RT25",
+            "teeth": "T16_ALUMINUM",
+            "width": "IN_1_2"
+          },
+          "name": "RT25 Aluminum Pulley - 1/2in Hex - 1/2in Width - 16 Tooth",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2205",
+          "url": "https://www.revrobotics.com/RT25-Pulleys/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "belt": "RT25",
+            "teeth": "T16_ALUMINUM",
+            "width": "IN_1"
+          },
+          "name": "RT25 Aluminum Pulley - 1/2in Hex - 1in Width - 16 Tooth",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2206",
+          "url": "https://www.revrobotics.com/RT25-Pulleys/",
           "material": "Aluminum - 6061"
         },
         {
@@ -993,6 +1033,48 @@
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0061",
           "url": "https://www.thethriftybot.com/products/qty-1-11-tooth-htd-8mm-keyed-motor-output-pulley",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    },
+    "plainPulley": {
+      "name": "Toothless pulley",
+      "feature": "libraryPlainPulley",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP"
+          },
+          "name": ".732\" OD x .875\" WD Belt Idler Pulley (1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1472",
+          "url": "https://wcproducts.com/products/wcp-1472",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "length": "IN_1_3_16"
+          },
+          "name": "Climber in a Box Winch Spool Pulley (1 Stage)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4647_1500",
+          "url": "https://andymark.com/products/climber-in-a-box-winch-spool-pulley",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "AM",
+            "length": "IN_1_11_16"
+          },
+          "name": "Climber in a Box Winch Spool Pulley (2 Stage)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4647_2000",
+          "url": "https://andymark.com/products/climber-in-a-box-winch-spool-pulley",
           "material": "Aluminum - 6061"
         }
       ]
@@ -2008,6 +2090,48 @@
       "overallWidth": 0.015875,
       "partNumber": "REV-21-1908",
       "url": "https://www.revrobotics.com/550-motor-pinions/"
+    },
+    {
+      "vendor": "REV",
+      "belt": "RT25",
+      "bore": "HEX_1_2",
+      "teeth": "T12_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 12,
+      "width": "IN_1_2",
+      "pitchDiameter": 0.024255213,
+      "flangeDiameter": 0.026188,
+      "overallWidth": 0.018694,
+      "partNumber": "REV-21-2201",
+      "url": "https://www.revrobotics.com/RT25-Pulleys/"
+    },
+    {
+      "vendor": "REV",
+      "belt": "RT25",
+      "bore": "HEX_1_2",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "IN_1_2",
+      "pitchDiameter": 0.032340284,
+      "flangeDiameter": 0.03427,
+      "overallWidth": 0.018694,
+      "partNumber": "REV-21-2205",
+      "url": "https://www.revrobotics.com/RT25-Pulleys/"
+    },
+    {
+      "vendor": "REV",
+      "belt": "RT25",
+      "bore": "HEX_1_2",
+      "teeth": "T16_ALUMINUM",
+      "material": "ALUMINUM",
+      "toothCount": 16,
+      "width": "IN_1",
+      "pitchDiameter": 0.032340284,
+      "flangeDiameter": 0.03427,
+      "overallWidth": 0.031394,
+      "partNumber": "REV-21-2206",
+      "url": "https://www.revrobotics.com/RT25-Pulleys/"
     },
     {
       "vendor": "TTB",
