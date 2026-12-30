@@ -22,6 +22,11 @@ import { type Finding, labelOf, listed } from "./report.ts";
 import { isLink } from "./energy-chains.ts";
 import { boxOf, near, type World, worldsIn } from "./world.ts";
 
+/** Belts, chains and cables, but not a spring's strip. */
+function isLoop({ entry: { entry } }: World["part"]): boolean {
+    return "around" in entry && entry.type !== "spring";
+}
+
 /** How far a driver or socket reaches back from its screw to a hand, in millimeters. */
 const DRIVER = 75;
 const SOCKET = 60;
@@ -67,8 +72,9 @@ export function checkToolAccess(
     const bumpers = bumperFolders(assembly).filter(Boolean);
     /** Bumpers and batteries come off for any work on the robot. */
     const isOff = ({ part }: World) =>
-        // It bends out of the way
+        // They bend out of the way, or come off
         isLink(part) ||
+        isLoop(part) ||
         isBattery(part) ||
         bumpers.some((folder) => part.id.startsWith(folder));
 
