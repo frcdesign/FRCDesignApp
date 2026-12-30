@@ -19,6 +19,8 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly show <file> [part]`                      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too    |
 | `assembly bom <file>`                              | What to order, cut, print and make, counted                                        |
 | `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save              |
+| `assembly export <file> [--pose start]`            | One STEP file of the whole assembly, for Onshape or any other CAD program          |
+| `assembly import <STEP file> [--out DIR]`          | Assembly files from one, and which parts are the library's                         |
 | `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in Aster                                    |
 | `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                     |
 | `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too    |
@@ -80,6 +82,37 @@ Each holds all that's part of it:
 - **Only what joins two mechanisms**, such as wires, is in the robot's file.
 
 Settle this with the person while the robot is still blocks. It's how the work gets shared out, too.
+
+## To and from Onshape and other CAD
+
+STEP files carry an assembly both ways. Neither command signs in to anything.
+
+**Out:** `assembly export <file>` writes `parts/NAME.step`. The person imports it in Onshape, from their Documents page or
+inside a document, without the option to import to Part Studios only. It should open as an assembly, with the same assemblies inside, and
+each part under its name. The parts are plain solids: they have no mates, no configuration, and no mass until someone gives them a material. Game pieces are left
+out. A spring in `notToLength` is only as long as it's drawn, so say so.
+
+**In:** the person exports the assembly's tab from Onshape as STEP. Then `assembly import <STEP file> --out <folder>`
+writes a file for each assembly, and each part's shape in `step/`. SolidWorks and Fusion exports work too. Then:
+
+1. Tell the person what it found: `parts`, how many are `fromLibrary`, any in `asBoxes`, whose shape couldn't be read, so that each is a box of
+   about its size, and any in `leftOut`, which had no solid.
+2. `show` it, so that they can see it's all there.
+3. If it's a robot, its origin is wherever the CAD had it. The limits need it in the middle of the frame, on the floor, with its front
+   toward -Y. Make a file with it as one part, moved and turned to there.
+
+**To make an import move,** work out its joints from its shape, and have the person confirm them:
+
+1. Find each pivot from the bearings, sprocket or shaft that share an axis, and each slide from the tubes that run along each other.
+2. Split the file into one assembly for what stays put, and one for each group that moves together. A roller bearing goes with
+   the tube it's bolted to, not the one it rolls on. Put each group's origin on its joint, then give it `moves`.
+3. Find how far it goes from its own hard stops: where two blocks meet, or a rack ends. Say which limits you measured and which you guessed.
+4. `show` each pose. A part left behind, or dragged along, is in the wrong group.
+
+**An import knows where parts are, and not why.** A STEP file has no mates, materials or part numbers, so nothing is mounted on
+anything, most masses are unknown, and `check` says a lot is loose. It's for looking at, measuring and learning from. To design from one, rebuild
+the mechanism you want with real parts beside it, and ask the person how theirs worked: that's what the file can't say. If
+it's another team's robot, name them, and check with the person that it's theirs to share before you publish it.
 
 ## Publishing
 

@@ -49,6 +49,8 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly show <file>`             | A picture of it, and where each part is                           |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                       |
 | `assembly view <file>`             | A 3D web page of it for the person, which follows each save       |
+| `assembly export <file>`           | One STEP file of it, which Onshape opens as an assembly           |
+| `assembly import <STEP file>`      | Assembly files from another CAD program's export                  |
 | `assembly publish <file>`          | Shows it on the team's page in Aster                              |
 | `assembly comments <file>`         | What people asked in `view`, with any screenshots                 |
 | `assembly listen <file>`           | Waits for the next comment there, for you to answer               |
