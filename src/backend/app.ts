@@ -44,6 +44,7 @@ import { agentRoutes } from "./features/agents/routes";
 import { asterAgentRoutes } from "./features/aster/agent-routes";
 import { asterCommentRoutes } from "./features/aster/comment-routes";
 import { asterRoutes } from "./features/aster/routes";
+import { asterEditRoutes } from "./features/aster/edit-routes";
 import { asterUploadRoutes } from "./features/aster/upload-routes";
 import { asterProposalRoutes } from "./features/aster/proposal-routes";
 import { asterVersionRoutes } from "./features/aster/version-routes";
@@ -97,6 +98,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["teams", teamFavoriteRoutes],
     ["aster", asterRoutes],
     ["aster", asterUploadRoutes],
+    ["aster", asterEditRoutes],
     ["aster", asterCommentRoutes],
     ["aster", asterVersionRoutes],
     ["aster", asterProposalRoutes],

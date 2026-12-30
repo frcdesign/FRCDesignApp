@@ -259,7 +259,9 @@ export interface Blank extends Made {
 export function blankOf(
     entry: Shaped<"tube"> | Shaped<"shaft"> | Shaped<"nutStrip">,
     operations: Operations,
-    units: Units
+    units: Units,
+    /** Makes it another way than by cutting it. */
+    make?: (stock: Stock) => Made
 ): Blank | undefined {
     const { shape, stock: number, length } = entry;
     if (!number) return undefined;
@@ -286,7 +288,8 @@ export function blankOf(
     }));
     return {
         stock: { ...found, tube: tube && { ...tube, rows: rows! } },
-        ...operations.cut(found, length * MM_IN[units], firstMm)
+        ...(make?.(found) ??
+            operations.cut(found, length * MM_IN[units], firstMm))
     };
 }
 

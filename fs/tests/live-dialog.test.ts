@@ -12,7 +12,8 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { splitPage } from "../src/cli/audit.ts";
 import { loadConfig } from "../src/cli/config.ts";
-import { dialogData, pageScript } from "../src/cli/live-dialog.ts";
+import { shownItems, type ShownItem } from "../src/cli/dialog.ts";
+import { dialogData, featureDialog, pageScript } from "../src/cli/live-dialog.ts";
 import { renderFeature } from "../src/cli/ui.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { basename } from "../src/util/path.ts";
@@ -128,6 +129,21 @@ describe("live dialog", () => {
                 expect(same(drawn[index]!.html), `${name} with ${JSON.stringify(settings)}`).toBe(same(splitPage(render(path, settings))[1]));
             });
         }
+    });
+
+    it.each([...FEATURES, "robotGear.fs", "robotBelt.fs"])("as data, shows what the script does: %s", (name) => {
+        const path = feature(name);
+        const cases = states((settings) => render(path, settings), 25);
+        const dialog = featureDialog(project, config.stdDir, path, null);
+        const keysOf = (items: readonly ShownItem[]): string[] =>
+            items.flatMap((item) => (item.t === "g" ? keysOf(item.items) : [item.key, ...(item.items ?? []).flatMap(keysOf)]));
+        const [data, conditions] = dialogData(project, config.stdDir, path, null);
+        const drawn = runScript(pageScript(data, conditions), cases);
+        cases.forEach((settings, index) => {
+            expect(keysOf(shownItems(dialog, settings)).sort(), `${name} with ${JSON.stringify(settings)}`).toEqual(
+                drawn[index]!.shown.sort()
+            );
+        });
     });
 
     it("typed values are drawn", () => {

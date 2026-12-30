@@ -1,4 +1,11 @@
 import {
+    lookupLevels,
+    settingOf,
+    shownItems,
+    type ShownItem,
+    type ShownParameter
+} from "../../../fs/src/cli/dialog.ts";
+import {
     existsSync,
     mkdirSync,
     mkdtempSync,
@@ -53,8 +60,13 @@ import { type Vec3, WORLD } from "./frames.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
+import { RobotEditor } from "./robot-editor.ts";
+import { editedFile } from "./edit.ts";
 import { serveViewer } from "./serve.ts";
-import type { PublishIn } from "../../../src/backend/features/aster/contract.ts";
+import type {
+    DesignManifest,
+    PublishIn
+} from "../../../src/backend/features/aster/contract.ts";
 import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -1011,6 +1023,103 @@ describe("publishing", () => {
             expect(indices).toEqual(new Uint32Array(fromBase64(each.indices)));
         });
         expect(mesh.edges).toEqual(floats(drawn.mesh!.edges));
+    });
+
+    /** What's published, as an editor in the browser is given it. */
+    const opened = (
+        editor: RobotEditor,
+        version: number,
+        { source, ...manifest }: Pick<PublishIn, "source"> & DesignManifest
+    ) => ({
+        version,
+        manifest,
+        source,
+        files: new Map(
+            editor
+                .missing(source)
+                .map((hash) => [
+                    hash,
+                    new Uint8Array(gunzipSync(sent.get(hash)!)).buffer
+                ])
+        )
+    });
+    const editorIn = (name: string) => {
+        const root = join(folder, name);
+        mkdirSync(root);
+        return new RobotEditor(library, { write: writeFileSync }, root);
+    };
+
+    it("is edited where it's shown, sending only the part that changed", async () => {
+        write("EditedArm", { Base: plate() });
+        const top = write("Edited", {
+            Base: plate(),
+            Tube: {
+                shape: "tube",
+                stock: "WCP-1025",
+                length: 6,
+                at: [0, 0, 1]
+            },
+            Arm: { assembly: "EditedArm.assembly.json", at: [0, 0, 5] }
+        });
+        await publish(loader, top, { app: APP, key: "key" });
+        const file = "Edited.assembly.json";
+        const tube = (depth: string) => ({
+            file,
+            entry: "Tube",
+            set: { depth }
+        });
+        const mine = editorIn("my browser");
+        mine.open(opened(mine, 1, manifest!));
+
+        const { models } = mine.preview(tube("8 in"), file);
+        const drawn = models.filter(({ mesh }) => mesh !== undefined);
+        expect(drawn.map(({ name }) => name)).toEqual([
+            expect.stringContaining("8 in long")
+        ]);
+
+        const saved = mine.save(tube("8 in"), new Date(0));
+        expect(saved.base).toBe(1);
+        // The mesh, the part as it was built, the file and the scene it's in: the arm's is as it was
+        expect(saved.manifest.documents[1]).toEqual(manifest!.documents[1]);
+        expect(saved.manifest.checking).toEqual({
+            since: new Date(0).toISOString(),
+            files: [file]
+        });
+        expect(saved.manifest.packs).toContain(
+            saved.manifest.packs!.find(
+                (pack) => !manifest!.packs!.includes(pack)
+            )
+        );
+        for (const [hash, bytes] of saved.files) sent.set(hash, bytes);
+        mine.saved(2);
+        const { reports } = mine.check();
+        expect(Object.keys(reports)).toEqual([file]);
+
+        // A teammate's was made over the first version, so it's made again over the second
+        const theirs = editorIn("their browser");
+        theirs.open(opened(theirs, 1, manifest!));
+        const thicker = {
+            file,
+            entry: "Base",
+            set: { "at:thickness": "0.5 in" }
+        };
+        theirs.save(thicker, new Date());
+        theirs.open(
+            opened(theirs, 2, { ...saved.manifest, source: saved.source })
+        );
+        const both = theirs.save(thicker, new Date());
+        const text = gunzipSync(both.files.get(both.source.files[file])!);
+        expect(JSON.parse(text.toString())).toMatchObject({
+            parts: { Base: { thickness: 0.5 }, Tube: { length: 8 } }
+        });
+        expect(() =>
+            theirs.preview(
+                { file, entry: "Gone", set: { depth: "1 in" } },
+                file
+            )
+        ).toThrow("Gone isn't in Edited anymore");
+        // What's refused leaves the robot as it was
+        expect(theirs.preview(tube("9 in"), file).parts).toHaveLength(3);
     });
 
     it("sends only what changed the next time", async () => {
@@ -3807,7 +3916,7 @@ describe("parts the operations make", () => {
             }
         );
     it("say what each part was made with, for the viewer", () => {
-        const { models, parts } = toScene(
+        const { models, parts, dialogs } = toScene(
             load(
                 {
                     Base: base,
@@ -3828,23 +3937,192 @@ describe("parts the operations make", () => {
             ),
             (path) => path
         );
-        const madeWith = (id: string) =>
-            models[parts.find((part) => part.id === id)!.model].parameters;
-        expect(madeWith("Plate")).toEqual(
+        const modelOf = (id: string) =>
+            models[parts.find((part) => part.id === id)!.model];
+        expect(modelOf("Plate").parameters).toEqual(
             expect.arrayContaining([
-                { field: "thickness", value: { meters: 0.00635 } },
+                {
+                    field: "thickness",
+                    value: { meters: 0.00635 },
+                    at: "thickness"
+                },
                 { hole: { meters: 0.0051054, count: HOLES.length } }
             ])
         );
-        expect(madeWith("Screw")).toContainEqual({
-            name: "Size",
-            value: { text: "#10-32" }
-        });
-        expect(madeWith("Belt")).toEqual([
+        expect(modelOf("Belt").parameters).toEqual([
             { field: "size", value: { text: "5mm HTD" } },
             { field: "width", value: { meters: 0.015 } },
-            { field: "teeth", value: { text: "118" } }
+            { field: "teeth", value: { number: 118 } }
         ]);
+        const { made } = modelOf("Screw");
+        expect(dialogs![made!.dialog].parameters.size.label).toBe("Size");
+        expect(made!.settings).toMatchObject({
+            size: "NO_10_32",
+            length: "IN_0_5"
+        });
+    });
+
+    it("say what each feature that makes a shape was set to", () => {
+        const made = { material: "aluminum", at: [0, 0, 0] };
+        const { models, parts, dialogs } = toScene(
+            load({
+                Gear: {
+                    ...made,
+                    shape: "gear",
+                    teeth: 40,
+                    pitch: 20,
+                    pressureAngle: 20,
+                    helix: -20,
+                    thickness: 0.5,
+                    bore: { profile: "hex", across: 0.5 }
+                },
+                Pulley: {
+                    ...made,
+                    shape: "pulley",
+                    belt: "5mm HTD",
+                    beltWidth: 0.6,
+                    teeth: 24,
+                    flanges: "medium",
+                    bore: { profile: "round", across: 0.3 }
+                },
+                Tube: {
+                    shape: "tube",
+                    stock: "WCP-0895",
+                    length: 6,
+                    firstHole: 0.75
+                },
+                Shaft: { shape: "shaft", stock: "WCP-0914", length: 4 },
+                Insert: {
+                    ...made,
+                    shape: "printAdapter",
+                    adapter: "WCP-1121"
+                }
+            }),
+            (path) => path
+        );
+        const shown = (id: string) => {
+            const model = models[parts.find((part) => part.id === id)!.model];
+            const { dialog, settings } = model.made!;
+            const from = dialogs![dialog];
+            const all = (items: ShownItem[]): ShownParameter[] =>
+                items.flatMap((item) =>
+                    item.t === "g" ? all(item.items) : [item]
+                );
+            const values = Object.fromEntries(
+                all(shownItems(from, settings)).map(({ key }) => [
+                    key,
+                    settingOf(from, settings, key)
+                ])
+            );
+            // Each setting is one its dialog takes, and shows
+            for (const [key, value] of Object.entries(settings)) {
+                const { options, tree } = from.parameters[key];
+                if (options) {
+                    expect(options.map((option) => option.value)).toContain(
+                        value
+                    );
+                }
+                if (tree) {
+                    const levels = lookupLevels(tree, value);
+                    expect(levels.map(({ choice }) => choice).join(" > ")).toBe(
+                        value
+                    );
+                }
+            }
+            return values;
+        };
+        expect(shown("Gear")).toMatchObject({
+            teeth: "40",
+            pitch: "CUSTOM",
+            diametralPitch: "20",
+            pressureAngle: "20 deg",
+            helixAngle: "20 deg",
+            hand: "LEFT",
+            hexWidth: "0.5 in"
+        });
+        expect(shown("Pulley")).toMatchObject({
+            pulleyTeeth: "24",
+            customBeltWidth: "0.6 in",
+            flangeSize: "MEDIUM",
+            boreDiameter: "0.3 in"
+        });
+        expect(shown("Tube")).toMatchObject({
+            depth: "6 in",
+            holeStart: "0.75 in"
+        });
+        expect(shown("Shaft")).toMatchObject({ depth: "4 in" });
+        expect(shown("Insert")).toMatchObject({ adapterVendor: "WCP" });
+    });
+
+    it("take any setting of any feature, in its fields where they say it", () => {
+        const parts = {
+            Gear: {
+                shape: "gear",
+                teeth: 40,
+                pitch: 20,
+                thickness: 0.5,
+                material: "aluminum",
+                at: [0, 0, 0]
+            },
+            Screw: { partNumber: "WCP-0252", at: [3, 0, 0] },
+            Sprocket: { feature: "robotSprocket", at: [6, 0, 0] },
+            Plate: { ...plate(), at: [0, 0, 5] }
+        };
+        const path = join(folder, "settings.assembly.json");
+        let text = JSON.stringify(
+            { format: 1, name: "Settings", units: "in", parts },
+            null,
+            4
+        );
+        const set = (
+            entry: keyof typeof parts,
+            set: Record<string, string>
+        ) => {
+            const edit = { file: "", entry, set };
+            text = editedFile(text, path, edit, library, loader.operations);
+            writeFileSync(path, text);
+            const made = loader
+                .load(path)
+                .parts.find(({ id }) => id === entry)!;
+            const file = JSON.parse(text) as { parts: Record<string, object> };
+            return { written: file.parts[entry], name: made.model.name };
+        };
+        expect(set("Gear", { teeth: "50", rootFillet: "THIRD" })).toMatchObject(
+            {
+                written: {
+                    shape: "gear",
+                    teeth: 50,
+                    settings: { rootFillet: "THIRD" }
+                },
+                name: "50t aluminum gear, 20 DP"
+            }
+        );
+        // Not a gear that others mesh with anymore, so it's whatever the feature makes
+        expect(set("Gear", { gearType: "INTERNAL" })).toMatchObject({
+            written: {
+                feature: "robotGear",
+                settings: { teeth: "50", gearType: "INTERNAL" }
+            },
+            name: "50T 20DP Internal Gear"
+        });
+        expect(set("Screw", { length: "IN_1_5" })).toMatchObject({
+            written: {
+                part: "fasteners/screw",
+                choices: { size: "NO_10_32", length: "IN_1_5" }
+            },
+            name: "#10-32 x 1-1/2 in Button Head Screw"
+        });
+        expect(set("Sprocket", { teeth: "22" })).toEqual({
+            written: {
+                ...parts.Sprocket,
+                settings: { teeth: "22" }
+            },
+            name: "22T #25 Sprocket"
+        });
+        expect(
+            set("Plate", { "at:thickness": "12.7 mm" }).written
+        ).toMatchObject({ thickness: 0.5 });
+        expect(() => set("Screw", { length: "IN_99" })).toThrow("IN_99");
     });
 
     /** Between centers for a belt of 80 teeth, around rollers its band adds 0.57 mm to. */

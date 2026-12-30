@@ -4,6 +4,7 @@ import {
     type ConfiguredStudioFields,
     reviveStudio
 } from "../../fs/src/cli/configured-studios.ts";
+import type { Dialog } from "../../fs/src/cli/dialog.ts";
 import type { RenderSource } from "../../fs/src/cli/render-part.ts";
 
 /** What a person can fix, printed without a stack. */
@@ -61,6 +62,24 @@ export interface LibraryPart {
     records: PartRecord[];
 }
 
+/**
+ * The features an assembly's parts can be made by, and their Feature Studios. Any that's placed at a point can be added
+ * here: its dialog and what it makes come from its FeatureScript.
+ */
+export const FEATURES = {
+    robotFrame: "released/frame/robotFrame.fs",
+    robotGear: "released/gear/robotGear.fs",
+    robotNutStrip: "released/nutStrip/robotNutStrip.fs",
+    robotPrintAdapter: "released/printAdapter/robotPrintAdapter.fs",
+    robotPulley: "released/belt/robotPulley.fs",
+    robotShaft: "released/shaft/robotShaft.fs",
+    robotSpacer: "released/spacer/robotSpacer.fs",
+    robotSplineProfile: "released/splineProfile/robotSplineProfile.fs",
+    robotSprocket: "chain/robotSprocket.fs"
+} as const;
+
+export type FeatureName = keyof typeof FEATURES;
+
 /** Every part, and the FeatureScript they build from. */
 export interface PartLibrary extends Pick<
     RenderSource,
@@ -70,6 +89,8 @@ export interface PartLibrary extends Pick<
     version: string;
     /** By id, `<set>/<studio>`. */
     parts: Record<string, LibraryPart>;
+    /** Those of the features an assembly's parts can be made by. */
+    dialogs: Record<FeatureName, Dialog>;
     checks: CheckScripts;
 }
 

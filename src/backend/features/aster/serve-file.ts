@@ -5,7 +5,8 @@ import { CachePolicy, immutableCacheControl } from "../../lib/cache";
 import type { AppContext } from "../../lib/context";
 import { getRequiredParam } from "../teams/guards";
 import { namedExample, openExampleFile } from "./examples";
-import { filesId, filesOf, designFileKey } from "./files";
+import { filesOf } from "./contract";
+import { filesId, designFileKey } from "./files";
 import { requireDesign } from "./guards";
 import { isUsed } from "./versions";
 

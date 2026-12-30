@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { dirname, relative, resolve } from "node:path";
+import type { Dialog } from "../../../fs/src/cli/dialog.ts";
 import { isBattery } from "./electronics.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
@@ -47,6 +48,7 @@ export function toScene(
     const { file, parts, poses, placed, isLeftOut } = assembly;
     const { motion, places } = assembly;
     const models: SceneModel[] = [];
+    const dialogs: Dialog[] = [];
     const indices = new Map<string, number>();
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
     return {
@@ -54,6 +56,7 @@ export function toScene(
         units: file.units,
         poses,
         models,
+        dialogs,
         motion: {
             ...motion,
             poses: Object.fromEntries(
@@ -71,13 +74,17 @@ export function toScene(
             // Copies with connectors or a weight of their own are still one shape
             const key = JSON.stringify([model.key, model.massGrams]);
             const parameters = parametersOf(part);
-            const drawnAs = JSON.stringify([key, parameters]);
+            const drawnAs = JSON.stringify([
+                key,
+                parameters,
+                model.made?.settings
+            ]);
             let index = indices.get(drawnAs);
             if (index === undefined) {
                 index = models.length;
                 indices.set(drawnAs, index);
                 const { name, vendor, partNumber, url, material } = model;
-                const { massGrams } = model;
+                const { massGrams, made } = model;
                 const { page: mesh } = drawnOf(model);
                 models.push({
                     name,
@@ -90,6 +97,13 @@ export function toScene(
                     url,
                     material,
                     massGrams,
+                    ...(made && {
+                        made: {
+                            dialog: placeOf(dialogs, made.dialog),
+                            settings: made.settings,
+                            feature: made.feature
+                        }
+                    }),
                     ...(parameters.length > 0 && { parameters }),
                     bounds: mesh.bounds,
                     mesh
@@ -126,6 +140,11 @@ export function toScene(
             file: fileOf(path)
         }))
     };
+}
+
+function placeOf(dialogs: Dialog[], dialog: Dialog): number {
+    const found = dialogs.indexOf(dialog);
+    return found < 0 ? dialogs.push(dialog) - 1 : found;
 }
 
 function isMoved(place: Place): boolean {

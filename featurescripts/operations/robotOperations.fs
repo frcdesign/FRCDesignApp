@@ -389,7 +389,23 @@ export function opRobotPrintAdapter(context is Context, id is Id, definition is 
 }
 
 /**
- * What a 3D print adapter is called, and how far into a print it goes.
+ * A sketch point at the origin facing up, for a feature to be placed at.
+ */
+export function pointUp(context is Context, id is Id) returns map
+{
+    return { "location" : sketchLocation(context, id + "sketch", XY_PLANE) };
+}
+
+/**
+ * A sketch point at the origin facing along X, with its own X up, for a feature that makes cut stock.
+ */
+export function pointAlongX(context is Context, id is Id) returns map
+{
+    return { "location" : sketchLocation(context, id + "sketch", plane(vector(0, 0, 0) * meter, X_DIRECTION, Z_DIRECTION)) };
+}
+
+/**
+ * What a 3D print adapter is called, how far into a print it goes, and Robot print adapter's choice of it.
  */
 export function printAdapterInfo(partNumber is string) returns map
 {
@@ -399,14 +415,27 @@ export function printAdapterInfo(partNumber is string) returns map
             "partNumber" : adapter.partNumber,
             "url" : adapter.url,
             "vendor" : adapter.vendor,
-            "pocket" : getPocketDepth(mergeMaps(choice, { "useBoss" : true }))
+            "pocket" : getPocketDepth(mergeMaps(choice, { "useBoss" : true })),
+            "choice" : choice
         };
+}
+
+/**
+ * The part number of every 3D print adapter.
+ */
+export function printAdapterNumbers() returns array
+{
+    var numbers = [];
+    for (var adapters in values(PRINT_ADAPTERS))
+    {
+        numbers = concatenateArrays([numbers, mapArray(values(adapters), adapter => adapter.partNumber)]);
+    }
+    return numbers;
 }
 
 /** Robot print adapter's choice of the adapter sold as `partNumber`. */
 function printAdapterChoice(partNumber is string) returns map
 {
-    var numbers = [];
     for (var vendor, adapters in PRINT_ADAPTERS)
     {
         for (var value, adapter in adapters)
@@ -415,10 +444,9 @@ function printAdapterChoice(partNumber is string) returns map
             {
                 return { "adapterVendor" : vendor, (PRINT_ADAPTER_PARAMETERS[vendor]) : value };
             }
-            numbers = append(numbers, adapter.partNumber);
         }
     }
-    throw regenError("No 3D print adapter is sold as " ~ partNumber ~ ". There are " ~ join(numbers, ", ") ~ ".");
+    throw regenError("No 3D print adapter is sold as " ~ partNumber ~ ". There are " ~ join(printAdapterNumbers(), ", ") ~ ".");
 }
 
 /** A sketch point at `plane`'s origin, for a feature to go on. */

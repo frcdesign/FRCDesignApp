@@ -17,6 +17,7 @@ export async function toDesignOut(
     return {
         ...toSummary(design, team.first),
         documents: design.manifest?.documents ?? [],
+        checking: design.manifest?.checking,
         canComment: isMember,
         version: isMember
             ? (await findVersion(db, design.id))?.number

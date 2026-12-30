@@ -32,11 +32,13 @@ import type {
     CommentView,
     PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
-import type {
-    Finding,
-    Report
+import {
+    labelOf,
+    type Finding,
+    type Report
 } from "../../../../../skill/src/assembly/report.ts";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
+import { madeDialog } from "../made-dialog";
 import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
 import type {
     AssemblyDocument,
@@ -60,6 +62,7 @@ import {
     instanceTree,
     rowsWithin
 } from "../instance-tree";
+import { type PartEditor, placeOf } from "../part-editor";
 import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import styles from "./assembly-viewer.module.css";
@@ -97,6 +100,8 @@ interface AssemblyViewerProps {
     comments?: CommentStore;
     /** None where there's nothing to compare it with. */
     versions?: VersionsShown;
+    /** None for whoever can only look. */
+    editor?: PartEditor;
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
 }
@@ -133,6 +138,7 @@ type Look =
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
+    const { editor } = props;
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
     const isTouchscreen = useIsTouchscreen();
@@ -237,7 +243,20 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const picked = parts.filter((part) => selected.has(part.id));
     const isOneModel = new Set(picked.map(({ model }) => model)).size === 1;
     const model = isOneModel ? scene.models[picked[0].model] : undefined;
-    const parameters = model?.parameters;
+    // What's being edited is shown as it would be, and its dialog says what it is
+    const savedScene = editor?.saved ?? scene;
+    const savedPart =
+        isOneModel && savedScene.parts.find(({ id }) => id === picked[0].id);
+    const savedModel = savedPart && savedScene.models[savedPart.model];
+    const made = useMemo(
+        () =>
+            savedPart && savedModel
+                ? madeDialog(savedScene, savedModel, labelOf(savedPart.entry))
+                : undefined,
+        [savedScene, savedPart, savedModel]
+    );
+    const isOneEntry = new Set(picked.map(({ entry }) => entry)).size === 1;
+    const partEditor = isOneEntry ? editor : undefined;
     const ends =
         isMeasuring && measured.scene === scene && measured.pose === pose
             ? measured.ends
@@ -251,6 +270,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         const chosen = new Set(ids);
         setSelected(chosen);
         setIsGhosted(false);
+        if (isShowingParameters) editor?.preview(undefined);
         if (chosen.size === 0) setIsShowingParameters(false);
     };
     const toggle = (ids: string[]) => {
@@ -464,12 +484,20 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const showParameters = () => {
         setMeasuring(false);
         setIsShowingParameters(true);
+        partEditor?.start();
     };
+    const closeParameters = () => {
+        setIsShowingParameters(false);
+        editor?.preview(undefined);
+    };
+    const editedPlace = picked.length
+        ? placeOf(savedScene, file, picked[0])
+        : { file, entry: "" };
     const hasParametersOpen =
         isShowingParameters &&
         !isMeasuring &&
         !(isPhone && isCommenting) &&
-        parameters !== undefined;
+        made !== undefined;
     const partMenuItems = (
         assemblies: SceneAssembly[],
         onComment: (() => void) | undefined
@@ -483,7 +511,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             onHide={hide}
             onIsolate={isolate}
             onZoom={zoom}
-            onShowParameters={parameters && showParameters}
+            onShowParameters={made && showParameters}
+            canEdit={partEditor !== undefined}
             onComment={onComment}
         />
     );
@@ -877,10 +906,31 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             )}
                             {hasParametersOpen && (
                                 <ParametersWindow
+                                    // One part's choices aren't another's
+                                    key={picked[0].entry}
                                     name={model!.name}
-                                    parameters={parameters}
+                                    dialog={made.dialog}
+                                    made={made.settings}
                                     units={units}
-                                    onClose={() =>
+                                    editing={
+                                        partEditor && {
+                                            ...partEditor,
+                                            onChange: (set) =>
+                                                partEditor.preview(
+                                                    set && {
+                                                        ...editedPlace,
+                                                        set
+                                                    }
+                                                ),
+                                            onSave: (set) =>
+                                                partEditor.save({
+                                                    ...editedPlace,
+                                                    set
+                                                })
+                                        }
+                                    }
+                                    onClose={closeParameters}
+                                    onSaved={() =>
                                         setIsShowingParameters(false)
                                     }
                                 />

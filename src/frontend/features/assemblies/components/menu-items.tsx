@@ -37,6 +37,8 @@ interface PartMenuItemsProps {
     onZoom: () => void;
     /** None where nothing's known of how they were made. */
     onShowParameters?: () => void;
+    /** Whether those can be changed. */
+    canEdit: boolean;
     /** None where comments can't be kept. */
     onComment?: () => void;
 }
@@ -45,7 +47,7 @@ interface PartMenuItemsProps {
 export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
     const { parts, picked, hidden, assemblies, onSelect } = props;
     const { onHide, onIsolate, onZoom } = props;
-    const { onShowParameters, onComment } = props;
+    const { onShowParameters, canEdit, onComment } = props;
     const [openId, setOpenId] = useState<string>();
     const ids = [...picked];
     const around = assemblies
@@ -76,7 +78,9 @@ export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
                     }
                     onClick={onShowParameters}
                 >
-                    {m.assemblyViewerShowParameters()}
+                    {canEdit
+                        ? m.assemblyViewerEditParameters()
+                        : m.assemblyViewerShowParameters()}
                 </Menu.Item>
             )}
             {onComment && <CommentItem onComment={onComment} />}

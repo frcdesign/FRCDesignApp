@@ -13,8 +13,11 @@ a robot or a proposal for one a design.
 ## Invariants
 
 - The server never builds, draws or checks an assembly, or opens a published
-  file. The command does all of it on the computer it runs on, and sends the
-  finished scenes, reports and picture, with the files they were made from.
+  file. The command does all of it on the computer it runs on, or the browser of
+  whoever edits a part, and sends the finished scenes, reports and picture, with the
+  files they were made from.
+- The browser makes what the command would from the same files, with the same engine
+  (`skill/src/assembly/robot-files.ts` is both's), so either can go on from the other.
 - Only a member of a team ([teams.md](./teams.md)) adds a robot, and it's the
   team's. Its creator, while on the team, and the team's admins change it.
 - The example robots come with the app: `npm run build` makes them from the
@@ -29,14 +32,20 @@ a robot or a proposal for one a design.
   that isn't an example is refused the same whether or not it exists.
 - An upload key publishes to its one robot and does nothing else: it reads
   nothing back, and changes neither name nor sharing. Only its hash is kept.
-- Each publish makes a version, numbered from 1 and never again. A version's
-  design never changes, only its name. The newest is the one shown, and the only
+- Each publish, and each edit that's saved, makes a version, numbered from 1 and never
+  again. A version's design never changes, only its name. One saved before it was checked
+  takes its reports once, and shows the last ones until then. The newest is the one shown, and the only
   one that can't be deleted. Restoring one makes a new version of it.
 - Nothing deletes a version but someone who can change the robot, asking for that
   one. A robot with too many, or too much in them, is refused a new one.
 - A publish by an agent names the version its files came from, and is refused if a
-  newer one was made from other files, so nobody's work is replaced unseen.
-- A robot's versions, and the files it's designed in, are its team's alone, however
+  newer one was made from other files, so nobody's work is replaced unseen. So does a
+  part's edit.
+- An edit changes only what was set in one part's dialog. One that can't be built is
+  never saved.
+- A new version is told to every open page of its robot by the robot's id alone, and each
+  asks for it as itself, so a push never says more than its viewer can see.
+- A robot's versions, the files it's designed in and its built parts are its team's alone, however
   the robot is shared. Only what's drawn is public, and only the newest.
 - A design file's path stays inside the folder it's pulled to. Both the server and
   the command check it.
@@ -108,6 +117,18 @@ a robot or a proposal for one a design.
   oldest, is so that no design goes without someone deciding it.
 - **A late publish is refused, not merged.** Two changes to one mechanism can each
   be right and not fit together, which only building it again finds.
+- **A part's edit that's late is made again.** Unlike a publish it says what was changed,
+  so the browser makes it over the newer version, builds that, and saves it. Two people's
+  edits both stay, but for the same setting, where the later wins.
+- **An edit is seen by others once it's saved**, and by whoever makes it at once. Half a
+  change isn't a design to check or go back to.
+- **Built where it's edited.** The engine is already in the browser for the
+  generated parts, and a Worker hasn't the memory or time for a robot.
+- **Built parts are kept with the robot**, solids and all, since building a robot's
+  takes minutes. Only the edited part is built, so it's ready to edit in a second. One
+  published without them is built whole the first time it's edited.
+- **Checked after it's saved**, in a worker of its own, since checking a whole robot takes
+  half a minute. If the page closes first, the next one opened to edit it checks it.
 - **A file no version needs is kept for an hour**, so a publish under way keeps what
   it has sent.
 - **Versions are compared where they're shown**, by the browser or the command,

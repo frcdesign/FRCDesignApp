@@ -15,6 +15,8 @@ import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
 import { agentKeys } from "../agents/schema";
 import {
     type AgentRobotsOut,
+    type CheckedIn,
+    type EditIn,
     exampleFilePath,
     EXAMPLES_PATH,
     type ComparedVersionsOut,
@@ -30,10 +32,11 @@ import {
     type DesignVersion,
     type DesignVersionOut,
     type DesignVersionsOut,
+    filesOf,
     type UploadKeyOut
 } from "./contract";
 import { listComments } from "./comments";
-import { filesOf, listFiles } from "./files";
+import { listFiles } from "./files";
 import { WORKING_MINUTES } from "../../../../skill/src/assembly/comment.ts";
 import { designCommentMessages, designComments, designs } from "./schema";
 
@@ -676,6 +679,94 @@ async function commentsFor(userId: string, id: string) {
     const { comments }: DesignCommentsOut = await response.json();
     return comments;
 }
+
+describe("editing", () => {
+    /** Saves a scene over a version, as the robot's page does. */
+    const edit = async (
+        userId: string,
+        id: string,
+        base: number,
+        scene: string,
+        checking?: DesignManifest["checking"]
+    ) => {
+        const store = async (bytes: Uint8Array<ArrayBuffer>) => {
+            const hash = await hashOf(bytes);
+            await as(userId).request(
+                `/api/designs/${id}/edit/files/${hash}`,
+                {
+                    method: "PUT",
+                    body: bytes,
+                    headers: { "Content-Length": String(bytes.length) }
+                },
+                env
+            );
+            return hash;
+        };
+        const { manifest, source } = await versionOf(id, base);
+        const [document] = manifest.documents;
+        return post(userId, `/designs/${id}/edit/publish`, {
+            ...manifest,
+            documents: [{ ...document, scene: await store(bytesOf(scene)) }],
+            checking,
+            source: {
+                ...source!,
+                files: { "Robot.yaml": await store(bytesOf(`${scene} file`)) },
+                built: [await store(bytesOf(`${scene} parts`))]
+            },
+            base
+        } satisfies EditIn);
+    };
+
+    it("makes a version, for whoever can change the robot", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey, "one");
+        expect((await edit("member", id, 1, "two")).status).toBe(403);
+        expect((await edit("maker", id, 1, "two")).status).toBe(200);
+        expect(await versionsOf(id)).toHaveLength(2);
+        const { source } = await versionOf(id, 2);
+        // Its built parts are its team's alone, as its files are
+        const path = `/designs/${id}/packs/${source!.built![0]}`;
+        await settings("maker", id, { isPublic: true });
+        expect(await status("member", path)).toBe(200);
+        expect(await status("outsider", path)).toBe(404);
+        expect(loggedEvents().map(({ type }) => type)).toContain(
+            EventType.ASTER_EDIT
+        );
+    });
+
+    it("loses none of two made at once: the later is refused, to be made again over it", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey, "one");
+        const results = await Promise.all([
+            edit("maker", id, 1, "two"),
+            edit("admin", id, 1, "three")
+        ]);
+        expect(results.map(({ status }) => status).sort()).toEqual([200, 409]);
+        expect((await edit("admin", id, 2, "three")).status).toBe(200);
+    });
+
+    it("takes the reports it was saved without, once", async () => {
+        const { id, uploadKey } = await create();
+        await publish(uploadKey, "one");
+        const since = new Date().toISOString();
+        await edit("maker", id, 1, "two", { since, files: ["Robot.yaml"] });
+        const { manifest } = await versionOf(id, 2);
+        const report = manifest.documents[0].scene;
+        const send = (version: number) =>
+            post("maker", `/designs/${id}/edit/reports`, {
+                version,
+                reports: { "Robot.yaml": report }
+            } satisfies CheckedIn);
+        expect((await send(1)).status).toBe(409);
+        expect((await send(2)).status).toBe(204);
+        expect((await send(2)).status).toBe(409);
+        const checked = await versionOf(id, 2);
+        expect(checked.documents[0].report).toBe(report);
+        expect(checked.manifest.checking).toBeUndefined();
+        const [row] = await db.select().from(designs).where(eq(designs.id, id));
+        expect(row.manifest).toEqual(checked.manifest);
+    });
+});
 
 describe("comments", () => {
     const comment = { file: "Robot.yaml", text: "Move it", parts: ["Plate"] };

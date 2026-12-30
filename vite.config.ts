@@ -6,6 +6,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { fileURLToPath } from "url";
 import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
+import { nodeInBrowser } from "./scripts/node-in-browser";
 
 const srcPath = (dir: string) =>
     fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
@@ -19,9 +20,9 @@ export const alias = {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
     resolve: { alias },
-    // The generated-parts renderer worker is a module, as `worker-client.ts`
-    // starts it.
-    worker: { format: "es" },
+    // Workers are modules, as `worker-client.ts` starts them, and built apart
+    // from the page's plugins.
+    worker: { format: "es", plugins: () => [nodeInBrowser()] },
     define: {
         // Actions sets it on every deploy; see `getUrl` in `api-client.ts`.
         "import.meta.env.VITE_BUILD_ID": JSON.stringify(
@@ -52,6 +53,7 @@ export default defineConfig(({ mode }) => ({
         }),
         react(),
         featureScriptsBundle(),
+        nodeInBrowser(),
         cloudflare()
     ],
     server: {

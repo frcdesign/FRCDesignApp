@@ -544,6 +544,7 @@ describe("versions", () => {
     it("show an earlier robot without its comments, and the way back", async () => {
         mocks.apiGet.mockResolvedValueOnce({
             ...versions[1],
+            manifest: {},
             documents: [
                 { file: "a.json", name: "Robot", scene: "old", report: "r" }
             ]

@@ -34,6 +34,7 @@ import {
     dragAction,
     wheelZoomsInToward
 } from "../mouse-controls";
+import type { PartEditor } from "../part-editor";
 import { AssemblyViewer } from "./assembly-viewer";
 import { DrawingEditor } from "./drawing-editor";
 import { MeasureWindow } from "./measure-window";
@@ -57,7 +58,8 @@ function show(
     findings: Finding[] | undefined,
     comments?: CommentStore,
     rest?: Partial<Pick<AssemblyScene, "limits" | "poses" | "motion">>,
-    team?: Pick<Report, "off" | "guides">
+    team?: Pick<Report, "off" | "guides">,
+    editor?: Omit<PartEditor, "saved">
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
@@ -71,7 +73,11 @@ function show(
                 massGrams: 453.59237,
                 mesh,
                 parameters: [
-                    { field: "thickness", value: { meters: 0.00635 } },
+                    {
+                        field: "thickness",
+                        value: { meters: 0.00635 },
+                        at: "thickness"
+                    },
                     {
                         field: "pattern",
                         value: { option: "truss" },
@@ -139,6 +145,7 @@ function show(
             ]}
             onOpen={onOpen}
             comments={comments}
+            editor={editor && { ...editor, saved: scene }}
         />
     );
     return onOpen;
@@ -402,19 +409,59 @@ it("shows what a part was made with, where that's known", async () => {
     show([]);
     expand("Drivetrain");
     await choose("Plate", "Show parameters");
-    const shown = await screen.findByText("Parameters");
-    const beside = (label: string) =>
-        screen.getByText(label).nextElementSibling?.textContent;
-    expect(beside("Thickness")).toBe("0.25 in");
-    expect(beside("Pattern")).toBe("Truss");
-    expect(beside("0.159 in, #10-32 tap")).toBe("×3");
+    const thickness = await screen.findByDisplayValue("0.25 in");
+    expect(thickness).toHaveProperty("readOnly", true);
+    expect(screen.getByDisplayValue("Truss")).toBeTruthy();
+    expect(screen.getByText("0.159 in, #10-32 tap")).toBeTruthy();
+    expect(screen.queryByText("Save")).toBeNull();
     expand("Arm");
     fireEvent.contextMenu(row("Screws"));
     await screen.findByRole("menuitem", { name: "Isolate" });
-    expect(shown.isConnected).toBe(false);
+    expect(thickness.isConnected).toBe(false);
     expect(
         screen.queryByRole("menuitem", { name: "Show parameters" })
     ).toBeNull();
+});
+
+it("edits a part, showing it as it's set until it's saved or let go of", async () => {
+    const editor = {
+        start: vi.fn(),
+        preview: vi.fn(),
+        isBuilding: false,
+        isSaving: false,
+        save: vi.fn(() => Promise.resolve(true))
+    };
+    show([], undefined, undefined, undefined, editor);
+    expand("Drivetrain");
+    await choose("Plate", "Edit parameters");
+    expect(editor.start).toHaveBeenCalled();
+    const type = async (text: string, over = "0.25 in") => {
+        const input = await screen.findByDisplayValue(over);
+        fireEvent.change(input, { target: { value: text } });
+        fireEvent.blur(input);
+    };
+    const edit = {
+        file: "robot.assembly.json",
+        entry: "Plate",
+        set: { "at:thickness": "0.375 in" }
+    };
+    await type("20");
+    expect(editor.preview).toHaveBeenLastCalledWith({
+        ...edit,
+        set: { "at:thickness": "20 in" }
+    });
+    await type("1/4 + 1/8", "20 in");
+    expect(editor.preview).toHaveBeenLastCalledWith(edit);
+    fireEvent.click(screen.getByText("Save"));
+    await waitFor(() => expect(screen.queryByText("Save")).toBeNull());
+    expect(editor.save).toHaveBeenCalledWith(edit);
+    // It stays as it was set until the saved robot has come
+    expect(editor.preview).toHaveBeenLastCalledWith(edit);
+
+    await choose("Plate", "Edit parameters");
+    await type("1/2");
+    fireEvent.keyDown(document.body, { key: " " });
+    expect(editor.preview).toHaveBeenLastCalledWith(undefined);
 });
 
 it("leaves out of its menu what there's nothing to do with", async () => {

@@ -1,5 +1,5 @@
 /**
- * Builds Aster's example robots into `public/`, for the app to serve; see
+ * Builds Aster's example robots, and the parts library that browsers edit robots with, into `public/`, for the app to serve; see
  * docs/architecture/aster.md. Calls no Onshape.
  *
  *     npm run aster:examples
@@ -14,6 +14,7 @@ import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
+    LIBRARY_PATH,
     type DesignExample
 } from "../src/backend/features/aster/contract.ts";
 
@@ -39,12 +40,15 @@ const library = await partLibrary(root, "examples");
 rmSync(folder, { recursive: true, force: true });
 mkdirSync(folder, { recursive: true });
 
+writeFileSync(inPublic(LIBRARY_PATH), JSON.stringify(library));
 const examples = EXAMPLES.map(({ id, name, file }): DesignExample => {
-    const { files, manifest } = buildRobot(
+    const { files, manifest, built } = buildRobot(
         new Loader(library),
         join(root, file)
     );
-    for (const [hash, bytes] of files) {
+    for (const [hash, bytes] of files.byHash) {
+        // Nobody edits one
+        if (built.includes(hash)) continue;
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
     return { id, name, manifest };

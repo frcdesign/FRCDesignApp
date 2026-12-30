@@ -1,138 +1,138 @@
-import { Accordion, ScrollArea, Text } from "@mantine/core";
-import { CheckSquareIcon, SquareIcon } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
+import {
+    ActionIcon,
+    Button,
+    Group,
+    Loader,
+    ScrollArea,
+    Text,
+    Tooltip
+} from "@mantine/core";
+import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
+import { type ReactNode, useMemo, useState } from "react";
 import type {
-    AssemblyScene,
-    ParameterValue,
-    SceneParameter
-} from "../../../../../skill/src/assembly/scene.ts";
-import { FontWeight, IconSize } from "../../../lib/style-constants";
+    Dialog,
+    DialogSettings
+} from "../../../../../fs/src/cli/dialog.ts";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import { Callout } from "../../../components/callout";
+import { Status } from "../../../lib/status";
+import {
+    FontWeight,
+    IconSize,
+    StatusColor
+} from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { enteredLength, parameterName, parameterText } from "../parameter-text";
-import styles from "./parameters-window.module.css";
+import { changedSettings, type PartEditor } from "../part-editor";
+import { ParameterRows } from "./parameter-rows";
 import { ViewerWindow } from "./viewer-window";
 
 interface ParametersWindowProps {
     /** Of what was made. */
     name: string;
-    parameters: readonly SceneParameter[];
+    dialog: Dialog;
+    /** Those it was made with. */
+    made: DialogSettings;
     units: AssemblyScene["units"];
+    /** Absent for whoever can only look. */
+    editing?: Pick<PartEditor, "isBuilding" | "isSaving" | "error"> & {
+        /** Shows what's set, or what's saved where nothing is. */
+        onChange: (set: DialogSettings | undefined) => void;
+        onSave: (set: DialogSettings) => Promise<boolean>;
+    };
     onClose: () => void;
+    onSaved: () => void;
 }
 
-/** What a part was made with, laid out as Onshape's feature dialog is. */
+/** What a part was made with, which whoever can change the robot sets here. */
 export function ParametersWindow(props: ParametersWindowProps): ReactNode {
-    const { name, parameters, units, onClose } = props;
-    const groups = Map.groupBy(parameters, groupOf);
-    const rowsOf = (group: string | undefined) =>
-        groups
-            .get(group)
-            ?.map((parameter) => (
-                <ParameterRow
-                    key={JSON.stringify(parameter)}
-                    parameter={parameter}
-                    units={units}
-                />
-            ));
-    const titles = [...groups.keys()].filter((group) => group !== undefined);
+    const { name, dialog, made, units, editing } = props;
+    const { onClose, onSaved } = props;
+    /** Only what was changed, as someone else can save the rest meanwhile. */
+    const [changes, setChanges] = useState<DialogSettings>({});
+    const locked = useMemo(() => readOnly(dialog), [dialog]);
+    const isChanged = Object.keys(changes).length > 0;
+    const change = (settings: DialogSettings) => {
+        const next = changedSettings(dialog, made, settings, units);
+        setChanges(next);
+        editing?.onChange(Object.keys(next).length > 0 ? next : undefined);
+    };
+    const save = async () => {
+        if (await editing?.onSave(changes)) onSaved();
+    };
     return (
         <ViewerWindow
             name="parameters"
-            width="20rem"
-            // Beside the list, as Onshape's dialog is
+            width="22rem"
+            // Beside the list, as Onshape's dialogs are
             initialPlace={{ top: 112, left: 400 }}
             title={
                 <div>
-                    <Text fw={FontWeight.SEMI_BOLD}>
-                        {m.assemblyViewerParameters()}
-                    </Text>
-                    <Text fz="sm" lineClamp={2}>
-                        {name}
-                    </Text>
+                    <Text fw={FontWeight.SEMI_BOLD}>{dialog.title}</Text>
+                    {name !== dialog.title && (
+                        <Text fz="sm" c={StatusColor.DIMMED} lineClamp={2}>
+                            {name}
+                        </Text>
+                    )}
                 </div>
+            }
+            actions={
+                <>
+                    {editing?.isBuilding && <Loader size="xs" />}
+                    {isChanged && (
+                        <Tooltip label={m.assemblyViewerResetParameters()}>
+                            <ActionIcon
+                                variant="subtle"
+                                color={StatusColor.NEUTRAL}
+                                onClick={() => change(made)}
+                            >
+                                <ArrowCounterClockwiseIcon
+                                    size={IconSize.SMALL}
+                                />
+                            </ActionIcon>
+                        </Tooltip>
+                    )}
+                </>
             }
             onClose={onClose}
         >
-            <ScrollArea.Autosize mah="50dvh" type="auto">
-                {groups.has(undefined) && (
-                    <div className={styles.rows}>{rowsOf(undefined)}</div>
-                )}
-                <Accordion
-                    // Starts again with everything open for another part
-                    key={titles.join()}
-                    multiple
-                    defaultValue={titles}
-                    chevronPosition="left"
-                    classNames={{
-                        control: styles.group,
-                        label: styles.groupLabel,
-                        content: styles.rows
-                    }}
-                >
-                    {titles.map((title) => (
-                        <Accordion.Item key={title} value={title}>
-                            <Accordion.Control>{title}</Accordion.Control>
-                            <Accordion.Panel>{rowsOf(title)}</Accordion.Panel>
-                        </Accordion.Item>
-                    ))}
-                </Accordion>
+            <ScrollArea.Autosize mah="55dvh" type="auto" px="sm" pb="sm">
+                <ParameterRows
+                    dialog={editing ? dialog : locked}
+                    settings={{ ...made, ...changes }}
+                    units={units}
+                    onChange={change}
+                />
             </ScrollArea.Autosize>
+            {editing && (
+                <Group p="sm" pt={0} gap="xs" justify="flex-end">
+                    {editing.error && (
+                        <Callout status={Status.ERROR} text={editing.error} />
+                    )}
+                    <Button
+                        size="xs"
+                        disabled={!isChanged}
+                        loading={editing.isSaving}
+                        onClick={() => void save()}
+                    >
+                        {m.assemblyViewerSaveParameters()}
+                    </Button>
+                </Group>
+            )}
         </ViewerWindow>
     );
 }
 
-function groupOf(parameter: SceneParameter): string | undefined {
-    if ("hole" in parameter) return m.assemblyViewerGroupHoles();
-    const group = "group" in parameter ? parameter.group : undefined;
-    if (group === undefined) return undefined;
-    return group === "lightening"
-        ? m.assemblyViewerGroupLightening()
-        : m.assemblyViewerGroupLayer({ number: group.layer });
-}
-
-interface ParameterRowProps {
-    parameter: SceneParameter;
-    units: AssemblyScene["units"];
-}
-
-function ParameterRow(props: ParameterRowProps): ReactNode {
-    const { parameter, units } = props;
-    if ("hole" in parameter) {
-        const { meters, tap, count } = parameter.hole;
-        const diameter = enteredLength(meters, units);
-        return (
-            <div className={styles.row}>
-                <span>
-                    {tap
-                        ? m.assemblyViewerTappedHole({ diameter, tap })
-                        : diameter}
-                </span>
-                <span className={styles.value}>
-                    {m.assemblyViewerHoleCount({ count })}
-                </span>
-            </div>
-        );
-    }
-    const label =
-        "field" in parameter ? parameterName(parameter.field) : parameter.name;
-    return (
-        <div className={styles.row}>
-            <span>{label}</span>
-            <ParameterField value={parameter.value} units={units} />
-        </div>
-    );
-}
-
-interface ParameterFieldProps {
-    value: ParameterValue;
-    units: AssemblyScene["units"];
-}
-
-function ParameterField(props: ParameterFieldProps): ReactNode {
-    const { value, units } = props;
-    if ("isOn" in value) {
-        const Icon = value.isOn ? CheckSquareIcon : SquareIcon;
-        return <Icon size={IconSize.SMALL} />;
-    }
-    return <span className={styles.value}>{parameterText(value, units)}</span>;
+function readOnly({ parameters, ...dialog }: Dialog): Dialog {
+    return {
+        ...dialog,
+        parameters: Object.fromEntries(
+            Object.entries(parameters).map(([key, parameter]) => [
+                key,
+                {
+                    ...parameter,
+                    hints: [...(parameter.hints ?? []), "READ_ONLY"]
+                }
+            ])
+        )
+    };
 }

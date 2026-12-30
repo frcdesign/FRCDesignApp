@@ -37,6 +37,7 @@ export function posedMesh(
         if (isLeftOut(part, pose)) return;
         const { model } = part;
         const { mesh } = drawnOf(model);
+        if (!mesh) throw new Error(`${model.key} was built before`);
         const at = frames[i];
         const inMeters: Frame = {
             ...at,

@@ -1,11 +1,19 @@
-import { geometryModel } from "../../../fs/src/eval/geometry.ts";
+import {
+    type GeometryModel,
+    geometryModel
+} from "../../../fs/src/eval/geometry.ts";
 import {
     type Evaluator,
     FSError,
     toPython
 } from "../../../fs/src/eval/index.ts";
 import type { Solids } from "../../../fs/src/eval/solids.ts";
-import { PartsError } from "../library.ts";
+import { BuildError } from "../../../fs/src/eval/build-part.ts";
+import type { DialogSettings } from "../../../fs/src/cli/dialog.ts";
+import { runFeature } from "../../../fs/src/cli/run-feature.ts";
+import { UiError } from "../../../fs/src/cli/ui.ts";
+import type { Project } from "../../../fs/src/lsp/project.ts";
+import { FEATURES, type FeatureName, PartsError } from "../library.ts";
 
 /** The FeatureScript these call, from the repo root. */
 export const OPERATIONS = "featurescripts/operations/robotOperations.fs";
@@ -98,6 +106,8 @@ export interface PrintAdapter {
     url?: string;
     /** How far into a print it goes, in millimeters. */
     pocket: number;
+    /** Its feature's parameters choosing it. */
+    choice: Record<string, string>;
 }
 
 /** Tube, shaft or nut strip sold by the length, which Robot frame, Robot shaft or Robot nut strip builds. */
@@ -183,9 +193,17 @@ export interface Lightening {
     corner: number;
 }
 
+/** Those whose parts run along X, as an assembly's tubes do. */
+const LENGTHS: readonly FeatureName[] = ["robotFrame", "robotNutStrip"];
+
+export function isLength(feature: FeatureName): boolean {
+    return LENGTHS.includes(feature);
+}
+
 /** What the features build, by plain numbers. */
 export class Operations {
     private stocks?: Stock[];
+    private project?: Project;
 
     constructor(private readonly evaluator: Evaluator) {}
 
@@ -273,6 +291,33 @@ export class Operations {
         };
         walk(toPython(this.eval(table), "millimeter"), {});
         return found;
+    }
+
+    /**
+     * Runs a feature as someone using it would, with these set in its dialog, at a point at the origin. The caller
+     * disposes of what it makes.
+     */
+    feature(name: FeatureName, settings: DialogSettings): GeometryModel {
+        const { config, files } = this.evaluator;
+        this.project ??= config.project(files);
+        try {
+            return runFeature(
+                this.project,
+                this.evaluator,
+                `${config.codeDir}/${FEATURES[name]}`,
+                {
+                    feature: name,
+                    choices: new Map(Object.entries(settings)),
+                    scene: this.evaluator.module(`/${OPERATIONS}`),
+                    sceneName: isLength(name) ? "pointAlongX" : "pointUp"
+                }
+            ).model;
+        } catch (error) {
+            if (error instanceof BuildError || error instanceof UiError) {
+                throw new PartsError(error.message);
+            }
+            throw error;
+        }
     }
 
     /** How a belt's or chain's band sits on its pitch line. */
@@ -378,12 +423,31 @@ export class Operations {
         return toPython(lengths, "millimeter") as number[];
     }
 
+    /** Every 3D print adapter's part number. */
+    adapters(): string[] {
+        return toPython(
+            this.eval("printAdapterNumbers()"),
+            "millimeter"
+        ) as string[];
+    }
+
     adapterSold(partNumber: string): PrintAdapter {
         const info = toPython(
             this.eval(`printAdapterInfo(${JSON.stringify(partNumber)})`),
             "millimeter"
-        ) as PrintAdapter;
-        return { ...info, url: info.url ?? undefined };
+        ) as Omit<PrintAdapter, "choice"> & {
+            choice: Record<string, { name: string }>;
+        };
+        return {
+            ...info,
+            url: info.url ?? undefined,
+            choice: Object.fromEntries(
+                Object.entries(info.choice).map(([key, { name }]) => [
+                    key,
+                    name
+                ])
+            )
+        };
     }
 
     /** A 3D print adapter up from the XY plane. */

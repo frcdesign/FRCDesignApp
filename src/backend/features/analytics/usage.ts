@@ -38,6 +38,8 @@ export enum EventType {
     ASTER_COMMENT = "aster_comment",
     /** A hosted robot's version saved, restored or named. Not a use. */
     ASTER_VERSION = "aster_version",
+    /** A part edited in its dialog on a hosted robot's page, and saved. Not a use. */
+    ASTER_EDIT = "aster_edit",
     /** Two of a hosted robot's versions compared, by a person or their AI agent. Not a use. */
     ASTER_COMPARE = "aster_compare",
     /** A proposal for a hosted robot made by an AI agent, closed or reopened. Not a use. */

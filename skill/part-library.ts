@@ -1,16 +1,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { loadConfig } from "../fs/src/cli/config.ts";
+import { featureDialog } from "../fs/src/cli/live-dialog.ts";
 import { offlinePartSet } from "../fs/src/cli/parts.ts";
 import { sourcesOf } from "../fs/src/cli/render-source.ts";
 import { nodeFiles } from "../fs/src/util/node-files.ts";
 import { OPERATIONS } from "./src/assembly/operations.ts";
-import type {
-    CheckScripts,
-    Electrical,
-    LibraryPart,
-    PartLibrary,
-    PartRecord
+import {
+    type CheckScripts,
+    type Electrical,
+    FEATURES,
+    type LibraryPart,
+    type PartLibrary,
+    type PartRecord
 } from "./src/library.ts";
 
 /** The checkout's part sets (or those named), as `fs release` would release them. Calls no Onshape. */
@@ -21,7 +23,10 @@ export async function partLibrary(
 ): Promise<PartLibrary> {
     const config = loadConfig(nodeFiles, root);
     const parts: Record<string, LibraryPart> = {};
-    const { files, ...folders } = await sourcesOf(config, OPERATIONS);
+    const { files, ...folders } = await sourcesOf(config, [
+        OPERATIONS,
+        ...Object.values(FEATURES).map((path) => `featurescripts/${path}`)
+    ]);
     for (const partSet of config.parts) {
         if (sets && !sets.includes(partSet.name)) continue;
         const { studios, catalog, renderSource } = await offlinePartSet(
@@ -45,11 +50,24 @@ export async function partLibrary(
             };
         }
     }
+    const project = config.project(nodeFiles);
+    const dialogs = Object.fromEntries(
+        Object.entries(FEATURES).map(([name, path]) => [
+            name,
+            featureDialog(
+                project,
+                config.stdDir,
+                `${config.codeDir}/${path}`,
+                name
+            )
+        ])
+    ) as PartLibrary["dialogs"];
     return {
         version,
         ...folders,
         files,
         parts,
+        dialogs,
         checks: checkScripts(join(root, "skill/checks"))
     };
 }

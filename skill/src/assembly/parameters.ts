@@ -1,7 +1,3 @@
-import {
-    type ConfiguredStudio,
-    inputShows
-} from "../../../fs/src/cli/configured-studios.ts";
 import type { PartEntry, Units } from "./file.ts";
 import type { Part } from "./load.ts";
 import type {
@@ -18,27 +14,8 @@ type Value = ParameterValue | undefined;
 type Rows = Partial<Record<ParameterField, Value>>;
 type FieldParameter = Extract<SceneParameter, { field: string }>;
 
-/** A library part's inputs that show, by the names Onshape shows, in its order. */
-export function chosenParameters(
-    { inputs }: Pick<ConfiguredStudio, "inputs">,
-    choices: Readonly<Record<string, string>>
-): SceneParameter[] {
-    return inputs.flatMap((input) => {
-        const { id, name, kind, options } = input;
-        const choice = choices[id];
-        if (choice === undefined || !inputShows(input, choices)) return [];
-        const isCheckbox = kind === "boolean" || kind === "switch";
-        const text =
-            options.find((option) => option.id === choice)?.name ?? choice;
-        return {
-            name,
-            value: isCheckbox ? { isOn: choice === "true" } : { text }
-        };
-    });
-}
-
 /**
- * What a part was made with, for whoever looks at it. Everyone who can see a robot can read these, so they say only its
+ * What a part was made with that isn't in its feature's dialog, for whoever looks at it. Everyone who can see a robot can read these, so they say only its
  * shape: never a team's own names or notes from its file.
  */
 export function parametersOf({
@@ -46,10 +23,39 @@ export function parametersOf({
     model
 }: Pick<Part, "entry" | "model">): SceneParameter[] {
     if (model.parameters) return model.parameters;
-    if ("shape" in entry) return shapeParameters(entry, units);
+    if ("shape" in entry) {
+        return model.made
+            ? addedParameters(entry, units)
+            : shapeParameters(entry, units);
+    }
     return "around" in entry && entry.diameter !== undefined
         ? rows({ diameter: lengthIn(units)(entry.diameter) })
         : [];
+}
+
+/** What's done to a shape after its feature. */
+function addedParameters(entry: Shape, units: Units): SceneParameter[] {
+    switch (entry.shape) {
+        case "tube":
+            return holeRows(entry.holes, units);
+        case "gear":
+            return [
+                ...rows({ adapter: text(entry.adapter) }),
+                ...holeRows(entry.holes, units)
+            ];
+        case "pulley":
+            return rows({ adapter: text(entry.adapter) });
+        case "shaft": {
+            const long = lengthIn(units);
+            return rows({
+                bore: long(entry.bore),
+                boreDepth: long(entry.boreDepth),
+                tap: text(entry.tap)
+            });
+        }
+        default:
+            return [];
+    }
 }
 
 function shapeParameters(entry: Shape, units: Units): SceneParameter[] {
@@ -58,14 +64,17 @@ function shapeParameters(entry: Shape, units: Units): SceneParameter[] {
         case "tube": {
             const [height, width] = entry.size ?? [];
             return [
-                ...rows({
-                    stock: text(entry.stock),
-                    height: long(height),
-                    width: long(width),
-                    wall: long(entry.wall),
-                    length: long(entry.length),
-                    firstHole: long(entry.firstHole)
-                }),
+                ...rows(
+                    {
+                        stock: text(entry.stock),
+                        height: long(height),
+                        width: long(width),
+                        wall: long(entry.wall),
+                        length: long(entry.length),
+                        firstHole: long(entry.firstHole)
+                    },
+                    { height: "size.0", width: "size.1" }
+                ),
                 ...holeRows(entry.holes, units)
             ];
         }
@@ -100,16 +109,19 @@ function shapeParameters(entry: Shape, units: Units): SceneParameter[] {
         case "hub":
             return [
                 ...entry.layers.flatMap((layer, i) =>
-                    layerRows(layer, long).map((row) => ({
+                    layerRows(layer, long, `layers.${i}.`).map((row) => ({
                         ...row,
                         group: { layer: i + 1 }
                     }))
                 ),
                 ...boreRows(entry.bore, long),
-                ...rows({
-                    seat: long(entry.seats?.across),
-                    seatDepth: long(entry.seats?.depth)
-                })
+                ...rows(
+                    {
+                        seat: long(entry.seats?.across),
+                        seatDepth: long(entry.seats?.depth)
+                    },
+                    { seat: "seats.across", seatDepth: "seats.depth" }
+                )
             ];
         case "plate": {
             const { lighten } = entry;
@@ -119,14 +131,18 @@ function shapeParameters(entry: Shape, units: Units): SceneParameter[] {
                     corner: long(entry.corner)
                 }),
                 ...(lighten
-                    ? rows({
-                          pattern: { option: lighten.pattern },
-                          wall: long(lighten.wall),
-                          tab: long(lighten.tab),
-                          rib: long(lighten.rib),
-                          spacing: long(lighten.spacing),
-                          corner: long(lighten.corner)
-                      }).map((row) => ({
+                    ? rows(
+                          {
+                              pattern: { option: lighten.pattern },
+                              wall: long(lighten.wall),
+                              tab: long(lighten.tab),
+                              rib: long(lighten.rib),
+                              spacing: long(lighten.spacing),
+                              corner: long(lighten.corner)
+                          },
+                          {},
+                          "lighten."
+                      ).map((row) => ({
                           ...row,
                           group: "lightening" as const
                       }))
@@ -138,11 +154,14 @@ function shapeParameters(entry: Shape, units: Units): SceneParameter[] {
             return rows({ adapter: text(entry.adapter) });
         case "box": {
             const [width, depth, height] = entry.size;
-            return rows({
-                width: long(width),
-                depth: long(depth),
-                height: long(height)
-            });
+            return rows(
+                {
+                    width: long(width),
+                    depth: long(depth),
+                    height: long(height)
+                },
+                { width: "size.0", depth: "size.1", height: "size.2" }
+            );
         }
         case "cylinder":
             return rows({
@@ -166,40 +185,54 @@ export function bandParameters(band: Band): SceneParameter[] {
         size: text(band.size),
         width: band.isChain ? undefined : lengthIn("mm")(band.widthMm),
         [band.isChain ? "links" : "teeth"]: count(band.count)
-    });
+    }).map(({ field, value }) => ({ field, value }));
 }
 
 type Long = ReturnType<typeof lengthIn>;
 
 function gearRows(
     gear: Extract<Layer, { pitch: number }> | Extract<Shape, { shape: "gear" }>,
-    long: Long
+    long: Long,
+    inside = ""
 ): FieldParameter[] {
-    return rows({
-        teeth: count(gear.teeth),
-        pitch: count(gear.pitch),
-        pressureAngle: { degrees: gear.pressureAngle },
-        helix: gear.helix ? { degrees: gear.helix } : undefined,
-        thickness: long(gear.thickness)
-    });
+    return rows(
+        {
+            teeth: count(gear.teeth),
+            pitch: count(gear.pitch),
+            pressureAngle: { degrees: gear.pressureAngle },
+            helix: gear.helix ? { degrees: gear.helix } : undefined,
+            thickness: long(gear.thickness)
+        },
+        {},
+        inside
+    );
 }
 
 function pulleyRows(
     pulley: Pick<Teeth, "belt" | "beltWidth" | "teeth" | "flanges">,
-    long: Long
+    long: Long,
+    inside = ""
 ): FieldParameter[] {
-    return rows({
-        belt: text(pulley.belt),
-        beltWidth: long(pulley.beltWidth),
-        teeth: count(pulley.teeth),
-        flanges: pulley.flanges && { option: pulley.flanges }
-    });
+    return rows(
+        {
+            belt: text(pulley.belt),
+            beltWidth: long(pulley.beltWidth),
+            teeth: count(pulley.teeth),
+            flanges: pulley.flanges && { option: pulley.flanges }
+        },
+        {},
+        inside
+    );
 }
 
-function layerRows(layer: Layer, long: Long): FieldParameter[] {
-    if ("belt" in layer) return pulleyRows(layer, long);
-    if ("pitch" in layer) return gearRows(layer, long);
-    return rows({ across: long(layer.across), length: long(layer.length) });
+function layerRows(layer: Layer, long: Long, inside: string): FieldParameter[] {
+    if ("belt" in layer) return pulleyRows(layer, long, inside);
+    if ("pitch" in layer) return gearRows(layer, long, inside);
+    return rows(
+        { across: long(layer.across), length: long(layer.length) },
+        {},
+        inside
+    );
 }
 
 function boreRows(
@@ -207,10 +240,13 @@ function boreRows(
     long: Long
 ): SceneParameter[] {
     if (!bore) return [];
-    return rows({
-        boreProfile: { option: bore.profile },
-        bore: long(bore.across)
-    });
+    return rows(
+        {
+            boreProfile: { option: bore.profile },
+            bore: long(bore.across)
+        },
+        { boreProfile: "bore.profile", bore: "bore.across" }
+    );
 }
 
 /** Each size of hole, and how many of it there are. */
@@ -234,10 +270,18 @@ function holeRows(
         .map((hole) => ({ hole }));
 }
 
-function rows(values: Rows): FieldParameter[] {
-    return Object.entries(values).flatMap(([field, value]) =>
-        value ? { field: field as ParameterField, value } : []
-    );
+/** Each value, and where the entry says it: under its own name in what `inside` names, but for those in `named`. */
+function rows(
+    values: Rows,
+    named: Partial<Record<ParameterField, string>> = {},
+    inside = ""
+): FieldParameter[] {
+    return Object.entries(values).flatMap(([name, value]) => {
+        const field = name as ParameterField;
+        return value
+            ? { field, value, at: inside + (named[field] ?? field) }
+            : [];
+    });
 }
 
 function metersIn(length: number, units: Units): number {
@@ -251,4 +295,4 @@ const lengthIn =
 const text = (value: string | undefined): Value =>
     value === undefined ? undefined : { text: value };
 const count = (value: number | undefined): Value =>
-    value === undefined ? undefined : { text: String(value) };
+    value === undefined ? undefined : { number: value };

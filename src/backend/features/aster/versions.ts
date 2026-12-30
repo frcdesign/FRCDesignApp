@@ -8,6 +8,8 @@ import {
     MAX_DESIGN_VERSIONS,
     type DesignManifest,
     type DesignSource,
+    filesOf,
+    filesOfSource,
     type DesignVersion,
     type DesignVersionOut
 } from "./contract";
@@ -51,6 +53,7 @@ function toVersion({
 export function toVersionOut(version: VersionRow): DesignVersionOut {
     return {
         ...toVersion(version),
+        manifest: version.manifest,
         documents: version.manifest.documents,
         source: version.source ?? undefined
     };
@@ -114,10 +117,17 @@ export async function newerThan(
     designId: string,
     base: number
 ): Promise<number | undefined> {
-    const newest = await findVersion(db, designId);
+    return newerThanBase(db, await findVersion(db, designId), base);
+}
+
+async function newerThanBase(
+    db: Db,
+    newest: VersionRow | undefined,
+    base: number
+): Promise<number | undefined> {
     // One without its files can't be pulled, so there's nothing in it to lose
     if (!newest?.source || newest.number === base) return undefined;
-    const made = await findVersion(db, designId, base);
+    const made = await findVersion(db, newest.designId, base);
     // A version made from the same files, as naming or restoring one does
     const isSame =
         made !== undefined &&
@@ -132,6 +142,19 @@ function staleError(number: number): ApiError {
     );
 }
 
+/** Every file a version needs, once each. */
+export function versionFiles(
+    manifest: DesignManifest,
+    source: DesignSource | null
+): string[] {
+    return [
+        ...new Set([
+            ...filesOf(manifest),
+            ...(source ? filesOfSource(source) : [])
+        ])
+    ];
+}
+
 interface NewVersion {
     manifest: DesignManifest;
     source: DesignSource | null;
@@ -139,13 +162,15 @@ interface NewVersion {
     name: string | undefined;
     note?: string;
     userId: string;
+    /** The version it was made from, if that has to be the newest still. */
+    base?: number;
 }
 
 /** Makes the robot's newest version, and answers its number. */
 export async function addVersion(
     db: Db,
     designId: string,
-    { manifest, source, files, name, note, userId }: NewVersion
+    { manifest, source, files, name, note, userId, base }: NewVersion
 ): Promise<number> {
     const kept = await db
         .select({ value: count() })
@@ -159,6 +184,10 @@ export async function addVersion(
         );
     }
     const newest = await findVersion(db, designId);
+    // Read with the number it takes, so nothing comes between them
+    const newer =
+        base === undefined ? undefined : await newerThanBase(db, newest, base);
+    if (newer !== undefined) throw staleError(newer);
     const number = (newest?.number ?? 0) + 1;
     const createdAt = new Date();
     const [added] = await db.batch([
@@ -181,13 +210,53 @@ export async function addVersion(
         db
             .update(designs)
             .set({
-                manifest: sql`(select manifest from design_versions where design_id = ${designId} order by number desc limit 1)`,
+                manifest: newestManifest(designId),
                 publishedAt: createdAt
             })
             .where(eq(designs.id, designId))
     ]);
     if (!added.length) throw staleError(number);
     return number;
+}
+
+function newestManifest(designId: string): SQL {
+    return sql`(select manifest from design_versions where design_id = ${designId} order by number desc limit 1)`;
+}
+
+/** Gives a version the reports it was saved without. */
+export async function addReports(
+    db: Db,
+    { designId, number, manifest, source }: VersionRow,
+    reports: Readonly<Record<string, string>>
+): Promise<void> {
+    const { checking, ...rest } = manifest;
+    const left = checking?.files.filter(
+        (file) => !Object.hasOwn(reports, file)
+    );
+    const checked: DesignManifest = {
+        ...rest,
+        documents: manifest.documents.map((each) => ({
+            ...each,
+            report: reports[each.file] ?? each.report
+        })),
+        ...(checking &&
+            left?.length && { checking: { ...checking, files: left } })
+    };
+    await db.batch([
+        db
+            .update(designVersions)
+            .set({ manifest: checked, files: versionFiles(checked, source) })
+            .where(
+                and(
+                    eq(designVersions.designId, designId),
+                    eq(designVersions.number, number)
+                )
+            ),
+        db
+            .update(designs)
+            .set({ manifest: newestManifest(designId) })
+            .where(eq(designs.id, designId))
+    ]);
 }
 
 export async function nameVersion(

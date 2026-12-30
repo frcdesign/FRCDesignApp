@@ -1,31 +1,70 @@
 .rows {
-    padding: 0 var(--mantine-spacing-sm) var(--mantine-spacing-sm);
-    font-size: var(--mantine-font-size-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--mantine-spacing-xs);
 }
 
 .row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--mantine-spacing-md);
-    min-height: 1.875rem;
+    gap: var(--mantine-spacing-xs);
 }
 
-.value {
-    min-width: 45%;
-    max-width: 65%;
-    padding-block: 2px;
-    border-bottom: 1px solid var(--mantine-color-default-border);
+/* What it grows to fill, with any button or short value beside it. */
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.short {
+    flex: 0 1 7rem;
+    min-width: 0;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+}
+
+.label {
+    font-size: var(--mantine-font-size-sm);
     overflow-wrap: anywhere;
 }
 
-.group {
-    padding-inline: var(--mantine-spacing-xs);
-    background: var(--mantine-color-default-hover);
+.described {
+    text-decoration: underline dotted var(--mantine-color-dimmed);
+    text-underline-offset: 3px;
 }
 
-.groupLabel {
-    padding-block: 6px;
+.group {
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: var(--mantine-radius-sm);
+}
+
+.groupHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    min-height: 2.25rem;
+    padding-inline: var(--mantine-spacing-xs);
+}
+
+.groupName {
+    flex: 1;
+    min-width: 0;
     font-size: var(--mantine-font-size-sm);
     font-weight: 600;
+}
+
+.groupRows {
+    padding: var(--mantine-spacing-xs);
+    border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.selection {
+    padding: var(--mantine-spacing-xs);
+    border: 1px dashed var(--mantine-color-default-border);
+    border-radius: var(--mantine-radius-sm);
 }

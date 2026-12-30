@@ -62,13 +62,14 @@ function mapArrays<Floats, Whole, ToFloats, ToWhole>(
 }
 
 /**
- * The meshes with each array's length in its place, as JSON after its own length, then the arrays. Each number is how
- * far it is from the one before it on its axis, and their first bytes come together, then their second, since runs of
- * zeros compress best.
+ * Numbers held as bytes, after what says how long each list of them is, as JSON. Each number is how far it is from the
+ * one before it on its axis, and their first bytes come together, then their second, since runs of zeros compress best.
  */
-export function packMeshes(meshes: PageMesh[]): Uint8Array {
-    const arrays: Uint8Array[] = [];
-    const add = (values: Int32Array, stride: number): number => {
+export class ArrayWriter {
+    private readonly arrays: Uint8Array[] = [];
+
+    /** Answers how many there are, for reading them back. */
+    add(values: Int32Array, stride: number): number {
         const { length } = values;
         const bytes = new Uint8Array(length * 4);
         for (let i = 0; i < length; i++) {
@@ -79,44 +80,45 @@ export function packMeshes(meshes: PageMesh[]): Uint8Array {
                 bytes[k * length + i] = value >>> (8 * k);
             }
         }
-        arrays.push(bytes);
+        this.arrays.push(bytes);
         return length;
-    };
-    const lengths = meshes.map((mesh) =>
-        mapArrays(
-            mesh,
-            (text, step) => {
-                const floats = new Float32Array(fromBase64(text));
-                const steps = Int32Array.from(floats, (value) =>
-                    Math.round(value / step)
-                );
-                return add(steps, 3);
-            },
-            (text) => add(new Int32Array(fromBase64(text)), 1)
-        )
-    );
-    const header = new TextEncoder().encode(JSON.stringify(lengths));
-    const size = new Uint8Array(4);
-    new DataView(size.buffer).setUint32(0, header.length, true);
-    return join([size, header, ...arrays]);
+    }
+
+    addFloats(values: ArrayLike<number>, step: number): number {
+        return this.add(
+            Int32Array.from(values, (value) => Math.round(value / step)),
+            3
+        );
+    }
+
+    finish(lengths: unknown): Uint8Array {
+        const header = new TextEncoder().encode(JSON.stringify(lengths));
+        const size = new Uint8Array(4);
+        new DataView(size.buffer).setUint32(0, header.length, true);
+        return join([size, header, ...this.arrays]);
+    }
 }
 
-export function unpackMeshes(pack: ArrayBuffer): PackedMesh[] {
-    const headerLength = new DataView(pack).getUint32(0, true);
-    const header = new Uint8Array(pack, 4, headerLength);
-    const lengths = JSON.parse(new TextDecoder().decode(header)) as MeshOf<
-        number,
-        number
-    >[];
-    let at = 4 + headerLength;
-    const read = <Values extends Float32Array | Uint32Array>(
+/** What an {@link ArrayWriter} wrote, whose arrays are read in the order they were added. */
+export class ArrayReader<Lengths> {
+    readonly lengths: Lengths;
+    private at: number;
+
+    constructor(private readonly pack: ArrayBuffer) {
+        const headerLength = new DataView(pack).getUint32(0, true);
+        const header = new Uint8Array(pack, 4, headerLength);
+        this.lengths = JSON.parse(new TextDecoder().decode(header)) as Lengths;
+        this.at = 4 + headerLength;
+    }
+
+    read<Values extends Float32Array | Float64Array | Uint32Array>(
         values: Values,
         stride: number,
         step: number
-    ): Values => {
+    ): Values {
         const { length } = values;
-        const bytes = new Uint8Array(pack, at, length * 4);
-        at += length * 4;
+        const bytes = new Uint8Array(this.pack, this.at, length * 4);
+        this.at += length * 4;
         const last = new Int32Array(stride);
         for (let i = 0; i < length; i++) {
             const value =
@@ -128,12 +130,29 @@ export function unpackMeshes(pack: ArrayBuffer): PackedMesh[] {
             values[i] = last[i % stride] * step;
         }
         return values;
-    };
-    return lengths.map((mesh) =>
+    }
+}
+
+export function packMeshes(meshes: PageMesh[]): Uint8Array {
+    const writer = new ArrayWriter();
+    const lengths = meshes.map((mesh) =>
         mapArrays(
             mesh,
-            (length, step) => read(new Float32Array(length), 3, step),
-            (length) => read(new Uint32Array(length), 1, 1)
+            (text, step) =>
+                writer.addFloats(new Float32Array(fromBase64(text)), step),
+            (text) => writer.add(new Int32Array(fromBase64(text)), 1)
+        )
+    );
+    return writer.finish(lengths);
+}
+
+export function unpackMeshes(pack: ArrayBuffer): PackedMesh[] {
+    const reader = new ArrayReader<MeshOf<number, number>[]>(pack);
+    return reader.lengths.map((mesh) =>
+        mapArrays(
+            mesh,
+            (length, step) => reader.read(new Float32Array(length), 3, step),
+            (length) => reader.read(new Uint32Array(length), 1, 1)
         )
     );
 }
