@@ -275,7 +275,7 @@
         },
         "Pivot Motor": {
             "part": "motors/krakenX60",
-            "choices": { "powerpoleBoard": "false" },
+            "choices": { "wiring": "RING_TERMINALS" },
             "on": "Motor Plate.motor.back",
             "flip": true
         },

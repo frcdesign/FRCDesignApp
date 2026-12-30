@@ -6,6 +6,7 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 import(path : "motors/connectors.fs", version : "");
 import(path : "motors/krakenShapes.fs", version : "");
 import(path : "motors/libraryMotorTables.gen.fs", version : "");
+import(path : "motors/motorShapes.fs", version : "");
 KrakenLogo::import(path : "motors/krakenX60Logo.png", version : "");
 KrakenLabel::import(path : "motors/krakenX60Label.png", version : "");
 TalonFx::import(path : "motors/krakenX60Talon.png", version : "");
@@ -33,7 +34,7 @@ const COVER_SCREWS = [[12, -20.8], [12, 20.8]];
  * Builds the motor as one body, its mounting face on the XY plane and its shaft up, without its properties. One that's
  * `mounted` leaves out what's inside what it's mounted on: its shaft and its holes.
  */
-export const buildKrakenX60 = function(context is Context, id is Id, powerpoleBoard is boolean, mounted is boolean) returns Query
+export const buildKrakenX60 = function(context is Context, id is Id, wiring is MotorWiring, mounted is boolean) returns Query
     {
         buildKrakenBody(context, id + "housing", krakenOutline(RADIUS, BUMP), CAP_START, 1.5, mounted ? undefined : MOUNTING_RADIUS);
         // The seals of its vents, opposite its bump: over a swerve's plate, they would run into it
@@ -46,7 +47,7 @@ export const buildKrakenX60 = function(context is Context, id is Id, powerpoleBo
                     ], millimeter);
         }
         buildCap(context, id + "cap");
-        if (powerpoleBoard)
+        if (wiring == MotorWiring.POWERPOLE_BOARD)
         {
             buildBoard(context, id + "board");
         }
@@ -56,26 +57,26 @@ export const buildKrakenX60 = function(context is Context, id is Id, powerpoleBo
         }
         if (!mounted)
         {
-            buildKrakenShaft(context, id + "shaft");
+            buildKrakenShaft(context, id + "shaft", 4, 37.3625);
         }
         return finishKraken(context, id, mounted ? undefined : MOUNTING_RADIUS);
     };
 
 /** Prints its logos on `body`, which has been moved by `place` since it was built. */
-export const printKrakenX60 = function(context is Context, id is Id, body is Query, powerpoleBoard is boolean, place is Transform)
+export const printKrakenX60 = function(context is Context, id is Id, body is Query, wiring is MotorWiring, place is Transform)
     {
         const decals = KRAKEN_X60_DECALS;
         printKrakenLogo(context, id + "logo", body, KrakenLogo::BLOB_DATA, decals.logo, RADIUS, place);
-        printKraken(context, id + "label", body, [BUMP, 0, CAP_START / 2], KrakenLabel::BLOB_DATA, decals.label, krakenBump(BUMP), place);
-        printKraken(context, id + "talonFx", body, [0, 0, CAP_END], TalonFx::BLOB_DATA, decals.talon, krakenBack(CAP_END), place);
-        if (powerpoleBoard)
+        printMotor(context, id + "label", body, [BUMP, 0, CAP_START / 2], KrakenLabel::BLOB_DATA, decals.label, krakenBump(BUMP), place);
+        printMotor(context, id + "talonFx", body, [0, 0, CAP_END], TalonFx::BLOB_DATA, decals.talon, krakenBack(CAP_END), place);
+        if (wiring == MotorWiring.POWERPOLE_BOARD)
         {
-            printKraken(context, id + "powerpoleBoard", body, [CAP_STEP + 2, 0, BOARD_COVER_BACK], PowerpoleBoard::BLOB_DATA, decals.board,
+            printMotor(context, id + "powerpoleBoard", body, [CAP_STEP + 2, 0, BOARD_COVER_BACK], PowerpoleBoard::BLOB_DATA, decals.board,
                 coordSystem(vector(BOARD_CENTER, 0, BOARD_COVER_BACK) * millimeter, -Y_DIRECTION, -Z_DIRECTION), place);
         }
         else
         {
-            printKraken(context, id + "cover", body, [9, 0, CAP_END + 0.25], Cover::BLOB_DATA, decals.cover, krakenBack(CAP_END + 0.25), place);
+            printMotor(context, id + "cover", body, [9, 0, CAP_END + 0.25], Cover::BLOB_DATA, decals.cover, krakenBack(CAP_END + 0.25), place);
         }
     };
 
@@ -125,6 +126,7 @@ function buildCover(context is Context, id is Id)
     // Its CAN terminals are in a deeper step than its phases' are
     buildPiece(context, id + "seats", BLACK, [[prism(Z_DIRECTION, CAP_FLOOR - 0.6, CAP_FLOOR + 0.05, [circle([18, 6.5], 6.4), circle([18, -6.5], 6.4)])]], millimeter);
     buildKrakenTerminals(context, id + "terminals", [12.7, 14.25, CAP_FLOOR], [18, 6.5, CAP_FLOOR - 0.6]);
+    buildKrakenRings(context, id + "rings", [12.7, 14.25, CAP_FLOOR], [18, 6.5, CAP_FLOOR - 0.6], 0);
 }
 
 /** The board and its cover over the back of the bump, with its connectors: Powerpoles for power, and Molex SLs for CAN. */

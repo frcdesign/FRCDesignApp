@@ -2,19 +2,38 @@
  * FRCDesign's library swerve modules, generated for FRCDesignApp: vendors' modules in full detail, each built by its own
  * function in FeatureScript (`mk5n.fs`), with its logo as a decal, drawn here from its outlines (`lib/`).
  *
- * Each configures as its block swerve does, so one can stand in for the other.
+ * Each configures as its block swerve does, but for its motors, which are the shared choice (`motors/lib/motorInputs.ts`).
  */
 
-import { readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { ConfiguredStudio, readLocations } from "../../fs/src/cli/configured-studios.ts";
 import { Decal } from "../../fs/src/cli/decal-art.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 
-import { sdsMk5n } from "../blockSwerves/lib/sdsMk5n.ts";
+import { enumInput, L_PLATE_INPUTS } from "../blockSwerves/lib/sdsMk5.ts";
+import { SdsMk5nType } from "../blockSwerves/lib/sdsMk5n.ts";
+import { motorInputs, motorsOnCircle } from "../motors/lib/motorInputs.ts";
 import { LOGO } from "./lib/mk5nArt.ts";
 
-export const STUDIOS = { mk5n: sdsMk5n.replace({ name: "mk5n", feature: "mk5nSwerve", tab: "MK5n" }) };
+// The motors that bolt on: SDS supplies pinions for the Kraken X60, NEO Vortex and NEO on its drive, and the X44 on its steer
+const DRIVE_MOTORS = motorsOnCircle(2).filter((id) => id !== "NEO_1_0");
+const STEER_MOTORS = motorsOnCircle(1.375);
+
+export const STUDIOS = {
+    mk5n: new ConfiguredStudio({
+        name: "mk5n",
+        feature: "mk5nSwerve",
+        inputs: [
+            enumInput("moduleType", "Module type", SdsMk5nType),
+            ...motorInputs({ motor: ["driveMotor", "Drive motor"], wiring: ["driveWiring", "Drive wiring"], options: [...DRIVE_MOTORS, "NONE"] }),
+            ...motorInputs({ motor: ["steerMotor", "Steer motor"], wiring: ["steerWiring", "Steer wiring"], options: [...STEER_MOTORS, "NONE"] }),
+            ...L_PLATE_INPUTS
+        ],
+        tab: "MK5n",
+        mateConnector: "mateConnector"
+    })
+};
 
 const logo = new Decal(LOGO);
 

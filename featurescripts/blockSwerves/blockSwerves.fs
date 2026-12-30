@@ -147,7 +147,7 @@ export const sdsMk5nBlock = defineFeature(function(context is Context, id is Id,
         annotation { "Name" : "Drive motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.driveMotor is SdsMk5DriveMotor;
 
-        annotation { "Name" : "Drive powerpole board", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        annotation { "Name" : "Drive powerpole board", "Default" : true, "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.drivePowerpoleBoard is boolean;
 
         annotation { "Name" : "Steer motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }

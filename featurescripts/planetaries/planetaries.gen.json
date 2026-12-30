@@ -1,0 +1,11 @@
+{
+  "source": "featurescripts/planetaries/planetaryTables.ts",
+  "studios": {
+    "maxPlanetary": {
+      "name": "MAXPlanetary",
+      "feature": "maxPlanetary",
+      "mateConnector": "mateConnector",
+      "location": null
+    }
+  }
+}

@@ -15,7 +15,11 @@ const STEER_MOTORS = {
         SdsMk5iSteerMotor.KRAKEN_X60 : BlockMotorType.KRAKEN_X60,
         SdsMk5iSteerMotor.KRAKEN_X44 : BlockMotorType.KRAKEN_X44,
         SdsMk5iSteerMotor.NEO_VORTEX : BlockMotorType.NEO_VORTEX,
-        SdsMk5iSteerMotor.NEO : BlockMotorType.NEO
+        SdsMk5iSteerMotor.NEO : BlockMotorType.NEO,
+        SdsMk5iSteerMotor.NEO_2_0 : BlockMotorType.NEO_2_0,
+        SdsMk5iSteerMotor.FALCON_500_V3 : BlockMotorType.FALCON_500_V3,
+        SdsMk5iSteerMotor.FALCON_500_V1_V2 : BlockMotorType.FALCON_500_V1_V2,
+        SdsMk5iSteerMotor.THRIFTY_PULSAR : BlockMotorType.THRIFTY_PULSAR
     };
 
 /** Builds an MK5i. `definition` holds its feature's parameters (blockSwerves.fs). */

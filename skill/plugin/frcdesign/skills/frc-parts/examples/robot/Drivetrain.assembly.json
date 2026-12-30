@@ -54,8 +54,8 @@
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "drivePowerpoleBoard": "false",
-                "steerPowerpoleBoard": "false",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "CORNER_BLOCK",
                 "lPlateSpacing": "2 in"
             },
@@ -79,8 +79,8 @@
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "drivePowerpoleBoard": "false",
-                "steerPowerpoleBoard": "false",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "CORNER_BLOCK",
                 "lPlateSpacing": "2 in"
             },
@@ -104,8 +104,8 @@
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "drivePowerpoleBoard": "false",
-                "steerPowerpoleBoard": "false",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in"
             },
@@ -129,8 +129,8 @@
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "drivePowerpoleBoard": "false",
-                "steerPowerpoleBoard": "false",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in"
             },

@@ -154,8 +154,17 @@ A low-detail MK5i swerve module.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Drive motor: Kraken X60 | NEO Vortex | NEO V1.1 | None
-    Steer motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO V1.1 | None
+    Drive motor: Kraken X60 | NEO Vortex | NEO V1.1 | NEO V2.0 | Falcon 500 V3 | Falcon 500 V1/2 | None
+    Steer motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V1.1
+        | NEO V2.0
+        | Falcon 500 V3
+        | Falcon 500 V1/2
+        | Thrifty Pulsar
+        | None
     L plate:
         | Below frame
         | Below frame + TTB corner block
@@ -173,9 +182,9 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Module type: A | B
-    Drive motor: Kraken X60 | NEO Vortex | NEO V1.1 | None
+    Drive motor: Kraken X60 | NEO Vortex | NEO V1.1 | NEO V2.0 | Falcon 500 V3 | Falcon 500 V1/2 | None
     Drive powerpole board
-    Steer motor: Kraken X44 | None
+    Steer motor: Kraken X44 | Thrifty Pulsar | None
     Steer powerpole board
     L plate:
         | Below frame

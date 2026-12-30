@@ -9,6 +9,7 @@ import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { Enum, inch } from "../../fs/src/cli/tables.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { type Fits, motorInputs, motorsOnCircle } from "../motors/lib/motorInputs.ts";
 
 export const MaxPlanetaryInput = new Enum("MaxPlanetaryInput", ["STANDARD", "VORTEX", "X44_MINION", "MOTOR_775_550"], {
     STANDARD: "Standard",
@@ -73,6 +74,11 @@ function listInput(id: string, name: string, enumeration: Enum, defaultValue: st
     return new Input({ id, name, parameter: id, options, enumName: enumeration.name, default: defaultValue });
 }
 
+const TWO_INCH = motorsOnCircle(2);
+
+/** What's bolted to each option of `input`. */
+const motorOn = (input: string, fits: Fits) => motorInputs({ motor: ["motor", "Motor"], wiring: ["wiring", "Wiring"], options: ["NONE", ...new Set(Object.values(fits).flat())], on: { input, fits } });
+
 export const STUDIOS = {
     maxPlanetary: new ConfiguredStudio({
         name: "maxPlanetary",
@@ -80,7 +86,8 @@ export const STUDIOS = {
         inputs: [
             listInput("inputKit", "Input Kit", MaxPlanetaryInput, "STANDARD"),
             listInput("stages", "Stages", MaxPlanetaryStages, "STAGES_3"),
-            listInput("output", "Output", MaxPlanetaryOutput, "HEX_BORE")
+            listInput("output", "Output", MaxPlanetaryOutput, "HEX_BORE"),
+            ...motorOn("inputKit", { STANDARD: TWO_INCH, VORTEX: ["NEO_VORTEX"], X44_MINION: ["KRAKEN_X44"], MOTOR_775_550: ["NEO_550"] })
         ],
         tab: "Block MAXPlanetary",
         mateConnector: MOUNT_MATE_CONNECTOR
@@ -90,7 +97,8 @@ export const STUDIOS = {
         feature: "blockPlanetaryX",
         inputs: [
             listInput("input", "Input", PlanetaryXInput, "MOTOR"),
-            listInput("stages", "Stages", PlanetaryXStages, "STAGES_1")
+            listInput("stages", "Stages", PlanetaryXStages, "STAGES_1"),
+            ...motorOn("input", { MOTOR: TWO_INCH, GEARBOX_180_DEGREE: TWO_INCH })
         ],
         tab: "Block PlanetaryX",
         mateConnector: MOUNT_MATE_CONNECTOR

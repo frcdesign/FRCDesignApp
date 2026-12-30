@@ -6,6 +6,7 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 import(path : "motors/connectors.fs", version : "");
 import(path : "motors/krakenShapes.fs", version : "");
 import(path : "motors/libraryMotorTables.gen.fs", version : "");
+import(path : "motors/motorShapes.fs", version : "");
 KrakenLogo::import(path : "motors/krakenX44Logo.png", version : "");
 KrakenLabel::import(path : "motors/krakenX44Label.png", version : "");
 TalonFx::import(path : "motors/krakenX44Talon.png", version : "");
@@ -33,11 +34,11 @@ const COVER_SCREWS = [[4.81, -16.79], [4.81, 16.79]];
  * Builds the motor as one body, its mounting face on the XY plane and its shaft up, without its properties. One that's
  * `mounted` leaves out what's inside what it's mounted on: its shaft and its holes.
  */
-export const buildKrakenX44 = function(context is Context, id is Id, powerpoleBoard is boolean, mounted is boolean) returns Query
+export const buildKrakenX44 = function(context is Context, id is Id, wiring is MotorWiring, mounted is boolean) returns Query
     {
         buildKrakenBody(context, id + "housing", krakenOutline(RADIUS, BUMP), CAP_START, 0.5, mounted ? undefined : MOUNTING_RADIUS);
         buildCap(context, id + "cap");
-        if (powerpoleBoard)
+        if (wiring == MotorWiring.POWERPOLE_BOARD)
         {
             buildBoard(context, id + "board");
         }
@@ -47,25 +48,25 @@ export const buildKrakenX44 = function(context is Context, id is Id, powerpoleBo
         }
         if (!mounted)
         {
-            buildKrakenShaft(context, id + "shaft");
+            buildKrakenShaft(context, id + "shaft", 4, 37.3625);
         }
         return finishKraken(context, id, mounted ? undefined : MOUNTING_RADIUS);
     };
 
 /** Prints its logos on `body`, which has been moved by `place` since it was built. */
-export const printKrakenX44 = function(context is Context, id is Id, body is Query, powerpoleBoard is boolean, place is Transform)
+export const printKrakenX44 = function(context is Context, id is Id, body is Query, wiring is MotorWiring, place is Transform)
     {
         const decals = KRAKEN_X44_DECALS;
         printKrakenLogo(context, id + "logo", body, KrakenLogo::BLOB_DATA, decals.logo, RADIUS, place);
-        printKraken(context, id + "label", body, [BUMP, 0, CAP_START / 2], KrakenLabel::BLOB_DATA, decals.label, krakenBump(BUMP), place);
-        printKraken(context, id + "talonFx", body, [-1, 0, CAP_END], TalonFx::BLOB_DATA, decals.talon, krakenBack(CAP_END), place);
-        if (powerpoleBoard)
+        printMotor(context, id + "label", body, [BUMP, 0, CAP_START / 2], KrakenLabel::BLOB_DATA, decals.label, krakenBump(BUMP), place);
+        printMotor(context, id + "talonFx", body, [-1, 0, CAP_END], TalonFx::BLOB_DATA, decals.talon, krakenBack(CAP_END), place);
+        if (wiring == MotorWiring.POWERPOLE_BOARD)
         {
-            printKraken(context, id + "powerpoleBoard", body, [CAP_STEP + 3, 0, BOARD_COVER_BACK], PowerpoleBoard::BLOB_DATA, decals.board, krakenBack(BOARD_COVER_BACK), place);
+            printMotor(context, id + "powerpoleBoard", body, [CAP_STEP + 3, 0, BOARD_COVER_BACK], PowerpoleBoard::BLOB_DATA, decals.board, krakenBack(BOARD_COVER_BACK), place);
         }
         else
         {
-            printKraken(context, id + "cover", body, [2.4, 0, CAP_END + 0.25], Cover::BLOB_DATA, decals.cover, krakenBack(CAP_END + 0.25), place);
+            printMotor(context, id + "cover", body, [2.4, 0, CAP_END + 0.25], Cover::BLOB_DATA, decals.cover, krakenBack(CAP_END + 0.25), place);
         }
     };
 
@@ -114,6 +115,7 @@ function buildCover(context is Context, id is Id)
                 ]], millimeter);
     buildKrakenScrews(context, id + "screws", COVER_SCREWS, CAP_END + 2.2);
     buildKrakenTerminals(context, id + "terminals", [10.19, 11.89, CAP_FLOOR + 0.4], [16.23, 6.3, CAN_FLOOR + 0.3]);
+    buildKrakenRings(context, id + "rings", [10.19, 11.89, CAP_FLOOR + 0.4], [16.23, 6.3, CAN_FLOOR + 0.25], 3);
 }
 
 /** The board and its cover, flipped so its connectors are beside the motor: Powerpoles for power, and Molex SLs for CAN. */

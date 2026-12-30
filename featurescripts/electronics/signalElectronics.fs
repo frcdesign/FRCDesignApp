@@ -60,18 +60,22 @@ export const buildSignalLight = function(context is Context, id is Id)
         buildPiece(context, id + "stem", BLACK, [[
                     cylinder(Z_DIRECTION, [0, 0], 40, 0, 1.5),
                     cylinder(Z_DIRECTION, [0, 0], 55.5, 1, 2.5),
-                    cylinder(Z_DIRECTION, [0, 0], 57, 1.5, 12),
+                    cylinder(Z_DIRECTION, [0, 0], 56.5, 1.5, 3.5),
                     // M22, for a 22.5 mm hole with a 3.2 mm key
                     cylinder(Z_DIRECTION, [0, 0], 22, -17, 0.5),
                     prism(Z_DIRECTION, -1.5, 0.5, [rectangle([0, -1.5], [13.3, 1.5])]),
                     cylinder(Z_DIRECTION, [0, 0], 20.2, -29, -16)
                 ], mapArray(range(1, 10), i => tube([0, 0, -1.5 * i - 0.8], Z_DIRECTION, 20.8, 24, 0.6))], millimeter);
-        // Where its maker draws it, 6.7 mm below the panel's face
-        buildPiece(context, id + "nut", BLACK, [[cylinder(Z_DIRECTION, [0, 0], 27.4, -9.2, -6.7), prism(Z_DIRECTION, -15, -9, [grip])]], millimeter);
+        // Where its maker draws its nut, 6.7 mm below the panel's face, with its washer on it
+        buildPiece(context, id + "nut", STANDARD_COLORS[StandardColor.LIGHTER_BLACK],
+            [[cylinder(Z_DIRECTION, [0, 0], 27.4, -9.2, -6.7), prism(Z_DIRECTION, -15, -9, [grip])]], millimeter);
+        buildPiece(context, id + "washer", DARK, [[cylinder(Z_DIRECTION, [0, 0], 40, -6.7, -5.5)]], millimeter);
 
         buildPiece(context, id + "tabs", BRASS_YELLOW,
             [[prism(Z_DIRECTION, -34, -28, [rectangle([-4.5, -3.15], [-3.7, 3.15]), rectangle([3.7, -3.15], [4.5, 3.15])])]], millimeter);
 
+        const amber = STANDARD_COLORS[StandardColor.STATUS_LIGHT];
+        buildPiece(context, id + "band", amber, [[cylinder(Z_DIRECTION, [0, 0], 57, 3, 11.5)]], millimeter);
         const sketch = newSketchOnPlane(context, id + "domeSketch", { "sketchPlane" : plane(WORLD_ORIGIN, -Y_DIRECTION, X_DIRECTION) });
         skLineSegment(sketch, "bottom", { "start" : vector(0, 11) * millimeter, "end" : vector(26.78, 11) * millimeter });
         skLineSegment(sketch, "side", { "start" : vector(26.78, 11) * millimeter, "end" : vector(25.5, 27.5) * millimeter });
@@ -90,6 +94,6 @@ export const buildSignalLight = function(context is Context, id is Id)
         setProperty(context, {
                     "entities" : qCreatedBy(id + "dome", EntityType.FACE),
                     "propertyType" : PropertyType.APPEARANCE,
-                    "value" : STANDARD_COLORS[StandardColor.STATUS_LIGHT]
+                    "value" : amber
                 });
     };

@@ -456,7 +456,7 @@
         },
         "Claw Motor": {
             "part": "motors/krakenX44",
-            "choices": { "powerpoleBoard": "false" },
+            "choices": { "wiring": "RING_TERMINALS" },
             "on": "Left Plate.motor.back",
             "flip": true
         },
