@@ -38,7 +38,7 @@ import {
 import { canonicalValues } from "../configurations/selection";
 import { toDayKey } from "./day";
 import { creditedTeamId } from "../teams/context";
-import { getRole } from "../teams/store";
+import { getMemberships } from "../teams/store";
 import type {
     AssemblyCheckSummary,
     AssemblyRunSummary
@@ -540,15 +540,43 @@ export function trackAster(
         | EventType.ASTER_LOOKUP
         | EventType.ASTER_METHOD,
     userId: string,
-    /** Absent for an example, and for what's of no one robot. */
+    /** Absent for an example, and for what's of no one robot. Someone on their own counts for no team. */
     teamId: string | undefined
 ): Promise<void> {
     return runInBackground(c, "record a hosted robot's use", async () => {
-        const role = teamId && (await getRole(getDb(c.env.DB), teamId, userId));
+        const isOnTeam =
+            teamId !== undefined &&
+            (await getMemberships(getDb(c.env.DB), userId)).some(
+                (membership) => membership.teamId === teamId
+            );
         await record(
             c.env,
             {
-                ...eventCore(type, null, userId, role ? teamId : null),
+                ...eventCore(type, null, userId, isOnTeam ? teamId : null),
+                ...NO_ELEMENT,
+                ...NOT_A_USE,
+                ...NOT_A_VERSION_RUN,
+                ...NOT_A_REPORT,
+                ...NOT_A_FEATURE_ADD,
+                ...NOT_AN_ASSEMBLY_RUN
+            },
+            []
+        );
+    });
+}
+
+/** A team created, or joined by its link, by one of its members. */
+export function trackTeam(
+    c: AppContext,
+    type: EventType.TEAM_CREATE | EventType.TEAM_JOIN,
+    userId: string,
+    teamId: string
+): Promise<void> {
+    return runInBackground(c, "record a team", async () => {
+        await record(
+            c.env,
+            {
+                ...eventCore(type, null, userId, teamId),
                 ...NO_ELEMENT,
                 ...NOT_A_USE,
                 ...NOT_A_VERSION_RUN,

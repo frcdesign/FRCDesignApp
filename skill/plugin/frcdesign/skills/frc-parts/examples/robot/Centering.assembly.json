@@ -1175,6 +1175,12 @@
     },
     "accept": [
         {
+            "check": "run-wrap",
+            "parts": ["Motor Belt", "Motor Pulley"],
+            "why": "It only turns soft wheels, which slip on the coral before the belt skips",
+            "state": "e8434fdf"
+        },
+        {
             "check": "plate-dips",
             "parts": ["Bottom Plate"],
             "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",

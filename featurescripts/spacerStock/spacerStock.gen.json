@@ -1,0 +1,61 @@
+{
+  "source": "featurescripts/spacerStock/spacerStockTables.ts",
+  "studios": {
+    "spacerStock": {
+      "name": "Spacer stock",
+      "feature": "librarySpacerStock",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "color": "SILVER"
+          },
+          "name": "0.5 in. Hex Aluminum Spacer Stock, Silver",
+          "vendor": "AndyMark",
+          "partNumber": "am-3896-3",
+          "url": "https://andymark.com/products/0-5-in-aluminum-hex-spacer-stock",
+          "material": "Aluminum - 6005A"
+        },
+        {
+          "values": {
+            "color": "RED"
+          },
+          "name": "0.5 in. Hex Aluminum Spacer Stock, Red",
+          "vendor": "AndyMark",
+          "partNumber": "am-3896-3_red",
+          "url": "https://andymark.com/products/0-5-in-aluminum-hex-spacer-stock",
+          "material": "Aluminum - 6005A"
+        },
+        {
+          "values": {
+            "color": "GREEN"
+          },
+          "name": "0.5 in. Hex Aluminum Spacer Stock, Green",
+          "vendor": "AndyMark",
+          "partNumber": "am-3896-3_green",
+          "url": "https://andymark.com/products/0-5-in-aluminum-hex-spacer-stock",
+          "material": "Aluminum - 6005A"
+        },
+        {
+          "values": {
+            "color": "PURPLE"
+          },
+          "name": "0.5 in. Hex Aluminum Spacer Stock, Purple",
+          "vendor": "AndyMark",
+          "partNumber": "am-3896-3_purple",
+          "url": "https://andymark.com/products/0-5-in-aluminum-hex-spacer-stock",
+          "material": "Aluminum - 6005A"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    }
+  ]
+}

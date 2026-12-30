@@ -39,7 +39,13 @@ export function namedExample(
 
 export function toExampleSummary(example: DesignExample): DesignSummary {
     const { id, name, manifest } = example;
-    return { id, name, isPublic: true, published: publishedOf(manifest) };
+    return {
+        id,
+        name,
+        isExample: true,
+        isPublic: true,
+        published: publishedOf(manifest)
+    };
 }
 
 /** The owner and the main library's admins, since an example has no team. */

@@ -4613,8 +4613,6 @@ export const RETAINER_SIZES = {
 
 export const CARBON_STEEL = material("Carbon Steel", 0.284 * pound / inch ^ 3);
 
-export const ALUMINUM_5052 = material("Aluminum - 5052", 0.097 * pound / inch ^ 3);
-
 export const RIVET_COUNTERSINK_ANGLE = 120 * degree;
 
 export const RETAINERS = {

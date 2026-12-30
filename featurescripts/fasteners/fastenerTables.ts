@@ -2497,7 +2497,6 @@ export const CONTENTS = [
         map(RetainerSize.values.map((id) => [RetainerSize.get(id), fields({ metric: String(METRIC_E_CLIP_SIZES.has(id)) })]), 8)
     ),
     new Constant("CARBON_STEEL", 'material("Carbon Steel", 0.284 * pound / inch ^ 3)'),
-    new Constant("ALUMINUM_5052", 'material("Aluminum - 5052", 0.097 * pound / inch ^ 3)'),
     new Constant("RIVET_COUNTERSINK_ANGLE", `${RIVET_COUNTERSINK_ANGLE} * degree`),
     new Constant(
         "RETAINERS",

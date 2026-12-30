@@ -11,7 +11,8 @@ import { validate } from "../../lib/validate";
 import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
-import { isSignedIn } from "../auth/request-auth";
+import { isIdentified } from "../auth/request-auth";
+import { soloTeamOf } from "../teams/invited";
 import { getRole } from "../teams/store";
 import {
     type CreateDesignIn,
@@ -58,14 +59,14 @@ const nameType = z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH);
 /** GET /api/designs — only the examples for somebody signed out. */
 asterRoutes.get("/designs", async (c) => {
     const examples = (await getExamples(c)).map(toExampleSummary);
-    const robots = (await isSignedIn(c))
+    const robots = (await isIdentified(c))
         ? await listDesigns(getDb(c.env.DB), await c.var.getUserId())
         : { mine: [], shared: [] };
     return c.json({ ...robots, examples } satisfies DesignsOut);
 });
 
 const createType: z.ZodType<CreateDesignIn> = z.object({
-    teamId: z.string(),
+    teamId: z.string().optional(),
     name: nameType,
     record: designRecord.optional()
 });
@@ -75,15 +76,24 @@ asterRoutes.post(
     requireViewerMiddleware,
     validate("json", createType),
     async (c) => {
-        const { teamId, name, record } = c.req.valid("json");
+        const { teamId: givenTeamId, name, record } = c.req.valid("json");
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
+        const teamId =
+            givenTeamId ??
+            (await soloTeamOf(
+                db,
+                { userId, name: await c.var.getUserName() },
+                new Date()
+            ));
         if ((await getRole(db, teamId, userId)) === undefined) {
             throw forbiddenError("You must be on the team to add its robot.");
         }
         if ((await countTeamDesigns(db, teamId)) >= MAX_TEAM_DESIGNS) {
             throw handledError(
-                `A team can have ${MAX_TEAM_DESIGNS} robots. Delete one first.`,
+                givenTeamId
+                    ? `A team can have ${MAX_TEAM_DESIGNS} robots. Delete one first.`
+                    : `You can have ${MAX_TEAM_DESIGNS} robots. Delete one first.`,
                 HttpStatus.CONFLICT
             );
         }
@@ -109,7 +119,7 @@ asterRoutes.get(designRoute(), requireViewerOrExampleMiddleware, async (c) => {
         await trackAster(
             c,
             EventType.ASTER_OPEN,
-            (await isSignedIn(c))
+            (await isIdentified(c))
                 ? await c.var.getUserId()
                 : SIGNED_OUT_USER_ID,
             undefined

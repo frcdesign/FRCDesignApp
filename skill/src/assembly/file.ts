@@ -93,6 +93,8 @@ const place = {
             "what it follows has the range"
         )
         .optional(),
+    /** For a gearbox: how many times what drives it turns for each turn of its output. */
+    reduction: positive.optional(),
     /** Parts it's welded, glued or pressed to. */
     fixedTo: z.array(z.string()).optional(),
     /** Places to mount on it, besides its own. A real part keeps those of the mockup it takes over from. */
@@ -170,24 +172,51 @@ const plate = z.strictObject({
      */
     outline: z.union([
         outline,
-        z.strictObject({
-            wall: positive,
-            /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
-            links: z
-                .array(
-                    z.union([
-                        z.array(z.union([z.string(), point3])).min(1),
-                        /** A strip bent along the arc through three of them. */
+        z
+            .strictObject({
+                wall: positive,
+                /** Whether it dips in between them, in a long arc wherever that leaves out much of the plate. */
+                tight: z.boolean().optional(),
+                /**
+                 * Straight parts of it to bend, by the two holes each runs between: in `by` this much, or out where it's
+                 * less than 0. Without `by`, it goes in as far as fits.
+                 */
+                arcs: z
+                    .array(
                         z.strictObject({
-                            arc: z
-                                .array(z.union([z.string(), point3]))
-                                .length(3)
+                            between: z.tuple([z.string(), z.string()]),
+                            by: z.number().optional()
                         })
-                    ])
-                )
-                .min(1)
-                .optional()
-        })
+                    )
+                    .min(1)
+                    .optional(),
+                /** Holes and bosses by name, or a circle to go around where there's none, as `[x, y, radius]`. */
+                links: z
+                    .array(
+                        z.union([
+                            z.array(z.union([z.string(), point3])).min(1),
+                            /** A strip bent along the arc through three of them. */
+                            z.strictObject({
+                                arc: z
+                                    .array(z.union([z.string(), point3]))
+                                    .length(3)
+                            })
+                        ])
+                    )
+                    .min(1)
+                    .optional()
+            })
+            .refine(
+                ({ tight, arcs, links }) =>
+                    (!tight && !arcs) ||
+                    !links ||
+                    (links.length === 1 && Array.isArray(links[0])),
+                "a tight one, or one with arcs, goes around one link of holes, or all of them"
+            )
+            .refine(
+                ({ tight, arcs }) => !tight || !arcs,
+                "a tight one picks its own arcs"
+            )
     ]),
     corner: positive.optional(),
     thickness: positive,

@@ -5,6 +5,8 @@ import { getDb } from "../../db/client";
 import {
     configurations,
     firstTeams,
+    teamInvitedMembers,
+    teamInvites,
     teamMembers,
     teamOrganizations,
     teams
@@ -32,7 +34,7 @@ import { readSelection } from "../library/insertables/read-selection";
 import { vendorPreferencesFor } from "./context";
 import { dailyTeamMetrics, dailyTeamUsers } from "../analytics/schema";
 import { recordInserts } from "../analytics/tracking";
-import { AppFeature, UseSource } from "../analytics/usage";
+import { AppFeature, EventType, UseSource } from "../analytics/usage";
 import { ElementType } from "../../lib/onshape/element-type";
 import {
     ALL_USES,
@@ -43,13 +45,18 @@ import {
     TeamContextSource,
     TeamRole,
     type FirstTeam,
+    type InviteOut,
     type OrganizationMember,
     type TeamContextOut,
     type TeamFavoritesData,
+    type TeamMembersOut,
     type TeamReportOut
 } from "./contract";
+import { applyRosters } from "./roster";
+import { designs } from "../aster/schema";
 import { writeTeamRecentInsert } from "./recents";
 import { refreshFirstTeams, upsertTeams } from "./first-teams";
+import { getTeamsById } from "./store";
 import { toDayKey } from "../analytics/day";
 import type { RecentsData } from "../recents/contract";
 
@@ -581,13 +588,19 @@ describe("POST /api/teams/register", () => {
         expect(await db.select().from(teams)).toHaveLength(2);
     });
 
-    it("refuses a team FIRST doesn't list", async () => {
+    it("takes a team FIRST doesn't list, which gets its name once it does", async () => {
         asCompanyAdmin();
         const res = await register({
             documentId: ORG_DOC,
-            first: { program: Program.FRC, number: 99999 }
+            first: { program: Program.FRC, number: 254 }
         });
-        expect(res.status).toBe(400);
+        expect(res.status).toBe(200);
+        const { teamId } = await res.json<{ teamId: string }>();
+        const nameOf = async () =>
+            (await getTeamsById(db, [teamId])).get(teamId)?.first.name;
+        expect(await nameOf()).toBe("");
+        await seedFirst(254);
+        expect(await nameOf()).toBeTruthy();
     });
 
     it("adds a second organization to the caller's team", async () => {
@@ -881,7 +894,7 @@ describe("refreshFirstTeams", () => {
                     })
                 );
             });
-        await refreshFirstTeams(
+        const result = await refreshFirstTeams(
             {
                 ...env,
                 FIRST_FRC_API_USERNAME: "user",
@@ -891,6 +904,7 @@ describe("refreshFirstTeams", () => {
         );
 
         // FTC has no credentials here, so only FRC's two pages.
+        expect(result).toEqual({ withoutKey: [Program.FTC], failed: [] });
         expect(fetchSpy).toHaveBeenCalledTimes(2);
         const header = new Headers(fetchSpy.mock.calls[0][1]?.headers);
         expect(header.get("Authorization")).toBe(`Basic ${btoa("user:token")}`);
@@ -973,5 +987,190 @@ describe("the document's organization", () => {
         expect((await getContext(ORG_DOC)).organization?.isAdmin).toBe(true);
         expect((await getContext(ORG_DOC)).organization?.isAdmin).toBe(true);
         expect(asked).toHaveBeenCalledOnce();
+    });
+});
+
+describe("a team people are invited to", () => {
+    const LEAD = "lead";
+    const STUDENT = "student";
+
+    function call(method: string, path: string, userId = LEAD, body?: unknown) {
+        return createTestApp({
+            account: { id: userId, email: `${userId}@a.org`, name: userId }
+        }).request(`/api${path}`, jsonRequest(method, body), env);
+    }
+
+    async function createTeam(userId = LEAD): Promise<string> {
+        const res = await call("POST", "/teams", userId, {
+            first: { program: Program.FRC, number: 254 }
+        });
+        expect(res.status).toBe(200);
+        return (await res.json<{ teamId: string }>()).teamId;
+    }
+
+    async function getMembers(teamId: string): Promise<TeamMembersOut> {
+        return (await call("GET", `/teams/${teamId}/members`)).json();
+    }
+
+    async function invite(teamId: string): Promise<string> {
+        const { status } = await call("PUT", `/teams/${teamId}/invite`);
+        expect(status).toBe(204);
+        return (await getMembers(teamId)).invite!.token;
+    }
+
+    const join = (token: string, userId = STUDENT) =>
+        call("PUT", `/invites/${token}`, userId);
+
+    it("is its creator's to invite people to by a link", async () => {
+        const teamId = await createTeam();
+        const token = await invite(teamId);
+        expect(
+            await (await call("GET", `/invites/${token}`, STUDENT)).json()
+        ).toMatchObject({
+            teamId,
+            isMember: false,
+            first: { number: 254 }
+        } satisfies Partial<Record<keyof InviteOut, unknown>>);
+        expect((await join(token)).status).toBe(200);
+        expect((await join(token)).status).toBe(200);
+        expect((await getMembers(teamId)).members).toEqual([
+            { userId: LEAD, name: LEAD, role: TeamRole.ADMIN, isYou: true },
+            {
+                userId: STUDENT,
+                name: STUDENT,
+                role: TeamRole.MEMBER,
+                isYou: false
+            }
+        ]);
+        expect(
+            loggedEvents().map(({ type, userId }) => [type, userId])
+        ).toEqual([
+            [EventType.TEAM_CREATE, LEAD],
+            [EventType.TEAM_JOIN, STUDENT]
+        ]);
+    });
+
+    it("shows its members and link to its admins alone", async () => {
+        const teamId = await createTeam();
+        await join(await invite(teamId));
+        for (const [method, path, body] of [
+            ["GET", "/members"],
+            ["PUT", "/invite"],
+            ["DELETE", "/invite"],
+            ["PUT", `/members/${STUDENT}`, { role: TeamRole.ADMIN }],
+            ["DELETE", `/members/${LEAD}`]
+        ] as const) {
+            const res = await call(
+                method,
+                `/teams/${teamId}${path}`,
+                STUDENT,
+                body
+            );
+            expect(res.status).toBe(403);
+        }
+    });
+
+    it("takes nobody by a link that was replaced, turned off or has expired", async () => {
+        const teamId = await createTeam();
+        const replaced = await invite(teamId);
+        const off = await invite(teamId);
+        expect((await join(replaced)).status).toBe(404);
+        await call("DELETE", `/teams/${teamId}/invite`);
+        expect((await join(off)).status).toBe(404);
+        const expired = await invite(teamId);
+        await db.update(teamInvites).set({ expiresAt: new Date(0) });
+        expect((await join(expired)).status).toBe(404);
+        expect(await memberIds(teamId)).toEqual([LEAD]);
+    });
+
+    it("ends the link with whoever is removed, so they can't come back", async () => {
+        const teamId = await createTeam();
+        const token = await invite(teamId);
+        await join(token);
+        await call("DELETE", `/teams/${teamId}/members/${STUDENT}`);
+        expect(await memberIds(teamId)).toEqual([LEAD]);
+        expect((await join(token)).status).toBe(404);
+    });
+
+    it("always keeps an admin", async () => {
+        const teamId = await createTeam();
+        await join(await invite(teamId));
+        const leave = () => call("DELETE", `/teams/${teamId}/membership`);
+        const setRole = (userId: string, role: TeamRole) =>
+            call("PUT", `/teams/${teamId}/members/${userId}`, LEAD, { role });
+        expect((await leave()).status).toBe(409);
+        expect((await setRole(LEAD, TeamRole.MEMBER)).status).toBe(409);
+        expect((await setRole(STUDENT, TeamRole.ADMIN)).status).toBe(204);
+        expect((await leave()).status).toBe(204);
+        expect(await memberIds(teamId)).toEqual([STUDENT]);
+    });
+
+    it("goes with the last one on it, but not while it has robots", async () => {
+        const teamId = await createTeam();
+        await db.insert(designs).values({
+            id: "robot",
+            teamId,
+            name: "Robot",
+            createdBy: LEAD,
+            createdAt: new Date(),
+            uploadKeyHash: "hash",
+            uploadKeyBy: LEAD
+        });
+        const leave = () => call("DELETE", `/teams/${teamId}/membership`);
+        expect((await leave()).status).toBe(409);
+        await db.delete(designs);
+        expect((await leave()).status).toBe(204);
+        expect(
+            await db.select().from(teams).where(eq(teams.id, teamId))
+        ).toHaveLength(0);
+    });
+
+    it("keeps those invited through a sync from Onshape, under the role they were given", async () => {
+        const teamId = await seedTeam({
+            companyId: COMPANY,
+            roster: [{ userId: "teacher", admin: true }]
+        });
+        await db.insert(teamInvitedMembers).values([
+            {
+                teamId,
+                userId: STUDENT,
+                role: TeamRole.MEMBER,
+                joinedAt: new Date()
+            },
+            {
+                teamId,
+                userId: LEAD,
+                role: TeamRole.ADMIN,
+                joinedAt: new Date()
+            }
+        ]);
+        await applyRosters(db, teamId, new Date());
+        expect(await memberIds(teamId)).toEqual([LEAD, STUDENT, "teacher"]);
+        const { teams: mine } = await getContext(undefined, LEAD);
+        expect(mine).toMatchObject([{ role: TeamRole.ADMIN, isInvited: true }]);
+    });
+
+    it("isn't left without an admin when its organization is removed", async () => {
+        const teamId = await seedTeam({
+            companyId: COMPANY,
+            roster: [{ userId: LEAD, admin: true }]
+        });
+        await db.insert(teamInvitedMembers).values({
+            teamId,
+            userId: STUDENT,
+            role: TeamRole.MEMBER,
+            joinedAt: new Date()
+        });
+        await applyRosters(db, teamId, new Date());
+        const [{ id }] = await db
+            .select({ id: teamOrganizations.id })
+            .from(teamOrganizations)
+            .where(eq(teamOrganizations.teamId, teamId));
+        const res = await call(
+            "DELETE",
+            `/teams/${teamId}/organizations/${id}`
+        );
+        expect(res.status).toBe(409);
+        expect(await memberIds(teamId)).toEqual([LEAD, STUDENT]);
     });
 });

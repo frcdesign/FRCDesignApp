@@ -39,7 +39,9 @@ import { releaseRoutes } from "./features/releases/routes";
 import { performanceRoutes } from "./features/performance/routes";
 import { serveAsset } from "./lib/assets";
 import { teamRoutes } from "./features/teams/routes";
+import { teamInviteRoutes } from "./features/teams/invite-routes";
 import { teamFavoriteRoutes } from "./features/teams/favorites";
+import { accountRoutes } from "./features/accounts/routes";
 import { agentRoutes } from "./features/agents/routes";
 import { asterAgentRoutes } from "./features/aster/agent-routes";
 import { asterCommentRoutes } from "./features/aster/comment-routes";
@@ -59,6 +61,7 @@ type FeatureRoutes = ReturnType<typeof getApp>;
 /** Each with the feature its timings and Onshape calls count toward. */
 const apiRoutes: [Feature, FeatureRoutes][] = [
     ["auth", accessRoutes],
+    ["auth", accountRoutes],
     ["entry", appOpenRoutes],
     ["library", libraryRoutes],
     ["library", groupRoutes],
@@ -96,6 +99,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["performance", performanceRoutes],
     ["teams", teamRoutes],
     ["teams", teamFavoriteRoutes],
+    ["teams", teamInviteRoutes],
     ["aster", asterRoutes],
     ["aster", asterUploadRoutes],
     ["aster", asterCommentRoutes],

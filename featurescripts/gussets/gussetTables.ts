@@ -1,0 +1,392 @@
+/**
+ * Gussets and corner brackets, generated for FRCDesignApp: the flat plates that join box tubes, and the bent and extruded
+ * brackets that go in a corner (see gussets.md). Run `npm run fs -- gen` after editing it.
+ *
+ * Each is its vendor's CAD, measured. Both studios ask Vendor first, then what tells its parts apart, offering only what
+ * that vendor sells (`LookupTable`).
+ */
+
+import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
+import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
+import { Code } from "../../fs/src/cli/gen.ts";
+import { fsFields, type Key, keyOf, listInput, nested, partManifest, studiosManifest, vendorsManifest } from "../../fs/src/cli/part-sets.ts";
+import { productPages } from "../../fs/src/cli/stores.ts";
+import { Enum, string } from "../../fs/src/cli/tables.ts";
+import { vendorEnum, type VendorId, VENDORS } from "../../fs/src/cli/vendors.ts";
+import { dirname } from "../../fs/src/util/path.ts";
+import { KeyMap } from "../../fs/src/util/pyformat.ts";
+import { jsonDumps } from "../../fs/src/util/text.ts";
+
+const productPage = productPages(definitionFiles(), dirname(dirname(modulePath(import.meta.url))));
+
+export const GussetVendor = vendorEnum("GussetVendor", ["WCP", "THRIFTYBOT", "REV"]);
+
+const SHAPES = {
+    DEG_90: "90 degree",
+    DEG_90_SHARP: "90 degree, sharp corner",
+    DEG_90_ELEVATOR: "90 degree, elevator corner",
+    DEG_90_LARGE: "Large 90 degree",
+    T: "T",
+    T_SHARP: "T, sharp corners",
+    T_LARGE: "Large T",
+    PLUS: "Plus",
+    STRAIGHT: "Straight",
+    JOINER: "Joiner",
+    DEG_30: "30 degree",
+    DEG_45: "45 degree",
+    DEG_60: "60 degree",
+    DEG_120: "120 degree",
+    DEG_135: "135 degree",
+    DEG_150: "150 degree",
+    INTERNAL_SHALLOW: "Internal 3-4-5 shallow",
+    INTERNAL_STEEP: "Internal 3-4-5 steep",
+    EXTERNAL_SHALLOW: "External 3-4-5 shallow",
+    EXTERNAL_STEEP: "External 3-4-5 steep"
+};
+type Shape = keyof typeof SHAPES;
+export const GussetShape = new Enum("GussetShape", Object.keys(SHAPES), SHAPES);
+export const GussetScrew = new Enum("GussetScrew", ["NO_10", "NO_8"], { NO_10: "#10", NO_8: "#8" });
+type Screw = "NO_10" | "NO_8";
+export const BracketType = new Enum("BracketType", ["LIGHT_DUTY", "INSIDE_CORNER"], { LIGHT_DUTY: "Light duty", INSIDE_CORNER: "Inside corner" });
+
+/** By the names of robotProperties.fs's constants, the materials' names in Onshape. */
+const MATERIALS = { ALUMINUM: "Aluminum - 6061", ALUMINUM_5052: "Aluminum - 5052", ALUMINUM_6063: "Aluminum - 6063" };
+type Material = keyof typeof MATERIALS;
+
+type Point = readonly [x: number, y: number];
+/** Counterclockwise, each with the radius it's rounded to, in inches */
+type Corner = readonly [x: number, y: number, radius: number];
+
+interface Part {
+    partNumber: string;
+    name: string;
+    material: Material;
+    screw: Screw;
+    /** Its holes' diameter, in inches */
+    hole: number;
+}
+export interface Gusset extends Part {
+    thickness: number;
+    corners: readonly Corner[];
+    holes: readonly Point[];
+    /** A slot along an arc about the corner hole, for a second screw at any angle in between, in degrees */
+    slot?: { radius: number; from: number; to: number };
+}
+export interface Bracket extends Part {
+    type: "LIGHT_DUTY" | "INSIDE_CORNER";
+    /** A light duty one's, in inches. An inside corner's shape is in gussets.fs. */
+    bent?: {
+        width: number;
+        thickness: number;
+        /** How far each leg's hole is from the outer corner */
+        holeAt: number;
+        /** Its bend's outside radius */
+        bend: number;
+    };
+}
+
+const PITCH = 0.5;
+const at = (x: number, y: number): Point => [Number(x.toFixed(4)) + 0, Number(y.toFixed(4)) + 0];
+
+/** `count` holes in a line from the corner hole, or from the `first` after it, `angle` degrees from X. */
+function row(angle: number, count: number, first = 0): Point[] {
+    const turn = (angle * Math.PI) / 180;
+    return Array.from({ length: count }, (_, index) => at((first + index) * PITCH * Math.cos(turn), (first + index) * PITCH * Math.sin(turn)));
+}
+
+/** Rows of holes along X, one above another, each from `from` to `to`. */
+function rows(...spans: [from: number, to: number][]): Point[] {
+    return spans.flatMap(([from, to], index) => Array.from({ length: (to - from) / PITCH + 1 }, (_, each) => at(from + each * PITCH, index * PITCH)));
+}
+
+// Gussets: each has its corner's hole at the origin, one leg along X, and any other counterclockwise of it
+
+/** 2.5 mm, every vendor's */
+const THICKNESS = 0.0984;
+
+type Corners = [number, number][];
+/** Each corner's radius, by its place, where it isn't the usual one */
+type Radii = Record<number, number>;
+
+/** WCP's and REV's differ only in how their corners are cut: rounded to 1/4 in, or chamfered. */
+const gussetOf =
+    (vendor: VendorId, rounded: number, hole: number) =>
+    (shape: Shape, partNumber: string, title: string, corners: Corners, holes: Point[], radii: Radii | number = {}): { key: Key; part: Gusset } => ({
+        key: [vendor, shape, "NO_10"],
+        part: {
+            partNumber,
+            name: `${title} Gusset (#10, 0.098" Thick)`,
+            material: "ALUMINUM_5052",
+            screw: "NO_10",
+            hole,
+            thickness: THICKNESS,
+            corners: corners.map(([x, y], index): Corner => [x, y, typeof radii === "number" ? radii : (radii[index] ?? rounded)]),
+            holes,
+            // For a second screw anywhere up to its other leg's
+            ...(shape === "DEG_30" ? { slot: { radius: PITCH, from: 0, to: 30 } } : {})
+        }
+    });
+const wcp = gussetOf("WCP", 0.25, 0.196);
+const rev = gussetOf("REV", 0, 5 / 25.4);
+
+/** Its pages say 6061, but for TTB-0041's. */
+const thrifty = (shape: Shape, screw: Screw, partNumber: string, title: string, corners: Corners, holes: Point[], rest: Partial<Gusset> & { radius?: number } = {}): { key: Key; part: Gusset } => {
+    const { radius = 4 / 25.4, ...others } = rest;
+    // The corners between two legs are cut square
+    const isInner = ([x, y]: [number, number]) => Math.abs(x) === 0.5 && y === 0.5;
+    return {
+        key: ["THRIFTYBOT", shape, screw],
+        part: {
+            partNumber,
+            name: `${title} Gusset (${screw === "NO_10" ? "#10" : "#8"}, 0.098" Thick)`,
+            material: "ALUMINUM",
+            screw,
+            hole: screw === "NO_10" ? 5 / 25.4 : 0.163,
+            thickness: THICKNESS,
+            corners: corners.map(([x, y]): Corner => [x, y, isInner([x, y]) ? 0 : radius]),
+            holes,
+            ...others
+        }
+    };
+};
+
+const L_CORNERS: Corners = [[-0.5, -0.5], [2.25, -0.5], [2.25, 0.5], [0.5, 0.5], [0.5, 2.25], [-0.5, 2.25]];
+const T_CORNERS: Corners = [[-1.75, -0.5], [1.75, -0.5], [1.75, 0.5], [0.5, 0.5], [0.5, 2.75], [-0.5, 2.75], [-0.5, 0.5], [-1.75, 0.5]];
+
+const JOINER_HOLES = rows([-1.5, 1.5], [-1.5, 1.5], [-1.5, 1.5]).map(([x, y]) => at(x, y - PITCH));
+// A 3-4-5 triangle's angles
+const SHALLOW = 36.8699;
+const STEEP = 53.1301;
+
+const GUSSETS = [
+    wcp("DEG_90_SHARP", "WCP-1060", "90 Degree Sharp Corner", [[-0.5, -0.5], [2.245, -0.5], [2.245, 0.5], [0.5, 0.5], [0.5, 2.245], [-0.5, 2.245]], [...row(0, 5), ...row(90, 4, 1)], { 3: 0 }),
+    wcp("DEG_90", "WCP-1061", "90 Degree", [[-0.5, -0.5], [2.245, -0.5], [2.245, 0.5], [0.5, 2.245], [-0.5, 2.245]], [...row(0, 5), ...row(90, 4, 1), [1, 1]]),
+    wcp("DEG_90_ELEVATOR", "WCP-1409", "90 Degree Elevator Corner", [[-0.1875, -0.1875], [2.245, -0.1875], [2.245, 0.5], [0.5, 0.5], [0.5, 2.245], [-0.1875, 2.245]], [...row(0, 5), ...row(90, 4, 1)], 0.125),
+    wcp("T_SHARP", "WCP-1069", "T Sharp Corner", [[-1.745, -0.5], [1.745, -0.5], [1.745, 0.5], [0.5, 0.5], [0.5, 2.245], [-0.5, 2.245], [-0.5, 0.5], [-1.745, 0.5]], [...rows([-1.5, 1.5]), ...row(90, 4, 1)], { 3: 0, 6: 0 }),
+    wcp("T", "WCP-1070", "T", [[-1.745, -0.5], [1.745, -0.5], [1.745, 0.5], [0.5, 2.245], [-0.5, 2.245], [-1.745, 0.5]], [...rows([-1.5, 1.5]), ...row(90, 4, 1), [-1, 1], [1, 1]]),
+    wcp("T_LARGE", "WCP-1562", "2\" T", [[-2.245, -0.5], [2.245, -0.5], [2.245, 0.6015], [0.6015, 2.245], [-0.6015, 2.245], [-2.245, 0.6015]], [...rows([-2, 2], [-2, 2], [-1.5, 1.5], [-1, 1], [-0.5, 0.5])], 0.1181),
+    wcp("PLUS", "WCP-1071", "Plus", [[-2.245, -0.5], [-0.5, -0.5], [-0.5, -2.245], [0.5, -2.245], [0.5, -0.5], [2.245, -0.5], [2.245, 0.5], [0.5, 0.5], [0.5, 2.245], [-0.5, 2.245], [-0.5, 0.5], [-2.245, 0.5]], [...rows([-2, 2]), ...row(90, 4, 1), ...row(270, 4, 1)]),
+    wcp("STRAIGHT", "WCP-1072", "Straight", [[-1.745, -0.5], [1.745, -0.5], [1.745, 0.5], [-1.745, 0.5]], [...rows([-1.5, 1.5])]),
+    wcp("JOINER", "WCP-1256", "Joiner", [[-2, -1], [2, -1], [2, 1], [-2, 1]], [...JOINER_HOLES]),
+    wcp("DEG_30", "WCP-1057", "30 Degree", [[-0.1197, -0.5], [3.245, -0.5], [3.245, 0.5], [1.866, 0.5], [3.0603, 1.1895], [2.5603, 2.0555], [-0.3536, 0.3732]], [...row(0, 1), ...row(0, 5, 2), ...row(30, 5, 2)]),
+    wcp("DEG_45", "WCP-1058", "45 Degree", [[-0.0581, -0.5], [2.745, -0.5], [2.745, 0.5], [1.2071, 0.5], [2.2946, 1.5875], [1.5875, 2.2946], [-0.3946, 0.3125]], [...row(0, 6), ...row(45, 5, 1)]),
+    wcp("DEG_60", "WCP-1059", "60 Degree", [[0.0058, -0.5], [2.745, -0.5], [2.745, 0.5], [0.866, 0.5], [1.8055, 2.1272], [0.9395, 2.6272], [-0.4301, 0.255]], [...row(0, 6), ...row(60, 5, 1)]),
+    wcp("DEG_120", "WCP-1062", "120 Degree", [[-0.2887, -0.5], [2.245, -0.5], [2.245, 0.5], [0.2887, 0.5], [-0.6895, 2.1942], [-1.5555, 1.6942]], [...row(0, 5), ...row(120, 4, 1)], { 3: 0.799 }),
+    wcp("DEG_135", "WCP-1063", "135 Degree", [[-1.941, 1.2339], [-0.2071, -0.5], [2.245, -0.5], [2.245, 0.5], [0.2071, 0.5], [-1.2339, 1.941]], [...row(0, 5), ...row(135, 4, 1)], { 4: 1.3107 }),
+    wcp("DEG_150", "WCP-1064", "150 Degree", [[-2.1942, 0.6895], [-0.134, -0.5], [2.245, -0.5], [2.245, 0.5], [0.134, 0.5], [-1.6942, 1.5555]], [...row(0, 5), ...row(150, 4, 1)], { 4: 2.299 }),
+    wcp("INTERNAL_SHALLOW", "WCP-1065", "Internal 3-4-5 Shallow", [[-0.0916, -0.5], [3.245, -0.5], [3.245, 0.5], [1.5, 0.5], [2.896, 1.547], [2.296, 2.347], [-0.3733, 0.345]], [...row(0, 7), ...row(SHALLOW, 6, 1)]),
+    wcp("INTERNAL_STEEP", "WCP-1066", "Internal 3-4-5 Steep", [[-0.0239, -0.5], [2.745, -0.5], [2.745, 0.5], [1, 0.5], [2.047, 1.896], [1.247, 2.496], [-0.4144, 0.2809]], [...row(0, 6), ...row(STEEP, 5, 1)]),
+    wcp("EXTERNAL_SHALLOW", "WCP-1067", "External 3-4-5 Shallow", [[-2.096, 0.947], [-0.1667, -0.5], [2.245, -0.5], [2.245, 0.5], [0.1667, 0.5], [-1.496, 1.747]], [...row(0, 5), ...row(180 - SHALLOW, 4, 1)], { 4: 1.75 }),
+    wcp("EXTERNAL_STEEP", "WCP-1068", "External 3-4-5 Steep", [[-0.25, -0.5], [2.245, -0.5], [2.245, 0.5], [0.25, 0.5], [-0.947, 2.096], [-1.747, 1.496]], [...row(0, 5), ...row(180 - STEEP, 4, 1)], { 3: 1 }),
+
+    rev("DEG_90_SHARP", "REV-21-2295", "90 Degree Sharp Corner", [[-0.5, -0.25], [-0.25, -0.5], [1.99, -0.5], [2.24, -0.25], [2.24, 0.25], [1.99, 0.5], [0.5, 0.5], [0.5, 1.99], [0.25, 2.24], [-0.25, 2.24], [-0.5, 1.99]], [...row(0, 5), ...row(90, 4, 1)]),
+    rev("DEG_90", "REV-21-2296", "90 Degree", [[-0.5, -0.25], [-0.25, -0.5], [1.99, -0.5], [2.24, -0.25], [2.24, 0.25], [0.25, 2.24], [-0.25, 2.24], [-0.5, 1.99]], [...rows([0, 2], [0, 1.5], [0, 1], [0, 0.5], [0, 0])]),
+    rev("T_SHARP", "REV-21-2328", "T Sharp Corner", [[-1.74, -0.25], [-1.49, -0.5], [1.49, -0.5], [1.74, -0.25], [1.74, 0.25], [1.49, 0.5], [0.5, 0.5], [0.5, 1.99], [0.25, 2.24], [-0.25, 2.24], [-0.5, 1.99], [-0.5, 0.5], [-1.49, 0.5], [-1.74, 0.25]], [...rows([-1.5, 1.5]), ...row(90, 4, 1)]),
+    rev("T", "REV-21-2329", "T", [[-1.74, -0.25], [-1.49, -0.5], [1.49, -0.5], [1.74, -0.25], [1.74, 0.25], [0.5, 1.49], [0.5, 1.99], [0.25, 2.24], [-0.25, 2.24], [-0.5, 1.99], [-0.5, 1.49], [-1.74, 0.25]], [...rows([-1.5, 1.5], [-1, 1], [-0.5, 0.5], [0, 0], [0, 0])], { 5: 0.125, 10: 0.125 }),
+    rev("STRAIGHT", "REV-21-2302", "180 Degree", [[-1.74, -0.25], [-1.49, -0.5], [1.49, -0.5], [1.74, -0.25], [1.74, 0.25], [1.49, 0.5], [-1.49, 0.5], [-1.74, 0.25]], [...rows([-1.5, 1.5])]),
+    rev("DEG_30", "REV-21-2291", "30 Degree", [[-0.1145, -0.5], [3.49, -0.5], [3.74, -0.25], [3.74, 0.25], [3.3639, 1.6535], [3.1139, 2.0865], [2.7724, 2.178], [-0.3492, 0.3758]], [...row(0, 1), ...row(0, 6, 2), ...row(30, 6, 2)]),
+    rev("DEG_45", "REV-21-2292", "45 Degree", [[-0.0527, -0.5], [2.99, -0.5], [3.24, -0.25], [3.24, 0.25], [2.99, 0.5], [2.1682, 0.5], [1.8867, 1.1796], [2.4678, 1.7607], [2.4678, 2.1142], [2.1142, 2.4678], [1.7607, 2.4678], [-0.3908, 0.3163]], [...row(0, 7), ...row(45, 6, 1)], { 5: 0.125, 6: 0.125 }),
+    rev("DEG_60", "REV-21-2293", "60 Degree", [[0.0115, -0.5], [2.49, -0.5], [2.74, -0.25], [2.74, 0.25], [2.49, 0.5], [1.5774, 0.5], [1.2217, 1.116], [1.678, 1.9064], [1.5865, 2.2479], [1.1535, 2.4979], [0.812, 2.4064], [-0.4272, 0.26]], [...row(0, 6), ...row(60, 5, 1)], { 5: 0.125, 6: 0.125 }),
+    rev("DEG_120", "REV-21-2298", "120 Degree", [[-0.366, -0.366], [-0.134, -0.5], [1.99, -0.5], [2.24, -0.25], [2.24, 0.25], [1.99, 0.5], [-0.562, 1.9734], [-0.9035, 2.0649], [-1.3365, 1.8149], [-1.428, 1.4734]], [...row(0, 5), ...row(120, 4, 1)]),
+    rev("DEG_135", "REV-21-2299", "135 Degree", [[-0.2832, -0.4239], [-0.0995, -0.5], [1.99, -0.5], [2.24, -0.25], [2.24, 0.25], [1.99, 0.5], [-1.0536, 1.7607], [-1.4071, 1.7607], [-1.7607, 1.4071], [-1.7607, 1.0536]], [...row(0, 5), ...row(135, 4, 1)]),
+    rev("DEG_150", "REV-21-2300", "150 Degree", [[-1.9734, 0.562], [-0.193, -0.4659], [-0.0658, -0.5], [1.99, -0.5], [2.24, -0.25], [2.24, 0.25], [1.99, 0.5], [-1.4734, 1.428], [-1.8149, 1.3365], [-2.0649, 0.9035]], [...row(0, 5), ...row(150, 4, 1)]),
+    rev("INTERNAL_SHALLOW", "REV-21-2316", "Internal 3-4-5 Shallow", [[-0.0863, -0.5], [2.99, -0.5], [3.24, -0.25], [3.24, 0.25], [2.99, 0.5], [2.2208, 0.5], [2.0766, 0.9325], [2.692, 1.394], [2.742, 1.744], [2.442, 2.144], [2.092, 2.194], [-0.3691, 0.3482]], [...row(0, 7), ...row(SHALLOW, 6, 1)], { 5: 0.125, 6: 0.125 }),
+    rev("INTERNAL_STEEP", "REV-21-2317", "Internal 3-4-5 Steep", [[-0.0183, -0.5], [2.49, -0.5], [2.74, -0.25], [2.74, 0.25], [2.49, 0.5], [1.618, 0.5], [1.3708, 0.9944], [1.894, 1.692], [1.844, 2.042], [1.444, 2.342], [1.094, 2.292], [-0.411, 0.2853]], [...row(0, 6), ...row(STEEP, 5, 1)], { 5: 0.125, 6: 0.125 }),
+    rev("EXTERNAL_SHALLOW", "REV-21-2320", "External 3-4-5 Shallow", [[-1.892, 0.794], [-0.2351, -0.4487], [-0.0811, -0.5], [1.99, -0.5], [2.24, -0.25], [2.24, 0.25], [1.99, 0.5], [-1.292, 1.594], [-1.642, 1.544], [-1.942, 1.144]], [...row(0, 5), ...row(180 - SHALLOW, 4, 1)]),
+    rev("EXTERNAL_STEEP", "REV-21-2319", "External 3-4-5 Steep", [[-0.3292, -0.3944], [-0.118, -0.5], [1.99, -0.5], [2.24, -0.25], [2.24, 0.25], [1.99, 0.5], [-0.794, 1.892], [-1.144, 1.942], [-1.544, 1.642], [-1.594, 1.292]], [...row(0, 5), ...row(180 - STEEP, 4, 1)]),
+
+    thrifty("T_SHARP", "NO_10", "TTB-0083", "T", T_CORNERS, [...rows([-1.5, 1.5]), ...row(90, 4, 2)]),
+    thrifty("T_SHARP", "NO_8", "TTB-0012", "T", T_CORNERS, [...rows([-1.5, 1.5]), ...row(90, 5, 1)], { radius: 0 }),
+    thrifty("DEG_90_SHARP", "NO_10", "TTB-0082", "L", L_CORNERS, [...row(0, 1), ...row(0, 3, 2), ...row(90, 3, 2)]),
+    thrifty("DEG_90_SHARP", "NO_8", "TTB-0007", "L", L_CORNERS, [...row(0, 5), ...row(90, 4, 1)], { radius: 0 }),
+    thrifty(
+        "DEG_90_ELEVATOR",
+        "NO_8",
+        "TTB-0041",
+        "90 Degree Elevator",
+        [[-0.188, -0.188], [2.25, -0.188], [2.25, 0.5], [0.5, 0.5], [0.5, 2.25], [-0.188, 2.25]],
+        [...row(0, 5), ...row(90, 4, 1)],
+        { radius: 0.125, material: "ALUMINUM_5052" }
+    ),
+    thrifty("DEG_90_LARGE", "NO_10", "TTB-0088", "Big L", [[-0.5, -0.5], [2.25, -0.5], [2.25, 0.5], [0.5, 2.25], [-0.5, 2.25]], rows([0, 2], [0, 2], [0, 1.5], [0, 1], [0, 0.5])),
+    thrifty(
+        "T_LARGE",
+        "NO_10",
+        "TTB-0089",
+        "Big T",
+        [[-2.25, -0.5], [2.25, -0.5], [2.25, 0.5], [0.5, 2.25], [-0.5, 2.25], [-2.25, 0.5]],
+        rows([-2, 2], [-2, 2], [-1.5, 1.5], [-1, 1], [-0.5, 0.5]),
+        { radius: 0.125 }
+    ),
+    thrifty("JOINER", "NO_10", "TTB-0086", "Joiner", [[-2, -1], [2, -1], [2, 1], [-2, 1]], JOINER_HOLES, { hole: 0.201 }),
+    thrifty("DEG_45", "NO_10", "TTB-0084", "45 Degree", [[-0.1376, -0.5], [2.75, -0.5], [2.75, 0.5], [1.2071, 0.5], [2.2981, 1.591], [1.591, 2.2981], [-0.4508, 0.2563]], [...row(0, 6), ...row(45, 5, 1)]),
+    thrifty("DEG_135", "NO_10", "TTB-0085", "135 Degree", [[-0.2071, -0.5], [2.25, -0.5], [2.25, 0.5], [-1.2374, 1.9445], [-1.9445, 1.2374]], [...row(0, 5), ...row(135, 4, 1)])
+];
+
+// Brackets
+
+const lightDuty = (vendor: VendorId, screw: Screw, partNumber: string, hole: number, rest: Partial<Bracket> & Pick<Bracket, "bent">): { key: Key; part: Bracket } => ({
+    key: [vendor, "LIGHT_DUTY", screw],
+    part: {
+        partNumber,
+        name: `90 Degree Mounting Bracket (${screw === "NO_10" ? "#10" : "#8"})`,
+        material: "ALUMINUM_5052", // TODO: assumed for WCP's
+        type: "LIGHT_DUTY",
+        screw,
+        hole,
+        ...rest
+    }
+});
+const WCP_BENT = { width: 0.75, thickness: 0.06, holeAt: 0.5, bend: 0.12 };
+
+const BRACKETS = [
+    lightDuty("WCP", "NO_10", "WCP-0697", 0.196, { bent: WCP_BENT }),
+    lightDuty("WCP", "NO_8", "WCP-0340", 0.169, { bent: WCP_BENT }),
+    lightDuty("THRIFTYBOT", "NO_8", "TTB-0019", 0.163, { bent: { width: 1, thickness: 1.5 / 25.4, holeAt: 0.5, bend: 0.1216 } }),
+    {
+        key: ["REV", "INSIDE_CORNER", "NO_10"],
+        part: { partNumber: "REV-21-1203", name: '1" Inside Corner Bracket', material: "ALUMINUM_6063", type: "INSIDE_CORNER", screw: "NO_10", hole: 0.221 }
+    } satisfies { key: Key; part: Bracket }
+];
+
+// Studios
+
+function table<T extends Part>(parts: readonly { key: Key; part: T }[]): KeyMap<Key, T> {
+    const made = new KeyMap<Key, T>(keyOf, parts.map(({ key, part }): [Key, T] => [key, part]));
+    if (made.keys().length !== parts.length) throw new Error("Two parts have the same choices");
+    return made;
+}
+
+const SPECS = {
+    gusset: {
+        feature: "libraryGusset",
+        tab: "Gusset",
+        parts: table<Gusset>(GUSSETS),
+        inputs: {
+            vendor: ["Vendor", GussetVendor, "WCP"],
+            shape: ["Shape", GussetShape, "DEG_90_SHARP"],
+            screw: ["Screw", GussetScrew, "NO_10"]
+        }
+    },
+    bracket: {
+        feature: "libraryBracket",
+        tab: "Corner bracket",
+        parts: table<Bracket>(BRACKETS),
+        inputs: {
+            vendor: ["Vendor", GussetVendor, "WCP"],
+            bracketType: ["Type", BracketType, "LIGHT_DUTY"],
+            screw: ["Screw", GussetScrew, "NO_10"]
+        }
+    }
+} satisfies Record<string, { feature: string; tab: string; parts: KeyMap<Key, Part>; inputs: Record<string, [string, Enum, string]> }>;
+
+const studioOf = (name: keyof typeof SPECS): { studio: ConfiguredStudio; records: KeyMap<Key, Record_> } => {
+    const { feature, tab, inputs } = SPECS[name];
+    const parts: KeyMap<Key, Part> = SPECS[name].parts;
+    const lookup = new LookupTable(Object.keys(inputs), parts.keys());
+    const studio = new ConfiguredStudio({
+        name,
+        feature,
+        tab,
+        inputs: Object.entries(inputs).map(([id, [label, enumeration, fallback]]) =>
+            lookup.input(listInput({ id, name: label as string, enumeration: enumeration as Enum, default: fallback as string }))
+        ),
+        mateConnector: "mateConnector"
+    });
+    return { studio, records: new KeyMap(keyOf, parts.items().map(([key, part]): [Key, Record_] => [key, new Record_(lookup.shown(key), key, part)])) };
+};
+
+function propertiesOf([vendor]: Key, { partNumber, name }: Part): { name: string; vendor: string; partNumber: string; url: string } {
+    const url = productPage(vendor!, partNumber);
+    if (url === undefined) throw new Error(`${vendor}'s store has no page for ${partNumber}`);
+    return { name, vendor: VENDORS[vendor as VendorId].company, partNumber, url };
+}
+
+/** One configuration of a studio: its inputs' options, and the part it makes. */
+export class Record_ {
+    constructor(
+        readonly values: Record<string, string>,
+        readonly key: Key,
+        readonly part: Part
+    ) {}
+
+    get name(): string {
+        return this.part.name;
+    }
+
+    manifest(): Record<string, unknown> {
+        return partManifest(this.values, { ...propertiesOf(this.key, this.part), material: MATERIALS[this.part.material] });
+    }
+}
+export { Record_ as Record };
+
+const BUILT = { gusset: studioOf("gusset"), bracket: studioOf("bracket") };
+export const STUDIOS: Record<string, ConfiguredStudio> = { gusset: BUILT.gusset.studio, bracket: BUILT.bracket.studio };
+export const RECORDS: Record<string, KeyMap<Key, Record_>> = { gusset: BUILT.gusset.records, bracket: BUILT.bracket.records };
+
+// Where each studio was last released: `fs release gussets` records it beside this file
+export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
+
+// FeatureScript: its numbers are inches, as blockShapes.fs takes them
+
+const list = (values: readonly (number | string)[]): string => `[${values.join(", ")}]`;
+
+const shared = (key: Key, part: Part): Record<string, string> => {
+    const { name, vendor, partNumber, url } = propertiesOf(key, part);
+    return {
+        hole: String(part.hole),
+        size: string(part.screw === "NO_10" ? "#10" : "#8"),
+        material: string(part.material),
+        url: string(url),
+        name: string(name),
+        vendor: string(vendor),
+        partNumber: string(partNumber)
+    };
+};
+
+const gussetFields = (key: Key, part: Gusset): string =>
+    fsFields({
+        thickness: String(part.thickness),
+        corners: list(part.corners.map(([x, y]) => list([x, y]))),
+        radii: list(part.corners.map(([, , radius]) => Number(radius.toFixed(4)))),
+        holes: list(part.holes.map(list)),
+        ...(part.slot === undefined ? {} : { slot: fsFields({ radius: String(part.slot.radius), from: String(part.slot.from), to: String(part.slot.to) }) }),
+        ...shared(key, part)
+    });
+
+const bracketFields = (key: Key, part: Bracket): string =>
+    fsFields({
+        ...(part.bent === undefined ? {} : { bent: fsFields(Object.fromEntries(Object.entries(part.bent).map(([field, value]) => [field, String(value)]))) }),
+        ...shared(key, part)
+    });
+
+const partsTable = <T extends Part>(constant: string, doc: string, spec: { parts: KeyMap<Key, T>; inputs: Record<string, unknown[]> }, fields: (key: Key, part: T) => string): Code =>
+    new Code(
+        `/** ${doc} */\nexport const ${constant} = ${nested(
+            spec.parts.items().map(([key, part]): [Key, string] => [key, fields(key, part)]),
+            Object.values(spec.inputs).map(([, enumeration]) => enumeration as Enum)
+        )};`
+    );
+
+export const CONTENTS = [
+    GussetVendor,
+    GussetShape,
+    GussetScrew,
+    BracketType,
+    partsTable("GUSSETS", "The gussets each vendor sells, by the gusset feature's parameters in order, in inches.", SPECS.gusset, gussetFields),
+    partsTable("BRACKETS", "The corner brackets each vendor sells, by the bracket feature's parameters in order, in inches.", SPECS.bracket, bracketFields)
+];
+
+// FRCDesign's manifest
+
+export const EXPORTS = {
+    "gussets.gen.json":
+        jsonDumps(
+            {
+                source: "featurescripts/gussets/gussetTables.ts",
+                studios: studiosManifest(STUDIOS, RECORDS, LOCATIONS),
+                vendors: vendorsManifest(GussetVendor)
+            },
+            2
+        ) + "\n"
+};

@@ -355,11 +355,39 @@ folder = "shaftHardware"
 definition = "rollerHardwareTables.ts"
 frontend = "frcdesignlib-wheels"
 
-# The shaft hardware's spacers, released beside the library's other spacers
+# The shaft hardware's spacers, for hex, spline, HXL and 8 mm shafts, released beside the library's other spacers
 [parts.shaftSpacers]
 title = "Shaft spacers"
 folder = "shaftHardware"
 definition = "shaftSpacerTables.ts"
+frontend = "frcdesignlib-spacers"
+
+# Round spacers for #10 and 1/4 in screws, and #10-32 standoffs, from WCP, AndyMark and REV
+[parts.spacers]
+title = "Spacers"
+folder = "spacers"
+definition = "spacerTables.ts"
+frontend = "frcdesignlib-spacers"
+
+# Gussets that join box tube, and corner brackets, from WCP, The Thrifty Bot and REV
+[parts.gussets]
+title = "Gussets"
+folder = "gussets"
+definition = "gussetTables.ts"
+frontend = "frcdesignlib-structure"
+
+# Custom spacers, the Custom vendor's: a round spacer of any size, with a round, hex or spline bore
+[parts.customSpacers]
+title = "Custom Spacers"
+folder = "customSpacers"
+definition = "customSpacerTables.ts"
+frontend = "frcdesignlib-spacers"
+
+# AndyMark's hex spacer stock, cut to length
+[parts.spacerStock]
+title = "Spacer stock"
+folder = "spacerStock"
+definition = "spacerStockTables.ts"
 frontend = "frcdesignlib-spacers"
 
 # FRC's control system: the SystemCore, power distribution, battery, main breaker, radio, signal light and SPARK MAX, each
@@ -398,6 +426,20 @@ frontend = "configlib-pulleys"
 title = "Gears"
 folder = "gears"
 definition = "gearTables.ts"
+frontend = "frcdesignlib-gears"
+
+# WCP's, AndyMark's and The Thrifty Bot's bevel gears
+[parts.bevelGears]
+title = "Bevel Gears"
+folder = "bevelGears"
+definition = "bevelGearTables.ts"
+frontend = "frcdesignlib-gears"
+
+# WCP's gear racks, whole or cut to length
+[parts.gearRacks]
+title = "Gear Racks"
+folder = "gearRacks"
+definition = "gearRackTables.ts"
 frontend = "frcdesignlib-gears"
 
 # WCP's, AndyMark's, Last Anvil's, REV's and The Thrifty Bot's HTD 5mm and GT2 3mm pulleys

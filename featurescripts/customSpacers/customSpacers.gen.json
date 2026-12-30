@@ -1,0 +1,447 @@
+{
+  "source": "featurescripts/customSpacers/customSpacerTables.ts",
+  "studios": {
+    "customSpacer": {
+      "name": "Custom Spacer (Custom)",
+      "feature": "customSpacer",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "boreType": "HEX_1_2_IN",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "HEX_1_2_IN",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "HEX_1_2_IN",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "HEX_1_2_IN",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "HEX_1_2_IN",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "HEX_1_2_IN",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, 1/2 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boreType": "ROUND",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "ROUND",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "ROUND",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "ROUND",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "ROUND",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "ROUND",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, round bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boreType": "HEX_3_8_IN",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "HEX_3_8_IN",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "HEX_3_8_IN",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "HEX_3_8_IN",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "HEX_3_8_IN",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "HEX_3_8_IN",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, 3/8 in. hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XS",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XS",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XS",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XS",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XS",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XS",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, SplineXS bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XL",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XL",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XL",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XL",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XL",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "SPLINE_XL",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, SplineXL bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boreType": "MAX_SPLINE",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "MAX_SPLINE",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "MAX_SPLINE",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "MAX_SPLINE",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "MAX_SPLINE",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "MAX_SPLINE",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, MAXSpline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "FALCON",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, Falcon spline bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "boreType": "HEX_CUSTOM",
+            "material": "PLA"
+          },
+          "name": "PLA Spacer, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PLA"
+        },
+        {
+          "values": {
+            "boreType": "HEX_CUSTOM",
+            "material": "PETG"
+          },
+          "name": "PETG Spacer, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "PETG"
+        },
+        {
+          "values": {
+            "boreType": "HEX_CUSTOM",
+            "material": "ABS"
+          },
+          "name": "ABS Spacer, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "ABS"
+        },
+        {
+          "values": {
+            "boreType": "HEX_CUSTOM",
+            "material": "ONYX"
+          },
+          "name": "Onyx Spacer, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "boreType": "HEX_CUSTOM",
+            "material": "ACETAL"
+          },
+          "name": "Acetal Spacer, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Acetal"
+        },
+        {
+          "values": {
+            "boreType": "HEX_CUSTOM",
+            "material": "ALUMINUM"
+          },
+          "name": "Aluminum Spacer, hex bore (Custom)",
+          "vendor": "Custom",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    }
+  }
+}
