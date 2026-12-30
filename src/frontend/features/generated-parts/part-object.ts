@@ -25,7 +25,7 @@ import {
     type CosmeticThread,
     THREAD_SHADER
 } from "../../../../fs/src/cli/cosmetic-thread.ts";
-import type { PageDecal, PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
+import type { PageMesh } from "../../../../fs/src/cli/page-mesh.ts";
 import { decodePng, pngOf } from "../../../../fs/src/util/png.ts";
 import {
     fromBase64,
@@ -68,12 +68,14 @@ function addThread(material: Material, thread: CosmeticThread): void {
     };
 }
 
+function floatsOf(values: DrawnMesh["edges"]): Float32Array<ArrayBuffer> {
+    return typeof values === "string"
+        ? new Float32Array(fromBase64(values))
+        : values;
+}
+
 function vectors(values: DrawnMesh["edges"]): BufferAttribute {
-    const floats =
-        typeof values === "string"
-            ? new Float32Array(fromBase64(values))
-            : values;
-    return new BufferAttribute(floats, 3);
+    return new BufferAttribute(floatsOf(values), 3);
 }
 
 function lineGeometry(edges: DrawnMesh["edges"]): BufferGeometry {
@@ -93,13 +95,16 @@ function faceGeometry(primitive: DrawnMesh["primitives"][number]) {
 }
 
 /** An image printed on a face. */
-function decalMesh({ image, positions, normals, uvs }: PageDecal): Mesh {
+function decalMesh({
+    image,
+    positions,
+    normals,
+    uvs
+}: NonNullable<DrawnMesh["decals"]>[number]): Mesh {
     const geometry = lineGeometry(positions);
     geometry.setAttribute("normal", vectors(normals));
     // Its first row is the image's top
-    const places = new Float32Array(fromBase64(uvs)).map((value, i) =>
-        i % 2 ? 1 - value : value
-    );
+    const places = floatsOf(uvs).map((value, i) => (i % 2 ? 1 - value : value));
     geometry.setAttribute("uv", new BufferAttribute(places, 2));
     const { width, height, rgba } = decodePng(pngOf(image));
     const map = new DataTexture(rgba, width, height);
@@ -109,7 +114,7 @@ function decalMesh({ image, positions, normals, uvs }: PageDecal): Mesh {
     map.magFilter = LinearFilter;
     map.anisotropy = 8;
     map.needsUpdate = true;
-    return new Mesh(
+    const decal = new Mesh(
         geometry,
         new MeshStandardMaterial({
             map,
@@ -118,6 +123,8 @@ function decalMesh({ image, positions, normals, uvs }: PageDecal): Mesh {
             depthWrite: false
         })
     );
+    decal.userData.isDecal = true;
+    return decal;
 }
 
 /** Keeps the edges drawn over the faces they bound. */
@@ -212,9 +219,7 @@ export function buildPart(mesh: DrawnMesh): Group {
         }
         part.add(new Mesh(faceGeometry(primitive), material));
     }
-    if ("decals" in mesh) {
-        mesh.decals?.forEach((decal) => part.add(decalMesh(decal)));
-    }
+    mesh.decals?.forEach((decal) => part.add(decalMesh(decal)));
     if (mesh.edges) {
         part.add(
             new LineSegments(

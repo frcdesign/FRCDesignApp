@@ -211,7 +211,7 @@ rasterizer and as GLSL for both 3D viewers (`part-page.js` and FRCDesignApp's `p
 Decals are drawn from the `decals` attribute std's `associateDecalAttribute` sets, by `part-mesh.ts`, as the triangles of
 the face their image reaches, with where each corner is on the image: the rasterizer and both 3D viewers draw them just
 over the face. Only PNGs are, which `BLOB_DATA` carries as a `dataUrl` here alone. A render source holds them as data
-URLs, since its files are text. Whole assemblies (`skill/`) and STEP files leave decals out.
+URLs, since its files are text. Aster's robots draw them too (`skill/src/assembly/`). STEP files leave decals out.
 
 Six things about brepkit shape how it's used:
 

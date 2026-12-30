@@ -13,9 +13,17 @@ interface PrimitiveOf<Floats, Whole> {
     thread?: CosmeticThread;
 }
 
+interface DecalOf<Floats> {
+    image: string;
+    positions: Floats;
+    normals: Floats;
+    uvs: Floats;
+}
+
 /** What's drawn of a mesh, with its numbers held one way or another. */
 interface MeshOf<Floats, Whole> {
     primitives: PrimitiveOf<Floats, Whole>[];
+    decals?: DecalOf<Floats>[];
     edges: Floats;
     highlights?: {
         primitives: PrimitiveOf<Floats, Whole>[];
@@ -32,6 +40,7 @@ export type PackedMesh = MeshOf<
 /** As fine as a `PageMesh` keeps them. */
 const POSITION_STEP = 1e-6;
 const NORMAL_STEP = 1e-4;
+const UV_STEP = 1e-5;
 
 /** Changes how each of a mesh's arrays is held, always in the same order. */
 function mapArrays<Floats, Whole, ToFloats, ToWhole>(
@@ -46,9 +55,17 @@ function mapArrays<Floats, Whole, ToFloats, ToWhole>(
         normals: toFloats(each.normals, NORMAL_STEP),
         indices: toWhole(each.indices)
     });
-    const { primitives, edges, highlights, metallic } = mesh;
+    const { primitives, decals, edges, highlights, metallic } = mesh;
     return {
         primitives: primitives.map(primitive),
+        ...(decals && {
+            decals: decals.map(({ image, positions, normals, uvs }) => ({
+                image,
+                positions: toFloats(positions, POSITION_STEP),
+                normals: toFloats(normals, NORMAL_STEP),
+                uvs: toFloats(uvs, UV_STEP)
+            }))
+        }),
         edges: toFloats(edges, POSITION_STEP),
         highlights: highlights && {
             primitives: highlights.primitives.map(primitive),
