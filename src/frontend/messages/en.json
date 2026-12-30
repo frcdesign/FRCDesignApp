@@ -1889,7 +1889,7 @@
     "asterConnectAgentCode": "Only connect it if your agent shows this code.",
     "asterConnect": "Connect",
     "asterConnected": "Agent connected.",
-    "asterConnectedDescription": "Go back to your agent to keep going.",
+    "asterConnectedDescription": "Your agent can carry on now.",
     "asterAllow": "Connect {app} to Aster?",
     "asterAllowReturn": "You'll go back to {site}.",
     "asterAllowCancel": "Cancel",

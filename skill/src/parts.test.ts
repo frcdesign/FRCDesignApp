@@ -9,6 +9,7 @@ import {
     describe,
     expect,
     it,
+    onTestFinished,
     vi
 } from "vitest";
 import { loadGeometryKernel } from "../../fs/src/eval/geometry-node.ts";
@@ -370,7 +371,18 @@ describe("a hosted robot", () => {
         // Asked for again before then, it's the same one
         expect((await run("login")).url).toBe(first.url);
 
+        // Hears of it without being told, and gives up in the end
+        vi.useFakeTimers();
+        onTestFinished(() => void vi.useRealTimers());
+        const givesUp = run("login", "--wait", "--minutes", "1");
+        await vi.advanceTimersByTimeAsync(61_000);
+        expect(await givesUp).toMatchObject({ signedIn: false });
+        const waiting = run("login", "--wait");
+        await vi.advanceTimersByTimeAsync(10_000);
         connected.add(hash);
+        await vi.advanceTimersByTimeAsync(3000);
+        expect(await waiting).toEqual({ signedIn: true });
+        vi.useRealTimers();
         expect(await run("login")).toEqual({ signedIn: true });
         await run("logout");
         expect(asked.at(-1)).toEqual(["DELETE", "agent/key", undefined]);

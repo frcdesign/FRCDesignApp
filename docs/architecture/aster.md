@@ -158,8 +158,8 @@ a robot or a proposal for one a design.
   tab next connects. KV can be a minute behind.
 - **Agents sign in through the website.** The person is already signed in
   there, and their team is known from it. The command shows a url and a
-  code and ends, rather than waiting, since an agent only sees what a command
-  says once it's done. The url holds the key's hash, so nothing is stored for an
+  code and ends, since an agent only sees what a command
+  says once it's done. A second one, `login --wait`, ends when the person connects it, so they needn't go back to say so. The url holds the key's hash, so nothing is stored for an
   agent nobody connects.
 - **The apps that can sign in are a fixed list.** Their protocol lets any site describe itself as an app, or register as one.
   Anybody could then send a student a link that asks for their robots under a familiar name, and we'd have to fetch whatever url it

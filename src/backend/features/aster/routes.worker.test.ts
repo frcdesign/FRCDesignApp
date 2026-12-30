@@ -1202,7 +1202,11 @@ describe("an AI agent", () => {
             return post("member", "/agents/sign-in", { request, isAllowed });
         };
         const codeFor = async () => {
-            const { url } = await (await answer(await asked())).json();
+            const { url } = await (
+                await answer(await asked())
+            ).json<{
+                url: string;
+            }>();
             return new URL(url).searchParams.get("code")!;
         };
         const trade = async (form: Record<string, string>) => {
@@ -1218,7 +1222,7 @@ describe("an AI agent", () => {
                 },
                 env
             );
-            const body = await response.json();
+            const body = await response.json<Record<string, string>>();
             expect(response.status).toBe(body.error ? 400 : 200);
             expect(response.headers.get("Cache-Control")).toContain("no-store");
             return body;

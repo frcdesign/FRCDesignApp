@@ -60,6 +60,23 @@ export class AppRefusal extends PartsError {
     }
 }
 
+/** Throws unless it's a moment offline, which doesn't end a wait. */
+export function passing(error: unknown): undefined {
+    const isPassing =
+        error instanceof Unreachable ||
+        (error instanceof AppRefusal &&
+            (error.status >= 500 || error.status === 429));
+    if (!isPassing) throw error;
+    return undefined;
+}
+
+/** When a command that waits gives up, from its `--minutes`. */
+export function minutesFrom(minutes: string): number {
+    const limit = Number(minutes);
+    if (!(limit > 0)) throw new PartsError("--minutes takes a number over 0");
+    return Date.now() + limit * 60_000;
+}
+
 async function problemOf(response: Response): Promise<string> {
     const text = await response.text();
     try {

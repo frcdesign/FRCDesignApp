@@ -3,12 +3,23 @@ import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir, hostname } from "node:os";
 import { dirname, join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import {
     agentCode,
     connectPath
 } from "../../../src/backend/features/agents/contract.ts";
 import { PartsError } from "../library.ts";
-import { AppRefusal, originOf, type Send, senderTo } from "./client.ts";
+import {
+    AppRefusal,
+    minutesFrom,
+    originOf,
+    passing,
+    type Send,
+    senderTo
+} from "./client.ts";
+
+/** How often to look whether someone has chosen Connect. */
+const CONNECT_POLL_MS = 3000;
 
 /** Each app's key, by its address. */
 type Keys = Record<string, string>;
@@ -52,8 +63,17 @@ export function agentSenderIfAny(app: string): Send | undefined {
     return key ? senderTo(origin, key) : undefined;
 }
 
+interface LoginOptions {
+    /** Whether to end only once a person has connected it, or the minutes are up. */
+    wait: boolean;
+    minutes: string;
+}
+
 /** Says who's signed in, or where a person signs this computer's agents in. */
-export async function login(app: string): Promise<unknown> {
+export async function login(
+    app: string,
+    { wait, minutes }: LoginOptions = { wait: false, minutes: "1" }
+): Promise<unknown> {
     const origin = originOf(app);
     const keys = readKeys();
     let key = keys[origin];
@@ -61,19 +81,31 @@ export async function login(app: string): Promise<unknown> {
         key = randomBytes(32).toString("base64url");
         saveKeys({ ...keys, [origin]: key });
     }
-    try {
-        await senderTo(origin, key)("GET", "agent/robots");
-        return { signedIn: true };
-    } catch (error) {
-        if (!(error instanceof AppRefusal && error.status === 401)) throw error;
+    const send = senderTo(origin, key);
+    const end = minutesFrom(minutes);
+    let signedIn = await isConnected(send);
+    while (!signedIn && wait && Date.now() < end) {
+        await sleep(CONNECT_POLL_MS);
+        signedIn = (await isConnected(send).catch(passing)) ?? false;
     }
+    if (signedIn) return { signedIn };
     const keyHash = createHash("sha256").update(key).digest("hex");
     return {
-        signedIn: false,
+        signedIn,
         url: origin + connectPath(keyHash, hostname().slice(0, 60)),
         code: agentCode(keyHash),
-        next: "Have the person open the url, check that it shows this code, and choose Connect. Then run login again."
+        next: "Have the person open the url, check that it shows this code, and choose Connect. As soon as you've told them, run login --wait, in the background if you can: it ends once they have, so go on then without being told. If you can only wait briefly, add --minutes 1 and run it again."
     };
+}
+
+async function isConnected(send: Send): Promise<boolean> {
+    try {
+        await send("GET", "agent/robots");
+        return true;
+    } catch (error) {
+        if (error instanceof AppRefusal && error.status === 401) return false;
+        throw error;
+    }
 }
 
 export async function logout(app: string): Promise<unknown> {
