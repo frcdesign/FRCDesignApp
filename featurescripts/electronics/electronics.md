@@ -37,6 +37,7 @@ messages of its own.
 | Power Distribution Hub | Power Distribution Hub (PDH) | REV | REV-11-1850 | 517 g | REV's STEP file |
 | Robot Battery | Robot Battery | MK Battery | ES17-12 | 5.86 kg | MK's data sheet |
 | 120A Main Breaker | 120A Main Breaker | AndyMark | am-0282a | 109 g | Bussmann's Series 185 sheet, and AndyMark's STEP file of the 185 |
+| CANnect Direct, CANnect Inject | CANnect V2 Direct, CANnect V2 Inject | SWYFT Robotics | SR-CAN-DIRECT-02, SR-CAN-INJECT-02 | 32 g, 16 g, assumed | Its STEP files, and [its page's](https://swyftrobotics.com/kits/swyft-cannect-v2) photographs |
 | Terminal Block | 2x12 Position Terminal Block (16A) | CZH-LABS | B091F9CGQF, Amazon's | 38 g, assumed | The CAD of it in Citrus Circuits' 2022 robot, and [its listing](https://www.amazon.com/dp/B091F9CGQF) |
 | Robot Radio | Robot Radio (VH-109) | WCP | WCP-1538 | 181 g | Vivid-Hosting's drawing |
 | CANivore | CANivore CAN FD Adapter | WCP | WCP-1522 | 45 g, estimated | CTRE's STEP file |
@@ -148,6 +149,8 @@ number, so a robot's parts list counts it twice for a pair.
 - **Terminals nobody has labeled:** which of the main breaker's studs is the battery's. The SystemCore's and the radio's are
   as the pictures of them show.
 - The radio's two Ethernet ports on its other end have no labels here, as no picture found shows them.
+- **CANnect's weight is assumed**, from its pieces' volumes: SWYFT lists 91 g and 45 g, which may be with its cable. Its housing
+  is resin, taken as ABS. The Direct's labels are drawn from photographs taken at an angle, so they may be a little out of place.
 - **The Terminal Block's labels, colors and terminals' insides are assumed.** Its size, holes and pins are from Citrus's CAD, which
   is only boxes, and its listing gives its terminals' kind and spacing. That its outputs alternate A and B is a guess.
 - The room wires need is assumed: 2 in. for the battery's 6 AWG, and 1.5 in. for the rest.

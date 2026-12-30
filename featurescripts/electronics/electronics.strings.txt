@@ -19,6 +19,8 @@ Dialog
         | Talon FXS Motor Controller
         | Mini Power Module (MPM)
         | 2x12 Position Terminal Block (16A)
+        | CANnect V2 Direct
+        | CANnect V2 Inject
         | Voltage Regulator Module (VRM)
         | Limelight 4 Camera
         | Limelight 3G Camera

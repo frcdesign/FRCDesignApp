@@ -35,9 +35,10 @@ import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
 import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
 import { SIGNAL_LIGHT_BAND } from "./lib/signalLightArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
+import { CANNECT_DIRECT, CANNECT_INJECT } from "./lib/swyftArt.ts";
 import { TERMINAL_BLOCK_LABELS } from "./lib/terminalBlockArt.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4" };
@@ -136,6 +137,8 @@ const BEND = 38.1;
 const RESET_TURN = -Math.atan2(4.7, 14.1);
 
 const POUND = 0.45359237;
+
+const CANNECT_URL = "https://swyftrobotics.com/kits/swyft-cannect-v2";
 
 /** Adafruit's IR break beam, by its lights' diameter: a studio for each half, since each is placed by itself. */
 function breakBeam(light: 3 | 5, partNumber: string, rangeMm: number, tip: number): Device[] {
@@ -512,6 +515,52 @@ export const CONTROL_DEVICES: Device[] = [
         ],
         holes: { spec: clearance(3.5, "M3"), at: [[-30.5, -14.5], [30.5, -14.5], [-30.5, 14.5], [30.5, 14.5]], from: 0, length: 1.6 },
         decals: { labels: { art: TERMINAL_BLOCK_LABELS, on: 1.6, touching: [0, 1], pixelsPerMm: 24 } }
+    },
+    {
+        id: "CANNECT_DIRECT",
+        studio: "cannectDirect",
+        tab: "CANnect Direct",
+        name: "CANnect V2 Direct",
+        vendor: "SWYFT",
+        partNumber: "SR-CAN-DIRECT-02",
+        url: CANNECT_URL,
+        builder: "buildCannectDirect",
+        // TODO: assumed, as its housing is printed in resin
+        material: "ABS",
+        color: "WHITE",
+        // TODO: weigh one: its pieces' volumes, as SWYFT lists its weight with its cable
+        mass: 0.032,
+        terminals: [
+            { id: "power", name: "Power and ground", at: [4.8, 12.85, 11.5], out: [0, 1, 0] },
+            { id: "signals1", name: "CAN H and CAN L, left front", at: [-8.4, -12.85, 11.5], out: [0, -1, 0] },
+            { id: "signals2", name: "CAN H and CAN L, right front", at: [8.6, -12.85, 11.5], out: [0, -1, 0] },
+            { id: "signals3", name: "CAN H and CAN L, back", at: [-8.4, 12.85, 11.5], out: [0, 1, 0] },
+            { id: "in", name: "CANnect cable in", at: [-33.9, 0, 12.4], out: [-1, 0, 0] },
+            { id: "out", name: "CANnect cable out", at: [33.9, 0, 12.4], out: [1, 0, 0] }
+        ],
+        holes: { spec: clearance(5.08, "#10"), at: [[-25.4, -12.7], [25.4, -12.7], [-25.4, 12.7], [25.4, 12.7]], from: 0, length: 6.05 },
+        decals: { labels: { art: CANNECT_DIRECT, on: 6.05, touching: [0, -14.5], pixelsPerMm: 24 } }
+    },
+    {
+        id: "CANNECT_INJECT",
+        studio: "cannectInject",
+        tab: "CANnect Inject",
+        name: "CANnect V2 Inject",
+        vendor: "SWYFT",
+        partNumber: "SR-CAN-INJECT-02",
+        url: CANNECT_URL,
+        builder: "buildCannectInject",
+        // TODO: assumed, as its housing is printed in resin
+        material: "ABS",
+        color: "WHITE",
+        // TODO: weigh one, as the Direct
+        mass: 0.016,
+        terminals: [
+            { id: "wires", name: "Power, ground, CAN H and CAN L", at: [15.3, -0.15, 11.5], out: [1, 0, 0] },
+            { id: "cable", name: "CANnect cable", at: [-17, -0.25, 12.4], out: [-1, 0, 0] }
+        ],
+        holes: { spec: clearance(5.08, "#10"), at: [[0, -12.7], [0, 12.7]], from: 0, length: 6.05 },
+        decals: { labels: { art: CANNECT_INJECT, on: 6.05, touching: [6, -14], pixelsPerMm: 24 } }
     },
     {
         id: "VOLTAGE_REGULATOR_MODULE",

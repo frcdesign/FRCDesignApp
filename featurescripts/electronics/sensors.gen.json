@@ -397,6 +397,10 @@
     {
       "id": "LIMELIGHT",
       "name": "Limelight"
+    },
+    {
+      "id": "SWYFT",
+      "name": "Swyft"
     }
   ],
   "electronics": [
