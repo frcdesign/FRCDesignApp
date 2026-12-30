@@ -120,8 +120,8 @@ number, so a robot's parts list counts it twice for a pair.
 - **Sensors to measure:**
   - CANrange: its weight. CTRE's leaves out its enclosure.
   - Limelight 3, 3G and 4, and CANivore: their weights, and what the Limelight 3's housing is made of.
-  - Voltage Regulator Module: its mounting holes, 45.72 by 40.64 mm apart and 4.4 mm across, are scaled off CTRE's pictures, and its
-    ears' height too. CTRE's guide gives only its overall size.
+  - Voltage Regulator Module: its mounting holes, 47.75 by 42.93 mm apart and 3.81 mm across, are from FRCDesignLib's sketch of it, and
+    its ears' height is scaled off CTRE's pictures. CTRE's guide gives only its overall size.
   - LaserCAN: it's the bare board, as Grapple sells it. The case The Thrifty Bot adds (TTB-0112) has no published
     dimensions. Its thickness, 1.6 mm, and its parts' heights are assumed; Grapple's page gives 7.5 mm in all.
   - CAN Lidar Sensor: its windows are scaled off the IMU's drawing, which AndyMark's lidar page shows. That drawing's

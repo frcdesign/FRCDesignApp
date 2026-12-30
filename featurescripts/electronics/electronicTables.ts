@@ -535,8 +535,8 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "fiveVolts", name: "5 V outputs", at: [23.2, 0, 19.4], out: [0, 0, 1] }
         ],
         wireRoom: [{ name: "wires", from: [-28, -15, 19.9], to: [28, 24, 19.9 + BEND] }],
-        // TODO: measure one: scaled off CTRE's pictures, as its guide gives only its size
-        holes: { spec: clearance(4.4, "#8"), at: [[-22.86, -20.32], [22.86, -20.32], [-22.86, 20.32], [22.86, 20.32]], from: 0, length: 10 },
+        // FRCDesignLib's, as CTRE's guide gives only its size
+        holes: { spec: clearance(3.81, "#6"), at: [[-23.876, -21.463], [23.876, -21.463], [-23.876, 21.463], [23.876, 21.463]], from: 0, length: 10 },
         decals: { label: { art: VRM_LABEL, on: 18.6 } }
     }
 ];
