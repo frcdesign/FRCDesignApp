@@ -1,8 +1,9 @@
 /**
  * FRCDesign's library motors, generated for FRCDesignApp: motors in full detail, each built by its own function in
- * FeatureScript (`krakenMotor.fs`), with its logos as decals, drawn here from their outlines (`lib/krakenArt.ts`).
+ * FeatureScript (`krakenX60.fs`), with its logos as decals, drawn here from their outlines (`lib/krakenX60Art.ts`).
  *
- * Each motor has a Part Studio of its own, so FRCDesign lists each by its own name. Its one input, the motor, is fixed.
+ * Each motor has a Part Studio of its own, so FRCDesign lists each by its own name. Its motor is
+ * fixed.
  * Their low-detail models are the block motors, whose names and weights these are.
  */
 
@@ -12,85 +13,103 @@ import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { fsFields } from "../../fs/src/cli/part-sets.ts";
 import { Enum, number, string } from "../../fs/src/cli/tables.ts";
-import { jsonDumps } from "../../fs/src/util/text.ts";
+import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
 import { MOTORS } from "../blockMotors/blockMotorTables.ts";
 import { listedPartNumber, productPage } from "../core/lib/pages.ts";
-import { BOARD, LABEL, LOGO, TALON_FX } from "./lib/krakenArt.ts";
+import * as x44 from "./lib/krakenX44Art.ts";
+import * as x60 from "./lib/krakenX60Art.ts";
 
-/** Where the art's own axes put the mounting face, along the motor. */
-const FACE = 31.75;
+/** Where the X60's art's own axes put the mounting face, along the motor. */
+const FACE = 31.44;
 const alongMotor = (layers: ArtLayer[], right: 1 | -1) => new Decal(layers, { place: ([x, y]) => [right * x, y - FACE] });
 /** Seen from behind, which its axes aren't. */
 const fromBehind = (layers: ArtLayer[]) => new Decal(layers, { place: ([x, y]) => [-x, y] });
 
-const DECALS: Record<string, { file: string; decal: Decal }> = {
-    logo: { file: "krakenX60Logo.png", decal: alongMotor(LOGO, -1) },
-    label: { file: "krakenX60Label.png", decal: alongMotor(LABEL, 1) },
-    talonFx: { file: "talonFx.png", decal: fromBehind(TALON_FX) },
-    powerpoleBoard: { file: "krakenPowerpoleBoard.png", decal: fromBehind(BOARD) }
+/** Each motor's decals, by the names its builder knows them by. */
+const DECALS: Record<string, Record<string, Decal>> = {
+    KRAKEN_X60: {
+        logo: alongMotor(x60.LOGO, -1),
+        label: alongMotor(x60.LABEL, 1),
+        talon: fromBehind(x60.TALON_FX),
+        board: fromBehind(x60.BOARD),
+        cover: new Decal(x60.COVER)
+    },
+    KRAKEN_X44: {
+        logo: new Decal(x44.LOGO),
+        label: new Decal(x44.LABEL),
+        talon: new Decal(x44.TALON_FX),
+        board: new Decal(x44.BOARD),
+        cover: new Decal(x44.COVER)
+    }
 };
 
-const { name, vendor, partNumber, mass, boardMass } = MOTORS.KRAKEN_X60!;
-const KRAKEN = { id: "KRAKEN_X60", studio: "krakenX60", tab: "Kraken X60", name, vendor, partNumber, mass: mass + boardMass! };
 const STORE = "WCP";
-
-export const LibraryMotor = new Enum("LibraryMotor", [KRAKEN.id], { [KRAKEN.id]: KRAKEN.tab });
-
-export const STUDIOS = {
-    [KRAKEN.studio]: new ConfiguredStudio({
-        name: KRAKEN.studio,
-        feature: "libraryMotor",
-        inputs: [
-            new Input({
-                id: "motor",
-                name: "Motor",
-                parameter: "motor",
-                enumName: LibraryMotor.name,
-                options: [new Option({ id: KRAKEN.id, name: KRAKEN.tab, value: KRAKEN.id })]
-            })
-        ],
-        tab: KRAKEN.tab,
-        mateConnector: "mateConnector"
-    })
+const motor = (id: string, studio: string) => {
+    const { label: tab, name, vendor, partNumber, mass, boardMass } = MOTORS[id]!;
+    const url = productPage(STORE, partNumber);
+    return { id, studio, tab, name, vendor, mass, boardMass: boardMass!, listed: { partNumber: listedPartNumber(STORE, partNumber), url } };
 };
+export const LIBRARY_MOTORS = [motor("KRAKEN_X60", "krakenX60"), motor("KRAKEN_X44", "krakenX44")];
+const imageOf = (id: string, decal: string) => `${LIBRARY_MOTORS.find((each) => each.id === id)!.studio}${capitalize(decal)}.png`;
+
+export const LibraryMotor = new Enum("LibraryMotor", LIBRARY_MOTORS.map(({ id }) => id), Object.fromEntries(LIBRARY_MOTORS.map(({ id, tab }) => [id, tab])));
+
+export const STUDIOS = Object.fromEntries(
+    LIBRARY_MOTORS.map(({ id, studio, tab }) => [
+        studio,
+        new ConfiguredStudio({
+            name: studio,
+            feature: "libraryMotor",
+            inputs: [
+                new Input({ id: "motor", name: "Motor", parameter: "motor", enumName: LibraryMotor.name, options: [new Option({ id, name: tab, value: id })] }),
+                new Input({ id: "powerpoleBoard", name: "Powerpole board", parameter: "powerpoleBoard", kind: "boolean", default: "true" })
+            ],
+            tab,
+            mateConnector: "mateConnector"
+        })
+    ])
+);
 
 // Where each studio was last released: `fs release motors` records it beside this file
 export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta.url));
 
-const listed = { partNumber: listedPartNumber(STORE, KRAKEN.partNumber), url: productPage(STORE, KRAKEN.partNumber) };
+const kilograms = (mass: number) => `${number(Number(mass.toFixed(4)))} * kilogram`;
 
 export const CONTENTS = [
     LibraryMotor,
     new Code(
         "/** Each motor's properties. */\n" +
-            `export const LIBRARY_MOTORS = {\n    ${LibraryMotor.get(KRAKEN.id)} : ${fsFields({
-                name: string(KRAKEN.name),
-                vendor: string(KRAKEN.vendor),
-                partNumber: string(listed.partNumber),
-                ...(listed.url === undefined ? {} : { url: string(listed.url) }),
-                mass: `${number(Number(KRAKEN.mass.toFixed(4)))} * kilogram`
-            })}\n};`
+            `export const LIBRARY_MOTORS = {\n${LIBRARY_MOTORS.map(
+                ({ id, name, vendor, mass, boardMass, listed }) =>
+                    `    ${LibraryMotor.get(id)} : ${fsFields({
+                        name: string(name),
+                        vendor: string(vendor),
+                        partNumber: string(listed.partNumber),
+                        ...(listed.url === undefined ? {} : { url: string(listed.url) }),
+                        mass: kilograms(mass),
+                        boardMass: kilograms(boardMass)
+                    })}`
+            ).join(",\n")}\n};`
     ),
-    new Code(
-        "/** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */\n" +
-            `export const KRAKEN_DECALS = {\n${Object.entries(DECALS)
-                .map(([key, { decal }]) => `    ${string(key)} : ${decal.placement()}`)
-                .join(",\n")}\n};`
+    ...Object.entries(DECALS).map(
+        ([id, decals]) =>
+            new Code(
+                "/** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */\n" +
+                    `export const ${id}_DECALS = {\n${Object.entries(decals)
+                        .map(([key, decal]) => `    ${string(key)} : ${decal.placement()}`)
+                        .join(",\n")}\n};`
+            )
     )
 ];
 
-/** What reads the set outside Onshape: its studio, and the part it makes. */
+/** What reads the set outside Onshape: its studios, and the part each makes. */
 export function manifest(): Record<string, unknown> {
     return {
         source: "featurescripts/motors/libraryMotorTables.ts",
         studios: Object.fromEntries(
-            Object.entries(STUDIOS).map(([name, studio]) => [
-                name,
-                {
-                    ...studio.manifest(),
-                    location: LOCATIONS[name] ?? null,
-                    records: [{ values: {}, name: KRAKEN.name, vendor: KRAKEN.vendor, ...listed }]
-                }
+            LIBRARY_MOTORS.map(({ studio, name, vendor, listed }) => [
+                studio,
+                { ...STUDIOS[studio]!.manifest(), location: LOCATIONS[studio] ?? null, records: [{ values: {}, name, vendor, ...listed }] }
             ])
         )
     };
@@ -98,5 +117,5 @@ export function manifest(): Record<string, unknown> {
 
 export const EXPORTS = {
     "motors.gen.json": jsonDumps(manifest(), 2) + "\n",
-    ...Object.fromEntries(Object.values(DECALS).map(({ file, decal }) => [file, decal.png]))
+    ...Object.fromEntries(Object.entries(DECALS).flatMap(([id, decals]) => Object.entries(decals).map(([key, { png }]) => [imageOf(id, key), png])))
 };

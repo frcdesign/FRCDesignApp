@@ -18,11 +18,12 @@ const POWERPOLE_WIDTH = 7.9;
 const POWERPOLE_SQUARE = 16.6;
 const POWERPOLE_END = 24.7;
 
-/** A PP15-45 Powerpole pair, red then black along X, their hoods on +Y, from WCP-1380.step. */
-export function buildPowerpolePair(context is Context, id is Id, at is CoordSystem)
+/** A PP15-45 Powerpole pair along X, red on -X unless it's `swapped`, their hoods on +Y, from WCP-1380.step. */
+export function buildPowerpolePair(context is Context, id is Id, at is CoordSystem, swapped is boolean)
 {
-    buildPowerpole(context, id + "red", STANDARD_COLORS[StandardColor.RED], -POWERPOLE_WIDTH / 2, 0);
-    buildPowerpole(context, id + "black", BLACK, POWERPOLE_WIDTH / 2, 0.03);
+    const side = swapped ? 1 : -1;
+    buildPowerpole(context, id + "red", STANDARD_COLORS[StandardColor.RED], side * POWERPOLE_WIDTH / 2, 0);
+    buildPowerpole(context, id + "black", BLACK, -side * POWERPOLE_WIDTH / 2, 0.03);
     moveTo(context, id, at);
 }
 

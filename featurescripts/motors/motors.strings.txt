@@ -6,4 +6,5 @@ A motor in full detail.
 FeatureScript by Alex Kempen.
 
 Dialog
-    Motor: Kraken X60
+    Motor: Kraken X60 | Kraken X44
+    Powerpole board
