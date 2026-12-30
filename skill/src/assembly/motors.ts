@@ -4,13 +4,14 @@ import { screwsOf } from "./mounts.ts";
 import { edgeOf, holesOf, isInside, nearestTo } from "./outline.ts";
 import { MM_IN } from "./shapes.ts";
 import {
-    add,
     cross,
+    directionFrom,
     dot,
+    type Frame,
+    frame,
     inverse,
     norm,
     pointFrom,
-    scale,
     sub,
     type Vec3,
     within
@@ -266,23 +267,18 @@ function mountsOf(motor: World): number[] {
 
 /** Whether it's a spacer on one of a motor's screws, against its face. */
 function isBesideMotor(
-    { at: { origin }, placed: { whole }, holes: own }: World,
+    world: World,
     motor: World,
     mounts: readonly number[]
 ): boolean {
     const { z } = motor.at;
-    const from = sub(origin, motor.at.origin);
+    const { holes: own } = world;
+    const from = sub(world.at.origin, motor.at.origin);
     const away = norm(cross(from, z));
     if (!own.length || !mounts.some((m) => Math.abs(m - away) < 1))
         return false;
-    const heights = Array.from({ length: whole.length / 3 }, (_, i) =>
-        dot(sub(pointAt(whole, i), motor.at.origin), z)
-    );
-    return Math.abs(Math.min(...heights)) < 1;
-}
-
-function pointAt(whole: Float64Array, i: number): Vec3 {
-    return [whole[3 * i], whole[3 * i + 1], whole[3 * i + 2]];
+    const [nearest] = spanAlong(world, motor.at.origin, z);
+    return Math.abs(nearest) < 1;
 }
 
 interface Sweep {
@@ -294,60 +290,69 @@ interface Sweep {
     to: number;
 }
 
+/** An axis in a part's own axes, which its triangles are in. */
+function ownAxis({ at }: World, origin: Vec3, axis: Vec3): Frame {
+    const own = inverse(at);
+    return frame(pointFrom(own, origin), directionFrom(own, axis));
+}
+
 /** The room something takes up around an axis. */
-function sweep({ placed: { whole } }: World, origin: Vec3, axis: Vec3): Sweep {
+function sweep(world: World, origin: Vec3, axis: Vec3): Sweep {
+    const { triangles: t } = world.part.model.geometry.mesh;
+    const { origin: o, x, y, z } = ownAxis(world, origin, axis);
     let [least, most, from, to] = [Infinity, 0, Infinity, -Infinity];
-    for (let i = 0; i < whole.length / 9; i++) {
-        const corners = [0, 1, 2].map((k) => {
-            const point = sub(pointAt(whole, 3 * i + k), origin);
-            const along = dot(point, axis);
-            from = Math.min(from, along);
-            to = Math.max(to, along);
-            return sub(point, scale(axis, along));
-        });
-        corners.forEach((corner, k) => {
-            most = Math.max(most, norm(corner));
-            least = Math.min(least, toCenter(corner, corners[(k + 1) % 3]));
-        });
-        if (isAroundCenter(corners, axis)) least = 0;
+    // Each triangle seen along the axis, which is at 0
+    const seen = new Float64Array(6);
+    for (let i = 0; i < t.length; i += 9) {
+        for (let k = 0; k < 3; k++) {
+            const px = t[i + 3 * k] - o[0];
+            const py = t[i + 3 * k + 1] - o[1];
+            const pz = t[i + 3 * k + 2] - o[2];
+            const along = px * z[0] + py * z[1] + pz * z[2];
+            if (along < from) from = along;
+            if (along > to) to = along;
+            const across = px * x[0] + py * x[1] + pz * x[2];
+            const up = px * y[0] + py * y[1] + pz * y[2];
+            seen[2 * k] = across;
+            seen[2 * k + 1] = up;
+            most = Math.max(most, across * across + up * up);
+        }
+        if (least === 0) continue;
+        let [isLeft, isRight] = [true, true];
+        for (let k = 0; k < 6; k += 2) {
+            const [ax, ay] = [seen[k], seen[k + 1]];
+            const [bx, by] = [seen[(k + 2) % 6], seen[(k + 3) % 6]];
+            least = Math.min(least, toCenter(ax, ay, bx, by));
+            const side = ax * by - ay * bx;
+            isLeft &&= side > 1e-6;
+            isRight &&= side < -1e-6;
+        }
+        if (isLeft || isRight) least = 0;
     }
-    return { least, most, from, to };
+    return { least: Math.sqrt(least), most: Math.sqrt(most), from, to };
 }
 
 /** How far along an axis a part starts and ends. */
-function spanAlong(
-    { placed: { whole } }: World,
-    origin: Vec3,
-    axis: Vec3
-): [number, number] {
-    const start = dot(origin, axis);
+function spanAlong(world: World, origin: Vec3, axis: Vec3): [number, number] {
+    const { triangles: t } = world.part.model.geometry.mesh;
+    const { origin: o, z } = ownAxis(world, origin, axis);
+    const start = dot(o, z);
     let [from, to] = [Infinity, -Infinity];
-    for (let i = 0; i < whole.length; i += 3) {
-        const along =
-            whole[i] * axis[0] +
-            whole[i + 1] * axis[1] +
-            whole[i + 2] * axis[2] -
-            start;
-        from = Math.min(from, along);
-        to = Math.max(to, along);
+    for (let i = 0; i < t.length; i += 3) {
+        const along = t[i] * z[0] + t[i + 1] * z[1] + t[i + 2] * z[2] - start;
+        if (along < from) from = along;
+        if (along > to) to = along;
     }
     return [from, to];
 }
 
-/** How close a line between two points comes to 0. */
-function toCenter(a: Vec3, b: Vec3): number {
-    const along = sub(b, a);
-    const size = dot(along, along);
-    const part = size ? Math.max(0, Math.min(1, -dot(a, along) / size)) : 0;
-    return norm(add(a, scale(along, part)));
-}
-
-function isAroundCenter(corners: readonly Vec3[], axis: Vec3): boolean {
-    const sides = corners.map((corner, k) =>
-        dot(cross(corner, corners[(k + 1) % 3]), axis)
-    );
-    return (
-        sides.every((side) => side > 1e-6) ||
-        sides.every((side) => side < -1e-6)
-    );
+/** The square of how close a line between two points comes to 0. */
+function toCenter(ax: number, ay: number, bx: number, by: number): number {
+    const [dx, dy] = [bx - ax, by - ay];
+    const size = dx * dx + dy * dy;
+    const part = size
+        ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / size))
+        : 0;
+    const [x, y] = [ax + dx * part, ay + dy * part];
+    return x * x + y * y;
 }

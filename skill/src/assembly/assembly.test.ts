@@ -71,8 +71,11 @@ import {
     directionFrom,
     type Frame,
     frame,
+    inverse,
     pointFrom,
+    turnedAbout,
     type Vec3,
+    within,
     WORLD
 } from "./frames.ts";
 import { Fitter } from "./fit.ts";
@@ -1424,6 +1427,37 @@ it("finds the same overlaps after a part is slid as if placed there", () => {
         return isIn;
     });
     expect(hits).toEqual([false, true, true, true, true, true, false]);
+});
+
+it("finds overlaps the same wherever the pair is, however it's turned", () => {
+    const [plank, post] = load({
+        Plank: { shape: "box", size: [4, 1, 0.25] },
+        Post: { shape: "box", size: [0.5, 0.5, 2] }
+    }).parts;
+    const slanted = frame([5, 4, 3], [1, 2, 3], [3, 0, -1]);
+    // Its box still meets the plank's once it's past the plank's corner
+    const places = [
+        { x: 0, turn: 0, isIn: true },
+        { x: 60, turn: 45, isIn: false },
+        { x: 58, turn: 45, isIn: true },
+        { x: 58, turn: 0, isIn: false }
+    ];
+    for (const { x, turn, isIn } of places) {
+        const own = { ...turnedAbout("z", turn), origin: [x, 0, -10] as Vec3 };
+        const found = [WORLD, slanted].map((at) => {
+            const one = worldOf(plank, at).placed;
+            const other = worldOf(post, within(at, own)).placed;
+            expect(overlaps(other, one)).toBe(isIn);
+            const middle = overlap(one, other);
+            expect(middle !== undefined).toBe(isIn);
+            return middle && pointFrom(inverse(at), middle);
+        });
+        if (isIn) {
+            found[1]!.forEach((value, i) =>
+                expect(value).toBeCloseTo(found[0]![i], 4)
+            );
+        }
+    }
 });
 
 it("sorts parts by how they're got", () => {

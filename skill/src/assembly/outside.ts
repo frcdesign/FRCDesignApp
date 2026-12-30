@@ -2,8 +2,8 @@ import { roleOf } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
 import {
     apart,
-    cornersAt,
     footprint,
+    footprintAt,
     frameOutline,
     outsideBy,
     type Point
@@ -104,14 +104,18 @@ export function checkStartingConfiguration(
                     isPast(named, world, 0.05) &&
                     !isPast(named, world, AGAINST)
             )
-            .flatMap(({ part, at }) => cornersAt(part.model.geometry.mesh, at))
+            .flatMap(({ part, at }) =>
+                footprintAt(part.model.geometry.mesh, at).map(
+                    ([x, y]): Vec3 => [x, y, 0]
+                )
+            )
     ]);
     const past = robot.filter((world) => isPast(frame, world, MINOR));
     if (!past.length) return;
     const reach = Math.max(
         ...past.flatMap(({ part, at }) =>
-            cornersAt(part.model.geometry.mesh, at).map(([x, y]) =>
-                outsideBy(frame, [x, y])
+            footprintAt(part.model.geometry.mesh, at).map((point) =>
+                outsideBy(frame, point)
             )
         )
     );
@@ -147,7 +151,7 @@ function isPast(
         [x0, y1]
     ].every(([x, y]) => outsideBy(frame, [x, y]) <= most);
     if (isNear) return false;
-    return footprint(cornersAt(part.model.geometry.mesh, at)).some(
+    return footprintAt(part.model.geometry.mesh, at).some(
         (point) => outsideBy(frame, point) > most
     );
 }
@@ -207,9 +211,7 @@ function checkBumperGap(
     const near = start.flatMap((world) => {
         const { entry, model } = world.part;
         if (!WOOD.test(model.material ?? "")) return [];
-        const board = footprint(
-            cornersAt(world.part.model.geometry.mesh, world.at)
-        );
+        const board = footprintAt(world.part.model.geometry.mesh, world.at);
         // Bumpers go all the way around, so a board under the robot isn't one
         const middle = [0, 1].map(
             (axis) =>
