@@ -14,6 +14,8 @@ fs/
 docs/featurescripts/
 fs-studios.json
 releases/
+# A library robot's assemblies, as the importer writes them.
+robots/**/*.assembly.json
 .claude/skills/feature-audit/
 .claude/skills/feature-icon/
 .claude/skills/part-render/

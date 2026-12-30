@@ -30,6 +30,7 @@ import { packMeshes } from "./mesh-pack.ts";
 import { posedMesh } from "./posed-mesh.ts";
 import type { AssemblyScene } from "./scene.ts";
 import { massOf } from "./scene-mass.ts";
+import type { Report } from "./report.ts";
 import { documentsOf, fileNamer, toScene } from "./to-scene.ts";
 
 /** How much text a pack's meshes are before another is started: about half a megabyte once it's sent. */
@@ -116,6 +117,18 @@ export function checkNote(note: string | undefined, flag = "--note"): void {
     );
 }
 
+const NOT_CHECKED: Report = {
+    findings: [],
+    guidance: [],
+    accepted: [],
+    joints: [],
+    parts: 0,
+    massGrams: 0,
+    massUnknown: [],
+    mockups: [],
+    sizeMm: {}
+};
+
 /** A robot's page, and the files it names by their hashes. */
 interface BuiltRobot {
     manifest: DesignManifest;
@@ -124,8 +137,12 @@ interface BuiltRobot {
     source: SourceFiles;
 }
 
-/** Builds and checks an assembly, and each inside it. */
-export function buildRobot(loader: Loader, path: string): BuiltRobot {
+/** Builds an assembly, and each inside it, and checks them, unless it's one that's played. */
+export function buildRobot(
+    loader: Loader,
+    path: string,
+    isChecked = true
+): BuiltRobot {
     const files = new Map<string, Uint8Array<ArrayBuffer>>();
     const add = (bytes: Uint8Array): string => {
         const hash = hashOf(bytes);
@@ -155,7 +172,7 @@ export function buildRobot(loader: Loader, path: string): BuiltRobot {
                 file,
                 name,
                 scene: toScene(assembly, fileOf),
-                report: check(assembly)
+                report: isChecked ? check(assembly) : NOT_CHECKED
             };
         }
     );

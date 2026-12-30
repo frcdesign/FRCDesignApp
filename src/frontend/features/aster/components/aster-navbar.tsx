@@ -32,6 +32,7 @@ import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
 import { openSettingsMenu } from "../../settings/open-settings-menu";
 import { openTeamPanel } from "../../teams/open-team-panel";
+import { robotTeamLabel } from "../record-values";
 import {
     openMethods,
     openProposals,
@@ -97,7 +98,8 @@ function RobotName(props: RobotProps): ReactNode {
                 <Text span inherit c={StatusColor.DIMMED}>
                     {" "}
                     {design.isExample
-                        ? m.asterExample()
+                        ? (robotTeamLabel(design.team, design.record) ??
+                          m.asterExample())
                         : design.team && teamLabel(design.team)}
                 </Text>
             )}
@@ -161,7 +163,7 @@ function useRobotActions(designId: string): NavbarAction[] {
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
     // One with nothing published has them on its page
-    if (!isExample && published && !proposal && (record || canManage)) {
+    if (published && !proposal && (record || canManage)) {
         actions.push({
             label: m.asterMethods(),
             icon: LightbulbIcon,

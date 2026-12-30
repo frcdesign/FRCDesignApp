@@ -1,0 +1,1467 @@
+{
+  "format": 1,
+  "name": "Hood",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Bottom Right For The New Pulley": {
+      "step": "step/Bottom right for the new pulley.step",
+      "color": "#707980",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "1678 22 P 0902": {
+      "step": "step/1678-22-P-0902.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "1 40625": {
+      "step": "step/1.40625.step",
+      "color": "#707980",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "1678 22 P 0905": {
+      "step": "step/1678-22-P-0905.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "1678 22 P 0903": {
+      "step": "step/1678-22-P-0903.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "130 T Belt": {
+      "step": "step/130 t belt.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "1678 22 P 0901": {
+      "step": "step/1678-22-P-0901.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "1678 22 P 0907": {
+      "step": "step/1678-22-P-0907.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "Middle Middle Replacement": {
+      "step": "step/Middle middle replacement.step",
+      "color": "#707980",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "Bottom Middle Replacement": {
+      "step": "step/bottom middle replacement.step",
+      "color": "#707980",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "1678 22 P 0909": {
+      "step": "step/1678-22-P-0909.step",
+      "color": "#707980",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "Top Right Middle Replacement": {
+      "step": "step/Top right middle replacement.step",
+      "color": "#707980",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "Double 26t Pulley": {
+      "step": "step/Double 26t Pulley.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        0,
+        -29.97
+      ]
+    },
+    "Part 1": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        -1.27709,
+        -10.39278,
+        2.74746
+      ],
+      "zAxis": [
+        0,
+        -0.6589234,
+        -0.75221004
+      ],
+      "xAxis": [
+        0,
+        -0.75221004,
+        0.6589234
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        1.86791,
+        -9.75919,
+        4.50685
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.62475,
+        -10.39241,
+        2.74734
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.95348084,
+        0.30145361
+      ]
+    },
+    "1678 22 P 0904": {
+      "step": "step/1678-22-P-0904.step",
+      "color": "#43484d",
+      "at": [
+        0.01,
+        -20.48603,
+        -21.86988
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller 2": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        -0.65209,
+        -10.39278,
+        2.74746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75221004,
+        0.6589234
+      ]
+    },
+    "1678 22 P 0908": {
+      "step": "step/1678-22-P-0908.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -21.94119,
+        -29.09566
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0906": {
+      "step": "step/1678-22-P-0906.step",
+      "color": "#cfdbe5",
+      "at": [
+        -12.81693,
+        -22.03343,
+        -23.26871
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 1 2": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        -0.02709,
+        -10.39278,
+        2.74746
+      ],
+      "zAxis": [
+        0,
+        -0.6589234,
+        -0.75221004
+      ],
+      "xAxis": [
+        0,
+        -0.75221004,
+        0.6589234
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller 3": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        1.84791,
+        -10.39278,
+        2.74746
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75221004,
+        0.6589234
+      ]
+    },
+    "1 8 In Spacer": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_8"
+        },
+        "at": [
+            -6.38143,
+            -8.192358,
+            7.379627
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.946748474,
+            -0.32197411
+        ]
+    },
+    "217 8161 001 Rev2": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        2.44417,
+        -9.86852,
+        4.64167
+      ],
+      "zAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Gear Standoffs": {
+      "step": "step/Gear Standoffs.step",
+      "color": "#707980",
+      "at": [
+        3,
+        -10.22381,
+        -3.02662
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0906 2": {
+      "step": "step/1678-22-P-0906.step",
+      "color": "#cfdbe5",
+      "at": [
+        -12.81693,
+        -20.48603,
+        -21.86988
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 8 In Spacer 2": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_8"
+        },
+        "at": [
+            5.3125,
+            -8.830008,
+            6.129897
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.946748474,
+            -0.32197411
+        ]
+    },
+    "2477K22 Abrasion Resistant Roller 4": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        -0.63209,
+        -9.75919,
+        4.50685
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -6.0335,
+        -8.19241,
+        7.37987
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.1047147,
+        0.9945023
+      ]
+    },
+    "Gear Standoffs 2": {
+      "step": "step/Gear Standoffs.step",
+      "color": "#707980",
+      "at": [
+        3,
+        -10.19026,
+        -2.11305
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 8 In Spacer 3": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_8"
+        },
+        "at": [
+            -7.00443,
+            -8.830008,
+            6.129897
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.946748474,
+            -0.32197411
+        ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -7.31668,
+        -8.82991,
+        6.1297
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.95348084,
+        0.30145361
+      ]
+    },
+    "1 25": {
+      "step": "step/1.25.step",
+      "color": "#707980",
+      "at": [
+        1.85291,
+        -6.6794,
+        -1.51319
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "20t 20dp Aluminum 1 2 Hex Bore Gear 217 2702": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T20_ALUMINUM"
+      },
+      "at": [
+        -6.69293,
+        -8.19264,
+        7.37955
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.65890966,
+        -0.75222208
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller 5": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        -1.90209,
+        -10.39278,
+        2.74746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75221004,
+        0.6589234
+      ]
+    },
+    "1 523622": {
+      "step": "step/1.523622.step",
+      "color": "#707980",
+      "at": [
+        -6.43795,
+        -6.09983,
+        -0.82092
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 523622 2": {
+      "step": "step/1.523622.step",
+      "color": "#707980",
+      "at": [
+        -4.91433,
+        -6.09983,
+        -0.82092
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller 6": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        1.86791,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller 7": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        -0.63209,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "Part 1 3": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        -1.25709,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "Part 1 4": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        1.22291,
+        -10.39278,
+        2.74746
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        0,
+        -0.75221004,
+        0.6589234
+      ]
+    },
+    "1 75": {
+      "step": "step/1.75.step",
+      "color": "#707980",
+      "at": [
+        -5.38709,
+        -6.49133,
+        -3.98204
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "45 T Belt": {
+      "step": "step/45 t belt.step",
+      "color": "#4d4d4d",
+      "at": [
+        -0.23844,
+        -20.48603,
+        -21.86988
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 8 In Spacer 4": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_8"
+        },
+        "at": [
+            5.3125,
+            -9.758908,
+            4.506927
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.946748474,
+            -0.32197411
+        ]
+    },
+    "Single 26t Pulley": {
+      "step": "step/Single 26t Pulley.step",
+      "color": "#4d4d4d",
+      "at": [
+        2.31914,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller 8": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        -1.88209,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "Part 1 5": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        1.24291,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        0,
+        -0.6589234,
+        -0.75221004
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "1 75 2": {
+      "step": "step/1.75.step",
+      "color": "#707980",
+      "at": [
+        -5.36709,
+        -5.85774,
+        -2.22265
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0906 3": {
+      "step": "step/1678-22-P-0906.step",
+      "color": "#cfdbe5",
+      "at": [
+        -12.81693,
+        -19.96255,
+        -23.88907
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0908 2": {
+      "step": "step/1678-22-P-0908.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -21.90764,
+        -28.18209
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Single 26t Pulley 2": {
+      "step": "step/Single 26t Pulley.step",
+      "color": "#4d4d4d",
+      "at": [
+        1.8292,
+        -10.39278,
+        2.74746
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.62475,
+        -10.39262,
+        2.7471
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.42434636,
+        0.90549995
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.62475,
+        -8.83011,
+        6.12947
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.42434636,
+        0.90549995
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.37525,
+        -8.19247,
+        7.3792
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.42434636,
+        0.90549995
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -7.31668,
+        -8.19227,
+        7.37943
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.95348084,
+        0.30145361
+      ]
+    },
+    "1678 22 P 0913": {
+      "step": "step/1678-22-P-0913.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        -20.48603,
+        -21.86988
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 1 6": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        1.24291,
+        -9.75919,
+        4.50685
+      ],
+      "zAxis": [
+        0,
+        -0.6589234,
+        -0.75221004
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "1 75 3": {
+      "step": "step/1.75.step",
+      "color": "#707980",
+      "at": [
+        -3.63709,
+        -6.49133,
+        -3.98204
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0913 2": {
+      "step": "step/1678-22-P-0913.step",
+      "color": "#43484d",
+      "at": [
+        8.375,
+        -20.48603,
+        -21.86988
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 1 7": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        -0.00709,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "217 8161 001 Rev2 2": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        2.3873,
+        -10.50211,
+        2.88228
+      ],
+      "zAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0908 3": {
+      "step": "step/1678-22-P-0908.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -20.48603,
+        -21.86988
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "20t 20dp Aluminum 1 2 Hex Bore Gear 217 2702 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T20_ALUMINUM"
+      },
+      "at": [
+        -6.69293,
+        -8.83028,
+        6.12982
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.65890966,
+        -0.75222208
+      ]
+    },
+    "45 T Belt 2": {
+      "step": "step/45 t belt.step",
+      "color": "#4d4d4d",
+      "at": [
+        9.67713,
+        -23.52287,
+        -22.51908
+      ],
+      "zAxis": [
+        0,
+        0.14559805,
+        0.98934383
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Part 1 8": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        -0.00709,
+        -9.75919,
+        4.50685
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "1 8 In Spacer 5": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_8"
+        },
+        "at": [
+            -7.00443,
+            -8.192358,
+            7.379627
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.946748474,
+            -0.32197411
+        ]
+    },
+    "Gear Standoffs 3": {
+      "step": "step/Gear Standoffs.step",
+      "color": "#707980",
+      "at": [
+        -5.375,
+        -10.19026,
+        -2.11305
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 1 9": {
+      "step": "step/Part 1.step",
+      "color": "#707980",
+      "at": [
+        -1.25709,
+        -9.75919,
+        4.50685
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "1 75 4": {
+      "step": "step/1.75.step",
+      "color": "#707980",
+      "at": [
+        -3.61709,
+        -5.85774,
+        -2.22265
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2477K22 Abrasion Resistant Roller 9": {
+      "step": "step/2477K22_Abrasion-Resistant Roller.step",
+      "color": "#3b61b4",
+      "at": [
+        -1.88209,
+        -9.75919,
+        4.50685
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ]
+    },
+    "217 8161 001 Rev2 3": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        2.87724,
+        -8.93961,
+        6.26464
+      ],
+      "zAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 0904 2": {
+      "step": "step/1678-22-P-0904.step",
+      "color": "#43484d",
+      "at": [
+        0.01,
+        -19.85243,
+        -20.11049
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -5.62475,
+        -9.75881,
+        4.50673
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.95348084,
+        0.30145361
+      ]
+    },
+    "1 523622 3": {
+      "step": "step/1.523622.step",
+      "color": "#707980",
+      "at": [
+        -3.39071,
+        -6.09983,
+        -0.82092
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        5.62475,
+        -9.75902,
+        4.5065
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.42434636,
+        0.90549995
+      ]
+    },
+    "1678 22 P 0908 4": {
+      "step": "step/1678-22-P-0908.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -21.89729,
+        -30.0088
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Gear Standoffs 4": {
+      "step": "step/Gear Standoffs.step",
+      "color": "#707980",
+      "at": [
+        -5.375,
+        -10.22381,
+        -3.02662
+      ],
+      "zAxis": [
+        0,
+        0.6589234,
+        0.75221004
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 25 2": {
+      "step": "step/1.25.step",
+      "color": "#707980",
+      "at": [
+        1.83291,
+        -16.41282,
+        -0.33233
+      ],
+      "zAxis": [
+        0,
+        0.75221004,
+        -0.6589234
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 8 In Spacer 6": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_8"
+        },
+        "at": [
+            -5.68556,
+            -8.192358,
+            7.379627
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.946748474,
+            -0.32197411
+        ]
+    }
+  }
+}

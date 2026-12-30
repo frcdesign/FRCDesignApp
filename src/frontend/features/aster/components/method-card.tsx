@@ -20,7 +20,10 @@ import {
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import type { ProvenMethod } from "@backend/features/aster/methods-contract";
+import {
+    blueAllianceUrl,
+    type ProvenMethod
+} from "@backend/features/aster/methods-contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import { TOPICS } from "../../../../../skill/src/assembly/topics.ts";
 import { MenuButton } from "../../../components/app-menu";
@@ -37,7 +40,7 @@ import {
     useApproveMethodMutation,
     useDeleteMethodMutation
 } from "../queries";
-import { builtByLabel, changeLabel, worksLabel } from "../record-values";
+import { changeLabel, robotTeamLabel, worksLabel } from "../record-values";
 
 const PICTURE_HEIGHT = 220;
 
@@ -57,10 +60,13 @@ interface MethodCardProps {
 export function MethodCard(props: MethodCardProps): ReactNode {
     const { method, canApprove, link, isOnRobot = false, onEdit } = props;
     const { id, topic, title, works, change, url, file, picture } = method;
-    const { robot, isApproved, at } = method;
+    const { parts, robot, isApproved, at } = method;
     const approve = useApproveMethodMutation(id);
     const remove = useDeleteMethodMutation(robot.id);
     const cadUrl = url ?? (isOnRobot ? undefined : robot.cadUrl);
+    const blueAlliance = isOnRobot
+        ? undefined
+        : blueAllianceUrl(robot.team, robot);
     const confirmDelete = () =>
         modals.openConfirmModal({
             title: m.asterMethodDelete(),
@@ -137,9 +143,7 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                 {!isOnRobot && (
                     <Text c={StatusColor.DIMMED}>
                         {[
-                            robot.builtBy !== undefined
-                                ? builtByLabel(robot.team, robot.builtBy)
-                                : robot.team && teamLabel(robot.team),
+                            robotTeamLabel(robot.team, robot),
                             robot.name,
                             m.asterSeasonOf({ season: String(robot.season) }),
                             robot.results
@@ -159,7 +163,11 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                                 <Link
                                     to="/aster/$designId"
                                     params={{ designId: robot.id }}
-                                    search={{ link, assembly: file }}
+                                    search={{
+                                        link,
+                                        assembly: file,
+                                        parts: parts?.join(",")
+                                    }}
                                     {...others}
                                 />
                             )}
@@ -177,6 +185,16 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                             onClick={() => openUrlInNewTab(cadUrl)}
                         >
                             {m.asterMethodOpenCad()}
+                        </Button>
+                    )}
+                    {blueAlliance && (
+                        <Button
+                            size="compact-sm"
+                            variant="default"
+                            leftSection={<ArrowSquareOutIcon />}
+                            onClick={() => openUrlInNewTab(blueAlliance)}
+                        >
+                            {m.asterBlueAlliance()}
                         </Button>
                     )}
                     {canApprove && robot.isPublic && (

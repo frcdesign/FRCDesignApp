@@ -48,6 +48,7 @@ project.inlang/*
 # Aster's example robots (npm run aster:examples)
 public/assets/
 public/aster-examples.json
+public/library-robots/
 
 # Carried between deploys by deploy.yml
 .own-assets/

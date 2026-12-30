@@ -26,7 +26,9 @@ const RobotSearchType = z.object({
     /** Whether to show all that a proposal changes. */
     changes: z.literal(true).optional().catch(undefined),
     /** The file of an assembly inside the robot, shown by itself. */
-    assembly: z.string().optional().catch(undefined)
+    assembly: z.string().optional().catch(undefined),
+    /** What to point out in it, with commas between. */
+    parts: z.string().optional().catch(undefined)
 });
 
 type RobotSearch = z.infer<typeof RobotSearchType>;
@@ -39,7 +41,8 @@ export const Route = createFileRoute("/aster/$designId")({
 
 function RobotPage(): ReactNode {
     const { designId } = Route.useParams();
-    const { link, version, compare, changes, assembly } = Route.useSearch();
+    const { link, version, compare, changes, assembly, parts } =
+        Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
     if (designQuery.isPending) {
         return <PageLoading title={m.asterRobotLoading()} />;
@@ -66,13 +69,14 @@ function RobotPage(): ReactNode {
     }
     return (
         <HostedRobot
-            key={`${designId} ${version} ${compare} ${changes}`}
+            key={`${designId} ${version} ${compare} ${changes} ${parts}`}
             design={designQuery.data}
             link={link}
             version={version}
             compare={compare}
             changes={changes}
             assembly={assembly}
+            parts={parts?.split(",")}
         />
     );
 }

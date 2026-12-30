@@ -45,15 +45,19 @@ interface HostedRobotProps {
     changes?: true;
     /** The file of the assembly inside it to show in place of the whole robot. */
     assembly?: string;
+    /** What to point out in it. */
+    parts?: string[];
 }
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
-    const { design, link, version, compare, changes, assembly } = props;
+    const { design, link, version, compare, changes, assembly, parts } = props;
     const navigate = useNavigate();
     const router = useRouter();
     const canGoBack = useCanGoBack();
-    const show = (search: Omit<HostedRobotProps, "design" | "link">) =>
+    const show = (
+        search: Omit<HostedRobotProps, "design" | "link" | "parts">
+    ) =>
         void navigate({
             to: `${ASTER_URL}/$designId`,
             params: { designId: design.id },
@@ -96,6 +100,7 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 design={design}
                 link={link}
                 assembly={assembly}
+                parts={parts}
                 onOpen={open}
                 onCompare={(from) => show({ compare: from })}
                 notice={
@@ -191,6 +196,8 @@ interface PublishedRobotProps {
     link: string | undefined;
     /** The file of the one to show: the whole robot without. */
     assembly: string | undefined;
+    /** What to point out in it at first. */
+    parts?: string[];
     onOpen: (file: string) => void;
     notice?: ReactNode;
     /** Shows what changed since a version; absent where there's no other to compare with. */
@@ -198,7 +205,7 @@ interface PublishedRobotProps {
 }
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
-    const { design, link, assembly, onOpen, notice, onCompare } = props;
+    const { design, link, assembly, parts, onOpen, notice, onCompare } = props;
     const { id, documents, version } = design;
     const asked =
         documents.find((document) => document.file === assembly) ??
@@ -240,8 +247,10 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             file={shown.document.file}
             report={reportQuery.data}
             documents={documents}
+            pointedOut={parts}
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}
+            isChecked={!(design.isExample && design.record)}
             renderMethods={(topic) => <MethodLinks topic={topic} />}
             comments={comments}
             versions={

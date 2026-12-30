@@ -164,7 +164,10 @@ function renderShare(manage: DesignOut["manage"], isPublic = false) {
 
 describe("the robots listed", () => {
     it("offers a new one, or a team, to somebody on none", () => {
-        renderList({ mine: [], examples: [], shared: [robot("a")] }, []);
+        renderList(
+            { mine: [], examples: [], library: [], shared: [robot("a")] },
+            []
+        );
         screen.getByRole("button", { name: "New robot" });
         screen.getByRole("button", { name: "Create team" });
         screen.getByText("Robot a");
@@ -174,6 +177,7 @@ describe("the robots listed", () => {
         renderList({
             mine: [robot("a", { isPublic: true }), robot("b")],
             examples: [],
+            library: [],
             shared: []
         });
         expect(screen.getAllByText("Public")).toHaveLength(1);
@@ -328,6 +332,7 @@ it("shows the examples to somebody on no team", () => {
         {
             mine: [],
             examples: [robot("a", { team: undefined })],
+            library: [],
             shared: []
         },
         []
@@ -341,6 +346,7 @@ it("shows the examples to somebody signed out, and asks them to sign in for the 
     queryClient.setQueryData<DesignsOut>(designsQueryKey, {
         mine: [],
         examples: [robot("a", { team: undefined })],
+        library: [],
         shared: []
     });
     renderWithProviders(<DesignList />, queryClient);
@@ -1062,12 +1068,12 @@ describe("proven methods", () => {
         // Read again after a change, which another test's answers would break
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const queryClient = client();
-        queryClient.setQueryData<MethodsOut>(methodsQueryKey(undefined), {
+        queryClient.setQueryData<MethodsOut>(methodsQueryKey("turret"), {
             methods: [{ ...method, robot }],
             canApprove
         });
         renderWithProviders(
-            <MethodLibrary topic={undefined} onTopic={vi.fn()} />,
+            <MethodLibrary topic="turret" onTopic={vi.fn()} />,
             queryClient
         );
     };
@@ -1102,6 +1108,10 @@ describe("proven methods", () => {
             screen.getByText(text).closest("a")!.getAttribute("href");
         expect(linkOf(/Sliding idler .*2024/)).toBe(
             "/aster/one?assembly=Arm+Drive.assembly.json"
+        );
+        // A library robot's opens with the parts it's about picked out
+        expect(linkOf(/72 links \(FRC 1678, 2023\)/)).toContain(
+            "/aster/citrus-2023?assembly=Arm.assembly.json&parts=Base%2FChain"
         );
         expect(linkOf(/How teams did it/)).toBe(
             "/aster/proven?topic=chain-tension"
@@ -1160,6 +1170,19 @@ describe("proven methods", () => {
         expect(mocks.apiPut).toHaveBeenCalledWith("/designs/one/methods/m", {
             body: { ...written, file: "Lift.yaml" }
         });
+    });
+
+    it("are shown of the library's robots to somebody signed out", () => {
+        const queryClient = client(false);
+        renderWithProviders(
+            <MethodLibrary topic="climber" onTopic={vi.fn()} />,
+            queryClient
+        );
+        screen.getByText(/FRC 1678 · Citrus Circuits' Margie/);
+        screen.getByText("Open model");
+        screen.getByText("The Blue Alliance");
+        screen.getByText("Sign in to see other teams' methods");
+        expect(mocks.apiGet).not.toHaveBeenCalled();
     });
 
     it("are approved as they were read", async () => {

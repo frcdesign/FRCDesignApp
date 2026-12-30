@@ -40,6 +40,7 @@ import {
     type PackedMesh,
     unpackMeshes
 } from "../../../../skill/src/assembly/mesh-pack.ts";
+import { LIBRARY_METHODS } from "../../../../skill/src/assembly/library-robots.ts";
 import type { Report } from "../../../../skill/src/assembly/report.ts";
 import type { AssemblyScene } from "../../../../skill/src/assembly/scene.ts";
 import {
@@ -517,6 +518,8 @@ export function methodPictureUrl(
     hash: string,
     link?: string
 ): string {
+    // A library robot's, among the app's own files
+    if (hash.startsWith("/")) return hash;
     const query = link ? `?link=${encodeURIComponent(link)}` : "";
     return `/api${toDesignPath(designId)}/method-pictures/${hash}${query}`;
 }
@@ -549,10 +552,15 @@ export function useRobotMethodsQuery(
 ) {
     return useQuery({
         queryKey: robotMethodsQueryKey(designId, link),
-        queryFn: () =>
-            apiGet<MethodsOut>(toMethodsPath(designId), {
+        queryFn: async () => {
+            const built = LIBRARY_METHODS.filter(
+                ({ robot }) => robot.id === designId
+            );
+            if (built.length > 0) return { methods: built, canApprove: false };
+            return apiGet<MethodsOut>(toMethodsPath(designId), {
                 query: linkQuery(link)
-            })
+            });
+        }
     });
 }
 

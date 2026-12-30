@@ -1,0 +1,254 @@
+{
+  "format": 1,
+  "name": "Intake Rocker",
+  "units": "in",
+  "parts": {
+    "Part 26": {
+      "step": "step/Part 26.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        4,
+        -7.75
+      ]
+    },
+    "Belt": {
+      "step": "step/belt 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        4,
+        -7.75
+      ]
+    },
+    "1678 22 P 1009": {
+      "step": "step/1678-22-P-1009.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.125,
+        7.09002,
+        -5.07879
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1012": {
+      "step": "step/1678-22-P-1012.step",
+      "color": "#43484d",
+      "at": [
+        -24.85,
+        7.09002,
+        -5.07879
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1012 2": {
+      "step": "step/1678-22-P-1012.step",
+      "color": "#43484d",
+      "at": [
+        -24.85,
+        7.69815,
+        -6.70057
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1009 2": {
+      "step": "step/1678-22-P-1009.step",
+      "color": "#e6e6e6",
+      "at": [
+        -25.75,
+        7.09002,
+        -5.07879
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1012 3": {
+      "step": "step/1678-22-P-1012.step",
+      "color": "#43484d",
+      "at": [
+        -24.85,
+        8.79859,
+        -5.36303
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Falcon 1": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        -11.85,
+        -2.04378,
+        1.6815
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.45531664,
+        -0.89032958
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225 2": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -12.29902,
+        -2.04395,
+        1.68186
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.14127754,
+        0.98997003
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -12.75025,
+        -10.62175,
+        8.73886
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.32076032,
+        0.9471604
+      ]
+    },
+    "Part 1 5": {
+      "step": "step/Part 1 4.step",
+      "color": "#9e6933",
+      "at": [
+        13,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        0.89032958,
+        0.45531664
+      ],
+      "xAxis": [
+        0,
+        0.45531664,
+        -0.89032958
+      ]
+    },
+    "Part 1 6": {
+      "step": "step/Part 1 4.step",
+      "color": "#9e6933",
+      "at": [
+        -13.125,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        0.89032958,
+        0.45531664
+      ],
+      "xAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        12.62525,
+        -10.62175,
+        8.73886
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.58015871,
+        -0.81450345
+      ]
+    }
+  }
+}

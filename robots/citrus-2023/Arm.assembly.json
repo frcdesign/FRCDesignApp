@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "name": "Arm",
+  "units": "in",
+  "kind": "mechanism",
+  "poses": {
+    "Low": {
+      "Outer Stage": 56,
+      "Middle Stage": 3,
+      "Wrist": 35
+    },
+    "Reaching": {
+      "Outer Stage": 18,
+      "Middle Stage": 19.75,
+      "Wrist": 45
+    }
+  },
+  "parts": {
+    "Base": {
+      "assembly": "Arm Base.assembly.json"
+    },
+    "Outer Stage": {
+      "assembly": "Arm Outer Stage.assembly.json",
+      "at": [
+        0,
+        9.2407,
+        10
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          0,
+          65
+        ]
+      }
+    },
+    "Middle Stage": {
+      "assembly": "Arm Middle Stage.assembly.json",
+      "on": "Outer Stage",
+      "at": [
+        0,
+        -4.3407,
+        8.45
+      ],
+      "zAxis": [
+        0,
+        -0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "moves": {
+        "type": "slide",
+        "axis": "z",
+        "range": [
+          0,
+          19.75
+        ]
+      }
+    },
+    "Inner Stage": {
+      "assembly": "Arm Inner Stage.assembly.json",
+      "on": "Middle Stage",
+      "moves": {
+        "type": "slide",
+        "axis": "z",
+        "follows": {
+          "part": "Middle Stage",
+          "ratio": 1
+        }
+      }
+    },
+    "Wrist": {
+      "assembly": "Wrist.assembly.json",
+      "on": "Inner Stage",
+      "at": [
+        0,
+        0.5261,
+        10.8709
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          -20,
+          150
+        ]
+      }
+    }
+  }
+}

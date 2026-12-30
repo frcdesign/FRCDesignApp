@@ -88,6 +88,8 @@ interface AssemblyViewerProps {
     isChecking?: boolean;
     /** The one in `scene`. */
     file: string;
+    /** Parts, or assemblies in it, to point out as it opens. */
+    pointedOut?: string[];
     /** The one that's on its way instead. */
     opening?: string;
     /** The top assembly, then each inside it. */
@@ -97,6 +99,8 @@ interface AssemblyViewerProps {
     comments?: CommentStore;
     /** None where there's nothing to compare it with. */
     versions?: VersionsShown;
+    /** Whether it's held to the checks, which one that's played needn't be. @default true */
+    isChecked?: boolean;
     /** Links to how teams solved what a problem or guidance is about. */
     renderMethods?: (topic: TopicId) => ReactNode;
     /** Said above the assembly, such as that its file is broken. */
@@ -135,7 +139,7 @@ type Look =
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
-    const { renderMethods } = props;
+    const { renderMethods, isChecked = true, pointedOut } = props;
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
     const isTouchscreen = useIsTouchscreen();
@@ -143,9 +147,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const dockRef = useRef<HTMLDivElement>(null);
     const [chosenPose, setChosenPose] = useState(scene.poses[0]);
     const [draggedTo, setDraggedTo] = useState<Moved>();
-    const [selected, setSelected] = useState(NONE);
+    const [selected, setSelected] = useState<ReadonlySet<string>>(
+        () =>
+            new Set(partsOf(scene.parts, pointedOut ?? []).map(({ id }) => id))
+    );
     const [hidden, setHidden] = useState(NONE);
-    const [isGhosted, setIsGhosted] = useState(false);
+    const [isGhosted, setIsGhosted] = useState(selected.size > 0);
     // Kept from one assembly to the next
     const [tab, setTab] = useSessionStorage<string | null>({
         key: "assembly-viewer-tab",
@@ -167,7 +174,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         isOnPart: false,
         assemblies: []
     });
-    const [look, setLook] = useState<Look>();
+    const [look, setLook] = useState<Look | undefined>(
+        selected.size > 0 ? { parts: selected } : undefined
+    );
     const [chosenCategory, setChosenCategory] = useState<PartCategory>();
     const [mouse, setMouse] = useMouseControls();
     const [savedView, setView] = useLocalStorage<Partial<ViewShown>>({
@@ -533,11 +542,13 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             <Text c={StatusColor.DIMMED}>
                                 {m.assemblyViewerPartCount({ count })}
                             </Text>
-                            <Text c={StatusColor.DIMMED}>
-                                {isPartial
-                                    ? m.assemblyViewerMassAtLeast({ mass })
-                                    : mass}
-                            </Text>
+                            {(isChecked || !isPartial) && (
+                                <Text c={StatusColor.DIMMED}>
+                                    {isPartial
+                                        ? m.assemblyViewerMassAtLeast({ mass })
+                                        : mass}
+                                </Text>
+                            )}
                         </Group>
                     </Group>
                     {notice && (
@@ -558,51 +569,61 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             <Tabs.Tab value="instances">
                                 {m.assemblyViewerInstances()}
                             </Tabs.Tab>
-                            <Tabs.Tab
-                                value="problems"
-                                rightSection={
-                                    isChecking ? (
-                                        <Loader size="xs" />
-                                    ) : (
-                                        findings.length > 0 && (
-                                            <Badge
-                                                miw="fit-content"
-                                                size={
-                                                    isPhone ? "xs" : undefined
-                                                }
-                                                color={
-                                                    STATUS_COLOR[
-                                                        // The worst is first
-                                                        findingStatus(
-                                                            findings[0]
-                                                        )
-                                                    ]
-                                                }
-                                            >
-                                                {findings.length}
-                                            </Badge>
-                                        )
-                                    )
-                                }
-                            >
-                                {m.assemblyViewerProblems()}
-                            </Tabs.Tab>
-                            <Tabs.Tab
-                                value="guidance"
-                                rightSection={
-                                    guidance.length > 0 && (
-                                        <Badge
-                                            color={StatusColor.INFO}
-                                            miw="fit-content"
-                                            size={isPhone ? "xs" : undefined}
-                                        >
-                                            {guidance.length}
-                                        </Badge>
-                                    )
-                                }
-                            >
-                                {m.assemblyViewerGuidance()}
-                            </Tabs.Tab>
+                            {isChecked && (
+                                <>
+                                    <Tabs.Tab
+                                        value="problems"
+                                        rightSection={
+                                            isChecking ? (
+                                                <Loader size="xs" />
+                                            ) : (
+                                                findings.length > 0 && (
+                                                    <Badge
+                                                        miw="fit-content"
+                                                        size={
+                                                            isPhone
+                                                                ? "xs"
+                                                                : undefined
+                                                        }
+                                                        color={
+                                                            STATUS_COLOR[
+                                                                // The worst is first
+                                                                findingStatus(
+                                                                    findings[0]
+                                                                )
+                                                            ]
+                                                        }
+                                                    >
+                                                        {findings.length}
+                                                    </Badge>
+                                                )
+                                            )
+                                        }
+                                    >
+                                        {m.assemblyViewerProblems()}
+                                    </Tabs.Tab>
+                                    <Tabs.Tab
+                                        value="guidance"
+                                        rightSection={
+                                            guidance.length > 0 && (
+                                                <Badge
+                                                    color={StatusColor.INFO}
+                                                    miw="fit-content"
+                                                    size={
+                                                        isPhone
+                                                            ? "xs"
+                                                            : undefined
+                                                    }
+                                                >
+                                                    {guidance.length}
+                                                </Badge>
+                                            )
+                                        }
+                                    >
+                                        {m.assemblyViewerGuidance()}
+                                    </Tabs.Tab>
+                                </>
+                            )}
                             {comments && (
                                 <Tabs.Tab
                                     value="comments"
@@ -639,45 +660,55 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 onIsolate={isolate}
                             />
                         </Tabs.Panel>
-                        <Tabs.Panel value="problems" className={styles.list}>
-                            {report ? (
-                                <FindingsList
-                                    findings={findings}
-                                    accepted={accepted.filter(
-                                        ({ severity }) =>
-                                            severity !== "consideration"
+                        {isChecked && (
+                            <>
+                                <Tabs.Panel
+                                    value="problems"
+                                    className={styles.list}
+                                >
+                                    {report ? (
+                                        <FindingsList
+                                            findings={findings}
+                                            accepted={accepted.filter(
+                                                ({ severity }) =>
+                                                    severity !== "consideration"
+                                            )}
+                                            guides={guides}
+                                            renderMethods={renderMethods}
+                                            empty={m.assemblyViewerNoProblems()}
+                                            onShow={showFindings}
+                                        />
+                                    ) : (
+                                        <Center p="md">
+                                            <Loader />
+                                        </Center>
                                     )}
-                                    guides={guides}
-                                    renderMethods={renderMethods}
-                                    empty={m.assemblyViewerNoProblems()}
-                                    onShow={showFindings}
-                                />
-                            ) : (
-                                <Center p="md">
-                                    <Loader />
-                                </Center>
-                            )}
-                        </Tabs.Panel>
-                        <Tabs.Panel value="guidance" className={styles.list}>
-                            {report ? (
-                                <FindingsList
-                                    findings={guidance}
-                                    accepted={accepted.filter(
-                                        ({ severity }) =>
-                                            severity === "consideration"
+                                </Tabs.Panel>
+                                <Tabs.Panel
+                                    value="guidance"
+                                    className={styles.list}
+                                >
+                                    {report ? (
+                                        <FindingsList
+                                            findings={guidance}
+                                            accepted={accepted.filter(
+                                                ({ severity }) =>
+                                                    severity === "consideration"
+                                            )}
+                                            off={off}
+                                            guides={guides}
+                                            renderMethods={renderMethods}
+                                            empty={m.assemblyViewerNoGuidance()}
+                                            onShow={showFindings}
+                                        />
+                                    ) : (
+                                        <Center p="md">
+                                            <Loader />
+                                        </Center>
                                     )}
-                                    off={off}
-                                    guides={guides}
-                                    renderMethods={renderMethods}
-                                    empty={m.assemblyViewerNoGuidance()}
-                                    onShow={showFindings}
-                                />
-                            ) : (
-                                <Center p="md">
-                                    <Loader />
-                                </Center>
-                            )}
-                        </Tabs.Panel>
+                                </Tabs.Panel>
+                            </>
+                        )}
                         {comments && (
                             <Tabs.Panel
                                 value="comments"

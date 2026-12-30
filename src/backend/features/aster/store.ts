@@ -80,7 +80,7 @@ export async function countTeamDesigns(
 export async function listDesigns(
     db: Db,
     userId: string
-): Promise<Omit<DesignsOut, "examples">> {
+): Promise<Omit<DesignsOut, "examples" | "library">> {
     const teamIds = await getRobotTeamIds(db, userId);
     const mine = await db
         .select()

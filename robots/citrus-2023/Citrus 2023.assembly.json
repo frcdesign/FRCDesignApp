@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "Citrus 2023",
+  "units": "in",
+  "kind": "robot",
+  "poses": {
+    "Low": {
+      "Arm/Outer Stage": 56,
+      "Arm/Middle Stage": 3,
+      "Arm/Wrist": 35
+    },
+    "Reaching": {
+      "Arm/Outer Stage": 18,
+      "Arm/Middle Stage": 19.75,
+      "Arm/Wrist": 45
+    }
+  },
+  "parts": {
+    "Drivetrain": {
+      "assembly": "Drivetrain.assembly.json"
+    },
+    "Arm": {
+      "assembly": "Arm.assembly.json"
+    }
+  }
+}

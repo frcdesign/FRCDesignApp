@@ -14,8 +14,9 @@ import {
     robotComments,
     workOnRobotComment
 } from "./app/robots.ts";
-import { listTopics, provenMethods } from "./app/proven.ts";
-import { agentSender, login, logout } from "./app/session.ts";
+import { libraryMethodsOn } from "./assembly/library-robots.ts";
+import { listTopics, modelsOn, modelUrl, provenMethods } from "./app/proven.ts";
+import { agentSender, agentSenderIfAny, login, logout } from "./app/session.ts";
 import {
     deleteVersion,
     listVersions,
@@ -148,7 +149,7 @@ function sizeIfGiven(text: string | undefined): number | undefined {
     throw new PartsError(`--wall is a size, such as 0.25, not ${text}`);
 }
 
-function guideNamed(name: string | undefined): unknown {
+function guideNamed(name: string | undefined, app: string): unknown {
     if (name === undefined) {
         return Object.entries(GUIDES).map(([guide, { title }]) => ({
             guide,
@@ -160,7 +161,28 @@ function guideNamed(name: string | undefined): unknown {
             `There's no guide ${name}. There are: ${Object.keys(GUIDES).join(", ")}`
         );
     }
-    return { ...GUIDES[name as GuideId], proven: topicsOfGuide(name) };
+    const topics = topicsOfGuide(name);
+    return {
+        ...GUIDES[name as GuideId],
+        proven: topics,
+        // Run `proven` for what's said of each
+        examples: topics.flatMap((topic) => [
+            ...libraryMethodsOn(topic).map(({ title, robot, file, parts }) => ({
+                topic,
+                title,
+                team: robot.builtBy,
+                season: robot.season,
+                model: modelUrl(app, robot.id, { file, parts })
+            })),
+            ...modelsOn(app, topic).map(({ title, team, season, model }) => ({
+                topic,
+                title,
+                team,
+                season,
+                model
+            }))
+        ])
+    };
 }
 
 /** What an assembly is only measured for, which loads it faster. */
@@ -294,7 +316,7 @@ export async function command(
             const [topic] = rest;
             if (topic === undefined) return listTopics();
             return provenMethods(topic, values.app, () =>
-                agentSender(values.app)
+                agentSenderIfAny(values.app)
             );
         }
         case "robots":
@@ -395,7 +417,7 @@ export async function command(
         }
         case "assembly": {
             const [action, path, only, text] = rest;
-            if (action === "guide") return guideNamed(path);
+            if (action === "guide") return guideNamed(path, values.app);
             if (action === "checks") {
                 if (path === undefined) {
                     return listChecks(library.checks, process.cwd());

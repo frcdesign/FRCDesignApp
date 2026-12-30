@@ -1,0 +1,1622 @@
+{
+  "format": 1,
+  "name": "Arm Middle Stage",
+  "units": "in",
+  "parts": {
+    "1678 23 P 0243": {
+      "step": "step/1678-23-P-0243.step",
+      "color": "#707980",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0230": {
+      "step": "step/1678-23-P-0230.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0253": {
+      "step": "step/1678-23-P-0253.step",
+      "color": "#707980",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0277": {
+      "step": "step/1678-23-P-0277.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0248": {
+      "step": "step/1678-23-P-0248.step",
+      "color": "#707980",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0243 2": {
+      "step": "step/1678-23-P-0243 2.step",
+      "color": "#707980",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0229": {
+      "step": "step/1678-23-P-0229.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -12.77354,
+        -14.18624
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -4.0135,
+        0.99522,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -1.99787,
+        -1.36583,
+        12.37605
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.78987244,
+        -0.61327117
+      ]
+    },
+    "1678 23 P 0216": {
+      "step": "step/1678-23-P-0216.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        10.01933,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0498 Rev1 4": {
+      "step": "step/WCP-0498 Rev1 2.step",
+      "color": "#dde8ff",
+      "at": [
+        2.75,
+        0.01933,
+        12.37581
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0897 001 Rev1": {
+      "step": "step/WCP-0897-001 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        2.75,
+        0.01933,
+        12.37581
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0498 Rev1 6": {
+      "step": "step/WCP-0498 Rev1 2.step",
+      "color": "#dde8ff",
+      "at": [
+        -3.75,
+        0.00933,
+        -12.12419
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0498 Rev1 7": {
+      "step": "step/WCP-0498 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        3.75,
+        0.01933,
+        -12.12419
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0473 Rev1 1": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        4.507,
+        1.39406,
+        -12.12411
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.34110868,
+        -0.94002387
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 1 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        1.99787,
+        1.39449,
+        12.37605
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78987244,
+        -0.61327117
+      ]
+    },
+    "WCP 0897 001 Rev1 2": {
+      "step": "step/WCP-0897-001 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -3.75,
+        0.00933,
+        -12.12419
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 3 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -4.01355,
+        -0.66178,
+        -11.84085
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.85425535,
+        0,
+        0.51985363
+      ]
+    },
+    "WCP 0498 Rev1 10": {
+      "step": "step/WCP-0498 Rev1 2.step",
+      "color": "#dde8ff",
+      "at": [
+        3.75,
+        0.01933,
+        -12.12419
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0897 001 Rev1 3": {
+      "step": "step/WCP-0897-001 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        3.75,
+        0.01933,
+        -12.12419
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0473 Rev1 2": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.993,
+        -1.35594,
+        12.37589
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.22284001,
+        0.97485503
+      ]
+    },
+    "WCP 0498 Rev1 11": {
+      "step": "step/WCP-0498 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.75,
+        0.00933,
+        12.37582
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 23 P 0244 2": {
+      "step": "step/1678-23-P-0244.step",
+      "color": "#7f7f7f",
+      "at": [
+        5,
+        10.01933,
+        0.51122
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0498 Rev1 12": {
+      "step": "step/WCP-0498 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -3.75,
+        0.00933,
+        -12.12419
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 3 4": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        4.01355,
+        0.69045,
+        -11.84085
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.85425535,
+        0,
+        0.51985363
+      ]
+    },
+    "1678 23 P 0241": {
+      "step": "step/1678-23-P-0241.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -9.99067,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        4.50213,
+        -1.35557,
+        -12.12445
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.91574126,
+        0.40176852
+      ]
+    },
+    "1678 23 P 0241 2": {
+      "step": "step/1678-23-P-0241.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        7.92933,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 3 5": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.48645,
+        -0.66178,
+        12.09248
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.85425535,
+        0,
+        -0.51985363
+      ]
+    },
+    "1678 23 P 0231": {
+      "step": "step/1678-23-P-0231.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        -9.99067,
+        -0.25968
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0241 3": {
+      "step": "step/1678-23-P-0241.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -7.90067,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0473 Rev1 1 5": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -4.507,
+        -1.3654,
+        -12.12411
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.34110868,
+        -0.94002387
+      ]
+    },
+    "WCP 0473 Rev1 1 6": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.993,
+        -1.3654,
+        12.37574
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.34110868,
+        0.94002387
+      ]
+    },
+    "WCP 0039 Rev1 2 3": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        4.0135,
+        1.01722,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0498 Rev1 14": {
+      "step": "step/WCP-0498 Rev1 2.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.75,
+        0.00933,
+        12.37582
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0897 001 Rev1 5": {
+      "step": "step/WCP-0897-001 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.75,
+        0.00933,
+        12.37582
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "WCP 0473 Rev1 3": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.993,
+        1.3846,
+        12.37589
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.22284001,
+        0.97485503
+      ]
+    },
+    "WCP 0039 Rev1 2 4": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -4.0135,
+        -0.98855,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "1678 23 P 0224": {
+      "step": "step/1678-23-P-0224.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        12.10933,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0498 Rev1 16": {
+      "step": "step/WCP-0498 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        2.75,
+        0.01933,
+        12.37581
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 0244 3": {
+      "step": "step/1678-23-P-0244.step",
+      "color": "#7f7f7f",
+      "at": [
+        -5,
+        -9.99067,
+        0.51122
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0473 Rev1 4": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -4.507,
+        1.3846,
+        -12.12427
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.22284001,
+        -0.97485503
+      ]
+    },
+    "WCP 0473 Rev1 1 7": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.993,
+        1.39406,
+        12.37574
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.34110868,
+        0.94002387
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -1.99787,
+        1.38423,
+        12.37608
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91574126,
+        -0.40176852
+      ]
+    },
+    "MAXTube Endcap 2x1 Light REV 21 2711 4": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "MAXTUBE_CLASSIC_LIGHT"
+      },
+      "at": [
+        -3.25,
+        0.01433,
+        -12.62919
+      ],
+      "zAxis": [
+        -3.2e-7,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "MAXTube Endcap 2x1 Light REV 21 2711 5": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "MAXTUBE_CLASSIC_LIGHT"
+      },
+      "at": [
+        3.255,
+        0.01933,
+        12.88081
+      ],
+      "zAxis": [
+        3.2e-7,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "MAXTube Endcap 2x1 Light REV 21 2711 6": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "MAXTUBE_CLASSIC_LIGHT"
+      },
+      "at": [
+        -3.255,
+        0.00933,
+        12.88081
+      ],
+      "zAxis": [
+        3.2e-7,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "125in Cable Pulley 875in PD 2": {
+      "step": "step/125in Cable Pulley .875in PD.step",
+      "color": "#999999",
+      "at": [
+        -3.6875,
+        -1.42817,
+        -11.11419
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 1 4": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        4.0135,
+        -0.63978,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "125in Cable Pulley 875in PD 3": {
+      "step": "step/125in Cable Pulley .875in PD.step",
+      "color": "#999999",
+      "at": [
+        3.6875,
+        -1.41817,
+        -11.11419
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0897 002 Rev1 3": {
+      "step": "step/WCP-0897-002 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        3.75,
+        0.01933,
+        -12.12419
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 2 6": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.4865,
+        1.01722,
+        12.0923
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        0.10255375
+      ]
+    },
+    "1678 23 P 0216 2": {
+      "step": "step/1678-23-P-0216.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        -9.99067,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0897 002 Rev1 4": {
+      "step": "step/WCP-0897-002 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -3.75,
+        0.00933,
+        -12.12419
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 23 P 0265": {
+      "step": "step/1678-23-P-0265.step",
+      "color": "#7f7f7f",
+      "at": [
+        -2.75,
+        15.15755,
+        -19.58473
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 3 7": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.48645,
+        0.69045,
+        12.09248
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.85425535,
+        0,
+        -0.51985363
+      ]
+    },
+    "1678 23 P 0241 4": {
+      "step": "step/1678-23-P-0241.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        10.01933,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "WCP 0897 002 Rev1 5": {
+      "step": "step/WCP-0897-002 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        -2.75,
+        0.00933,
+        12.37582
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "125in Cable Pulley 875in PD 4": {
+      "step": "step/125in Cable Pulley .875in PD.step",
+      "color": "#999999",
+      "at": [
+        -2.8125,
+        -1.42817,
+        10.12572
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 6": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.4865,
+        0.99522,
+        12.0923
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        0.10255375
+      ]
+    },
+    "MAXTube Endcap 2x1 Light REV 21 2711 10": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "MAXTUBE_CLASSIC_LIGHT"
+      },
+      "at": [
+        3.25,
+        0.01433,
+        -12.62919
+      ],
+      "zAxis": [
+        -3.2e-7,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "125in Cable Pulley 875in PD 5": {
+      "step": "step/125in Cable Pulley .875in PD.step",
+      "color": "#999999",
+      "at": [
+        2.8125,
+        -1.42817,
+        10.12572
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 1 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        4.50213,
+        1.39449,
+        -12.12442
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78987244,
+        0.61327117
+      ]
+    },
+    "WCP 0039 Rev1 1 5": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -4.0135,
+        0.66845,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0039 Rev1 2 7": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.4865,
+        -0.98855,
+        12.0923
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        0.10255375
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 1 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -4.50213,
+        -1.36583,
+        -12.12442
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.78987244,
+        0.61327117
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        1.99787,
+        -1.35557,
+        12.37608
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.91574126,
+        -0.40176852
+      ]
+    },
+    "1678 23 P 0265 2": {
+      "step": "step/1678-23-P-0265.step",
+      "color": "#7f7f7f",
+      "at": [
+        2.75,
+        -15.12889,
+        -19.58473
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 1 6": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        -2.4865,
+        0.66845,
+        12.0923
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        0.10255375
+      ]
+    },
+    "1678 23 P 0224 2": {
+      "step": "step/1678-23-P-0224.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -9.99067,
+        -0.25959
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WCP 0212 0 250 Radial Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -4.50213,
+        1.38423,
+        -12.12445
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91574126,
+        0.40176852
+      ]
+    },
+    "WCP 0897 002 Rev1 6": {
+      "step": "step/WCP-0897-002 Rev1.step",
+      "color": "#dde8ff",
+      "at": [
+        2.75,
+        0.01933,
+        12.37581
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "WCP 0039 Rev1 8": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.4865,
+        -0.96655,
+        12.0923
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        0.10255375
+      ]
+    },
+    "WCP 0039 Rev1 9": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        4.0135,
+        -0.96655,
+        -11.84067
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99472746,
+        0,
+        -0.10255375
+      ]
+    },
+    "WCP 0473 Rev1 8": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_1_4",
+        "length": "IN_0_375"
+      },
+      "at": [
+        4.507,
+        -1.35594,
+        -12.12426
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.22284001,
+        -0.97485503
+      ]
+    },
+    "WCP 0039 Rev1 1 7": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "WCP",
+        "size": "QUARTER_20",
+        "type": "OD_3_8_X_0_012"
+      },
+      "at": [
+        2.4865,
+        -0.63978,
+        12.0923
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.99472746,
+        0,
+        0.10255375
+      ]
+    },
+    "1678 23 P 0231 2": {
+      "step": "step/1678-23-P-0231.step",
+      "color": "#43484d",
+      "at": [
+        6.5,
+        -9.99067,
+        -0.25968
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

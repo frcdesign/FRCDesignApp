@@ -1,0 +1,183 @@
+{
+    "id": "citrus-2022",
+    "name": "Citrus Circuits' Margie",
+    "file": "Citrus 2022.assembly.json",
+    "record": {
+        "season": 2022,
+        "builtBy": 1678,
+        "results": "Played on Einstein at the Championship",
+        "cadUrl": "https://www.chiefdelphi.com/t/citrus-circuits-2022-code-and-cad-release/412257"
+    },
+    "models": [
+        {
+            "topic": "drivetrain",
+            "file": "Drivetrain.assembly.json"
+        },
+        {
+            "topic": "electronics",
+            "file": "Drivetrain.assembly.json",
+            "parts": [
+                "Simplified Roborio",
+                "Simplified PDH",
+                "Simplified Battery",
+                "Simplified 16 Amp AC DC 2x12 Position Terminal Block Distribution Module"
+            ]
+        },
+        {
+            "topic": "intake",
+            "file": "Intake.assembly.json"
+        },
+        {
+            "topic": "indexer",
+            "file": "Shooter.assembly.json"
+        },
+        {
+            "topic": "shooter",
+            "file": "Shooter.assembly.json"
+        },
+        {
+            "topic": "climber",
+            "file": "Climber.assembly.json"
+        },
+        {
+            "topic": "gearbox",
+            "file": "Climber Left Arm.assembly.json"
+        }
+    ],
+    "methods": [
+        {
+            "id": "short-chain-with-no-tensioner-spaced",
+            "topic": "chain-tension",
+            "title": "Short chain with no tensioner, spaced for 64 links",
+            "works": "Each side of the intake turns on a short #25 chain, 16 teeth to 32, with no tensioner. The shafts are 4.96 in apart, which fits a 64 link loop exactly, with no half link.",
+            "change": "Nothing takes up slack as the chain wears, and the spacing can't change once the plates are cut. It suits a short chain that's easy to replace.",
+            "file": "Intake.assembly.json",
+            "parts": [
+                "Frame/Chain",
+                "Frame/Chain 2",
+                "Frame/16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642",
+                "Frame/16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642 2",
+                "Crank/32t Plate 25 Chain Sprocket 217 2690",
+                "Crank/32t Plate 25 Chain Sprocket 217 2690 2"
+            ],
+            "picture": "short-chain-with-no-tensioner-spaced.jpg"
+        },
+        {
+            "id": "four-bar-intake-that-folds-over",
+            "topic": "intake",
+            "title": "Four-bar intake that folds over the bumper",
+            "works": "The rollers swing out over the bumper on two pairs of 1/4 in plates, about 12.2 and 13.7 in between pivots, on supports 5.8 in apart. The rollers tip as they come out.\n\nOne Falcon 500 turns both sides through a shaft across the robot, geared 30:1: 8 to 40 teeth, 20 to 60, then a 16 to 32 tooth chain. A second one turns the rollers.",
+            "change": "It has twice the pivots of an arm that turns on one. It's worth it when the intake has to fold into a small space, or come down at a different angle than it's stored at.",
+            "file": "Intake.assembly.json",
+            "parts": ["Crank", "Rocker"],
+            "picture": "four-bar-intake-that-folds-over.jpg"
+        },
+        {
+            "id": "roller-belts-cut-to-length-with",
+            "topic": "belt-tension",
+            "title": "Roller belts cut to length, with nothing to tension",
+            "works": "5 mm HTD belts on fixed spacing link the rollers, with no tensioner. Each roller is 154.99 mm from the next, which fits a 90 tooth belt between 28 tooth pulleys, and an 80 tooth belt between 18 tooth pulleys.",
+            "change": "A roller can only go where a belt you can buy fits, and a loose one can't be tightened.",
+            "file": "Intake.assembly.json",
+            "parts": [
+                "Rollers/Belt 2",
+                "Rocker/Belt",
+                "Rollers/28t 9mm HTD5",
+                "Rollers/28t 9mm HTD5 2",
+                "Rollers/28t 9mm HTD5 3",
+                "Rollers/28t 9mm HTD5 4"
+            ],
+            "picture": "roller-belts-cut-to-length-with.jpg"
+        },
+        {
+            "id": "two-motors-on-one-belt-with",
+            "topic": "shooter",
+            "title": "Two motors on one belt, with an idler between them",
+            "works": "Two Falcon 500s at the bottom of the robot drive the flywheel, 25 in above, with one long belt, 24 teeth to 24. The motors are 3 in apart, and an idler between them pushes the belt back up so that it wraps about halfway around each pulley.\n\nThe idler's screw is in a slot 1.6 in long, which sets the tension.",
+            "change": "If the one belt breaks, the shooter stops. Leave room to change it without taking the side plate off.",
+            "file": "Shooter.assembly.json",
+            "parts": [
+                "1600t HTD 5mm",
+                "SDS 4in Flywheel",
+                "SDS 4in Flywheel 2"
+            ],
+            "picture": "two-motors-on-one-belt-with.jpg"
+        },
+        {
+            "id": "hood-moved-by-a-wide-curved",
+            "topic": "shooter",
+            "title": "Hood moved by a wide curved rack",
+            "works": "The hood turns about the flywheel's axis. A curved rack 6 in wide hangs from its middle, and a pinion as wide turns against it, with a flange on each end to keep it centered.\n\nThe hood's three rollers are driven by a belt from the flywheel's shaft. Since both turn about the same axis, that belt stays the right length as the hood moves.",
+            "change": "Needs a hard stop, and a way to find its zero.",
+            "file": "Hood.assembly.json",
+            "picture": "hood-moved-by-a-wide-curved.jpg"
+        },
+        {
+            "id": "telescoping-hooks-each-with-its-own",
+            "topic": "climber",
+            "title": "Telescoping hooks, each with its own geared motor",
+            "works": "Two arms, side by side. In each, a 1-1/2 in square tube 36 in long slides in a 2 in one on bearing blocks, pulled by a spool 2.7 in across. Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52.\n\nThe arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each (red).",
+            "change": "A gas spring only pushes one way, so something else has to bring the arm back, and it can't stop partway.",
+            "file": "Climber.assembly.json",
+            "parts": ["Left Arm", "Right Arm"],
+            "picture": "telescoping-hooks-each-with-its-own.jpg"
+        },
+        {
+            "id": "omni-wheels-on-upright-shafts-pull",
+            "topic": "indexer",
+            "title": "Omni wheels on upright shafts pull balls to the middle",
+            "works": "Two 4 in omni wheels turn on upright shafts just inside the frame, one on each side, and sweep balls to the middle. One motor drives both. The intake is far wider than the path up to the shooter.",
+            "change": "They only center what touches them, so their height and gap have to suit the game piece. An intake as narrow as the path doesn't need them.",
+            "file": "Drivetrain.assembly.json",
+            "parts": [
+                "4 Vexpro Omni Wheel V2 217 6194",
+                "4 Vexpro Omni Wheel V2 217 6194 2"
+            ],
+            "picture": "omni-wheels-on-upright-shafts-pull.jpg"
+        },
+        {
+            "id": "star-wheels-feed-balls-up-to",
+            "topic": "indexer",
+            "title": "Star wheels feed balls up to the shooter",
+            "works": "Flexible star wheels, 4.8 in across, move balls up between the side plates: one row low down, and one on each side of the path higher up, with three wheels to a row.\n\nFalcon 500s on the robot's base turn them, through 4:1 gears and then belts up the side.",
+            "change": "The soft arms grip a range of sizes, but don't place a ball exactly, and they wear. A belt along the path holds a ball better, and takes more parts.",
+            "file": "Shooter.assembly.json",
+            "parts": [
+                "WCP 0338",
+                "WCP 0338 2",
+                "WCP 0338 3",
+                "WCP 0338 4",
+                "WCP 0338 5",
+                "WCP 0338 6",
+                "WCP 0338 7",
+                "WCP 0338 8",
+                "WCP 0338 9"
+            ],
+            "picture": "star-wheels-feed-balls-up-to.jpg"
+        },
+        {
+            "id": "two-beam-breaks-along-the-balls",
+            "topic": "sensing",
+            "title": "Two beam breaks along the ball's path",
+            "works": "Two beam breaks look straight across the ball's path, one about 12 in up from the floor and one about 20 in. Each has a sender on one side plate and a receiver on the other.",
+            "change": "Both sides need wires, and have to line up. A distance sensor needs only one side.",
+            "file": "Shooter.assembly.json",
+            "parts": [
+                "IR Break Beam Sensors Adafruit 2167",
+                "IR Break Beam Sensors Adafruit 2167 2",
+                "IR Break Beam Sensors Adafruit 2167 3",
+                "IR Break Beam Sensors Adafruit 2167 4"
+            ],
+            "picture": "star-wheels-feed-balls-up-to.jpg"
+        },
+        {
+            "id": "one-assembly-for-each-mechanism",
+            "topic": "organizing",
+            "title": "One assembly for each mechanism",
+            "works": "The whole robot is five assemblies, colored here: drivetrain, climber, shooter, intake and hood. Everything on the robot is in one of them.\n\nThe hood sits on the shooter, but it moves on its own and is its own assembly.",
+            "change": "The shooter's also holds the indexer that feeds it, about 370 parts in one place.",
+            "file": "Citrus 2022.assembly.json",
+            "picture": "one-assembly-for-each-mechanism.jpg"
+        }
+    ]
+}

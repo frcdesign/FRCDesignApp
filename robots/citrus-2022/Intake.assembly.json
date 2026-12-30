@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "name": "Intake",
+  "units": "in",
+  "kind": "mechanism",
+  "poses": {
+    "Stowed": {
+      "Crank": -26
+    }
+  },
+  "linkages": {
+    "Four Bar": {
+      "joins": [
+        "Rollers.end",
+        "Rocker.tip"
+      ],
+      "solves": [
+        "Rollers",
+        "Rocker"
+      ]
+    }
+  },
+  "parts": {
+    "Frame": {
+      "assembly": "Intake Frame.assembly.json"
+    },
+    "Crank": {
+      "assembly": "Intake Crank.assembly.json",
+      "at": [
+        0,
+        -9.5,
+        5.85
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          -26,
+          0
+        ]
+      }
+    },
+    "Rocker": {
+      "assembly": "Intake Rocker.assembly.json",
+      "at": [
+        0,
+        -4,
+        7.75
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x"
+      },
+      "connectors": {
+        "tip": {
+          "at": [
+            0,
+            -10.62,
+            8.74
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "Rollers": {
+      "assembly": "Intake Rollers.assembly.json",
+      "on": "Crank",
+      "at": [
+        0,
+        -7.44,
+        9.7
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x"
+      },
+      "connectors": {
+        "end": {
+          "at": [
+            0,
+            2.32,
+            0.94
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -45,6 +45,13 @@ export function agentSender(app: string): Send {
     return senderTo(origin, key);
 }
 
+/** {@link agentSender}, or nothing for whoever hasn't signed in. */
+export function agentSenderIfAny(app: string): Send | undefined {
+    const origin = originOf(app);
+    const key = readKeys()[origin];
+    return key ? senderTo(origin, key) : undefined;
+}
+
 /** Says who's signed in, or where a person signs this computer's agents in. */
 export async function login(app: string): Promise<unknown> {
     const origin = originOf(app);

@@ -1,0 +1,2305 @@
+{
+  "format": 1,
+  "name": "Intake Rollers",
+  "units": "in",
+  "parts": {
+    "1678 22 P 1004": {
+      "step": "step/1678-22-P-1004.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        16.94,
+        -15.55
+      ]
+    },
+    "1678 22 P 1018": {
+      "step": "step/1678-22-P-1018.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        16.94,
+        -15.55
+      ]
+    },
+    "5mm HTD Pulley": {
+      "step": "step/5mm HTD Pulley.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        16.94,
+        -15.55
+      ]
+    },
+    "1678 22 P 1003": {
+      "step": "step/1678-22-P-1003.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        16.94,
+        -15.55
+      ]
+    },
+    "Belt 2": {
+      "step": "step/belt 3.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        16.94,
+        -15.55
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        6.62057,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        5.32106,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Part 1": {
+      "step": "step/Part 1 3.step",
+      "color": "#4d4d4d",
+      "at": [
+        -12.39813,
+        -7.23805,
+        -6.05
+      ],
+      "zAxis": [
+        0,
+        -0.76854611,
+        0.6397944
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        1.88356,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        11.12057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 2": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -8.67894,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 3": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        8.44606,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 4": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        7.32106,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -0.87943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 5": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -10.67894,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 6": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        1.32106,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "28t 9mm HTD5": {
+      "step": "step/28t - 9mm - HTD5.step",
+      "color": "#4d4d4d",
+      "at": [
+        12.04597,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.76854611,
+        -0.6397944
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 7": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -1.55394,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1678 22 P 1021": {
+      "step": "step/1678-22-P-1021.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.49144,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        8.12057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -10.11644,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 8": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -9.55394,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -3.87943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        2.12057,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "1678 22 P 1021 2": {
+      "step": "step/1678-22-P-1021.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.14193,
+        -11.58667,
+        -22.25359
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 1 2": {
+      "step": "step/Part 1 3.step",
+      "color": "#4d4d4d",
+      "at": [
+        12.22313,
+        -7.23805,
+        -6.05
+      ],
+      "zAxis": [
+        0,
+        0.76854611,
+        -0.6397944
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -4.11644,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        3.88356,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 5": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -8.37943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1678 22 P 1015": {
+      "step": "step/1678-22-P-1015.step",
+      "color": "#43484d",
+      "at": [
+        -25.575,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 6": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -9.87943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 7": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -5.37943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 9": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -7.55394,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 8": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        5.12057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 10": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        10.44606,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        0.62057,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        8.12057,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 9": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        0.62057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 10": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        3.62057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 11": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -6.67894,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 5": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -8.11644,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 11": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        2.12057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 12": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -3.55394,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 12": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -2.37943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 13": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        3.32106,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 14": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        2.44606,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 15": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        0.44606,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 16": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -5.55394,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 6": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        9.88356,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 7": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -0.11644,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 5": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -11.37943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 17": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        9.32106,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 13": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -11.37943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 18": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -0.67894,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 14": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        6.62057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 8": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -6.11644,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 9": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        5.88356,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "1678 22 P 1019": {
+      "step": "step/1678-22-P-1019.step",
+      "color": "#a5a5a5",
+      "at": [
+        -26.59,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1021 3": {
+      "step": "step/1678-22-P-1021.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.14193,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 6": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        3.62057,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 7": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -2.37943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 15": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        9.62057,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 8": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -9.87943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 19": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        6.44606,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 20": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        4.44606,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "28t 9mm HTD5 2": {
+      "step": "step/28t - 9mm - HTD5.step",
+      "color": "#4d4d4d",
+      "at": [
+        -12.22096,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.76854611,
+        0.6397944
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 9": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -6.87943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "28t 9mm HTD5 3": {
+      "step": "step/28t - 9mm - HTD5.step",
+      "color": "#4d4d4d",
+      "at": [
+        -12.22096,
+        -7.23805,
+        -6.05
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.76854611,
+        0.6397944
+      ]
+    },
+    "Am 3949 2 25N OverMolded 500Hex Compliant Wheel V6 16": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_25_W1",
+        "durometer": "A35"
+      },
+      "at": [
+        -6.87943,
+        -7.23802,
+        -6.05008
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40876838,
+        -0.91263816
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 10": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        7.88356,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 10": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -3.87943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "1678 22 P 1021 4": {
+      "step": "step/1678-22-P-1021.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.49144,
+        -11.58667,
+        -22.25359
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 11": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -0.87943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "1678 22 P 1001": {
+      "step": "step/1678-22-P-1001.step",
+      "color": "#e6e6e6",
+      "at": [
+        -26.25,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 12": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -5.37943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "1678 22 P 1015 2": {
+      "step": "step/1678-22-P-1015.step",
+      "color": "#43484d",
+      "at": [
+        -0.125,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "28t 9mm HTD5 4": {
+      "step": "step/28t - 9mm - HTD5.step",
+      "color": "#4d4d4d",
+      "at": [
+        12.04597,
+        -7.23805,
+        -6.05
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.76854611,
+        -0.6397944
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 13": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        9.62057,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 14": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        5.12057,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "2 OD 1 2 Hex Bore Compliant Wheel Am 3462 15": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A60"
+      },
+      "at": [
+        -8.37943,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93835126,
+        -0.34568325
+      ]
+    },
+    "Am 3946 3IN 500Hex Molded Compliant Wheel VER 2 11": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "FLEX",
+        "bore": "HEX_3_8",
+        "size": "D3_W1",
+        "durometer": "A60"
+      },
+      "at": [
+        -2.11644,
+        2.31811,
+        0.93915
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.78958698,
+        -0.61363865
+      ]
+    },
+    "1678 22 P 1001 2": {
+      "step": "step/1678-22-P-1001.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.125,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1019 2": {
+      "step": "step/1678-22-P-1019.step",
+      "color": "#a5a5a5",
+      "at": [
+        -0.125,
+        -5.9344,
+        -19.9544
+      ],
+      "zAxis": [
+        0,
+        0.72548333,
+        0.68823974
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 21": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -4.67894,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "1 2 Hex Bore Plastic Versahub 217 4009 22": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -2.67894,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        0.68823974,
+        -0.72548333
+      ],
+      "xAxis": [
+        0,
+        -0.72548333,
+        -0.68823974
+      ]
+    },
+    "Part 2": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        -13.375,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "217 8161 001 Rev2": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        13.75953,
+        -3.18375,
+        -1.44721
+      ],
+      "zAxis": [
+        0,
+        -0.76854611,
+        0.6397944
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -13.253,
+        -7.23672,
+        -6.04957
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.51341769,
+        -0.85813884
+      ]
+    },
+    "Part 2 4": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        -13.375,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "217 8161 001 Rev2 2": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        13.75953,
+        -7.08777,
+        -6.13688
+      ],
+      "zAxis": [
+        0,
+        -0.76854611,
+        0.6397944
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        13.12475,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81800384,
+        0.57521275
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        10.8565,
+        -3.33426,
+        -1.36002
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.14407714,
+        0.98956646
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        13.12475,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81800384,
+        0.57521275
+      ]
+    },
+    "Part 2 6": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        -13.3125,
+        0.0025,
+        -0.00312
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 2 7": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        13.1875,
+        -7.23805,
+        -6.05
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 2 8": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        12.3875,
+        0.0025,
+        -0.00312
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 2 9": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        13.1875,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225 3": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        10.8565,
+        2.318,
+        0.93917
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.14407714,
+        0.98956646
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -13.24975,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.61748453,
+        -0.78658303
+      ]
+    },
+    "217 8161 001 Rev2 3": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        -13.71374,
+        2.48393,
+        0.9906
+      ],
+      "zAxis": [
+        0,
+        -0.89032958,
+        -0.45531664
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Part 2 11": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        -13.375,
+        -7.23805,
+        -6.05
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -13.24975,
+        2.31825,
+        0.93886
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.61748453,
+        -0.78658303
+      ]
+    },
+    "217 8161 001 Rev2 4": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        -13.93453,
+        -7.35073,
+        -5.91797
+      ],
+      "zAxis": [
+        0,
+        0.76854611,
+        -0.6397944
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Part 2 12": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        13.125,
+        0.0025,
+        -0.00312
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 2 13": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        13.1875,
+        -3.33402,
+        -1.36033
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Part 2 14": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        -12.575,
+        0.0025,
+        -0.00312
+      ],
+      "zAxis": [
+        0,
+        -0.68823974,
+        0.72548333
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        13.128,
+        -7.23854,
+        -6.0513
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.829916,
+        -0.55788838
+      ]
+    },
+    "217 8161 001 Rev2 5": {
+      "step": "step/217-8161-001 Rev2.step",
+      "color": "#404040",
+      "at": [
+        -13.93453,
+        -3.44671,
+        -1.2283
+      ],
+      "zAxis": [
+        0,
+        0.76854611,
+        -0.6397944
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    }
+  }
+}

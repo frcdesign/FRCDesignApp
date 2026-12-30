@@ -1,0 +1,1207 @@
+{
+  "format": 1,
+  "name": "Arm Base",
+  "units": "in",
+  "parts": {
+    "1678 23 P 0209": {
+      "step": "step/1678-23-P-0209.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0207": {
+      "step": "step/1678-23-P-0207.step",
+      "color": "#43484d"
+    },
+    "1678 23 P 0226": {
+      "step": "step/1678-23-P-0226.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0226 2": {
+      "step": "step/1678-23-P-0226 2.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0225": {
+      "step": "step/1678-23-P-0225.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0225 2": {
+      "step": "step/1678-23-P-0225 2.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0237": {
+      "step": "step/1678-23-P-0237.step",
+      "color": "#cfdbe5"
+    },
+    "1 16 LG 1 2 Hex Acetal Spacer": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_16"
+        },
+        "at": [
+            5.21875,
+            4.59976,
+            2.942905
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.866026912,
+            0.499997388
+        ]
+    },
+    "1678 23 P 0201": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#cfdbe5",
+      "at": [
+        1.09,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0104": {
+      "step": "step/1678-23-P-0104.step",
+      "color": "#cfdbe5"
+    },
+    "1 4 LG 1 2 Hex Acetal Spacer": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_4"
+        },
+        "at": [
+            -5.125,
+            4.599983,
+            2.943347
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.000003,
+            -1
+        ]
+    },
+    "1678 23 P 0235": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6",
+      "at": [
+        11.294,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "1678 23 P 0205": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#cfdbe5",
+      "at": [
+        11.294,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        4.6885,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602541,
+        0.49999999
+      ]
+    },
+    "Part 2 2": {
+      "step": "step/Part 2 2.step",
+      "color": "#7f7f7d",
+      "at": [
+        -5,
+        6.62789,
+        7.83429
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 204": {
+      "step": "step/1678-23-P-204.step",
+      "color": "#cfdbe5"
+    },
+    "Part 1 2": {
+      "step": "step/Part 1 3.step",
+      "color": "#7f7f7d",
+      "at": [
+        6.294,
+        2.38485,
+        6.94393
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Chain Mockup": {
+      "step": "step/Chain Mockup.step",
+      "color": "#707980"
+    },
+    "12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662": {
+      "step": "step/12t 1-2- Hex Bore 35 Chain Aluminum Hub Sprocket (217-2662).step",
+      "color": "#404040",
+      "at": [
+        5.7095,
+        4.27585,
+        5.27363
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Chain Mockup 2": {
+      "step": "step/Chain Mockup.step",
+      "color": "#707980",
+      "at": [
+        11.419,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0201 2": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0238": {
+      "step": "step/1678-23-P-0238.step",
+      "color": "#cfdbe5",
+      "at": [
+        14.713,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0205 2": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#cfdbe5",
+      "at": [
+        11.294,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0256": {
+      "step": "step/1678-23-P-0256.step",
+      "color": "#cfdbe5",
+      "at": [
+        13.588,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 204 2": {
+      "step": "step/1678-23-P-204.step",
+      "color": "#cfdbe5",
+      "at": [
+        10.25,
+        0,
+        0
+      ]
+    },
+    "2938T25 High Load Oil Embedded Sleeve Bearing": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#e6e6e6",
+      "at": [
+        6.919,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 23 P 0235 2": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6"
+    },
+    "1678 23 P 203": {
+      "step": "step/1678-23-P-203.step",
+      "color": "#cfdbe5",
+      "at": [
+        12.338,
+        0,
+        0
+      ]
+    },
+    "12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662 2": {
+      "step": "step/12t 1-2- Hex Bore 35 Chain Aluminum Hub Sprocket (217-2662).step",
+      "color": "#404040",
+      "at": [
+        -5.70975,
+        4.27585,
+        5.27363
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 0235 3": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "1 4 LG 1 2 Hex Acetal Spacer 2": {
+        "part": "shaftSpacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "bore": "HEX_1_2",
+            "width": "IN_1_4"
+        },
+        "at": [
+            5.0625,
+            4.599983,
+            2.943347
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.000003,
+            -1
+        ]
+    },
+    "1678 23 P 0205 3": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#cfdbe5"
+    },
+    "Part 3": {
+      "step": "step/Part 3 2.step",
+      "color": "#7f7f7d",
+      "at": [
+        5.374,
+        6.62789,
+        7.83429
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 0233": {
+      "step": "step/1678-23-P-0233.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0201 3": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#cfdbe5",
+      "at": [
+        13.588,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0228": {
+      "step": "step/1678-23-P-0228.step",
+      "color": "#43484d",
+      "at": [
+        -11.294,
+        0,
+        11.98555
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 203 2": {
+      "step": "step/1678-23-P-203.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0235 4": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6",
+      "at": [
+        11.294,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0238 2": {
+      "step": "step/1678-23-P-0238.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0202": {
+      "step": "step/1678-23-P-0202.step",
+      "color": "#43484d"
+    },
+    "2938T25 High Load Oil Embedded Sleeve Bearing 2": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#e6e6e6",
+      "at": [
+        -6.669,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "2938T25 High Load Oil Embedded Sleeve Bearing 3": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#e6e6e6",
+      "at": [
+        6.679,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 23 P 0256 2": {
+      "step": "step/1678-23-P-0256.step",
+      "color": "#cfdbe5"
+    },
+    "64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T64_ALUMINUM_POCKETED"
+      },
+      "at": [
+        -4.751,
+        4.27585,
+        5.27363
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0.00000303
+      ]
+    },
+    "1678 23 P 0228 2": {
+      "step": "step/1678-23-P-0228.step",
+      "color": "#43484d",
+      "at": [
+        11.294,
+        0,
+        0
+      ]
+    },
+    "Part 2 3": {
+      "step": "step/Part 2 2.step",
+      "color": "#7f7f7d",
+      "at": [
+        5.374,
+        6.62789,
+        7.83429
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "2938T25 High Load Oil Embedded Sleeve Bearing 4": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#e6e6e6",
+      "at": [
+        -6.909,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "1678 23 P 0202 2": {
+      "step": "step/1678-23-P-0202.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        0,
+        10.54726
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0201 4": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#cfdbe5",
+      "at": [
+        14.678,
+        0,
+        0
+      ]
+    },
+    "30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        -4.751,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602541,
+        0.49999999
+      ]
+    },
+    "1678 23 P 0104 2": {
+      "step": "step/1678-23-P-0104.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        26.1875,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0233 2": {
+      "step": "step/1678-23-P-0233.step",
+      "color": "#cfdbe5",
+      "at": [
+        13.588,
+        0,
+        0
+      ]
+    },
+    "Part 1 5": {
+      "step": "step/Part 1 3.step",
+      "color": "#7f7f7d",
+      "at": [
+        -6.294,
+        6.16686,
+        6.94393
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Part 3 2": {
+      "step": "step/Part 3 2.step",
+      "color": "#7f7f7d",
+      "at": [
+        -5,
+        6.62789,
+        7.83429
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 0205 4": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T64_ALUMINUM_POCKETED"
+      },
+      "at": [
+        4.751,
+        4.27585,
+        5.27363
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.00000303,
+        -1
+      ]
+    },
+    "10 Socket Head Cap Screw": {
+      "step": "step/#10 Socket Head Cap Screw.step",
+      "color": "#202020",
+      "at": [
+        7.625,
+        5.43211,
+        3.49768
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "217 6515 202 Rev7": {
+      "step": "step/217-6515-202 Rev7.step",
+      "at": [
+        8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        -0.06425768,
+        0.99793334
+      ]
+    },
+    "217 6515 201 Rev6": {
+      "step": "step/217-6515-201 Rev6 2.step",
+      "at": [
+        8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        -0.06425768,
+        0.99793334
+      ]
+    },
+    "REV 21 2124": {
+      "step": "step/REV-21-2124.step",
+      "color": "#808080",
+      "at": [
+        7.12085,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0.06425768,
+        -0.99793334
+      ],
+      "xAxis": [
+        0,
+        -0.99793334,
+        -0.06425768
+      ]
+    },
+    "10 Socket Head Cap Screw 2": {
+      "step": "step/#10 Socket Head Cap Screw.step",
+      "color": "#202020",
+      "at": [
+        7.625,
+        3.76789,
+        2.38845
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "REV 21 2103": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        6.75,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "REV 21 2": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        6.25,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "REV 21 2106": {
+      "step": "step/REV-21-2106.step",
+      "color": "#202020",
+      "at": [
+        7.375,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Socket Head Screw 10 32 X1 1 2in REV 29 2926": {
+        "part": "fasteners/screw",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "NO_10_32",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "IN_1_5",
+            "fullyThreaded": "false"
+        },
+        "at": [
+            7.125,
+            5.66285,
+            2.09931
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.11906394,
+            0.992886589
+        ]
+    },
+    "Socket Head Screw 10 32 X1 1 2in REV 29 2926 2": {
+        "part": "fasteners/screw",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "NO_10_32",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "IN_1_5",
+            "fullyThreaded": "false"
+        },
+        "at": [
+            7.125,
+            3.5375,
+            3.78681
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.11906394,
+            0.992886589
+        ]
+    },
+    "Button Head Hex Drive Screw 10 32 X 1 2in REV 29 2943": {
+      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
+      "color": "#202020",
+      "at": [
+        5.7375,
+        4.60018,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "REV 21 2104": {
+      "step": "step/REV-21-2104.step",
+      "color": "#b3b3b3",
+      "at": [
+        5.625,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Falcon 1": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        7.75,
+        4.59998,
+        2.94307
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.06425768,
+        0.99793334
+      ]
+    },
+    "10 Socket Head Cap Screw 3": {
+      "step": "step/#10 Socket Head Cap Screw.step",
+      "color": "#202020",
+      "at": [
+        -7.625,
+        5.43211,
+        2.38845
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "REV 21 3": {
+      "step": "step/REV-21-2124.step",
+      "color": "#808080",
+      "at": [
+        -7.12085,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        -0.06425768,
+        -0.99793334
+      ],
+      "xAxis": [
+        0,
+        0.99793334,
+        -0.06425768
+      ]
+    },
+    "10 Socket Head Cap Screw 4": {
+      "step": "step/#10 Socket Head Cap Screw.step",
+      "color": "#202020",
+      "at": [
+        -7.625,
+        3.76789,
+        3.49768
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "REV 21 4": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        -6.75,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "REV 21 5": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        -6.25,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Socket Head Screw 10 32 X1 1 2in REV 29 2": {
+        "part": "fasteners/screw",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "NO_10_32",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "IN_1_5",
+            "fullyThreaded": "false"
+        },
+        "at": [
+            -7.125,
+            3.53715,
+            2.09931
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.11906394,
+            0.992886589
+        ]
+    },
+    "Socket Head Screw 10 32 X1 1 2in REV 29 2926 3": {
+        "part": "fasteners/screw",
+        "choices": {
+            "vendor": "GENERIC",
+            "size": "NO_10_32",
+            "head": "SOCKET",
+            "finish": "BLACK",
+            "length": "IN_1_5",
+            "fullyThreaded": "false"
+        },
+        "at": [
+            -7.125,
+            5.6625,
+            3.78681
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.11906394,
+            0.992886589
+        ]
+    },
+    "Button Head Hex Drive Screw 10 32 X 1 2in REV 29 2": {
+      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
+      "color": "#202020",
+      "at": [
+        -5.7375,
+        4.59983,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "REV 21 6": {
+      "step": "step/REV-21-2106.step",
+      "color": "#202020",
+      "at": [
+        -7.375,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "REV 21 7": {
+      "step": "step/REV-21-2104.step",
+      "color": "#b3b3b3",
+      "at": [
+        -5.625,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "217 6515 202 Rev7 2": {
+      "step": "step/217-6515-202 Rev7.step",
+      "at": [
+        -8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        -0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        0.06425768,
+        0.99793334
+      ]
+    },
+    "217 6515 201 Rev6 2": {
+      "step": "step/217-6515-201 Rev6 2.step",
+      "at": [
+        -8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        -0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        0.06425768,
+        0.99793334
+      ]
+    },
+    "Falcon 2": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        -7.75,
+        4.60002,
+        2.94307
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.06425768,
+        0.99793334
+      ]
+    },
+    "Part": {
+      "step": "step/Part.step",
+      "color": "#c0c0c0"
+    },
+    "Part 2": {
+      "step": "step/Part 7.step",
+      "color": "#c0c0c0"
+    }
+  }
+}

@@ -41,6 +41,7 @@ import { ModelCache } from "./model-cache.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { type Assembly, Loader } from "./load.ts";
+import { LIBRARY_ROBOTS } from "./library-robots.ts";
 import type { Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
 import type { AssemblyScene, SceneUpdate } from "./scene.ts";
@@ -193,6 +194,38 @@ const JOINT = {
     Screws: screw("IN_0_75", "Top.m"),
     Nuts: nut("Bottom.m.back")
 };
+
+it("has each library robot's assemblies, pictures and parts pointed out", () => {
+    const partIn = (folder: string, file: string, name: string): boolean => {
+        const { parts } = JSON.parse(
+            readFileSync(join(folder, file), "utf8")
+        ) as { parts: Record<string, { assembly?: string }> };
+        const [first, ...rest] = name.split("/");
+        const entry = Object.hasOwn(parts, first) ? parts[first] : undefined;
+        if (!entry || !rest.length) return !!entry;
+        return (
+            !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"))
+        );
+    };
+    for (const { id, file, methods, models } of LIBRARY_ROBOTS) {
+        const inRobot = (...path: string[]) =>
+            join(import.meta.dirname, "../../../robots", id, ...path);
+        const files = methods.flatMap(({ file, picture }) => [
+            inRobot(file!),
+            inRobot("pictures", picture)
+        ]);
+        const missing = [inRobot(file), ...files].filter(
+            (path) => !existsSync(path)
+        );
+        expect(missing).toEqual([]);
+        const gone = [...methods, ...models].flatMap(({ file, parts = [] }) =>
+            parts.filter((part) => !partIn(inRobot(), file!, part))
+        );
+        expect(gone).toEqual([]);
+        const ids = methods.map(({ id }) => id);
+        expect(new Set(ids).size).toBe(ids.length);
+    }
+});
 
 describe("checking a joint", () => {
     it("finds nothing wrong with a sound one, and counts its screws", () => {

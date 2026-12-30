@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "name": "Climber",
+  "units": "in",
+  "kind": "mechanism",
+  "poses": {
+    "Stowed": {
+      "Left Arm/Tube": -25,
+      "Right Arm/Tube": -24
+    },
+    "One Arm Up": {
+      "Left Arm/Tube": -25
+    }
+  },
+  "parts": {
+    "Base": {
+      "assembly": "Climber Base.assembly.json"
+    },
+    "Left Arm": {
+      "assembly": "Climber Left Arm.assembly.json",
+      "at": [
+        7.12,
+        -2.69,
+        2.75
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "y",
+        "range": [
+          0,
+          10
+        ]
+      }
+    },
+    "Right Arm": {
+      "assembly": "Climber Right Arm.assembly.json",
+      "at": [
+        7.12,
+        2.69,
+        2.75
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "y",
+        "range": [
+          0,
+          10
+        ]
+      }
+    }
+  }
+}

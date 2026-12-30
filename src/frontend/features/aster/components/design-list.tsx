@@ -14,7 +14,6 @@ import { LightbulbIcon, PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { DesignSummary } from "@backend/features/aster/contract";
-import { teamLabel } from "@backend/features/teams/contract";
 import {
     PageError,
     PageLoading,
@@ -35,11 +34,12 @@ import { useTeamContextQuery } from "../../teams/queries";
 import { PROVEN_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useDesignsQuery } from "../queries";
+import { robotTeamLabel } from "../record-values";
 import { SignInNotice } from "./sign-in-notice";
 
 const PICTURE_HEIGHT = 200;
 
-/** Your teams' robots, then the examples, then everyone's public ones. Signed out, only the examples. */
+/** Your teams' robots, then the library's and the examples, then everyone's public ones. Signed out, only what comes with the app. */
 export function DesignList(): ReactNode {
     const needsSignIn = useNeedsIdentity();
     const designsQuery = useDesignsQuery();
@@ -52,7 +52,7 @@ export function DesignList(): ReactNode {
             <PageError title={m.asterLoadFailed()} error={designsQuery.error} />
         );
     }
-    const { mine, examples, shared } = designsQuery.data;
+    const { mine, examples, library, shared } = designsQuery.data;
     const teams = teamsQuery.data?.teams ?? [];
     const newRobot = (
         <Button leftSection={<PlusIcon />} onClick={() => openNewRobot(teams)}>
@@ -102,6 +102,12 @@ export function DesignList(): ReactNode {
                     <DesignCards designs={mine} isOwn />
                 )}
             </Stack>
+            {library.length > 0 && (
+                <Stack>
+                    <Title order={3}>{m.asterLibraryRobots()}</Title>
+                    <DesignCards designs={library} />
+                </Stack>
+            )}
             {examples.length > 0 && (
                 <Stack>
                     <Title order={3}>{m.asterExamples()}</Title>
@@ -173,6 +179,7 @@ interface DesignCardProps {
 function DesignCard(props: DesignCardProps): ReactNode {
     const { design, isPublicShown } = props;
     const { id, name, team, record, published } = design;
+    const whose = robotTeamLabel(team, record);
     return (
         <Card
             c="inherit"
@@ -202,7 +209,7 @@ function DesignCard(props: DesignCardProps): ReactNode {
                     <Badge miw="fit-content">{m.asterPublic()}</Badge>
                 )}
             </Group>
-            {team && <Text c={StatusColor.DIMMED}>{teamLabel(team)}</Text>}
+            {whose && <Text c={StatusColor.DIMMED}>{whose}</Text>}
             {record && (
                 <Text c={StatusColor.DIMMED}>
                     {m.asterSeasonOf({ season: String(record.season) })}
@@ -210,16 +217,25 @@ function DesignCard(props: DesignCardProps): ReactNode {
             )}
             {(published || !record) && (
                 <Text c={StatusColor.DIMMED}>
-                    {published ? factsOf(published) : m.asterNotPublished()}
+                    {published
+                        ? factsOf(published, !!record)
+                        : m.asterNotPublished()}
                 </Text>
             )}
         </Card>
     );
 }
 
-function factsOf(published: NonNullable<DesignSummary["published"]>): string {
+function factsOf(
+    published: NonNullable<DesignSummary["published"]>,
+    isPast: boolean
+): string {
     const { parts, massGrams, isMassPartial, units } = published;
     const mass = formatMass(massGrams, units);
+    // Too few of an imported robot's parts have a material for a total to mean much
+    if (isMassPartial && isPast) {
+        return m.assemblyViewerPartCount({ count: parts });
+    }
     return m.asterFacts({
         count: parts,
         mass: isMassPartial ? m.assemblyViewerMassAtLeast({ mass }) : mass

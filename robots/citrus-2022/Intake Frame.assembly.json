@@ -1,0 +1,462 @@
+{
+  "format": 1,
+  "name": "Intake Frame",
+  "units": "in",
+  "parts": {
+    "1678 22 P 1005": {
+      "step": "step/1678-22-P-1005.step",
+      "color": "#cfdbe5"
+    },
+    "1678 22 P 1006": {
+      "step": "step/1678-22-P-1006.step",
+      "color": "#cfdbe5"
+    },
+    "60t 20dp Aluminum 1 2 Hex Bore Gear 217 3574": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T60_ALUMINUM"
+      },
+      "at": [
+        -12.0615,
+        -4.56146,
+        5.4
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.49999999,
+        0.86602541
+      ]
+    },
+    "1678 22 P 1002": {
+      "step": "step/1678-22-P-1002.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 1010": {
+      "step": "step/1678-22-P-1010.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 1007": {
+      "step": "step/1678-22-P-1007.step",
+      "color": "#cfdbe5"
+    },
+    "Chain": {
+      "step": "step/chain.step",
+      "color": "#4d4d4d",
+      "at": [
+        0.3175,
+        0,
+        0
+      ]
+    },
+    "40t 20dp Aluminum 1 2 Hex Bore Gear 217 2708": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T40_ALUMINUM"
+      },
+      "at": [
+        -12.6885,
+        -2.59881,
+        5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 22 P 1014": {
+      "step": "step/1678-22-P-1014.step",
+      "color": "#43484d",
+      "at": [
+        -25.56,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1011": {
+      "step": "step/1678-22-P-1011.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        0.51764,
+        -1.93185
+      ]
+    },
+    "16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642": {
+      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
+      "color": "#404040",
+      "at": [
+        12.5175,
+        -4.56146,
+        5.4
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 22 P 1013": {
+      "step": "step/1678-22-P-1013.step",
+      "color": "#43484d",
+      "at": [
+        -25.34,
+        0,
+        0
+      ]
+    },
+    "1678 22 P 1011 2": {
+      "step": "step/1678-22-P-1011.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        -1.31258,
+        0.02365
+      ]
+    },
+    "1678 22 P 1011 3": {
+      "step": "step/1678-22-P-1011.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 1014 2": {
+      "step": "step/1678-22-P-1014.step",
+      "color": "#43484d"
+    },
+    "1678 22 P 1011 4": {
+      "step": "step/1678-22-P-1011.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        -1.78896,
+        -2.31377
+      ]
+    },
+    "1678 22 P 1011 5": {
+      "step": "step/1678-22-P-1011.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        1.22474,
+        -1.22474
+      ]
+    },
+    "1678 22 P 1011 6": {
+      "step": "step/1678-22-P-1011.step",
+      "color": "#43484d",
+      "at": [
+        0,
+        0.96593,
+        -0.25882
+      ]
+    },
+    "1678 22 P 1013 2": {
+      "step": "step/1678-22-P-1013.step",
+      "color": "#43484d"
+    },
+    "Chain 2": {
+      "step": "step/chain.step",
+      "color": "#4d4d4d",
+      "at": [
+        25.2925,
+        0,
+        0
+      ]
+    },
+    "16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642 2": {
+      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
+      "color": "#404040",
+      "at": [
+        -12.5675,
+        -4.56146,
+        5.4
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Falcon 2": {
+      "part": "blockMotors/blockMotor",
+      "choices": {
+        "motor": "FALCON_500_V1_V2",
+        "spacer": "false",
+        "hasPinion": "false"
+      },
+      "at": [
+        -11.5625,
+        -1.38223,
+        5.29999
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        13.18725,
+        -4.5611,
+        5.39984
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        0.40151441
+      ]
+    },
+    "Part 2 2": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        -12.56,
+        -4,
+        7.75
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -11.753,
+        -2.59755,
+        4.99939
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.21812927,
+        -0.97591988
+      ]
+    },
+    "5 Round ID 1 125 OD Flanged Bearing 217 2731": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -12.93725,
+        -9.5,
+        5.85
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.66518018,
+        0.74668288
+      ]
+    },
+    "20t 20dp Aluminum 1 2 Hex Bore Gear 217 2702": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T20_ALUMINUM"
+      },
+      "at": [
+        -12.0615,
+        -2.59881,
+        5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        -0.00003547
+      ]
+    },
+    "Part 2 3": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        12.2775,
+        -9.5,
+        5.85
+      ]
+    },
+    "Part 2 5": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        12.4975,
+        -4,
+        7.75
+      ]
+    },
+    "8T 10T Center Distance 20DP Steel Falcon Pinion 217 6915": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T8_STEEL_CD10"
+      },
+      "at": [
+        -12.55758,
+        -1.38225,
+        5.3
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.66610712,
+        0.74585609
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -11.56275,
+        -4.5611,
+        5.39984
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        0.40151441
+      ]
+    },
+    "Part 2 10": {
+      "step": "step/Part 2.step",
+      "color": "#a5a5a5",
+      "at": [
+        -12.34,
+        -9.5,
+        5.85
+      ]
+    },
+    "375 Round ID 875 OD Flanged Bearing 217 2733 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -12.997,
+        -2.60006,
+        4.99939
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.21812927,
+        -0.97591988
+      ]
+    },
+    "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -13.18725,
+        -4.5611,
+        5.40016
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.91585271,
+        -0.40151441
+      ]
+    }
+  }
+}

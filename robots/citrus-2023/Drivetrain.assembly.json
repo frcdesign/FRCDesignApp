@@ -1,0 +1,583 @@
+{
+  "format": 1,
+  "name": "Drivetrain",
+  "units": "in",
+  "kind": "drivetrain",
+  "parts": {
+    "Part 7": {
+      "step": "step/Part 7 2.step",
+      "color": "#e6e0cf"
+    },
+    "Simplified Battery": {
+        "part": "electronics/battery",
+        "choices": {},
+        "at": [
+            -0.006886,
+            11.881521,
+            3.25
+        ],
+        "zAxis": [
+            0,
+            -1,
+            0
+        ],
+        "xAxis": [
+            -1,
+            0,
+            0
+        ]
+    },
+    "Part 20": {
+      "step": "step/Part 20.step",
+      "color": "#e6e0cf"
+    },
+    "Part 5": {
+      "step": "step/Part 5 2.step",
+      "color": "#e6e0cf"
+    },
+    "1678 23 P 0109": {
+      "step": "step/1678-23-P-0109.step",
+      "color": "#cfdbe5"
+    },
+    "Part 17": {
+      "step": "step/Part 17.step",
+      "color": "#999999"
+    },
+    "Bot Housing": {
+      "step": "step/Bot Housing.step",
+      "color": "#cad1ee"
+    },
+    "Top Housing": {
+      "step": "step/Top Housing.step",
+      "color": "#cad1ee"
+    },
+    "Part 19": {
+      "step": "step/Part 19.step",
+      "color": "#e6e0cf"
+    },
+    "1678 23 P 0110": {
+      "step": "step/1678-23-P-0110.step",
+      "color": "#cfdbe5"
+    },
+    "Simplified PDH": {
+        "part": "electronics/powerDistributionHub",
+        "choices": {},
+        "at": [
+            -0.81565,
+            -6.730099,
+            1.74936
+        ],
+        "zAxis": [
+            0,
+            0,
+            1
+        ],
+        "xAxis": [
+            -1,
+            0,
+            0
+        ]
+    },
+    "Battery Connector Housing SB50": {
+      "step": "step/Battery Connector Housing SB50.step",
+      "color": "#b11919"
+    },
+    "1678 23 P 0101": {
+      "step": "step/1678-23-P-0101.step",
+      "color": "#cfdbe5"
+    },
+    "Battery Connector Mount": {
+      "step": "step/Battery Connector Mount.step",
+      "color": "#eaeaea"
+    },
+    "Simplified Main Breaker": {
+        "part": "electronics/mainBreaker",
+        "choices": {},
+        "at": [
+            -10.15,
+            -2.45,
+            1.75
+        ],
+        "zAxis": [
+            0,
+            0,
+            1
+        ],
+        "xAxis": [
+            -1,
+            0,
+            0
+        ]
+    },
+    "1678 23 P 0112": {
+      "step": "step/1678-23-P-0112.step",
+      "color": "#cfdbe5"
+    },
+    "Simplified 16 Amp AC DC 2x12 Position Terminal Block Distribution Module": {
+      "step": "step/simplified 16 Amp AC-DC 2x12 Position Terminal Block Distribution Module'.step",
+      "color": "#9aa5af"
+    },
+    "Simplified Roborio": {
+        "part": "blockElectronics/blockElectronic",
+        "choices": {
+            "device": "ROBORIO"
+        },
+        "at": [
+            6.41,
+            -2.23,
+            3.111
+        ],
+        "zAxis": [
+            0,
+            0,
+            1
+        ],
+        "xAxis": [
+            0,
+            1,
+            0
+        ]
+    },
+    "Part 6": {
+      "step": "step/Part 6 2.step",
+      "color": "#e6e0cf"
+    },
+    "1678 23 P 0111": {
+      "step": "step/1678-23-P-0111.step",
+      "color": "#cfdbe5"
+    },
+    "Part 8": {
+      "step": "step/Part 8.step",
+      "color": "#e6e0cf"
+    },
+    "1678 23 P 0107": {
+      "step": "step/1678-23-P-0107.step",
+      "color": "#cfdbe5"
+    },
+    "Part 2": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        6.25,
+        -12.5,
+        2.757
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Part 18": {
+      "step": "step/Part 18.step",
+      "color": "#e6e6e6",
+      "at": [
+        26.0625,
+        0,
+        0
+      ]
+    },
+    "Part 9": {
+      "step": "step/Part 9.step",
+      "color": "#cfdbe5",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Part 2 2": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        -8.75,
+        -12.5,
+        2.757
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Part 2 3": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        -12.5,
+        -6.25,
+        2.757
+      ]
+    },
+    "1678 23 P 0115": {
+      "step": "step/1678-23-P-0115.step",
+      "color": "#cfdbe5",
+      "at": [
+        14,
+        -0.0625,
+        0
+      ]
+    },
+    "1678 23 P 0108": {
+      "step": "step/1678-23-P-0108.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0,
+        -2.125
+      ]
+    },
+    "1678 23 P 0108 2": {
+      "step": "step/1678-23-P-0108.step",
+      "color": "#cfdbe5"
+    },
+    "Part 2 4": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        12.5,
+        -6.25,
+        2.757
+      ]
+    },
+    "Part 10": {
+      "step": "step/Part 10.step",
+      "color": "#0b3767"
+    },
+    "1678 23 P 0115 2": {
+      "step": "step/1678-23-P-0115.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -0.0625,
+        0
+      ]
+    },
+    "Part 10 2": {
+      "step": "step/Part 10.step",
+      "color": "#0b3767",
+      "at": [
+        0,
+        0,
+        8.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0113": {
+      "step": "step/1678-23-P-0113.step",
+      "color": "#cfdbe5",
+      "at": [
+        -0.0625,
+        0,
+        0
+      ]
+    },
+    "Part 9 2": {
+      "step": "step/Part 9.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0.0625,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0102": {
+      "step": "step/1678-23-P-0102.step",
+      "color": "#cfdbe5"
+    },
+    "Part 9 3": {
+      "step": "step/Part 9.step",
+      "color": "#cfdbe5"
+    },
+    "1678 23 P 0102 2": {
+      "step": "step/1678-23-P-0102.step",
+      "color": "#cfdbe5",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Part 18 2": {
+      "step": "step/Part 18.step",
+      "color": "#e6e6e6"
+    },
+    "1678 23 P 0108 3": {
+      "step": "step/1678-23-P-0108.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0,
+        7.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Part 2 5": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        12.5,
+        8.75,
+        2.757
+      ]
+    },
+    "Part 2 6": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        -12.5,
+        8.75,
+        2.743
+      ]
+    },
+    "Part 9 4": {
+      "step": "step/Part 9.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0.0625,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "1678 23 P 0102 3": {
+      "step": "step/1678-23-P-0102.step",
+      "color": "#cfdbe5",
+      "at": [
+        25,
+        0,
+        0
+      ]
+    },
+    "Part 2 7": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        -6.25,
+        12.493,
+        2.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 23 P 0113 2": {
+      "step": "step/1678-23-P-0113.step",
+      "color": "#cfdbe5",
+      "at": [
+        0.0625,
+        10.5,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0108 4": {
+      "step": "step/1678-23-P-0108.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        0,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Part 2 8": {
+      "step": "step/Part 2 3.step",
+      "color": "#707980",
+      "at": [
+        8.75,
+        12.493,
+        2.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "1678 23 P 0102 4": {
+      "step": "step/1678-23-P-0102.step",
+      "color": "#cfdbe5",
+      "at": [
+        0,
+        -25,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Left Swerve": {
+      "part": "blockSwerves/sdsMk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        -13,
+        13,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Right Swerve": {
+      "part": "blockSwerves/sdsMk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        13,
+        13,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Left Swerve": {
+      "part": "blockSwerves/sdsMk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        -13,
+        -13,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Back Right Swerve": {
+      "part": "blockSwerves/sdsMk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        13,
+        -13,
+        3.937
+      ]
+    }
+  }
+}

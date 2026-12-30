@@ -230,7 +230,8 @@ describe("a robot", () => {
         expect(await listed.json()).toEqual({
             mine: [],
             shared: [],
-            examples: []
+            examples: [],
+            library: []
         });
     });
 
@@ -1388,7 +1389,13 @@ describe("an example", () => {
 
     beforeEach(() => {
         assets[EXAMPLES_PATH] = Response.json([
-            { id: "reefscape", name: "Reefscape robot", manifest }
+            { id: "reefscape", name: "Reefscape robot", manifest },
+            {
+                id: "played",
+                name: "Played robot",
+                record: { season: 2022, builtBy: 9999 },
+                manifest
+            }
         ]);
         assets[exampleFilePath(manifest.picture)] = new Response(PICTURE);
     });
@@ -1407,6 +1414,15 @@ describe("an example", () => {
             env
         );
         expect(deleted.status).toBe(404);
+    });
+
+    it("is apart from the library's, which teams played with", async () => {
+        const { library }: DesignsOut = await (await get("/designs")).json();
+        expect(library).toMatchObject([
+            { id: "played", isExample: true, record: { builtBy: 9999 } }
+        ]);
+        const opened: DesignOut = await (await get("/designs/played")).json();
+        expect(opened.record).toEqual({ season: 2022, builtBy: 9999 });
     });
 
     it("is only looked at by somebody signed out", async () => {
@@ -1474,7 +1490,8 @@ describe("an example", () => {
                 )
             ).json();
         expect((await robotsOf("owner")).robots).toMatchObject([
-            { id: "reefscape", openComments: 2 }
+            { id: "reefscape", openComments: 2 },
+            { id: "played", openComments: 0 }
         ]);
         expect((await robotsOf("outsider")).robots).toEqual([]);
     });

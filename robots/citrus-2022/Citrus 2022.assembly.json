@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "name": "Citrus 2022",
+  "units": "in",
+  "kind": "robot",
+  "poses": {
+    "Stowed": {
+      "Intake/Crank": -26,
+      "Climber/Left Arm/Tube": -25,
+      "Climber/Right Arm/Tube": -22,
+      "Shooter/Hood": 25
+    },
+    "Intaking": {
+      "Climber/Left Arm/Tube": -25,
+      "Climber/Right Arm/Tube": -22,
+      "Shooter/Hood": 25
+    },
+    "Climbing": {
+      "Intake/Crank": -26,
+      "Shooter/Hood": 25
+    }
+  },
+  "parts": {
+    "Drivetrain": {
+      "assembly": "Drivetrain.assembly.json"
+    },
+    "Intake": {
+      "assembly": "Intake.assembly.json"
+    },
+    "Shooter": {
+      "assembly": "Shooter.assembly.json"
+    },
+    "Climber": {
+      "assembly": "Climber.assembly.json"
+    }
+  }
+}
