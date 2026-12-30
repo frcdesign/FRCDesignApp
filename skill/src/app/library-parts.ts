@@ -76,8 +76,9 @@ async function readLibrary({ app, library }: From): Promise<Listing> {
         "GET",
         `library-data/library/${id}?v=${version}`
     );
-    const parts = Object.values(data.insertables).filter(
-        ({ isVisible }) => isVisible
+    // Those hidden from the library's list too, which staging mostly has
+    const parts = Object.values(data.insertables).sort(
+        (a, b) => Number(b.isVisible) - Number(a.isVisible)
     );
     return { send, version, library: data, parts };
 }
@@ -107,6 +108,7 @@ export async function findInLibrary(
             vendors: part.vendors,
             // Built here with `get`, for no Onshape calls
             isInPlugin: part.isGenerated,
+            isHidden: !part.isVisible,
             hasOptions: part.isConfigurable
         }))
     };
@@ -115,7 +117,9 @@ export async function findInLibrary(
 function partNamed({ parts }: Listing, name: string): InsertableOut {
     const byId = parts.find(({ id }) => id === name);
     if (byId) return byId;
-    const named = parts.filter((part) => isSame(part.name, name));
+    const all = parts.filter((part) => isSame(part.name, name));
+    const visible = all.filter(({ isVisible }) => isVisible);
+    const named = visible.length > 0 ? visible : all;
     if (named.length === 1) return named[0];
     throw new PartsError(
         named.length === 0
@@ -167,7 +171,7 @@ async function configure(
     const selection = applyChanges(defaults, changes, parameters);
     if (!selection) {
         throw new PartsError(
-            "Those choices don't go together. See what's offered with library options, choosing one at a time"
+            whyNot({ ...defaults, ...changes }, changes, parameters)
         );
     }
     return {
@@ -177,6 +181,31 @@ async function configure(
         selection,
         chosen: new Set(Object.keys(changes))
     };
+}
+
+/** Which of the choices the others leave no room for. */
+function whyNot(
+    selection: Selection,
+    changes: Selection,
+    parameters: ConfigurationParameter[]
+): string {
+    const settled = normalizeSelection(
+        toSelection(selection, parameters),
+        parameters
+    );
+    const shown = displayedValues(settled, parameters);
+    const wrong = parameters.flatMap((parameter) => {
+        if (changes[parameter.id] === undefined) return [];
+        const now = shown.find((each) => each.parameter.id === parameter.id);
+        if (!now) return [`${parameter.name} isn't an input`];
+        const isKept =
+            settled[parameter.id] ===
+            toSelection(changes, parameters)[parameter.id];
+        return isKept
+            ? []
+            : [`${parameter.name} isn't offered as you chose it`];
+    });
+    return `With those choices, ${wrong.join(", and ")}. See what's offered with library options, choosing one at a time`;
 }
 
 function valueOf(parameter: ConfigurationParameter, option: string): string {
