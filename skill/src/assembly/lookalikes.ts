@@ -119,10 +119,6 @@ function looksOf(assembly: Assembly): Look[] {
     });
 }
 
-function turned(point: Vec3, { from, way }: Turn): Vec3 {
-    return from.map((axis, i) => point[axis] * way[i]) as Vec3;
-}
-
 /**
  * How far off one part is from another turned this way, at the worst of its holes and its size, in millimeters. Nothing
  * where it's plainly another part.
@@ -146,20 +142,20 @@ function offBy(
         let nearest = -1;
         let least = Infinity;
         left.forEach((each, i) => {
-            const at = turned(each.at, turn);
-            const axis = turned(each.axis, turn);
-            const lean = Math.abs(
-                axis[0] * hole.axis[0] +
-                    axis[1] * hole.axis[1] +
-                    axis[2] * hole.axis[2]
-            );
             const wider = 2 * Math.abs(each.sizes[0] - hole.sizes[0]);
-            if (lean < 0.99 || wider > HOLE_SIZE) return;
+            if (wider > HOLE_SIZE) return;
+            const { from, way } = turn;
+            const lean = Math.abs(
+                each.axis[from[0]] * way[0] * hole.axis[0] +
+                    each.axis[from[1]] * way[1] * hole.axis[1] +
+                    each.axis[from[2]] * way[2] * hole.axis[2]
+            );
+            if (lean < 0.99) return;
             const by = Math.max(
                 Math.hypot(
-                    at[0] - hole.at[0],
-                    at[1] - hole.at[1],
-                    at[2] - hole.at[2]
+                    each.at[from[0]] * way[0] - hole.at[0],
+                    each.at[from[1]] * way[1] - hole.at[1],
+                    each.at[from[2]] * way[2] - hole.at[2]
                 ),
                 wider,
                 Math.abs(each.sizes[1] - hole.sizes[1])

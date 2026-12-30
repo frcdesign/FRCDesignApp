@@ -176,6 +176,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Built parts are kept on disk between commands**, since building them is most of what a check takes. They're in the
   computer's own cache folder and can be lost: another version of the plugin starts over, and what can't be read is
   built again. A kept part must check just as a new one does.
+- **Parts are compared in their own axes, never copied to where they're placed.** A robot's triangles placed in every pose
+  took gigabytes, more than a browser tab has. What two shapes do at one place from each other is kept while the program
+  runs, so other poses, copies and the check after an edit reuse it. It's named by the shapes and the place, so a check may
+  never change a mesh, and has to use the same one again for a tool or a gap it makes up.
 - **Lookalikes are looked for within one assembly.** Each is put together from its own parts, and across a whole robot
   nearly every spacer is close to some other.
 - **`assembly joints` never picks how to hold a joint.** It answers with each way that works, and puts in only the one it's

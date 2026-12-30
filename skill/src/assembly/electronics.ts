@@ -1,11 +1,12 @@
 import type { AssemblyFile } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
 import { eachFile, partsNamed } from "./names.ts";
+import { spanAt } from "./footprint.ts";
 import type { Vec3 } from "./frames.ts";
 import type { Mesh } from "./geometry.ts";
-import { overlaps, placed } from "./overlap.ts";
+import { overlaps } from "./overlap.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
-import { boxOf, near, type World, worldsIn } from "./world.ts";
+import { near, type World, worldsIn } from "./world.ts";
 
 type Role = NonNullable<
     Extract<AssemblyFile["parts"][string], { shape: "box" }>["electrical"]
@@ -295,8 +296,8 @@ export function checkWireRoom(
             for (const [i, room] of (
                 part.model.electrical?.wireRoom ?? []
             ).entries()) {
-                const body = placed(boxMesh(room.from, room.to), at);
-                const area = { box: boxOf(body) };
+                const body = { mesh: roomMesh(room), at };
+                const area = { box: spanAt(body.mesh, at) };
                 const blocking = worlds.filter(
                     (each) =>
                         each.part !== part &&
@@ -326,6 +327,15 @@ export function checkWireRoom(
         }
     }
     findings.push(...[...inWay.values()].map(({ finding }) => finding));
+}
+
+const rooms = new WeakMap<object, Mesh>();
+
+/** Kept, so that what's near it is only compared once. */
+function roomMesh(room: { from: Vec3; to: Vec3 }): Mesh {
+    const mesh = rooms.get(room) ?? boxMesh(room.from, room.to);
+    rooms.set(room, mesh);
+    return mesh;
 }
 
 function boxMesh(from: Vec3, to: Vec3): Mesh {

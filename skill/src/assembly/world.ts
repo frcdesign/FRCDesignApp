@@ -12,7 +12,7 @@ import {
 } from "./frames.ts";
 import type { Mesh, Round } from "./geometry.ts";
 import type { Assembly, Part } from "./load.ts";
-import { type Placed, placed, shifted } from "./overlap.ts";
+import type { Placed } from "./overlap.ts";
 import { MM_IN } from "./shapes.ts";
 
 /** How parallel axes are, as a cosine, to be one. */
@@ -37,36 +37,15 @@ function roundsAt(rounds: readonly Round[], at: Frame): Round[] {
 }
 
 export function worldOf(part: Part, at: Frame): World {
-    const { mesh } = part.model.geometry;
-    return laidOut(part, at, spanAt(mesh, at), () => placed(mesh, at));
-}
-
-/** Its triangles are only placed once something asks for them: most parts are never near enough to another to need it. */
-function laidOut(
-    part: Part,
-    at: Frame,
-    box: [Vec3, Vec3],
-    place: () => Placed
-): World {
-    const { holes, shanks } = part.model.geometry;
-    let body: Placed | undefined;
+    const { holes, shanks, mesh } = part.model.geometry;
     return {
         part,
         at,
         holes: roundsAt(holes, at),
         shanks: roundsAt(shanks, at),
-        box,
-        get placed() {
-            return (body ??= place());
-        }
+        box: spanAt(mesh, at),
+        placed: { mesh, at }
     };
-}
-
-export function boxOf({ root: { box } }: Placed): [Vec3, Vec3] {
-    return [
-        [box[0], box[1], box[2]],
-        [box[3], box[4], box[5]]
-    ];
 }
 
 /** Every part in a pose, but for those that haven't moved since the start. */
@@ -89,10 +68,7 @@ export function worldsIn(
 const posed = new WeakMap<readonly World[], Map<string, readonly World[]>>();
 
 function movedTo(world: World, at: Frame): World {
-    if (at === world.at) return world;
-    if (hasTurned(at, world.at)) return worldOf(world.part, at);
-    const by = sub(at.origin, world.at.origin);
-    return norm(by) < 1e-9 ? world : moved(world, by);
+    return isSame(at, world.at) ? world : worldOf(world.part, at);
 }
 
 function hasTurned(now: Frame, before: Frame): boolean {
@@ -121,12 +97,8 @@ export function near(a: Pick<World, "box">, b: Pick<World, "box">): boolean {
     );
 }
 
-export function moved(world: World, by: Vec3): World {
-    const at = { ...world.at, origin: add(world.at.origin, by) };
-    const [least, most] = world.box;
-    return laidOut(world.part, at, [add(least, by), add(most, by)], () =>
-        shifted(world.placed, by)
-    );
+export function moved({ part, at }: World, by: Vec3): World {
+    return worldOf(part, { ...at, origin: add(at.origin, by) });
 }
 
 export function isBearing({ model }: Part): boolean {

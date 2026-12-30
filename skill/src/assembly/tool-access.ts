@@ -6,21 +6,20 @@ import {
     add,
     cross,
     dot,
-    type Frame,
     norm,
-    pointFrom,
     scale,
     sub,
     unit,
-    type Vec3,
-    WORLD
+    type Vec3
 } from "./frames.ts";
+import { spanAt } from "./footprint.ts";
+import type { Geometry, Mesh } from "./geometry.ts";
 import type { Assembly } from "./load.ts";
 import { bumperFolders } from "./names.ts";
-import { overlaps, placed, type Placed } from "./overlap.ts";
+import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import { isLink } from "./energy-chains.ts";
-import { boxOf, near, type World, worldsIn } from "./world.ts";
+import { near, type World, worldsIn } from "./world.ts";
 
 /** Belts, chains and cables, but not a spring's strip. */
 function isLoop({ entry: { entry } }: World["part"]): boolean {
@@ -38,8 +37,8 @@ const LEAN = 20;
 const CLEAR = 0.2;
 const AROUND = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
 
-/** One way to turn a screw or nut, and all it needs clear. */
-type Way = { placed: Placed; box: [Vec3, Vec3] }[];
+/** One way to turn a screw or nut, and all it needs clear, in its own axes. */
+type Way = Mesh[];
 
 /** What's in the way, by when it's there. */
 interface Blocked {
@@ -96,16 +95,17 @@ export function checkToolAccess(
                     (one, i) => near(reach, one) && !own.has(i) && !isOff(one)
                 );
                 const present = heldAt.map((i) => worlds[i]);
-                const least = (ways: Iterable<Way>, so?: Blocked) =>
-                    leastBlocked(ways, at(each), others, present, so);
+                const least = (ways: () => readonly Way[], so?: Blocked) =>
+                    leastBlocked(ways(), at(each), others, present, so);
+                const ways = waysTo(each.part.model.geometry);
                 if (each === screw) {
-                    easiest = least(waysToDrive(at(screw)), easiest);
+                    easiest = least(ways.toDrive, easiest);
                     best = rank(easiest!)
-                        ? least(waysByShortEnd(at(screw)), best ?? easiest)
+                        ? least(ways.byShortEnd, best ?? easiest)
                         : easiest;
                 } else {
-                    const away = scale(at(screw).at.z, -1);
-                    best = least(waysToHold(at(each), away), best);
+                    const isUp = dot(at(each).at.z, at(screw).at.z) <= 0;
+                    best = least(isUp ? ways.fromTop : ways.fromBottom, best);
                 }
                 if (best && !rank(best)) break;
             }
@@ -213,7 +213,7 @@ function rank({ always, later, outside }: Blocked): number {
 }
 
 function leastBlocked(
-    ways: Iterable<Way>,
+    ways: readonly Way[],
     each: World,
     others: readonly World[],
     held: readonly World[],
@@ -226,10 +226,15 @@ function leastBlocked(
             ? /^[^/]+(?=\/)/.exec(part.id.slice(folder.length))?.[0]
             : undefined;
     const whole = new Set(held.map(wholeOf).filter(Boolean));
+    const { at } = each;
     for (const way of ways) {
+        const tools = way.map((mesh) => ({
+            placed: { mesh, at },
+            box: spanAt(mesh, at)
+        }));
         const now: Blocked = { always: [], later: [], outside: [] };
         for (const other of others) {
-            const isBlocking = way.some(
+            const isBlocking = tools.some(
                 (tool) =>
                     near(tool, other) && overlaps(tool.placed, other.placed)
             );
@@ -248,47 +253,69 @@ function leastBlocked(
     return best;
 }
 
-/** Ways to turn a screw with a driver, straight or leaning, each with room to put the screw in. */
-function* waysToDrive({ at, part }: World): Generator<Way> {
-    const { key, from, entering } = socketOf({ at, part });
-    yield [entering, rod(at, [0, 0, from], [0, 0, 1], key, DRIVER)];
+const kept = new WeakMap<Geometry, ReturnType<typeof newWaysTo>>();
 
+/** Every way to turn a kind of screw or nut. Kept, so that what's near one is only compared with it once. */
+function waysTo(geometry: Geometry) {
+    const found = kept.get(geometry) ?? newWaysTo(geometry);
+    kept.set(geometry, found);
+    return found;
+}
+
+function newWaysTo(geometry: Geometry) {
+    return {
+        toDrive: once(() => waysToDrive(geometry)),
+        byShortEnd: once(() => waysByShortEnd(geometry)),
+        fromTop: once(() => waysToHold(geometry, 1)),
+        fromBottom: once(() => waysToHold(geometry, -1))
+    };
+}
+
+function once(make: () => Way[]): () => Way[] {
+    let made: Way[] | undefined;
+    return () => (made ??= make());
+}
+
+/** Ways to turn a screw with a driver, straight or leaning, each with room to put the screw in. */
+function waysToDrive(geometry: Geometry): Way[] {
+    const { key, from, entering } = socketOf(geometry);
     const lean = (LEAN * Math.PI) / 180;
     // Its low side would dip into the face around the head
     const lifted = from + key * Math.tan(lean);
-    for (const angle of AROUND) {
-        const way: Vec3 = [
-            Math.sin(lean) * Math.cos(angle),
-            Math.sin(lean) * Math.sin(angle),
-            Math.cos(lean)
-        ];
-        yield [entering, rod(at, [0, 0, lifted], way, key, DRIVER)];
-    }
+    return [
+        [entering, rod([0, 0, from], [0, 0, 1], key, DRIVER)],
+        ...AROUND.map((angle): Way => {
+            const way: Vec3 = [
+                Math.sin(lean) * Math.cos(angle),
+                Math.sin(lean) * Math.sin(angle),
+                Math.cos(lean)
+            ];
+            return [entering, rod([0, 0, lifted], way, key, DRIVER)];
+        })
+    ];
 }
 
 /** An L key's short arm in the screw, and its long one swinging the 60 degrees between flats. */
-function* waysByShortEnd({ at, part }: World): Generator<Way> {
-    const { major, key, from, entering } = socketOf({ at, part });
+function waysByShortEnd(geometry: Geometry): Way[] {
+    const { major, key, from, entering } = socketOf(geometry);
     const short = major * 4.5;
-    const riser = rod(at, [0, 0, from], [0, 0, 1], key, short);
+    const riser = rod([0, 0, from], [0, 0, 1], key, short);
     const arms = AROUND.map((angle) =>
         rod(
-            at,
             [0, 0, from + short],
             [Math.cos(angle), Math.sin(angle), 0],
             key,
             major * 14
         )
     );
-    for (let i = 0; i < arms.length; i++) {
+    return arms.map((_, i) => {
         const swing = [0, 1, 2].map((k) => arms[(i + k) % arms.length]);
-        yield [entering, riser, ...swing];
-    }
+        return [entering, riser, ...swing];
+    });
 }
 
 /** A screw's size, the key for it, how high its head is, and the room to put it in. */
-function socketOf({ at, part }: Pick<World, "at" | "part">) {
-    const { bounds, shanks } = part.model.geometry;
+function socketOf({ bounds, shanks }: Geometry) {
     const [[, , low], [head, , top]] = bounds;
     const major = 2 * Math.min(...shanks.map(({ radius }) => radius), head);
     const from = top + CLEAR;
@@ -296,43 +323,36 @@ function socketOf({ at, part }: Pick<World, "at" | "part">) {
         major,
         key: Math.max(1.2, major * 0.45),
         from,
-        entering: rod(at, [0, 0, from], [0, 0, 1], head, top - low)
+        entering: rod([0, 0, from], [0, 0, 1], head, top - low)
     };
 }
 
 /** Ways to hold a nut: a socket over it from the screw's far end, or a wrench from a side. */
-function* waysToHold({ at, part }: World, out: Vec3): Generator<Way> {
-    const [[, , low], [x, y, high]] = part.model.geometry.bounds;
-    const way = Math.sign(dot(at.z, out));
+function waysToHold({ bounds }: Geometry, way: 1 | -1): Way[] {
+    const [[, , low], [x, y, high]] = bounds;
     const radius = Math.max(x, y);
     const middle = (low + high) / 2;
-    yield [rod(at, [0, 0, middle], [0, 0, way], radius + 1.2, SOCKET)];
-
     const thick = Math.min(4, (high - low) * 0.6);
-    const jaw = rod(
-        at,
-        [0, 0, middle - thick / 2],
-        [0, 0, 1],
-        radius + 3,
-        thick
-    );
-    const handles = AROUND.map((angle) =>
-        bar(at, middle, angle, WRENCH, 8, thick)
-    );
-    for (let i = 0; i < handles.length; i++) {
+    const jaw = rod([0, 0, middle - thick / 2], [0, 0, 1], radius + 3, thick);
+    const handles = AROUND.map((angle) => bar(middle, angle, WRENCH, 8, thick));
+    return [
+        [rod([0, 0, middle], [0, 0, way], radius + 1.2, SOCKET)],
         // Turned over, a wrench gets a new grip every 30 degrees
-        yield [jaw, handles[i], handles[(i + 1) % handles.length]];
-    }
+        ...handles.map((handle, i) => [
+            jaw,
+            handle,
+            handles[(i + 1) % handles.length]
+        ])
+    ];
 }
 
-/** A round tool from a point of a part, along one of its directions. */
+/** A round tool from a point, one way. */
 export function rod(
-    at: Frame,
     from: Vec3,
     way: Vec3,
     radius: number,
     length: number
-): Way[number] {
+): Mesh {
     const side = unit(
         cross(way, Math.abs(way[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0])
     );
@@ -347,18 +367,17 @@ export function rod(
             )
         );
     });
-    return prism(at, ring, scale(way, length));
+    return prism(ring, scale(way, length));
 }
 
 /** A flat bar out from a part's axis. */
 function bar(
-    at: Frame,
     height: number,
     angle: number,
     length: number,
     wide: number,
     thick: number
-): Way[number] {
+): Mesh {
     const way: Vec3 = [Math.cos(angle), Math.sin(angle), 0];
     const side = scale(cross([0, 0, 1], way), wide / 2);
     const up: Vec3 = [0, 0, thick / 2];
@@ -369,13 +388,12 @@ function bar(
         scale(add(side, up), -1),
         sub(side, up)
     ].map((corner) => add(middle, corner));
-    return prism(at, corners, scale(way, length));
+    return prism(corners, scale(way, length));
 }
 
 /** A convex ring carried along a line, as a part's mesh is. */
-function prism(at: Frame, ring: readonly Vec3[], along: Vec3): Way[number] {
-    const near = ring.map((point) => pointFrom(at, point));
-    const far = ring.map((point) => pointFrom(at, add(point, along)));
+function prism(near: readonly Vec3[], along: Vec3): Mesh {
+    const far = near.map((point) => add(point, along));
     const middle = scale(
         [...near, ...far].reduce(add),
         1 / (near.length + far.length)
@@ -388,8 +406,8 @@ function prism(at: Frame, ring: readonly Vec3[], along: Vec3): Way[number] {
         triangles.push(...a, ...(isOut ? [...b, ...c] : [...c, ...b]));
         normals.push(...scale(normal, (isOut ? 1 : -1) / norm(normal)));
     };
-    ring.forEach((_, i) => {
-        const next = (i + 1) % ring.length;
+    near.forEach((_, i) => {
+        const next = (i + 1) % near.length;
         face(near[i], near[next], far[i]);
         face(near[next], far[next], far[i]);
         if (i > 0 && next > 0) {
@@ -397,12 +415,8 @@ function prism(at: Frame, ring: readonly Vec3[], along: Vec3): Way[number] {
             face(far[0], far[i], far[next]);
         }
     });
-    const body = placed(
-        {
-            triangles: Float64Array.from(triangles),
-            normals: Float64Array.from(normals)
-        },
-        WORLD
-    );
-    return { placed: body, box: boxOf(body) };
+    return {
+        triangles: Float64Array.from(triangles),
+        normals: Float64Array.from(normals)
+    };
 }

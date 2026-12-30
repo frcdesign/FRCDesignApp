@@ -14,9 +14,9 @@ import {
 } from "./frames.ts";
 import type { Round } from "./geometry.ts";
 import {
-    cornersAt,
     fits,
     footprint,
+    footprintAt,
     frameOutline,
     outsideBy,
     spanAt,
@@ -1454,7 +1454,7 @@ function checkSizes(assembly: Assembly, findings: Finding[]): Vec3[] {
                 : spanAt(parts[i].model.geometry.mesh, at)
         );
     const footprintOf = (i: number, pose: string) =>
-        footprint(cornersAt(parts[i].model.geometry.mesh, placedIn(pose)[i]));
+        footprintAt(parts[i].model.geometry.mesh, placedIn(pose)[i]);
     const over = (is: number, most: number) =>
         `It's ${say(is)}, and the most allowed is ${say(most)}.`;
     const add = (

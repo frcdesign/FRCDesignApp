@@ -1,7 +1,7 @@
 import { longer } from "./changes.ts";
 import type { Fastened } from "./fastened.ts";
 import type { Units } from "./file.ts";
-import { frameOutline } from "./footprint.ts";
+import { frameOutline, spanAt } from "./footprint.ts";
 import { dot, scale } from "./frames.ts";
 import type { Assembly } from "./load.ts";
 import { overlaps } from "./overlap.ts";
@@ -71,13 +71,13 @@ export function inNutsPlace(
     radius: number,
     around: readonly World[]
 ): World | undefined {
-    const nut = rod(
-        at,
+    const mesh = rod(
         [0, 0, from + 0.1],
         [0, 0, 1],
         radius * 2 * NUT_RADIUS,
         radius * 2 * NUT_HEIGHT
     );
+    const nut = { placed: { mesh, at }, box: spanAt(mesh, at) };
     return worlds.find(
         (each) =>
             !around.includes(each) &&
