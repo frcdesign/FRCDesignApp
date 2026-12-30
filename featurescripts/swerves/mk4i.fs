@@ -403,7 +403,8 @@ function treadLoop() returns array
     return concatenateArrays(mapArray(range(0, count - 1), function(i)
                 {
                     const at = (angle, radius) => [AXLE_HEIGHT + radius * cos(angle), CENTER[0] + radius * sin(angle)];
-                    const middle = i * 360 * degree / count;
+                    // Turned so that no edge is level with an L plate's faces, which makes the union hang
+                    const middle = (i + 0.21) * 360 * degree / count;
                     return [at(middle - 2 * degree, 50.17), at(middle + 2 * degree, 50.17), at(middle + 3 * degree, 48.6), at(middle + 5.2 * degree, 48.6)];
                 }));
 }

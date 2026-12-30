@@ -10,7 +10,7 @@ import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 
 // Each with how many decals it has of its own, past its two motors'
-const MODULES = [
+const MODULES: { studio: string; blockStudio: string; choices: Record<string, string>; ownDecals: number }[] = [
     { studio: "mk5n", blockStudio: "sdsMk5n", choices: { moduleType: "B", lPlate: "BELOW_FRAME" }, ownDecals: 1 },
     { studio: "mk4i", blockStudio: "sdsMk4i", choices: { lPlate: "BELOW_FRAME" }, ownDecals: 0 }
 ];
