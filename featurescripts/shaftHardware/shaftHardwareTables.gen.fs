@@ -160,6 +160,8 @@ export enum CollarBore
     ROUND_3_8,
     annotation { "Name" : "8 mm round" }
     ROUND_8MM,
+    annotation { "Name" : "SplineXS" }
+    SPLINE_XS,
     annotation { "Name" : "MAXSpline" }
     MAX_SPLINE,
     annotation { "Name" : "HXL" }
@@ -527,6 +529,11 @@ export const SHAFT_COLLARS = {
         CollarBore.ROUND_8MM : {
             CollarOutside.OD_0_709 : {
                 CollarType.ONE_PIECE : { "outside" : 0.7087 * inch, "width" : 0.25 * inch, "gap" : 0.0394 * inch, "gapEnd" : 0.2687 * inch, "bore" : 0.3248 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.46 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.192 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.17 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 3.6 * gram, "url" : "https://wcproducts.com/products/wcp-0795", "name" : "8mm Round Clamping Shaft Collar", "vendor" : "West Coast Products", "partNumber" : "WCP-0795" }
+            }
+        },
+        CollarBore.SPLINE_XS : {
+            CollarOutside.OD_0_709 : {
+                CollarType.SPLIT : { "outside" : 0.7087 * inch, "width" : 0.25 * inch, "gap" : 0.06 * inch, "bossDiameter" : 0.4342 * inch, "bossHeight" : 0.0075 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.456 * inch, "screwDiameter" : 0.112 * inch, "screwHeadDiameter" : 0.1875 * inch, "screwHeadEnd" : 0.192 * inch, "screwKey" : 0.09375 * inch, "screwEnd" : 0.17 * inch, "screwHoleDiameter" : 0.089 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 3.7 * gram, "url" : "https://wcproducts.com/products/wcp-1125", "name" : "8mm SplineXS Clamping Shaft Collar (Split)", "vendor" : "West Coast Products", "partNumber" : "WCP-1125" }
             }
         },
         CollarBore.HXL : {

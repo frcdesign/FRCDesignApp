@@ -789,6 +789,7 @@ function collarBore(bore is CollarBore, collar is map) returns Bore
     const same = switch (bore) {
                 CollarBore.HXL : SpacerBore.HXL,
                 CollarBore.MAX_SPLINE : SpacerBore.MAX_SPLINE,
+                CollarBore.SPLINE_XS : SpacerBore.SPLINE_XS,
                 CollarBore.HEX_1_2 : SpacerBore.HEX_1_2,
                 CollarBore.HEX_3_8 : SpacerBore.HEX_3_8
             } ?? SpacerBore.ROUND_8MM;

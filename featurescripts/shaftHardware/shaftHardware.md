@@ -81,6 +81,7 @@ Clamping shaft collars, by outside. HXL's are above, with their holes:
 | 1/2 in round | WCP-0798, 1 | am-1641, am-1642 split, 1-1/4 | am-1643, am-1644 split, 1 | | |
 | 3/8 in round | WCP-0796, 7/8 | | | | |
 | 8 mm round | WCP-0795, 0.709 | | | | |
+| SplineXS | WCP-1125, 0.709, split | | | | |
 | MAXSpline | | | | REV-21-2581, 2-5/8, split; REV-21-3476, 1-7/8, split | |
 
 Adapters to a 1/2 in hex, its corners rounded to 13.75 mm, but for WCP-0794 and WCP-0063, filleted to 0.02 in:
@@ -206,7 +207,7 @@ Assumed (`TODO: assumed` in the source):
 Left out:
 
 - AndyMark's 3/8 in round collars, am-1645 to am-1648, and its 8 mm one, am-1649, which it has discontinued.
-- WCP-1125, the SplineXS collar, and SWYFT's collars, which have no STEP file or drawing to measure; and
+- SWYFT's collars, which have no STEP file or drawing to measure; and
   AndyMark's 5 mm, 5/16 in and 6 mm ones, its colored ones and The Thrifty Bot's 8 mm ones and nylon pack.
 - The collars' bores' entrance chamfers, and the reliefs beside the gap in REV's MAXSpline ones. Each one's volume is within
   8% of its STEP file's.

@@ -78,12 +78,13 @@ export const PrintInsertBore = new Enum("PrintInsertBore", ["HEX_1_2", "HEX_3_8"
     SPLINE_XS: "SplineXS",
     KEY_8MM: "8 mm keyed"
 });
-export const CollarBore = new Enum("CollarBore", ["HEX_1_2", "HEX_3_8", "ROUND_1_2", "ROUND_3_8", "ROUND_8MM", "MAX_SPLINE", "HXL"], {
+export const CollarBore = new Enum("CollarBore", ["HEX_1_2", "HEX_3_8", "ROUND_1_2", "ROUND_3_8", "ROUND_8MM", "SPLINE_XS", "MAX_SPLINE", "HXL"], {
     HEX_1_2: "1/2 in hex",
     HEX_3_8: "3/8 in hex",
     ROUND_1_2: "1/2 in round",
     ROUND_3_8: "3/8 in round",
     ROUND_8MM: "8 mm round",
+    SPLINE_XS: "SplineXS",
     MAX_SPLINE: "MAXSpline",
     HXL: "HXL"
 });
@@ -565,6 +566,7 @@ const COLLAR_BORES: Record<string, string> = {
     ROUND_1_2: '1/2" Round',
     ROUND_3_8: '3/8" Round',
     ROUND_8MM: "8mm Round",
+    SPLINE_XS: "8mm SplineXS",
     MAX_SPLINE: "MAXSpline"
 };
 
@@ -710,6 +712,13 @@ const COLLARS = table([
     collar(["WCP", "ROUND_1_2", "OD_1", "ONE_PIECE"], "WCP-0798", undefined, 0.1308, { ...WCP_COLLAR, outside: 1, bore: 0.51, gapEnd: 0.375, screw: wcpScrew(0.377) }),
     collar(["WCP", "ROUND_3_8", "OD_7_8", "ONE_PIECE"], "WCP-0796", undefined, 0.1079, { ...WCP_COLLAR, outside: 0.875, bore: 0.385, gapEnd: 0.3125, screw: wcpScrew(0.314) }),
     collar(["WCP", "ROUND_8MM", "OD_0_709", "ONE_PIECE"], "WCP-0795", undefined, 0.0664, { ...WCP_COLLAR, outside: 0.7087, bore: 0.3248, gapEnd: 0.2687, screw: { ...wcpScrew(0.23, 0.08), length: 0.25 } }),
+    collar(["WCP", "SPLINE_XS", "OD_0_709", "SPLIT"], "WCP-1125", undefined, 0.055, {
+        ...WCP_COLLAR,
+        outside: 0.7087,
+        gap: 0.06,
+        boss: { diameter: 0.4342, height: 0.0075 },
+        screw: { ...wcpScrew(0.228, 0.08), length: 0.25 }
+    }),
     [["WCP", "HXL", "OD_2", "SPLIT"], hxlCollar("WCP-2207", "2", 2, 1.5, { circle: 1.5, angles: [90, 270], tapped: true })],
     [["WCP", "HXL", "OD_2_1_2", "SPLIT"], hxlCollar("WCP-2208", "2-1/2", 2.5, 2, { circle: 2, angles: MOTIONX_ANGLES, tapped: true })],
     ...andyMarkCollars("HEX_1_2", ["OD_1_1_4", 1.25], true, { across: 0.51, boss: 0.75, x: 0.4375, seat: 0.159, gap: 0.067 }, ["am-1526", 0.3997, 0.4375, "am-1634", 0.3558]),

@@ -540,6 +540,17 @@
         {
           "values": {
             "vendor": "WCP",
+            "bore": "SPLINE_XS"
+          },
+          "name": "8mm SplineXS Clamping Shaft Collar (Split)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1125",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-1125"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
             "bore": "HXL",
             "outside": "OD_2"
           },

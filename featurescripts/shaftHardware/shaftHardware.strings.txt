@@ -50,7 +50,7 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
-    Bore: 1/2 in hex | 3/8 in hex | 1/2 in round | 3/8 in round | 8 mm round | MAXSpline | HXL
+    Bore: 1/2 in hex | 3/8 in hex | 1/2 in round | 3/8 in round | 8 mm round | SplineXS | MAXSpline | HXL
     Outside:
         | 0.709 in
         | 22 mm
