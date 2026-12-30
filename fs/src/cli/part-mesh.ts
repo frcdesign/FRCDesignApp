@@ -305,8 +305,7 @@ export function meshPart(model: GeometryModel, quality = 1, defaults: readonly C
 }
 
 /** Meshes solids no feature made, in one color. */
-export function meshSolids(solids: Solids, handles: readonly number[], color: Color, metallic: number): PartMesh {
-    const bounds = solids.bounds(handles);
+export function meshSolids(solids: Solids, handles: readonly number[], color: Color, metallic: number, bounds = solids.bounds(handles)): PartMesh {
     const deflection = Math.min((norm(sub(bounds[1], bounds[0])) || 1e-3) * 0.00075, LARGE_DEFLECTION);
     const groups = new Primitives();
     for (const handle of handles) for (const face of solids.mesh(handle, deflection, 0.15).values()) groups.add(color, face);

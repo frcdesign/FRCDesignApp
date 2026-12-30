@@ -1,0 +1,1338 @@
+{
+  "source": "featurescripts/spacers/spacerTables.ts",
+  "studios": {
+    "spacer": {
+      "name": "Spacer",
+      "feature": "librarySpacer",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_0_125"
+          },
+          "name": "1/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0307",
+          "url": "https://wcproducts.com/products/wcp-0307",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0308",
+          "url": "https://wcproducts.com/products/wcp-0308",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_0_375"
+          },
+          "name": "3/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0309",
+          "url": "https://wcproducts.com/products/wcp-0309",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_0_4375"
+          },
+          "name": "7/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0329",
+          "url": "https://wcproducts.com/products/wcp-0329",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0202",
+          "url": "https://wcproducts.com/products/wcp-0202",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_0_625"
+          },
+          "name": "5/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0203",
+          "url": "https://wcproducts.com/products/wcp-0203",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0217",
+          "url": "https://wcproducts.com/products/wcp-0217",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0204",
+          "url": "https://wcproducts.com/products/wcp-0204",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_125"
+          },
+          "name": "1-1/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0226",
+          "url": "https://wcproducts.com/products/wcp-0226",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+          },
+          "name": "1-1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0222",
+          "url": "https://wcproducts.com/products/wcp-0222",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_375"
+          },
+          "name": "1-3/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0388",
+          "url": "https://wcproducts.com/products/wcp-0388",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0205",
+          "url": "https://wcproducts.com/products/wcp-0205",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_75"
+          },
+          "name": "1-3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0206",
+          "url": "https://wcproducts.com/products/wcp-0206",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_875"
+          },
+          "name": "1-7/8\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0387",
+          "url": "https://wcproducts.com/products/wcp-0387",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0207",
+          "url": "https://wcproducts.com/products/wcp-0207",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_2_25"
+          },
+          "name": "2-1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0310",
+          "url": "https://wcproducts.com/products/wcp-0310",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0208",
+          "url": "https://wcproducts.com/products/wcp-0208",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_2_75"
+          },
+          "name": "2-3/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0311",
+          "url": "https://wcproducts.com/products/wcp-0311",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0209",
+          "url": "https://wcproducts.com/products/wcp-0209",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_5"
+          },
+          "name": "2\" L x #10 ID x 1/2\" OD Aluminum Spacer",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0566",
+          "url": "https://wcproducts.com/products/wcp-0566",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_3125",
+            "length": "IN_0_28125"
+          },
+          "name": "9/32\" L x #10 ID x 5/16\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1757",
+          "url": "https://andymark.com/products/0-192-in-id-0-313-in-od-0-281-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_3125",
+            "length": "IN_0_625"
+          },
+          "name": "5/8\" L x #10 ID x 5/16\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-2919a",
+          "url": "https://andymark.com/products/0-192-in-id-0-313-in-od-0-625-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_3125",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10 ID x 5/16\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1503",
+          "url": "https://andymark.com/products/0-192-in-id-0-313-in-od-1-500-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_3125",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10 ID x 5/16\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1582",
+          "url": "https://andymark.com/products/0-192-in-id-0-313-in-od-2-000-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_375",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4209",
+          "url": "https://andymark.com/products/0-192-in-id-0-375-in-od-0-250-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_375",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3876",
+          "url": "https://andymark.com/products/0-192-in-id-0-375-in-od-1-000-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_375",
+            "length": "IN_1_3125"
+          },
+          "name": "1-5/16\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1601",
+          "url": "https://andymark.com/products/0-192-in-id-0-375-in-od-1-313-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_375",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1599",
+          "url": "https://andymark.com/products/0-192-in-id-0-375-in-od-1-500-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "ALUMINUM",
+            "outside": "IN_0_375",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10 ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1600",
+          "url": "https://andymark.com/products/0-192-in-id-0-375-in-od-2-000-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_375",
+            "length": "IN_0_06"
+          },
+          "name": "0.06\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1759",
+          "url": "https://andymark.com/products/0-375-od-x-0-194-id-x-0-060-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_375",
+            "length": "IN_0_125"
+          },
+          "name": "1/8\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1732",
+          "url": "https://andymark.com/products/0-375-od-x-0-194-id-x-0-125-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_375",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1700",
+          "url": "https://andymark.com/products/0-194-in-id-0-375-in-od-0-250-in-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_375",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1697",
+          "url": "https://andymark.com/products/0-194-in-id-0-375-in-od-0-500-in-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_375",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-4107",
+          "url": "https://andymark.com/products/0-192-in-id-0-375-in-od-0-750-in-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_375",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1696",
+          "url": "https://andymark.com/products/0-194-in-id-0-375-in-od-1-000-in-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_375",
+            "length": "IN_1_875"
+          },
+          "name": "1-7/8\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1769",
+          "url": "https://andymark.com/products/0194-in-id-0375-in-od-1875-in-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_5"
+          },
+          "name": "11/16\" L x #10 ID x 1/2\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1240",
+          "url": "https://andymark.com/products/0-192-in-id-0-500-in-od-0-688-in-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "NYLON",
+            "outside": "IN_0_625"
+          },
+          "name": "1/2\" L x #10 ID x 5/8\" OD Nylon Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1752",
+          "url": "https://andymark.com/products/0-192-in-id-0-625-in-od-0-500-in-long-nylon-spacer",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "STEEL",
+            "outside": "IN_0_375"
+          },
+          "name": "1/8\" L x #10 ID x 3/8\" OD Steel Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1726",
+          "url": "https://andymark.com/products/0-192-id-0-375-od-0-125-long-steel-spacer",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "STEEL",
+            "outside": "IN_0_3125"
+          },
+          "name": "1/2\" L x #10 ID x 5/16\" OD Steel Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1758",
+          "url": "https://andymark.com/products/0-192-in-id-0-313-in-od-0-5-in-long-aluminum-spacer",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "NO_10",
+            "material": "BRASS"
+          },
+          "name": "1.746\" L x #10 ID x 1/4\" OD Brass Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-0701a",
+          "url": "https://andymark.com/products/0-192-in-id-0-250-in-od-1-746-in-long-brass-spacer",
+          "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "QUARTER",
+            "outside": "IN_0_3125"
+          },
+          "name": "1/4\" L x 1/4\" ID x 5/16\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3424",
+          "url": "https://andymark.com/products/0-257-in-id-0-313-in-od-0-250-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "QUARTER",
+            "outside": "IN_0_375",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" L x 1/4\" ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1747",
+          "url": "https://andymark.com/products/0-252-in-id-0-375-in-od-0-5-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "QUARTER",
+            "outside": "IN_0_375",
+            "length": "IN_1_875"
+          },
+          "name": "1-7/8\" L x 1/4\" ID x 3/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-1571",
+          "url": "https://andymark.com/products/0-257-in-id-0-375-in-od-1-875-in-long-aluminum-spacer-for-thin-box-tube",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "QUARTER",
+            "outside": "IN_0_5"
+          },
+          "name": "1-1/8\" L x 1/4\" ID x 1/2\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3944",
+          "url": "https://andymark.com/products/0-257-in-id-0-500-in-od-1-125-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "screw": "QUARTER",
+            "outside": "IN_0_625"
+          },
+          "name": "1/2\" L x 1/4\" ID x 5/8\" OD Aluminum Spacer",
+          "vendor": "AndyMark",
+          "partNumber": "am-3720",
+          "url": "https://andymark.com/products/0-257-in-id-0-625-in-od-0-500-in-long-aluminum-spacer",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_0_125"
+          },
+          "name": "1/8\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2085",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2086",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_0_375"
+          },
+          "name": "3/8\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2087",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2088",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2089",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2090",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_1_125"
+          },
+          "name": "1-1/8\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2095",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10 ID x 3/8\" OD Nylon Spacer",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2092",
+          "url": "https://www.revrobotics.com/10-spacers/",
+          "material": "Nylon 6/6"
+        }
+      ]
+    },
+    "standoff": {
+      "name": "Standoff",
+      "feature": "libraryStandoff",
+      "mateConnector": "mateConnector",
+      "topMateConnector": "topMateConnector",
+      "bottomMateConnector": "bottomMateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0230",
+          "url": "https://wcproducts.com/products/wcp-0230",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0312",
+          "url": "https://wcproducts.com/products/wcp-0312",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0313",
+          "url": "https://wcproducts.com/products/wcp-0313",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_5"
+          },
+          "name": "5\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0314",
+          "url": "https://wcproducts.com/products/wcp-0314",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_6"
+          },
+          "name": "6\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0315",
+          "url": "https://wcproducts.com/products/wcp-0315",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_7"
+          },
+          "name": "7\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0316",
+          "url": "https://wcproducts.com/products/wcp-0316",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_8"
+          },
+          "name": "8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0317",
+          "url": "https://wcproducts.com/products/wcp-0317",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_5",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0599",
+          "url": "https://wcproducts.com/products/wcp-0599",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_5",
+            "length": "IN_3_5"
+          },
+          "name": "3-1/2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0575",
+          "url": "https://wcproducts.com/products/wcp-0575",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_5",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0506",
+          "url": "https://wcproducts.com/products/wcp-0506",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "outside": "IN_0_5",
+            "length": "IN_4_5"
+          },
+          "name": "4-1/2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0573",
+          "url": "https://wcproducts.com/products/wcp-0573",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "shape": "HEX",
+            "outside": "IN_0_25"
+          },
+          "name": "1-1/2\" L x #10-32 x 1/4\" Hex Aluminum Standoff",
+          "vendor": "AndyMark",
+          "partNumber": "am-1547",
+          "url": "https://andymark.com/products/10-32-female-threaded-1-1-2-in-long-hex-standoff",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "shape": "HEX",
+            "outside": "IN_0_3125"
+          },
+          "name": "2\" L x #10-32 x 5/16\" Hex Aluminum Standoff",
+          "vendor": "AndyMark",
+          "partNumber": "am-1428",
+          "url": "https://andymark.com/products/10-32-female-threaded-2-in-hex-standoff",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "shape": "ROUND",
+            "outside": "IN_0_3125"
+          },
+          "name": "7/8\" L x #10-32 x 5/16\" OD Aluminum Standoff",
+          "vendor": "AndyMark",
+          "partNumber": "am-1613",
+          "url": "https://andymark.com/products/10-32-threaded-0-875-in-long-0-3125-in-dia-standoff",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "shape": "ROUND",
+            "outside": "IN_0_375",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10-32 x 3/8\" OD Aluminum Standoff",
+          "vendor": "AndyMark",
+          "partNumber": "am-1701",
+          "url": "https://andymark.com/products/10-32-threaded-1-in-long-0-375-in-dia-standoff",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "shape": "ROUND",
+            "outside": "IN_0_375",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 3/8\" OD Aluminum Standoff",
+          "vendor": "AndyMark",
+          "partNumber": "am-1702",
+          "url": "https://andymark.com/products/10-32-threaded-2-in-long-0-375-in-dia-standoff",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "shape": "ROUND",
+            "outside": "IN_0_375",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 3/8\" OD Aluminum Standoff",
+          "vendor": "AndyMark",
+          "partNumber": "am-1704",
+          "url": "https://andymark.com/products/10-32-threaded-4-in-long-0-375-in-dia-standoff",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2062",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2063",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+          },
+          "name": "1-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2065",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2066",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_1_75"
+          },
+          "name": "1-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2067",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2068",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_2_25"
+          },
+          "name": "2-1/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2069",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2070",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_2_75"
+          },
+          "name": "2-3/4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2071",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2072",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2073",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_5"
+          },
+          "name": "5\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2074",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_6"
+          },
+          "name": "6\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2075",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_375",
+            "length": "IN_8"
+          },
+          "name": "8\" L x #10-32 x 3/8\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2553",
+          "url": "https://www.revrobotics.com/10-32-Standoffs/",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2809",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2810",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2811",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2812",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2813",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2815",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_5"
+          },
+          "name": "5\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2817",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_6"
+          },
+          "name": "6\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2819",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_7"
+          },
+          "name": "7\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2821",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_8"
+          },
+          "name": "8\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2823",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_10"
+          },
+          "name": "10\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2824",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "outside": "IN_0_5",
+            "length": "IN_12"
+          },
+          "name": "12\" L x #10-32 x 1/2\" Hex Aluminum Standoff",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2825",
+          "url": "https://www.revrobotics.com/.5in-Rounded-Hex-Shafts/",
+          "material": "Aluminum - 7075"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_0_75"
+          },
+          "name": "3/4\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-07",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_1"
+          },
+          "name": "1\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-10",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_1_25"
+          },
+          "name": "1-1/4\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-12",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_1_5"
+          },
+          "name": "1-1/2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-15",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_2"
+          },
+          "name": "2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-20",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_2_5"
+          },
+          "name": "2-1/2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-25",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_3"
+          },
+          "name": "3\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-30",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_3_5"
+          },
+          "name": "3-1/2\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-35",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "length": "IN_4"
+          },
+          "name": "4\" L x #10-32 x 7mm OD Aluminum Standoff",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-STANDOFF-1032-40",
+          "url": "https://swyftrobotics.com/structure/10-32-threaded-standoffs",
+          "material": "Aluminum - 6061"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    },
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "SWYFT",
+      "name": "Swyft"
+    }
+  ]
+}

@@ -69,6 +69,14 @@ export function notManagedError(): ApiError {
     );
 }
 
+export function requireRobot(
+    { proposalFor }: DesignRow,
+    refusal: string
+): void {
+    if (proposalFor === null) return;
+    throw handledError(refusal, HttpStatus.BAD_REQUEST);
+}
+
 export async function requireManagedDesign(c: AppContext): Promise<DesignRow> {
     const { design, access } = await requireDesign(c);
     if (!access.canManage) {

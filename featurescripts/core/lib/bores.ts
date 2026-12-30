@@ -15,6 +15,7 @@ export const BORES: Record<string, string> = {
     SPLINE_XL: "SplineXL",
     MAX_SPLINE: "MAXSpline",
     ROUND_1: "1 in round",
+    ROUND_3_4: "3/4 in round",
     BEARING: "1.125 in bearing",
     HUB: "Hub",
     FALCON: "Falcon spline",

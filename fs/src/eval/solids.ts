@@ -23,6 +23,9 @@ const MM = 1000;
 const SAME = 1e-7;
 /** How near a point is to a face it's on, in millimeters */
 const TOUCHING = 1e-5;
+/** How far, in radians, and how many times solids are turned to try a boolean again */
+const TURN = 0.5;
+const TURNS = 6;
 /** How far normals turn across an edge that's drawn as smooth, in radians */
 const SMOOTH = 1e-3;
 /** How finely a solid is meshed to find its center of mass, in millimeters. Its volume is exact, whatever this is. */
@@ -491,10 +494,12 @@ export class Solids {
         if (seated !== undefined) return seated;
         // Simplified, as it otherwise leaves faces cut where the other solid's planes would cross them. It reports what
         // each face came from only when it isn't, so that's found from where the faces are.
-        const solid = this.exactly(kind.toLowerCase(), () => {
-            if (kind === "UNION") return this.kernel.fuseWithOptions(a, b, true);
-            return kind === "SUBTRACTION" ? this.kernel.cutWithOptions(a, b, true) : this.kernel.intersectWithOptions(a, b, true);
-        });
+        const solid = this.turning(a, b, (a, b) =>
+            this.exactly(kind.toLowerCase(), () => {
+                if (kind === "UNION") return this.kernel.fuseWithOptions(a, b, true);
+                return kind === "SUBTRACTION" ? this.kernel.cutWithOptions(a, b, true) : this.kernel.intersectWithOptions(a, b, true);
+            })
+        );
         return { solid, origins: this.origins(solid, [a, b]) };
     }
 
@@ -586,6 +591,27 @@ export class Solids {
             }
         }
         return origins;
+    }
+
+    /**
+     * What `build` makes of two solids, or, where it fails, of the two turned together, turned back: whether brepkit finds
+     * where a plane crosses a cone, as a bevel gear's teeth do, depends on which way they face.
+     */
+    private turning(a: number, b: number, build: (a: number, b: number) => number): number {
+        const turned = (solid: number, angle: number) => this.kernel.copyAndTransformSolid(solid, rotation([0, 0, 0], [0, 0, 1], angle));
+        try {
+            return build(a, b);
+        } catch (error) {
+            if (![a, b].some((solid) => [...this.kernel.getSolidFaces(solid)].some((face) => this.kernel.getSurfaceType(face) === "cone"))) throw error;
+            for (let i = 1; i <= TURNS; i++) {
+                try {
+                    return turned(build(turned(a, i * TURN), turned(b, i * TURN)), -i * TURN);
+                } catch {
+                    continue;
+                }
+            }
+            throw error;
+        }
     }
 
     private exactly<T>(what: string, build: () => T): T {
@@ -912,7 +938,8 @@ export class Solids {
         if (length === 0) return [];
         const turned = steps.slice(1).reduce((total, step, i) => total + angleBetween(step, steps[i]!), 0) || 1e-9;
         const radius = length / turned;
-        const widest = 2 * Math.acos(Math.max(-1, 1 - deflection / radius));
+        // None at all, for a straight spline
+        const widest = 2 * Math.acos(Math.max(-1, 1 - deflection / radius)) || angle;
         return this.samples(edge, Math.max(2, Math.ceil(turned / Math.min(angle, widest))));
     }
 

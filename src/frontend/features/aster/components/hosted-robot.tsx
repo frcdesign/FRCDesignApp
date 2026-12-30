@@ -1,4 +1,4 @@
-import { Button } from "@mantine/core";
+import { Button, Container } from "@mantine/core";
 import {
     ArrowClockwiseIcon,
     ArrowRightIcon,
@@ -17,9 +17,10 @@ import { Status } from "../../../lib/status";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
-import { ASTER_URL } from "../navigation";
+import { ASTER_URL, PROVEN_URL } from "../navigation";
 import { CompareVersions, ProposalChanges } from "./compare-versions";
 import { ProposalNotice } from "./proposal-notice";
+import { RobotMethods } from "./robot-methods";
 import { openShare } from "../open-modals";
 import {
     type ShownDocument,
@@ -105,6 +106,13 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                     )
                 }
             />
+        );
+    }
+    if (design.record) {
+        return (
+            <Container size="xl" py="xl">
+                <RobotMethods design={design} link={link} />
+            </Container>
         );
     }
     return (
@@ -233,6 +241,7 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             documents={documents}
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}
+            provenUrl={PROVEN_URL}
             comments={comments}
             versions={
                 onCompare && version !== undefined && version > 1

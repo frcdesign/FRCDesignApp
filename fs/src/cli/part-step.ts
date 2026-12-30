@@ -14,7 +14,7 @@ const FILE_SCHEMA = "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }')
 const PROTOCOL = "'international standard','automotive_design',2000,";
 
 /** Text as a STEP string: quotes and backslashes doubled, anything past ASCII as UTF-16 in hex. */
-function stepString(text: string): string {
+export function stepString(text: string): string {
     const escaped = text
         .replace(/['\\]/g, "$&$&")
         .replace(/[^ -~]+/g, (run) => `\\X2\\${Array.from({ length: run.length }, (_, i) => run.charCodeAt(i).toString(16).toUpperCase().padStart(4, "0")).join("")}\\X0\\`);
