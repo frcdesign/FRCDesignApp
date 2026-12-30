@@ -13,6 +13,7 @@ import {
     robotComments,
     workOnRobotComment
 } from "./app/robots.ts";
+import { listTopics, provenMethods } from "./app/proven.ts";
 import { agentSender, login, logout } from "./app/session.ts";
 import {
     deleteVersion,
@@ -45,6 +46,7 @@ import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
+import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -67,6 +69,7 @@ const USAGE = `Usage:
   parts assembly fix <file>
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
+  parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
   parts assembly bom <file>
@@ -135,7 +138,7 @@ function guideNamed(name: string | undefined): unknown {
             `There's no guide ${name}. There are: ${Object.keys(GUIDES).join(", ")}`
         );
     }
-    return GUIDES[name as GuideId];
+    return { ...GUIDES[name as GuideId], proven: topicsOfGuide(name) };
 }
 
 /** What an assembly is only measured for, which loads it faster. */
@@ -254,6 +257,11 @@ export async function command(
             return login(values.app);
         case "logout":
             return logout(values.app);
+        case "proven": {
+            const [topic] = rest;
+            if (topic === undefined) return listTopics();
+            return provenMethods(topic, () => agentSender(values.app));
+        }
         case "robots":
             return listRobots(agentSender(values.app));
         case "robot": {

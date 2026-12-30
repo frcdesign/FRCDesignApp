@@ -80,7 +80,23 @@ a robot or a proposal for one a design.
 - A proposal's files are among its robot's, so that merging copies none. A file is deleted
   only once no version of the robot or of any of its proposals needs it.
 - Merging a proposal resolves the comment that asked for it, since a person decided.
-- Deleting a robot deletes its proposals, files and comments. Its team can't be deleted before it.
+- A past robot is a robot with a record: the season it played in. Only one with a record has
+  proven methods, and it can have them with nothing published.
+- Only a person adds a method, on the website, one at a time or from a file. Each says what its
+  team would change, as well as why it worked.
+- A robot's record says when another team built it (`builtBy`). Its methods are then read from
+  its CAD, so people and agents are told they're not that team's words. Such a file is written
+  outside the repository, which is public, and nothing that reveals a team's CAD goes in it.
+- Another team's method is seen only while its robot is public and an admin of the main
+  library has approved it as it's written now. Changing it, or its robot's record, asks again.
+  A robot's own team and those admins see it before.
+- An agent is given a team's methods as that team's words, but for those read from CAD, and never one still to be approved,
+  whoever connected it, unless it's their own team's.
+- A picture chosen for a method is drawn again in the browser that sends it, so that where it was
+  taken doesn't go with it.
+- A topic's id is in urls and with every method, so it's never renamed
+  (`skill/src/assembly/topics.ts`).
+- Deleting a robot deletes its proposals, methods, files and comments. Its team can't be deleted before it.
 
 ## Decisions
 
@@ -127,3 +143,10 @@ a robot or a proposal for one a design.
   was given, since it answers them one at a time. That ends when it replies, or by itself
   after `WORKING_MINUTES`, as one that's stopped says nothing.
 - **An opening is counted for the team only from its members**, as any use is.
+- **A past robot needs no model.** Most teams' old robots are CAD in Onshape or elsewhere, and
+  a picture, a reason and a link are what the next team needs. A model published to it later
+  joins what's there.
+- **Methods are kept by topic, and guides name topics, not methods.** What's in the library
+  changes by the day, and the guides ship with the plugin.
+- **Approved by the library's admins.** Students read these as proven, from teams they don't
+  know, so somebody reads each one first.

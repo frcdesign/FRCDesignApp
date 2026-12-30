@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ModalsProvider } from "@mantine/modals";
-import { screen, within } from "@testing-library/react";
+import { modals, ModalsProvider } from "@mantine/modals";
+import {
+    act,
+    fireEvent,
+    screen,
+    waitFor,
+    within
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
     type AccessData,
@@ -32,6 +38,10 @@ import {
     Mechanism
 } from "../../../../../skill/src/assembly/motion.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type {
+    MethodsOut,
+    ProvenMethod
+} from "@backend/features/aster/methods-contract";
 import { compareScenes } from "../compare-scene";
 import { placeComments } from "../place-comments";
 import { withSafeLinks } from "../safe-links";
@@ -78,7 +88,12 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
 }));
 
 const { teamContextQueryKey } = await import("../../teams/queries");
-const { designQueryKey, designsQueryKey } = await import("../queries");
+const { designQueryKey, designsQueryKey, methodsQueryKey } =
+    await import("../queries");
+const { openMethodForm } = await import("../open-method-forms");
+const { MethodForm } = await import("./method-form");
+const { MethodLibrary } = await import("./method-library");
+const { RobotMethods } = await import("./robot-methods");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
@@ -186,6 +201,7 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     await userEvent.click(screen.getByTitle("Menu"));
     const items = await screen.findAllByRole("menuitem");
     expect(items.map(({ textContent }) => textContent)).toEqual([
+        "Proven methods",
         "Proposals",
         "Versions",
         "Share",
@@ -971,4 +987,183 @@ it("keeps only a published part's links to websites", () => {
         undefined,
         undefined
     ]);
+});
+
+describe("proven methods", () => {
+    const method: ProvenMethod = {
+        id: "m",
+        topic: "chain-tension",
+        title: "Sliding idler",
+        works: "Slots in both plates",
+        change: "Easier to reach",
+        robot: {
+            id: "one",
+            name: "Lockdown",
+            team: FIRST,
+            isPublic: true,
+            season: 2024
+        },
+        isApproved: false,
+        at: "2026-01-01T00:00:00.000Z"
+    };
+    const renderLibrary = (canApprove: boolean, robot = method.robot) => {
+        // Read again after a change, which another test's answers would break
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const queryClient = client();
+        queryClient.setQueryData<MethodsOut>(methodsQueryKey(undefined), {
+            methods: [{ ...method, robot }],
+            canApprove
+        });
+        renderWithProviders(
+            <MethodLibrary topic={undefined} onTopic={vi.fn()} />,
+            queryClient
+        );
+    };
+
+    it("say why each worked and what its team would change", () => {
+        renderLibrary(false);
+        screen.getByText("Slots in both plates");
+        screen.getByText("Easier to reach");
+        screen.getByText(/Lockdown · 2024 season/);
+        screen.getByText("In review");
+        expect(screen.queryByText("Approve")).toBeNull();
+    });
+
+    it("aren't passed off as the words of a team whose CAD they're from", () => {
+        renderLibrary(false, { ...method.robot, builtBy: 9999 });
+        screen.getByText("Read from CAD");
+        screen.getByText(new RegExp(`${FIRST.program} 9999 · Lockdown`));
+        screen.getByText("What it is");
+        screen.getByText("What to weigh");
+        expect(screen.queryByText("Why it worked")).toBeNull();
+    });
+
+    it("are added from a file, but for those already there", async () => {
+        mocks.apiGet.mockResolvedValue({
+            methods: [method],
+            canApprove: false
+        });
+        mocks.apiPost.mockResolvedValue({ methods: [], canApprove: false });
+        mocks.apiPut.mockResolvedValue({ methods: [], canApprove: false });
+        const { container } = renderWithProviders(
+            <RobotMethods
+                design={{
+                    ...robot("one"),
+                    record: { season: 2024 },
+                    documents: [
+                        {
+                            file: "Lift.yaml",
+                            name: "Lift",
+                            scene: "scene",
+                            report: "report"
+                        }
+                    ],
+                    canComment: true,
+                    manage: {}
+                }}
+                link={undefined}
+            />,
+            client()
+        );
+        const { topic, title, works, change } = method;
+        const written = { topic, title, works, change };
+        const added = { ...written, title: "Fixed spacing" };
+        const file = new File(
+            [
+                JSON.stringify({
+                    methods: [
+                        { ...written, works: "Reworded", file: "Lift.yaml" },
+                        { ...added, file: "Unpublished.yaml" }
+                    ]
+                })
+            ],
+            "methods.json",
+            { type: "application/json" }
+        );
+        await userEvent.upload(container.querySelector("input")!, file);
+        await waitFor(() => expect(mocks.apiPost).toHaveBeenCalledTimes(1));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/methods", {
+            body: added
+        });
+        // Its words are kept, and only the assembly it had none of is added
+        expect(mocks.apiPut).toHaveBeenCalledTimes(1);
+        expect(mocks.apiPut).toHaveBeenCalledWith("/designs/one/methods/m", {
+            body: { ...written, file: "Lift.yaml" }
+        });
+    });
+
+    it("are approved as they were read", async () => {
+        mocks.apiPost.mockResolvedValue(undefined);
+        renderLibrary(true);
+        await userEvent.click(screen.getByRole("button", { name: "Approve" }));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/methods/m/approval", {
+            body: { isApproved: true, at: method.at }
+        });
+    });
+
+    it("aren't saved without what the team would change", async () => {
+        mocks.apiPut.mockResolvedValue({ methods: [], canApprove: false });
+        renderWithProviders(
+            <MethodForm
+                designId="one"
+                record={method.robot}
+                documents={[]}
+                method={{ ...method, change: "" }}
+            />,
+            client()
+        );
+        const save = screen.getByRole("button", { name: "Save" });
+        expect(save.hasAttribute("disabled")).toBe(true);
+        await userEvent.type(screen.getByLabelText("What we'd change"), "Tabs");
+        await userEvent.click(save);
+        expect(mocks.apiPut).toHaveBeenCalledWith(
+            "/designs/one/methods/m",
+            expect.objectContaining({
+                body: expect.objectContaining({ change: "Tabs" }) as unknown
+            })
+        );
+    });
+
+    it("start empty after another is saved", async () => {
+        mocks.apiPost.mockResolvedValue({ methods: [], canApprove: false });
+        const Open = () => (
+            <button onClick={() => openMethodForm("one", { season: 2024 }, [])}>
+                Open
+            </button>
+        );
+        renderWithProviders(
+            <ModalsProvider>
+                <Open />
+            </ModalsProvider>,
+            client()
+        );
+        await userEvent.click(screen.getByText("Open"));
+        await userEvent.type(await screen.findByLabelText("Title"), "First");
+        act(() => modals.closeAll());
+        fireEvent.click(screen.getByText("Open"));
+        await waitFor(() =>
+            expect(screen.getByLabelText<HTMLInputElement>("Title").value).toBe(
+                ""
+            )
+        );
+    });
+
+    it("come from a robot marked as a past one when it's made", async () => {
+        mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "key" });
+        renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
+        await userEvent.type(screen.getByLabelText("Name"), "Lockdown");
+        await userEvent.click(screen.getByLabelText(/Past robot/));
+        const season = screen.getByLabelText("Season");
+        await userEvent.clear(season);
+        await userEvent.type(season, "2024");
+        await userEvent.click(screen.getByRole("button", { name: "Create" }));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs", {
+            body: {
+                teamId: TEAM.id,
+                name: "Lockdown",
+                record: { season: 2024 }
+            }
+        });
+        expect(mocks.openUploadKey).not.toHaveBeenCalled();
+    });
 });

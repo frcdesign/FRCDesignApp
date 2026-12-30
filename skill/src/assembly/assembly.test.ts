@@ -3096,6 +3096,23 @@ describe("driving an arm", () => {
         // Its sprocket isn't screwed to it
         expect(checks(runs()).sort()).toEqual(["arm-drive", "chain-run"]);
         expect(checks(tensioned)).toEqual(["arm-drive"]);
+        // 5 in apart they take 62 links, and at 5.1 they'd need part of one more
+        const severityAt = (away: number) =>
+            allOf(
+                load(
+                    {
+                        ...parts,
+                        Small: {
+                            ...sprocket,
+                            at: [0, away, 2],
+                            fixedTo: ["Base"]
+                        }
+                    },
+                    runs()
+                )
+            ).find(({ check }) => check === "chain-run")?.severity;
+        expect(severityAt(5)).toBe("consideration");
+        expect(severityAt(5.1)).toBe("warning");
         expect(() => load(parts, runs({ tensioner: "Idler" }))).toThrow(
             /The run Lift names Idler, which isn't a part/
         );
