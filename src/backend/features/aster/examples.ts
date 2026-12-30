@@ -1,4 +1,5 @@
 /** The example robots, which `scripts/aster-examples.ts` puts among the app's static files. */
+import { fetchAsset, readJsonAsset } from "../../lib/assets";
 import type { AppContext } from "../../lib/context";
 import { AccessLevel, isWithinAccessLevel } from "../auth/access-level";
 import { isSignedIn } from "../auth/request-auth";
@@ -14,13 +15,9 @@ import {
 import { filesOf } from "./files";
 import { publishedOf } from "./store";
 
-/** None in a build made without them, whose fallback answers with `index.html`. */
+/** None in a build made without them. */
 export async function getExamples(c: AppContext): Promise<DesignExample[]> {
-    const found = await fetchAsset(c, EXAMPLES_PATH);
-    const isJson = found.headers
-        .get("Content-Type")
-        ?.startsWith("application/json");
-    return found.ok && isJson ? found.json() : [];
+    return (await readJsonAsset<DesignExample[]>(c, EXAMPLES_PATH)) ?? [];
 }
 
 async function getExample(
@@ -74,8 +71,4 @@ export async function openExampleFile(
     if (!filesOf(example.manifest).has(hash)) return undefined;
     const found = await fetchAsset(c, exampleFilePath(hash));
     return found.ok ? (found.body ?? undefined) : undefined;
-}
-
-function fetchAsset(c: AppContext, path: string): Promise<Response> {
-    return c.env.ASSETS.fetch(new URL(path, c.req.url));
 }

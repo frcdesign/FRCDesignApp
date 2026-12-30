@@ -11,7 +11,12 @@ import { teamMembers, teams } from "../../db/schema";
 import { EventType } from "../analytics/usage";
 import { AccessLevel } from "../auth/access-level";
 import { Program, type TeamContextOut, TeamRole } from "../teams/contract";
-import { AGENT_KEY_DAYS, type AgentsOut } from "../agents/contract";
+import {
+    AGENT_KEY_DAYS,
+    type AgentsOut,
+    PLUGIN_MARKETPLACE_PATH,
+    PLUGIN_RELEASE_PATH
+} from "../agents/contract";
 import { agentKeys } from "../agents/schema";
 import {
     type AgentRobotsOut,
@@ -1715,5 +1720,32 @@ describe("a proven method", () => {
         expect(await asked()).toEqual([]);
         await decide((await listed(admin))[0]);
         expect(await asked()).toHaveLength(1);
+    });
+});
+
+it("lists the plugin for anyone to install, at the site they asked", async () => {
+    const list = () =>
+        createTestApp({}).request(
+            `https://app.test${PLUGIN_MARKETPLACE_PATH}`,
+            {},
+            env
+        );
+    expect((await list()).status).toBe(404);
+    assets[PLUGIN_RELEASE_PATH] = Response.json({ version: "abc" });
+    const listed = await list();
+    delete assets[PLUGIN_RELEASE_PATH];
+    // Installs hold these, so a change here strands them
+    expect(await listed.json()).toMatchObject({
+        name: "frcdesign",
+        plugins: [
+            {
+                name: "frcdesign",
+                version: "abc",
+                source: {
+                    source: "archive",
+                    url: "https://app.test/agent-plugin/frcdesign.zip"
+                }
+            }
+        ]
     });
 });
