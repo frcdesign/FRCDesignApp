@@ -1044,12 +1044,20 @@ describe("proven methods", () => {
             canApprove: false
         });
         mocks.apiPost.mockResolvedValue({ methods: [], canApprove: false });
+        mocks.apiPut.mockResolvedValue({ methods: [], canApprove: false });
         const { container } = renderWithProviders(
             <RobotMethods
                 design={{
                     ...robot("one"),
                     record: { season: 2024 },
-                    documents: [],
+                    documents: [
+                        {
+                            file: "Lift.yaml",
+                            name: "Lift",
+                            scene: "scene",
+                            report: "report"
+                        }
+                    ],
                     canComment: true,
                     manage: {}
                 }}
@@ -1061,7 +1069,14 @@ describe("proven methods", () => {
         const written = { topic, title, works, change };
         const added = { ...written, title: "Fixed spacing" };
         const file = new File(
-            [JSON.stringify({ methods: [written, added] })],
+            [
+                JSON.stringify({
+                    methods: [
+                        { ...written, works: "Reworded", file: "Lift.yaml" },
+                        { ...added, file: "Unpublished.yaml" }
+                    ]
+                })
+            ],
             "methods.json",
             { type: "application/json" }
         );
@@ -1069,6 +1084,11 @@ describe("proven methods", () => {
         await waitFor(() => expect(mocks.apiPost).toHaveBeenCalledTimes(1));
         expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/methods", {
             body: added
+        });
+        // Its words are kept, and only the assembly it had none of is added
+        expect(mocks.apiPut).toHaveBeenCalledTimes(1);
+        expect(mocks.apiPut).toHaveBeenCalledWith("/designs/one/methods/m", {
+            body: { ...written, file: "Lift.yaml" }
         });
     });
 

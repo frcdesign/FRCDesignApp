@@ -38,7 +38,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
     const { design, link } = props;
     const { id, team, record, documents, manage } = design;
     const methodsQuery = useRobotMethodsQuery(id, link);
-    const addFile = useAddMethodsMutation(id);
+    const addFile = useAddMethodsMutation(id, documents);
     const cadUrl = record?.cadUrl;
     if (!record) {
         return (

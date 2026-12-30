@@ -27,11 +27,12 @@ import type {
     UploadKeyOut,
     VersionNameIn
 } from "@backend/features/aster/contract";
-import type {
-    DesignRecord,
-    MethodApprovalIn,
-    MethodIn,
-    MethodsOut
+import {
+    KEEP_PICTURE,
+    type DesignRecord,
+    type MethodApprovalIn,
+    type MethodIn,
+    type MethodsOut
 } from "@backend/features/aster/methods-contract";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { needsReply } from "../../../../skill/src/assembly/comment.ts";
@@ -571,8 +572,14 @@ export function useSaveMethodMutation(designId: string) {
     });
 }
 
-/** Adds a file's methods one after another. Those already there, by title, are left, so a file can be added again. */
-export function useAddMethodsMutation(designId: string) {
+/**
+ * Adds a file's methods one after another, without any assembly that isn't published. Adding it
+ * again leaves those already there, by title, but for giving them an assembly published since.
+ */
+export function useAddMethodsMutation(
+    designId: string,
+    documents: { file: string }[]
+) {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: async (file: File) => {
@@ -580,10 +587,32 @@ export function useAddMethodsMutation(designId: string) {
             const path = toMethodsPath(designId);
             const { methods } = await apiGet<MethodsOut>(path);
             const titles = new Set(methods.map(({ title }) => title));
-            for (const body of added) {
-                if (titles.has(body.title)) continue;
-                titles.add(body.title);
-                await apiPost<MethodsOut>(path, { body });
+            const published = new Set(documents.map(({ file }) => file));
+            for (const { file: named, ...method } of added) {
+                const file = named && published.has(named) ? named : undefined;
+                if (!titles.has(method.title)) {
+                    titles.add(method.title);
+                    await apiPost<MethodsOut>(path, {
+                        body: { ...method, file }
+                    });
+                    continue;
+                }
+                const existing = methods.find(
+                    ({ title }) => title === method.title
+                );
+                if (!existing || existing.file || !file) continue;
+                const { id, topic, title, works, change, url } = existing;
+                await apiPut<MethodsOut>(`${path}/${id}`, {
+                    body: {
+                        topic,
+                        title,
+                        works,
+                        change,
+                        url,
+                        file,
+                        picture: existing.picture && KEEP_PICTURE
+                    }
+                });
             }
         },
         onError: (error) =>
