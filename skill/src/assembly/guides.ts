@@ -125,7 +125,7 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Run at least two ribs, from different sides, to each hole that isn't at the edge. On one rib, it bends with every load.",
             "Run ribs from hole to hole, or to the middle of an arc on the edge. Where that middle is somewhere odd, end one halfway along the arc, or square to a straight edge. Ribs that meet at a point with nothing there look wrong.",
             "Make triangles. A pocket with four sides leans over when it's pushed on, and one with three can't.",
-            "Tie each bearing to the screws around it, and to the bearings it's geared to. That's where the load goes. A rib that ends partway along a straight edge, by itself, only pushes on a weak spot.",
+            "Ask what each rib holds still. A truss's are placed so that no two holes move much against each other when one is pushed on, so take away any that wouldn't change that.",
             "Cut what's outside the holes before you pocket what's inside. It saves more weight, for less strength.",
             "Go by how the ribs look first, and the load second. Each rib divides two pockets. One too close to a wall or another rib only leaves a solid patch between them, so leave it out. Leave nothing much bigger than the rest.",
             "Run a belly pan's edges square to the frame, and cut square notches for the swerve modules.",
