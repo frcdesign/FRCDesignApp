@@ -9,7 +9,7 @@ import(path : "core/decals.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enums its feature's motors are of
-export import(path : "motors/libraryMotor.fs", version : "");
+export import(path : "swerves/moduleParts.fs", version : "");
 import(path : "swerves/swerveTables.gen.fs", version : "");
 Logo::import(path : "swerves/mk5nLogo.png", version : "");
 
@@ -36,8 +36,6 @@ const DRIVE_BUMP = 110 * degree;
 const STEER_BUMP = 113 * degree;
 
 const HOUSING_BLACK = color(0.16, 0.16, 0.17);
-const SCREW_BLACK = color(0.24, 0.24, 0.25);
-const TREAD_GRAY = color(0.31, 0.32, 0.33);
 const CAP_GRAY = color(0.66, 0.68, 0.7);
 const INSERT_BRASS = STANDARD_COLORS[StandardColor.DARK_YELLOW];
 
@@ -76,26 +74,14 @@ export function buildMk5n(context is Context, id is Id, definition is map)
     }
     opTransform(context, id + "place", { "bodies" : solidsOf(id), "transform" : PLACE });
 
-    var motors = {};
-    for (var name, each in {
-            "drive" : { "motor" : definition.driveMotor, "wiring" : definition.driveWiring, "center" : DRIVE, "bump" : DRIVE_BUMP },
-            "steer" : { "motor" : definition.steerMotor, "wiring" : definition.steerWiring, "center" : STEER, "bump" : STEER_BUMP }
-        })
-    {
-        if (each.motor == LibraryMotor.NONE)
+    const placed = function(center is array, bump is ValueWithUnits) returns map
         {
-            continue;
-        }
-        const bump = flipped ? -90 * degree - each.bump : each.bump;
-        const center = flipped ? [-each.center[1], -each.center[0]] : each.center;
-        motors[name] = {
-                "motor" : each.motor,
-                "wiring" : each.wiring,
-                "mounted" : true,
-                "place" : toWorld(coordSystem(PLACE * (vector(center[0], center[1], SEAT) * millimeter), vector(cos(bump), sin(bump), 0), Z_DIRECTION))
-            };
-        buildLibraryMotor(context, id + name, motors[name]);
-    }
+            return { "center" : flipped ? [-center[1], -center[0]] : center, "bump" : flipped ? -90 * degree - bump : bump, "seat" : SEAT };
+        };
+    const motors = buildModuleMotors(context, id, {
+                "drive" : mergeMaps(placed(DRIVE, DRIVE_BUMP), { "motor" : definition.driveMotor, "wiring" : definition.driveWiring }),
+                "steer" : mergeMaps(placed(STEER, STEER_BUMP), { "motor" : definition.steerMotor, "wiring" : definition.steerWiring })
+            }, PLACE);
 
     const origin = PLACE * (zeroVector(3) * meter);
     const holes = mountingHoles({
@@ -109,10 +95,7 @@ export function buildMk5n(context is Context, id is Id, definition is map)
             }, holes);
 
     const body = solidsOf(id);
-    for (var name, motor in motors)
-    {
-        printLibraryMotor(context, id + "print" + name, body, motor);
-    }
+    printModuleMotors(context, id, body, motors);
     const cap = PLACE * coordSystem(vector(CENTER[0], CENTER[1], CAP_TOP) * millimeter, X_DIRECTION, Z_DIRECTION);
     printFlat(context, id + "print" + "logo", body, cap.origin, Logo::BLOB_DATA, MK5N_LOGO, cap);
 }
@@ -221,8 +204,8 @@ function buildHousing(context is Context, id is Id, side is function, flipped is
 function buildSocketHeads(context is Context, id is Id, side is function, screws is array)
 {
     buildPiece(context, id, SCREW_BLACK, [
-                side(mapArray(screws, screw => turned(screw.at, Z_DIRECTION, [[0, screw.tip - screw.at[2]], [2.41, screw.tip - screw.at[2]], [2.41, -0.05], [3.96, -0.05], [3.96, 4.35], [3.5, 4.83], [0, 4.83]]))),
-                side(mapArray(screws, screw => hexSocket(screw.at, Z_DIRECTION, 3.97, 4.83, 2.98)))
+                side(mapArray(screws, screw => socketHead(screw.at, screw.tip))),
+                side(mapArray(screws, screw => socketHeadSocket(screw.at)))
             ], millimeter);
 }
 
@@ -374,18 +357,6 @@ function cutLPlatePockets(context is Context, id is Id, plate is Query, definiti
     const cut = above ? prism(Z_DIRECTION, outer - 6.4, outer + 1, legs) : prism(Z_DIRECTION, outer - 1, outer + 6.4, legs);
     buildPiece(context, id, LIGHT_GRAY, [[cut, acrossDiagonal(cut)]], millimeter);
     subtractSolids(context, id + "cut", plate, id);
-}
-
-// Cuts each of `solids` out of `body` in turn, as together they meet along edges
-function carve(context is Context, id is Id, body is Query, solids is array)
-{
-    for (var i, solid in solids)
-    {
-        const cutId = id + ("cut" ~ i);
-        buildPiece(context, cutId, LIGHT_GRAY, [[solid]], millimeter);
-        subtractSolids(context, cutId + "subtract", body, cutId);
-    }
-    colorFaces(context, body, LIGHT_GRAY);
 }
 
 // The outline a band pulled tight round `circles`, each [x, y, radius] on side A, takes
