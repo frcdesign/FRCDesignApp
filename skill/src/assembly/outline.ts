@@ -696,7 +696,7 @@ export function cornersOf(
 }
 
 /** How much farther than its nearest an edge can be from a hole and still look round about it. */
-export const NEARLY_ROUND = 1.12;
+export const NEARLY_ROUND = 1.16;
 /** Straight sides longer than this much of the way to the middle aren't a curve's. */
 const FLAT = 0.2;
 
@@ -1070,11 +1070,24 @@ export function squarePockets(plate: Ribbed & { spacing: number }): Point[][] {
             return at(along[0] + u, along[1] + v);
         });
     });
-    return between({ ...plate, tabs }, [...ribs, ...arms]);
+    const webs = holes.flatMap((a, i) =>
+        holes.slice(i + 1).flatMap((b) => {
+            const [own, other] = [a.radius + plate.tab, b.radius + plate.tab];
+            const gap = distance(a.center, b.center) - own - other;
+            if (gap <= 0 || gap > NOOK * plate.corner) return [];
+            return [strapped(a.center, b.center, Math.min(own, other))];
+        })
+    );
+    return between({ ...plate, tabs }, [...ribs, ...arms, ...webs]).filter(
+        (pocket) => isWorthCutting(pocket, plate.corner)
+    );
 }
 
-/** Pockets smaller than this many times their corner's square aren't worth cutting. */
+/** Pockets smaller than this many times their corner's square aren't worth cutting: in a pattern, a square two bits wide. */
 const SMALL_POCKET = 10;
+const SMALL_SQUARE = 16;
+/** Tabs closer together than this many times the corners are joined, and leave no nook between them. */
+const NOOK = 4;
 /** How near something is to being the same on both sides to be drawn so. */
 const MIRRORED = 1e-2;
 /** How much of a pocket straight sides can take, for each bump and for all of them. */
@@ -1235,6 +1248,14 @@ export function arcsOf(loop: readonly Point[]): Arc[] {
  */
 export function trussPockets(plate: Ribbed): Point[][] {
     return trussOf(plate).pockets;
+}
+
+/** Whether a cutout is bigger than a square twice as wide as a bit with this radius. */
+export function isWorthCutting(
+    pocket: readonly Point[],
+    radius: number
+): boolean {
+    return Math.abs(areaOf(pocket)) > SMALL_SQUARE * radius ** 2;
 }
 
 /** Where the ribs of a truss go, and what's cut out between them. */

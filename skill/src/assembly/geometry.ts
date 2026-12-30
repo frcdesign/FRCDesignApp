@@ -1,5 +1,15 @@
 import type { Solids } from "../../../fs/src/eval/solids.ts";
-import { add, dot, norm, scale, sub, type Vec3 } from "./frames.ts";
+import {
+    add,
+    directionFrom,
+    dot,
+    type Frame,
+    norm,
+    pointFrom,
+    scale,
+    sub,
+    type Vec3
+} from "./frames.ts";
 
 /** How far a part's triangles are from its surface at most, in millimeters. */
 const DEFLECTION = 0.02;
@@ -199,4 +209,49 @@ function coverage(faces: readonly RoundFace[]): number {
         }
     }
     return reached.size;
+}
+
+/** Several shapes as one, each where it is. */
+export function together(
+    shapes: readonly { geometry: Geometry; at: Frame }[]
+): Geometry {
+    const moveAll = (values: ArrayLike<number>, move: (value: Vec3) => Vec3) =>
+        Array.from({ length: values.length / 3 }, (_, i) =>
+            move([values[i * 3], values[i * 3 + 1], values[i * 3 + 2]])
+        ).flat();
+    const least: Vec3 = [Infinity, Infinity, Infinity];
+    const most: Vec3 = [-Infinity, -Infinity, -Infinity];
+    const triangles: number[] = [];
+    const normals: number[] = [];
+    for (const { geometry, at } of shapes) {
+        const { mesh } = geometry;
+        const points = moveAll(mesh.triangles, (point) => pointFrom(at, point));
+        points.forEach((value, i) => {
+            least[i % 3] = Math.min(least[i % 3], value);
+            most[i % 3] = Math.max(most[i % 3], value);
+            triangles.push(value);
+        });
+        for (const value of moveAll(mesh.normals, (normal) =>
+            directionFrom(at, normal)
+        )) {
+            normals.push(value);
+        }
+    }
+    const roundsOf = (pick: "holes" | "shanks") =>
+        shapes.flatMap(({ geometry, at }) =>
+            geometry[pick].map((round) => ({
+                ...round,
+                start: pointFrom(at, round.start),
+                end: pointFrom(at, round.end)
+            }))
+        );
+    return {
+        mesh: {
+            triangles: new Float64Array(triangles),
+            normals: new Float64Array(normals)
+        },
+        holes: roundsOf("holes"),
+        shanks: roundsOf("shanks"),
+        bounds: [least, most]
+    };
 }

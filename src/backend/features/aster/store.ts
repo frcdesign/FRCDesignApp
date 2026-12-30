@@ -170,8 +170,9 @@ export async function getOpenComments(
 export function publishedOf(
     manifest: DesignManifest
 ): NonNullable<DesignSummary["published"]> {
-    const { picture, parts, massGrams, isMassPartial, units } = manifest;
-    return { picture, parts, massGrams, isMassPartial, units };
+    const { picture, parts, massGrams, isMassPartial, units, isImported } =
+        manifest;
+    return { picture, parts, massGrams, isMassPartial, units, isImported };
 }
 
 export function toSummary(

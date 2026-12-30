@@ -150,6 +150,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   swapped by itself, since what its ends are on isn't in a STEP file.
 - **STEP both ways, not Onshape's API.** It works offline, for every CAD program, and takes none of
   anyone's API calls. What it costs is mates, configurations and part numbers.
+- **A device is known by its outline, and hardware by its exact shape.** CAD often has a block for a PDH or a motor, or an
+  assembly of its pieces, so those fit loosely (`Fitter`'s `isLoose`). A screw a little off is another screw.
 - **We write and take apart STEP's structure ourselves.** brepkit reads and writes solids, and places none. A file is
   indexed and read a part at a time, since a robot's is too large to take apart whole.
 - **Vendors' STEP is tidied before brepkit reads it** (`readable`). It takes a `#` in a name for a reference, and refuses a
@@ -157,6 +159,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An imported part is the library's when its name or part number is, and its shape fits.** Other CAD draws the same part in its
   own axes and detail, so the shape is fitted, not compared: a name alone would put a wrong part in, and shape alone would
   guess. One that doesn't fit stays as it was drawn.
+- **A hex spacer is the one thing known by shape alone**, since nothing else is a plain round with a hex through it, and CAD
+  names them by their length or not at all.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks.
 - **A motor is checked by its weight alone.** What holding something up takes is

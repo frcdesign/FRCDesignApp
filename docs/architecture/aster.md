@@ -14,7 +14,12 @@ a robot or a proposal for one a design.
 
 - The server never builds, draws or checks an assembly, or opens a published
   file. The command does all of it on the computer it runs on, and sends the
-  finished scenes, reports and picture, with the files they were made from.
+  finished scenes, reports and picture, with the files they were made from. For a
+  robot that's imported on the website, the browser does it, with the same code.
+- An imported robot says that it needs cleaning up until `imported` is taken out of its
+  file, which only happens in the files, by whoever cleaned it up. Until then the browser's reports say
+  it wasn't checked, and never that nothing was found.
+- An import adds its robot only once it's built, so one that fails leaves none behind.
 - Anyone signed in adds a robot of their own, and a member of a team
   ([teams.md](./teams.md)) adds one that's the team's. Its creator, while on the team, and the team's admins change it.
 - The example robots come with the app: `npm run build` makes them from the
@@ -125,6 +130,10 @@ a robot or a proposal for one a design.
 - **Published by a command.** What builds an assembly is the plugin that wrote it.
   An agent someone connected publishes as them. An upload key needs nobody signed
   in, so a team's CI can publish too.
+- **Imports are built in the browser.** A whole robot is over 100 MB of STEP and minutes of work, more than a Worker
+  has, and the plugin's importer already runs wherever brepkit does. `scripts/node-in-browser.ts` gives it the few of Node's modules it uses.
+- **From Onshape by its STEP export, not its API.** One call starts it, a few look whether it's done, and one downloads it,
+  however many parts there are. They're the person's own, so the looks are spaced further and further apart.
 - **Agents sign in through the website.** The person is already signed in
   there, and their team is known from it. The command shows a url and a
   code and ends, rather than waiting, since an agent only sees what a command

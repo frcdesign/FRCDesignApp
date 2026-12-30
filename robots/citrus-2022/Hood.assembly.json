@@ -23,13 +23,29 @@
       ]
     },
     "1 40625": {
-      "step": "step/1.40625.step",
-      "color": "#666b75",
-      "at": [
-        0,
-        0,
-        -29.97
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.4062 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.259138,
+            -8.830558,
+            6.129746
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748477,
+            0.321974099
+        ]
     },
     "1678 22 P 0905": {
       "step": "step/1678-22-P-0905.step",
@@ -56,7 +72,11 @@
         0,
         0,
         -29.97
-      ]
+    ],
+    "buy": {
+        "name": "130T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "1678 22 P 0901": {
       "step": "step/1678-22-P-0901.step",
@@ -77,22 +97,54 @@
       ]
     },
     "Middle Middle Replacement": {
-      "step": "step/Middle middle replacement.step",
-      "color": "#666b75",
-      "at": [
-        0,
-        0,
-        -29.97
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.0814 in",
+            "color": "666b75"
+        },
+        "at": [
+            4.184292,
+            -9.758908,
+            4.506928
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.946748477,
+            -0.321974099
+        ]
     },
     "Bottom Middle Replacement": {
-      "step": "step/bottom middle replacement.step",
-      "color": "#666b75",
-      "at": [
-        0,
-        0,
-        -29.97
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.0445 in",
+            "color": "666b75"
+        },
+        "at": [
+            4.127404,
+            -10.392581,
+            2.747665
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.658925623,
+            -0.752208098
+        ]
     },
     "1678 22 P 0909": {
       "step": "step/1678-22-P-0909.step",
@@ -104,13 +156,29 @@
       ]
     },
     "Top Right Middle Replacement": {
-      "step": "step/Top right middle replacement.step",
-      "color": "#666b75",
-      "at": [
-        0,
-        0,
-        -29.97
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.3582 in",
+            "color": "666b75"
+        },
+        "at": [
+            4.617352,
+            -8.830558,
+            6.129746
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748477,
+            0.321974099
+        ]
     },
     "Double 26t Pulley": {
       "step": "step/Double 26t Pulley.step",
@@ -122,23 +190,29 @@
       ]
     },
     "Part 1": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        -1.27709,
-        -10.39278,
-        2.74746
-      ],
-      "zAxis": [
-        0,
-        -0.6589234,
-        -0.75221004
-      ],
-      "xAxis": [
-        0,
-        -0.75221004,
-        0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            -0.66709,
+            -10.392513,
+            2.747569
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.194539377,
+            0.980894709
+        ]
     },
     "2477K22 Abrasion Resistant Roller": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -261,23 +335,29 @@
       ]
     },
     "Part 1 2": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        -0.02709,
-        -10.39278,
-        2.74746
-      ],
-      "zAxis": [
-        0,
-        -0.6589234,
-        -0.75221004
-      ],
-      "xAxis": [
-        0,
-        -0.75221004,
-        0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.58291,
+            -10.392513,
+            2.747569
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.194539377,
+            0.980894709
+        ]
     },
     "2477K22 Abrasion Resistant Roller 3": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -513,23 +593,29 @@
       ]
     },
     "1 25": {
-      "step": "step/1.25.step",
-      "color": "#666b75",
-      "at": [
-        1.85291,
-        -6.6794,
-        -1.51319
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.25 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.10291,
+            -9.758986,
+            4.506646
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.752208101,
+            0.65892562
+        ]
     },
     "20t 20dp Aluminum 1 2 Hex Bore Gear 217 2702": {
       "part": "gears/gear",
@@ -575,42 +661,54 @@
       ]
     },
     "1 523622": {
-      "step": "step/1.523622.step",
-      "color": "#666b75",
-      "at": [
-        -6.43795,
-        -6.09983,
-        -0.82092
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.5236 in",
+            "color": "666b75"
+        },
+        "at": [
+            -4.914339,
+            -8.830559,
+            6.129747
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748474,
+            0.32197411
+        ]
     },
     "1 523622 2": {
-      "step": "step/1.523622.step",
-      "color": "#666b75",
-      "at": [
-        -4.91433,
-        -6.09983,
-        -0.82092
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.5236 in",
+            "color": "666b75"
+        },
+        "at": [
+            -3.390719,
+            -8.830559,
+            6.129747
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748474,
+            0.32197411
+        ]
     },
     "2477K22 Abrasion Resistant Roller 6": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -651,61 +749,79 @@
       ]
     },
     "Part 1 3": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        -1.25709,
-        -8.83028,
-        6.12982
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            -0.64709,
+            -8.830547,
+            6.129711
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.194539377,
+            -0.980894709
+        ]
     },
     "Part 1 4": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        1.22291,
-        -10.39278,
-        2.74746
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        0,
-        -0.75221004,
-        0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.61291,
+            -10.392853,
+            2.747181
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.94674943,
+            -0.321971298
+        ]
     },
     "1 75": {
-      "step": "step/1.75.step",
-      "color": "#666b75",
-      "at": [
-        -5.38709,
-        -6.49133,
-        -3.98204
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.75 in",
+            "color": "666b75"
+        },
+        "at": [
+            -3.63709,
+            -10.393057,
+            2.747381
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748474,
+            0.32197411
+        ]
     },
     "45 T Belt": {
       "step": "step/45 t belt.step",
@@ -724,7 +840,11 @@
         1,
         0,
         0
-      ]
+    ],
+    "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "1 8 In Spacer 4": {
         "part": "shaftSpacers/spacer",
@@ -750,23 +870,32 @@
         ]
     },
     "Single 26t Pulley": {
-      "step": "step/Single 26t Pulley.step",
-      "color": "#4d4d4d",
-      "at": [
-        2.31914,
-        -8.83028,
-        6.12982
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "26",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.0169 in",
+            "flangeWidth": "0.0918 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            4.939711,
+            -8.830053,
+            6.129644
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.658897104,
+            -0.75223308
+        ]
     },
     "2477K22 Abrasion Resistant Roller 8": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -788,42 +917,54 @@
       ]
     },
     "Part 1 5": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        1.24291,
-        -8.83028,
-        6.12982
-      ],
-      "zAxis": [
-        0,
-        -0.6589234,
-        -0.75221004
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.63291,
+            -8.830207,
+            6.130099
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.94674943,
+            0.321971298
+        ]
     },
     "1 75 2": {
-      "step": "step/1.75.step",
-      "color": "#666b75",
-      "at": [
-        -5.36709,
-        -5.85774,
-        -2.22265
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.75 in",
+            "color": "666b75"
+        },
+        "at": [
+            -3.61709,
+            -9.759467,
+            4.506771
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748474,
+            0.32197411
+        ]
     },
     "1678 22 P 0906 3": {
       "step": "step/1678-22-P-0906.step",
@@ -864,23 +1005,32 @@
       ]
     },
     "Single 26t Pulley 2": {
-      "step": "step/Single 26t Pulley.step",
-      "color": "#4d4d4d",
-      "at": [
-        1.8292,
-        -10.39278,
-        2.74746
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customPulleys/customPulley",
+        "choices": {
+            "beltType": "_5_MM_HTD",
+            "teeth": "26",
+            "beltWidth": "_9_MM",
+            "flangeSize": "CUSTOM",
+            "flangeHeight": "0.0169 in",
+            "flangeWidth": "0.0918 in",
+            "boreType": "HEX_1_2_IN",
+            "color": "4d4d4d"
+        },
+        "at": [
+            4.449771,
+            -10.392553,
+            2.747284
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.658897104,
+            -0.75223308
+        ]
     },
     "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 3": {
       "part": "bearings/bearing",
@@ -1002,42 +1152,54 @@
       ]
     },
     "Part 1 6": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        1.24291,
-        -9.75919,
-        4.50685
-      ],
-      "zAxis": [
-        0,
-        -0.6589234,
-        -0.75221004
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.63291,
+            -9.759117,
+            4.507129
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.94674943,
+            0.321971298
+        ]
     },
     "1 75 3": {
-      "step": "step/1.75.step",
-      "color": "#666b75",
-      "at": [
-        -3.63709,
-        -6.49133,
-        -3.98204
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.75 in",
+            "color": "666b75"
+        },
+        "at": [
+            -1.88709,
+            -10.393057,
+            2.747381
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748474,
+            0.32197411
+        ]
     },
     "1678 22 P 0913 2": {
       "step": "step/1678-22-P-0913.step",
@@ -1059,23 +1221,29 @@
       ]
     },
     "Part 1 7": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        -0.00709,
-        -8.83028,
-        6.12982
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.60291,
+            -8.830547,
+            6.129711
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.194539377,
+            -0.980894709
+        ]
     },
     "217 8161 001 Rev2 2": {
       "step": "step/217-8161-001 Rev2.step",
@@ -1156,26 +1324,36 @@
         -1,
         0,
         0
-      ]
+    ],
+    "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+    }
     },
     "Part 1 8": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        -0.00709,
-        -9.75919,
-        4.50685
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            0.60291,
+            -9.759457,
+            4.506741
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.194539377,
+            -0.980894709
+        ]
     },
     "1 8 In Spacer 5": {
         "part": "shaftSpacers/spacer",
@@ -1220,42 +1398,54 @@
       ]
     },
     "Part 1 9": {
-      "step": "step/Part 1.step",
-      "color": "#666b75",
-      "at": [
-        -1.25709,
-        -9.75919,
-        4.50685
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.88 in",
+            "length": "1.22 in",
+            "color": "666b75"
+        },
+        "at": [
+            -0.64709,
+            -9.759457,
+            4.506741
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.194539377,
+            -0.980894709
+        ]
     },
     "1 75 4": {
-      "step": "step/1.75.step",
-      "color": "#666b75",
-      "at": [
-        -3.61709,
-        -5.85774,
-        -2.22265
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.75 in",
+            "color": "666b75"
+        },
+        "at": [
+            -1.86709,
+            -9.759467,
+            4.506771
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748474,
+            0.32197411
+        ]
     },
     "2477K22 Abrasion Resistant Roller 9": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -1340,23 +1530,29 @@
       ]
     },
     "1 523622 3": {
-      "step": "step/1.523622.step",
-      "color": "#666b75",
-      "at": [
-        -3.39071,
-        -6.09983,
-        -0.82092
-      ],
-      "zAxis": [
-        0,
-        0.6589234,
-        0.75221004
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.5236 in",
+            "color": "666b75"
+        },
+        "at": [
+            -1.867099,
+            -8.830559,
+            6.129747
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.946748474,
+            0.32197411
+        ]
     },
     "Thunderhex ID 1 125 OD Flanged Bearing 217 4006 8": {
       "part": "bearings/bearing",
@@ -1422,23 +1618,29 @@
       ]
     },
     "1 25 2": {
-      "step": "step/1.25.step",
-      "color": "#666b75",
-      "at": [
-        1.83291,
-        -16.41282,
-        -0.33233
-      ],
-      "zAxis": [
-        0,
-        0.75221004,
-        -0.6589234
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "customSpacers/customSpacer",
+        "choices": {
+            "boreType": "HEX_1_2_IN",
+            "fit": "NONE",
+            "outside": "0.75 in",
+            "length": "1.25 in",
+            "color": "666b75"
+        },
+        "at": [
+            3.08291,
+            -10.392984,
+            2.747256
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.65892562,
+            0.752208101
+        ]
     },
     "1 8 In Spacer 6": {
         "part": "shaftSpacers/spacer",

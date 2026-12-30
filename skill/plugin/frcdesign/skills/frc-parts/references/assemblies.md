@@ -24,6 +24,8 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly view <file> [--port N]`                  | A web page showing it in 3D on this computer, which follows each save               |
 | `assembly export <file> [--pose start]`            | One STEP file of the whole assembly, for Onshape or any other CAD program           |
 | `assembly import <STEP file> [--out DIR]`          | Assembly files from one, and which parts are the library's                          |
+| `assembly swaps <file> [--apply]`                  | Imported parts the library has: those that fit, and those a person has to choose    |
+| `assembly swap <file> <part> <library part>`       | Swaps one for the part you name, by its id and choices or its number                |
 | `assembly publish <file> --robot ID [--note TEXT]` | Makes it the newest version of a robot in Aster                                     |
 | `assembly comments <file> [--all]`                 | What people asked in `view`: words, parts, and any screenshots                      |
 | `assembly reply <file> <id> <text>`                | Your answer to a comment. `--on PART,PART`, `--option TEXT` and `--resolve` too     |
@@ -37,7 +39,8 @@ The person should be able to explain the robot to a judge when it's done, so do 
 leave the choices to them.
 
 1. Agree the limits with the person: frame perimeter, starting size and height, reach past the frame, and weight. Take
-   them from this season's game manual, never from memory, since they change every year.
+   them from this season's game manual, never from memory, since they change every year. Then ask how the robot folds up to
+   start a match, its starting configuration, before designing anything that reaches out: each mechanism needs a way back in.
 2. Start `assembly view` in the background, since it runs until stopped, and give the person its `url`.
 3. Use the fewest parts and least material that do the job, and keep what's heavy low. Before adding a part, see if one that's
    there can do its job.
@@ -109,6 +112,25 @@ writes a file for each assembly, and each part's shape in `step/`. SolidWorks an
 2. `show` it, so that they can see it's all there.
 3. If it's a robot, its origin is wherever the CAD had it. The limits need it in the middle of the frame, on the floor, with its front
    toward -Y. Make a file with it as one part, moved and turned to there.
+
+People import on Aster's website too, from a STEP file or an Onshape link. Those robots say "Needs cleanup" until someone
+does this and publishes: `robot pull` one, then start from step 2.
+
+**To clean one up,** swap its shapes for the library's parts. They're lighter to open, and have the mass, price and part
+number that a shape doesn't:
+
+1. `assembly swaps <file>` looks through it and every assembly inside. `fits` are the library's by name and shape. One with
+   `isOutline` was only a block of it, such as a simplified PDH, so its place is close, and not exact.
+2. Show the person `fits`, then add `--apply`. Each part keeps its name and place. Any in `left` has others mounted on it: do that one by hand.
+   With `isInPieces`, `parts` were loose pieces of one device, which takes their place. `belts` stay as drawn, and `--apply`
+   writes what to buy. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
+3. `maybe` are named like something in the library, but aren't its shape: an older version, another vendor's, or a part drawn
+   wrong. Ask the person which it is. Then `assembly swap <file> "<part>" <part number>` swaps it and every copy. When
+   it's in several pieces, name the rest with `--with "<part>"`, each on its own. When `isPlacedByShape` is false, it only knew where the middle was, so `show` it and turn it.
+4. `unknown` are mostly the team's own plates and prints. Ask what a few of the biggest are and name them. Look for one that's
+   bought with `find`.
+5. Take `"imported": true` out of the file once the person agrees it's clean. That's what clears "Needs cleanup" when it's
+   published, and every check runs from then on.
 
 **To make an import move,** work out its joints from its shape, and have the person confirm them:
 
@@ -360,6 +382,9 @@ always in millimeters and grams.
   assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
   piece, or an assembly of them, such as `"start": { "Intake/Coral": false }`.
+- `startingPose`: the pose that's the robot's **starting configuration**, how it's folded up when a match starts. It's `start`
+  without one. There, everything but the bumpers has to be inside the frame perimeter, and `startSize` and `startHeight` are
+  what the season allows. A screw's head can stick out up to 1/4 in.
 - `accept`: findings to leave out, by `check` and `parts`, each with a `why`. See "Answering what `check` finds".
 
 A robot's origin is the middle of its frame, on the floor, with its front toward -Y and its right toward +X. Give a drivetrain

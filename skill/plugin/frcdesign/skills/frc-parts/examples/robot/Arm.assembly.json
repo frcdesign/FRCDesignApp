@@ -115,7 +115,7 @@
             "material": "aluminum",
             "outline": {
                 "wall": 0.3,
-                "links": [["pivot", "sprocket", [0, 0, 2], "tube", "bolts"]]
+                "links": [["pivot", "sprocket", [0, 0, 2.41], "tube", "bolts"]]
             },
             "holes": {
                 "pivot": {

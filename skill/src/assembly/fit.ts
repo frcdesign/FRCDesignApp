@@ -19,6 +19,14 @@ import type { Geometry } from "./geometry.ts";
 const SAME_SIZE = 1;
 const SAME_SURFACE = 0.6;
 const SAME_VOLUME = 0.45;
+/** The same for a model that's only the part's outline, or one of a slightly older version. */
+const LOOSE_SIZE = 6;
+const LOOSE_SHARE = 0.14;
+const LOOSE_SURFACE = 3;
+const LOOSE_FAR = 8;
+/** An outline leaves out much of what's between a device's parts. */
+const LOOSE_MOST = 0.4;
+const FIELD_CELLS = 100;
 /** Near enough that no other way it could turn is worth trying. */
 const CLOSE = 0.15;
 /** How much of one has to be on the other. A gear's teeth can be anywhere around its bore. */
@@ -41,22 +49,25 @@ export interface Fit {
     volume: number;
 }
 
-/** Where other models of one part would go. */
+/** Where other models of one part would go. Loosely, for a device drawn as little more than its box. */
 export class Fitter {
     private readonly ways: Way[];
-    private readonly surface: Surface;
+    private readonly surface: Surface | Field;
     private readonly volume: number;
 
-    constructor(private readonly target: Geometry) {
+    constructor(
+        private readonly target: Geometry,
+        private readonly isLoose = false
+    ) {
         this.ways = waysOf(target);
-        this.surface = new Surface(target);
+        this.surface = isLoose ? new Field(target) : new Surface(target);
         this.volume = volumeOf(target);
     }
 
     fit(model: Geometry): Fit | undefined {
         const own = volumeOf(model);
         const volume = Math.abs(own - this.volume) / Math.max(own, this.volume);
-        if (volume > SAME_VOLUME) return undefined;
+        if (volume > SAME_VOLUME && !this.isLoose) return undefined;
         const ways = waysOf(model);
         const [z] = ways;
         if (!z) return undefined;
@@ -83,25 +94,54 @@ export class Fitter {
         const size = extentsIn(model, from);
         for (const to of this.turns(size.map(lengthOf))) {
             const extents = extentsIn(this.target, to);
-            if (!isNear(lengthOf(extents[1]), lengthOf(size[1]))) continue;
-            const at = within(
-                { ...to, origin: pointFrom(to, middleOf(extents)) },
-                inverse({ ...from, origin: pointFrom(from, middleOf(size)) })
-            );
-            const limit = best?.off ?? FAR;
-            if (this.surface.offOf(few, at) > limit * 1.5) continue;
-            const off = this.surface.offOf(points, at);
-            if (off < limit) best = { at, off, volume };
-            if (off < CLOSE) break;
+            if (!this.isNear(lengthOf(extents[1]), lengthOf(size[1]))) continue;
+            for (const [there, here] of this.meetings(extents, size)) {
+                const at = within(
+                    { ...to, origin: pointFrom(to, there) },
+                    inverse({ ...from, origin: pointFrom(from, here) })
+                );
+                const limit = best?.off ?? this.surface.far;
+                if (this.surface.offOf(few, at) > limit * 1.5) continue;
+                const off = this.surface.offOf(points, at);
+                if (off < limit) best = { at, off, volume };
+            }
+            if (best && best.off < CLOSE) break;
         }
         return best;
     }
 
+    /** Which point of each goes together: their middles, or loosely the middles of any two sides. */
+    private meetings(there: Extents, here: Extents): [Vec3, Vec3][] {
+        if (!this.isLoose) return [[middleOf(there), middleOf(here)]];
+        let found: [number[], number[]][] = [[[], []]];
+        for (const axis of [0, 1, 2]) {
+            const [a, b] = [there[axis], here[axis]];
+            const isSame = Math.abs(lengthOf(a) - lengthOf(b)) < 0.5;
+            found = (isSame ? [0.5] : [0.5, 0, 1]).flatMap((share) =>
+                found.map(([p, q]): [number[], number[]] => [
+                    [...p, a[0] + share * lengthOf(a)],
+                    [...q, b[0] + share * lengthOf(b)]
+                ])
+            );
+        }
+        return found as [Vec3, Vec3][];
+    }
+
+    private isNear(a: number, b: number): boolean {
+        const limit = this.isLoose
+            ? Math.max(
+                  SAME_SIZE,
+                  Math.min(LOOSE_SIZE, LOOSE_SHARE * Math.max(a, b))
+              )
+            : SAME_SIZE;
+        return Math.abs(a - b) < limit;
+    }
+
     /** Each way its own faces could be a model's X and Z, for one of this size. */
     private turns([x, , z]: number[]): Frame[] {
-        const across = this.ways.filter(({ length }) => isNear(length, x));
+        const across = this.ways.filter(({ length }) => this.isNear(length, x));
         return this.ways
-            .filter(({ length }) => isNear(length, z))
+            .filter(({ length }) => this.isNear(length, z))
             .flatMap((up) => {
                 const found = across
                     .filter(({ way }) => isAcross(way, up.way))
@@ -121,10 +161,11 @@ interface Way {
     length: number;
 }
 
-const isNear = (a: number, b: number) => Math.abs(a - b) < SAME_SIZE;
+type Extents = [number, number][];
+
 const isAcross = (a: Vec3, b: Vec3) => Math.abs(dot(a, b)) < 0.002;
 const lengthOf = ([low, high]: [number, number]) => high - low;
-const middleOf = (extents: [number, number][]) =>
+const middleOf = (extents: Extents) =>
     extents.map(([low, high]) => (low + high) / 2) as Vec3;
 
 function turned(z: Vec3, across = perpendicular(z)): Frame {
@@ -240,6 +281,8 @@ class Surface {
     private readonly cell: number;
     private readonly triangles: Float64Array;
 
+    readonly far = FAR;
+
     constructor({ mesh: { triangles }, bounds: [low, high] }: Geometry) {
         this.triangles = triangles;
         this.cell = Math.max(FAR / 2, norm(sub(high, low)) / 60);
@@ -272,11 +315,11 @@ class Surface {
 
     /** How far these points are from it on average once moved, or past any limit if too few are on it. */
     offOf(points: readonly Vec3[], at: Frame): number {
-        const off = points.map((point) => this.distance(pointFrom(at, point)));
-        const on = off.filter((each) => each < SAME_SURFACE).length;
-        return on < points.length * MOST
-            ? Infinity
-            : off.reduce((sum, each) => sum + each, 0) / off.length;
+        return averageOf(
+            points.map((point) => this.distance(pointFrom(at, point))),
+            SAME_SURFACE,
+            MOST
+        );
     }
 
     private distance(point: Vec3): number {
@@ -326,6 +369,114 @@ class Surface {
             to(0, cut(pv / vv)),
             to(1 - across, across)
         );
+    }
+}
+
+function averageOf(off: readonly number[], same: number, most: number): number {
+    const on = off.filter((each) => each < same).length;
+    return on < off.length * most
+        ? Infinity
+        : off.reduce((sum, each) => sum + each, 0) / off.length;
+}
+
+/** How far from a surface each small box of space is, which is rougher than its triangles and far quicker to ask. */
+class Field {
+    readonly far = LOOSE_FAR;
+    private readonly cell: number;
+    private readonly low: Vec3;
+    private readonly size: Vec3;
+    private readonly off: Float32Array;
+
+    constructor({ mesh: { triangles }, bounds: [low, high] }: Geometry) {
+        const span = sub(high, low);
+        this.cell = Math.max(0.5, Math.max(...span) / FIELD_CELLS);
+        this.low = low.map((each) => each - LOOSE_FAR) as Vec3;
+        this.size = span.map(
+            (each) => Math.ceil((each + 2 * LOOSE_FAR) / this.cell) + 1
+        ) as Vec3;
+        const [x, y, z] = this.size;
+        this.off = new Float32Array(x * y * z).fill(LOOSE_FAR);
+        for (let i = 0; i < triangles.length; i += 9) {
+            const [p, q, r] = [0, 3, 6].map(
+                (k): Vec3 => [
+                    triangles[i + k],
+                    triangles[i + k + 1],
+                    triangles[i + k + 2]
+                ]
+            );
+            const [u, v] = [sub(q, p), sub(r, p)];
+            const steps = Math.ceil(
+                Math.max(norm(u), norm(v), norm(sub(u, v))) / this.cell
+            );
+            for (let s = 0; s <= steps; s++) {
+                for (let t = 0; s + t <= steps; t++) {
+                    const point = p.map(
+                        (each, axis) =>
+                            each + (s * u[axis] + t * v[axis]) / (steps || 1)
+                    ) as Vec3;
+                    this.off[this.indexOf(point)!] = 0;
+                }
+            }
+        }
+        this.spread(1);
+        this.spread(-1);
+    }
+
+    offOf(points: readonly Vec3[], at: Frame): number {
+        return averageOf(
+            points.map((point) => {
+                const index = this.indexOf(pointFrom(at, point));
+                return index === undefined ? LOOSE_FAR : this.off[index];
+            }),
+            LOOSE_SURFACE,
+            LOOSE_MOST
+        );
+    }
+
+    private indexOf(point: Vec3): number | undefined {
+        const [x, y, z] = point.map((each, axis) =>
+            Math.floor((each - this.low[axis]) / this.cell)
+        );
+        const [a, b, c] = this.size;
+        if (x < 0 || y < 0 || z < 0 || x >= a || y >= b || z >= c) {
+            return undefined;
+        }
+        return x + a * (y + b * z);
+    }
+
+    /** Takes each box's distance on to those after it, one way through them all. */
+    private spread(way: 1 | -1): void {
+        const [a, b, c] = this.size;
+        const before = [-1, 0, 1]
+            .flatMap((z) =>
+                [-1, 0, 1].flatMap((y) =>
+                    [-1, 0, 1].map((x): Vec3 => [x, y, z])
+                )
+            )
+            .filter(([x, y, z]) => x + 3 * y + 9 * z < 0)
+            .map(([x, y, z]) => ({
+                x: x * way,
+                y: y * way,
+                z: z * way,
+                far: Math.hypot(x, y, z) * this.cell
+            }));
+        const count = a * b * c;
+        for (let n = 0; n < count; n++) {
+            const i = way === 1 ? n : count - 1 - n;
+            const x = i % a;
+            const y = Math.floor(i / a) % b;
+            const z = Math.floor(i / (a * b));
+            let least = this.off[i];
+            for (const step of before) {
+                const [p, q, r] = [x + step.x, y + step.y, z + step.z];
+                if (p < 0 || q < 0 || r < 0 || p >= a || q >= b || r >= c) {
+                    continue;
+                }
+                const next = this.off[p + a * (q + b * r)] + step.far;
+                if (next < least) least = next;
+            }
+            this.off[i] = least;
+        }
     }
 }
 

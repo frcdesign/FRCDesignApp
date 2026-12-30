@@ -1,0 +1,14 @@
+{
+    "extends": "./tsconfig.frontend.json",
+    "compilerOptions": {
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.import-worker.tsbuildinfo",
+        "lib": ["ES2024", "WebWorker"],
+        // The plugin's code, which it runs, is written for Node
+        "types": ["node"]
+    },
+    "include": [
+        "src/frontend/features/aster/import/import-worker.ts",
+        "src/frontend/asset-urls.d.ts"
+    ],
+    "exclude": []
+}

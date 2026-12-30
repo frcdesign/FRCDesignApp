@@ -43,13 +43,14 @@
       "step": "step/Part 17.step",
       "color": "#999999"
     },
-    "Bot Housing": {
-      "step": "step/Bot Housing.step",
-      "color": "#cad1ee"
-    },
     "Top Housing": {
-      "step": "step/Top Housing.step",
-      "color": "#cad1ee"
+        "part": "sensors/pigeon",
+        "choices": {},
+        "at": [
+            0.000011,
+            -0.004355,
+            1.756009
+        ]
     },
     "Part 19": {
       "step": "step/Part 19.step",
@@ -80,7 +81,11 @@
     },
     "Battery Connector Housing SB50": {
       "step": "step/Battery Connector Housing SB50.step",
-      "color": "#b11919"
+    "color": "#b11919",
+    "buy": {
+        "name": "SB50 Battery Connector",
+        "vendor": "Anderson Power"
+    }
     },
     "1678 23 P 0101": {
       "step": "step/1678-23-P-0101.step",

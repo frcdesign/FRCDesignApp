@@ -8,7 +8,9 @@ import {
     outsideBy,
     type Point
 } from "./footprint.ts";
-import type { Assembly } from "./load.ts";
+import type { Vec3 } from "./frames.ts";
+import { type Assembly, startingPoseOf } from "./load.ts";
+import { bumperFolders } from "./names.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import { byEntry, length, type World, worldsIn } from "./world.ts";
 
@@ -70,6 +72,68 @@ export function checkOutside(
     return outside;
 }
 
+/** What's past the frame perimeter in the starting configuration, but for the bumpers and what a screw's head sticks out. */
+export function checkStartingConfiguration(
+    assembly: Assembly,
+    start: readonly World[],
+    findings: Finding[]
+): void {
+    const { file } = assembly;
+    if (!file.limits?.frame) return;
+    const named = frameOutline(assembly);
+    const bumpers = bumperFolders(assembly);
+    const pose = startingPoseOf(file);
+    const robot = worldsIn(assembly, start, pose).filter(
+        ({ part }) => !bumpers.some((folder) => part.id.startsWith(folder))
+    );
+    const moving = new Set(
+        assembly.poses.flatMap((each) =>
+            worldsIn(assembly, start, each).flatMap((world, i) =>
+                world === start[i] ? [] : [world.part.id]
+            )
+        )
+    );
+    // The rules measure around whatever's fixed to the frame, so a plate flat on its outside is part of it
+    const frame = footprint([
+        ...named.map(([x, y]): Vec3 => [x, y, 0]),
+        ...robot
+            .filter(
+                (world) =>
+                    isPlateOrTube(world) &&
+                    !moving.has(world.part.id) &&
+                    isPast(named, world, 0.05) &&
+                    !isPast(named, world, AGAINST)
+            )
+            .flatMap(({ part, at }) => cornersAt(part.model.geometry.mesh, at))
+    ]);
+    const past = robot.filter((world) => isPast(frame, world, MINOR));
+    if (!past.length) return;
+    const reach = Math.max(
+        ...past.flatMap(({ part, at }) =>
+            cornersAt(part.model.geometry.mesh, at).map(([x, y]) =>
+                outsideBy(frame, [x, y])
+            )
+        )
+    );
+    const ids = [...new Set(past.map(({ part }) => part.entry.id))];
+    const others = ids.length > 3 ? ids.length - 2 : 0;
+    const what = others
+        ? `${ids.slice(0, 2).map(labelOf).join(", ")} and ${others} more parts`
+        : listed(ids);
+    findings.push({
+        check: "starting-configuration",
+        severity: "error",
+        parts: ids,
+        message: `${what} ${ids.length > 1 ? "are" : "is"} past the frame perimeter in the starting configuration.`,
+        fix: `Fold or slide in what's out, by ${length(reach, file.units)}. When a match starts, only the bumpers and small things, such as screw heads, can be past it.`,
+        inFile:
+            pose === "start"
+                ? "If it starts folded another way, make that a pose, and name it as startingPose"
+                : `startingPose is ${pose}`,
+        ...(pose === "start" ? {} : { pose })
+    });
+}
+
 function isPast(
     frame: readonly Point[],
     { part, at, box }: World,
@@ -88,6 +152,14 @@ function isPast(
     );
 }
 
+function isPlateOrTube({ part: { entry, model } }: World): boolean {
+    return (
+        "shape" in entry.entry &&
+        (entry.entry.shape === "plate" || entry.entry.shape === "tube") &&
+        model.part === undefined
+    );
+}
+
 /** Metal plates and tubes, but for a small one that only stiffens a bigger plastic one. */
 function checkStiff(
     out: readonly World[],
@@ -95,18 +167,14 @@ function checkStiff(
     findings: Finding[]
 ): void {
     const isMetal = ({ part }: World) => STIFF.test(part.model.material ?? "");
-    const isMade = ({ part: { entry, model } }: World) =>
-        "shape" in entry.entry &&
-        (entry.entry.shape === "plate" || entry.entry.shape === "tube") &&
-        model.part === undefined;
     const stiff = out.filter((world) => {
-        if (!isMade(world) || !isMetal(world)) return false;
+        if (!isPlateOrTube(world) || !isMetal(world)) return false;
         return !fastened.some(
             ({ held }) =>
                 held.includes(world) &&
                 held.some(
                     (other) =>
-                        isMade(other) &&
+                        isPlateOrTube(other) &&
                         !isMetal(other) &&
                         sizeOf(world) < sizeOf(other) * 0.7
                 )

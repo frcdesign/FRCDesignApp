@@ -12,6 +12,7 @@ export const RENUMBERED: Record<string, string[]> = {
     "217-3218": ["WCP-0188", "WCP-0137"],
     "217-3225": ["WCP-0563"],
     "217-3227": ["WCP-0564"],
+    "217-3239": ["WCP-0776"],
     "217-3337": ["WCP-0777"],
     "217-3489": ["R188ZZ"],
     "217-3574": ["WCP-0720", "WCP-0121"],
@@ -24,5 +25,7 @@ export const RENUMBERED: Record<string, string[]> = {
     "217-6915": ["WCP-0489"],
     "217-6916": ["WCP-0490"],
     "217-6917": ["WCP-0491"],
-    "217-6922": ["WCP-0495"]
+    "217-6922": ["WCP-0495"],
+    // Its bore was a stretch fit before
+    "wcp-0338": ["WCP-2089"]
 };

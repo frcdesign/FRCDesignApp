@@ -7,6 +7,7 @@ import { PartsError } from "../library.ts";
  */
 export type AssemblyFile = z.infer<typeof assemblyFile>;
 export type PartEntry = AssemblyFile["parts"][string];
+export type Bought = NonNullable<z.infer<typeof buy>>;
 export type Limits = NonNullable<AssemblyFile["limits"]>;
 export type Units = AssemblyFile["units"];
 export type Run = NonNullable<AssemblyFile["runs"]>[string];
@@ -712,7 +713,7 @@ const assemblyFile = z.strictObject({
             /** The parts whose outline is the frame perimeter; all of them without. */
             frame: z.array(z.string()).optional(),
             perimeter: positive.optional(),
-            /** The box it starts in: X, Y and Z, turned either way around Z. */
+            /** What it may be in its starting configuration: the box it starts in, X, Y and Z, turned either way around Z. */
             startSize: point3.optional(),
             startHeight: positive.optional(),
             /** The most it's ever past its frame perimeter, and tall. */
@@ -722,6 +723,8 @@ const assemblyFile = z.strictObject({
             massKg: positive.optional()
         })
         .optional(),
+    /** It's as another CAD program had it. Taken out once its parts are swapped and it's been gone through. */
+    imported: z.literal(true).optional(),
     parts: z.record(name, entry),
     /** Parts listed together, by what to call them. It moves and holds nothing. */
     folders: z.record(name, z.array(z.string()).min(1)).optional(),
@@ -735,6 +738,8 @@ const assemblyFile = z.strictObject({
             z.record(z.string(), z.union([z.number(), z.literal(false)]))
         )
         .optional(),
+    /** The pose a robot starts a match in, its starting configuration: `start` without. */
+    startingPose: poseName.optional(),
     /** Each chain or belt, by the sprockets or pulleys it's around. */
     runs: z.record(name, run).optional(),
     /** Each chain that holds wires between two parts as one slides past the other. */

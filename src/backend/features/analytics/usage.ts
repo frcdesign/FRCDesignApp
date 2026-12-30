@@ -34,6 +34,8 @@ export enum EventType {
     ASTER_OPEN = "aster_open",
     /** A robot published by the command, for whoever made its key. Not a use. */
     ASTER_PUBLISH = "aster_publish",
+    /** A robot first published from another CAD program's export, in place of ASTER_PUBLISH. Not a use. */
+    ASTER_IMPORT = "aster_import",
     /** A comment or a reply on a hosted robot, by a person or their AI agent. Not a use. */
     ASTER_COMMENT = "aster_comment",
     /** A hosted robot's version saved, restored or named. Not a use. */

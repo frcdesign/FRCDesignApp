@@ -135,7 +135,7 @@ export function showLoadingToast(message: string, id: string): string {
     });
 }
 
-export function showSuccessToast(message: string, id?: string): string {
+export function showSuccessToast(message: ReactNode, id?: string): string {
     return showStatusToast(Status.SUCCESS, message, { id });
 }
 
