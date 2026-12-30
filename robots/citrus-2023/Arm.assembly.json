@@ -14,7 +14,7 @@
       "Wrist": 35
     },
     "Climbing": {
-      "Outer Stage": -56,
+      "Outer Stage": -45,
       "Middle Stage": 3,
       "Wrist": -20
     },
@@ -39,7 +39,7 @@
         "type": "turn",
         "axis": "x",
         "range": [
-          -56,
+          -45,
           60
         ]
       }
@@ -97,6 +97,99 @@
         "range": [
           -120,
           100
+        ],
+        "limits": [
+          {
+            "while": {
+              "part": "Middle Stage",
+              "range": [
+                0,
+                1
+              ]
+            },
+            "range": [
+              -120,
+              15
+            ]
+          },
+          {
+            "while": {
+              "part": "Middle Stage",
+              "range": [
+                1,
+                2
+              ]
+            },
+            "range": [
+              -120,
+              25
+            ]
+          },
+          {
+            "while": {
+              "part": "Middle Stage",
+              "range": [
+                2,
+                3
+              ]
+            },
+            "range": [
+              -120,
+              45
+            ]
+          },
+          {
+            "while": {
+              "part": "Middle Stage",
+              "range": [
+                3,
+                4
+              ]
+            },
+            "range": [
+              -120,
+              75
+            ]
+          },
+          {
+            "while": {
+              "part": "Middle Stage",
+              "range": [
+                4,
+                5
+              ]
+            },
+            "range": [
+              -120,
+              90
+            ]
+          },
+          {
+            "while": {
+              "part": "Outer Stage",
+              "range": [
+                40,
+                56
+              ]
+            },
+            "range": [
+              -120,
+              65
+            ]
+          },
+          {
+            "while": {
+              "part": "Outer Stage",
+              "range": [
+                56,
+                60
+              ]
+            },
+            "range": [
+              -120,
+              45
+            ]
+          }
         ]
       }
     }

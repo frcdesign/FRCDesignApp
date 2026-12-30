@@ -164,14 +164,21 @@ function withMotion(
             movers: [
                 ...own.movers,
                 ...old.movers.map((mover): Mover => {
-                    const { id, follows } = mover;
+                    const { id, follows, limits } = mover;
                     return {
                         ...mover,
                         id: BEFORE + id,
                         follows: follows && {
                             ...follows,
                             mover: follows.mover + movers
-                        }
+                        },
+                        limits: limits?.map((limit) => ({
+                            ...limit,
+                            while: {
+                                ...limit.while,
+                                mover: limit.while.mover + movers
+                            }
+                        }))
                     };
                 })
             ],
