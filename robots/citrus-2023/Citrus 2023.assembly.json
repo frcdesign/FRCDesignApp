@@ -3,7 +3,12 @@
   "name": "Citrus 2023",
   "units": "in",
   "kind": "robot",
+  "startingPose": "Stowed",
   "poses": {
+    "Stowed": {
+      "Arm/Outer Stage": 45,
+      "Arm/Wrist": -115
+    },
     "Low": {
       "Arm/Outer Stage": 56,
       "Arm/Middle Stage": 3,

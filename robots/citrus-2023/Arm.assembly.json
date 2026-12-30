@@ -4,6 +4,10 @@
   "units": "in",
   "kind": "mechanism",
   "poses": {
+    "Stowed": {
+      "Outer Stage": 45,
+      "Wrist": -115
+    },
     "Low": {
       "Outer Stage": 56,
       "Middle Stage": 3,
@@ -91,7 +95,7 @@
         "type": "turn",
         "axis": "x",
         "range": [
-          -20,
+          -120,
           100
         ]
       }

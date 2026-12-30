@@ -3,6 +3,7 @@
   "name": "Citrus 2022",
   "units": "in",
   "kind": "robot",
+  "startingPose": "Stowed",
   "poses": {
     "Stowed": {
       "Intake/Crank": -26,
