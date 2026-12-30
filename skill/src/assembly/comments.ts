@@ -77,6 +77,7 @@ export function addComment(
         parts,
         drawnOn,
         pin,
+        tagged,
         pose,
         moved,
         view
@@ -98,6 +99,7 @@ export function addComment(
         parts,
         drawnOn,
         pin,
+        tagged,
         pose,
         moved,
         view,
@@ -186,6 +188,10 @@ export function commentsIn(
             ),
             parts: comment.parts.map((id) => folder + id),
             drawnOn: comment.drawnOn?.map((id) => folder + id),
+            tagged: comment.tagged?.map((each) => ({
+                ...each,
+                part: folder + each.part
+            })),
             moved:
                 comment.moved &&
                 Object.fromEntries(
@@ -263,7 +269,7 @@ export function checkParts(assembly: Assembly, parts: readonly string[]): void {
 
 function withId(path: string, id: string, comment: Saved): Comment {
     const { messages, status, type, detail } = comment;
-    const { parts, drawnOn, pin, pose, moved, view } = comment;
+    const { parts, drawnOn, pin, tagged, pose, moved, view } = comment;
     const hasPicture = picturePath(path, id) !== undefined;
     return {
         id,
@@ -273,6 +279,7 @@ function withId(path: string, id: string, comment: Saved): Comment {
         parts,
         drawnOn,
         pin,
+        tagged,
         pose,
         moved,
         view,

@@ -1,7 +1,9 @@
 import {
     Box3,
     BoxGeometry,
+    BufferAttribute,
     BufferGeometry,
+    DoubleSide,
     Group,
     Line,
     LineBasicMaterial,
@@ -23,6 +25,9 @@ import {
     WebGLRenderer,
     WebGLRenderTarget
 } from "three";
+import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
     type Frame,
@@ -36,7 +41,10 @@ import type {
     SceneModel,
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
-import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
+import type {
+    CommentView,
+    TaggedGeometry
+} from "../../../../skill/src/assembly/comment.ts";
 import {
     type Driver,
     framesOf,
@@ -58,6 +66,7 @@ import {
     type MouseControls,
     wheelZoomsInToward
 } from "./mouse-controls";
+import { type Drawn, findTagged, geometryAt } from "./tagged-geometry";
 import { threeColor } from "./three-color";
 import {
     CUBE_SIZE,
@@ -91,6 +100,10 @@ const FLAT = 0.15;
 const MOST_PULL = { slide: 100, turn: Math.PI / 12 };
 /** How close to a part's edge measures from it, in pixels. */
 const EDGE_REACH = 10;
+/** To tag one, which leaves room to tag the faces between. */
+const TAG_REACH = 6;
+/** How thick a tagged edge is drawn, in pixels. */
+const TAG_WIDTH = 4;
 /** The radius of what marks each end of what's measured, in pixels. */
 const RULER_END = 5;
 /** Too small to see, in millimeters or radians. */
@@ -123,6 +136,8 @@ export interface Shown {
     isFixed?: boolean;
     /** Whether a click measures from there rather than picks what's under it. */
     isMeasuring?: boolean;
+    /** Whether a click tags the edge or the face under it rather than picks its part. */
+    isTagging?: boolean;
     /** Those drawn in one color, unless they're selected. */
     tints?: ReadonlyMap<string, Tint>;
 }
@@ -158,6 +173,8 @@ export interface StageActions {
     onMove: (moved: Moved) => void;
     /** Where to measure from, in meters: the middle of a hole, a corner, or right there. */
     onMeasure?: (at: Vec3) => void;
+    /** What of a part to tag. */
+    onTag?: (tag: TaggedGeometry) => void;
 }
 
 /** A scene's packs, each once it has come. */
@@ -273,6 +290,10 @@ export class AssemblyStage {
     private goal = NOTHING_MOVES.start;
     private drag: Drag | undefined;
     private readout: HTMLElement | undefined;
+    private tags: readonly TaggedGeometry[] = [];
+    private readonly tagMarks: Mesh[] = [];
+    private readonly tagEdge: LineMaterial;
+    private readonly tagFace: MeshBasicMaterial;
     private pins: { pin: Pin; element: HTMLElement }[] = [];
     private mouse: MouseControls = DEFAULT_MOUSE_CONTROLS;
     private pressed:
@@ -323,6 +344,17 @@ export class AssemblyStage {
         };
         this.rulerLine = new LineBasicMaterial(seenThrough);
         this.rulerEnd = new MeshBasicMaterial(seenThrough);
+        this.tagEdge = new LineMaterial({
+            ...seenThrough,
+            linewidth: TAG_WIDTH
+        });
+        this.tagFace = new MeshBasicMaterial({
+            color: threeColor(colors.handle),
+            side: DoubleSide,
+            polygonOffset: true,
+            polygonOffsetFactor: -1,
+            polygonOffsetUnits: -1
+        });
         this.scene.add(this.guides.root, this.handles.root, this.ruler);
 
         this.controls = new OrbitControls(this.camera, canvas);
@@ -401,6 +433,7 @@ export class AssemblyStage {
             .filter(({ part }) => come.has(part.model))
             .forEach(this.dress);
         this.show(this.shown!);
+        this.showTags(this.tags);
     }
 
     /** Draws a part as its model now is. */
@@ -563,6 +596,37 @@ export class AssemblyStage {
         }
         this.ruler.traverse((child) => (child.renderOrder = 2));
         this.queue();
+    }
+
+    /** Marks edges and faces of parts, each where it is on the part as it's now drawn. */
+    showTags(tags: readonly TaggedGeometry[]): void {
+        this.tags = tags;
+        this.clearTags();
+        for (const { part: id, ...tag } of tags) {
+            const on = this.parts.find(({ part }) => part.id === id);
+            const body = on?.bodies[0];
+            const found = body && findTagged(tag, drawnOf(body));
+            if (!found) continue;
+            const mark = found.lines
+                ? new LineSegments2(
+                      new LineSegmentsGeometry().setPositions(found.lines),
+                      this.tagEdge
+                  )
+                : new Mesh(faceOf(found.triangles ?? []), this.tagFace);
+            mark.userData.isTag = true;
+            if (found.lines) mark.renderOrder = 2;
+            this.tagMarks.push(mark);
+            body.add(mark);
+        }
+        this.queue();
+    }
+
+    private clearTags(): void {
+        for (const mark of this.tagMarks) {
+            mark.removeFromParent();
+            mark.geometry.dispose();
+        }
+        this.tagMarks.length = 0;
     }
 
     private clearRuler(): void {
@@ -744,6 +808,9 @@ export class AssemblyStage {
         this.guides.dispose();
         this.handles.dispose();
         this.clearRuler();
+        this.clearTags();
+        this.tagFace.dispose();
+        this.tagEdge.dispose();
         this.rulerLine.dispose();
         this.rulerEnd.dispose();
         this.selectedFace.dispose();
@@ -1133,6 +1200,13 @@ export class AssemblyStage {
             if (hit) this.actions.onMeasure?.(this.measuredOn(hit));
             return;
         }
+        if (this.shown?.isTagging) {
+            const hit = this.hitAt(at.x, at.y);
+            // One link of an energy chain is no part of its own
+            const found = hit?.at && this.tagOn(hit);
+            if (found) this.actions.onTag?.({ part: hit.id, ...found.tag });
+            return;
+        }
         const isSecond =
             this.pressed?.isTouch &&
             before &&
@@ -1181,21 +1255,28 @@ export class AssemblyStage {
         );
     }
 
+    /** How close to an edge counts as on it, in meters. */
+    private edgeReach(pixels: number): number {
+        return (
+            this.metersPerPixel() *
+            (this.pressed?.isTouch ? HANDLE_TOUCH_REACH : pixels)
+        );
+    }
+
+    private tagOn({ body, point }: Hit) {
+        return geometryAt(
+            body.worldToLocal(point.clone()).toArray(),
+            drawnOf(body),
+            this.edgeReach(TAG_REACH)
+        );
+    }
+
     /** Where to measure from, for a click on a part. */
     private measuredOn({ body, point }: Hit): Vec3 {
-        const edges = body.children
-            .filter((child) => child instanceof LineSegments)
-            .map(
-                ({ geometry }) =>
-                    (geometry as BufferGeometry).getAttribute("position").array
-            );
-        const reach =
-            this.metersPerPixel() *
-            (this.pressed?.isTouch ? HANDLE_TOUCH_REACH : EDGE_REACH);
         const at = measuredAt(
             body.worldToLocal(point.clone()).toArray(),
-            edges[0] ?? [],
-            reach
+            edgesOf(body),
+            this.edgeReach(EDGE_REACH)
         );
         return body.localToWorld(new Vector3(...at)).toArray();
     }
@@ -1226,6 +1307,42 @@ export class AssemblyStage {
         const at = object.parent!.worldToLocal(point.clone()).toArray();
         return { id, at: isLink ? undefined : at, point, body: object.parent! };
     }
+}
+
+function faceOf(triangles: number[]): BufferGeometry {
+    const points = new BufferAttribute(new Float32Array(triangles), 3);
+    return new BufferGeometry().setAttribute("position", points);
+}
+
+/** A part's edges, two points to a piece. */
+function edgesOf(body: Object3D): ArrayLike<number> {
+    const lines = body.children.find((child) => child instanceof LineSegments);
+    const geometry = lines?.geometry as BufferGeometry | undefined;
+    return geometry?.getAttribute("position").array ?? [];
+}
+
+function drawnOf(body: Object3D): Drawn {
+    const faces = body.children.filter(
+        (child): child is Mesh<BufferGeometry> =>
+            child instanceof Mesh &&
+            !child.userData.isDecal &&
+            !child.userData.isTag
+    );
+    const each = faces.map(
+        ({ geometry }) =>
+            (geometry.index ? geometry.toNonIndexed() : geometry).getAttribute(
+                "position"
+            ).array
+    );
+    const triangles = new Float32Array(
+        each.reduce((sum, { length }) => sum + length, 0)
+    );
+    let at = 0;
+    for (const some of each) {
+        triangles.set(some, at);
+        at += some.length;
+    }
+    return { triangles, edges: edgesOf(body) };
 }
 
 /** Which ways are right and up, seen from a direction. */

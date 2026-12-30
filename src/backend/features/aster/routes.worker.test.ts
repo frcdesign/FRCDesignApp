@@ -1308,7 +1308,8 @@ describe("proposals", () => {
             file: "Robot.yaml",
             text: "Thicker",
             parts: ["Arm/Plate#2", "Base"],
-            pin: [0, 0, 1]
+            pin: [0, 0, 1],
+            tagged: [{ part: "Arm/Plate#2", kind: "face", at: [0, 0, 1] }]
         });
         const seen = async () => {
             const [{ file, parts, pin }] = await commentsFor("member", robot);
@@ -1328,6 +1329,8 @@ describe("proposals", () => {
         await merge("maker", id);
         const now = { ...was, parts: ["Lift/Rib#2", "Base"] };
         expect(await seen()).toEqual(now);
+        const [{ tagged }] = await commentsFor("member", robot);
+        expect(tagged?.[0].part).toBe("Lift/Rib#2");
 
         // What only an agent could tell goes back too
         const links = `agent/robots/${robot}/comment-links`;

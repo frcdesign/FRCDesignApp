@@ -35,6 +35,8 @@ import {
     wheelZoomsInToward
 } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
+import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
+import { type Drawn, findTagged, geometryAt } from "../tagged-geometry";
 import { DrawingEditor } from "./drawing-editor";
 import { MeasureWindow } from "./measure-window";
 
@@ -640,6 +642,72 @@ it("finds the parts a drawing is about", () => {
     ).toEqual(["Right"]);
     expect(under({ kind: "text", color, at: [10, 10], text: "Here" })).toEqual(
         []
+    );
+});
+
+it("tags an edge, a hole or a face, and finds each again once the part changes", () => {
+    /** A square plate with a hole drawn on its top, which is two triangles. */
+    const plate = (thick: number, hole: number): Drawn => {
+        const z = thick;
+        const corners: Vec3[] = [
+            [0, 0, z],
+            [0.1, 0, z],
+            [0.1, 0.1, z],
+            [0, 0.1, z]
+        ];
+        const [a, b, c, d] = corners;
+        const around = Array.from({ length: 24 }, (_, i): Vec3 => {
+            const angle = (i * Math.PI) / 12;
+            return [
+                0.05 + hole * Math.cos(angle),
+                0.05 + hole * Math.sin(angle),
+                z
+            ];
+        });
+        const loop = (points: Vec3[]) =>
+            points.flatMap((each, i) => [
+                ...each,
+                ...points[(i + 1) % points.length]
+            ]);
+        const side = [a, [0, 0, 0], b, b, [0, 0, 0], [0.1, 0, 0]];
+        return {
+            triangles: new Float32Array([a, b, c, a, c, d, ...side].flat(2)),
+            edges: [...loop(corners), ...loop(around)]
+        };
+    };
+    const before = plate(0.003, 0.005);
+    const after = plate(0.006, 0.006);
+    const tagged = (at: Vec3) => geometryAt(at, before, 0.001)!;
+
+    const hole = tagged([0.0551, 0.05, 0.003]).tag;
+    expect(hole.kind).toBe("circle");
+    expect(hole.radius).toBeCloseTo(0.005, 4);
+    expect(findTagged(hole, after)?.tag.radius).toBeCloseTo(0.006, 4);
+
+    const edge = tagged([0.03, 0.0004, 0.003]);
+    expect(edge.tag.kind).toBe("edge");
+    expect(edge.lines).toHaveLength(6);
+    expect(findTagged(edge.tag, after)?.tag.at[2]).toBeCloseTo(0.006, 5);
+
+    const hexagon = Array.from({ length: 6 }, (_, i): Vec3 => {
+        const angle = (i * Math.PI) / 3;
+        return [0.006 * Math.cos(angle), 0.006 * Math.sin(angle), 0];
+    });
+    const nut = {
+        triangles: new Float32Array(),
+        edges: hexagon.flatMap((each, i) => [...each, ...hexagon[(i + 1) % 6]])
+    };
+    const side = geometryAt([0.0055, 0.001, 0], nut, 0.001);
+    expect(side?.tag.kind).toBe("edge");
+    expect(side?.lines).toHaveLength(6);
+
+    const face = tagged([0.02, 0.03, 0.003]);
+    expect(face.tag).toMatchObject({ kind: "face", normal: [0, 0, 1] });
+    // All of the top, and none of the side past its edge
+    expect(face.triangles).toHaveLength(18);
+    expect(findTagged(face.tag, after)?.triangles).toHaveLength(18);
+    expect(findTagged(hole, { triangles: after.triangles, edges: [] })).toBe(
+        undefined
     );
 });
 
