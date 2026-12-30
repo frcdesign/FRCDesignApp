@@ -457,8 +457,10 @@ describe("a hosted robot", () => {
         expect(asked.at(-1)).toEqual([
             "POST",
             "agent/robots/bot/comments/one/working",
-            undefined
+            { isAgain: false }
         ]);
+        await run("robot", "work-on", "bot", "one", "--again");
+        expect(asked.at(-1)?.[2]).toEqual({ isAgain: true });
         await run("robot", "reply", "bot", "one", "1/4 in now", "--resolve");
         expect(asked.at(-1)).toEqual([
             "POST",

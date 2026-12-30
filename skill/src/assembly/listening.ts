@@ -10,6 +10,7 @@ import type { Assembly, Loader } from "./load.ts";
 
 /** Before trying again, once the app can't be reached. */
 const OFFLINE_MS = 10_000;
+const QUICK_MS = 1000;
 
 interface ListenOptions {
     /** What was seen up to, as an ISO time. */
@@ -34,6 +35,7 @@ export async function listen<T extends Pick<Comment, "messages">>(
     const limit = Number(minutes);
     if (!(limit > 0)) throw new PartsError("--minutes takes a number over 0");
     const end = Date.now() + limit * 60_000;
+    let hadNothing = false;
     for (;;) {
         const found = await look(from).catch(passing);
         if (found?.comments.length) {
@@ -50,10 +52,16 @@ export async function listen<T extends Pick<Comment, "messages">>(
                 next: `Nothing new. Listen again${after ? ` with --after ${after}` : ""} if the person still wants you to`
             };
         }
+        const asked = Date.now();
         await wait(from, left).catch(async (error: unknown) => {
             passing(error);
             await sleep(Math.min(OFFLINE_MS, left));
         });
+        // Told of something it doesn't find, which asking again at once won't change
+        if (hadNothing && Date.now() - asked < QUICK_MS) {
+            await sleep(Math.min(OFFLINE_MS, left));
+        }
+        hadNothing = true;
     }
 }
 
