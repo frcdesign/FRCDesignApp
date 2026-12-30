@@ -27,6 +27,7 @@ import {
 } from "./app/versions.ts";
 import { answerOf, listen, lookAt } from "./assembly/answering.ts";
 import { check, drives, sweep } from "./assembly/checks.ts";
+import type { ModelCache } from "./assembly/model-cache.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -122,6 +123,8 @@ export interface Installed {
     /** The page that shows an assembly. */
     viewerPage: () => string;
     loadKernel: () => Promise<void> | void;
+    /** Without, every part is built again. */
+    cache?: () => ModelCache;
     /** Checks assemblies in a thread of its own, so that the viewer isn't kept waiting. */
     checkApart?: () => (path: string) => Promise<Report>;
 }
@@ -208,7 +211,7 @@ function optionsOf(options: string[] | undefined) {
 /** What a command answers, as JSON. */
 export async function command(
     argv: readonly string[],
-    { library, viewerPage, loadKernel, checkApart }: Installed
+    { library, viewerPage, loadKernel, cache, checkApart }: Installed
 ): Promise<unknown> {
     const { values, positionals } = parse(argv);
     const [name, ...rest] = positionals;
@@ -408,7 +411,11 @@ export async function command(
             await Promise.all([loadKernel(), loadSandbox()]);
             const isDrawn = !MEASURING.includes(action);
             const isExact = action === "export";
-            const loader = new Loader(library, { isDrawn, isExact });
+            const loader = new Loader(library, {
+                isDrawn,
+                isExact,
+                cache: isDrawn ? undefined : cache?.()
+            });
             if (action === "import") {
                 return importStep(loader, library, path, {
                     out: values.out ?? ".",

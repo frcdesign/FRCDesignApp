@@ -68,6 +68,7 @@ import {
     blankOf
 } from "./shapes.ts";
 import { readable } from "./step-file.ts";
+import type { ModelCache } from "./model-cache.ts";
 import { length } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
@@ -254,6 +255,8 @@ interface LoaderOptions {
     isDrawn?: boolean;
     /** Whether it keeps each part's exact surfaces, which few need. */
     isExact?: boolean;
+    /** Parts built by earlier commands, without how they look. */
+    cache?: ModelCache;
 }
 
 /** Loads assemblies, keeping each part built for the next time one is read. */
@@ -264,13 +267,16 @@ export class Loader {
 
     private readonly isDrawn: boolean;
     private readonly isExact: boolean;
+    private readonly cache?: ModelCache;
 
     constructor(
         private readonly library: PartLibrary,
-        { isDrawn = true, isExact = false }: LoaderOptions = {}
+        { isDrawn = true, isExact = false, cache }: LoaderOptions = {}
     ) {
         this.isDrawn = isDrawn;
         this.isExact = isExact;
+        // It keeps only what a check needs
+        this.cache = isDrawn || isExact ? undefined : cache;
         this.evaluator = partEvaluator(library);
         this.operations = new Operations(this.evaluator);
     }
@@ -509,7 +515,11 @@ export class Loader {
     private kept(key: string, make: () => Model): Model {
         let model = this.models.get(key);
         if (model === undefined) {
-            model = make();
+            model = this.cache?.get(key);
+            if (model === undefined) {
+                model = make();
+                this.cache?.set(key, model);
+            }
             this.models.set(key, model);
         }
         return model;

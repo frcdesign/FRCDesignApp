@@ -1191,6 +1191,18 @@
             "parts": ["Top Plate"],
             "why": "Only the drive needs to reach back this far, and the intake's belt goes by between it and the arm",
             "state": "5eca5b73"
+        },
+        {
+            "check": "lookalike",
+            "parts": ["Left Upper End Strip", "Left Upper Middle Strip"],
+            "why": "Its screws only drop through the strips with drilled holes, so a wrong one is found right away",
+            "state": "45f8632a"
+        },
+        {
+            "check": "wrong-way",
+            "parts": ["Left Upper Middle Strip", "Right Upper Middle Strip"],
+            "why": "The long screws only go in with the drilled holes on top",
+            "state": "09aaf276"
         }
     ]
 }

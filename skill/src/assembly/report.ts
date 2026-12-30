@@ -26,6 +26,7 @@ export const CHECK_IDS = [
     "hole-size",
     "imu",
     "long-shaft",
+    "lookalike",
     "loose-nut",
     "loose-part",
     "loose-plug",
@@ -78,7 +79,8 @@ export const CHECK_IDS = [
     "uneven-sides",
     "upright-electronics",
     "wire-room",
-    "wiring"
+    "wiring",
+    "wrong-way"
 ] as const;
 export type CheckId = (typeof CHECK_IDS)[number];
 /** One of ours, or a team's own by its file's name. */
