@@ -1,5 +1,6 @@
 /** The app's one WebSocket to the server's pushes. Reconnects with backoff; `push-sync.ts` catches up after. */
 import {
+    PUSH_DESIGN_PARAM,
     PUSH_LIBRARY_PARAM,
     PUSH_ROUTE,
     PUSH_WORKSPACE_PARAM,
@@ -7,11 +8,12 @@ import {
 } from "@backend/features/push/contract";
 import type { LibraryId } from "@backend/features/library/library-id";
 
-/** What the socket is tagged with: the library shown, and the workspace the
- * app was launched in, if any. */
+/** What the socket is tagged with: the library shown and the workspace the
+ * app was launched in, or the hosted robot shown. */
 export interface PushScope {
-    libraryId: LibraryId;
+    libraryId?: LibraryId;
     workspaceKey?: string;
+    designId?: string;
 }
 
 type MessageListener = (message: PushMessage) => void;
@@ -39,7 +41,12 @@ function setConnected(next: boolean): void {
 function pushUrl(scope: PushScope): string {
     const url = new URL("/api" + PUSH_ROUTE, window.location.href);
     url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-    url.searchParams.set(PUSH_LIBRARY_PARAM, scope.libraryId);
+    if (scope.libraryId) {
+        url.searchParams.set(PUSH_LIBRARY_PARAM, scope.libraryId);
+    }
+    if (scope.designId) {
+        url.searchParams.set(PUSH_DESIGN_PARAM, scope.designId);
+    }
     if (scope.workspaceKey) {
         url.searchParams.set(PUSH_WORKSPACE_PARAM, scope.workspaceKey);
     }

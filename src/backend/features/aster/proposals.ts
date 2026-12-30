@@ -8,7 +8,7 @@ import {
     handledError
 } from "../../lib/api-error";
 import { sha256Hex } from "../../lib/sha256";
-import { getComment } from "./comments";
+import { getComment, relinkComments } from "./comments";
 import {
     MAX_DESIGN_PROPOSALS,
     type NewProposalIn,
@@ -33,6 +33,7 @@ import {
     findVersion,
     getVersion,
     newerThan,
+    renamesSince,
     type VersionRow
 } from "./versions";
 
@@ -260,14 +261,18 @@ export async function mergeProposal(
         throw behindError();
     }
     const { manifest, source, files } = merged;
+    const renames = await renamesSince(db, design.id, FIRST);
     const mergedVersion = await addVersion(db, robot.id, {
         manifest,
         source,
         files,
         name: design.name,
         note: proposal.description,
-        userId
+        userId,
+        comments: proposal.commentId ? [proposal.commentId] : undefined,
+        renames
     });
+    await relinkComments(db, robot.id, renames);
     const decide = db
         .update(designProposals)
         .set({ status: "merged", mergedVersion })

@@ -14,6 +14,7 @@ import type {
     NewComment,
     ReplyExtras
 } from "../../../../skill/src/assembly/comment.ts";
+import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { teams } from "../../db/schema";
 import type { ProposalStatus, DesignManifest, DesignSource } from "./contract";
@@ -91,6 +92,12 @@ export const designVersions = sqliteTable(
             .notNull(),
         // Null for one published before these were kept.
         source: text("source", { mode: "json" }).$type<DesignSource>(),
+        // "ai" where an agent published it.
+        by: text("by").$type<Author>(),
+        // Which of the robot's it answers, by id.
+        comments: text("comments", { mode: "json" }).$type<string[]>(),
+        // What's called something else since the version before.
+        renames: text("renames", { mode: "json" }).$type<Rename[]>(),
         // Every stored file it needs, by hash, its source's included.
         files: text("files", { mode: "json" }).$type<string[]>().notNull()
     },

@@ -2,12 +2,17 @@
 
 export type Author = "team" | "ai";
 
-/** What a comment is after: a change to the design, an answer, a decision nobody has made yet, or an idea modeled to look at. */
+/**
+ * What a comment is after: whatever suits it, a change to the design, an answer, a decision nobody has made yet, an idea
+ * modeled to look at, or nothing.
+ */
 export const COMMENT_TYPES = [
+    "auto",
     "change",
     "question",
     "idea",
-    "proposal"
+    "proposal",
+    "note"
 ] as const;
 export type CommentType = (typeof COMMENT_TYPES)[number];
 
@@ -45,7 +50,7 @@ export interface CommentView {
 
 export interface NewComment {
     text: string;
-    /** A change without. */
+    /** `auto` without. */
     type?: CommentType;
     /** What a proposal asks for. */
     detail?: ProposalDetail;
@@ -79,12 +84,14 @@ export interface PlacedComment extends Comment {
     file: string;
 }
 
-/** Whether it's the AI's turn: the team wrote last, and it's still open. */
+/** Whether it's the AI's turn: the team wrote last, it's still open, and it isn't a note they left themselves. */
 export function needsReply({
     status,
+    type,
     messages
-}: Pick<Comment, "status" | "messages">): boolean {
-    return status === "open" && messages.at(-1)?.by === "team";
+}: Pick<Comment, "status" | "type" | "messages">): boolean {
+    const isNote = type === "note" && messages[0].by === "team";
+    return status === "open" && !isNote && messages.at(-1)?.by === "team";
 }
 
 /** How long an AI is taken to be on a comment once it says so, since one that stops says nothing. */
@@ -98,8 +105,8 @@ export const NOT_OPEN = "That comment is resolved.";
 
 /** Whether only the team can resolve it, since whoever asked decides if they understand, or what to do. */
 export function isTeamsToResolve(type: CommentType, askedBy: Author): boolean {
-    return type !== "change" && askedBy === "team";
+    return type !== "auto" && type !== "change" && askedBy === "team";
 }
 
 export const TEAMS_TO_RESOLVE =
-    "Only the team resolves its own questions, ideas and proposals. Reply, and leave it open.";
+    "Only the team resolves its own questions, ideas, proposals and notes. Reply, and leave it open.";
