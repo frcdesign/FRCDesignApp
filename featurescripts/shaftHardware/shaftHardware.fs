@@ -16,6 +16,8 @@ import(path : "pulleys/pulleyBody.fs", version : "");
 import(path : "released/belt/robotBeltCommon.fs", version : "");
 import(path : "released/belt/robotPulleyCommon.fs", version : "");
 import(path : "released/shaft/robotShaftCommon.fs", version : "");
+// MAX_SPLINE_HOLE
+import(path : "released/splineProfile/splineProfiles.gen.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "shaftHardware/shaftHardwareTables.gen.fs", version : "");
 
@@ -27,7 +29,7 @@ export import(path : "shaftHardware/shaftHardwareTables.gen.fs", version : "");
  * through a box tube mount (see `buildTubeMount`).
  */
 annotation { "Feature Type Name" : "Shaft hub",
-        "Feature Type Description" : "A shaft hub or roller sleeve." ~ CREDIT }
+        "Feature Type Description" : "A hub that bolts a wheel, gear or sprocket to a shaft." ~ CREDIT }
 export const libraryShaftHub = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -46,6 +48,39 @@ export const libraryShaftHub = defineFeature(function(context is Context, id is 
         annotation { "Name" : "Outside", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.outside is HubOutside;
 
+        annotation { "Name" : "Holes", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.holes is HubHoles;
+    }
+    {
+        const chosen = chosenPart(SHAFT_HUBS, definition, ["vendor", "hubType", "material", "bore", "outside", "holes"]);
+        const hub = chosen.made;
+        const body = chosen.definition.hubType == HubType.MOTIONX ?
+            buildHub(context, id + "hub", hub, chosen.definition.bore, chosen.definition.outside) :
+            buildSteppedHub(context, id + "hub", hub, chosen.definition.bore);
+        addEndConnectors(context, id, body, 0 * meter, -hub.length, hub.top ?? hub.flangeWidth);
+        finishPart(context, id, body, hub);
+    });
+
+annotation { "Feature Type Name" : "Roller hub",
+        "Feature Type Description" : "A roller hub, stub roller hub or roller sleeve." ~ CREDIT }
+export const libraryRollerHub = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is ShaftHardwareVendor;
+
+        annotation { "Name" : "Type", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.hubType is RollerHubType;
+
+        annotation { "Name" : "Material", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.material is HubMaterial;
+
+        annotation { "Name" : "Bore", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.bore is HubBore;
+
+        annotation { "Name" : "Outside", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.outside is HubOutside;
+
         annotation { "Name" : "Other end", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.end is HubEnd;
 
@@ -53,9 +88,9 @@ export const libraryShaftHub = defineFeature(function(context is Context, id is 
         definition.holes is HubHoles;
     }
     {
-        const chosen = chosenPart(SHAFT_HUBS, definition, ["vendor", "hubType", "material", "bore", "outside", "end", "holes"]);
+        const chosen = chosenPart(ROLLER_HUBS, definition, ["vendor", "hubType", "material", "bore", "outside", "end", "holes"]);
         const hub = chosen.made;
-        const body = chosen.definition.hubType == HubType.STUB_ROLLER ?
+        const body = chosen.definition.hubType == RollerHubType.STUB_ROLLER ?
             buildStubHub(context, id + "hub", hub, chosen.definition.outside) :
             buildHub(context, id + "hub", hub, chosen.definition.bore, chosen.definition.outside);
         addEndConnectors(context, id, body, 0 * meter, -hub.length, hub.top ?? hub.flangeWidth + (hub.ringHeight ?? 0 * meter));
@@ -385,6 +420,112 @@ function buildHub(context is Context, id is Id, hub is map, bore is HubBore, out
 
 const HEX_1_WIDTH = 0.999 * inch;
 
+/**
+ * A hub joined from its flange, above the origin, and what's along its axis either side of it: its `steps`, and a
+ * MAXHub's spline.
+ */
+function buildSteppedHub(context is Context, id is Id, hub is map, bore is HubBore) returns Query
+{
+    const body = prism(context, id + "flange", XY_PLANE, hub.flangeWidth, function(sketch is Sketch)
+        {
+            if (hub.lobeDiameter != undefined)
+            {
+                skLobedFlange(sketch, hub);
+            }
+            else
+            {
+                skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : hub.flangeDiameter / 2 });
+            }
+        });
+    var pieces = [body];
+    if (hub.splineBottom != undefined)
+    {
+        const base = plane(hub.splineBottom * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+        pieces = append(pieces, prism(context, id + "spline", base, hub.splineTop - hub.splineBottom, function(sketch is Sketch)
+                {
+                    skDataArray(sketch, "outside", { "sketchDataArray" : MAX_SPLINE_HOLE });
+                }));
+    }
+    pieces = concatenateArrays([pieces, stepTools(context, id + "steps", hub.steps ?? [])]);
+    if (size(pieces) > 1)
+    {
+        opBoolean(context, id + "union", { "tools" : qUnion(pieces), "operationType" : BooleanOperationType.UNION });
+    }
+
+    const bottom = plane(-(hub.length + OVERRUN) * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    const through = hub.length + (hub.top ?? hub.flangeWidth) + 2 * OVERRUN;
+    var cuts = stepTools(context, id + "seats", hub.seats ?? []);
+    if (hub.bore != undefined)
+    {
+        cuts = append(cuts, hubBoreTool(context, id + "bore", hub, bore));
+    }
+    cuts = append(cuts, holeTools(context, id + "holes", bottom, through, hub.holes));
+    if (hub.counterboreDiameter != undefined)
+    {
+        const base = plane((hub.top - hub.counterboreDepth) * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+        cuts = append(cuts, circleTools(context, id + "counterbores", base, hub.counterboreDepth + OVERRUN,
+                    filter(hub.holes, holes => !holes.tapped), hub.counterboreDiameter));
+    }
+    subtract(context, id + "cut", body, qUnion(cuts));
+
+    // Bolts go through a bolt circle hub's flange, and a MAXHub's whole length
+    const markBase = hub.splineBottom == undefined ? XY_PLANE : plane(hub.splineBottom * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    const markLength = hub.flangeWidth - markBase.origin[2];
+    for (var i, group in hub.holes)
+    {
+        const length = hub.counterboreDiameter == undefined || group.tapped ? markLength : hub.top - hub.counterboreDepth - markBase.origin[2];
+        markHoles(context, id + ("mark" ~ i), body, markBase, length, [group]);
+    }
+    return body;
+}
+
+/** A cylinder about Z for each of `steps`. */
+function stepTools(context is Context, id is Id, steps is array) returns array
+{
+    var tools = [];
+    for (var i, step in steps)
+    {
+        tools = append(tools, cylinder(context, id + i, plane(step[1] * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), step[2] - step[1], step[0]));
+    }
+    return tools;
+}
+
+/** A round flange with a lobe round each of its holes, filleted into it. */
+function skLobedFlange(sketch is Sketch, hub is map)
+{
+    const group = hub.holes[0];
+    const radius = hub.flangeDiameter / 2;
+    const lobe = hub.lobeDiameter / 2;
+    const out = group.circle / 2;
+    const fillet = hub.lobeFillet;
+    // The angle at the axis between a lobe and its fillets' centers
+    const between = acos((out ^ 2 + (radius + fillet) ^ 2 - (lobe + fillet) ^ 2) / (2 * out * (radius + fillet)));
+    const count = size(group.angles);
+    const toward = angle => vector(cos(angle), sin(angle));
+    for (var i, degrees in group.angles)
+    {
+        const angle = degrees * degree;
+        const center = out * toward(angle);
+        var ends = [];
+        for (var side in [-1, 1])
+        {
+            const filletCenter = (radius + fillet) * toward(angle + side * between);
+            const onRim = radius * toward(angle + side * between);
+            const onLobe = center + lobe * normalize(filletCenter - center);
+            const middle = filletCenter + fillet * normalize(normalize(onRim - filletCenter) + normalize(onLobe - filletCenter));
+            skArc(sketch, "fillet" ~ i ~ "x" ~ side, { "start" : onRim, "mid" : middle, "end" : onLobe });
+            ends = append(ends, onLobe);
+        }
+        skArc(sketch, "lobe" ~ i, { "start" : ends[0], "mid" : (out + lobe) * toward(angle), "end" : ends[1] });
+        const step = 360 * degree / count;
+        skArc(sketch, "rim" ~ i, {
+                    "start" : radius * toward(angle + between),
+                    "mid" : radius * toward(angle + step / 2),
+                    "end" : radius * toward(angle + step - between)
+                });
+    }
+}
+
 /** A hub's bore, its hex turned 30 degrees from the hub's outside. */
 function hubBoreTool(context is Context, id is Id, hub is map, bore is HubBore) returns Query
 {
@@ -392,10 +533,14 @@ function hubBoreTool(context is Context, id is Id, hub is map, bore is HubBore) 
     {
         return boreTool(context, id, HXL_BORE, XY_PLANE);
     }
+    const isHex = bore == HubBore.HEX_1_2 || bore == HubBore.HEX_3_8;
     return boreTool(context, id, {
-                    "shape" : bore == HubBore.HEX_1_2 ? BoreShape.HEX : BoreShape.ROUND,
+                    "shape" : isHex ? BoreShape.HEX : BoreShape.ROUND,
                     "across" : hub.bore,
                     "clearance" : 0 * meter,
+                    "outline" : bore == HubBore.KEY_8MM ?
+                        keyedOutline({ "diameter" : hub.bore, "keyWidth" : hub.keyWidth, "keyHeight" : hub.keyHeight }) :
+                        undefined,
                     "parameters" : ["bore"],
                     "chamferParameters" : []
                 } as Bore, plane(WORLD_ORIGIN, Z_DIRECTION, Y_DIRECTION));
@@ -1031,6 +1176,10 @@ function holePoints(holes is map) returns array
 
 function holeSpec(holes is map) returns map
 {
+    if (holes.size == "#8")
+    {
+        return { "holeDiameter" : 0.17 * inch, "size" : "#8" };
+    }
     return holes.tapped ? TAPPED_HOLE_10_32 : WCP_CLEARANCE_HOLE;
 }
 

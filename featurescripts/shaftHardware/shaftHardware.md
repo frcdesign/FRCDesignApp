@@ -4,7 +4,7 @@
 
 The hubs, stub shafts, shaft adapters, 3D-print inserts, shaft collars, spacers and blocks that go on or in a shaft, generated for FRCDesignApp, each one
 part built from its vendor's drawing, CAD or product page. The spacers are WCP's, AndyMark's, REV's and The Thrifty
-Bot's, for hex, spline, 8 mm and HXL shafts, and so are the adapters and shaft collars. The rest is so far what WCP sells for HXL, its 1-1/8 in hex tube; another
+Bot's, for hex, spline, 8 mm and HXL shafts, and so are the adapters, shaft collars and hubs. The rest is so far what WCP sells for HXL, its 1-1/8 in hex tube; another
 vendor's join its tables. Spacers and standoffs for screws are the `spacers` set's (`featurescripts/spacers/`).
 Files: `shaftHardware.fs` (the features), `shaftHardwareTables.ts` (the catalog and its dimensions: the enums and data in
 `shaftHardwareTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `shaftHardware.gen.json`), and
@@ -15,19 +15,16 @@ in:
 
 | Set | FRCDesignLib's | Studio | Feature | Inputs after Vendor |
 | --- | --- | --- | --- | --- |
-| `shaftHardware` | Shaft & Bearing Accessories | `hub` | `libraryShaftHub` | Bore, Outside, Holes |
+| `shaftHardware` | Shaft & Bearing Accessories | `hub` | `libraryShaftHub` | Type, Material, Bore, Outside, Holes |
 | | | `adapter` | `libraryShaftAdapter` | Bore, Length |
 | | | `printInsert` | `libraryPrintInsert` | Bore |
 | | | `collar` | `libraryShaftCollar` | Bore, Outside, Type |
 | | | `block` | `libraryShaftBlock` | Type, Bore |
-| `rollerHardware` | Wheels | `rollerHub` | `libraryShaftHub` | Type, Material, Bore, Outside, Other end, Holes |
+| `rollerHardware` | Wheels | `rollerHub` | `libraryRollerHub` | Type, Material, Bore, Outside, Other end, Holes |
 | | | `stubShaft` | `libraryStubShaft` | Diameter, Length |
 | `shaftSpacers` | Spacers & Standoffs | `spacer` | `libraryShaftSpacer` | Bore, Outside, Width |
 
-The hub feature builds every hub: `hub` offers its MotionX hubs, and `rollerHub` the rest.
-
-An input with one option is hidden, as in every part set: Vendor, until another vendor joins. Material shows only for a
-roller sleeve, and Other end only for a stub roller hub with a 1 in hex.
+An input with one option is hidden, as in every part set. Material shows only for a MAXHub or a roller sleeve, and Other end only for a stub roller hub with a 1 in hex.
 
 HXL tube itself is in Robot shaft. HXL gears, sprockets, pulleys and plastic sleeves are in their own sets.
 
@@ -44,7 +41,7 @@ The configurations only offer what's sold, so this shows only in the features' o
 
 ## Parts
 
-Every part here is WCP's, its Description `https://wcproducts.com/products/<part number>`. Sizes are in inches.
+The parts in this table are WCP's, each one's Description `https://wcproducts.com/products/<part number>`. Sizes are in inches.
 
 | Part number | Part | Bore | Outside | Length | Holes |
 | --- | --- | --- | --- | --- | --- |
@@ -71,6 +68,20 @@ Every part here is WCP's, its Description `https://wcproducts.com/products/<part
 | WCP-2191 to WCP-2195 | MotionX spacer | HXL | 2.5 round | 1/32, 1/16, 1/8, 1/4, 1/2 | 8 clearance |
 | WCP-2023 | Motion block | HXL | 2 by 2.75 | 0.375 | 6 tapped, 4 clearance |
 | WCP-2392 | Box tube mount | HXL | 2 by 1 by 3.25 | 1 | 22 tapped openings |
+
+Hubs that bolt on by a flange, beside WCP's MotionX ones:
+
+| Part number | Part | Bore | Outside | Length | Holes |
+| --- | --- | --- | --- | --- | --- |
+| am-4124, am-4123, am-4119 | Bolt circle hub | 1/2 hex, 3/8 hex, 8 mm keyed | 0.875 round | 1 | 6 clearance on 1.875 |
+| am-4118 | Bolt circle hub, blank | none | 0.875 round | 1 | 6 clearance on 1.875 |
+| am-4117 | Bolt circle hub | two 1.125 bearings | 1.375 round | 1 | 6 clearance on 1.875 |
+| TTB-0273 | Bolt circle hub | 1/2 hex | 1.124 round | 0.75 | 6 clearance on 1.875, 6 on 2 |
+| TTB-0005 | Bolt circle hub | 1/2 hex | 1.124 round | 0.75 | 6 clearance for #8 on 1.875 |
+| TTB-0272, TTB-0271 | Thin bolt circle hub | 1/2 hex, 3/8 hex | 1.124 round | 0.375 | 6 clearance on 1.875, 6 on 2 |
+| REV-21-2037, REV-21-2036 | MAXHub, aluminum and plastic | 1/2 hex | MAXSpline | 0.344 | 1 tapped, 5 counterbored |
+| REV-21-2376 | Structural MAXHub | none | MAXSpline | 0.188 | 1 tapped, 6 clearance |
+| REV-21-2384 | Double-sided MAXHub | 1 round | MAXSpline | 0.563 | none |
 
 Clamping shaft collars, by outside. HXL's are above, with their holes:
 
@@ -148,6 +159,8 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
 
 - A hub (`buildHub`) has its flange above the origin, and its boss below, in its tube. A roller hub also has a raised ring
   for a bearing's inner race; a roller sleeve has a bearing's seat, and a recess for its flange.
+- A bolt circle hub or MAXHub (`buildSteppedHub`) has its flange above the origin too, and is joined from that and the
+  cylinders or spline along its axis. A MAXHub has a tooth on X.
 - A stub roller hub (`buildStubHub`) has its boss below the origin too, and above its flange an HXL with a snap ring past
   it, or a 20t pulley. Its two WCP-0777 bearings are part of it, plain rings, so it's one part whose bore takes a shaft.
 - A stub shaft (`buildStubShaft`) has the face its hub's lower bearing sits on at the origin, 0.099 in up from the hub's
@@ -164,6 +177,10 @@ a `topMateConnector` and `bottomMateConnector` at its ends, pointing out of it.
   top and bottom mate connectors are on its bore.
 
 ## Sources
+
+The bolt circle hubs and MAXHubs are from their vendors' STEP files and drawings, on their product pages, and are within
+1.5% of their STEP files' volumes. Their 0.01 in chamfers are left out, and so are the plastic MAXHub's pockets and brass insert. The Thrifty
+Bot's STEP files for TTB-0271 and TTB-0272 have each other's names: its store sells TTB-0271 as the 3/8 in hex one.
 
 The collars but HXL's are from their vendors' STEP files, and AndyMark's and REV's drawings, on their product pages.
 
@@ -188,6 +205,7 @@ The drawings are to scale, and what they show but don't dimension was measured o
 
 Assumed (`TODO: assumed` in the source):
 
+- The plastic MAXHubs' density, nylon's: they're glass-filled.
 - The hex spacers' bores, 0.51 in and 0.385 in across flats: only The Thrifty Bot gives its own, 0.51 in. REV's 1/2 in
   wide spacers come out 11% (hex) and 12% (MAXSpline) heavier than its pages say, so theirs may be a little bigger.
 - The MAXSpline spacers' clearance, 0.01 in, and REV-21-2078's bore, REV-21-4483's.

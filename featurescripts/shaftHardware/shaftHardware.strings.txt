@@ -2,17 +2,66 @@ Generated from shaftHardware.fs by `fs gen` -- DO NOT EDIT
 
 Shaft hub
 =========
-A shaft hub or roller sleeve.
+A hub that bolts a wheel, gear or sprocket to a shaft.
 FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
-    Type: MotionX hub | Roller hub | Stub roller hub | Roller sleeve
-    Material: Aluminum | SLS plastic
-    Bore: 1/2 in hex | HXL | 0.159 in round | 1/2 in round | 7/8 in bearing | 1 in bearing | 1-1/8 in bearing
-    Outside: HXL | 1 in hex | 1-1/16 in hex | 1-1/8 in round | 1-1/2 in round
+    Type: MotionX hub | Bolt circle hub | Thin bolt circle hub | MAXHub | Structural MAXHub | Double-sided MAXHub
+    Material: Aluminum | Plastic | SLS plastic
+    Bore:
+        | 1/2 in hex
+        | 3/8 in hex
+        | 8 mm keyed
+        | HXL
+        | 0.159 in round
+        | 1/2 in round
+        | 7/8 in bearing
+        | 1 in bearing
+        | 1-1/8 in bearing
+        | None
+    Outside:
+        | HXL
+        | MAXSpline
+        | 1 in hex
+        | 1-1/16 in hex
+        | 7/8 in round
+        | 1-1/8 in round
+        | 1-3/8 in round
+        | 1-1/2 in round
+    Holes: #10-32 tapped | #10 clearance | #8 clearance | None
+
+Roller hub
+==========
+A roller hub, stub roller hub or roller sleeve.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | AndyMark | REV | ThriftyBot | Swyft | LAI
+    Type: Roller hub | Stub roller hub | Roller sleeve
+    Material: Aluminum | Plastic | SLS plastic
+    Bore:
+        | 1/2 in hex
+        | 3/8 in hex
+        | 8 mm keyed
+        | HXL
+        | 0.159 in round
+        | 1/2 in round
+        | 7/8 in bearing
+        | 1 in bearing
+        | 1-1/8 in bearing
+        | None
+    Outside:
+        | HXL
+        | MAXSpline
+        | 1 in hex
+        | 1-1/16 in hex
+        | 7/8 in round
+        | 1-1/8 in round
+        | 1-3/8 in round
+        | 1-1/2 in round
     Other end: Flange | HXL | 20t pulley (HTD 5mm)
-    Holes: #10-32 tapped | #10 clearance | None
+    Holes: #10-32 tapped | #10 clearance | #8 clearance | None
 
 Stub shaft
 ==========

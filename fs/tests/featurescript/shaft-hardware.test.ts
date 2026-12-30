@@ -34,6 +34,18 @@ const DRAWN: Record<string, [size: [number, number, number], bore: number, tappe
     "WCP-2013": [[2.5, 2.5, 0.75], 0.5, 8, 0],
     "WCP-2014": [[2.5, 2.5, 0.75], 0.5, 8, 0],
     "WCP-2015": [[2.5, 2.5, 0.75], HXL, 8, 0],
+    ...Object.fromEntries(
+        Object.entries({ "am-4124": 0.501, "am-4123": 0.376, "am-4119": 0.315, "am-4118": 0 }).map(([number, bore]) => [number, [[2.0538, 2.305, 1], bore, 0, 6]])
+    ),
+    "am-4117": [[2.0538, 2.305, 1], 0.86, 0, 6],
+    "TTB-0005": [[2.25, 2.25, 0.75], 0.502, 0, 6],
+    "TTB-0273": [[2.375, 2.375, 0.75], 0.502, 0, 12],
+    "TTB-0272": [[2.375, 2.375, 0.375], 0.502, 0, 12],
+    "TTB-0271": [[2.375, 2.375, 0.375], 0.377, 0, 12],
+    "REV-21-2036": [[1.375, 1.375, 0.34375], 0.5, 1, 5],
+    "REV-21-2037": [[1.375, 1.375, 0.34375], 0.5, 1, 5],
+    "REV-21-2376": [[1.375, 1.375, 0.1875], 0, 1, 6],
+    "REV-21-2384": [[1.375, 1.375, 0.5625], 1, 0, 0],
     "WCP-2095": [[1.377, 1.377, 0.563], 0.502, 2, 4],
     "WCP-2097": [[1.249, 1.249, 0.563], 0.502, 0, 0],
     "WCP-2030": [[1.375, 1.375, 1.375], 0.5, 2, 0],
@@ -154,8 +166,16 @@ Object.assign(
         })
     )
 );
+/** Hubs' volumes in their vendors' STEP files, in cubic inches. TTB-0271's and TTB-0272's files have each other's names. */
+const HUB_VOLUMES: Record<string, number> = {
+    ...{ "am-4117": 0.8959, "am-4118": 1.1242, "am-4119": 1.0142, "am-4123": 0.9783, "am-4124": 0.9074 },
+    ...{ "TTB-0005": 1.2931, "TTB-0271": 0.7081, "TTB-0272": 0.6724, "TTB-0273": 1.3448 },
+    ...{ "REV-21-2037": 0.2386, "REV-21-2376": 0.2085, "REV-21-2384": 0.266 }
+};
 /** Parts whose bores aren't a width across Y. */
-const UNMEASURED = { ...SPLINE_SPACERS, ...SPLINE_ADAPTERS, ...SPLINE_INSERTS, ...Object.fromEntries(Object.entries(COLLARS).filter(([, each]) => each[4] === 0)) };
+const UNMEASURED = {
+    "am-4118": true,
+    "REV-21-2376": true, ...SPLINE_SPACERS, ...SPLINE_ADAPTERS, ...SPLINE_INSERTS, ...Object.fromEntries(Object.entries(COLLARS).filter(([, each]) => each[4] === 0)) };
 /** What their stores' pages say some weigh, in grams. */
 const WEIGHTS: Record<string, number> = {
     ...{ "REV-21-2006": 1.9, "REV-21-2543": 5.3 },
@@ -181,13 +201,14 @@ describe("shaft hardware configuration", () => {
     it("offers only what's sold", () => {
         expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "ALUMINUM" })).toEqual(["ROUND_7_8", "ROUND_1_1_8"]);
         expect(shown("rollerHub", "bore", { hubType: "ROLLER_SLEEVE", material: "SLS" })).toEqual(["ROUND_7_8", "ROUND_1"]);
-        for (const hidden of ["hubType", "material", "end"]) expect(shown("hub", hidden, {})).toEqual([]);
+        for (const hidden of ["hubType", "material"]) expect(shown("hub", hidden, { vendor: "WCP" })).toEqual([]);
+        expect(shown("hub", "hubType", { vendor: "REV" })).toEqual(["MAX_HUB", "STRUCTURAL_MAX_HUB", "DOUBLE_MAX_HUB"]);
         expect(shown("rollerHub", "end", { hubType: "STUB_ROLLER", outside: "HEX_1" })).toEqual(["FLANGE", "HXL", "PULLEY_20T"]);
         expect(shown("rollerHub", "end", { hubType: "ROLLER", outside: "HEX_1" })).toEqual([]);
         expect(shown("rollerHub", "outside", { hubType: "ROLLER", bore: "HEX_1_2" })).toEqual(["HXL", "HEX_1"]);
         // Only the 1/2 in hex to HXL hub comes both ways
-        expect(shown("hub", "holes", { bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
-        expect(shown("hub", "holes", { bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
+        expect(shown("hub", "holes", { vendor: "WCP", bore: "HEX_1_2", outside: "HXL" })).toEqual(["TAPPED", "CLEARANCE"]);
+        expect(shown("hub", "holes", { vendor: "WCP", bore: "HEX_1_2", outside: "HEX_1" })).toEqual([]);
         expect(shown("spacer", "width", { vendor: "WCP", bore: "HXL", outside: "OD_35MM" })).toHaveLength(5);
         expect(shown("spacer", "bore", { vendor: "THRIFTYBOT" })).toEqual([]);
         expect(shown("spacer", "bore", { vendor: "REV" })).toEqual(["HEX_1_2", "ROUND_8MM", "MAX_SPLINE"]);
@@ -240,6 +261,11 @@ describe("shaft hardware", () => {
         if (partNumber in COLLARS) {
             const volume = model.solids.volume(solid).volume / INCH ** 3;
 expect(Math.abs(volume / COLLARS[partNumber]![5] - 1)).toBeLessThan(0.08);
+        }
+
+        if (partNumber in HUB_VOLUMES) {
+            const volume = model.solids.volume(solid).volume / INCH ** 3;
+            expect(Math.abs(volume / HUB_VOLUMES[partNumber]! - 1)).toBeLessThan(0.015);
         }
 
         const { parts } = metadata(model) as { parts: Record<string, any>[] };

@@ -24,6 +24,20 @@ export enum HubType
 {
     annotation { "Name" : "MotionX hub" }
     MOTIONX,
+    annotation { "Name" : "Bolt circle hub" }
+    BOLT_CIRCLE,
+    annotation { "Name" : "Thin bolt circle hub" }
+    THIN_BOLT_CIRCLE,
+    annotation { "Name" : "MAXHub" }
+    MAX_HUB,
+    annotation { "Name" : "Structural MAXHub" }
+    STRUCTURAL_MAX_HUB,
+    annotation { "Name" : "Double-sided MAXHub" }
+    DOUBLE_MAX_HUB
+}
+
+export enum RollerHubType
+{
     annotation { "Name" : "Roller hub" }
     ROLLER,
     annotation { "Name" : "Stub roller hub" }
@@ -36,6 +50,8 @@ export enum HubMaterial
 {
     annotation { "Name" : "Aluminum" }
     ALUMINUM,
+    annotation { "Name" : "Plastic" }
+    PLASTIC,
     annotation { "Name" : "SLS plastic" }
     SLS
 }
@@ -44,6 +60,10 @@ export enum HubBore
 {
     annotation { "Name" : "1/2 in hex" }
     HEX_1_2,
+    annotation { "Name" : "3/8 in hex" }
+    HEX_3_8,
+    annotation { "Name" : "8 mm keyed" }
+    KEY_8MM,
     annotation { "Name" : "HXL" }
     HXL,
     annotation { "Name" : "0.159 in round" }
@@ -55,19 +75,27 @@ export enum HubBore
     annotation { "Name" : "1 in bearing" }
     ROUND_1,
     annotation { "Name" : "1-1/8 in bearing" }
-    ROUND_1_1_8
+    ROUND_1_1_8,
+    annotation { "Name" : "None" }
+    NONE
 }
 
 export enum HubOutside
 {
     annotation { "Name" : "HXL" }
     HXL,
+    annotation { "Name" : "MAXSpline" }
+    MAX_SPLINE,
     annotation { "Name" : "1 in hex" }
     HEX_1,
     annotation { "Name" : "1-1/16 in hex" }
     HEX_1_1_16,
+    annotation { "Name" : "7/8 in round" }
+    ROUND_7_8,
     annotation { "Name" : "1-1/8 in round" }
     ROUND_1_1_8,
+    annotation { "Name" : "1-3/8 in round" }
+    ROUND_1_3_8,
     annotation { "Name" : "1-1/2 in round" }
     ROUND_1_1_2
 }
@@ -88,6 +116,8 @@ export enum HubHoles
     TAPPED,
     annotation { "Name" : "#10 clearance" }
     CLEARANCE,
+    annotation { "Name" : "#8 clearance" }
+    CLEARANCE_8,
     annotation { "Name" : "None" }
     NONE
 }
@@ -288,39 +318,130 @@ export enum ShaftBlockBore
 
 /** The hubs each vendor sells, by the hub feature's parameters in order. */
 export const SHAFT_HUBS = {
+    ShaftHardwareVendor.ANDYMARK : {
+        HubType.BOLT_CIRCLE : {
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.ROUND_7_8 : {
+                        HubHoles.CLEARANCE : { "bore" : 0.501 * inch, "flangeWidth" : 0.1875 * inch, "flangeDiameter" : 2 * inch, "lobeDiameter" : 0.43 * inch, "lobeFillet" : 0.0625 * inch, "length" : 0.6875 * inch, "top" : 0.3125 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.124 * inch, -0.0625 * inch, 0.25 * inch], [0.875 * inch, -0.625 * inch, 0.1 * inch], [0.75 * inch, -0.6875 * inch, 0.3125 * inch]], "silver" : true, "material" : "ALUMINUM_7075", "url" : "https://andymark.com/products/andymark-hubs", "name" : "1/2\" Hex Hub (1.875\" Bolt Circle)", "vendor" : "AndyMark", "partNumber" : "am-4124" }
+                    }
+                },
+                HubBore.HEX_3_8 : {
+                    HubOutside.ROUND_7_8 : {
+                        HubHoles.CLEARANCE : { "bore" : 0.376 * inch, "flangeWidth" : 0.1875 * inch, "flangeDiameter" : 2 * inch, "lobeDiameter" : 0.43 * inch, "lobeFillet" : 0.0625 * inch, "length" : 0.6875 * inch, "top" : 0.3125 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.124 * inch, -0.0625 * inch, 0.25 * inch], [0.875 * inch, -0.625 * inch, 0.1 * inch], [0.5625 * inch, -0.6875 * inch, 0.3125 * inch]], "silver" : true, "material" : "ALUMINUM_7075", "url" : "https://andymark.com/products/andymark-hubs", "name" : "3/8\" Hex Hub (1.875\" Bolt Circle)", "vendor" : "AndyMark", "partNumber" : "am-4123" }
+                    }
+                },
+                HubBore.KEY_8MM : {
+                    HubOutside.ROUND_7_8 : {
+                        HubHoles.CLEARANCE : { "bore" : 0.315 * inch, "keyWidth" : 0.08 * inch, "keyHeight" : 0.1925 * inch, "flangeWidth" : 0.1875 * inch, "flangeDiameter" : 2 * inch, "lobeDiameter" : 0.43 * inch, "lobeFillet" : 0.0625 * inch, "length" : 0.6875 * inch, "top" : 0.3125 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.124 * inch, -0.0625 * inch, 0.25 * inch], [0.875 * inch, -0.625 * inch, 0.1 * inch], [0.5 * inch, -0.6875 * inch, 0.3125 * inch]], "silver" : true, "material" : "ALUMINUM_7075", "url" : "https://andymark.com/products/andymark-hubs", "name" : "8mm Keyed Hub (1.875\" Bolt Circle)", "vendor" : "AndyMark", "partNumber" : "am-4119" }
+                    }
+                },
+                HubBore.NONE : {
+                    HubOutside.ROUND_7_8 : {
+                        HubHoles.CLEARANCE : { "flangeWidth" : 0.1875 * inch, "flangeDiameter" : 2 * inch, "lobeDiameter" : 0.43 * inch, "lobeFillet" : 0.0625 * inch, "length" : 0.6875 * inch, "top" : 0.3125 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.124 * inch, -0.0625 * inch, 0.25 * inch], [0.875 * inch, -0.625 * inch, 0.1 * inch], [0.75 * inch, -0.6875 * inch, 0.3125 * inch]], "silver" : true, "material" : "ALUMINUM_7075", "url" : "https://andymark.com/products/andymark-hubs", "name" : "Blank Hub (1.875\" Bolt Circle)", "vendor" : "AndyMark", "partNumber" : "am-4118" }
+                    }
+                },
+                HubBore.ROUND_1_1_8 : {
+                    HubOutside.ROUND_1_3_8 : {
+                        HubHoles.CLEARANCE : { "bore" : 0.86 * inch, "flangeWidth" : 0.1875 * inch, "flangeDiameter" : 2 * inch, "lobeDiameter" : 0.43 * inch, "lobeFillet" : 0.0625 * inch, "length" : 0.8125 * inch, "top" : 0.1875 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.375 * inch, -0.8125 * inch, 0.1 * inch]], "seats" : [[1.125 * inch, -0.9 * inch, -0.4375 * inch], [1.25 * inch, -0.9 * inch, -0.7525 * inch], [1.125 * inch, -0.1875 * inch, 0.3 * inch], [1.25 * inch, 0.1275 * inch, 0.3 * inch]], "silver" : true, "material" : "ALUMINUM_7075", "url" : "https://andymark.com/products/andymark-hubs", "name" : "1.125\" Bearing Hub (1.875\" Bolt Circle)", "vendor" : "AndyMark", "partNumber" : "am-4117" }
+                    }
+                }
+            }
+        }
+    },
+    ShaftHardwareVendor.THRIFTYBOT : {
+        HubType.BOLT_CIRCLE : {
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.ROUND_1_1_8 : {
+                        HubHoles.CLEARANCE : { "bore" : 0.502 * inch, "flangeDiameter" : 2.375 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [0, 60, 120, 180, 240, 300], "tapped" : false }, { "circle" : 2 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.124 * inch, -0.5 * inch, 0.125 * inch]], "silver" : true, "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/no-10-hole-pattern-hex-hubs", "name" : "1/2\" Hex Bore Thick Hub (#10 Hole Pattern)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0273" },
+                        HubHoles.CLEARANCE_8 : { "bore" : 0.502 * inch, "flangeDiameter" : 2.25 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false, "size" : "#8" }], "steps" : [[1.124 * inch, -0.5 * inch, 0.125 * inch]], "silver" : true, "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/qty-4-the-thrifty-hub-half-inch-hex", "name" : "The Thrifty Hub (1/2\" Hex)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0005" }
+                    }
+                }
+            }
+        },
+        HubType.THIN_BOLT_CIRCLE : {
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.ROUND_1_1_8 : {
+                        HubHoles.CLEARANCE : { "bore" : 0.502 * inch, "flangeDiameter" : 2.375 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.25 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [0, 60, 120, 180, 240, 300], "tapped" : false }, { "circle" : 2 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.124 * inch, -0.25 * inch, 0.0625 * inch]], "silver" : true, "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/no-10-hole-pattern-hex-hubs", "name" : "1/2\" Hex Bore Thin Hub (#10 Hole Pattern)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0272" }
+                    }
+                },
+                HubBore.HEX_3_8 : {
+                    HubOutside.ROUND_1_1_8 : {
+                        HubHoles.CLEARANCE : { "bore" : 0.377 * inch, "flangeDiameter" : 2.375 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.25 * inch, "holes" : [{ "circle" : 1.875 * inch, "angles" : [0, 60, 120, 180, 240, 300], "tapped" : false }, { "circle" : 2 * inch, "angles" : [30, 90, 150, 210, 270, 330], "tapped" : false }], "steps" : [[1.124 * inch, -0.25 * inch, 0.0625 * inch]], "silver" : true, "material" : "ALUMINUM", "url" : "https://www.thethriftybot.com/products/no-10-hole-pattern-hex-hubs", "name" : "3/8\" Hex Bore Thin Hub (#10 Hole Pattern)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0271" }
+                    }
+                }
+            }
+        }
+    },
+    ShaftHardwareVendor.REV : {
+        HubType.MAX_HUB : {
+            HubMaterial.ALUMINUM : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.MAX_SPLINE : {
+                        HubHoles.CLEARANCE : { "bore" : 0.5 * inch, "flangeWidth" : 0.0625 * inch, "flangeDiameter" : 1.375 * inch, "counterboreDiameter" : 0.3284 * inch, "counterboreDepth" : 0.189 * inch, "splineBottom" : -0.25 * inch, "splineTop" : 0.03 * inch, "length" : 0.25 * inch, "top" : 0.09375 * inch, "holes" : [{ "circle" : 1 * inch, "angles" : [0, 60, 120, 240, 300], "tapped" : false }, { "circle" : 1 * inch, "angles" : [180], "tapped" : true }], "steps" : [[0.72 * inch, 0 * inch, 0.09375 * inch]], "material" : "ALUMINUM", "url" : "https://www.revrobotics.com/MAXHubs/", "name" : "MAXHub (1/2\" Hex, Aluminum)", "vendor" : "REV Robotics", "partNumber" : "REV-21-2037" }
+                    }
+                }
+            },
+            HubMaterial.PLASTIC : {
+                HubBore.HEX_1_2 : {
+                    HubOutside.MAX_SPLINE : {
+                        HubHoles.CLEARANCE : { "bore" : 0.5 * inch, "flangeWidth" : 0.0625 * inch, "flangeDiameter" : 1.375 * inch, "counterboreDiameter" : 0.3284 * inch, "counterboreDepth" : 0.189 * inch, "splineBottom" : -0.25 * inch, "splineTop" : 0.03 * inch, "length" : 0.25 * inch, "top" : 0.09375 * inch, "holes" : [{ "circle" : 1 * inch, "angles" : [0, 60, 120, 240, 300], "tapped" : false }, { "circle" : 1 * inch, "angles" : [180], "tapped" : true }], "steps" : [[0.72 * inch, 0 * inch, 0.09375 * inch]], "material" : "NYLON", "url" : "https://www.revrobotics.com/MAXHubs/", "name" : "MAXHub (1/2\" Hex, Plastic)", "vendor" : "REV Robotics", "partNumber" : "REV-21-2036" }
+                    }
+                }
+            }
+        },
+        HubType.STRUCTURAL_MAX_HUB : {
+            HubMaterial.ALUMINUM : {
+                HubBore.NONE : {
+                    HubOutside.MAX_SPLINE : {
+                        HubHoles.CLEARANCE : { "flangeWidth" : 0.0625 * inch, "flangeDiameter" : 1.375 * inch, "splineBottom" : -0.125 * inch, "splineTop" : 0.03 * inch, "length" : 0.125 * inch, "holes" : [{ "circle" : 1 * inch, "angles" : [0, 60, 120, 240, 300], "tapped" : false }, { "circle" : 1 * inch, "angles" : [180], "tapped" : true }, { "circle" : 0 * inch, "angles" : [0], "tapped" : false }], "material" : "ALUMINUM", "url" : "https://www.revrobotics.com/MAXHubs/", "name" : "Structural MAXHub", "vendor" : "REV Robotics", "partNumber" : "REV-21-2376" }
+                    }
+                }
+            }
+        },
+        HubType.DOUBLE_MAX_HUB : {
+            HubMaterial.PLASTIC : {
+                HubBore.ROUND_1 : {
+                    HubOutside.MAX_SPLINE : {
+                        HubHoles.NONE : { "bore" : 1 * inch, "flangeWidth" : 0.0625 * inch, "flangeDiameter" : 1.375 * inch, "splineBottom" : -0.25 * inch, "splineTop" : 0.3125 * inch, "length" : 0.25 * inch, "top" : 0.3125 * inch, "holes" : [], "material" : "NYLON", "url" : "https://www.revrobotics.com/MAXHubs/", "name" : "Double-Sided MAXHub", "vendor" : "REV Robotics", "partNumber" : "REV-21-2384" }
+                    }
+                }
+            }
+        }
+    },
     ShaftHardwareVendor.WCP : {
         HubType.MOTIONX : {
             HubMaterial.ALUMINUM : {
                 HubBore.ROUND_0_159 : {
                     HubOutside.HXL : {
-                        HubEnd.FLANGE : {
-                            HubHoles.CLEARANCE : { "bore" : 0.159 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2011", "name" : ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2011" }
-                        }
+                        HubHoles.CLEARANCE : { "bore" : 0.159 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2011", "name" : ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2011" }
                     }
                 },
                 HubBore.HEX_1_2 : {
                     HubOutside.HXL : {
-                        HubEnd.FLANGE : {
-                            HubHoles.CLEARANCE : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2012", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2012" },
-                            HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2013", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2013" }
-                        }
+                        HubHoles.CLEARANCE : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.125 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : false }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2012", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)", "vendor" : "West Coast Products", "partNumber" : "WCP-2012" },
+                        HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2013", "name" : "1/2\" Hex ID x HXL OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2013" }
                     },
                     HubOutside.HEX_1 : {
-                        HubEnd.FLANGE : {
-                            HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2014", "name" : "1/2\" Hex ID x 1\" Hex OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2014" }
-                        }
+                        HubHoles.TAPPED : { "bore" : 0.5 * inch, "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2014", "name" : "1/2\" Hex ID x 1\" Hex OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2014" }
                     }
                 },
                 HubBore.HXL : {
                     HubOutside.ROUND_1_1_2 : {
-                        HubEnd.FLANGE : {
-                            HubHoles.TAPPED : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2015", "name" : "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2015" }
-                        }
+                        HubHoles.TAPPED : { "flangeDiameter" : 2.5 * inch, "flangeWidth" : 0.25 * inch, "length" : 0.5 * inch, "slotWidth" : 0.214 * inch, "holes" : [{ "circle" : 2 * inch, "angles" : [0, 60, 90, 120, 240, 270, 300, 180], "tapped" : true }], "material" : "ALUMINUM_7075", "url" : "https://wcproducts.com/products/wcp-2015", "name" : "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)", "vendor" : "West Coast Products", "partNumber" : "WCP-2015" }
                     }
                 }
             }
-        },
-        HubType.ROLLER : {
+        }
+    }
+};
+
+/** The roller hubs each vendor sells, by the roller hub feature's parameters in order. */
+export const ROLLER_HUBS = {
+    ShaftHardwareVendor.WCP : {
+        RollerHubType.ROLLER : {
             HubMaterial.ALUMINUM : {
                 HubBore.HEX_1_2 : {
                     HubOutside.HXL : {
@@ -336,7 +457,7 @@ export const SHAFT_HUBS = {
                 }
             }
         },
-        HubType.STUB_ROLLER : {
+        RollerHubType.STUB_ROLLER : {
             HubMaterial.ALUMINUM : {
                 HubBore.ROUND_1_2 : {
                     HubOutside.HEX_1 : {
@@ -358,7 +479,7 @@ export const SHAFT_HUBS = {
                 }
             }
         },
-        HubType.ROLLER_SLEEVE : {
+        RollerHubType.ROLLER_SLEEVE : {
             HubMaterial.SLS : {
                 HubBore.ROUND_7_8 : {
                     HubOutside.HEX_1 : {

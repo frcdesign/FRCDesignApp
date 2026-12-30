@@ -11,6 +11,156 @@
       "records": [
         {
           "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX_1_2"
+          },
+          "name": "1/2\" Hex Hub (1.875\" Bolt Circle)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4124",
+          "material": "Aluminum - 7075",
+          "url": "https://andymark.com/products/andymark-hubs"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "HEX_3_8"
+          },
+          "name": "3/8\" Hex Hub (1.875\" Bolt Circle)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4123",
+          "material": "Aluminum - 7075",
+          "url": "https://andymark.com/products/andymark-hubs"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "KEY_8MM"
+          },
+          "name": "8mm Keyed Hub (1.875\" Bolt Circle)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4119",
+          "material": "Aluminum - 7075",
+          "url": "https://andymark.com/products/andymark-hubs"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "NONE"
+          },
+          "name": "Blank Hub (1.875\" Bolt Circle)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4118",
+          "material": "Aluminum - 7075",
+          "url": "https://andymark.com/products/andymark-hubs"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "bore": "ROUND_1_1_8"
+          },
+          "name": "1.125\" Bearing Hub (1.875\" Bolt Circle)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4117",
+          "material": "Aluminum - 7075",
+          "url": "https://andymark.com/products/andymark-hubs"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "hubType": "BOLT_CIRCLE",
+            "holes": "CLEARANCE"
+          },
+          "name": "1/2\" Hex Bore Thick Hub (#10 Hole Pattern)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0273",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/no-10-hole-pattern-hex-hubs"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "hubType": "BOLT_CIRCLE",
+            "holes": "CLEARANCE_8"
+          },
+          "name": "The Thrifty Hub (1/2\" Hex)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0005",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/qty-4-the-thrifty-hub-half-inch-hex"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "hubType": "THIN_BOLT_CIRCLE",
+            "bore": "HEX_1_2"
+          },
+          "name": "1/2\" Hex Bore Thin Hub (#10 Hole Pattern)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0272",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/no-10-hole-pattern-hex-hubs"
+        },
+        {
+          "values": {
+            "vendor": "THRIFTYBOT",
+            "hubType": "THIN_BOLT_CIRCLE",
+            "bore": "HEX_3_8"
+          },
+          "name": "3/8\" Hex Bore Thin Hub (#10 Hole Pattern)",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0271",
+          "material": "Aluminum - 6061",
+          "url": "https://www.thethriftybot.com/products/no-10-hole-pattern-hex-hubs"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "hubType": "MAX_HUB",
+            "material": "ALUMINUM"
+          },
+          "name": "MAXHub (1/2\" Hex, Aluminum)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2037",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/MAXHubs/"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "hubType": "MAX_HUB",
+            "material": "PLASTIC"
+          },
+          "name": "MAXHub (1/2\" Hex, Plastic)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2036",
+          "material": "Nylon 6/6",
+          "url": "https://www.revrobotics.com/MAXHubs/"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "hubType": "STRUCTURAL_MAX_HUB"
+          },
+          "name": "Structural MAXHub",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2376",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/MAXHubs/"
+        },
+        {
+          "values": {
+            "vendor": "REV",
+            "hubType": "DOUBLE_MAX_HUB"
+          },
+          "name": "Double-Sided MAXHub",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2384",
+          "material": "Nylon 6/6",
+          "url": "https://www.revrobotics.com/MAXHubs/"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
             "bore": "ROUND_0_159"
           },
           "name": ".159\" ID x HXL OD MotionX Hub (Aluminum, #10-32 Clearance)",
@@ -21,6 +171,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "bore": "HEX_1_2",
             "outside": "HXL",
             "holes": "CLEARANCE"
@@ -33,6 +184,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "bore": "HEX_1_2",
             "outside": "HXL",
             "holes": "TAPPED"
@@ -45,6 +197,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "bore": "HEX_1_2",
             "outside": "HEX_1"
           },
@@ -56,6 +209,7 @@
         },
         {
           "values": {
+            "vendor": "WCP",
             "bore": "HXL"
           },
           "name": "HXL Bore x 1-1/2\" OD MotionX Hub (Aluminum, #10-32 Tapped)",

@@ -24,27 +24,44 @@ import { ADAPTERS as PRINT_ADAPTERS } from "../released/printAdapter/printAdapte
 
 export const ShaftHardwareVendor = vendorEnum("ShaftHardwareVendor", ["WCP", "ANDYMARK", "REV", "THRIFTYBOT", "SWYFT", "LAI"]);
 
-export const HubType = new Enum("HubType", ["MOTIONX", "ROLLER", "STUB_ROLLER", "ROLLER_SLEEVE"], {
+export const HubType = new Enum("HubType", ["MOTIONX", "BOLT_CIRCLE", "THIN_BOLT_CIRCLE", "MAX_HUB", "STRUCTURAL_MAX_HUB", "DOUBLE_MAX_HUB"], {
     MOTIONX: "MotionX hub",
+    BOLT_CIRCLE: "Bolt circle hub",
+    THIN_BOLT_CIRCLE: "Thin bolt circle hub",
+    MAX_HUB: "MAXHub",
+    STRUCTURAL_MAX_HUB: "Structural MAXHub",
+    DOUBLE_MAX_HUB: "Double-sided MAXHub"
+});
+export const RollerHubType = new Enum("RollerHubType", ["ROLLER", "STUB_ROLLER", "ROLLER_SLEEVE"], {
     ROLLER: "Roller hub",
     STUB_ROLLER: "Stub roller hub",
     ROLLER_SLEEVE: "Roller sleeve"
 });
-export const HubMaterial = new Enum("HubMaterial", ["ALUMINUM", "SLS"], { ALUMINUM: "Aluminum", SLS: "SLS plastic" });
-export const HubBore = new Enum("HubBore", ["HEX_1_2", "HXL", "ROUND_0_159", "ROUND_1_2", "ROUND_7_8", "ROUND_1", "ROUND_1_1_8"], {
+export const HubMaterial = new Enum("HubMaterial", ["ALUMINUM", "PLASTIC", "SLS"], {
+    ALUMINUM: "Aluminum",
+    PLASTIC: "Plastic",
+    SLS: "SLS plastic"
+});
+export const HubBore = new Enum("HubBore", ["HEX_1_2", "HEX_3_8", "KEY_8MM", "HXL", "ROUND_0_159", "ROUND_1_2", "ROUND_7_8", "ROUND_1", "ROUND_1_1_8", "NONE"], {
     HEX_1_2: "1/2 in hex",
+    HEX_3_8: "3/8 in hex",
+    KEY_8MM: "8 mm keyed",
     HXL: "HXL",
     ROUND_0_159: "0.159 in round",
     ROUND_1_2: "1/2 in round",
     ROUND_7_8: "7/8 in bearing",
     ROUND_1: "1 in bearing",
-    ROUND_1_1_8: "1-1/8 in bearing"
+    ROUND_1_1_8: "1-1/8 in bearing",
+    NONE: "None"
 });
-export const HubOutside = new Enum("HubOutside", ["HXL", "HEX_1", "HEX_1_1_16", "ROUND_1_1_8", "ROUND_1_1_2"], {
+export const HubOutside = new Enum("HubOutside", ["HXL", "MAX_SPLINE", "HEX_1", "HEX_1_1_16", "ROUND_7_8", "ROUND_1_1_8", "ROUND_1_3_8", "ROUND_1_1_2"], {
     HXL: "HXL",
+    MAX_SPLINE: "MAXSpline",
     HEX_1: "1 in hex",
     HEX_1_1_16: "1-1/16 in hex",
+    ROUND_7_8: "7/8 in round",
     ROUND_1_1_8: "1-1/8 in round",
+    ROUND_1_3_8: "1-3/8 in round",
     ROUND_1_1_2: "1-1/2 in round"
 });
 export const HubEnd = new Enum("HubEnd", ["FLANGE", "HXL", "PULLEY_20T"], {
@@ -52,9 +69,10 @@ export const HubEnd = new Enum("HubEnd", ["FLANGE", "HXL", "PULLEY_20T"], {
     HXL: "HXL",
     PULLEY_20T: "20t pulley (HTD 5mm)"
 });
-export const HubHoles = new Enum("HubHoles", ["TAPPED", "CLEARANCE", "NONE"], {
+export const HubHoles = new Enum("HubHoles", ["TAPPED", "CLEARANCE", "CLEARANCE_8", "NONE"], {
     TAPPED: "#10-32 tapped",
     CLEARANCE: "#10 clearance",
+    CLEARANCE_8: "#8 clearance",
     NONE: "None"
 });
 export const StubShaftDiameter = new Enum("StubShaftDiameter", ["IN_1_2", "IN_3_8"], { IN_1_2: "1/2 in", IN_3_8: "3/8 in" });
@@ -171,12 +189,16 @@ const MATERIAL_NAMES: Record<Material, string> = {
     NYLON: "Nylon 6/6"
 };
 
-/** #10 holes along a part's axis: the diameter of the circle they're on, and where on it, in degrees. */
+/** Holes along a part's axis, #10 unless it says: the diameter of the circle they're on, and where on it, in degrees. */
 export interface Holes {
     circle: number;
     angles: readonly number[];
     tapped: boolean;
+    size?: "#8";
 }
+
+/** A cylinder about a part's axis: its diameter, and where it starts and ends. */
+type Step = readonly [diameter: number, from: number, to: number];
 
 /** One part: its properties, its dimensions in inches (`teeth` a count), and where its material's density is wrong for it, its mass in grams. */
 export interface Part {
@@ -187,6 +209,9 @@ export interface Part {
     /** The constant its outline is, in printAdapterProfiles.gen.fs */
     profile?: string;
     holes?: readonly Holes[];
+    /** What a hub is joined from beside its flange, and what's cut out of it beside its bore */
+    steps?: readonly Step[];
+    seats?: readonly Step[];
     /** Whether a collar's hex bore has its corners on Y, for its gap to cross its flats */
     boreTurned?: boolean;
     /** Uncoated, where aluminum is otherwise black */
@@ -273,12 +298,139 @@ function slsSleeve(partNumber: string, title: string, seatDiameter: number, hexW
     };
 }
 
+/** How far round six holes are, a bore's corners being on Y. */
+const AT_CORNERS = [30, 90, 150, 210, 270, 330];
+const AT_FLATS = [0, 60, 120, 180, 240, 300];
+
+/** AndyMark's hubs: a flange lobed round its holes, and a step at each end (its STEP files, less their 0.01 in chamfers). */
+function andyMarkHub(partNumber: string, title: string, endDiameter: number, bore: Record<string, number>): Part {
+    return {
+        partNumber,
+        name: `${title} Hub (1.875" Bolt Circle)`,
+        material: "ALUMINUM_7075",
+        silver: true,
+        dimensions: { ...bore, flangeWidth: 0.1875, flangeDiameter: 2, lobeDiameter: 0.43, lobeFillet: 0.0625, length: 0.6875, top: 0.3125 },
+        steps: [
+            [1.124, -0.0625, 0.25],
+            [0.875, -0.625, 0.1],
+            [endDiameter, -0.6875, 0.3125]
+        ],
+        holes: [{ circle: 1.875, angles: AT_CORNERS, tapped: false }]
+    };
+}
+
+/** The Thrifty Bot's hubs (their STEP files, and TTB-0271's drawing). */
+function thriftyHub(partNumber: string, name: string, bore: number, flangeWidth: number, holes: readonly Holes[]): Part {
+    return {
+        partNumber,
+        name,
+        material: "ALUMINUM",
+        silver: true,
+        dimensions: { bore, flangeDiameter: partNumber === "TTB-0005" ? 2.25 : 2.375, flangeWidth, length: 2 * flangeWidth },
+        steps: [[1.124, -2 * flangeWidth, flangeWidth / 2]],
+        holes
+    };
+}
+const THRIFTY_HOLES: readonly Holes[] = [
+    { circle: 1.875, angles: AT_FLATS, tapped: false },
+    { circle: 2, angles: AT_CORNERS, tapped: false }
+];
+
+/** REV's MAXHubs, a tooth of their splines on X (their drawings and STEP files). */
+const MAX_HUB_HOLES: readonly Holes[] = [
+    { circle: 1, angles: AT_FLATS.filter((angle) => angle !== 180), tapped: false },
+    { circle: 1, angles: [180], tapped: true }
+];
+const MAX_HUB = { bore: 0.5, flangeWidth: 0.0625, flangeDiameter: 1.375, counterboreDiameter: 0.3284, counterboreDepth: 0.189, splineBottom: -0.25, splineTop: 0.03, length: 0.25, top: 0.09375 };
+
 const HUBS = table([
-    [["WCP", "MOTIONX", "ALUMINUM", "ROUND_0_159", "HXL", "FLANGE", "CLEARANCE"], motionXHub("WCP-2011", '.159" ID x HXL OD', 0.125, false, 0.159)],
-    [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HXL", "FLANGE", "CLEARANCE"], motionXHub("WCP-2012", '1/2" Hex ID x HXL OD', 0.125, false, 0.5)],
-    [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HXL", "FLANGE", "TAPPED"], motionXHub("WCP-2013", '1/2" Hex ID x HXL OD', 0.25, true, 0.5)],
-    [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HEX_1", "FLANGE", "TAPPED"], motionXHub("WCP-2014", '1/2" Hex ID x 1" Hex OD', 0.25, true, 0.5)],
-    [["WCP", "MOTIONX", "ALUMINUM", "HXL", "ROUND_1_1_2", "FLANGE", "TAPPED"], motionXHub("WCP-2015", 'HXL Bore x 1-1/2" OD', 0.25, true)],
+    [["ANDYMARK", "BOLT_CIRCLE", "ALUMINUM", "HEX_1_2", "ROUND_7_8", "CLEARANCE"], andyMarkHub("am-4124", '1/2" Hex', 0.75, { bore: 0.501 })],
+    [["ANDYMARK", "BOLT_CIRCLE", "ALUMINUM", "HEX_3_8", "ROUND_7_8", "CLEARANCE"], andyMarkHub("am-4123", '3/8" Hex', 0.5625, { bore: 0.376 })],
+    [
+        ["ANDYMARK", "BOLT_CIRCLE", "ALUMINUM", "KEY_8MM", "ROUND_7_8", "CLEARANCE"],
+        andyMarkHub("am-4119", "8mm Keyed", 0.5, { bore: 0.315, keyWidth: 0.08, keyHeight: 0.1925 })
+    ],
+    [["ANDYMARK", "BOLT_CIRCLE", "ALUMINUM", "NONE", "ROUND_7_8", "CLEARANCE"], andyMarkHub("am-4118", "Blank", 0.75, {})],
+    [
+        ["ANDYMARK", "BOLT_CIRCLE", "ALUMINUM", "ROUND_1_1_8", "ROUND_1_3_8", "CLEARANCE"],
+        {
+            ...andyMarkHub("am-4117", '1.125" Bearing', 0, { bore: 0.86 }),
+            dimensions: { bore: 0.86, flangeWidth: 0.1875, flangeDiameter: 2, lobeDiameter: 0.43, lobeFillet: 0.0625, length: 0.8125, top: 0.1875 },
+            steps: [[1.375, -0.8125, 0.1]],
+            seats: [
+                [1.125, -0.9, -0.4375],
+                [1.25, -0.9, -0.7525],
+                [1.125, -0.1875, 0.3],
+                [1.25, 0.1275, 0.3]
+            ]
+        }
+    ],
+    [
+        ["THRIFTYBOT", "BOLT_CIRCLE", "ALUMINUM", "HEX_1_2", "ROUND_1_1_8", "CLEARANCE"],
+        thriftyHub("TTB-0273", '1/2" Hex Bore Thick Hub (#10 Hole Pattern)', 0.502, 0.25, THRIFTY_HOLES)
+    ],
+    [
+        ["THRIFTYBOT", "BOLT_CIRCLE", "ALUMINUM", "HEX_1_2", "ROUND_1_1_8", "CLEARANCE_8"],
+        thriftyHub("TTB-0005", "The Thrifty Hub (1/2\" Hex)", 0.502, 0.25, [{ circle: 1.875, angles: AT_CORNERS, tapped: false, size: "#8" }])
+    ],
+    // Their STEP files have these two's names the other way round from the store
+    [
+        ["THRIFTYBOT", "THIN_BOLT_CIRCLE", "ALUMINUM", "HEX_1_2", "ROUND_1_1_8", "CLEARANCE"],
+        thriftyHub("TTB-0272", '1/2" Hex Bore Thin Hub (#10 Hole Pattern)', 0.502, 0.125, THRIFTY_HOLES)
+    ],
+    [
+        ["THRIFTYBOT", "THIN_BOLT_CIRCLE", "ALUMINUM", "HEX_3_8", "ROUND_1_1_8", "CLEARANCE"],
+        thriftyHub("TTB-0271", '3/8" Hex Bore Thin Hub (#10 Hole Pattern)', 0.377, 0.125, THRIFTY_HOLES)
+    ],
+    [
+        ["REV", "MAX_HUB", "ALUMINUM", "HEX_1_2", "MAX_SPLINE", "CLEARANCE"],
+        {
+            partNumber: "REV-21-2037",
+            name: "MAXHub (1/2\" Hex, Aluminum)",
+            material: "ALUMINUM",
+            dimensions: MAX_HUB,
+            steps: [[0.72, 0, 0.09375]],
+            holes: MAX_HUB_HOLES
+        }
+    ],
+    [
+        ["REV", "MAX_HUB", "PLASTIC", "HEX_1_2", "MAX_SPLINE", "CLEARANCE"],
+        {
+            partNumber: "REV-21-2036",
+            name: "MAXHub (1/2\" Hex, Plastic)",
+            material: "NYLON",
+            dimensions: MAX_HUB,
+            steps: [[0.72, 0, 0.09375]],
+            holes: MAX_HUB_HOLES
+        }
+    ],
+    [
+        ["REV", "STRUCTURAL_MAX_HUB", "ALUMINUM", "NONE", "MAX_SPLINE", "CLEARANCE"],
+        {
+            partNumber: "REV-21-2376",
+            name: "Structural MAXHub",
+            material: "ALUMINUM",
+            dimensions: { flangeWidth: 0.0625, flangeDiameter: 1.375, splineBottom: -0.125, splineTop: 0.03, length: 0.125 },
+            holes: [...MAX_HUB_HOLES, { circle: 0, angles: [0], tapped: false }]
+        }
+    ],
+    [
+        ["REV", "DOUBLE_MAX_HUB", "PLASTIC", "ROUND_1", "MAX_SPLINE", "NONE"],
+        {
+            partNumber: "REV-21-2384",
+            name: "Double-Sided MAXHub",
+            material: "NYLON",
+            dimensions: { bore: 1, flangeWidth: 0.0625, flangeDiameter: 1.375, splineBottom: -0.25, splineTop: 0.3125, length: 0.25, top: 0.3125 }
+        }
+    ],
+    [["WCP", "MOTIONX", "ALUMINUM", "ROUND_0_159", "HXL", "CLEARANCE"], motionXHub("WCP-2011", '.159" ID x HXL OD', 0.125, false, 0.159)],
+    [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HXL", "CLEARANCE"], motionXHub("WCP-2012", '1/2" Hex ID x HXL OD', 0.125, false, 0.5)],
+    [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HXL", "TAPPED"], motionXHub("WCP-2013", '1/2" Hex ID x HXL OD', 0.25, true, 0.5)],
+    [["WCP", "MOTIONX", "ALUMINUM", "HEX_1_2", "HEX_1", "TAPPED"], motionXHub("WCP-2014", '1/2" Hex ID x 1" Hex OD', 0.25, true, 0.5)],
+    [["WCP", "MOTIONX", "ALUMINUM", "HXL", "ROUND_1_1_2", "TAPPED"], motionXHub("WCP-2015", 'HXL Bore x 1-1/2" OD', 0.25, true)]
+]);
+
+const ROLLER_HUBS = table([
     [
         ["WCP", "ROLLER", "ALUMINUM", "HEX_1_2", "HXL", "FLANGE", "TAPPED"],
         {
@@ -1008,29 +1160,33 @@ interface StudioSpec {
 
 const VENDOR_INPUT = ["Vendor", ShaftHardwareVendor, "WCP"] as const;
 
-const hubInputs = (hubType: string, bore: string): StudioSpec["inputs"] => ({
-    vendor: VENDOR_INPUT,
-    hubType: ["Type", HubType, hubType],
-    material: ["Material", HubMaterial, "ALUMINUM"],
-    bore: ["Bore", HubBore, bore],
-    outside: ["Outside", HubOutside, "HXL"],
-    end: ["Other end", HubEnd, "FLANGE"],
-    holes: ["Holes", HubHoles, "TAPPED"]
-});
-const hubsWhere = (isIn: (hubType: string) => boolean) => table(HUBS.items().filter(([[, hubType]]) => isIn(hubType!)));
-
 const SPECS: Record<string, StudioSpec> = {
     hub: {
         feature: "libraryShaftHub",
         tab: "Hub",
-        parts: hubsWhere((hubType) => hubType === "MOTIONX"),
-        inputs: hubInputs("MOTIONX", "HEX_1_2")
+        parts: HUBS,
+        inputs: {
+            vendor: VENDOR_INPUT,
+            hubType: ["Type", HubType, "BOLT_CIRCLE"],
+            material: ["Material", HubMaterial, "ALUMINUM"],
+            bore: ["Bore", HubBore, "HEX_1_2"],
+            outside: ["Outside", HubOutside, "HXL"],
+            holes: ["Holes", HubHoles, "TAPPED"]
+        }
     },
     rollerHub: {
-        feature: "libraryShaftHub",
+        feature: "libraryRollerHub",
         tab: "Roller hub",
-        parts: hubsWhere((hubType) => hubType !== "MOTIONX"),
-        inputs: hubInputs("ROLLER", "ROUND_7_8")
+        parts: ROLLER_HUBS,
+        inputs: {
+            vendor: VENDOR_INPUT,
+            hubType: ["Type", RollerHubType, "ROLLER"],
+            material: ["Material", HubMaterial, "ALUMINUM"],
+            bore: ["Bore", HubBore, "ROUND_7_8"],
+            outside: ["Outside", HubOutside, "HXL"],
+            end: ["Other end", HubEnd, "FLANGE"],
+            holes: ["Holes", HubHoles, "TAPPED"]
+        }
     },
     stubShaft: {
         feature: "libraryStubShaft",
@@ -1158,8 +1314,10 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 // FeatureScript
 
-const holesFields = ({ circle, angles, tapped }: Holes): string =>
-    `{ "circle" : ${inch(circle)}, "angles" : [${angles.join(", ")}], "tapped" : ${tapped} }`;
+const holesFields = ({ circle, angles, tapped, size }: Holes): string =>
+    `{ "circle" : ${inch(circle)}, "angles" : [${angles.join(", ")}], "tapped" : ${tapped}${size ? `, "size" : "${size}"` : ""} }`;
+
+const stepsField = (steps: readonly Step[]): string => `[${steps.map((step) => `[${step.map((each) => inch(each)).join(", ")}]`).join(", ")}]`;
 
 /** Lengths given in millimeters, which stay in them. */
 const METRIC = [1.5, 2, 5.02, 8.04, 8.4, 13.75, 15, 20, 22, 35];
@@ -1169,7 +1327,7 @@ function lengthOf(value: number): string {
     return metric === undefined ? inch(value) : mm(metric);
 }
 
-function partFields(key: Key, { partNumber, name, material, dimensions, profile, holes, boreTurned, silver, mass }: Part): string {
+function partFields(key: Key, { partNumber, name, material, dimensions, profile, holes, steps, seats, boreTurned, silver, mass }: Part): string {
     const lengths = Object.entries(dimensions).map(([field, value]): [string, string] => [
         field,
         field === "teeth" ? String(value) : lengthOf(value)
@@ -1178,6 +1336,8 @@ function partFields(key: Key, { partNumber, name, material, dimensions, profile,
         ...Object.fromEntries(lengths),
         ...(profile === undefined ? {} : { profile }),
         holes: `[${(holes ?? []).map(holesFields).join(", ")}]`,
+        ...(steps ? { steps: stepsField(steps) } : {}),
+        ...(seats ? { seats: stepsField(seats) } : {}),
         ...(boreTurned ? { boreTurned: "true" } : {}),
         ...(silver ? { silver: "true" } : {}),
         material: string(material),
@@ -1189,8 +1349,8 @@ function partFields(key: Key, { partNumber, name, material, dimensions, profile,
     });
 }
 
-function partsTable(constant: string, doc: string, name: string, parts = SPECS[name]!.parts): Code {
-    const { inputs } = SPECS[name]!;
+function partsTable(constant: string, doc: string, name: string): Code {
+    const { inputs, parts } = SPECS[name]!;
     const entries = parts.items().map(([key, part]): [Key, string] => [key, partFields(key, part)]);
     const enums = Object.values(inputs).map(([, enumeration]) => enumeration);
     return new Code(`/** ${doc} */\nexport const ${constant} = ${nested(entries, enums)};`);
@@ -1200,6 +1360,7 @@ export const CONTENTS = [
     new Import("released/printAdapter/printAdapterProfiles.gen.fs"),
     ShaftHardwareVendor,
     HubType,
+    RollerHubType,
     HubMaterial,
     HubBore,
     HubOutside,
@@ -1218,7 +1379,8 @@ export const CONTENTS = [
     SpacerWidth,
     ShaftBlockType,
     ShaftBlockBore,
-    partsTable("SHAFT_HUBS", "The hubs each vendor sells, by the hub feature's parameters in order.", "hub", HUBS),
+    partsTable("SHAFT_HUBS", "The hubs each vendor sells, by the hub feature's parameters in order.", "hub"),
+    partsTable("ROLLER_HUBS", "The roller hubs each vendor sells, by the roller hub feature's parameters in order.", "rollerHub"),
     partsTable("STUB_SHAFTS", "The stub shafts each vendor sells, by the stub shaft feature's parameters in order.", "stubShaft"),
     partsTable("SHAFT_ADAPTERS", "The shaft adapters each vendor sells, by the adapter feature's parameters in order.", "adapter"),
     partsTable("PRINT_INSERTS", "The 3D print inserts each vendor sells, by the insert feature's parameters in order.", "printInsert"),
