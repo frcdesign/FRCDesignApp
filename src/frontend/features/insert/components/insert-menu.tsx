@@ -71,6 +71,8 @@ import { FastenSection } from "./fasten-section";
 import { FastenMode, useFastenMode, useFastenPicks } from "../fasten-picks";
 import { m } from "../../../paraglide/messages";
 import { HoldScope, useRateLimitHold } from "../../../lib/rate-limit-holds";
+import { useCadHost } from "../../../lib/cad-host";
+import { useCadInsertMutation } from "../../cad/queries";
 import { DownloadStepButton } from "../../download/components/download-step-button";
 
 interface UseMenuTitleProps extends Omit<MenuTitleProps, "name"> {
@@ -123,6 +125,7 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
     const savePart = useSavePart();
     const { mutate: updateSavedPart } = useUpdateSavedPartMutation();
     const modal = useAppModal();
+    const cadHost = useCadHost();
     const configurationView = useUiState((state) => state.configurationView);
     // Saving keeps the form, whose preview shows what is saved.
     const isList =
@@ -306,10 +309,12 @@ export function InsertMenuContent(props: InsertMenuContentProps): ReactNode {
                         insertableId={insertable.id}
                         onOpen={() => modal.close()}
                     />
-                    <SuggestedFeatureScriptCallout
-                        insertable={insertable}
-                        onOpen={() => modal.close()}
-                    />
+                    {!cadHost && (
+                        <SuggestedFeatureScriptCallout
+                            insertable={insertable}
+                            onOpen={() => modal.close()}
+                        />
+                    )}
                     {/* The list's rows say what each part is, and need the height. */}
                     {!isList && (
                         <PreviewImageCard
@@ -518,7 +523,24 @@ function useMenuInsert(options: MenuInsertOptions): MenuInsert | undefined {
     );
     const canFasten = useCanFasten(insertable);
     const rateLimitHold = useRateLimitHold(HoldScope.INSERT);
+    const cadHost = useCadHost();
+    const cadInsert = useCadInsertMutation(insertable, selection, {
+        source,
+        fromList
+    });
 
+    if (cadHost) {
+        const insert = () => {
+            cadInsert.mutate();
+            onInsert();
+        };
+        return {
+            label: m.insertMenuInsert(),
+            insert: refusal ? undefined : insert,
+            isLoading: isLoadingConfiguration || cadInsert.isPending,
+            hold: refusal
+        };
+    }
     if (!targetElementType) {
         return undefined;
     }

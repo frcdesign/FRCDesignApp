@@ -9,6 +9,7 @@ import {
 import { apiPost } from "../lib/api-client";
 import { startLaunch } from "../lib/timing";
 import { getUiState } from "../lib/ui-state";
+import { getCadHost } from "../lib/cad-host";
 import { RootAppError } from "../components/root-error";
 
 // Entry, from Onshape's /init or opened directly: resumes the last tab and group.
@@ -18,7 +19,10 @@ export const Route = createFileRoute("/")({
         // A utility page the launch gives nothing to act on is not resumed
         // into: it would open on a notice saying so.
         const resumable =
-            tabId && (isLibraryTab(tabId) || canResume(tabId, search));
+            tabId &&
+            (isLibraryTab(tabId) ||
+                // The utilities all act on Onshape.
+                (!getCadHost() && canResume(tabId, search)));
         const tab = resumable ? tabId : DEFAULT_LIBRARY;
         // Only launches from Onshape count as opens.
         if ("documentId" in search) {

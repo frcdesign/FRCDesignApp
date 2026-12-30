@@ -36,7 +36,7 @@ describe("insert breakdowns", () => {
     it("lists downloads beside inserts, even when there are none", () => {
         renderWithProviders(<UseTargetBreakdown totals={TOTALS} />);
         expect(screen.getByText("Download")).toBeTruthy();
-        expect(screen.getAllByText("0 (0.0%)")).toHaveLength(2);
+        expect(screen.getAllByText("0 (0.0%)")).toHaveLength(4);
         expect(screen.getByText("20 (100.0%)")).toBeTruthy();
     });
 

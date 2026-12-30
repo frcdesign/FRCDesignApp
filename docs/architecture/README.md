@@ -35,6 +35,7 @@ adds an invariant, or reverses a decision. Most changes touch none.
 | [generated-parts.md](./generated-parts.md) | Library parts FeatureScript generates: syncing their records, loading, the badge   |
 | [releases.md](./releases.md)               | How `fs` sends part set and FeatureScript releases to the app                      |
 | [download.md](./download.md)               | STEP downloads from the standalone app, and why they need sign-in                  |
+| [cad.md](./cad.md)                         | The SOLIDWORKS and Fusion add-ins, and the app inside them                         |
 | [testbench.md](./testbench.md)             | The owner's page for probing Onshape: raw calls, rate limits, toolbar, webhooks    |
 | [featurescripts.md](./featurescripts.md)   | The FeatureScripts tab: release records, categories, examples, adding a feature    |
 | [mass-analysis.md](./mass-analysis.md)     | Mass Analysis: an assembly's mass by part, and the parts with none                 |

@@ -38,6 +38,7 @@ import { RequireSignIn } from "../../auth/components/require-access";
 import { UseSource } from "@backend/features/analytics/usage";
 import { Hint } from "@backend/features/hints/contract";
 import { ReportIssueItem } from "../../feedback/components/report-issue-item";
+import { useCadHost } from "../../../lib/cad-host";
 import { m } from "../../../paraglide/messages";
 import { useHasSeenHint, useMarkHintSeen } from "../../hints/queries";
 
@@ -224,6 +225,7 @@ export function InsertableMenuItems(
         source,
         report
     } = props;
+    const cadHost = useCadHost();
 
     return (
         <>
@@ -250,12 +252,14 @@ export function InsertableMenuItems(
                     </MenuSection>
                 </RequireSignIn>
             )}
-            <MenuSection label={m.libraryMenuDocument()}>
-                <OpenDocumentItems
-                    path={insertable.path}
-                    selection={selection}
-                />
-            </MenuSection>
+            {!cadHost && (
+                <MenuSection label={m.libraryMenuDocument()}>
+                    <OpenDocumentItems
+                        path={insertable.path}
+                        selection={selection}
+                    />
+                </MenuSection>
+            )}
             <MenuSection label={m.feedbackMenuSection()}>
                 <ReportIssueItem
                     insertable={insertable}

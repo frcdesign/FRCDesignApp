@@ -27,12 +27,22 @@ import {
 import { exportKey } from "./keys";
 import { eq } from "drizzle-orm";
 import { insertables } from "../../db/schema";
-import { EventType, UseSource } from "../analytics/usage";
-import { OnshapeApiError } from "../../lib/onshape/client";
-import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import {
+    AppFeature,
+    EventType,
+    UseSource,
+    UseTarget
+} from "../analytics/usage";
+import { CadHost, type CadPartOut } from "../cad/contract";
+import { storePartSet } from "../releases/store";
+import { partSetRecord } from "../../../__test_utils__/release-fixtures";
+import { OnshapeApiError } from "../../lib/onshape/client";
+import { installUserId, SIGNED_OUT_USER_ID } from "../analytics/logged-event";
+import {
+    dailyFeatureUsers,
     dailyInsertableUsers,
     dailyMetrics,
+    dailyTargetMetrics,
     dailyUserActivity,
     userStats
 } from "../analytics/schema";
@@ -230,6 +240,78 @@ describe("step export routes", () => {
             expect(await db.select().from(dailyUserActivity)).toEqual([]);
             expect(await db.select().from(userStats)).toEqual([]);
             expect(await db.select().from(dailyInsertableUsers)).toEqual([]);
+        });
+
+        describe("in SOLIDWORKS or Fusion", () => {
+            const installId = "7f9c24e8-3b12-4d1f-9a56-0c8d2f1b6e3a";
+            const cadPart = async (selection?: Record<string, string>) => {
+                const res = await createTestApp({ signedIn: false }).request(
+                    `/api/cad-part/insertable/${TEST_PART_STUDIO_ID}`,
+                    jsonRequest("POST", { selection }),
+                    env
+                );
+                return res.json<CadPartOut>();
+            };
+            const recordInsert = () =>
+                createTestApp({ signedIn: false }).request(
+                    `/api/cad-insert/insertable/${TEST_PART_STUDIO_ID}`,
+                    jsonRequest("POST", { host: CadHost.FUSION, installId }),
+                    env
+                );
+
+            it("names each configuration, the same in every release", async () => {
+                await seedConfiguration(db);
+                await generated();
+                await storePartSet(db, env.PARTS, partSetRecord());
+                const first = await cadPart();
+                const other = await cadPart({ boolean: "false" });
+                await db
+                    .update(insertables)
+                    .set({ microversionId: "mv-next" })
+                    .where(eq(insertables.id, TEST_PART_STUDIO_ID));
+                const next = await cadPart();
+
+                expect(other.fileKey).not.toBe(first.fileKey);
+                expect(next.fileKey).toBe(first.fileKey);
+                expect(next.stepUrl).not.toBe(first.stepUrl);
+            });
+
+            it("records an insert as one use, by one copy of the add-in", async () => {
+                await generated();
+
+                expect((await recordInsert()).status).toBe(200);
+
+                expect(loggedEvents()).toMatchObject([
+                    {
+                        type: EventType.CAD_INSERT,
+                        cadHost: CadHost.FUSION,
+                        userId: installUserId(installId),
+                        teamId: null
+                    }
+                ]);
+                expect(
+                    await db.select().from(dailyTargetMetrics)
+                ).toMatchObject([
+                    { targetElementType: UseTarget.FUSION, count: 1 }
+                ]);
+                expect(await db.select().from(dailyFeatureUsers)).toMatchObject(
+                    [{ feature: AppFeature.FUSION }]
+                );
+                expect(await db.select().from(userStats)).toMatchObject([
+                    { userId: installUserId(installId), useCount: 1 }
+                ]);
+            });
+
+            it("offers and records no part Onshape alone holds", async () => {
+                const res = await createTestApp({ signedIn: false }).request(
+                    `/api/cad-part/insertable/${TEST_PART_STUDIO_ID}`,
+                    jsonRequest("POST", {}),
+                    env
+                );
+                expect(res.status).toBe(404);
+                expect((await recordInsert()).status).toBe(404);
+                expect(loggedEvents()).toEqual([]);
+            });
         });
 
         it("serves only a file that's stored", async () => {

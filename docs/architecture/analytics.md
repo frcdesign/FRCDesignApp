@@ -3,7 +3,7 @@
 ## Purpose
 
 Records how the libraries are used — each **use** of a part, an insert into
-Onshape or a STEP download, and each launch from Onshape —
+Onshape, SOLIDWORKS or Fusion, or a STEP download, and each launch from Onshape —
 how often people report problems, and who uses each of the app's features, and shows it on a public dashboard: totals and trends, per-library health,
 which parts and configuration options are used, and which aren't. It exists so
 the library team can see what to maintain and what to cut.
@@ -99,6 +99,10 @@ aggregates.
 - **Signed out is nobody.** A generated part downloads signed out, and the use
   counts toward the part and the library. One shared `signed-out` id would read
   as a single, very busy person, so it is left out of every count of people.
+- **A copy of an add-in is a person.** Nobody signs in from SOLIDWORKS or
+  Fusion, so an insert there is by the add-in's random id
+  ([cad.md](./cad.md)). It joins the counts of people but no team's, and
+  neither program is ranked between teams.
 - **Uses count parts, not actions.** The headline numbers say how much of the
   library ends up in people's work, so a run that places 120 screws adds 120,
   and grows them as automation places more. A part's counts, its rank and its

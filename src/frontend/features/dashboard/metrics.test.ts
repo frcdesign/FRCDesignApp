@@ -21,7 +21,9 @@ function targets(
     return {
         [UseTarget.PART_STUDIO]: partStudio,
         [UseTarget.ASSEMBLY]: assembly,
-        [UseTarget.DOWNLOAD]: download
+        [UseTarget.DOWNLOAD]: download,
+        [UseTarget.SOLIDWORKS]: 0,
+        [UseTarget.FUSION]: 0
     };
 }
 

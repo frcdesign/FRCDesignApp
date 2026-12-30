@@ -1,0 +1,74 @@
+name: CAD add-ins
+
+# The SOLIDWORKS and Fusion add-ins' own checks, which need Windows and Python.
+on:
+    pull_request:
+        paths:
+            - cad/**
+            - scripts/cad-addins.ts
+            - src/frontend/features/cad/bridge.ts
+            - .github/actions/cad-addins/**
+            - .github/workflows/cad-addins.yml
+
+permissions:
+    contents: read
+
+concurrency:
+    group: cad-addins-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: ./.github/actions/setup
+            - run: npm run test:cad
+            - uses: ./.github/actions/cad-addins
+              with:
+                  target: staging
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: cad-addins
+                  path: public/cad/
+                  retention-days: 7
+
+    solidworks:
+        needs: build
+        runs-on: windows-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: 8.0.x
+
+            - name: Insert parts into a stand-in for SOLIDWORKS
+              run: dotnet run --project cad/solidworks-test --configuration Release
+
+            - uses: actions/download-artifact@v4
+              with:
+                  name: cad-addins
+                  path: cad-addins
+
+            # Windows PowerShell runs .NET Framework, as SOLIDWORKS does
+            - name: Install the add-in, and load it through COM
+              shell: powershell
+              run: |
+                  $ErrorActionPreference = 'Stop'
+                  Start-Process cad-addins\FRCDesignApp-SOLIDWORKS.exe -ArgumentList '/S' -Wait
+                  $guid = '{6D0B3B0E-5E0C-4B0B-9C5C-0D5B8B1B7A35}'
+                  $listed = Get-ItemProperty "HKLM:\SOFTWARE\SolidWorks\AddIns\$guid"
+                  if ($listed.Title -ne 'FRCDesignApp') { throw 'SOLIDWORKS would not list it' }
+                  $type = [Type]::GetTypeFromCLSID($guid, $true)
+                  $addIn = [Activator]::CreateInstance($type)
+                  if ($addIn.GetType().FullName -ne 'FRCDesignApp.SolidWorks.AddIn') { throw "Loaded $($addIn.GetType())" }
+
+            - name: Uninstall it
+              shell: powershell
+              run: |
+                  $folder = "$env:ProgramFiles\FRCDesignApp for SOLIDWORKS"
+                  Start-Process "$folder\Uninstall.exe" -ArgumentList '/S', "_?=$folder" -Wait
+                  if (Test-Path "$folder\*.dll") { throw 'It left its files behind' }
+                  if (Test-Path 'HKLM:\SOFTWARE\SolidWorks\AddIns\{6D0B3B0E-5E0C-4B0B-9C5C-0D5B8B1B7A35}') { throw 'SOLIDWORKS would still list it' }

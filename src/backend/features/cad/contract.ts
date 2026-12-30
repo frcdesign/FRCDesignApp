@@ -1,0 +1,54 @@
+/** The app inside SOLIDWORKS and Fusion; see docs/architecture/cad.md. A leaf the frontend imports. */
+
+/** A CAD program whose add-in shows the app. */
+export enum CadHost {
+    SOLIDWORKS = "solidworks",
+    FUSION = "fusion"
+}
+
+/** What `fs render` measured of a part, as the add-in sets it on the one it makes. */
+export interface CadPartInfo {
+    name?: string;
+    vendor?: string;
+    partNumber?: string;
+    material?: string;
+    /** Where to buy it. */
+    url?: string;
+    /** In kilograms. */
+    mass?: number;
+}
+
+/** `POST /api/cad-part/insertable/:insertableId`. */
+export interface CadPartOut {
+    /** Names the configuration, the same in every release, so an add-in reuses the part it already made of it. */
+    fileKey: string;
+    /** Where its STEP file is, once the server holds one. */
+    stepUrl: string;
+    /** Absent until the server holds one; the browser that renders the part has its own. */
+    info?: CadPartInfo;
+}
+
+/** The part of a configuration's metadata file an add-in uses. */
+export function toCadPartInfo(metadata: unknown): CadPartInfo {
+    const { parts } = metadata as {
+        parts?: (CadPartInfo & { description?: string })[];
+    };
+    const part = parts?.[0];
+    return {
+        name: part?.name,
+        vendor: part?.vendor,
+        partNumber: part?.partNumber,
+        material: part?.material,
+        // A part from no one vendor is described in words
+        url: part?.description?.startsWith("https://")
+            ? part.description
+            : undefined,
+        mass: part?.mass
+    };
+}
+
+/** Each add-in, among the app's static files (`scripts/cad-addins.ts`). */
+export const CAD_DOWNLOADS: Record<CadHost, string> = {
+    [CadHost.SOLIDWORKS]: "/cad/FRCDesignApp-SOLIDWORKS.exe",
+    [CadHost.FUSION]: "/cad/FRCDesignApp-Fusion.zip"
+};
