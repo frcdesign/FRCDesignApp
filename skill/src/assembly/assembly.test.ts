@@ -37,6 +37,7 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { exportStep } from "./export-step.ts";
 import { fix } from "./fix.ts";
+import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
 import { drawPlate } from "./plate.ts";
@@ -3656,6 +3657,85 @@ describe("symmetry", () => {
             { check: "uneven-pair", parts: ["Left Hand", "Right Hand"] }
         ]);
         expect(uneven(parts(9))).toEqual([]);
+    });
+});
+
+describe("laying out gears, belts and chains", () => {
+    const laidOut = (kind: string, pair?: string, given: object = {}) =>
+        gearing(library, loader.operations, kind, pair, {
+            units: "in",
+            ...given
+        }) as unknown as {
+            ratio: number;
+            apart?: string;
+            orSpacedAs?: object;
+            stages: { each: number }[];
+            pairs: { teeth: string; apart?: string }[];
+            spacings: { [name: string]: unknown; spacing: string }[];
+        };
+
+    it("spaces gears as they're sold", () => {
+        expect(laidOut("gears", "12:54")).toMatchObject({
+            ratio: 4.5,
+            apart: "1.65 in",
+            orSpacedAs: { "14t": "1.7 in" }
+        });
+        const { pairs, stages } = laidOut("gears", undefined, { ratio: "4.5" });
+        expect(pairs).toContainEqual(
+            expect.objectContaining({ teeth: "12:54", apart: "1.65 in" })
+        );
+        expect(stages[1].each).toBe(2.121);
+    });
+
+    it("spaces a belt for lengths that are sold", () => {
+        // Two the same size are half of what's left of the belt apart
+        const { spacings } = laidOut("belt", "18:18", { apart: "4.6" });
+        expect(spacings).toContainEqual(
+            expect.objectContaining({
+                beltTeeth: 65,
+                spacing: "4.626 in",
+                onSmall: "9 teeth"
+            })
+        );
+        const [least] = laidOut("belt", "12:36", { apart: "1.9" }).spacings;
+        expect(least).toMatchObject({ onSmall: "4 teeth", mightSkip: true });
+    });
+
+    it("spaces a chain for an even number of links", () => {
+        const { spacings } = laidOut("chain", "16:16", { apart: "5" });
+        expect(spacings.map(({ links }) => links)).toEqual([
+            52, 54, 56, 58, 60
+        ]);
+        // 40 links left over the two sprockets, half on each side
+        expect(spacings[2].spacing).toBe("5 in");
+    });
+
+    it("puts a belt where the check wants it", () => {
+        const [{ beltTeeth, spacing }] = laidOut("belt", "24:36").spacings;
+        const pulley = (teeth: number, x: number) => ({
+            shape: "pulley",
+            belt: "5mm HTD",
+            beltWidth: 0.354,
+            teeth,
+            material: "PLA",
+            at: [x, 0, 0]
+        });
+        const assembly = load(
+            { A: pulley(24, 0), B: pulley(36, parseFloat(spacing)) },
+            { runs: { Belt: { type: "belt", around: ["A", "B"] } } }
+        );
+        const checks = allOf(assembly).map((each) => each.check);
+        expect(checks).not.toContain("run-fit");
+        expect(checks).not.toContain("run-wrap");
+        expect(gearingIn(assembly, loader.operations).pairs).toMatchObject([
+            { teeth: { A: 24, B: 36 }, fitsTeeth: beltTeeth, ratio: 1.5 }
+        ]);
+    });
+
+    it("says what it takes", () => {
+        expect(() => laidOut("gears")).toThrow("Name a pair");
+        expect(() => laidOut("rope")).toThrow("gears, belt or chain");
+        expect(() => laidOut("belt", "12-36")).toThrow("such as 12:54");
     });
 });
 
