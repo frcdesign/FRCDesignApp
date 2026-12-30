@@ -70,6 +70,7 @@ import { InstanceList } from "./instance-list";
 import { PartMenuItems, SpaceMenuItems, StatusMenuItem } from "./menu-items";
 import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
+import { ParametersWindow } from "./parameters-window";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
 import { ViewOptions, type ViewShown } from "./view-options";
@@ -153,6 +154,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [touched, setTouched] = useState<Pin>();
     const [isCommenting, setIsCommenting] = useState(false);
     const [isMeasuring, setIsMeasuring] = useState(false);
+    const [isShowingParameters, setIsShowingParameters] = useState(false);
     /** Its ends, for as long as nothing they're on has moved. */
     const [measured, setMeasured] = useState({
         scene,
@@ -233,6 +235,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         guides
     } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
+    const isOneModel = new Set(picked.map(({ model }) => model)).size === 1;
+    const model = isOneModel ? scene.models[picked[0].model] : undefined;
+    const parameters = model?.parameters;
     const ends =
         isMeasuring && measured.scene === scene && measured.pose === pose
             ? measured.ends
@@ -243,8 +248,10 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         setDraggedTo(undefined);
     };
     const select = (ids: Iterable<string>) => {
-        setSelected(new Set(ids));
+        const chosen = new Set(ids);
+        setSelected(chosen);
         setIsGhosted(false);
+        if (chosen.size === 0) setIsShowingParameters(false);
     };
     const toggle = (ids: string[]) => {
         const others = [...selected].filter((id) => !ids.includes(id));
@@ -454,6 +461,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             setMeasuring(false);
             setIsCommenting(true);
         });
+    const showParameters = () => {
+        setMeasuring(false);
+        setIsShowingParameters(true);
+    };
+    const hasParametersOpen =
+        isShowingParameters &&
+        !isMeasuring &&
+        !(isPhone && isCommenting) &&
+        parameters !== undefined;
     const partMenuItems = (
         assemblies: SceneAssembly[],
         onComment: (() => void) | undefined
@@ -467,6 +483,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             onHide={hide}
             onIsolate={isolate}
             onZoom={zoom}
+            onShowParameters={parameters && showParameters}
             onComment={onComment}
         />
     );
@@ -858,8 +875,19 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     onClose={() => setMeasuring(false)}
                                 />
                             )}
+                            {hasParametersOpen && (
+                                <ParametersWindow
+                                    name={model!.name}
+                                    parameters={parameters}
+                                    units={units}
+                                    onClose={() =>
+                                        setIsShowingParameters(false)
+                                    }
+                                />
+                            )}
                             {picked.length > 0 &&
                                 !isMeasuring &&
+                                !(isPhone && hasParametersOpen) &&
                                 !(isPhone && isCommenting) && (
                                     <PartDetails
                                         scene={scene}

@@ -3806,6 +3806,47 @@ describe("parts the operations make", () => {
                 poses: { Out: {} }
             }
         );
+    it("say what each part was made with, for the viewer", () => {
+        const { models, parts } = toScene(
+            load(
+                {
+                    Base: base,
+                    Plate: plate(),
+                    Screw: screw("IN_0_5", ["Plate"]),
+                    Pulley: roller([0, 9, 0]),
+                    Idler: roller([10, 9, 0])
+                },
+                {
+                    runs: {
+                        Belt: {
+                            type: "belt",
+                            size: "5mm HTD",
+                            around: ["Pulley", "Idler"]
+                        }
+                    }
+                }
+            ),
+            (path) => path
+        );
+        const madeWith = (id: string) =>
+            models[parts.find((part) => part.id === id)!.model].parameters;
+        expect(madeWith("Plate")).toEqual(
+            expect.arrayContaining([
+                { field: "thickness", value: { meters: 0.00635 } },
+                { hole: { meters: 0.0051054, count: HOLES.length } }
+            ])
+        );
+        expect(madeWith("Screw")).toContainEqual({
+            name: "Size",
+            value: { text: "#10-32" }
+        });
+        expect(madeWith("Belt")).toEqual([
+            { field: "size", value: { text: "5mm HTD" } },
+            { field: "width", value: { meters: 0.015 } },
+            { field: "teeth", value: { text: "118" } }
+        ]);
+    });
+
     /** Between centers for a belt of 80 teeth, around rollers its band adds 0.57 mm to. */
     const apart = (400 - Math.PI * (25.4 + 2 * 0.5715)) / 2 / 25.4;
 

@@ -66,7 +66,20 @@ function show(
         units: "in",
         poses: ["start"],
         models: [
-            { name: "0.25 in aluminum plate", massGrams: 453.59237, mesh },
+            {
+                name: "0.25 in aluminum plate",
+                massGrams: 453.59237,
+                mesh,
+                parameters: [
+                    { field: "thickness", value: { meters: 0.00635 } },
+                    {
+                        field: "pattern",
+                        value: { option: "truss" },
+                        group: "lightening"
+                    },
+                    { hole: { meters: 0.0040386, tap: "#10-32", count: 3 } }
+                ]
+            },
             { name: "Button Head Screw", partNumber: "WCP-0253", mesh }
         ],
         parts: [
@@ -383,6 +396,25 @@ it("isolates a part, or the whole assembly around it", async () => {
     fireEvent.doubleClick(row("Arm"));
     expect(isHidden("Plate")).toBe(true);
     expect(isHidden("Arm")).toBe(false);
+});
+
+it("shows what a part was made with, where that's known", async () => {
+    show([]);
+    expand("Drivetrain");
+    await choose("Plate", "Show parameters");
+    const shown = await screen.findByText("Parameters");
+    const beside = (label: string) =>
+        screen.getByText(label).nextElementSibling?.textContent;
+    expect(beside("Thickness")).toBe("0.25 in");
+    expect(beside("Pattern")).toBe("Truss");
+    expect(beside("0.159 in, #10-32 tap")).toBe("×3");
+    expand("Arm");
+    fireEvent.contextMenu(row("Screws"));
+    await screen.findByRole("menuitem", { name: "Isolate" });
+    expect(shown.isConnected).toBe(false);
+    expect(
+        screen.queryByRole("menuitem", { name: "Show parameters" })
+    ).toBeNull();
 });
 
 it("leaves out of its menu what there's nothing to do with", async () => {

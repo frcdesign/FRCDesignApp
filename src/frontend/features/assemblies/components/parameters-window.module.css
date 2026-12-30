@@ -1,0 +1,31 @@
+.rows {
+    padding: 0 var(--mantine-spacing-sm) var(--mantine-spacing-sm);
+    font-size: var(--mantine-font-size-sm);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mantine-spacing-md);
+    min-height: 1.875rem;
+}
+
+.value {
+    min-width: 45%;
+    max-width: 65%;
+    padding-block: 2px;
+    border-bottom: 1px solid var(--mantine-color-default-border);
+    overflow-wrap: anywhere;
+}
+
+.group {
+    padding-inline: var(--mantine-spacing-xs);
+    background: var(--mantine-color-default-hover);
+}
+
+.groupLabel {
+    padding-block: 6px;
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 600;
+}

@@ -13,6 +13,7 @@ import type {
     SceneLimits,
     SceneModel
 } from "./scene.ts";
+import { parametersOf } from "./parameters.ts";
 import { MM_IN } from "./shapes.ts";
 
 /** Names files by their path from the top assembly's folder. */
@@ -69,10 +70,12 @@ export function toScene(
                 : part.model;
             // Copies with connectors or a weight of their own are still one shape
             const key = JSON.stringify([model.key, model.massGrams]);
-            let index = indices.get(key);
+            const parameters = parametersOf(part);
+            const drawnAs = JSON.stringify([key, parameters]);
+            let index = indices.get(drawnAs);
             if (index === undefined) {
                 index = models.length;
-                indices.set(key, index);
+                indices.set(drawnAs, index);
                 const { name, vendor, partNumber, url, material } = model;
                 const { massGrams } = model;
                 const { page: mesh } = drawnOf(model);
@@ -87,6 +90,7 @@ export function toScene(
                     url,
                     material,
                     massGrams,
+                    ...(parameters.length > 0 && { parameters }),
                     bounds: mesh.bounds,
                     mesh
                 });

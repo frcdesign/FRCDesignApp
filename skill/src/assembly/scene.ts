@@ -19,6 +19,71 @@ export type PartCategory =
     /** Held by the robot, and not part of it. */
     | "game-piece";
 
+/** What a made part's file says of it, named for people by the viewer. */
+export type ParameterField =
+    | "stock"
+    | "size"
+    | "height"
+    | "width"
+    | "depth"
+    | "wall"
+    | "length"
+    | "firstHole"
+    | "profile"
+    | "across"
+    | "boreProfile"
+    | "bore"
+    | "boreDepth"
+    | "tap"
+    | "teeth"
+    | "links"
+    | "pitch"
+    | "pressureAngle"
+    | "helix"
+    | "thickness"
+    | "adapter"
+    | "belt"
+    | "beltWidth"
+    | "flanges"
+    | "seat"
+    | "seatDepth"
+    | "corner"
+    | "pattern"
+    | "tab"
+    | "rib"
+    | "spacing"
+    | "diameter";
+
+export type ParameterOption =
+    | "round"
+    | "hex"
+    | "small"
+    | "medium"
+    | "large"
+    | "triangles"
+    | "squares"
+    | "truss";
+
+/** One thing a part was made with. */
+export type SceneParameter =
+    | {
+          field: ParameterField;
+          value: ParameterValue;
+          /** What it's listed under: a hub's layers count from 1. */
+          group?: "lightening" | { layer: number };
+      }
+    /** A library part's, as Onshape names it. */
+    | { name: string; value: ParameterValue }
+    /** Every hole of one size. */
+    | { hole: { meters: number; tap?: string; count: number } };
+
+export type ParameterValue =
+    | { meters: number }
+    | { degrees: number }
+    | { text: string }
+    | { option: ParameterOption }
+    | { isOn: boolean };
+
 export interface SceneModel {
     name: string;
     /** The same in every version for the same thing. Absent where an older command published it. */
@@ -28,6 +93,8 @@ export interface SceneModel {
     url?: string;
     material?: string;
     massGrams?: number;
+    /** Absent where there are none, or an older command published it. */
+    parameters?: SceneParameter[];
     /** Two opposite corners of the box around it, in meters. */
     bounds: PageMesh["bounds"];
     /** Absent where it's in one of the scene's `packs`. */

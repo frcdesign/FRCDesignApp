@@ -54,6 +54,8 @@ import {
 } from "./motion.ts";
 import { readSettings, type Settings } from "./settings.ts";
 import { aroundNamed, eachFile } from "./names.ts";
+import { chosenParameters } from "./parameters.ts";
+import type { SceneParameter } from "./scene.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
 import { middleOfPulley, type RunPart, runParts } from "./runs.ts";
 import {
@@ -81,6 +83,8 @@ export interface Model {
     url?: string;
     material?: string;
     choices?: Record<string, string>;
+    /** The same, as Onshape names them. */
+    parameters?: SceneParameter[];
     /** The inputs nobody chose. */
     defaulted?: string[];
     massGrams?: number;
@@ -519,6 +523,10 @@ export class Loader {
                         url: info.url,
                         material: info.material,
                         choices: info.choices,
+                        parameters: chosenParameters(
+                            found.studio,
+                            info.choices
+                        ),
                         defaulted: info.defaulted,
                         massGrams: info.massGrams,
                         fastener: fastenerKind(part),
