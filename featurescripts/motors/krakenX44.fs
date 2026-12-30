@@ -29,10 +29,13 @@ const BOARD_BACK = -68.69;
 const BOARD_COVER_BACK = -74.44;
 const COVER_SCREWS = [[4.81, -16.79], [4.81, 16.79]];
 
-/** Builds the motor as one body, its mounting face on the XY plane and its shaft up, without its properties. */
-export const buildKrakenX44 = function(context is Context, id is Id, powerpoleBoard is boolean) returns Query
+/**
+ * Builds the motor as one body, its mounting face on the XY plane and its shaft up, without its properties. One that's
+ * `mounted` leaves out what's inside what it's mounted on: its shaft and its holes.
+ */
+export const buildKrakenX44 = function(context is Context, id is Id, powerpoleBoard is boolean, mounted is boolean) returns Query
     {
-        buildKrakenBody(context, id + "housing", krakenOutline(RADIUS, BUMP), CAP_START, 0.5, MOUNTING_RADIUS);
+        buildKrakenBody(context, id + "housing", krakenOutline(RADIUS, BUMP), CAP_START, 0.5, mounted ? undefined : MOUNTING_RADIUS);
         buildCap(context, id + "cap");
         if (powerpoleBoard)
         {
@@ -42,22 +45,28 @@ export const buildKrakenX44 = function(context is Context, id is Id, powerpoleBo
         {
             buildCover(context, id + "cover");
         }
-        buildKrakenShaft(context, id + "shaft");
-        const body = finishKraken(context, id, MOUNTING_RADIUS);
+        if (!mounted)
+        {
+            buildKrakenShaft(context, id + "shaft");
+        }
+        return finishKraken(context, id, mounted ? undefined : MOUNTING_RADIUS);
+    };
 
+/** Prints its logos on `body`, which has been moved by `place` since it was built. */
+export const printKrakenX44 = function(context is Context, id is Id, body is Query, powerpoleBoard is boolean, place is Transform)
+    {
         const decals = KRAKEN_X44_DECALS;
-        printKrakenLogo(context, id + "logo", body, KrakenLogo::BLOB_DATA, decals.logo, RADIUS);
-        printFlat(context, id + "label", body, [BUMP, 0, CAP_START / 2], KrakenLabel::BLOB_DATA, decals.label, krakenBump(BUMP));
-        printFlat(context, id + "talonFx", body, [-1, 0, CAP_END], TalonFx::BLOB_DATA, decals.talon, krakenBack(CAP_END));
+        printKrakenLogo(context, id + "logo", body, KrakenLogo::BLOB_DATA, decals.logo, RADIUS, place);
+        printKraken(context, id + "label", body, [BUMP, 0, CAP_START / 2], KrakenLabel::BLOB_DATA, decals.label, krakenBump(BUMP), place);
+        printKraken(context, id + "talonFx", body, [-1, 0, CAP_END], TalonFx::BLOB_DATA, decals.talon, krakenBack(CAP_END), place);
         if (powerpoleBoard)
         {
-            printFlat(context, id + "powerpoleBoard", body, [CAP_STEP + 3, 0, BOARD_COVER_BACK], PowerpoleBoard::BLOB_DATA, decals.board, krakenBack(BOARD_COVER_BACK));
+            printKraken(context, id + "powerpoleBoard", body, [CAP_STEP + 3, 0, BOARD_COVER_BACK], PowerpoleBoard::BLOB_DATA, decals.board, krakenBack(BOARD_COVER_BACK), place);
         }
         else
         {
-            printFlat(context, id + "cover", body, [2.4, 0, CAP_END + 0.25], Cover::BLOB_DATA, decals.cover, krakenBack(CAP_END + 0.25));
+            printKraken(context, id + "cover", body, [2.4, 0, CAP_END + 0.25], Cover::BLOB_DATA, decals.cover, krakenBack(CAP_END + 0.25), place);
         }
-        return body;
     };
 
 function buildCap(context is Context, id is Id)

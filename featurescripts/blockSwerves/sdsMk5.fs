@@ -27,16 +27,16 @@ const TOWARD_CORNER = vector(1, -1, 0) / sqrt(2);
 
 // The plate on the frame, and its pad inside the frame's corner
 export const PAD_BOTTOM = -0.125 * inch;
-const PLATE_TOP = 0.1875 * inch;
+export const PLATE_TOP = 0.1875 * inch;
 const SCREW_HOLE_RADIUS = 0.0795 * inch;
 // Along the frame rail on y; the other rail's are their mirror images
 const FRAME_HOLES = [-6, -5.5, -5, -4.5, -4, -1.5, -1];
 
-const HOUSING_TOP = 2.1875 * inch;
+export const HOUSING_TOP = 2.1875 * inch;
 const HOUSING_DRAFT = 2 * degree;
 const HOUSING_RIM = 0.278 * inch;
 // Motors mount to the underside of the housing over them
-const MOTOR_FACE = 0.84375 * inch;
+export const MOTOR_FACE = 0.84375 * inch;
 
 const TURRET_RADIUS = 2.25 * inch;
 const TURRET_TOP = 1.1875 * inch;
@@ -140,7 +140,7 @@ export function buildMk5(context is Context, id is Id, module is map, lPlate is 
 }
 
 // Its holes over the frame and in its top, and its L plate's and corner block's
-function mountingHoles(module is map, lPlate is SdsLPlate, spacing is ValueWithUnits) returns array
+export function mountingHoles(module is map, lPlate is SdsLPlate, spacing is ValueWithUnits) returns array
 {
     const origin = module.origin;
     var groups = [
@@ -255,7 +255,7 @@ function circleOutline(center is Vector, radius is ValueWithUnits) returns array
 }
 
 // Extrudes an outline from `bottom` up to `top`, its walls leaning in by `angle`
-function extrudeLeaning(context is Context, id is Id, origin is Vector, outline is array, bottom is ValueWithUnits, top is ValueWithUnits, angle is ValueWithUnits)
+export function extrudeLeaning(context is Context, id is Id, origin is Vector, outline is array, bottom is ValueWithUnits, top is ValueWithUnits, angle is ValueWithUnits)
 {
     extrudeOutline(context, id, origin, outline, bottom, top);
     leanWalls(context, id + "lean", id, origin + Z_DIRECTION * bottom, angle);
@@ -275,7 +275,7 @@ function leanWalls(context is Context, id is Id, outlineId is Id, base is Vector
 }
 
 // The turret's housing where it shows past the module's, with a corner reaching out toward the plate's
-function extrudeTurret(context is Context, id is Id, origin is Vector)
+export function extrudeTurret(context is Context, id is Id, origin is Vector)
 {
     // Where the corner's walls leave the circle
     const rise = WHEEL_CENTER[1] - TURRET_CORNER[1];
@@ -377,7 +377,7 @@ function slopeIn(context is Context, id is Id, origin is Vector, direction is Ve
 }
 
 // The L plate's face on the frame
-function lPlateFace(lPlate is SdsLPlate, spacing is ValueWithUnits) returns ValueWithUnits
+export function lPlateFace(lPlate is SdsLPlate, spacing is ValueWithUnits) returns ValueWithUnits
 {
     if (lPlate == SdsLPlate.ABOVE_FRAME)
     {
@@ -394,7 +394,7 @@ function lPlateSpan(lPlate is SdsLPlate, spacing is ValueWithUnits, from is Valu
 }
 
 // The plate bolted to the frame's other side, and the standoff or block to it at the frame's corner
-function extrudeLPlate(context is Context, id is Id, module is map, lPlate is SdsLPlate, spacing is ValueWithUnits)
+export function extrudeLPlate(context is Context, id is Id, module is map, lPlate is SdsLPlate, spacing is ValueWithUnits)
 {
     const above = lPlate == SdsLPlate.ABOVE_FRAME;
     const face = lPlateFace(lPlate, spacing);
@@ -445,7 +445,7 @@ function extrudeLPlate(context is Context, id is Id, module is map, lPlate is Sd
 }
 
 // SDS's block filling the frame's corner from `bottom` up, tapped in both sides
-function extrudeCornerBlock(context is Context, id is Id, origin is Vector, bottom is ValueWithUnits)
+export function extrudeCornerBlock(context is Context, id is Id, origin is Vector, bottom is ValueWithUnits)
 {
     const half = [
             vector(-CORNER_BLOCK_WIDTH, CORNER_BLOCK_WIDTH),

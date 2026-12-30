@@ -28,7 +28,9 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
         definition.powerpoleBoard is boolean;
     }
     {
-        const body = BUILDERS[definition.motor](context, id + "motor", definition.powerpoleBoard);
+        const motor = MOTORS[definition.motor];
+        const body = motor.build(context, id + "motor", definition.powerpoleBoard, false);
+        motor.print(context, id + "print", body, definition.powerpoleBoard, identityTransform());
         opMateConnector(context, id + "mateConnector", {
                     "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION),
                     "owner" : body
@@ -37,9 +39,9 @@ export const libraryMotor = defineFeature(function(context is Context, id is Id,
         setMotorProperties(context, body, LIBRARY_MOTORS[definition.motor], definition.powerpoleBoard);
     });
 
-const BUILDERS = {
-        LibraryMotor.KRAKEN_X60 : buildKrakenX60,
-        LibraryMotor.KRAKEN_X44 : buildKrakenX44
+const MOTORS = {
+        LibraryMotor.KRAKEN_X60 : { "build" : buildKrakenX60, "print" : printKrakenX60 },
+        LibraryMotor.KRAKEN_X44 : { "build" : buildKrakenX44, "print" : printKrakenX44 }
     };
 
 function setMotorProperties(context is Context, body is Query, motor is map, powerpoleBoard is boolean)

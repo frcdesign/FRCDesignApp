@@ -1,9 +1,8 @@
 FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
-import(path : "onshape/std/decalUtils.fs", version : "2960.0");
-import(path : "onshape/std/transformUV.fs", version : "2960.0");
 
 import(path : "color/colorTables.gen.fs", version : "");
+import(path : "core/decals.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
@@ -24,8 +23,11 @@ export function krakenOutline(radius is number, bump is number) returns array
     return [[tangent[0], -tangent[1], -radius, 0], [bump, -corner], [bump, corner], tangent];
 }
 
-/** The body up to its cap at `back`, with its mounting holes `mountingRadius` out, and the boss its shaft turns in. */
-export function buildKrakenBody(context is Context, id is Id, outline is array, back is number, chamfer is number, mountingRadius is number)
+/**
+ * The body up to its cap at `back`, with its mounting holes `mountingRadius` out, and the boss its shaft turns in: neither,
+ * where that's undefined.
+ */
+export function buildKrakenBody(context is Context, id is Id, outline is array, back is number, chamfer is number, mountingRadius)
 {
     buildPiece(context, id + "body", BLACK, [[prism(Z_DIRECTION, back, 0, [outline])]], millimeter);
     const body = qCreatedBy(id + "body", EntityType.BODY)->qBodyType(BodyType.SOLID);
@@ -34,6 +36,10 @@ export function buildKrakenBody(context is Context, id is Id, outline is array, 
                 "chamferType" : ChamferType.EQUAL_OFFSETS,
                 "width" : chamfer * millimeter
             });
+    if (mountingRadius == undefined)
+    {
+        return;
+    }
     const holes = mapArray(MOUNTING_ANGLES, angle => circle([mountingRadius * cos(angle), mountingRadius * sin(angle)], TAPPED_HOLE_10_32.holeDiameter / millimeter));
     buildPiece(context, id + "holes", BLACK, [[prism(Z_DIRECTION, -MOUNTING_DEPTH, 1, holes)]], millimeter);
     cutPieces(context, id + "cutHoles", id + "holes", body);
@@ -97,17 +103,20 @@ export function buildKrakenTerminals(context is Context, id is Id, power is arra
     buildKrakenScrews(context, id + "can", mapArray(bothSides(can), at => [at[0], at[1]]), can[2] - 0.45);
 }
 
-/** Unites every piece under `id`, and marks its mounting holes. */
-export function finishKraken(context is Context, id is Id, mountingRadius is number) returns Query
+/** Unites every piece under `id`, and marks its mounting holes, `mountingRadius` out where it has them. */
+export function finishKraken(context is Context, id is Id, mountingRadius) returns Query
 {
     const body = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
     opBoolean(context, id + "union", { "tools" : body, "operationType" : BooleanOperationType.UNION });
-    markHolesAt(context, id + "mountingHoles", body, mapArray(MOUNTING_ANGLES, angle => {
-                        "start" : vector(mountingRadius * cos(angle), mountingRadius * sin(angle), 0) * millimeter,
-                        "direction" : -Z_DIRECTION,
-                        "length" : MOUNTING_DEPTH * millimeter,
-                        "blind" : true
-                    }), TAPPED_HOLE_10_32);
+    if (mountingRadius != undefined)
+    {
+        markHolesAt(context, id + "mountingHoles", body, mapArray(MOUNTING_ANGLES, angle => {
+                            "start" : vector(mountingRadius * cos(angle), mountingRadius * sin(angle), 0) * millimeter,
+                            "direction" : -Z_DIRECTION,
+                            "length" : MOUNTING_DEPTH * millimeter,
+                            "blind" : true
+                        }), TAPPED_HOLE_10_32);
+    }
     return body;
 }
 
@@ -120,24 +129,21 @@ export function cutPieces(context is Context, id is Id, tools is Id, targets is 
             });
 }
 
-/** Prints `image` on the face through `on`, at `decal`'s place on it: across along `system`'s x, up along its y. */
-export function printFlat(context is Context, id is Id, body is Query, on is array, image is map, decal is map, system is CoordSystem)
+/** Prints `image` on the face through `on`, in millimeters, at `decal`'s place in `system`: both on a Kraken where it's built, before `place`. */
+export function printKraken(context is Context, id is Id, body is Query, on is array, image is map, decal is map, system is CoordSystem, place is Transform)
 {
-    const center = toWorld(system, vector(decal.center[0], decal.center[1], 0 * meter));
-    associateDecalAttribute(context, faceThrough(body, on),
-        createPlanarDecal(id, image as ImageData, coordSystem(center, system.xAxis, system.zAxis), centeredImage(decal, false)));
+    printFlat(context, id, body, place * (vector(on) * millimeter), image, decal, place * system);
 }
 
 /** Prints a Kraken's logo on both of its round sides, upside down on +Y, so each reads the same way from the bump. */
-export function printKrakenLogo(context is Context, id is Id, body is Query, image is map, decal is map, radius is number)
+export function printKrakenLogo(context is Context, id is Id, body is Query, image is map, decal is map, radius is number, place is Transform)
 {
     for (var side in [-1, 1])
     {
         const angle = side * (90 * degree - (decal.center[0] / (radius * millimeter)) * radian);
         const system = coordSystem(vector(0 * meter, 0 * meter, decal.center[1]), vector(cos(angle), sin(angle), 0), Z_DIRECTION);
-        const printed = createCylindricalDecal(id + ("side" ~ side), image as ImageData,
-            cylinder(system, radius * millimeter), centeredImage(decal, side == 1));
-        associateDecalAttribute(context, faceThrough(body, [0, side * radius, decal.center[1] / millimeter]), printed);
+        const on = vector(0, side * radius, decal.center[1] / millimeter) * millimeter;
+        printRound(context, id + ("side" ~ side), body, place * on, image, decal, place * system, radius * millimeter, side == 1);
     }
 }
 
@@ -151,18 +157,4 @@ export function krakenBack(z is number) returns CoordSystem
 export function krakenBump(x is number) returns CoordSystem
 {
     return coordSystem(vector(x, 0, 0) * millimeter, Y_DIRECTION, X_DIRECTION);
-}
-
-// By a point on it, since finding a plane's faces is slow with this many
-function faceThrough(body is Query, point is array) returns Query
-{
-    return qContainsPoint(qOwnedByBody(body, EntityType.FACE), vector(point[0], point[1], point[2]) * millimeter);
-}
-
-/** Puts an image's middle at its coordinate system's origin. */
-function centeredImage(image is map, turned is boolean) returns TransformUV
-{
-    var transform = createUvTransform(image.width, turned, image.height, turned, 0 * degree);
-    transform.translation = vector(0.5, 0.5);
-    return transform;
 }
