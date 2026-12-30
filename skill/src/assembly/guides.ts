@@ -19,6 +19,7 @@ export type GuideId =
     | "ratios"
     | "sensing"
     | "simple"
+    | "symmetry"
     | "tubes";
 
 export const GUIDES: Record<GuideId, Guide> = {
@@ -179,6 +180,17 @@ export const GUIDES: Record<GuideId, Guide> = {
             "Weight that moves costs the most. On an arm or a lift, it needs more motor as well."
         ]
     },
+    symmetry: {
+        title: "Making both sides the same",
+        points: [
+            "Most mechanisms do the same thing on both sides, so start from the middle and mirror what you put on one side.",
+            "Plates that are the same are quicker to draw and cut, and one spare fits either side.",
+            "A plate that's nearly the same both ways around will be put in the wrong way around. Make it fully the same, or so different that it only goes in one way.",
+            "What goes across between two sides, such as a shaft or a roller, binds if its holes don't line up.",
+            "Not everything should match. A motor, a gearbox or an encoder often goes on one side only. If its holes are in both plates, they can still be the same part.",
+            "Where one side has to differ, know why, so that you can tell a choice from a mistake."
+        ]
+    },
     tubes: {
         title: "Using tube",
         points: [
@@ -230,6 +242,8 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "thin-jackshaft": "arm-drives",
     "loose-plug": "tubes",
     "tube-plug": "tubes",
+    "uneven-pair": "symmetry",
+    "uneven-sides": "symmetry",
     "upright-electronics": "electronics",
     "wire-room": "electronics"
 };

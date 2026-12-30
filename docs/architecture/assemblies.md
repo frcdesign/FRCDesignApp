@@ -140,3 +140,5 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   that accepts a single copy still means the same.
 - **Spacers are filled by a command, not worked out as the file loads.** Their lengths stay in the file, so it says what to
   cut, and a changed gear shows up as a gap rather than quietly changing a part that's already made.
+- **Symmetry is only asked about where it nearly holds.** What's far off is taken to be meant, since a motor or an encoder is
+  often on one side, and a hint about each would hide the real mistakes.

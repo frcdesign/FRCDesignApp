@@ -3120,6 +3120,109 @@ describe("driving an arm", () => {
     });
 });
 
+describe("symmetry", () => {
+    const CORNERS = [
+        [-2, 1],
+        [2, 1],
+        [-2, 4],
+        [2, 4]
+    ];
+    const holed = (holes: object, outline: object = { wall: 0.25 }) => ({
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.25,
+        outline,
+        holes
+    });
+    const bolts = (at: number[][]) => ({ bolts: { at, diameter: 0.201 } });
+    const uneven = (parts: object) =>
+        allOf(load(parts)).filter(({ check }) => check.startsWith("uneven-"));
+
+    it("finds a hole that's a little off from the other side's", () => {
+        const [a, b, c, d] = CORNERS;
+        const sides = (at: number[][]) =>
+            uneven({ Plate: holed(bolts(at)) }).filter(
+                ({ check }) => check === "uneven-sides"
+            );
+        const middle = [
+            [-1, 2],
+            [1, 2]
+        ];
+        expect(sides([a, b, c, d, ...middle])).toEqual([]);
+        expect(sides([a, b, c, d, [-1, 2], [1.1, 2]])).toMatchObject([
+            {
+                severity: "consideration",
+                parts: ["Plate"],
+                message:
+                    "Plate is nearly the same on both sides, but some of its holes are 0.1 in off."
+            }
+        ]);
+        // Far off, it's there for something else
+        expect(sides([a, b, c, d, [-1, 2], [0.4, 3]])).toEqual([]);
+    });
+
+    it("finds an edge that goes another way on each side", () => {
+        const links = (...some: string[][]) =>
+            uneven({
+                Plate: holed(bolts(CORNERS), { wall: 0.25, links: some })
+            });
+        const [across, left, right] = [
+            ["bolts#1", "bolts#2"],
+            ["bolts#1", "bolts#3"],
+            ["bolts#2", "bolts#4"]
+        ];
+        expect(links(across, left, right)).toEqual([]);
+        expect(links(across, left, ["bolts#1", "bolts#4"])).toMatchObject([
+            { check: "uneven-sides", parts: ["Plate"] }
+        ]);
+    });
+
+    it("compares a left plate with the right one, whichever way each is drawn", () => {
+        const pair = (at: number[][], more: object = {}) =>
+            uneven({
+                "Left Plate": holed(bolts([...CORNERS, [0.5, 2]])),
+                "Right Plate": {
+                    ...holed(bolts(at)),
+                    at: [0, 0, 8],
+                    ...more
+                }
+            }).filter(({ check }) => check === "uneven-pair");
+        expect(pair([...CORNERS, [0.5, 2]])).toEqual([]);
+        expect(pair([...CORNERS, [-0.5, 2]])).toEqual([]);
+        expect(pair([...CORNERS, [0.5, 2.1]])).toMatchObject([
+            { parts: ["Left Plate", "Right Plate"] }
+        ]);
+        expect(
+            pair([...CORNERS, [-0.5, 2]], { thickness: 0.125 })
+        ).toMatchObject([
+            { message: expect.stringContaining("thick") as string }
+        ]);
+    });
+
+    it("finds a left or right part that's not quite where the others have the middle", () => {
+        const block = (x: number, z: number) => ({
+            shape: "box",
+            size: [1, 1, 1],
+            at: [x, 0, z]
+        });
+        const parts = (last: number) => ({
+            "Left Foot": block(-6, 0),
+            "Right Foot": block(6, 0),
+            "Left Knee": block(-5, 2),
+            "Right Knee": block(5, 2),
+            "Left Hip": block(-4, 4),
+            "Right Hip": block(4, 4),
+            "Left Hand": block(-7, 6),
+            "Right Hand": block(last, 6)
+        });
+        expect(uneven(parts(7))).toEqual([]);
+        expect(uneven(parts(7.1))).toMatchObject([
+            { check: "uneven-pair", parts: ["Left Hand", "Right Hand"] }
+        ]);
+        expect(uneven(parts(9))).toEqual([]);
+    });
+});
+
 describe("a shaft's layout", () => {
     const tube = (length: number, z: number, more: object = {}) => ({
         shape: "shaft",

@@ -74,6 +74,8 @@ export const CHECK_IDS = [
     "tool-access",
     "tube-plug",
     "uneven-edge",
+    "uneven-pair",
+    "uneven-sides",
     "upright-electronics",
     "wire-room",
     "wiring"
