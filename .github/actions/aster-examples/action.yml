@@ -9,14 +9,32 @@ runs:
           with:
               path: |
                   public/assets/aster
+                  public/assets/aster-parts
                   public/aster-examples.json
                   public/aster-library.json
+                  public/aster-parts.json
               # Everything scripts/aster-examples.ts reads, and the folders of what it imports from the app
-              key: aster-examples-${{ hashFiles('scripts/aster-examples.ts', 'scripts/robot-checks.ts', 'skill/**', 'robots/**', 'articles/models/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'fs.toml', 'fs-studios.json', 'src/backend/features/aster/**', 'src/frontend/features/aster/examples/**', 'src/backend/features/search/**', 'src/backend/features/configurations/**', 'package-lock.json') }}
+              key: aster-examples-${{ hashFiles('scripts/aster-examples.ts', 'scripts/aster-parts.ts', 'scripts/robot-checks.ts', 'skill/**', 'robots/**', 'articles/models/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'fs.toml', 'fs-studios.json', 'src/backend/features/aster/**', 'src/frontend/features/aster/examples/**', 'src/backend/features/search/**', 'src/backend/features/configurations/**', 'package-lock.json') }}
+
+        # Good for as long as what makes parts is the same, which the script tells itself, so an older one still helps
+        - uses: actions/cache/restore@v4
+          id: parts
+          if: steps.examples.outputs.cache-hit != 'true'
+          with:
+              path: .aster-parts
+              key: aster-parts-${{ hashFiles('skill/src/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'package-lock.json') }}
+              restore-keys: aster-parts-
 
         - if: steps.examples.outputs.cache-hit != 'true'
           shell: bash
           run: npm run aster:examples
+
+        # Hundreds of megabytes, so only staging's, which every pull request can read
+        - uses: actions/cache/save@v4
+          if: steps.examples.outputs.cache-hit != 'true' && steps.parts.outputs.cache-hit != 'true' && github.ref == 'refs/heads/staging'
+          with:
+              path: .aster-parts
+              key: ${{ steps.parts.outputs.cache-primary-key }}
 
         # Articles change often, and their thumbnails take seconds
         - shell: bash

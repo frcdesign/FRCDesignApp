@@ -37,7 +37,6 @@ import {
 import { answerOf, taggedOf } from "./assembly/answering.ts";
 import { listen, lookAt } from "./assembly/listening.ts";
 import { check, drives, ratios, sweep } from "./assembly/checks.ts";
-import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
@@ -66,7 +65,7 @@ import { holeFits } from "./assembly/hole-fits.ts";
 import { hang } from "./assembly/hang.ts";
 import { importStep } from "./assembly/import-step.ts";
 import { arcFrom, drawPlate } from "./assembly/plate.ts";
-import { Loader } from "./assembly/load.ts";
+import { type KeptParts, Loader } from "./assembly/load.ts";
 import { swapFor, swaps } from "./assembly/swaps.ts";
 import { posedMesh } from "./assembly/posed-mesh.ts";
 import type { Report } from "./assembly/report.ts";
@@ -163,7 +162,7 @@ export interface Installed {
     viewerPage: () => string;
     loadKernel: () => Promise<void> | void;
     /** Without, every part is built again. */
-    cache?: () => ModelCache;
+    cache?: () => KeptParts;
     /** Checks assemblies in a thread of its own, so that the viewer isn't kept waiting. */
     checkApart?: () => (path: string) => Promise<Report>;
 }
@@ -523,7 +522,7 @@ export async function command(
             const loader = new Loader(library, {
                 isDrawn,
                 isExact,
-                cache: isDrawn ? undefined : cache?.()
+                cache: isExact ? undefined : cache?.()
             });
             if (action === "import") {
                 return importStep(loader, library, path, {

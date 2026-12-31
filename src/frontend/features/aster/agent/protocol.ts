@@ -23,8 +23,6 @@ export interface WorkRequest {
     /** For what's done to a version's files. */
     base?: BaseVersion;
     libraryUrl: string;
-    /** What its saved parts are good for: another build of the app makes them again. */
-    buildId?: string;
 }
 
 export type WorkReply =

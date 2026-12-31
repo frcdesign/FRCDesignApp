@@ -9,8 +9,9 @@
     "include": [
         "src/frontend/features/aster/import/import-worker.ts",
         "src/frontend/features/aster/agent/agent-worker.ts",
-        "src/frontend/features/aster/agent/saved-models.ts",
-        "src/frontend/asset-urls.d.ts"
+        "src/frontend/features/aster/kept-parts.ts",
+        "src/frontend/asset-urls.d.ts",
+        "src/frontend/vite-env.d.ts"
     ],
     "exclude": []
 }
