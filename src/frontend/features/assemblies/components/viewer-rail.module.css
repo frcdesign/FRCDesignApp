@@ -1,0 +1,63 @@
+.rail {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 3.75rem;
+    padding-block: var(--mantine-spacing-xs);
+    overflow-y: auto;
+    border-right: 1px solid var(--mantine-color-default-border);
+}
+
+.link {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--mantine-radius-md);
+    color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
+
+    &:hover {
+        background-color: var(--mantine-color-default-hover);
+    }
+
+    &[data-active] {
+        background-color: var(--mantine-primary-color-light);
+        color: var(--mantine-primary-color-light-color);
+    }
+}
+
+.divider {
+    align-self: stretch;
+    margin: var(--mantine-spacing-xs);
+}
+
+@media (max-width: 700px) {
+    .rail {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0;
+        width: auto;
+        padding: 0 4px 4px;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--mantine-color-default-border);
+    }
+
+    .link {
+        flex: 1 0 auto;
+        flex-direction: column;
+        gap: 2px;
+        width: auto;
+        min-width: 2.75rem;
+        padding-inline: 2px;
+        font-size: 0.625rem;
+    }
+
+    .divider {
+        margin: 4px 2px;
+    }
+}

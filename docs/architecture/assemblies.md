@@ -88,6 +88,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
   on the left, or under the drawing on a phone held upright, and its mouse controls
   are Onshape's unless someone picks another program's.
+- **Views are one of the sidebar's lists.** One rail picks what's listed, so nothing about views is over the robot. The view
+  open under Views is what's drawn, and stays drawn in the other lists until it's closed or everything is shown.
+- **Plate review is for fixing plates**, so it's a list of its own and not a view. It goes through pocketed plates first,
+  since those are what a generator can get wrong, and each comment asks for a change.
 - **A click picks a part, where CAD picks a face.** People look at parts and comment on them here, and build elsewhere.
   Edges and faces are a switch away. Picking opens nothing in the instance list, which someone may have arranged.
 - **A hole's or pocket's wall is one face**, all the way around, since CAD splits it into a face for each side and corner. A
