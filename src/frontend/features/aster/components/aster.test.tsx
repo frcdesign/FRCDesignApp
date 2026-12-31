@@ -1560,6 +1560,39 @@ describe("proven methods", () => {
         );
     });
 
+    it("are under an article whose words an admin selects to ask for them to go", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        mocks.apiPost.mockResolvedValue({ comments: [] });
+        // jsdom lays nothing out
+        Range.prototype.getBoundingClientRect = () => new DOMRect();
+        const article = ARTICLES["arm-pivot"]!;
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client(true, AccessLevel.ADMIN)
+        );
+        const [{ id, title }] = article.sections;
+        const heading = screen.getByRole("heading", { name: title });
+        act(() => {
+            document.getSelection()!.selectAllChildren(heading);
+            document.dispatchEvent(new Event("selectionchange"));
+        });
+        fireEvent.click(await screen.findByText("Delete"));
+        await waitFor(() =>
+            expect(mocks.apiPost).toHaveBeenCalledWith(
+                "/designs/articles/comments",
+                {
+                    body: {
+                        file: `arm-pivot#${id}`,
+                        quote: title,
+                        text: "Delete this.",
+                        type: "change",
+                        parts: []
+                    }
+                }
+            )
+        );
+    });
+
     it("aren't passed off as the words of a team whose CAD they're from", () => {
         renderLibrary(false, { ...method.robot, builtBy: 9999 });
         screen.getByText("Read from CAD");

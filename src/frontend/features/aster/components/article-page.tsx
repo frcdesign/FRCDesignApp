@@ -33,6 +33,7 @@ import {
     type TopicId
 } from "../../../../../skill/src/assembly/topics.ts";
 import { AppLink } from "../../../components/app-link";
+import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { useHasRoom } from "../../../lib/layout";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -68,6 +69,20 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
     const comment = (on: ArticleQuote) => {
         setDraft(on);
         setAreCommentsOpen(true);
+    };
+    const askToDelete = async ({ section, quote }: ArticleQuote) => {
+        try {
+            await store?.add(section, {
+                text: m.asterArticleRemoveComment(),
+                type: "change",
+                quote,
+                parts: []
+            });
+            showSuccessToast(m.asterArticleRemoveAsked());
+        } catch (error) {
+            console.error(error);
+            showErrorToast(m.assemblyViewerCommentFailed());
+        }
     };
     const open =
         store?.comments.filter(({ status }) => status === "open") ?? [];
@@ -150,7 +165,11 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
         <Group align="start" gap="xl" wrap="nowrap">
             {words}
             {aside}
-            <SelectionButton articleRef={articleRef} onComment={comment} />
+            <SelectionButton
+                articleRef={articleRef}
+                onComment={comment}
+                onDelete={(on) => void askToDelete(on)}
+            />
             {areCommentsOpen && (
                 <ArticleComments
                     article={article}
