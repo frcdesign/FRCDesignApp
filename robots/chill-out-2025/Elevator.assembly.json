@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "name": "Elevator",
+  "units": "in",
+  "kind": "mechanism",
+  "poses": {
+    "Top": {
+      "First Stage": 29,
+      "Carriage": 26
+    },
+    "Handoff": {
+      "First Stage": 6,
+      "Carriage": 26,
+      "Arm": -180
+    }
+  },
+  "parts": {
+    "Base": {
+      "assembly": "Elevator Base.assembly.json"
+    },
+    "First Stage": {
+      "assembly": "Elevator First Stage.assembly.json",
+      "moves": {
+        "type": "slide",
+        "axis": "z",
+        "range": [
+          0,
+          29
+        ]
+      }
+    },
+    "Carriage": {
+      "assembly": "Elevator Carriage.assembly.json",
+      "on": "First Stage",
+      "moves": {
+        "type": "slide",
+        "axis": "z",
+        "range": [
+          0,
+          26
+        ]
+      }
+    },
+    "Arm": {
+      "assembly": "Arm.assembly.json",
+      "on": "Carriage",
+      "at": [
+        0,
+        -2.16,
+        8.75
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "y",
+        "range": [
+          -470,
+          110
+        ]
+      }
+    }
+  },
+  "runs": {
+    "Right Belt": {
+      "type": "belt",
+      "ends": true,
+      "size": "5mm HTD",
+      "width": 0.5906,
+      "around": [
+        "Carriage/Right Lower Belt Clamp.belt",
+        "Base/Right Gearbox Belt Idler.belt",
+        "Base/Right 24t Belt Pulley.belt",
+        "Base/Lower Right Belt Idler.belt",
+        "Base/Upper Right Belt Idler.belt",
+        "First Stage/Lower Right Belt Idler.belt",
+        "First Stage/Upper Right Belt Idler.belt",
+        "Carriage/Right Carriage Belt Idler.belt",
+        "Carriage/Right Upper Belt Clamp.belt"
+      ],
+      "radius": [
+        0,
+        0.55,
+        0.7235,
+        0.387,
+        0.387,
+        0.387,
+        0.387,
+        0.7,
+        0
+      ],
+      "ways": [
+        "shortest",
+        "clockwise",
+        "counterclockwise",
+        "counterclockwise",
+        "counterclockwise",
+        "clockwise",
+        "counterclockwise",
+        "clockwise",
+        "shortest"
+      ],
+      "fixedTo": [
+        "Carriage/Right Lower Belt Clamp",
+        "Carriage/Right Upper Belt Clamp"
+      ],
+      "buy": {
+        "name": "15 mm wide 5M open end belt, polyurethane with Kevlar cords",
+        "vendor": "PolyBelt",
+        "url": "https://shop.polybelt.com/products/15-5m-open-end-belt-roll-polyurethane-with-kevlar-cords"
+      }
+    },
+    "Left Belt": {
+      "type": "belt",
+      "ends": true,
+      "size": "5mm HTD",
+      "width": 0.5906,
+      "around": [
+        "Carriage/Left Lower Belt Clamp.belt",
+        "Base/Left Gearbox Belt Idler.belt",
+        "Base/Left 24t Belt Pulley.belt",
+        "Base/Lower Left Belt Idler.belt",
+        "Base/Upper Left Belt Idler.belt",
+        "First Stage/Lower Left Belt Idler.belt",
+        "First Stage/Upper Left Belt Idler.belt",
+        "Carriage/Left Carriage Belt Idler.belt",
+        "Carriage/Left Upper Belt Clamp.belt"
+      ],
+      "radius": [
+        0,
+        0.55,
+        0.7235,
+        0.387,
+        0.387,
+        0.387,
+        0.387,
+        0.7,
+        0
+      ],
+      "ways": [
+        "shortest",
+        "counterclockwise",
+        "clockwise",
+        "clockwise",
+        "clockwise",
+        "counterclockwise",
+        "clockwise",
+        "counterclockwise",
+        "shortest"
+      ],
+      "fixedTo": [
+        "Carriage/Left Lower Belt Clamp",
+        "Carriage/Left Upper Belt Clamp"
+      ],
+      "buy": {
+        "name": "15 mm wide 5M open end belt, polyurethane with Kevlar cords",
+        "vendor": "PolyBelt",
+        "url": "https://shop.polybelt.com/products/15-5m-open-end-belt-roll-polyurethane-with-kevlar-cords"
+      }
+    },
+    "Arm Chain": {
+      "type": "chain",
+      "around": [
+        "Carriage/12t Sprocket",
+        "Arm/54t Sprocket",
+        "Carriage/Chain Idler"
+      ],
+      "tensioner": "Carriage/Chain Idler"
+    }
+  },
+  "energyChains": {
+    "Energy Chain": {
+      "from": "Base/Right Top Cross Tube Plate.echain",
+      "to": "Carriage/Energy Chain Spacer.echain",
+      "links": 48,
+      "partNumber": "WCP-0157"
+    }
+  }
+}

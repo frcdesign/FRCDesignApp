@@ -10,7 +10,7 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { LightbulbIcon, PlusIcon, RobotIcon } from "@phosphor-icons/react";
+import { BookOpenIcon, PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { DesignSummary } from "@backend/features/aster/contract";
@@ -31,7 +31,7 @@ import { formatMass } from "../../assemblies/format-mass";
 import { useNeedsIdentity } from "../../auth/access-level";
 import { openCreateTeam } from "../../teams/open-create-team";
 import { useTeamContextQuery } from "../../teams/queries";
-import { PROVEN_URL } from "../navigation";
+import { ARTICLES_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
 import { pictureUrl, useDesignsQuery } from "../queries";
 import { robotTeamLabel } from "../record-values";
@@ -66,7 +66,7 @@ export function DesignList(): ReactNode {
                     <Title order={3}>{m.asterYours()}</Title>
                     {!needsSignIn && (
                         <Group gap="xs">
-                            <MethodsButton />
+                            <ArticlesButton />
                             {mine.length > 0 && newRobot}
                         </Group>
                     )}
@@ -124,28 +124,28 @@ export function DesignList(): ReactNode {
     );
 }
 
-function MethodsButton(): ReactNode {
+function ArticlesButton(): ReactNode {
     const isNarrow = useIsNarrow();
     // Its words would wrap the title beside it
     if (isNarrow) {
         return (
             <ActionIcon
-                title={m.asterMethods()}
+                title={m.asterArticles()}
                 variant="default"
                 size="input-sm"
-                renderRoot={(others) => <Link to={PROVEN_URL} {...others} />}
+                renderRoot={(others) => <Link to={ARTICLES_URL} {...others} />}
             >
-                <LightbulbIcon size={IconSize.CONTROL} />
+                <BookOpenIcon size={IconSize.CONTROL} />
             </ActionIcon>
         );
     }
     return (
         <Button
             variant="default"
-            leftSection={<LightbulbIcon />}
-            renderRoot={(others) => <Link to={PROVEN_URL} {...others} />}
+            leftSection={<BookOpenIcon />}
+            renderRoot={(others) => <Link to={ARTICLES_URL} {...others} />}
         >
-            {m.asterMethods()}
+            {m.asterArticles()}
         </Button>
     );
 }

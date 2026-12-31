@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "name": "Intake",
+  "units": "in",
+  "kind": "mechanism",
+  "poses": {
+    "Down": {
+      "Arm": 127
+    }
+  },
+  "parts": {
+    "Base": {
+      "assembly": "Intake Base.assembly.json"
+    },
+    "Arm": {
+      "assembly": "Intake Arm.assembly.json",
+      "at": [
+        0,
+        -13,
+        6.75
+      ],
+      "zAxis": [
+        0,
+        0.981627,
+        -0.190809
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          0,
+          127
+        ]
+      }
+    }
+  },
+  "runs": {
+    "Left Chain": {
+      "type": "chain",
+      "around": [
+        "Base/Right 12t Sprocket",
+        "Arm/Right 32t Sprocket"
+      ]
+    },
+    "Right Chain": {
+      "type": "chain",
+      "around": [
+        "Base/Left 12t Sprocket",
+        "Arm/Left 32t Sprocket"
+      ]
+    }
+  }
+}

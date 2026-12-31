@@ -125,6 +125,8 @@ interface AssemblyViewerProps {
     isChecked?: boolean;
     /** Links to how teams solved what a problem or guidance is about. */
     renderMethods?: (topic: TopicId) => ReactNode;
+    /** Where the app is, for links to its articles. @default this page's */
+    appUrl?: string;
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
 }
@@ -161,7 +163,7 @@ type Look =
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
-    const { renderMethods, isChecked = true, pointedOut } = props;
+    const { renderMethods, appUrl, isChecked = true, pointedOut } = props;
     const { startingView, onView } = props;
     const { colors } = useMantineTheme();
     const isNarrow = useIsNarrow();
@@ -941,6 +943,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                 )}
                                                 guides={guides}
                                                 renderMethods={renderMethods}
+                                                appUrl={appUrl}
                                                 empty={m.assemblyViewerNoProblems()}
                                                 onShow={showFindings}
                                             />
@@ -965,6 +968,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                 off={off}
                                                 guides={guides}
                                                 renderMethods={renderMethods}
+                                                appUrl={appUrl}
                                                 empty={m.assemblyViewerNoGuidance()}
                                                 onShow={showFindings}
                                             />

@@ -388,6 +388,8 @@ or its motors are strong enough, isn't checked.
   its +Z.
   [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
   the carriage over the second stage's top pulley, through a clamp on the base, and back under the bottom pulley to another cam.
+- A `belt` can have two ends too, such as one clamped to an elevator's carriage: `ends`, `radius`, `ways` and `fixedTo` work as they do for
+  a `cable`, with its `size` and `width`. It's drawn flat on each pulley, and listed by its length.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil. The library's coils know how hard
@@ -479,6 +481,9 @@ file, checks again, and puts back any that made a new problem. If a script write
 `findings` are what's wrong. `guidance` is apart: what's often a mistake, and has to be decided. How to build a robot that
 lasts is there, not here, and much of it is about choices to make early, such as how an arm is driven or where the battery
 goes. So `check` a rough layout too, and act on its guidance before adding detail.
+
+One with an `article`, such as `arm-pivot#across`, is only the measured part. Read `articles arm-pivot`, and its section `across`,
+and give the person the ways there with what each costs. It takes the place of the `guide`.
 
 One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
 `assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its

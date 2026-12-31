@@ -8,7 +8,6 @@ import { type Driven, loadText, type Power, travelOf } from "./power.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
 import { pitchesIn } from "./runs.ts";
 import { isShaft, turnedBy } from "./shaft-slide.ts";
-import { HXL } from "./strength.ts";
 import { length, type World } from "./world.ts";
 
 /** An arm that takes this much to hold level is a big one, in newton meters: about 45 in lb. */
@@ -221,11 +220,14 @@ function checkLoad(
     const own = labelOf(mover.id);
     const motors = listed(parts.slice(1));
     const isMany = drives.length > 1;
+    const article =
+        mover.type === "slide" ? "elevator#holding" : "arm-pivot#holding";
     if (share >= 1) {
         findings.push({
             check: "motor-load",
             severity: "error",
             parts,
+            article,
             message: `${motors} can't ${springs.length ? "move" : "lift"} ${own}.`,
             fix: `Gear ${isMany ? "them" : "it"} down at least ${(share / WORKING_SHARE).toFixed(1)} times more, or ${springs.length ? "change how hard its spring pulls" : `make ${own} lighter`}.`,
             inFile: "assembly drives gives the numbers"
@@ -242,8 +244,9 @@ function checkLoad(
         check: "motor-load",
         severity: "consideration",
         parts,
+        article,
         message: `${motors} ${isMany ? "take" : "takes"} ${Math.round(amps)} A${isMany ? " each" : ""} just to hold ${own} still.`,
-        fix: `Consider ${(amps / HOLDING_AMPS).toFixed(1)} times more gearing, another motor, or a spring or counterweight. A motor that pushes without turning gets hot.`,
+        fix: `Gearing it down ${(amps / HOLDING_AMPS).toFixed(1)} times more would take that to ${HOLDING_AMPS} A. A motor that pushes without turning gets hot.`,
         inFile: "assembly drives gives the numbers"
     });
 }
@@ -300,7 +303,7 @@ export function checkJackshafts(
                 severity: "consideration",
                 parts: [id, ...ends],
                 message: `${labelOf(id)} could twist, as it's thin for how far it carries the load.`,
-                fix: `Consider ${HXL}, or moving them closer together. It's ${length(apart, assembly.file.units)} between ${listed(ends)}.`
+                fix: `It's ${length(apart, assembly.file.units)} between ${listed(ends)}.`
             });
         }
     }

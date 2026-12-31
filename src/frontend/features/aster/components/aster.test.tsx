@@ -7,6 +7,7 @@ import {
     onTestFinished,
     vi
 } from "vitest";
+import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { modals, ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import {
@@ -104,6 +105,7 @@ const { designQueryKey, designsQueryKey, methodsQueryKey } =
     await import("../queries");
 const { openMethodForm } = await import("../open-method-forms");
 const { MethodForm } = await import("./method-form");
+const { ArticlePage } = await import("./article-page");
 const { MethodLibrary } = await import("./method-library");
 const { RobotMethods } = await import("./robot-methods");
 const { MethodLinks } = await import("./method-links");
@@ -1367,6 +1369,28 @@ describe("proven methods", () => {
         screen.getByText(/Lockdown · 2024 season/);
         screen.getByText("In review");
         expect(screen.queryByText("Approve")).toBeNull();
+    });
+
+    it("are under the article on their topic, whose examples open the model", () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const queryClient = client();
+        queryClient.setQueryData<MethodsOut>(methodsQueryKey("arm-pivot"), {
+            methods: [{ ...method, topic: "arm-pivot" }],
+            canApprove: false
+        });
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
+            queryClient
+        );
+        screen.getByText("HXL or another large tube");
+        screen.getByText("Sliding idler");
+        expect(
+            screen
+                .getAllByText("Open model")
+                .map((each) => each.closest("a")!.getAttribute("href"))
+        ).toContainEqual(
+            expect.stringMatching(/^\/aster\/citrus-2023\?assembly=Arm/)
+        );
     });
 
     it("aren't passed off as the words of a team whose CAD they're from", () => {
