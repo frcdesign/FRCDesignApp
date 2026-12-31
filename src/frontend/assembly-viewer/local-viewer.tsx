@@ -27,7 +27,6 @@ interface Of<Value> {
 export function LocalViewer(): ReactNode {
     const [shown, setShown] = useState<Shown | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
-    const [isReviewing, setIsReviewing] = useState(false);
     const [isStopped, setIsStopped] = useState(false);
     const [hash, setHash] = useHash({ getInitialValueInEffect: false });
     /** The assembly asked for: the top one without. */
@@ -172,7 +171,6 @@ export function LocalViewer(): ReactNode {
                     </AppLink>
                 )}
                 comments={store}
-                review={{ isOpen: isReviewing, onChange: setIsReviewing }}
                 notice={notice}
             />
         </div>

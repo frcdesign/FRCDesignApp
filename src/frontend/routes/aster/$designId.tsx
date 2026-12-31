@@ -35,9 +35,7 @@ const RobotSearchType = z.object({
     /** What to point out in it, with commas between. */
     parts: z.string().optional().catch(undefined),
     /** Which of its parts to show, and how. */
-    view: z.enum(VIEW_IDS).optional().catch(undefined),
-    /** Whether its plates are being gone through one by one. */
-    review: z.literal(true).optional().catch(undefined)
+    view: z.enum(VIEW_IDS).optional().catch(undefined)
 });
 
 type RobotSearch = z.infer<typeof RobotSearchType>;
@@ -50,9 +48,8 @@ export const Route = createFileRoute("/aster/$designId")({
 
 function RobotPage(): ReactNode {
     const { designId } = Route.useParams();
-    const search = Route.useSearch();
-    const { link, version, compare, to } = search;
-    const { changes, assembly, parts, view, review } = search;
+    const { link, version, compare, to, changes, assembly, parts, view } =
+        Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
     useDesignPushes(designId);
     const { canComment = false, isExample } = designQuery.data ?? {};
@@ -94,7 +91,6 @@ function RobotPage(): ReactNode {
             assembly={assembly}
             parts={parts?.split(",")}
             view={view}
-            review={review}
         />
     );
 }

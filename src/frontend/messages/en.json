@@ -1635,7 +1635,6 @@
     "assemblyViewerMouseInventor": "Shift + middle-drag rotates and middle-drag pans.",
     "assemblyViewerReverseWheel": "Reverse scroll zoom",
     "assemblyViewerFit": "Zoom to fit",
-    "assemblyViewerEverything": "Everything",
     "assemblyViewerRigging": "Rigging",
     "assemblyViewerRiggingHelp": "Follow the cord from pulley to pulley. Parts in one color move together.",
     "assemblyViewerStill": "Fixed",
@@ -1647,7 +1646,6 @@
     "assemblyViewerGeared": "Geared {ratio} from its motor",
     "assemblyViewerSlides": "Slides {distance}",
     "assemblyViewerTurns": "Turns {angle}",
-    "assemblyViewerReviewPlates": "Review plates",
     "plateReviewCopies": [
         {
             "declarations": [

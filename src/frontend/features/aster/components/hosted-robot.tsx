@@ -55,14 +55,12 @@ interface HostedRobotProps {
     parts?: string[];
     /** Which of its parts to show, and how. */
     view?: ViewId;
-    /** Whether its plates are being gone through. */
-    review?: true;
 }
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
     const { design, link, version, compare, to } = props;
-    const { changes, assembly, parts, view, review } = props;
+    const { changes, assembly, parts, view } = props;
     const navigate = useNavigate();
     const router = useRouter();
     const canGoBack = useCanGoBack();
@@ -82,14 +80,6 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
             params: { designId: design.id },
             search: { link, version, assembly, view },
             replace: true
-        });
-    // Going back from it is to the robot
-    const setReviewing = (isOpen: boolean) =>
-        void navigate({
-            to: `${ASTER_URL}/$designId`,
-            params: { designId: design.id },
-            search: { link, assembly, view, review: isOpen || undefined },
-            replace: !isOpen
         });
     const closeCompared = () => (canGoBack ? router.history.back() : show({}));
     const open = (file: string) => show({ version, assembly: file });
@@ -135,7 +125,6 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 parts={parts}
                 view={view}
                 onView={showView}
-                review={{ isOpen: review ?? false, onChange: setReviewing }}
                 onOpen={open}
                 onCompare={(from) => show({ compare: from })}
                 notice={
@@ -249,7 +238,6 @@ interface PublishedRobotProps {
     parts?: string[];
     view: ViewId | undefined;
     onView: (view: ViewId | undefined) => void;
-    review?: { isOpen: boolean; onChange: (isOpen: boolean) => void };
     onOpen: (file: string) => void;
     notice?: ReactNode;
     /** Shows what changed since a version; absent where there's no other to compare with. */
@@ -258,7 +246,7 @@ interface PublishedRobotProps {
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
     const { design, link, assembly, parts, view, onView } = props;
-    const { review, onOpen, notice, onCompare } = props;
+    const { onOpen, notice, onCompare } = props;
     const { id, documents, version } = design;
     const asked =
         documents.find((document) => document.file === assembly) ??
@@ -316,7 +304,6 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             pointedOut={parts}
             startingView={view}
             onView={onView}
-            review={review}
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}
             isChecked={!(design.isExample && design.record)}

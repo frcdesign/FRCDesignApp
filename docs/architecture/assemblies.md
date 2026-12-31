@@ -88,6 +88,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
   on the left, or under the drawing on a phone held upright, and its mouse controls
   are Onshape's unless someone picks another program's.
+- **A view is picked with its own list.** One rail picks what's drawn and what's listed, so nothing about views is over the
+  robot. Problems, guidance and comments are lists only, and leave what's drawn as it is.
 - **A sub-assembly is isolated in place**, so it's seen where it is on the robot.
   Only the list of files opens one by itself, for its own origin, poses, limits
   and checks.

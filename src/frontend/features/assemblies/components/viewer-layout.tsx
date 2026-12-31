@@ -75,7 +75,7 @@ export function ViewerLayout(props: ViewerLayoutProps): ReactNode {
         <Splitter.Pane
             key="list"
             defaultSize={isNarrow ? DEFAULT_HEIGHT : DEFAULT_WIDTH}
-            min={isNarrow ? 15 : "10rem"}
+            min={isNarrow ? 15 : "14rem"}
             max={isNarrow ? 80 : "50%"}
             collapsible
         >
