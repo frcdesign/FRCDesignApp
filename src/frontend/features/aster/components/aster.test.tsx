@@ -1432,7 +1432,7 @@ describe("articles", () => {
             <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
             client()
         );
-        screen.getByRole("heading", { name: "HXL or another large tube" });
+        screen.getByRole("heading", { name: "Bolt a sprocket to the arm" });
         expect(
             screen
                 .getAllByText("View on robot")
