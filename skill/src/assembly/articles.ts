@@ -145,6 +145,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "thin-jackshaft": "arm-pivot#across",
     "tool-access": "servicing#reach",
     "uneven-pair": "manufacturing#repeat",
+    "uneven-shaft": "manufacturing#repeat",
     "uneven-sides": "manufacturing#repeat",
     "wire-room": "servicing#wires",
     "wrong-way": "servicing#wrong-way"
