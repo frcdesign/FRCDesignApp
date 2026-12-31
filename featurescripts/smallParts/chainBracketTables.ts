@@ -1,5 +1,5 @@
 /**
- * WCP's #25 chain attachment brackets, generated for FRCDesignApp. Run `npm run fs -- gen` after editing smallPartTables.ts, which holds them.
+ * WCP's #25 chain attachment brackets and LAI's chain idler, generated for FRCDesignApp. Run `npm run fs -- gen` after editing smallPartTables.ts, which holds them.
  *
  * They're the small parts' feature and table (smallParts.fs, smallPartTables.gen.fs), as a part set of their own
  * (`[parts.chainBrackets]`) released into FRCDesignLib's sprockets document: this sets their studios and writes their manifest for
@@ -13,7 +13,8 @@ import { jsonDumps } from "../../fs/src/util/text.ts";
 import { manifest, studiosOf } from "./smallPartTables.ts";
 
 export const { studios: STUDIOS, records: RECORDS } = studiosOf(
-    ["chainBracket", "Chain bracket", ["CHAIN_BRACKET_LEFT", "CHAIN_BRACKET_RIGHT"]]
+    ["chainBracket", "Chain bracket", ["CHAIN_BRACKET_LEFT", "CHAIN_BRACKET_RIGHT"]],
+    ["chainIdler", "Chain idler", ["CHAIN_IDLER"]]
 );
 
 // Where each studio was last released: `fs release chainBrackets` records it beside this file
