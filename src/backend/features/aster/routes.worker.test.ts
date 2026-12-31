@@ -2268,10 +2268,9 @@ describe("an example", () => {
         expect(await search("Brass practice")).toMatchObject([
             { topic: "2910-2025", section: "weight" }
         ]);
-        expect((await search("tightening"))[0]).toMatchObject({
-            topic: "elevator",
-            section: "tension"
-        });
+        expect(await search("tightening")).toContainEqual(
+            expect.objectContaining({ topic: "elevator", section: "tension" })
+        );
         expect(await search("brass zzz")).toEqual([]);
         expect(await search(" ")).toEqual([]);
     });

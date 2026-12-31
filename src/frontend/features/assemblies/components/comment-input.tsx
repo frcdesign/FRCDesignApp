@@ -1,5 +1,6 @@
 import { Textarea, type TextareaProps } from "@mantine/core";
 import type { KeyboardEvent, ReactNode, Ref } from "react";
+import { useIsTouchscreen } from "../../../lib/layout";
 
 interface CommentInputProps extends Omit<
     TextareaProps,
@@ -7,7 +8,7 @@ interface CommentInputProps extends Omit<
 > {
     value: string;
     onChange: (value: string) => void;
-    /** On Enter. Shift+Enter starts a new line. */
+    /** On Enter, but for a touchscreen's keyboard, where Shift+Enter's new line is hard to type. */
     onSubmit: () => void;
     /** On Escape, or a Backspace with nothing left to delete. */
     onQuit: () => void;
@@ -17,13 +18,15 @@ interface CommentInputProps extends Omit<
 /** Where a comment or a reply is written, and sent or left from the keyboard. */
 export function CommentInput(props: CommentInputProps): ReactNode {
     const { value, onChange, onSubmit, onQuit, ...rest } = props;
+    const isTouchscreen = useIsTouchscreen();
     const press = (event: KeyboardEvent) => {
         // An Enter that picks a suggested character isn't one to send
         if (event.nativeEvent.isComposing) return;
         // One held down to delete it all stops there
         const isBackingOut =
             event.key === "Backspace" && !value && !event.repeat;
-        if (event.key === "Enter" && !event.shiftKey) {
+        if (event.key === "Enter") {
+            if (isTouchscreen || event.shiftKey) return;
             event.preventDefault();
             if (!event.repeat) onSubmit();
         } else if (event.key === "Escape" || isBackingOut) {
@@ -36,7 +39,7 @@ export function CommentInput(props: CommentInputProps): ReactNode {
         <Textarea
             autosize
             maxRows={6}
-            enterKeyHint="send"
+            enterKeyHint={isTouchscreen ? "enter" : "send"}
             {...rest}
             value={value}
             onChange={(event) => onChange(event.currentTarget.value)}

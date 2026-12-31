@@ -543,6 +543,8 @@ export function useSendCommentMutation(designId: string) {
     const queryClient = useQueryClient();
     const queryKey = commentsQueryKey(designId);
     return useMutation({
+        // Each answers with every comment, so an earlier one's mustn't come last
+        scope: { id: `send-comment-${designId}` },
         mutationFn: ({ to, body }: SentComment) =>
             apiPost<DesignCommentsOut>(
                 `${toDesignPath(designId)}/comments${to ? `/${to}` : ""}`,

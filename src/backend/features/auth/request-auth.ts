@@ -1,5 +1,7 @@
 /** `createApp` binds `productionAuth` onto every request; routes ask through `c.var`. */
 import { HttpStatus } from "http-status-ts";
+import { OAuth2RequestError, UnexpectedErrorResponseBodyError } from "arctic";
+import { ApiError } from "../../lib/api-error";
 import { OAuthApi } from "../../lib/onshape/client";
 import { tokenFromStaging } from "../preview-auth/staging-token";
 import { getSessionInfo, getUserId } from "../../lib/onshape/endpoints/users";
@@ -75,7 +77,12 @@ async function refreshSession(
               )
           );
     // Awaited: a cancelled write leaves the old token, so every request refreshes.
-    await saveSession(kv, sessionId, { ...session, ...newTokens });
+    try {
+        await saveSession(kv, sessionId, { ...session, ...newTokens });
+    } catch (error) {
+        // KV takes one write a second to a key, and requests side by side each refresh
+        console.warn("Failed to save refreshed tokens", describeError(error));
+    }
     return newTokens;
 }
 
@@ -252,7 +259,13 @@ async function hasOnshapeSession(c: AppContext): Promise<boolean> {
     try {
         await c.var.getOnshapeApi();
         return true;
-    } catch {
+    } catch (error) {
+        const isRefused =
+            error instanceof OAuth2RequestError ||
+            error instanceof UnexpectedErrorResponseBodyError ||
+            (error instanceof ApiError &&
+                error.status === HttpStatus.UNAUTHORIZED);
+        if (!isRefused) c.set("isSignInUnknown", true);
         return false;
     }
 }

@@ -86,6 +86,8 @@ interface AppVariables {
     onshapeApi?: OAuthApi;
     /** Internal cache for `isSignedIn` in features/auth/request-auth.ts. */
     signedIn?: boolean;
+    /** Set with `signedIn: false` when there's a session, but its tokens couldn't be refreshed just now. */
+    isSignInUnknown?: boolean;
     /** The connected agent that's asking; absent for a person. */
     agentId?: string;
     /** Whether it signed in, so its calls come through its app, which doesn't say when the agent has gone. */
