@@ -34,8 +34,10 @@ export const VERSION: Loose = { size: 16, share: 0.32, surface: 6, most: 0.4 };
 const SNAPPED = 0.5;
 const LOOSE_FAR = 8;
 const FIELD_CELLS = 100;
-/** Near enough that no other way it could turn is worth trying. */
+/** Near enough to be the part, and turned right but for what's nearly the same another way around, such as a plate with a wider hole on one side. */
 const CLOSE = 0.15;
+/** How much nearer another way has to be than one that's close. */
+const NEARER = 0.02;
 /** How much of one has to be on the other. A gear's teeth can be anywhere around its bore. */
 const MOST = 0.6;
 /** Past this, a point is only far away. */
@@ -131,12 +133,14 @@ export class Fitter {
                     { ...to, origin: pointFrom(to, there) },
                     inverse({ ...from, origin: pointFrom(from, here) })
                 );
-                const limit = best?.off ?? this.surface.far;
+                const isClose = best !== undefined && best.off < CLOSE;
+                const limit =
+                    (best?.off ?? this.surface.far) - (isClose ? NEARER : 0);
                 if (this.surface.offOf(few, at) > limit * 1.5) continue;
                 const off = this.surface.offOf(points, at);
                 if (off < limit) best = { at, off, volume };
             }
-            if (best && best.off < CLOSE) break;
+            if (best && best.off < NEARER) break;
         }
         return best;
     }

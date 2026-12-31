@@ -502,9 +502,79 @@
         "centers": "IN_1_25"
       },
       "at": [
-        -14.0831,
+        -13.965,
         -11.2429,
         4.00553
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90046657,
+        -0.43492524
+      ]
+    },
+    "Upper Left Retainer Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -14.0831,
+        -11.80569,
+        3.7337
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Upper Left Retainer Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -14.0831,
+        -10.68011,
+        4.27736
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Upper Left Retainer Nut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.625,
+        -11.80569,
+        3.7337
       ],
       "zAxis": [
         1,
@@ -513,8 +583,30 @@
       ],
       "xAxis": [
         0,
-        -0.90046657,
-        -0.43492524
+        1,
+        0
+      ]
+    },
+    "Upper Left Retainer Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.625,
+        -10.68011,
+        4.27736
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
       ]
     },
     "Right 20t Roller Pulley 2": {
@@ -1077,9 +1169,79 @@
         "centers": "IN_1_25"
       },
       "at": [
-        -14.0831,
+        -13.965,
         -9.17313,
         -1.52414
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.98649318,
+        -0.16380232
+      ]
+    },
+    "Lower Left Retainer Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -14.0831,
+        -9.78969,
+        -1.62652
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Lower Left Retainer Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -14.0831,
+        -8.55657,
+        -1.42176
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Lower Left Retainer Nut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.625,
+        -9.78969,
+        -1.62652
       ],
       "zAxis": [
         1,
@@ -1088,8 +1250,30 @@
       ],
       "xAxis": [
         0,
-        -0.98649318,
-        -0.16380232
+        1,
+        0
+      ]
+    },
+    "Lower Left Retainer Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.625,
+        -8.55657,
+        -1.42176
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
       ]
     },
     "Upper Roller Shaft": {
@@ -1707,9 +1891,79 @@
         "centers": "IN_1_25"
       },
       "at": [
-        14.0831,
+        13.965,
         -11.24373,
         4.00724
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90046432,
+        -0.4349299
+      ]
+    },
+    "Upper Right Retainer Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        14.0831,
+        -11.80652,
+        3.73541
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Upper Right Retainer Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        14.0831,
+        -10.68094,
+        4.27907
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Upper Right Retainer Nut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.625,
+        -11.80652,
+        3.73541
       ],
       "zAxis": [
         -1,
@@ -1718,8 +1972,30 @@
       ],
       "xAxis": [
         0,
-        -0.90046432,
-        -0.4349299
+        1,
+        0
+      ]
+    },
+    "Upper Right Retainer Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.625,
+        -10.68094,
+        4.27907
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
       ]
     },
     "Shaft Bearing 8": {
@@ -3841,9 +4117,79 @@
         "centers": "IN_1_25"
       },
       "at": [
-        14.0831,
+        13.965,
         -9.17345,
         -1.52227
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.98649234,
+        -0.16380742
+      ]
+    },
+    "Lower Right Retainer Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        14.0831,
+        -9.79001,
+        -1.62465
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Lower Right Retainer Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_75"
+      },
+      "at": [
+        14.0831,
+        -8.55689,
+        -1.41989
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Lower Right Retainer Nut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.625,
+        -9.79001,
+        -1.62465
       ],
       "zAxis": [
         -1,
@@ -3852,8 +4198,30 @@
       ],
       "xAxis": [
         0,
-        -0.98649234,
-        -0.16380742
+        1,
+        0
+      ]
+    },
+    "Lower Right Retainer Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.625,
+        -8.55689,
+        -1.41989
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
       ]
     },
     "Right Upper Center Plate": {
@@ -6754,8 +7122,16 @@
       "Shaft End Screw 3",
       "Shaft End Screw 7",
       "Upper Left Bearing Retainer",
+      "Upper Left Retainer Screw 1",
+      "Upper Left Retainer Screw 2",
+      "Upper Left Retainer Nut 1",
+      "Upper Left Retainer Nut 2",
       "Upper Left Bronze Bushing",
       "Upper Right Bearing Retainer",
+      "Upper Right Retainer Screw 1",
+      "Upper Right Retainer Screw 2",
+      "Upper Right Retainer Nut 1",
+      "Upper Right Retainer Nut 2",
       "Upper Right Bronze Bushing",
       "Upper Roller Shaft"
     ],
@@ -6770,8 +7146,16 @@
       "Left 2in Flex Wheel 6",
       "Left 2in Flex Wheel 8",
       "Lower Left Bearing Retainer",
+      "Lower Left Retainer Screw 1",
+      "Lower Left Retainer Screw 2",
+      "Lower Left Retainer Nut 1",
+      "Lower Left Retainer Nut 2",
       "Lower Left Bronze Bushing",
       "Lower Right Bearing Retainer",
+      "Lower Right Retainer Screw 1",
+      "Lower Right Retainer Screw 2",
+      "Lower Right Retainer Nut 1",
+      "Lower Right Retainer Nut 2",
       "Lower Right Bronze Bushing",
       "Lower Roller Shaft",
       "Right 2in Flex Wheel 11",

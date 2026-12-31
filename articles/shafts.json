@@ -478,19 +478,28 @@
                     "examples": [
                         {
                             "title": "FRC 1778, 2025: retention plates on the intake",
-                            "text": "The intake's side plates get hit, so each roller bearing has a bought plate screwed over it. Screws in the shaft's ends stop it from sliding.",
+                            "text": "The intake's side plates get hit, so each roller bearing has a bought plate screwed over it. Screws in the shaft's ends stop it from sliding. 1778's CAD leaves out the plates' own screws, so the ones here are ours.",
                             "model": {
                                 "robot": "chill-out-2025",
                                 "file": "Intake Arm.assembly.json",
                                 "parts": [
                                     "Upper Right Bearing Retainer",
                                     "Lower Right Bearing Retainer",
+                                    "Upper Right Retainer Screw 1",
+                                    "Upper Right Retainer Screw 2",
+                                    "Upper Right Retainer Nut 1",
+                                    "Upper Right Retainer Nut 2",
+                                    "Lower Right Retainer Screw 1",
+                                    "Lower Right Retainer Screw 2",
+                                    "Lower Right Retainer Nut 1",
+                                    "Lower Right Retainer Nut 2",
                                     "Shaft End Screw 7",
                                     "Shaft End Screw 10"
                                 ]
                             },
                             "around": [
                                 "Right Side Plate",
+                                "Right Side Plate Reinforcement",
                                 "Upper Roller Shaft",
                                 "Lower Roller Shaft",
                                 "Shaft Bearing 18",
