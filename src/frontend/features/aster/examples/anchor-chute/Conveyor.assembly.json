@@ -1,0 +1,247 @@
+{
+    "format": 1,
+    "name": "Conveyor",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Front Left Upright": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 25.48,
+            "material": "aluminum",
+            "at": [-7.0, -4.5, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Back Left Upright": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 25.48,
+            "material": "aluminum",
+            "at": [-7.0, 4.5, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Left Brace": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [0.75, 0.75],
+            "wall": 0.0625,
+            "length": 17.2325,
+            "material": "aluminum",
+            "at": [-7.0, -3.2, 8.0],
+            "xAxis": [0.0, 0.3714, 0.9285],
+            "zAxis": [1.0, 0.0, 0.0]
+        },
+        "Front Right Upright": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 25.48,
+            "material": "aluminum",
+            "at": [7.0, -4.5, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Back Right Upright": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 25.48,
+            "material": "aluminum",
+            "at": [7.0, 4.5, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Right Brace": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [0.75, 0.75],
+            "wall": 0.0625,
+            "length": 17.2325,
+            "material": "aluminum",
+            "at": [7.0, -3.2, 8.0],
+            "xAxis": [0.0, 0.3714, 0.9285],
+            "zAxis": [1.0, 0.0, 0.0]
+        },
+        "Belt Motor": {
+            "shape": "cylinder",
+            "diameter": 2.4,
+            "length": 4,
+            "at": [-2.0, 8.0, 27.9],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 1.0, 0.0],
+            "massLb": 1.2
+        },
+        "Nose Hinge": {
+            "shape": "cylinder",
+            "diameter": 0.4,
+            "length": 11.4,
+            "at": [-5.7, -12.8, 30.4],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 1.0, 0.0],
+            "massLb": 0.2
+        },
+        "Nose": {
+            "assembly": "Nose.assembly.json",
+            "at": [0, -12.8, 30.75],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "moves": {
+                "type": "turn",
+                "axis": "x",
+                "range": [0, 90]
+            }
+        },
+        "Crate": {
+            "shape": "box",
+            "size": [11.0, 11.0, 11.0],
+            "at": [0.0, 0.0, 30.77],
+            "gamePiece": true,
+            "material": "foam",
+            "massLb": 1.2,
+            "color": "#d9a441",
+            "moves": {
+                "type": "slide",
+                "axis": "y",
+                "range": [-22.7, 7]
+            }
+        },
+        "Front Belt Roller": {
+            "shape": "cylinder",
+            "diameter": 1.25,
+            "length": 13,
+            "at": [-6.5, -11.75, 30],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "massLb": 0.8
+        },
+        "Back Belt Roller": {
+            "shape": "cylinder",
+            "diameter": 1.25,
+            "length": 13,
+            "at": [-6.5, 12.25, 30],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "massLb": 0.8
+        },
+        "Belt 1": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [-4.5, 0.25, 30.625],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Belt 1 Return": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [-4.5, 0.25, 29.25],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Belt 2": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [-1.5, 0.25, 30.625],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Belt 2 Return": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [-1.5, 0.25, 29.25],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Belt 3": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [1.5, 0.25, 30.625],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Belt 3 Return": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [1.5, 0.25, 29.25],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Belt 4": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [4.5, 0.25, 30.625],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Belt 4 Return": {
+            "shape": "box",
+            "size": [1.5, 24, 0.125],
+            "at": [4.5, 0.25, 29.25],
+            "massLb": 0.1,
+            "color": "#51cf66"
+        },
+        "Left Belt Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 25.5,
+            "material": "aluminum",
+            "at": [-7, -12.5, 29.9],
+            "xAxis": [0, 1, 0],
+            "zAxis": [0, 0, 1]
+        },
+        "Right Belt Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 25.5,
+            "material": "aluminum",
+            "at": [7, -12.5, 29.9],
+            "xAxis": [0, 1, 0],
+            "zAxis": [0, 0, 1]
+        },
+        "Left Side Plate": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "corner": 1,
+            "outline": [
+                [-12.7, 28.9],
+                [13.2, 28.9],
+                [13.2, 33.5],
+                [-9, 33.5],
+                [-12.7, 31]
+            ],
+            "at": [-7.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Side Plate": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "corner": 1,
+            "outline": [
+                [-12.7, 28.9],
+                [13.2, 28.9],
+                [13.2, 33.5],
+                [-9, 33.5],
+                [-12.7, 31]
+            ],
+            "at": [7.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        }
+    }
+}

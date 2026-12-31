@@ -36,12 +36,13 @@ export function namedExample(
 }
 
 export function toExampleSummary(example: DesignExample): DesignSummary {
-    const { id, name, record, manifest } = example;
+    const { id, name, record, isMadeUp, manifest } = example;
     return {
         id,
         name,
         record,
         isExample: true,
+        isMadeUp,
         isPublic: true,
         published: publishedOf(manifest)
     };

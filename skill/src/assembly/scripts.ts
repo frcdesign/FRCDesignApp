@@ -167,10 +167,13 @@ export function runScripts(
                 source,
                 code: `${checks.setup}\nstart(module, JSON.parse(facts), JSON.parse(retired))`,
                 given: { facts, retired: JSON.stringify(checks.retired) },
-                ask: (name, args) =>
-                    name === "report"
-                        ? report(args[0])
-                        : answers[name](...(args as never[]))
+                ask: (name, args) => {
+                    if (name === "report") return report(args[0]);
+                    if (!Object.hasOwn(answers, name)) {
+                        throw new Error(`There's no ${name}`);
+                    }
+                    return answers[name](...(args as never[]));
+                }
             });
             const used = JSON.parse(noted) as string[];
             if (!used.length) return findings;

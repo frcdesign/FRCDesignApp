@@ -5,6 +5,7 @@ import ASSEMBLIES from "../../../../skill/plugin/frcdesign/skills/frc-parts/refe
 import CHECKS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/checks.md?raw";
 import COMMENTS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/comments.md?raw";
 import PUBLISHING from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/publishing.md?raw";
+import QUERYING from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/querying.md?raw";
 import { type GuideId, GUIDES } from "../../../../skill/src/assembly/guides.ts";
 import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
@@ -45,6 +46,7 @@ const TAB_WAIT_MS = 10_000;
 const LOOK_MS = 1000;
 /** Letters of files in one answer, which clients cut short past about this. */
 const MAX_READ_LENGTH = 80_000;
+const MAX_SCRIPT_LENGTH = 10_000;
 /** Letters of changed files in one job, as D1 holds 2 MB in a row. */
 const MAX_CHANGE_LENGTH = 1_000_000;
 
@@ -61,11 +63,25 @@ const fileChange: z.ZodType<FileChange, FileChange> = z.object({
     isDeleted: z.boolean().optional()
 });
 
+const lookAfter = z
+    .string()
+    .optional()
+    .describe(
+        "A check's job, to look at the robot with its changes. The newest version without"
+    );
+const lookOnly = z
+    .string()
+    .optional()
+    .describe(
+        "The path of one assembly in the robot, to look in that by itself, which is much quicker"
+    );
+
 const MANUAL = {
     assemblies: ASSEMBLIES,
     checks: CHECKS,
     comments: COMMENTS,
-    publishing: PUBLISHING
+    publishing: PUBLISHING,
+    querying: QUERYING
 };
 const guideTopic = z.enum([
     ...(Object.keys(MANUAL) as (keyof typeof MANUAL)[]),
@@ -145,22 +161,25 @@ const TOOLS = {
                 .describe(
                     "As the person or a comment names it, such as 'Arm/Pivot Shaft'"
                 ),
-            after: z
-                .string()
-                .optional()
-                .describe(
-                    "A check's job, to look at the robot with its changes. The newest version without"
-                ),
-            only: z
-                .string()
-                .optional()
-                .describe(
-                    "The path of the assembly it's in, to look at that by itself, which is much quicker"
-                )
+            after: lookAfter,
+            only: lookOnly
         }),
         isReadOnly: true,
         canBeLong: () => true,
         run: lookAtPart
+    }),
+    query_parts: mcpTool({
+        description:
+            "Answers a question about many parts with a line of JavaScript you write, such as every gear and what's beside it: `parts.filter((p) => p.teeth).map((p) => [p, p.teeth, touching(p, 1.5)])`. An expression, or a body with a return. The guide's `querying` topic lists what it can use. It can only read the robot. Needs the robot's tab open.",
+        input: z.object({
+            robot,
+            script: z.string().min(1).max(MAX_SCRIPT_LENGTH),
+            after: lookAfter,
+            only: lookOnly
+        }),
+        isReadOnly: true,
+        canBeLong: () => true,
+        run: queryParts
     }),
     check_change: mcpTool({
         description:
@@ -308,21 +327,41 @@ async function readText(c: AppContext, key: string): Promise<string> {
     ).text();
 }
 
+interface LookIn {
+    robot: string;
+    after?: string;
+    only?: string;
+}
+
 async function lookAtPart(
     c: AppContext,
-    {
-        robot,
-        after,
-        ...look
-    }: { robot: string; part: string; after?: string; only?: string },
+    { robot, after, part, only }: LookIn & { part: string },
     call: McpCall
 ) {
     const opened = await requireRobot(c, robot);
-    const { base, files } =
-        after === undefined
-            ? await newestOf(c, opened)
-            : await changesOf(c, opened, after);
-    return ask(c, opened, { kind: "near", base, files, ...look }, call);
+    const { base, files } = await lookedAt(c, opened, after);
+    return ask(c, opened, { kind: "near", base, files, part, only }, call);
+}
+
+async function queryParts(
+    c: AppContext,
+    { robot, after, script, only }: LookIn & { script: string },
+    call: McpCall
+) {
+    const opened = await requireRobot(c, robot);
+    const { base, files } = await lookedAt(c, opened, after);
+    return ask(c, opened, { kind: "query", base, files, script, only }, call);
+}
+
+/** The files to look at: an earlier check's, or the newest version's. */
+async function lookedAt(
+    c: AppContext,
+    opened: OpenedRobot,
+    after: string | undefined
+) {
+    return after === undefined
+        ? newestOf(c, opened)
+        : changesOf(c, opened, after);
 }
 
 /** A robot as it is, with nothing changed. */

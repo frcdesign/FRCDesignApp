@@ -353,14 +353,6 @@
       "step": "step/BackCarriagePlate.step",
       "color": "#e6e6e6"
     },
-    "Encoder Belt": {
-      "step": "step/130t 3mm Belt.step",
-      "color": "#363636",
-      "buy": {
-        "name": "130T 3mm GT2 Belt, 9 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Round Spacer 3": {
       "part": "customSpacers/customSpacer",
       "choices": {
@@ -2207,9 +2199,9 @@
     "Motor": {
       "part": "motors/krakenX60",
       "at": [
-        1.67913,
-        0.79745,
-        10.75229
+        1.6791,
+        0.8125,
+        10.8431
       ],
       "zAxis": [
         0,
@@ -2217,9 +2209,9 @@
         0
       ],
       "xAxis": [
+        0.5448,
         0,
-        0,
-        1
+        -0.8385
       ]
     },
     "Socket Screw 13": {
@@ -2917,5 +2909,20 @@
       "Socket Screw 8",
       "Socket Screw 9"
     ]
-  }
+},
+"runs": {
+    "Encoder Belt": {
+        "type": "belt",
+        "around": [
+            "24t Encoder Pulley",
+            "60t Encoder Pulley"
+        ],
+        "buy": {
+            "name": "130T 3mm GT2 Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 130
+    }
+}
 }

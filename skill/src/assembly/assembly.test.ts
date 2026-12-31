@@ -52,6 +52,7 @@ import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
+import { query } from "./query.ts";
 import { nearPart } from "./near.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
@@ -361,6 +362,61 @@ describe("looking at one part", () => {
         expect(nearPart(whole, "Base")).toEqual({
             called: ["Left/Base", "Right/Base"]
         });
+    });
+});
+
+describe("asking with JavaScript", () => {
+    const ask = (script: string) => query(load(JOINT), script);
+
+    it("answers an expression or a body, with parts by their ids", () => {
+        expect(ask("shafts.length // none")).toEqual({ answer: 0 });
+        expect(
+            ask(
+                `const [top] = parts.filter((p) => p.id === "Top");
+                return { top, against: touching(top), third: 1 / 3 };`
+            )
+        ).toEqual({
+            answer: {
+                top: "Top",
+                against: ["Bottom", "Screws#1", "Screws#2"],
+                third: 0.333
+            }
+        });
+        expect(ask("parts.slice(0, 1).map((p) => { return p.id; })")).toEqual({
+            answer: ["Bottom"]
+        });
+        expect(ask("undefined")).toEqual({ answer: null });
+    });
+
+    it("says what's wrong with a script, and keeps an answer short", () => {
+        expect(() => ask("parts[0].weight")).toThrow("part has no weight");
+        expect(() => ask("parts.")).toThrow("SyntaxError");
+        const { answer, notShown } = ask(
+            `Array.from({ length: 9000 }, () => "part")`
+        );
+        const { length } = answer as string[];
+        expect(length).toBeLessThan(2000);
+        expect(length + notShown!).toBe(9000);
+        expect(() => ask(`"a".repeat(20000)`)).toThrow("Ask for less");
+    });
+
+    it("has nothing to reach but the assembly", () => {
+        const { answer } = ask(
+            `const outside = ["fetch", "XMLHttpRequest", "WebSocket", "importScripts", "indexedDB", "caches", "navigator", "location", "self", "window", "document", "postMessage", "process", "require", "setTimeout", "std", "os"];
+            const all = new Function("return this")();
+            return outside.filter((name) => name in all);`
+        );
+        expect(answer).toEqual([]);
+        for (const name of ["constructor", "toString", "report"]) {
+            expect(() =>
+                ask(
+                    `const said = JSON.parse(globalThis.askHost("${name}", "[]"));
+                    if (said.error) throw new Error(said.error);
+                    return said;`
+                )
+            ).toThrow(`There's no ${name}`);
+        }
+        expect(() => ask(`return import("fs")`)).toThrow();
     });
 });
 
