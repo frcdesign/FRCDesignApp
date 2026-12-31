@@ -50,6 +50,7 @@ import { OWN_MOTORS } from "./motors.ts";
 import { fix } from "./fix.ts";
 import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
+import { holeFits } from "./hole-fits.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
 import { query } from "./query.ts";
@@ -4160,6 +4161,31 @@ describe("symmetry", () => {
             { check: "uneven-pair", parts: ["Left Hand", "Right Hand"] }
         ]);
         expect(uneven(parts(9))).toEqual([]);
+    });
+});
+
+describe("sizing a hole", () => {
+    const holes = (size: string, units: "in" | "mm" = "in") =>
+        holeFits(loader.operations, size, units).fits.map(({ hole }) => hole);
+
+    it("gives the features' own fits for a shaft", () => {
+        expect(holes("1/2")).toEqual(["0.531 in", "0.516 in", "0.5 in"]);
+        expect(holes("1 1/8")).toEqual(["1.156 in", "1.141 in", "1.125 in"]);
+        expect(holes("12.7mm")).toEqual(holes("0.5"));
+    });
+
+    it("gives a screw's clearance holes, by its size or its thread", () => {
+        expect(holes("#10-32")).toEqual(["0.201 in", "0.196 in", "0.19 in"]);
+        expect(holes("10-32")).toEqual(holes("#10"));
+        expect(holes("1/4-20")).toEqual(["0.266 in", "0.257 in", "0.25 in"]);
+        expect(holes("M5x0.8", "mm")).toEqual(["5.5 mm", "5.3 mm", "5 mm"]);
+    });
+
+    it("refuses what isn't a size", () => {
+        expect(() => holes("half")).toThrow("isn't a size");
+        expect(() => holes("0")).toThrow("isn't a size");
+        expect(() => holes("1/0")).toThrow("isn't a size");
+        expect(() => holes("#99")).toThrow("no clearance hole");
     });
 });
 

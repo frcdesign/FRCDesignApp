@@ -185,6 +185,9 @@ export interface Lightening {
     corner: number;
 }
 
+/** How loosely a part goes in a hole, as FeatureScript's Fit names it. */
+export type HoleFit = "FREE" | "CLOSE" | "NONE";
+
 /** A length of belt a vendor sells. */
 export interface SoldBelt {
     vendor: string;
@@ -315,6 +318,20 @@ export class Operations {
         };
         walk(toPython(this.eval(table), "millimeter"), {});
         return found;
+    }
+
+    /** How much bigger a hole is than what goes in it, both in millimeters. */
+    fitClearance(fit: HoleFit, acrossMm: number): number {
+        return this.millimeters(
+            `standardFitClearance(Fit.${fit}, 0 * meter, ${mm(acrossMm)})`
+        );
+    }
+
+    /** The hole for a screw, named as Onshape's hole tables do, in millimeters. */
+    screwHole(screw: string, fit: HoleFit): number {
+        return this.millimeters(
+            `fastenerHoleDiameter({ "fit" : Fit.${fit} }, ${JSON.stringify(screw)})`
+        );
     }
 
     /** How a belt's or chain's band sits on its pitch line. */
@@ -515,6 +532,10 @@ export class Operations {
             model.solids.dispose();
             throw error;
         }
+    }
+
+    private millimeters(expression: string): number {
+        return toPython(this.eval(expression), "millimeter") as number;
     }
 
     private eval(expression: string, variables: Record<string, unknown> = {}) {

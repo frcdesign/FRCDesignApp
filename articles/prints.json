@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "3D printing parts",
     "intro": "A 3D printer makes shapes nothing else on the team can, overnight, for very little. The part it makes is softer than metal and splits along its layers, so the design has to work with both.",
     "sections": [
@@ -289,6 +289,7 @@
             ],
             "points": [
                 "Start with 0.1 to 0.2 mm of extra room (0.004 to 0.008 in) for parts that push together, and 0.3 to 0.5 mm (0.012 to 0.020 in) for parts that slide or turn.",
+                "A close fit on a 1/2 in shaft is 1/64 in, or 0.4 mm, so it's a good one to try first on a print that slides on.",
                 "Print only the hole first, as a thin slice with a few sizes in it. It takes minutes, and a whole part takes hours.",
                 "The first layer spreads out a little. Chamfer any hole or edge on the bed that has to fit something.",
                 "Drill or ream a hole that has to be exact, and draw it a little small so that there's plastic to cut.",
