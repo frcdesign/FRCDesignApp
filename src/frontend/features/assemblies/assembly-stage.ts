@@ -15,6 +15,7 @@ import {
     MeshBasicMaterial,
     MeshStandardMaterial,
     MOUSE,
+    TOUCH,
     type Object3D,
     OrthographicCamera,
     Quaternion,
@@ -79,6 +80,7 @@ import {
     type MouseControls,
     wheelZoomsInToward
 } from "./mouse-controls";
+import { passGestures } from "./pin-gestures";
 import { amountsAt, eased, partOf, uneased } from "./playback";
 import { RUNNING_SPEED } from "./running";
 import {
@@ -165,6 +167,8 @@ export interface Shown {
     isGhosted: boolean;
     /** Whether nothing can be dragged. */
     isFixed?: boolean;
+    /** Whether it's looked at square on, so that a finger moves it rather than turns it. */
+    isFlat?: boolean;
     /** Whether a click measures what's under it rather than picks it. */
     isMeasuring?: boolean;
     /** Whether a click tags the edge or the face under it rather than picks its part. */
@@ -323,6 +327,7 @@ export class AssemblyStage {
     private readonly scene = new Scene();
     private readonly camera = new OrthographicCamera();
     private readonly controls: OrbitControls;
+    private readonly stopPassing: () => void;
     private readonly cube: ViewCube;
     private readonly guides: Guides;
     private readonly handles: Handles;
@@ -485,6 +490,7 @@ export class AssemblyStage {
         canvas.addEventListener("touchcancel", this.lift);
         canvas.addEventListener("click", this.click);
         canvas.addEventListener("pointerleave", this.leave);
+        this.stopPassing = passGestures(box, canvas);
         this.observer = new ResizeObserver(this.resize);
         this.observer.observe(box);
         this.resize();
@@ -618,6 +624,7 @@ export class AssemblyStage {
     show(shown: Shown): void {
         const before = this.shown;
         this.shown = shown;
+        this.controls.touches.ONE = shown.isFlat ? TOUCH.PAN : TOUCH.ROTATE;
         for (const [i, { part, object, own }] of this.parts.entries()) {
             object.visible =
                 !shown.hidden.has(part.id) &&
@@ -1025,10 +1032,18 @@ export class AssemblyStage {
         );
     }
 
+    /** Closer by this many times, or further away under 1. */
+    zoomBy(times: number): void {
+        const { controls, camera } = this;
+        const zoom = camera.zoom * times;
+        this.look(this.direction(), controls.target.clone(), zoom, true);
+    }
+
     dispose(): void {
         cancelAnimationFrame(this.turning);
         cancelAnimationFrame(this.queued ?? 0);
         this.observer.disconnect();
+        this.stopPassing();
         this.box.removeEventListener("pointerdown", this.steer, true);
         this.box.removeEventListener("wheel", this.steerWheel, true);
         this.box.removeEventListener("contextmenu", this.steerMenu, true);

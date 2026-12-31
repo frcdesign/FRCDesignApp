@@ -19,3 +19,9 @@
     inset: 0;
     background-color: var(--mantine-color-body);
 }
+
+.zoom {
+    position: absolute;
+    right: var(--mantine-spacing-sm);
+    bottom: var(--mantine-spacing-sm);
+}
