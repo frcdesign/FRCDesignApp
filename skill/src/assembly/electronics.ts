@@ -1,4 +1,5 @@
 import { actsAs } from "./acts.ts";
+import { isCable } from "./cables.ts";
 import type { AssemblyFile } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
 import { eachFile, partsNamed } from "./names.ts";
@@ -94,11 +95,41 @@ export function checkElectronics(
     const wired = new Map<Part, Set<Part>>(
         parts.map((part) => [part, new Set()])
     );
+    const partOf = (reference: string) => reference.replace(/[.#].*$/, "");
+    // A lug only carries a wire to what it's bolted on
+    const reached = (name: string) =>
+        partsNamed(assembly, name).flatMap((part) => {
+            const mount = isLug(part) && boltedTo(part);
+            return mount ? partsNamed(assembly, mount) : [part];
+        });
+    // A wire that plugs into another's joint reaches what that one comes from
+    const jointFrom = new Map(
+        eachFile(assembly).flatMap(({ file: each, folder }) =>
+            Object.entries(each.cables ?? {})
+                .filter(([, { to }]) => !to)
+                .map(([name, { from }]) => [
+                    folder + name,
+                    folder + partOf(from)
+                ])
+        )
+    );
     for (const { file: each, folder } of eachFile(assembly)) {
-        for (const wire of each.wires ?? []) {
-            const ends = wire.map((name) =>
-                partsNamed(assembly, folder + name)
-            );
+        const cables = Object.values(each.cables ?? {}).map(({ from, to }) => [
+            folder + partOf(from),
+            ...(to === undefined
+                ? []
+                : to.endsWith(".joint")
+                  ? [
+                        jointFrom.get(folder + to.slice(0, -".joint".length)) ??
+                            folder + partOf(to)
+                    ]
+                  : [folder + partOf(to)])
+        ]);
+        const named = (each.wires ?? []).map((wire) =>
+            wire.map((name) => folder + name)
+        );
+        for (const wire of [...named, ...cables]) {
+            const ends = wire.map(reached);
             ends.slice(1).forEach((to, i) => {
                 for (const a of ends[i]) {
                     for (const b of to) {
@@ -291,25 +322,51 @@ function liesFlat({ part, at }: World): boolean {
     return Math.abs([at.x, at.y, at.z][thinnest][2]) > 0.7;
 }
 
-/** Parts where a device's wires have to go, in any pose. */
+function isLug({ model }: Part): boolean {
+    return /^electronics\/lbf?\d+$/.test(model.part ?? "");
+}
+
+/** The part a lug is `on`. */
+function boltedTo({ entry }: Part): string | undefined {
+    const { on } = entry.entry as { on?: string | string[] };
+    const mount = Array.isArray(on) ? on[0] : on;
+    return mount && entry.folder + mount.replace(/[.#].*$/, "");
+}
+
+/** Parts where a device's wires have to go, in any pose, unless they're routed. */
 export function checkWireRoom(
     assembly: Assembly,
     start: readonly World[],
     findings: Finding[]
 ): void {
     const inWay = new Map<string, { finding: Finding; ids: Set<string> }>();
+    const mounts = new Map(
+        assembly.parts.filter(isLug).map((lug) => [lug.id, boltedTo(lug)])
+    );
+    const routed = new Set(
+        assembly.parts
+            .filter(isCable)
+            .flatMap(({ cable, entry }) =>
+                [cable.from, cable.to].map(
+                    (end) =>
+                        `${mounts.get(end) ?? end} ${(entry.entry as { wire?: string }).wire}`
+                )
+            )
+    );
     for (const pose of assembly.poses) {
         const worlds = worldsIn(assembly, start, pose);
         for (const { part, at } of worlds) {
             for (const [i, room] of (
                 part.model.electrical?.wireRoom ?? []
             ).entries()) {
+                if (routed.has(`${part.id} ${room.name}`)) continue;
                 const body = { mesh: roomMesh(room), at };
                 const area = { box: spanAt(body.mesh, at) };
                 const blocking = worlds.filter(
                     (each) =>
                         each.part !== part &&
                         !each.part.model.fastener &&
+                        !isCable(each.part) &&
                         near(area, each) &&
                         overlaps(body, each.placed)
                 );

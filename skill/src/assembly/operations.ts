@@ -14,6 +14,41 @@ export const OPERATIONS = "featurescripts/operations/robotOperations.fs";
 
 export type Point = [number, number];
 
+export type WireKind = "power" | "battery" | "can" | "ethernet";
+
+/** A cable, in millimeters: each conductor's colors as RGB, side by side `spacing` apart. */
+export interface Wire {
+    name: string;
+    gauge?: string;
+    conductor: number;
+    spacing: number;
+    bend: number;
+    gramsPerMm: number;
+    colors: [number, number, number][];
+}
+
+type Vec = [number, number, number];
+
+/** Where a wire is, and which way it goes. */
+export interface Pose {
+    at: Vec;
+    along: Vec;
+}
+
+export interface RouteMount {
+    at: Vec;
+    /** Either way along it. */
+    run: Vec;
+    halfWidth: number;
+}
+
+export interface WireRoute {
+    length: number;
+    legs: Vec[][];
+    /** Each leg that doesn't fit, by its index: 0 from the start to the first mount. */
+    problems: { leg: number; reason: "OVERLAP" | "LOOPS" | "UNSOLVED" }[];
+}
+
 export type BeltSize =
     | "2mm GT2"
     | "3mm GT2"
@@ -500,6 +535,54 @@ export class Operations {
                     "wall" : ${plate.wall}, "rib" : ${plate.rib}, "spacing" : ${plate.spacing}, "corner" : ${plate.corner} })`
             )
         ) as Point[][];
+    }
+
+    /** A cable of a type, at an AWG gauge or its own. */
+    wire(type: WireKind, gauge?: number): Wire {
+        const awg = gauge === undefined ? "DEFAULT" : `AWG${gauge}`;
+        const found = toPython(
+            this.eval(`(function() {
+                if (WireGauge["${awg}"] == undefined)
+                    throw "No ${gauge} AWG wire";
+                const spec = wireSpec(WireType.${type.toUpperCase()}, WireGauge["${awg}"]);
+                return {
+                    "name" : spec.name, "gauge" : spec.gauge,
+                    "conductor" : spec.conductorDiameter / millimeter, "spacing" : conductorSpacing(spec) / millimeter,
+                    "bend" : spec.bendRadius / millimeter, "gramsPerMm" : spec.linearDensity / (gram / millimeter),
+                    "colors" : mapArray(spec.colors, c => [c.red, c.green, c.blue])
+                };
+            })()`)
+        ) as Wire;
+        return found;
+    }
+
+    /**
+     * A route from `start` to `end`, through each mount in order, in millimeters: the way out of `start`, and
+     * into `end`. Each leg's points, a point every few degrees of its bends.
+     */
+    wireRoute(
+        start: Pose,
+        mounts: readonly RouteMount[],
+        end: Pose,
+        bend: number
+    ): WireRoute {
+        const vector = (v: readonly number[]) => `vector(${v.join(", ")})`;
+        const pose = ({ at, along }: Pose) =>
+            `wirePose(${vector(at)} * millimeter, ${vector(along)})`;
+        const through = mounts.map(
+            ({ at, run, halfWidth }) =>
+                `routeMount(${vector(at)} * millimeter, ${vector(run)}, ${halfWidth} * millimeter)`
+        );
+        return toPython(
+            this.eval(`(function() {
+                const route = wireRoute(${pose(start)}, 0 * meter, [${through.join(", ")}], ${pose(end)}, 0 * meter, ${bend} * millimeter);
+                return {
+                    "length" : route.length / millimeter,
+                    "legs" : mapArray(route.legs, leg => mapArray(routePoints(leg.pieces, 10 * degree), p => p / millimeter)),
+                    "problems" : mapArray(route.problems, p => { "leg" : p.leg, "reason" : toString(p.reason) })
+                };
+            })()`)
+        ) as WireRoute;
     }
 
     private build(...calls: string[]): Made {

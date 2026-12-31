@@ -39,7 +39,10 @@ it("is one part where the block one is, with its mate connectors", () => {
     const solid = part!.shape!.solid!;
     expect(detailed.solids.pieces(solid)).toHaveLength(1);
 
-    const origins = (model: GeometryModel) => model.mateConnectors().map(({ coordSystem }) => coordSystem![0].map((value) => Math.round(value * 1e6)));
+    // The block one's wires join it elsewhere, or not at all
+    const isWire = ({ createdBy }: { createdBy: readonly string[] }) => /(Power|Can)(Positive|Negative|High|Low)?$|Wire$/.test(createdBy.at(-1)!);
+    const origins = (model: GeometryModel) => model.mateConnectors().filter((mate) => !isWire(mate)).map(({ coordSystem }) => coordSystem![0].map((value) => Math.round(value * 1e6)));
+    expect(origins(block)).toHaveLength(2);
     expect(origins(detailed)).toEqual(origins(block));
     // Within 3 mm, the block's being rounded off
     const bounds = (model: GeometryModel) => model.solids.bounds([model.parts()[0]!.shape!.solid!]).flat();

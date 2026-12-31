@@ -64,5 +64,921 @@
     "Arm": {
       "assembly": "Arm.assembly.json"
     }
-  }
+  },
+  "cables": {
+    "Pivot 1 Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Drivetrain/Power Distribution Panel.channel21",
+      "to": "Pivot/Pivot Kraken 1.powerLead",
+      "through": [
+        "Drivetrain/Wire Grommet 2.bore",
+        "Drivetrain/Wire Grommet 1.bore",
+        "Drivetrain/Belly Pan.leftTurn",
+        "Drivetrain/Belly Pan.leftRear",
+        "Drivetrain/Belly Pan.leftFront"
+      ]
+    },
+    "Pivot 2 Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Drivetrain/Power Distribution Panel.channel22",
+      "to": "Pivot/Pivot Kraken 2.powerLead",
+      "through": [
+        "Drivetrain/Wire Grommet 2.bore",
+        "Drivetrain/Wire Grommet 1.bore",
+        "Drivetrain/Belly Pan.leftTurn",
+        "Drivetrain/Belly Pan.leftRear"
+      ]
+    },
+    "Pivot 3 Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Drivetrain/Power Distribution Panel.channel23",
+      "to": "Pivot/Pivot Kraken 3.powerLead",
+      "through": [
+        "Drivetrain/Wire Grommet 2.bore",
+        "Drivetrain/Wire Grommet 1.bore",
+        "Drivetrain/Belly Pan.leftTurn"
+      ]
+    },
+    "Extension 1 Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Drivetrain/Power Distribution Panel.channel2",
+      "to": "Pivot/Extension Kraken 1.powerLead",
+      "through": [
+        "Drivetrain/Wire Grommet 3.bore",
+        "Drivetrain/Wire Grommet 4.bore",
+        "Drivetrain/Belly Pan.rightTurn",
+        "Drivetrain/Belly Pan.rightRear",
+        "Drivetrain/Belly Pan.rightFront"
+      ]
+    },
+    "Extension 2 Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Drivetrain/Power Distribution Panel.channel1",
+      "to": "Pivot/Extension Kraken 2.powerLead",
+      "through": [
+        "Drivetrain/Wire Grommet 3.bore",
+        "Drivetrain/Wire Grommet 4.bore",
+        "Drivetrain/Belly Pan.rightTurn",
+        "Drivetrain/Belly Pan.rightRear"
+      ]
+    },
+    "Extension 3 Power": {
+      "wire": "power",
+      "gauge": 10,
+      "from": "Drivetrain/Power Distribution Panel.channel0",
+      "to": "Pivot/Extension Kraken 3.powerLead",
+      "through": [
+        "Drivetrain/Wire Grommet 3.bore",
+        "Drivetrain/Wire Grommet 4.bore",
+        "Drivetrain/Belly Pan.rightTurn"
+      ]
+    },
+    "Back Left Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/CANivore.wires",
+      "to": "Drivetrain/Back Left Swerve.steerCan",
+      "through": [
+        "Drivetrain/Belly Pan.canOuter",
+        "Drivetrain/Belly Pan.canRear"
+      ]
+    },
+    "Front Left Second Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Front Left Swerve.driveCan",
+      "to": "Drivetrain/Front Left Swerve.steerCan"
+    },
+    "Front Left Encoder Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Front Left Swerve.steerCan",
+      "to": "Drivetrain/Front Left Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Front Left Swerve.drop"
+      ]
+    },
+    "Back Right Second Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Back Right Swerve.driveCan",
+      "to": "Drivetrain/Back Right Swerve.steerCan"
+    },
+    "Back Right Encoder Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Back Right Swerve.steerCan",
+      "to": "Drivetrain/Back Right Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Back Right Swerve.drop"
+      ]
+    },
+    "Front Right Second Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Front Right Swerve.steerCan",
+      "to": "Drivetrain/Front Right Swerve.driveCan"
+    },
+    "Front Right Encoder Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Front Right Swerve.driveCan",
+      "to": "Drivetrain/Front Right Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Front Right Swerve.drop"
+      ]
+    },
+    "Back Left Second Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Back Left Swerve.steerCan",
+      "to": "Drivetrain/Back Left Swerve.driveCan"
+    },
+    "Back Left Encoder Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Back Left Swerve.driveCan",
+      "to": "Drivetrain/Back Left Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Back Left Swerve.drop"
+      ]
+    },
+    "Pivot Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Back Left Swerve.encoderWire",
+      "to": "Pivot/Pivot Kraken 3.canLead",
+      "through": [
+        "Drivetrain/Back Left Swerve.drop",
+        "Drivetrain/Belly Pan.canRear",
+        "Drivetrain/Belly Pan.canOuter",
+        "Drivetrain/Belly Pan.canFront"
+      ]
+    },
+    "Pivot 2 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Pivot/Pivot Kraken 3.canLead",
+      "to": "Pivot/Pivot Kraken 2.canLead"
+    },
+    "Pivot 1 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Pivot/Pivot Kraken 2.canLead",
+      "to": "Pivot/Pivot Kraken 1.canLead"
+    },
+    "Extension 2 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Pivot/Extension Kraken 3.canLead",
+      "to": "Pivot/Extension Kraken 2.canLead"
+    },
+    "Extension 1 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Pivot/Extension Kraken 2.canLead",
+      "to": "Pivot/Extension Kraken 1.canLead"
+    },
+    "Front Left Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Pivot/Pivot Kraken 1.canLead",
+      "to": "Drivetrain/Front Left Swerve.driveCan",
+      "through": [
+        "Drivetrain/Belly Pan.leftCorridor"
+      ]
+    },
+    "Pigeon Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Front Left Swerve.encoderWire",
+      "to": "Drivetrain/Pigeon.wires",
+      "through": [
+        "Drivetrain/Front Left Swerve.drop",
+        "Drivetrain/Belly Pan.leftCorridor",
+        "Drivetrain/Belly Pan.leftFront",
+        "Drivetrain/Belly Pan.leftRear",
+        "Drivetrain/Belly Pan.leftTurn",
+        "Drivetrain/Wire Grommet 5.bore",
+        "Drivetrain/Wire Grommet 6.bore",
+        "Drivetrain/Belly Pan.leftFlank",
+        "Drivetrain/Belly Pan.crossLeft"
+      ]
+    },
+    "Extension Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Front Right Swerve.encoderWire",
+      "to": "Pivot/Extension Kraken 1.canLead",
+      "through": [
+        "Drivetrain/Front Right Swerve.drop",
+        "Drivetrain/Belly Pan.rightCorridor"
+      ]
+    },
+    "Back Right Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Pivot/Extension Kraken 3.canLead",
+      "to": "Drivetrain/Back Right Swerve.driveCan",
+      "through": [
+        "Drivetrain/Belly Pan.rightSide",
+        "Drivetrain/Belly Pan.radioSide",
+        "Drivetrain/Belly Pan.pocketEdge"
+      ]
+    },
+    "CANdle Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Back Right Swerve.encoderWire",
+      "to": "Drivetrain/CANdle.can",
+      "through": [
+        "Drivetrain/Back Right Swerve.drop",
+        "Drivetrain/Belly Pan.pocketRight"
+      ]
+    },
+    "Back Right Encoder Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Drivetrain/CANdle.powerIn",
+      "to": "Drivetrain/Back Right Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Belly Pan.pocketRight",
+        "Drivetrain/Back Right Swerve.drop"
+      ]
+    },
+    "Front Right Encoder Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Drivetrain/Back Right Swerve.encoderWire",
+      "to": "Drivetrain/Front Right Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Back Right Swerve.drop",
+        "Drivetrain/Belly Pan.pocketEdge",
+        "Drivetrain/Belly Pan.radioSide",
+        "Drivetrain/Belly Pan.rightSide",
+        "Drivetrain/Belly Pan.rightFar",
+        "Drivetrain/Belly Pan.rightCorridor",
+        "Drivetrain/Front Right Swerve.drop"
+      ]
+    },
+    "Pigeon Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Drivetrain/Power Distribution Panel.channel8",
+      "to": "Drivetrain/Pigeon.wires",
+      "through": [
+        "Drivetrain/Belly Pan.rightFlank",
+        "Drivetrain/Belly Pan.crossRight"
+      ]
+    },
+    "Front Left Encoder Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Drivetrain/Pigeon.wires",
+      "to": "Drivetrain/Front Left Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Belly Pan.crossLeft",
+        "Drivetrain/Wire Grommet 2.bore",
+        "Drivetrain/Wire Grommet 1.bore",
+        "Drivetrain/Belly Pan.leftTurn",
+        "Drivetrain/Belly Pan.leftRear",
+        "Drivetrain/Belly Pan.leftFront",
+        "Drivetrain/Belly Pan.leftCorridor",
+        "Drivetrain/Front Left Swerve.drop"
+      ]
+    },
+    "Back Left Encoder Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Drivetrain/Front Left Swerve.encoderWire",
+      "to": "Drivetrain/Back Left Swerve.encoderWire",
+      "through": [
+        "Drivetrain/Front Left Swerve.drop",
+        "Drivetrain/Belly Pan.leftCorridor",
+        "Drivetrain/Belly Pan.leftFar",
+        "Drivetrain/Belly Pan.canFront",
+        "Drivetrain/Belly Pan.canOuter",
+        "Drivetrain/Belly Pan.canRear",
+        "Drivetrain/Back Left Swerve.drop"
+      ]
+    },
+    "CANivore Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Drivetrain/Back Left Swerve.encoderWire",
+      "to": "Drivetrain/CANivore.wires",
+      "through": [
+        "Drivetrain/Back Left Swerve.drop",
+        "Drivetrain/Belly Pan.canRear",
+        "Drivetrain/Belly Pan.canOuter"
+      ]
+    },
+    "RoboRIO Ethernet": {
+      "wire": "ethernet",
+      "from": "Drivetrain/RoboRIO.ethernet",
+      "to": "Drivetrain/Radio.ethernet1",
+      "through": [
+        "Drivetrain/Wire Grommet 9.bore",
+        "Drivetrain/Wire Grommet 10.bore",
+        "Drivetrain/Belly Pan.leftFlankBack",
+        "Drivetrain/Belly Pan.leftFlankEnd",
+        "Drivetrain/Belly Pan.backLeft",
+        "Drivetrain/Belly Pan.backRight",
+        "Drivetrain/Belly Pan.rightFlankEnd",
+        "Drivetrain/Belly Pan.rightFlankBack",
+        "Drivetrain/Wire Grommet 11.bore",
+        "Drivetrain/Wire Grommet 12.bore",
+        "Drivetrain/Belly Pan.behindSwitch",
+        "Drivetrain/Belly Pan.pocketEdge",
+        "Drivetrain/Belly Pan.radioSide",
+        "Drivetrain/Belly Pan.radioUp"
+      ]
+    },
+    "Switch Uplink": {
+      "wire": "ethernet",
+      "from": "Drivetrain/Radio.ethernet2",
+      "to": "Drivetrain/Ethernet Switch.port2",
+      "through": [
+        "Drivetrain/Belly Pan.radioDown",
+        "Drivetrain/Belly Pan.plateFront"
+      ]
+    },
+    "Front Left Limelight Ethernet": {
+      "wire": "ethernet",
+      "from": "Pivot/Front Left Limelight.ethernet",
+      "to": "Drivetrain/Ethernet Switch.port3",
+      "through": [
+        "Drivetrain/Belly Pan.leftRise",
+        "Drivetrain/Wire Grommet 5.bore",
+        "Drivetrain/Wire Grommet 6.bore",
+        "Drivetrain/Belly Pan.leftFlankBack",
+        "Drivetrain/Belly Pan.leftFlankEnd",
+        "Drivetrain/Belly Pan.backLeft",
+        "Drivetrain/Belly Pan.backRight",
+        "Drivetrain/Belly Pan.rightFlankEnd",
+        "Drivetrain/Belly Pan.rightFlankBack",
+        "Drivetrain/Wire Grommet 11.bore",
+        "Drivetrain/Wire Grommet 12.bore",
+        "Drivetrain/Belly Pan.behindSwitch",
+        "Drivetrain/Belly Pan.pocketEdge",
+        "Drivetrain/Belly Pan.radioSide"
+      ]
+    },
+    "Back Left Limelight Ethernet": {
+      "wire": "ethernet",
+      "from": "Pivot/Back Left Limelight.ethernet",
+      "to": "Drivetrain/Ethernet Switch.port4",
+      "through": [
+        "Drivetrain/Belly Pan.rearLeftRise",
+        "Drivetrain/Wire Grommet 9.bore",
+        "Drivetrain/Wire Grommet 10.bore",
+        "Drivetrain/Belly Pan.leftFlankBack",
+        "Drivetrain/Belly Pan.leftFlankEnd",
+        "Drivetrain/Belly Pan.backLeft",
+        "Drivetrain/Belly Pan.backRight",
+        "Drivetrain/Belly Pan.rightFlankEnd",
+        "Drivetrain/Belly Pan.rightFlankBack",
+        "Drivetrain/Wire Grommet 11.bore",
+        "Drivetrain/Wire Grommet 12.bore"
+      ]
+    },
+    "Back Right Limelight Ethernet": {
+      "wire": "ethernet",
+      "from": "Pivot/Back Right Limelight.ethernet",
+      "to": "Drivetrain/Ethernet Switch.port5"
+    },
+    "Front Right Limelight Ethernet": {
+      "wire": "ethernet",
+      "from": "Pivot/Front Right Limelight.ethernet",
+      "to": "Drivetrain/Ethernet Switch.port1",
+      "through": [
+        "Drivetrain/Belly Pan.frontDrop"
+      ]
+    },
+    "Back Left Limelight Power": {
+      "wire": "power",
+      "gauge": 18,
+      "from": "Drivetrain/Power Distribution Panel.channel15",
+      "to": "Pivot/Back Left Limelight.powerOut",
+      "through": [
+        "Drivetrain/Wire Grommet 10.bore",
+        "Drivetrain/Wire Grommet 9.bore",
+        "Drivetrain/Belly Pan.rearLeftRise"
+      ]
+    },
+    "Front Left Limelight Power": {
+      "wire": "power",
+      "gauge": 18,
+      "from": "Drivetrain/Power Distribution Panel.channel15",
+      "to": "Pivot/Front Left Limelight.powerOut",
+      "through": [
+        "Drivetrain/Wire Grommet 6.bore",
+        "Drivetrain/Wire Grommet 5.bore",
+        "Drivetrain/Belly Pan.leftRise"
+      ]
+    },
+    "Back Right Limelight Power": {
+      "wire": "power",
+      "gauge": 18,
+      "from": "Drivetrain/Power Distribution Panel.channel15",
+      "to": "Pivot/Back Right Limelight.powerOut",
+      "through": [
+        "Drivetrain/Belly Pan.leftFlankBack",
+        "Drivetrain/Belly Pan.leftFlankEnd",
+        "Drivetrain/Belly Pan.backLeft",
+        "Drivetrain/Belly Pan.backRight",
+        "Drivetrain/Belly Pan.rightFlankEnd",
+        "Drivetrain/Belly Pan.rightFlankBack",
+        "Drivetrain/Wire Grommet 11.bore",
+        "Drivetrain/Wire Grommet 12.bore",
+        "Drivetrain/Belly Pan.rearRightRise"
+      ]
+    },
+    "Front Right Limelight Power": {
+      "wire": "power",
+      "gauge": 18,
+      "from": "Drivetrain/Power Distribution Panel.channel15",
+      "to": "Pivot/Front Right Limelight.powerOut",
+      "through": [
+        "Drivetrain/Belly Pan.leftFlankBack",
+        "Drivetrain/Belly Pan.leftFlankEnd",
+        "Drivetrain/Belly Pan.backLeft",
+        "Drivetrain/Belly Pan.backRight",
+        "Drivetrain/Belly Pan.rightFlankEnd",
+        "Drivetrain/Belly Pan.rightFlankBack",
+        "Drivetrain/Belly Pan.rightFlank",
+        "Drivetrain/Wire Grommet 3.bore",
+        "Drivetrain/Wire Grommet 4.bore",
+        "Drivetrain/Belly Pan.frontDropPower"
+      ]
+    },
+    "Signal Light Wire": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Drivetrain/RoboRIO.signalLight",
+      "to": "Pivot/Signal Light.wires",
+      "through": [
+        "Drivetrain/Belly Pan.canFront",
+        "Drivetrain/Belly Pan.canOuter",
+        "Drivetrain/Belly Pan.canRear"
+      ]
+    },
+    "Left Wheel Power": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Arm/Wrist/Left Wheel Kraken X44.power",
+      "through": [
+        "Arm/Inner Stage/Left Wrist Side Plate.wireExit",
+        "Arm/Inner Stage/Inner Tube.wireFront",
+        "Arm/Inner Stage/Inner Tube.wireRear",
+        "Arm/Energy Chain",
+        "Arm/Outer Stage/Energy Chain Guide.wirePassage",
+        "Arm/Outer Stage/Left Side Plate.wirePort1",
+        "Arm/Outer Stage/Left Side Plate.wireGap1",
+        "Arm/Outer Stage/Pivot Sprocket.wireIn1",
+        "Pivot/Left Rear Tower Tube.wireTie",
+        "Drivetrain/Belly Pan.armRise"
+      ],
+      "to": "Drivetrain/Left Wheel Power Feed.joint",
+      "joint": "powerpole"
+    },
+    "Roller Power": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Arm/Wrist/Roller Kraken X60.power",
+      "through": [
+        "Arm/Wrist/Left Gearbox Plate.wireBack",
+        "Arm/Inner Stage/Left Wrist Side Plate.wireExit",
+        "Arm/Inner Stage/Inner Tube.wireFront",
+        "Arm/Inner Stage/Inner Tube.wireRear",
+        "Arm/Energy Chain",
+        "Arm/Outer Stage/Energy Chain Guide.wirePassage",
+        "Arm/Outer Stage/Left Side Plate.wirePort1",
+        "Arm/Outer Stage/Left Side Plate.wireGap1",
+        "Arm/Outer Stage/Pivot Sprocket.wireIn1",
+        "Pivot/Left Rear Tower Tube.wireTie",
+        "Drivetrain/Belly Pan.armRise"
+      ],
+      "to": "Drivetrain/Roller Power Feed.joint",
+      "joint": "powerpole"
+    },
+    "Climber Extension Power": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Arm/Outer Stage/Climber Extension Kraken.power",
+      "through": [
+        "Arm/Outer Stage/Left Side Plate.wireLead",
+        "Arm/Outer Stage/Left Side Plate.wireLead2",
+        "Arm/Outer Stage/Left Side Plate.wireEntry",
+        "Arm/Outer Stage/Pivot Sprocket.wireLow",
+        "Pivot/Left Rear Tower Tube.wireTie",
+        "Drivetrain/Belly Pan.armRise"
+      ],
+      "to": "Drivetrain/Climber Extension Power Feed.joint",
+      "joint": "powerpole"
+    },
+    "Wrist Power": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Arm/Wrist/Wrist Kraken X44.power",
+      "through": [
+        "Arm/Inner Stage/Right Wrist Side Plate.wireExit",
+        "Arm/Inner Stage/Inner Tube.wireFront",
+        "Arm/Inner Stage/Inner Tube.wireRear",
+        "Arm/Energy Chain",
+        "Arm/Outer Stage/Energy Chain Guide.wirePassage",
+        "Arm/Outer Stage/Left Side Plate.wirePort2",
+        "Arm/Outer Stage/Left Side Plate.wireGap2",
+        "Arm/Outer Stage/Pivot Sprocket.wireIn2",
+        "Pivot/Left Rear Tower Tube.wireTie",
+        "Drivetrain/Belly Pan.armRise"
+      ],
+      "to": "Drivetrain/Wrist Power Feed.joint",
+      "joint": "powerpole"
+    },
+    "Right Wheel Power": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Arm/Wrist/Right Wheel Kraken X44.power",
+      "through": [
+        "Arm/Inner Stage/Right Wrist Side Plate.wireExit",
+        "Arm/Inner Stage/Inner Tube.wireFront",
+        "Arm/Inner Stage/Inner Tube.wireRear",
+        "Arm/Energy Chain",
+        "Arm/Outer Stage/Energy Chain Guide.wirePassage",
+        "Arm/Outer Stage/Left Side Plate.wirePort2",
+        "Arm/Outer Stage/Left Side Plate.wireGap2",
+        "Arm/Outer Stage/Pivot Sprocket.wireIn2",
+        "Pivot/Left Rear Tower Tube.wireTie",
+        "Drivetrain/Belly Pan.armRise"
+      ],
+      "to": "Drivetrain/Right Wheel Power Feed.joint",
+      "joint": "powerpole"
+    },
+    "Climber Power": {
+      "wire": "power",
+      "gauge": 14,
+      "from": "Arm/Climber/Kraken X44.powerLead",
+      "through": [
+        "Arm/Climber/Rear Bracket.wireTop",
+        "Arm/Climber/Left Side Plate.wireEnd",
+        "Arm/Outer Stage/Left Side Plate.wireClimb",
+        "Arm/Outer Stage/Pivot Sprocket.wireLow",
+        "Pivot/Left Rear Tower Tube.wireTie",
+        "Drivetrain/Belly Pan.armRise"
+      ],
+      "to": "Drivetrain/Climber Power Feed.joint",
+      "joint": "powerpole"
+    },
+    "Arm Can Out Feed": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Pigeon.wires",
+      "through": [
+        "Drivetrain/Belly Pan.crossLeft",
+        "Drivetrain/Belly Pan.leftFlank",
+        "Drivetrain/Belly Pan.canOut"
+      ],
+      "joint": "molex-sl",
+      "slack": 0.8
+    },
+    "Arm Can Back Feed": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Drivetrain/Front Right Swerve.steerCan",
+      "through": [
+        "Drivetrain/Belly Pan.rightCorridor",
+        "Drivetrain/Belly Pan.rightFront",
+        "Drivetrain/Belly Pan.rightRear",
+        "Drivetrain/Belly Pan.rightTurn",
+        "Drivetrain/Wire Grommet 4.bore",
+        "Drivetrain/Wire Grommet 3.bore",
+        "Drivetrain/Belly Pan.crossRight",
+        "Drivetrain/Belly Pan.crossMid",
+        "Drivetrain/Belly Pan.crossLeft",
+        "Drivetrain/Belly Pan.leftFlank",
+        "Drivetrain/Belly Pan.canBack"
+      ],
+      "joint": "molex-sl",
+      "slack": 0.8
+    },
+    "Arm Can Out": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/Left Wheel Kraken X44.can",
+      "through": [
+        "Arm/Inner Stage/Left Wrist Side Plate.wireExit",
+        "Arm/Inner Stage/Inner Tube.wireFront",
+        "Arm/Inner Stage/Inner Tube.wireRear",
+        "Arm/Energy Chain",
+        "Arm/Outer Stage/Energy Chain Guide.wirePassage",
+        "Arm/Outer Stage/Left Side Plate.wirePort1",
+        "Arm/Outer Stage/Left Side Plate.wireGap1",
+        "Arm/Outer Stage/Pivot Sprocket.wireIn1",
+        "Drivetrain/Belly Pan.armRise",
+        "Pivot/Left Rear Tower Tube.wireTie"
+      ],
+      "to": "Arm Can Out Feed.joint",
+      "joint": "molex-sl"
+    },
+    "Roller Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/Left Wheel Kraken X44.can",
+      "to": "Arm/Wrist/Roller Kraken X60.can",
+      "through": [
+        "Arm/Wrist/Left Gearbox Plate.wireBack"
+      ]
+    },
+    "CANrange 3 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/Roller Kraken X60.can",
+      "to": "Arm/Wrist/CANrange 3.wires"
+    },
+    "CANrange 2 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 3.wires",
+      "to": "Arm/Wrist/CANrange 2.wires",
+      "through": [
+        "Arm/Wrist/Left Gearbox Plate.wireTop"
+      ]
+    },
+    "CANrange 4 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 2.wires",
+      "to": "Arm/Wrist/CANrange 4.wires",
+      "through": [
+        "Arm/Wrist/Left Gearbox Plate.wireTop",
+        "Arm/Wrist/Left Gearbox Plate.wireBehind",
+        "Arm/Wrist/Right Gearbox Plate.wireTop"
+      ]
+    },
+    "Right Wheel Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 4.wires",
+      "to": "Arm/Wrist/Right Wheel Kraken X44.can",
+      "through": [
+        "Arm/Wrist/Right Gearbox Plate.wireBack"
+      ]
+    },
+    "CANrange 1 Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/Right Wheel Kraken X44.can",
+      "to": "Arm/Wrist/CANrange 1.wires",
+      "through": [
+        "Arm/Wrist/Right Gearbox Plate.wireLow"
+      ]
+    },
+    "Wrist Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 1.wires",
+      "to": "Arm/Wrist/Wrist Kraken X44.can",
+      "through": [
+        "Arm/Wrist/Right Gearbox Plate.wireLow",
+        "Arm/Wrist/Right Gearbox Plate.wireDown"
+      ]
+    },
+    "Climber Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Wrist/Wrist Kraken X44.can",
+      "to": "Arm/Climber/Kraken X44.canLead",
+      "through": [
+        "Arm/Inner Stage/Right Wrist Side Plate.wireExit",
+        "Arm/Inner Stage/Inner Tube.wireFront",
+        "Arm/Inner Stage/Inner Tube.wireRear",
+        "Arm/Energy Chain",
+        "Arm/Outer Stage/Energy Chain Guide.wirePassage",
+        "Arm/Outer Stage/Left Side Plate.wirePort2",
+        "Arm/Outer Stage/Left Side Plate.wireCan",
+        "Arm/Outer Stage/Left Side Plate.wireClimb",
+        "Arm/Climber/Left Side Plate.wireEnd",
+        "Arm/Climber/Rear Bracket.wireTop"
+      ]
+    },
+    "Climber Extension Can": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Climber/Kraken X44.canLead",
+      "to": "Arm/Outer Stage/Climber Extension Kraken.can",
+      "through": [
+        "Arm/Climber/Rear Bracket.wireTop",
+        "Arm/Climber/Left Side Plate.wireEnd",
+        "Arm/Outer Stage/Left Side Plate.wireClimb",
+        "Arm/Outer Stage/Left Side Plate.wireEntry",
+        "Arm/Outer Stage/Left Side Plate.wireLead2",
+        "Arm/Outer Stage/Left Side Plate.wireLead"
+      ]
+    },
+    "Arm Can Back": {
+      "wire": "can",
+      "gauge": 22,
+      "from": "Arm/Outer Stage/Climber Extension Kraken.can",
+      "through": [
+        "Arm/Outer Stage/Left Side Plate.wireLead",
+        "Arm/Outer Stage/Left Side Plate.wireLead2",
+        "Arm/Outer Stage/Left Side Plate.wireEntry",
+        "Arm/Outer Stage/Pivot Sprocket.wireLow",
+        "Drivetrain/Belly Pan.armRise",
+        "Pivot/Left Rear Tower Tube.wireTie"
+      ],
+      "to": "Arm Can Back Feed.joint",
+      "joint": "molex-sl"
+    },
+    "Sensor Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 1.wires",
+      "through": [
+        "Arm/Wrist/Right Gearbox Plate.wireLow",
+        "Arm/Inner Stage/Right Wrist Side Plate.wireExit",
+        "Arm/Inner Stage/Inner Tube.wireFront",
+        "Arm/Inner Stage/Inner Tube.wireRear",
+        "Arm/Energy Chain",
+        "Arm/Outer Stage/Energy Chain Guide.wirePassage",
+        "Arm/Outer Stage/Left Side Plate.wirePort2",
+        "Arm/Outer Stage/Left Side Plate.wireGap2",
+        "Arm/Outer Stage/Pivot Sprocket.wireIn2",
+        "Pivot/Left Rear Tower Tube.wireTie",
+        "Drivetrain/Belly Pan.armRise"
+      ],
+      "to": "Drivetrain/Sensor Power Feed.joint",
+      "joint": "powerpole"
+    },
+    "CANrange 4 Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 1.wires",
+      "to": "Arm/Wrist/CANrange 4.wires",
+      "through": [
+        "Arm/Wrist/Right Gearbox Plate.wireLow",
+        "Arm/Wrist/Right Gearbox Plate.wireSide",
+        "Arm/Wrist/Right Gearbox Plate.wireBack"
+      ]
+    },
+    "CANrange 3 Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 4.wires",
+      "to": "Arm/Wrist/CANrange 3.wires",
+      "through": [
+        "Arm/Wrist/Right Gearbox Plate.wireTop"
+      ]
+    },
+    "CANrange 2 Power": {
+      "wire": "power",
+      "gauge": 22,
+      "from": "Arm/Wrist/CANrange 3.wires",
+      "to": "Arm/Wrist/CANrange 2.wires",
+      "through": [
+        "Arm/Wrist/Left Gearbox Plate.wireTop"
+      ]
+    }
+  },
+  "accept": [
+    {
+      "check": "wire-route",
+      "parts": [
+        "Climber Power"
+      ],
+      "why": "No energy chain fits between the arm and the pivot chain, so its slack folds forward along the arm's side"
+    },
+    {
+      "check": "wire-route",
+      "parts": [
+        "Climber Can"
+      ],
+      "why": "No energy chain fits between the arm and the pivot chain, so its slack folds forward along the arm's side"
+    },
+    {
+      "check": "wire-route",
+      "parts": [
+        "Climber Extension Can"
+      ],
+      "why": "No energy chain fits between the arm and the pivot chain, so its slack folds forward along the arm's side"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Left Wheel Power#3",
+        "Arm/Outer Stage/Energy Chain Guide"
+      ],
+      "why": "It goes through the guide's own wire passage, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Roller Power#3",
+        "Arm/Outer Stage/Energy Chain Guide"
+      ],
+      "why": "It goes through the guide's own wire passage, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Right Wheel Power#3",
+        "Arm/Outer Stage/Energy Chain Guide"
+      ],
+      "why": "It goes through the guide's own wire passage, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Sensor Power#3",
+        "Arm/Outer Stage/Energy Chain Guide"
+      ],
+      "why": "It goes through the guide's own wire passage, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Arm Can Out#3",
+        "Arm/Outer Stage/Energy Chain Guide"
+      ],
+      "why": "It goes through the guide's own wire passage, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Right Wheel Power#3",
+        "Arm/Energy Chain#89"
+      ],
+      "why": "It's going into the chain there, through the guide's passage"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Left Wheel Power#2",
+        "Arm/Inner Stage/Left Wrist Tube Plug"
+      ],
+      "why": "It goes through the plug's own wire channel, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Roller Power#2",
+        "Arm/Inner Stage/Right Wrist Tube Plug"
+      ],
+      "why": "It goes through the plug's own wire channel, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Wrist Power#2",
+        "Arm/Inner Stage/Right Wrist Tube Plug"
+      ],
+      "why": "It goes through the plug's own wire channel, and bends tighter there than it's drawn"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Roller Power#2",
+        "Arm/Inner Stage/Socket Head Screw 7"
+      ],
+      "why": "It only brushes the screw's head as it leaves the chain, and moves out of its way"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Pivot/Extension Kraken 2",
+        "Extension 3 Power"
+      ],
+      "why": "The two motors' leads cross where they're soft enough to lie over each other"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Pivot/Extension Kraken 3",
+        "Extension 2 Power"
+      ],
+      "why": "The two motors' leads cross where they're soft enough to lie over each other"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Pivot/Pivot Kraken 2",
+        "Pivot 3 Power"
+      ],
+      "why": "The two motors' leads cross where they're soft enough to lie over each other"
+    },
+    {
+      "check": "overlap",
+      "parts": [
+        "Pivot/Pivot Kraken 3",
+        "Pivot 2 Power"
+      ],
+      "why": "The two motors' leads cross where they're soft enough to lie over each other"
+    }
+  ]
 }

@@ -71,6 +71,13 @@ export interface ChainPath {
     link: number;
 }
 
+/** How a wire hangs between two things that move apart, in millimeters. */
+export interface LoopPath {
+    pieces: number;
+    /** What it always is, however near its ends come. */
+    length: number;
+}
+
 /** How a constant force spring's strip comes off its coil, in millimeters. */
 export interface StripPath {
     /** From the coil's middle to the strip's. */
@@ -83,7 +90,7 @@ export interface StripPath {
 
 /**
  * Where a part goes: along with a joint, as a run around its first two pulleys, as a spring's strip from its coil to its
- * end, as each link of an energy chain, or as each piece of a rope around its wheels.
+ * end, as each link of an energy chain, as each piece of a rope around its wheels, or as each of a wire's loop.
  */
 export type Place =
     | Held
@@ -91,7 +98,9 @@ export type Place =
     | { strip: [Held, Held]; path: StripPath }
     /** Its two ends, then any rounds it goes back over. */
     | { chain: readonly Held[]; path: ChainPath }
-    | { rope: Held[]; path: RopePath };
+    | { rope: Held[]; path: RopePath }
+    /** Its two ends, each with Z the way the wire goes there and X across it. */
+    | { loop: [Held, Held]; path: LoopPath };
 
 /** Where an assembly has been moved to. */
 export interface Position {
@@ -375,12 +384,14 @@ function heldIn(place: Place): Held[] {
     if ("chain" in place) return [place.chain[1], place.chain[0]];
     if ("strip" in place) return [place.strip[1], place.strip[0]];
     if ("rope" in place) return place.rope;
+    if ("loop" in place) return [place.loop[1], place.loop[0]];
     return "run" in place ? place.run : [place];
 }
 
 /** How many pieces are at a place that's drawn as many of one shape. */
 export function piecesIn(place: Place): number | undefined {
     if ("chain" in place) return place.path.links;
+    if ("loop" in place) return place.path.pieces;
     return "rope" in place ? piecesOf(place.path) : undefined;
 }
 
@@ -399,6 +410,10 @@ export function framesOf(place: Place, position: Position): Frame[] {
         return linksAlong(from, to, place.path, ...rounds);
     }
     if ("rope" in place) return ropeAlong(place.rope.map(whereIs), place.path);
+    if ("loop" in place) {
+        const [from, to] = place.loop.map(whereIs);
+        return loopAlong(from, to, place.path);
+    }
     if ("strip" in place) {
         const { radius, drawn, past } = place.path;
         const [coil, end] = place.strip.map(whereIs);
@@ -584,6 +599,58 @@ export function linksAlong(
             y: side,
             z: cross(x, side)
         };
+    });
+}
+
+/** Points along a loop that leaves each end `reach` of the way it goes there. */
+export function loopLine(
+    from: Frame,
+    to: Frame,
+    reach: number,
+    pieces: number
+): Vec3[] {
+    const [a, d] = [from.origin, to.origin];
+    const b = add(a, scale(from.z, reach));
+    const c = sub(d, scale(to.z, reach));
+    return Array.from({ length: pieces + 1 }, (_, i) => {
+        const t = i / pieces;
+        const left = 1 - t;
+        return add(
+            add(scale(a, left ** 3), scale(b, 3 * t * left ** 2)),
+            add(scale(c, 3 * t * t * left), scale(d, t ** 3))
+        );
+    });
+}
+
+export function lengthOfLine(line: readonly Vec3[]): number {
+    return line.reduce(
+        (sum, point, i) => (i ? sum + norm(sub(point, line[i - 1])) : 0),
+        0
+    );
+}
+
+/** Where a loop runs: as far out from both ends as leaves it as long as it is. */
+export function loopRun(from: Frame, to: Frame, path: LoopPath): Vec3[] {
+    let [least, most] = [0, path.length];
+    for (let i = 0; i < 24; i++) {
+        const reach = (least + most) / 2;
+        const line = loopLine(from, to, reach, path.pieces);
+        if (lengthOfLine(line) < path.length) least = reach;
+        else most = reach;
+    }
+    return loopLine(from, to, least, path.pieces);
+}
+
+/** Where each piece of a loop starts, X along it and as long as the piece, and Y across it. */
+function loopAlong(from: Frame, to: Frame, path: LoopPath): Frame[] {
+    const line = loopRun(from, to, path);
+    const last = dot(from.x, to.x) < 0 ? scale(to.x, -1) : to.x;
+    return line.slice(1).map((next, i) => {
+        const along = sub(next, line[i]);
+        const t = (i + 0.5) / path.pieces;
+        const across = add(scale(from.x, 1 - t), scale(last, t));
+        const { z, x } = frame(line[i], along, across);
+        return { origin: line[i], x: along, y: x, z: cross(z, x) };
     });
 }
 

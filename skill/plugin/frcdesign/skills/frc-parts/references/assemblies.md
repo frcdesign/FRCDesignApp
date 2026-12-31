@@ -162,40 +162,37 @@ Each entry in `parts` is one of:
 
 - **A library part**: `"part": "bearings/bearing"` with `choices`, or `"partNumber": "WCP-0783"`. Get both from `find`.
 - **A shape to make**: `"shape"`, with a `material`, or for a tube, shaft or nut strip, `stock`, the part number of what it's
-  cut from. `parts stock 2x1` lists it, prepunched tube included:
-    - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
-      `{ "wall": 0.25 }`: a circle that much bigger around each, and straight lines that just touch the outermost ones. That's
-      right for most plates, and [`assembly plate`](#drawing-a-plate) does it. As a last step, for looks, `arcs` bends some of those lines:
-      `{ "wall": 0.25, "arcs": [{ "between": ["motor", "pivot"], "by": 0.5 }] }` goes in by 0.5, and `-0.5` would go out. Without `by`,
-      it goes in as far as fits. `"tight": true` bends in every line where that leaves out much of the plate.
-      Where it has to go a way of its own, `links` pulls a string around each group
-      instead, and joins them: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
-      Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
-      through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. It's tangent to the circles around all three. `corner` then rounds where links meet, so a large one
-      blends them. Where holes don't decide its shape, `outline` is
-      its corners, and `corner` their radius. `bosses` are round posts up from its top, for a printed mount, by name as holes
-      are: `at`, `across`, `height`, and the `diameter` of the hole all the way through each. They mount as holes do.
-      `drilled` is straight holes in any direction, such as in the edges of a printed bracket whose side is its outline: each
-      has `at` `[x, y, z]` on the face it goes into, `zAxis` the way that face points, `depth`, `diameter` and maybe `tap`.
-    - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
-      `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more.
-    - `nutStrip`: `length` with `stock`. A bar of tapped holes along X from 0, two rows that cross through it: `top1` with
-      `bottom1`, and `left1` with `right1` between them. `drilled` (`holes` such as `["top1#2"]`, and `diameter`) takes the
-      threads out of some, for a screw that only passes through.
-    - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a
-      gear the team makes: look for one to buy first. `pressureAngle` is 14.5 unless you say. `helix` slants its teeth by that many
-      degrees, so a printed one is stronger and quieter, and its mate's is the opposite (`20` and `-20`). They push along their shafts,
-      so keep both from sliding.
-    - `pulley`: a belt pulley to print, which Robot pulley builds. `belt` (`5mm HTD`, `3mm GT2` or `RT25`), `beltWidth` for all
-      but RT25, `teeth`, `flanges` (`small`, `medium` or `large`, or leave them out), and `bore` as a gear's. Its middle is at Z 0.
-    - `hub`: several things on one axis, printed as one part, such as a wheel's hub with its pulleys. `layers` go from Z 0 up:
-      a pulley or a gear, as above, or a plain round's `across` and `length`. `bore` goes through them all, and `seats`
-      (`across` and `depth`) is a pocket for a bearing in each end. Give a layer a `name` to mount something on its middle.
-    - `printAdapter`: a metal insert that keeps a shaft from rounding out a print, by its number as `adapter`, such as `WCP-1121`.
-      Give the pulley or gear the same `adapter`, and Robot print adapter cuts the pocket for it into its `end`. Then put
-      the insert `on` its `adapter` connector, and `fixedTo` it.
-    - `shaft`: `length` with `stock`, or `profile` `round` or `hex` and `across`. `bore`, `boreDepth` from each end, `tap`,
-      and `grooves` for e-clips, each `at`, `width` and `diameter`. It runs up Z from 0.
+  cut from. `parts stock 2x1` lists it, prepunched tube included: - `plate`: `thickness`, `holes`, `outline` and `cutouts`. Its bottom is on Z 0. Place its holes first, then give its outline as
+  `{ "wall": 0.25 }`: a circle that much bigger around each, and straight lines that just touch the outermost ones. That's
+  right for most plates, and [`assembly plate`](#drawing-a-plate) does it. As a last step, for looks, `arcs` bends some of those lines:
+  `{ "wall": 0.25, "arcs": [{ "between": ["motor", "pivot"], "by": 0.5 }] }` goes in by 0.5, and `-0.5` would go out. Without `by`,
+  it goes in as far as fits. `"tight": true` bends in every line where that leaves out much of the plate.
+  Where it has to go a way of its own, `links` pulls a string around each group
+  instead, and joins them: `{ "wall": 0.25, "links": [["motor", "axle"], ["axle", "mount#1"]] }`.
+  Where there's no hole to go around, a link can have `[x, y, radius]`. A link can also be a strip bent along the arc
+  through three of them: `{ "arc": ["pivot", [3, 2, 0.6], "axle"] }`. It's tangent to the circles around all three. `corner` then rounds where links meet, so a large one
+  blends them. Where holes don't decide its shape, `outline` is
+  its corners, and `corner` their radius. `bosses` are round posts up from its top, for a printed mount, by name as holes
+  are: `at`, `across`, `height`, and the `diameter` of the hole all the way through each. They mount as holes do.
+  `drilled` is straight holes in any direction, such as in the edges of a printed bracket whose side is its outline: each
+  has `at` `[x, y, z]` on the face it goes into, `zAxis` the way that face points, `depth`, `diameter` and maybe `tap`.
+  `ties` are zip ties, each a pair of holes either side of a wire, by name: `{ "power": { "at": [[2, -8, 90]], "across": 0.3,
+"diameter": 0.19 } }`. `at` is each tie's middle and which way its wire runs, in degrees from X, and `across` how wide
+  what it holds is. Each tie is a connector, `power#1`, for a cable's `through`. `"under": true` puts the wires below it.
+  Lightening leaves material around each hole. - `tube`: `length` with `stock`, or for custom tube, `size` `[y, z]` and `wall`. It runs along X from 0, centered on it.
+  `firstHole` is how far from its start a prepunched tube's first hole is, if not as sold. `holes` adds more, and `ties`
+  zip ties as a plate's do, each with a `face` and `at` as `[x, across, degrees]`. - `nutStrip`: `length` with `stock`. A bar of tapped holes along X from 0, two rows that cross through it: `top1` with
+  `bottom1`, and `left1` with `right1` between them. `drilled` (`holes` such as `["top1#2"]`, and `diameter`) takes the
+  threads out of some, for a screw that only passes through. - `gear`: `teeth`, `pitch` (its diametral pitch), `thickness`, `bore` as `{ "profile", "across" }`, and `holes`. For a
+  gear the team makes: look for one to buy first. `pressureAngle` is 14.5 unless you say. `helix` slants its teeth by that many
+  degrees, so a printed one is stronger and quieter, and its mate's is the opposite (`20` and `-20`). They push along their shafts,
+  so keep both from sliding. - `pulley`: a belt pulley to print, which Robot pulley builds. `belt` (`5mm HTD`, `3mm GT2` or `RT25`), `beltWidth` for all
+  but RT25, `teeth`, `flanges` (`small`, `medium` or `large`, or leave them out), and `bore` as a gear's. Its middle is at Z 0. - `hub`: several things on one axis, printed as one part, such as a wheel's hub with its pulleys. `layers` go from Z 0 up:
+  a pulley or a gear, as above, or a plain round's `across` and `length`. `bore` goes through them all, and `seats`
+  (`across` and `depth`) is a pocket for a bearing in each end. Give a layer a `name` to mount something on its middle. - `printAdapter`: a metal insert that keeps a shaft from rounding out a print, by its number as `adapter`, such as `WCP-1121`.
+  Give the pulley or gear the same `adapter`, and Robot print adapter cuts the pocket for it into its `end`. Then put
+  the insert `on` its `adapter` connector, and `fixedTo` it. - `shaft`: `length` with `stock`, or `profile` `round` or `hex` and `across`. `bore`, `boreDepth` from each end, `tap`,
+  and `grooves` for e-clips, each `at`, `width` and `diameter`. It runs up Z from 0.
 - **A plain shape**, for a mockup, or a bought part the library doesn't have: `box` with `size`, or `cylinder` with
   `diameter` and `length`. Both are centered on X and Y, and up from Z 0. Give it `massLb` or `massKg` if you know it.
 - **A STEP file**: `"step": "cad/gearbox.step"`.
@@ -425,9 +422,46 @@ or its motors are strong enough, isn't checked.
   together. Draw what it looks like in `parts`, or leave that out. For a gas spring that has to turn as it's pushed, add a
   `linkages` entry too.
 - `wires`: each list is parts wired one to the next.
+- `cables`: each wire that's routed and drawn, by name: `{ "wire": "power", "gauge": 12, "from": "Hub.channel4",
+"to": "Motor.power", "through": ["Pan.ties#2", "Rail.wires.back#1", "Rail.wires#1"] }`. `wire` is `power`, `battery`, `can` or
+  `ethernet`, and `gauge` its AWG where it has a choice. `"conductor": "positive"` or `"negative"` makes it one wire of a
+  pair, such as a battery lead. It leaves `from` along its Z and goes into `to` against it, through
+  each of `through` in order: a zip tie, which it runs straight through along X, or a hole, which it runs through along Z.
+  For a hole through both walls of a tube, name both its sides, the one it goes in first. Motors and the library's
+  electronics have connectors for each wire: `power` and `can` on a Kraken, `drivePower`, `driveCan`, `steerPower` and
+  `steerCan` on a swerve module, `channel0` to `channel23` and `can` on a PDH, `power`, `can0` to `can4` and `ethernet` on a
+  SystemCore, and `power` and `ethernet1` to `ethernet4` on a radio.
+  A wire needs room to bend, more the thicker it is: a check says where it hasn't.
+  On an imported part, give a connector `"hole": { "diameter": 0.75 }` where wires go through it, or `"tie": { "across": 0.25,
+  "thickness": 0.125 }` around one of its ribs, and name it in `through` as any other. A motor or swerve module wired with
+  `RING_TERMINALS` has a terminal for each lead, and the two wires part a little before them. To choose where, give a connector
+  `"joins": "power"`, or whichever pair it is, and run the wire to that.
+  Each part of a wire moves with what it's tied to. Between two things that move apart it hangs in a loop, always as long as
+  the farthest they get, so tie it by the joint of an arm, or by the middle of a slide's travel, to keep that loop short. For a
+  long slide, name its energy chain in `through`, such as `"Arm/Energy Chain"`. A check says when a loop has far to stretch,
+  or a chain is too full.
+  Wires that go through the same tie or hole lie side by side in one bundle, so make a tie's `across` and a hole's
+  `diameter` wide enough for all of them: a check says where they aren't. CAN is one bus: chain it from device to device,
+  each cable from one's `can` to the next's, and end it at the PDH's `can`, where it's terminated.
+  Where wires cross from one assembly to another, give each its own half and join them loose, as teams do with a bulkhead:
+  one half leaves out `to` and ends in its `joint` (`powerpole`, `molex-sl`, `ethernet` or `sb120`), `slack` (2 in unless
+  given) past its last tie, the way it leaves that tie. Each side's half of the connector is drawn and in the parts list, but
+  for `ethernet`, which is only a sleeve. So `slack` has to be at least one half's length: 0.8 in for a Powerpole, 0.5 in for
+  a Molex SL and 2.1 in for an SB120. The other half's `to` is that wire's `joint`, such as
+  `"Elevator/Left Motor Power.joint"`, with the same `joint`, `wire` and `gauge`. So each side is wired, tied back from the joint,
+  and checked on its own, and the robot warns of a joint nothing plugs into. Give a run on the same side of the joint,
+  such as a battery's other lead into its SB120, `"beside": true`: it goes in beside the wire its `to` names, which can be
+  any in the joint. Put the CAN bus for each mechanism on its own SystemCore
+  `can` port, so a mechanism's chain starts at its joint.
+  4 AWG leads end in lugs: 90° ones, `electronics/lbf410` (for a #10 stud, the battery's) and `electronics/lbf414` (for a
+  1/4 in stud, the main breaker's), or straight ones, `electronics/lb410` and `electronics/lb414`, whose wire leaves along
+  the terminal. Put one `on` each terminal, such as `"on": "Battery.positive"`, turned so its wire leaves where
+  there's room, and take the wire from or to its `wire`, such as `"from": "Battery Lug.wire"`.
+- Leave the main breaker where someone can reach it quickly and safely, with nothing over its button: it's how a robot is
+  shut off in a hurry, and inspectors check.
 - The battery isn't in the robot's weight, as FIRST weighs a robot without it, and comes out to get a tool to what's behind it.
 - The library's electronics know what they do, where their power terminals are (connectors such as `batteryPositive`, which
-  `show` lists), and the room their wires need. For one it doesn't have, use a `box` of the right size with `buy`, and
+  `show` lists), and the room their wires need, which is only checked until those wires are in `cables`. For one it doesn't have, use a `box` of the right size with `buy`, and
   `"electrical"`: `battery`, `main-breaker`, `power-distribution`, `robot-controller`, `radio`, `signal-light`,
   `motor-controller`, `imu` or `sensor`.
 - `"measures": { "part": "Arm Pivot", "turns": 1 }` on an absolute encoder names the part or assembly whose `turn` it measures, and how many
@@ -646,7 +680,7 @@ An assembly is taken to be built by itself, then put on what it's in. So for `to
 - What's outside its assembly in the way is guidance: it goes together, but can't be tightened on the robot.
 - Room for only the short end of a hex key, such as between two plates, is guidance too.
 
-A nut in a printed part's pocket needs no tool.
+Belts, chains and wires bend out of a tool's way. A nut in a printed part's pocket needs no tool.
 
 ### What it can't see
 

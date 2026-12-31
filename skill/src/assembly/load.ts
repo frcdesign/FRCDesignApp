@@ -1,4 +1,9 @@
-import { type MotorFace, withMotors } from "./mounts.ts";
+import {
+    type MotorFace,
+    tieConnectors,
+    withMotors,
+    withTies
+} from "./mounts.ts";
 import { acrossThread } from "./clearance.ts";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -25,6 +30,7 @@ import {
 import {
     type AssemblyFile,
     parseAssembly,
+    type CableEntry,
     type EnergyChainEntry,
     type PartEntry,
     type RunEntry,
@@ -41,6 +47,7 @@ import {
     WORLD
 } from "./frames.ts";
 import { type Geometry, geometryOf } from "./geometry.ts";
+import { cableParts, isLoop } from "./cables.ts";
 import { energyChainParts, isPiece } from "./energy-chains.ts";
 import {
     framesOf,
@@ -140,7 +147,7 @@ export interface Entry {
     id: string;
     /** The assembly it's in, `/` last, or nothing for the file itself. */
     folder: string;
-    entry: PartEntry | RunEntry | EnergyChainEntry;
+    entry: PartEntry | RunEntry | EnergyChainEntry | CableEntry;
     units: Units;
     /** None for an assembly, which is only a place. */
     model?: Model;
@@ -206,10 +213,10 @@ export interface Assembly {
     placedAssemblies: (pose: string) => Frame[];
 }
 
-/** An assembly as it's built, without the game pieces shown in it. */
+/** An assembly as it's built, without the game pieces shown in it, or its wires' loops, which hang clear of the rest. */
 export function withoutPieces(assembly: Assembly): Assembly {
     const { parts, places, placed, placedAt, movedTo, framesAt } = assembly;
-    const isKept = parts.map((part) => !isGamePiece(part));
+    const isKept = parts.map((part) => !isGamePiece(part) && !isLoop(part));
     if (isKept.every(Boolean)) return assembly;
     const kept = <T>(list: readonly T[]) => list.filter((_, i) => isKept[i]);
     return {
@@ -258,6 +265,7 @@ const MATERIALS: Record<string, { density: number; color: Color }> = {
     foam: { density: 45, color: [0.7, 0.14, 0.17, 1] },
     pvc: { density: 1400, color: [0.96, 0.96, 0.94, 1] }
 };
+type StepEntry = Extract<PartEntry, { step: string }>;
 const UNKNOWN_COLOR: Color = [0.69, 0.72, 0.78, 1];
 const LB = 453.59237;
 
@@ -381,6 +389,72 @@ export class Loader {
                 `${apart.id}'s connectors are ${length(apart.gap, file.units)} apart at the start`
             );
         }
+        const cables = cableParts(
+            { file, assemblies },
+            heldBy,
+            [
+                mechanism.start,
+                ...poses
+                    .filter((pose) => pose !== "start")
+                    .map((pose) => mechanism.moveTo(movedIn(file, pose)))
+                    .concat(
+                        movers.flatMap(({ id, range }) =>
+                            (range ?? []).map((end) =>
+                                mechanism.moveTo({ [id]: end })
+                            )
+                        )
+                    )
+                    .flatMap(({ position, isThere }) =>
+                        isThere ? [position] : []
+                    )
+            ],
+            [...new Set(links.map((link) => link.chain))].map((chain) => ({
+                ...chain,
+                link: links.find((link) => link.chain === chain)!.model
+            })),
+            this.operations,
+            (key, make) => this.kept(key, make),
+            this.isDrawn
+        );
+        for (const { part, place } of cables) {
+            parts.push(part);
+            places.push(place);
+        }
+        for (const { part: wire } of cables) {
+            if (!("cable" in wire) || !wire.cable.housing) continue;
+            const { entry } = wire;
+            const { id, part, at, on, joint } = wire.cable.housing;
+            const made: Exclude<PartEntry, { assembly: string }> =
+                typeof part === "string"
+                    ? { part }
+                    : {
+                          step: `${part.model}.step`,
+                          buy: part.buy,
+                          massLb: part.massLb,
+                          color: part.color,
+                          fixedTo: [on]
+                      };
+            const model =
+                typeof part === "string"
+                    ? this.model(id, made, "mm", entry.folder)
+                    : this.exported(id, made as StepEntry, part.model);
+            parts.push({
+                id,
+                entry: {
+                    id,
+                    folder: entry.folder,
+                    entry: made,
+                    units: "mm",
+                    model,
+                    connectors: model.connectors
+                },
+                model
+            });
+            places.push({
+                joint,
+                at: typeof part === "string" ? at : within(at, part.at)
+            });
+        }
         checkRanges(file, motion);
         const framesAt = (position: Position) => {
             // All of an energy chain's links, or a rope's pieces, are in one place
@@ -487,12 +561,21 @@ export class Loader {
             const entry =
                 "shape" in written && written.shape === "plate"
                     ? explained(id, () =>
-                          withMotors(written, units, (motor) =>
-                              this.motorFace(id, motor)
+                          withTies(
+                              withMotors(written, units, (motor) =>
+                                  this.motorFace(id, motor)
+                              )
                           )
                       )
-                    : written;
-            const own = ownConnectors(entry, units);
+                    : "shape" in written && written.shape === "tube"
+                      ? explained(id, () => withTies(written))
+                      : written;
+            const own = new Map([
+                ...ownConnectors(entry, units),
+                ...("shape" in entry && entry.shape === "plate"
+                    ? tieConnectors(entry, units)
+                    : [])
+            ]);
             const axis = "acts" in entry ? entry.acts?.axis : undefined;
             if (axis !== undefined && !own.has(axis)) {
                 throw new PartsError(
@@ -742,6 +825,15 @@ export class Loader {
         });
     }
 
+    /** One of the library's models exported from FRCDesignLib, in millimeters. */
+    private exported(id: string, entry: StepEntry, name: string): Model {
+        const text = this.library.models?.[name];
+        if (!text) throw new PartsError(`${id}: the library has no ${name}`);
+        const model = this.step(id, entry, "mm", "", text);
+        const own = entry.massLb! * LB;
+        return { ...model, ...entry.buy, massGrams: own };
+    }
+
     private chainLink(id: string, size: LinkSize): Model {
         const key = JSON.stringify(["energy chain link", size]);
         return this.kept(key, () => {
@@ -768,12 +860,11 @@ export class Loader {
 
     private step(
         id: string,
-        entry: Extract<PartEntry, { step: string }>,
+        entry: StepEntry,
         units: Units,
-        folder: string
+        folder: string,
+        text = readText(resolve(folder, entry.step))
     ): Model {
-        const path = resolve(folder, entry.step);
-        const text = readText(path);
         const key = JSON.stringify([text, units, { ...entry, ...NOWHERE }]);
         return this.kept(key, () => {
             const solids = new Solids();

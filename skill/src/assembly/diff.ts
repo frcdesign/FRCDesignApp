@@ -50,7 +50,8 @@ export function diffScenes(
         );
         return ({ model, modified = "", place }: ScenePart) => {
             const path =
-                place && ("chain" in place || "rope" in place)
+                place &&
+                ("chain" in place || "rope" in place || "loop" in place)
                     ? JSON.stringify(place.path)
                     : "";
             return `${models[model]} ${modified} ${path}`;

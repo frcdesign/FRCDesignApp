@@ -429,6 +429,12 @@
         0,
         0
       ],
+      "connectors": {
+        "wires": {
+          "at": [-5.30003, 9.24002, 8.76004],
+          "zAxis": [0, 0, -1]
+        }
+      },
       "electrical": "signal-light",
       "buy": {
         "name": "Robot Signal Light",
@@ -1060,7 +1066,29 @@
         -9,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "wireTie": {
+          "at": [
+            5.57,
+            10.5,
+            8.2
+          ],
+          "zAxis": [
+            0.0,
+            -0.0995,
+            0.995
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 1.2
+          }
+        }
+      }
     },
     "Right Inner Swing Plate": {
       "step": "step/31-01-10.step",
@@ -1466,7 +1494,38 @@
         1,
         8e-08,
         1.7e-07
-      ]
+      ],
+      "connectors": {
+        "powerOut": {
+          "at": [
+            -1.2997,
+            -1.9693,
+            1.73
+          ],
+          "zAxis": [
+            0.0,
+            -0.4242,
+            0.9056
+          ],
+          "xAxis": [
+            0.0,
+            0.9056,
+            0.4242
+          ]
+        },
+        "ethernet": {
+          "at": [
+            -1.3997,
+            -1.9693,
+            1.73
+          ],
+          "zAxis": [
+            0.0,
+            -0.4242,
+            0.9056
+          ]
+        }
+      }
     },
     "Button Head Screw 7": {
       "part": "fasteners/screw",
@@ -3116,7 +3175,38 @@
         -1,
         -8e-08,
         1.7e-07
-      ]
+      ],
+      "connectors": {
+        "powerOut": {
+          "at": [
+            -0.9001,
+            -0.1219,
+            0.0012
+          ],
+          "zAxis": [
+            0.0,
+            0.4242,
+            -0.9056
+          ],
+          "xAxis": [
+            0.0,
+            0.9056,
+            0.4242
+          ]
+        },
+        "ethernet": {
+          "at": [
+            -0.5501,
+            -0.1219,
+            0.0012
+          ],
+          "zAxis": [
+            0.0,
+            0.4242,
+            -0.9056
+          ]
+        }
+      }
     },
     "Motor Plate Spacer 5": {
       "step": "step/31-01-18.step",
@@ -4224,7 +4314,38 @@
         1,
         8e-08,
         1.7e-07
-      ]
+      ],
+      "connectors": {
+        "powerOut": {
+          "at": [
+            1.0999,
+            -2.0093,
+            0.1653
+          ],
+          "zAxis": [
+            0.0,
+            -0.9056,
+            -0.4242
+          ],
+          "xAxis": [
+            0.0,
+            0.4242,
+            -0.9056
+          ]
+        },
+        "ethernet": {
+          "at": [
+            0.7499,
+            -2.0093,
+            0.1653
+          ],
+          "zAxis": [
+            0.0,
+            -0.9056,
+            -0.4242
+          ]
+        }
+      }
     },
     "Button Head Screw 52": {
       "part": "fasteners/screw",
@@ -4605,7 +4726,38 @@
         -1,
         -8e-08,
         1.7e-07
-      ]
+      ],
+      "connectors": {
+        "powerOut": {
+          "at": [
+            0.1999,
+            -0.1219,
+            0.0012
+          ],
+          "zAxis": [
+            0.0,
+            0.4242,
+            -0.9056
+          ],
+          "xAxis": [
+            0.0,
+            0.9056,
+            0.4242
+          ]
+        },
+        "ethernet": {
+          "at": [
+            0.5499,
+            -0.1219,
+            0.0012
+          ],
+          "zAxis": [
+            0.0,
+            0.4242,
+            -0.9056
+          ]
+        }
+      }
     },
     "Pivot Axle Washer 2": {
       "step": "step/90377A159.step",
@@ -5327,7 +5479,38 @@
         0,
         0.5,
         0.8660254
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "connectors": {
+        "powerLead": {
+          "at": [
+            2.2542,
+            0.5045,
+            -3.332
+          ],
+          "zAxis": [
+            0.2145,
+            0.8858,
+            -0.4115
+          ],
+          "joins": "power"
+        },
+        "canLead": {
+          "at": [
+            1.8214,
+            -0.1752,
+            -3.215
+          ],
+          "zAxis": [
+            -0.4391,
+            0.2535,
+            -0.8619
+          ],
+          "joins": "can"
+        }
+      }
     },
     "Extension Kraken 3": {
       "part": "motors/krakenX60",
@@ -5345,7 +5528,38 @@
         0,
         -0.5,
         0.8660254
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "connectors": {
+        "powerLead": {
+          "at": [
+            2.1172,
+            1.033,
+            -3.082
+          ],
+          "zAxis": [
+            -0.1049,
+            0.9399,
+            -0.3249
+          ],
+          "joins": "power"
+        },
+        "canLead": {
+          "at": [
+            1.8214,
+            0.1752,
+            -3.215
+          ],
+          "zAxis": [
+            -0.4391,
+            -0.2535,
+            -0.8619
+          ],
+          "joins": "can"
+        }
+      }
     },
     "Pivot Kraken 2": {
       "part": "motors/krakenX60",
@@ -5363,7 +5577,38 @@
         0,
         0.5,
         0.8660254
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "connectors": {
+        "powerLead": {
+          "at": [
+            2.2542,
+            -0.5045,
+            -3.332
+          ],
+          "zAxis": [
+            0.2145,
+            -0.8858,
+            -0.4115
+          ],
+          "joins": "power"
+        },
+        "canLead": {
+          "at": [
+            1.8214,
+            0.1752,
+            -3.215
+          ],
+          "zAxis": [
+            -0.4391,
+            -0.2535,
+            -0.8619
+          ],
+          "joins": "can"
+        }
+      }
     },
     "Pivot Kraken 1": {
       "part": "motors/krakenX60",
@@ -5381,7 +5626,38 @@
         0,
         0.5,
         0.8660254
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "connectors": {
+        "powerLead": {
+          "at": [
+            2.1676,
+            -0.5545,
+            -3.332
+          ],
+          "zAxis": [
+            0.1675,
+            -0.8986,
+            -0.4056
+          ],
+          "joins": "power"
+        },
+        "canLead": {
+          "at": [
+            1.8214,
+            0.1752,
+            -3.215
+          ],
+          "zAxis": [
+            -0.4391,
+            -0.2535,
+            -0.8619
+          ],
+          "joins": "can"
+        }
+      }
     },
     "Extension Kraken 1": {
       "part": "motors/krakenX60",
@@ -5399,7 +5675,38 @@
         0,
         0.5,
         0.8660254
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "connectors": {
+        "powerLead": {
+          "at": [
+            2.1676,
+            0.5545,
+            -3.332
+          ],
+          "zAxis": [
+            0.1675,
+            0.8986,
+            -0.4056
+          ],
+          "joins": "power"
+        },
+        "canLead": {
+          "at": [
+            1.8214,
+            -0.1752,
+            -3.215
+          ],
+          "zAxis": [
+            -0.4391,
+            0.2535,
+            -0.8619
+          ],
+          "joins": "can"
+        }
+      }
     },
     "Pivot Kraken 3": {
       "part": "motors/krakenX60",
@@ -5417,7 +5724,38 @@
         0,
         -0.5,
         0.8660254
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "connectors": {
+        "powerLead": {
+          "at": [
+            2.1172,
+            -1.033,
+            -3.082
+          ],
+          "zAxis": [
+            -0.1049,
+            -0.9399,
+            -0.3249
+          ],
+          "joins": "power"
+        },
+        "canLead": {
+          "at": [
+            1.8214,
+            -0.1752,
+            -3.215
+          ],
+          "zAxis": [
+            -0.4391,
+            0.2535,
+            -0.8619
+          ],
+          "joins": "can"
+        }
+      }
     }
   }
 }

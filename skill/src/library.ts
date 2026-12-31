@@ -71,6 +71,8 @@ export interface PartLibrary extends Pick<
     /** By id, `<set>/<studio>`. */
     parts: Record<string, LibraryPart>;
     checks: CheckScripts;
+    /** STEP files exported from FRCDesignLib's Onshape documents, by name, for what has no part set. */
+    models?: Record<string, string>;
 }
 
 /** The assembly checks that are scripts, as teams' own are, so that a team can copy and change one. */

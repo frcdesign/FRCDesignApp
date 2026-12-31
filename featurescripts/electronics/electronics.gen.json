@@ -456,6 +456,108 @@
           "url": "https://www.tp-link.com/au/business-networking/unmanaged-switch/tl-sf1005d/v15/"
         }
       ]
+    },
+    "powerpolePair": {
+      "name": "Powerpole Pair",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Powerpole 45A Pair",
+          "vendor": "WCP",
+          "partNumber": "WCP-2529",
+          "material": "Polycarbonate",
+          "mass": 0.006,
+          "url": "https://wcproducts.com/products/wcp-2529"
+        }
+      ]
+    },
+    "molexSl": {
+      "name": "Molex SL 2-Pin",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Molex SL 2-Pin Locking Housing",
+          "vendor": "AndyMark",
+          "partNumber": "am-5222",
+          "material": "Nylon 6/6",
+          "mass": 0.001,
+          "url": "https://andymark.com/products/locking-2-pin-connector-kits"
+        }
+      ]
+    },
+    "lbf410": {
+      "name": "4 AWG 90 Degree Lug, #10 Stud",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "4 AWG 90 Degree Lug, #10 Stud",
+          "vendor": "Ferrules Direct",
+          "partNumber": "LBF410",
+          "material": "Tin-plated copper",
+          "mass": 0.012,
+          "url": "https://www.ferrulesdirect.com/products/lbf410"
+        }
+      ]
+    },
+    "lbf414": {
+      "name": "4 AWG 90 Degree Lug, 1/4 in. Stud",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "4 AWG 90 Degree Lug, 1/4 in. Stud",
+          "vendor": "Ferrules Direct",
+          "partNumber": "LBF414",
+          "material": "Tin-plated copper",
+          "mass": 0.012,
+          "url": "https://www.ferrulesdirect.com/products/lbf414-90-degree-long-barrel-compression-lug-4awg-1-4-stud"
+        }
+      ]
+    },
+    "lb410": {
+      "name": "4 AWG Straight Lug, #10 Stud",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "4 AWG Straight Lug, #10 Stud",
+          "vendor": "Ferrules Direct",
+          "partNumber": "LB410",
+          "material": "Tin-plated copper",
+          "mass": 0.012,
+          "url": "https://www.ferrulesdirect.com/products/lb410"
+        }
+      ]
+    },
+    "lb414": {
+      "name": "4 AWG Straight Lug, 1/4 in. Stud",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "4 AWG Straight Lug, 1/4 in. Stud",
+          "vendor": "Ferrules Direct",
+          "partNumber": "LB414",
+          "material": "Tin-plated copper",
+          "mass": 0.011,
+          "url": "https://www.ferrulesdirect.com/products/lb414"
+        }
+      ]
     }
   },
   "vendors": [
@@ -530,6 +632,10 @@
     {
       "id": "ANDERSON",
       "name": "Anderson Power"
+    },
+    {
+      "id": "FERRULES_DIRECT",
+      "name": "Ferrules Direct"
     }
   ],
   "electronics": [
@@ -555,6 +661,10 @@
         {
           "id": "canHigh",
           "name": "CAN H, yellow"
+        },
+        {
+          "id": "ethernet",
+          "name": "Ethernet"
         }
       ],
       "wireRoom": [
@@ -608,6 +718,34 @@
       "role": "robot-controller",
       "terminals": [
         {
+          "id": "power",
+          "name": "PWR/BRIDGE: power, and a CAN bus"
+        },
+        {
+          "id": "can0",
+          "name": "CAN bus S0"
+        },
+        {
+          "id": "can1",
+          "name": "CAN bus S1"
+        },
+        {
+          "id": "can2",
+          "name": "CAN bus S2"
+        },
+        {
+          "id": "can3",
+          "name": "CAN bus S3"
+        },
+        {
+          "id": "can4",
+          "name": "CAN bus S4"
+        },
+        {
+          "id": "ethernet",
+          "name": "Ethernet"
+        },
+        {
           "id": "powerNegative",
           "name": "Power -, black"
         },
@@ -633,6 +771,106 @@
         {
           "id": "batteryNegative",
           "name": "Battery -, from the battery"
+        },
+        {
+          "id": "can",
+          "name": "CAN"
+        },
+        {
+          "id": "channel0",
+          "name": "Channel 0"
+        },
+        {
+          "id": "channel1",
+          "name": "Channel 1"
+        },
+        {
+          "id": "channel2",
+          "name": "Channel 2"
+        },
+        {
+          "id": "channel3",
+          "name": "Channel 3"
+        },
+        {
+          "id": "channel4",
+          "name": "Channel 4"
+        },
+        {
+          "id": "channel5",
+          "name": "Channel 5"
+        },
+        {
+          "id": "channel6",
+          "name": "Channel 6"
+        },
+        {
+          "id": "channel7",
+          "name": "Channel 7"
+        },
+        {
+          "id": "channel8",
+          "name": "Channel 8"
+        },
+        {
+          "id": "channel9",
+          "name": "Channel 9"
+        },
+        {
+          "id": "channel19",
+          "name": "Channel 19"
+        },
+        {
+          "id": "channel18",
+          "name": "Channel 18"
+        },
+        {
+          "id": "channel17",
+          "name": "Channel 17"
+        },
+        {
+          "id": "channel16",
+          "name": "Channel 16"
+        },
+        {
+          "id": "channel15",
+          "name": "Channel 15"
+        },
+        {
+          "id": "channel14",
+          "name": "Channel 14"
+        },
+        {
+          "id": "channel13",
+          "name": "Channel 13"
+        },
+        {
+          "id": "channel12",
+          "name": "Channel 12"
+        },
+        {
+          "id": "channel11",
+          "name": "Channel 11"
+        },
+        {
+          "id": "channel10",
+          "name": "Channel 10"
+        },
+        {
+          "id": "channel23",
+          "name": "Channel 23"
+        },
+        {
+          "id": "channel22",
+          "name": "Channel 22"
+        },
+        {
+          "id": "channel21",
+          "name": "Channel 21"
+        },
+        {
+          "id": "channel20",
+          "name": "Channel 20"
         }
       ],
       "wireRoom": [
@@ -790,6 +1028,22 @@
         {
           "id": "power",
           "name": "Power"
+        },
+        {
+          "id": "ethernet1",
+          "name": "Ethernet 1"
+        },
+        {
+          "id": "ethernet2",
+          "name": "Ethernet 2"
+        },
+        {
+          "id": "ethernet3",
+          "name": "Ethernet 3"
+        },
+        {
+          "id": "ethernet4",
+          "name": "Ethernet 4"
         }
       ],
       "wireRoom": [
@@ -1140,6 +1394,198 @@
         {
           "id": "batteryNegative",
           "name": "Battery -, from the battery"
+        },
+        {
+          "id": "channel0Positive",
+          "name": "Channel 0, +"
+        },
+        {
+          "id": "channel0Negative",
+          "name": "Channel 0, -"
+        },
+        {
+          "id": "channel1Positive",
+          "name": "Channel 1, +"
+        },
+        {
+          "id": "channel1Negative",
+          "name": "Channel 1, -"
+        },
+        {
+          "id": "channel2Positive",
+          "name": "Channel 2, +"
+        },
+        {
+          "id": "channel2Negative",
+          "name": "Channel 2, -"
+        },
+        {
+          "id": "channel3Positive",
+          "name": "Channel 3, +"
+        },
+        {
+          "id": "channel3Negative",
+          "name": "Channel 3, -"
+        },
+        {
+          "id": "channel4Positive",
+          "name": "Channel 4, +"
+        },
+        {
+          "id": "channel4Negative",
+          "name": "Channel 4, -"
+        },
+        {
+          "id": "channel5Positive",
+          "name": "Channel 5, +"
+        },
+        {
+          "id": "channel5Negative",
+          "name": "Channel 5, -"
+        },
+        {
+          "id": "channel6Positive",
+          "name": "Channel 6, +"
+        },
+        {
+          "id": "channel6Negative",
+          "name": "Channel 6, -"
+        },
+        {
+          "id": "channel7Positive",
+          "name": "Channel 7, +"
+        },
+        {
+          "id": "channel7Negative",
+          "name": "Channel 7, -"
+        },
+        {
+          "id": "channel8Positive",
+          "name": "Channel 8, +"
+        },
+        {
+          "id": "channel8Negative",
+          "name": "Channel 8, -"
+        },
+        {
+          "id": "channel9Positive",
+          "name": "Channel 9, +"
+        },
+        {
+          "id": "channel9Negative",
+          "name": "Channel 9, -"
+        },
+        {
+          "id": "channel10Positive",
+          "name": "Channel 10, +"
+        },
+        {
+          "id": "channel10Negative",
+          "name": "Channel 10, -"
+        },
+        {
+          "id": "channel11Positive",
+          "name": "Channel 11, +"
+        },
+        {
+          "id": "channel11Negative",
+          "name": "Channel 11, -"
+        },
+        {
+          "id": "channel12Positive",
+          "name": "Channel 12, +"
+        },
+        {
+          "id": "channel12Negative",
+          "name": "Channel 12, -"
+        },
+        {
+          "id": "channel13Positive",
+          "name": "Channel 13, +"
+        },
+        {
+          "id": "channel13Negative",
+          "name": "Channel 13, -"
+        },
+        {
+          "id": "channel14Positive",
+          "name": "Channel 14, +"
+        },
+        {
+          "id": "channel14Negative",
+          "name": "Channel 14, -"
+        },
+        {
+          "id": "channel15Positive",
+          "name": "Channel 15, +"
+        },
+        {
+          "id": "channel15Negative",
+          "name": "Channel 15, -"
+        },
+        {
+          "id": "channel16Positive",
+          "name": "Channel 16, +"
+        },
+        {
+          "id": "channel16Negative",
+          "name": "Channel 16, -"
+        },
+        {
+          "id": "channel17Positive",
+          "name": "Channel 17, +"
+        },
+        {
+          "id": "channel17Negative",
+          "name": "Channel 17, -"
+        },
+        {
+          "id": "channel18Positive",
+          "name": "Channel 18, +"
+        },
+        {
+          "id": "channel18Negative",
+          "name": "Channel 18, -"
+        },
+        {
+          "id": "channel19Positive",
+          "name": "Channel 19, +"
+        },
+        {
+          "id": "channel19Negative",
+          "name": "Channel 19, -"
+        },
+        {
+          "id": "channel20Positive",
+          "name": "Channel 20, +"
+        },
+        {
+          "id": "channel20Negative",
+          "name": "Channel 20, -"
+        },
+        {
+          "id": "channel21Positive",
+          "name": "Channel 21, +"
+        },
+        {
+          "id": "channel21Negative",
+          "name": "Channel 21, -"
+        },
+        {
+          "id": "channel22Positive",
+          "name": "Channel 22, +"
+        },
+        {
+          "id": "channel22Negative",
+          "name": "Channel 22, -"
+        },
+        {
+          "id": "channel23Positive",
+          "name": "Channel 23, +"
+        },
+        {
+          "id": "channel23Negative",
+          "name": "Channel 23, -"
         }
       ],
       "wireRoom": [
@@ -1473,6 +1919,100 @@
         {
           "id": "power",
           "name": "Power"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "POWERPOLE_PAIR",
+      "studio": "powerpolePair",
+      "vendor": "WCP",
+      "partNumber": "WCP-2529",
+      "role": null,
+      "terminals": [
+        {
+          "id": "red",
+          "name": "+"
+        },
+        {
+          "id": "black",
+          "name": "-"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "MOLEX_SL",
+      "studio": "molexSl",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-5222",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "CAN high and low"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "LUG_4_AWG_NO_10",
+      "studio": "lbf410",
+      "vendor": "FERRULES_DIRECT",
+      "partNumber": "LBF410",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wire",
+          "name": "The wire, in its barrel"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "LUG_4_AWG_1_4",
+      "studio": "lbf414",
+      "vendor": "FERRULES_DIRECT",
+      "partNumber": "LBF414",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wire",
+          "name": "The wire, in its barrel"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "STRAIGHT_LUG_4_AWG_NO_10",
+      "studio": "lb410",
+      "vendor": "FERRULES_DIRECT",
+      "partNumber": "LB410",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wire",
+          "name": "The wire, in its barrel"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "STRAIGHT_LUG_4_AWG_1_4",
+      "studio": "lb414",
+      "vendor": "FERRULES_DIRECT",
+      "partNumber": "LB414",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wire",
+          "name": "The wire, in its barrel"
         }
       ],
       "wireRoom": null,

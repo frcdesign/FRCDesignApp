@@ -185,6 +185,19 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An energy chain is laid out, not simulated**: straight, half a turn, and
   straight, between ends that slide past each other. One that twists or goes to
   an arm isn't drawn.
+- **A wire is routed by its own FeatureScript router** (`featurescripts/wiring/wireRoute.fs`),
+  which bends it no tighter than its gauge allows. A wire may bend over the edge of what it's tied to, but never passes through it.
+- **A wire is cut where it goes from one moving part to another.** Each stretch is
+  routed once, at the start, and moves with what it's tied to. Between two it's a
+  loop of one length, the longest it needs in any pose or at any limit, drawn as a
+  curve rather than simulated. Loops are left out of overlaps, since where one hangs
+  isn't known. A wire in an energy chain is drawn in the links, which bend it.
+- **Wires join between assemblies at loose joints**, named by the wire that
+  ends in one, so each side is wired and checked alone, the way a team builds a
+  mechanism before it goes on the robot. A joint isn't a part, and nothing
+  holds it but its wires' ties. Its connector is: a half on each side, built in
+  FeatureScript, or a STEP model exported from FRCDesignLib and kept in
+  `skill/models/` where FeatureScript doesn't build it.
 - **A rope is many copies of one short piece**, each placed and stretched along X (`rope-path.ts`), so the viewer can draw it
   again as it moves with no geometry kernel. Its pieces share its id. Frames can therefore have an X that isn't a unit long. A
   STEP file can't stretch a part, so an export builds the rope whole.

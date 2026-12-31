@@ -16,7 +16,11 @@ const BUMP_ANGLE = 42.5 * degree;
 const MOUNTING_ANGLES = mapArray(range(1, 11), i => i * 30 * degree);
 const MOUNTING_DEPTH = 6.35;
 // How far off +X its wires leave its terminals: clear of its screws, and of a motor beside it
-const RING_ANGLE = 40 * degree;
+export const X60_RING_ANGLE = 12 * degree;
+export const X44_RING_ANGLE = 20 * degree;
+// From a ring's screw to its wire's end, in millimeters
+export const POWER_RING_LENGTH = 21.5;
+export const CAN_RING_LENGTH = 21;
 
 /** A Kraken's outline around its shaft: round, with its bump on +X. */
 export function krakenOutline(radius is number, bump is number) returns array
@@ -107,13 +111,13 @@ export function buildKrakenTerminals(context is Context, id is Id, power is arra
     buildKrakenScrews(context, id + "can", mapArray(bothSides(can), at => [at[0], at[1]]), can[2] - 0.45);
 }
 
-/** The wires crimped to its terminals: power's, `power` as in `buildKrakenTerminals`, and CAN's, all out past its cover toward its bump. `drop` is how much lower CAN's leave than they start. */
-export function buildKrakenRings(context is Context, id is Id, power is array, can is array, drop is number)
+/** The wires crimped to its terminals: power's, `power` as in `buildKrakenTerminals`, and CAN's, all out past its cover toward its bump, `angle` off +X. `drop` is how much lower CAN's leave than they start. */
+export function buildKrakenRings(context is Context, id is Id, power is array, can is array, drop is number, angle is ValueWithUnits)
 {
-    const rings = { "red" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 21.5, "side" : 1, "color" : STANDARD_COLORS[StandardColor.RED] },
-            "black" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : 21.5, "side" : -1, "color" : BLACK },
-            "yellow" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : 21, "side" : 1, "color" : WIRE_YELLOW },
-            "green" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : 21, "side" : -1, "color" : WIRE_GREEN } };
+    const rings = { "red" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : POWER_RING_LENGTH, "side" : 1, "color" : STANDARD_COLORS[StandardColor.RED] },
+            "black" : { "at" : power, "ring" : 8.2, "wire" : 4.2, "length" : POWER_RING_LENGTH, "side" : -1, "color" : BLACK },
+            "yellow" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : CAN_RING_LENGTH, "side" : 1, "color" : WIRE_YELLOW },
+            "green" : { "at" : can, "ring" : 6.4, "wire" : 2, "length" : CAN_RING_LENGTH, "side" : -1, "color" : WIRE_GREEN } };
     for (var name, ring in rings)
     {
         const ringId = id + name;
@@ -129,7 +133,7 @@ export function buildKrakenRings(context is Context, id is Id, power is array, c
         buildPiece(context, ringId + "wire", ring.color, [[cylinder(X_DIRECTION, [0, axis], ring.wire, barrelStart + 4.9, ring.length)]], millimeter);
         opTransform(context, ringId + "place", {
                     "bodies" : qCreatedBy(ringId, EntityType.BODY)->qBodyType(BodyType.SOLID),
-                    "transform" : toWorld(coordSystem(vector(ring.at[0], ring.side * ring.at[1], ring.at[2]) * millimeter, vector(cos(RING_ANGLE), ring.side * sin(RING_ANGLE), 0), Z_DIRECTION))
+                    "transform" : toWorld(coordSystem(vector(ring.at[0], ring.side * ring.at[1], ring.at[2]) * millimeter, vector(cos(angle), ring.side * sin(angle), 0), Z_DIRECTION))
                 });
     }
 }

@@ -108,7 +108,7 @@ const FRAME_HEIGHT = 2 * inch;
  *      @field forkDrop {ValueWithUnits} : How far the center of the fork's round ends is below the axle.
  *      @field cornerHole {boolean} : Whether the L plate has a hole at its corner.
  *      @field motors {array} : Each motor's `center` and `clearanceRadius`, the `direction` its connectors face, and its `motorType`
- *          (`undefined` for none) and `powerpoleBoard`.
+ *          (`undefined` for none), `powerpoleBoard` and `name`, which its leads' mate connectors start with.
  * }}
  * @param definition {map} : The feature's `lPlate`, `lPlateSpacing` and `wheelAngle`, from X to the way the wheel rolls.
  */
@@ -145,6 +145,13 @@ export function buildMk5(context is Context, id is Id, module is map, definition
     }
 
     finishSdsModule(context, id, origin, module, mountingHoles(module, lPlate, lPlateSpacing));
+    for (var i, motor in module.motors)
+    {
+        if (motor.motorType != undefined)
+        {
+            addLeadConnectors(context, id, origin, motor);
+        }
+    }
 }
 
 // Its holes over the frame and in its top, and its L plate's and corner block's
@@ -465,6 +472,25 @@ function extrudeCornerBlock(context is Context, id is Id, origin is Vector, bott
     cutCornerBlockScrews(context, id + "screws", solidsOf(id + "block"), origin, CORNER_BLOCK_SCREW_DEPTH);
 }
 
+// Its leads' mate connectors, named for it, on the module once its solids are united
+function addLeadConnectors(context is Context, id is Id, origin is Vector, motor is map)
+{
+    const placed = motorFrame(origin, motor);
+    for (var lead in motorLeads(BLOCK_MOTORS[motor.motorType]))
+    {
+        opMateConnector(context, id + (motor.name ~ (lead.id == "power" ? "Power" : "Can")), {
+                    "coordSystem" : coordSystem(toWorld(placed, lead.at), Z_DIRECTION, toWorld(placed).linear * lead.out),
+                    "owner" : solidsOf(id)
+                });
+    }
+}
+
+function motorFrame(origin is Vector, motor is map) returns CoordSystem
+{
+    const face = origin + planeToWorld(XY_PLANE, motor.center) + Z_DIRECTION * MOTOR_FACE;
+    return coordSystem(face, vector(motor.direction[0], motor.direction[1], 0), Z_DIRECTION);
+}
+
 function placeMotor(context is Context, id is Id, origin is Vector, motor is map)
 {
     const body = buildBlockMotor(context, id + "body", {
@@ -473,11 +499,7 @@ function placeMotor(context is Context, id is Id, origin is Vector, motor is map
                 "spacer" : false,
                 "pinion" : undefined
             });
-    const face = origin + planeToWorld(XY_PLANE, motor.center) + Z_DIRECTION * MOTOR_FACE;
-    opTransform(context, id + "place", {
-                "bodies" : body,
-                "transform" : toWorld(coordSystem(face, vector(motor.direction[0], motor.direction[1], 0), Z_DIRECTION))
-            });
+    opTransform(context, id + "place", { "bodies" : body, "transform" : toWorld(motorFrame(origin, motor)) });
 }
 
 // Extrudes an outline (across the wheel's plane, up) between two distances from the wheel's middle along its axle
