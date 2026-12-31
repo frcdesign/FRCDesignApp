@@ -336,21 +336,22 @@
                             "text": "The whole elevator bolts to the middle of two frame rails. Each rail has a printed block inside, right where those bolts go through. Hide the side rails to see them.",
                             "model": {
                                 "robot": "chill-out-2025",
-                                "file": "Drivetrain.assembly.json",
+                                "file": "SubZero.assembly.json",
                                 "parts": [
-                                    "Left Frame Tube Block",
-                                    "Right Frame Tube Block"
+                                    "Drivetrain/Left Frame Tube Block",
+                                    "Drivetrain/Right Frame Tube Block"
                                 ]
                             },
                             "around": [
-                                "Front 2x1 Frame Tube",
-                                "Back 2x1 Frame Tube"
+                                "Drivetrain/Front 2x1 Frame Tube",
+                                "Drivetrain/Back 2x1 Frame Tube",
+                                "Elevator"
                             ],
                             "held": {
                                 "name": "side rails",
                                 "parts": [
-                                    "Left 2x1 Frame Tube",
-                                    "Right 2x1 Frame Tube"
+                                    "Drivetrain/Left 2x1 Frame Tube",
+                                    "Drivetrain/Right 2x1 Frame Tube"
                                 ]
                             }
                         }
@@ -604,6 +605,16 @@
                         "file": "Rivets Across.assembly.json",
                         "parts": ["Plate", "Rivets"]
                     },
+                    "labels": [
+                        {
+                            "name": "Plate",
+                            "parts": ["Plate"]
+                        },
+                        {
+                            "name": "Rivets",
+                            "parts": ["Rivets"]
+                        }
+                    ],
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
@@ -615,6 +626,16 @@
                         "file": "Rivets Pulled.assembly.json",
                         "parts": ["Bracket", "Rivets"]
                     },
+                    "labels": [
+                        {
+                            "name": "Bracket",
+                            "parts": ["Bracket"]
+                        },
+                        {
+                            "name": "Rivets",
+                            "parts": ["Rivets"]
+                        }
+                    ],
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
@@ -676,6 +697,16 @@
                         "file": "Drivetrain.assembly.json",
                         "parts": ["Belly Pan", "Cross Tube"]
                     },
+                    "labels": [
+                        {
+                            "name": "Belly pan",
+                            "parts": ["Belly Pan"]
+                        },
+                        {
+                            "name": "Crossbar",
+                            "parts": ["Cross Tube"]
+                        }
+                    ],
                     "around": [
                         "Front Rail",
                         "Back Rail",

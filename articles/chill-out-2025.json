@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "SubZero, FRC 1778's 2025 robot",
     "intro": "SubZero picks coral up off the floor with an intake on one side, hands the coral to an arm, and places it from an elevator. This is how Chill Out laid the robot out and what they'd change. The reasons are theirs, from their release thread.",
     "sections": [
@@ -27,7 +27,7 @@
             "text": [
                 "Two open-ended belts, 15 mm wide with a 5 mm pitch and about 13.5 ft long, run from the carriage around both stages and back to it. Two Krakens turn them through 9 to 36 tooth gears and 24 tooth pulleys.",
                 "Each end is clamped at the carriage, between aluminum and a printed part with the belt's teeth. [Rigging an elevator](/aster/articles/elevator) compares this with the other ways.",
-                "The elevator wobbled. They'd run the braces out to the frame's corners rather than straight back, for support at the sides. We think the cause is the large plates between the braces and the elevator: smaller ones would have been stiff enough."
+                "The elevator wobbled. Large plates connect the braces to the elevator, and let it sway under load. The team would also run the braces out to the frame's corners rather than straight back, for support at the sides."
             ],
             "examples": [
                 {
@@ -64,6 +64,23 @@
                             "Arm/54t Sprocket"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Tube",
+                            "parts": ["Carriage/Pivot Tube"]
+                        },
+                        {
+                            "name": "Bearings",
+                            "parts": [
+                                "Arm/Pivot Bearing",
+                                "Arm/Pivot Bearing 2"
+                            ]
+                        },
+                        {
+                            "name": "Sprocket",
+                            "parts": ["Arm/54t Sprocket"]
+                        }
+                    ],
                     "around": ["Carriage"]
                 }
             ]
@@ -110,6 +127,16 @@
                         "file": "Intake.assembly.json",
                         "parts": ["Arm/Lower Roller Shaft", "Arm/Tape"]
                     },
+                    "labels": [
+                        {
+                            "name": "Shaft",
+                            "parts": ["Arm/Lower Roller Shaft"]
+                        },
+                        {
+                            "name": "Tape",
+                            "parts": ["Arm/Tape"]
+                        }
+                    ],
                     "around": [
                         "Arm/Left Side Plate",
                         "Arm/Right Side Plate",

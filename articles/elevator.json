@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Rigging an elevator",
     "intro": "An elevator's rigging is how one motor lifts every stage. Cascade and continuous are the two ways to route the lines, and either works with rope, belt or chain.",
     "sections": [
@@ -100,6 +100,23 @@
                                     "Right Extension Chain"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "First stage chains",
+                                    "parts": [
+                                        "Left Extension Chain",
+                                        "Right Extension Chain"
+                                    ]
+                                },
+                                {
+                                    "name": "Rope that pulls out",
+                                    "parts": ["Extend String"]
+                                },
+                                {
+                                    "name": "Rope that pulls in",
+                                    "parts": ["Retract String"]
+                                }
+                            ],
                             "moves": "Middle Stage"
                         }
                     ]
@@ -136,7 +153,7 @@
             "examples": [
                 {
                     "title": "FRC 1778, 2025: large plates that let the elevator wobble",
-                    "text": "Theirs wobbled. We think it's these plates between the braces and the elevator: they're large, so they bend, and smaller ones would have been stiff enough. The team would run the braces to the frame's corners instead.",
+                    "text": "1778 had issues with their elevator wobbling. The braces were connected with these large plates, which let the elevator sway under load. The team would run the braces to the frame's corners instead.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
@@ -183,7 +200,7 @@
             "examples": [
                 {
                     "title": "FRC 1778, 2025: a clamp that moves",
-                    "text": "In their CAD, a cam moves the clamp at the upper end of each belt. That looks like how they tighten the rope.",
+                    "text": "A cam moves the clamp at the upper end of each belt, which tightens the belt.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
@@ -194,6 +211,22 @@
                             "Carriage/Right Belt Cam Slider"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Cams",
+                            "parts": [
+                                "Carriage/Left Belt Cam",
+                                "Carriage/Right Belt Cam"
+                            ]
+                        },
+                        {
+                            "name": "Clamps that slide",
+                            "parts": [
+                                "Carriage/Left Belt Cam Slider",
+                                "Carriage/Right Belt Cam Slider"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Carriage/Left Side Tube",
                         "Carriage/Right Side Tube",
@@ -223,6 +256,27 @@
                             "Carriage/Cable Washers"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Cams",
+                            "parts": [
+                                "Carriage/Left Top Cable Cam",
+                                "Carriage/Left Bottom Cable Cam",
+                                "Carriage/Right Top Cable Cam",
+                                "Carriage/Right Bottom Cable Cam"
+                            ]
+                        },
+                        {
+                            "name": "Screws and washers",
+                            "parts": [
+                                "Carriage/Left Top Cable Screw",
+                                "Carriage/Left Bottom Cable Screw",
+                                "Carriage/Right Top Cable Screw",
+                                "Carriage/Right Bottom Cable Screw",
+                                "Carriage/Cable Washers"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Carriage/Bottom Rail",
                         "Carriage/Top Rail",

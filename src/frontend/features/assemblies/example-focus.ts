@@ -1,4 +1,5 @@
 import { dot, type Vec3 } from "../../../../skill/src/assembly/frames.ts";
+import type { ArticleLabel } from "../../../../skill/src/assembly/articles.ts";
 import { framesOf, Mechanism } from "../../../../skill/src/assembly/motion.ts";
 import {
     ALL_MOVES,
@@ -21,6 +22,8 @@ import { playRunning } from "./running";
 /** The cosine of less than a degree. */
 const SQUARE = 0.9999;
 const PICKED_COLOR = "orange";
+/** Mantine's names for the colors of labeled parts, in turn. */
+const LABEL_COLORS = ["orange", "cyan", "violet", "lime", "pink", "teal"];
 const REST_COLOR = "gray";
 /** A whole robot can be in front of what an example is about. */
 const REST_OPACITY = 0.1;
@@ -37,6 +40,8 @@ export interface ExampleFocus {
 
 export interface ExampleParts {
     parts?: string[];
+    /** The sorts of them, each in its own color. */
+    labels?: ArticleLabel[];
     /** What's drawn with them, in place of the whole assembly. */
     around?: string[];
     /** What's drawn see-through, as it would hide them. */
@@ -93,9 +98,11 @@ export function focusOnExample(
 
 function focusOnParts(
     scene: AssemblyScene,
-    { parts = [], around, faint, held, view, pose: asked, moves }: ExampleParts,
+    example: ExampleParts,
     colorOf: (name: string) => string
 ): ExampleFocus {
+    const { parts = [], labels = [], around, faint, held } = example;
+    const { view, pose: asked, moves } = example;
     const starting = scene.startingPose ?? scene.poses[0];
     const pose = asked && scene.poses.includes(asked) ? asked : starting;
     const amounts = scene.motion?.poses[pose] ?? {};
@@ -155,6 +162,20 @@ function focusOnParts(
         };
     }
     const isPicked = new Set(picked.map(({ id }) => id));
+    const legend = labels.map(({ name }, i) => ({
+        name,
+        color: colorOf(LABEL_COLORS[i % LABEL_COLORS.length])
+    }));
+    const labeled = new Map(
+        labels.flatMap(({ parts }, i) =>
+            partsOf(scene.parts, parts).map(({ id }) => [id, legend[i].color])
+        )
+    );
+    const color = colorOf(PICKED_COLOR);
+    const tintOf = (id: string): Tint => ({
+        color: labeled.get(id) ?? color,
+        isFaint: false
+    });
     const isFaint = new Set(
         partsOf(scene.parts, faint ?? []).map(({ id }) => id)
     );
@@ -167,7 +188,6 @@ function focusOnParts(
                 ...(faint ?? [])
             ]).map(({ id }) => id)
         );
-        const color = colorOf(PICKED_COLOR);
         const drawn = scene.parts.filter(({ id }) => kept.has(id));
         const flat = lookAtFlat(scene, drawn, pose);
         return {
@@ -180,7 +200,7 @@ function focusOnParts(
                     [...isFaint, ...isPicked].map((id) => [
                         id,
                         isPicked.has(id)
-                            ? { color, isFaint: false }
+                            ? tintOf(id)
                             : { color: colorOf(REST_COLOR), isFaint: true }
                     ])
                 ),
@@ -190,24 +210,21 @@ function focusOnParts(
                 ? kept
                 : new Set(partsOf(scene.parts, fitted).map(({ id }) => id)),
             from: flat ?? facing(scene, picked, amounts),
-            legend: []
+            legend
         };
     }
-    const color = colorOf(PICKED_COLOR);
     return {
         shown: {
             ...still,
             hidden: new Set(
                 scene.parts.flatMap(({ id }) => (isPicked.has(id) ? [] : [id]))
             ),
-            tints: new Map(
-                [...isPicked].map((id) => [id, { color, isFaint: false }])
-            ),
+            tints: new Map([...isPicked].map((id) => [id, tintOf(id)])),
             playing: playOnly(scene, moves, amounts)
         },
         around: isPicked,
         from: facing(scene, picked, amounts),
-        legend: []
+        legend
     };
 }
 

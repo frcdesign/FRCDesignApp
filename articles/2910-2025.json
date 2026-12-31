@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Spectre, FRC 2910's 2025 robot",
     "intro": "Spectre does nearly everything with one arm that turns and telescopes, and one intake on the arm's end. This is how Jack in the Bot laid the robot out, why the team chose that, and what they said they learned. The reasons are theirs, from their tech binder and release thread.",
     "sections": [
@@ -48,7 +48,29 @@
                             "Extension Kraken 3",
                             "Extension Transfer Chain"
                         ]
-                    }
+                    },
+                    "labels": [
+                        {
+                            "name": "Pivot motors",
+                            "parts": [
+                                "Pivot Kraken 1",
+                                "Pivot Kraken 2",
+                                "Pivot Kraken 3"
+                            ]
+                        },
+                        {
+                            "name": "Extension motors",
+                            "parts": [
+                                "Extension Kraken 1",
+                                "Extension Kraken 2",
+                                "Extension Kraken 3"
+                            ]
+                        },
+                        {
+                            "name": "Chains",
+                            "parts": ["Pivot Chain", "Extension Transfer Chain"]
+                        }
+                    ]
                 },
                 {
                     "title": "Brass in place of a tube",
@@ -96,6 +118,23 @@
                             "Retract String"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "First stage chains",
+                            "parts": [
+                                "Left Extension Chain",
+                                "Right Extension Chain"
+                            ]
+                        },
+                        {
+                            "name": "String that pulls out",
+                            "parts": ["Extend String"]
+                        },
+                        {
+                            "name": "String that pulls in",
+                            "parts": ["Retract String"]
+                        }
+                    ],
                     "moves": "Middle Stage"
                 },
                 {
@@ -140,6 +179,28 @@
                             "Pivot/Locknut 9"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Axle",
+                            "parts": ["Arm/Outer Stage/Pivot Axle"]
+                        },
+                        {
+                            "name": "Plugs",
+                            "parts": [
+                                "Pivot/Left Pivot Axle Plug",
+                                "Pivot/Right Pivot Axle Plug"
+                            ]
+                        },
+                        {
+                            "name": "Bolt, washers and nut",
+                            "parts": [
+                                "Pivot/Pivot Axle Screw",
+                                "Pivot/Pivot Axle Washer 1",
+                                "Pivot/Pivot Axle Washer 2",
+                                "Pivot/Locknut 9"
+                            ]
+                        }
+                    ],
                     "around": ["Pivot/Left Inner Tower Plate"],
                     "faint": [
                         "Pivot/Right Inner Tower Plate",
@@ -162,6 +223,22 @@
                             "Drivetrain/Brake Switch 2"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Zero button",
+                            "parts": [
+                                "Drivetrain/Homing Button",
+                                "Drivetrain/Button Mount"
+                            ]
+                        },
+                        {
+                            "name": "Brake switch",
+                            "parts": [
+                                "Drivetrain/Brake Switch 1",
+                                "Drivetrain/Brake Switch 2"
+                            ]
+                        }
+                    ],
                     "around": ["Drivetrain", "Pivot"],
                     "held": {
                         "name": "arm",
@@ -192,7 +269,25 @@
                             "Pivot/Extension Spring",
                             "Pivot/Kickstand Stop"
                         ]
-                    }
+                    },
+                    "labels": [
+                        {
+                            "name": "Kickstand",
+                            "parts": [
+                                "Kickstand/Kickstand Bar",
+                                "Kickstand/Left Kickstand Arm",
+                                "Kickstand/Right Kickstand Arm"
+                            ]
+                        },
+                        {
+                            "name": "Spring",
+                            "parts": ["Pivot/Extension Spring"]
+                        },
+                        {
+                            "name": "Stop",
+                            "parts": ["Pivot/Kickstand Stop"]
+                        }
+                    ]
                 }
             ]
         },
@@ -231,6 +326,32 @@
                                     "Outer Stage/Climber Extension Kraken"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Wheels",
+                                    "parts": [
+                                        "Climber/Left Climber Wheel",
+                                        "Climber/Right Climber Wheel"
+                                    ]
+                                },
+                                {
+                                    "name": "Swing arms",
+                                    "parts": [
+                                        "Climber/Left Swing Arm",
+                                        "Climber/Right Swing Arm"
+                                    ]
+                                },
+                                {
+                                    "name": "Chain",
+                                    "parts": ["Climber Chain"]
+                                },
+                                {
+                                    "name": "Motor",
+                                    "parts": [
+                                        "Outer Stage/Climber Extension Kraken"
+                                    ]
+                                }
+                            ],
                             "moves": "Climber"
                         }
                     ]
@@ -266,7 +387,25 @@
                             "Arm/Wrist/Front Roller Shaft",
                             "Arm/Wrist/Rear Roller Shaft"
                         ]
-                    }
+                    },
+                    "labels": [
+                        {
+                            "name": "Wheels",
+                            "parts": [
+                                "Arm/Wrist/Front Left Compliant Wheel",
+                                "Arm/Wrist/Front Right Compliant Wheel",
+                                "Arm/Wrist/Back Left Compliant Wheel",
+                                "Arm/Wrist/Back Right Compliant Wheel"
+                            ]
+                        },
+                        {
+                            "name": "Roller shafts",
+                            "parts": [
+                                "Arm/Wrist/Front Roller Shaft",
+                                "Arm/Wrist/Rear Roller Shaft"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "The wrist's chains",
@@ -283,6 +422,31 @@
                             "Wrist/Wrist Chain 3"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Wrist/Wrist Kraken X44"]
+                        },
+                        {
+                            "name": "Sprocket and shaft",
+                            "parts": [
+                                "Wrist/First Stage Sprocket",
+                                "Wrist/Second Stage Shaft"
+                            ]
+                        },
+                        {
+                            "name": "First chain",
+                            "parts": ["Wrist/Wrist Chain 1"]
+                        },
+                        {
+                            "name": "Second chain",
+                            "parts": ["Wrist/Wrist Chain 2"]
+                        },
+                        {
+                            "name": "Third chain",
+                            "parts": ["Wrist/Wrist Chain 3"]
+                        }
+                    ],
                     "moves": "Wrist"
                 }
             ]

@@ -89,6 +89,8 @@ export interface ArticleExample {
         /** The pose it's drawn in, by its name. Its first one without. */
         pose?: string;
     };
+    /** What sorts of parts are picked out, each in its own color with its name beside it. */
+    labels?: ArticleLabel[];
     /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't, so none shows its parts alone. */
     around?: string[];
     /** What's drawn with them see-through, such as a plate in front of them. */
@@ -100,6 +102,12 @@ export interface ArticleExample {
     /** Which side it's seen from, in its assembly's axes: `[0, -1, 0]` is its front. Chosen for it without. */
     from?: Vec3;
     links?: ArticleLink[];
+}
+
+export interface ArticleLabel {
+    name: string;
+    /** Of the model's own `parts`. */
+    parts: string[];
 }
 
 export interface ArticleHeld {

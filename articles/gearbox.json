@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Designing a gearbox",
     "intro": "A gearbox trades a motor's speed for strength. The gears are easy to choose. To make a gearbox last, hold the gears the right distance apart, on shafts that don't bend.",
     "sections": [
@@ -33,6 +33,30 @@
                                     "Arm/Outer Stage/Pivot Sprocket"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "First stage",
+                                    "parts": [
+                                        "Pivot/Motor Pinion 4",
+                                        "Pivot/60t Gear 1"
+                                    ]
+                                },
+                                {
+                                    "name": "Second stage",
+                                    "parts": [
+                                        "Pivot/16t Gear",
+                                        "Pivot/60t Gear 2"
+                                    ]
+                                },
+                                {
+                                    "name": "Third stage",
+                                    "parts": [
+                                        "Pivot/9t Sprocket",
+                                        "Pivot/Pivot Chain",
+                                        "Arm/Outer Stage/Pivot Sprocket"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Pivot/Pivot Kraken 2",
                                 "Pivot/Pivot Output Shaft"
@@ -62,6 +86,31 @@
                                     "Left Arm Chain"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Planetary",
+                                    "parts": [
+                                        "Base/Left MAXPlanetary Input Block",
+                                        "Base/MAXPlanetary Stage",
+                                        "Base/MAXPlanetary Stage 2",
+                                        "Base/Left MAXPlanetary Output Block"
+                                    ]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": [
+                                        "Base/Left 30t Gear",
+                                        "Base/Left 64t Gear"
+                                    ]
+                                },
+                                {
+                                    "name": "Sprocket and chain",
+                                    "parts": [
+                                        "Base/Left 12t Sprocket",
+                                        "Left Arm Chain"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Base/Left Motor",
                                 "Base/Left Output Shaft",
@@ -106,6 +155,16 @@
                             "48t Gear"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "8 to 40 teeth",
+                            "parts": ["8t Pinion", "40t Gear"]
+                        },
+                        {
+                            "name": "20 to 48 teeth",
+                            "parts": ["Upper 20t Gear", "48t Gear"]
+                        }
+                    ],
                     "around": [
                         "Motor",
                         "Inside Gearbox Plate",
@@ -126,6 +185,22 @@
                             "Carriage/Back 60t Gear"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "12 to 60 teeth",
+                            "parts": [
+                                "Carriage/12t Motor Gear",
+                                "Carriage/Front 60t Gear"
+                            ]
+                        },
+                        {
+                            "name": "20 to 60 teeth",
+                            "parts": [
+                                "Carriage/20t Gear",
+                                "Carriage/Back 60t Gear"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Carriage/Motor",
                         "Carriage/Pivot Gear Shaft",
@@ -157,6 +232,16 @@
                             "Large Shaft"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Gears",
+                            "parts": ["Small Gear", "Large Gear"]
+                        },
+                        {
+                            "name": "Shafts",
+                            "parts": ["Small Shaft", "Large Shaft"]
+                        }
+                    ],
                     "around": [
                         "Bearings",
                         "Back Plate",
@@ -178,6 +263,16 @@
                             "Large Shaft"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Gears",
+                            "parts": ["Small Gear", "Large Gear"]
+                        },
+                        {
+                            "name": "Shafts",
+                            "parts": ["Small Shaft", "Large Shaft"]
+                        }
+                    ],
                     "around": ["Bearings", "Back Plate"]
                 },
                 {
@@ -300,6 +395,32 @@
                             "60t Gear 1"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Motors",
+                            "parts": [
+                                "Pivot Kraken 1",
+                                "Pivot Kraken 2",
+                                "Pivot Kraken 3"
+                            ]
+                        },
+                        {
+                            "name": "Pinions",
+                            "parts": [
+                                "Motor Pinion 2",
+                                "Motor Pinion 4",
+                                "Motor Pinion 5"
+                            ]
+                        },
+                        {
+                            "name": "Idler",
+                            "parts": ["Left 36t Gear"]
+                        },
+                        {
+                            "name": "Gear they turn",
+                            "parts": ["60t Gear 1"]
+                        }
+                    ],
                     "around": ["Left Inner Gearbox Plate"]
                 }
             ]

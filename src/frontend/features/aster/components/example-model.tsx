@@ -1,9 +1,9 @@
 import {
     ActionIcon,
+    Badge,
     Box,
     Center,
     Checkbox,
-    ColorSwatch,
     Group,
     Loader,
     type MantineTheme,
@@ -17,7 +17,10 @@ import { CornersOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useInViewport } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
-import { LESSON_IDS } from "../../../../../skill/src/assembly/articles.ts";
+import {
+    type ArticleLabel,
+    LESSON_IDS
+} from "../../../../../skill/src/assembly/articles.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import {
@@ -61,6 +64,8 @@ interface ExampleModelProps {
     /** The assembly in it. The whole robot without. */
     file?: string;
     parts?: string[];
+    /** The sorts of its parts, each in its own color. */
+    labels?: ArticleLabel[];
     /** What's drawn with its parts, in place of the whole assembly. */
     around?: string[];
     /** What's drawn see-through. */
@@ -169,8 +174,8 @@ interface ModelProps extends LoadedModelProps {
 }
 
 function Model(props: ModelProps): ReactNode {
-    const { robot, parts, around: near, faint, view, pose, scene } = props;
-    const { held, heldHidden, from: side, moves, look } = props;
+    const { robot, parts, labels, around: near, faint, scene } = props;
+    const { held, heldHidden, view, pose, from: side, moves, look } = props;
     const { rest, isHighlighted } = look;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
@@ -179,6 +184,7 @@ function Model(props: ModelProps): ReactNode {
     const close = useMemo(() => {
         const example = {
             parts,
+            labels,
             around: near,
             faint,
             held,
@@ -188,7 +194,19 @@ function Model(props: ModelProps): ReactNode {
             from: side
         };
         return focusOnExample(scene, example, colorFrom(colors));
-    }, [scene, parts, near, faint, held, view, pose, moves, side, colors]);
+    }, [
+        scene,
+        parts,
+        labels,
+        near,
+        faint,
+        held,
+        view,
+        pose,
+        moves,
+        side,
+        colors
+    ]);
     const focus = useMemo(
         () => showRest(scene, close, rest, isHighlighted, colorFrom(colors)),
         [scene, close, rest, isHighlighted, colors]
@@ -218,12 +236,18 @@ function Model(props: ModelProps): ReactNode {
     return (
         <Stack gap={0} h="100%">
             {legend.length > 0 && (
-                <Group gap="md" p="sm" wrap="wrap">
+                <Group gap="xs" p="sm" wrap="wrap">
                     {legend.map(({ name, color }) => (
-                        <Group key={color + name} gap="xs">
-                            <ColorSwatch color={color} size={14} />
-                            <Text>{name ?? m.assemblyViewerStill()}</Text>
-                        </Group>
+                        <Badge
+                            key={color + name}
+                            color={color}
+                            size="lg"
+                            tt="none"
+                            variant="filled"
+                            autoContrast
+                        >
+                            {name ?? m.assemblyViewerStill()}
+                        </Badge>
                     ))}
                 </Group>
             )}

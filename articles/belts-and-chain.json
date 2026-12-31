@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Belts and chain",
     "intro": "Belts and chain carry a motor's turning to somewhere gears can't reach. Belts are light and need little care, but skip when they're overloaded. Chain takes far more, but gets longer as it wears, so plan how you'll tighten the chain before you cut a plate.",
     "sections": [
@@ -25,6 +25,16 @@
                                 "file": "Wrist.assembly.json",
                                 "parts": ["Belt", "15t Pulley", "Roller Pulley"]
                             },
+                            "labels": [
+                                {
+                                    "name": "Belt",
+                                    "parts": ["Belt"]
+                                },
+                                {
+                                    "name": "Pulleys",
+                                    "parts": ["15t Pulley", "Roller Pulley"]
+                                }
+                            ],
                             "around": []
                         }
                     ]
@@ -54,6 +64,24 @@
                                     "Inner Stage/Right Wrist Sprocket"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Chains",
+                                    "parts": [
+                                        "Wrist/Wrist Chain 1",
+                                        "Wrist/Wrist Chain 2",
+                                        "Wrist/Wrist Chain 3"
+                                    ]
+                                },
+                                {
+                                    "name": "Sprockets",
+                                    "parts": [
+                                        "Wrist/First Stage Sprocket",
+                                        "Inner Stage/Left Wrist Sprocket",
+                                        "Inner Stage/Right Wrist Sprocket"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Wrist/First Stage Shaft",
                                 "Wrist/Second Stage Shaft",
@@ -99,6 +127,24 @@
                             "Rollers/28t Pulley 4"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Rollers/Left Outer Belt",
+                                "Rollers/Right Outer Belt"
+                            ]
+                        },
+                        {
+                            "name": "Pulleys",
+                            "parts": [
+                                "Rollers/28t Pulley",
+                                "Rollers/28t Pulley 2",
+                                "Rollers/28t Pulley 3",
+                                "Rollers/28t Pulley 4"
+                            ]
+                        }
+                    ],
                     "around": ["Rollers"]
                 }
             ]
@@ -132,6 +178,16 @@
                                 "file": "Idler Outside.assembly.json",
                                 "parts": ["Chain", "Idler"]
                             },
+                            "labels": [
+                                {
+                                    "name": "Chain",
+                                    "parts": ["Chain"]
+                                },
+                                {
+                                    "name": "Idler",
+                                    "parts": ["Idler"]
+                                }
+                            ],
                             "around": [
                                 "Small Sprocket",
                                 "Large Sprocket",
@@ -150,6 +206,16 @@
                                 "file": "Idler Inside.assembly.json",
                                 "parts": ["Chain", "Idler"]
                             },
+                            "labels": [
+                                {
+                                    "name": "Chain",
+                                    "parts": ["Chain"]
+                                },
+                                {
+                                    "name": "Idler",
+                                    "parts": ["Idler"]
+                                }
+                            ],
                             "around": [
                                 "Small Sprocket",
                                 "Large Sprocket",
@@ -172,6 +238,22 @@
                                     "Inner Stage/Idler Spacer"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Bearings",
+                                    "parts": [
+                                        "Inner Stage/Round Bearing",
+                                        "Inner Stage/Round Bearing 2"
+                                    ]
+                                },
+                                {
+                                    "name": "Standoff and spacer",
+                                    "parts": [
+                                        "Inner Stage/Idler Standoff",
+                                        "Inner Stage/Idler Spacer"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Wrist Chain",
                                 "Inner Stage/Thin Spacer",
@@ -210,6 +292,23 @@
                                     "12t Sprocket 4"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Cams",
+                                    "parts": [
+                                        "Left Tensioner Cam",
+                                        "Right Tensioner Cam"
+                                    ]
+                                },
+                                {
+                                    "name": "Sprockets",
+                                    "parts": [
+                                        "12t Sprocket 2",
+                                        "12t Sprocket 3",
+                                        "12t Sprocket 4"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Left Gearbox Plate",
                                 "Right Gearbox Plate",
@@ -238,6 +337,26 @@
                                     "Carriage/Nylock Nut 2"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Cam",
+                                    "parts": ["Carriage/Chain Cam"]
+                                },
+                                {
+                                    "name": "Idler",
+                                    "parts": ["Carriage/Chain Idler"]
+                                },
+                                {
+                                    "name": "Screws and nuts",
+                                    "parts": [
+                                        "Carriage/Shoulder Screw",
+                                        "Carriage/Nylock Nut",
+                                        "Carriage/Nut Strip",
+                                        "Carriage/Socket Screw",
+                                        "Carriage/Nylock Nut 2"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Arm Chain",
                                 "Carriage/12t Sprocket",
@@ -304,7 +423,7 @@
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: a pivot that slides",
-                            "text": "The arm turns in a block inside each brace, and the block slides in a slot in the brace. Two holes in the cap at the brace's end line up with two in the block, for screws that pull the block up and tighten the #35 chain. The block has 5/16 in left to go. The screws aren't in their CAD, so that part is read from the holes.",
+                            "text": "The arm turns in a block inside each brace, and the block slides in a slot in the brace. Two holes in the cap at the brace's end line up with two in the block, for screws that pull the block up and tighten the #35 chain. The block has 5/16 in left to go.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
@@ -315,6 +434,22 @@
                                     "Base/Right Upright Cap"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Blocks that slide",
+                                    "parts": [
+                                        "Base/Left Pivot Block",
+                                        "Base/Right Pivot Block"
+                                    ]
+                                },
+                                {
+                                    "name": "Caps",
+                                    "parts": [
+                                        "Base/Left Upright Cap",
+                                        "Base/Right Upright Cap"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Left Arm Chain",
                                 "Right Arm Chain",
@@ -355,6 +490,30 @@
                                     "9t Sprocket"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Plates that swing",
+                                    "parts": [
+                                        "Left Outer Swing Plate",
+                                        "Left Inner Swing Plate",
+                                        "Left Swing Block",
+                                        "Right Outer Swing Plate",
+                                        "Right Inner Swing Plate",
+                                        "Right Swing Block"
+                                    ]
+                                },
+                                {
+                                    "name": "Blocks that push them",
+                                    "parts": [
+                                        "Left Chain Tension Block",
+                                        "Right Chain Tension Block"
+                                    ]
+                                },
+                                {
+                                    "name": "Sprocket",
+                                    "parts": ["9t Sprocket"]
+                                }
+                            ],
                             "around": [
                                 "Pivot Chain",
                                 "60t Gear 2",
@@ -435,6 +594,24 @@
                             "Round Bearing 2"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Block",
+                            "parts": ["Idler Block"]
+                        },
+                        {
+                            "name": "Spacers",
+                            "parts": ["Long Idler Spacer", "Short Idler Spacer"]
+                        },
+                        {
+                            "name": "Pulleys",
+                            "parts": ["24t Pulley 2", "24t Pulley 3"]
+                        },
+                        {
+                            "name": "Bearings",
+                            "parts": ["Round Bearing", "Round Bearing 2"]
+                        }
+                    ],
                     "around": [
                         "Flywheel Belt",
                         "24t Pulley",
@@ -469,6 +646,24 @@
                             "Wrist/Wrist Chain 3"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Idlers",
+                            "parts": [
+                                "Wrist/12t Sprocket 2",
+                                "Wrist/12t Sprocket 3",
+                                "Wrist/12t Sprocket 4"
+                            ]
+                        },
+                        {
+                            "name": "Chains",
+                            "parts": [
+                                "Wrist/Wrist Chain 1",
+                                "Wrist/Wrist Chain 2",
+                                "Wrist/Wrist Chain 3"
+                            ]
+                        }
+                    ],
                     "around": ["Inner Stage", "Wrist/First Stage Sprocket"],
                     "moves": "Wrist"
                 }

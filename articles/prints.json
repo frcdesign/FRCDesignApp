@@ -259,6 +259,22 @@
                                     "Right Pulley Hex Insert"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Pulleys",
+                                    "parts": [
+                                        "Left 24t Belt Pulley",
+                                        "Right 24t Belt Pulley"
+                                    ]
+                                },
+                                {
+                                    "name": "Hex inserts",
+                                    "parts": [
+                                        "Left Pulley Hex Insert",
+                                        "Right Pulley Hex Insert"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Left Gearbox Shaft",
                                 "Right Gearbox Shaft",
@@ -368,6 +384,16 @@
                         "file": "Drivetrain.assembly.json",
                         "parts": ["RoboRIO Cover", "Battery Box"]
                     },
+                    "labels": [
+                        {
+                            "name": "roboRIO cover",
+                            "parts": ["RoboRIO Cover"]
+                        },
+                        {
+                            "name": "Battery box",
+                            "parts": ["Battery Box"]
+                        }
+                    ],
                     "around": ["Belly Pan"],
                     "held": {
                         "name": "battery and roboRIO",

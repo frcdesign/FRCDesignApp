@@ -439,6 +439,7 @@ function Example(props: ExampleProps): ReactNode {
         text,
         verdict,
         model: shown,
+        labels,
         around,
         faint,
         moves,
@@ -473,6 +474,7 @@ function Example(props: ExampleProps): ReactNode {
                 <Card.Section withBorder>
                     <ExampleModel
                         {...shown}
+                        labels={labels}
                         around={around}
                         faint={faint}
                         held={held?.parts}

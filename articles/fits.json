@@ -67,6 +67,19 @@
                             "Arm/Pivot Bearing 2"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Tube",
+                            "parts": ["Carriage/Pivot Tube"]
+                        },
+                        {
+                            "name": "Bearings",
+                            "parts": [
+                                "Arm/Pivot Bearing",
+                                "Arm/Pivot Bearing 2"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Carriage/Front Pivot Tube Plate",
                         "Carriage/Back Pivot Tube Plate"
@@ -238,6 +251,26 @@
                                     "Carriage/Nylock Nut 2"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Cam",
+                                    "parts": ["Carriage/Chain Cam"]
+                                },
+                                {
+                                    "name": "Idler",
+                                    "parts": ["Carriage/Chain Idler"]
+                                },
+                                {
+                                    "name": "Screws and nuts",
+                                    "parts": [
+                                        "Carriage/Shoulder Screw",
+                                        "Carriage/Nylock Nut",
+                                        "Carriage/Nut Strip",
+                                        "Carriage/Socket Screw",
+                                        "Carriage/Nylock Nut 2"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Arm Chain",
                                 "Carriage/12t Sprocket",

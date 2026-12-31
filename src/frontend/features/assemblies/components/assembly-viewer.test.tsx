@@ -1939,6 +1939,11 @@ describe("a view of some of it", () => {
         expect([...shown.tints!.keys()]).toEqual(["Pulley"]);
         // What's behind them can be far larger
         expect([...around]).toEqual(["Pulley", "Cord"]);
+        const labels = [{ name: "Turns", parts: ["Pulley"] }];
+        const labeled = focusOnExample(scene, { ...example, labels }, String);
+        const [{ name, color }] = labeled.legend;
+        expect(name).toBe("Turns");
+        expect(labeled.shown.tints!.get("Pulley")!.color).toBe(color);
         const alone = { parts: ["Pulley"] };
         const close = focusOnExample(scene, alone, String);
         const drawn = (rest: RestShown, isHighlighted: boolean) =>

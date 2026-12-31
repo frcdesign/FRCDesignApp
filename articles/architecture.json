@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Architecture and block CAD",
     "intro": "A robot's architecture is what its mechanisms are, where each one sits, and how the game piece gets from one end to the other. The architecture decides more about how good a robot is than any part does, and is cheap to change for about a week. Block CAD is how you try a few in that time.",
     "sections": [
@@ -206,7 +206,7 @@
                 },
                 {
                     "title": "FRC 2910, 2025: a climber that slides",
-                    "text": "About a week after kickoff, they moved the center of gravity around in their sketches to see how much room a climb left. The gap was 1/2 to 1-1/2 in at best, and might have been none. So they put the climber on a carriage, while there was still room for one.",
+                    "text": "About a week after kickoff, they moved the center of gravity around in their sketches to see how much room a climb left. The gap was 1-1/2 in at best. So they put the climber on a carriage, while there was still room for one.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm.assembly.json",

@@ -66,7 +66,7 @@
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: rollers, not wheels",
-                            "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere. Their CAD doesn't show what covered them.",
+                            "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Wrist.assembly.json",
@@ -284,6 +284,31 @@
                             "Hood/Roller 9"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Flywheel",
+                            "parts": [
+                                "Stealth Wheel 5",
+                                "Stealth Wheel 6",
+                                "Stealth Wheel 7",
+                                "Stealth Wheel 8"
+                            ]
+                        },
+                        {
+                            "name": "Hood's rollers",
+                            "parts": [
+                                "Hood/Roller",
+                                "Hood/Roller 2",
+                                "Hood/Roller 3",
+                                "Hood/Roller 4",
+                                "Hood/Roller 5",
+                                "Hood/Roller 6",
+                                "Hood/Roller 7",
+                                "Hood/Roller 8",
+                                "Hood/Roller 9"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Flywheel Shaft",
                         "Hood/Right Side Plate",

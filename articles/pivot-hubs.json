@@ -29,6 +29,19 @@
                                     "Arm/Pivot Bearing 2"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Pipe",
+                                    "parts": ["Carriage/Pivot Tube"]
+                                },
+                                {
+                                    "name": "Bearings",
+                                    "parts": [
+                                        "Arm/Pivot Bearing",
+                                        "Arm/Pivot Bearing 2"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Carriage/Front Pivot Tube Plate",
                                 "Carriage/Back Pivot Tube Plate",
@@ -149,6 +162,19 @@
                                     "Right Collar"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Motion blocks",
+                                    "parts": [
+                                        "Left Motion Block",
+                                        "Right Motion Block"
+                                    ]
+                                },
+                                {
+                                    "name": "Collars",
+                                    "parts": ["Left Collar", "Right Collar"]
+                                }
+                            ],
                             "around": [
                                 "Shaft",
                                 "Left Upright",
@@ -181,6 +207,19 @@
                                     "Pivot/Right Pivot Axle Plug"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Bolt",
+                                    "parts": ["Pivot/Pivot Axle Screw"]
+                                },
+                                {
+                                    "name": "Plugs",
+                                    "parts": [
+                                        "Pivot/Left Pivot Axle Plug",
+                                        "Pivot/Right Pivot Axle Plug"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Arm/Outer Stage/Pivot Axle",
                                 "Pivot/Left Outer Tower Plate",
@@ -209,6 +248,22 @@
                                     "Base/Right Pivot Block"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Axles",
+                                    "parts": [
+                                        "Outer Stage/Left Pivot Axle",
+                                        "Outer Stage/Right Pivot Axle"
+                                    ]
+                                },
+                                {
+                                    "name": "Blocks",
+                                    "parts": [
+                                        "Base/Left Pivot Block",
+                                        "Base/Right Pivot Block"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Base/Pivot Bushing",
                                 "Base/Pivot Bushing 2",
@@ -266,6 +321,16 @@
                                     "Right Clamp"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Bearings",
+                                    "parts": ["Left Bearing", "Right Bearing"]
+                                },
+                                {
+                                    "name": "Clamps",
+                                    "parts": ["Left Clamp", "Right Clamp"]
+                                }
+                            ],
                             "around": [
                                 "Shaft",
                                 "Left Upright",
@@ -288,6 +353,19 @@
                                     "Right Motion Block"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Bearings",
+                                    "parts": ["Left Bearing", "Right Bearing"]
+                                },
+                                {
+                                    "name": "Motion blocks",
+                                    "parts": [
+                                        "Left Motion Block",
+                                        "Right Motion Block"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Shaft",
                                 "Left Collar",
@@ -406,6 +484,19 @@
                             "Turning Arm/Right Arm Hub"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Sprocket clamp",
+                            "parts": ["Turning Arm/Sprocket Clamp"]
+                        },
+                        {
+                            "name": "Arm hubs",
+                            "parts": [
+                                "Turning Arm/Left Arm Hub",
+                                "Turning Arm/Right Arm Hub"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Turning Arm",
                         "Left Bearing Plate",

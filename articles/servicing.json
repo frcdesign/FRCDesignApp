@@ -154,6 +154,21 @@
                             "Outer Stage/Pivot Sprocket Standoff 4"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Sprocket",
+                            "parts": ["Outer Stage/Pivot Sprocket"]
+                        },
+                        {
+                            "name": "Standoffs",
+                            "parts": [
+                                "Outer Stage/Pivot Sprocket Standoff 1",
+                                "Outer Stage/Pivot Sprocket Standoff 2",
+                                "Outer Stage/Pivot Sprocket Standoff 3",
+                                "Outer Stage/Pivot Sprocket Standoff 4"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Outer Stage/Left Side Plate",
                         "Outer Stage/Right Side Plate",
@@ -234,6 +249,24 @@
                                     "Pivot/Locknut 9"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Plugs",
+                                    "parts": [
+                                        "Pivot/Left Pivot Axle Plug",
+                                        "Pivot/Right Pivot Axle Plug"
+                                    ]
+                                },
+                                {
+                                    "name": "Bolt, washers and nut",
+                                    "parts": [
+                                        "Pivot/Pivot Axle Screw",
+                                        "Pivot/Pivot Axle Washer 1",
+                                        "Pivot/Pivot Axle Washer 2",
+                                        "Pivot/Locknut 9"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Pivot/Left Inner Tower Plate",
                                 "Pivot/Right Inner Tower Plate",
