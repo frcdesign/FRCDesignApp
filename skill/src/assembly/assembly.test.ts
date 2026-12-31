@@ -21,7 +21,7 @@ import {
 } from "node:fs";
 import { get } from "node:http";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import {
     afterAll,
@@ -46,6 +46,7 @@ import { partLibrary } from "../../part-library.ts";
 import { check, drives, ratios, sweep } from "./checks.ts";
 import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
+import { madeToSize } from "./made-to-size.ts";
 import { snapped } from "./snap.ts";
 import { swapFor, swaps } from "./swaps.ts";
 import { buildRobot } from "./build-robot.ts";
@@ -281,7 +282,9 @@ const partIn = (folder: string, file: string, name: string): boolean => {
     const named = { ...parts, ...runs, ...energyChains };
     const entry = Object.hasOwn(named, first) ? named[first] : undefined;
     if (!entry || !rest.length) return !!entry;
-    return !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"));
+    if (!entry.assembly) return false;
+    const path = join(folder, entry.assembly);
+    return partIn(dirname(path), basename(path), rest.join("/"));
 };
 
 it("has each library robot's assembly", () => {
@@ -9183,6 +9186,23 @@ describe("a STEP file of a whole assembly", () => {
             .map(String)
             .sort();
     };
+
+    it("gives a pulley made to size its own flanges", () => {
+        const flanges = {
+            flangeSize: "CUSTOM",
+            flangeHeight: "0.12 in",
+            flangeWidth: "0.13 in"
+        };
+        for (const flangeAngle of ["0 deg", "40 deg"]) {
+            const { geometry } = loader.modelOf({
+                part: "customPulleys/customPulley",
+                choices: { ...flanges, teeth: "28", flangeAngle }
+            })!;
+            const name = "28t 9mm HTD5";
+            const [{ record }] = madeToSize(library, { name }, geometry);
+            expect(record.values.flangeAngle).toBe(flangeAngle);
+        }
+    });
 
     it("writes a rope as one part, as long as it is in that pose", () => {
         const path = saveAs(

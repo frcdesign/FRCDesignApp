@@ -37,6 +37,7 @@
         "flangeSize": "CUSTOM",
         "flangeHeight": "0.0169 in",
         "flangeWidth": "0.0918 in",
+        "flangeAngle": "0 deg",
         "boreType": "HEX_1_2_IN",
         "color": "4d4d4d"
       },
@@ -892,6 +893,7 @@
         "flangeSize": "CUSTOM",
         "flangeHeight": "0.0169 in",
         "flangeWidth": "0.0918 in",
+        "flangeAngle": "0 deg",
         "boreType": "HEX_1_2_IN",
         "color": "4d4d4d"
       },
