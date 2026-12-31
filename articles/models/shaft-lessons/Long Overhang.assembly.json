@@ -1,0 +1,84 @@
+{
+    "format": 1,
+    "name": "Long Overhang",
+    "units": "in",
+    "parts": {
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "shaft": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [1.1, 0.75],
+                        [-1.1, 0.75],
+                        [0, -1.3]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 0]
+        },
+        "Front Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "shaft": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [1.1, 0.75],
+                        [-1.1, 0.75],
+                        [0, -1.3]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 1.5]
+        },
+        "Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 1.25,
+            "material": "aluminum",
+            "on": "Back Plate.standoffs"
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Back Plate.shaft.back", "Front Plate.shaft"]
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 5.5,
+            "at": [0, 0, -0.15]
+        },
+        "Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T36_ALUMINUM"
+            },
+            "on": "Shaft",
+            "at": [0, 0, 5.0],
+            "fixedTo": ["Shaft"]
+        }
+    }
+}

@@ -65,10 +65,164 @@
                 }
             ],
             "points": [
-                "Give a live shaft two bearings, as far apart as there's room for. A third is hard to line up, and makes it drag.",
-                "Put gears, sprockets and pulleys between the two bearings. Hung out past them, they bend the shaft.",
                 "Make sure a dead axle can't turn. If it does, it unscrews the bolts in its ends.",
                 "For keeping a dead axle still, see [Holding the shaft to the frame](/aster/articles/pivot-hubs#frame). For screws in the end of a round tube, see [Threads where no nut fits](/aster/articles/frames#threads)."
+            ]
+        },
+        {
+            "id": "support",
+            "title": "Two points of support",
+            "text": [
+                "Hold every shaft in two places, as far apart as there's room for. With only one, nothing stops it from tilting but the play in that one bearing, so it wobbles, and gears and chain on it stop lining up.",
+                "What hangs out past the last bearing works like a lever. Hung out as far as the bearings are apart, it puts twice its own load on the nearest one. A little of that is fine, and many good designs have some. A lot bends the shaft and wears out the bearing."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Put gears, sprockets, pulleys and wheels between the two bearings where you can."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Put whatever pulls the hardest right next to a bearing."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Count a gearbox's own bearings. A shaft that starts in a gearbox often needs only one more, near its far end."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Let something hang out by up to half the distance between the bearings. It's fine for most loads."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Let it hang out further than the bearings are apart. Add a bearing past it, move it closer, or spread the bearings."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Use a long screw held at one end as an axle, for anything that pulls. Hold its other end in a second plate."
+                }
+            ],
+            "points": [
+                "A screw bends sooner than you'd think. With 50 lb of pull, about what a chain on a small arm can give, a #10 screw is close to its safe limit 1/2 in out from the plate, and a 1/4 in one at 7/8 in. Twice as far out bends it twice as hard.",
+                "If a screw has to hang out, keep it short and make it thicker. Put a wide spacer between it and the plate, and tighten it, so that the spacer takes the bending.",
+                "A third bearing is hard to line up, and makes the shaft drag. Only a very long shaft needs one."
+            ],
+            "examples": [
+                {
+                    "title": "Close to its bearing",
+                    "text": "The sprocket is outside the plates, where it's easy to reach, but right next to a bearing. The two bearings are much further apart than it sticks out.",
+                    "verdict": "do",
+                    "model": {
+                        "robot": "shaft-lessons",
+                        "file": "Short Overhang.assembly.json",
+                        "parts": ["Sprocket", "Shaft", "Bearings"]
+                    },
+                    "around": ["Back Plate", "Front Plate", "Standoffs"]
+                },
+                {
+                    "title": "Far past its bearings",
+                    "text": "The same shaft and bearings, with the sprocket hung out about twice as far as they're apart. The nearest bearing takes about three times the chain's pull, and the shaft bends.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "shaft-lessons",
+                        "file": "Long Overhang.assembly.json",
+                        "parts": ["Sprocket", "Shaft", "Bearings"]
+                    },
+                    "around": ["Back Plate", "Front Plate", "Standoffs"]
+                },
+                {
+                    "title": "An idler held at both ends",
+                    "text": "The screw goes through a plate on each side, so neither end can lean.",
+                    "verdict": "do",
+                    "model": {
+                        "robot": "shaft-lessons",
+                        "file": "Idler Held.assembly.json",
+                        "parts": ["Screw", "Nut", "Idler"]
+                    },
+                    "around": [
+                        "Back Plate",
+                        "Front Plate",
+                        "Back Spacer",
+                        "Front Spacer"
+                    ]
+                },
+                {
+                    "title": "An idler on the end of a screw",
+                    "text": "Only one plate holds it, and the idler is over an inch out. The chain pulls it over, then climbs off.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "shaft-lessons",
+                        "file": "Idler Hung.assembly.json",
+                        "parts": ["Screw", "Nut", "Idler"]
+                    },
+                    "around": ["Back Plate", "Back Spacer"]
+                }
+            ]
+        },
+        {
+            "id": "bushings",
+            "title": "Bearing or bushing",
+            "text": [
+                "A bushing is a plain sleeve that the shaft slides in, with nothing that rolls. It's smaller, lighter and cheaper than a ball bearing, and takes hits well.",
+                "But all that sliding makes heat. On a fast shaft it builds up quickly, and then a plastic one melts, and a bronze one loses its oil and grabs the shaft. So use bushings where things turn slowly, and ball bearings everywhere else."
+            ],
+            "ways": [
+                {
+                    "title": "Ball bearing",
+                    "goodFor": "Anything that keeps turning: gearboxes, rollers and flywheels",
+                    "costs": "Bigger and heavier. Hits and dirt can ruin it"
+                },
+                {
+                    "title": "Oiled bronze bushing",
+                    "goodFor": "Slow and heavily loaded, such as an arm's pivot or a climber",
+                    "costs": "More drag. It wears a soft aluminum shaft, so steel is better"
+                },
+                {
+                    "title": "Plastic bushing",
+                    "goodFor": "Slow and light, such as a hinge. It needs no oil",
+                    "costs": "The first to melt. Common ones are only good for about 1,500 rpm on a 1/2 in shaft, even with almost no load"
+                }
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Work out how fast the shaft turns first: the motor's free speed, divided by the gearing up to that shaft."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Use a ball bearing on a motor's first stages, on rollers and on flywheels."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Use a bushing at over 1,000 rpm. Work out its load and speed first."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Use a bushing past the speed its maker gives. That's often about 1,200 ft/min at the shaft's surface for oiled bronze, and 200 for plastic."
+                }
+            ],
+            "points": [
+                "Surface speed in ft/min is 0.262 x the shaft's diameter in inches x its rpm. A 1/2 in shaft at 5,000 rpm goes 655 ft/min, over three times too fast for plastic.",
+                "Load matters as much as speed. At 5,000 rpm, a bushing 1/2 in long can take about 19 lb in bronze, and under 5 lb in plastic. A tight belt can pull harder than that.",
+                "Bushings suit [an arm's pivot](/aster/articles/arm-pivot#pivot), as it never makes even one full turn."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1678, 2023: bronze on the arm's pivot",
+                    "text": "The arm turns slowly and weighs a lot, which suits bronze. On each side, two oil-filled bushings sit in a block between the frame's plates. This is the left one.",
+                    "verdict": "do",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm.assembly.json",
+                        "parts": ["Base/Pivot Bushing", "Base/Pivot Bushing 2"]
+                    },
+                    "around": [
+                        "Outer Stage/Left Pivot Axle",
+                        "Base/Left Pivot Block",
+                        "Base/Pivot Plate",
+                        "Base/Pivot Plate 2"
+                    ]
+                }
             ]
         },
         {
@@ -441,6 +595,18 @@
         {
             "title": "Chief Delphi: Did your intake survive a full competition?",
             "url": "https://www.chiefdelphi.com/t/did-your-intake-survive-a-full-competition/515856"
+        },
+        {
+            "title": "igus: G300 plastic bushings (PDF)",
+            "url": "https://cdn.automationdirect.com/static/manuals/igus/iglide-g300.pdf"
+        },
+        {
+            "title": "Oilube: designing with oiled bronze (PDF)",
+            "url": "https://docs.mrosupply.com/product_documents/AM/AM-2025-32/Oilube-Metric-Design-Parameters.pdf"
+        },
+        {
+            "title": "Chief Delphi: A bronze bushing in a stub roller",
+            "url": "https://www.chiefdelphi.com/t/is-using-an-oil-embedded-bronze-bushing-in-a-dead-axle-pulley-stub-roller-unwise/508523"
         },
         {
             "title": "FRCDesign.org: Bearings, bushings and axles",
