@@ -56,8 +56,8 @@
             "change": "Nothing takes up slack as the chain wears, and the spacing can't change once the plates are cut. It suits a short chain that's easy to replace.",
             "file": "Intake.assembly.json",
             "parts": [
-                "Frame/Left Chain",
-                "Frame/Right Chain",
+                "Left Chain",
+                "Right Chain",
                 "Frame/Right 16t Sprocket",
                 "Frame/Left 16t Sprocket",
                 "Crank/Left 32t Sprocket",

@@ -103,5 +103,29 @@
         }
       }
     }
+  },
+  "runs": {
+    "Left Chain": {
+      "type": "chain",
+      "around": [
+        "Frame/Left 16t Sprocket",
+        "Crank/Left 32t Sprocket"
+      ],
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
+    },
+    "Right Chain": {
+      "type": "chain",
+      "around": [
+        "Frame/Right 16t Sprocket",
+        "Crank/Right 32t Sprocket"
+      ],
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
+    }
   }
 }

@@ -3,35 +3,9 @@
   "name": "Intake Frame",
   "units": "in",
   "parts": {
-    "Left Chain": {
-      "step": "step/Chain.step",
-      "color": "#8c9199",
-      "at": [
-        0.3175,
-        0,
-        0
-      ],
-      "buy": {
-        "name": "#25 Chain",
-        "vendor": "Any"
-      }
-    },
     "Left Support Plate": {
       "step": "step/1678-22-P-1006.step",
       "color": "#adb3ba"
-    },
-    "Right Chain": {
-      "step": "step/Chain.step",
-      "color": "#8c9199",
-      "at": [
-        25.2925,
-        0,
-        0
-      ],
-      "buy": {
-        "name": "#25 Chain",
-        "vendor": "Any"
-      }
     },
     "Right Support Plate": {
       "step": "step/1678-22-P-1005.step",

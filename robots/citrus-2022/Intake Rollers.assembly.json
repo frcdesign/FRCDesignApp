@@ -343,7 +343,32 @@
         0,
         16.94,
         -15.55
-      ]
+      ],
+      "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 36,
+        "belt": "5mm HTD"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -12.175,
+            -14.621755,
+            16.488863
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      }
     },
     "Pulley Flange": {
       "step": "step/1678-22-P-1021.step",
@@ -2248,44 +2273,6 @@
         "vendor": "Any"
       }
     },
-    "Left Outer Belt": {
-      "step": "step/Outer Belt.step",
-      "color": "#4d4d4d",
-      "at": [
-        -12.39813,
-        -7.23805,
-        -6.05
-      ],
-      "zAxis": [
-        0,
-        -0.76854611,
-        0.6397944
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Right Outer Belt": {
-      "step": "step/Outer Belt.step",
-      "color": "#4d4d4d",
-      "at": [
-        12.22313,
-        -7.23805,
-        -6.05
-      ],
-      "zAxis": [
-        0,
-        0.76854611,
-        -0.6397944
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
     "Left Crank Pivot Spacer": {
       "step": "step/1678-22-P-1015.step",
       "color": "#adb3ba",
@@ -2598,5 +2585,21 @@
       "Right Cover Plate",
       "Right Side Plate"
     ]
+  },
+  "runs": {
+    "Left Outer Belt": {
+      "type": "belt",
+      "around": [
+        "28t Pulley",
+        "28t Pulley 3"
+      ]
+    },
+    "Right Outer Belt": {
+      "type": "belt",
+      "around": [
+        "28t Pulley 2",
+        "28t Pulley 4"
+      ]
+    }
   }
 }

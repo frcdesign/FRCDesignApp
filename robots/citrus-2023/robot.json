@@ -53,8 +53,8 @@
             "change": "Nothing takes up slack as the chain wears, and slop here moves the whole arm. The plates have to be cut accurately. Slots cost little if you have the room.",
             "file": "Arm.assembly.json",
             "parts": [
-                "Base/Left Arm Chain",
-                "Base/Right Arm Chain",
+                "Left Arm Chain",
+                "Right Arm Chain",
                 "Base/Right 12t Sprocket",
                 "Base/Left 12t Sprocket",
                 "Outer Stage/Left 54t Sprocket",
@@ -74,7 +74,7 @@
                 "Inner Stage/Round Bearing 2",
                 "Inner Stage/Idler Standoff",
                 "Inner Stage/Idler Spacer",
-                "Inner Stage/Wrist Chain"
+                "Wrist Chain"
             ],
             "picture": "two-flanged-bearings-as-an-idler.jpg"
         },
