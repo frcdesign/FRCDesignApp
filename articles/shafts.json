@@ -93,18 +93,33 @@
                     "costs": "One more part, and its screw holes"
                 }
             ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Put the heads on the flange's side. The plate already stops it from going the other way."
+                },
+                {
+                    "verdict": "do",
+                    "text": "In plastic plates, and anywhere outside the frame, hold each bearing to its own plate. Those plates bend and spread when they're hit."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Let a spacer rub on the bearing's outer ring, as it drags. What's next to a bearing should touch only its inner ring."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Use threadlocker near polycarbonate, as it can crack it. Use lock nuts there."
+                }
+            ],
             "points": [
                 "For a 1-1/8 in flanged bearing, put #10 screws 0.72 in from its middle. They clear its flange, and their heads cover its edge.",
-                "Put the heads on the flange's side. The plate already stops it from going the other way.",
-                "In plastic plates, and anywhere outside the frame, hold each bearing to its own plate. Those plates bend and spread when they're hit.",
-                "What's next to a bearing on the shaft should touch only its inner ring. A spacer that rubs on the outer one makes it drag.",
-                "Keep threadlocker away from polycarbonate, as it can crack it. Use lock nuts there.",
                 "For the size of the hole, see [Holes for bearings](/aster/articles/fits#bearings)."
             ],
             "examples": [
                 {
-                    "title": "Do: two screws over its edge",
+                    "title": "Two screws over its edge",
                     "text": "The heads overlap the flange, and lock nuts hold them from behind. The bearing can't come out unless a screw does.",
+                    "verdict": "do",
                     "model": {
                         "robot": "shaft-lessons",
                         "file": "Held Bearing.assembly.json",
@@ -113,8 +128,9 @@
                     "around": ["Plate", "Shaft"]
                 },
                 {
-                    "title": "Don't: rely on a tight hole",
+                    "title": "Only a tight hole",
                     "text": "Nothing stops this one from coming out toward its flange. It'll be fine on the bench, and come out when the plate bends.",
+                    "verdict": "dont",
                     "model": {
                         "robot": "shaft-lessons",
                         "file": "Loose Bearing.assembly.json",
@@ -123,8 +139,9 @@
                     "around": ["Plate", "Shaft"]
                 },
                 {
-                    "title": "Don't: put the screws too far away",
+                    "title": "Screws too far away",
                     "text": "These look right at a glance, but their heads miss the flange. They hold nothing.",
+                    "verdict": "dont",
                     "model": {
                         "robot": "shaft-lessons",
                         "file": "Missed Bearing.assembly.json",
@@ -183,18 +200,37 @@
                     "costs": "Time on a lathe for every shaft"
                 }
             ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Fill the space along the shaft with spacers, so that what's on it can't slide either. Leave about 1/32 in of play."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Tighten an end screw against the end of the shaft."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Tighten an end screw against the spacers. It squeezes the bearings, and they drag."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Rely on a #10 button head alone. It's only 0.36 in across, so it goes right through a bearing for 1/2 in hex. Add a washer, or use a flanged screw wider than the shaft."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Use an e-clip. Its groove leaves a 1/2 in shaft about 0.4 in across, and about half as strong. It's fine past the last bearing, where nothing twists the shaft."
+                }
+            ],
             "points": [
-                "Fill the space along the shaft with spacers, so that what's on it can't slide either. Leave about 1/32 in of play.",
-                "Tighten an end screw against the end of the shaft, not against the spacers. Otherwise it squeezes the bearings, and they drag.",
-                "Use a washer or a flanged screw wider than the shaft. A #10 button head is only 0.36 in across, so it goes right through a bearing for 1/2 in hex.",
-                "An e-clip's groove leaves a 1/2 in shaft about 0.4 in across, and about half as strong. Put it past the last bearing, where nothing twists the shaft.",
                 "On hex, use an e-clip and not a snap ring, which barely reaches past the corners.",
                 "Choose collars that clamp all the way around. A set screw digs into the shaft, and then the collar is hard to get off."
             ],
             "examples": [
                 {
-                    "title": "Do: clips outside, spacers inside",
+                    "title": "Clips outside, spacers inside",
                     "text": "The bearings' flanges are inside the plates, and spacers fill the space between them. A clip outside each bearing stops the shaft, so nothing can slide either way.",
+                    "verdict": "do",
                     "model": {
                         "robot": "shaft-lessons",
                         "file": "Clipped Shaft.assembly.json",
@@ -307,18 +343,30 @@
                     "costs": "Something else has to hold the plates together, and it takes more care to put together"
                 }
             ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Pull the stub tight against the plate with a screw all the way through it, into a lock nut. It mustn't turn."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Join the plates with bars across, near the roller. Without them, the plates spread and the roller falls out."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Check a stub's screws after every match. Teams that use stubs say that's what comes loose."
+                }
+            ],
             "points": [
                 "Trap the bearings on the stub, between a wider head inside the tube and a snap ring at the plate.",
-                "Pull the stub tight against the plate with a screw all the way through it, into a lock nut. It mustn't turn.",
-                "Check those screws after every match. Teams that use stubs say that's what comes loose.",
-                "Join the plates with bars across, near the roller. Without them, the plates spread and the roller falls out.",
                 "Polycarbonate tube bends and comes back, so it suits a roller that gets hit.",
                 "Fasten the tube to its hubs with several screws. One team's tube pulled off its hub once the screws had shaken out."
             ],
             "examples": [
                 {
-                    "title": "Do: trap everything on a stub",
+                    "title": "Everything trapped on a stub",
                     "text": "WCP's stub shafts and hubs, in a polycarbonate HXL tube. Hide the tube and hubs to see a stub: a wide head with a nut in it, a ring by the plate, and one long screw through it all. The hub's two bearings are trapped between the head and the ring. Bars hold the plates together.",
+                    "verdict": "do",
                     "model": {
                         "robot": "shaft-lessons",
                         "file": "Stub Roller.assembly.json",

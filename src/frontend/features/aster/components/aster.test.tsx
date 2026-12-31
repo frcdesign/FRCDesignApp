@@ -7,6 +7,7 @@ import {
     onTestFinished,
     vi
 } from "vitest";
+import { articleSchema } from "../../../../../skill/src/assembly/article-schema.ts";
 import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
@@ -1454,7 +1455,7 @@ describe("articles", () => {
         screen.getByText("Rigging an elevator");
         screen.getByText("Jack in the Bot - 2910");
         await userEvent.type(
-            screen.getByPlaceholderText("Search articles"),
+            screen.getByPlaceholderText("Search the wiki"),
             "brass"
         );
         expect(screen.queryByText("Mechanisms")).toBeNull();
@@ -1598,6 +1599,35 @@ describe("articles", () => {
             )
         );
         expect(screen.queryByText("Copy")).toBeNull();
+    });
+
+    it("frame what to do apart from what not to", () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const [section] = ARTICLES["arm-pivot"]!.sections;
+        const example = { title: "Round", text: "One arc.", verdict: "maybe" };
+        const article = articleSchema.parse({
+            ...ARTICLES["arm-pivot"]!,
+            sections: [
+                {
+                    ...section,
+                    rules: [
+                        { verdict: "dont", text: "Add dips." },
+                        { verdict: "do", text: "Trim it." }
+                    ],
+                    examples: [example]
+                }
+            ]
+        });
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client()
+        );
+        const frames = screen.getAllByText(/^(Do|Don't|Maybe)$/);
+        expect(frames.map(({ textContent }) => textContent)).toEqual([
+            "Do",
+            "Don't",
+            "Maybe"
+        ]);
     });
 
     it("are listed on each robot they show", async () => {

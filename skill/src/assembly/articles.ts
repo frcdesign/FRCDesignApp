@@ -12,6 +12,7 @@ import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
 import shafts from "../../../articles/shafts.json" with { type: "json" };
+import wheels from "../../../articles/wheels.json" with { type: "json" };
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
@@ -49,7 +50,19 @@ export interface ArticleSection {
     /** What there is to choose from. */
     ways?: ArticleWay[];
     points?: string[];
+    /** Shown in a frame for each verdict. */
+    rules?: ArticleRule[];
     examples?: ArticleExample[];
+}
+
+export const VERDICTS = ["do", "dont", "maybe"] as const;
+
+export type Verdict = (typeof VERDICTS)[number];
+
+/** Its frame says "Do" or "Don't", so its text doesn't. */
+export interface ArticleRule {
+    verdict: Verdict;
+    text: string;
 }
 
 export interface ArticleWay {
@@ -62,6 +75,8 @@ export interface ArticleWay {
 export interface ArticleExample {
     title: string;
     text: string;
+    /** Whether to copy it. Those with one that come after each other are side by side. */
+    verdict?: Verdict;
     /** An example or library robot to draw, with one assembly's parts picked out, or a view of it. */
     model?: {
         robot: string;
@@ -87,12 +102,13 @@ export interface ArticleLink {
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
+    wheels,
     manufacturing,
-    plates,
+    plates: plates as Article,
     prints,
     fits,
     servicing,
-    shafts,
+    shafts: shafts as Article,
     materials,
     "chill-out-2025": subZero as Article,
     "2910-2025": spectre,
