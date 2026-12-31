@@ -1,0 +1,122 @@
+{
+    "format": 1,
+    "name": "Blue Cage",
+    "units": "in",
+    "parts": {
+        "Post 1": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.315,
+            "bore": 1.049,
+            "length": 24,
+            "material": "steel",
+            "color": "#20489c",
+            "at": [3, 3, 0],
+            "gamePiece": true
+        },
+        "Post 2": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.315,
+            "bore": 1.049,
+            "length": 24,
+            "material": "steel",
+            "color": "#20489c",
+            "at": [3, -3, 0],
+            "gamePiece": true
+        },
+        "Post 3": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.315,
+            "bore": 1.049,
+            "length": 24,
+            "material": "steel",
+            "color": "#20489c",
+            "at": [-3, 3, 0],
+            "gamePiece": true
+        },
+        "Post 4": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.315,
+            "bore": 1.049,
+            "length": 24,
+            "material": "steel",
+            "color": "#20489c",
+            "at": [-3, -3, 0],
+            "gamePiece": true
+        },
+        "Bottom Plate": {
+            "shape": "plate",
+            "thickness": 0.135,
+            "outline": [
+                [2.375, -3.37],
+                [2.375, -2.375],
+                [3.37, -2.375],
+                [3.37, 2.375],
+                [2.375, 2.375],
+                [2.375, 3.37],
+                [-2.375, 3.37],
+                [-2.375, 2.375],
+                [-3.37, 2.375],
+                [-3.37, -2.375],
+                [-2.375, -2.375],
+                [-2.375, -3.37]
+            ],
+            "holes": {
+                "middle": {
+                    "diameter": 3,
+                    "at": [[0, 0]]
+                }
+            },
+            "color": "#20489c",
+            "at": [0, 0, 0.12],
+            "gamePiece": true,
+            "connectors": {
+                "underside": {
+                    "at": [0, 0, 0],
+                    "zAxis": [0, 1, 0],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Top Plate": {
+            "shape": "plate",
+            "thickness": 0.135,
+            "outline": [
+                [2.375, -3.37],
+                [2.375, -2.375],
+                [3.37, -2.375],
+                [3.37, 2.375],
+                [2.375, 2.375],
+                [2.375, 3.37],
+                [-2.375, 3.37],
+                [-2.375, 2.375],
+                [-3.37, 2.375],
+                [-3.37, -2.375],
+                [-2.375, -2.375],
+                [-2.375, -3.37]
+            ],
+            "color": "#20489c",
+            "at": [0, 0, 23.745],
+            "gamePiece": true
+        },
+        "Eye Bolt": {
+            "shape": "cylinder",
+            "diameter": 0.5,
+            "length": 2.2,
+            "color": "#c3c8cf",
+            "at": [0, 0, 23.9],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true,
+            "connectors": {
+                "eye": {
+                    "at": [0, 0, 1.8],
+                    "zAxis": [0, 1, 0],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        }
+    }
+}
