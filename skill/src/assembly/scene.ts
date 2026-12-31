@@ -111,6 +111,8 @@ export interface SceneLoop {
     slides?: { mover: number; by: [number, number] };
     /** Where an inline tensioner joins it, which goes along with it. */
     joined?: { part: string; from: [number, number]; to: [number, number] };
+    /** Where else it stops and starts again. */
+    breaks?: { from: [number, number]; to: [number, number] }[];
     /** What drives it, and how many of its links go past, counterclockwise, for each radian of that train. */
     train?: { index: number; links: number };
 }
