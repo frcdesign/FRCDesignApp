@@ -13,6 +13,7 @@ import materials from "../../../articles/materials.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
+import wheels from "../../../articles/wheels.json" with { type: "json" };
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
@@ -104,6 +105,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     elevator: elevator as Article,
     "belts-and-chain": beltsAndChain as Article,
     gearbox: gearbox as Article,
+    wheels,
     manufacturing,
     plates: plates as Article,
     prints,
