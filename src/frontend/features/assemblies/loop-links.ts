@@ -2,9 +2,13 @@ import {
     BoxGeometry,
     type BufferGeometry,
     CylinderGeometry,
+    EdgesGeometry,
     ExtrudeGeometry,
     Group,
     InstancedMesh,
+    LineBasicMaterial,
+    LineSegments,
+    MathUtils,
     Matrix4,
     Mesh,
     MeshStandardMaterial,
@@ -13,7 +17,10 @@ import {
     Vector2,
     Vector3
 } from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import {
+    mergeGeometries,
+    toCreasedNormals
+} from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
     linksTo,
     type LoopPath,
@@ -23,6 +30,7 @@ import {
     pointOn
 } from "../../../../skill/src/assembly/loop-path.ts";
 import type { SceneLoop } from "../../../../skill/src/assembly/scene.ts";
+import { BEHIND_EDGES, EDGE_COLOR } from "../generated-parts/part-object";
 import type { Detail } from "./detail";
 
 /** A share of a chain's pitch, as #25 and #35 both nearly are. */
@@ -38,8 +46,9 @@ const TOOTH_TIP = 0.48;
 /** How far apart the points around a belt's bends are, in radians. */
 const BEND = Math.PI / 32;
 
-const INNER_LINK = 0xa3a8b0;
-const OUTER_LINK = 0x7b818a;
+/** Faces that meet at more than this, in degrees, have an edge between them. */
+const SHARP = 35;
+const STEEL = 0x8c9199;
 const RUBBER = 0x2b2b2f;
 
 /** One shape that's drawn at each of some of a loop's links. */
@@ -75,9 +84,9 @@ export class LoopLinks {
         if (isChain && detail !== "low") {
             this.links = [true, false].map((isInner, from): Links => {
                 const material = new MeshStandardMaterial({
-                    color: isInner ? INNER_LINK : OUTER_LINK,
-                    metalness: 0.6,
-                    roughness: 0.42
+                    color: STEEL,
+                    roughness: 0.42,
+                    ...BEHIND_EDGES
                 });
                 const geometry = linkGeometry(loop, isInner, detail);
                 const mesh = new InstancedMesh(geometry, material, count / 2);
@@ -86,8 +95,9 @@ export class LoopLinks {
         } else if (loop.joined ?? loop.breaks) {
             // Its gaps move, which a band's can't
             const material = new MeshStandardMaterial({
-                color: OUTER_LINK,
-                roughness: 0.8
+                color: STEEL,
+                roughness: 0.42,
+                ...BEHIND_EDGES
             });
             const mesh = new InstancedMesh(
                 blockGeometry(loop),
@@ -97,8 +107,9 @@ export class LoopLinks {
             this.links = [{ mesh, from: 0, every: 1 }];
         } else {
             const material = new MeshStandardMaterial({
-                color: isChain ? OUTER_LINK : RUBBER,
-                roughness: 0.8
+                color: isChain ? STEEL : RUBBER,
+                roughness: 0.8,
+                ...BEHIND_EDGES
             });
             this.band = new Mesh(this.bandGeometry(), material);
             this.object.add(this.band);
@@ -112,7 +123,10 @@ export class LoopLinks {
                 this.links = [{ mesh, from: 0, every: 1 }];
             }
         }
-        for (const { mesh } of this.links) this.object.add(mesh);
+        for (const { mesh } of this.links) {
+            this.object.add(mesh);
+            if (isChain && detail !== "low") this.object.add(edgesOn(mesh));
+        }
         const gapOf = (
             ends: Pick<NonNullable<SceneLoop["joined"]>, "from" | "to">
         ): [number, number] => {
@@ -239,7 +253,29 @@ export class LoopLinks {
     }
 }
 
-const inMeters = (geometry: BufferGeometry) => geometry.scale(1e-3, 1e-3, 1e-3);
+/** The edges of each of a mesh's instances, which three.js draws of lines too if they say they're one. */
+function edgesOn({ geometry, instanceMatrix, count }: InstancedMesh) {
+    // three.js takes points closer than a tenth of a unit for one
+    const inMillimeters = geometry.clone().scale(1e3, 1e3, 1e3);
+    const edges = new LineSegments(
+        inMeters(new EdgesGeometry(inMillimeters, SHARP)),
+        new LineBasicMaterial({ color: EDGE_COLOR })
+    );
+    // Its shape alone, at the middle, isn't where any of it is
+    edges.frustumCulled = false;
+    edges.raycast = () => undefined;
+    edges.userData.isInstanced = true;
+    return Object.assign(edges, {
+        isInstancedMesh: true,
+        instanceMatrix,
+        instanceColor: null,
+        morphTexture: null,
+        count
+    });
+}
+
+const inMeters = <T extends BufferGeometry>(geometry: T): T =>
+    geometry.scale(1e-3, 1e-3, 1e-3);
 
 /** All of a link that a plain chain shows, from its pin at the origin along X, in meters. */
 function blockGeometry({
@@ -270,14 +306,14 @@ function linkGeometry(
     const plate = new ExtrudeGeometry(plateShape(pitch, inside, isHigh), {
         depth: thick,
         bevelEnabled: false,
-        curveSegments: isHigh ? 8 : 3
+        curveSegments: isHigh ? 16 : 6
     });
     const plates = [from, -from - thick].map((z) =>
         plate.clone().translate(0, 0, z)
     );
     const round = (radius: number, across: number) =>
         [0, pitch].map((x) =>
-            new CylinderGeometry(radius, radius, across, isHigh ? 16 : 6)
+            new CylinderGeometry(radius, radius, across, isHigh ? 24 : 12)
                 .rotateX(Math.PI / 2)
                 .translate(x, 0, 0)
         );
@@ -285,7 +321,9 @@ function linkGeometry(
         ? round(ROLLER * pitch, 2 * inner)
         : round(PIN * pitch, width);
     const whole = [...plates, ...pins].map((each) => each.toNonIndexed());
-    return inMeters(mergeGeometries(whole));
+    return inMeters(
+        toCreasedNormals(mergeGeometries(whole), MathUtils.degToRad(SHARP))
+    );
 }
 
 /** Round about each pin, and in high detail drawn in between them. */

@@ -56,6 +56,8 @@ export enum EventType {
     ASTER_LOOKUP = "aster_lookup",
     /** A past robot's proven method added or changed. Not a use. */
     ASTER_METHOD = "aster_method",
+    /** One of Aster's own articles changed in the app, by an admin or their AI agent. Not a use. */
+    ASTER_ARTICLE = "aster_article",
     /** A change checked in a person's tab for their AI agent, without what it was or what was found. Not a use. */
     ASTER_AGENT_CHECK = "aster_agent_check",
     /** Parts, or one's options, looked up in a person's tab for their AI agent, without which. Not a use. */

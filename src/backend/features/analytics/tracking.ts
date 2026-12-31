@@ -582,6 +582,7 @@ export function trackAster(
         | EventType.ASTER_MERGE
         | EventType.ASTER_LOOKUP
         | EventType.ASTER_METHOD
+        | EventType.ASTER_ARTICLE
         | EventType.ASTER_AGENT_CHECK
         | EventType.ASTER_AGENT_PARTS,
     userId: string,

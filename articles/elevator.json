@@ -1,0 +1,234 @@
+{
+    "version": 1,
+    "title": "Rigging an elevator",
+    "intro": "An elevator's rigging is how one motor lifts every stage. There are two ways to route it, cascade and continuous, and either works with rope, belt or chain.",
+    "sections": [
+        {
+            "id": "ways",
+            "title": "Cascade or continuous",
+            "text": [
+                "In a cascade, each stage pulls up the next, so they all move at once. In a continuous one, a single line goes back and forth through every stage. The lightest goes first, so the carriage usually rises before the stages do.",
+                "With two stages that move, a cascade's motor pulls the first one with twice the load, but only half as far. The work is the same either way, so what differs is the gearing and the parts.",
+                "Both work well. An elevator has to be stiff enough all the way up whichever you pick, so a cascade's extra stiffness on the way counts for less, and continuous is generally preferred a bit more."
+            ],
+            "ways": [
+                {
+                    "title": "Cascade",
+                    "goodFor": "Stiffness partway up, as its stages overlap more. Its height also says where every stage is",
+                    "costs": "Its stages go up with the carriage, which raises the center of gravity. It needs a line for each stage, and the first carries the most"
+                },
+                {
+                    "title": "Continuous",
+                    "goodFor": "A lower center of gravity until it's all the way up, if its stages stay down. It's usually easier to fit, and to pass a game piece through",
+                    "costs": "A longer line around more pulleys. Friction can make a stage go up early"
+                }
+            ],
+            "examples": [
+                {
+                    "title": "Our Thrifty Bot elevator: cascade, chain then rope",
+                    "text": "A chain on each side lifts the second stage. Rope goes over that stage's pulleys, from a clamp on the base to the carriage, so the carriage rises twice as fast.",
+                    "model": {
+                        "robot": "thrifty-elevator",
+                        "view": "rigging"
+                    },
+                    "links": [
+                        {
+                            "title": "Thrifty Bot's elevator release",
+                            "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
+                        }
+                    ]
+                },
+                {
+                    "title": "FRC 1678, 2023: continuous, rope",
+                    "text": "On each side, one cord goes over a pulley on the outer tube and around two on the middle one, then under the inner one. For each inch of cord wound in, the arm goes out an inch.",
+                    "method": {
+                        "robot": "citrus-2023",
+                        "id": "three-nested-stages-from-plain-2x1"
+                    }
+                },
+                {
+                    "title": "FRC 1778, 2025: continuous, belt",
+                    "text": "A 15 mm wide belt on each side, about 13.5 ft long, goes through both stages. Both of its ends are on the carriage, so the motors pull it down as well as up.",
+                    "method": {
+                        "robot": "chill-out-2025",
+                        "id": "two-belts-clamped-at-the-carriage"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "line",
+            "title": "Rope, belt or chain",
+            "text": [
+                "Any of them is strong enough if it's sized for the load. They differ in how tightly they turn, what pulls them, and how they're held at the ends."
+            ],
+            "ways": [
+                {
+                    "title": "Rope, such as Dyneema",
+                    "goodFor": "Small pulleys that can face any way, and very little weight",
+                    "costs": "A spool, or something else to pull it. It only pulls one way"
+                },
+                {
+                    "title": "Belt",
+                    "goodFor": "A continuous elevator that's driven up and down by one pulley",
+                    "costs": "Bigger pulleys, all facing the same way, and a clamp that fits its teeth"
+                },
+                {
+                    "title": "Chain",
+                    "goodFor": "A cascade's first stage, which carries the most. Its attachments bolt straight on",
+                    "costs": "Weight, and a way to take up slack"
+                }
+            ],
+            "points": [
+                "Use rope that's made to carry a load, such as Dyneema or another UHMWPE. It hardly stretches, where nylon cord does."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: chain, then rope",
+                    "text": "Their arm extends as a cascade, with two #25 chains for the first stage and 3 mm rope for the second: one rope pulls it out and one pulls it in.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Extend String",
+                            "Retract String",
+                            "Left Extension Chain",
+                            "Right Extension Chain"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "down",
+            "title": "Bringing it back down",
+            "text": [
+                "A rope only pulls, so something else has to bring the elevator down. A closed loop of chain or belt pulls both ways by itself."
+            ],
+            "ways": [
+                {
+                    "title": "Its own weight",
+                    "goodFor": "The fewest parts",
+                    "costs": "Nothing pulls it down if it jams, and then the rope goes slack. It can't lift the robot, either"
+                },
+                {
+                    "title": "A second rope the other way",
+                    "goodFor": "Going down as fast as up, and an arm that extends at an angle",
+                    "costs": "Another rope to route and tighten. It has to let out as the other winds in"
+                }
+            ]
+        },
+        {
+            "id": "even",
+            "title": "Keeping it straight",
+            "text": [
+                "A stage that's pulled on one side only tips, and jams in its bearings. Pull both sides, and join them so that neither gets ahead."
+            ],
+            "points": [
+                "One shaft across turns both sides together. Make it wide enough that it doesn't wind up: see [Getting the load across](/aster/articles/arm-pivot#across).",
+                "A motor on each side works too, with their controllers set to follow each other.",
+                "Space each stage's bearings well apart, up and down. The further what it carries hangs out, the more that matters.",
+                "Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1778, 2025: what they'd change",
+                    "text": "Theirs wobbled. They'd run its braces to the frame's corners, to hold it up at the sides as well.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Base/Left A Frame Tube",
+                            "Base/Right A Frame Tube"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "holding",
+            "title": "Holding it up",
+            "text": [
+                "A motor that holds an elevator still turns all of its power into heat. The harder it has to push, the sooner it gets too hot to work."
+            ],
+            "ways": [
+                {
+                    "title": "Gear it down more, or use a smaller spool or pulley",
+                    "goodFor": "An elevator that's fast enough already",
+                    "costs": "Speed"
+                },
+                {
+                    "title": "Add constant force springs",
+                    "goodFor": "Keeping its speed. They pull the same all the way up, so they cancel out its weight",
+                    "costs": "Room, which is usually hard to find"
+                },
+                {
+                    "title": "Make what it carries lighter",
+                    "goodFor": "Speed and holding both",
+                    "costs": "Usually the most redesign"
+                }
+            ],
+            "points": [
+                "Springs that pull a little less than the elevator weighs still let it come down by itself."
+            ]
+        },
+        {
+            "id": "tension",
+            "title": "Tightening it",
+            "text": [
+                "A rope or belt keeps its length, so every pulley's place has to add up to that length at every height. If the numbers don't, it goes slack somewhere, or stops the elevator."
+            ],
+            "points": [
+                "Put a tensioner on every line, where a tool gets to it with the elevator down.",
+                "Tighten both sides the same, or one carries most of the load.",
+                "Tie a rope off around something round, or in a clamp or cam. A tight bend or a knot is where it breaks."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1778, 2025: a clamp that moves",
+                    "text": "In their CAD, a cam moves the clamp at the upper end of each belt. That looks like how they tighten it.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Carriage/Left Belt Cam",
+                            "Carriage/Right Belt Cam",
+                            "Carriage/Left Belt Cam Slider",
+                            "Carriage/Right Belt Cam Slider"
+                        ]
+                    }
+                },
+                {
+                    "title": "Our Thrifty Bot elevator: a cam at each end",
+                    "text": "Each rope ends in a cam on the carriage. Turning the cam takes up the slack.",
+                    "model": {
+                        "robot": "thrifty-elevator",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Carriage/Left Top Cable Cam",
+                            "Carriage/Left Bottom Cable Cam",
+                            "Carriage/Right Top Cable Cam",
+                            "Carriage/Right Bottom Cable Cam"
+                        ]
+                    },
+                    "links": [
+                        {
+                            "title": "Thrifty Bot's elevator release",
+                            "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "FRCDesign.org: Cascade elevators, with CAD",
+            "url": "https://www.frcdesign.org/mechanism-examples/elevator/cascade/"
+        },
+        {
+            "title": "FRCDesign.org: Continuous elevators, with CAD",
+            "url": "https://www.frcdesign.org/mechanism-examples/elevator/continuous/"
+        }
+    ]
+}

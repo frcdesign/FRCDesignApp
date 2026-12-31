@@ -1,3 +1,5 @@
+import type { Article } from "../../../../skill/src/assembly/articles.ts";
+import type { ArticleChangesOut } from "./articles-contract";
 import { env as bindings } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -2183,6 +2185,111 @@ describe("an example", () => {
             { id: "played", openComments: 0 }
         ]);
         expect((await robotsOf("outsider")).robots).toEqual([]);
+    });
+
+    it("has articles beside it, whose comments an admin's agent answers by changing them", async () => {
+        const app = (accessLevel: AccessLevel) =>
+            createTestApp({ userId: "owner", accessLevel });
+        const comments = "/api/designs/articles/comments";
+        const comment = {
+            file: "elevator#tension",
+            quote: "Rope",
+            text: "Say why",
+            parts: []
+        };
+        const send = (level: AccessLevel, said: object) =>
+            app(level).request(comments, jsonRequest("POST", said), env);
+        expect((await send(AccessLevel.USER, comment)).status).toBe(403);
+        const gone = { ...comment, file: "elevator#nowhere" };
+        expect((await send(AccessLevel.ADMIN, gone)).status).toBe(409);
+        expect((await send(AccessLevel.ADMIN, comment)).status).toBe(200);
+
+        for (const userId of ["owner", "outsider"]) {
+            const keyHash = await hashOf(bytesOf(userId));
+            await post(userId, "/agents", { keyHash, name: "Laptop" });
+        }
+        const use = async (key: string, name: string, given: object) => {
+            const response = await as("nobody").request(
+                "/api/agent/mcp",
+                {
+                    ...jsonRequest("POST", {
+                        jsonrpc: "2.0",
+                        id: 1,
+                        method: "tools/call",
+                        params: { name, arguments: given }
+                    }),
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${key}`
+                    }
+                },
+                { ...env, OWNER_USER_ID: "owner" }
+            );
+            const { result } = await response.json<{
+                result: { isError?: true; content: [{ text: string }] };
+            }>();
+            return { isError: result.isError, text: result.content[0].text };
+        };
+        const { found } = JSON.parse(
+            (await use("owner", "wait_for_comments", { robot: "articles" }))
+                .text
+        ) as { found: DesignCommentsOut[] };
+        const [asked] = found[0].comments;
+        expect(asked.quote).toBe("Rope");
+
+        const file = await use("owner", "read_article", {
+            topic: "elevator",
+            isForEditing: true
+        });
+        const { version, title } = JSON.parse(file.text) as Article;
+        const change = {
+            topic: "elevator",
+            base: version,
+            edits: [{ old: `"${title}"`, new: '"Lifts"' }],
+            note: "A better title",
+            comment: asked.id
+        };
+        expect((await use("outsider", "publish_article", change)).isError).toBe(
+            true
+        );
+        const unsound = {
+            ...change,
+            edits: [{ old: '"tension"', new: '"x"' }]
+        };
+        expect((await use("owner", "publish_article", unsound)).text).toContain(
+            "none can go: tension"
+        );
+        expect(
+            (await use("owner", "publish_article", change)).isError
+        ).toBeUndefined();
+        const late = await use("owner", "publish_article", change);
+        expect(late.text).toContain("changed since");
+
+        const read = async (): Promise<Article> =>
+            (await get("/articles/elevator")).json();
+        expect(await read()).toMatchObject({
+            version: version + 1,
+            title: "Lifts"
+        });
+        const { changes } = await (
+            await app(AccessLevel.ADMIN).request(
+                "/api/articles/elevator/changes",
+                {},
+                env
+            )
+        ).json<ArticleChangesOut>();
+        expect(changes).toMatchObject([
+            { number: version + 1, commentId: asked.id, by: "ai" }
+        ]);
+        const undo = (level: AccessLevel) =>
+            app(level).request(
+                "/api/articles/elevator/undo",
+                jsonRequest("POST", { number: version + 1 }),
+                env
+            );
+        expect((await undo(AccessLevel.USER)).status).toBe(403);
+        expect((await undo(AccessLevel.ADMIN)).status).toBe(200);
+        expect(await read()).toMatchObject({ version: version + 2, title });
     });
 
     it("serves only the files it names", async () => {

@@ -6,15 +6,11 @@ import {
     AssemblyCanvas,
     type CanvasHandle
 } from "../../assemblies/components/assembly-canvas";
-import {
-    DEFAULT_MOUSE_CONTROLS,
-    type MouseControls
-} from "../../assemblies/mouse-controls";
+import { DEFAULT_MOUSE_CONTROLS } from "../../assemblies/mouse-controls";
 import { useDesignQuery, usePackQueries, useSceneQuery } from "../queries";
 import { SHOWN_EXAMPLE } from "./example-picture";
 
 const HEIGHT = 420;
-const MOUSE: MouseControls = { ...DEFAULT_MOUSE_CONTROLS, isLeftTurning: true };
 const NO_GUIDES = { hasOrigin: false, hasLimits: false };
 const NO_PINS: never[] = [];
 const NONE: ReadonlySet<string> = new Set();
@@ -52,9 +48,10 @@ export default function SpunRobot(): ReactNode {
                         isGhosted: false,
                         isFixed: true
                     }}
-                    mouse={MOUSE}
+                    mouse={DEFAULT_MOUSE_CONTROLS}
                     guides={NO_GUIDES}
                     pins={NO_PINS}
+                    isInPage
                     onPick={ignore}
                     onDoubleTap={ignore}
                     onMenu={ignore}
