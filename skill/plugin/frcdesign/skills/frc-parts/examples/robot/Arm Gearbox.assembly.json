@@ -470,6 +470,11 @@
     },
     "accept": [
         {
+            "check": "arm-encoder",
+            "parts": ["Arm Encoder", "Pivot Pipe"],
+            "why": "The arm starts straight up, which says which turn it's on"
+        },
+        {
             "check": "loose-part",
             "parts": ["Front Plate"],
             "why": "The carriage's sides hold it, in Robot",
