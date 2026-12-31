@@ -1,5 +1,6 @@
 import {
     ActionIcon,
+    Alert,
     Anchor,
     Button,
     Card,
@@ -14,7 +15,7 @@ import {
     Title
 } from "@mantine/core";
 import { ChatCircleIcon, CubeIcon } from "@phosphor-icons/react";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 import { modelPath } from "@backend/features/aster/records-contract";
 import {
     type Article,
@@ -24,28 +25,39 @@ import {
     type ArticleRule,
     LESSON_IDS,
     type ArticleSection,
+    type ArticleWay,
+    type Verdict,
     VERDICTS
 } from "../../../../../skill/src/assembly/articles.ts";
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
 import {
+    heldIn,
     isArticleId,
     recordOf,
     summarizeArticle
 } from "../../../../../skill/src/assembly/read-article.ts";
 import { AppLink } from "../../../components/app-link";
+import { StatusIcon } from "../../../components/status-icon";
 import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { useHasRoom } from "../../../lib/layout";
-import { FontWeight, StatusColor } from "../../../lib/style-constants";
+import { Status, STATUS_COLOR } from "../../../lib/status";
+import {
+    FontWeight,
+    IconSize,
+    StatusColor
+} from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { useCommentDraft } from "../../assemblies/use-comment-draft";
 import { ArticleText } from "../../assemblies/components/article-text";
 import { robotOf } from "../article-groups";
+import { verdictName } from "../verdict-name";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { useArticlesQuery } from "../queries";
 import { useArticleComments } from "../use-article-comments";
 import {
     ArticleComments,
     type ArticleQuote,
+    INTRO_ID,
     QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
@@ -109,9 +121,16 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             miw={0}
             className={styles.words}
         >
-            <Stack gap="sm">
+            <Stack gap="sm" id={INTRO_ID} component="section">
                 <Group justify="space-between" wrap="nowrap">
-                    <Title order={2}>{title}</Title>
+                    <Group gap="xs">
+                        <Title order={2}>{title}</Title>
+                        {store && (
+                            <CommentButton
+                                onComment={() => comment({ section: INTRO_ID })}
+                            />
+                        )}
+                    </Group>
                     <Group gap="xs" flex="none" wrap="nowrap">
                         {store && (
                             <Button
@@ -142,7 +161,8 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                     key={section.id}
                     section={section}
                     onComment={
-                        store && (() => comment({ section: section.id }))
+                        store &&
+                        ((quote) => comment({ section: section.id, quote }))
                     }
                 />
             ))}
@@ -256,10 +276,12 @@ function RobotLines(props: RobotLinesProps): ReactNode {
     );
 }
 
+/** Comments on a section, or on the example with that title. Absent for whoever can't. */
+type OnComment = (example?: string) => void;
+
 interface SectionProps {
     section: ArticleSection;
-    /** Only for whoever can. */
-    onComment?: () => void;
+    onComment?: OnComment;
 }
 
 function Section(props: SectionProps): ReactNode {
@@ -269,46 +291,12 @@ function Section(props: SectionProps): ReactNode {
         <Stack gap="md" id={id} component="section">
             <Group gap="xs">
                 <Title order={3}>{title}</Title>
-                {onComment && (
-                    <ActionIcon
-                        title={m.assemblyViewerComment()}
-                        variant="subtle"
-                        color={StatusColor.NEUTRAL}
-                        onClick={onComment}
-                    >
-                        <ChatCircleIcon />
-                    </ActionIcon>
-                )}
+                {onComment && <CommentButton onComment={() => onComment()} />}
             </Group>
             {text.map((each) => (
                 <ArticleText key={each}>{each}</ArticleText>
             ))}
-            {ways && (
-                <Table withTableBorder layout="fixed" verticalSpacing="xs">
-                    <Table.Thead>
-                        <Table.Tr>
-                            <Table.Th>{m.asterArticleWay()}</Table.Th>
-                            <Table.Th>{m.asterArticleGoodFor()}</Table.Th>
-                            <Table.Th>{m.asterArticleCosts()}</Table.Th>
-                        </Table.Tr>
-                    </Table.Thead>
-                    <Table.Tbody>
-                        {ways.map(({ title, goodFor, costs }) => (
-                            <Table.Tr key={title}>
-                                <Table.Td fw={FontWeight.SEMI_BOLD}>
-                                    {title}
-                                </Table.Td>
-                                <Table.Td>
-                                    <ArticleText>{goodFor}</ArticleText>
-                                </Table.Td>
-                                <Table.Td>
-                                    <ArticleText>{costs}</ArticleText>
-                                </Table.Td>
-                            </Table.Tr>
-                        ))}
-                    </Table.Tbody>
-                </Table>
-            )}
+            {ways && <Ways ways={ways} onComment={onComment} />}
             {points && (
                 <List spacing="xs">
                     {points.map((point) => (
@@ -319,24 +307,117 @@ function Section(props: SectionProps): ReactNode {
                 </List>
             )}
             {rules && <Rules rules={rules} />}
-            {examples && (
-                <Stack gap="lg">
-                    {inRows(examples).map((row) => (
-                        <SimpleGrid
-                            key={row[0].title}
-                            type="container"
-                            cols={{ base: 1, "36rem": row.length }}
-                        >
-                            {row.map((example) => (
-                                <Example
-                                    key={example.title}
-                                    example={example}
-                                />
-                            ))}
-                        </SimpleGrid>
+            {examples && <Examples examples={examples} onComment={onComment} />}
+        </Stack>
+    );
+}
+
+interface CommentButtonProps {
+    onComment: () => void;
+}
+
+function CommentButton(props: CommentButtonProps): ReactNode {
+    return (
+        <ActionIcon
+            title={m.assemblyViewerComment()}
+            variant="subtle"
+            color={StatusColor.NEUTRAL}
+            onClick={props.onComment}
+        >
+            <ChatCircleIcon />
+        </ActionIcon>
+    );
+}
+
+interface WaysProps {
+    ways: ArticleWay[];
+    onComment?: OnComment;
+}
+
+/** In a table to compare them, or a section each where there are robots to see. */
+function Ways(props: WaysProps): ReactNode {
+    const { ways, onComment } = props;
+    if (ways.some(({ examples }) => examples)) {
+        return ways.map(({ title, goodFor, costs, examples }) => (
+            <Stack key={title} gap="sm">
+                <Title order={4}>{title}</Title>
+                <WayPoint name={m.asterArticleGoodFor()}>{goodFor}</WayPoint>
+                <WayPoint name={m.asterArticleCosts()}>{costs}</WayPoint>
+                {examples && (
+                    <Examples examples={examples} onComment={onComment} />
+                )}
+            </Stack>
+        ));
+    }
+    return (
+        <Table withTableBorder layout="fixed" verticalSpacing="xs">
+            <Table.Thead>
+                <Table.Tr>
+                    <Table.Th>{m.asterArticleWay()}</Table.Th>
+                    <Table.Th>{m.asterArticleGoodFor()}</Table.Th>
+                    <Table.Th>{m.asterArticleCosts()}</Table.Th>
+                </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+                {ways.map(({ title, goodFor, costs }) => (
+                    <Table.Tr key={title}>
+                        <Table.Td fw={FontWeight.SEMI_BOLD}>{title}</Table.Td>
+                        <Table.Td>
+                            <ArticleText>{goodFor}</ArticleText>
+                        </Table.Td>
+                        <Table.Td>
+                            <ArticleText>{costs}</ArticleText>
+                        </Table.Td>
+                    </Table.Tr>
+                ))}
+            </Table.Tbody>
+        </Table>
+    );
+}
+
+interface WayPointProps {
+    name: string;
+    children: string;
+}
+
+function WayPoint(props: WayPointProps): ReactNode {
+    const { name, children } = props;
+    return (
+        <Stack gap={0}>
+            <Text size="sm" c={StatusColor.DIMMED} fw={FontWeight.SEMI_BOLD}>
+                {name}
+            </Text>
+            <ArticleText>
+                {/[.!?]$/.test(children) ? children : `${children}.`}
+            </ArticleText>
+        </Stack>
+    );
+}
+
+interface ExamplesProps {
+    examples: ArticleExample[];
+    onComment?: OnComment;
+}
+
+function Examples(props: ExamplesProps): ReactNode {
+    const { examples, onComment } = props;
+    return (
+        <Stack gap="lg">
+            {inRows(examples).map((row) => (
+                <SimpleGrid
+                    key={row[0].title}
+                    type="container"
+                    cols={{ base: 1, "36rem": row.length }}
+                >
+                    {row.map((example) => (
+                        <Example
+                            key={example.title}
+                            example={example}
+                            onComment={onComment}
+                        />
                     ))}
-                </Stack>
-            )}
+                </SimpleGrid>
+            ))}
         </Stack>
     );
 }
@@ -359,33 +440,48 @@ interface RulesProps {
     rules: ArticleRule[];
 }
 
+const RULE_STATUS: Record<Verdict, Status> = {
+    do: Status.INFO,
+    dont: Status.ERROR,
+    maybe: Status.WARNING
+};
+
+/** An alert for each verdict there is. Frames are for examples, which can be compared at a glance. */
 function Rules(props: RulesProps): ReactNode {
-    const framed = VERDICTS.map((verdict) => ({
-        verdict,
-        rules: props.rules.filter((rule) => rule.verdict === verdict)
-    })).filter(({ rules }) => rules.length > 0);
-    return (
-        <SimpleGrid
-            type="container"
-            cols={{ base: 1, "36rem": Math.min(framed.length, MOST_IN_ROW) }}
-        >
-            {framed.map(({ verdict, rules }) => (
-                <VerdictFrame key={verdict} verdict={verdict}>
-                    <List spacing="xs" mt="md">
-                        {rules.map(({ text }) => (
-                            <List.Item key={text}>
-                                <ArticleText>{text}</ArticleText>
-                            </List.Item>
-                        ))}
-                    </List>
-                </VerdictFrame>
-            ))}
-        </SimpleGrid>
-    );
+    return VERDICTS.map((verdict) => {
+        const rules = props.rules.filter((rule) => rule.verdict === verdict);
+        if (!rules.length) return null;
+        const status = RULE_STATUS[verdict];
+        return (
+            <Alert
+                key={verdict}
+                color={STATUS_COLOR[status]}
+                // The others would say the opposite without theirs
+                title={verdict === "do" ? undefined : verdictName(verdict)}
+                icon={
+                    <StatusIcon
+                        status={status}
+                        size={IconSize.MEDIUM}
+                        weight="fill"
+                        color="var(--alert-icon-color)"
+                    />
+                }
+            >
+                <List spacing="xs">
+                    {rules.map(({ text }) => (
+                        <List.Item key={text}>
+                            <ArticleText>{text}</ArticleText>
+                        </List.Item>
+                    ))}
+                </List>
+            </Alert>
+        );
+    });
 }
 
 interface ExampleProps {
     example: ArticleExample;
+    onComment?: OnComment;
 }
 
 /** What one robot did, with its model where we have it. */
@@ -397,12 +493,24 @@ function Example(props: ExampleProps): ReactNode {
         model: shown,
         around,
         faint,
-        held,
         moves,
         from,
         links = []
     } = props.example;
-    const [isHeldHidden, setIsHeldHidden] = useState(false);
+    const { onComment } = props;
+    const choices = heldIn(props.example);
+    /** One is drawn at a time, or none. */
+    const [heldName, setHeldName] = useState(choices[0]?.name ?? "");
+    const held = useMemo(() => {
+        const all = heldIn({ held: props.example.held });
+        const others = all.filter(({ name }) => name !== heldName);
+        return all.length
+            ? {
+                  parts: all.flatMap(({ parts }) => parts),
+                  hidden: others.flatMap(({ parts }) => parts)
+              }
+            : undefined;
+    }, [props.example.held, heldName]);
     const [rest, setRest] = useState(() =>
         restAtFirst({ ...shown, around, faint, held: held?.parts })
     );
@@ -427,12 +535,17 @@ function Example(props: ExampleProps): ReactNode {
                         held={held?.parts}
                         moves={moves}
                         from={from}
-                        isHeldHidden={isHeldHidden}
+                        heldHidden={held?.hidden}
                     />
                 </Card.Section>
             )}
             <Stack gap="xs" mt={shown && "md"}>
-                <Title order={4}>{title}</Title>
+                <Group gap="xs" wrap="nowrap">
+                    <Title order={4}>{title}</Title>
+                    {onComment && (
+                        <CommentButton onComment={() => onComment(title)} />
+                    )}
+                </Group>
                 <ArticleText>{text}</ArticleText>
                 {(robot || held) && (
                     <Group wrap="wrap">
@@ -472,13 +585,35 @@ function Example(props: ExampleProps): ReactNode {
                                 ]}
                             />
                         )}
-                        {held && (
+                        {choices.length === 1 && (
                             <Checkbox
-                                label={m.asterArticleHide({ name: held.name })}
-                                checked={isHeldHidden}
+                                label={m.asterArticleHide({
+                                    name: choices[0].name
+                                })}
+                                checked={!heldName}
                                 onChange={({ currentTarget }) =>
-                                    setIsHeldHidden(currentTarget.checked)
+                                    setHeldName(
+                                        currentTarget.checked
+                                            ? ""
+                                            : choices[0].name
+                                    )
                                 }
+                            />
+                        )}
+                        {choices.length > 1 && (
+                            <SegmentedControl
+                                value={heldName}
+                                onChange={setHeldName}
+                                data={[
+                                    ...choices.map(({ name }) => ({
+                                        value: name,
+                                        label: name
+                                    })),
+                                    {
+                                        value: "",
+                                        label: m.asterArticleHeldNone()
+                                    }
+                                ]}
                             />
                         )}
                     </Group>

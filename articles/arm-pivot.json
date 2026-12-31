@@ -1,117 +1,121 @@
 {
     "version": 2,
     "title": "Driving an arm",
-    "intro": "An arm is a long lever, so a small force at its end is a large twist at its pivot. Most of the work is getting that twist from the motors to the arm without anything bending, slipping or winding up.",
+    "intro": "An arm is a long lever, so a small force at the end is a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without anything bending, slipping or winding up.",
     "sections": [
         {
             "id": "ways",
-            "title": "Ways to drive it",
+            "title": "Ways to drive an arm",
             "text": [
-                "Put the biggest reduction last, right at the arm. Everything before it then carries less, and its slop matters less."
+                "Put the biggest reduction last, right at the arm. Everything before that reduction then carries less load, and slop there moves the arm less."
             ],
             "ways": [
                 {
                     "title": "Chain to a sprocket on the arm",
                     "goodFor": "A big last reduction, with the motors and gearbox lower down",
-                    "costs": "Slack, which moves the whole arm. Leave a way to take it up"
+                    "costs": "Slack, which moves the whole arm. Leave a way to tighten the chain",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: motors low on the frame",
+                            "text": "Three Kraken X60s on one low gearbox turn the arm through #35 chain, for 120.83:1 in all. The big sprocket is held by four 1/4-20 screws through both of the arm's plates. They say two motors would have worked, and that the third would have gone first if they needed the weight. Three more beside them extend the arm, through a sprocket that spins on the arm's pivot. That keeps the motors' weight low, but turning the arm also extends it a little, so the code has to allow for that.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Pivot.assembly.json",
+                                "parts": [
+                                    "Pivot Kraken 1",
+                                    "Pivot Kraken 2",
+                                    "Pivot Kraken 3",
+                                    "Pivot Chain"
+                                ]
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Gears at the pivot, the last one on the arm",
                     "goodFor": "Little slop, and nothing to tension",
-                    "costs": "The gearbox and motors sit up at the pivot, and its spacing has to be right"
+                    "costs": "The gearbox and motors sit up at the pivot, and the gears have to be spaced right"
                 },
                 {
                     "title": "A gearbox on each side",
                     "goodFor": "A wide or heavy arm",
-                    "costs": "Two of every part, and the sides still need a shaft between them"
+                    "costs": "Two of every part, and the sides still need a shaft between them",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: a gearbox and chain on each side",
+                            "text": "Each side has one Falcon 500, a MAXPlanetary, a pair of gears and a #35 chain from 12 teeth to 54. The big sprocket is between a hub and a plate, and the plate goes on the arm's 2x1 tube, with a plug inside the tube. A hex shaft ties the sides together.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Base/Left Motor",
+                                    "Base/Right Motor",
+                                    "Base/Left MAXPlanetary Input Block",
+                                    "Base/Right MAXPlanetary Input Block",
+                                    "Base/Left MAXPlanetary Coupler",
+                                    "Base/Right MAXPlanetary Coupler",
+                                    "Base/Left MAXPlanetary Output Block",
+                                    "Base/Right MAXPlanetary Output Block",
+                                    "Base/Left 30t Gear",
+                                    "Base/Right 30t Gear",
+                                    "Base/Left 64t Gear",
+                                    "Base/Right 64t Gear",
+                                    "Base/Left 12t Sprocket",
+                                    "Base/Right 12t Sprocket",
+                                    "Outer Stage/Left 54t Sprocket",
+                                    "Outer Stage/Right 54t Sprocket",
+                                    "Base/MAXPlanetary Stage",
+                                    "Base/MAXPlanetary Stage 2",
+                                    "Base/MAXPlanetary Stage 3",
+                                    "Base/MAXPlanetary Stage 4"
+                                ]
+                            },
+                            "around": [
+                                "Base/Cross Shaft",
+                                "Base/Left Output Shaft",
+                                "Base/Right Output Shaft",
+                                "Base/Left Hex Standoff",
+                                "Base/Right Hex Standoff",
+                                "Outer Stage/Left Outer Tube",
+                                "Outer Stage/Right Outer Tube",
+                                "Outer Stage/Left Pivot Tube Plate",
+                                "Outer Stage/Right Pivot Tube Plate",
+                                "Outer Stage/Left Pivot Tube Plug",
+                                "Outer Stage/Right Pivot Tube Plug",
+                                "Outer Stage/Left Pivot Hub",
+                                "Outer Stage/Right Pivot Hub",
+                                "Outer Stage/Left Pivot Axle",
+                                "Outer Stage/Right Pivot Axle",
+                                "Left Arm Chain",
+                                "Right Arm Chain"
+                            ],
+                            "faint": [
+                                "Base/Left Inner Gearbox Plate",
+                                "Base/Right Inner Gearbox Plate",
+                                "Base/Left Outer Gearbox Plate",
+                                "Base/Right Outer Gearbox Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "One gearbox, with a large tube across to both sides",
                     "goodFor": "A wide arm with room for only one gearbox",
-                    "costs": "The tube has to be stiff, and its hubs and bearings are bigger"
-                }
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1678, 2023: a gearbox and chain on each side",
-                    "text": "Each side has one Falcon 500, a MAXPlanetary, a pair of gears and a #35 chain from 12 teeth to 54. The big sprocket is between a hub and a plate, and the plate goes on the arm's 2x1 tube, with a plug inside the tube. A hex shaft ties the sides together.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Base/Left Motor",
-                            "Base/Right Motor",
-                            "Base/Left MAXPlanetary Input Block",
-                            "Base/Right MAXPlanetary Input Block",
-                            "Base/Left MAXPlanetary Coupler",
-                            "Base/Right MAXPlanetary Coupler",
-                            "Base/Left MAXPlanetary Output Block",
-                            "Base/Right MAXPlanetary Output Block",
-                            "Base/Left 30t Gear",
-                            "Base/Right 30t Gear",
-                            "Base/Left 64t Gear",
-                            "Base/Right 64t Gear",
-                            "Base/Left 12t Sprocket",
-                            "Base/Right 12t Sprocket",
-                            "Outer Stage/Left 54t Sprocket",
-                            "Outer Stage/Right 54t Sprocket",
-                            "Base/MAXPlanetary Stage",
-                            "Base/MAXPlanetary Stage 2",
-                            "Base/MAXPlanetary Stage 3",
-                            "Base/MAXPlanetary Stage 4"
-                        ]
-                    },
-                    "around": [
-                        "Base/Cross Shaft",
-                        "Base/Left Output Shaft",
-                        "Base/Right Output Shaft",
-                        "Base/Left Hex Standoff",
-                        "Base/Right Hex Standoff",
-                        "Outer Stage/Left Outer Tube",
-                        "Outer Stage/Right Outer Tube",
-                        "Outer Stage/Left Pivot Tube Plate",
-                        "Outer Stage/Right Pivot Tube Plate",
-                        "Outer Stage/Left Pivot Tube Plug",
-                        "Outer Stage/Right Pivot Tube Plug",
-                        "Outer Stage/Left Pivot Hub",
-                        "Outer Stage/Right Pivot Hub",
-                        "Outer Stage/Left Pivot Axle",
-                        "Outer Stage/Right Pivot Axle",
-                        "Left Arm Chain",
-                        "Right Arm Chain"
-                    ],
-                    "faint": [
-                        "Base/Left Inner Gearbox Plate",
-                        "Base/Right Inner Gearbox Plate",
-                        "Base/Left Outer Gearbox Plate",
-                        "Base/Right Outer Gearbox Plate"
-                    ]
-                },
-                {
-                    "title": "FRC 2910, 2025: motors low on the frame",
-                    "text": "Three Kraken X60s on one low gearbox turn the arm through #35 chain, for 120.83:1 in all. The big sprocket is held by four 1/4-20 screws through both of the arm's plates. They say two motors would have worked, and that the third would have gone first if they needed the weight. Three more beside them extend the arm, through a sprocket that spins on its pivot. That keeps their weight low, but turning the arm also moves its extension, so the code has to allow for it.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Pivot.assembly.json",
-                        "parts": [
-                            "Pivot Kraken 1",
-                            "Pivot Kraken 2",
-                            "Pivot Kraken 3",
-                            "Pivot Chain"
-                        ]
-                    }
-                },
-                {
-                    "title": "FRC 6328, 2023: one low gearbox, tube across",
-                    "text": "Two NEOs in the belly pan turn a MAXSpline tube that goes across the robot, with chain from it up to the arm. It ties both sides together and leaves the middle of the robot open.",
-                    "links": [
+                    "costs": "The tube has to be stiff, and needs bigger hubs and bearings",
+                    "examples": [
                         {
-                            "title": "6328's build thread",
-                            "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2023-build-thread/420691"
-                        },
-                        {
-                            "title": "FRCDesign.org's writeup",
-                            "url": "https://www.frcdesign.org/mechanism-examples/pivots/6328_2023_pivot/"
+                            "title": "FRC 6328, 2023: one low gearbox, tube across",
+                            "text": "Two NEOs in the belly pan turn a MAXSpline tube that goes across the robot, with chain from it up to the arm. The tube ties both sides together and leaves the middle of the robot open.",
+                            "links": [
+                                {
+                                    "title": "6328's build thread",
+                                    "url": "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2023-build-thread/420691"
+                                },
+                                {
+                                    "title": "FRCDesign.org's writeup",
+                                    "url": "https://www.frcdesign.org/mechanism-examples/pivots/6328_2023_pivot/"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -121,7 +125,7 @@
             "id": "across",
             "title": "Getting the load across",
             "text": [
-                "A shaft winds up like a spring before it moves the arm. How far depends on its length, and most of all on how wide it is: twice as wide is 16 times as stiff.",
+                "A shaft winds up like a spring before the arm moves. How far depends on the shaft's length, and most of all on how wide the shaft is: twice as wide is 16 times as stiff.",
                 "So a long 1/2 in hex shaft can be strong enough and still let one end of the arm lag the other."
             ],
             "ways": [
@@ -133,11 +137,11 @@
                 {
                     "title": "A shorter way",
                     "goodFor": "Any shaft. Half the length winds up half as much",
-                    "costs": "What it joins has to move closer together"
+                    "costs": "The parts the shaft joins have to move closer together"
                 },
                 {
                     "title": "More of the reduction after the shaft",
-                    "goodFor": "A shaft you can't make bigger. It carries less twist",
+                    "goodFor": "A shaft you can't make bigger. The shaft carries less twist",
                     "costs": "The last gear or sprocket gets bigger"
                 },
                 {
@@ -169,14 +173,14 @@
         },
         {
             "id": "pivot",
-            "title": "What it turns on",
+            "title": "What the arm turns on",
             "text": [
                 "Let the pivot hold the arm up, and something else turn it. An axle that stays still can be large and stiff, as no gear or sprocket has to fit on it.",
-                "[Pivot hubs](/aster/articles/pivot-hubs) covers what to make the axle from, and how to hold it and the arm."
+                "[Pivot hubs](/aster/articles/pivot-hubs) covers what to make the axle from, and how to hold the axle and the arm."
             ],
             "points": [
                 "Put the pivot's bearings as far apart as there's room for. The further the arm hangs out past them, the more each has to take.",
-                "Keep the pivot low, and near the frame. Everything on the arm gets lower and closer with it.",
+                "Keep the pivot low, and near the frame. Everything on the arm gets lower and closer too.",
                 "Clamp a pivot tube and its spacers with one long bolt down the middle. The tube takes the load, the bolt only squeezes, and one nut lets the arm off.",
                 "Bushings suit a pivot: it's slow and heavily loaded, and they're smaller and lighter than ball bearings. For where they don't, see [Bearing or bushing](/aster/articles/shafts#bushings)."
             ],
@@ -210,7 +214,7 @@
                 },
                 {
                     "title": "FRC 1778, 2025: a large tube to turn on",
-                    "text": "The pivot is a wide tube, sanded down to fit its bearings. They chose it wide because that's where a tube gets its strength for its weight.",
+                    "text": "The pivot is a wide tube, sanded down to fit the bearings. They chose it wide because that's where a tube gets its strength for its weight.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
@@ -227,23 +231,23 @@
         },
         {
             "id": "holding",
-            "title": "Holding it up",
+            "title": "Holding the arm up",
             "text": [
-                "A motor that holds an arm still turns all of its power into heat. The harder it has to push, the sooner it gets too hot to work."
+                "A motor that holds an arm still turns all of its power into heat. The harder the motor has to push, the sooner it gets too hot to work."
             ],
             "ways": [
                 {
                     "title": "Gear it down more",
                     "goodFor": "An arm that's fast enough already",
-                    "costs": "Speed, and it's harder to push back when it's hit"
+                    "costs": "Less speed, and the arm is harder to push back when something hits it"
                 },
                 {
                     "title": "Add a spring or counterweight",
-                    "goodFor": "Keeping its speed, as it cancels most of the arm's weight",
+                    "goodFor": "Keeping the arm's speed, as the spring cancels most of the weight",
                     "costs": "Room, which is often hard to find. A counterweight is also more for the arm to swing"
                 },
                 {
-                    "title": "Make its end lighter",
+                    "title": "Make the arm's end lighter",
                     "goodFor": "Speed and holding both. Weight at the end counts the most",
                     "costs": "Usually the most redesign"
                 },
@@ -254,7 +258,7 @@
                 }
             ],
             "points": [
-                "On an arm that extends, put the end's motor back near the pivot. It weighs the same, but it's on a shorter lever."
+                "On an arm that extends, put the end's motor back near the pivot. The motor weighs the same, but on a shorter lever."
             ],
             "examples": [
                 {
@@ -283,15 +287,15 @@
                 "Start from how long the move should take, not from a ratio. Too little gearing can't lift the arm, too much is slow, and there's a range between them where the time hardly changes."
             ],
             "points": [
-                "In that range, more gearing means cooler motors, and less gearing means an arm that gives when it's hit.",
-                "Try it with everything on the arm, and with a game piece in it.",
+                "In that range, more gearing means cooler motors, and less gearing means an arm that gives in a hit.",
+                "Test with everything on the arm, and with a game piece in the intake.",
                 "For an arm that's modeled in Aster, your AI agent can work out the time and current of each ratio with `assembly ratio`.",
-                "Once you have it, [split it into stages](/aster/articles/gearbox#stages)."
+                "Once you have a ratio, [split it into stages](/aster/articles/gearbox#stages)."
             ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: a rule for sizing",
-                    "text": "They aim for under 20 A a motor, and 0.25 to 0.5 seconds for each joint's move. Climbing can take 40 to 50 A, as it happens once. By their numbers, the pivot takes 0.32 seconds for 90 degrees at 14 A.",
+                    "text": "They aim for under 20 A a motor, and 0.25 to 0.5 seconds for each joint's move. Climbing can take 40 to 50 A, as that happens once. By their numbers, the pivot takes 0.32 seconds for 90 degrees at 14 A.",
                     "links": [
                         {
                             "title": "2910's CAD and tech binder",
@@ -305,8 +309,8 @@
             "id": "slack",
             "title": "Taking up slack",
             "text": [
-                "Slack in the last chain moves the end of the arm the most. Each 1/16 in of it at a 6 in sprocket is over 1/2 in at the end of a 30 in arm.",
-                "[Belts and chain](/aster/articles/belts-and-chain#slack) compares each way to take it up. On an arm, pick one that still holds when the load changes sides: an idler that's clamped down, a cam, or a shaft that moves. A spring gives way."
+                "Slack in the last chain moves the end of the arm the most. Each 1/16 in of slack at a 6 in sprocket is over 1/2 in at the end of a 30 in arm.",
+                "[Belts and chain](/aster/articles/belts-and-chain#slack) compares the ways to tighten a chain. On an arm, pick one that still holds when the load changes sides: an idler that's clamped down, a cam, or a shaft that moves. A spring gives way."
             ],
             "examples": [
                 {
@@ -365,83 +369,88 @@
         },
         {
             "id": "sensing",
-            "title": "Knowing where it is",
+            "title": "Knowing where the arm is",
             "text": [
-                "Measure the arm itself, or a shaft that turns less than once as it moves. An encoder back at the motor can't see slack, and one that turns more than once reads the same in two places."
+                "Measure the arm itself, or a shaft that makes less than one turn over the arm's whole travel. An encoder back at the motor can't see slack, and one that turns more than once reads the same in two places."
             ],
             "ways": [
                 {
                     "title": "An absolute encoder",
-                    "goodFor": "Knowing where it is as soon as it's on",
-                    "costs": "A sensor to mount, wire and set up"
+                    "goodFor": "Knowing where the arm is as soon as the robot is on",
+                    "costs": "A sensor to mount, wire and set up",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: an encoder geared down",
+                            "text": "The encoder is geared 2.22:1, so one turn covers 800 degrees of the arm. The arm moves 580, so no two places read the same. They read the encoder only at the start of a match.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator.assembly.json",
+                                "parts": [
+                                    "Carriage/Arm Encoder",
+                                    "Carriage/60t Encoder Pulley",
+                                    "Carriage/24t Encoder Pulley",
+                                    "Carriage/Encoder Belt",
+                                    "Carriage/Upper 18t Gear",
+                                    "Carriage/Lower 18t Gear",
+                                    "Carriage/Front 36t Gear",
+                                    "Carriage/Back 36t Gear"
+                                ]
+                            },
+                            "around": [
+                                "Carriage/Encoder Pulley Shaft",
+                                "Carriage/Encoder Gear Shaft",
+                                "Carriage/Encoder Gear Shaft 2",
+                                "Carriage/Pivot Sprocket Shaft",
+                                "Carriage/Pivot Gear Shaft",
+                                "Carriage/12t Motor Gear",
+                                "Carriage/20t Gear",
+                                "Carriage/Front 60t Gear",
+                                "Carriage/Back 60t Gear",
+                                "Carriage/Motor",
+                                "Carriage/12t Sprocket",
+                                "Arm Chain",
+                                "Arm/54t Sprocket",
+                                "Carriage/Pivot Tube",
+                                "Carriage/Left Side Tube",
+                                "Carriage/Right Side Tube"
+                            ],
+                            "faint": [
+                                "Carriage/Front Plate",
+                                "Carriage/Back Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A hard stop to start from",
                     "goodFor": "Fewer parts",
-                    "costs": "Somebody has to set it before every match"
+                    "costs": "Somebody has to set the arm before every match",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: zeroed against hard stops",
+                            "text": "An encoder would have been hard to fit beside the still axle, and without encoders a spare arm needs nothing new in the code. Every joint is held against a stop before each match, and a button on the frame sets them all.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "2910 2025.assembly.json",
+                                "parts": [
+                                    "Drivetrain/Homing Button",
+                                    "Drivetrain/Button Mount",
+                                    "Drivetrain/Brake Switch 1",
+                                    "Drivetrain/Brake Switch 2"
+                                ]
+                            },
+                            "around": ["Drivetrain", "Pivot"],
+                            "held": {
+                                "name": "arm",
+                                "parts": ["Arm"]
+                            },
+                            "from": [-0.5, -1, 0.9]
+                        }
+                    ]
                 }
             ],
             "points": [
-                "Give it solid stops at each end of its travel either way, on the robot's structure rather than on something soft."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2025: set against its stops",
-                    "text": "One would have been hard to fit beside the still axle, and without them a spare arm needs nothing new in the code. Every joint is held against its stop before each match, and a button on the frame sets them all.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "2910 2025.assembly.json",
-                        "parts": [
-                            "Drivetrain/Homing Button",
-                            "Drivetrain/Button Mount",
-                            "Drivetrain/Brake Switch 1",
-                            "Drivetrain/Brake Switch 2"
-                        ]
-                    },
-                    "around": ["Drivetrain", "Pivot"],
-                    "held": {
-                        "name": "arm",
-                        "parts": ["Arm"]
-                    },
-                    "from": [-0.5, -1, 0.9]
-                },
-                {
-                    "title": "FRC 1778, 2025: an encoder geared down",
-                    "text": "It's geared 2.22:1, so one turn of it covers 800 degrees of the arm. The arm moves 580, so no two places read the same. They read it only at the start of a match.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator.assembly.json",
-                        "parts": [
-                            "Carriage/Arm Encoder",
-                            "Carriage/60t Encoder Pulley",
-                            "Carriage/24t Encoder Pulley",
-                            "Carriage/Encoder Belt",
-                            "Carriage/Upper 18t Gear",
-                            "Carriage/Lower 18t Gear",
-                            "Carriage/Front 36t Gear",
-                            "Carriage/Back 36t Gear"
-                        ]
-                    },
-                    "around": [
-                        "Carriage/Encoder Pulley Shaft",
-                        "Carriage/Encoder Gear Shaft",
-                        "Carriage/Encoder Gear Shaft 2",
-                        "Carriage/Pivot Sprocket Shaft",
-                        "Carriage/Pivot Gear Shaft",
-                        "Carriage/12t Motor Gear",
-                        "Carriage/20t Gear",
-                        "Carriage/Front 60t Gear",
-                        "Carriage/Back 60t Gear",
-                        "Carriage/Motor",
-                        "Carriage/12t Sprocket",
-                        "Arm Chain",
-                        "Arm/54t Sprocket",
-                        "Carriage/Pivot Tube",
-                        "Carriage/Left Side Tube",
-                        "Carriage/Right Side Tube"
-                    ],
-                    "faint": ["Carriage/Front Plate", "Carriage/Back Plate"]
-                }
+                "Give the arm solid stops at each end of its travel either way, on the robot's structure rather than on something soft."
             ]
         }
     ],

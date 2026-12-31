@@ -12,7 +12,7 @@ import {
     IconSize,
     StatusColor
 } from "../../../lib/style-constants";
-import { m } from "../../../paraglide/messages";
+import { verdictName } from "../verdict-name";
 
 const LOOKS: Record<Verdict, { icon: Icon; color: StatusColor }> = {
     do: { icon: CheckCircleIcon, color: StatusColor.SUCCESS },
@@ -53,15 +53,4 @@ export function VerdictFrame(props: VerdictFrameProps): ReactNode {
             {children}
         </Card>
     );
-}
-
-function verdictName(verdict: Verdict): string {
-    switch (verdict) {
-        case "do":
-            return m.asterArticleDo();
-        case "dont":
-            return m.asterArticleDont();
-        case "maybe":
-            return m.asterArticleMaybe();
-    }
 }

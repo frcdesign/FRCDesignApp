@@ -32,7 +32,8 @@ import {
 import {
     type PicturedExample,
     picturedIn,
-    pictureKey
+    pictureKey,
+    heldIn
 } from "../skill/src/assembly/read-article.ts";
 import type { AssemblyScene } from "../skill/src/assembly/scene.ts";
 import {
@@ -88,7 +89,7 @@ function draw(
             view: model.view,
             pose: model.pose,
             around,
-            held: held?.parts
+            held: heldIn({ held })[0]?.parts
         },
         (name) => name
     );

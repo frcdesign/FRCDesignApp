@@ -65,7 +65,8 @@ interface ExampleModelProps {
     rest?: RestShown;
     /** What its parts are for, drawn too unless it's hidden. */
     held?: string[];
-    isHeldHidden?: boolean;
+    /** What of `held` isn't drawn. */
+    heldHidden?: string[];
     view?: ViewId;
     /** The pose it's in. Its first one without. */
     pose?: string;
@@ -109,7 +110,7 @@ interface ModelProps extends ExampleModelProps {
 
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, around: near, faint, view, pose, scene } = props;
-    const { held, isHeldHidden, rest = "hidden", from: side, moves } = props;
+    const { held, heldHidden, rest = "hidden", from: side, moves } = props;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
@@ -143,13 +144,13 @@ function Model(props: ModelProps): ReactNode {
     ]);
     const { around, from, legend } = focus;
     const shown = useMemo(() => {
-        if (!held || !isHeldHidden) return focus.shown;
-        const left = partsOf(scene.parts, held).map(({ id }) => id);
+        if (!heldHidden?.length) return focus.shown;
+        const left = partsOf(scene.parts, heldHidden).map(({ id }) => id);
         return {
             ...focus.shown,
             hidden: new Set([...focus.shown.hidden, ...left])
         };
-    }, [scene, focus, held, isHeldHidden]);
+    }, [scene, focus, heldHidden]);
     const drawn = useMemo(() => {
         const { hidden } = shown;
         return new Set(
@@ -166,7 +167,7 @@ function Model(props: ModelProps): ReactNode {
     return (
         <Stack gap={0} h="100%">
             {legend.length > 0 && (
-                <Group gap="md" p="sm">
+                <Group gap="md" p="sm" wrap="wrap">
                     {legend.map(({ name, color }) => (
                         <Group key={color + name} gap="xs">
                             <ColorSwatch color={color} size={14} />

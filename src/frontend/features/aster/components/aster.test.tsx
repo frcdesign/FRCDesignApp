@@ -1636,7 +1636,63 @@ describe("articles", () => {
         expect(screen.queryByText("Copy")).toBeNull();
     });
 
-    it("frame what to do apart from what not to", () => {
+    it("show each way with its robots, and one of what a robot holds at a time", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        mocks.apiPost.mockResolvedValue({ comments: [] });
+        const [section] = ARTICLES["arm-pivot"]!.sections;
+        const example = {
+            title: "Wide rollers",
+            text: "They take both.",
+            model: { robot: "citrus-2023", parts: ["Rollers"] },
+            held: [
+                { name: "Cone", parts: ["Cone"] },
+                { name: "Cube", parts: ["Cube"] }
+            ]
+        };
+        const way = { title: "Slapdown", goodFor: "Speed", costs: "Room." };
+        const article = articleSchema.parse({
+            ...ARTICLES["arm-pivot"]!,
+            sections: [
+                {
+                    ...section,
+                    examples: undefined,
+                    ways: [{ ...way, examples: [example] }]
+                }
+            ]
+        });
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client(true, AccessLevel.ADMIN)
+        );
+        expect(screen.queryByRole("table")).toBeNull();
+        screen.getByText("Speed.");
+        expect(screen.getByLabelText("Cone")).toHaveProperty("checked", true);
+        await userEvent.click(screen.getByText("None"));
+        expect(screen.getByLabelText("Cone")).toHaveProperty("checked", false);
+
+        const comment = (title: string) => {
+            const heading = screen.getByRole("heading", { name: title });
+            fireEvent.click(within(heading.parentElement!).getByRole("button"));
+            const input = screen.getByPlaceholderText(
+                "What do you want to change or ask?"
+            );
+            fireEvent.change(input, { target: { value: "More" } });
+            fireEvent.keyDown(input, { key: "Enter" });
+        };
+        const sent = (body: object) =>
+            waitFor(() =>
+                expect(mocks.apiPost).toHaveBeenLastCalledWith(
+                    "/designs/articles/comments",
+                    { body: expect.objectContaining(body) }
+                )
+            );
+        comment("Wide rollers");
+        await sent({ file: `arm-pivot#${section.id}`, quote: "Wide rollers" });
+        comment(article.title);
+        await sent({ file: "arm-pivot#intro", quote: undefined });
+    });
+
+    it("say what not to do in an alert, and frame an example of it", () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const [section] = ARTICLES["arm-pivot"]!.sections;
         const example = { title: "Round", text: "One arc.", verdict: "maybe" };
@@ -1657,12 +1713,12 @@ describe("articles", () => {
             <ArticlePage topic="arm-pivot" article={article} />,
             client()
         );
-        const frames = screen.getAllByText(/^(Do|Don't|Maybe)$/);
-        expect(frames.map(({ textContent }) => textContent)).toEqual([
-            "Do",
+        const said = screen.getAllByText(/^(Do|Don't|Maybe)$/);
+        expect(said.map(({ textContent }) => textContent)).toEqual([
             "Don't",
             "Maybe"
         ]);
+        expect(screen.getAllByRole("alert")).toHaveLength(2);
     });
 
     it("are listed on each robot they show", async () => {

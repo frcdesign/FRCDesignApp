@@ -5,6 +5,7 @@ import {
 import {
     type Article,
     type ArticleExample,
+    type ArticleHeld,
     type ArticleId,
     articlePath,
     type ArticleSection,
@@ -40,6 +41,16 @@ export function listArticles(app: string, articles: Articles = ARTICLES) {
     }));
 }
 
+/** All of a section's, in the order they're shown. */
+export function examplesOf({ ways = [], examples = [] }: ArticleSection) {
+    return [...ways.flatMap((way) => way.examples ?? []), ...examples];
+}
+
+/** What an example's parts hold, one of which is drawn at a time. */
+export function heldIn({ held }: Pick<ArticleExample, "held">): ArticleHeld[] {
+    return held === undefined ? [] : [held].flat();
+}
+
 /** An article for a list of them, and which robots it shows where. */
 export function summarizeArticle({ title, intro, sections }: Article) {
     return {
@@ -47,7 +58,7 @@ export function summarizeArticle({ title, intro, sections }: Article) {
         intro,
         shows: sections.flatMap((section) =>
             [
-                ...new Set(section.examples?.map(({ model }) => model?.robot))
+                ...new Set(examplesOf(section).map(({ model }) => model?.robot))
             ].flatMap((robot) =>
                 robot
                     ? [{ robot, section: section.id, title: section.title }]
@@ -65,7 +76,7 @@ export type PicturedExample = Pick<ArticleExample, "around" | "held"> & {
 /** The example an article's thumbnail is of: its first that's drawn, but for one of what not to do. */
 export function picturedIn({ sections }: Article): PicturedExample | undefined {
     return sections
-        .flatMap(({ examples = [] }) => examples)
+        .flatMap(examplesOf)
         .find((example): example is ArticleExample & PicturedExample =>
             Boolean(example.model && example.verdict !== "dont")
         );
@@ -74,7 +85,14 @@ export function picturedIn({ sections }: Article): PicturedExample | undefined {
 /** The same for examples that look the same. */
 export function pictureKey({ model, around, held }: PicturedExample): string {
     const { robot, file, parts, view } = model;
-    return JSON.stringify([robot, file, parts, view, around, held?.parts]);
+    return JSON.stringify([
+        robot,
+        file,
+        parts,
+        view,
+        around,
+        heldIn({ held })[0]?.parts
+    ]);
 }
 
 /** A section that search found. */
@@ -113,13 +131,16 @@ export function searchArticles(articles: Articles, query: string) {
 
 function wordsOf(section: ArticleSection): string {
     const { text, points = [], rules = [] } = section;
-    const { ways = [], examples = [] } = section;
+    const { ways = [] } = section;
     return [
         ...text,
         ...points,
         ...rules.map((rule) => rule.text),
         ...ways.flatMap((way) => [way.title, way.goodFor, way.costs]),
-        ...examples.flatMap((example) => [example.title, example.text])
+        ...examplesOf(section).flatMap((example) => [
+            example.title,
+            example.text
+        ])
     ].join(" ");
 }
 
@@ -150,17 +171,19 @@ function readSection(topic: string, section: ArticleSection, app: string) {
         title,
         url: app + articlePath(topic, id),
         text: text.map(whole),
-        ways,
+        ways: ways?.map(({ examples, ...way }) => ({
+            ...way,
+            examples: examples?.map((example) => readExample(example, app))
+        })),
         points: points?.map(whole),
         rules: rules?.map((rule) => ({ ...rule, text: whole(rule.text) })),
-        examples: examples?.map((example) => ({
-            title: example.title,
-            text: example.text,
-            verdict: example.verdict,
-            ...shownBy(example, app),
-            links: example.links
-        }))
+        examples: examples?.map((example) => readExample(example, app))
     };
+}
+
+function readExample(example: ArticleExample, app: string) {
+    const { title, text, verdict, links } = example;
+    return { title, text, verdict, ...shownBy(example, app), links };
 }
 
 /** What's known of an example's robot, when it's a team's. */

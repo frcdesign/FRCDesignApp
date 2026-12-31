@@ -9,6 +9,8 @@ const url = z.url({ protocol: /^https$/ }).max(1000);
 const links = z.array(z.strictObject({ title: line, url })).max(20);
 const some = <T extends z.ZodType>(each: T) => z.array(each).min(1).max(30);
 
+const held = z.strictObject({ name: line, parts: some(line) });
+
 const example = z
     .strictObject({
         title: line,
@@ -25,7 +27,7 @@ const example = z
             .optional(),
         around: z.array(line).max(100).optional(),
         faint: z.array(line).max(30).optional(),
-        held: z.strictObject({ name: line, parts: some(line) }).optional(),
+        held: z.union([held, some(held)]).optional(),
         moves: line.optional(),
         from: z.tuple([z.number(), z.number(), z.number()]).optional(),
         links: links.optional()
@@ -41,7 +43,12 @@ const section = z.strictObject({
     title: line,
     text: some(words),
     ways: some(
-        z.strictObject({ title: line, goodFor: words, costs: words })
+        z.strictObject({
+            title: line,
+            goodFor: words,
+            costs: words,
+            examples: some(example).optional()
+        })
     ).optional(),
     points: some(words).optional(),
     rules: some(
