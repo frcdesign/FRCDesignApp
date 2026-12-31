@@ -3,7 +3,7 @@ import {
     ARTICLES,
     articleFor,
     excerptOf,
-    LESSON_ID
+    LESSON_IDS
 } from "./articles.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
@@ -268,7 +268,9 @@ const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 const OURS: Partial<Record<string, string>> = {
     reefscape: join(EXAMPLES, "robot"),
     "thrifty-elevator": join(EXAMPLES, "elevator"),
-    [LESSON_ID]: join(ROOT, "articles/models", LESSON_ID)
+    ...Object.fromEntries(
+        LESSON_IDS.map((id) => [id, join(ROOT, "articles/models", id)])
+    )
 };
 
 it("has what each article points to, and an article for each check that names one", () => {

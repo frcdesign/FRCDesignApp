@@ -1,0 +1,50 @@
+{
+    "format": 1,
+    "name": "Pivots",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "MAXSpline Pivot": {
+            "assembly": "MAXSpline Pivot.assembly.json",
+            "at": [-18, 0, 0]
+        },
+        "HXL Pivot": {
+            "assembly": "HXL Pivot.assembly.json"
+        },
+        "Driven HXL Pivot": {
+            "assembly": "Driven HXL Pivot.assembly.json",
+            "at": [18, 0, 0]
+        }
+    },
+    "accept": [
+        {
+            "check": "loose-part",
+            "parts": [
+                "MAXSpline Pivot/Base Rail",
+                "MAXSpline Pivot/Left Upright",
+                "MAXSpline Pivot/Left Back Gusset",
+                "MAXSpline Pivot/Left Front Gusset",
+                "MAXSpline Pivot/Right Upright",
+                "MAXSpline Pivot/Right Back Gusset",
+                "MAXSpline Pivot/Right Front Gusset",
+                "MAXSpline Pivot/Arm/Right Plate",
+                "MAXSpline Pivot/Arm/Left Plate",
+                "MAXSpline Pivot/Arm/Arm Tube"
+            ],
+            "why": "Each pivot stands on its own"
+        },
+        {
+            "check": "loose-part",
+            "parts": [
+                "HXL Pivot/Base Rail",
+                "HXL Pivot/Left Upright",
+                "HXL Pivot/Left Back Gusset",
+                "HXL Pivot/Left Front Gusset",
+                "HXL Pivot/Right Upright",
+                "HXL Pivot/Right Back Gusset",
+                "HXL Pivot/Right Front Gusset"
+            ],
+            "why": "Each pivot stands on its own"
+        }
+    ]
+}

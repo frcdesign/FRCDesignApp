@@ -378,7 +378,8 @@ or its motors are strong enough, isn't checked.
   everything. Where that isn't how it's rigged, `ways` lists `clockwise`, `counterclockwise` or `shortest` for each, seen from
   its +Z.
   [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
-  the carriage over the second stage's top pulley, through a clamp on the base, and back under the bottom pulley to another cam.
+  the carriage, around the screw beside it, whose washer clamps the rope, over the second stage's top pulley, through a clamp on the
+  base, and back under the bottom pulley to another screw and cam.
 - A `belt` can have two ends too, such as one clamped to an elevator's carriage: `ends`, `radius`, `ways` and `fixedTo` work as they do for
   a `cable`, with its `size` and `width`. It's drawn flat on each pulley, and listed by its length.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
