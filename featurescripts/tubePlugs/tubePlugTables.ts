@@ -108,7 +108,9 @@ export class Plug {
         readonly appearance: Appearance,
         /** Sold for a thicker wall, with a printed sleeve for this one: the aluminum plug's section, in inches. */
         readonly core?: [number, number],
-        readonly lightened = false
+        readonly lightened = false,
+        /** REV's: half its bottom pocket, width by height, in inches, and whether its corners are notched to clear a Classic MAXTube's. */
+        readonly machined?: { pocket: [number, number]; notched: boolean }
     ) {}
 
     get sleeve(): boolean {
@@ -141,9 +143,10 @@ function wcp(tube: string, wall: string, partNumber: string): [Key, Plug] {
     return [["WCP", tube, wall], new Plug(partNumber, fits(tube, wall, 0.01), ends[tube]!, sides(tube), "LIGHT_GRAY")];
 }
 
-function rev(tube: string, wall: string, partNumber: string, section: [number, number]): [Key, Plug] {
+function rev(tube: string, wall: string, partNumber: string, section: [number, number], pocket: [number, number]): [Key, Plug] {
     const [, width] = TUBES[tube]!;
-    return [["REV", tube, wall], new Plug(partNumber, section, endRow(width), sides(tube), "BLACK")];
+    const machined = { pocket, notched: wall.startsWith("MAXTUBE") };
+    return [["REV", tube, wall], new Plug(partNumber, section, endRow(width), sides(tube), "BLACK", undefined, false, machined)];
 }
 
 function thriftyBot(tube: string, wall: string): [Key, Plug] {
@@ -179,7 +182,7 @@ function lai(tube: string, wall: string, partNumber: string, section: [number, n
 /**
  * Every plug, by (vendor, dimensions, wall). Sources:
  * - WCP: https://docs.wcproducts.com/welcome/system-and-structure/tube-plugs, and its drawing, Web-WCP Tube Plugs
- * - REV: each part's drawing, https://www.revrobotics.com/content/docs/<part number>-DR.pdf
+ * - REV: each part's drawing, https://www.revrobotics.com/content/docs/<part number>-DR.pdf, and its STEP file for its pocket and corners
  * - The Thrifty Bot: https://cdn.shopify.com/s/files/1/0795/8446/1099/files/TTB-0259-61.pdf
  * - Swyft: https://swyftrobotics.com/structure/swyft-tube-endcaps (no drawings; holes from its photos)
  * - SDS: https://www.swervedrivespecialties.com/products/tube-plug (no drawings; laid out as Last Anvil's)
@@ -198,14 +201,14 @@ export const PLUGS = new KeyMap<Key, Plug>(keyOf, [
     wcp("TUBE_2X2", "WALL_3_32", "WCP-2108"),
     wcp("TUBE_2X2", "WALL_1_8", "WCP-2107"),
 
-    rev("TUBE_1X1", "MAXTUBE_CLASSIC", "REV-21-2712", [0.91, 0.91]),
-    rev("TUBE_1X1", "WALL_1_16", "REV-21-3610", [0.87, 0.87]),
-    rev("TUBE_1X1", "WALL_1_8", "REV-21-3611", [0.74, 0.74]),
-    rev("TUBE_2X1", "MAXTUBE_CLASSIC_LIGHT", "REV-21-2711", [1.91, 0.91]),
-    rev("TUBE_2X1", "MAXTUBE_CLASSIC", "REV-21-2710", [1.91, 0.74]),
-    rev("TUBE_2X1", "WALL_1_16", "REV-21-3612", [1.87, 0.87]),
-    rev("TUBE_2X1", "WALL_1_8", "REV-21-3613", [1.74, 0.74]),
-    rev("TUBE_2X1", "WALL_3_16", "REV-21-3616", [1.62, 0.62]),
+    rev("TUBE_1X1", "MAXTUBE_CLASSIC", "REV-21-2712", [0.91, 0.91], [0.255, 0.255]),
+    rev("TUBE_1X1", "WALL_1_16", "REV-21-3610", [0.87, 0.87], [0.255, 0.255]),
+    rev("TUBE_1X1", "WALL_1_8", "REV-21-3611", [0.74, 0.74], [0.255, 0.255]),
+    rev("TUBE_2X1", "MAXTUBE_CLASSIC_LIGHT", "REV-21-2711", [1.91, 0.91], [0.755, 0.255]),
+    rev("TUBE_2X1", "MAXTUBE_CLASSIC", "REV-21-2710", [1.91, 0.74], [0.755, 0.17]),
+    rev("TUBE_2X1", "WALL_1_16", "REV-21-3612", [1.87, 0.87], [0.732, 0.232]),
+    rev("TUBE_2X1", "WALL_1_8", "REV-21-3613", [1.74, 0.74], [0.67, 0.17]),
+    rev("TUBE_2X1", "WALL_3_16", "REV-21-3616", [1.62, 0.62], [0.62, 0.12]),
 
     thriftyBot("TUBE_1X1", "MAXTUBE_CLASSIC"),
     thriftyBot("TUBE_1X1", "WALL_1_16"),
@@ -503,6 +506,7 @@ function plugFields(key: Key, plug: Plug): string {
         vendor: string(company(key)),
         ...(plug.partNumber ? { partNumber: string(plug.partNumber) } : {}),
         ...(plugPage(key, plug) ? { url: string(plugPage(key, plug)!) } : {}),
+        ...(plug.machined ? { pocket: list(plug.machined.pocket.map(number)), notched: String(plug.machined.notched) } : {}),
         ...(plug.core ? { core: list(plug.core.map(inch)) } : {}),
         ...(publishedMass(plug) === undefined ? {} : { mass: `${number(publishedMass(plug)!)} * kilogram` }),
         appearance: string(plug.appearance)
