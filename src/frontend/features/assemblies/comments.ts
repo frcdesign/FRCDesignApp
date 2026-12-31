@@ -47,11 +47,15 @@ export function partsOf(
     parts: readonly ScenePart[],
     names: readonly string[]
 ): ScenePart[] {
-    return parts.filter(({ id, entry }) =>
-        names.some(
-            (name) =>
-                name === id || name === entry || entry.startsWith(`${name}/`)
-        )
+    const named = new Set(names);
+    const isInside = (entry: string) => {
+        for (let i = entry.indexOf("/"); i > 0; i = entry.indexOf("/", i + 1)) {
+            if (named.has(entry.slice(0, i))) return true;
+        }
+        return false;
+    };
+    return parts.filter(
+        ({ id, entry }) => named.has(id) || named.has(entry) || isInside(entry)
     );
 }
 

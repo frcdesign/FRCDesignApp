@@ -20,6 +20,7 @@ import {
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
+import type { TaggedGeometry } from "../../../../../skill/src/assembly/comment.ts";
 import type {
     AssemblyScene,
     SceneAssembly,
@@ -36,6 +37,8 @@ import { assembliesAround, partsInside } from "../assemblies-around";
 import { categoryName } from "../category-name";
 import { formatAmount } from "../format-amount";
 import { formatMass } from "../format-mass";
+import { formatLength } from "../format-length";
+import { useHover } from "../hovering";
 import { gearingOf, travelOf } from "../running";
 import { ViewerWindow } from "./viewer-window";
 
@@ -46,6 +49,8 @@ interface PartDetailsProps {
     scene: AssemblyScene;
     /** At least one. */
     picked: ScenePart[];
+    /** Edges and faces of theirs that are picked. */
+    tagged: readonly TaggedGeometry[];
     onPickAssembly: (assembly: SceneAssembly) => void;
     isHidden: boolean;
     onHide: () => void;
@@ -63,8 +68,18 @@ interface PartDetailsProps {
 
 /** What's picked, one kind of part or several, and what can be done with it. */
 export function PartDetails(props: PartDetailsProps): ReactNode {
-    const { scene, picked, isHidden, onHide, onIsolate } = props;
+    const { scene, picked, tagged, isHidden, onHide, onIsolate } = props;
     const { onComment, menuItems, onPickAssembly, onClose } = props;
+    const hover = useHover();
+    const diameters = tagged.flatMap(({ radius }) =>
+        radius === undefined
+            ? []
+            : [
+                  m.assemblyViewerDiameter({
+                      length: formatLength(2 * radius, scene.units)
+                  })
+              ]
+    );
     const { isTraveling, onTravel } = props;
     const names = [...new Set(picked.map(({ entry }) => entry))];
     const [first] = picked;
@@ -157,6 +172,7 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
                                     component="button"
                                     inherit
                                     onClick={() => onPickAssembly(assembly)}
+                                    {...hover([assembly.id])}
                                 >
                                     {labelOf(assembly.id)}
                                 </Anchor>
@@ -172,6 +188,11 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
             onClose={onClose}
             canSwipe
         >
+            {diameters.length > 0 && (
+                <Text px="sm" pb="sm">
+                    {diameters.join(" · ")}
+                </Text>
+            )}
             {names.length === 1 && <PartFacts scene={scene} part={first} />}
             {picked.length === 1 && (
                 <PartMotion

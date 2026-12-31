@@ -14,6 +14,16 @@
         background-color: var(--mantine-primary-color-light);
         color: var(--mantine-primary-color-light-color);
     }
+
+    /* Closed over something that's picked. */
+    &[data-picked-inside]:not([data-selected]) {
+        box-shadow: inset 3px 0 var(--mantine-primary-color-filled);
+    }
+
+    /* As it's outlined in the drawing, from wherever it's hovered. */
+    &[data-hovered] {
+        background-color: var(--mantine-color-orange-light);
+    }
 }
 
 .caret {
