@@ -35,7 +35,7 @@ const textOf = (article: object) => JSON.stringify(article, null, 4);
 export const ARTICLE_TOOLS = {
     read_article: mcpTool({
         description:
-            "An article on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. Some are on one team's robot: how it's laid out, and what they learned. Your person's teams' own are here too. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
+            "An article from Aster's wiki, on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. Some are on one team's robot: how it's laid out, and what they learned. Your person's teams' own are here too. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
         input: z.object({
             topic: topic.optional(),
             isForEditing: z
@@ -82,7 +82,7 @@ export const ARTICLE_TOOLS = {
         }
     }),
     publish_article: mcpTool({
-        description: `Changes an article at once: one of Aster's own for everyone, for an admin's agent, or a team's own. They can undo it. Read it with isForEditing first. Say what's true of any robot in a section, and what one robot did in an example. Comments on Aster's own are under the robot id "${ARTICLES_ID}", and on a team's under the article's id, each with the topic#section and any words it quotes.`,
+        description: `Changes an article at once: one of Aster's own for everyone, for an admin's agent, or a team's own. They can undo it. Read it with isForEditing first. Say what's true of any robot in a section, and what one robot did in an example. A section's rules, and an example to copy or avoid, have a verdict of do, dont or maybe, which frames them with that word: never tell good from bad by a part's color. Comments on Aster's own are under the robot id "${ARTICLES_ID}", and on a team's under the article's id, each with the topic#section and any words it quotes.`,
         input: z.object({
             topic,
             base: z.int().describe("The version you read"),

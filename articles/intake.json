@@ -27,9 +27,15 @@
                     "costs": "The whole arm goes down to the floor for each game piece, and carries the intake's weight at its end"
                 }
             ],
-            "points": [
-                "In a four bar, keep each link and the one it pushes well away from a straight line. Near one, it jams or can fold the wrong way.",
-                "Check the middle of its travel as well as the ends. The rollers have to clear the bumper all the way."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Check the middle of its travel as well as the ends. The rollers have to clear the bumper all the way."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Let a four bar's link line up with the one it pushes. Near a straight line, it jams or folds the wrong way."
+                }
             ],
             "examples": [
                 {
@@ -177,6 +183,7 @@
                 }
             ],
             "points": [
+                "Which wheels to put on them, and how far to squeeze the game piece, are in [Choosing wheels](/aster/articles/wheels).",
                 "Test it with a real game piece, coming in at every angle and against a wall, before the plates are final."
             ],
             "examples": [
@@ -257,9 +264,14 @@
                     "costs": "It carries the whole load, so its hubs matter. It needs big bearings at the frame, too"
                 }
             ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Give it a solid stop at each end. It can also be where the intake finds its position when it's turned on."
+                }
+            ],
             "points": [
-                "The three below are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio).",
-                "Give it a solid stop at each end. It can also be where the intake finds its position when it's turned on."
+                "The three below are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio)."
             ],
             "examples": [
                 {
@@ -335,7 +347,7 @@
                 "One motor usually turns every roller, by belts or chain from one to the next along a side plate. Keep it close to the pivot, where its weight counts least."
             ],
             "points": [
-                "Aim for rollers whose surface moves at least twice as fast as the robot drives. Otherwise the robot pushes the game piece ahead of it.",
+                "The rollers' surface has to move faster than the robot drives, or it pushes the game piece ahead of it: see [Size and speed](/aster/articles/wheels#size).",
                 "Belts are light and quiet, but one that turns a small pulley or isn't tight skips when the rollers stall.",
                 "Rollers that need to turn opposite ways need gears between them, or a belt with teeth on both sides."
             ],
@@ -412,9 +424,15 @@
                     "costs": "Once it bends, it stays bent"
                 }
             ],
-            "points": [
-                "Put a bar across the front that sticks out past the rollers, so that it hits first and ties the two sides together.",
-                "Let it be pushed back up. With too much gearing, a hit breaks something instead of turning the motor."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Put a bar across the front, out past the rollers, so that it hits first and ties the two sides together."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Gear it so far down that a hit can't push it back up. Then something breaks instead of the motor turning."
+                }
             ],
             "examples": [
                 {

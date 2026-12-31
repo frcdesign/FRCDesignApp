@@ -241,12 +241,6 @@ const JOINT = {
 
 const ROBOTS = join(import.meta.dirname, "../../../robots");
 
-/** The folders of the examples in `scripts/aster-examples.ts`. */
-const OUR_EXAMPLES: Record<string, string | undefined> = {
-    reefscape: "robot",
-    "thrifty-elevator": "elevator"
-};
-
 const partIn = (folder: string, file: string, name: string): boolean => {
     const { parts, runs, energyChains } = JSON.parse(
         readFileSync(join(folder, file), "utf8")
@@ -267,6 +261,15 @@ it("has each library robot's assembly", () => {
     ).filter((path) => !existsSync(path));
     expect(missing).toEqual([]);
 });
+
+const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
+
+/** The robots of ours that articles show, by their id in the app. */
+const OURS: Partial<Record<string, string>> = {
+    reefscape: join(EXAMPLES, "robot"),
+    "thrifty-elevator": join(EXAMPLES, "elevator"),
+    [LESSON_ID]: join(ROOT, "articles/models", LESSON_ID)
+};
 
 it("has what each article points to, and an article for each check that names one", () => {
     for (const [topic, article] of Object.entries(ARTICLES)) {
@@ -289,16 +292,7 @@ it("has what each article points to, and an article for each check that names on
             ];
         });
         const gone = shown.flatMap(({ robot: id, file, parts = [], view }) => {
-            const ours = OUR_EXAMPLES[id];
-            const folder = ours
-                ? join(
-                      ROOT,
-                      "skill/plugin/frcdesign/skills/frc-parts/examples",
-                      ours
-                  )
-                : id === LESSON_ID
-                  ? join(ROOT, "articles/models", id)
-                  : join(ROBOTS, id);
+            const folder = OURS[id] ?? join(ROBOTS, id);
             // A robot's own article can show all of it. Any other picks something out
             if (!parts.length && !view && topic !== id) return [id];
             return parts.filter((part) => !partIn(folder, file!, part));
@@ -1883,8 +1877,6 @@ it("sorts parts by how they're got", () => {
     expect(parts(bill.mockups)).toEqual(["Gearbox"]);
     expect(() => load({ A: { ...box, modified: "Cut" } })).toThrow(/add buy/);
 });
-
-const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 
 it("counts what's in an assembly once for each", () => {
     const example = loader.load(
