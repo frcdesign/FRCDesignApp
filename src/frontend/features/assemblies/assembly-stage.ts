@@ -543,7 +543,7 @@ export class AssemblyStage {
     show(shown: Shown): void {
         const before = this.shown;
         this.shown = shown;
-        for (const { part, object, own } of this.parts) {
+        for (const [i, { part, object, own }] of this.parts.entries()) {
             object.visible =
                 !shown.hidden.has(part.id) &&
                 part.placed[shown.pose] !== undefined;
@@ -564,7 +564,13 @@ export class AssemblyStage {
                         ? this.detail !== "low"
                         : // A see-through face would show where its decals lie
                           !child.userData.isDecal || face === material;
-                child.renderOrder = !isSelected && tint?.isTraced ? 1 : 0;
+                // See-through parts are blended in one order, or they'd change color as they pass each other
+                child.renderOrder =
+                    face === material || isSelected
+                        ? 0
+                        : tint?.isTraced
+                          ? 1
+                          : i / this.parts.length;
             }
         }
         if (shown.isRunning !== before?.isRunning) {
