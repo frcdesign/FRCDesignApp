@@ -14,6 +14,7 @@ import {
     within,
     WORLD
 } from "./frames.ts";
+import { piecesOf, ropeAlong, type RopePath } from "./rope-path.ts";
 import { rotated } from "../../../fs/src/eval/vectors.ts";
 
 /** An entry that moves. How far it has gone is its amount: in its file's units for a slide, and degrees for a turn. */
@@ -82,13 +83,14 @@ export interface StripPath {
 
 /**
  * Where a part goes: along with a joint, as a run around its first two pulleys, as a spring's strip from its coil to its
- * end, or as each link of an energy chain.
+ * end, as each link of an energy chain, or as each piece of a rope around its wheels.
  */
 export type Place =
     | Held
     | { run: [Held, Held] }
     | { strip: [Held, Held]; path: StripPath }
-    | { chain: [Held, Held]; path: ChainPath };
+    | { chain: [Held, Held]; path: ChainPath }
+    | { rope: Held[]; path: RopePath };
 
 /** Where an assembly has been moved to. */
 export interface Position {
@@ -371,10 +373,17 @@ export class Mechanism {
 function heldIn(place: Place): Held[] {
     if ("chain" in place) return [place.chain[1], place.chain[0]];
     if ("strip" in place) return [place.strip[1], place.strip[0]];
+    if ("rope" in place) return place.rope;
     return "run" in place ? place.run : [place];
 }
 
-/** Where a place is once an assembly has moved: one frame, or an energy chain's links'. */
+/** How many pieces are at a place that's drawn as many of one shape. */
+export function piecesIn(place: Place): number | undefined {
+    if ("chain" in place) return place.path.links;
+    return "rope" in place ? piecesOf(place.path) : undefined;
+}
+
+/** Where a place is once an assembly has moved: one frame, or an energy chain's links' or a rope's pieces'. */
 export function framesOf(place: Place, { joints }: Position): Frame[] {
     const heldAt = ({ joint, at }: Held) =>
         joint === undefined || joints[joint] === WORLD
@@ -384,6 +393,7 @@ export function framesOf(place: Place, { joints }: Position): Frame[] {
         const [from, to] = place.chain.map(heldAt);
         return linksAlong(from, to, place.path);
     }
+    if ("rope" in place) return ropeAlong(place.rope.map(heldAt), place.path);
     if ("strip" in place) {
         const { radius, drawn, past } = place.path;
         const [coil, end] = place.strip.map(heldAt);

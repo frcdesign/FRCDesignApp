@@ -178,9 +178,16 @@ function placeKey({ origin, x, y }: Frame): string {
     return `${origin.map(near).join()},${x.map(turned).join()},${y.map(turned).join()}`;
 }
 
+/** What undoes a frame whose X can be stretched, as a rope's pieces' are. */
+function undone(at: Frame): Frame {
+    const size = at.x[0] ** 2 + at.x[1] ** 2 + at.x[2] ** 2;
+    if (Math.abs(size - 1) < 1e-9 || !size) return inverse(at);
+    return inverse({ ...at, x: at.x.map((value) => value / size) as Vec3 });
+}
+
 /** The middle of where two parts run into each other, or undefined where they don't. */
 export function overlap(a: Placed, b: Placed): Vec3 | undefined {
-    const seen = within(inverse(a.at), b.at);
+    const seen = within(undone(a.at), b.at);
     const known = meetingsOf(a.mesh, b.mesh);
     const key = placeKey(seen);
     let found = known.get(key);
@@ -194,7 +201,7 @@ export function overlap(a: Placed, b: Placed): Vec3 | undefined {
 
 /** Whether two parts run into each other: as `overlap`, but done at the first place they do. */
 export function overlaps(a: Placed, b: Placed): boolean {
-    const seen = within(inverse(a.at), b.at);
+    const seen = within(undone(a.at), b.at);
     const known = meetingsOf(a.mesh, b.mesh);
     const key = placeKey(seen);
     let found = known.get(key);
@@ -430,7 +437,7 @@ const RAYS: readonly Vec3[] = [
 export function holds({ mesh, at }: Placed, point: Vec3): boolean {
     const tree = treeOf(mesh);
     if (!tree.order.length) return false;
-    const own = pointFrom(inverse(at), point);
+    const own = pointFrom(undone(at), point);
     const isOut = own.some(
         (value, k) => Math.abs(value - tree.boxes[k]) > tree.boxes[k + 3] + SAME
     );

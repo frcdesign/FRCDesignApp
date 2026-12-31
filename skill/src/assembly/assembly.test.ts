@@ -40,6 +40,7 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
+import { OWN_MOTORS } from "./motors.ts";
 import { fix } from "./fix.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
@@ -4289,6 +4290,18 @@ describe("what drives something", () => {
         expect(moves[0].secondsAtFreeSpeed).toBeCloseTo(100 / 7200, 2);
     });
 
+    it("knows a detailed motor's strength, as a block one's", () => {
+        const detailed = { part: "motors/neo550" };
+        const parts = geared("NEO_550");
+        expect(
+            loads({
+                ...parts,
+                Motor: { ...parts.Motor, ...detailed, choices: {} }
+            })
+        ).toEqual(loads(parts));
+        expect(loads(parts)).toHaveLength(1);
+    });
+
     it("says when its motors can't lift it, or only just", () => {
         expect(loads(geared("NEO_550"))).toMatchObject([
             {
@@ -4836,6 +4849,15 @@ describe("a robot's electronics", () => {
         expect(over({ electrical: "battery" })).toEqual([]);
     });
 
+    it("knows the motor of every detailed one", () => {
+        const detailed = Object.keys(library.parts).filter((id) =>
+            id.startsWith("motors/")
+        );
+        expect(Object.keys(OWN_MOTORS)).toEqual(
+            expect.arrayContaining(detailed)
+        );
+    });
+
     it("has a controller for each motor without its own", () => {
         const parts = {
             ...core,
@@ -5343,7 +5365,7 @@ describe("parts the operations make", () => {
         );
     });
 
-    it("winds a cable's end onto its spool, anywhere along it", () => {
+    it("winds a rope onto its spool, anywhere along it", () => {
         const ended = (z: number) =>
             load(
                 {
@@ -5364,9 +5386,11 @@ describe("parts the operations make", () => {
             );
         const [{ length }] = ended(-0.5).runs;
         const [post, spool] = [0.25, 0.5].map((across) => across / 2 + 0.0625);
+        // The shortest way goes between them
         expect(length / 25.4).toBeCloseTo(
-            (Math.PI / 2) * post + 5 + 2 * Math.PI * spool,
-            2
+            2 * Math.PI * (post + spool) +
+                Math.sqrt(5 ** 2 - (post + spool) ** 2),
+            3
         );
         const checks = (z: number) =>
             check(ended(z)).findings.map((each) => each.check);
@@ -5374,24 +5398,22 @@ describe("parts the operations make", () => {
         expect(checks(2)).toContain("run-fit");
     });
 
-    it("starts a cable's end at a point, and takes it to each point along its way", () => {
-        const at = (x: number, y: number, z: number) => ({
-            at: [x, y, z],
-            zAxis: [0, 0, 1]
+    it("takes a rope through points and around wheels that face different ways", () => {
+        const at = (origin: number[], zAxis = [0, 0, 1]) => ({
+            at: origin,
+            zAxis
         });
-        const ended = (radius: number[]) =>
+        const ended = (run: object) =>
             load(
                 {
                     Base: {
                         ...base,
                         connectors: {
-                            from: at(-0.2, 3, 1),
-                            under: at(0, 0, 0.5)
+                            from: at([0, 5, 1]),
+                            under: at([0.2, 0, 1]),
+                            side: at([5, -0.2, 1.3], [0, 1, 0]),
+                            to: at([5.3, -0.2, 6])
                         }
-                    },
-                    Spool: {
-                        ...roller([5, -5, 0], { diameter: 0.5, length: 2 }),
-                        connectors: { rope: at(0, 0, 1.5) }
                     }
                 },
                 {
@@ -5399,30 +5421,139 @@ describe("parts the operations make", () => {
                         Rope: {
                             type: "cable",
                             diameter: 0.125,
-                            around: ["Base.from", "Base.under", "Spool.rope"],
-                            radius,
-                            ends: true
+                            around: [
+                                "Base.from",
+                                "Base.under",
+                                "Base.side",
+                                "Base.to"
+                            ],
+                            radius: [0, 0.2, 0.3, 0],
+                            ends: true,
+                            ...run
                         }
                     }
                 }
             );
-        const rope = ended([0, 0.2, 0.35]);
-        const [{ length }] = rope.runs;
-        expect(length / 25.4).toBeCloseTo(
-            Math.hypot(0.2, 3, 0.5) +
-                (Math.PI / 2) * 0.2 +
-                Math.hypot(5, 1) +
-                2 * Math.PI * 0.35,
-            3
-        );
-        const { parts } = describeAssembly(rope, "start", "Rope") as {
-            parts: { boundsMm: number[][] }[];
+        const inches = (run: object = {}) => ended(run).runs[0].length / 25.4;
+        // Straight down, a quarter turn, across, a quarter turn the other way about, and up
+        const shortest = 5 + 4.8 + 4.7 + (Math.PI / 2) * (0.2 + 0.3);
+        expect(inches()).toBeCloseTo(shortest, 3);
+        expect(
+            inches({
+                ways: ["shortest", "clockwise", "shortest", "shortest"]
+            })
+        ).toBeGreaterThan(shortest + 0.5);
+        const { parts } = describeAssembly(ended({}), "start", "Rope") as {
+            parts: { massGrams: number; boundsMm: number[][] }[];
         };
+        expect(parts).toHaveLength(1);
         expect(parts[0].boundsMm.map(([, , z]) => z / 25.4)).toEqual([
-            expect.closeTo(0.5 - 0.0625, 2),
-            expect.closeTo(1.5 + 0.0625, 2)
+            expect.closeTo(1 - 0.0625, 2),
+            expect.closeTo(6, 2)
         ]);
-        expect(() => ended([0, 0.2])).toThrow(/2 radiuses/);
+        expect(parts[0].massGrams).toBeCloseTo(
+            Math.PI * (0.0625 * 25.4) ** 2 * shortest * 25.4 * 0.00073,
+            0
+        );
+        expect(() => ended({ radius: [0, 0.2] })).toThrow(/2 radiuses/);
+        expect(() => ended({ ways: ["shortest", "shortest"] })).toThrow(
+            /2 ways/
+        );
+    });
+
+    describe("a cascade elevator's rope", () => {
+        /** From the carriage over the stage's pulley, down through a clamp that doesn't move, and back under to the carriage. */
+        const cascade = (ratio: number) => {
+            const slides = { type: "slide", axis: "y" };
+            return load(
+                {
+                    Base: {
+                        ...base,
+                        connectors: { clamp: { at: [1, 11, 0.5] } }
+                    },
+                    Stage: {
+                        shape: "box",
+                        size: [0.1, 10, 0.1],
+                        at: [0, 5, -3],
+                        material: "aluminum",
+                        connectors: {
+                            high: { at: [0, 5, 3.5] },
+                            low: { at: [0, -5, 3.5] }
+                        },
+                        moves: slides
+                    },
+                    Carriage: {
+                        shape: "box",
+                        size: [0.1, 1, 0.1],
+                        at: [-1, 1.5, -1],
+                        material: "aluminum",
+                        connectors: {
+                            top: { at: [0, 0.5, 1.5] },
+                            bottom: { at: [0, -0.5, 1.5] }
+                        },
+                        moves: {
+                            ...slides,
+                            follows: { part: "Stage", ratio }
+                        }
+                    }
+                },
+                {
+                    poses: { Up: { Stage: 3 } },
+                    runs: {
+                        Rope: {
+                            type: "cable",
+                            diameter: 0.125,
+                            around: [
+                                "Carriage.top",
+                                "Stage.high",
+                                "Base.clamp",
+                                "Stage.low",
+                                "Carriage.bottom"
+                            ],
+                            radius: [0, 1, 0, 1, 0],
+                            ends: true,
+                            fixedTo: ["Base"]
+                        }
+                    }
+                }
+            );
+        };
+
+        it("keeps its length as the carriage goes twice as far, and is drawn where it goes", () => {
+            const assembly = cascade(2);
+            expect(
+                allOf(assembly).filter(
+                    (finding) => finding.check === "rope-length"
+                )
+            ).toEqual([]);
+            const topOf = (pose: string) => {
+                const { parts } = describeAssembly(assembly, pose, "Rope") as {
+                    parts: { boundsMm: number[][] }[];
+                };
+                return parts[0].boundsMm.map(([, y]) => y / 25.4);
+            };
+            expect(topOf("start")).toEqual([
+                expect.closeTo(-1.0625, 2),
+                expect.closeTo(11.0625, 2)
+            ]);
+            expect(topOf("Up")).toEqual([
+                expect.closeTo(1.9375, 2),
+                expect.closeTo(14.0625, 2)
+            ]);
+        });
+
+        it("finds one that would have to stretch", () => {
+            const found = allOf(cascade(1)).filter(
+                (finding) => finding.check === "rope-length"
+            );
+            expect(found).toEqual([
+                expect.objectContaining({
+                    pose: "Up",
+                    message:
+                        "Part of Rope, between its clamps, would have to get 3 in longer in Up."
+                })
+            ]);
+        });
     });
 
     it("joins a chain to the inline tensioner in it, which goes near one end", () => {
@@ -6929,6 +7060,42 @@ describe("a STEP file of a whole assembly", () => {
             .map(String)
             .sort();
     };
+
+    it("writes a rope as one part, as long as it is in that pose", () => {
+        const path = saveAs(
+            "Roped",
+            {
+                Post: Plate,
+                Slider: {
+                    ...Plate,
+                    at: [0, 5, 0],
+                    moves: { type: "slide", axis: "y" }
+                }
+            },
+            {
+                poses: { Out: { Slider: 3 } },
+                runs: {
+                    Rope: {
+                        type: "cable",
+                        diameter: 0.125,
+                        around: ["Post", "Slider"],
+                        radius: [0, 0.5],
+                        ends: true
+                    }
+                }
+            }
+        );
+        const tall = (pose: string) => {
+            const { file, parts, notToLength } = exported(path, pose);
+            expect(parts).toBe(3);
+            expect(notToLength).toBeUndefined();
+            imported(file, `Roped ${pose}`);
+            const text = readFileSync(file, "utf8");
+            expect(text).toContain("Rope");
+            return text;
+        };
+        expect(tall("Out")).not.toBe(tall("start"));
+    });
 
     it("comes back as it was, with the library's parts", async () => {
         saveAs("Side", {

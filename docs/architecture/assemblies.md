@@ -145,6 +145,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An energy chain is laid out, not simulated**: straight, half a turn, and
   straight, between ends that slide past each other. One that twists or goes to
   an arm isn't drawn.
+- **A rope is many copies of one short piece**, each placed and stretched along X (`rope-path.ts`), so the viewer can draw it
+  again as it moves with no geometry kernel. Its pieces share its id. Frames can therefore have an X that isn't a unit long. A
+  STEP file can't stretch a part, so an export builds the rope whole.
 - **Energy chains are a list in the code** (`energy-chain-stock.ts`), not a part set. Nobody needs one in Onshape, and a
   link's shape follows from its sizes. An imported one is only named where its size is one that's sold, and is never
   swapped by itself, since what its ends are on isn't in a STEP file.

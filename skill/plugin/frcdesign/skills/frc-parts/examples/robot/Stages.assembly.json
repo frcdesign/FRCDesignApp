@@ -1,0 +1,313 @@
+{
+    "format": 1,
+    "name": "Stages",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Base Stage": {
+            "assembly": "../elevator/Base Stage.assembly.json"
+        },
+        "Second Stage": {
+            "assembly": "../elevator/Second Stage.assembly.json",
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "range": [0, 27.5]
+            }
+        },
+        "Carriage": {
+            "assembly": "Carriage.assembly.json",
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "follows": {
+                    "part": "Second Stage",
+                    "ratio": 2
+                }
+            }
+        },
+        "Left Chain Tensioner": {
+            "part": "tensioners/tensioner",
+            "choices": {
+                "vendor": "THRIFTYBOT"
+            },
+            "at": [-5.27, -3.6283, 32],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Chain Tensioner": {
+            "part": "tensioners/tensioner",
+            "choices": {
+                "vendor": "THRIFTYBOT"
+            },
+            "at": [5.27, -3.6283, 32],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Chain Mount": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": [
+                [-1.25, -0.95],
+                [1.25, -0.95],
+                [1.25, 0.95],
+                [-1.25, 0.95]
+            ],
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-1, -0.5],
+                        [1, -0.5],
+                        [-1, 0.5],
+                        [1, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "connectors": {
+                "chain": {
+                    "at": [-0.1, 0, 0.5453],
+                    "zAxis": [0, -1, 0]
+                }
+            },
+            "at": [0, -3.375, 34.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Chain Mount Rail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Chain Mount.rail"
+        },
+        "Chain Mount Rail Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Base Stage/Crossbar.left1#12",
+                "Base Stage/Crossbar.left1#16",
+                "Base Stage/Crossbar.left3#12",
+                "Base Stage/Crossbar.left3#16"
+            ]
+        }
+    },
+    "poses": {
+        "Halfway": {
+            "Second Stage": 13.75
+        },
+        "Service": {
+            "Second Stage": 18.97
+        },
+        "Up": {
+            "Second Stage": 27.5
+        }
+    },
+    "runs": {
+        "Left Chain": {
+            "type": "chain",
+            "around": [
+                "Base Stage/Left Bottom Sprocket",
+                "Base Stage/Left Top Sprocket"
+            ],
+            "tensioner": "Left Chain Tensioner",
+            "fixedTo": ["Second Stage/Left Chain Attachment"]
+        },
+        "Left Cable": {
+            "type": "cable",
+            "around": [
+                "Carriage/Left Top Cable Cam.rope",
+                "Carriage/Left Top Cable Screw.rope",
+                "Second Stage/Top Pulleys/Left Pulley",
+                "Base Stage/Left Clamp Base.rope",
+                "Second Stage/Bottom Pulleys/Left Pulley",
+                "Carriage/Left Bottom Cable Screw.rope",
+                "Carriage/Left Bottom Cable Cam.rope"
+            ],
+            "ends": true,
+            "ways": [
+                "shortest",
+                "clockwise",
+                "shortest",
+                "shortest",
+                "shortest",
+                "clockwise",
+                "shortest"
+            ],
+            "diameter": 0.1575,
+            "radius": [0.524, 0.1738, 0.4766, 0, 0.4766, 0.1738, 0.524],
+            "tensioner": "Carriage/Left Top Cable Cam",
+            "fixedTo": [
+                "Base Stage/Left Clamp Base",
+                "Base Stage/Left Clamp Top",
+                "Carriage/Cable Washers"
+            ],
+            "buy": {
+                "name": "25 FT Dyneema Cable 4mm Diameter",
+                "vendor": "The Thrifty Bot",
+                "partNumber": "TTB-0056",
+                "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+            }
+        },
+        "Right Chain": {
+            "type": "chain",
+            "around": [
+                "Base Stage/Right Bottom Sprocket",
+                "Base Stage/Right Top Sprocket"
+            ],
+            "tensioner": "Right Chain Tensioner",
+            "fixedTo": ["Second Stage/Right Chain Attachment"]
+        },
+        "Right Cable": {
+            "type": "cable",
+            "around": [
+                "Carriage/Right Top Cable Cam.rope",
+                "Carriage/Right Top Cable Screw.rope",
+                "Second Stage/Top Pulleys/Right Pulley",
+                "Base Stage/Right Clamp Base.rope",
+                "Second Stage/Bottom Pulleys/Right Pulley",
+                "Carriage/Right Bottom Cable Screw.rope",
+                "Carriage/Right Bottom Cable Cam.rope"
+            ],
+            "ends": true,
+            "ways": [
+                "shortest",
+                "counterclockwise",
+                "shortest",
+                "shortest",
+                "shortest",
+                "counterclockwise",
+                "shortest"
+            ],
+            "diameter": 0.1575,
+            "radius": [0.524, 0.1738, 0.4766, 0, 0.4766, 0.1738, 0.524],
+            "tensioner": "Carriage/Right Top Cable Cam",
+            "fixedTo": [
+                "Base Stage/Right Clamp Base",
+                "Base Stage/Right Clamp Top",
+                "Carriage/Cable Washers"
+            ],
+            "buy": {
+                "name": "25 FT Dyneema Cable 4mm Diameter",
+                "vendor": "The Thrifty Bot",
+                "partNumber": "TTB-0056",
+                "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+            }
+        },
+        "Spring Strip": {
+            "type": "spring",
+            "around": ["Second Stage/Spring", "Carriage/Spring Screw"],
+            "fixedTo": ["Carriage/Spring Spacer"]
+        }
+    },
+    "energyChains": {
+        "Energy Chain": {
+            "from": "Chain Mount.chain",
+            "to": "Carriage/Chain Mount.chain",
+            "links": 41,
+            "partNumber": "E06-20-028-0"
+        }
+    },
+    "accept": [
+        {
+            "check": "loose-part",
+            "parts": [
+                "Second Stage/Bottom Rail",
+                "Second Stage/Top Rail",
+                "Second Stage/Left Upright",
+                "Second Stage/Right Upright",
+                "Second Stage/Bottom Pulleys/Plate",
+                "Second Stage/Bottom Pulleys/Front Plate",
+                "Second Stage/Top Pulleys/Plate",
+                "Second Stage/Top Pulleys/Front Plate"
+            ],
+            "why": "It rides on the bearing blocks, and the chains hold it up"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Block Screws", "Second Stage/Left Upright"],
+            "why": "They go in before the stages go together",
+            "state": "591b124c"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Block Screws", "Second Stage/Right Upright"],
+            "why": "They go in before the stages go together",
+            "state": "45911197"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Block Bolts", "Second Stage/Left Upright"],
+            "why": "They go in before the stages go together",
+            "state": "93c7bd58"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Carriage/Block Bolts", "Second Stage/Right Upright"],
+            "why": "They go in before the stages go together",
+            "state": "7313048e"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Side Plate Screws",
+                "Second Stage/Left Upright"
+            ],
+            "why": "They go in before the stages go together",
+            "state": "0c8c9234"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Carriage/Side Plate Screws",
+                "Second Stage/Right Upright"
+            ],
+            "why": "They go in before the stages go together",
+            "state": "2f43fd85"
+        },
+        {
+            "check": "loose-plug",
+            "parts": ["Base Stage/Left Rail Plug", "Base Stage/Bottom Rail"],
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
+        },
+        {
+            "check": "loose-plug",
+            "parts": ["Base Stage/Right Rail Plug", "Base Stage/Bottom Rail"],
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
+        },
+        {
+            "check": "crush-block",
+            "parts": [
+                "Chain Mount Rail Screws#1",
+                "Chain Mount Rail Screws#3",
+                "Base Stage/Left Crossbar End Block",
+                "Base Stage/Crossbar"
+            ],
+            "why": "The chain mount's plate spreads the load, and it only holds an energy chain, so its nuts are just snug",
+            "state": "7c9b347b"
+        },
+        {
+            "check": "crush-block",
+            "parts": [
+                "Chain Mount Rail Screws#2",
+                "Chain Mount Rail Screws#4",
+                "Base Stage/Right Crossbar End Block",
+                "Base Stage/Crossbar"
+            ],
+            "why": "The chain mount's plate spreads the load, and it only holds an energy chain, so its nuts are just snug",
+            "state": "36ad8a45"
+        }
+    ]
+}

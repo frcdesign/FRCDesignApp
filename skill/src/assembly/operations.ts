@@ -6,6 +6,8 @@ import {
 } from "../../../fs/src/eval/index.ts";
 import type { Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
+import { norm, sub, type Vec3 } from "./frames.ts";
+import { type RopeLay, startOf } from "./rope-path.ts";
 
 /** The FeatureScript these call, from the repo root. */
 export const OPERATIONS = "featurescripts/operations/robotOperations.fs";
@@ -363,12 +365,40 @@ export class Operations {
         );
     }
 
-    /** A cable's end, as `opRobotCableEnd` winds it onto the last of its wheels. */
-    cableEnd(pulleys: readonly Pulley[], diameterMm: number): Made {
+    /** A millimeter of rope along X from the origin, to stretch to each piece's length. */
+    ropePiece(diameterMm: number): Made {
         return this.build(
-            `opRobotCableEnd(context, makeId("cable"), { "plane" : XY_PLANE, "pulleys" : ${pulleysOf(pulleys)},
-                "diameter" : ${mm(diameterMm)} })`
+            `fCylinder(context, makeId("rope"), { "bottomCenter" : vector(0, 0, 0) * millimeter,
+                "topCenter" : vector(1, 0, 0) * millimeter, "radius" : ${mm(diameterMm / 2)} })`
         );
+    }
+
+    /** A whole rope as it lies: each straight part, and each bend. */
+    rope({ bends, strands }: RopeLay, diameterMm: number): Made {
+        const radius = mm(diameterMm / 2);
+        const straight = strands
+            .filter(([from, to]) => norm(sub(to, from)) > 0.01)
+            .map(
+                ([from, to], i) =>
+                    `fCylinder(context, makeId("strand${i}"), { "bottomCenter" : ${point(from)},
+                        "topCenter" : ${point(to)}, "radius" : ${radius} })`
+            );
+        const bent = bends
+            .filter(({ turn }) => Math.abs(turn) > 1e-3)
+            .map((bend, i) => {
+                const { from, along, axis } = startOf(bend);
+                const sketch = `makeId("sketch${i}")`;
+                return `(function()
+                {
+                    const profile = newSketchOnPlane(context, ${sketch}, { "sketchPlane" : plane(${point(from)}, vector(${along.join(", ")})) });
+                    skCircle(profile, "rope", { "center" : vector(0, 0) * millimeter, "radius" : ${radius} });
+                    skSolve(profile);
+                    opRevolve(context, makeId("bend${i}"), { "entities" : qSketchRegion(${sketch}),
+                        "axis" : line(${point(bend.at.origin)}, vector(${axis.join(", ")})), "angleForward" : ${Math.abs(bend.turn)} * radian });
+                    opDeleteBodies(context, makeId("done${i}"), { "entities" : qCreatedBy(${sketch}, EntityType.BODY) });
+                })()`;
+            });
+        return this.build(...straight, ...bent);
     }
 
     /** A flat strip along X from the origin, half its width either side of the XY plane. */
@@ -557,6 +587,7 @@ function pocketFor(id: string, partNumber?: string): string[] {
 }
 
 const mm = (value: number) => `${value} * millimeter`;
+const point = (at: Vec3) => `vector(${at.join(", ")}) * millimeter`;
 const vector = ([x, y]: Point) => `vector(${x}, ${y}) * millimeter`;
 const pulleysOf = (pulleys: readonly Pulley[]) =>
     `[${pulleys.map(({ center, radius, height = 0 }) => `{ "center" : ${vector(center)}, "radius" : ${mm(radius)}, "height" : ${mm(height)} }`).join(", ")}]`;
