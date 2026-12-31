@@ -1,0 +1,447 @@
+{
+    "version": 1,
+    "title": "Belts and chain",
+    "intro": "Belts and chain carry a motor's turning to somewhere gears can't reach. Belts are light and need little care, but skip when they're overloaded. Chain takes far more, but gets longer as it wears, so plan how you'll tighten it before you cut a plate.",
+    "sections": [
+        {
+            "id": "ways",
+            "title": "Belt, chain or gears",
+            "text": [
+                "Start from the hardest hit it takes, not the usual load. A roller turns against almost nothing. A wrist that stops suddenly with a game piece in it pulls many times harder than it does to hold still.",
+                "What pulls on a belt or chain is the turning force divided by the sprocket's radius. Twice as big a sprocket halves the pull, and has twice the teeth to share it."
+            ],
+            "ways": [
+                {
+                    "title": "Belt, 5 mm HTD",
+                    "goodFor": "Rollers, flywheels and light joints. It's quiet and light, runs fast, and hardly gets longer",
+                    "costs": "It skips when a hit is too hard for it, most of all on small pulleys. It comes in set lengths, and a closed loop only goes on over the end of a shaft"
+                },
+                {
+                    "title": "Belt, 3 mm GT2",
+                    "goodFor": "First stages, flywheels and encoders. Its smaller teeth fit smaller pulleys",
+                    "costs": "It carries less than 5 mm HTD"
+                },
+                {
+                    "title": "Chain, #25",
+                    "goodFor": "Most arms, wrists and elevators. It can be any length, and it opens anywhere",
+                    "costs": "It wears longer and has some slop, so it needs a way to be tightened"
+                },
+                {
+                    "title": "Chain, #35",
+                    "goodFor": "Heavy arms and climbers. It's rated for almost three times what #25 is: 419 lb against 154 lb",
+                    "costs": "More than twice the weight, and bigger sprockets for the same teeth"
+                },
+                {
+                    "title": "Gears",
+                    "goodFor": "Shafts close together, with little slop and nothing to tighten",
+                    "costs": "They only reach as far as they're big, and their spacing has to be right. See [Designing a gearbox](/aster/articles/gearbox)"
+                }
+            ],
+            "points": [
+                "A wider belt carries more. If a 9 mm one skips, try 15 mm or a bigger small pulley before you change to chain.",
+                "Leave room for chain while you're still on belts. The sprockets, their guards and a tensioner all take more of it."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: a wrist that outgrew belts",
+                    "text": "Its first version had two 15 mm belts, which skipped often in practice when the wrist stopped with an algae in it. They changed to two #25 chains side by side. Those skipped a few times too, while the sprockets had cut-down teeth to fit where the belts had been. Full teeth fixed it.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Wrist/Wrist Chain 1",
+                            "Wrist/Wrist Chain 2",
+                            "Wrist/Wrist Chain 3",
+                            "Wrist/First Stage Sprocket",
+                            "Inner Stage/Left Wrist Sprocket",
+                            "Inner Stage/Right Wrist Sprocket"
+                        ]
+                    },
+                    "around": [
+                        "Wrist/First Stage Shaft",
+                        "Wrist/Second Stage Shaft",
+                        "Wrist/Left Gearbox Plate"
+                    ]
+                },
+                {
+                    "title": "FRC 2910, 2025: the belt they kept",
+                    "text": "The roller that holds algae never skipped, as its pulleys had been sized for a belt from the start. It stayed a belt when the rest of the intake changed.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Wrist.assembly.json",
+                        "parts": ["Belt", "15t Pulley", "Roller Pulley"]
+                    },
+                    "around": []
+                }
+            ]
+        },
+        {
+            "id": "spacing",
+            "title": "Spacing the shafts",
+            "text": [
+                "Pick the belt or the number of links first. That, with the two pulleys or sprockets, sets how far apart the shafts go. Work it out with a calculator, and never by dragging a shaft until it looks tight.",
+                "Both only come in steps. Between two pulleys of the same size, the next belt tooth moves a shaft 2.5 mm. Two more links move one 1/4 in with #25 chain, and 3/8 in with #35."
+            ],
+            "points": [
+                "Do look up which belts are sold before you place the shafts.",
+                "Do use an even number of links. An odd one needs a half link, which is weaker.",
+                "Do keep at least 6 of the small pulley's teeth in the belt, and chain at least a third of the way around its small sprocket. With less, they skip.",
+                "Do try the spacing on scrap plate if it'll have no tensioner. Teams often space chain 0.01 to 0.02 in farther than the math says, as new chain is a little loose, but they don't agree on how much.",
+                "Don't make a belt tighter than the math says. For rollers, WCP suggests shafts 0.015 to 0.020 in closer.",
+                "For anything modeled in Aster, your AI agent can list the spacing for each belt or chain with `assembly gearing`."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1678, 2022: rollers placed by their belts",
+                    "text": "Each roller is 154.99 mm from the next, which suits a 90 tooth belt between 28 tooth pulleys. Nothing tightens them.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Rollers/Left Outer Belt",
+                            "Rollers/Right Outer Belt",
+                            "Rollers/28t Pulley",
+                            "Rollers/28t Pulley 2",
+                            "Rollers/28t Pulley 3",
+                            "Rollers/28t Pulley 4"
+                        ]
+                    },
+                    "around": ["Rollers"]
+                },
+                {
+                    "title": "FRC 1678, 2023: spaced for 72 links",
+                    "text": "The arm's last chain has no tensioner. The math puts its shafts 6.848 in apart for 72 links of #35, and they used 6.854 in.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Left Arm Chain",
+                            "Right Arm Chain",
+                            "Base/Right 12t Sprocket",
+                            "Base/Left 12t Sprocket",
+                            "Outer Stage/Left 54t Sprocket",
+                            "Outer Stage/Right 54t Sprocket"
+                        ]
+                    },
+                    "around": [
+                        "Base/Left Output Shaft",
+                        "Base/Right Output Shaft"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "slack",
+            "title": "Taking up a chain's slack",
+            "text": [
+                "Chain doesn't really stretch. Its pins and the bushings around them wear, so each link ends up a little longer. New chain settles in the first few hours, then wears slowly.",
+                "It adds up: when a loop of 72 #35 links is 1% longer, its sprockets have to be 0.14 in farther apart to be tight again. So decide how much each chain's slack matters. On a roller it hardly does. On an arm, it's how far the end flops: 1/16 in of slack at a 6 in sprocket is over 1/2 in at the end of a 30 in arm."
+            ],
+            "ways": [
+                {
+                    "title": "None, with sprockets spaced for the links",
+                    "goodFor": "Short chains and rollers. There's nothing to come loose",
+                    "costs": "Nothing takes up its wear, so you change the chain instead. The plates have to be cut accurately"
+                },
+                {
+                    "title": "An idler that slides in slots",
+                    "goodFor": "Almost any chain, with parts you already have",
+                    "costs": "Only its screws' grip holds it. It also has to stay straight as it's tightened"
+                },
+                {
+                    "title": "An idler or shaft on a cam",
+                    "goodFor": "Small, exact changes with one wrench, even after it's together",
+                    "costs": "It moves less than a slot does, and has to be locked"
+                },
+                {
+                    "title": "A tensioner that's part of the chain",
+                    "goodFor": "Elevators, and arms that turn less than once. It needs no room on the plates",
+                    "costs": "It can't go around a sprocket, so it needs a straight stretch as long as its whole travel"
+                },
+                {
+                    "title": "Moving a sprocket's whole shaft",
+                    "goodFor": "Heavy loads. No idler is added to wear or break",
+                    "costs": "What drives that shaft has to move with it. Swing it around the shaft before it, or a gear's spacing changes too"
+                }
+            ],
+            "points": [
+                "Do press on the chain from outside the loop, near the small sprocket. It then goes further around both sprockets. From inside, it touches fewer teeth.",
+                "Do push the idler with a screw, then clamp it. Pulling it by hand while someone tightens a bolt never gets it tight.",
+                "Do push both ends of its shaft the same, or it tilts and the chain climbs off.",
+                "Do leave enough travel to take up two links. When the tensioner runs out, you can then take two out and start again.",
+                "Do put it where a tool reaches with the robot together. You'll use it between matches.",
+                "Don't count on a spring for a joint that pulls both ways, such as an arm. When it turns back, the tight side becomes the loose one, and the spring gives.",
+                "Don't hold an idler on one end only, unless its bolt is thick and short."
+            ],
+            "examples": [
+                {
+                    "title": "Do: press from outside",
+                    "text": "The idler pushes in on the chain, so it goes further around the small sprocket. More teeth share the pull.",
+                    "model": {
+                        "robot": "drive-lessons",
+                        "file": "Idler Outside.assembly.json",
+                        "parts": ["Chain", "Idler"]
+                    },
+                    "around": [
+                        "Small Sprocket",
+                        "Large Sprocket",
+                        "Small Shaft",
+                        "Large Shaft",
+                        "Bearings",
+                        "Plate"
+                    ]
+                },
+                {
+                    "title": "Maybe: push from inside",
+                    "text": "It gets just as tight, but the chain leaves the small sprocket sooner. That's fine where there's no room outside and the load is light. Count the teeth it still touches.",
+                    "model": {
+                        "robot": "drive-lessons",
+                        "file": "Idler Inside.assembly.json",
+                        "parts": ["Chain", "Idler"]
+                    },
+                    "around": [
+                        "Small Sprocket",
+                        "Large Sprocket",
+                        "Small Shaft",
+                        "Large Shaft",
+                        "Bearings",
+                        "Plate"
+                    ]
+                },
+                {
+                    "title": "FRC 2910, 2025: three chains, one shaft, two cams",
+                    "text": "A cam at each end pushes one shaft of idlers into all three of the wrist's chains. That works because all three have the same links and the same sprockets, 12 teeth to 38, so they loosen together. The shaft is thick, as a thinner one could bend and let them go slack.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Wrist.assembly.json",
+                        "parts": [
+                            "Left Tensioner Cam",
+                            "Right Tensioner Cam",
+                            "12t Sprocket 2",
+                            "12t Sprocket 3",
+                            "12t Sprocket 4",
+                            "Wrist Chain 1",
+                            "Wrist Chain 2",
+                            "Wrist Chain 3"
+                        ]
+                    },
+                    "around": [
+                        "Left Gearbox Plate",
+                        "Right Gearbox Plate",
+                        "First Stage Sprocket"
+                    ]
+                },
+                {
+                    "title": "FRC 2910, 2025: a shaft that swings",
+                    "text": "The arm's 9 tooth sprocket is on plates that swing around the shaft before it, so the gears' spacing never changes. Two long screws on each side pull them toward a fixed shaft, which tightens the #35 chain. Their 2023 arm did the same.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Left Outer Swing Plate",
+                            "Left Inner Swing Plate",
+                            "Left Swing Block",
+                            "Left Chain Tension Block",
+                            "Right Outer Swing Plate",
+                            "Right Inner Swing Plate",
+                            "Right Swing Block",
+                            "Right Chain Tension Block",
+                            "9t Sprocket"
+                        ]
+                    },
+                    "around": [
+                        "Pivot Chain",
+                        "60t Gear 2",
+                        "16t Gear",
+                        "Pivot Output Shaft",
+                        "Swing Shaft",
+                        "Front Cross Shaft",
+                        "Socket Head Screw 3",
+                        "Socket Head Screw 4",
+                        "Socket Head Screw 5",
+                        "Socket Head Screw 6"
+                    ],
+                    "links": [
+                        {
+                            "title": "2910's 2023 CAD and tech binder",
+                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2023/436653"
+                        },
+                        {
+                            "title": "FRCDesign.org's writeup of that arm",
+                            "url": "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
+                        }
+                    ]
+                },
+                {
+                    "title": "FRC 1678, 2023: two bearings as an idler",
+                    "text": "Two flanged bearings sit side by side on one standoff, with their flanges outward to keep the chain between them. The standoff slides in slots 1.5 in long in both plates.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Inner Stage/Round Bearing",
+                            "Inner Stage/Round Bearing 2",
+                            "Inner Stage/Idler Standoff",
+                            "Inner Stage/Idler Spacer"
+                        ]
+                    },
+                    "around": [
+                        "Wrist Chain",
+                        "Inner Stage/24t Sprocket",
+                        "Inner Stage/Left Gearbox Plate"
+                    ]
+                },
+                {
+                    "title": "FRC 1778, 2025: an idler on a cam",
+                    "text": "A 16 tooth idler pushes out on the arm's #25 chain from inside the loop, just past the small sprocket. Turning its cam moves it.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": ["Carriage/Chain Cam", "Carriage/Chain Idler"]
+                    },
+                    "around": [
+                        "Arm Chain",
+                        "Carriage/12t Sprocket",
+                        "Carriage/Pivot Sprocket Shaft",
+                        "Arm/54t Sprocket"
+                    ]
+                },
+                {
+                    "title": "FRC 2910, 2025: a tensioner in the chain",
+                    "text": "Each of the arm's extension chains is in two pieces, joined by a clamp inside the arm and a tensioner on top. The arm goes together with the chain already in it, and the loop is closed from outside.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Energy Chain Pulley/Front Left Chain Tab",
+                            "Energy Chain Pulley/Rear Left Chain Tab",
+                            "Energy Chain Pulley/Front Right Chain Tab",
+                            "Energy Chain Pulley/Rear Right Chain Tab",
+                            "Left Extension Chain",
+                            "Right Extension Chain"
+                        ]
+                    },
+                    "around": [
+                        "Outer Stage/Front Left 16t Sprocket",
+                        "Outer Stage/Back Left 16t Sprocket",
+                        "Outer Stage/Front Right 16t Sprocket",
+                        "Outer Stage/Back Right 16t Sprocket",
+                        "Middle Stage/Left Chain Clamp Block",
+                        "Middle Stage/Right Chain Clamp Block"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "tight",
+            "title": "How tight is right",
+            "text": [
+                "Hold one sprocket still and push the middle of a straight stretch from side to side. Chain makers want it to move 4 to 6% of the stretch's length in all, but only about 2% for a chain that pulls both ways, as an arm's does. That's 1/4 in for a 12 in stretch.",
+                "Tighter isn't better. A chain as tight as a string bends shafts, wears its bearings and wastes power."
+            ],
+            "points": [
+                "Do turn it through its whole travel, and set it where it's tightest. Sprockets are never perfectly round or centered.",
+                "Do check it after the first few hours, then before each event. New chain loosens the most.",
+                "Do measure worn chain. 48 links of #25, or 32 of #35, are 12 in when new. Change it by 12-3/16 in where nothing adjusts, and before 12-3/8 in anywhere.",
+                "Clicking, or jumping under load, means it's too loose. Hard to turn by hand, or humming, means it's too tight."
+            ]
+        },
+        {
+            "id": "belts",
+            "title": "Tightening a belt",
+            "text": [
+                "A belt on the right spacing usually needs nothing. Its cords hardly get longer, and it grips with its teeth, so it only has to be snug. Too tight wears it and its bearings out sooner."
+            ],
+            "points": [
+                "Do add an idler when the belt is long, goes around more than two pulleys, or touches too few teeth of one.",
+                "Do put a smooth idler on the belt's back. Inside the loop, use one with teeth, or a large one.",
+                "Do slide the motor in slots if it's the last thing to go on. It's the simplest tensioner there is.",
+                "For belts with two ends, see [how elevators tighten them](/aster/articles/elevator#tension)."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1678, 2022: an idler between two motors",
+                    "text": "One belt runs from two motors up to the flywheel. Between the motors, an idler pushes its back, so that it goes about halfway around each pulley. The idler's screw is in a slot 1.6 in long, which also tightens the belt.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Idler Block",
+                            "Long Idler Spacer",
+                            "Short Idler Spacer",
+                            "24t Pulley 2",
+                            "24t Pulley 3"
+                        ]
+                    },
+                    "around": [
+                        "Flywheel Belt",
+                        "24t Pulley",
+                        "Flywheel Motor",
+                        "Flywheel Motor 2"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "staying-on",
+            "title": "Keeping it on",
+            "text": [
+                "A chain comes off when its sprockets don't line up, when it's loose, or when something bends. Look for those before you add a guard."
+            ],
+            "points": [
+                "Do line sprockets up with a straightedge. Within 1/16 in over a 15 in stretch is close enough.",
+                "Do hold each shaft on both sides of its sprocket. One hung out past its bearings leans in when the chain pulls.",
+                "Do make an idler about twice as wide as the chain, or give it flanges.",
+                "Do join the chain with its own pin and a chain tool where it works hard. A master link comes apart fast for repairs, but its clip can come off.",
+                "Do point a clip's closed end the way the chain moves.",
+                "Do keep a spare of each chain, already cut to length, in the pit."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: idlers that lead the chain away",
+                    "text": "The wrist's idlers do two jobs. They tighten the chains, and hold them clear of the arm's bearings when the wrist folds back. That's how it turns more than 180 degrees.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Wrist/12t Sprocket 2",
+                            "Wrist/12t Sprocket 3",
+                            "Wrist/12t Sprocket 4",
+                            "Wrist/Wrist Chain 1",
+                            "Wrist/Wrist Chain 2",
+                            "Wrist/Wrist Chain 3"
+                        ]
+                    },
+                    "around": ["Inner Stage", "Wrist/First Stage Sprocket"],
+                    "moves": "Wrist"
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "FRCDesign.org: Chain",
+            "url": "https://www.frcdesign.org/learning-course/stage1/1b/chain/"
+        },
+        {
+            "title": "WCP: Sprockets and chain, with what each is rated for",
+            "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/sprockets-and-chain"
+        },
+        {
+            "title": "WCP: Belts and pulleys, with spacing",
+            "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/belts-and-pulleys"
+        },
+        {
+            "title": "Timken's chain maintenance guide, with slack and wear",
+            "url": "https://www.timken.com/resources/diamond-chain-maintenance-guide/"
+        },
+        {
+            "title": "Chief Delphi: Need for chain tensioning",
+            "url": "https://www.chiefdelphi.com/t/need-for-chain-tensioning/362948"
+        },
+        {
+            "title": "Chief Delphi: Perfectly tensioned chains and belts",
+            "url": "https://www.chiefdelphi.com/t/how-to-create-perfectly-tensioned-chains-and-belts/523202"
+        }
+    ]
+}

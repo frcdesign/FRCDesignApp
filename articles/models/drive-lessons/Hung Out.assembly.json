@@ -1,0 +1,65 @@
+{
+    "format": 1,
+    "name": "Hung Out",
+    "units": "in",
+    "parts": {
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "shafts": {
+                    "at": [
+                        [0, 0],
+                        [2.1, 0]
+                    ],
+                    "diameter": 1.125
+                }
+            },
+            "at": [0, 0, 0]
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Back Plate.shafts", "Back Plate.shafts.back"]
+        },
+        "Small Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.4,
+            "at": [0, 0, -0.15]
+        },
+        "Large Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.4,
+            "at": [2.1, 0, -0.15]
+        },
+        "Small Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T24_ALUMINUM"
+            },
+            "on": "Small Shaft",
+            "at": [0, 0, 1.7],
+            "fixedTo": ["Small Shaft"]
+        },
+        "Large Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T60_ALUMINUM"
+            },
+            "on": "Large Shaft",
+            "at": [0, 0, 1.7],
+            "fixedTo": ["Large Shaft"]
+        }
+    }
+}

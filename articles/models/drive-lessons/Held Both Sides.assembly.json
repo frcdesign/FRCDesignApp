@@ -1,0 +1,110 @@
+{
+    "format": 1,
+    "name": "Held Both Sides",
+    "units": "in",
+    "parts": {
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "shafts": {
+                    "at": [
+                        [0, 0],
+                        [2.1, 0]
+                    ],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [-1.15, 0.45],
+                        [4.1, 0.45],
+                        [4.1, -0.45],
+                        [-1.15, -0.45]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 0]
+        },
+        "Front Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "shafts": {
+                    "at": [
+                        [0, 0],
+                        [2.1, 0]
+                    ],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [-1.15, 0.45],
+                        [4.1, 0.45],
+                        [4.1, -0.45],
+                        [-1.15, -0.45]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 1.5]
+        },
+        "Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 1.25,
+            "material": "aluminum",
+            "on": "Back Plate.standoffs"
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Back Plate.shafts.back", "Front Plate.shafts"]
+        },
+        "Small Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.1,
+            "at": [0, 0, -0.15]
+        },
+        "Large Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 2.1,
+            "at": [2.1, 0, -0.15]
+        },
+        "Small Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T24_ALUMINUM"
+            },
+            "on": "Small Shaft",
+            "at": [0, 0, 0.75],
+            "fixedTo": ["Small Shaft"]
+        },
+        "Large Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T60_ALUMINUM"
+            },
+            "on": "Large Shaft",
+            "at": [0, 0, 0.75],
+            "fixedTo": ["Large Shaft"]
+        }
+    }
+}

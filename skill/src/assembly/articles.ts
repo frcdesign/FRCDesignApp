@@ -4,8 +4,10 @@ import tumbler from "../../../articles/citrus-2023.json" with { type: "json" };
 import subZero from "../../../articles/chill-out-2025.json" with { type: "json" };
 import spectre from "../../../articles/2910-2025.json" with { type: "json" };
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
+import beltsAndChain from "../../../articles/belts-and-chain.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
+import gearbox from "../../../articles/gearbox.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
@@ -23,8 +25,12 @@ export type ArticleId =
     | "citrus-2022"
     | "citrus-2023";
 
-/** Plates drawn for an article, to copy and to avoid. It's no robot, so no list has it. */
-export const LESSON_ID = "plate-lessons";
+/** Drawn for articles, to copy and to avoid. They're no robots, so no list has them. */
+export const LESSON_IDS = ["plate-lessons", "drive-lessons"] as const;
+
+export function isLesson(robot: string): boolean {
+    return LESSON_IDS.some((id) => id === robot);
+}
 
 /** `articles/ID.json`, or one published in the app since. */
 export interface Article {
@@ -86,6 +92,8 @@ export interface ArticleLink {
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
+    "belts-and-chain": beltsAndChain,
+    gearbox,
     manufacturing,
     plates,
     prints,
@@ -103,7 +111,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "arm-drive": "arm-pivot#ways",
     "arm-encoder": "arm-pivot#sensing",
     "bearing-fit": "fits#bearings",
-    "chain-run": "arm-pivot#slack",
+    "chain-run": "belts-and-chain#slack",
     "energy-chain": "servicing#wires",
     "hole-size": "fits#holes",
     lookalike: "servicing#wrong-way",
@@ -123,7 +131,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "sharp-corner": "manufacturing#plates",
     "small-pocket": "manufacturing#plates",
     "tapped-plate": "servicing#joining",
-    "tensioner-place": "arm-pivot#slack",
+    "tensioner-place": "belts-and-chain#slack",
     "thin-jackshaft": "arm-pivot#across",
     "tool-access": "servicing#reach",
     "uneven-pair": "manufacturing#repeat",
