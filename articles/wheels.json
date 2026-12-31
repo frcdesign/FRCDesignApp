@@ -247,8 +247,8 @@
             "alerts": [
                 {
                     "severity": "warning",
-                    "title": "The gap in CAD isn't the real one",
-                    "text": "Plates bend and robots sink into the carpet, so measure on the real robot."
+                    "title": "Compression in CAD is always idealized",
+                    "text": "A real intake shakes and flexes as it works, and the robot sinks into the carpet, so the gap keeps changing. CAD that stays still is never accurate. Use the CAD number to start from, then measure and tune the gap on the real robot."
                 }
             ],
             "examples": [
