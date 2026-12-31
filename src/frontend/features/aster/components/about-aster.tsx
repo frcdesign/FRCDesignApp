@@ -32,6 +32,7 @@ import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
 import { pictureUrl, useDesignsQuery } from "../queries";
+import { robotTeamLine, seasonLine } from "../record-values";
 import asterFilm from "../film/aster-film.mp4";
 import asterFilmStart from "../film/aster-film.webp";
 import { ExampleRobot } from "./example-robot";
@@ -202,7 +203,7 @@ interface PastRobotProps {
 }
 
 function PastRobot(props: PastRobotProps): ReactNode {
-    const { id, name, record, published } = props.robot;
+    const { id, name, team, record, published } = props.robot;
     return (
         <Card
             component="a"
@@ -225,9 +226,10 @@ function PastRobot(props: PastRobotProps): ReactNode {
                 {name}
             </Text>
             {record && (
-                <Text c={StatusColor.DIMMED}>
-                    {m.asterSeasonOf({ season: String(record.season) })}
-                </Text>
+                <>
+                    <Text>{robotTeamLine(team, record)}</Text>
+                    <Text c={StatusColor.DIMMED}>{seasonLine(record)}</Text>
+                </>
             )}
         </Card>
     );
