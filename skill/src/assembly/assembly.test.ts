@@ -279,9 +279,7 @@ it("has what each article points to, and an article for each check that names on
             return parts.filter((part) => !partIn(folder, file!, part));
         });
         expect(gone).toEqual([]);
-        const read = JSON.stringify(
-            readArticle(topic as ArticleId, "https://a")
-        );
+        const read = JSON.stringify(readArticle(topic, "https://a"));
         const own = [
             ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
         ];

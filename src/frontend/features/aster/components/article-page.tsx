@@ -17,13 +17,13 @@ import { modelPath } from "@backend/features/aster/methods-contract";
 import {
     type Article,
     type ArticleExample,
-    type ArticleId,
     type ArticleLink,
     articlePath,
     type ArticleSection
 } from "../../../../../skill/src/assembly/articles.ts";
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
 import {
+    isArticleId,
     methodOf,
     recordOf,
     summarizeArticle
@@ -47,12 +47,13 @@ import {
     type ArticleQuote,
     SelectionButton
 } from "./article-comments";
+import { ArticleMenu } from "./article-menu";
 import { ExampleModel } from "./example-model";
 import { MethodCard } from "./method-card";
 import styles from "./article-page.module.css";
 
 interface ArticlePageProps {
-    topic: ArticleId;
+    topic: string;
     article: Article;
 }
 
@@ -94,16 +95,23 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             <Stack gap="sm">
                 <Group justify="space-between" wrap="nowrap">
                     <Title order={2}>{title}</Title>
-                    {store && (
-                        <Button
-                            flex="none"
-                            variant={areCommentsOpen ? "light" : "default"}
-                            leftSection={<ChatCircleIcon />}
-                            onClick={() => setAreCommentsOpen(!areCommentsOpen)}
-                        >
-                            {m.asterArticleComments({ count: open.length })}
-                        </Button>
-                    )}
+                    <Group gap="xs" flex="none" wrap="nowrap">
+                        {store && (
+                            <Button
+                                flex="none"
+                                variant={areCommentsOpen ? "light" : "default"}
+                                leftSection={<ChatCircleIcon />}
+                                onClick={() =>
+                                    setAreCommentsOpen(!areCommentsOpen)
+                                }
+                            >
+                                {m.asterArticleComments({ count: open.length })}
+                            </Button>
+                        )}
+                        {!isArticleId(topic) && (
+                            <ArticleMenu id={topic} article={article} />
+                        )}
+                    </Group>
                 </Group>
                 <ArticleText>{intro}</ArticleText>
                 {!hasAside && (
@@ -216,7 +224,7 @@ function RobotLines(props: RobotLinesProps): ReactNode {
     );
 }
 
-function isTopic(id: ArticleId): id is TopicId {
+function isTopic(id: string): id is TopicId {
     return (TOPIC_IDS as string[]).includes(id);
 }
 
@@ -377,7 +385,7 @@ function TeamMethods(props: TeamMethodsProps): ReactNode {
 }
 
 interface ArticleSummaryProps {
-    topic: ArticleId;
+    topic: string;
     article: Pick<Article, "title" | "intro">;
 }
 

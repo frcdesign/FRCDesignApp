@@ -53,6 +53,7 @@ export interface Commented {
     id: string;
     /** Absent for an example. */
     teamId?: string;
+    isArticle?: true;
     manifest: {
         documents: Pick<DesignManifest["documents"][number], "file">[];
     } | null;

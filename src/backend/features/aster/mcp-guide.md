@@ -36,3 +36,5 @@ You're only told of a comment while you're waiting in `wait_for_comments`: nothi
 # Articles
 
 An admin's agent also keeps Aster's own articles, for everyone. `list_robots` gives them as `articles`, with comments under that id: read, wait for and answer them as a robot's. Change one with `publish_article`, which needs no tab open.
+
+A team can have articles of its own, which only it reads: `list_robots` gives them as `teamArticles`. Their comments are under each one's id. When a person asks you to write one, `add_article`. Write what the team did and learned, in its own words, and ask for what you don't know.

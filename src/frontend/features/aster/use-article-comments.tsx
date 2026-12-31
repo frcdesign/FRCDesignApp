@@ -6,7 +6,6 @@ import {
 } from "@backend/features/auth/access-level";
 import { ARTICLES_ID } from "@backend/features/aster/contract";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
-import type { ArticleId } from "../../../../skill/src/assembly/articles.ts";
 import { AppModalBody } from "../../components/app-modal";
 import { AppTitle } from "../../components/app-title";
 import { openAppModal } from "../../components/open-app-modal";
@@ -16,6 +15,7 @@ import type { CommentStore } from "../assemblies/comments";
 import { useEveryLibraryAccess } from "../auth/access-level";
 import { ArticleChangePanel } from "./components/article-change";
 import {
+    commentedIdOf,
     commentPictureUrl,
     useArticleChangesQuery,
     useCommentsQuery,
@@ -32,23 +32,25 @@ export type ArticleCommentStore = Omit<CommentStore, "add"> & {
     ) => Promise<void>;
 };
 
-/** An article's comments, for admins; undefined for everyone else. */
+/** An article's comments: a team's for whoever reads it, and Aster's own for admins. Undefined for everyone else. */
 export function useArticleComments(
-    topic: ArticleId
+    topic: string
 ): ArticleCommentStore | undefined {
     const access = useEveryLibraryAccess()[DEFAULT_LIBRARY];
     // Whatever it's viewed as, as on an example robot
     const isAdmin =
         access.signedIn &&
         isWithinAccessLevel(AccessLevel.ADMIN, access.maxAccessLevel);
-    const { data } = useCommentsQuery(ARTICLES_ID, isAdmin);
-    const { data: changed } = useArticleChangesQuery(topic, isAdmin);
-    const { mutateAsync } = useSendCommentMutation(ARTICLES_ID);
+    const commentedId = commentedIdOf(topic);
+    const canComment = commentedId !== ARTICLES_ID || isAdmin;
+    const { data } = useCommentsQuery(commentedId, canComment);
+    const { data: changed } = useArticleChangesQuery(topic, canComment);
+    const { mutateAsync } = useSendCommentMutation(commentedId);
     const comments = data?.comments ?? NONE;
     const changes = changed?.changes ?? NONE;
     const isHeard = data?.isHeard;
     return useMemo(() => {
-        if (!isAdmin) return undefined;
+        if (!canComment) return undefined;
         return {
             comments: comments.filter(({ file }) =>
                 file.startsWith(`${topic}#`)
@@ -61,7 +63,7 @@ export function useArticleComments(
             reply: async (comment, body) => {
                 await mutateAsync({ to: comment.id, body });
             },
-            pictureUrl: ({ id }) => commentPictureUrl(ARTICLES_ID, id),
+            pictureUrl: ({ id }) => commentPictureUrl(commentedId, id),
             canPropose: false,
             isHeard,
             changesFor: ({ id }) =>
@@ -74,10 +76,18 @@ export function useArticleComments(
                         onOpen: () => openChange(topic, number)
                     }))
         };
-    }, [changes, comments, isAdmin, isHeard, mutateAsync, topic]);
+    }, [
+        canComment,
+        changes,
+        commentedId,
+        comments,
+        isHeard,
+        mutateAsync,
+        topic
+    ]);
 }
 
-function openChange(topic: ArticleId, number: number): void {
+function openChange(topic: string, number: number): void {
     const close = openAppModal({
         title: (
             <AppTitle

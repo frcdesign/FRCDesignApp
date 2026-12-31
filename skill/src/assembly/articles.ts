@@ -102,6 +102,6 @@ export function excerptOf(part: ArticlePart): Excerpt | undefined {
     return article && section && { topic, article, section };
 }
 
-export function articlePath(topic: ArticleId, section?: string): string {
+export function articlePath(topic: string, section?: string): string {
     return `/aster/articles/${topic}${section ? `#${section}` : ""}`;
 }
