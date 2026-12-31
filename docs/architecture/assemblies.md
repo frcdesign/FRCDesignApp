@@ -166,10 +166,13 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   names them by their length or not at all.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks.
-- **A motor is checked by its weight alone.** What holding something up takes is
-  known from the file, but not friction, acceleration or what a spring gives, so
-  the check only speaks up where the weight by itself is too much. `assembly drives`
+- **A motor is checked by what it holds alone.** What holding something up takes is
+  known from the file, but not friction or acceleration, so
+  the check only speaks up where holding still is too much, and stays quiet where a
+  spring's force isn't given. `assembly drives`
   shows the numbers, so that students choose a ratio rather than being given one.
+- **A team's own part says what it `acts` as**, with its numbers, and every check that asks what a part does
+  counts it (`acts.ts`). A motor or bearing known only by its library id would leave teams a reason to fork.
 - **Strength is a rough estimate that says so.** Gear teeth and shafts are checked against what their motors give at 80 A,
   with one tooth taking it all, since neither a vendor nor the file says more. A finding names each number it assumed.
 - **What drives what is worked out from the parts**: gears that mesh, runs, and what
