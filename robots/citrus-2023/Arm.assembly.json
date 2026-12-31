@@ -71,6 +71,23 @@
         ]
       }
     },
+    "Spool": {
+      "assembly": "Arm Spool.assembly.json",
+      "on": "Outer Stage",
+      "at": [
+        0,
+        -3.701,
+        0.52
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "follows": {
+          "part": "Middle Stage",
+          "ratio": -142.35
+        }
+      }
+    },
     "Inner Stage": {
       "assembly": "Arm Inner Stage.assembly.json",
       "on": "Middle Stage",
@@ -200,6 +217,49 @@
       "to": "Inner Stage/1678 23 P 0909.echain",
       "links": 32,
       "partNumber": "E08-30-028-0"
+    }
+  },
+  "runs": {
+    "String": {
+      "type": "cable",
+      "around": [
+        "Spool/1678 23 P 0236.rightString",
+        "Outer Stage/125in Cable Pulley 875in PD 6.string",
+        "Middle Stage/125in Cable Pulley 875in PD 3.string",
+        "Middle Stage/125in Cable Pulley 875in PD 5.string",
+        "Inner Stage/1678 23 P 0239.string",
+        "Inner Stage/1678 23 P 0239 2.string",
+        "Middle Stage/125in Cable Pulley 875in PD 4.string",
+        "Middle Stage/125in Cable Pulley 875in PD 2.string",
+        "Outer Stage/125in Cable Pulley 875in PD.string",
+        "Spool/1678 23 P 0236.leftString"
+      ],
+      "ends": true,
+      "ways": [
+        "shortest",
+        "clockwise",
+        "counterclockwise",
+        "clockwise",
+        "counterclockwise",
+        "counterclockwise",
+        "clockwise",
+        "counterclockwise",
+        "clockwise",
+        "shortest"
+      ],
+      "diameter": 0.109,
+      "radius": [
+        0.805,
+        0.492,
+        0.492,
+        0.492,
+        0.555,
+        0.555,
+        0.492,
+        0.492,
+        0.492,
+        0.805
+      ]
     }
   }
 }

@@ -208,11 +208,12 @@ const JOINT = {
 
 it("has each library robot's assemblies, pictures and parts pointed out", () => {
     const partIn = (folder: string, file: string, name: string): boolean => {
-        const { parts } = JSON.parse(
+        const { parts, runs } = JSON.parse(
             readFileSync(join(folder, file), "utf8")
-        ) as { parts: Record<string, { assembly?: string }> };
+        ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
         const [first, ...rest] = name.split("/");
-        const entry = Object.hasOwn(parts, first) ? parts[first] : undefined;
+        const named = { ...parts, ...runs };
+        const entry = Object.hasOwn(named, first) ? named[first] : undefined;
         if (!entry || !rest.length) return !!entry;
         return (
             !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"))
