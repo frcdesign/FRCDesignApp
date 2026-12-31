@@ -260,7 +260,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   cut, and a changed gear shows up as a gap rather than quietly changing a part that's already made.
 - **Built parts are kept on disk between commands**, since building them is most of what a check takes. They're in the
   computer's own cache folder and can be lost: another version of the plugin starts over, and what can't be read is
-  built again. A kept part must check just as a new one does.
+  built again. A kept part must check and look just as a new one does, to the last digit (`part-file.ts`), and is kept under all its choices,
+  its defaults among them.
 - **Parts are compared in their own axes, never copied to where they're placed.** A robot's triangles placed in every pose
   took gigabytes, more than a browser tab has. What two shapes do at one place from each other is kept while the program
   runs, so other poses, copies and the check after an edit reuse it. It's named by the shapes and the place, so a check may

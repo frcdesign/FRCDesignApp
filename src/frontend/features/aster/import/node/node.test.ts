@@ -1,8 +1,9 @@
 import { createHash as nodeHash } from "node:crypto";
 import * as nodePath from "node:path/posix";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { applyChanges } from "../../agent/apply-changes";
 import { createHash } from "./crypto";
+import { gunzipSync, gzipSync } from "./zlib";
 import * as fs from "./fs";
 import * as path from "./path";
 
@@ -13,6 +14,15 @@ it("hashes as Node does, at every length its blocks end on", () => {
             nodeHash("sha256").update(bytes).digest("hex")
         );
     }
+});
+
+it("compresses the same content to the same file, whenever it does", () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(1e12);
+    const file = gzipSync("robot");
+    now.mockReturnValue(2e12);
+    expect(gzipSync("robot")).toEqual(file);
+    now.mockRestore();
+    expect(new TextDecoder().decode(gunzipSync(file))).toBe("robot");
 });
 
 it("reads paths as Node does", () => {

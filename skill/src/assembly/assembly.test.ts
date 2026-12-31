@@ -60,12 +60,18 @@ import { gearing, gearingIn } from "./gearing.ts";
 import { holeFits } from "./hole-fits.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
+import { readPart, writePart } from "./part-file.ts";
 import { query } from "./query.ts";
 import { nearPart } from "./near.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { stackShaft } from "./shaft-stack.ts";
-import { type Assembly, Loader } from "./load.ts";
+import {
+    type Assembly,
+    type KeptPart,
+    type KeptParts,
+    Loader
+} from "./load.ts";
 import { LIBRARY_ROBOTS } from "./library-robots.ts";
 import { type ArticlePart, CHECK_IDS, type Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
@@ -4657,6 +4663,84 @@ describe("parts that are easy to mix up", () => {
         expect(found.message).toContain("wrong way around");
         // Anyone sees which end this one is
         expect(wrong([first, [1.1, 0.5]])).toEqual([]);
+    });
+
+    it("draws a robot of parts it kept or read from files just as one it builds", () => {
+        const path = save(
+            "drawn.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Test",
+                units: "in",
+                parts: {
+                    Block: block(EVEN),
+                    Bolts: screw("IN_1", "Block.bolts")
+                }
+            })
+        );
+        const files = new Map<string, Uint8Array>();
+        let built = 0;
+        const drawn = () => {
+            const cache: KeptParts = {
+                get: (key) => {
+                    const file = files.get(key);
+                    return file && readPart(file);
+                },
+                set: (key, part) => {
+                    built++;
+                    files.set(key, writePart(part));
+                }
+            };
+            const { parts } = new Loader(library, { cache }).load(path);
+            return parts.map(({ model }) => model);
+        };
+        const first = drawn();
+        expect(built).toBe(2);
+        expect(drawn()).toEqual(first);
+        expect(built).toBe(2);
+    });
+
+    it("keeps a part once, however its defaults are written", () => {
+        const kept = new Map<string, KeptPart>();
+        const cache: KeptParts = {
+            get: (key) => kept.get(key),
+            set: (key, part) => void kept.set(key, part)
+        };
+        const part = "tubePlugs/sleeve";
+        const made = (choices?: Record<string, string>) =>
+            new Loader(library, { isDrawn: false, cache }).modelOf({
+                part,
+                choices
+            })!;
+        const { choices, defaulted, geometry } = made();
+        const named = made(choices);
+        expect(kept.size).toBe(1);
+        expect(named.geometry).toBe(geometry);
+        // What each says was chosen is its own
+        expect(defaulted).toEqual(Object.keys(choices!));
+        expect(named.defaulted).toEqual([]);
+    });
+
+    it("keeps every number of a part in its file as it was", () => {
+        const numbers = [-0, 0, 1 / 3, 1e-300, 4294967295, 4294967296, -1];
+        const long = numbers.concat(numbers, numbers);
+        const points = [numbers.slice(0, 3), numbers.slice(2, 5)];
+        const part = {
+            model: {
+                massGrams: -0,
+                connectors: new Map([["main", points]]),
+                geometry: {
+                    mesh: {
+                        triangles: Float64Array.from(long.concat(long)),
+                        normals: Float64Array.from(numbers)
+                    },
+                    bounds: [Infinity, NaN],
+                    long
+                }
+            },
+            tookMs: 0.1
+        } as unknown as KeptPart;
+        expect(readPart(writePart(part))).toStrictEqual(part);
     });
 
     it("checks a part it kept just as one it builds", () => {
