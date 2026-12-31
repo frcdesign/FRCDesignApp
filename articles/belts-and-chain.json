@@ -239,16 +239,19 @@
                             "Right Tensioner Cam",
                             "12t Sprocket 2",
                             "12t Sprocket 3",
-                            "12t Sprocket 4",
-                            "Wrist Chain 1",
-                            "Wrist Chain 2",
-                            "Wrist Chain 3"
+                            "12t Sprocket 4"
                         ]
                     },
                     "around": [
                         "Left Gearbox Plate",
                         "Right Gearbox Plate",
-                        "First Stage Sprocket"
+                        "First Stage Sprocket",
+                        "Second Stage Shaft",
+                        "Socket Head Screw 10",
+                        "Socket Head Screw 11",
+                        "Wrist Chain 1",
+                        "Wrist Chain 2",
+                        "Wrist Chain 3"
                     ]
                 },
                 {
@@ -398,7 +401,7 @@
                 },
                 {
                     "title": "FRC 2910, 2025: a tensioner in the chain",
-                    "text": "Each of the arm's extension chains is in two pieces, joined by a clamp inside the arm and a tensioner on top. The arm goes together with the chain already in it, and the loop is closed from outside.",
+                    "text": "Each of the arm's extension chains is in two pieces, joined by a clamp inside the arm and a tensioner on top. Two screws pull the tensioner's ends together. The arm goes together with the chain already in it, and the loop is closed from outside.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm.assembly.json",
@@ -406,9 +409,7 @@
                             "Energy Chain Pulley/Front Left Chain Tab",
                             "Energy Chain Pulley/Rear Left Chain Tab",
                             "Energy Chain Pulley/Front Right Chain Tab",
-                            "Energy Chain Pulley/Rear Right Chain Tab",
-                            "Left Extension Chain",
-                            "Right Extension Chain"
+                            "Energy Chain Pulley/Rear Right Chain Tab"
                         ]
                     },
                     "around": [
@@ -417,7 +418,19 @@
                         "Outer Stage/Front Right 16t Sprocket",
                         "Outer Stage/Back Right 16t Sprocket",
                         "Middle Stage/Left Chain Clamp Block",
-                        "Middle Stage/Right Chain Clamp Block"
+                        "Middle Stage/Right Chain Clamp Block",
+                        "Left Extension Chain",
+                        "Right Extension Chain",
+                        "Energy Chain Pulley/Left Pulley Mount",
+                        "Energy Chain Pulley/Right Pulley Mount",
+                        "Energy Chain Pulley/Tension Screw 1",
+                        "Energy Chain Pulley/Tension Screw 2",
+                        "Energy Chain Pulley/Tension Screw 3",
+                        "Energy Chain Pulley/Tension Screw 4",
+                        "Energy Chain Pulley/Tension Locknut 1",
+                        "Energy Chain Pulley/Tension Locknut 2",
+                        "Energy Chain Pulley/Tension Locknut 3",
+                        "Energy Chain Pulley/Tension Locknut 4"
                     ]
                 }
             ]
@@ -482,14 +495,17 @@
                             "Long Idler Spacer",
                             "Short Idler Spacer",
                             "24t Pulley 2",
-                            "24t Pulley 3"
+                            "24t Pulley 3",
+                            "Round Bearing",
+                            "Round Bearing 2"
                         ]
                     },
                     "around": [
                         "Flywheel Belt",
                         "24t Pulley",
                         "Flywheel Motor",
-                        "Flywheel Motor 2"
+                        "Flywheel Motor 2",
+                        "Right Side Plate"
                     ]
                 }
             ]
