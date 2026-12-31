@@ -40,7 +40,6 @@ import type {
     Finding,
     Report
 } from "../../../../../skill/src/assembly/report.ts";
-import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
 import type {
@@ -81,6 +80,8 @@ import { CommentsList } from "./comments-list";
 import { FindingsList } from "./findings-list";
 import { InstanceList } from "./instance-list";
 import { PartMenuItems, SpaceMenuItems, StatusMenuItem } from "./menu-items";
+import type { Measured } from "../measured";
+import type { Span } from "../shape-distance";
 import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
@@ -139,7 +140,7 @@ export interface VersionsShown {
 }
 
 const NONE: ReadonlySet<string> = new Set();
-const NOWHERE: readonly Vec3[] = [];
+const NOTHING: readonly Measured[] = [];
 const DEFAULT_VIEW: ViewShown = {
     hasOrigin: true,
     hasLimits: false,
@@ -236,12 +237,16 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     /** Each of a part that's picked, as they're about that. */
     const [tagged, setTagged] = useState<TaggedGeometry[]>([]);
     const [isMeasuring, setIsMeasuring] = useState(false);
-    /** Its ends, for as long as nothing they're on has moved. */
+    /** People measure from edges and faces, whatever a click picks otherwise. */
+    const [measurePicks, setMeasurePicks] = useState<Picks>("geometry");
+    /** One or two things, for as long as neither has moved. */
     const [measured, setMeasured] = useState({
         scene,
         pose: "",
-        ends: NOWHERE
+        things: NOTHING
     });
+    /** Which of what's between them is drawn. */
+    const [ruler, setRuler] = useState<Span>();
     const [menuTarget, setMenuTarget] = useState<MenuTarget>({
         isOnPart: false,
         assemblies: []
@@ -343,17 +348,31 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         () => new Set(tagged.map(({ part }) => part)),
         [tagged]
     );
+    const measuring =
+        isMeasuring && measured.scene === scene && measured.pose === pose
+            ? measured.things
+            : NOTHING;
+    const measuredParts = useMemo(
+        () => new Set(measuring.flatMap(({ tag, part }) => (tag ? [] : part))),
+        [measuring]
+    );
+    const measuredTags = useMemo(
+        () => measuring.flatMap(({ tag }) => tag ?? []),
+        [measuring]
+    );
     const shown = useMemo(
         () => ({
             pose,
             moved,
-            selected,
+            selected: isMeasuring ? measuredParts : selected,
             hidden,
             isGhosted,
             isFixed: isMeasuring,
             isMeasuring,
-            isTagging: isPickingGeometry,
-            taggedOn,
+            isTagging: isMeasuring
+                ? measurePicks === "geometry"
+                : isPickingGeometry,
+            taggedOn: isMeasuring ? NONE : taggedOn,
             tints: focus?.tints,
             centeredOn: focus?.middle,
             isRunning,
@@ -366,6 +385,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             hidden,
             isGhosted,
             isMeasuring,
+            measuredParts,
+            measurePicks,
             isPickingGeometry,
             taggedOn,
             focus,
@@ -383,10 +404,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         guides
     } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
-    const ends =
-        isMeasuring && measured.scene === scene && measured.pose === pose
-            ? measured.ends
-            : NOWHERE;
 
     const showPose = (value: string) => {
         setChosenPose(value);
@@ -704,15 +721,21 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const setMeasuring = (isOn: boolean) => {
         if (isOn) pause();
         setIsMeasuring(isOn);
-        setMeasured({ scene, pose, ends: NOWHERE });
+        setMeasured({ scene, pose, things: NOTHING });
     };
-    // A third starts again
-    const measure = (at: Vec3) =>
-        setMeasured({
-            scene,
-            pose,
-            ends: ends.length === 1 ? [...ends, at] : [at]
-        });
+    const measure = (next: Measured | undefined) => {
+        const others = measuring.filter(
+            ({ part, tag }) => part !== next?.part || tag !== next.tag
+        );
+        // A third starts again
+        const kept = measuring.length === 2 ? NOTHING : measuring;
+        const things = !next
+            ? NOTHING
+            : others.length < measuring.length
+              ? others
+              : [...kept, next];
+        setMeasured({ scene, pose, things });
+    };
     const comment =
         comments &&
         (() => {
@@ -1036,12 +1059,14 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                 playBarRef.current?.follow(moved)
                             }
                             onMeasure={measure}
-                            ruler={ends}
+                            ruler={isMeasuring ? ruler : undefined}
                             onTag={tag}
                             tags={
-                                isCommenting || tagged.length
-                                    ? tagged
-                                    : activeTags
+                                isMeasuring
+                                    ? measuredTags
+                                    : isCommenting || tagged.length
+                                      ? tagged
+                                      : activeTags
                             }
                             pins={wheelPins ?? pins}
                             onPin={openPin}
@@ -1084,8 +1109,16 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                     )}
                                     {!isNarrow && (
                                         <PickSwitch
-                                            picks={picks}
-                                            onChange={setPicks}
+                                            picks={
+                                                isMeasuring
+                                                    ? measurePicks
+                                                    : picks
+                                            }
+                                            onChange={
+                                                isMeasuring
+                                                    ? setMeasurePicks
+                                                    : setPicks
+                                            }
                                         />
                                     )}
                                     {hidden.size > 0 && !only && (
@@ -1156,8 +1189,18 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                     <ViewOptions
                                         view={view}
                                         onChange={setView}
-                                        picks={isNarrow ? picks : undefined}
-                                        onPicks={setPicks}
+                                        picks={
+                                            !isNarrow
+                                                ? undefined
+                                                : isMeasuring
+                                                  ? measurePicks
+                                                  : picks
+                                        }
+                                        onPicks={
+                                            isMeasuring
+                                                ? setMeasurePicks
+                                                : setPicks
+                                        }
                                         canShowLimits={
                                             scene.limits !== undefined
                                         }
@@ -1226,8 +1269,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                             )}
                             {isMeasuring && (
                                 <MeasureWindow
-                                    ends={ends}
+                                    things={measuring}
                                     units={units}
+                                    onSpan={setRuler}
                                     onClose={() => setMeasuring(false)}
                                 />
                             )}

@@ -11,6 +11,7 @@ Dialog
         | SystemCore
         | Power Distribution Hub (PDH)
         | Robot Battery
+        | SB50 Battery Connector
         | 120A Main Breaker
         | Robot Radio (VH-109)
         | CANivore CAN FD Adapter

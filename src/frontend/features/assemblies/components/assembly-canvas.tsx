@@ -149,7 +149,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 onDoubleTap: (id, at) => actionsRef.current.onDoubleTap(id, at),
                 onMenu: (id) => actionsRef.current.onMenu(id),
                 onMove: (moved) => actionsRef.current.onMove(moved),
-                onMeasure: (at) => actionsRef.current.onMeasure?.(at),
+                onMeasure: (measured) =>
+                    actionsRef.current.onMeasure?.(measured),
                 onTag: (tag) => actionsRef.current.onTag?.(tag),
                 onHover: (id) => {
                     // React has said what was entered before this says it was left

@@ -40,7 +40,7 @@ import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 import { CANNECT_DIRECT, CANNECT_INJECT } from "./lib/swyftArt.ts";
 import { TERMINAL_BLOCK_LABELS } from "./lib/terminalBlockArt.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT", "ARDUCAM", "THRIFTYBOT", "REDUX", "ORANGE_PI", "BRAINBOXES", "TP_LINK"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT", "ARDUCAM", "THRIFTYBOT", "REDUX", "ORANGE_PI", "BRAINBOXES", "TP_LINK", "ANDERSON"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4", NEODYMIUM: "Neodymium magnet" };
@@ -61,7 +61,7 @@ export interface Device {
     /** What its housing is made of. */
     material: keyof typeof MATERIALS;
     /** Its housing's color, as robotProperties.fs names it, or slate. */
-    color: "BLACK" | "LIGHT_GRAY" | "WHITE" | "SLATE";
+    color: "BLACK" | "LIGHT_GRAY" | "WHITE" | "SLATE" | "RED";
     /** In kilograms. */
     mass: number;
     /** What it does in a robot, for FRCDesign's assembly checks. */
@@ -308,6 +308,27 @@ export const CONTROL_DEVICES: Device[] = [
         ],
         wireRoom: [{ name: "battery", from: [-90, -38, 168], to: [90, -10, 168 + HEAVY_BEND] }],
         decals: { label: { art: BATTERY_LABEL, on: { origin: [0, -38, 0], across: [1, 0, 0], out: [0, -1, 0] }, pixelsPerMm: 14 } }
+    },
+    {
+        id: "BATTERY_CONNECTOR",
+        studio: "batteryConnector",
+        tab: "SB50 Battery Connector",
+        name: "SB50 Battery Connector",
+        vendor: "ANDERSON",
+        partNumber: "992G1",
+        url: "https://www.andersonpower.com/product/sb50-standard-housings-red-bk/",
+        builder: "buildBatteryConnector",
+        // TODO: assumed
+        material: "POLYCARBONATE",
+        color: "RED",
+        // TODO: weigh one, with its contacts
+        mass: 0.028,
+        terminals: [
+            { id: "positive", name: "+", at: [-9.5, 28, 7.95], out: [0, 1, 0] },
+            { id: "negative", name: "-", at: [9.5, 28, 7.95], out: [0, 1, 0] },
+            { id: "plug", name: "The other connector, turned over about X", at: [0, -16.65, 7.95], out: [0, -1, 0] }
+        ],
+        holes: { spec: clearance(3.7), at: [[0, -1.5], [0, 17.6]], from: 0, length: 11 }
     },
     {
         id: "MAIN_BREAKER",
@@ -1373,7 +1394,7 @@ export const CONTENTS = [
         Object.keys(decals).map((name) => new Import(`electronics/${studio}${capitalize(name)}.png`, false, imageName(studio, name)))
     ),
     ElectronicDevice,
-    new Code('const SLATE = STANDARD_COLORS[StandardColor.DARK_GREY];\nconst CIRCUIT_BOARD = material("FR-4", 1.85 * gram / centimeter ^ 3);'),
+    new Code('const SLATE = STANDARD_COLORS[StandardColor.DARK_GREY];\nconst RED = STANDARD_COLORS[StandardColor.RED];\nconst CIRCUIT_BOARD = material("FR-4", 1.85 * gram / centimeter ^ 3);'),
     new Code(
         "/** What builds each device, and its properties. */\n" +
             `export const ELECTRONIC_DEVICES = ${nested(

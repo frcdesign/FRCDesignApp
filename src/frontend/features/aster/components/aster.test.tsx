@@ -1445,30 +1445,25 @@ describe("proven methods", () => {
         );
     });
 
-    it("are under links to the articles that show the robot", async () => {
-        mocks.apiGet.mockImplementation((path: string) =>
-            path === "/articles"
-                ? new Promise(() => undefined)
-                : Promise.resolve({ methods: [], canApprove: false })
-        );
+    it("are the articles that show a library robot with none", async () => {
+        mocks.apiGet.mockRejectedValue(new Error("Only hosted robots are"));
         renderWithProviders(
             <RobotMethods
                 design={{
-                    ...robot("citrus-2023"),
-                    record: { season: 2023 },
+                    ...robot("2910-2025"),
+                    record: { season: 2025, builtBy: 2910 },
                     documents: [],
-                    canComment: true
+                    canComment: false
                 }}
                 link={undefined}
             />,
-            client()
+            client(false)
         );
-        const [found] = await screen.findAllByRole("link", {
-            name: /^Rigging an elevator: /
-        });
-        expect(found.getAttribute("href")).toMatch(
+        const link = await screen.findByText(/^Rigging an elevator: /);
+        expect(link.closest("a")!.getAttribute("href")).toMatch(
             /^\/aster\/articles\/elevator#./
         );
+        expect(screen.queryByText("Failed to load methods.")).toBeNull();
     });
 
     it("are added from a file, but for those already there", async () => {

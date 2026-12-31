@@ -1,6 +1,9 @@
 import { ClockCounterClockwiseIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
-import { AccessLevel } from "@backend/features/auth/access-level";
+import {
+    AccessLevel,
+    isWithinAccessLevel
+} from "@backend/features/auth/access-level";
 import { ARTICLES_ID } from "@backend/features/aster/contract";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
@@ -34,10 +37,10 @@ export function useArticleComments(
     topic: TopicId
 ): ArticleCommentStore | undefined {
     const access = useEveryLibraryAccess()[DEFAULT_LIBRARY];
+    // Whatever it's viewed as, as on an example robot
     const isAdmin =
         access.signedIn &&
-        (access.currentAccessLevel === AccessLevel.ADMIN ||
-            access.currentAccessLevel === AccessLevel.OWNER);
+        isWithinAccessLevel(AccessLevel.ADMIN, access.maxAccessLevel);
     const { data } = useCommentsQuery(ARTICLES_ID, isAdmin);
     const { data: changed } = useArticleChangesQuery(topic, isAdmin);
     const { mutateAsync } = useSendCommentMutation(ARTICLES_ID);

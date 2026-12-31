@@ -14,10 +14,10 @@ import {
     PlusIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
-import { articlePath } from "../../../../../skill/src/assembly/articles.ts";
-import { AppLink } from "../../../components/app-link";
 import type { DesignOut } from "@backend/features/aster/contract";
 import { blueAllianceUrl } from "@backend/features/aster/methods-contract";
+import { articlePath } from "../../../../../skill/src/assembly/articles.ts";
+import { AppLink } from "../../../components/app-link";
 import {
     SectionError,
     SectionLoading,
@@ -49,6 +49,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
     const { design, link } = props;
     const { id, team, record, documents, manage } = design;
     const methodsQuery = useRobotMethodsQuery(id, link);
+    const sections = useSectionsOn(id);
     const addFile = useAddMethodsMutation(id, documents);
     const cadUrl = record?.cadUrl;
     if (!record) {
@@ -139,7 +140,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                     {add}
                 </Group>
             </Group>
-            <InArticles robot={id} />
+            {sections.length > 0 && <InArticles sections={sections} />}
             {methodsQuery.isPending ? (
                 <SectionLoading title={m.asterMethodsLoading()} />
             ) : methodsQuery.isError ? (
@@ -148,10 +149,12 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                     error={methodsQuery.error}
                 />
             ) : methodsQuery.data.methods.length === 0 ? (
-                <SectionNotice
-                    icon={<LightbulbIcon size={IconSize.SECTION} />}
-                    title={m.asterMethodsNone()}
-                />
+                sections.length === 0 && (
+                    <SectionNotice
+                        icon={<LightbulbIcon size={IconSize.SECTION} />}
+                        title={m.asterMethodsNone()}
+                    />
+                )
             ) : (
                 <SimpleGrid cols={{ base: 1, sm: 2 }}>
                     {methodsQuery.data.methods.map((method) => (
@@ -180,29 +183,31 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
 }
 
 interface InArticlesProps {
-    robot: string;
+    sections: { url: string; name: string }[];
 }
 
-/** The sections of articles that show a robot, where any do. */
 function InArticles(props: InArticlesProps): ReactNode {
-    const { data } = useArticlesQuery();
-    const found = (data?.articles ?? []).flatMap(({ topic, title, shows }) =>
-        shows
-            .filter(({ robot }) => robot === props.robot)
-            .map(({ section, title: part }) => ({
-                url: articlePath(topic, section),
-                name: m.asterArticleSection({ article: title, section: part })
-            }))
-    );
-    if (!found.length) return null;
     return (
         <Stack gap="xs">
             <Text fw={FontWeight.SEMI_BOLD}>{m.asterInArticles()}</Text>
-            {found.map(({ url, name }) => (
+            {props.sections.map(({ url, name }) => (
                 <AppLink key={url} href={url}>
                     {name}
                 </AppLink>
             ))}
         </Stack>
+    );
+}
+
+/** The sections of articles that show a robot. */
+function useSectionsOn(id: string): InArticlesProps["sections"] {
+    const { data } = useArticlesQuery();
+    return (data?.articles ?? []).flatMap(({ topic, title, shows }) =>
+        shows
+            .filter(({ robot }) => robot === id)
+            .map(({ section, title: part }) => ({
+                url: articlePath(topic, section),
+                name: m.asterArticleSection({ article: title, section: part })
+            }))
     );
 }
