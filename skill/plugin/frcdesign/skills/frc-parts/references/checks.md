@@ -54,6 +54,7 @@ export default {
 - `why`: why the team has it. It's shown first under everything it finds, so that a new student learns it too.
 - `guide`: what to weigh, as `{ title, points }`, or the name of one of ours from `assembly guide`.
 - `replaces`: the check of ours it's in place of.
+- `inBlocks`: `true` for one that matters to a layout, so it looks at [block CAD](block-cad.md) too. The rest wait until it's detailed.
 - `check`: what looks. It's called once, with the assembly, and can't be `async`.
 
 Try it both ways before you say it works: `check` a design it should find something in, and one it shouldn't.

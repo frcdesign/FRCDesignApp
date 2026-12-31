@@ -11,7 +11,6 @@ import { dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
 import type { PartLibrary } from "../skill/src/library.ts";
-import { LESSON_ID } from "../skill/src/assembly/articles.ts";
 import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
 import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
@@ -74,12 +73,18 @@ const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
     record
 }));
 
-/** Plates that an article compares. */
+/** What articles draw: each of `LESSON_IDS`. */
 const LESSONS = [
     {
-        id: LESSON_ID,
+        id: "plate-lessons",
         name: "Plates to copy and to avoid",
         file: "articles/models/plate-lessons/Plates.assembly.json",
+        isLesson: true as const
+    },
+    {
+        id: "pivot-lessons",
+        name: "Pivots on MAXSpline and HXL",
+        file: "articles/models/pivot-lessons/Pivots.assembly.json",
         isLesson: true as const
     }
 ];

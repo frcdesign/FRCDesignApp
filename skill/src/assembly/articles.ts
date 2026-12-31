@@ -6,8 +6,10 @@ import spectre from "../../../articles/2910-2025.json" with { type: "json" };
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
+import intake from "../../../articles/intake.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
+import pivotHubs from "../../../articles/pivot-hubs.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
@@ -24,8 +26,8 @@ export type ArticleId =
     | "citrus-2022"
     | "citrus-2023";
 
-/** Plates drawn for an article, to copy and to avoid. It's no robot, so no list has it. */
-export const LESSON_ID = "plate-lessons";
+/** Models drawn for an article, in `articles/models/`. They're no robots, so no list has them. */
+export const LESSON_IDS: readonly string[] = ["plate-lessons", "pivot-lessons"];
 
 /** `articles/ID.json`, or one published in the app since. */
 export interface Article {
@@ -101,7 +103,9 @@ export interface ArticleLink {
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
-    wheels,
+    intake: intake as Article,
+    "pivot-hubs": pivotHubs as Article,
+    wheels: wheels as Article,
     manufacturing,
     plates: plates as Article,
     prints,

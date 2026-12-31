@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Choosing wheels for game pieces",
     "intro": "The wheels in an intake, indexer or shooter are what hold the game piece. Pick them by what it's made of, then set how far they press into it. This isn't about the wheels a robot drives on.",
     "sections": [
@@ -9,6 +9,9 @@
             "text": [
                 "Most are silicone or rubber, and differ in how far they give. A wheel with spokes gives a lot, a solid one gives little, and a roller gives only as much as what covers it.",
                 "They mix well. Many robots use one kind to catch a game piece and another to move it."
+            ],
+            "points": [
+                "The way a roller faces matters as much as what's on it: see [Intakes](/aster/articles/intake#rollers)."
             ],
             "ways": [
                 {
@@ -39,20 +42,6 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2023: rollers, not wheels",
-                    "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere. Their CAD doesn't show what covered them.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Wrist.assembly.json",
-                        "parts": [
-                            "Inner Roller",
-                            "Middle Roller",
-                            "Outer Roller"
-                        ]
-                    },
-                    "around": ["Left Side Plate", "Right Side Plate"]
-                },
-                {
                     "title": "FRC 1678, 2022: stars carry the ball up",
                     "text": "Nine star wheels, 45A, in three rows between the intake and the shooter.",
                     "model": {
@@ -76,6 +65,20 @@
                         "Bottom Star Wheel Shaft",
                         "Right Side Plate"
                     ]
+                },
+                {
+                    "title": "FRC 1678, 2023: rollers, not wheels",
+                    "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere. Their CAD doesn't show what covered them.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Wrist.assembly.json",
+                        "parts": [
+                            "Inner Roller",
+                            "Middle Roller",
+                            "Outer Roller"
+                        ]
+                    },
+                    "around": ["Left Side Plate", "Right Side Plate"]
                 }
             ]
         },
@@ -169,11 +172,25 @@
                 "Too little and the wheel spins against the game piece. Too much and the motor stalls, the plates spread apart, or the game piece gets damaged."
             ],
             "points": [
-                "For something hard, start near 1/8 to 1/4 in for each wheel that touches it. For a soft ball, start near 1/2 in and go up. These are places to start, not answers.",
-                "If it slips, try a grippier wheel before more squeeze. More squeeze also costs motor power, and bends plates.",
-                "Make the gap easy to change: slots, a few rows of holes, or plates you can cut again quickly.",
-                "Measure on the real robot. Plates bend and robots sink into the carpet, so it's never quite what the CAD says.",
-                "Let something move if game pieces vary, such as a sprung roller."
+                "For something hard, start near 1/8 to 1/4 in for each wheel that touches it. For a soft ball, start near 1/2 in and go up. These are places to start, not answers."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Make the gap easy to change: slots, a few rows of holes, or plates you can cut again quickly."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Try a grippier wheel first if it slips. More squeeze costs motor power, and bends plates."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Let something move, such as a sprung roller. It helps if game pieces vary in size, but it's more parts."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Trust the gap in CAD. Plates bend and robots sink into the carpet, so measure on the real robot."
+                }
             ],
             "examples": [
                 {
@@ -372,9 +389,19 @@
                     "costs": "Fewer wheels to choose from"
                 }
             ],
-            "points": [
-                "Put a spacer on both sides of each wheel, so it can't walk along the shaft.",
-                "Space the wheels closer than the game piece is wide, at every angle it can come in. If it can fall between two, use a roller."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Put a spacer on both sides of each wheel, so it can't walk along the shaft."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Leave a gap that the game piece can fall into, at any angle it can come in. Add wheels, or use a roller."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Count on a stretched wheel to hold a heavy load until you've pulled on it. Watch whether the hub turns inside it."
+                }
             ],
             "examples": [
                 {
@@ -427,11 +454,23 @@
             "text": [
                 "Grip fades with dust and wear, usually before anyone notices. Treat wheels as something you replace, and make that quick."
             ],
-            "points": [
-                "Wipe them between matches. Dust from carpet and foam is slippery.",
-                "Keep spares of the exact wheel, and note its hardness.",
-                "Test with worn game pieces as well as new ones. They're slicker, softer or smaller by the end of an event.",
-                "Tape wears out quickly on a roller. Use it to try something, or plan to replace it."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Wipe them between matches. Dust from carpet and foam is slippery."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Keep spares of the exact wheel, and note its hardness."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Test with worn game pieces as well as new ones. They're slicker, softer or smaller by the end of an event."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Wrap a roller in grippy tape. It's quick to try, but wears out fast, so plan to replace it."
+                }
             ],
             "examples": [
                 {
@@ -466,11 +505,23 @@
             "text": [
                 "Nobody can tell you the right wheel for a new game piece. Two boards, a few shafts and a drill will, in an afternoon."
             ],
-            "points": [
-                "Change one thing at a time: the wheel, the squeeze or the speed.",
-                "Try the bad cases: off to one side, at an angle, against a wall, and two at once.",
-                "Then pull on the game piece. The best set holds on without the motor stalling.",
-                "Write down what failed as well. It tells you which way to go when the season's game pieces wear."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Try the bad cases: off to one side, at an angle, against a wall, and two at once."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Pull on the game piece. The best set holds on without the motor stalling."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Write down what failed as well. It tells you which way to go as game pieces wear."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Change more than one thing at a time: the wheel, the squeeze or the speed."
+                }
             ]
         }
     ],

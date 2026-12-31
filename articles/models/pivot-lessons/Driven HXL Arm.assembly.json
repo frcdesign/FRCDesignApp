@@ -1,0 +1,308 @@
+{
+    "format": 1,
+    "name": "Driven HXL Arm",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-2022",
+            "length": 13,
+            "at": [-6.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Arm Hub": {
+            "partNumber": "WCP-2392",
+            "at": [-2.5, 0, 1],
+            "zAxis": [0, 0, -1],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Left Arm Tube": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 13,
+            "at": [-2.5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "hub": {
+                    "face": "+y",
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5],
+                        [1, -0.5],
+                        [1, 0.5]
+                    ],
+                    "diameter": 0.201,
+                    "through": false
+                },
+                "inner": {
+                    "face": "-y",
+                    "at": [
+                        [0.5, 0],
+                        [1, 0]
+                    ],
+                    "diameter": 0.201,
+                    "through": false
+                },
+                "standoffs": {
+                    "face": "+y",
+                    "at": [
+                        [12, -0.5],
+                        [12, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Hub Outer Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Left Arm Tube.hub"
+        },
+        "Left Hub Inner Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Left Arm Tube.inner"
+        },
+        "Left Collar": {
+            "partNumber": "WCP-2207",
+            "at": [-6.1215, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "fixedTo": ["Shaft"]
+        },
+        "Left Collar Spacer": {
+            "partNumber": "WCP-2187",
+            "at": [-5.84025, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Arm Hub": {
+            "partNumber": "WCP-2392",
+            "at": [2.5, 0, 1],
+            "zAxis": [0, 0, -1],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Right Arm Tube": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 13,
+            "at": [2.5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "hub": {
+                    "face": "+y",
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5],
+                        [1, -0.5],
+                        [1, 0.5]
+                    ],
+                    "diameter": 0.201,
+                    "through": false
+                },
+                "inner": {
+                    "face": "-y",
+                    "at": [
+                        [0.5, 0],
+                        [1, 0]
+                    ],
+                    "diameter": 0.201,
+                    "through": false
+                },
+                "standoffs": {
+                    "face": "+y",
+                    "at": [
+                        [12, -0.5],
+                        [12, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Hub Outer Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Right Arm Tube.hub"
+        },
+        "Right Hub Inner Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Right Arm Tube.inner"
+        },
+        "Right Collar": {
+            "partNumber": "WCP-2207",
+            "at": [6.1215, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "fixedTo": ["Shaft"]
+        },
+        "Right Collar Spacer": {
+            "partNumber": "WCP-2187",
+            "at": [5.84025, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Standoff 1": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "length": 4,
+            "material": "aluminum",
+            "at": [-2, -0.5, 13],
+            "zAxis": [1, 0, 0]
+        },
+        "Standoff 2": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "length": 4,
+            "material": "aluminum",
+            "at": [-2, 0.5, 13],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Left Arm Tube.standoffs.back"
+        },
+        "Right Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Right Arm Tube.standoffs"
+        },
+        "Sprocket Clamp": {
+            "partNumber": "WCP-2208",
+            "at": [3.4, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "fixedTo": ["Shaft"]
+        },
+        "Arm Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T60_ALUMINUM"
+            },
+            "at": [3.709, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "fixedTo": ["Shaft"],
+            "connectors": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0.866, 0.059],
+                        [-0.5, 0.866, 0.059],
+                        [-0.5, -0.866, 0.059],
+                        [0.5, -0.866, 0.059]
+                    ],
+                    "zAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Sprocket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Arm Sprocket.bolts"
+        }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Arm Sprocket"],
+            "why": "The motors and chain are left out, to show the pivot"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Hub Outer Screws", "Arm Sprocket"],
+            "why": "They're tightened before the sprocket goes on"
+        },
+        {
+            "check": "screw-length",
+            "parts": ["Left Hub Outer Screws", "Left Arm Hub"],
+            "why": "The hub's walls are only 0.18 in thick there, and there are six to a side"
+        },
+        {
+            "check": "screw-length",
+            "parts": ["Left Hub Inner Screws", "Left Arm Hub"],
+            "why": "The hub's walls are only 0.18 in thick there, and there are six to a side"
+        },
+        {
+            "check": "screw-length",
+            "parts": ["Right Hub Outer Screws", "Right Arm Hub"],
+            "why": "The hub's walls are only 0.18 in thick there, and there are six to a side"
+        },
+        {
+            "check": "screw-length",
+            "parts": ["Right Hub Inner Screws", "Right Arm Hub"],
+            "why": "The hub's walls are only 0.18 in thick there, and there are six to a side"
+        },
+        {
+            "check": "through-screw",
+            "parts": ["Standoff 1"],
+            "why": "It only keeps the two sides apart",
+            "state": "0fcaef4a"
+        },
+        {
+            "check": "through-screw",
+            "parts": ["Standoff 2"],
+            "why": "It only keeps the two sides apart",
+            "state": "0fcaef4a"
+        }
+    ]
+}

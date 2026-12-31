@@ -11,6 +11,7 @@ import {
 } from "../../../../../skill/src/assembly/guides.ts";
 import {
     type Finding,
+    listed,
     type Report,
     titleOf
 } from "../../../../../skill/src/assembly/report.ts";
@@ -28,6 +29,8 @@ interface FindingsListProps {
     findings: Finding[];
     /** Those the file accepts, with why. */
     accepted: (Finding & { why: string })[];
+    /** What of it is block CAD. */
+    blockCad?: Report["blockCad"];
     /** Checks the team turned off, with why. */
     off?: Report["off"];
     /** Those of the team's own checks, by check. */
@@ -44,13 +47,26 @@ interface FindingsListProps {
 export function FindingsList(props: FindingsListProps): ReactNode {
     const { findings, accepted, off = [], guides, empty, onShow } = props;
     const hover = useHover();
-    const { appUrl = "" } = props;
+    const { appUrl = "", blockCad } = props;
     const shownGuides: Record<string, Guide | undefined> = {
         ...GUIDES,
         ...guides
     };
     return (
         <Stack gap={0}>
+            {blockCad && (
+                <NavLink
+                    component="div"
+                    label={m.assemblyViewerBlockCad()}
+                    description={blockCadText(blockCad)}
+                    leftSection={
+                        <StatusIcon
+                            status={Status.INFO}
+                            size={IconSize.SMALL}
+                        />
+                    }
+                />
+            )}
             {findings.length === 0 && (
                 <NavLink
                     component="div"
@@ -133,6 +149,18 @@ export function FindingsList(props: FindingsListProps): ReactNode {
             ))}
         </Stack>
     );
+}
+
+/** Which of it has only had its layout checked. */
+function blockCadText({
+    isWhole,
+    others
+}: NonNullable<Report["blockCad"]>): string {
+    const names = listed(others);
+    if (!isWhole) return m.assemblyViewerBlockCadOnly({ names });
+    return others.length > 0
+        ? m.assemblyViewerBlockCadExcept({ names })
+        : m.assemblyViewerBlockCadAll();
 }
 
 interface ArticleExcerptProps {

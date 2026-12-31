@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { beforeAll, expect, it } from "vitest";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../../part-library.ts";
@@ -24,17 +24,20 @@ beforeAll(async () => {
 
 // Apart from assembly.test.ts, since a whole robot takes as long as every test there
 it.each(
-    ["robot", "elevator", "coral-robot"].flatMap((folder) =>
-        readdirSync(join(EXAMPLES, folder))
+    [
+        join(EXAMPLES, "robot"),
+        join(EXAMPLES, "elevator"),
+        join(EXAMPLES, "coral-robot"),
+        join(ROOT, "articles/models/pivot-lessons")
+    ].flatMap((folder) =>
+        readdirSync(folder)
             .filter((file) => file.endsWith(".assembly.json"))
-            .map((file) => [folder, file])
+            .map((file) => [basename(folder), file, folder])
     )
 )(
     "the example %s's %s is sound",
-    (folder, file) => {
-        const { findings, guidance } = check(
-            loader.load(join(EXAMPLES, folder, file))
-        );
+    (_, file, folder) => {
+        const { findings, guidance } = check(loader.load(join(folder, file)));
         expect([...findings, ...guidance]).toEqual([]);
     },
     240_000

@@ -21,7 +21,7 @@ import {
     type ArticleLink,
     articlePath,
     type ArticleRule,
-    LESSON_ID,
+    LESSON_IDS,
     type ArticleSection,
     VERDICTS
 } from "../../../../../skill/src/assembly/articles.ts";
@@ -49,6 +49,7 @@ import {
 import { ArticleMenu } from "./article-menu";
 import { ExampleModel } from "./example-model";
 import { VerdictFrame } from "./verdict-frame";
+import { RobotThumbnail } from "./robot-thumbnail";
 import styles from "./article-page.module.css";
 
 interface ArticlePageProps {
@@ -210,14 +211,19 @@ function RobotsShown(props: ArticlePageProps): ReactNode {
             {robots.map(({ id, name, record }) => {
                 const own = data?.articles.find(({ topic }) => topic === id);
                 return (
-                    <Stack key={id} gap={0}>
-                        <AppLink
-                            href={own ? articlePath(own.topic) : modelPath(id)}
-                        >
-                            {name}
-                        </AppLink>
-                        <RobotLines record={record} />
-                    </Stack>
+                    <Group key={id} gap="sm" wrap="nowrap">
+                        <RobotThumbnail topic={id} />
+                        <Stack gap={0}>
+                            <AppLink
+                                href={
+                                    own ? articlePath(own.topic) : modelPath(id)
+                                }
+                            >
+                                {name}
+                            </AppLink>
+                            <RobotLines record={record} />
+                        </Stack>
+                    </Group>
                 );
             })}
         </AsideList>
@@ -403,7 +409,7 @@ function Example(props: ExampleProps): ReactNode {
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
-                {shown && shown.robot !== LESSON_ID && (
+                {shown && !LESSON_IDS.includes(shown.robot) && (
                     <Group wrap="wrap">
                         <Button
                             variant="default"

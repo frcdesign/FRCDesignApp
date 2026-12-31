@@ -1,5 +1,5 @@
 name: Aster's examples
-description: Builds the example robots into public/, or takes them from the last build of the same sources
+description: Builds the example robots into public/, or takes them from the last build of the same sources, then draws articles' thumbnails
 
 runs:
     using: composite
@@ -14,8 +14,12 @@ runs:
                   public/aster-library.json
                   public/aster-parts.json
               # Everything scripts/aster-examples.ts reads, and the folders of what it imports from the app
-              key: aster-examples-${{ hashFiles('scripts/aster-examples.ts', 'scripts/aster-parts.ts', 'scripts/robot-checks.ts', 'skill/**', 'robots/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'fs.toml', 'fs-studios.json', 'src/backend/features/aster/**', 'src/frontend/features/aster/examples/**', 'src/backend/features/search/**', 'src/backend/features/configurations/**', 'package-lock.json') }}
+              key: aster-examples-${{ hashFiles('scripts/aster-examples.ts', 'scripts/aster-parts.ts', 'scripts/robot-checks.ts', 'skill/**', 'robots/**', 'articles/models/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'fs.toml', 'fs-studios.json', 'src/backend/features/aster/**', 'src/frontend/features/aster/examples/**', 'src/backend/features/search/**', 'src/backend/features/configurations/**', 'package-lock.json') }}
 
         - if: steps.examples.outputs.cache-hit != 'true'
           shell: bash
           run: npm run aster:examples
+
+        # Articles change often, and their thumbnails take seconds
+        - shell: bash
+          run: npm run aster:pictures

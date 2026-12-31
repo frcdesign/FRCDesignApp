@@ -1,0 +1,487 @@
+{
+    "format": 1,
+    "name": "HXL Pivot",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Base Rail": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 11,
+            "at": [-5.5, 0, 0.5],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "gussets": {
+                    "face": "+z",
+                    "at": [
+                        [0.5, 0],
+                        [2, 0],
+                        [9, 0],
+                        [10.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 11.5,
+            "at": [-5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0],
+            "holes": {
+                "gusset": {
+                    "face": "+z",
+                    "at": [
+                        [0.75, 0],
+                        [2, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "shaft": {
+                    "face": "+y",
+                    "at": [9, 0],
+                    "diameter": 1.375
+                },
+                "block": {
+                    "face": "+y",
+                    "at": [
+                        [8.5, -0.866],
+                        [8.5, 0.866],
+                        [9.5, -0.866],
+                        [9.5, 0.866]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5, 1.125, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Front Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5, -1, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Rail Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Left Front Gusset.rail"
+        },
+        "Left Rail Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Back Gusset.rail.back"
+        },
+        "Left Upright Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Left Front Gusset.upright"
+        },
+        "Left Upright Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Back Gusset.upright.back"
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 11.5,
+            "at": [5, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "gusset": {
+                    "face": "+z",
+                    "at": [
+                        [0.75, 0],
+                        [2, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "shaft": {
+                    "face": "+y",
+                    "at": [9, 0],
+                    "diameter": 1.375
+                },
+                "block": {
+                    "face": "+y",
+                    "at": [
+                        [8.5, -0.866],
+                        [8.5, 0.866],
+                        [9.5, -0.866],
+                        [9.5, 0.866]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Back Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [-1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [5, 1.125, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Front Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3,
+                "links": [
+                    ["rail#1", "upright#1", "upright#2"],
+                    ["rail#1", "rail#2"]
+                ]
+            },
+            "corner": 0.25,
+            "holes": {
+                "rail": {
+                    "at": [
+                        [0, 0],
+                        [-1.5, 0]
+                    ],
+                    "diameter": 0.201
+                },
+                "upright": {
+                    "at": [
+                        [0, 1.25],
+                        [0, 2.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [5, -1, 0.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Rail Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Right Front Gusset.rail"
+        },
+        "Right Rail Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Back Gusset.rail.back"
+        },
+        "Right Upright Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Right Front Gusset.upright"
+        },
+        "Right Upright Gusset Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Back Gusset.upright.back"
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-2022",
+            "length": 12.8,
+            "at": [-6.4, 0, 10],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Motion Block": {
+            "partNumber": "WCP-2023",
+            "at": [-5.5, 0, 10],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Left Upright.block.back"
+        },
+        "Left Collar": {
+            "partNumber": "WCP-2207",
+            "at": [-6.0, 0, 10],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "fixedTo": ["Shaft"]
+        },
+        "Right Motion Block": {
+            "partNumber": "WCP-2023",
+            "at": [5.5, 0, 10],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Right Upright.block.back"
+        },
+        "Right Collar": {
+            "partNumber": "WCP-2207",
+            "at": [6.0, 0, 10],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "fixedTo": ["Shaft"]
+        },
+        "Arm": {
+            "assembly": "Pivot Arm.assembly.json",
+            "at": [0, 0, 10],
+            "moves": {
+                "type": "turn",
+                "axis": "x",
+                "range": [-75, 75]
+            }
+        },
+        "Right Bearing": {
+            "shape": "plate",
+            "thickness": 0.059,
+            "material": "steel",
+            "outline": {
+                "wall": 0.359
+            },
+            "holes": {
+                "bore": {
+                    "at": [0, 0],
+                    "diameter": 1.25
+                }
+            },
+            "bosses": {
+                "race": {
+                    "at": [0, 0],
+                    "across": 1.85,
+                    "height": 0.2165,
+                    "diameter": 1.25
+                }
+            },
+            "acts": {
+                "as": "bearing"
+            },
+            "buy": {
+                "name": "1.25 in ID x 47 mm OD Flanged Bearing",
+                "vendor": "West Coast Products",
+                "url": "https://wcproducts.com/pages/introducing-hxl"
+            },
+            "fixedTo": ["Arm/Right Plate"],
+            "on": "Arm/Right Plate.bearing",
+            "flip": true,
+            "at": [0, 0, 0.059]
+        },
+        "Left Bearing": {
+            "shape": "plate",
+            "thickness": 0.059,
+            "material": "steel",
+            "outline": {
+                "wall": 0.359
+            },
+            "holes": {
+                "bore": {
+                    "at": [0, 0],
+                    "diameter": 1.25
+                }
+            },
+            "bosses": {
+                "race": {
+                    "at": [0, 0],
+                    "across": 1.85,
+                    "height": 0.2165,
+                    "diameter": 1.25
+                }
+            },
+            "acts": {
+                "as": "bearing"
+            },
+            "buy": {
+                "name": "1.25 in ID x 47 mm OD Flanged Bearing",
+                "vendor": "West Coast Products",
+                "url": "https://wcproducts.com/pages/introducing-hxl"
+            },
+            "fixedTo": ["Arm/Left Plate"],
+            "on": "Arm/Left Plate.bearing.back",
+            "flip": true,
+            "at": [0, 0, 0.059]
+        },
+        "Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.45,
+            "bore": 1.265,
+            "length": 2.067,
+            "material": "PETG",
+            "category": "print",
+            "at": [-1.0335, 0, 10],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.45,
+            "bore": 1.265,
+            "length": 3.191,
+            "material": "PETG",
+            "category": "print",
+            "at": [1.309, 0, 10],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.45,
+            "bore": 1.265,
+            "length": 3.191,
+            "material": "PETG",
+            "category": "print",
+            "at": [-4.5, 0, 10],
+            "zAxis": [1, 0, 0]
+        }
+    },
+    "accept": [
+        {
+            "check": "overlap",
+            "parts": ["Arm/Arm Sprocket", "Shaft"],
+            "why": "The sprocket is bored out to clear it",
+            "state": "4a1f0917"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Arm/Arm Sprocket", "Right Spacer"],
+            "why": "The sprocket is bored out to clear it",
+            "state": "0b2741d3"
+        },
+        {
+            "check": "loose-part",
+            "parts": ["Arm/Right Plate", "Arm/Left Plate", "Arm/Arm Tube"],
+            "why": "The bearings hold it on the shaft"
+        }
+    ]
+}
