@@ -94,6 +94,16 @@ function focusOnMovement(
     };
 }
 
+/** A view's tints without what it picks out in color: what's faint is gray, and the rest is as it's made. */
+export function plainTints(
+    tints: ReadonlyMap<string, Tint> | undefined,
+    colorOf: (name: string) => string
+): ReadonlyMap<string, Tint> {
+    const faint = [...(tints ?? [])].filter(([, { isFaint }]) => isFaint);
+    const color = colorOf(STILL_COLOR);
+    return new Map(faint.map(([id, tint]) => [id, { ...tint, color }]));
+}
+
 /** What a view plays, with everything else at these amounts. */
 export function playFocus(
     scene: AssemblyScene,

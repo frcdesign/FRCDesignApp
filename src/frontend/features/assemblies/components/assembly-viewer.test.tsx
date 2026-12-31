@@ -55,8 +55,10 @@ import {
     isSameGeometry
 } from "../tagged-geometry";
 import { DetailPicker } from "../detail";
+import { plateAlone } from "../plate-look";
+import { platesOf } from "../plates";
 import { focusOnExample, type RestShown, showRest } from "../example-focus";
-import { focusOn, playFocus } from "../focus";
+import { focusOn, plainTints, playFocus } from "../focus";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
 import { playRunning } from "../running";
@@ -1841,6 +1843,17 @@ describe("a view of some of it", () => {
     it("follows a cord through what it goes around, with the rest hidden", () => {
         show([], undefined, rigged);
         openView("Rigging");
+        const highlight = screen.getByLabelText<HTMLInputElement>("Highlight");
+        expect(highlight.checked).toBe(true);
+        fireEvent.click(highlight);
+        expect(highlight.checked).toBe(false);
+        const { tints } = focusOn(rigged as AssemblyScene, "rigging", String)!;
+        expect(tints!.has("Cord")).toBe(true);
+        const plain = plainTints(tints, String);
+        expect(plain.has("Cord")).toBe(false);
+        expect([...plain.values()].every((each) => each.color === "gray")).toBe(
+            true
+        );
         // Only the pivot and the stage carry it
         const stage = screen.getByText("Stage");
         expect(screen.getByText("Pivot")).toBeDefined();
@@ -2046,8 +2059,28 @@ describe("a view of some of it", () => {
         expect(screen.queryByRole("slider")).toBeNull();
         openView("Mechanisms");
         const slider = screen.getByRole("slider");
+        // Nothing moves until it's played
+        const [play] = within(
+            slider.closest<HTMLElement>(".mantine-Paper-root")!
+        ).getAllByRole("button");
+        fireEvent.mouseEnter(play);
+        expect(screen.getByText("Play")).toBeDefined();
+        fireEvent.click(play);
+        expect(screen.getByText("Pause")).toBeDefined();
         fireEvent.keyDown(slider, { key: "End" });
         expect(slider.getAttribute("aria-valuenow")).toBe("1");
+    });
+
+    it("keeps a phone's list open as a view opens, until something in it is picked", () => {
+        holdPhone();
+        show([], undefined, rigged);
+        openView("Mechanisms");
+        expect(screen.getByRole("heading", { name: "Views" })).toBeDefined();
+        fireEvent.click(screen.getByText("Low"));
+        expect(localStorage.getItem("assembly-viewer-detail")).toBe('"low"');
+        fireEvent.click(screen.getByText("Stage"));
+        expect(screen.queryByRole("heading", { name: "Views" })).toBeNull();
+        expect(screen.getByRole("slider")).toBeDefined();
     });
 
     it("opens the list of the view a link names, whichever was open before", () => {
@@ -2207,6 +2240,25 @@ describe("the plate review", () => {
         );
     }
     const prompt = "What should change?";
+
+    it("draws a plate that a motor turns without what turns it", () => {
+        const spin = { train: 0, turns: 1, origin: [0, 0, 0], axis: [0, 0, 1] };
+        const part = { ...scene.parts[1], spin, run: {}, place: {} };
+        const [plate] = platesOf(scene);
+        const alone = plateAlone(
+            { ...scene, trains: [{}] },
+            plate,
+            part as unknown as ScenePart,
+            "start"
+        );
+        expect(Object.keys(alone.parts[0]).sort()).toEqual([
+            "category",
+            "entry",
+            "id",
+            "model",
+            "placed"
+        ]);
+    });
 
     it("goes through each different plate from the keyboard, commenting on all its copies", () => {
         const add = vi.fn(() => Promise.resolve());
