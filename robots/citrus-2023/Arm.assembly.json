@@ -213,8 +213,8 @@
   },
   "energyChains": {
     "Energy Chain": {
-      "from": "Outer Stage/Part 91.echain",
-      "to": "Inner Stage/1678 23 P 0909.echain",
+      "from": "Outer Stage/Energy Chain Tray.echain",
+      "to": "Inner Stage/Left Gearbox Plate.echain",
       "links": 32,
       "partNumber": "E08-30-028-0"
     }
@@ -223,16 +223,16 @@
     "String": {
       "type": "cable",
       "around": [
-        "Spool/1678 23 P 0236.rightString",
-        "Outer Stage/125in Cable Pulley 875in PD 6.string",
-        "Middle Stage/125in Cable Pulley 875in PD 3.string",
-        "Middle Stage/125in Cable Pulley 875in PD 5.string",
-        "Inner Stage/1678 23 P 0239.string",
-        "Inner Stage/1678 23 P 0239 2.string",
-        "Middle Stage/125in Cable Pulley 875in PD 4.string",
-        "Middle Stage/125in Cable Pulley 875in PD 2.string",
-        "Outer Stage/125in Cable Pulley 875in PD.string",
-        "Spool/1678 23 P 0236.leftString"
+        "Spool/Spool Tube.rightString",
+        "Outer Stage/Right String Pulley.string",
+        "Middle Stage/Lower Right String Pulley.string",
+        "Middle Stage/Upper Right String Pulley.string",
+        "Inner Stage/Right String Disc.string",
+        "Inner Stage/Left String Disc.string",
+        "Middle Stage/Upper Left String Pulley.string",
+        "Middle Stage/Lower Left String Pulley.string",
+        "Outer Stage/Left String Pulley.string",
+        "Spool/Spool Tube.leftString"
       ],
       "ends": true,
       "ways": [
@@ -264,8 +264,8 @@
     "Return String": {
       "type": "cable",
       "around": [
-        "Spool/1678 23 P 0236.returnString",
-        "Inner Stage/Part 79.string"
+        "Spool/Spool Tube.returnString",
+        "Inner Stage/String Shaft.string"
       ],
       "ends": true,
       "ways": [
