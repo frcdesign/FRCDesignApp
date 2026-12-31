@@ -6,6 +6,7 @@ import {
     waitFor,
     within
 } from "@testing-library/react";
+import { useState } from "react";
 import { OrthographicCamera } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -15,7 +16,10 @@ import type {
     Finding,
     Report
 } from "../../../../../skill/src/assembly/report.ts";
-import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    ScenePart
+} from "../../../../../skill/src/assembly/scene.ts";
 import type { CommentStore } from "../comments";
 import { pulled } from "../drag";
 import {
@@ -1421,5 +1425,116 @@ describe("the rigging view", () => {
     it("isn't offered where there's no cord", () => {
         show([]);
         expect(screen.queryByText("Rigging")).toBeNull();
+    });
+});
+
+describe("the plate review", () => {
+    const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
+    const plate = (id: string, entry: string, model: number) =>
+        ({ id, entry, category: "plate", model, placed }) as ScenePart;
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [0.3, 0.1].map((width) => ({
+            name: "0.25 in aluminum plate",
+            bounds: [
+                [0, 0, 0],
+                [width, 0.1, 0.00635]
+            ]
+        })),
+        parts: [
+            plate("Gusset", "Gusset", 1),
+            plate("Arm/Side#1", "Arm/Side", 0),
+            plate("Arm/Side#2", "Arm/Side", 0)
+        ],
+        assemblies: [],
+        folders: []
+    } as unknown as AssemblyScene;
+
+    function Reviewed({ comments }: { comments?: CommentStore }) {
+        const [isOpen, setIsOpen] = useState(false);
+        return (
+            <AssemblyViewer
+                scene={scene}
+                file="robot.assembly.json"
+                documents={[]}
+                onOpen={vi.fn()}
+                comments={comments}
+                review={{ isOpen, onChange: setIsOpen }}
+            />
+        );
+    }
+    const prompt = "What do you want to change or ask?";
+
+    it("goes through each different plate from the keyboard, commenting on all its copies", async () => {
+        const add = vi.fn(() => Promise.resolve());
+        renderWithProviders(
+            <Reviewed
+                comments={{
+                    comments: [],
+                    add,
+                    reply: vi.fn(),
+                    pictureUrl: () => "",
+                    canPropose: true
+                }}
+            />
+        );
+        fireEvent.click(screen.getByRole("button", { name: "Review plates" }));
+        const review = within(await screen.findByRole("dialog"));
+        expect(review.getByText("Arm · 0.250 in · 2 copies")).toBeDefined();
+        fireEvent.click(review.getByText("Side"));
+        expect(review.getByText("1 of 2")).toBeDefined();
+
+        const input = review.getByPlaceholderText(prompt);
+        fireEvent.change(input, { target: { value: "Pocket it" } });
+        fireEvent.keyDown(input, { key: "ArrowRight" });
+        expect(review.getByText("1 of 2")).toBeDefined();
+        fireEvent.keyDown(input, { key: "Enter" });
+        expect(add).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ text: "Pocket it", parts: ["Arm/Side"] })
+        );
+        expect(input).toHaveProperty("value", "");
+
+        fireEvent.keyDown(input, { key: "Enter" });
+        expect(review.getByText("2 of 2")).toBeDefined();
+        fireEvent.keyDown(input, { key: "ArrowLeft" });
+        expect(review.getByText("1 of 2")).toBeDefined();
+        fireEvent.keyDown(input, { key: "Backspace" });
+        expect(review.queryByPlaceholderText(prompt)).toBeNull();
+        expect(review.getByText("Gusset")).toBeDefined();
+        expect(add).toHaveBeenCalledOnce();
+    });
+
+    it("keeps what's written when it's left, or when it can't be saved", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const add = vi.fn(() => Promise.reject(new Error("offline")));
+        renderWithProviders(
+            <Reviewed
+                comments={{
+                    comments: [],
+                    add,
+                    reply: vi.fn(),
+                    pictureUrl: () => "",
+                    canPropose: true
+                }}
+            />
+        );
+        fireEvent.click(screen.getByRole("button", { name: "Review plates" }));
+        const review = within(await screen.findByRole("dialog"));
+        fireEvent.click(review.getByText("Side"));
+        const write = () => review.getByPlaceholderText(prompt);
+        fireEvent.change(write(), { target: { value: "Pocket it" } });
+        fireEvent.keyDown(write(), { key: "Escape" });
+        fireEvent.click(review.getByText("Side"));
+        expect(write()).toHaveProperty("value", "Pocket it");
+
+        // Sent, and on to the next before it fails
+        fireEvent.keyDown(write(), { key: "Enter" });
+        fireEvent.keyDown(write(), { key: "Enter" });
+        await waitFor(() => expect(console.error).toHaveBeenCalled());
+        expect(write()).toHaveProperty("value", "");
+        fireEvent.keyDown(write(), { key: "ArrowLeft" });
+        expect(write()).toHaveProperty("value", "Pocket it");
     });
 });

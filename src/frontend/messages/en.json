@@ -1641,6 +1641,27 @@
     "assemblyViewerStill": "Fixed",
     "assemblyViewerPlay": "Play",
     "assemblyViewerPause": "Pause",
+    "assemblyViewerReviewPlates": "Review plates",
+    "plateReviewCopies": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{count} copy",
+                "countPlural=other": "{count} copies"
+            }
+        }
+    ],
+    "plateReviewAll": "All plates",
+    "plateReviewPlace": "{number} of {total}",
+    "plateReviewPrevious": "Previous plate",
+    "plateReviewNext": "Next plate",
+    "plateReviewShow": "Show on robot",
+    "plateReviewTagHint": "Click a hole, edge or face to tag it",
+    "plateReviewKeys": "Enter sends, or opens the next plate if it's empty",
     "assemblyViewerMeasure": "Measure",
     "assemblyViewerMeasureHint": "Click two points. A hole's edge measures from its center.",
     "assemblyViewerMeasureAxes": "X {x} · Y {y} · Z {z}",

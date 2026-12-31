@@ -1,3 +1,4 @@
+import type { Vec3 } from "../../../../skill/src/assembly/frames.ts";
 import type {
     AssemblyScene,
     PartCategory,
@@ -18,17 +19,41 @@ export interface Plate {
 
 /** Each different plate a team cuts, the largest first. */
 export function platesOf({ parts, models }: AssemblyScene): Plate[] {
-    const cut = parts.filter(
-        ({ category, model }) => CUT.includes(category) && models[model].plate
-    );
+    const shapes = new Map<number, PlateShape>();
+    for (const { category, model: index } of parts) {
+        const model = models[index];
+        const shape =
+            model.plate ??
+            // One published before its shape was measured still says it's a plate
+            (category === "plate" || category === "pocketed"
+                ? shapeOfBox(model.bounds)
+                : undefined);
+        if (shape && CUT.includes(category)) shapes.set(index, shape);
+    }
+    const cut = parts.filter(({ model }) => shapes.has(model));
     return [...Map.groupBy(cut, ({ model }) => model)]
-        .map(([index, copies]): Plate => {
-            const model = models[index];
-            return {
-                model,
-                shape: model.plate!,
+        .map(
+            ([index, copies]): Plate => ({
+                model: models[index],
+                shape: shapes.get(index)!,
                 parts: copies.map(({ id }) => id)
-            };
-        })
+            })
+        )
         .sort((a, b) => b.shape.area - a.shape.area);
+}
+
+/** A plate that fills the box around it, as thick as its shortest side. */
+function shapeOfBox([low, high]: SceneModel["bounds"]): PlateShape {
+    const size = high.map((value, i) => 1000 * (value - low[i]));
+    const thickness = Math.min(...size);
+    const thin = size.indexOf(thickness);
+    return {
+        thickness,
+        normal: [0, 1, 2].map((i) => (i === thin ? 1 : 0)) as Vec3,
+        area: size.reduce(
+            (area, side, i) => (i === thin ? area : area * side),
+            1
+        ),
+        cutAway: 0
+    };
 }
