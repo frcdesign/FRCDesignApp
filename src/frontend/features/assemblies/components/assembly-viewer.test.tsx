@@ -245,7 +245,7 @@ it("quotes the article a finding is about, and links to the rest of it", () => {
     screen.getByText(/A shaft winds up like a spring/);
     expect(
         screen
-            .getByText("Driving an arm: Getting the load across")
+            .getByText("Driving an arm: When to use hex shaft")
             .closest("a")!
             .getAttribute("href")
     ).toBe("/aster/articles/arm-pivot#across");
