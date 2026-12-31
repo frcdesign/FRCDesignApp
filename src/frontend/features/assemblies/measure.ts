@@ -119,7 +119,7 @@ function nextPiece(
 ): [Vec3, Vec3] | undefined {
     let next: [Vec3, Vec3] | undefined;
     let straightest = Math.cos(mostTurn);
-    for (let piece = 0; piece * 6 < edges.length; piece++) {
+    for (const piece of endingNear(edges, to)) {
         const ends = [start(edges, piece), end(edges, piece)];
         const near = ends.findIndex((each) => apart(each, to) < SAME);
         if (near < 0) continue;
@@ -132,6 +132,40 @@ function nextPiece(
         next = [to, far];
     }
     return next;
+}
+
+/** Wider than two ends of one edge are apart, in meters. */
+const CELL = 1e-4;
+const cellOf = (point: number[]) =>
+    point.map((each) => Math.floor(each / CELL)).join();
+const endsByCell = new WeakMap<object, Map<string, number[]>>();
+
+/** The pieces with an end by a point, in order, and maybe some others. */
+function endingNear(edges: ArrayLike<number>, point: Vec3): number[] {
+    let cells = endsByCell.get(edges);
+    if (!cells) {
+        cells = new Map();
+        for (let piece = 0; piece * 6 < edges.length; piece++) {
+            for (const each of [start(edges, piece), end(edges, piece)]) {
+                const cell = cellOf(each);
+                const there = cells.get(cell);
+                if (!there) cells.set(cell, [piece]);
+                else if (there.at(-1) !== piece) there.push(piece);
+            }
+        }
+        endsByCell.set(edges, cells);
+    }
+    const found = new Set<number>();
+    // The other end can be just across a side of the cell
+    for (const x of [-SAME, SAME]) {
+        for (const y of [-SAME, SAME]) {
+            for (const z of [-SAME, SAME]) {
+                const near = cellOf([point[0] + x, point[1] + y, point[2] + z]);
+                cells.get(near)?.forEach((piece) => found.add(piece));
+            }
+        }
+    }
+    return [...found].sort((a, b) => a - b);
 }
 
 function closest(point: Vec3, a: Vec3, b: Vec3): Vec3 {

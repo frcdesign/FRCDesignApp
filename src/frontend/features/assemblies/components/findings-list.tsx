@@ -18,6 +18,7 @@ import { Status } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { findingStatus } from "../finding-status";
+import { useHover } from "../hovering";
 import { GuideText } from "./guide-text";
 
 interface FindingsListProps {
@@ -40,6 +41,7 @@ interface FindingsListProps {
 export function FindingsList(props: FindingsListProps): ReactNode {
     const { findings, accepted, off = [], guides, empty, onShow } = props;
     const { renderMethods } = props;
+    const hover = useHover();
     const shownGuides: Record<string, Guide | undefined> = {
         ...GUIDES,
         ...guides
@@ -75,6 +77,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                             />
                         }
                         onClick={() => onShow(group)}
+                        {...hover(group.flatMap(({ parts }) => parts))}
                     >
                         {(guide || topics.length > 0) && (
                             <>
@@ -103,6 +106,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                     label={<Message group={group}>{message}</Message>}
                     description={group[0].why}
                     onClick={() => onShow(group)}
+                    {...hover(group.flatMap(({ parts }) => parts))}
                 />
             ))}
             {off.length > 0 && (

@@ -16,6 +16,7 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { useHover } from "../hovering";
 import type { Cord } from "../views";
 import styles from "./rigging-window.module.css";
 import { ViewerWindow } from "./viewer-window";
@@ -32,6 +33,7 @@ interface RiggingWindowProps {
 /** What each cord goes around, in order, and what carries it. */
 export function RiggingWindow(props: RiggingWindowProps): ReactNode {
     const { cords, isPlaying, onPlay, onPick, onClose } = props;
+    const hover = useHover();
     const PlayingIcon = isPlaying ? PauseIcon : PlayIcon;
     return (
         <ViewerWindow
@@ -72,7 +74,12 @@ export function RiggingWindow(props: RiggingWindowProps): ReactNode {
                     </Text>
                     {cords.map(({ id, color, wheels }) => (
                         <Stack key={id} gap={2}>
-                            <Text fz="sm" fw={FontWeight.SEMI_BOLD} c={color}>
+                            <Text
+                                fz="sm"
+                                fw={FontWeight.SEMI_BOLD}
+                                c={color}
+                                {...hover([id])}
+                            >
                                 {labelOf(id)}
                             </Text>
                             {wheels.map((wheel) => (
@@ -80,6 +87,7 @@ export function RiggingWindow(props: RiggingWindowProps): ReactNode {
                                     key={wheel.number}
                                     className={styles.wheel}
                                     onClick={() => onPick(wheel.part)}
+                                    {...hover([wheel.part])}
                                 >
                                     <Badge
                                         circle

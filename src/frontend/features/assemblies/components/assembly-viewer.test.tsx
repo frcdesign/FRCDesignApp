@@ -244,6 +244,57 @@ it("lists a folder's parts under it, and picks them together", () => {
     expect(isPicked("Plate")).toBe(true);
 });
 
+const isLit = (label: string) => row(label).dataset.hovered === "true";
+
+it("lights up what's hovered in the instance list, and the closed group it's in", async () => {
+    show([tight(1)]);
+    fireEvent.click(screen.getByText("Problems"));
+    const problem = screen
+        .getByText("Screws <1> is too big for its hole in Plate")
+        .closest("button, a")!;
+    fireEvent.pointerEnter(problem);
+    expect(isLit("Arm")).toBe(true);
+    expect(isLit("Drivetrain")).toBe(true);
+    fireEvent.pointerLeave(problem);
+    expect(isLit("Arm")).toBe(false);
+
+    fireEvent.click(screen.getByText("Instances"));
+    expand("Arm");
+    expand("Screws");
+    fireEvent.contextMenu(row("Screws <1>"));
+    fireEvent.pointerEnter(
+        await screen.findByRole("menuitem", { name: "Arm" }),
+        { pointerType: "mouse" }
+    );
+    expect(isLit("Arm")).toBe(true);
+    expect(isLit("Screws")).toBe(true);
+    expect(isLit("Drivetrain")).toBe(false);
+});
+
+it("leaves groups closed around what's picked, until it's revealed", async () => {
+    show([tight(1)]);
+    fireEvent.click(screen.getByText("Problems"));
+    fireEvent.click(
+        screen.getByText("Screws <1> is too big for its hole in Plate")
+    );
+    fireEvent.click(screen.getByText("Instances"));
+    expect(screen.queryByTitle("Screws")).toBeNull();
+    expect(row("Arm").dataset.pickedInside).toBe("true");
+
+    const card = document.querySelector<HTMLElement>(
+        ".mantine-FloatingWindow-root"
+    )!;
+    fireEvent.click(within(card).getAllByRole("button").at(-2)!);
+    fireEvent.click(
+        await screen.findByRole("menuitem", {
+            name: "Reveal in instance list"
+        })
+    );
+    await screen.findByTitle("Screws <1>");
+    expect(isPicked("Screws <1>")).toBe(true);
+    expect(isPicked("Plate")).toBe(true);
+});
+
 it("adds each part clicked, until a space clears them", () => {
     show([]);
     expand("Drivetrain");
@@ -729,6 +780,8 @@ it("tags an edge, a hole or a face, and finds each again once the part changes",
 
     const face = tagged([0.02, 0.03, 0.003]);
     expect(face.tag).toMatchObject({ kind: "face", normal: [0, 0, 1] });
+    const known = geometryAt([0.02, 0.03, 0.003], before, 0.001, 0);
+    expect(known?.triangles).toHaveLength(18);
     // All of the top, and none of the side past its edge
     expect(face.triangles).toHaveLength(18);
     expect(findTagged(face.tag, after)?.triangles).toHaveLength(18);

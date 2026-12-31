@@ -55,6 +55,7 @@ import { PosePicker } from "../../assemblies/components/pose-picker";
 import { ViewerLayout } from "../../assemblies/components/viewer-layout";
 import { formatLength } from "../../assemblies/format-length";
 import { formatMass } from "../../assemblies/format-mass";
+import { HoverContext, Hovering, useHover } from "../../assemblies/hovering";
 import { useMouseControls } from "../../assemblies/use-mouse-controls";
 import {
     CHANGE_COLOR,
@@ -302,6 +303,7 @@ function Changes(props: ChangesProps): ReactNode {
     const [chosenPose, setChosenPose] = useState<string>();
     const [mouse] = useMouseControls();
     const canvasRef = useRef<CanvasHandle>(null);
+    const [hovering] = useState(() => new Hovering());
     const beforeQuery = useSceneQuery(designId, link, was?.document);
     const afterQuery = useSceneQuery(designId, link, now?.document);
     const before = beforeQuery.data?.scene;
@@ -324,6 +326,11 @@ function Changes(props: ChangesProps): ReactNode {
     const shown = useMemo(
         () => compared && shownOf(compared, side, pose, active),
         [compared, side, pose, active]
+    );
+
+    const hoverContext = useMemo(
+        () => ({ hovering, parts: compared?.scene.parts ?? [] }),
+        [hovering, compared]
     );
 
     if (!compared || !shown || !before || !after) {
@@ -360,94 +367,99 @@ function Changes(props: ChangesProps): ReactNode {
         beforeQuery.isPlaceholderData ||
         afterQuery.isPlaceholderData;
     return (
-        <ViewerLayout
-            list={
-                <ScrollArea h="100%">
-                    <Stack gap="xs" p="sm">
-                        <Group justify="space-between">
-                            <Title order={4}>{title}</Title>
-                            <CloseButton onClick={onClose} />
-                        </Group>
-                        {children}
-                        <MassChange before={before} after={after} />
-                        <SegmentedControl
-                            fullWidth
-                            value={side}
-                            onChange={setSide}
-                            data={[
-                                {
-                                    value: "before",
-                                    label: m.asterCompareBefore()
-                                },
-                                { value: "both", label: m.asterCompareBoth() },
-                                {
-                                    value: "after",
-                                    label: m.asterCompareAfter()
-                                }
-                            ]}
-                        />
-                        {isError && (
-                            <Callout
-                                status={Status.ERROR}
-                                text={m.asterPartsFailed()}
+        <HoverContext value={hoverContext}>
+            <ViewerLayout
+                list={
+                    <ScrollArea h="100%">
+                        <Stack gap="xs" p="sm">
+                            <Group justify="space-between">
+                                <Title order={4}>{title}</Title>
+                                <CloseButton onClick={onClose} />
+                            </Group>
+                            {children}
+                            <MassChange before={before} after={after} />
+                            <SegmentedControl
+                                fullWidth
+                                value={side}
+                                onChange={setSide}
+                                data={[
+                                    {
+                                        value: "before",
+                                        label: m.asterCompareBefore()
+                                    },
+                                    {
+                                        value: "both",
+                                        label: m.asterCompareBoth()
+                                    },
+                                    {
+                                        value: "after",
+                                        label: m.asterCompareAfter()
+                                    }
+                                ]}
                             />
-                        )}
-                    </Stack>
-                    <ChangeList
-                        groups={groups}
-                        units={scene.units}
-                        active={active}
-                        onShow={show}
-                    />
-                </ScrollArea>
-            }
-            drawing={
-                <div className={styles.canvas}>
-                    <LoadingOverlay
-                        visible={isOpening}
-                        transitionProps={{ enterDelay: 150 }}
-                    />
-                    <div className={styles.drawing}>
-                        <AssemblyCanvas
-                            ref={canvasRef}
-                            scene={scene}
-                            packs={packs}
-                            shown={shown}
-                            mouse={mouse}
-                            guides={NO_GUIDES}
-                            pins={NO_PINS}
-                            onPick={pick}
-                            onDoubleTap={(id) =>
-                                canvasRef.current?.fit(
-                                    id ? new Set([id]) : undefined
-                                )
-                            }
-                            onMenu={() => undefined}
-                            onMove={() => undefined}
+                            {isError && (
+                                <Callout
+                                    status={Status.ERROR}
+                                    text={m.asterPartsFailed()}
+                                />
+                            )}
+                        </Stack>
+                        <ChangeList
+                            groups={groups}
+                            units={scene.units}
+                            active={active}
+                            onShow={show}
                         />
-                    </div>
-                    <div className={styles.controls}>
-                        <PosePicker
-                            poses={poses}
-                            pose={pose}
-                            onChange={setChosenPose}
+                    </ScrollArea>
+                }
+                drawing={
+                    <div className={styles.canvas}>
+                        <LoadingOverlay
+                            visible={isOpening}
+                            transitionProps={{ enterDelay: 150 }}
                         />
-                        <div className={styles.dock}>
-                            <Button
-                                size="compact-sm"
-                                variant="default"
-                                leftSection={
-                                    <CornersOutIcon size={IconSize.SMALL} />
+                        <div className={styles.drawing}>
+                            <AssemblyCanvas
+                                ref={canvasRef}
+                                scene={scene}
+                                packs={packs}
+                                shown={shown}
+                                mouse={mouse}
+                                guides={NO_GUIDES}
+                                pins={NO_PINS}
+                                onPick={pick}
+                                onDoubleTap={(id) =>
+                                    canvasRef.current?.fit(
+                                        id ? new Set([id]) : undefined
+                                    )
                                 }
-                                onClick={() => canvasRef.current?.fit()}
-                            >
-                                {m.assemblyViewerFit()}
-                            </Button>
+                                onMenu={() => undefined}
+                                onMove={() => undefined}
+                            />
+                        </div>
+                        <div className={styles.controls}>
+                            <PosePicker
+                                poses={poses}
+                                pose={pose}
+                                onChange={setChosenPose}
+                            />
+                            <div className={styles.dock}>
+                                <Button
+                                    size="compact-sm"
+                                    variant="default"
+                                    leftSection={
+                                        <CornersOutIcon size={IconSize.SMALL} />
+                                    }
+                                    onClick={() => canvasRef.current?.fit()}
+                                >
+                                    {m.assemblyViewerFit()}
+                                </Button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            }
-        />
+                }
+            />
+        </HoverContext>
     );
 }
 
@@ -509,6 +521,7 @@ interface ChangeListProps {
 function ChangeList(props: ChangeListProps): ReactNode {
     const { groups, units, active, onShow } = props;
     const { colors } = useMantineTheme();
+    const hover = useHover();
     if (groups.length === 0) {
         return (
             <Center p="md">
@@ -558,6 +571,7 @@ function ChangeList(props: ChangeListProps): ReactNode {
                         }
                         description={detailOf(group, units)}
                         onClick={() => onShow(group)}
+                        {...hover(group.parts)}
                     />
                 ))}
             </div>

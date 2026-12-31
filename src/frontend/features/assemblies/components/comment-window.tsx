@@ -33,6 +33,7 @@ import {
     responseHelp,
     responseName
 } from "../comment-type-name";
+import { useHover } from "../hovering";
 import { tagName } from "../tag-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
@@ -71,6 +72,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     const { names, onRemove, onCapture, mouse } = props;
     const { canPropose, onSave, onClose } = props;
     const { tagged, onUntag, isTagging, onTagging } = props;
+    const hover = useHover();
     const [text, setText] = useState("");
     const [type, setType] = useState<CommentType>("auto");
     const [detail, setDetail] = useState<ProposalDetail>("blocks");
@@ -158,6 +160,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                                     key={i}
                                     withRemoveButton
                                     onRemove={() => onUntag(tag)}
+                                    {...hover([tag.part])}
                                 >
                                     {tagName(tag)}
                                 </Pill>
@@ -167,6 +170,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                                     key={name}
                                     withRemoveButton
                                     onRemove={() => onRemove(name)}
+                                    {...hover([name])}
                                 >
                                     {labelOf(name)}
                                 </Pill>
