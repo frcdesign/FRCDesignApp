@@ -54,7 +54,7 @@ interface Axle {
 }
 
 /** A part on an axle, and where along it it starts and ends. */
-interface Row {
+export interface Row {
     world: World;
     from: number;
     to: number;
@@ -243,7 +243,7 @@ function fillsFor(layouts: readonly Layout[], units: Units) {
     return { changes, resized, notFilled };
 }
 
-function tidy(value: number, units: Units): number {
+export function tidy(value: number, units: Units): number {
     return Number(value.toFixed(units === "in" ? 4 : 2)) + 0;
 }
 
@@ -309,6 +309,19 @@ function layoutsOf(whole: Assembly, only?: string): Layout[] {
     );
 }
 
+/** The one shaft or screw with a name. */
+export function axleNamed(worlds: readonly World[], name: string): Axle {
+    const found = worlds
+        .filter(({ part }) => part.id === name || part.entry.id === name)
+        .flatMap(axleOf);
+    if (found.length === 1) return found[0];
+    throw new PartsError(
+        found.length
+            ? `There are ${found.length} of ${name}. Name one, as ${name}#1`
+            : `There's no shaft or screw named ${name}`
+    );
+}
+
 function axleOf(world: World): Axle[] {
     const { model } = world.part;
     if (isShaft(world)) {
@@ -333,50 +346,62 @@ function axleOf(world: World): Axle[] {
 }
 
 function rowsOn(
-    { world: axle, start, z, radius, long }: Axle,
+    axle: Axle,
     worlds: readonly World[],
     spacers: ReadonlySet<World>
 ): Row[] {
+    const box = grown(axle.world);
+    return worlds
+        .flatMap((world): Row[] => {
+            // A screw goes into the shaft, or beside it
+            if (world === axle.world) return [];
+            if (world.part.model.fastener === "screw") return [];
+            if (!near(world, box)) return [];
+            const row = rowOn(axle, world);
+            const isPast =
+                row &&
+                (row.to <= -PAST_END || row.from >= axle.long + PAST_END);
+            return row && !isPast
+                ? [{ ...row, isSpacer: spacers.has(world) }]
+                : [];
+        })
+        .sort((a, b) => a.from + a.to - b.from - b.to);
+}
+
+/** Where a part is along an axle, if it goes around it. */
+export function rowOn(
+    { world: axle, start, z, radius }: Axle,
+    world: World
+): Row | undefined {
     const x = unit(sub(axle.at.x, scale(z, dot(axle.at.x, z))));
     const y: Vec3 = [
         z[1] * x[2] - z[2] * x[1],
         z[2] * x[0] - z[0] * x[2],
         z[0] * x[1] - z[1] * x[0]
     ];
-    const box = grown(axle);
-    return worlds
-        .flatMap((world): Row[] => {
-            const { model } = world.part;
-            // A screw goes into the shaft, or beside it
-            if (world === axle || model.fastener === "screw") return [];
-            if (!near(world, box)) return [];
-            const { triangles } = model.geometry.mesh;
-            let from = Infinity;
-            let to = -Infinity;
-            const angles: number[] = [];
-            for (let i = 0; i < triangles.length; i += 3) {
-                const p = sub(
-                    pointFrom(world.at, [
-                        triangles[i],
-                        triangles[i + 1],
-                        triangles[i + 2]
-                    ]),
-                    start
-                );
-                const along = dot(p, z);
-                const out = sub(p, scale(z, along));
-                if (norm(out) > radius + BESIDE) continue;
-                from = Math.min(from, along);
-                to = Math.max(to, along);
-                angles.push(Math.atan2(dot(out, y), dot(out, x)));
-            }
-            return isAllAround(angles) &&
-                to > -PAST_END &&
-                from < long + PAST_END
-                ? [{ world, from, to, isSpacer: spacers.has(world) }]
-                : [];
-        })
-        .sort((a, b) => a.from + a.to - b.from - b.to);
+    const { triangles } = world.part.model.geometry.mesh;
+    let from = Infinity;
+    let to = -Infinity;
+    const angles: number[] = [];
+    for (let i = 0; i < triangles.length; i += 3) {
+        const p = sub(
+            pointFrom(world.at, [
+                triangles[i],
+                triangles[i + 1],
+                triangles[i + 2]
+            ]),
+            start
+        );
+        const along = dot(p, z);
+        const out = sub(p, scale(z, along));
+        if (norm(out) > radius + BESIDE) continue;
+        from = Math.min(from, along);
+        to = Math.max(to, along);
+        angles.push(Math.atan2(dot(out, y), dot(out, x)));
+    }
+    return isAllAround(angles)
+        ? { world, from, to, isSpacer: false }
+        : undefined;
 }
 
 function spacesIn(rows: readonly Row[]): Space[] {

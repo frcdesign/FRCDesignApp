@@ -41,6 +41,7 @@ import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
+import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
 import {
@@ -96,7 +97,7 @@ const USAGE = `Usage:
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
   parts assembly sweep <file>
   parts assembly gearing <file>
-  parts assembly shafts <file> [shaft] [--fill]
+  parts assembly shafts <file> [shaft] [--fill] [--stack PART,PART]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
   parts assembly energy-chains <file> [--on PART,PART]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
@@ -570,6 +571,12 @@ export async function command(
             if (action === "joints") {
                 return joints(loader, library, resolve(path), only, values);
             }
+            if (action === "shafts" && values.stack !== undefined) {
+                const names = values.stack
+                    .split(",")
+                    .map((each) => each.trim());
+                return stackShaft(loader, resolve(path), only, names);
+            }
             if (action === "shafts" && values.fill) {
                 return fillShaft(loader, resolve(path), only);
             }
@@ -793,6 +800,7 @@ function parse(argv: readonly string[]) {
                 size: { type: "string" },
                 head: { type: "string" },
                 fill: { type: "boolean", default: false },
+                stack: { type: "string" },
                 type: { type: "string" },
                 detail: { type: "string" },
                 for: { type: "string" },
