@@ -82,7 +82,9 @@ vi.mock("../../../lib/api-client", () => ({
 }));
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+    Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
+        <a href={to}>{children}</a>
+    ),
     useNavigate: () => mocks.navigate,
     useCanGoBack: () => true,
     useRouter: () => ({ history: { back: mocks.back } }),
@@ -1430,7 +1432,7 @@ describe("articles", () => {
             <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
             client()
         );
-        screen.getByText("HXL or another large tube");
+        screen.getByRole("heading", { name: "HXL or another large tube" });
         expect(
             screen
                 .getAllByText("View on robot")
@@ -1745,6 +1747,41 @@ describe("articles", () => {
         );
         await userEvent.hover(screen.getByText("Rivet nuts"));
         await screen.findByText(/to give it a strong thread/);
+    });
+
+    it("color the words for what an example picks out, which point at it", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const [section] = ARTICLES["arm-pivot"]!.sections;
+        const example = {
+            title: "A stage",
+            text: "The blue belt turns the pulleys.",
+            model: { robot: "citrus-2023", parts: ["Belt", "Pulley"] },
+            labels: [
+                { name: "Belt", parts: ["Belt"] },
+                { name: "Driven", names: ["pulley"], parts: ["Pulley"] }
+            ]
+        };
+        const article = articleSchema.parse({
+            ...ARTICLES["arm-pivot"]!,
+            sections: [
+                {
+                    id: section.id,
+                    title: "One",
+                    text: ["Some words."],
+                    examples: [example]
+                }
+            ]
+        });
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client()
+        );
+        const words = screen.getByText("pulleys");
+        expect(words.style.color).not.toBe(
+            screen.getByText("belt").style.color
+        );
+        await userEvent.click(words);
+        expect(screen.getByText("pulleys")).toBe(words);
     });
 
     it("warn in an alert with a title, and frame an example to copy or avoid", () => {
