@@ -48,12 +48,7 @@ export function AboutAster(): ReactNode {
         <Container size="md" w="100%" px="md" py="lg">
             <Stack gap="xl">
                 <Stack>
-                    <Stack gap={4}>
-                        <Title order={2}>{m.asterAboutTitle()}</Title>
-                        <Text size="md" c={StatusColor.DIMMED}>
-                            {m.asterAboutDescription()}
-                        </Text>
-                    </Stack>
+                    <Title order={2}>{m.asterTitle()}</Title>
                     <Film />
                     <Group gap="xs" wrap="wrap">
                         <OpenAsterButton />

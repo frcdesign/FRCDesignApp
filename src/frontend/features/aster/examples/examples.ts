@@ -8,7 +8,7 @@ import tunnelRunner from "./tunnel-runner.webp";
 export interface AiRun {
     /** As people know it, such as "Opus 5.6", with its effort where that was recorded. */
     model: string;
-    /** From the prompt to the end, everything it waited on included. */
+    /** From each prompt to its end, everything it waited on included. */
     minutes: number;
 }
 
@@ -20,8 +20,8 @@ export interface MadeExample {
     run: AiRun;
 }
 
-/** One prompt made all three. */
-const BLOCKS_RUN: AiRun = { model: "Opus 5.6", minutes: 20 };
+/** One prompt made all three, and a round of comments redid them. */
+const BLOCKS_RUN: AiRun = { model: "Opus 5.6", minutes: 26 };
 
 export const MADE_EXAMPLES: readonly MadeExample[] = [
     {

@@ -37,28 +37,30 @@ const SIZE = 540;
 const INCH = 0.0254;
 
 /** When each step starts, in seconds. */
-const BLOCKS = 2.4;
-const REAL = 8.8;
-const CHECKS = 15.4;
-const FIXES = 24.6;
-const PASSED = 32.6;
-const COMMENTS = 34.8;
-const ANSWERS = 42.6;
-const REST = 54.6;
-const FIELD = 60.2;
+const BLOCKS = 2;
+const REAL = 9.8;
+const CHECKS = 16.4;
+const FIXES = 26;
+const PASSED = 34.4;
+const COMMENTS = 36.4;
+const ANSWERS = 46;
+/** When the ends are opened. */
+const OPENED = 52.4;
+const REST = 60.4;
+const FIELD = 65.4;
 /** From the robot to the field. */
-const CUT = 61.4;
-const END = 68.6;
-const LENGTH = 71;
+const CUT = 66.6;
+const END = 73.6;
+const LENGTH = 76;
 
 const STEPS: [number, string][] = [
     [BLOCKS, "Block CAD"],
     [REAL, "Real CAD"],
     [CHECKS, "Checks"],
-    [FIXES, "AI iterates"],
+    [FIXES, "AI fixes"],
     [COMMENTS, "Team review"],
-    [ANSWERS, "Answers and fixes"],
-    [REST, "Real CAD"],
+    [ANSWERS, "Redesign"],
+    [REST, "Whole robot"],
     [FIELD, "On the field"]
 ];
 
@@ -72,13 +74,9 @@ interface Said {
     typedBy?: number;
 }
 
-const HIT = "It sticks out past the bumpers. What if we get hit?";
-const SENSE = "How will the robot know it has a coral?";
-const SIDEWAYS = "What if a coral comes in off to one side?";
-/** When each comment is answered, in that order. */
-const ANSWER_SIDEWAYS = ANSWERS;
-const ANSWER_HIT = 46.4;
-const ANSWER_SENSE = 50.4;
+const CENTER = "Two sensors just to pick a direction? Can it always center?";
+const STICKS_OUT =
+    "A coral hanging out the end hits the plate. Can we open it up?";
 
 const SAID: Said[] = [
     {
@@ -86,13 +84,13 @@ const SAID: Said[] = [
         to: REAL,
         by: "You",
         text: "Block out a Reefscape robot that can score on every level.",
-        typedBy: 4.4
+        typedBy: 4
     },
     {
-        from: 6.6,
+        from: 7,
         to: REAL,
         by: "AI",
-        text: "The elevator sets the height, and the arm swings out to the branch.",
+        text: "Every roller, wheel and tube is in. Is this the layout you want?",
         isAi: true
     },
     {
@@ -100,228 +98,210 @@ const SAID: Said[] = [
         to: CHECKS,
         by: "You",
         text: "We like it. Make the intake real first.",
-        typedBy: 10.4
+        typedBy: 11.4
     },
     {
-        from: 11.6,
+        from: 12.6,
         to: CHECKS,
         by: "AI",
-        text: "Two rollers pull a coral in, and small wheels center it.",
+        text: "Same rollers and tubes, now with plates, gears and motors.",
         isAi: true
     },
-    { from: 36, to: ANSWERS, by: "1", text: HIT, typedBy: 37.6 },
-    { from: 38, to: ANSWERS, by: "2", text: SENSE, typedBy: 39.4 },
-    { from: 39.8, to: ANSWERS, by: "3", text: SIDEWAYS, typedBy: 41.2 },
-    { from: ANSWER_SIDEWAYS, to: ANSWER_HIT, by: "3", text: SIDEWAYS },
+    { from: 37.6, to: ANSWERS, by: "1", text: CENTER, typedBy: 39.4 },
+    { from: 41, to: ANSWERS, by: "2", text: STICKS_OUT, typedBy: 42.8 },
+    { from: ANSWERS, to: OPENED, by: "1", text: CENTER },
     {
-        from: ANSWER_SIDEWAYS + 0.5,
-        to: ANSWER_HIT,
+        from: ANSWERS + 0.5,
+        to: OPENED,
         by: "AI",
-        text: "The wheels on each side spin inward, so it slides to the middle.",
+        text: "Swapped the belt for wheels that push it in from both sides.",
         isAi: true
     },
-    { from: ANSWER_HIT, to: ANSWER_SENSE, by: "1", text: HIT },
+    { from: OPENED, to: REST, by: "2", text: STICKS_OUT },
     {
-        from: ANSWER_HIT + 0.5,
-        to: ANSWER_SENSE,
-        by: "AI",
-        text: "Added a crash bar that ties the arms together, so they share a hit.",
-        isAi: true
-    },
-    { from: ANSWER_SENSE, to: REST, by: "2", text: SENSE },
-    {
-        from: ANSWER_SENSE + 0.5,
+        from: OPENED + 0.5,
         to: REST,
         by: "AI",
-        text: "Added a sensor in the middle, so the rollers can stop by themselves.",
+        text: "Opened both ends, so it can stick out and still slide in.",
         isAi: true
     },
     {
         from: REST,
         to: FIELD,
         by: "You",
-        text: "Looks good. Build the rest.",
-        typedBy: 55.8
+        text: "That’s the one. Build the rest.",
+        typedBy: 61.8
     },
     {
         from: FIELD,
         to: END,
         by: "You",
         text: "Show it scoring on the reef.",
-        typedBy: 61.6
+        typedBy: 66.8
     }
 ];
 
-/** What Aster's checks said of the first intake, which `scripts/aster-film.ts` builds, and what changed. */
+/** What Aster's checks said of the draft, and what changed. */
 const FOUND = [
     {
-        at: 17,
-        problem: "Solid arms could be 47% lighter",
-        fixedAt: 25.8,
-        fix: "Polycarbonate arms, 56% lighter"
+        at: 18,
+        problem: "Arms are metal, and get hit",
+        fixedAt: 27.4,
+        fix: "Polycarbonate arms, which spring back"
     },
     {
-        at: 19.4,
-        problem: "No tool can reach 2 motor screws",
-        fixedAt: 28.4,
-        fix: "Moved them out from behind the gear"
+        at: 20.6,
+        problem: "Pivot shaft could twist",
+        fixedAt: 30,
+        fix: "HXL tube, 9 times as hard to twist"
     },
     {
-        at: 22,
-        problem: "Only a tight fit holds the bearings in",
-        fixedAt: 31,
-        fix: "Added screws to hold them in"
+        at: 23.2,
+        problem: "Rollers are thin for how long they are",
+        fixedAt: 32.6,
+        fix: "Bearings hold them in the middle too"
     }
 ];
-const [ARMS, SCREWS, BEARINGS] = FOUND;
+const [ARMS, SHAFT, ROLLERS] = FOUND;
+
+/** When the belt goes, and when its wheels start to come. */
+const BELT_GOES = ANSWERS + 2;
+const WHEELS_COME = ANSWERS + 2.4;
+const ENDS_OPEN = OPENED + 1.6;
 
 const ARM = /^Intake\/Roller Frame\/(Left|Right) Arm$/;
-const MOTOR_SCREW = /^Intake\/Pivot Gearbox\/Motor Screws#[23]$/;
-const GEAR = /^Intake\/Pivot Gearbox\/First Gear$/;
-const BEARING = /^Intake\/Roller Frame\/Roller Bearings#/;
-const BEARING_SCREW = /^Intake\/Roller Frame\/Bearing Screws#/;
-const CRASH_BAR = /^Intake\/Roller Frame\/Crash Bar/;
-const SENSOR =
-    /^Intake\/Roller Frame\/Centering\/(Coral Sensor|Sensor (Screws|Nuts))/;
-const CENTERING =
-    /^Intake\/Roller Frame\/Centering\/(Flex Wheels|.* (Hub|Belt)$|.* Belt#|Motor Pulley)/;
-const CENTER_WHEEL = "Intake/Roller Frame/Centering/Flex Wheels#1";
-const CORALS = ["Intake/Roller Frame/Coral", "Arm/Claw/Coral"];
+const PIVOT_SHAFT = /^Intake\/Pivot Gearbox\/Pivot Shaft$/;
+const PIVOT_ENDS =
+    /^Intake\/((Left|Right) (Pivot Plate|Arm Collar)$|Pivot Gearbox\/(Pivot Sprocket|Pivot Chain|Motor Plate|Outer Plate))/;
+const ROLLER = /^Intake\/Roller Frame\/(Top|Bottom) Roller\/(Axle|Wheels)/;
+const HELD =
+    /^Intake\/Roller Frame\/((Left|Right) (Top|Bottom) Support$|Middle Bearings|Support Screws|Centering\/.*Middle Strip|(Top|Bottom) Roller\/(Left|Right) Support Spacers)/;
+const SENSOR = /^Intake\/Roller Frame\/Centering\/(Left|Right) Coral Sensor$/;
+const BELT = /^Intake\/Roller Frame\/Centering\/Coral Belt/;
+const CENTER_WHEEL = /^Intake\/Roller Frame\/Centering\/(Flex Wheels|.* Hub$)/;
+const CORAL = "Intake/Roller Frame/Coral";
+const HELD_CORAL = "Arm/Claw/Coral";
 
 /** What a moment is about: the rest is see-through. */
 interface Focus {
     from: number;
     to: number;
     /** In one color. */
-    marked: RegExp;
+    marked: RegExp | ((each: Drawn) => boolean);
     color: "found" | "changed" | "added";
     /** What else is drawn as it is. */
     near?: RegExp;
 }
 
-const GEARBOX =
-    /^Intake\/Pivot Gearbox\/(Motor Plate|Pivot Motor|Motor Screws|Motor Pinion|Standoffs|Middle Shaft)/;
-const ROLLER_END =
-    /^Intake\/Roller Frame\/((Left|Right) Arm$|Top Roller|Bottom Roller|Roller Bearings|Bearing Screws)/;
-
 const FOCUSES: Focus[] = [
-    { from: ARMS.at, to: SCREWS.at, marked: ARM, color: "found" },
+    { from: ARMS.at, to: SHAFT.at, marked: ARM, color: "found" },
     {
-        from: SCREWS.at,
-        to: BEARINGS.at,
-        marked: MOTOR_SCREW,
+        from: SHAFT.at,
+        to: ROLLERS.at,
+        marked: PIVOT_SHAFT,
         color: "found",
-        near: GEARBOX
+        near: PIVOT_ENDS
+    },
+    { from: ROLLERS.at, to: FIXES, marked: ROLLER, color: "found" },
+    { from: 26.6, to: ARMS.fixedAt, marked: ARM, color: "found" },
+    { from: ARMS.fixedAt, to: 28.8, marked: ARM, color: "changed" },
+    {
+        from: 28.8,
+        to: SHAFT.fixedAt,
+        marked: PIVOT_SHAFT,
+        color: "found",
+        near: PIVOT_ENDS
     },
     {
-        from: BEARINGS.at,
-        to: FIXES,
-        marked: BEARING,
-        color: "found",
-        near: ROLLER_END
-    },
-    { from: ARMS.fixedAt, to: 26.7, marked: ARM, color: "changed" },
-    {
-        from: 27.2,
-        to: SCREWS.fixedAt,
-        marked: MOTOR_SCREW,
-        color: "found",
-        near: GEARBOX
-    },
-    {
-        from: SCREWS.fixedAt,
-        to: 29.8,
-        marked: MOTOR_SCREW,
+        from: SHAFT.fixedAt,
+        to: 31.4,
+        marked: PIVOT_SHAFT,
         color: "changed",
-        near: GEARBOX
+        near: PIVOT_ENDS
     },
+    { from: 31.4, to: ROLLERS.fixedAt, marked: ROLLER, color: "found" },
     {
-        from: 29.8,
-        to: BEARINGS.fixedAt,
-        marked: BEARING,
-        color: "found",
-        near: ROLLER_END
-    },
-    {
-        from: BEARINGS.fixedAt,
+        from: ROLLERS.fixedAt,
         to: PASSED,
-        marked: BEARING_SCREW,
+        marked: HELD,
         color: "added",
-        near: ROLLER_END
+        near: ROLLER
     },
     {
-        from: ANSWER_SIDEWAYS + 0.4,
-        to: ANSWER_HIT,
-        marked: CENTERING,
-        color: "changed"
+        from: ANSWERS + 0.8,
+        to: BELT_GOES + 0.4,
+        marked: ({ goes }) => goes === BELT_GOES,
+        color: "found",
+        near: /^Intake\//
     },
     {
-        from: ANSWER_HIT + 0.8,
-        to: ANSWER_SENSE,
-        marked: CRASH_BAR,
+        from: BELT_GOES + 0.4,
+        to: WHEELS_COME + 2.6,
+        marked: CENTER_WHEEL,
         color: "added",
         near: /^Intake\//
     },
     {
-        from: ANSWER_SENSE + 0.8,
-        to: REST - 1,
-        marked: SENSOR,
-        color: "added",
-        near: /^Intake\/Roller Frame\/Centering\//
+        from: OPENED + 0.7,
+        to: ENDS_OPEN,
+        marked: ARM,
+        color: "found",
+        near: /^Intake\//
+    },
+    {
+        from: ENDS_OPEN,
+        to: ENDS_OPEN + 1.2,
+        marked: ARM,
+        color: "changed",
+        near: /^Intake\//
     }
 ];
 const FOCUS_COLORS = { found: 0xfa5252, changed: 0xff922b, added: 0x40c057 };
 
-/** What's in each block, in the order they come. The rest of the robot has none. */
-const BLOCK_COLORS = {
-    drive: 0x74c0fc,
-    bumper: 0xff8787,
-    elevator: 0xffd43b,
-    arm: 0xda77f2,
-    intake: 0x69db7c
-};
-const BLOCK_PARTS: [keyof typeof BLOCK_COLORS, RegExp][] = [
-    ["drive", /^Drivetrain\/Front Rail$/],
-    ["drive", /^Drivetrain\/Back Rail$/],
-    ["drive", /^Drivetrain\/Left Rail$/],
-    ["drive", /^Drivetrain\/Right Rail$/],
-    ["drive", /^Drivetrain\/Front Left Module$/],
-    ["drive", /^Drivetrain\/Front Right Module$/],
-    ["drive", /^Drivetrain\/Back Left Module$/],
-    ["drive", /^Drivetrain\/Back Right Module$/],
-    ["bumper", /^Bumpers\/Front Foam$/],
-    ["bumper", /^Bumpers\/Back Foam$/],
-    ["bumper", /^Bumpers\/Left Foam$/],
-    ["bumper", /^Bumpers\/Right Foam$/],
-    ["elevator", /Base Stage\/Bottom Rail$/],
-    ["elevator", /Base Stage\/Left Upright$/],
-    ["elevator", /Base Stage\/Right Upright$/],
-    ["elevator", /Base Stage\/Crossbar$/],
-    ["elevator", /Second Stage\/Left Upright$/],
-    ["elevator", /Second Stage\/Right Upright$/],
-    ["elevator", /Second Stage\/Bottom Rail$/],
-    ["elevator", /Second Stage\/Top Rail$/],
-    ["elevator", /Braces\/Left Brace$/],
-    ["elevator", /Braces\/Right Brace$/],
-    ["elevator", /Carriage\/(Back|Left Side|Right Side) Plate$/],
-    ["arm", /^Arm\/Arm Gearbox\/.* Plate$/],
-    ["arm", /^Arm\/Tube$/],
-    ["arm", /^Arm\/Claw\/(Left|Right) Plate$/],
-    ["intake", /^Intake\/Pivot Gearbox\/.* Plate$/],
-    ["intake", /^Intake\/Roller Frame\/Left Arm$/],
-    ["intake", /^Intake\/Roller Frame\/Right Arm$/],
-    ["intake", /^Intake\/Roller Frame\/Centering\/.* Plate$/],
-    ["intake", /^Intake\/Roller Frame\/Top Roller\/Axle$/],
-    ["intake", /^Intake\/Roller Frame\/Bottom Roller\/Axle$/]
+/**
+ * What's drawn as a block, and what for: each thing that touches a game piece, each tube, and what turns. The rest has
+ * none, but for the swerves and bumpers, which are real from the start.
+ */
+const BLOCK_COLORS = { touches: 0x51cf66, tube: 0x74c0fc, turns: 0xffd43b };
+const BLOCK_PARTS: [keyof typeof BLOCK_COLORS, "box" | "cylinder", RegExp][] = [
+    ["tube", "box", /^Drivetrain\/(Front|Back|Left|Right) Rail$/],
+    ["tube", "box", /^Elevator\/Stages\/Base Stage\/(Bottom Rail|Crossbar)$/],
+    ["tube", "box", /^Elevator\/Stages\/.* Stage\/(Left|Right) Upright$/],
+    ["tube", "box", /^Elevator\/Stages\/Second Stage\/(Bottom|Top) Rail$/],
+    ["tube", "box", /^Elevator\/Braces\/(Left|Right) Brace$/],
+    ["tube", "box", /^Elevator\/Stages\/Carriage\/Back Plate$/],
+    ["turns", "cylinder", /^Arm\/Arm Gearbox\/Pivot Pipe$/],
+    ["tube", "box", /^Arm\/Tube$/],
+    ["turns", "cylinder", /^Arm\/Claw\/(Back|Front) Roller Shaft$/],
+    ["touches", "cylinder", /^Arm\/Claw\/(Back|Front) (Left|Right) Wheel$/],
+    ["turns", "cylinder", PIVOT_SHAFT],
+    ["tube", "box", /^Intake\/Roller Frame\/Centering\/Cross Tube$/],
+    ["turns", "cylinder", /^Intake\/Roller Frame\/(Top|Bottom) Roller\/Axle$/],
+    [
+        "touches",
+        "cylinder",
+        /^Intake\/Roller Frame\/(Top|Bottom) Roller\/Wheels/
+    ],
+    ["touches", "box", BELT],
+    [
+        "touches",
+        "cylinder",
+        /^Intake\/Roller Frame\/Centering\/(Drive|Idler) Pulley$/
+    ]
 ];
+const REAL_FROM_THE_START = /^(Drivetrain\/.* Module$|Bumpers\/)/;
 
-interface Given {
+/** A robot, with its meshes. */
+interface Built {
     scene: AssemblyScene;
     packs: PackedMesh[][];
-    /** The parts of the first intake that changed, by their ids. */
-    before: Record<string, PackedMesh>;
-    /** Where the first intake's screws were, by their ids. */
-    moved: Record<string, number[]>;
+}
+
+interface Given {
+    today: Built;
+    /** The intake before its redesign, and before that, as it was first checked. */
+    first: Built;
+    draft: Built;
     parts: number;
     flower: string;
 }
@@ -355,16 +335,45 @@ function placedAt(at: readonly number[]): Matrix4 {
 
 interface Drawn {
     part: ScenePart;
+    /** Its part's, but in the robot rather than in only its intake. */
+    id: string;
+    mechanism: Mechanism;
+    mesh: PackedMesh;
     object: Group;
     bodies: Group[];
     own: Map<Object3D, Material>;
     /** Its middle, in its own axes, to grow from. */
     middle: Vector3;
-    /** When it comes, in seconds. */
+    bounds: Box3;
+    /** When it comes and goes, in seconds. */
     comes: number;
-    isIn: "robot" | "field";
+    goes: number;
 }
 
+/** Whether it's the same thing in the same place. */
+/** Whether two robots have the same part, to a few millimeters: the redesign nudged most of them. */
+function isSame(a: Drawn, b: Drawn): boolean {
+    const [one, other] = [a, b].map(({ part, bounds }) => {
+        const at = part.placed.start;
+        return at ? bounds.clone().applyMatrix4(placedAt(at)) : bounds;
+    });
+    const [size, otherSize] = [a, b].map(({ mesh }) =>
+        mesh.primitives.reduce(
+            (sum, { positions }) => sum + positions.length,
+            0
+        )
+    );
+    return (
+        one.min.distanceTo(other.min) < NUDGED &&
+        one.max.distanceTo(other.max) < NUDGED &&
+        (!ARM.test(a.id) || size === otherSize) &&
+        a.mesh.primitives[0].color.every(
+            (value, i) => value === b.mesh.primitives[0].color[i]
+        )
+    );
+}
+
+const NUDGED = 0.005;
 const FIELD_POSE = "Score L4";
 /** The reef's middle: its half width behind the edge of the one side that's modeled. */
 const REEF_MIDDLE = [50.37 * INCH, 0.32 * INCH] as const;
@@ -377,50 +386,72 @@ type View = [number, number, number, [number, number, number], number];
 const WHOLE: [number, number, number] = [0, 0, 0.5];
 const INTAKE: [number, number, number] = [0, -0.24, 0.3];
 const DOWN: [number, number, number] = [0, -0.42, 0.18];
-const MIDDLE: [number, number, number] = [0, -0.44, 0.2];
-const GEARS: [number, number, number] = [-0.03, -0.24, 0.125];
-const ROLLERS: [number, number, number] = [-0.35, -0.25, 0.5];
+const PIVOT_AT: [number, number, number] = [0, -0.3, 0.2];
+const END_AT: [number, number, number] = [0.26, -0.5, 0.15];
 
 /** Where the camera is, as it goes from one to the next: degrees around and up, what it looks at, and how far off. */
 const CAMERA: View[] = [
-    [2.4, -62, 24, WHOLE, 5.2],
-    [REAL, -42, 22, WHOLE, 5],
-    [10.6, -66, 20, INTAKE, 2.7],
+    [BLOCKS, -64, 24, WHOLE, 4.7],
+    [REAL, -40, 22, WHOLE, 4.5],
+    [11.6, -66, 20, INTAKE, 2.7],
     [CHECKS, -48, 20, INTAKE, 2.6],
     [ARMS.at, -52, 18, INTAKE, 2.7],
-    [SCREWS.at - 0.2, -44, 18, INTAKE, 2.6],
-    [SCREWS.at + 0.8, -22, 14, GEARS, 0.85],
-    [BEARINGS.at - 0.2, -14, 12, GEARS, 0.8],
-    [BEARINGS.at + 0.9, -152, 14, ROLLERS, 1.05],
-    [FIXES, -146, 14, ROLLERS, 1],
-    [ARMS.fixedAt - 0.1, -60, 18, INTAKE, 2.7],
-    [27, -54, 18, INTAKE, 2.6],
-    [27.9, -20, 14, GEARS, 0.85],
-    [29.7, -14, 12, GEARS, 0.8],
-    [30.7, -152, 14, ROLLERS, 1.05],
-    [PASSED, -146, 14, ROLLERS, 1],
-    [33.6, -58, 20, INTAKE, 2.8],
+    [SHAFT.at - 0.2, -42, 18, INTAKE, 2.6],
+    [SHAFT.at + 0.7, -66, 26, PIVOT_AT, 2.3],
+    [ROLLERS.at - 0.2, -60, 26, PIVOT_AT, 2.2],
+    [ROLLERS.at + 0.7, -74, 12, INTAKE, 2.4],
+    [FIXES, -68, 12, INTAKE, 2.3],
+    [ARMS.fixedAt - 0.4, -54, 18, INTAKE, 2.7],
+    [28.7, -48, 18, INTAKE, 2.6],
+    [SHAFT.fixedAt - 0.4, -66, 26, PIVOT_AT, 2.3],
+    [31.3, -60, 26, PIVOT_AT, 2.2],
+    [ROLLERS.fixedAt - 0.4, -72, 12, INTAKE, 2.4],
+    [PASSED, -66, 12, INTAKE, 2.3],
     [COMMENTS, -56, 20, INTAKE, 2.8],
-    [36, -52, 26, DOWN, 3.1],
-    [ANSWERS, -40, 26, DOWN, 3],
-    [ANSWERS + 0.9, -66, 42, DOWN, 2.4],
-    [ANSWER_HIT, -76, 40, DOWN, 2.3],
-    [ANSWER_HIT + 0.9, -58, 22, DOWN, 2.7],
-    [ANSWER_SENSE, -48, 22, DOWN, 2.7],
-    [ANSWER_SENSE + 0.9, -80, 40, MIDDLE, 0.9],
-    [REST - 1.4, -84, 38, MIDDLE, 0.9],
-    [REST, -80, 34, DOWN, 2.6],
-    [56, -52, 22, WHOLE, 4.9],
+    [37.6, -66, 32, DOWN, 2.7],
+    [40.8, -60, 34, DOWN, 2.6],
+    [42, -40, 28, END_AT, 2.2],
+    [ANSWERS, -36, 28, END_AT, 2.1],
+    [ANSWERS + 1, -70, 40, DOWN, 2.4],
+    [OPENED, -62, 38, DOWN, 2.3],
+    [OPENED + 1, -40, 26, END_AT, 2.2],
+    [ENDS_OPEN + 1.4, -44, 28, END_AT, 2.3],
+    [ENDS_OPEN + 3, -58, 34, DOWN, 2.6],
+    [REST, -54, 32, DOWN, 2.7],
+    [REST + 1.6, -52, 22, WHOLE, 4.9],
     [CUT - 0.001, -36, 20, WHOLE, 4.7],
     [CUT, -122, 14, [0, 0, 0.95], 7.6],
-    [65.6, -104, 9, [0.32, 0, 1.16], 7],
+    [CUT + 4.2, -104, 9, [0.32, 0, 1.16], 7],
     [LENGTH, -98, 8, [0.32, 0, 1.16], 6.8]
 ];
+
+/** How far to one side a coral is, and how far in front of the rollers, at a moment. */
+type Coral = [at: number, side: number, ahead: number];
+/** It hits the closed end of the first intake, then again. Then it goes through the open one, to the middle. */
+const HITS: Coral[] = [
+    [41, 10, 22],
+    [42.6, 10, 4.1],
+    [42.9, 10, 7],
+    [43.4, 10, 4.1],
+    [43.7, 10, 6],
+    [44.4, 10, 4.1],
+    [ANSWERS, 10, 4.1]
+];
+const GOES_IN: Coral[] = [
+    [ENDS_OPEN + 0.9, 10, 22],
+    [ENDS_OPEN + 2.2, 10, 0],
+    [ENDS_OPEN + 2.5, 10, 0],
+    [ENDS_OPEN + 4, 0, 0],
+    [REST + 0.3, 0, 0]
+];
+/** From the coral it holds to what's in front of the rollers, in that coral's axes. */
+const AHEAD = [-0.65, -0.76, 0] as const;
+const CORAL_RADIUS = 2.25 * INCH;
 
 const byId = (id: string) => document.getElementById(id)!;
 
 function open(given: Given) {
-    const { scene: assembly, packs, before, moved, parts } = given;
+    const { today, first, draft, parts } = given;
     const renderer = new WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(2);
     renderer.setSize(SIZE, SIZE);
@@ -434,106 +465,146 @@ function open(given: Given) {
     const field = new Group();
     scene.add(robot, field);
 
-    const mechanism = new Mechanism(assembly.motion!);
-    const { start } = mechanism;
-    const models = assembly.models.map(({ mesh, packed }) =>
-        buildPart(mesh ?? packs[packed![0]][packed![1]])
-    );
-    const isShown = (part: ScenePart) =>
-        part.id !== "Intake/Roller Frame/Coral";
-    const drawn = assembly.parts.filter(isShown).map((part): Drawn => {
-        const object = new Group();
-        const isIn = part.id.startsWith("Reef/") ? "field" : "robot";
-        if (isIn === "robot") robot.add(object);
-        const [low, high] = assembly.models[part.model].bounds;
-        const middle = new Vector3(...low)
-            .add(new Vector3(...high))
-            .divideScalar(2);
-        const count = part.place ? framesOf(part.place, start).length : 1;
-        const own = new Map<Object3D, Material>();
-        const bodies = Array.from({ length: count }, () => {
-            const body = models[part.model].clone();
-            for (const child of body.children) {
-                own.set(child, (child as Mesh).material as Material);
-            }
-            object.add(body);
-            return body;
+    const gather = ({ scene, packs }: Built, inside = ""): Drawn[] => {
+        const mechanism = new Mechanism(scene.motion!);
+        const meshes = scene.models.map(
+            ({ packed }) => packs[packed![0]][packed![1]]
+        );
+        const models = meshes.map((mesh) => buildPart(mesh));
+        return scene.parts.map((part) => {
+            const [low, high] = scene.models[part.model].bounds;
+            const bounds = new Box3(new Vector3(...low), new Vector3(...high));
+            const count = part.place
+                ? framesOf(part.place, mechanism.start).length
+                : 1;
+            const object = new Group();
+            const own = new Map<Object3D, Material>();
+            const bodies = Array.from({ length: count }, () => {
+                const body = models[part.model].clone();
+                for (const child of body.children) {
+                    own.set(child, (child as Mesh).material as Material);
+                }
+                object.add(body);
+                return body;
+            });
+            return {
+                part,
+                id: inside + part.id,
+                mechanism,
+                mesh: meshes[part.model],
+                object,
+                bodies,
+                own,
+                middle: bounds.getCenter(new Vector3()),
+                bounds,
+                comes: 0,
+                goes: Infinity
+            };
         });
-        return { part, object, bodies, own, middle, comes: 0, isIn };
-    });
-    const placesOf = ({ part }: Drawn, position: typeof start): Matrix4[] => {
+    };
+    const all = gather(today);
+    const reef = all.filter(({ id }) => id.startsWith("Reef/"));
+    const now = all.filter(({ id }) => !id.startsWith("Reef/"));
+    const before = gather(first, "Intake/");
+    const start = gather(draft, "Intake/");
+    const coral = before.find(({ id }) => id === CORAL)!;
+
+    const placesOf = (
+        { part, mechanism }: Drawn,
+        position = mechanism.start
+    ): Matrix4[] => {
         if (part.place) return framesOf(part.place, position).map(matrixOf);
         const at = part.placed.start ?? part.placed[FIELD_POSE];
         return at ? [placedAt(at)] : [];
     };
+    const isIntake = ({ id }: Drawn) => id.startsWith("Intake/");
+    const fixedAt = ({ id }: Drawn) =>
+        ARM.test(id)
+            ? ARMS.fixedAt
+            : HELD.test(id)
+              ? ROLLERS.fixedAt
+              : SHAFT.fixedAt;
+    const twinOf = (each: Drawn, others: Drawn[]) =>
+        others.find((other) => other.id === each.id && isSame(each, other));
+
+    // The three intakes share most of their parts, and each is drawn once, from when it's first there
+    const arriving: Drawn[] = [];
+    for (const each of now.filter(isIntake)) {
+        if (!twinOf(each, before)) {
+            each.comes = ARM.test(each.id) ? ENDS_OPEN : WHEELS_COME;
+        } else if (twinOf(each, start)) arriving.push(each);
+        else each.comes = fixedAt(each);
+    }
+    const old = before.filter((each) => !twinOf(each, now) && each !== coral);
+    for (const each of old) {
+        each.goes = ARM.test(each.id) ? ENDS_OPEN : BELT_GOES;
+        if (twinOf(each, start)) arriving.push(each);
+        else each.comes = fixedAt(each);
+    }
+    const oldest = start.filter(
+        (each) =>
+            each.id !== CORAL && !twinOf(each, before) && !twinOf(each, now)
+    );
+    for (const each of oldest) {
+        each.goes = fixedAt(each);
+        arriving.push(each);
+    }
+    const drawn = [...now.filter(({ id }) => id !== CORAL), ...old, ...oldest];
+    for (const { object } of drawn) robot.add(object);
+    robot.add(coral.object);
 
     // From the ground up, so that each is on what holds it
-    const inOrder = drawn
-        .filter(({ isIn }) => isIn === "robot")
-        .map((each) => {
-            const [place] = placesOf(each, start);
-            const at = each.middle.clone();
-            if (place) at.applyMatrix4(place);
-            return { each, height: at.z + 0.15 * (at.x + at.y) };
-        })
-        .sort((a, b) => a.height - b.height)
-        .map(({ each }) => each);
-    const isIntake = ({ part }: Drawn) => part.id.startsWith("Intake/");
-    const arrive = (some: Drawn[], from: number, seconds: number) =>
-        some.forEach((each, i) => {
-            each.comes = from + (seconds * i) / some.length;
-        });
-    arrive(inOrder.filter(isIntake), 10.8, 3.4);
+    const arrive = (some: Drawn[], from: number, seconds: number) => {
+        const heights = new Map(
+            some.map((each) => {
+                const at = each.middle.clone();
+                const [place] = placesOf(each);
+                if (place) at.applyMatrix4(place);
+                return [each, at.z + 0.15 * (at.x + at.y)];
+            })
+        );
+        [...some]
+            .sort((a, b) => heights.get(a)! - heights.get(b)!)
+            .forEach((each, i) => {
+                each.comes = from + (seconds * i) / some.length;
+            });
+    };
+    arrive(arriving, 11.8, 3.4);
     arrive(
-        inOrder.filter((each) => !isIntake(each)),
-        56,
-        3
+        drawn.filter(({ comes }) => comes === WHEELS_COME),
+        WHEELS_COME,
+        1.4
     );
-    for (const each of drawn) {
-        const { id } = each.part;
-        if (id.startsWith("Intake/Roller Frame/Bearing Screws#"))
-            each.comes = BEARINGS.fixedAt;
-        if (id.startsWith("Intake/Roller Frame/Crash Bar"))
-            each.comes = ANSWER_HIT + 0.9;
-        if (SENSOR.test(id)) each.comes = ANSWER_SENSE + 0.9;
+    const early = now.filter(({ id }) => REAL_FROM_THE_START.test(id));
+    arrive(early, 4.2, 0.9);
+    arrive(
+        now.filter((each) => !isIntake(each) && !early.includes(each)),
+        REST + 1.4,
+        2.8
+    );
+    // To fade while the intake is worked on
+    const fading: { material: Material; opacity: number }[] = [];
+    for (const each of early) {
+        for (const [child, material] of each.own) {
+            const copy = material.clone();
+            fading.push({ material: copy, opacity: material.opacity });
+            each.own.set(child, copy);
+        }
     }
 
-    const was = drawn
-        .filter(({ part }) => before[part.id])
-        .map((after) => {
-            const group = buildPart(before[after.part.id]);
-            robot.add(group);
-            const own = new Map(
-                group.children.map((child) => [
-                    child,
-                    (child as Mesh).material as Material
-                ])
-            );
-            const until = ARM.test(after.part.id)
-                ? ARMS.fixedAt + 0.45
-                : SCREWS.fixedAt;
-            return { after, group, own, until };
-        });
-
-    const blocks = BLOCK_PARTS.map(([kind, pattern], i) => {
-        const held = drawn.filter(({ part }) => pattern.test(part.id));
-        const [first] = held;
-        if (!first) throw new Error(`No part for ${pattern}`);
-        const inFirst = placesOf(first, start)[0].clone().invert();
-        const box = new Box3();
-        for (const each of held) {
-            const [low, high] = assembly.models[each.part.model].bounds;
-            box.union(
-                new Box3(
-                    new Vector3(...low),
-                    new Vector3(...high)
-                ).applyMatrix4(
-                    inFirst.clone().multiply(placesOf(each, start)[0])
+    const blocks = BLOCK_PARTS.flatMap(([kind, shape, pattern]) => {
+        const held = [...drawn]
+            .filter(({ id, comes }) => pattern.test(id) && comes < CHECKS)
+            .concat(
+                drawn.filter(
+                    ({ id }) => pattern.test(id) && !/^Intake/.test(id)
                 )
             );
-        }
-        const size = box.getSize(new Vector3());
-        const middle = box.getCenter(new Vector3());
+        const each = [...new Set(held)];
+        if (each.length === 0) throw new Error(`No part for ${pattern}`);
+        return each.map((first) => ({ first, kind, shape }));
+    }).map(({ first, kind, shape }, i, { length }) => {
+        const size = first.bounds.getSize(new Vector3());
         const face = new MeshStandardMaterial({
             color: BLOCK_COLORS[kind],
             roughness: 0.75,
@@ -546,27 +617,33 @@ function open(given: Given) {
             color: 0x3b2f4a,
             transparent: true
         });
-        const geometry = new BoxGeometry(...size.toArray());
-        const object = new Group().add(
+        const object = new Group();
+        const [x, y, z] = size.toArray();
+        const geometry =
+            shape === "box"
+                ? new BoxGeometry(x, y, z)
+                : new CylinderGeometry(x / 2, x / 2, z, 28).rotateX(
+                      Math.PI / 2
+                  );
+        object.add(
             new Mesh(geometry, face),
-            new LineSegments(new EdgesGeometry(geometry), edge)
+            new LineSegments(new EdgesGeometry(geometry, 30), edge)
         );
         robot.add(object);
         return {
             first,
-            middle,
+            middle: first.middle,
             object,
             face,
             edge,
-            comes: 4.7 + (2.1 * i) / BLOCK_PARTS.length
+            comes: 4.4 + (2 * i) / length
         };
     });
 
-    const reef = drawn.filter(({ isIn }) => isIn === "field");
     const side = new Group();
     for (const each of reef) {
         each.object.matrixAutoUpdate = false;
-        each.object.matrix.copy(placesOf(each, start)[0]);
+        each.object.matrix.copy(placesOf(each)[0]);
         side.add(each.object);
     }
     const [x, y] = REEF_MIDDLE;
@@ -598,14 +675,6 @@ function open(given: Given) {
         transparent: true,
         opacity: 0.16
     });
-    /** The gear in the way of the screws, which still show behind it. */
-    const gearFace = new MeshStandardMaterial({
-        color: 0x4dabf7,
-        transparent: true,
-        opacity: 0.5,
-        depthWrite: false
-    });
-    const gearEdge = new LineBasicMaterial({ color: 0x1864ab });
     const marks = Object.fromEntries(
         Object.entries(FOCUS_COLORS).map(([name, color]) => {
             const edge = new LineBasicMaterial({ color });
@@ -627,21 +696,53 @@ function open(given: Given) {
         ((child as Mesh).material =
             child instanceof LineSegments ? edge : face);
 
-    const poses = assembly.motion!.poses;
-    const PIVOT = "Intake/Pivot Gearbox/Pivot Shaft";
-    const positionAt = (t: number) => {
+    const robotPoses = today.scene.motion!.poses;
+    const PIVOT = "Pivot Gearbox/Pivot Shaft";
+    const DEPLOYED = robotPoses.Deployed[`Intake/${PIVOT}`];
+    const downAt = (t: number) =>
+        ease(during(t, COMMENTS, 1.1)) - ease(during(t, REST + 0.4, 1));
+    /** Where each robot's joints are. */
+    const positionsAt = (t: number) => {
         const up = ease(during(t, CUT + 2.6, 1.9));
         const swung = ease(during(t, CUT + 3.5, 1.5));
-        const down =
-            ease(during(t, COMMENTS, 1.1)) - ease(during(t, REST + 0.4, 1));
         const amounts = Object.fromEntries(
-            Object.entries(poses[FIELD_POSE]).map(([id, amount]) => [
+            Object.entries(robotPoses[FIELD_POSE]).map(([id, amount]) => [
                 id,
                 amount * (id.startsWith("Arm") ? swung : up)
             ])
         );
-        amounts[PIVOT] = poses.Deployed[PIVOT] * down;
-        return mechanism.moveTo(amounts).position;
+        const turned = DEPLOYED * downAt(t);
+        amounts[`Intake/${PIVOT}`] = turned;
+        return new Map(
+            [all, before, start].map(([{ mechanism }]) => [
+                mechanism,
+                mechanism.moveTo(
+                    mechanism === all[0].mechanism
+                        ? amounts
+                        : { [PIVOT]: turned }
+                ).position
+            ])
+        );
+    };
+
+    /** The coral on the ground or in the intake, or nothing. */
+    const coralAt = (t: number, held: Matrix4): Matrix4 | undefined => {
+        const path = [HITS, GOES_IN].find(
+            (each) => t >= each[0][0] && t < each.at(-1)![0]
+        );
+        if (!path) return undefined;
+        const next = path.findIndex(([at]) => at > t);
+        const [from, to] = [path[next - 1], path[next]];
+        const part = ease(during(t, from[0], to[0] - from[0]));
+        const [side, ahead] = [1, 2].map(
+            (i) => mix(from[i], to[i], part) * INCH
+        );
+        const middle = coral.middle.clone().applyMatrix4(held);
+        const wanted = middle.clone().add(new Vector3(side, 0, 0));
+        const turned = new Vector3(...AHEAD).transformDirection(held);
+        wanted.addScaledVector(turned, ahead);
+        wanted.z = Math.max(wanted.z, CORAL_RADIUS);
+        return new Matrix4().makeTranslation(wanted.sub(middle)).multiply(held);
     };
 
     const inches = (value: number) => value * INCH;
@@ -651,57 +752,58 @@ function open(given: Given) {
     };
 
     return (t: number): void => {
-        const position = positionAt(t);
+        const positions = positionsAt(t);
         const isOnField = t >= CUT;
         const focus = FOCUSES.find(({ from, to }) => t >= from && t < to);
+        /** How far the rest has faded, while the intake is worked on. */
+        const aside =
+            ease(during(t, 10.6, 1)) - ease(during(t, REST + 0.6, 0.8));
 
         /** Colors a part for what the moment is about, or says it isn't shown. */
-        const paint = (
-            { id, category }: ScenePart,
-            own: Map<Object3D, Material>
-        ): boolean => {
-            const isMarked = focus?.marked.test(id) ?? false;
+        const paint = (each: Drawn): boolean => {
+            const { id, own } = each;
+            const { category } = each.part;
+            const isMarked =
+                focus !== undefined &&
+                (focus.marked instanceof RegExp
+                    ? focus.marked.test(id)
+                    : focus.marked(each));
             const isFaint =
                 focus !== undefined && !isMarked && !focus.near?.test(id);
-            const isInTheWay = focus?.near === GEARBOX && GEAR.test(id);
-            if (
-                isFaint &&
-                !isInTheWay &&
-                category !== "stock" &&
-                category !== "plate"
-            ) {
-                return false;
+            if (isFaint) {
+                if (!isIntake(each)) return false;
+                if (category !== "stock" && category !== "plate") return false;
             }
             for (const [child, material] of own) {
                 child.visible =
                     !child.userData.isDecal || !(isFaint || isMarked);
-                if (isFaint) {
-                    if (isInTheWay) pictured(child, gearFace, gearEdge);
-                    else pictured(child, ghostFace, ghostEdge);
-                } else if (isMarked) {
-                    const { face, edge } = marks[focus!.color];
+                if (isFaint) pictured(child, ghostFace, ghostEdge);
+                else if (isMarked) {
+                    const { face, edge } = marks[focus.color];
                     pictured(child, face, edge);
                 } else (child as Mesh).material = material;
             }
             return true;
         };
 
+        for (const { material, opacity } of fading) {
+            const left = isOnField ? 1 : 1 - 0.9 * aside;
+            const isClear = opacity < 1 || left < 1;
+            material.needsUpdate ||= isClear !== material.transparent;
+            material.transparent = isClear;
+            material.opacity = opacity * left;
+            material.depthWrite = left > 0.5;
+        }
         for (const each of drawn) {
-            if (each.isIn === "field") continue;
-            const { part, object, bodies, own, middle, comes } = each;
-            const grown = isOnField ? 1 : pop(during(t, comes, 0.45));
-            const old = was.find(({ after }) => after === each);
+            const { id, object, bodies, middle, comes, goes } = each;
+            const grown = isOnField
+                ? Number(goes === Infinity)
+                : pop(during(t, comes, 0.45)) *
+                  (1 - ease(during(t, goes, 0.3)));
             object.visible =
-                (CORALS.includes(part.id)
-                    ? isOnField
-                    : grown > 0.01 && !(old && t < old.until)) &&
-                paint(part, own);
+                (id === HELD_CORAL ? isOnField : grown > 0.01) && paint(each);
             if (!object.visible) continue;
-            const first = moved[part.id];
-            const isFirst = first !== undefined && t < SCREWS.fixedAt;
-            const places = isFirst
-                ? [placedAt(first)]
-                : placesOf(each, position);
+            const places = placesOf(each, positions.get(each.mechanism));
             for (const [i, place] of places.entries()) {
                 const body = bodies[i];
                 body.matrixAutoUpdate = false;
@@ -719,18 +821,13 @@ function open(given: Given) {
                     );
             }
         }
-        for (const { after, group, own, until } of was) {
-            const grown = pop(during(t, after.comes, 0.45));
-            group.visible = grown > 0.01 && t < until && paint(after.part, own);
-            if (!group.visible) continue;
-            group.matrixAutoUpdate = false;
-            group.matrix
-                .copy(placesOf(after, position)[0])
-                .scale(new Vector3().setScalar(grown));
+        const [held] = placesOf(coral, positions.get(coral.mechanism));
+        const lies = coralAt(t, held);
+        coral.object.visible = lies !== undefined;
+        if (lies) {
+            coral.object.matrixAutoUpdate = false;
+            coral.object.matrix.copy(lies);
         }
-        // The rest is still blocks while the intake is worked on
-        const aside =
-            ease(during(t, 9.6, 1)) - ease(during(t, REST + 0.6, 0.8));
         for (const block of blocks) {
             const { first, middle, object, face, edge, comes } = block;
             const shown = pop(during(t, comes, 0.5));
@@ -745,7 +842,7 @@ function open(given: Given) {
             object.matrixAutoUpdate = false;
             object.matrix
                 .makeTranslation(0, 0, drop)
-                .multiply(placesOf(first, position)[0])
+                .multiply(placesOf(first, positions.get(first.mechanism))[0])
                 .multiply(new Matrix4().makeTranslation(middle))
                 .scale(new Vector3().setScalar(shown));
             face.opacity = left;
@@ -793,12 +890,12 @@ function open(given: Given) {
                       .concat(STEPS[step][1]);
 
         const badge = byId("badge");
-        const isPassed = t > 53 && t < REST;
+        const isPassed = t > REST - 1.6 && t < REST;
         const made = drawn.filter(
-            ({ part, comes }) => t >= comes && !CORALS.includes(part.id)
+            ({ id, comes, goes }) => t >= comes && t < goes && id !== HELD_CORAL
         ).length;
         const isCounted =
-            (t > 10.8 && t < CHECKS) || (t > 56 && t < FIELD + 0.6);
+            (t > 11.8 && t < CHECKS) || (t > REST + 1.4 && t < FIELD + 0.6);
         badge.hidden = !isCounted && !isPassed;
         badge.className = isPassed ? "pass" : "";
         badge.textContent = isPassed
@@ -859,24 +956,22 @@ function open(given: Given) {
             )
         );
 
-        const pins: [string, string, number, number][] = [
-            ["1", "Intake/Roller Frame/Right Arm", 36, ANSWER_SENSE],
-            [
-                "2",
-                "Intake/Roller Frame/Centering/Top Plate",
-                38,
-                ANSWER_SENSE + 0.9
-            ],
-            ["3", CENTER_WHEEL, 39.8, ANSWER_HIT]
+        const pins: [string, RegExp, number, number][] = [
+            ["1", SENSOR, 37.6, BELT_GOES],
+            ["2", ARM, 41, ENDS_OPEN]
         ];
         byId("pins").replaceChildren(
             ...pins
                 .filter(([, , from, to]) => t >= from && t < to)
-                .map(([name, id, from]) => {
-                    const on = drawn.find(({ part }) => part.id === id)!;
-                    const at = on.middle
+                .map(([name, on, from]) => {
+                    const pinned = drawn.findLast(
+                        ({ id, comes }) => on.test(id) && comes <= from
+                    )!;
+                    const at = pinned.middle
                         .clone()
-                        .applyMatrix4(placesOf(on, position)[0]);
+                        .applyMatrix4(
+                            placesOf(pinned, positions.get(pinned.mechanism))[0]
+                        );
                     const [left, top] = project(at);
                     const pin = document.createElement("div");
                     pin.className = "pin";
@@ -890,9 +985,6 @@ function open(given: Given) {
         );
 
         const title = byId("title");
-        const isEnding = t >= END;
-        byId("name").textContent = isEnding ? "Aster" : "Introducing Aster";
-        byId("tagline").hidden = isEnding;
         const closing = ease(during(t, END, 0.6));
         title.style.opacity = String(
             t < BLOCKS ? 1 - ease(during(t, BLOCKS - 0.5, 0.5)) : closing
@@ -913,34 +1005,29 @@ async function bytesOf(path: string): Promise<ArrayBuffer> {
     ).arrayBuffer();
 }
 
-const given = (await (await fetch("given.json")).json()) as Omit<
-    Given,
-    "packs" | "before" | "scene"
-> & {
-    scene: string;
-    /** Where each plate was before, as a pack and the place in it. */
-    before: Record<string, [string, number]>;
-};
-const scene = JSON.parse(
-    new TextDecoder().decode(await bytesOf(given.scene))
-) as AssemblyScene;
-const packs = await Promise.all(
-    scene.packs!.map(async (hash) =>
-        unpackMeshes(await bytesOf(`after/${hash}.bin`))
-    )
-);
-const before = Object.fromEntries(
-    await Promise.all(
-        Object.entries(given.before).map(async ([id, [path, at]]) => [
-            id,
-            unpackMeshes(await bytesOf(path))[at]
-        ])
-    )
-) as Record<string, PackedMesh>;
-byId("title").innerHTML = `${given.flower}
-    <h1 id="name"></h1>
-    <p id="tagline">A new way to vibeCAD robots.</p>`;
-const drawAt = open({ ...given, scene, packs, before });
+async function built(hash: string): Promise<Built> {
+    const scene = JSON.parse(
+        new TextDecoder().decode(await bytesOf(`files/${hash}.bin`))
+    ) as AssemblyScene;
+    const packs = await Promise.all(
+        scene.packs!.map(async (pack) =>
+            unpackMeshes(await bytesOf(`files/${pack}.bin`))
+        )
+    );
+    return { scene, packs };
+}
+
+const { today, first, draft, ...rest } = (await (
+    await fetch("given.json")
+).json()) as Pick<Given, "parts" | "flower"> &
+    Record<"today" | "first" | "draft", string>;
+byId("title").innerHTML = `${rest.flower}<h1>Aster</h1>`;
+const drawAt = open({
+    ...rest,
+    today: await built(today),
+    first: await built(first),
+    draft: await built(draft)
+});
 window.film = {
     frames: LENGTH * FPS,
     fps: FPS,

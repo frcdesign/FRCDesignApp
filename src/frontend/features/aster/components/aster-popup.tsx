@@ -1,9 +1,8 @@
-import { Button, Text } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { type ReactNode } from "react";
 import { Hint } from "@backend/features/hints/contract";
 import {
     AppModal,
-    AppModalBody,
     AppModalFooter,
     AppModalTop
 } from "../../../components/app-modal";
@@ -57,7 +56,7 @@ export function AsterPopup(): ReactNode {
             onClose={close}
             title={
                 <AppTitle
-                    title={m.asterPopupTitle()}
+                    title={m.asterTitle()}
                     icon={
                         <AppIcon
                             icon={AsterIcon}
@@ -71,9 +70,6 @@ export function AsterPopup(): ReactNode {
             <AppModalTop>
                 <ExamplePicture height={PICTURE_HEIGHT} />
             </AppModalTop>
-            <AppModalBody>
-                <Text size="md">{m.asterPopupDescription()}</Text>
-            </AppModalBody>
             <AppModalFooter>
                 <Button variant="default" onClick={close}>
                     {m.asterPopupDismiss()}
