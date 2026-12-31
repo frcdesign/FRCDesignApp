@@ -72,6 +72,8 @@ interface AssemblyCanvasProps extends Omit<StageActions, "onHover"> {
     onPin?: (key: string) => void;
     /** Before the menu opens for one. */
     onPinMenu?: (key: string) => void;
+    /** Whether it's a figure in a page, which only turns. It stays as it was made. */
+    isInPage?: boolean;
     ref: Ref<CanvasHandle>;
 }
 
@@ -80,7 +82,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
     const { onPick, onDoubleTap, onMenu, onMove, onMeasure, onTag } = props;
     const { onPlaced } = props;
-    const { ruler, tags, pins, onPin, onPinMenu, ref } = props;
+    const { ruler, tags, pins, onPin, onPinMenu, isInPage, ref } = props;
     const [detail] = useDetail();
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
@@ -158,7 +160,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     hovering?.enter(underRef.current);
                 },
                 onPlaced: (moved) => actionsRef.current.onPlaced?.(moved)
-            }
+            },
+            isInPage
         );
         stage.setReadout(readoutRef.current ?? undefined);
         stageRef.current = stage;
@@ -166,7 +169,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             stageRef.current = undefined;
             stage.dispose();
         };
-    }, [colors, isDark, isDrawable, hovering]);
+    }, [colors, isDark, isDrawable, isInPage, hovering]);
 
     // First, so that nothing is built twice
     useEffect(

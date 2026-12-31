@@ -26,6 +26,7 @@ import {
     openPicture
 } from "./comments";
 import {
+    ARTICLES_ID,
     MAX_DESIGN_NAME_LENGTH,
     MAX_VERSION_NOTE_LENGTH,
     MAX_WAIT_SECONDS
@@ -39,6 +40,9 @@ const MAX_WAIT_MINUTES = 60;
 
 const PUBLISHING =
     "Publish each change yourself once its check agrees, without asking, with publish_change and this comment's id. The comment then shows its team what changed, with a way to undo it. Then answer. Only a proposal's changes stay off the robot until a person merges them.";
+
+const PUBLISHING_ARTICLES =
+    "These are on Aster's articles, not a robot: file is the topic#section, and quote the words it's about. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
 
 const commentId = z.string().describe("Its id, from read_comments");
 const text = z.string().trim().min(1).max(10_000);
@@ -251,7 +255,9 @@ async function readComments(
     const answered = answerOf(all, all.filter(isShown), "tools");
     return {
         ...answered,
-        publishing: answered.howToAnswer && PUBLISHING,
+        publishing:
+            answered.howToAnswer &&
+            (design.id === ARTICLES_ID ? PUBLISHING_ARTICLES : PUBLISHING),
         comments: answered.comments.map((each) => ({
             ...each,
             // Where it was looked at from is for the page

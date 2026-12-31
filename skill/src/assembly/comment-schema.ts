@@ -2,11 +2,14 @@
 import { z } from "zod";
 import { COMMENT_TYPES, PROPOSAL_DETAILS } from "./comment.ts";
 
+export const MAX_QUOTE_LENGTH = 1000;
+
 const point = z.tuple([z.number(), z.number(), z.number()]);
 
 export const about = {
     detail: z.enum(PROPOSAL_DETAILS).optional(),
     parts: z.array(z.string()),
+    quote: z.string().trim().min(1).max(MAX_QUOTE_LENGTH).optional(),
     drawnOn: z.array(z.string()).optional(),
     pin: point.optional(),
     tagged: z

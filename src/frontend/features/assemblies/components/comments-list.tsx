@@ -1,6 +1,7 @@
 import {
     Anchor,
     Badge,
+    Blockquote,
     Button,
     Card,
     Divider,
@@ -52,14 +53,17 @@ interface CommentsListProps {
     /** Shows the parts a comment or a reply is about. */
     onShowParts: (names: string[]) => void;
     /** Before the menu opens for a comment. */
-    onMenu: (comment: PlacedComment) => void;
-    menuItems: ReactNode;
+    onMenu?: (comment: PlacedComment) => void;
+    /** None where comments have no menu. */
+    menuItems?: ReactNode;
+    /** What a comment is about, where that isn't parts. */
+    aboutOf?: (comment: PlacedComment) => string | undefined;
     versions?: VersionsShown;
 }
 
 export function CommentsList(props: CommentsListProps): ReactNode {
     const { store, parts, active, isHighlighted, versions } = props;
-    const { onShow, onShowParts, onMenu, menuItems } = props;
+    const { onShow, onShowParts, onMenu, menuItems, aboutOf } = props;
     const isPhone = useIsPhone();
     const hover = useHover();
     const activeRef = useRef<HTMLDivElement>(null);
@@ -76,77 +80,77 @@ export function CommentsList(props: CommentsListProps): ReactNode {
 
     const rowOf = (comment: PlacedComment, number?: number) => {
         const isActive = comment.id === active;
+        const about = aboutOf?.(comment);
+        const link = (
+            <NavLink
+                active={isActive}
+                label={
+                    <Text truncate={!isActive}>{comment.messages[0].text}</Text>
+                }
+                description={
+                    // Its thread says it all
+                    !isActive && (
+                        <>
+                            {whenSaid(comment)}
+                            {about && ` · ${about}`}
+                            {comment.parts.length > 0 && (
+                                <>
+                                    {" · "}
+                                    <PartNames
+                                        names={comment.parts}
+                                        parts={parts}
+                                    />
+                                </>
+                            )}
+                        </>
+                    )
+                }
+                leftSection={
+                    number !== undefined && (
+                        <Badge circle color={StatusColor.INFO}>
+                            {number}
+                        </Badge>
+                    )
+                }
+                rightSection={
+                    <Group gap="xs" wrap="nowrap">
+                        {comment.isWorking && !isActive && (
+                            <Tooltip label={m.assemblyViewerAiWorking()}>
+                                <Loader size="xs" />
+                            </Tooltip>
+                        )}
+                        {comment.type !== "auto" && (
+                            <Badge variant="light" color={CATEGORY_COLOR}>
+                                {commentTypeName(comment.type)}
+                            </Badge>
+                        )}
+                    </Group>
+                }
+                styles={{
+                    description: {
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap"
+                    }
+                }}
+                onClick={() =>
+                    onShow(isActive && isHighlighted ? undefined : comment)
+                }
+                {...hover(comment.parts)}
+            />
+        );
         return (
             <div key={comment.id} ref={isActive ? activeRef : undefined}>
-                <ViewerMenu
-                    items={menuItems}
-                    onContextMenuCapture={() => onMenu(comment)}
-                >
-                    <NavLink
-                        active={isActive}
-                        label={
-                            <Text truncate={!isActive}>
-                                {comment.messages[0].text}
-                            </Text>
-                        }
-                        description={
-                            // Its thread says it all
-                            !isActive && (
-                                <>
-                                    {whenSaid(comment)}
-                                    {comment.parts.length > 0 && (
-                                        <>
-                                            {" · "}
-                                            <PartNames
-                                                names={comment.parts}
-                                                parts={parts}
-                                            />
-                                        </>
-                                    )}
-                                </>
-                            )
-                        }
-                        leftSection={
-                            number !== undefined && (
-                                <Badge circle color={StatusColor.INFO}>
-                                    {number}
-                                </Badge>
-                            )
-                        }
-                        rightSection={
-                            <Group gap="xs" wrap="nowrap">
-                                {comment.isWorking && !isActive && (
-                                    <Tooltip
-                                        label={m.assemblyViewerAiWorking()}
-                                    >
-                                        <Loader size="xs" />
-                                    </Tooltip>
-                                )}
-                                {comment.type !== "auto" && (
-                                    <Badge
-                                        variant="light"
-                                        color={CATEGORY_COLOR}
-                                    >
-                                        {commentTypeName(comment.type)}
-                                    </Badge>
-                                )}
-                            </Group>
-                        }
-                        styles={{
-                            description: {
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                whiteSpace: "nowrap"
-                            }
-                        }}
-                        onClick={() =>
-                            onShow(
-                                isActive && isHighlighted ? undefined : comment
-                            )
-                        }
-                        {...hover(comment.parts)}
-                    />
-                </ViewerMenu>
+                {menuItems ? (
+                    <ViewerMenu
+                        items={menuItems}
+                        onContextMenuCapture={() => onMenu?.(comment)}
+                    >
+                        {link}
+                    </ViewerMenu>
+                ) : (
+                    link
+                )}
                 {isActive && (
                     <Thread
                         store={store}
@@ -238,6 +242,11 @@ export function Thread(props: ThreadProps): ReactNode {
         <Stack gap="xs" p="sm">
             {comment.hasPicture && (
                 <Image radius="sm" src={store.pictureUrl(comment)} />
+            )}
+            {comment.quote && (
+                <Blockquote p="xs" fz="sm">
+                    {comment.quote}
+                </Blockquote>
             )}
             {comment.messages.map((message, i) => (
                 <Message

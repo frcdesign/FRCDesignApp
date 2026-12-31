@@ -172,6 +172,9 @@ export interface DesignExample {
     manifest: DesignManifest;
 }
 
+/** What comments on Aster's own articles are kept under, in place of a robot's id. */
+export const ARTICLES_ID = "articles";
+
 /** Lists every {@link DesignExample}, among the app's static files. */
 export const EXAMPLES_PATH = "/aster-examples.json";
 
@@ -362,6 +365,8 @@ export interface WorkOnIn {
 /** `GET /api/agent/robots`: the teams' of whoever the agent acts for, and the examples if they're an admin. */
 export interface AgentRobotsOut {
     robots: AgentRobot[];
+    /** Aster's own articles, for admins' agents: their comments are read and answered as a robot's are. */
+    articles?: AgentProposal;
 }
 
 export interface AgentRobot extends AgentProposal {

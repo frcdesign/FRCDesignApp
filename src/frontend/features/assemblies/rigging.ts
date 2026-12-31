@@ -62,13 +62,14 @@ export interface RiggingView {
     tints: ReadonlyMap<string, Tint>;
 }
 
+/** A rope, or a belt with ends, which is drawn the same way. */
 type RopePart = ScenePart & {
     place: Extract<Place, { rope: Held[] }>;
     run: NonNullable<ScenePart["run"]>;
 };
 
 function isRope(part: ScenePart): part is RopePart {
-    return part.run?.type === "cable" && !!part.place && "rope" in part.place;
+    return !!part.run && !!part.place && "rope" in part.place;
 }
 
 export function hasRigging({ parts, motion }: AssemblyScene): boolean {
