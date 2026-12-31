@@ -217,24 +217,64 @@
                 },
                 {
                     "title": "Thriftybot Elevator: a cam at each end",
-                    "text": "Each end of a rope goes around a screw, which clamps it under a washer, and then onto a cam. Turning the cam takes up the slack.",
+                    "text": "Each end of a rope goes around a cam, and then a screw clamps it under a washer. Turning the cam takes up the slack.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "file": "Elevator.assembly.json",
                         "parts": [
                             "Carriage/Left Top Cable Cam",
+                            "Carriage/Left Top Cable Screw",
                             "Carriage/Left Bottom Cable Cam",
+                            "Carriage/Left Bottom Cable Screw",
                             "Carriage/Right Top Cable Cam",
-                            "Carriage/Right Bottom Cable Cam"
+                            "Carriage/Right Top Cable Screw",
+                            "Carriage/Right Bottom Cable Cam",
+                            "Carriage/Right Bottom Cable Screw"
                         ]
                     },
-                    "around": ["Carriage"],
+                    "around": [
+                        "Carriage/Bottom Rail",
+                        "Carriage/Top Rail",
+                        "Carriage/Left Upright",
+                        "Carriage/Right Upright",
+                        "Carriage/Cable Washers",
+                        "Carriage/Cable Cam Screws",
+                        "Left Cable",
+                        "Right Cable"
+                    ],
                     "links": [
                         {
                             "title": "Thriftybot Elevator release",
                             "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
                         }
-                    ]
+                    ],
+                    "from": [-0.4, -1, 0.3]
+                },
+                {
+                    "title": "Thriftybot Elevator: clamped with a screw and washer",
+                    "text": "Where a rope passes the base, it wraps around two screws. A washer under each one's head clamps it to the tube, and nothing else is needed.",
+                    "model": {
+                        "robot": "thrifty-elevator",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Base Stage/Left Upper Clamp Screw",
+                            "Base Stage/Left Lower Clamp Screw",
+                            "Base Stage/Left Clamp Washers"
+                        ]
+                    },
+                    "around": [
+                        "Left Cable",
+                        "Base Stage/Crossbar",
+                        "Base Stage/Left Crossbar Strap",
+                        "Base Stage/Left Upright"
+                    ],
+                    "links": [
+                        {
+                            "title": "Thriftybot Elevator release",
+                            "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
+                        }
+                    ],
+                    "from": [-0.5, 1, 0.4]
                 }
             ]
         }

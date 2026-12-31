@@ -25,6 +25,7 @@ const example = z
         around: z.array(line).max(30).optional(),
         held: z.strictObject({ name: line, parts: some(line) }).optional(),
         moves: line.optional(),
+        from: z.tuple([z.number(), z.number(), z.number()]).optional(),
         links: links.optional()
     })
     .refine(

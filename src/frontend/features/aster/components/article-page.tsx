@@ -378,6 +378,7 @@ function Example(props: ExampleProps): ReactNode {
         around,
         held,
         moves,
+        from,
         links = []
     } = props.example;
     const [isHeldHidden, setIsHeldHidden] = useState(false);
@@ -396,6 +397,7 @@ function Example(props: ExampleProps): ReactNode {
                         around={around}
                         held={held?.parts}
                         moves={moves}
+                        from={from}
                         isHeldHidden={isHeldHidden}
                     />
                 </Card.Section>

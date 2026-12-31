@@ -13,6 +13,7 @@ import {
 import { CornersOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useInViewport } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import {
@@ -60,6 +61,8 @@ interface ExampleModelProps {
     view?: ViewId;
     /** What it plays. It holds still without. */
     moves?: string;
+    /** Which side it's seen from. */
+    from?: Vec3;
 }
 
 /** What an article's example is about on the robot itself, to turn and to play. */
@@ -96,7 +99,7 @@ interface ModelProps extends ExampleModelProps {
 
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, around: rest, view, moves, scene } = props;
-    const { held, isHeldHidden } = props;
+    const { held, isHeldHidden, from: side } = props;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
@@ -105,10 +108,10 @@ function Model(props: ModelProps): ReactNode {
         () =>
             focusOnExample(
                 scene,
-                { parts, around: rest, held, view, moves },
+                { parts, around: rest, held, view, moves, from: side },
                 (name) => colors[name][FILLED_SHADE]
             ),
-        [scene, parts, rest, held, view, moves, colors]
+        [scene, parts, rest, held, view, moves, side, colors]
     );
     const { around, from, legend } = focus;
     const shown = useMemo(() => {

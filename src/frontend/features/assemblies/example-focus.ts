@@ -42,10 +42,20 @@ export interface ExampleParts {
     view?: ViewId;
     /** As in `ArticleExample`. */
     moves?: string;
+    from?: Vec3;
 }
 
 /** Every example is drawn by this, so that they all look alike. */
 export function focusOnExample(
+    scene: AssemblyScene,
+    example: ExampleParts,
+    colorOf: (name: string) => string
+): ExampleFocus {
+    const focus = focusOnParts(scene, example, colorOf);
+    return { ...focus, from: example.from ?? focus.from };
+}
+
+function focusOnParts(
     scene: AssemblyScene,
     { parts = [], around, held, view, moves }: ExampleParts,
     colorOf: (name: string) => string

@@ -12,6 +12,7 @@ import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
 import wheels from "../../../articles/wheels.json" with { type: "json" };
+import type { Vec3 } from "./frames.ts";
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
@@ -89,6 +90,8 @@ export interface ArticleExample {
     held?: { name: string; parts: string[] };
     /** The one movement it plays, by its id, or `all`. It holds still without, as most should. */
     moves?: string;
+    /** Which side it's seen from, in its assembly's axes: `[0, -1, 0]` is its front. Chosen for it without. */
+    from?: Vec3;
     links?: ArticleLink[];
 }
 
