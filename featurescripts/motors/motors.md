@@ -5,7 +5,7 @@
 FRCDesign's library motors in full detail, generated for FRCDesignApp: `libraryMotor`, with a Part Studio for each motor.
 Each is one part, each piece in its own color, with its connectors or wires modeled and its logos printed on it as decals:
 the Kraken X60 and X44, the NEO V1.1, NEO V2.0, NEO Vortex with its SPARK Flex, the NEO 550, the Falcon 500, both its V1/V2
-and its V3, the Minion, the Thrifty Pulsar and the 775 RedLine.
+and its V3, the Minion, the Thrifty Pulsar, the 775 RedLine and the CIM.
 
 Every part with a motor shares these, rather than having its own: the swerve modules (`swerves/`) and the gearboxes
 (`planetaries/`).
@@ -20,6 +20,7 @@ Every part with a motor shares these, rather than having its own: the swerve mod
 | `neo.fs`, `neo20.fs`, `neoVortex.fs`, `neo550.fs` | The same for each NEO |
 | `falcon500.fs` | The same for the Falcon 500: its two versions, which share all but the length of their can, their shaft and their screws |
 | `minion.fs` | The same for the Minion |
+| `cim.fs` | The same for the CIM, which has no decals |
 | `motors775.fs` | The same for the motors a 775's size: the Thrifty Pulsar and the 775 RedLine, which have no decals |
 | `neoShapes.fs` | What the NEOs share: their boss, keyed shaft and mounting holes |
 | `motorShapes.fs` | What every motor shares: its leads, and printing its decals |
@@ -48,6 +49,7 @@ Its labels, descriptions and messages are in [motors.strings.txt](motors.strings
 | Minion | Its block motor's | CTR Electronics | 24-777378 | 0.65 lb |
 | Thrifty Pulsar | Its block motor's | The Thrifty Bot | Its block motor's | Its block motor's |
 | 775 RedLine | Its block motor's | AndyMark | am-3775a | 0.806 lb |
+| CIM | Its block motor's | AndyMark | am-0255 | 2.8 lb |
 | Falcon 500 V3, Falcon 500 V1/2 | Its block motor's | VEXpro | Its block motor's | Its block motor's |
 
 A Kraken's Wiring is a Powerpole board, its default, or ring terminals on its own three posts, with the start of each
@@ -78,6 +80,7 @@ To add a motor, give `libraryMotorTables.ts` its entry, `libraryMotor.fs` its bu
 - The board's own color, seen only at its edge, is assumed black.
 - The four small screws on the motor's sides, its status lights and its vents' openings aren't modeled.
 - The Falcon 500 V3's status lights, and the screws and cover on its back, are its V1's: FRCDesignLib's model leaves them out.
+- The CIM has no lettering: AndyMark says what's on it, but no picture shows where. Its holes' depth is FRCDesignLib's CAD's.
 - The Thrifty Pulsar and 775 RedLine have no lettering, as their models have none.
 - The 775 RedLine's M4 holes are assumed 4 mm deep, and its weight is two of its sellers'.
 - Which motor's bolts the Minion's two M4 holes fit isn't known.

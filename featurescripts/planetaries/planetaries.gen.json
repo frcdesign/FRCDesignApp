@@ -7,6 +7,30 @@
       "mateConnector": "mateConnector",
       "location": null
     },
+    "sportGearbox": {
+      "name": "Sportgearbox",
+      "feature": "sportGearbox",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "max180Gearbox": {
+      "name": "Max180gearbox",
+      "feature": "max180Gearbox",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "throughBoreGearbox": {
+      "name": "Throughboregearbox",
+      "feature": "throughBoreGearbox",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "ultraPlanetary": {
+      "name": "Ultraplanetary",
+      "feature": "ultraPlanetary",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
     "max90Gearbox": {
       "name": "Max90gearbox",
       "feature": "max90Gearbox",
