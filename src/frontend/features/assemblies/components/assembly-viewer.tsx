@@ -158,6 +158,17 @@ type Look =
 
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
+    const { parts } = props.scene;
+    const [hovering] = useState(() => new Hovering());
+    const context = useMemo(() => ({ hovering, parts }), [hovering, parts]);
+    return (
+        <HoverContext value={context}>
+            <Viewer {...props} />
+        </HoverContext>
+    );
+}
+
+function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { renderMethods, isChecked = true, pointedOut } = props;
@@ -169,11 +180,6 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const canvasRef = useRef<CanvasHandle>(null);
     const dockRef = useRef<HTMLDivElement>(null);
     const layoutRef = useRef<LayoutHandle>(null);
-    const [hovering] = useState(() => new Hovering());
-    const hoverContext = useMemo(
-        () => ({ hovering, parts: scene.parts }),
-        [hovering, scene.parts]
-    );
     const firstPose = scene.startingPose ?? scene.poses[0];
     const [chosenPose, setChosenPose] = useState(firstPose);
     const [draggedTo, setDraggedTo] = useState<Moved>();
@@ -715,138 +721,110 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const mass = formatMass(grams, units);
     const come = packs?.filter((pack) => pack !== undefined).length ?? 0;
     return (
-        <HoverContext value={hoverContext}>
-            <ViewerLayout
-                ref={layoutRef}
-                list={
-                    <div className={styles.panel}>
-                        <Group
-                            className={styles.heading}
-                            gap="xs"
-                            p="sm"
-                            data-narrow={isNarrow || undefined}
-                        >
-                            {documents.length > 1 ? (
-                                <Select
-                                    value={opening ?? file}
-                                    onChange={(value) => value && onOpen(value)}
-                                    data={documents.map((each) => ({
-                                        value: each.file,
-                                        label: each.name
-                                    }))}
-                                    allowDeselect={false}
-                                    renderOption={({ option }) => (
-                                        <AssemblyOption
-                                            label={option.label}
-                                            ids={scene.assemblies
-                                                .filter(
-                                                    (each) =>
-                                                        each.file ===
-                                                        option.value
-                                                )
-                                                .map(({ id }) => id)}
-                                        />
-                                    )}
-                                />
-                            ) : (
-                                <Title order={4}>{scene.name}</Title>
-                            )}
-                            <Group gap="md">
-                                <Text c={StatusColor.DIMMED}>
-                                    {m.assemblyViewerPartCount({ count })}
-                                </Text>
-                                {(isChecked || !isPartial) && (
-                                    <Text c={StatusColor.DIMMED}>
-                                        {isPartial
-                                            ? m.assemblyViewerMassAtLeast({
-                                                  mass
-                                              })
-                                            : mass}
-                                    </Text>
+        <ViewerLayout
+            ref={layoutRef}
+            list={
+                <div className={styles.panel}>
+                    <Group
+                        className={styles.heading}
+                        gap="xs"
+                        p="sm"
+                        data-narrow={isNarrow || undefined}
+                    >
+                        {documents.length > 1 ? (
+                            <Select
+                                value={opening ?? file}
+                                onChange={(value) => value && onOpen(value)}
+                                data={documents.map((each) => ({
+                                    value: each.file,
+                                    label: each.name
+                                }))}
+                                allowDeselect={false}
+                                renderOption={({ option }) => (
+                                    <AssemblyOption
+                                        label={option.label}
+                                        ids={scene.assemblies
+                                            .filter(
+                                                (each) =>
+                                                    each.file === option.value
+                                            )
+                                            .map(({ id }) => id)}
+                                    />
                                 )}
-                            </Group>
-                        </Group>
-                        {notice && (
-                            <Box px="sm" pb="sm">
-                                {notice}
-                            </Box>
+                            />
+                        ) : (
+                            <Title order={4}>{scene.name}</Title>
                         )}
-                        <Tabs
-                            value={hasKept ? tab : "instances"}
-                            onChange={setTab}
-                            className={styles.tabs}
-                            classNames={{
-                                tab: styles.tab,
-                                tabSection: styles.tabSection
-                            }}
-                        >
-                            {hasTabs && (
-                                <Tabs.List grow>
-                                    <Tabs.Tab value="instances">
-                                        {m.assemblyViewerInstances()}
-                                    </Tabs.Tab>
-                                    {isChecked && (
-                                        <>
-                                            <Tabs.Tab
-                                                value="problems"
-                                                rightSection={
-                                                    isChecking ? (
-                                                        <Loader size="xs" />
-                                                    ) : (
-                                                        findings.length > 0 && (
-                                                            <Badge
-                                                                size={
-                                                                    isPhone
-                                                                        ? "xs"
-                                                                        : undefined
-                                                                }
-                                                                color={
-                                                                    STATUS_COLOR[
-                                                                        // The worst is first
-                                                                        findingStatus(
-                                                                            findings[0]
-                                                                        )
-                                                                    ]
-                                                                }
-                                                            >
-                                                                {
-                                                                    findings.length
-                                                                }
-                                                            </Badge>
-                                                        )
-                                                    )
-                                                }
-                                            >
-                                                {m.assemblyViewerProblems()}
-                                            </Tabs.Tab>
-                                            <Tabs.Tab
-                                                value="guidance"
-                                                rightSection={
-                                                    guidance.length > 0 && (
+                        <Group gap="md">
+                            <Text c={StatusColor.DIMMED}>
+                                {m.assemblyViewerPartCount({ count })}
+                            </Text>
+                            {(isChecked || !isPartial) && (
+                                <Text c={StatusColor.DIMMED}>
+                                    {isPartial
+                                        ? m.assemblyViewerMassAtLeast({
+                                              mass
+                                          })
+                                        : mass}
+                                </Text>
+                            )}
+                        </Group>
+                    </Group>
+                    {notice && (
+                        <Box px="sm" pb="sm">
+                            {notice}
+                        </Box>
+                    )}
+                    <Tabs
+                        value={hasKept ? tab : "instances"}
+                        onChange={setTab}
+                        className={styles.tabs}
+                        classNames={{
+                            tab: styles.tab,
+                            tabSection: styles.tabSection
+                        }}
+                    >
+                        {hasTabs && (
+                            <Tabs.List grow>
+                                <Tabs.Tab value="instances">
+                                    {m.assemblyViewerInstances()}
+                                </Tabs.Tab>
+                                {isChecked && (
+                                    <>
+                                        <Tabs.Tab
+                                            value="problems"
+                                            rightSection={
+                                                isChecking ? (
+                                                    <Loader size="xs" />
+                                                ) : (
+                                                    findings.length > 0 && (
                                                         <Badge
-                                                            color={
-                                                                StatusColor.INFO
-                                                            }
                                                             size={
                                                                 isPhone
                                                                     ? "xs"
                                                                     : undefined
                                                             }
+                                                            color={
+                                                                STATUS_COLOR[
+                                                                    // The worst is first
+                                                                    findingStatus(
+                                                                        findings[0]
+                                                                    )
+                                                                ]
+                                                            }
                                                         >
-                                                            {guidance.length}
+                                                            {findings.length}
                                                         </Badge>
                                                     )
-                                                }
-                                            >
-                                                {m.assemblyViewerGuidance()}
-                                            </Tabs.Tab>
-                                        </>
-                                    )}
-                                    {comments && (
+                                                )
+                                            }
+                                        >
+                                            {m.assemblyViewerProblems()}
+                                        </Tabs.Tab>
                                         <Tabs.Tab
-                                            value="comments"
+                                            value="guidance"
                                             rightSection={
-                                                openOf(comments).length > 0 && (
+                                                guidance.length > 0 && (
                                                     <Badge
                                                         color={StatusColor.INFO}
                                                         size={
@@ -855,372 +833,367 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                                 : undefined
                                                         }
                                                     >
-                                                        {
-                                                            openOf(comments)
-                                                                .length
-                                                        }
+                                                        {guidance.length}
                                                     </Badge>
                                                 )
                                             }
                                         >
-                                            {m.assemblyViewerComments()}
+                                            {m.assemblyViewerGuidance()}
                                         </Tabs.Tab>
-                                    )}
-                                </Tabs.List>
-                            )}
-                            <Tabs.Panel
-                                value="instances"
-                                className={styles.list}
-                            >
-                                <InstanceList
-                                    instances={instances}
-                                    parts={parts}
-                                    category={category}
-                                    onCategory={showCategory}
-                                    store={tree}
-                                    query={query}
-                                    onQuery={setQuery}
-                                    selected={selected}
-                                    hidden={hidden}
-                                    onToggle={toggle}
-                                    onHide={hide}
-                                    onMenu={openRowMenu}
-                                    menuItems={menuItems}
-                                    onIsolate={isolate}
-                                />
-                            </Tabs.Panel>
-                            {isChecked && (
-                                <>
-                                    <Tabs.Panel
-                                        value="problems"
-                                        className={styles.list}
+                                    </>
+                                )}
+                                {comments && (
+                                    <Tabs.Tab
+                                        value="comments"
+                                        rightSection={
+                                            openOf(comments).length > 0 && (
+                                                <Badge
+                                                    color={StatusColor.INFO}
+                                                    size={
+                                                        isPhone
+                                                            ? "xs"
+                                                            : undefined
+                                                    }
+                                                >
+                                                    {openOf(comments).length}
+                                                </Badge>
+                                            )
+                                        }
                                     >
-                                        {report ? (
-                                            <FindingsList
-                                                findings={findings}
-                                                accepted={accepted.filter(
-                                                    ({ severity }) =>
-                                                        severity !==
-                                                        "consideration"
-                                                )}
-                                                guides={guides}
-                                                renderMethods={renderMethods}
-                                                empty={m.assemblyViewerNoProblems()}
-                                                onShow={showFindings}
-                                            />
-                                        ) : (
-                                            <Center p="md">
-                                                <Loader />
-                                            </Center>
-                                        )}
-                                    </Tabs.Panel>
-                                    <Tabs.Panel
-                                        value="guidance"
-                                        className={styles.list}
-                                    >
-                                        {report ? (
-                                            <FindingsList
-                                                findings={guidance}
-                                                accepted={accepted.filter(
-                                                    ({ severity }) =>
-                                                        severity ===
-                                                        "consideration"
-                                                )}
-                                                off={off}
-                                                guides={guides}
-                                                renderMethods={renderMethods}
-                                                empty={m.assemblyViewerNoGuidance()}
-                                                onShow={showFindings}
-                                            />
-                                        ) : (
-                                            <Center p="md">
-                                                <Loader />
-                                            </Center>
-                                        )}
-                                    </Tabs.Panel>
-                                </>
-                            )}
-                            {comments && (
+                                        {m.assemblyViewerComments()}
+                                    </Tabs.Tab>
+                                )}
+                            </Tabs.List>
+                        )}
+                        <Tabs.Panel value="instances" className={styles.list}>
+                            <InstanceList
+                                instances={instances}
+                                parts={parts}
+                                category={category}
+                                onCategory={showCategory}
+                                store={tree}
+                                query={query}
+                                onQuery={setQuery}
+                                selected={selected}
+                                hidden={hidden}
+                                onToggle={toggle}
+                                onHide={hide}
+                                onMenu={openRowMenu}
+                                menuItems={menuItems}
+                                onIsolate={isolate}
+                            />
+                        </Tabs.Panel>
+                        {isChecked && (
+                            <>
                                 <Tabs.Panel
-                                    value="comments"
+                                    value="problems"
                                     className={styles.list}
                                 >
-                                    <CommentsList
-                                        store={comments}
-                                        parts={parts}
-                                        active={activeComment}
-                                        isHighlighted={partsOf(
-                                            parts,
-                                            commentOf(activeComment)?.parts ??
-                                                []
-                                        ).every(({ id }) => selected.has(id))}
-                                        onShow={showComment}
-                                        onShowParts={showParts}
-                                        onMenu={openCommentMenu}
-                                        menuItems={menuItems}
-                                        versions={versions}
-                                    />
+                                    {report ? (
+                                        <FindingsList
+                                            findings={findings}
+                                            accepted={accepted.filter(
+                                                ({ severity }) =>
+                                                    severity !== "consideration"
+                                            )}
+                                            guides={guides}
+                                            renderMethods={renderMethods}
+                                            empty={m.assemblyViewerNoProblems()}
+                                            onShow={showFindings}
+                                        />
+                                    ) : (
+                                        <Center p="md">
+                                            <Loader />
+                                        </Center>
+                                    )}
                                 </Tabs.Panel>
-                            )}
-                        </Tabs>
-                    </div>
-                }
-                drawing={
-                    <div className={styles.canvas}>
-                        <LoadingOverlay
-                            visible={opening !== undefined}
-                            // Most open before anyone would see it
-                            transitionProps={{ enterDelay: 150 }}
-                        />
-                        {packs && come < packs.length && (
-                            <Progress
-                                value={(100 * come) / packs.length}
-                                size="xs"
-                                radius={0}
-                                className={styles.progress}
-                            />
+                                <Tabs.Panel
+                                    value="guidance"
+                                    className={styles.list}
+                                >
+                                    {report ? (
+                                        <FindingsList
+                                            findings={guidance}
+                                            accepted={accepted.filter(
+                                                ({ severity }) =>
+                                                    severity === "consideration"
+                                            )}
+                                            off={off}
+                                            guides={guides}
+                                            renderMethods={renderMethods}
+                                            empty={m.assemblyViewerNoGuidance()}
+                                            onShow={showFindings}
+                                        />
+                                    ) : (
+                                        <Center p="md">
+                                            <Loader />
+                                        </Center>
+                                    )}
+                                </Tabs.Panel>
+                            </>
                         )}
-                        <ViewerMenu
-                            items={menuItems}
-                            className={styles.drawing}
-                        >
-                            <AssemblyCanvas
-                                ref={canvasRef}
-                                scene={scene}
-                                packs={packs}
-                                shown={shown}
-                                mouse={mouse}
-                                guides={view}
-                                onPick={pick}
-                                onDoubleTap={zoomTo}
-                                onMenu={openPartMenu}
-                                onMove={setDraggedTo}
-                                onMeasure={measure}
-                                ruler={ends}
-                                onTag={tag}
-                                tags={
-                                    isCommenting || tagged.length
-                                        ? tagged
-                                        : activeTags
-                                }
-                                pins={wheelPins ?? pins}
-                                onPin={openPin}
-                                onPinMenu={(id) =>
-                                    openCommentMenu(commentOf(id))
-                                }
+                        {comments && (
+                            <Tabs.Panel
+                                value="comments"
+                                className={styles.list}
+                            >
+                                <CommentsList
+                                    store={comments}
+                                    parts={parts}
+                                    active={activeComment}
+                                    isHighlighted={partsOf(
+                                        parts,
+                                        commentOf(activeComment)?.parts ?? []
+                                    ).every(({ id }) => selected.has(id))}
+                                    onShow={showComment}
+                                    onShowParts={showParts}
+                                    onMenu={openCommentMenu}
+                                    menuItems={menuItems}
+                                    versions={versions}
+                                />
+                            </Tabs.Panel>
+                        )}
+                    </Tabs>
+                </div>
+            }
+            drawing={
+                <div className={styles.canvas}>
+                    <LoadingOverlay
+                        visible={opening !== undefined}
+                        // Most open before anyone would see it
+                        transitionProps={{ enterDelay: 150 }}
+                    />
+                    {packs && come < packs.length && (
+                        <Progress
+                            value={(100 * come) / packs.length}
+                            size="xs"
+                            radius={0}
+                            className={styles.progress}
+                        />
+                    )}
+                    <ViewerMenu items={menuItems} className={styles.drawing}>
+                        <AssemblyCanvas
+                            ref={canvasRef}
+                            scene={scene}
+                            packs={packs}
+                            shown={shown}
+                            mouse={mouse}
+                            guides={view}
+                            onPick={pick}
+                            onDoubleTap={zoomTo}
+                            onMenu={openPartMenu}
+                            onMove={setDraggedTo}
+                            onMeasure={measure}
+                            ruler={ends}
+                            onTag={tag}
+                            tags={
+                                isCommenting || tagged.length
+                                    ? tagged
+                                    : activeTags
+                            }
+                            pins={wheelPins ?? pins}
+                            onPin={openPin}
+                            onPinMenu={(id) => openCommentMenu(commentOf(id))}
+                        />
+                    </ViewerMenu>
+                    <div className={styles.controls}>
+                        <Stack className={styles.pickers} gap="xs">
+                            <PosePicker
+                                poses={scene.poses}
+                                startingPose={scene.startingPose}
+                                pose={moved ? undefined : pose}
+                                onChange={showPose}
                             />
-                        </ViewerMenu>
-                        <div className={styles.controls}>
-                            <Stack className={styles.pickers} gap="xs">
-                                <PosePicker
-                                    poses={scene.poses}
-                                    startingPose={scene.startingPose}
-                                    pose={moved ? undefined : pose}
-                                    onChange={showPose}
-                                />
-                                <ViewPicker
-                                    views={views}
-                                    view={only}
-                                    onChange={showView}
-                                />
-                            </Stack>
-                            <div className={styles.dock} ref={dockRef}>
-                                {/* A phone has no room for both */}
-                                {!(isPhone && isCommenting) && (
-                                    <Group gap="xs" justify="flex-end">
-                                        <PickSwitch
-                                            picks={picks}
-                                            onChange={setPicks}
-                                        />
-                                        {hidden.size > 0 && !only && (
-                                            <Button
-                                                // As tall as the icons beside it
-                                                size="compact-lg"
-                                                fz="sm"
-                                                onClick={showAll}
-                                            >
-                                                {m.assemblyViewerShowAll()}
-                                            </Button>
-                                        )}
-                                        {comments && !isCommenting && (
-                                            <Tooltip
-                                                label={m.assemblyViewerComment()}
-                                            >
-                                                <ActionIcon
-                                                    variant="default"
-                                                    size="lg"
-                                                    onClick={comment}
-                                                >
-                                                    <ChatCircleIcon
-                                                        size={IconSize.MEDIUM}
-                                                    />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                        )}
-                                        {!isCommenting && (
-                                            <Tooltip
-                                                label={m.assemblyViewerMeasure()}
-                                            >
-                                                <ActionIcon
-                                                    variant={
-                                                        isMeasuring
-                                                            ? "filled"
-                                                            : "default"
-                                                    }
-                                                    size="lg"
-                                                    onClick={() =>
-                                                        setMeasuring(
-                                                            !isMeasuring
-                                                        )
-                                                    }
-                                                >
-                                                    <RulerIcon
-                                                        size={IconSize.MEDIUM}
-                                                    />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                        )}
-                                        {versions && (
-                                            <Tooltip
-                                                label={m.assemblyViewerCompare()}
-                                            >
-                                                <ActionIcon
-                                                    variant="default"
-                                                    size="lg"
-                                                    onClick={() =>
-                                                        versions.onCompare(
-                                                            versions.version - 1
-                                                        )
-                                                    }
-                                                >
-                                                    <ClockCounterClockwiseIcon
-                                                        size={IconSize.MEDIUM}
-                                                    />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                        )}
-                                        <ViewOptions
-                                            view={view}
-                                            onChange={setView}
-                                            canShowLimits={
-                                                scene.limits !== undefined
-                                            }
-                                            canShowComments={
-                                                comments !== undefined
-                                            }
-                                        />
-                                        {!isTouchscreen && (
-                                            <MouseSettings
-                                                mouse={mouse}
-                                                onChange={setMouse}
-                                            />
-                                        )}
-                                        <Tooltip label={m.assemblyViewerFit()}>
+                            <ViewPicker
+                                views={views}
+                                view={only}
+                                onChange={showView}
+                            />
+                        </Stack>
+                        <div className={styles.dock} ref={dockRef}>
+                            {/* A phone has no room for both */}
+                            {!(isPhone && isCommenting) && (
+                                <Group gap="xs" justify="flex-end">
+                                    <PickSwitch
+                                        picks={picks}
+                                        onChange={setPicks}
+                                    />
+                                    {hidden.size > 0 && !only && (
+                                        <Button
+                                            // As tall as the icons beside it
+                                            size="compact-lg"
+                                            fz="sm"
+                                            onClick={showAll}
+                                        >
+                                            {m.assemblyViewerShowAll()}
+                                        </Button>
+                                    )}
+                                    {comments && !isCommenting && (
+                                        <Tooltip
+                                            label={m.assemblyViewerComment()}
+                                        >
                                             <ActionIcon
                                                 variant="default"
                                                 size="lg"
-                                                onClick={fit}
+                                                onClick={comment}
                                             >
-                                                <CornersOutIcon
+                                                <ChatCircleIcon
                                                     size={IconSize.MEDIUM}
                                                 />
                                             </ActionIcon>
                                         </Tooltip>
-                                    </Group>
-                                )}
-                                {isCommenting && (
-                                    <CommentWindow
-                                        names={namesOf(parts, selected)}
-                                        onRemove={(name) =>
-                                            toggle(
-                                                partsOf(parts, [name]).map(
-                                                    ({ id }) => id
-                                                )
-                                            )
-                                        }
-                                        onCapture={() =>
-                                            canvasRef.current?.capture()
-                                        }
-                                        mouse={mouse}
-                                        canPropose={
-                                            comments?.canPropose ?? false
-                                        }
-                                        onSave={saveComment}
-                                        onClose={stopCommenting}
-                                        tagged={tagged}
-                                        onUntag={tag}
-                                        isTagging={isPickingGeometry}
-                                        onTagging={(isOn) => {
-                                            setIsTagging(isOn);
-                                            if (!isOn) setPicks("part");
-                                        }}
-                                    />
-                                )}
-                                {rigging && !(isPhone && isCommenting) && (
-                                    <RiggingWindow
-                                        cords={rigging.cords}
-                                        isPlaying={playing !== undefined}
-                                        onPlay={(isOn) =>
-                                            isOn ? setIsPlaying(true) : pause()
-                                        }
-                                        onPick={pickWheel}
-                                        onClose={() => showView(undefined)}
-                                    />
-                                )}
-                                {isMeasuring && (
-                                    <MeasureWindow
-                                        ends={ends}
-                                        units={units}
-                                        onClose={() => setMeasuring(false)}
-                                    />
-                                )}
-                                {picked.length > 0 &&
-                                    !isMeasuring &&
-                                    !(isPhone && isCommenting) && (
-                                        <PartDetails
-                                            scene={scene}
-                                            picked={picked}
-                                            tagged={tagged}
-                                            onPickAssembly={(assembly) =>
-                                                select(
-                                                    partsInside(parts, assembly)
-                                                )
-                                            }
-                                            isHidden={isPickedHidden}
-                                            onHide={() =>
-                                                hide(
-                                                    picked.map(({ id }) => id),
-                                                    !isPickedHidden
-                                                )
-                                            }
-                                            onIsolate={() =>
-                                                isolate(
-                                                    picked.map(({ id }) => id)
-                                                )
-                                            }
-                                            onComment={comment}
-                                            menuItems={
-                                                <PartMenuItems
-                                                    {...partMenuProps}
-                                                    assemblies={assembliesAround(
-                                                        scene.assemblies,
-                                                        picked.map(
-                                                            ({ id }) => id
-                                                        )
-                                                    )}
-                                                    onReveal={reveal}
-                                                    onComment={comment}
+                                    )}
+                                    {!isCommenting && (
+                                        <Tooltip
+                                            label={m.assemblyViewerMeasure()}
+                                        >
+                                            <ActionIcon
+                                                variant={
+                                                    isMeasuring
+                                                        ? "filled"
+                                                        : "default"
+                                                }
+                                                size="lg"
+                                                onClick={() =>
+                                                    setMeasuring(!isMeasuring)
+                                                }
+                                            >
+                                                <RulerIcon
+                                                    size={IconSize.MEDIUM}
                                                 />
-                                            }
-                                            onClose={() => select([])}
+                                            </ActionIcon>
+                                        </Tooltip>
+                                    )}
+                                    {versions && (
+                                        <Tooltip
+                                            label={m.assemblyViewerCompare()}
+                                        >
+                                            <ActionIcon
+                                                variant="default"
+                                                size="lg"
+                                                onClick={() =>
+                                                    versions.onCompare(
+                                                        versions.version - 1
+                                                    )
+                                                }
+                                            >
+                                                <ClockCounterClockwiseIcon
+                                                    size={IconSize.MEDIUM}
+                                                />
+                                            </ActionIcon>
+                                        </Tooltip>
+                                    )}
+                                    <ViewOptions
+                                        view={view}
+                                        onChange={setView}
+                                        canShowLimits={
+                                            scene.limits !== undefined
+                                        }
+                                        canShowComments={comments !== undefined}
+                                    />
+                                    {!isTouchscreen && (
+                                        <MouseSettings
+                                            mouse={mouse}
+                                            onChange={setMouse}
                                         />
                                     )}
-                            </div>
+                                    <Tooltip label={m.assemblyViewerFit()}>
+                                        <ActionIcon
+                                            variant="default"
+                                            size="lg"
+                                            onClick={fit}
+                                        >
+                                            <CornersOutIcon
+                                                size={IconSize.MEDIUM}
+                                            />
+                                        </ActionIcon>
+                                    </Tooltip>
+                                </Group>
+                            )}
+                            {isCommenting && (
+                                <CommentWindow
+                                    names={namesOf(parts, selected)}
+                                    onRemove={(name) =>
+                                        toggle(
+                                            partsOf(parts, [name]).map(
+                                                ({ id }) => id
+                                            )
+                                        )
+                                    }
+                                    onCapture={() =>
+                                        canvasRef.current?.capture()
+                                    }
+                                    mouse={mouse}
+                                    canPropose={comments?.canPropose ?? false}
+                                    onSave={saveComment}
+                                    onClose={stopCommenting}
+                                    tagged={tagged}
+                                    onUntag={tag}
+                                    isTagging={isPickingGeometry}
+                                    onTagging={(isOn) => {
+                                        setIsTagging(isOn);
+                                        if (!isOn) setPicks("part");
+                                    }}
+                                />
+                            )}
+                            {rigging && !(isPhone && isCommenting) && (
+                                <RiggingWindow
+                                    cords={rigging.cords}
+                                    isPlaying={playing !== undefined}
+                                    onPlay={(isOn) =>
+                                        isOn ? setIsPlaying(true) : pause()
+                                    }
+                                    onPick={pickWheel}
+                                    onClose={() => showView(undefined)}
+                                />
+                            )}
+                            {isMeasuring && (
+                                <MeasureWindow
+                                    ends={ends}
+                                    units={units}
+                                    onClose={() => setMeasuring(false)}
+                                />
+                            )}
+                            {picked.length > 0 &&
+                                !isMeasuring &&
+                                !(isPhone && isCommenting) && (
+                                    <PartDetails
+                                        scene={scene}
+                                        picked={picked}
+                                        tagged={tagged}
+                                        onPickAssembly={(assembly) =>
+                                            select(partsInside(parts, assembly))
+                                        }
+                                        isHidden={isPickedHidden}
+                                        onHide={() =>
+                                            hide(
+                                                picked.map(({ id }) => id),
+                                                !isPickedHidden
+                                            )
+                                        }
+                                        onIsolate={() =>
+                                            isolate(picked.map(({ id }) => id))
+                                        }
+                                        onComment={comment}
+                                        menuItems={
+                                            <PartMenuItems
+                                                {...partMenuProps}
+                                                assemblies={assembliesAround(
+                                                    scene.assemblies,
+                                                    picked.map(({ id }) => id)
+                                                )}
+                                                onReveal={reveal}
+                                                onComment={comment}
+                                            />
+                                        }
+                                        onClose={() => select([])}
+                                    />
+                                )}
                         </div>
                     </div>
-                }
-            />
-        </HoverContext>
+                </div>
+            }
+        />
     );
 }
 
