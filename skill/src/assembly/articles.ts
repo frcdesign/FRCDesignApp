@@ -7,6 +7,7 @@ import architecture from "../../../articles/architecture.json" with { type: "jso
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
+import intake from "../../../articles/intake.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
@@ -105,6 +106,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     architecture: architecture as Article,
     "arm-pivot": armPivot,
     elevator: elevator as Article,
+    intake: intake as Article,
     wheels,
     manufacturing,
     plates: plates as Article,
