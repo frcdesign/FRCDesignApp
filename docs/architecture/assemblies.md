@@ -202,6 +202,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   and places it. The more of the name a part matches, the more its shape may differ: with its part number or a whole description,
   it can be an older version, and with only some of one, it has to be the same shape. A name alone would put a wrong part in,
   and shape alone would guess.
+- **A loosely fitting device goes where its holes are.** Its outline alone can be off by half a millimeter, or turned, which every
+  screw into it then shows. At least three holes have to agree (`snap.ts`).
+- **An imported belt becomes a run only where all of it lies along a loop** around pulleys whose teeth are known. One that
+  bends around an idler stays a shape, since a run's path would be a guess.
 - **A part a team numbered is one it makes.** Its numbers are found in each robot, as what many names start with alike, and are
   never matched to the library. Others that say they're bought keep a `buy`, though the library doesn't have them.
 - **A hex spacer is the one thing known by shape alone**, since nothing else is a plain round with a hex through it, and CAD

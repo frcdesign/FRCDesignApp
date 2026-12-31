@@ -69,8 +69,6 @@
       "Button Head Screw 1",
       "Pigeon",
       "Power Distribution Panel",
-      "Right Power Terminal Cover",
-      "Left Power Terminal Cover",
       "RoboRIO"
     ],
     "Wire Grommets": [
@@ -1040,44 +1038,6 @@
       "xAxis": [
         0,
         1,
-        0
-      ]
-    },
-    "Right Power Terminal Cover": {
-      "step": "step/terminal with cover.step",
-      "color": "#404040",
-      "at": [
-        0.75086,
-        1.70772,
-        1.64439
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0.99998303,
-        0.00582599,
-        0
-      ]
-    },
-    "Left Power Terminal Cover": {
-      "step": "step/terminal with cover.step",
-      "color": "#404040",
-      "at": [
-        -1.34284,
-        2.22504,
-        1.64439
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0.99997958,
-        -0.00639107,
         0
       ]
     },

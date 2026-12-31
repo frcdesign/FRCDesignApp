@@ -12,7 +12,7 @@ import { type AppContext, getApp } from "../../lib/context";
 import { requireMcpAgentMiddleware } from "../agents/guards";
 import { answerMcp, type McpCall, mcpTool } from "../agents/mcp";
 import { ASTER_MCP_PATH } from "../agents/contract";
-import { pushDesignJob } from "../push/notify";
+import { noteChanging, pushDesignJob } from "../push/notify";
 import { getRobotSummaries } from "./agent-robots";
 import {
     isSourcePath,
@@ -380,6 +380,9 @@ async function ask(
     }
     const id = await addJob(db, design.id, userId, request);
     await pushDesignJob(c.env, design.id);
+    if (request.kind === "check" || request.kind === "publish") {
+        await noteChanging(c.env, design, true);
+    }
     return answerOf(c, opened, id, call);
 }
 
@@ -400,6 +403,10 @@ async function answerOf(
         if (job.answer) {
             if ("error" in job.answer) {
                 throw handledError(job.answer.error, HttpStatus.CONFLICT);
+            }
+            const { kind } = job.request;
+            if (kind === "check" || kind === "publish") {
+                await noteChanging(c.env, design, kind === "check");
             }
             return { job: id, result: job.answer.result };
         }

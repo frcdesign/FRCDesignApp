@@ -149,14 +149,20 @@ function printedPulley({ part: { entry }, layer }: Around) {
 }
 
 /** What a pulley, sprocket or roller says of the belt around it. */
-function sizeOf(around: Around): BeltSize | undefined {
+export function sizeOf(around: Around): BeltSize | undefined {
     const printed = printedPulley(around);
     if (printed) return printed.belt;
     const { part } = around;
     const own = actsAs(part, "pulley")?.belt ?? actsAs(part, "sprocket")?.chain;
     if (own) return own;
-    const { belt, beltType, chain } = around.part.model.choices ?? {};
-    return SIZES[belt ?? beltType ?? chain ?? ""];
+    const { choices = {}, name, part: id } = around.part.model;
+    const { belt, beltType, chain } = choices;
+    // A vendor that only sells one has no choice of it, only its name
+    const isHtd = id?.startsWith("pulleys/") && /\bR?HTD 5mm\b/.test(name);
+    return (
+        SIZES[belt ?? beltType ?? chain ?? ""] ??
+        (isHtd ? "5mm HTD" : undefined)
+    );
 }
 
 /** The widest belt a pulley takes, in millimeters. */

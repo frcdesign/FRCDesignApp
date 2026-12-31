@@ -54,6 +54,8 @@ export interface Commented {
     /** Absent for an example. */
     teamId?: string;
     isArticle?: true;
+    /** The robot it's a proposal for. */
+    proposalFor?: string | null;
     manifest: {
         documents: Pick<DesignManifest["documents"][number], "file">[];
     } | null;

@@ -18,6 +18,8 @@ import type { AppContext } from "../../lib/context";
 import { McpPicture, mcpTool } from "../agents/mcp";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { MAX_NEXT_CHECK_MINUTES } from "../push/contract";
+import { noteCommentsChecked } from "../push/notify";
 import { answer, comment, startOn } from "./comment-routes";
 import {
     type Commented,
@@ -55,11 +57,20 @@ export const COMMENT_TOOLS = {
             "A robot's open comments, which of them wait for you, and how to answer each kind.",
         input: z.object({
             robot,
-            all: z.boolean().default(false).describe("Resolved ones too")
+            all: z.boolean().default(false).describe("Resolved ones too"),
+            nextMinutes: z
+                .number()
+                .min(0)
+                .max(MAX_NEXT_CHECK_MINUTES)
+                .optional()
+                .describe(
+                    "Only if you look on a schedule: the minutes until you look again, which Aster shows the team. 0 once you stop"
+                )
         }),
         isReadOnly: true,
-        run: async (c, { robot, all }) => {
+        run: async (c, { robot, all, nextMinutes }) => {
             const design = await requireCommentedDesign(c, robot);
+            await noteCommentsChecked(c.env, design.id, nextMinutes);
             return readComments(
                 c,
                 design,
@@ -90,7 +101,7 @@ export const COMMENT_TOOLS = {
     }),
     wait_for_comments: mcpTool({
         description:
-            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code, set minutes to 60: it moves to the background and wakes you. Leave minutes out in any other client, as most cut a call off after a minute.",
+            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code on your person's own computer, set minutes to 60: it moves to the background and wakes you. Leave minutes out in a cloud session, Claude Code's too, and in any other client, as they cut a call off after a minute.",
         input: z.object({
             robot,
             after: z.iso

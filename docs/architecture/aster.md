@@ -33,7 +33,9 @@ a robot or a proposal for one a design.
   published its CAD goes in, with a link to where it did.
 - **What we say of a library robot is what its CAD shows.** Each method and mechanism opens the
   model with the parts it's about picked out. A reason nobody gave is left out.
-- **No check runs on a library robot.** It was played with, and ours can't see how it was meant.
+- **A library robot's page shows no checks**, but `scripts/aster-check.ts` runs them. A real robot was
+  played with, so what they find there is a wrong import, a wrong check or a wrong part until shown
+  otherwise. Four are left out, as they ask what CAD doesn't say: `shop`, `defaults`, `mass` and `wiring`.
 - **Aster's video is acted out, and its page says so.** `scripts/aster-film.ts` draws it from the
   example robot, so what it shows is real CAD. Its two older intakes are the ones that robot had,
   frozen in `features/aster/film/`, and what the checks say in it is what they say of those.
@@ -195,6 +197,9 @@ a robot or a proposal for one a design.
 - **Agents ask, and are answered once there's something to say.** An agent's computer can't be reached from outside,
   so it holds a request open, which the same push that updates people's pages ends. An idle one hears nothing.
   MCP's own events would reach one, but few clients take them yet, and only on a newer version of the protocol than ours.
+- **There's one AI status, `useAiStatus`.** The navbar shows it, and whatever else says whether an AI is there reads it.
+  Whether one is listening comes from the sockets their waits hold open, and lasts a few seconds past the last, since
+  some clients can only wait a minute at a time. Those that can't wait look on a schedule, so when one last looked is kept too.
 - **A comment is taken when an agent starts on it, not when it's told.** One that's told may do nothing, and would
   keep it from the others. Two agents can share a key, so taking one again has to be asked for.
 - **One file to each assembly inside, not one for the robot.** Opening one reads

@@ -31,7 +31,7 @@ People comment on a robot in Aster, and most comments want something of you. `li
 3. If the fix is a change, `publish_change` it with the comment's id. Then `answer_comment`.
 4. `add_comment` for a problem you notice yourself, such as while you review. It never starts another agent.
 
-You're only told of a comment while you're waiting in `wait_for_comments`: nothing reaches you once your turn has ended. In Claude Code, call it with `minutes` at 60 once you've finished what you were asked. It carries on in the background, and you're woken when someone comments. Say that you're listening, and stop if your person asks. With any other client, wait only when your person asks you to, since each call holds you for less than a minute.
+You're only told of a comment while you're waiting in `wait_for_comments`: nothing reaches you once your turn has ended. In Claude Code on your person's own computer, call it with `minutes` at 60 once you've finished what you were asked. It carries on in the background, and you're woken when someone comments. Say that you're listening, and stop if your person asks. A cloud session, Claude Code's too, and any other client cut a call off after a minute, so there leave `minutes` out, and wait only when your person asks you to. To keep watch from one, you can look again with `read_comments` on a schedule. Each look costs your person tokens even when there's nothing new, so do it only when they ask, as often as they say. Give `nextMinutes` each time, from the first, so that Aster can show the team when you look next, and 0 once you stop.
 
 # Articles
 

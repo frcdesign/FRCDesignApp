@@ -11,6 +11,7 @@ import { AppTitle } from "../../components/app-title";
 import { openAppModal } from "../../components/open-app-modal";
 import { IconSize } from "../../lib/style-constants";
 import { m } from "../../paraglide/messages";
+import { useNotHeard } from "../agents/use-not-heard";
 import type { CommentStore } from "../assemblies/comments";
 import { useEveryLibraryAccess } from "../auth/access-level";
 import { ArticleChangePanel } from "./components/article-change";
@@ -48,7 +49,7 @@ export function useArticleComments(
     const { mutateAsync } = useSendCommentMutation(commentedId);
     const comments = data?.comments ?? NONE;
     const changes = changed?.changes ?? NONE;
-    const isHeard = data?.isHeard;
+    const notHeard = useNotHeard(commentedId);
     return useMemo(() => {
         if (!canComment) return undefined;
         return {
@@ -65,7 +66,7 @@ export function useArticleComments(
             },
             pictureUrl: ({ id }) => commentPictureUrl(commentedId, id),
             canPropose: false,
-            isHeard,
+            notHeard,
             changesFor: ({ id }) =>
                 changes
                     .filter(({ commentId }) => commentId === id)
@@ -81,7 +82,7 @@ export function useArticleComments(
         changes,
         commentedId,
         comments,
-        isHeard,
+        notHeard,
         mutateAsync,
         topic
     ]);
