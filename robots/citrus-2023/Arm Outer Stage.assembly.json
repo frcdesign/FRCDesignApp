@@ -484,7 +484,31 @@
         0,
         -9.2407,
         -10
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.294,
+            9.239598,
+            10
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.799011933,
+            0.601315168
+          ]
+        }
+      }
     },
     "Left Pivot Hub": {
       "step": "step/1678-23-P-0257.step",
@@ -599,7 +623,31 @@
         11.584,
         -9.2407,
         -10
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.294,
+            9.239598,
+            10
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.799011933,
+            0.601315168
+          ]
+        }
+      }
     },
     "Right Pivot Hub": {
       "step": "step/1678-23-P-0257.step",

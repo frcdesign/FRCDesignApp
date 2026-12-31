@@ -80,7 +80,7 @@ Reading a field that isn't here is an error. What an assembly or part doesn't ha
 - `inPose(pose)`: the same parts in the same order, where they are in that pose.
 - `centerOfMass(pose)`: `atMm` and `massGrams` of everything with a known mass, at the start if you don't say. `undefined` if none has.
 - `hits(part, others, byMm)`: which of `others` a part overlaps once it's moved by `[x, y, z]`, or where it is.
-- `canSlide(part, way, stops)`: whether it slides 1/8 in along `way`, pushing what's in front of it, before it meets one of `stops`.
+- `canSlide(part, way, stops)`: whether it slides 1/8 in along `way`, pushing what's in front of it and what's joined to that, before it meets one of `stops`.
 - `length(mm)`: a length to read, in the file's units.
 - `listed(parts)`: their names in words, as `A, B and C`.
 - `report({ parts, message, ... })`: says that something's wrong.
