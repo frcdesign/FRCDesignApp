@@ -217,7 +217,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Steel Extension Spring",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9654K114",
+        "url": "https://www.mcmaster.com/9654K114"
+      }
     },
     "Front Bracket": {
       "step": "step/41-01-01.step",
@@ -255,7 +261,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Left Side Plate": {
       "step": "step/41-01-21.step",
@@ -428,7 +439,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Spacer 5": {
       "step": "step/92510A565.step",
@@ -447,7 +463,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A565",
+        "url": "https://www.mcmaster.com/92510A565"
+      }
     },
     "Button Head Screw 4": {
       "part": "fasteners/screw",
@@ -491,7 +513,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A745",
+        "url": "https://www.mcmaster.com/92510A745"
+      }
     },
     "Slide Pad 3": {
       "step": "step/41-01-19.step",
@@ -551,7 +579,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Slide Pad 7": {
       "step": "step/41-01-19.step",
@@ -696,7 +730,7 @@
         0.34202014
       ],
       "xAxis": [
-        -0.000003,
+        -3e-06,
         0.34202014,
         0.93969262
       ]
@@ -786,7 +820,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Bearing 5": {
       "part": "bearings/bearing",
@@ -833,8 +873,8 @@
       ],
       "xAxis": [
         -1,
-        0.000008,
-        0.00002198
+        8e-06,
+        2.198e-05
       ]
     },
     "Left Climber Wheel": {
@@ -858,8 +898,8 @@
       ],
       "xAxis": [
         -1,
-        0.000008,
-        0.00002198
+        8e-06,
+        2.198e-05
       ]
     },
     "Spacer 8": {
@@ -881,8 +921,8 @@
       ],
       "xAxis": [
         -1,
-        -0.00000103,
-        -0.00000282
+        -1.03e-06,
+        -2.82e-06
       ]
     },
     "Spacer 15": {
@@ -987,7 +1027,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Locknut 2": {
       "part": "fasteners/nut",
@@ -1055,8 +1101,8 @@
       ],
       "xAxis": [
         -1,
-        -0.00000103,
-        -0.00000282
+        -1.03e-06,
+        -2.82e-06
       ]
     },
     "Spacer 13": {
@@ -1124,7 +1170,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "7634N16",
+        "url": "https://www.mcmaster.com/7634N16"
+      }
     },
     "Bearing 11": {
       "part": "bearings/bearing",
@@ -1259,7 +1311,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A745",
+        "url": "https://www.mcmaster.com/92510A745"
+      }
     },
     "Right 30t Gear": {
       "part": "gears/gear",
@@ -1325,7 +1383,13 @@
         -0.99968703,
         0.00855629,
         0.02350822
-      ]
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "7634N16",
+        "url": "https://www.mcmaster.com/7634N16"
+      }
     },
     "Button Head Screw 11": {
       "part": "fasteners/screw",
@@ -1611,7 +1675,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Spacer 22": {
       "step": "step/92510A398.step",
@@ -1630,7 +1700,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Socket Head Screw 5": {
       "part": "fasteners/screw",
@@ -1742,14 +1818,14 @@
         7.64412
       ],
       "zAxis": [
-        2e-7,
+        2e-07,
         0.93969262,
         -0.34202014
       ],
       "xAxis": [
         -1,
-        -0.00000508,
-        -0.00001456
+        -5.08e-06,
+        -1.456e-05
       ]
     },
     "Bearing 1": {
@@ -1834,14 +1910,14 @@
         7.64412
       ],
       "zAxis": [
-        2e-7,
+        2e-07,
         0.93969262,
         -0.34202014
       ],
       "xAxis": [
         -1,
-        -0.00000508,
-        -0.00001456
+        -5.08e-06,
+        -1.456e-05
       ]
     },
     "Socket Head Screw 3": {
@@ -1905,7 +1981,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A565",
+        "url": "https://www.mcmaster.com/92510A565"
+      }
     },
     "Spacer 17": {
       "part": "shaftSpacers/spacer",
@@ -2110,7 +2192,7 @@
         0.34202014
       ],
       "xAxis": [
-        -0.000003,
+        -3e-06,
         0.34202014,
         0.93969262
       ]
@@ -2175,7 +2257,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Slide Pad 4": {
       "step": "step/41-01-19.step",
@@ -2255,7 +2343,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Spacer 2": {
       "step": "step/92510A398.step",
@@ -2274,7 +2368,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
     },
     "Button Head Screw 10": {
       "part": "fasteners/screw",

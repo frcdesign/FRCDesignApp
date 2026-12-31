@@ -325,7 +325,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "62t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0141"
+      }
     },
     "Right Side Plate": {
       "step": "step/61-01-08.step",
@@ -363,7 +368,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "66t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0142"
+      }
     },
     "Pivot Sprocket": {
       "step": "step/61-01-02.step",
@@ -453,21 +463,26 @@
       ]
     },
     "Shaft Collar": {
-      "step": "step/Shaft Collar, .5Hex, 217-2737.step",
-      "color": "#4c4c4c",
+      "part": "shaftHardware/collar",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "outside": "OD_1",
+        "collarType": "SPLIT"
+      },
       "at": [
-        0,
-        10.26,
-        -12.77
+        1.2505,
+        1.469663,
+        -7.5825
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        1
+        0
       ],
       "xAxis": [
-        -1,
         0,
+        1,
         0
       ]
     },
@@ -703,7 +718,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Gear, 20DP, 14T, .375 Hex",
+        "vendor": "VEXpro",
+        "partNumber": "217-2699"
+      }
     },
     "36t Gear": {
       "step": "step/Gear, 20DP, 36T, .375Hex, WCP-0691, Modified-1.step",
@@ -722,7 +742,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "36t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0691"
+      }
     },
     "Climber Drive Spacer 2": {
       "step": "step/61-01-35.step",
@@ -880,7 +905,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "50t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0119"
+      }
     },
     "Extension Idler Shaft": {
       "step": "step/61-01-36.step",
@@ -1350,7 +1380,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0063"
+      }
     },
     "Energy Chain Roller": {
       "step": "step/61-01-04.step",
@@ -1563,7 +1598,13 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Bearing 19": {
       "step": "step/Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact 6656K12.step",
@@ -1582,25 +1623,37 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Bearing 2": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.07813,
-        21.385,
-        -3.395
+        -0.93763,
+        21.385244,
+        -3.395152
       ],
       "zAxis": [
-        0,
-        -0.02640924,
-        0.99965122
-      ],
-      "xAxis": [
-        -1,
+        1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        0.47696599,
+        0.878921751
       ]
     },
     "Socket Head Screw 8": {
@@ -1617,32 +1670,38 @@
       ],
       "zAxis": [
         -1,
-        -2e-8,
+        -2e-08,
         0
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         0.3563961,
         0.93433496
       ]
     },
     "Bearing 3": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        1.07813,
-        21.16625,
-        -6.52
+        0.93763,
+        21.166303,
+        -6.520282
       ],
       "zAxis": [
-        0,
-        -0.92288137,
-        0.38508436
-      ],
-      "xAxis": [
-        1,
+        -1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        -0.99177923,
+        -0.127960773
       ]
     },
     "Front Right 16t Sprocket": {
@@ -1670,22 +1729,28 @@
       ]
     },
     "Bearing 9": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.5625,
-        20.0725,
-        -3.91062
+        -1.562645,
+        20.072748,
+        -4.05112
       ],
       "zAxis": [
-        0.99861772,
-        -0.05256083,
-        0
+        0,
+        0,
+        -1
       ],
       "xAxis": [
-        0,
-        0,
-        1
+        0.891102819,
+        0.453801461,
+        0
       ]
     },
     "Bearing 25": {
@@ -1729,7 +1794,13 @@
         0,
         0.99781633,
         0.06604973
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Bearing 18": {
       "step": "step/Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact 6656K12.step",
@@ -1748,7 +1819,13 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Washer 3": {
       "step": "step/AS38-14-18.step",
@@ -1826,7 +1903,13 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Front 12t Sprocket": {
       "part": "sprockets/sprocket",
@@ -1865,11 +1948,11 @@
       ],
       "zAxis": [
         1,
-        2e-8,
+        2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         -0.50002925,
         0.86600852
       ]
@@ -1889,10 +1972,10 @@
       "zAxis": [
         -1,
         0,
-        -2e-8
+        -2e-08
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         -0.91661705,
         0.39976642
       ]
@@ -1940,7 +2023,13 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Undersized Dowel Pin",
+        "vendor": "McMaster-Carr",
+        "partNumber": "98105A220",
+        "url": "https://www.mcmaster.com/98105A220"
+      }
     },
     "Socket Head Screw 14": {
       "part": "fasteners/screw",
@@ -2008,10 +2097,10 @@
       "zAxis": [
         -1,
         0,
-        2e-8
+        2e-08
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         0.95325815,
         -0.30215708
       ]
@@ -2033,7 +2122,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "High-Strength Fully Threaded Rod End Bolt",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2440K55",
+        "url": "https://www.mcmaster.com/2440K55"
+      }
     },
     "Shim 1": {
       "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464 2.step",
@@ -2052,7 +2147,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Bearing 23": {
       "part": "bearings/bearing",
@@ -2144,63 +2245,87 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
     },
     "Bearing 10": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.5625,
-        20.0725,
-        -6.00437
+        -1.562244,
+        20.072371,
+        -5.86387
       ],
       "zAxis": [
-        -0.11573377,
-        0.99328027,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
-      ]
-    },
-    "Bearing 7": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
-      "at": [
-        1.5625,
-        20.0725,
-        -3.91062
-      ],
-      "zAxis": [
-        -0.99861772,
-        -0.05256083,
-        0
-      ],
-      "xAxis": [
         0,
         0,
         1
+      ],
+      "xAxis": [
+        0.396423715,
+        0.918067665,
+        0
       ]
     },
-    "Bearing 11": {
-      "step": "step/Bearing, .25 ID, .5 OD, Flanged, FR188-ZZ.step",
-      "color": "#c6c1bc",
+    "Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        0.1875,
-        19.635,
-        -7.5825
+        1.56267,
+        20.072269,
+        -4.05112
       ],
       "zAxis": [
         0,
-        0.92422459,
-        0.38184932
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.838540802,
+        -0.544838805,
+        0
+      ]
+    },
+    "Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        0.16875,
+        19.634528,
+        -7.5835
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
       ],
       "xAxis": [
         0,
-        -0.38184932,
-        0.92422459
+        -0.015989406,
+        -0.999872161
       ]
     },
     "Socket Head Screw 26": {
@@ -2267,11 +2392,11 @@
       ],
       "zAxis": [
         1,
-        -2e-8,
+        -2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         0.60026606,
         -0.79980039
       ]
@@ -2293,7 +2418,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Button Head Screw 8": {
       "shape": "box",
@@ -2405,7 +2536,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Chain Tensioner",
+        "vendor": "AndyMark",
+        "partNumber": "am-3914"
+      }
     },
     "Chain Tensioner 3": {
       "step": "step/25 Chain Spartan Tensioner Modified WCP-0051.step",
@@ -2424,7 +2560,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Locknut 2": {
       "part": "fasteners/nut",
@@ -2450,22 +2591,28 @@
       ]
     },
     "Bearing 12": {
-      "step": "step/Bearing, .25 ID, .5 OD, Flanged, FR188-ZZ.step",
-      "color": "#c6c1bc",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
       "at": [
-        -0.1875,
-        19.635,
-        -7.5825
+        -0.16875,
+        19.63396,
+        -7.582125
       ],
       "zAxis": [
+        -1,
         0,
-        0.92422459,
-        0.38184932
+        0
       ],
       "xAxis": [
         0,
-        0.38184932,
-        -0.92422459
+        -0.717065444,
+        0.697005846
       ]
     },
     "Bearing 22": {
@@ -2528,7 +2675,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Chain Tensioner",
+        "vendor": "AndyMark",
+        "partNumber": "am-3914"
+      }
     },
     "Socket Head Screw 15": {
       "part": "fasteners/screw",
@@ -2577,7 +2729,7 @@
       ],
       "xAxis": [
         0,
-        -0.00006092,
+        -6.092e-05,
         -1
       ]
     },
@@ -2717,11 +2869,11 @@
       ],
       "zAxis": [
         1,
-        -2e-8,
+        -2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         0.49353967,
         -0.86972329
       ]
@@ -2792,7 +2944,13 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "High-Strength Fully Threaded Rod End Bolt",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2440K55",
+        "url": "https://www.mcmaster.com/2440K55"
+      }
     },
     "Button Head Screw 4": {
       "shape": "box",
@@ -2831,11 +2989,11 @@
       ],
       "zAxis": [
         1,
-        2e-8,
+        2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         -0.34205188,
         0.93968107
       ]
@@ -2923,7 +3081,13 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Button Head Screw 13": {
       "part": "fasteners/screw",
@@ -2967,7 +3131,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Bearing 24": {
       "part": "bearings/bearing",
@@ -3102,7 +3271,13 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
     },
     "Socket Head Screw 32": {
       "part": "hardware/shaftEndScrew",
@@ -3118,11 +3293,11 @@
       ],
       "zAxis": [
         -1,
-        1e-8,
-        2e-8
+        1e-08,
+        2e-08
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         0.50569499,
         -0.86271233
       ]
@@ -3141,11 +3316,11 @@
       ],
       "zAxis": [
         1,
-        2e-8,
+        2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         -0.63101217,
         0.77577293
       ]
@@ -3212,7 +3387,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Back Left 16t Sprocket": {
       "part": "sprockets/sprocket",
@@ -3255,7 +3436,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Locknut 5": {
       "part": "fasteners/nut",
@@ -3297,7 +3483,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Socket Head Screw 18": {
       "part": "fasteners/screw",
@@ -3411,7 +3603,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Button Head Screw 2": {
       "part": "fasteners/screw",
@@ -3602,7 +3799,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Socket Head Screw 11": {
       "part": "fasteners/screw",
@@ -3646,25 +3848,37 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Bearing 8": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        1.5625,
-        20.0725,
-        -6.00437
+        1.56272,
+        20.072315,
+        -5.86387
       ],
       "zAxis": [
-        0.11573377,
-        0.99328027,
-        0
+        0,
+        0,
+        1
       ],
       "xAxis": [
-        0,
-        0,
-        -1
+        0.596878976,
+        0.802331283,
+        0
       ]
     },
     "Front Left 16t Sprocket": {
@@ -3824,7 +4038,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
     },
     "Bearing 14": {
       "step": "step/Bearing, 605ZZ.step",
@@ -3843,7 +4062,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 605ZZ",
+        "vendor": "Any"
+      }
     },
     "Socket Head Screw 30": {
       "part": "fasteners/screw",
@@ -3888,7 +4111,13 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Socket Head Screw 9": {
       "part": "fasteners/screw",
@@ -3917,41 +4146,53 @@
       ]
     },
     "Bearing 4": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.07813,
-        21.16625,
-        -6.52
+        -0.93763,
+        21.166488,
+        -6.51984
       ],
       "zAxis": [
-        0,
-        -0.92288137,
-        0.38508436
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "Bearing 1": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
-      "at": [
-        1.07813,
-        21.385,
-        -3.395
-      ],
-      "zAxis": [
-        0,
-        -0.02640924,
-        0.99965122
-      ],
-      "xAxis": [
         1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        -0.606686175,
+        0.794941435
+      ]
+    },
+    "Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        0.93763,
+        21.384765,
+        -3.395164
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.522707791,
+        0.852511915
       ]
     },
     "Bearing 13": {
@@ -3971,7 +4212,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 605ZZ",
+        "vendor": "Any"
+      }
     },
     "Left Dowel Pin": {
       "step": "step/98105A220_Undersized Dowel Pin.step",
@@ -3990,7 +4235,13 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Undersized Dowel Pin",
+        "vendor": "McMaster-Carr",
+        "partNumber": "98105A220",
+        "url": "https://www.mcmaster.com/98105A220"
+      }
     }
   }
 }
