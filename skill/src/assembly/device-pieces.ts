@@ -107,7 +107,10 @@ function around<T extends Piece>(
 
 type Bounds = Geometry["bounds"];
 
-function isTouching([lowA, highA]: Bounds, [lowB, highB]: Bounds): boolean {
+export function isTouching(
+    [lowA, highA]: Bounds,
+    [lowB, highB]: Bounds
+): boolean {
     return lowA.every(
         (low, i) => low <= highB[i] + TOUCHING && lowB[i] <= highA[i] + TOUCHING
     );

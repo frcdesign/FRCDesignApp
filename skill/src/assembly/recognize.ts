@@ -2,7 +2,16 @@
 import type { PartLibrary, PartRecord } from "../library.ts";
 import type { Bought } from "./file.ts";
 import { Fitter, type Loose, OUTLINE, VERSION } from "./fit.ts";
-import { type Frame, norm, sub, type Vec3, within, WORLD } from "./frames.ts";
+import {
+    type Frame,
+    inverse,
+    norm,
+    pointFrom,
+    sub,
+    type Vec3,
+    within,
+    WORLD
+} from "./frames.ts";
 import type { Geometry } from "./geometry.ts";
 import type { Loader } from "./load.ts";
 import { boughtBelt, madeToSize } from "./made-to-size.ts";
@@ -155,6 +164,14 @@ function libraryPart(
         const model = loader.modelOf(entry);
         const fit = model && fitter.fit(model.geometry);
         if (!fit || fit.volume > volume || fit.off > off) continue;
+        const [main] = model.connectors.get("main") ?? [WORLD];
+        const by = within(fit.at, main);
+        if (
+            BORED.test(part) &&
+            !isBoredAlike(target, by, model.geometry, main)
+        ) {
+            continue;
+        }
         const score =
             (loose ? fit.off : fit.volume) +
             durometerOff(name, color, record) +
@@ -162,18 +179,55 @@ function libraryPart(
             (isDevice && loose && !record.partNumber ? 1 : 0) +
             doubt;
         if (best && best.score <= score) continue;
-        const [by] = model.connectors.get("main") ?? [WORLD];
         best = {
             own: {
                 entry,
                 record,
-                by: within(fit.at, by),
+                by,
                 isOutline: loose !== undefined
             },
             score
         };
     }
     return best?.own;
+}
+
+/** Those whose bore says what they go on, and is sold in many. */
+const BORED = /^(pulleys|gears|sprockets)\//;
+/** How different their bores can be across half, in millimeters. A spline is often drawn as a plain round. */
+const SAME_BORE = 1;
+
+function isBoredAlike(
+    target: Geometry,
+    by: Frame,
+    model: Geometry,
+    main: Frame
+): boolean {
+    const [there, own] = [boreIn(target, by), boreIn(model, main)];
+    return !there || !own || Math.abs(there - own) < SAME_BORE;
+}
+
+/** How far the nearest of its surface is from an axis. 0 where it's on it. */
+function boreIn({ mesh: { triangles } }: Geometry, at: Frame): number {
+    const back = inverse(at);
+    let least = Infinity;
+    for (let i = 0; i < triangles.length; i += 9) {
+        const corners = [0, 3, 6].map((k) => {
+            const [x, y, z] = triangles.subarray(i + k, i + k + 3);
+            return pointFrom(back, [x, y, z]);
+        });
+        corners.forEach(([ax, ay], k) => {
+            const [bx, by] = corners[(k + 1) % 3];
+            const [dx, dy] = [bx - ax, by - ay];
+            const along = -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1);
+            const share = Math.max(0, Math.min(1, along));
+            least = Math.min(
+                least,
+                Math.hypot(ax + share * dx, ay + share * dy)
+            );
+        });
+    }
+    return least;
 }
 
 /** AndyMark's durometers, by how their part numbers end. */
