@@ -368,6 +368,8 @@ export interface AgentRobotsOut {
     robots: AgentRobot[];
     /** Aster's own articles, for admins' agents: their comments are read and answered as a robot's are. */
     articles?: AgentProposal;
+    /** Each article of their teams' own, whose comments are read and answered the same way. */
+    teamArticles: AgentProposal[];
 }
 
 export interface AgentRobot extends AgentProposal {

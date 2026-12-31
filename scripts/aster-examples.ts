@@ -18,6 +18,7 @@ import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/build-robot.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import { worldOf } from "../skill/src/assembly/world.ts";
+import { countsOf, foundOn, overLimit } from "./robot-checks.ts";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
@@ -38,7 +39,7 @@ const EXAMPLES = [
     }
 ];
 
-/** Robots teams played with, which aren't held to the checks. */
+/** Robots teams played with. Their pages show no checks. */
 const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
     id,
     name,
@@ -59,7 +60,7 @@ async function build(id: string): Promise<DesignExample> {
     const { name, file, record } = all.find((each) => each.id === id)!;
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
     const loader = new Loader(await partLibrary(root, "examples"));
-    if (record) checkImport(loader.load(join(root, file)));
+    if (record) checkImport(id, loader.load(join(root, file)));
     const { files, manifest, source } = buildRobot(loader, join(root, file), {
         isChecked: !record
     });
@@ -71,20 +72,29 @@ async function build(id: string): Promise<DesignExample> {
     return { id, name, record, manifest };
 }
 
-/** Parts that touch nothing mean an import left out what's between. Visitors see no checks on these, so it stops here. */
-function checkImport(robot: Assembly): void {
+/** Parts that touch nothing mean an import left out what's between, and more for the checks to find means something moved. Visitors see no checks on these, so it stops here. */
+function checkImport(id: string, robot: Assembly): void {
     const at = robot.placed("start");
     const floating = floatingIn(
         robot.parts.map((part, i) => worldOf(part, at[i])),
         robot.runs
     );
-    if (!floating.length) return;
-    const names = floating.map((group) =>
-        group.map(({ part }) => part.id).join(", ")
-    );
-    throw new Error(
-        `${robot.file.name} has parts that touch nothing else:\n${names.join("\n")}`
-    );
+    if (floating.length) {
+        const names = floating.map((group) =>
+            group.map(({ part }) => part.id).join(", ")
+        );
+        throw new Error(
+            `${robot.file.name} has parts that touch nothing else:\n${names.join("\n")}`
+        );
+    }
+    const more = overLimit(id, countsOf(foundOn(robot)));
+    if (!more.length) return;
+    const message = `The checks find more than before:\n${more.join("\n")}\nList them with "npx tsx scripts/aster-check.ts ${id}". Fix what's wrong, or if they're right, keep them with --save.`;
+    // Two changes that each pass can't stop a deploy together
+    if (process.env.GITHUB_EVENT_NAME === "pull_request") {
+        throw new Error(message);
+    }
+    console.warn(message);
 }
 
 /** Each in a process of its own, since one alone takes minutes. */

@@ -48,6 +48,12 @@ describe("tube plugs", () => {
         [studio, sleeves, supports] = (await partSetStudios(config, "tubePlugs")) as [StudioRef, StudioRef, StudioRef];
     }, 60_000);
 
+    /** REV's STEP files' volumes, in cubic inches. */
+    const MACHINED_VOLUMES: Record<string, number> = {
+        ...{ "REV-21-2710": 0.6567, "REV-21-2711": 0.7023, "REV-21-2712": 0.3295, "REV-21-3610": 0.421 },
+        ...{ "REV-21-3611": 0.2776, "REV-21-3612": 0.8013, "REV-21-3613": 0.6706, "REV-21-3616": 0.5332 }
+    };
+
     it.each(RECORDS.map((record) => [record.key.join(" "), record] as const))("%s is one solid filling its tube, with its vendor's properties", (_, record) => {
         const model = build(evaluator, studio, configuration(studio.studio, record.values));
         const bodies = model.parts();
@@ -57,8 +63,12 @@ describe("tube plugs", () => {
 
         const [width, height] = record.plug.section;
         const [lo, hi] = model.solids.bounds([solid]);
-        [-width / 2, -height / 2, -0.75].forEach((low, i) => expect(lo[i]! / INCH).toBeCloseTo(low, 4));
+        [-width / 2, -height / 2, record.plug.machined ? -0.74 : -0.75].forEach((low, i) => expect(lo[i]! / INCH).toBeCloseTo(low, 4));
         [width / 2, height / 2, 0].forEach((high, i) => expect(hi[i]! / INCH).toBeCloseTo(high, 4));
+
+        const machined = MACHINED_VOLUMES[record.plug.partNumber!];
+        expect(machined !== undefined).toBe(record.plug.machined !== undefined);
+        if (machined) expect(Math.abs(model.solids.volume(solid).volume / INCH ** 3 / machined - 1)).toBeLessThan(0.025);
 
         const { parts } = metadata(model) as { parts: Record<string, unknown>[] };
         const { name, vendor, partNumber, material, mass } = record.manifest();

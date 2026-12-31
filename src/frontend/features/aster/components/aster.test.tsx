@@ -1489,6 +1489,38 @@ describe("proven methods", () => {
         });
     });
 
+    it("are beside a team's own article, which its team can update and delete", async () => {
+        const mine = {
+            id: "ours",
+            team: { program: Program.FRC, number: 10553, name: "Robo" },
+            title: "Our intakes",
+            intro: "What we do",
+            shows: [],
+            canDelete: true
+        };
+        mocks.apiGet.mockImplementation((path: string) =>
+            path === "/articles"
+                ? Promise.resolve({ articles: [], mine: [mine] })
+                : new Promise(() => undefined)
+        );
+        const article = { ...ARTICLES["arm-pivot"]!, title: "Our intakes" };
+        renderWithProviders(
+            <ModalsProvider>
+                <ArticleNav />
+                <ArticlePage topic="ours" article={article} />
+            </ModalsProvider>,
+            client()
+        );
+        await screen.findByText(/10553/);
+        expect(screen.getAllByText("Our intakes")).toHaveLength(2);
+        await userEvent.click(screen.getByTitle("Article options"));
+        await screen.findByText("Update from file");
+        await userEvent.click(screen.getByText("Delete article"));
+        await screen.findByText(
+            "Our intakes will be deleted for your whole team."
+        );
+    });
+
     it("are under an article that admins comment on, a section at a time", async () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         mocks.apiPost.mockResolvedValue({ comments: [] });

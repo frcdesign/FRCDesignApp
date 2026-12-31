@@ -14,10 +14,7 @@ import type {
     NewComment,
     ReplyExtras
 } from "../../../../skill/src/assembly/comment.ts";
-import type {
-    Article,
-    ArticleId
-} from "../../../../skill/src/assembly/articles.ts";
+import type { Article } from "../../../../skill/src/assembly/articles.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { teams } from "../../db/schema";
@@ -159,11 +156,29 @@ export const designCommenters = sqliteTable("design_commenters", {
     name: text("name").notNull()
 });
 
-/** One of Aster's own articles as it was published once in the app. The newest is shown while its number is higher than its file's. */
+/** An article only its team reads. What it says is in `articleVersions`, under its id. */
+export const teamArticles = sqliteTable(
+    "team_articles",
+    {
+        id: text("id")
+            .primaryKey()
+            .$defaultFn(() => crypto.randomUUID()),
+        // No cascade: a deleted row would leave its versions and comments behind.
+        teamId: text("team_id")
+            .notNull()
+            .references(() => teams.id),
+        createdBy: text("created_by").notNull(),
+        createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull()
+    },
+    (t) => [index("team_articles_team_idx").on(t.teamId)]
+);
+
+/** An article as it was published once in the app. The newest is shown, but for one of Aster's own whose file's number is as high. */
 export const articleVersions = sqliteTable(
     "article_versions",
     {
-        topic: text("topic").$type<ArticleId>().notNull(),
+        // One of Aster's own by its topic, or a team's by its id.
+        topic: text("topic").notNull(),
         // The article's own `version`.
         number: integer("number").notNull(),
         article: text("article", { mode: "json" }).$type<Article>().notNull(),

@@ -52,6 +52,7 @@ import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
+import { nearPart } from "./near.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { stackShaft } from "./shaft-stack.ts";
@@ -280,9 +281,7 @@ it("has what each article points to, and an article for each check that names on
             return parts.filter((part) => !partIn(folder, file!, part));
         });
         expect(gone).toEqual([]);
-        const read = JSON.stringify(
-            readArticle(topic as ArticleId, "https://a")
-        );
+        const read = JSON.stringify(readArticle(topic, "https://a"));
         const own = [
             ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
         ];
@@ -301,6 +300,68 @@ it("has what each article points to, and an article for each check that names on
         "elevator#holding" as const
     ];
     for (const part of parts) expect(excerptOf(part)).toBeDefined();
+});
+
+describe("looking at one part", () => {
+    it("says what holds it and what it's against, however it's named", () => {
+        save(
+            "held.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Held",
+                units: "in",
+                parts: JOINT
+            })
+        );
+        const whole = load({
+            Joint: { assembly: "held.assembly.json" },
+            Beside: plate({ at: [4.04, 0, 0] }),
+            Away: plate({ at: [9, 0, 0] })
+        });
+        const near = nearPart(whole, "Joint/Bottom");
+        expect(near).toMatchObject({
+            part: "Joint/Bottom",
+            is: "plate",
+            size: ["4 in", "2 in", "0.25 in"],
+            fastened: [
+                {
+                    to: ["Joint/Top"],
+                    by: ["Joint/Screws#1", "Joint/Screws#2"],
+                    nuts: ["Joint/Nuts#1", "Joint/Nuts#2"]
+                }
+            ],
+            touches: [],
+            close: [{ part: "Beside", is: "plate" }]
+        });
+        expect(nearPart(whole, "bottom")).toEqual(near);
+        expect(nearPart(whole, "Joint/Screws")).toMatchObject({
+            copies: 2,
+            is: "screw",
+            holds: ["Joint/Bottom", "Joint/Top"],
+            nuts: ["Joint/Nuts#1"]
+        });
+        expect(nearPart(whole, "Botto")).toEqual({ called: ["Joint/Bottom"] });
+        expect(() => nearPart(whole, "Gone")).toThrow("no part named Gone");
+    });
+
+    it("lists the parts that share a name, rather than picking one", () => {
+        save(
+            "one.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "One",
+                units: "in",
+                parts: { Base: plate() }
+            })
+        );
+        const whole = load({
+            Left: { assembly: "one.assembly.json" },
+            Right: { assembly: "one.assembly.json", at: [0, 0, 5] }
+        });
+        expect(nearPart(whole, "Base")).toEqual({
+            called: ["Left/Base", "Right/Base"]
+        });
+    });
 });
 
 describe("checking a joint", () => {
@@ -7281,6 +7342,48 @@ it("asks for a robot to be centered on its origin, on the ground", () => {
     expect(origin([-2, 0, 1])).toMatchObject([
         { inFile: "Move it all by 0, -1, -1" }
     ]);
+});
+
+it("answers a check of a big robot with some of each problem, and counts the rest", async () => {
+    const box = (at: number[]) => ({ shape: "box", size: [1, 1, 1], at });
+    const pairs = Array.from({ length: 50 }, (_, i) => [
+        [`Box ${i}`, box([3 * i, 0, 0])],
+        [`Lid ${i}`, box([3 * i, 0, 0.5])]
+    ]).flat() as [string, object][];
+    const file = save(
+        "many.assembly.json",
+        JSON.stringify({
+            format: 1,
+            name: "Many",
+            units: "in",
+            limits: { height: 1 },
+            parts: Object.fromEntries(pairs)
+        })
+    );
+    const run = async (...options: string[]) =>
+        (await command(["assembly", "check", file, ...options], {
+            library,
+            viewerPage: () => "",
+            loadKernel: () => undefined
+        })) as { findings: Finding[]; massUnknown: string[] };
+    const all = await run("--all");
+    const kinds = (findings: Finding[]) =>
+        new Set(findings.map(({ check }) => check));
+    const overlaps = ({ findings }: { findings: Finding[] }) =>
+        findings.filter(({ check }) => check === "overlap").length;
+    expect(all).not.toHaveProperty("notShown");
+    expect(overlaps(all)).toBe(50);
+
+    const short = await run();
+    expect(short.findings.length).toBeLessThan(20);
+    expect(kinds(short.findings)).toEqual(kinds(all.findings));
+    expect(short).toMatchObject({
+        notShown: { findings: { overlap: 50 - overlaps(short) } }
+    });
+
+    const about = await run("--on", "Lid 49");
+    expect(about.findings).toMatchObject([{ parts: ["Box 49", "Lid 49"] }]);
+    await expect(run("--on", "Lid 50")).rejects.toThrow("No part Lid 50");
 });
 
 describe("comments", () => {

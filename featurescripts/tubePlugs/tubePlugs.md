@@ -44,14 +44,14 @@ The configuration asks Vendor, Dimensions and Wall, each laid out by `LookupTabl
 more than one. SDS makes plugs for 1/16 in wall only, so its Wall never shows. The dialog is a flat list of the same
 enums, with no conditions.
 
-No vendor's plug has a cap: each is a block 0.75 in long, flush with the tube's end, tapped #10-32. Holes go down its end
+No vendor's plug has a cap: each is a block 0.75 in long, but for REV's, flush with the tube's end, tapped #10-32. Holes go down its end
 face, and across it 0.5 in into the tube, 0.5 in apart. Each is modeled from what its
 vendor publishes (`PLUGS`), not from its model:
 
 | Vendor | Source | Section | End face holes |
 | --- | --- | --- | --- |
 | WCP | Its tube plug docs and drawing | As drawn: the tube's inside less 0.01 in | 5 on 1 x 1 and 1.5 x 1.5 and 2 x 2, 7 on 2 x 1 |
-| REV | Each part's drawing | As drawn | 1 on 1 x 1, 3 on 2 x 1 |
+| REV | Each part's drawing and STEP file | As drawn, 0.74 in long, with its bottom pocket. A MAXTube Classic's is notched at its corners, to clear the tube's screw channels | 1 on 1 x 1, 3 on 2 x 1 |
 | The Thrifty Bot | TTB-0259-61's drawing | As drawn, for 1/8 in wall | 3 tapped and 2 clearance on 1 x 1, 3 on 2 x 1, 9 on 2 x 2 |
 | Swyft | Its store page and photos | Not published: the tube's inside less 0.015 in | 5 on 1 x 1, 3 on 2 x 1 |
 | SDS | Its store page and Chief Delphi | Not published: the tube's inside less 0.015 in | 1 on 1 x 1, 3 on 2 x 1, its side holes along the 1 in direction only |
@@ -65,11 +65,12 @@ normal 2 x 1's broad sides, which are 1/8 in (`inside`).
 
 1. Resolves each choice with `resolveChoices` (`core/choices.fs`): a hidden input keeps whatever it was last set to, so it
    stands for the one option made there. Anything else not made is an error.
-2. Extrudes its section down from the origin, its corners rounded 0.06 in (`skRoundedRectangle`).
+2. Extrudes its section down from the origin, its corners rounded 0.06 in (`skRoundedRectangle`). REV's are built with `blockShapes.fs` instead (`machinedOutline`).
 3. Cuts its holes (`cutHoles`): one sketch for each way they're drilled (`holeGroups`), each extruded, then one
    subtraction.
    - Holes down the end and along Y go through.
-   - Holes along X are tapped in from each side, stopping 0.1 in short of the axis of the outermost hole along Y. The
+   - Holes along X are tapped in from each side, stopping 0.1 in short of the axis of the outermost hole along Y, or in
+     REV's pockets. The
      outside is the same as a through hole's.
    - A through hole's faces are found by axis and diameter, since holes cross, and a blind one's by its start.
    - Each is marked as the std Hole feature would: tapped #10-32, with a cosmetic thread, or a #10 clearance hole.
@@ -98,9 +99,9 @@ weight is REV's.
 - The real plugs' holes along X go through. They stop short here because brepkit can't cut three holes crossing at one
   point, so a plug without a published weight weighs a little more than it would.
 - Not yet tried in Onshape: none of it has regenerated there, and no connector has been fastened to.
-- Pockets aren't modeled: REV's end face pockets, WCP's 2 x 2 pockets, Last Anvil's 2 x 1 recess, and Swyft's lightened
+- Pockets aren't modeled, but for REV's: WCP's 2 x 2 pockets, Last Anvil's 2 x 1 recess, and Swyft's lightened
   plugs are solid blocks here.
-- REV's Classic MAXTube plugs' notched corners are rounded corners here.
+- The 0.04 in chamfer round the bottom of REV's plugs, and their engraved names, are left out.
 - Swyft's page lists one SKU, SR-ENDCAP-01, not the SR-TUBEBLOCK part numbers here, and its printed adapters are
   for teams to print, not sold with the plug.
 - `skRoundedRectangle` draws what the elevator blocks' `roundedRect` does; a shared builder should replace both.

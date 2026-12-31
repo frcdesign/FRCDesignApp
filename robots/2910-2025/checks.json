@@ -1,0 +1,22 @@
+{
+    "overlap": 357,
+    "loose-part": 333,
+    "tool-access": 65,
+    "hole-size": 42,
+    "screw-length": 29,
+    "bearing-retention": 17,
+    "screw-hold": 13,
+    "chain-run": 12,
+    "wire-room": 8,
+    "print-bore": 7,
+    "uneven-pair": 5,
+    "gear-spacing": 3,
+    "bearing-fit": 3,
+    "loose-nut": 2,
+    "single-screw": 2,
+    "thread": 1,
+    "discontinued": 1,
+    "battery": 1,
+    "arm-encoder": 1,
+    "arm-drive": 1
+}

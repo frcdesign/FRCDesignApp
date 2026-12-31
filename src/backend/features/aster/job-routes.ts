@@ -57,6 +57,7 @@ function eventOf(kind: JobRequest["kind"]) {
     switch (kind) {
         case "check":
             return EventType.ASTER_AGENT_CHECK;
+        case "near":
         case "find":
         case "options":
             return EventType.ASTER_AGENT_PARTS;

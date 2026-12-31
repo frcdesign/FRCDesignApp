@@ -309,6 +309,13 @@
             "when": 1798693893313,
             "tag": "0043_articles",
             "breakpoints": true
+        },
+        {
+            "idx": 44,
+            "version": "6",
+            "when": 1798698895266,
+            "tag": "0044_team_articles",
+            "breakpoints": true
         }
     ]
 }
