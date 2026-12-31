@@ -4341,6 +4341,40 @@ describe("symmetry", () => {
         ]);
         expect(uneven(parts(9))).toEqual([]);
     });
+
+    it("finds a shaft that reaches further on one side for nothing", () => {
+        const disk = (diameter: number, z: number, length = 0.5) => ({
+            shape: "cylinder",
+            diameter,
+            length,
+            at: [0, 0, z]
+        });
+        const parts = (length: number, more: object = {}) => ({
+            Shaft: { shape: "shaft", stock: "WCP-0914", length, at: [0, 0, 0] },
+            "Left Gear": disk(3, 2),
+            "Right Gear": disk(3, 7.5),
+            "Left Block": disk(1.5, -0.75, 1.5),
+            "Right Block": disk(1.5, 9.25, 1.5),
+            ...more
+        });
+        expect(uneven(parts(10))).toEqual([]);
+        expect(uneven(parts(10.5))).toMatchObject([
+            {
+                check: "uneven-shaft",
+                parts: ["Shaft"],
+                message: expect.stringContaining("0.5 in further") as string
+            }
+        ]);
+        // What's only on that side needs it
+        const pulley = { Pulley: disk(2, 10.1) };
+        expect(uneven(parts(10.5, pulley))).toEqual([]);
+        // Bare past the block, it may be to turn by hand
+        const short = {
+            "Left Block": disk(1.5, 0.25),
+            "Right Block": disk(1.5, 9.25)
+        };
+        expect(uneven(parts(10.5, short))).toEqual([]);
+    });
 });
 
 describe("sizing a hole", () => {
