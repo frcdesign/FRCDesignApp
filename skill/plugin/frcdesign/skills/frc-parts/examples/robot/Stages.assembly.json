@@ -129,8 +129,7 @@
                 "Carriage/Left Top Cable Cam.rope",
                 "Carriage/Left Top Cable Screw.rope",
                 "Second Stage/Top Pulleys/Left Pulley",
-                "Base Stage/Left Upper Clamp Screw.rope",
-                "Base Stage/Left Lower Clamp Screw.rope",
+                "Base Stage/Left Clamp Base.rope",
                 "Second Stage/Bottom Pulleys/Left Pulley",
                 "Carriage/Left Bottom Cable Screw.rope",
                 "Carriage/Left Bottom Cable Cam.rope"
@@ -140,22 +139,18 @@
                 "shortest",
                 "clockwise",
                 "shortest",
-                "clockwise",
-                "counterclockwise",
+                "shortest",
                 "shortest",
                 "clockwise",
                 "shortest"
             ],
             "diameter": 0.1575,
-            "radius": [
-                0.524, 0.1738, 0.4766, 0.1738, 0.1738, 0.4766, 0.1738, 0.524
-            ],
+            "radius": [0.524, 0.1738, 0.4766, 0, 0.4766, 0.1738, 0.524],
             "tensioner": "Carriage/Left Top Cable Cam",
             "fixedTo": [
-                "Carriage/Cable Washers",
-                "Base Stage/Left Upper Clamp Screw",
-                "Base Stage/Left Lower Clamp Screw",
-                "Base Stage/Left Clamp Washers"
+                "Base Stage/Left Clamp Base",
+                "Base Stage/Left Clamp Top",
+                "Carriage/Cable Washers"
             ],
             "buy": {
                 "name": "25 FT Dyneema Cable 4mm Diameter",
@@ -179,8 +174,7 @@
                 "Carriage/Right Top Cable Cam.rope",
                 "Carriage/Right Top Cable Screw.rope",
                 "Second Stage/Top Pulleys/Right Pulley",
-                "Base Stage/Right Upper Clamp Screw.rope",
-                "Base Stage/Right Lower Clamp Screw.rope",
+                "Base Stage/Right Clamp Base.rope",
                 "Second Stage/Bottom Pulleys/Right Pulley",
                 "Carriage/Right Bottom Cable Screw.rope",
                 "Carriage/Right Bottom Cable Cam.rope"
@@ -190,22 +184,18 @@
                 "shortest",
                 "counterclockwise",
                 "shortest",
-                "clockwise",
-                "counterclockwise",
+                "shortest",
                 "shortest",
                 "counterclockwise",
                 "shortest"
             ],
             "diameter": 0.1575,
-            "radius": [
-                0.524, 0.1738, 0.4766, 0.1738, 0.1738, 0.4766, 0.1738, 0.524
-            ],
+            "radius": [0.524, 0.1738, 0.4766, 0, 0.4766, 0.1738, 0.524],
             "tensioner": "Carriage/Right Top Cable Cam",
             "fixedTo": [
-                "Carriage/Cable Washers",
-                "Base Stage/Right Upper Clamp Screw",
-                "Base Stage/Right Lower Clamp Screw",
-                "Base Stage/Right Clamp Washers"
+                "Base Stage/Right Clamp Base",
+                "Base Stage/Right Clamp Top",
+                "Carriage/Cable Washers"
             ],
             "buy": {
                 "name": "25 FT Dyneema Cable 4mm Diameter",
@@ -306,7 +296,7 @@
                 "Base Stage/Crossbar"
             ],
             "why": "The chain mount's plate spreads the load, and it only holds an energy chain, so its nuts are just snug",
-            "state": "badde090"
+            "state": "7c9b347b"
         },
         {
             "check": "crush-block",
@@ -317,7 +307,7 @@
                 "Base Stage/Crossbar"
             ],
             "why": "The chain mount's plate spreads the load, and it only holds an energy chain, so its nuts are just snug",
-            "state": "873198a5"
+            "state": "36ad8a45"
         }
     ]
 }
