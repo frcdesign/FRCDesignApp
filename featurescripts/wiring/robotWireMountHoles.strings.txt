@@ -1,0 +1,15 @@
+Generated from robotWireMountHoles.fs by `fs gen` -- DO NOT EDIT
+
+Robot wire mount holes
+======================
+Cut zip tie holes at every wire mount, sized for the wires through it. Add it after the last wire.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Hole diameter
+    Width without wires
+        "How far apart the holes are, edge to edge, at a mount no wire goes through."
+
+Messages
+    info:    No wire mounts to cut holes for.
+    error:   Failed to cut the zip tie holes.

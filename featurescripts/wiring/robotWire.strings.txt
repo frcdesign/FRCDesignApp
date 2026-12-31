@@ -1,0 +1,57 @@
+Generated from robotWire.fs by `fs gen` -- DO NOT EDIT
+
+Robot wire
+==========
+Route a wire between two devices' ports, through wire mounts.
+FeatureScript by Alex Kempen.
+
+Dialog
+    From
+        "A device, a port's point, or a mate connector."
+    To
+        "A device, a port's point, or a mate connector."
+    Wire type: CAN | Power | Battery power | Ethernet
+    Gauge:
+        | Wire type's default
+        | 4 AWG
+        | 6 AWG
+        | 8 AWG
+        | 10 AWG
+        | 12 AWG
+        | 14 AWG
+        | 16 AWG
+        | 18 AWG
+        | 20 AWG
+        | 22 AWG
+        | 24 AWG
+    Mounts
+        Each item: mount, #mount
+        Mount
+            "A zip tie, or its mount's mate connector."
+    [Other options]
+        Lead length
+            "How far the wire runs straight out of an end before it bends."
+        Override port leads
+            "Use Lead length at device ports too, in place of each port's own."
+        Custom size
+        Conductor diameter
+        Minimum bend radius
+
+Messages
+    error:   From and To are the same port.
+    error:   Failed to bend the wire along the highlighted path.
+    error:   Failed to build the wire along the highlighted path: <error>
+    info:    Wire length <length> in. (<value> mm), cut length <length> in. (<value> mm).
+    warning: <<stop names> and <stop names> overlap. [About <length> in. (<value> mm) apart would fit.]|Wire loops round between <stop names> and <stop names>: too close for the bend radius, or facing the wrong way. [About <length> in. (<value> mm) apart would fit.]|Wire can't bend between <stop names> and <stop names> at the bend radius. [About <length> in. (<value> mm) apart would fit.]> [<more>< more place is| more places are> highlighted.]
+    error:   Select a device or port to route from and to.
+    error:   Wire type doesn't match the highlighted port.
+    error:   The highlighted <name> has no free port for this wire type.
+    error:   The highlighted part or point isn't a device or port.
+    error:   Select a mount.
+    error:   Selected part is not a zip tie or wire mount.
+
+Messages from wiring/devices.fs
+    error:   Unknown wire type <value>
+
+Messages from wiring/wireParts.fs
+    error:   A mount isn't on the wire's path.

@@ -1,0 +1,112 @@
+Generated from robotElectronics.fs by `fs gen` -- DO NOT EDIT
+
+Robot electronics
+=================
+Cut an electronics device's mounting holes, and mark its ports for wiring.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Type: Device | Bulkhead
+    Device:
+        | roboRIO 2.0
+        | SystemCore
+        | Power Distribution Hub (PDH)
+        | Robot Battery
+        | SB50 Battery Connector
+        | 120A Main Breaker
+        | Robot Radio (VH-109)
+        | CANivore CAN FD Adapter
+        | Robot Signal Light (RSL)
+        | SPARK MAX Brushless Motor Controller
+        | NEO Vortex Solo Adapter
+        | Talon FXS Motor Controller
+        | Mini Power Module (MPM)
+        | 2x12 Position Terminal Block (16A)
+        | CANnect V2 Direct
+        | CANnect V2 Inject
+        | Power Distribution Panel 2.0 (PDP)
+        | AndyMark Power Distribution (AMPD)
+        | CANdle LED Driver
+        | Voltage Regulator Module (VRM)
+        | Pneumatic Hub (PH)
+        | Orange Pi 5
+        | Orange Pi 5 in Redux's Case
+        | Zinc-V Step-Down Regulator
+        | MitoCANdria
+        | Brainboxes SW-005 Network Switch
+        | TP-Link TL-SF1005D Network Switch
+        | Powerpole 45A Pair
+        | Molex SL 2-Pin Locking Housing
+        | 4 AWG 90 Degree Lug, #10 Stud
+        | 4 AWG 90 Degree Lug, 1/4 in. Stud
+        | 4 AWG Straight Lug, #10 Stud
+        | 4 AWG Straight Lug, 1/4 in. Stud
+        | Limelight 4 Camera
+        | Limelight 3G Camera
+        | Limelight 3 Camera
+        | CANrange Distance Sensor
+        | LaserCAN Distance Sensor
+        | CAN Lidar Distance Sensor
+        | Time-of-Flight Distance Sensor (SEN-36005)
+        | 2m Distance Sensor
+        | Color Sensor V3
+        | Banner Retroreflective Sensor (DQ12AB6LV)
+        | Banner Diffuse Sensor (Q20ND)
+        | Through Bore Encoder
+        | WCP ThroughBore Powered by CANcoder (1/2" Hex)
+        | CANcoder Magnetic Encoder
+        | Magnetic Limit Switch
+        | Magnetic Limit Switch Magnet
+        | 5mm IR Break Beam Emitter
+        | 5mm IR Break Beam Receiver
+        | 3mm IR Break Beam Emitter
+        | 3mm IR Break Beam Receiver
+        | Pigeon 2.0 IMU
+        | Encoder Magnet (1/4 in OD x 1/2 in)
+        | Encoder Magnet (6 mm OD x 2.5 mm)
+        | Encoder Ring Magnet (1/2 in OD x 1/8 in ID)
+        | OV9281 USB Camera (38 mm Square)
+        | ThriftyCam (80 Degree Lens)
+    Include device model
+    Label
+    [Bulkhead]
+        Connectors
+            Each item: connector, #name
+            Name
+            Wire type: CAN | Power | Battery power | Ethernet
+        Spacing
+        Hole diameter
+        Lead length
+        Extra length
+    [Position]
+        Sketch point to place device
+        Flip primary axis
+        Reorient secondary axis
+        Angle reference
+        Angle
+        Opposite direction
+    [Holes]
+        Fit: Free | Close | None | Custom
+        Clearance
+        Merge scope
+
+Messages
+    error:   Add connectors to the bulkhead.
+    info:    No mounting holes are listed for the <name>, so none were cut.
+    error:   Failed <step>: <error>
+    error:   The parts to cut aren't behind the sketch point. Flip the primary axis.
+    error:   Failed to cut the mounting holes.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/fit.fs
+    error:   There's no clearance hole for a <fastener size> fastener.
+
+Messages from core/location.fs
+    error:   Select a sketch point, circle, or mate connector to use.
+
+Messages from core/mounting.fs
+    error:   The angle reference is on the axis, so it doesn't give an angle.
+    error:   The angle reference must be parallel to the location's plane.
+    error:   The angle reference must be a point, circle, or line.
