@@ -77,7 +77,8 @@
             },
             "outline": {
                 "wall": 0.6
-            }
+            },
+            "massLb": 2.5
         },
         "Right Side Plate": {
             "shape": "plate",

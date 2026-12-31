@@ -5,7 +5,7 @@
     "sections": [
         {
             "id": "layout",
-            "title": "Hand the coral over in the middle",
+            "title": "Hand the coral off in the middle",
             "text": [
                 "The intake and the scoring arm are separate. The intake lifts a coral up to the middle of the robot, and the arm picks it up there, straight down. The arm can then turn either way."
             ],
@@ -133,7 +133,7 @@
                 },
                 {
                     "title": "How the intake folds",
-                    "text": "The intake turns up to hand the coral over.",
+                    "text": "The intake turns up to hand the coral off.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Intake.assembly.json",
