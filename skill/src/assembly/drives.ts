@@ -18,7 +18,7 @@ const LONG_DRIVE = 102;
 /** A tube shaft at least this wide is stiff enough to turn an arm by, in millimeters: 1 in. */
 const STIFF_SHAFT = 25.4;
 /** What a motor can take while it holds still, in amps: REV's usual limit for a NEO. Assumed for the rest. */
-const HOLDING_AMPS = 40;
+export const HOLDING_AMPS = 40;
 /** How much of its stall torque a motor that moves something at a useful speed gives. Assumed. */
 const WORKING_SHARE = 0.25;
 /** Closer to its bearing than this, in millimeters, a load is as near as it can be: 1 in. Assumed. */

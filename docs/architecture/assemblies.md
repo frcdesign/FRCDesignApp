@@ -170,6 +170,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   known from the file, but not friction, acceleration or what a spring gives, so
   the check only speaks up where the weight by itself is too much. `assembly drives`
   shows the numbers, so that students choose a ratio rather than being given one.
+- **Gear ratios are worked out here, with no other calculator**, since only the file knows the weights, and nobody should have to
+  connect a service. `assembly ratio` answers with a range and its trade-offs, never with one ratio to use.
 - **Strength is a rough estimate that says so.** Gear teeth and shafts are checked against what their motors give at 80 A,
   with one tooth taking it all, since neither a vendor nor the file says more. A finding names each number it assumed.
 - **What drives what is worked out from the parts**: gears that mesh, runs, and what

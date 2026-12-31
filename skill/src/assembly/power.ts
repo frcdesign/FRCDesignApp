@@ -18,7 +18,7 @@ import {
     type World
 } from "./world.ts";
 
-interface MotorSpec {
+export interface MotorSpec {
     /** At 12 V, in newton meters, amps and turns a minute. */
     stallTorque: number;
     stallAmps: number;
@@ -26,7 +26,7 @@ interface MotorSpec {
 }
 
 /** By the library's names for them, from WPILib's DCMotor, REV's page for the NEO 2.0 and The Thrifty Bot's for the Pulsar. */
-const MOTORS: Record<string, MotorSpec> = {
+export const MOTORS: Record<string, MotorSpec> = {
     KRAKEN_X60: { stallTorque: 7.09, stallAmps: 366, freeRpm: 6000 },
     KRAKEN_X44: { stallTorque: 4.11, stallAmps: 279, freeRpm: 7758 },
     FALCON_500_V1_V2: { stallTorque: 4.69, stallAmps: 257, freeRpm: 6380 },
@@ -337,7 +337,7 @@ export class Power {
             if (mover.type === "turn") this.joinTurn(node, i, ids, welds);
             else this.linkSlide(node, ids);
             const drives = this.drivesOf(node);
-            const load = loadOf(assembly, mover, i);
+            const load = loadOf(assembly.whole ?? assembly, mover, i);
             const torque = drives.reduce(
                 (sum, { spec, turns }) =>
                     spec ? sum + spec.stallTorque * turns : NaN,

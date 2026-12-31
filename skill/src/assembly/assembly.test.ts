@@ -32,7 +32,8 @@ import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { readStep } from "../../../fs/tests/step-reader.ts";
 import { partLibrary } from "../../part-library.ts";
-import { check, drives, sweep } from "./checks.ts";
+import { check, drives, ratios, sweep } from "./checks.ts";
+import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
 import { swapFor, swaps } from "./swaps.ts";
 import { buildRobot } from "./build-robot.ts";
@@ -4321,6 +4322,81 @@ describe("what drives something", () => {
         // Gears too far apart to mesh turn nothing
         const apart = motor("NEO_550", { zAxis: [1, 0, 0], at: [0, 3, 0] });
         expect(loads(geared("NEO_550", { Motor: apart }))).toEqual([]);
+    });
+
+    it("weighs a game piece that it holds, though it isn't built", () => {
+        const piece = {
+            shape: "box",
+            size: [1, 1, 1],
+            massLb: 10,
+            gamePiece: true,
+            on: "Big",
+            at: [0, 10, 5],
+            fixedTo: ["Big"]
+        };
+        const holding = (parts: object) => {
+            const { moves } = drives(load(parts, { poses }));
+            return Number.parseInt(moves[0].holdingTakes);
+        };
+        const without = holding(geared("KRAKEN_X60"));
+        const held = holding(geared("KRAKEN_X60", { Piece: piece }));
+        expect(held - without).toBeGreaterThan(95);
+        expect(held - without).toBeLessThan(105);
+    });
+
+    it("times a move by what its motors give, and stops at the end", () => {
+        const motor = { stallTorque: 1, stallAmps: 100, freeRpm: 60_000 };
+        const travel = {
+            step: 0.1,
+            loads: Array.from({ length: 10 }, () => 0),
+            inertias: Array.from({ length: 10 }, () => 2)
+        };
+        const seconds = (turns: number, loads = travel.loads) =>
+            secondsFor({ ...travel, loads }, [{ spec: motor, turns }], 50);
+        // 0.5 N m, of which 80% gets through, 10 times over: 2 rad/s², halfway there and then back down
+        expect(seconds(10)).toBeCloseTo(2 * Math.sqrt(0.5), 1);
+        // At 0.1 rad/s, as fast as it goes
+        expect(seconds(20_000 * Math.PI)).toBeCloseTo(10, 0);
+        expect(
+            seconds(
+                10,
+                travel.loads.map(() => 5)
+            )
+        ).toBeUndefined();
+    });
+
+    it("finds a faster gear ratio, and sold gears for it", () => {
+        const assembly = load(geared("KRAKEN_X60"), { poses });
+        const [move] = ratios(assembly, library, "Big", {}).moves;
+        expect(move).toMatchObject({
+            part: "Big",
+            now: { reduction: 5, cantMove: true }
+        });
+        const { fastest } = move as { fastest: { reduction: number } };
+        expect(fastest.reduction).toBeGreaterThan(20);
+        const [chosen] = ratios(assembly, library, undefined, {
+            motor: "NEO",
+            count: "2"
+        }).moves;
+        const { stages } = chosen as unknown as {
+            stages: { stages: number; gears: string[]; makes: number }[];
+        };
+        expect(stages.at(-1)!.stages).toBe(3);
+        for (const { gears, makes } of stages) {
+            const ratio = gears
+                .map((pair) => pair.split(":").map(Number))
+                .reduce(
+                    (all, [driving, driven]) => (all * driven) / driving,
+                    1
+                );
+            expect(ratio).toBeCloseTo(makes, 0);
+        }
+        expect(() =>
+            ratios(assembly, library, undefined, { motor: "WINDOW" })
+        ).toThrow(/--motor is one of/);
+        expect(() => ratios(assembly, library, "Motor", {})).toThrow(
+            /doesn't move by itself/
+        );
     });
 
     it("knows when a motor can break a gear's teeth", () => {

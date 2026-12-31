@@ -36,7 +36,7 @@ import {
 } from "./app/versions.ts";
 import { answerOf, taggedOf } from "./assembly/answering.ts";
 import { listen, lookAt } from "./assembly/listening.ts";
-import { check, drives, sweep } from "./assembly/checks.ts";
+import { check, drives, ratios, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
@@ -93,6 +93,7 @@ const USAGE = `Usage:
   parts assembly fix <file>
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
+  parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
   parts assembly sweep <file>
   parts assembly gearing <file>
   parts assembly shafts <file> [shaft] [--fill]
@@ -224,6 +225,7 @@ const MEASURING = [
     "swap",
     "plate",
     "drives",
+    "ratio",
     "sweep",
     "shafts",
     "joints",
@@ -599,6 +601,8 @@ export async function command(
                 }
                 case "drives":
                     return drives(assembly);
+                case "ratio":
+                    return ratios(assembly, library, only, values);
                 case "sweep":
                     return sweep(assembly);
                 case "gearing":
@@ -780,6 +784,10 @@ function parse(argv: readonly string[]) {
                 force: { type: "boolean", default: false },
                 again: { type: "boolean", default: false },
                 ratio: { type: "string" },
+                seconds: { type: "string" },
+                amps: { type: "string" },
+                motor: { type: "string" },
+                count: { type: "string" },
                 apart: { type: "string" },
                 hold: { type: "string" },
                 size: { type: "string" },
