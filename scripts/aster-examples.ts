@@ -91,6 +91,12 @@ const LESSONS = [
         name: "Drives to copy and to avoid",
         file: "articles/models/drive-lessons/Drives.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "pivot-lessons",
+        name: "Pivots on MAXSpline and HXL",
+        file: "articles/models/pivot-lessons/Pivots.assembly.json",
+        isLesson: true as const
     }
 ];
 

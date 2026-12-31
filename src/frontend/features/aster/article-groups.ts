@@ -27,6 +27,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     elevator: "mechanisms",
     indexer: "mechanisms",
     intake: "mechanisms",
+    "pivot-hubs": "mechanisms",
     shooter: "mechanisms",
     turret: "mechanisms",
     wheels: "mechanisms",

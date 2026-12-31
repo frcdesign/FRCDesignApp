@@ -13,6 +13,7 @@ import gearbox from "../../../articles/gearbox.json" with { type: "json" };
 import intake from "../../../articles/intake.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
+import pivotHubs from "../../../articles/pivot-hubs.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
@@ -31,13 +32,13 @@ export type ArticleId =
     | "citrus-2023";
 
 /** Models drawn for an article, in `articles/models/`. They're no robots, so no list has them. */
-/** Models drawn for an article, in `articles/models/`. They're no robots, so no list has them. */
 export const LESSON_IDS: readonly string[] = [
     "plate-lessons",
     "shaft-lessons",
     "block-lessons",
     "frame-lessons",
-    "drive-lessons"
+    "drive-lessons",
+    "pivot-lessons"
 ];
 
 /** `articles/ID.json`, or one published in the app since. */
@@ -120,6 +121,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "belts-and-chain": beltsAndChain as Article,
     gearbox: gearbox as Article,
     intake: intake as Article,
+    "pivot-hubs": pivotHubs as Article,
     wheels: wheels as Article,
     manufacturing,
     frames: frames as Article,
