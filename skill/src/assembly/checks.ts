@@ -25,6 +25,7 @@ import {
     type Point
 } from "./footprint.ts";
 import { longer, resized } from "./changes.ts";
+import { missedHoles } from "./missed-holes.ts";
 import { clearanceFor, THREADED } from "./clearance.ts";
 import { actsOf, axisOf } from "./acts.ts";
 import { accept } from "./accept.ts";
@@ -92,6 +93,7 @@ import {
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
 import { checkFloating } from "./floating.ts";
+import { depthOf } from "./depth.ts";
 import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
@@ -104,6 +106,7 @@ import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkToolAccess } from "./tool-access.ts";
+import { isOnlyTurned } from "./turned.ts";
 import {
     besideAxis,
     isBearing,
@@ -173,7 +176,7 @@ export function check(whole: Assembly): Report {
         findings
     );
     const turning = shaftsInBearings(worlds);
-    checkHeld(assembly, joints, turning, findings);
+    checkHeld(assembly, worlds, joints, turning, findings);
     checkBearings(worlds, file.units, settled, findings);
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
@@ -973,6 +976,7 @@ function checkMechanisms({ file, parts }: Assembly, findings: Finding[]): void {
 /** The team's own parts, held by nothing, or by one screw they can turn on. */
 function checkHeld(
     assembly: Assembly,
+    worlds: readonly World[],
     joints: readonly Joint[],
     turning: readonly [World, World][],
     findings: Finding[]
@@ -999,11 +1003,15 @@ function checkHeld(
                 joints.some(({ between }) => between.includes(id)) ||
                 welds.some((pair) => pair.includes(id));
             if (isHeld) continue;
+            const off = missedHoles(
+                worlds.find(({ part }) => part.id === id)!,
+                worlds
+            );
             findings.push({
                 check: "loose-part",
                 severity: "warning",
                 parts: [id],
-                message: `Nothing holds ${labelOf(id)}.`,
+                message: `Nothing holds ${labelOf(id)}.${off ? ` Its holes are ${length(off.by, assembly.file.units)} off ${labelOf(off.from.part.id)}'s.` : ""}`,
                 inFile: "Fasten it, or list what it's welded or glued to in fixedTo"
             });
         }
@@ -1420,6 +1428,7 @@ function checkOverlaps(
                 const at = overlap(a.placed, b.placed);
                 if (at === undefined) continue;
                 reported.add(key);
+                if (isOnlyTurned(a, b)) continue;
                 const names = [a, b].map(({ part }) =>
                     isLink(part) ? part.entry.id : part.id
                 );
@@ -1430,11 +1439,13 @@ function checkOverlaps(
                     reported.add(both);
                 }
                 const change = changeTo(a.part) ?? changeTo(b.part);
+                const depth = length(depthOf(a.placed, b.placed), file.units);
+                const by = depth.startsWith("0 ") ? "" : ` by ${depth}`;
                 findings.push({
                     check: "overlap",
                     severity: change ? "consideration" : "error",
                     parts: names,
-                    message: `${listed(names)} overlap${pose === "start" ? "" : ` in ${pose}`}.`,
+                    message: `${listed(names)} overlap${by}${pose === "start" ? "" : ` in ${pose}`}.`,
                     ...(change && {
                         fix: `Check that "${change}" makes the room.`
                     }),

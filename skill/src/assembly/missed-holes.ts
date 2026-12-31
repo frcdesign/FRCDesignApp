@@ -1,0 +1,90 @@
+/** Parts put where their holes don't meet those they're meant to. */
+import { dot, norm, scale, sub, unit, type Vec3 } from "./frames.ts";
+import { near, PARALLEL, type World } from "./world.ts";
+import type { Round } from "./geometry.ts";
+
+/** How far off a part is looked for, in millimeters: 2 in. */
+const FARTHEST = 51;
+/** Nearer than this, a screw still goes in, or another check says how it doesn't. */
+const NEAREST = 1;
+/** How near two holes' axes are to be in line, in millimeters. */
+const IN_LINE = 0.1;
+/** The biggest a hole for a screw is, in millimeters across its radius: 0.4 in. */
+const MOST_RADIUS = 5.1;
+/** How far apart parts on one screw can be, as a block is from a plate across a tube's wall, in millimeters. */
+const REACH = 7;
+/** Fewer than this line up with something by chance. */
+const FEWEST = 3;
+
+/** How far a part would have to move for its holes to meet another's, where most of them would and too few do now. */
+export function missedHoles(
+    world: World,
+    worlds: readonly World[]
+): { from: World; by: number } | undefined {
+    const own = acrossFrom(world);
+    if (own.length < FEWEST) return undefined;
+    const [least, most] = world.box;
+    const around = {
+        box: [
+            least.map((value) => value - REACH),
+            most.map((value) => value + REACH)
+        ] as World["box"]
+    };
+    let best: { from: World; by: number } | undefined;
+    for (const from of worlds) {
+        if (from === world || from.part.model.fastener || !near(around, from)) {
+            continue;
+        }
+        const others = acrossFrom(from);
+        if (others.length < FEWEST) continue;
+        const metBy = (shift: Vec3) =>
+            own.filter((hole) =>
+                others.some((other) => isInLine(hole, other, shift))
+            ).length;
+        const wanted = Math.max(FEWEST, own.length * 0.75);
+        if (metBy([0, 0, 0]) >= wanted) continue;
+        const shifts: Vec3[] = [];
+        for (const hole of own) {
+            for (const other of others) {
+                const shift = between(hole, other);
+                if (!shift) continue;
+                const by = norm(shift);
+                if (by > FARTHEST || by < NEAREST) continue;
+                if (shifts.some((known) => norm(sub(known, shift)) < IN_LINE)) {
+                    continue;
+                }
+                if (metBy(shift) >= wanted) shifts.push(shift);
+            }
+        }
+        // A tube's grid of holes fits in many places, so it doesn't say which
+        if (shifts.length !== 1) continue;
+        const by = norm(shifts[0]);
+        if (!best || by < best.by) best = { from, by };
+    }
+    return best;
+}
+
+/** One hole for each axis, as a tube has two walls. */
+function acrossFrom({ holes }: World): Round[] {
+    const found: Round[] = [];
+    for (const hole of holes) {
+        if (hole.radius > MOST_RADIUS) continue;
+        if (found.some((other) => isInLine(hole, other, [0, 0, 0]))) continue;
+        found.push(hole);
+    }
+    return found;
+}
+
+/** From one hole's axis to another's beside it, square to both. */
+function between(hole: Round, other: Round): Vec3 | undefined {
+    const axis = unit(sub(hole.end, hole.start));
+    const along = unit(sub(other.end, other.start));
+    if (Math.abs(dot(axis, along)) < PARALLEL) return undefined;
+    const to = sub(other.start, hole.start);
+    return sub(to, scale(axis, dot(to, axis)));
+}
+
+function isInLine(hole: Round, other: Round, shift: Vec3): boolean {
+    const off = between(hole, other);
+    return off !== undefined && norm(sub(off, shift)) < IN_LINE;
+}

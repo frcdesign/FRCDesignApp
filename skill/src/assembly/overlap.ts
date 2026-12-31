@@ -16,7 +16,7 @@ const SHRINK = 0.1;
 const SAME = 1e-6;
 /** Shorter than this, two triangles only graze each other. */
 const SHORTEST = 0.02;
-const LEAF = 8;
+export const LEAF = 8;
 
 /** A part where it's placed. Its triangles stay in its own axes, so placing or moving it costs nothing. */
 export interface Placed {
@@ -25,7 +25,7 @@ export interface Placed {
 }
 
 /** Boxes around a mesh's triangles, halved until few are in each. The two in box `i` are `2i + 1` and `2i + 2`. */
-interface Tree {
+export interface Tree {
     /** Its triangles, so that each box's are together. */
     order: Uint32Array;
     /** Each box's middle, then how far it goes from there along each axis. */
@@ -34,7 +34,7 @@ interface Tree {
 
 const trees = new WeakMap<Mesh, Tree>();
 
-function treeOf(mesh: Mesh): Tree {
+export function treeOf(mesh: Mesh): Tree {
     const known = trees.get(mesh);
     if (known) return known;
     const { triangles } = mesh;
