@@ -1,5 +1,6 @@
 /** Robots that played, built into the app, and what's worth copying on each. A leaf: the app, the viewer and the command read it. */
 import type { ProvenMethod } from "../../../src/backend/features/aster/methods-contract.ts";
+import chillOut2025 from "../../../robots/chill-out-2025/robot.json" with { type: "json" };
 import citrus2022 from "../../../robots/citrus-2022/robot.json" with { type: "json" };
 import citrus2023 from "../../../robots/citrus-2023/robot.json" with { type: "json" };
 import type { TopicId } from "./topics.ts";
@@ -29,7 +30,11 @@ export type LibraryRobot = Pick<ProvenMethod["robot"], "id" | "name"> & {
     })[];
 };
 
-export const LIBRARY_ROBOTS = [citrus2023, citrus2022] as LibraryRobot[];
+export const LIBRARY_ROBOTS = [
+    chillOut2025,
+    citrus2023,
+    citrus2022
+] as LibraryRobot[];
 
 /** Where the app serves a method's picture. */
 export function libraryPicturePath(robotId: string, picture: string): string {
