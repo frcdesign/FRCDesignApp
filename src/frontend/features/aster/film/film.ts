@@ -890,6 +890,9 @@ function open(given: Given) {
         );
 
         const title = byId("title");
+        const isEnding = t >= END;
+        byId("name").textContent = isEnding ? "Aster" : "Introducing Aster";
+        byId("tagline").hidden = isEnding;
         const closing = ease(during(t, END, 0.6));
         title.style.opacity = String(
             t < BLOCKS ? 1 - ease(during(t, BLOCKS - 0.5, 0.5)) : closing
@@ -935,8 +938,8 @@ const before = Object.fromEntries(
     )
 ) as Record<string, PackedMesh>;
 byId("title").innerHTML = `${given.flower}
-    <h1>Introducing Aster</h1>
-    <p>A new way to vibeCAD robots.</p>`;
+    <h1 id="name"></h1>
+    <p id="tagline">A new way to vibeCAD robots.</p>`;
 const drawAt = open({ ...given, scene, packs, before });
 window.film = {
     frames: LENGTH * FPS,
