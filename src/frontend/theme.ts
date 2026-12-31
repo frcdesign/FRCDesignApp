@@ -29,7 +29,7 @@ import { useIsAutoAssembly } from "./features/auto-assembly/navigation";
 import { useIsFeatureScripts } from "./features/featurescripts/navigation";
 import { useIsMassAnalysis } from "./features/mass-analysis/navigation";
 import { useIsFrcShaper } from "./features/frcshaper/navigation";
-import { useIsAster } from "./features/aster/navigation";
+import { useIsAboutAster, useIsAster } from "./features/aster/navigation";
 import {
     FILLED_SHADE,
     FontWeight,
@@ -108,6 +108,7 @@ export function useAppColor(libraryId: string): string {
     const isMassAnalysis = useIsMassAnalysis();
     const isFrcShaper = useIsFrcShaper();
     const isAster = useIsAster();
+    const isAboutAster = useIsAboutAster();
 
     if (isDashboard) {
         return dashboardLibraryId
@@ -129,7 +130,7 @@ export function useAppColor(libraryId: string): string {
     if (isFrcShaper) {
         return AppColor.FRCSHAPER;
     }
-    if (isAster) {
+    if (isAster || isAboutAster) {
         return AppColor.ASTER;
     }
     return getLibraryColor(libraryId);
