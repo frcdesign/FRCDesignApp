@@ -127,6 +127,12 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   consideration, worded "Consider", in a list of its own, so nobody has to find
   what's broken among it. The finding stays a sentence; what to weigh is in its
   guide (`guides.ts`), which can be longer.
+- **Articles hold the advice, and checks only measure.** An article (`articles.ts`)
+  talks through every way to do something, what each costs, and robots that did it,
+  whether or not a check complains. A finding about it says what was measured,
+  quotes it and links to its section, and lists no fixes of its own. A finding with
+  one right answer keeps its fix and has no article. What's true of any robot is kept
+  apart from what one robot did. Articles are taking the place of guides.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.

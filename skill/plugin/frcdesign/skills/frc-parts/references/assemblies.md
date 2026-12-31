@@ -475,6 +475,9 @@ file, checks again, and puts back any that made a new problem. If a script write
 lasts is there, not here, and much of it is about choices to make early, such as how an arm is driven or where the battery
 goes. So `check` a rough layout too, and act on its guidance before adding detail.
 
+One with an `article`, such as `arm-pivot#across`, is only the measured part. Read `articles arm-pivot`, and its section `across`,
+and give the person the ways there with what each costs. It takes the place of the `guide`.
+
 One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
 `assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its
 `proven` names topics to look up with `proven <topic>`, for how other teams did it. A team's own check has its
