@@ -3,6 +3,7 @@
     "name": "Coral Robot in Blocks",
     "units": "in",
     "kind": "robot",
+    "stage": "block",
     "limits": {
         "frame": [
             "Drivetrain/Front Rail",
