@@ -1,5 +1,5 @@
 import { Container, Group, Paper } from "@mantine/core";
-import { ChatCircleTextIcon } from "@phosphor-icons/react";
+import { MegaphoneIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import {
@@ -32,9 +32,9 @@ function FeedbackPage(): ReactNode {
                 >
                     <AppTitle
                         title={m.feedbackFormTitle()}
-                        icon={<ChatCircleTextIcon size={IconSize.MEDIUM} />}
+                        icon={<MegaphoneIcon size={IconSize.MEDIUM} />}
                     />
-                    <SettingsControls />
+                    <SettingsControls hasFeedback={false} />
                 </Group>
                 <FeedbackForm
                     initialTopic={FeedbackTopic.FRC_DESIGN_LIB}
