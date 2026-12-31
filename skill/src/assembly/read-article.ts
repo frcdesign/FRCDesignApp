@@ -8,7 +8,7 @@ import {
     type ArticleSection,
     ARTICLES
 } from "./articles.ts";
-import { LIBRARY_METHODS } from "./library-robots.ts";
+import { LIBRARY_METHODS, LIBRARY_ROBOTS } from "./library-robots.ts";
 import type { TopicId } from "./topics.ts";
 
 /** The articles there are, for an agent to choose from. */
@@ -65,6 +65,12 @@ export function methodOf({ method }: ArticleExample) {
     );
 }
 
+/** Where an example's robot was published, when it's a team's. */
+export function cadOf({ method, model }: ArticleExample): string | undefined {
+    const id = method?.robot ?? model?.robot;
+    return LIBRARY_ROBOTS.find((robot) => robot.id === id)?.record.cadUrl;
+}
+
 function shownBy(example: ArticleExample, app: string) {
     const method = methodOf(example);
     if (method) {
@@ -74,11 +80,14 @@ function shownBy(example: ArticleExample, app: string) {
             // Read from their CAD, so these aren't their reasons
             whatItIs: works,
             whatToWeigh: change,
-            cad: robot.cadUrl,
+            cad: cadOf(example),
             blueAlliance: blueAllianceUrl(undefined, robot)
         };
     }
     return example.model
-        ? { model: app + modelPath(example.model.robot, example.model) }
+        ? {
+              model: app + modelPath(example.model.robot, example.model),
+              cad: cadOf(example)
+          }
         : {};
 }

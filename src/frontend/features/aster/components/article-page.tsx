@@ -18,7 +18,10 @@ import {
     type ArticleLink,
     type ArticleSection
 } from "../../../../../skill/src/assembly/articles.ts";
-import { methodOf } from "../../../../../skill/src/assembly/read-article.ts";
+import {
+    cadOf,
+    methodOf
+} from "../../../../../skill/src/assembly/read-article.ts";
 import type { TopicId } from "../../../../../skill/src/assembly/topics.ts";
 import { AppLink } from "../../../components/app-link";
 import {
@@ -135,7 +138,7 @@ function Example(props: ExampleProps): ReactNode {
     const opens = method
         ? modelPath(method.robot.id, method)
         : model && modelPath(model.robot, model);
-    const cad = method?.robot.cadUrl;
+    const cad = cadOf(props.example);
     const picture = method?.picture
         ? methodPictureUrl(method.robot.id, method.picture, undefined)
         : model?.picture && `/articles/${model.picture}`;

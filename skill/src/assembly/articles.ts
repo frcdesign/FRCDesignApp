@@ -37,8 +37,14 @@ export interface ArticleExample {
     text: string;
     /** A library robot's method, which has the picture and the parts to pick out. */
     method?: { robot: string; id: string };
-    /** One of our own robots to open, and its picture in `public/articles`. */
-    model?: { robot: string; view?: ViewId; picture?: string };
+    /** An example or library robot to open, with one assembly's parts picked out, and its picture in `public/articles`. */
+    model?: {
+        robot: string;
+        file?: string;
+        parts?: string[];
+        view?: ViewId;
+        picture?: string;
+    };
     links?: ArticleLink[];
 }
 
@@ -92,8 +98,18 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         }
                     },
                     {
-                        title: "FRC 2910, 2025: six motors on one arm",
-                        text: "Two nearly identical gearboxes low on the frame, with three Kraken X60s each, then #35 chain, for 120.83:1 in all. The big sprocket is held by four 1/4-20 screws through both of the arm's plates. They say two motors would have worked, and that the third would have gone first if they needed the weight.",
+                        title: "FRC 2910, 2025: motors low on the frame",
+                        text: "Three Kraken X60s on one low gearbox turn the arm through #35 chain, for 120.83:1 in all. The big sprocket is held by four 1/4-20 screws through both of the arm's plates. They say two motors would have worked, and that the third would have gone first if they needed the weight. Three more beside them extend the arm, through a sprocket that spins on its pivot. That keeps their weight low, but turning the arm also moves its extension, so the code has to allow for it.",
+                        model: {
+                            robot: "2910-2025",
+                            file: "Pivot.assembly.json",
+                            parts: [
+                                "Pivot Kraken 1",
+                                "Pivot Kraken 2",
+                                "Pivot Kraken 3",
+                                "Pivot Chain"
+                            ]
+                        },
                         links: [
                             {
                                 title: "2910's CAD and tech binder",
@@ -179,6 +195,15 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "FRC 2910, 2025: an arm that comes off with one bolt",
                         text: "The axle stays still, with a plug in each end, and one bolt holds it. They brought a complete spare arm, and could swap it in under 10 minutes.",
+                        model: {
+                            robot: "2910-2025",
+                            file: "Pivot.assembly.json",
+                            parts: [
+                                "Pivot Axle Screw",
+                                "Left Pivot Axle Plug",
+                                "Right Pivot Axle Plug"
+                            ]
+                        },
                         links: [
                             {
                                 title: "2910's CAD and tech binder",
@@ -303,6 +328,20 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "FRC 2910, 2023 and 2025: a shaft that swings",
                         text: "The shaft with the chain's small sprocket is on plates that swing around the shaft before it. That tightens the chain and leaves the gears' spacing alone.",
+                        model: {
+                            robot: "2910-2025",
+                            file: "Pivot.assembly.json",
+                            parts: [
+                                "Left Outer Swing Plate",
+                                "Left Inner Swing Plate",
+                                "Left Swing Block",
+                                "Left Chain Tension Block",
+                                "Right Outer Swing Plate",
+                                "Right Inner Swing Plate",
+                                "Right Swing Block",
+                                "Right Chain Tension Block"
+                            ]
+                        },
                         links: [
                             {
                                 title: "FRCDesign.org's writeup",
@@ -337,6 +376,11 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "FRC 2910, 2025: set against its stops",
                         text: "One would have been hard to fit beside the still axle, and without them a spare arm needs nothing new in the code. Every joint is held against its stop before each match, and a button on the frame sets them all.",
+                        model: {
+                            robot: "2910-2025",
+                            file: "Drivetrain.assembly.json",
+                            parts: ["Homing Button"]
+                        },
                         links: [
                             {
                                 title: "2910's CAD and tech binder",
@@ -443,6 +487,16 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "FRC 2910, 2025: chain, then rope",
                         text: "Their arm extends as a cascade, with two #25 chains for the first stage and 3 mm rope for the second: one rope pulls it out and one pulls it in. New rope stretched about 3/4 in, so they tightened it often until it settled.",
+                        model: {
+                            robot: "2910-2025",
+                            file: "Arm.assembly.json",
+                            parts: [
+                                "Extend String",
+                                "Retract String",
+                                "Outer Stage/Left Extension Chain",
+                                "Outer Stage/Right Extension Chain"
+                            ]
+                        },
                         links: [
                             {
                                 title: "2910's CAD and tech binder",

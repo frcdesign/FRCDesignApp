@@ -215,22 +215,22 @@ const JOINT = {
     Nuts: nut("Bottom.m.back")
 };
 
+const ROBOTS = join(import.meta.dirname, "../../../robots");
+
+const partIn = (folder: string, file: string, name: string): boolean => {
+    const { parts, runs } = JSON.parse(
+        readFileSync(join(folder, file), "utf8")
+    ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
+    const [first, ...rest] = name.split("/");
+    const named = { ...parts, ...runs };
+    const entry = Object.hasOwn(named, first) ? named[first] : undefined;
+    if (!entry || !rest.length) return !!entry;
+    return !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"));
+};
+
 it("has each library robot's assemblies, pictures and parts pointed out", () => {
-    const partIn = (folder: string, file: string, name: string): boolean => {
-        const { parts, runs } = JSON.parse(
-            readFileSync(join(folder, file), "utf8")
-        ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
-        const [first, ...rest] = name.split("/");
-        const named = { ...parts, ...runs };
-        const entry = Object.hasOwn(named, first) ? named[first] : undefined;
-        if (!entry || !rest.length) return !!entry;
-        return (
-            !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"))
-        );
-    };
     for (const { id, file, methods, models } of LIBRARY_ROBOTS) {
-        const inRobot = (...path: string[]) =>
-            join(import.meta.dirname, "../../../robots", id, ...path);
+        const inRobot = (...path: string[]) => join(ROBOTS, id, ...path);
         const files = methods.flatMap(({ file, picture }) => [
             inRobot(file!),
             inRobot("pictures", picture)
@@ -257,6 +257,13 @@ it("has what each article points to, and an article for each check that names on
             (example) => example.method && !methodOf(example)
         );
         expect(missing).toEqual([]);
+        const gone = examples.flatMap(({ model }) =>
+            (model?.parts ?? []).filter(
+                (part) =>
+                    !partIn(join(ROBOTS, model!.robot), model!.file!, part)
+            )
+        );
+        expect(gone).toEqual([]);
         const read = JSON.stringify(readArticle(topic as TopicId, "https://a"));
         const own = [
             ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
