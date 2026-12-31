@@ -1,4 +1,8 @@
-import type { AssemblyScene } from "../../../../skill/src/assembly/scene.ts";
+import type { Mover } from "../../../../skill/src/assembly/motion.ts";
+import type {
+    AssemblyScene,
+    ScenePart
+} from "../../../../skill/src/assembly/scene.ts";
 import type { Moved, Playing } from "./assembly-stage";
 
 /** How fast the fastest part of a train turns, in turns a second: slow enough to follow. */
@@ -40,6 +44,48 @@ export function playRunning(scene: AssemblyScene): Playing | undefined {
         stops,
         seconds: Math.min(most, MOST_SECONDS) * (stops.length - 1)
     };
+}
+
+/** What moves with a part of its own name, such as an idler that slides, and stops somewhere each way. */
+export function travelOf(
+    { motion }: AssemblyScene,
+    part: string
+): (Mover & { range: [number, number] }) | undefined {
+    const mover = motion?.movers.find(({ id }) => id === part);
+    return mover?.range && !mover.follows
+        ? { ...mover, range: mover.range }
+        : undefined;
+}
+
+/** Moves only that, from one end of how far it goes to the other. */
+export function playTravel(
+    scene: AssemblyScene,
+    part: string,
+    amounts: Moved
+): Playing | undefined {
+    const travel = travelOf(scene, part);
+    return (
+        travel && {
+            stops: travel.range.map((amount) => ({
+                ...amounts,
+                [part]: amount
+            })),
+            seconds: LEAST_SECONDS
+        }
+    );
+}
+
+/** How a part is geared from the motor that drives it, such as 50:1 where that turns 50 times for each of its. */
+export function gearingOf(
+    { trains = [] }: AssemblyScene,
+    { id, spin }: ScenePart
+): string | undefined {
+    if (!spin?.turns) return undefined;
+    const train = trains[spin.train];
+    if (!train.motorTurns || train.motor === id) return undefined;
+    const slower = train.motorTurns / Math.abs(spin.turns);
+    const rounded = (ratio: number) => Number(ratio.toFixed(2));
+    return slower >= 1 ? `${rounded(slower)}:1` : `1:${rounded(1 / slower)}`;
 }
 
 function stopsOf({ trains = [], motion, parts }: AssemblyScene): Moved[] {

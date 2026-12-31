@@ -55,6 +55,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   Importing the same export again gives the same file names, since other things refer to an assembly by its own.
 - A view of some of a robot, such as its rigging, is worked out from what its file says, and never set up for one robot. One
   with nothing to show isn't offered.
+- What turns with a motor comes only from `power.ts`, which the checks use too, so what's seen turning is what they count.
+  A gear or an idler never moves a pose: what a pose moves turns its gears.
 - Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
@@ -168,6 +170,12 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   names them by their length or not at all.
 - **What plays goes through amounts, as a pose does** (`Playing` in `assembly-stage.ts`), so anything that moves, from an
   elevator to a climb, is played by the same code, and there's no video to keep up with the model.
+- **Gears turn slowly, at their real ratios.** At a motor's own speed they'd be a blur. Each train's fastest part sets the pace.
+- **A belt's or chain's links are the viewer's own**, laid along its wheels, so they go around and bend with an idler with no
+  geometry kernel. The checks still use its plain band.
+- **An idler slides because it's in a slot**, which the file doesn't say otherwise. The checks leave it where it's drawn.
+- **Detail is judged by how long frames take**, since a browser says little of its computer. One that was too slow isn't
+  gone back to, so it doesn't flicker between two.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks.
 - **A motor is checked by what it holds alone.** What holding something up takes is

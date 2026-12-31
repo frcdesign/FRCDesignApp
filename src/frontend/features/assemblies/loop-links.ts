@@ -65,7 +65,7 @@ export class LoopLinks {
     private constructor(
         private readonly loop: SceneLoop,
         private readonly isChain: boolean,
-        private readonly detail: Detail,
+        detail: Detail,
         private path: LoopPath
     ) {
         this.wheels = loop.wheels;

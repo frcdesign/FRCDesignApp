@@ -189,7 +189,11 @@ export function spinsOf(
         const motor = motors.find(({ part }) => speeds.has(rotor(part.id)));
         const train = trains.length;
         trains.push({
-            motor: motor?.part.id,
+            ...(motor && {
+                motor: motor.part.id,
+                motorTurns:
+                    Math.abs(speeds.get(rotor(motor.part.id))!) / fastest
+            }),
             ...(index >= 0 &&
                 mover && {
                     mover: {

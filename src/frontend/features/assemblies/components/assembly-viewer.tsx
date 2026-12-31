@@ -84,7 +84,7 @@ import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
-import { canRun, playRunning } from "../running";
+import { canRun, playRunning, playTravel } from "../running";
 import { lookAtRigging, playRigging, riggingOf, viewsOf } from "../views";
 import { RiggingWindow } from "./rigging-window";
 import { ViewPicker } from "./view-picker";
@@ -189,6 +189,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     );
     const [isPlaying, setIsPlaying] = useState(true);
     const [isRunning, setIsRunning] = useState(false);
+    const [traveled, setTraveled] = useState<string>();
     const [isGhosted, setIsGhosted] = useState(selected.size > 0);
     // Kept from one assembly to the next
     const [tab, setTab] = useSessionStorage<string | null>({
@@ -274,15 +275,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const moved = scene.motion && draggedTo;
     const running = useMemo(() => playRunning(scene), [scene]);
-    const playing = useMemo(
-        () =>
-            rigging && isPlaying
-                ? playRigging(scene, moved ?? scene.motion?.poses[pose] ?? {})
-                : isRunning
-                  ? running
-                  : undefined,
-        [rigging, isPlaying, isRunning, running, scene, moved, pose]
-    );
+    // Only while it's still picked, as that's where it's stopped
+    const traveling =
+        traveled !== undefined && selected.has(traveled) ? traveled : undefined;
+    const playing = useMemo(() => {
+        const amounts = moved ?? scene.motion?.poses[pose] ?? {};
+        if (traveling) return playTravel(scene, traveling, amounts);
+        if (rigging && isPlaying) return playRigging(scene, amounts);
+        return isRunning ? running : undefined;
+    }, [traveling, rigging, isPlaying, isRunning, running, scene, moved, pose]);
     const activeTags = comments?.comments.find(
         ({ id }) => id === activeComment
     )?.tagged;
@@ -599,13 +600,19 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     /** Stops it where it is. */
     const pause = () => {
         setIsRunning(false);
+        setTraveled(undefined);
         if (!playing) return;
         setDraggedTo(canvasRef.current?.moved());
         setIsPlaying(false);
     };
     const run = () => {
         setMeasuring(false);
+        setTraveled(undefined);
         setIsRunning(true);
+    };
+    const travel = (part: string) => {
+        pause();
+        setTraveled(part);
     };
     const RunningIcon = isRunning ? PauseIcon : PlayIcon;
     const showAll = () => (only ? showView(undefined) : setHidden(NONE));
@@ -1121,6 +1128,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             isolate(picked.map(({ id }) => id))
                                         }
                                         onComment={comment}
+                                        isTraveling={traveling !== undefined}
+                                        onTravel={(isTraveling) =>
+                                            isTraveling
+                                                ? travel(picked[0].id)
+                                                : pause()
+                                        }
                                         menuItems={
                                             <PartMenuItems
                                                 {...partMenuProps}

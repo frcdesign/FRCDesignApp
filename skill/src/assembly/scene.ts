@@ -64,6 +64,8 @@ export interface ScenePart {
 export interface SceneTrain {
     /** The id of a motor that drives it. */
     motor?: string;
+    /** How many times that motor turns for each turn of its fastest part. */
+    motorTurns?: number;
     /** What it moves, by index, and how far its fastest part turns for each of that one's amount, in radians. */
     mover?: { index: number; turns: number };
 }
