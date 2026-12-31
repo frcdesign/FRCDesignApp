@@ -1471,15 +1471,18 @@ describe("the plate review", () => {
         folders: []
     } as unknown as AssemblyScene;
 
-    function Reviewed({ comments }: { comments?: CommentStore }) {
+    function Reviewed(props: {
+        scene?: AssemblyScene;
+        comments?: CommentStore;
+    }) {
         const [isOpen, setIsOpen] = useState(false);
         return (
             <AssemblyViewer
-                scene={scene}
+                scene={props.scene ?? scene}
                 file="robot.assembly.json"
                 documents={[]}
                 onOpen={vi.fn()}
-                comments={comments}
+                comments={props.comments}
                 review={{ isOpen, onChange: setIsOpen }}
             />
         );
@@ -1523,6 +1526,38 @@ describe("the plate review", () => {
         expect(review.queryByPlaceholderText(prompt)).toBeNull();
         expect(review.getByText("Gusset")).toBeDefined();
         expect(add).toHaveBeenCalledOnce();
+    });
+
+    it("leaves out the plates that aren't pocketed, on the next visit too", async () => {
+        const lightened = {
+            ...scene,
+            models: scene.models.map((model, i) => ({
+                ...model,
+                plate: {
+                    thickness: 6.35,
+                    normal: [0, 0, 1],
+                    area: 1000,
+                    cutAway: i === 0 ? 0.4 : 0.05
+                }
+            }))
+        } as AssemblyScene;
+        const open = async () => {
+            renderWithProviders(<Reviewed scene={lightened} />);
+            fireEvent.click(
+                screen.getByRole("button", { name: "Review plates" })
+            );
+            return within(await screen.findByRole("dialog"));
+        };
+        const review = await open();
+        expect(review.getByText("Gusset")).toBeDefined();
+        fireEvent.click(review.getByLabelText("Hide unpocketed"));
+        expect(review.queryByText("Gusset")).toBeNull();
+        cleanup();
+
+        const again = await open();
+        expect(again.queryByText("Gusset")).toBeNull();
+        fireEvent.click(again.getByText("Side"));
+        expect(again.getByText("1 of 1")).toBeDefined();
     });
 
     it("keeps what's written when it's left, or when it can't be saved", async () => {

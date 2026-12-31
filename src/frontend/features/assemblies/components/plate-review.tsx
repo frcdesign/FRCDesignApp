@@ -5,8 +5,10 @@ import {
     Modal,
     ScrollArea,
     SimpleGrid,
+    Switch,
     Text
 } from "@mantine/core";
+import { useLocalStorage } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
@@ -20,7 +22,7 @@ import type { Packs } from "../assembly-stage";
 import type { CommentStore } from "../comments";
 import { EMPTY_DRAFT, type PlateDraft } from "../plate-draft";
 import { plateSummary } from "../plate-summary";
-import type { Plate } from "../plates";
+import { isPocketed, type Plate } from "../plates";
 import { PlatePage } from "./plate-page";
 import { PlatePicture } from "./plate-picture";
 import styles from "./plate-review.module.css";
@@ -40,8 +42,17 @@ interface PlateReviewProps {
 
 /** Every plate of a robot, to go through one by one and comment on. */
 export function PlateReview(props: PlateReviewProps): ReactNode {
-    const { scene, packs, plates, pose, comments } = props;
-    const { onShow, onClose } = props;
+    const { scene, packs, pose, comments, onShow, onClose } = props;
+    const [isPocketedOnly, setIsPocketedOnly] = useLocalStorage({
+        key: "plate-review-pocketed-only",
+        defaultValue: false,
+        getInitialValueInEffect: false
+    });
+    const pocketed = props.plates.filter(isPocketed);
+    // A robot published before that was measured has none to tell apart
+    const canFilter =
+        pocketed.length > 0 && pocketed.length < props.plates.length;
+    const plates = canFilter && isPocketedOnly ? pocketed : props.plates;
     /** By its first copy, which is what's kept if the robot changes meanwhile. */
     const [openId, setOpenId] = useState<string>();
     /** The one last open, to go on from. */
@@ -68,7 +79,21 @@ export function PlateReview(props: PlateReviewProps): ReactNode {
         <Modal
             opened
             onClose={onClose}
-            title={m.assemblyViewerReviewPlates()}
+            title={
+                <Group gap="lg">
+                    {m.assemblyViewerReviewPlates()}
+                    {canFilter && !isOpen && (
+                        <Switch
+                            size="sm"
+                            label={m.plateReviewHideUnpocketed()}
+                            checked={isPocketedOnly}
+                            onChange={(event) =>
+                                setIsPocketedOnly(event.currentTarget.checked)
+                            }
+                        />
+                    )}
+                </Group>
+            }
             fullScreen
             // One that's open goes back to all of them
             closeOnEscape={!isOpen}
@@ -135,7 +160,7 @@ function PlateGrid(props: PlateGridProps): ReactNode {
     useEffect(() => startRef.current?.focus(), []);
     return (
         <ScrollArea h="100%">
-            <SimpleGrid minColWidth="11rem" spacing="sm" p="sm">
+            <SimpleGrid minColWidth="20rem" spacing="sm" p="sm">
                 {plates.map((plate, i) => {
                     const part = partOf(plate);
                     const count = openOn(comments, plate, part).length;

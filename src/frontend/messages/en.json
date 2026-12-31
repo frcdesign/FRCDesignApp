@@ -1655,6 +1655,7 @@
             }
         }
     ],
+    "plateReviewHideUnpocketed": "Hide unpocketed",
     "plateReviewAll": "All plates",
     "plateReviewPlace": "{number} of {total}",
     "plateReviewPrevious": "Previous plate",

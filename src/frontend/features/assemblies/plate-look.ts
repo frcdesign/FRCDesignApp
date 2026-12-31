@@ -19,7 +19,7 @@ const UP: Vec3 = [0, 0, 1];
 /** The side of a robot that's looked at unless something says otherwise: its front, right and top. */
 const NEAR: Vec3 = [1, -1, 1];
 /** How much of a picture is left empty on each side. */
-const MARGIN = 0.08;
+const MARGIN = 0.03;
 
 /** Which way a part's axes point in a pose. */
 export function turnIn({ placed }: ScenePart, pose: string): Frame {

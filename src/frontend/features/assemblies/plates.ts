@@ -9,6 +9,9 @@ import type {
 /** What can be a plate the team cuts. An imported part doesn't say how it's made. */
 const CUT: PartCategory[] = ["plate", "pocketed", "billet", "other"];
 
+/** Bearing and motor holes alone cut away less than this of all but the smallest plates. */
+const LEAST_POCKETED = 0.2;
+
 /** One of a robot's different plates. */
 export interface Plate {
     model: SceneModel;
@@ -40,6 +43,11 @@ export function platesOf({ parts, models }: AssemblyScene): Plate[] {
             })
         )
         .sort((a, b) => b.shape.area - a.shape.area);
+}
+
+/** Whether it's been lightened, rather than only drilled and bored for what goes on it. */
+export function isPocketed({ shape }: Plate): boolean {
+    return shape.cutAway >= LEAST_POCKETED;
 }
 
 /** A plate that fills the box around it, as thick as its shortest side. */

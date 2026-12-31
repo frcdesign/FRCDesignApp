@@ -7,8 +7,8 @@ import type { Plate } from "../plates";
 import styles from "./plate-review.module.css";
 
 /** Sharp on most screens at the size a card shows it. */
-const WIDTH = 480;
-const HEIGHT = 320;
+const WIDTH = 960;
+const HEIGHT = 640;
 
 interface PlatePictureProps {
     plate: Plate;
