@@ -6,213 +6,46 @@
     "parts": {
         "Bottom Rail": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 27.0,
             "at": [-13.5, 0, 0.5],
             "zAxis": [0, -1, 0],
-            "mockup": true
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum",
+            "massLb": 7
         },
         "Crossbar": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 15.0,
             "at": [-7.5, -2.875, 34.5],
             "zAxis": [0, 0, 1],
-            "mockup": true
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum"
         },
         "Left Upright": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 38.5,
             "at": [-7.0, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
-            "firstHole": 0.5,
-            "mockup": true
-        },
-        "Left Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [-5.995, 0, 38.675],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Left Upright"]
-        },
-        "Left Bottom Sprocket": {
-            "part": "sprockets/sprocket",
-            "choices": {
-                "vendor": "TTB",
-                "chain": "ANSI_25",
-                "bore": "HEX_1_2",
-                "teeth": "T22_ALUMINUM"
-            },
-            "at": [-5.77, -2.7434, 1.3937],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "fixedTo": ["Bottom Shaft"]
-        },
-        "Left Top Sprocket": {
-            "part": "sprockets/sprocket",
-            "choices": {
-                "vendor": "TTB",
-                "chain": "ANSI_25",
-                "bore": "HEX_1_2",
-                "teeth": "T22_ALUMINUM"
-            },
-            "at": [-5.77, -2.75, 37],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "fixedTo": ["Top Shaft"]
-        },
-        "Left Planetary": {
-            "part": "blockPlanetaries/maxPlanetary",
-            "choices": {
-                "inputKit": "STANDARD",
-                "stages": "STAGES_2",
-                "output": "HEX_BORE",
-                "motor": "NONE"
-            },
-            "at": [-7.5, -2.7434, 1.3937],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "massKg": 0.549,
-            "fixedTo": ["Bottom Rail"]
-        },
-        "Left Clamp Base": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_BASE"
-            },
-            "at": [-3.75, -2.375, 34.5],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "connectors": {
-                "rope": {
-                    "at": [0.25, 0, 0.2205]
-                }
-            },
-            "fixedTo": ["Crossbar"]
-        },
-        "Left Clamp Top": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_TOP"
-            },
-            "on": "Left Clamp Base.top",
-            "at": [0, 0, 0.065],
-            "fixedTo": ["Crossbar"]
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum"
         },
         "Right Upright": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 38.5,
             "at": [7.0, 0, 1],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.5,
-            "mockup": true
-        },
-        "Right Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [5.995, 0, 38.675],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Right Upright"]
-        },
-        "Right Bottom Sprocket": {
-            "part": "sprockets/sprocket",
-            "choices": {
-                "vendor": "TTB",
-                "chain": "ANSI_25",
-                "bore": "HEX_1_2",
-                "teeth": "T22_ALUMINUM"
-            },
-            "at": [5.77, -2.7434, 1.3937],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "fixedTo": ["Bottom Shaft"]
-        },
-        "Right Top Sprocket": {
-            "part": "sprockets/sprocket",
-            "choices": {
-                "vendor": "TTB",
-                "chain": "ANSI_25",
-                "bore": "HEX_1_2",
-                "teeth": "T22_ALUMINUM"
-            },
-            "at": [5.77, -2.75, 37],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "fixedTo": ["Top Shaft"]
-        },
-        "Right Planetary": {
-            "part": "blockPlanetaries/maxPlanetary",
-            "choices": {
-                "inputKit": "STANDARD",
-                "stages": "STAGES_2",
-                "output": "HEX_BORE",
-                "motor": "NONE"
-            },
-            "at": [7.5, -2.7434, 1.3937],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "massKg": 0.549,
-            "fixedTo": ["Bottom Rail"]
-        },
-        "Right Clamp Base": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_BASE"
-            },
-            "at": [3.75, -2.375, 34.5],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "connectors": {
-                "rope": {
-                    "at": [-0.25, 0, 0.2205]
-                }
-            },
-            "fixedTo": ["Crossbar"]
-        },
-        "Right Clamp Top": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_TOP"
-            },
-            "on": "Right Clamp Base.top",
-            "at": [0, 0, 0.065],
-            "fixedTo": ["Crossbar"]
-        },
-        "Bottom Shaft": {
-            "shape": "shaft",
-            "stock": "TTB-0069",
-            "length": 16.29,
-            "at": [-8.145, -2.7434, 1.3937],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "bore": 0.159,
-            "boreDepth": 0.75,
-            "tap": "#10-32",
-            "fixedTo": ["Left Planetary", "Right Planetary"]
-        },
-        "Top Shaft": {
-            "shape": "shaft",
-            "stock": "TTB-0069",
-            "length": 15.5,
-            "at": [-7.75, -2.75, 37],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "bore": 0.159,
-            "boreDepth": 0.75,
-            "tap": "#10-32",
-            "fixedTo": ["Left Upright", "Right Upright"]
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum"
         }
     }
 }
