@@ -1,3 +1,4 @@
+import { actsAs, axisOf } from "./acts.ts";
 import { changeTo } from "./changes.ts";
 import type { Units } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
@@ -60,10 +61,7 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
     }
     const loose = new Set(
         assembly.parts
-            .filter(
-                (part) =>
-                    part.model.part === "sprockets/sprocket" && !inRun.has(part)
-            )
+            .filter((part) => isSprocket(part) && !inRun.has(part))
             .map(({ entry }) => entry.id)
     );
     for (const id of loose) {
@@ -75,6 +73,13 @@ export function checkRuns(assembly: Assembly, findings: Finding[]): void {
             inFile: "Add its chain to runs, with what tensions it"
         });
     }
+}
+
+function isSprocket(part: Part): boolean {
+    return (
+        part.model.part === "sprockets/sprocket" ||
+        actsAs(part, "sprocket") !== undefined
+    );
 }
 
 /** Whether what moves has motors that can hold it up, and how an arm heavy enough to matter is driven and measured. */
@@ -168,10 +173,7 @@ export function checkArms(
             .flat()
             .filter((part) => carried.includes(part));
         const unbolted = chained.filter(
-            (part) =>
-                part.model.part === "sprockets/sprocket" &&
-                !isBolted(part) &&
-                !stiff.has(part)
+            (part) => isSprocket(part) && !isBolted(part) && !stiff.has(part)
         );
         if (unbolted.length) {
             const own = listed(unbolted.map((part) => part.id));
@@ -210,11 +212,10 @@ export function checkArms(
 
 /** Motors that can't lift what they move, or that get hot only holding it still. */
 function checkLoad(
-    { mover, drives, share, isSprung }: Driven,
+    { mover, drives, share, unknownSprings, springs }: Driven,
     findings: Finding[]
 ): void {
-    // Nothing says how much a spring takes
-    if (share === undefined || isSprung) return;
+    if (share === undefined || unknownSprings.length) return;
     const parts = [mover.id, ...drives.map(({ motor }) => motor.part.id)];
     const own = labelOf(mover.id);
     const motors = listed(parts.slice(1));
@@ -224,12 +225,14 @@ function checkLoad(
             check: "motor-load",
             severity: "error",
             parts,
-            message: `${motors} can't lift ${own}.`,
-            fix: `Gear ${isMany ? "them" : "it"} down at least ${(share / WORKING_SHARE).toFixed(1)} times more, or make ${own} lighter.`,
+            message: `${motors} can't ${springs.length ? "move" : "lift"} ${own}.`,
+            fix: `Gear ${isMany ? "them" : "it"} down at least ${(share / WORKING_SHARE).toFixed(1)} times more, or ${springs.length ? "change how hard its spring pulls" : `make ${own} lighter`}.`,
             inFile: "assembly drives gives the numbers"
         });
         return;
     }
+    // One that stays put by itself takes the load off the rest
+    if (drives.some(({ spec }) => spec?.holdsStill)) return;
     const amps = Math.max(
         ...drives.map(({ spec }) => share * (spec?.stallAmps ?? 0))
     );
@@ -313,7 +316,7 @@ export function checkOverhang(
         const { origin, z } = shaft.at;
         const bearings = turning
             .filter(([, each]) => each === shaft)
-            .map(([bearing]) => dot(sub(bearing.at.origin, origin), z));
+            .map(([bearing]) => dot(sub(axisOf(bearing).origin, origin), z));
         if (bearings.length < 2) continue;
         const [first, last] = [Math.min(...bearings), Math.max(...bearings)];
         for (const { part, at } of turnedBy(shaft, worlds, LOADED)) {

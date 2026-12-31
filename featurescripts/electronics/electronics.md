@@ -10,7 +10,7 @@ Files:
 
 - `electronics.fs`: the feature.
 - `ports.fs`: Ethernet, USB, push-in terminals and pin headers, for any device that has them.
-- `limelightElectronics.fs`, `niElectronics.fs`, `ctreElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`, `sensorElectronics.fs`: a
+- `limelightElectronics.fs`, `niElectronics.fs`, `ctreElectronics.fs`, `revElectronics.fs`, `powerElectronics.fs`, `signalElectronics.fs`, `sensorElectronics.fs`, `networkElectronics.fs`: a
   function for each device, building it from its dimensions with `elevatorBlocks/blockShapes.fs`.
 - `electronicTables.ts`: the devices and their properties. It generates `electronicTables.gen.fs` and FRCDesign's
   manifest (`electronics.gen.json`), and each decal's PNG.
@@ -45,6 +45,12 @@ messages of its own.
 | SPARK MAX | SPARK MAX Brushless Motor Controller | REV | REV-11-2158 | 113 g | REV's STEP file |
 | Mini Power Module | Mini Power Module (MPM) | REV | REV-11-1956 | 57 g, estimated | REV's STEP file |
 | Voltage Regulator Module | Voltage Regulator Module (VRM) | CTRE | 14-868277, discontinued | 51 g | [CTRE's guide](https://ctre.download/files/user-manual/VRM%20User%27s%20Guide.pdf) and pictures |
+| Pneumatic Hub | Pneumatic Hub (PH) | REV | REV-11-1852 | 74 g | FRCDesignLib's CAD |
+| Orange Pi 5 | Orange Pi 5 | Orange Pi | none | 46 g | FRCDesignLib's CAD |
+| Zinc-V | Zinc-V Step-Down Regulator | Redux Robotics | none | 12 g, assumed | FRCDesignLib's CAD |
+| MitoCANdria | MitoCANdria | The Thrifty Bot | TTB-0237 | 120 g, assumed | FRCDesignLib's CAD |
+| Network Switch (Brainboxes) | Brainboxes SW-005 Network Switch | Brainboxes | SW-005 | 134 g | FRCDesignLib's CAD |
+| Network Switch (TP-Link) | TP-Link TL-SF1005D Network Switch | TP-Link | TL-SF1005D | 80 g, assumed | FRCDesignLib's CAD |
 | Limelight 4 | Limelight 4 Camera | AndyMark | am-3833_4 | 200 g, assumed | Limelight's STEP file and drawing |
 | Limelight 3 | Limelight 3 Camera | Limelight | None listed | 120 g, assumed | Limelight's STEP file and drawing |
 | Limelight 3G | Limelight 3G Camera | Limelight | None listed | 170 g, assumed | Limelight's STEP file and drawing |
@@ -66,6 +72,7 @@ messages of its own.
 | Magnetic Limit Switch, Limit Switch Magnet | Magnetic Limit Switch, Magnetic Limit Switch Magnet | REV | REV-31-1462 | 7 g and 1.4 g, assumed | REV's drawing and STEP file, from [its page](https://www.revrobotics.com/rev-31-1462/) |
 | Encoder Magnet 1/4 x 1/2 in, Encoder Magnet 6 x 2.5 mm, Encoder Ring Magnet | The same, with their sizes | WCP | WCP-0156, WCP-0035, WCP-0030 | 3 g, 0.53 g and 4.5 g, from their volumes | Their names in WCP's store |
 | USB Camera (38 mm) | OV9281 USB Camera (38 mm Square) | Arducam | B0332 | 20 g, assumed | FRCDesignLib's CAD |
+| ThriftyCam | ThriftyCam (80 Degree Lens) | The Thrifty Bot | TTB-0241 | 0.128 lb | FRCDesignLib's CAD |
 
 Names are FRCDesignLib's, but for the sensors', and each Description is its product page. The mass is always an override: a
 simplified device's volume doesn't give its weight.
@@ -137,6 +144,10 @@ number, so a robot's parts list counts it twice for a pair.
   - Break beams: how far their lights stand out is assumed.
 - **Sensors left out:** the Canandcolor and Canandgyro, as Redux Robotics is closing, with no new hardware, and gives no part number
   for them.
+- **Colors assumed**, as the CAD gives none: the Pneumatic Hub's CAN and power terminals and orange levers, and the Zinc-V's
+  board and both network switches' cases.
+- The MitoCANdria's case is assumed aluminum. Its lettering, the switches' and the ThriftyCam's are left out, as the CAD has none.
+- Left out: REV's Radio Power Module, which it has discontinued.
 - Assumed: the order of the CANcoder's wires, and where the Talon FXS's motor sensor port is, which is from CTRE's picture.
 - REV sells the magnetic limit switch and its magnet as one part number, so a robot's parts list counts it twice for a pair.
 - No sensor has room for its wires in the manifest, since no maker says how far they need to bend.

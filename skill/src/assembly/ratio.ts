@@ -15,6 +15,7 @@ import {
     travelOf
 } from "./power.ts";
 import { MM_IN } from "./shapes.ts";
+import { energyOf, type Spring } from "./springs.ts";
 import { USUAL_AMPS } from "./strength.ts";
 import { middleOf } from "./world.ts";
 
@@ -41,8 +42,12 @@ export interface RatioOptions {
     seconds?: string;
 }
 
+type Numbers = Required<
+    Pick<MotorSpec, "stallTorque" | "stallAmps" | "freeRpm">
+>;
+
 interface Motor {
-    spec: MotorSpec;
+    spec: Numbers;
     /** Radians it turns for each radian or meter of what it moves, or 1 where nothing's drawn yet. */
     turns: number;
 }
@@ -87,7 +92,7 @@ export function ratiosFor(
         moves: movers.map((driven) =>
             ratiosOf(assembly, library, driven, amps, seconds, options)
         ),
-        about: `Times are from standing still to standing still, the slower way, with ${amps} A motor limits and ${EFFICIENCY * 100}% of the motors' push getting through. More gearing holds with less heat but tops out sooner, and less gearing pushes less. Springs, friction and the motors' own spin aren't counted, so leave some room. The choice is the person's: show them the rows, not only the fastest.`
+        about: `Times are from standing still to standing still, the slower way, with ${amps} A motor limits and ${EFFICIENCY * 100}% of the motors' push getting through. More gearing holds with less heat but tops out sooner, and less gearing pushes less. Friction and the motors' own spin aren't counted, so leave some room. The choice is the person's: show them the rows, not only the fastest.`
     };
 }
 
@@ -105,14 +110,17 @@ function ratiosOf(
     seconds: number | undefined,
     { motor: name, count }: RatioOptions
 ) {
-    const { mover, drives, unknown } = driven;
+    const { mover, drives, unknown, springs, unknownSprings } = driven;
     const { units } = assembly.file;
     const index = assembly.motion.movers.indexOf(mover);
-    const travel = travelIn(assembly.whole ?? assembly, index);
+    const travel = travelIn(assembly.whole ?? assembly, index, springs);
     const told = {
         part: mover.id,
         moves: mover.type,
-        holdingTakes: loadText(driven, units)
+        holdingTakes: loadText(driven, units),
+        ...(unknownSprings.length && {
+            notCounted: `Nothing says how hard ${unknownSprings.map(({ id }) => id).join(", ")} pulls. Give it a force`
+        })
     };
     if (!travel) {
         return {
@@ -130,10 +138,13 @@ function ratiosOf(
             notes: [
                 unknown.length
                     ? `Nothing says the reduction of ${unknown.join(", ")}. Give each a reduction in the file`
-                    : "No motor here drives it. Try one with --motor, such as --motor KRAKEN_X60"
+                    : drives.length
+                      ? `Nothing gives all of the stall torque, stall amps and free speed of ${drives.map(({ motor }) => motor.part.id).join(", ")}`
+                      : "No motor here drives it. Try one with --motor, such as --motor KRAKEN_X60"
             ]
         };
     }
+    const holdsStill = !name && drives.some(({ spec }) => spec?.holdsStill);
     // By the first motor's
     const own = motors[0].turns;
     const at = (ratio: number): Tried => {
@@ -144,7 +155,7 @@ function ratiosOf(
         return {
             ratio,
             seconds: secondsFor(travel, scaled, amps),
-            amps: ampsToHold(travel, scaled)
+            amps: holdsStill ? 0 : ampsToHold(travel, scaled)
         };
     };
     const tried = triedFrom(travel, motors, own, amps).map(at);
@@ -288,13 +299,23 @@ function stagesFor(library: PartLibrary, ratio: number) {
 }
 
 function motorsOf(drives: readonly Drive[], perUnit: number): Motor[] {
-    return drives.flatMap(({ spec, turns }) =>
-        spec ? [{ spec, turns: turns * perUnit }] : []
-    );
+    const motors = drives.flatMap(({ spec, turns }) => {
+        const numbers = numbersOf(spec);
+        return numbers ? [{ spec: numbers, turns: turns * perUnit }] : [];
+    });
+    // One that nothing's known of would make the rest look weak
+    return motors.length === drives.length ? motors : [];
+}
+
+function numbersOf(spec: MotorSpec | undefined): Numbers | undefined {
+    const { stallTorque, stallAmps, freeRpm } = spec ?? {};
+    return stallTorque && stallAmps && freeRpm
+        ? { stallTorque, stallAmps, freeRpm }
+        : undefined;
 }
 
 function motorsNamed(name: string, count = "1"): Motor[] {
-    const spec = MOTORS[name.toUpperCase()];
+    const spec = numbersOf(MOTORS[name.toUpperCase()]);
     if (!spec) {
         throw new PartsError(
             `--motor is one of ${Object.keys(MOTORS).join(", ")}, not ${name}`
@@ -309,7 +330,8 @@ function motorsNamed(name: string, count = "1"): Motor[] {
 /** What moves along a mover's travel weighs and takes to speed up, by how its height and places change. */
 export function travelIn(
     assembly: Assembly,
-    index: number
+    index: number,
+    springs: readonly Spring[] = []
 ): Travel | undefined {
     const span = travelOf(assembly, index);
     if (!span) return undefined;
@@ -331,14 +353,21 @@ export function travelIn(
         ];
     });
     const places = Array.from({ length: PLACES + 1 }, (_, k) => {
-        const frames = assembly.movedTo({ [mover.id]: span[0] + k * step });
-        return (
-            frames &&
-            weighed.map(({ i, middle }) => ({
+        const position = assembly.moveTo({
+            [mover.id]: span[0] + k * step
+        });
+        if (!position) return undefined;
+        const frames = assembly.framesAt(position);
+        return {
+            pull: springs.reduce(
+                (sum, spring) => sum + energyOf(spring, position),
+                0
+            ),
+            parts: weighed.map(({ i, middle }) => ({
                 at: scale(pointFrom(frames[i], middle), 1 / 1000),
                 frame: frames[i]
             }))
-        );
+        };
     });
     const loads: number[] = [];
     const inertias: number[] = [];
@@ -346,11 +375,13 @@ export function travelIn(
         const [from, to] = [places[k], places[k + 1]];
         // Somewhere a linkage can't go
         if (!from || !to) return undefined;
-        let [load, inertia] = [0, 0];
+        let load = (to.pull - from.pull) / size;
+        let inertia = 0;
         weighed.forEach(({ kg, across }, i) => {
-            const moved = sub(to[i].at, from[i].at);
+            const [a, b] = [from.parts[i], to.parts[i]];
+            const moved = sub(b.at, a.at);
             load += (kg * GRAVITY * moved[2]) / size;
-            const turned = turnedBetween(from[i].frame, to[i].frame);
+            const turned = turnedBetween(a.frame, b.frame);
             // About its own middle, as a box as long as it is across
             inertia +=
                 (kg * (dot(moved, moved) + (turned * across) ** 2 / 12)) /
@@ -390,7 +421,7 @@ function triedFrom(
 }
 
 /** What a motor gives while it turns this fast, in newton meters, held to its limit. */
-function torqueAt(spec: MotorSpec, speed: number, amps: number): number {
+function torqueAt(spec: Numbers, speed: number, amps: number): number {
     const free = (spec.freeRpm * 2 * Math.PI) / 60;
     return (
         spec.stallTorque *

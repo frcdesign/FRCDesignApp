@@ -26,6 +26,7 @@ import {
 } from "./footprint.ts";
 import { longer, resized } from "./changes.ts";
 import { clearanceFor, THREADED } from "./clearance.ts";
+import { actsOf, axisOf } from "./acts.ts";
 import { accept } from "./accept.ts";
 import {
     checkArms,
@@ -226,7 +227,8 @@ export function check(whole: Assembly): Report {
         fastened,
         turning,
         outside,
-        welds: fixed(assembly)
+        welds: fixed(assembly),
+        power
     });
     const answered = accept(whole, [
         ...findings,
@@ -327,7 +329,12 @@ function settleOthers(
     settleLinks(worlds, settled);
     // Its race turns to meet a hex shaft's flats, so only its size matters
     for (const [bearing, shaft] of turning) {
-        const { origin, z } = bearing.at;
+        const { origin, z } = axisOf(bearing);
+        // Only one on its own Z can be turned to match
+        if (axisOf(bearing) !== bearing.at) {
+            settled.add(bearing, shaft);
+            continue;
+        }
         const turned = worldOf(bearing.part, frame(origin, z, shaft.at.x));
         if (overlap(turned.placed, shaft.placed) === undefined) {
             settled.add(bearing, shaft);
@@ -966,7 +973,13 @@ function checkHeld(
         const { entry: made } = part.entry;
         const isShaft = "shape" in made && made.shape === "shaft";
         const isRun = "around" in made || "links" in made;
-        return !part.model.part && !isShaft && !isRun && !isMockup(part);
+        return (
+            !part.model.part &&
+            !actsOf(part.entry) &&
+            !isShaft &&
+            !isRun &&
+            !isMockup(part)
+        );
     };
     if (assembly.parts.length > 1) {
         for (const { id } of assembly.parts) {
@@ -1027,7 +1040,7 @@ function checkBearings(
 ): void {
     for (const bearing of worlds) {
         if (!isBearing(bearing.part)) continue;
-        const { origin, z } = bearing.at;
+        const { origin, z } = axisOf(bearing);
         const { id } = bearing.part;
         for (const world of worlds) {
             const { part } = world;

@@ -1,3 +1,4 @@
+import { actsAs, ownAxisOf } from "./acts.ts";
 import type { Run } from "./file.ts";
 import {
     add,
@@ -70,6 +71,8 @@ const CHAINS: Partial<Record<BeltSize, { across: number; mass: number }>> = {
 
 /** What a cable's rope weighs in grams per cubic millimeter: Dyneema, its strands filling about 3/4 of it. */
 const ROPE_DENSITY = 0.00073;
+/** Latex tubing's, with a hole half as wide as it is. */
+const ELASTIC_DENSITY = 0.0007;
 
 /**
  * How thick a constant force spring's strip is drawn, in millimeters, and how far it goes past what it's on. It's thicker
@@ -104,10 +107,10 @@ export interface Rope {
 }
 
 /** Where a pulley's belt goes, in the assembly's axes. */
-export function middleOfPulley(
-    { part: { model }, layer }: Around,
-    at: Frame
-): Frame {
+export function middleOfPulley({ part, layer }: Around, at: Frame): Frame {
+    const { model } = part;
+    const axis = ownAxisOf(part);
+    if (axis && !layer) return within(at, axis);
     const named = layer && model.connectors.get(layer)?.[0];
     if (named) return within(at, named);
     const main = model.connectors.get("main")?.[0];
@@ -129,6 +132,9 @@ function printedPulley({ part: { entry }, layer }: Around) {
 function sizeOf(around: Around): BeltSize | undefined {
     const printed = printedPulley(around);
     if (printed) return printed.belt;
+    const { part } = around;
+    const own = actsAs(part, "pulley")?.belt ?? actsAs(part, "sprocket")?.chain;
+    if (own) return own;
     const { belt, beltType, chain } = around.part.model.choices ?? {};
     return SIZES[belt ?? beltType ?? chain ?? ""];
 }
@@ -140,13 +146,18 @@ function beltWidthOf(around: Around): number {
     if (printed) {
         return (printed.beltWidth ?? 0) * MM_IN[entry.units] || RT25_WIDTH;
     }
+    const acts = actsAs(around.part, "pulley");
+    if (acts?.beltWidth) return acts.beltWidth * MM_IN[entry.units];
     const wide = model.choices?.beltWidth ?? model.choices?.width;
     return BELT_WIDTHS[wide ?? ""] ?? 15;
 }
 
 /** How many teeth a pulley or sprocket has. None for an idler. */
 export function teethOf(around: Around): number | undefined {
-    const { choices } = around.part.model;
+    const { part } = around;
+    const own = actsAs(part, "pulley") ?? actsAs(part, "sprocket");
+    if (own) return own.teeth;
+    const { choices } = part.model;
     const teeth = printedPulley(around)?.teeth ?? choices?.teeth;
     const [, count] = /^T?(\d+)/.exec(`${teeth ?? ""}`) ?? [];
     return count ? Number(count) : undefined;
@@ -206,9 +217,12 @@ export function runParts(
                     build
                 );
             }
-            if (run.type === "cable") {
+            if (run.type === "cable" || run.type === "elastic") {
+                // An elastic has two ends, as a rope can
+                const rope: Run =
+                    run.type === "elastic" ? { ...run, ends: true } : run;
                 return cablePart(
-                    { id, folder, run, units },
+                    { id, folder, run: rope, units },
                     around,
                     frameOf,
                     operations,
@@ -403,8 +417,11 @@ function cablePart(
     operations: Operations,
     build: Build
 ): RunPart[] {
+    const isElastic = run.type === "elastic";
     if (run.diameter === undefined) {
-        throw new PartsError(`${id} is a cable, so it needs a diameter`);
+        throw new PartsError(
+            `${id} is ${isElastic ? "an elastic" : "a cable"}, so it needs a diameter`
+        );
     }
     const diameter = run.diameter * MM_IN[units];
     const half = diameter / 2;
@@ -419,6 +436,9 @@ function cablePart(
     const pulleys = pulleysIn(at, around, frameOf, ({ part: { entry } }, i) => {
         const given = Array.isArray(radius) ? radius[i] : radius;
         if (given !== undefined) return given * MM_IN[units];
+        // It's hooked on at each end, not wound around
+        const isEnd = i === 0 || i === around.length - 1;
+        if (isElastic && (isEnd || around[i].layer)) return 0;
         const { entry: made } = entry;
         if (!("shape" in made) || made.shape !== "cylinder") return undefined;
         return (made.diameter / 2) * MM_IN[entry.units] + half;
@@ -429,7 +449,7 @@ function cablePart(
             `${id} needs a radius: how far its middle is from its pulleys' axes`
         );
     }
-    const looks = { color: "#f2f2ee" };
+    const looks = { color: isElastic ? "#c98f4e" : "#f2f2ee" };
     const wheels = around.map((each) =>
         middleOfPulley(each, frameOf(each.part))
     );
@@ -451,7 +471,9 @@ function cablePart(
             )
         );
     const key = JSON.stringify(
-        path ? ["rope", diameter] : ["cable", diameter, steady(pulleys)]
+        path
+            ? ["rope", diameter, looks.color]
+            : ["cable", diameter, steady(pulleys)]
     );
     const made = build(key, looks, () =>
         path
@@ -461,13 +483,19 @@ function cablePart(
     const needed = path
         ? layRope(wheels, path.wheels).length
         : operations.beltLength(pulleys);
-    const grams = Math.PI * half ** 2 * needed * ROPE_DENSITY;
+    const rest = (run.restLength ?? 0) * MM_IN[units];
+    const grams =
+        Math.PI *
+        half ** 2 *
+        (isElastic ? rest * ELASTIC_DENSITY : needed * ROPE_DENSITY);
     const model: Model = {
         ...(path ? withoutEdges(made) : made),
         key,
         name:
             run.buy?.name ??
-            `Cable, ${length(diameter, units)} across, ${length(needed, units)} long`,
+            (isElastic
+                ? `Elastic, ${length(diameter, units)} across, ${length(rest, units)} long at rest`
+                : `Cable, ${length(diameter, units)} across, ${length(needed, units)} long`),
         vendor: run.buy?.vendor,
         partNumber: run.buy?.partNumber,
         url: run.buy?.url,
@@ -491,7 +519,7 @@ function cablePart(
         ),
         shapeAt: (frames) => {
             const lay = layRope(frames, path.wheels);
-            const whole = JSON.stringify(["rope", diameter, lay]);
+            const whole = JSON.stringify(["rope", diameter, looks.color, lay]);
             return {
                 ...model,
                 ...build(whole, looks, () => operations.rope(lay, diameter)),
@@ -748,7 +776,7 @@ export function checkRopes(assembly: Assembly, findings: Finding[]): void {
             places[
                 parts.findIndex((part) => part.id === id && "around" in part)
             ];
-        if (!rope || !("rope" in place)) continue;
+        if (!rope || !("rope" in place) || run.type === "elastic") continue;
         const held = place.rope;
         const isWound = [held[0], held.at(-1)!].some(
             ({ joint }) =>

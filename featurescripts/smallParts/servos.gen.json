@@ -1,0 +1,105 @@
+{
+  "source": "featurescripts/smallParts/servoTables.ts",
+  "studios": {
+    "servo": {
+      "name": "Servo",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "partType": "HIGH_TORQUE_1_TURN_FEEDBACK"
+          },
+          "name": "Programmable Servo (High Torque, 1 Turn, Analog Feedback)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4954a",
+          "material": "Nylon 6/6",
+          "mass": 0.068,
+          "url": "https://andymark.com/products/programmable-servos"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "partType": "HIGH_TORQUE_5_TURN_FEEDBACK"
+          },
+          "name": "Programmable Servo (High Torque, 5 Turns, Analog Feedback)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5216a",
+          "material": "Nylon 6/6",
+          "mass": 0.068,
+          "url": "https://andymark.com/products/programmable-servos"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "partType": "HIGH_TORQUE_5_TURN"
+          },
+          "name": "Programmable Servo (High Torque, 5 Turns)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5216",
+          "material": "Nylon 6/6",
+          "mass": 0.068,
+          "url": "https://andymark.com/products/programmable-servos"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "partType": "HIGH_SPEED_1_TURN_FEEDBACK"
+          },
+          "name": "Programmable Servo (High Speed, 1 Turn, Analog Feedback)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4955a",
+          "material": "Nylon 6/6",
+          "mass": 0.068,
+          "url": "https://andymark.com/products/programmable-servos"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "partType": "HIGH_SPEED_5_TURN_FEEDBACK"
+          },
+          "name": "Programmable Servo (High Speed, 5 Turns, Analog Feedback)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5217a",
+          "material": "Nylon 6/6",
+          "mass": 0.068,
+          "url": "https://andymark.com/products/programmable-servos"
+        },
+        {
+          "values": {
+            "vendor": "ANDYMARK",
+            "partType": "HIGH_SPEED_5_TURN"
+          },
+          "name": "Programmable Servo (High Speed, 5 Turns)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5217",
+          "material": "Nylon 6/6",
+          "mass": 0.068,
+          "url": "https://andymark.com/products/programmable-servos"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT"
+          },
+          "name": "SWYFT Nano Servo",
+          "vendor": "SWYFT Robotics",
+          "material": "Aluminum - 6061",
+          "mass": 0.02,
+          "url": "https://swyftrobotics.com/products/swyft-mini-servos"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    },
+    {
+      "id": "SWYFT",
+      "name": "Swyft"
+    }
+  ]
+}

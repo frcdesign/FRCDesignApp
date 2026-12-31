@@ -1,0 +1,101 @@
+{
+  "source": "featurescripts/smallParts/smallPartTables.ts",
+  "studios": {
+    "servoAttachment": {
+      "name": "Servo attachment",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "SERVO_HORN"
+          },
+          "name": "Aluminum Servo Horn V2",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-41-1828",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/rev-41-1828/"
+        },
+        {
+          "values": {
+            "partType": "DOUBLE_SERVO_ARM"
+          },
+          "name": "Aluminum Double Servo Arm",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-41-1820",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/rev-41-1820/"
+        },
+        {
+          "values": {
+            "partType": "HEX_ADAPTER_ALUMINUM"
+          },
+          "name": "Aluminum Servo Shaft Adapter",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-41-1558",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/rev-41-1558/"
+        },
+        {
+          "values": {
+            "partType": "HEX_ADAPTER_ACETAL"
+          },
+          "name": "Servo Shaft Adapter",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-41-1328",
+          "material": "Acetal",
+          "url": "https://www.revrobotics.com/rev-41-1328-pk4/"
+        },
+        {
+          "values": {
+            "partType": "SERVO_GEAR"
+          },
+          "name": "Servo Gear Adapter",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-41-1364",
+          "material": "Acetal",
+          "url": "https://www.revrobotics.com/rev-41-1364-pk4/"
+        }
+      ]
+    },
+    "ratchet": {
+      "name": "Ratchet and pawl",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "RATCHET_GEAR"
+          },
+          "name": "Ratchet Gear (1/2\" Hex Bore)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0405-001",
+          "material": "Steel",
+          "url": "https://wcproducts.com/products/wcp-0405"
+        },
+        {
+          "values": {
+            "partType": "PAWL"
+          },
+          "name": "Pawl (0.375\" ID)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0405-002",
+          "material": "Steel",
+          "url": "https://wcproducts.com/products/wcp-0405"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "REV",
+      "name": "REV"
+    },
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}

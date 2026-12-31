@@ -532,3 +532,45 @@ title = "Output shafts and bumper foam"
 folder = "shaftsAndFoam"
 definition = "shaftsAndFoamTables.ts"
 frontend = "frcdesignlib-extrusions"
+
+# One-off parts, each its own shape: REV's servo horns and adapters, and WCP's ratchet and pawl
+[parts.smallParts]
+title = "Servo attachments and ratchets"
+folder = "smallParts"
+definition = "smallPartTables.ts"
+frontend = "frcdesignlib-shafts"
+
+# AndyMark's and SWYFT's servos, from the small parts' feature and table
+[parts.servos]
+title = "Servos"
+folder = "smallParts"
+definition = "servoTables.ts"
+frontend = "frcdesignlib-motors"
+
+# Last Anvil Innovations' belt tensioner, from the small parts' feature and table
+[parts.beltTensioners]
+title = "Belt tensioners"
+folder = "smallParts"
+definition = "beltTensionerTables.ts"
+frontend = "frcdesignlib-pulleys"
+
+# AndyMark's tube roller insert, from the small parts' feature and table
+[parts.rollerInserts]
+title = "Roller inserts"
+folder = "smallParts"
+definition = "rollerInsertTables.ts"
+frontend = "frcdesignlib-wheels"
+
+# Bumper studs and nuts, and zip ties, from the small parts' feature and table
+[parts.bumperHardware]
+title = "Bumper hardware and zip ties"
+folder = "smallParts"
+definition = "bumperHardwareTables.ts"
+frontend = "frcdesignlib-fasteners"
+
+# WCP's #25 chain attachment brackets, from the small parts' feature and table
+[parts.chainBrackets]
+title = "Chain brackets"
+folder = "smallParts"
+definition = "chainBracketTables.ts"
+frontend = "frcdesignlib-sprockets"

@@ -1,3 +1,4 @@
+import { actsAs } from "./acts.ts";
 import type { AssemblyFile } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
 
@@ -53,10 +54,16 @@ export function layersOf(entry: Part["entry"]["entry"]) {
 }
 
 /** Whether a part is a wheel, from the library or bought. */
-export function isWheel({ entry: { entry }, model }: Part): boolean {
+export function isWheel(part: Part): boolean {
+    const {
+        entry: { entry },
+        model
+    } = part;
     const bought = "buy" in entry ? entry.buy?.name : undefined;
     return (
-        (model.part ?? "").startsWith("wheels/") || /wheel/i.test(bought ?? "")
+        (model.part ?? "").startsWith("wheels/") ||
+        actsAs(part, "wheel") !== undefined ||
+        /wheel/i.test(bought ?? "")
     );
 }
 
@@ -68,12 +75,18 @@ export function bumperFolders(assembly: Assembly): string[] {
 }
 
 /** A gear's teeth, how many it's spaced as, its pitch, and how far they slant, from its name: `60t Aluminum Spur Gear (20 DP, ...)`. */
-export function gearOf({
-    model,
-    entry: { entry }
-}: Part):
-    | { teeth: number; spaced: number; pitch: number; helix: number }
-    | undefined {
+export function gearOf(
+    part: Part
+): { teeth: number; spaced: number; pitch: number; helix: number } | undefined {
+    const {
+        model,
+        entry: { entry }
+    } = part;
+    const acts = actsAs(part, "gear");
+    if (acts) {
+        const { teeth, pitch } = acts;
+        return { teeth, spaced: teeth, pitch, helix: 0 };
+    }
     if ("shape" in entry && entry.shape === "gear") {
         return {
             teeth: entry.teeth,

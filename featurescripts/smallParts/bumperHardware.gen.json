@@ -1,0 +1,52 @@
+{
+  "source": "featurescripts/smallParts/bumperHardwareTables.ts",
+  "studios": {
+    "bumperHardware": {
+      "name": "Bumper hardware",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "BUMPER_STUD"
+          },
+          "name": "Bumper Mounting Stud",
+          "vendor": "McMaster-Carr",
+          "material": "Steel"
+        },
+        {
+          "values": {
+            "partType": "BUMPER_NUT"
+          },
+          "name": "Bumper Mounting Nut",
+          "vendor": "McMaster-Carr",
+          "material": "Steel"
+        }
+      ]
+    },
+    "zipTie": {
+      "name": "Zip tie",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Zip Tie",
+          "material": "Nylon 6/6"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "MCMASTER",
+      "name": "McMaster-Carr"
+    },
+    {
+      "id": "UNBRANDED",
+      "name": "Any brand"
+    }
+  ]
+}
