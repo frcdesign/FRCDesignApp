@@ -288,8 +288,12 @@ function Section(props: SectionProps): ReactNode {
                                 <Table.Td fw={FontWeight.SEMI_BOLD}>
                                     {title}
                                 </Table.Td>
-                                <Table.Td>{goodFor}</Table.Td>
-                                <Table.Td>{costs}</Table.Td>
+                                <Table.Td>
+                                    <ArticleText>{goodFor}</ArticleText>
+                                </Table.Td>
+                                <Table.Td>
+                                    <ArticleText>{costs}</ArticleText>
+                                </Table.Td>
                             </Table.Tr>
                         ))}
                     </Table.Tbody>

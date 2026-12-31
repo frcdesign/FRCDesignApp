@@ -34,6 +34,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     drivetrain: "drivetrain",
     "outside-frame": "drivetrain",
     "belt-tension": "power",
+    "belts-and-chain": "power",
     "chain-tension": "power",
     gearbox: "power",
     "motor-mounting": "power",

@@ -85,6 +85,12 @@ const LESSONS = [
         name: "Frames and their joints",
         file: "articles/models/frame-lessons/Frames.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "drive-lessons",
+        name: "Drives to copy and to avoid",
+        file: "articles/models/drive-lessons/Drives.assembly.json",
+        isLesson: true as const
     }
 ];
 

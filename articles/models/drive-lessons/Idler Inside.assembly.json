@@ -1,0 +1,84 @@
+{
+    "format": 1,
+    "name": "Idler Inside",
+    "units": "in",
+    "parts": {
+        "Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "shafts": {
+                    "at": [
+                        [0, 0],
+                        [4.2, 0]
+                    ],
+                    "diameter": 1.125
+                },
+                "idler": {
+                    "at": [1.25, 0.7],
+                    "diameter": 0.266
+                }
+            },
+            "at": [0, 0, 0]
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": "Plate.shafts"
+        },
+        "Small Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 1.5,
+            "at": [0, 0, -0.3]
+        },
+        "Large Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 1.5,
+            "at": [4.2, 0, -0.3]
+        },
+        "Small Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "ROUNDED_HEX_1_2"
+            },
+            "on": "Small Shaft",
+            "at": [0, 0, 0.95],
+            "fixedTo": ["Small Shaft"]
+        },
+        "Large Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T36_ALUMINUM"
+            },
+            "on": "Large Shaft",
+            "at": [0, 0, 0.95],
+            "fixedTo": ["Large Shaft"]
+        },
+        "Idler": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.266,
+            "length": 0.5,
+            "material": "acetal",
+            "at": [1.25, 0.7, 0.4]
+        }
+    },
+    "runs": {
+        "Chain": {
+            "type": "chain",
+            "around": ["Small Sprocket", "Large Sprocket"],
+            "tensioner": "Idler"
+        }
+    }
+}
