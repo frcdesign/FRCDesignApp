@@ -192,22 +192,26 @@
                     "text": "The arm turns on a fixed axle, with a plug in each end and one bolt through it. They kept a complete spare, as some repairs take long, and could swap arms in under 10 minutes. They'd set out to be able to replace anything past the bumpers in 8.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Pivot.assembly.json",
+                        "file": "2910 2025.assembly.json",
                         "parts": [
-                            "Pivot Axle Screw",
-                            "Left Pivot Axle Plug",
-                            "Right Pivot Axle Plug"
+                            "Pivot/Pivot Axle Screw",
+                            "Pivot/Left Pivot Axle Plug",
+                            "Pivot/Right Pivot Axle Plug",
+                            "Pivot/Pivot Axle Washer 1",
+                            "Pivot/Pivot Axle Washer 2",
+                            "Pivot/Locknut 9"
                         ]
                     },
                     "around": [
-                        "Left Inner Tower Plate",
-                        "Right Inner Tower Plate",
-                        "Left Outer Tower Plate",
-                        "Right Outer Tower Plate",
-                        "Left Rear Tower Tube",
-                        "Left Front Tower Tube",
-                        "Right Rear Tower Tube",
-                        "Right Front Tower Tube"
+                        "Pivot/Left Inner Tower Plate",
+                        "Pivot/Right Inner Tower Plate",
+                        "Arm/Outer Stage/Pivot Sprocket"
+                    ],
+                    "faint": [
+                        "Arm/Outer Stage/Pivot Axle",
+                        "Arm/Outer Stage/Outer Tube",
+                        "Pivot/Left Outer Tower Plate",
+                        "Pivot/Right Outer Tower Plate"
                     ]
                 }
             ]

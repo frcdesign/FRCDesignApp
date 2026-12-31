@@ -150,23 +150,42 @@
                             "Pivot/Pivot Axle Screw",
                             "Pivot/Left Pivot Axle Plug",
                             "Pivot/Right Pivot Axle Plug",
-                            "Arm/Outer Stage/Pivot Axle"
+                            "Pivot/Pivot Axle Washer 1",
+                            "Pivot/Pivot Axle Washer 2",
+                            "Pivot/Locknut 9"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Pivot/Left Inner Tower Plate",
+                        "Pivot/Right Inner Tower Plate",
+                        "Arm/Outer Stage/Pivot Sprocket"
+                    ],
+                    "faint": [
+                        "Arm/Outer Stage/Pivot Axle",
+                        "Arm/Outer Stage/Outer Tube",
+                        "Pivot/Left Outer Tower Plate",
+                        "Pivot/Right Outer Tower Plate"
+                    ]
                 },
                 {
                     "title": "The zero button and the switch",
                     "text": "Both are on the frame, where someone can reach them during setup.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Drivetrain.assembly.json",
+                        "file": "2910 2025.assembly.json",
                         "parts": [
-                            "Homing Button",
-                            "Brake Switch 1",
-                            "Brake Switch 2"
+                            "Drivetrain/Homing Button",
+                            "Drivetrain/Button Mount",
+                            "Drivetrain/Brake Switch 1",
+                            "Drivetrain/Brake Switch 2"
                         ]
                     },
-                    "around": ["Button Mount"]
+                    "around": ["Drivetrain", "Pivot"],
+                    "held": {
+                        "name": "arm",
+                        "parts": ["Arm"]
+                    },
+                    "from": [-0.5, -1, 0.9]
                 }
             ]
         },

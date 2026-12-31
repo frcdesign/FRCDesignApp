@@ -89,6 +89,8 @@ export interface ArticleExample {
     };
     /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't, so none shows its parts alone. */
     around?: string[];
+    /** What's drawn with them see-through, such as a plate in front of them. */
+    faint?: string[];
     /** What its parts are for, such as a battery, which can be hidden to see them alone. */
     held?: { name: string; parts: string[] };
     /** The one movement it plays, by its id, or `all`. It holds still without, as most should. */
@@ -105,7 +107,7 @@ export interface ArticleLink {
 
 /** Those built in. An article takes the place of its topic's guide. */
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
-    "arm-pivot": armPivot,
+    "arm-pivot": armPivot as Article,
     elevator: elevator as Article,
     "belts-and-chain": beltsAndChain as Article,
     gearbox: gearbox as Article,
@@ -118,7 +120,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     servicing,
     materials,
     "chill-out-2025": subZero as Article,
-    "2910-2025": spectre,
+    "2910-2025": spectre as Article,
     "citrus-2023": tumbler as Article,
     "citrus-2022": margie
 };

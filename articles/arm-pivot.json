@@ -34,30 +34,57 @@
             "examples": [
                 {
                     "title": "FRC 1678, 2023: a gearbox and chain on each side",
-                    "text": "Each side has one Falcon 500, a planetary, a pair of gears and a #35 chain from 12 teeth to 54. A hex shaft ties the sides together.",
+                    "text": "Each side has one Falcon 500, a MAXPlanetary, a pair of gears and a #35 chain from 12 teeth to 54. The big sprocket is between a hub and a plate, and the plate goes on the arm's 2x1 tube, with a plug inside the tube. A hex shaft ties the sides together.",
                     "model": {
                         "robot": "citrus-2023",
                         "file": "Arm.assembly.json",
                         "parts": [
-                            "Base/Right Motor",
                             "Base/Left Motor",
-                            "Base/Right 30t Gear",
+                            "Base/Right Motor",
+                            "Base/Left MAXPlanetary Input Block",
+                            "Base/Right MAXPlanetary Input Block",
+                            "Base/Left MAXPlanetary Coupler",
+                            "Base/Right MAXPlanetary Coupler",
+                            "Base/Left MAXPlanetary Output Block",
+                            "Base/Right MAXPlanetary Output Block",
                             "Base/Left 30t Gear",
+                            "Base/Right 30t Gear",
                             "Base/Left 64t Gear",
                             "Base/Right 64t Gear",
+                            "Base/Left 12t Sprocket",
+                            "Base/Right 12t Sprocket",
                             "Outer Stage/Left 54t Sprocket",
-                            "Outer Stage/Right 54t Sprocket"
+                            "Outer Stage/Right 54t Sprocket",
+                            "Base/MAXPlanetary Stage",
+                            "Base/MAXPlanetary Stage 2",
+                            "Base/MAXPlanetary Stage 3",
+                            "Base/MAXPlanetary Stage 4"
                         ]
                     },
                     "around": [
                         "Base/Cross Shaft",
                         "Base/Left Output Shaft",
                         "Base/Right Output Shaft",
-                        "Left Arm Chain",
-                        "Right Arm Chain",
+                        "Base/Left Hex Standoff",
+                        "Base/Right Hex Standoff",
                         "Outer Stage/Left Outer Tube",
                         "Outer Stage/Right Outer Tube",
-                        "Outer Stage/Top Cross Tube"
+                        "Outer Stage/Left Pivot Tube Plate",
+                        "Outer Stage/Right Pivot Tube Plate",
+                        "Outer Stage/Left Pivot Tube Plug",
+                        "Outer Stage/Right Pivot Tube Plug",
+                        "Outer Stage/Left Pivot Hub",
+                        "Outer Stage/Right Pivot Hub",
+                        "Outer Stage/Left Pivot Axle",
+                        "Outer Stage/Right Pivot Axle",
+                        "Left Arm Chain",
+                        "Right Arm Chain"
+                    ],
+                    "faint": [
+                        "Base/Left Inner Gearbox Plate",
+                        "Base/Right Inner Gearbox Plate",
+                        "Base/Left Outer Gearbox Plate",
+                        "Base/Right Outer Gearbox Plate"
                     ]
                 },
                 {
@@ -158,13 +185,27 @@
                     "text": "The axle stays still, with a plug in each end, and one bolt holds it. They brought a complete spare arm, and could swap it in under 10 minutes.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Pivot.assembly.json",
+                        "file": "2910 2025.assembly.json",
                         "parts": [
-                            "Pivot Axle Screw",
-                            "Left Pivot Axle Plug",
-                            "Right Pivot Axle Plug"
+                            "Pivot/Pivot Axle Screw",
+                            "Pivot/Left Pivot Axle Plug",
+                            "Pivot/Right Pivot Axle Plug",
+                            "Pivot/Pivot Axle Washer 1",
+                            "Pivot/Pivot Axle Washer 2",
+                            "Pivot/Locknut 9"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Pivot/Left Inner Tower Plate",
+                        "Pivot/Right Inner Tower Plate",
+                        "Arm/Outer Stage/Pivot Sprocket"
+                    ],
+                    "faint": [
+                        "Arm/Outer Stage/Pivot Axle",
+                        "Arm/Outer Stage/Outer Tube",
+                        "Pivot/Left Outer Tower Plate",
+                        "Pivot/Right Outer Tower Plate"
+                    ]
                 },
                 {
                     "title": "FRC 1778, 2025: a large tube to turn on",
@@ -226,9 +267,11 @@
                             "Inner Stage/10t Pinion",
                             "Inner Stage/72t Gear 2",
                             "Inner Stage/24t Sprocket",
-                            "Wrist/48t Sprocket"
+                            "Wrist/48t Sprocket",
+                            "Wrist Chain"
                         ]
-                    }
+                    },
+                    "around": ["Inner Stage", "Wrist"]
                 }
             ]
         },
@@ -279,7 +322,8 @@
                             "Right Outer Swing Plate",
                             "Right Inner Swing Plate",
                             "Right Swing Block",
-                            "Right Chain Tension Block"
+                            "Right Chain Tension Block",
+                            "9t Sprocket"
                         ]
                     },
                     "links": [
@@ -293,9 +337,9 @@
                         }
                     ],
                     "around": [
-                        "9t Sprocket",
                         "Pivot Chain",
                         "60t Gear 2",
+                        "60t Gear 1",
                         "16t Gear",
                         "Pivot Output Shaft",
                         "Swing Shaft",
@@ -303,7 +347,17 @@
                         "Socket Head Screw 3",
                         "Socket Head Screw 4",
                         "Socket Head Screw 5",
-                        "Socket Head Screw 6"
+                        "Socket Head Screw 6",
+                        "Locknut 1",
+                        "Locknut 2",
+                        "Locknut 3",
+                        "Locknut 4",
+                        "Button Head Screw 25",
+                        "Button Head Screw 26",
+                        "Button Head Screw 31",
+                        "Button Head Screw 32",
+                        "Swing Plate Spacer 1",
+                        "Swing Plate Spacer 2"
                     ]
                 }
             ]
@@ -335,14 +389,20 @@
                     "text": "One would have been hard to fit beside the still axle, and without them a spare arm needs nothing new in the code. Every joint is held against its stop before each match, and a button on the frame sets them all.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Drivetrain.assembly.json",
-                        "parts": ["Homing Button"]
+                        "file": "2910 2025.assembly.json",
+                        "parts": [
+                            "Drivetrain/Homing Button",
+                            "Drivetrain/Button Mount",
+                            "Drivetrain/Brake Switch 1",
+                            "Drivetrain/Brake Switch 2"
+                        ]
                     },
-                    "around": [
-                        "Button Mount",
-                        "Brake Switch 1",
-                        "Brake Switch 2"
-                    ]
+                    "around": ["Drivetrain", "Pivot"],
+                    "held": {
+                        "name": "arm",
+                        "parts": ["Arm"]
+                    },
+                    "from": [-0.5, -1, 0.9]
                 },
                 {
                     "title": "FRC 1778, 2025: an encoder geared down",
@@ -354,15 +414,32 @@
                             "Carriage/Arm Encoder",
                             "Carriage/60t Encoder Pulley",
                             "Carriage/24t Encoder Pulley",
-                            "Carriage/Encoder Belt"
+                            "Carriage/Encoder Belt",
+                            "Carriage/Upper 18t Gear",
+                            "Carriage/Lower 18t Gear",
+                            "Carriage/Front 36t Gear",
+                            "Carriage/Back 36t Gear"
                         ]
                     },
                     "around": [
-                        "Carriage/Pivot Tube",
                         "Carriage/Encoder Pulley Shaft",
                         "Carriage/Encoder Gear Shaft",
-                        "Carriage/Encoder Gear Shaft 2"
-                    ]
+                        "Carriage/Encoder Gear Shaft 2",
+                        "Carriage/Pivot Sprocket Shaft",
+                        "Carriage/Pivot Gear Shaft",
+                        "Carriage/12t Motor Gear",
+                        "Carriage/20t Gear",
+                        "Carriage/Front 60t Gear",
+                        "Carriage/Back 60t Gear",
+                        "Carriage/Motor",
+                        "Carriage/12t Sprocket",
+                        "Arm Chain",
+                        "Arm/54t Sprocket",
+                        "Carriage/Pivot Tube",
+                        "Carriage/Left Side Tube",
+                        "Carriage/Right Side Tube"
+                    ],
+                    "faint": ["Carriage/Front Plate", "Carriage/Back Plate"]
                 }
             ]
         }

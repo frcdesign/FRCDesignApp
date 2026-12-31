@@ -55,7 +55,7 @@ import {
     isSameGeometry
 } from "../tagged-geometry";
 import { DetailPicker } from "../detail";
-import { focusOnExample } from "../example-focus";
+import { focusOnExample, restAtFirst, showRest } from "../example-focus";
 import { focusOn, playFocus } from "../focus";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
@@ -1875,8 +1875,16 @@ describe("a view of some of it", () => {
         expect([...shown.tints!.keys()]).toEqual(["Pulley"]);
         // What's behind them can be far larger
         expect([...around]).toEqual(["Pulley", "Cord"]);
-        const whole = focusOnExample(scene, { parts: ["Pulley"] }, String);
-        expect(whole.shown.hidden.size).toBe(0);
+        const alone = { parts: ["Pulley"] };
+        expect(restAtFirst(alone)).toBe("ghost");
+        const close = focusOnExample(scene, alone, String);
+        const ghost = showRest(scene, close, "ghost", String).shown;
+        expect(ghost.hidden.size).toBe(0);
+        expect(ghost.tints!.get("Pulley")!.isFaint).toBe(false);
+        expect(ghost.tints!.get("Plate")!.isFaint).toBe(true);
+        const real = showRest(scene, close, "real", String).shown;
+        expect(real.hidden.size).toBe(0);
+        expect(real.tints).toBeUndefined();
     });
 
     it("is an article's plates from square on, with all of them in the picture", () => {

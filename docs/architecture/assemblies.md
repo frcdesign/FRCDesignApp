@@ -172,8 +172,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   commented on by itself, under its own id.
 - **An example is drawn live**, never from a picture, so every one looks the same.
   It shows what it's about, what that holds (`held`, which can be hidden) and what's
-  behind it (`around`), and the camera fits only the first two. It holds still unless a movement is
-  the point, and then plays only that one (`moves`).
+  behind it (`around`, or `faint` for what would hide it), and the camera fits only the first two.
+  What holds a part, its screws and what it's mounted on are around it. Each can also be seen on
+  the rest of its robot, see-through or as it's drawn. It holds still unless a movement is the
+  point, and then plays only that one (`moves`).
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.

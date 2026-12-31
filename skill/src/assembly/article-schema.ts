@@ -22,15 +22,16 @@ const example = z
                 view: z.enum(VIEW_IDS).optional()
             })
             .optional(),
-        around: z.array(line).max(30).optional(),
+        around: z.array(line).max(100).optional(),
+        faint: z.array(line).max(30).optional(),
         held: z.strictObject({ name: line, parts: some(line) }).optional(),
         moves: line.optional(),
         from: z.tuple([z.number(), z.number(), z.number()]).optional(),
         links: links.optional()
     })
     .refine(
-        ({ model, around, held }) =>
-            (!around && !held) || (model?.parts && !model.view),
+        ({ model, around, faint, held }) =>
+            (!around && !faint && !held) || (model?.parts && !model.view),
         "Only an example that picks out parts, and has no view, has something around them"
     );
 

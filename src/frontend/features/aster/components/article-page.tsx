@@ -6,6 +6,7 @@ import {
     Checkbox,
     Group,
     List,
+    SegmentedControl,
     SimpleGrid,
     Stack,
     Table,
@@ -47,6 +48,7 @@ import {
     QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
+import { restAtFirst } from "../../assemblies/example-focus";
 import { ExampleModel } from "./example-model";
 import { VerdictFrame } from "./verdict-frame";
 import styles from "./article-page.module.css";
@@ -380,12 +382,18 @@ function Example(props: ExampleProps): ReactNode {
         verdict,
         model: shown,
         around,
+        faint,
         held,
         moves,
         from,
         links = []
     } = props.example;
     const [isHeldHidden, setIsHeldHidden] = useState(false);
+    const [rest, setRest] = useState(() =>
+        restAtFirst({ ...shown, around, faint, held: held?.parts })
+    );
+    const isRobot = shown && !LESSON_IDS.includes(shown.robot);
+    const isPartOfIt = !!shown?.parts?.length || !!shown?.view;
     const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
     const all: ArticleLink[] = [
         ...(cad ? [{ title: m.asterOpenCad(), url: cad }] : []),
@@ -399,6 +407,8 @@ function Example(props: ExampleProps): ReactNode {
                     <ExampleModel
                         {...shown}
                         around={around}
+                        faint={faint}
+                        rest={rest}
                         held={held?.parts}
                         moves={moves}
                         from={from}
@@ -409,7 +419,7 @@ function Example(props: ExampleProps): ReactNode {
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
-                {shown && !LESSON_IDS.includes(shown.robot) && (
+                {isRobot && (
                     <Group wrap="wrap">
                         <Button
                             variant="default"
@@ -425,6 +435,26 @@ function Example(props: ExampleProps): ReactNode {
                         >
                             {m.asterArticleViewOnRobot()}
                         </Button>
+                        {isPartOfIt && (
+                            <SegmentedControl
+                                value={rest}
+                                onChange={setRest}
+                                data={[
+                                    {
+                                        value: "hidden",
+                                        label: m.asterArticleCloseUp()
+                                    },
+                                    {
+                                        value: "ghost",
+                                        label: m.asterArticleGhost()
+                                    },
+                                    {
+                                        value: "real",
+                                        label: m.asterArticleRealCad()
+                                    }
+                                ]}
+                            />
+                        )}
                         {held && (
                             <Checkbox
                                 label={m.asterArticleHide({ name: held.name })}
