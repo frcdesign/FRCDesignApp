@@ -178,7 +178,7 @@
             "examples": [
                 {
                     "title": "Our Reefscape robot: 1/4 in on each side",
-                    "text": "The two rows of 2 in wheels are 4 in apart, and a coral is 4-1/2 in across. So each wheel is pressed in 1/4 in.",
+                    "text": "The gap between the two rows of 2 in wheels is 4 in, and a coral is 4-1/2 in across. So each wheel is pressed in 1/4 in.",
                     "model": {
                         "robot": "reefscape",
                         "file": "Claw.assembly.json",
@@ -201,7 +201,7 @@
                 },
                 {
                     "title": "FRC 1678, 2022: far more, to shoot",
-                    "text": "In their CAD, the flywheel and the hood's rollers are 8-1/4 in apart. A 9-1/2 in ball is squeezed by 1-1/4 in as it goes through.",
+                    "text": "In their CAD, the gap between the flywheel and the hood's rollers is 8-1/4 in. A 9-1/2 in ball is squeezed by 1-1/4 in as it goes through.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Shooter.assembly.json",
@@ -282,13 +282,70 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: three sizes, one speed of shaft",
+                    "title": "FRC 1678, 2022: three sizes, one rpm",
                     "text": "The belts turn all three rollers at the same rpm. From front to back their wheels are 2-1/4, 2 and 3 in, so the last one's edge moves half again as fast as the middle one's.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Intake.assembly.json",
-                        "parts": ["Rollers"]
-                    }
+                        "parts": [
+                            "Rollers/Compliant Wheel",
+                            "Rollers/Compliant Wheel 2",
+                            "Rollers/Compliant Wheel 3",
+                            "Rollers/Compliant Wheel 4",
+                            "Rollers/Compliant Wheel 5",
+                            "Rollers/Compliant Wheel 6",
+                            "Rollers/Compliant Wheel 7",
+                            "Rollers/Compliant Wheel 8",
+                            "Rollers/Compliant Wheel 9",
+                            "Rollers/Compliant Wheel 10",
+                            "Rollers/Compliant Wheel 11",
+                            "Rollers/Compliant Wheel 12",
+                            "Rollers/Compliant Wheel 13",
+                            "Rollers/Compliant Wheel 14",
+                            "Rollers/Compliant Wheel 15",
+                            "Rollers/Compliant Wheel 16",
+                            "Rollers/Compliant Wheel 17",
+                            "Rollers/Compliant Wheel 18",
+                            "Rollers/Compliant Wheel 19",
+                            "Rollers/Compliant Wheel 20",
+                            "Rollers/Compliant Wheel 21",
+                            "Rollers/Compliant Wheel 22",
+                            "Rollers/Compliant Wheel 23",
+                            "Rollers/Compliant Wheel 24",
+                            "Rollers/Compliant Wheel 25",
+                            "Rollers/Compliant Wheel 26"
+                        ]
+                    },
+                    "around": [
+                        "Rollers/Outer Roller Shaft",
+                        "Rollers/Middle Roller Shaft",
+                        "Rollers/Inner Roller Shaft",
+                        "Rollers/28t Pulley",
+                        "Rollers/28t Pulley 2",
+                        "Rollers/28t Pulley 3",
+                        "Rollers/28t Pulley 4",
+                        "Rollers/18t Pulley",
+                        "Rollers/18t Pulley 2",
+                        "Rollers/Left Outer Belt",
+                        "Rollers/Right Outer Belt",
+                        "Rollers/Inner Belt",
+                        "Rollers/Compliant Wheel 27",
+                        "Rollers/Compliant Wheel 28",
+                        "Rollers/Compliant Wheel 29",
+                        "Rollers/Compliant Wheel 30",
+                        "Rollers/Compliant Wheel 31",
+                        "Rollers/Compliant Wheel 32",
+                        "Rollers/Compliant Wheel 33",
+                        "Rollers/Compliant Wheel 34",
+                        "Rollers/Compliant Wheel 35",
+                        "Rollers/Compliant Wheel 36",
+                        "Rollers/Compliant Wheel 37",
+                        "Rollers/Compliant Wheel 38",
+                        "Rollers/Compliant Wheel 39",
+                        "Rollers/Compliant Wheel 40",
+                        "Rollers/Compliant Wheel 41",
+                        "Rollers/Compliant Wheel 42"
+                    ]
                 }
             ]
         },
@@ -394,7 +451,11 @@
                         "Left Wheel Shaft",
                         "Right Wheel Shaft",
                         "Right Side Plate",
-                        "Left Side Plate"
+                        "Left Side Plate",
+                        "Front Left Compliant Wheel Hub",
+                        "Front Right Compliant Wheel Hub",
+                        "Back Left Compliant Wheel Hub",
+                        "Back Right Compliant Wheel Hub"
                     ]
                 }
             ]
