@@ -52,14 +52,23 @@ leave the choices to them.
 
 ### From a mockup to the real thing
 
-Most robots start as blocks. Work the same way, in one file that gets more exact:
+Most robots start as block CAD. The finished robot is the same file, with its plates, gears and gearboxes
+worked out, so good block CAD already looks much like it:
 
-1. **Block it out.** Use a `box` or `cylinder` for each thing that isn't designed yet, of about the right size, with `massLb` if
-   you can guess it. Each is a mockup until it says how it's got: `check` lists them as `mockups`, and skips what doesn't
-   matter yet, such as how they're fastened. It still checks overlaps, reach, size and weight, which are what a mockup is for.
-   Give a mockup `connectors` where other things mount.
+1. **Block it out.** Leave out side plates, gearboxes, bearings and screws. Put in:
+    - **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width, and the
+      game piece itself.
+    - **Every tube and other structural part**: the frame, uprights, stages and arms, at their real size. Make each a `tube` with
+      `"mockup": true`.
+    - **Real swerve modules, and bumpers at their real size.** The example robot's `Drivetrain` and `Bumpers` are a place to start.
+
+    A `box` does for anything else that takes up room, such as the battery. Give each `massLb` if you can guess it. `check` lists all but the
+    swerves as `mockups`, and skips what doesn't matter yet, such as how they're fastened. It still checks overlaps, reach, size
+    and weight, which are what a mockup is for. Give a mockup `connectors` where other things mount.
+
 2. **Agree on it.** Show the person every pose. Settle where things pivot and how far they reach before any detail.
-3. **Replace one at a time.** Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
+3. **Refine it, one part at a time.** Never start over. Draw the plates around the wheels and tubes that are there, then add the
+   gears and gearboxes. Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
    name, so what's mounted on it stays put. A real part keeps the `connectors` you list on its entry. Run `check` after each.
 4. **Finish.** The design is done when `mockups` is empty.
 
