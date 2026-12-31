@@ -43,6 +43,7 @@ import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
+import { shortened } from "./assembly/shorten.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -95,8 +96,8 @@ const USAGE = `Usage:
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
   parts get <part number> [--out DIR] [--view iso]
   parts gearing <gears|belt|chain> [12:54] [--ratio 4.5] [--apart 5] [--size "20 DP"] [--units in]
-  parts assembly check <file>
-  parts assembly fix <file>
+  parts assembly check <file> [--on PART,PART] [--all]
+  parts assembly fix <file> [--all]
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
@@ -571,7 +572,11 @@ export async function command(
                     isForced: values.force
                 });
             }
-            if (action === "fix") return fix(loader, library, resolve(path));
+            if (action === "fix") {
+                return shortened(fix(loader, library, resolve(path)), {
+                    isAll: values.all
+                });
+            }
             if (action === "swaps") {
                 return swaps(loader, library, path, {
                     isApplied: values.apply
@@ -626,8 +631,13 @@ export async function command(
             switch (action) {
                 case "check": {
                     const comments = commentsIn(assembly, resolve(path));
+                    const on = values.on?.split(",");
+                    checkParts(assembly, on ?? []);
                     return {
-                        ...check(assembly),
+                        ...shortened(check(assembly), {
+                            on,
+                            isAll: values.all
+                        }),
                         openComments: comments.filter(
                             ({ status }) => status === "open"
                         ).length,
