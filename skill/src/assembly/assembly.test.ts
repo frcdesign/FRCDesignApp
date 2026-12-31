@@ -8775,6 +8775,56 @@ describe("a STEP file of a whole assembly", () => {
         expect(runs.map(({ id }) => id)).toEqual([belt]);
     });
 
+    it("takes a pulley's bore into account, and buys one thing in two pieces once", () => {
+        const pulley = (across: number) => ({
+            shape: "pulley",
+            teeth: 24,
+            belt: "5mm HTD",
+            beltWidth: 0.45,
+            bore: { profile: "hex", across }
+        });
+        const parts = {
+            "Drive A": pulley(0.5),
+            "Drive B": pulley(0.375)
+        };
+        const { file } = exported(saveAs("Bored", parts));
+        const drawn = readFileSync(file, "utf-8");
+        writeFileSync(file, drawn.replace(/Drive [AB]/g, "$& (WCP-0564)"));
+        const path = imported(file, "bored").file;
+        const { parts: back } = JSON.parse(readFileSync(path, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(Object.values(back)).toEqual([
+            expect.objectContaining({ part: "pulleys/pulley" }),
+            expect.objectContaining({ step: expect.any(String) as string })
+        ]);
+
+        const [shape] = Object.values(back).flatMap((each) =>
+            "step" in each ? [each.step as string] : []
+        );
+        const text = readFileSync(join(path, "..", shape), "utf-8");
+        ["Body", "Rod"].forEach((name) =>
+            writeFileSync(
+                join(folder, `bored/${name}.step`),
+                text.replaceAll("Drive B (WCP-0564)", "Gas Spring (4138T525)")
+            )
+        );
+        const sprung = saveAs("bored/Sprung", {
+            Body: { step: "Body.step" },
+            Rod: { step: "Rod.step", at: [0, 0, 0.3] },
+            "Other Body": { step: "Body.step", at: [9, 0, 0] }
+        });
+        swaps(loader, library, sprung, { isApplied: true });
+        const now = JSON.parse(readFileSync(sprung, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(
+            Object.entries(now.parts)
+                .filter(([, each]) => "buy" in each)
+                .map(([name]) => name)
+        ).toEqual(["Body", "Other Body"]);
+    });
+
     it("goes by a part's name first, and leaves the team's own alone", () => {
         const { file } = exported(
             saveAs("Names", {

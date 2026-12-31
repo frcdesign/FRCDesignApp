@@ -32,7 +32,13 @@ import { placeOf } from "./placing.ts";
 import { AXIS, type Role, roleFields, roleOf } from "./roles.ts";
 import type { Assembly, Loader } from "./load.ts";
 import type { Named } from "./matching.ts";
-import { asOne, type Piece, type Whole, wholesIn } from "./device-pieces.ts";
+import {
+    asOne,
+    isTouching,
+    type Piece,
+    type Whole,
+    wholesIn
+} from "./device-pieces.ts";
 import { boughtBelt } from "./made-to-size.ts";
 import { type Recognized, Recognizer } from "./recognize.ts";
 import { MM_IN } from "./shapes.ts";
@@ -258,7 +264,7 @@ export function swaps(
                 pieces
             }))
         );
-        writeBuys(buys);
+        writeBuys(onceEach(loader, buys, others));
         writeRoles(shapes, roles);
         report.left.push(...writeWithout([...spare.keys()], path));
     }
@@ -778,6 +784,49 @@ function write(
         writeFileSync(path, changed(text, edits));
     }
     return left;
+}
+
+/** Leaves out those that are only more of something bought beside them, such as a gas spring's rod by its body. */
+function onceEach(
+    loader: Loader,
+    buys: readonly { use: Use; buy: Bought }[],
+    shapes: readonly { shape: Shape; geometry?: Geometry }[]
+): { use: Use; buy: Bought }[] {
+    const known = new Map(
+        shapes.flatMap(({ shape, geometry }) =>
+            shape.uses.map((use) => [use, { shape, geometry }] as const)
+        )
+    );
+    const saysBuy = ({ entry }: Use) => "buy" in entry && !!entry.buy;
+    const kept: {
+        number: string;
+        path: string;
+        bounds: Geometry["bounds"];
+        /** The shapes that are one of it so far. */
+        pieces: Set<Shape>;
+    }[] = [];
+    return buys
+        .toSorted((a, b) => Number(saysBuy(b.use)) - Number(saysBuy(a.use)))
+        .filter(({ use, buy: { partNumber: number } }) => {
+            const { shape, geometry } = known.get(use) ?? {};
+            if (!number || !shape || !geometry) return true;
+            const at = frameOf(loader, use);
+            const { bounds } = together([{ geometry, at }]);
+            const whole = kept.find(
+                (each) =>
+                    each.number === number &&
+                    each.path === use.path &&
+                    !each.pieces.has(shape) &&
+                    isTouching(each.bounds, bounds)
+            );
+            if (whole) {
+                whole.pieces.add(shape);
+                return false;
+            }
+            const { path } = use;
+            kept.push({ number, path, bounds, pieces: new Set([shape]) });
+            return true;
+        });
 }
 
 /** Says what to buy for each, unless it says already. */
