@@ -12,6 +12,8 @@ import {
 import { eachFile } from "./names.ts";
 import { PartsError } from "../library.ts";
 import { type Finding, labelOf } from "./report.ts";
+import type { RunPart } from "./runs.ts";
+import { piecesOf } from "./rope-path.ts";
 import { type LinkSize, MM_IN } from "./shapes.ts";
 import { length, PARALLEL } from "./world.ts";
 
@@ -43,9 +45,24 @@ export function isLink(part: Part): part is LinkPart {
     return "chain" in part;
 }
 
-/** Whether it's a link past an energy chain's first, which stands for all of them. */
-export function isLaterLink(part: Part): boolean {
-    return isLink(part) && part.index > 0;
+/** Whether it's one of many that move apart but are one part, as an energy chain's links and a rope's pieces are. */
+export function isPiece(part: Part): part is Part & { index: number } {
+    return "index" in part;
+}
+
+/** Whether it's a piece past the first, which stands for all of them. */
+export function isLaterPiece(part: Part): boolean {
+    return isPiece(part) && part.index > 0;
+}
+
+/** A part's mass in grams, with every piece of it. */
+export function wholeMassOf(part: Part): number | undefined {
+    if (isLink(part)) return part.chain.massGrams;
+    const { massGrams } = part.model;
+    return isPiece(part)
+        ? massGrams &&
+              massGrams * piecesOf((part as Part as RunPart).rope!.path)
+        : massGrams;
 }
 
 /** The chain a file names, or describes, in millimeters. */

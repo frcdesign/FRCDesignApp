@@ -57,6 +57,7 @@ export const CHECK_IDS = [
     "print-gearbox",
     "print-teeth",
     "reach",
+    "rope-length",
     "run-fit",
     "run-wrap",
     "screw-hold",

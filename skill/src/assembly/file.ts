@@ -657,10 +657,15 @@ const run = z.strictObject({
         .union([positive, z.array(z.number().nonnegative()).min(2)])
         .optional(),
     /**
-     * A cable that ends on the last of what it's around, such as a spool. It comes a quarter turn around the first, and
-     * goes counterclockwise around the first's Z.
+     * A cable that goes from the first of what it's around to the last, winding once around each of those two, rather than
+     * in a loop.
      */
     ends: z.literal(true).optional(),
+    /** Which way a cable with ends goes around each, seen from its Z. */
+    ways: z
+        .array(z.enum(["shortest", "clockwise", "counterclockwise"]))
+        .min(2)
+        .optional(),
     /** What size it is, where its pulleys don't say. */
     size: z
         .enum([
