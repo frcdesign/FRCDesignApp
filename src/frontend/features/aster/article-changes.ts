@@ -7,7 +7,10 @@ export interface ChangedWords {
 
 function wordsIn(value: unknown, at = ""): [string, string][] {
     if (value === undefined || value === null) return [];
-    if (typeof value !== "object") return [[at, String(value)]];
+    if (typeof value !== "object")
+        return [
+            [at, typeof value === "string" ? value : JSON.stringify(value)]
+        ];
     return Object.entries(value).flatMap(([key, each]) => {
         // By its id or title where it has one, so that one put in doesn't move the rest
         const { id, title } = (each ?? {}) as { id?: string; title?: string };

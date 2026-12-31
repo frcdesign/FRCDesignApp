@@ -59,7 +59,7 @@ export interface ArticleLink {
 
 /** Those built in. An article takes the place of its topic's guide. */
 export const ARTICLES: Partial<Record<TopicId, Article>> = {
-    "arm-pivot": armPivot as Article,
+    "arm-pivot": armPivot,
     elevator: elevator as Article
 };
 

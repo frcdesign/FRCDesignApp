@@ -20,24 +20,22 @@ import type {
 import {
     ARTICLES_ID,
     type DesignExample,
-    EXAMPLES_PATH
-} from "@backend/features/aster/contract";
-import type {
-    ComparedVersionsOut,
-    CreateDesignIn,
-    NewDesignComment,
-    DesignCommentsOut,
-    DesignDocument,
-    ProposalStatusIn,
-    DesignOut,
-    DesignProposalsOut,
-    DesignSettingsIn,
-    DesignsOut,
-    DesignVersionOut,
-    DesignVersionsOut,
-    NewVersionIn,
-    UploadKeyOut,
-    VersionNameIn
+    EXAMPLES_PATH,
+    type ComparedVersionsOut,
+    type CreateDesignIn,
+    type NewDesignComment,
+    type DesignCommentsOut,
+    type DesignDocument,
+    type ProposalStatusIn,
+    type DesignOut,
+    type DesignProposalsOut,
+    type DesignSettingsIn,
+    type DesignsOut,
+    type DesignVersionOut,
+    type DesignVersionsOut,
+    type NewVersionIn,
+    type UploadKeyOut,
+    type VersionNameIn
 } from "@backend/features/aster/contract";
 import { PushType } from "@backend/features/push/contract";
 import {
