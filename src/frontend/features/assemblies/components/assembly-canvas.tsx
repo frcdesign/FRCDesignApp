@@ -50,6 +50,8 @@ export interface CanvasHandle {
     capture: () => Screenshot | undefined;
     /** How far each driver is right now, by its id. */
     moved: () => Moved | undefined;
+    /** Puts it somewhere at once, until it's given nothing. */
+    slideTo: (moved: Moved | undefined) => void;
 }
 
 interface AssemblyCanvasProps extends StageActions {
@@ -75,6 +77,7 @@ interface AssemblyCanvasProps extends StageActions {
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
     const { onPick, onDoubleTap, onMenu, onMove, onMeasure, onTag } = props;
+    const { onPlaced } = props;
     const { ruler, tags, pins, onPin, onPinMenu, ref } = props;
     const [detail] = useDetail();
     const { colors } = useMantineTheme();
@@ -86,7 +89,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         onMenu,
         onMove,
         onMeasure,
-        onTag
+        onTag,
+        onPlaced
     });
     const stageRef = useRef<AssemblyStage | undefined>(undefined);
     const readoutRef = useRef<HTMLDivElement>(null);
@@ -100,7 +104,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             onMenu,
             onMove,
             onMeasure,
-            onTag
+            onTag,
+            onPlaced
         };
     });
 
@@ -136,7 +141,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 onMenu: (id) => actionsRef.current.onMenu(id),
                 onMove: (moved) => actionsRef.current.onMove(moved),
                 onMeasure: (at) => actionsRef.current.onMeasure?.(at),
-                onTag: (tag) => actionsRef.current.onTag?.(tag)
+                onTag: (tag) => actionsRef.current.onTag?.(tag),
+                onPlaced: (moved) => actionsRef.current.onPlaced?.(moved)
             }
         );
         stage.setReadout(readoutRef.current ?? undefined);
@@ -189,7 +195,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         lookFrom: (view, covered) => stageRef.current?.lookFrom(view, covered),
         capture: () =>
             stageRef.current?.capture(isDark ? colors.dark[7] : "white"),
-        moved: () => stageRef.current?.moved()
+        moved: () => stageRef.current?.moved(),
+        slideTo: (moved) => stageRef.current?.slideTo(moved)
     }));
 
     return (

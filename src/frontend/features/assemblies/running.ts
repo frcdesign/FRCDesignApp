@@ -28,9 +28,9 @@ export function canRun(scene: AssemblyScene): boolean {
 
 /** What its motors move it through, over and over: its poses, or as far as it goes. Nothing where they only turn. */
 export function playRunning(scene: AssemblyScene): Playing | undefined {
-    const { trains = [], motion } = scene;
+    const { trains, motion } = scene;
     const stops = stopsOf(scene);
-    if (!motion || stops.length < 2) return undefined;
+    if (!trains || !motion || stops.length < 2) return undefined;
     const seconds = stops.slice(1).map((stop, i) =>
         Math.max(
             0,
