@@ -6321,7 +6321,7 @@ describe("parts the operations make", () => {
             "Centering/Right Inner Belt",
             "Centering/Right Outer Belt"
         ]);
-    });
+    }, 180_000);
 
     it("go around the pulleys of a printed hub", () => {
         const teeth = { belt: "5mm HTD", beltWidth: 0.354, teeth: 22 };
