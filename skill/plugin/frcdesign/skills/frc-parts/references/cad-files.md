@@ -34,7 +34,8 @@ number that a shape doesn't:
    `isOutline` was only a block of it, such as a simplified PDH, or another version, so its place is close, and not exact: look at each.
 2. Show the person `fits`, then add `--apply`. Each part keeps its name and place. Any in `left` has others mounted on it: do that one by hand.
    With `isInPieces`, `parts` were loose pieces of one device, which takes their place. `belts` and `bought`, which the library doesn't have, stay as drawn, and
-   `--apply` writes what to buy. Their `couldBe` are the nearest the library has. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
+   `--apply` writes what to buy. Their `couldBe` are the nearest the library has. One drawn as
+   several solids, such as a gas spring's rod and body, gets a `buy` on each: keep only one. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
 3. `maybe` are named like something in the library, but aren't its shape: an older version, another vendor's, or a part drawn
    wrong. Ask the person which it is. Then `assembly swap <file> "<part>" <part number>` swaps it and every copy. When
    it's in several pieces, name the rest with `--with "<part>"`, each on its own. When `isPlacedByShape` is false, it only knew where the middle was, so `show` it and turn it.
