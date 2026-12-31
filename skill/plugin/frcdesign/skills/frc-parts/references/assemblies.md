@@ -503,6 +503,22 @@ a stronger metal, a wider gear or a later reduction would do, since that's their
 only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
 whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
 
+### Choosing a gear ratio
+
+`assembly ratio <file> [part]` works out how long an arm or lift takes to go all the way at each ratio, from its own weight:
+
+- `now`: the ratio it's drawn with, and `fastest`: the one that takes the least time. Each row has `seconds` and `ampsToHold`.
+- `aboutAsFast`: the range within a tenth of that, or `fastEnough` with `--seconds 0.5`, for one that takes at most that long.
+- `ratios`: rows from too little gearing to too much, to show the trade-off.
+- `swaps`: single gears and sprockets, sold with the same bore, that bring it into the range. Moving to one changes how far apart
+  its shafts go: `gearing` says by how much.
+
+Before a gearbox is drawn, name a motor: `--motor KRAKEN_X60 --count 2`. It answers with `stages` of sold gears too. A lift's ratio
+is how far it goes for each turn of its motor. `--amps 40` is the limit the robot's code sets, or 80 without.
+
+Ask the person how long the move should take, show them the rows, and let them choose. Faster isn't always better: one that's harder
+to push back breaks when it's hit, and more gearing puts more on the last gears, which `check` looks at.
+
 ### Laying out gears, belts and chains
 
 Settle these with the person before drawing the plates, since they decide where every shaft goes. `gearing` needs no file:
@@ -518,7 +534,7 @@ Settle these with the person before drawing the plates, since they decide where 
 `assembly gearing <file>` answers the same for what's in a file, by the names of its parts, to see what moving a shaft or changing a
 belt would take. `fitsTeeth` and `fitsLinks` are what its spacing suits now, which is only a problem without a `tensioner`.
 
-Then `assembly drives` says how fast it moves and what it can hold.
+Then `assembly ratio` and `assembly drives` say how fast it moves and what it can hold.
 
 ### Laying out a shaft
 

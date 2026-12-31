@@ -35,7 +35,7 @@ export interface MotorSpec {
 }
 
 /** By the library's names for them, from WPILib's DCMotor, REV's page for the NEO 2.0 and The Thrifty Bot's for the Pulsar. */
-const MOTORS: Record<string, MotorSpec> = {
+export const MOTORS: Record<string, MotorSpec> = {
     KRAKEN_X60: { stallTorque: 7.09, stallAmps: 366, freeRpm: 6000 },
     KRAKEN_X44: { stallTorque: 4.11, stallAmps: 279, freeRpm: 7758 },
     FALCON_500_V1_V2: { stallTorque: 4.69, stallAmps: 257, freeRpm: 6380 },
@@ -374,10 +374,9 @@ export class Power {
             const drives = this.drivesOf(node);
             const springs = springsMoved(assembly, still, moved);
             const known = springs.filter(isForceKnown);
-            const weight = loadOf(assembly, mover, i);
-            const load = known.length
-                ? loadOf(assembly, mover, i, known)
-                : weight;
+            const { whole = assembly } = assembly;
+            const weight = loadOf(whole, mover, i);
+            const load = known.length ? loadOf(whole, mover, i, known) : weight;
             const torque = drives.reduce(
                 (sum, { spec, turns }) =>
                     spec?.stallTorque ? sum + spec.stallTorque * turns : NaN,

@@ -1,3 +1,4 @@
+import type { PartLibrary } from "../library.ts";
 import type { AssemblyFile, Units } from "./file.ts";
 import {
     add,
@@ -96,6 +97,7 @@ import { checkLookalikes } from "./lookalikes.ts";
 import { checkStrength, strengthReport } from "./strength.ts";
 import { checkSymmetry } from "./symmetry.ts";
 import { Power, powerReport } from "./power.ts";
+import { type RatioOptions, ratiosFor } from "./ratio.ts";
 import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
@@ -436,12 +438,28 @@ export function sweep(whole: Assembly): {
     };
 }
 
+/** How fast what moves goes at each gear ratio, and what sold gears would make a good one. */
+export function ratios(
+    whole: Assembly,
+    library: PartLibrary,
+    only: string | undefined,
+    options: RatioOptions
+) {
+    const assembly = withoutPieces(whole);
+    const worlds = worldsAtStart(assembly);
+    const power = new Power(assembly, worlds, fixed(assembly));
+    return ratiosFor(assembly, library, power, only, options);
+}
+
+function worldsAtStart(assembly: Assembly): World[] {
+    const at = assembly.placed("start");
+    return assembly.parts.map((part, i) => worldOf(part, at[i]));
+}
+
 /** How everything that moves or rolls in an assembly is driven, and what that adds up to. */
 export function drives(whole: Assembly) {
     const assembly = withoutPieces(whole);
-    const worlds = assembly.parts.map((part, i) =>
-        worldOf(part, assembly.placed("start")[i])
-    );
+    const worlds = worldsAtStart(assembly);
     const power = new Power(assembly, worlds, fixed(assembly));
     return {
         ...powerReport(assembly, worlds, power),
