@@ -200,6 +200,8 @@ export interface Assembly {
     positionIn: (pose: string) => Position;
     /** Each place a part's connector is, as `Part.connector`. */
     connectorAt: (reference: string) => Held[];
+    /** With the game pieces it holds, where they're left out of this. */
+    whole?: Assembly;
     /** Where each of `assemblies` is in a pose. */
     placedAssemblies: (pose: string) => Frame[];
 }
@@ -212,6 +214,7 @@ export function withoutPieces(assembly: Assembly): Assembly {
     const kept = <T>(list: readonly T[]) => list.filter((_, i) => isKept[i]);
     return {
         ...assembly,
+        whole: assembly,
         parts: kept(parts),
         places: kept(places),
         placed: (pose) => kept(placed(pose)),

@@ -47,8 +47,9 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD               |
 | `assembly drives <file>`           | How each motor is geared, what it has to hold up, and its speed   |
+| `assembly ratio <file> [part]`     | How fast it moves at each ratio, and sold gears for a good one    |
 | `assembly sweep <file>`            | What hits on the way from one pose to another                     |
-| `assembly shafts <file>`           | What's on each shaft in order, and the room its spacers fill      |
+| `assembly shafts <file>`           | What's on each shaft in order. `--stack` places it, end to end    |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it          |
 | `assembly energy-chains <file>`    | Imported solids that are energy chains, and how to make them move |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |

@@ -32,7 +32,8 @@ import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { readStep } from "../../../fs/tests/step-reader.ts";
 import { partLibrary } from "../../part-library.ts";
-import { check, drives, sweep } from "./checks.ts";
+import { check, drives, ratios, sweep } from "./checks.ts";
+import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
 import { swapFor, swaps } from "./swaps.ts";
 import { buildRobot } from "./build-robot.ts";
@@ -48,6 +49,7 @@ import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
+import { stackShaft } from "./shaft-stack.ts";
 import { type Assembly, Loader } from "./load.ts";
 import { LIBRARY_ROBOTS } from "./library-robots.ts";
 import type { Finding } from "./report.ts";
@@ -4222,6 +4224,67 @@ describe("a shaft's layout", () => {
         expect(readFileSync(path, "utf8")).toBe(text);
     });
 
+    it("puts what's named in order between the bearings, each touching the last", () => {
+        const { Shaft, Gear, ...rest } = parts();
+        const loose = {
+            // Lying down, so that along it isn't up
+            Shaft: { ...Shaft, at: [5, 1, 2], zAxis: [0, 1, 0] },
+            ...rest,
+            Gear: { ...Gear, on: undefined, at: [0, 0, 0] },
+            Spacer: tube(0.4, 0.1),
+            "Far Spacer": { ...tube(0.25, 0), on: undefined, flip: true }
+        };
+        const path = saved(loose);
+        const names = [
+            "First Bearing",
+            "Spacer",
+            "Gear",
+            "Far Spacer",
+            "Last Bearing"
+        ];
+        const stacked = stackShaft(loader, path, "Shaft", names);
+        expect(stacked).toMatchObject({
+            saved: true,
+            stayed: ["First Bearing", "Last Bearing"]
+        });
+        const [{ order }] = stacked.shafts;
+        expect(order.map(({ part }) => part)).toEqual(names);
+        for (const i of [1, 2, 3]) {
+            expect(Number.parseFloat(order[i].from)).toBeCloseTo(
+                Number.parseFloat(order[i - 1].to),
+                2
+            );
+        }
+        // From the far bearing when it's the only one named
+        const back = stackShaft(loader, path, "Shaft", [
+            "Gear",
+            "Last Bearing"
+        ]);
+        const ends = back.shafts[0].order;
+        const [gear, last] = ["Gear", "Last Bearing"].map(
+            (name) => ends.find(({ part }) => part === name)!
+        );
+        expect(Number.parseFloat(gear.to)).toBeCloseTo(
+            Number.parseFloat(last.from),
+            2
+        );
+    });
+
+    it("changes nothing where what's named is too long for its room", () => {
+        const path = saved(parts({ Spacer: tube(2.5, 0.1) }));
+        const text = readFileSync(path, "utf8");
+        const names = ["First Bearing", "Spacer", "Gear", "Last Bearing"];
+        expect(stackShaft(loader, path, "Shaft", names)).toMatchObject({
+            saved: false,
+            tooLong: { before: "Last Bearing" }
+        });
+        expect(readFileSync(path, "utf8")).toBe(text);
+        expect(() =>
+            stackShaft(loader, path, "Shaft", ["Gear", "Nothing"])
+        ).toThrow(/no part named Nothing/);
+        expect(readFileSync(path, "utf8")).toBe(text);
+    });
+
     it("fills nothing where the bearings aren't in the file", () => {
         const { Shaft, Gear, Spacer } = parts();
         const path = saved({ Shaft, Gear, Spacer });
@@ -4324,6 +4387,81 @@ describe("what drives something", () => {
         expect(loads(geared("NEO_550", { Motor: apart }))).toEqual([]);
     });
 
+    it("weighs a game piece that it holds, though it isn't built", () => {
+        const piece = {
+            shape: "box",
+            size: [1, 1, 1],
+            massLb: 10,
+            gamePiece: true,
+            on: "Big",
+            at: [0, 10, 5],
+            fixedTo: ["Big"]
+        };
+        const holding = (parts: object) => {
+            const { moves } = drives(load(parts, { poses }));
+            return Number.parseInt(moves[0].holdingTakes);
+        };
+        const without = holding(geared("KRAKEN_X60"));
+        const held = holding(geared("KRAKEN_X60", { Piece: piece }));
+        expect(held - without).toBeGreaterThan(95);
+        expect(held - without).toBeLessThan(105);
+    });
+
+    it("times a move by what its motors give, and stops at the end", () => {
+        const motor = { stallTorque: 1, stallAmps: 100, freeRpm: 60_000 };
+        const travel = {
+            step: 0.1,
+            loads: Array.from({ length: 10 }, () => 0),
+            inertias: Array.from({ length: 10 }, () => 2)
+        };
+        const seconds = (turns: number, loads = travel.loads) =>
+            secondsFor({ ...travel, loads }, [{ spec: motor, turns }], 50);
+        // 0.5 N m, of which 80% gets through, 10 times over: 2 rad/s², halfway there and then back down
+        expect(seconds(10)).toBeCloseTo(2 * Math.sqrt(0.5), 1);
+        // At 0.1 rad/s, as fast as it goes
+        expect(seconds(20_000 * Math.PI)).toBeCloseTo(10, 0);
+        expect(
+            seconds(
+                10,
+                travel.loads.map(() => 5)
+            )
+        ).toBeUndefined();
+    });
+
+    it("finds a faster gear ratio, and sold gears for it", () => {
+        const assembly = load(geared("KRAKEN_X60"), { poses });
+        const [move] = ratios(assembly, library, "Big", {}).moves;
+        expect(move).toMatchObject({
+            part: "Big",
+            now: { reduction: 5, cantMove: true }
+        });
+        const { fastest } = move as { fastest: { reduction: number } };
+        expect(fastest.reduction).toBeGreaterThan(20);
+        const [chosen] = ratios(assembly, library, undefined, {
+            motor: "NEO",
+            count: "2"
+        }).moves;
+        const { stages } = chosen as unknown as {
+            stages: { stages: number; gears: string[]; makes: number }[];
+        };
+        expect(stages.at(-1)!.stages).toBe(3);
+        for (const { gears, makes } of stages) {
+            const ratio = gears
+                .map((pair) => pair.split(":").map(Number))
+                .reduce(
+                    (all, [driving, driven]) => (all * driven) / driving,
+                    1
+                );
+            expect(ratio).toBeCloseTo(makes, 0);
+        }
+        expect(() =>
+            ratios(assembly, library, undefined, { motor: "WINDOW" })
+        ).toThrow(/--motor is one of/);
+        expect(() => ratios(assembly, library, "Motor", {})).toThrow(
+            /doesn't move by itself/
+        );
+    });
+
     it("knows when a motor can break a gear's teeth", () => {
         const teeth = (thickness: number, material: string) => {
             const thin = { ...gear(12, 32), thickness, material };
@@ -4349,6 +4487,29 @@ describe("what drives something", () => {
         const [pinion] = drives(teeth(0.5, "steel")).strength.teeth;
         expect(pinion).toMatchObject({ part: "Pinion", toothTakes: "73 lb" });
         expect(pinion.shareOfLimit).toBeCloseTo(0.37, 1);
+    });
+
+    it("takes a team's own gear for its strength, whichever way it turns", () => {
+        const parts = geared("KRAKEN_X60");
+        const own = {
+            shape: "box",
+            size: [0.5, 0.6, 0.6],
+            material: "steel",
+            on: "Motor",
+            at: [0, 0, 1],
+            connectors: { bore: { at: [0, 0, 0.3], zAxis: [1, 0, 0] } },
+            by: "bore",
+            fixedTo: ["Motor"],
+            acts: { as: "gear", axis: "bore", teeth: 12, pitch: 20 },
+            buy: { name: "Pinion", vendor: "Someone" }
+        };
+        const taken = (Pinion: object) =>
+            drives(load({ ...parts, Pinion })).strength.teeth.find(
+                ({ part }) => part === "Pinion"
+            );
+        expect(taken(own)?.shareOfLimit).toBe(
+            taken(parts.Pinion)?.shareOfLimit
+        );
     });
 
     it("knows when a motor can twist a shaft", () => {

@@ -1,5 +1,16 @@
+import { axisOf, boundsOnAxis, ownAxisOf } from "./acts.ts";
 import type { Units } from "./file.ts";
-import { add, cross, dot, norm, scale, sub, type Vec3 } from "./frames.ts";
+import {
+    add,
+    cross,
+    dot,
+    inverse,
+    norm,
+    pointFrom,
+    scale,
+    sub,
+    type Vec3
+} from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
 import { gearOf, isWheel } from "./names.ts";
 import type { Drive, Power } from "./power.ts";
@@ -86,16 +97,23 @@ function strengthOf({ model }: Part): Strength | undefined {
 /** How wide a gear's teeth are along its axis, in millimeters, without its hub. */
 function faceOf({ part }: World): number {
     const { triangles } = part.model.geometry.mesh;
-    let outside = 0;
-    for (let i = 0; i < triangles.length; i += 3) {
-        outside = Math.max(outside, Math.hypot(triangles[i], triangles[i + 1]));
-    }
+    const axis = ownAxisOf(part);
+    const back = axis && inverse(axis);
+    const points = Array.from({ length: triangles.length / 3 }, (_, i) => {
+        const point: Vec3 = [
+            triangles[3 * i],
+            triangles[3 * i + 1],
+            triangles[3 * i + 2]
+        ];
+        const [x, y, z] = back ? pointFrom(back, point) : point;
+        return { away: Math.hypot(x, y), z };
+    });
+    const outside = points.reduce((most, { away }) => Math.max(most, away), 0);
     let [low, high] = [Infinity, -Infinity];
-    for (let i = 0; i < triangles.length; i += 3) {
-        const away = Math.hypot(triangles[i], triangles[i + 1]);
+    for (const { away, z } of points) {
         if (away < outside * TIPS) continue;
-        low = Math.min(low, triangles[i + 2]);
-        high = Math.max(high, triangles[i + 2]);
+        low = Math.min(low, z);
+        high = Math.max(high, z);
     }
     return high - low;
 }
@@ -211,8 +229,9 @@ function sectionOf(shaft: World): { bend: number; twist: number } | undefined {
 }
 
 /** Where a part's middle is along a shaft, in millimeters. */
-function alongShaft({ part, at }: World, shaft: World): number {
-    const [low, high] = part.model.geometry.bounds;
+function alongShaft(world: World, shaft: World): number {
+    const [low, high] = boundsOnAxis(world.part);
+    const at = axisOf(world);
     const middle = add(at.origin, scale(at.z, (low[2] + high[2]) / 2));
     return dot(sub(middle, shaft.at.origin), shaft.at.z);
 }
@@ -249,7 +268,7 @@ function shaftsTaken(
                 if (!on.has(own.part)) continue;
                 const at = alongShaft(own, shaft);
                 twists.push({ at, torque: turn });
-                const away = sub(other.at.origin, own.at.origin);
+                const away = sub(axisOf(other).origin, axisOf(own).origin);
                 const beside = sub(away, scale(z, dot(away, z)));
                 const apart = norm(beside);
                 if (!apart) continue;
@@ -318,11 +337,12 @@ function endsOn(
                     isWheel(world.part) ||
                     /\/(\w*[hH]ub)$/.test(world.part.model.part ?? "");
                 if (!isTurned) return false;
+                const own = axisOf(world);
                 const beside = besideAxis(
                     {
                         radius: 0,
-                        start: world.at.origin,
-                        end: add(world.at.origin, world.at.z)
+                        start: own.origin,
+                        end: add(own.origin, own.z)
                     },
                     at.origin,
                     at.z

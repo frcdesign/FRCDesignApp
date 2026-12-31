@@ -528,6 +528,22 @@ a stronger metal, a wider gear or a later reduction would do, since that's their
 only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
 whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
 
+### Choosing a gear ratio
+
+`assembly ratio <file> [part]` works out how long an arm or lift takes to go all the way at each ratio, from its own weight:
+
+- `now`: the ratio it's drawn with, and `fastest`: the one that takes the least time. Each row has `seconds` and `ampsToHold`.
+- `aboutAsFast`: the range within a tenth of that, or `fastEnough` with `--seconds 0.5`, for one that takes at most that long.
+- `ratios`: rows from too little gearing to too much, to show the trade-off.
+- `swaps`: single gears and sprockets, sold with the same bore, that bring it into the range. Moving to one changes how far apart
+  its shafts go: `gearing` says by how much.
+
+Before a gearbox is drawn, name a motor: `--motor KRAKEN_X60 --count 2`. It answers with `stages` of sold gears too. A lift's ratio
+is how far it goes for each turn of its motor. `--amps 40` is the limit the robot's code sets, or 80 without.
+
+Ask the person how long the move should take, show them the rows, and let them choose. Faster isn't always better: one that's harder
+to push back breaks when it's hit, and more gearing puts more on the last gears, which `check` looks at.
+
 ### Laying out gears, belts and chains
 
 Settle these with the person before drawing the plates, since they decide where every shaft goes. `gearing` needs no file:
@@ -543,7 +559,7 @@ Settle these with the person before drawing the plates, since they decide where 
 `assembly gearing <file>` answers the same for what's in a file, by the names of its parts, to see what moving a shaft or changing a
 belt would take. `fitsTeeth` and `fitsLinks` are what its spacing suits now, which is only a problem without a `tensioner`.
 
-Then `assembly drives` says how fast it moves and what it can hold.
+Then `assembly ratio` and `assembly drives` say how fast it moves and what it can hold.
 
 ### Laying out a shaft
 
@@ -558,9 +574,12 @@ Lay out a shaft with the person in this order, since each step decides the next:
 
 1. What has a place already: its bearings, in their plates, and each gear, pulley or sprocket that lines up with one on another shaft.
 2. The order of the rest. What carries the most load goes beside a bearing, and the bearings go far apart.
-3. The spacers. Give each one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
+3. Where they go. Add each to the file with no place of its own, then `assembly shafts <file> <shaft> --stack "Bearing,Spacer,Gear,Spacer,Far Bearing"`
+   puts them on in that order from the shaft's start, each touching the last, so there's nothing to add up. Bearings, and what's `on` anything but the shaft, stay put. `tooLong` says by how much they
+   don't fit, and then the file is as it was. `spaces` is the room still to fill. Do each shaft this way, then check that its gears line up.
+4. The spacers. Give a printed one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
    after a gear, bearing or plate changes.
-4. The shaft's length, from `flushLength`, and what stops it at each end.
+5. The shaft's length, from `flushLength`, and what stops it at each end.
 
 `--fill` needs the shaft's bearings, so use the file of the assembly that has them. `notFilled` lists spacers it left alone, such
 as two that share a room: which one to change is a choice.

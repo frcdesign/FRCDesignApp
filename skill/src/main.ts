@@ -20,6 +20,7 @@ import { libraryMethodsOn } from "./assembly/library-robots.ts";
 import { relinkRobot, renamesFrom } from "./app/links.ts";
 import {
     downloadPart,
+    exportAssembly,
     findInLibrary,
     libraryOptions
 } from "./app/library-parts.ts";
@@ -36,11 +37,12 @@ import {
 } from "./app/versions.ts";
 import { answerOf, taggedOf } from "./assembly/answering.ts";
 import { listen, lookAt } from "./assembly/listening.ts";
-import { check, drives, sweep } from "./assembly/checks.ts";
+import { check, drives, ratios, sweep } from "./assembly/checks.ts";
 import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
+import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
 import {
@@ -94,9 +96,10 @@ const USAGE = `Usage:
   parts assembly fix <file>
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
+  parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
   parts assembly sweep <file>
   parts assembly gearing <file>
-  parts assembly shafts <file> [shaft] [--fill]
+  parts assembly shafts <file> [shaft] [--fill] [--stack PART,PART]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
   parts assembly energy-chains <file> [--on PART,PART]
   parts assembly hang <file> --pose NAME --hook PART.HOOK --on PART.RUNG [--reach PART.HOOK --to PART.RUNG --by PART,PART] [--weight PART.PLACE]
@@ -121,6 +124,7 @@ const USAGE = `Usage:
   parts library find <words...> [--library frc|config|mkcad] [--limit 10]
   parts library options <part> [INPUT=OPTION...] [--library frc]
   parts library download <part> [INPUT=OPTION...] [--library frc] [--out DIR] [--force] [--wait]
+  parts library export <link to an Onshape assembly> [--out DIR] [--wait]
   parts login [--wait] [--minutes 60]
   parts logout
   parts robots
@@ -226,6 +230,7 @@ const MEASURING = [
     "swap",
     "plate",
     "drives",
+    "ratio",
     "sweep",
     "hang",
     "shafts",
@@ -363,6 +368,13 @@ export async function command(
             }
             const [part, ...choices] = words;
             if (!part) throw new PartsError(USAGE);
+            if (action === "export") {
+                return exportAssembly(values.app, part, {
+                    out: values.out ?? PARTS_FOLDER,
+                    wait: values.wait,
+                    minutes: values.minutes
+                });
+            }
             const picked = parseChoices(choices);
             if (action === "options") return libraryOptions(from, part, picked);
             if (action === "download") {
@@ -571,6 +583,12 @@ export async function command(
             if (action === "joints") {
                 return joints(loader, library, resolve(path), only, values);
             }
+            if (action === "shafts" && values.stack !== undefined) {
+                const names = values.stack
+                    .split(",")
+                    .map((each) => each.trim());
+                return stackShaft(loader, resolve(path), only, names);
+            }
             if (action === "shafts" && values.fill) {
                 return fillShaft(loader, resolve(path), only);
             }
@@ -603,6 +621,8 @@ export async function command(
                 }
                 case "drives":
                     return drives(assembly);
+                case "ratio":
+                    return ratios(assembly, library, only, values);
                 case "sweep":
                     return sweep(assembly);
                 case "gearing":
@@ -784,6 +804,10 @@ function parse(argv: readonly string[]) {
                 force: { type: "boolean", default: false },
                 again: { type: "boolean", default: false },
                 ratio: { type: "string" },
+                seconds: { type: "string" },
+                amps: { type: "string" },
+                motor: { type: "string" },
+                count: { type: "string" },
                 apart: { type: "string" },
                 hold: { type: "string" },
                 size: { type: "string" },
@@ -793,6 +817,7 @@ function parse(argv: readonly string[]) {
                 by: { type: "string" },
                 weight: { type: "string" },
                 fill: { type: "boolean", default: false },
+                stack: { type: "string" },
                 type: { type: "string" },
                 detail: { type: "string" },
                 for: { type: "string" },

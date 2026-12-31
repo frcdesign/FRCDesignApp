@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDb } from "../../db/client";
+import * as DocumentEndpoints from "../../lib/onshape/endpoints/documents";
 import * as TranslationEndpoints from "../../lib/onshape/endpoints/translations";
 import {
     OnshapeTranslationState,
@@ -544,6 +545,45 @@ describe("step export routes", () => {
             await connect(true);
             await connect(false);
             expect((await ask(PART, {})).status).toBe(401);
+            expect(start).toHaveBeenCalledTimes(1);
+        });
+
+        it("exports an assembly from a link, only of a document anyone can open", async () => {
+            const start = mockStart();
+            const isOpen = vi
+                .spyOn(DocumentEndpoints, "isOpenToAnyone")
+                .mockResolvedValue(true);
+            const LINKED = "/api/agent/assembly-export";
+            const id = "0123456789abcdef01234567";
+            const assembly = {
+                documentId: id,
+                instanceType: "w",
+                instanceId: id,
+                elementId: id
+            };
+            expect((await ask(LINKED, assembly)).status).toBe(401);
+            await connect(true);
+            expect((await ask(LINKED, assembly, "another")).status).toBe(403);
+            expect(start).not.toHaveBeenCalled();
+            expect(await (await ask(LINKED, assembly)).json()).toEqual({
+                translationId: "tr-1"
+            });
+
+            mockTranslation({
+                requestState: OnshapeTranslationState.DONE,
+                resultExternalDataIds: ["file-1"]
+            });
+            vi.spyOn(
+                TranslationEndpoints,
+                "downloadExternalData"
+            ).mockResolvedValue(new Response("ISO-10303-21;"));
+            const file = await ask(`${LINKED}/tr-1/file`);
+            expect(await file.text()).toBe("ISO-10303-21;");
+
+            isOpen.mockResolvedValue(false);
+            expect((await ask(LINKED, assembly)).status).toBe(403);
+            expect((await ask(`${LINKED}/tr-1`)).status).toBe(403);
+            expect((await ask(`${LINKED}/tr-1/file`)).status).toBe(403);
             expect(start).toHaveBeenCalledTimes(1);
         });
 

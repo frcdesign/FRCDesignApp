@@ -20,7 +20,21 @@
         1,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "string": {
+          "at": [
+            0.25,
+            5.65,
+            17.015
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
     },
     "Wrench": {
       "step": "step/Wrench.step",

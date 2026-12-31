@@ -188,8 +188,8 @@ the app makes of them.
 - **A list left out of a STEP export** isn't always exported at its default.
   Two part studios whose default option's id isn't `Default`, while another
   option's is, exported that other one, though the parts call named the true
-  default — _observed_ (2026-12-30). That naming the default exports it, and
-  that an insert leaving it out takes the true default, are _unverified_.
+  default. Naming the default exports it — _observed_ (2026-12-30). That an
+  insert leaving it out takes the true default is _unverified_.
 - **Metadata** (`GET /metadata/...`) with computed properties is slow, which
   matters when it is asked once per configuration — _observed_.
 - **Units** are per document, and
@@ -284,7 +284,9 @@ the app makes of them.
   _observed_. A public version's Part Studio `/features` is another. Its
   `/parasolid`, `/stl`, `/gltf`, `/tessellatededges` and `/bodydetails`, and an
   assembly's definition and `/features`, all answer 401 — _observed_,
-  2026-12-30.
+  2026-12-30. `GET /documents/{did}` answers too, for a link-shared
+  enterprise document as for a public one, on cad.onshape.com as on the
+  enterprise's own address, with `public` false — _observed_, 2026-12-31.
 - **A private OAuth app can be shared with a team,** whose members then see its
   extensions; nobody else does — _observed_ by the owner, 2026-12-01.
 - **Teams** are owned by a company, or by a person (an old kind Onshape no

@@ -1,7 +1,7 @@
 import { findPart, type PartLibrary, PartsError, rowsOf } from "../library.ts";
 import type { Units } from "./file.ts";
 import { dot, norm, scale, sub } from "./frames.ts";
-import type { Assembly } from "./load.ts";
+import type { Assembly, Part } from "./load.ts";
 import { gearOf } from "./names.ts";
 import type { BeltSize, Operations, SoldBelt } from "./operations.ts";
 import {
@@ -45,6 +45,8 @@ const SIZES: Record<
 /** How far a pair can be from the ratio asked for and still be offered. */
 const NEARLY_RATIO = 0.02;
 const MOST_PAIRS = 10;
+/** Smaller gears are for the smallest motors, or worn out by the rest. */
+const LEAST_PINION = 12;
 const MOST_SPACINGS = 5;
 /** Room between two pulleys or sprockets for the belt or chain on both, in millimeters. Assumed. */
 const BETWEEN = 6;
@@ -388,6 +390,31 @@ function soldTeeth(library: PartLibrary, kind: Kind, size: string): Teeth[] {
         found.set(`${own.teeth} ${own.spaced}`, own);
     }
     return [...found.values()];
+}
+
+/** How many teeth a gear or sprocket is sold with in place of a part's own, in the same size and bore. */
+export function soldInPlaceOf(library: PartLibrary, { model }: Part): number[] {
+    const kind = Object.values(SIZES).find(({ part }) => part === model.part);
+    const { choices } = model;
+    if (!kind || !choices) return [];
+    const isSame = (row: Record<string, string>) =>
+        [kind.input, "bore"].every((input) => row[input] === choices[input]);
+    const sold = rowsOf(findPart(library, kind.part))
+        .filter((row) => isSame(row) && row.teeth !== choices.teeth)
+        .flatMap(({ teeth }) => /^T(\d+)/.exec(teeth)?.[1] ?? []);
+    return [...new Set(sold.map(Number))];
+}
+
+/** The pair of 20 DP gears nearest a ratio, the most compact where many are. */
+export function gearPairFor(
+    library: PartLibrary,
+    wanted: number
+): [number, number] | undefined {
+    const sold = soldTeeth(library, "gears", "20 DP").filter(
+        ({ teeth }) => teeth >= LEAST_PINION
+    );
+    const [pair] = pairsFor(sold, wanted);
+    return pair && [pair[0].teeth, pair[1].teeth];
 }
 
 /** The pairs near a ratio, the most compact first, or the nearest few where none is. */
