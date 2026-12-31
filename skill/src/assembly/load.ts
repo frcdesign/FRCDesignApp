@@ -41,7 +41,7 @@ import {
     WORLD
 } from "./frames.ts";
 import { type Geometry, geometryOf } from "./geometry.ts";
-import { energyChainParts, isLink } from "./energy-chains.ts";
+import { energyChainParts, isPiece } from "./energy-chains.ts";
 import {
     framesOf,
     type Held,
@@ -55,6 +55,7 @@ import {
     type Position,
     runFrame
 } from "./motion.ts";
+import { piecesOf } from "./rope-path.ts";
 import { readSettings, type Settings } from "./settings.ts";
 import { aroundNamed, eachFile } from "./names.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
@@ -334,10 +335,27 @@ export class Loader {
             heldBy,
             (id, size) => this.chainLink(id, size)
         );
-        const parts = [...made, ...runs, ...links];
-        const places = [...ownPlaces, ...runs.map(placeOfRun(heldOf))];
-        for (const { chain } of links) {
-            places.push({ chain: chain.ends, path: chain.path });
+        const runPieces = runs.flatMap((run): Part[] =>
+            run.rope
+                ? Array.from(
+                      { length: piecesOf(run.rope.path) },
+                      (_, index) => ({ ...run, index })
+                  )
+                : [run]
+        );
+        const placeOf = placeOfRun(heldOf);
+        const parts = [...made, ...runPieces, ...links];
+        const places = [
+            ...ownPlaces,
+            ...runs.flatMap((run) =>
+                Array<Place>(run.rope ? piecesOf(run.rope.path) : 1).fill(
+                    placeOf(run)
+                )
+            )
+        ];
+        for (const [chain, own] of Map.groupBy(links, (link) => link.chain)) {
+            const place = { chain: chain.ends, path: chain.path };
+            places.push(...own.map(() => place));
         }
         const motion: Motion = {
             movers,
@@ -352,12 +370,16 @@ export class Loader {
             );
         }
         checkRanges(file, motion);
-        const framesAt = (position: Position) =>
-            places.map((place, i) => {
+        const framesAt = (position: Position) => {
+            // All of an energy chain's links, or a rope's pieces, are in one place
+            const found = new Map<Place, Frame[]>();
+            return places.map((place, i) => {
                 const part = parts[i];
-                const frames = framesOf(place, position);
-                return isLink(part) ? frames[part.index] : frames[0];
+                const frames = found.get(place) ?? framesOf(place, position);
+                found.set(place, frames);
+                return isPiece(part) ? frames[part.index] : frames[0];
             });
+        };
         const positions = new Map([["start", mechanism.start]]);
         const positionIn = (pose: string): Position => {
             const known = positions.get(pose);
@@ -1283,7 +1305,14 @@ function moversIn(file: AssemblyFile, entries: Map<string, Entry>): Mover[] {
 
 /** A run goes along with its pulleys, or stretches between them where they move apart. */
 function placeOfRun(heldOf: ReadonlyMap<Part, Held>) {
-    return ({ around, strip }: RunPart): Place => {
+    return ({ around, strip, rope }: RunPart): Place => {
+        if (rope) {
+            const held = around.map(({ part }, i): Held => {
+                const { joint, at } = heldOf.get(part)!;
+                return { joint, at: within(at, rope.inParts[i]) };
+            });
+            return { rope: held, path: rope.path };
+        }
         if (strip) {
             const [coil, end] = around.map(({ part }) => heldOf.get(part)!);
             return { strip: [coil, end], path: strip };

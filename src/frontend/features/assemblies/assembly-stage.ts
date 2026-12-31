@@ -49,6 +49,7 @@ import {
     type Driver,
     framesOf,
     Mechanism,
+    piecesIn,
     type Position,
     sizeOfAmount
 } from "../../../../skill/src/assembly/motion.ts";
@@ -392,12 +393,11 @@ export class AssemblyStage {
         this.parts = scene.parts.map((part) => {
             const object = new Group();
             this.scene.add(object);
-            const links =
-                part.place && "chain" in part.place ? part.place.path.links : 0;
-            const bodies = links
-                ? Array.from({ length: links }, () => new Group())
+            const pieces = part.place && piecesIn(part.place);
+            const bodies = pieces
+                ? Array.from({ length: pieces }, () => new Group())
                 : [object];
-            if (links) object.add(...bodies);
+            if (pieces) object.add(...bodies);
             return { part, object, bodies, own: new Map<Object3D, Material>() };
         });
         this.parts.forEach(this.dress);

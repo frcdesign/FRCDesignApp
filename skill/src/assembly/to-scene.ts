@@ -3,7 +3,7 @@ import { dirname, relative, resolve } from "node:path";
 import { isBattery } from "./electronics.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
-import { isLaterLink, isLink } from "./energy-chains.ts";
+import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
 import { type Assembly, drawnOf, movedIn } from "./load.ts";
 import type { Place } from "./motion.ts";
 import { eachFile } from "./names.ts";
@@ -60,12 +60,12 @@ export function toScene(
             )
         },
         parts: parts.flatMap((part, i) => {
-            // An energy chain is one part to look at
-            if (isLaterLink(part)) return [];
+            // An energy chain or rope is one part to look at
+            if (isLaterPiece(part)) return [];
             const { entry } = part;
             const id = isLink(part) ? entry.id : part.id;
-            const model = isLink(part)
-                ? { ...part.model, massGrams: part.chain.massGrams }
+            const model = isPiece(part)
+                ? { ...part.model, massGrams: wholeMassOf(part) }
                 : part.model;
             // Copies with connectors or a weight of their own are still one shape
             const key = JSON.stringify([model.key, model.massGrams]);

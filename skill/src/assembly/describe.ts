@@ -2,7 +2,7 @@ import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
 import { categoryOf, isSpringStrip, modificationOf } from "./category.ts";
 import { CHAIN_STOCK } from "./energy-chain-stock.ts";
-import { isLaterLink, isLink } from "./energy-chains.ts";
+import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
 import type { Units } from "./file.ts";
 import { type Assembly, type Part, withoutPieces } from "./load.ts";
 import { MM_IN } from "./shapes.ts";
@@ -32,7 +32,7 @@ export function describe(
         : parts;
     if (!shown.length) throw new PartsError(`No part ${only ?? "in it"}`);
     const boundsOf = ({ part, at }: (typeof parts)[number]) => {
-        const all = isLink(part)
+        const all = isPiece(part)
             ? parts.filter((each) => each.part.entry === part.entry)
             : [{ part, at }];
         const boxes = all.map((each) => meshBounds(each.part.model, each.at));
@@ -49,7 +49,7 @@ export function describe(
         poses: assembly.poses,
         libraryVersion: assembly.libraryVersion,
         parts: shown
-            .filter(({ part }) => !isLaterLink(part))
+            .filter(({ part }) => !isLaterPiece(part))
             .map(({ part, part: { model }, at }) => ({
                 id: isLink(part) ? part.entry.id : part.id,
                 name: model.name,
@@ -81,9 +81,9 @@ export function describe(
     };
 }
 
-/** A part's mass, or a whole energy chain's. */
+/** A part's mass, or a whole energy chain's or rope's. */
 function massOfOne(part: Part): number | undefined {
-    const grams = isLink(part) ? part.chain.massGrams : part.model.massGrams;
+    const grams = wholeMassOf(part);
     return grams && round(grams, 1);
 }
 
@@ -139,7 +139,7 @@ export function billOfMaterials(assembly: Assembly): Bill {
     const { parts } = withoutPieces(assembly);
     const lines = new Map<string, { line: Line; part: Part }>();
     for (const part of parts) {
-        if (isLaterLink(part) || isSpringStrip(part)) continue;
+        if (isLaterPiece(part) || isSpringStrip(part)) continue;
         const { entry } = part;
         const { model } = part;
         const modified = modificationOf(part);

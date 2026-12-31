@@ -3,7 +3,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { PartsError } from "../library.ts";
 import { type Frame, inverse, norm, within, WORLD } from "./frames.ts";
+import { isLaterPiece } from "./energy-chains.ts";
 import { type Assembly, isGamePiece, type Model, type Part } from "./load.ts";
+import { framesOf, type Held } from "./motion.ts";
+import type { RunPart } from "./runs.ts";
 import { StepFile, StepWriter, type WrittenProduct } from "./step-file.ts";
 
 interface Exported {
@@ -71,6 +74,19 @@ export function stepOf(assembly: Assembly, pose: string) {
         const part = parts[i];
         if (isGamePiece(part)) return;
         const { folder, id } = part.entry;
+        if ("rope" in part && part.rope) {
+            if (isLaterPiece(part)) return;
+            const { rope } = part as RunPart;
+            const { rope: held } = assembly.places[i] as { rope: Held[] };
+            const wheels = held.map(
+                (each) => framesOf(each, assembly.positionIn(pose))[0]
+            );
+            const whole = { ...part, model: rope!.shapeAt(wheels) };
+            const name = nameIn(part.id, folder);
+            inside.get(folder)!.push({ name, at: WORLD, part: whole });
+            count++;
+            return;
+        }
         if (Math.abs(norm(at.x) - 1) > 1e-6) stretched.add(id);
         inside.get(folder)!.push({ name: nameIn(part.id, folder), at, part });
         count++;

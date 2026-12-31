@@ -6,7 +6,7 @@ that say what a part is, and one entry for parts that repeat. Names are capitali
 [`examples/robot/Robot.assembly.json`](../examples/robot/Robot.assembly.json) is a whole robot: a drivetrain, bumpers, an
 intake that swings out over them, an elevator and an arm, each a file made of smaller ones. For stages that slide,
 [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) is The Thrifty Bot's two stage
-elevator kit, with its chains and cables.
+elevator, with a box tube carriage and its chains, ropes and spring.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
@@ -568,10 +568,14 @@ The library's don't say, since it depends on the stages in it. Without one, noth
 - A `cable` is a rope around pulleys, such as an elevator's: `{ "type": "cable", "around": ["Stage/Low Pulley", "Stage/High Pulley"],
 "diameter": 0.16, "radius": 0.477 }`. `radius` is from a pulley's axis to the rope's middle, and isn't needed for a `cylinder`. Where they differ, list one for
   each.
-  Where its end is clamped, give that end a cable of its own with `"ends": true`: from its first pulley, around whatever else
-  it passes, to the spool that takes it up. It goes counterclockwise, seen from the first's +Z. To clamp it under a screw and
-  washer, give the screw a connector where the rope goes and put that in `around`, as `Screw.rope`. Connectors can be at
-  different heights, and one with a `radius` of 0 is a point the rope starts from.
+  That's a loop. A rope with two ends has `"ends": true`: it goes from the first of `around` to the last, winds once around
+  each of those two, and is drawn again as they move. They can face different ways. Where it's clamped or tied, give that
+  part a connector where the rope goes, put it in `around` as `Clamp.rope` with a `radius` of 0, and put the part in
+  `fixedTo`. `check` says when the rope between two of those would have to stretch. It takes the shortest way around
+  everything. Where that isn't how it's rigged, `ways` lists `clockwise`, `counterclockwise` or `shortest` for each, seen from
+  its +Z.
+  [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
+  the carriage over the second stage's top pulley, through a clamp on the base, and back under the bottom pulley to another cam.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil.

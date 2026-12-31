@@ -34,7 +34,7 @@ import {
 } from "./drives.ts";
 import {
     checkEnergyChains,
-    isLaterLink,
+    isLaterPiece,
     isLink,
     type LinkPart
 } from "./energy-chains.ts";
@@ -94,7 +94,7 @@ import { checkPieces } from "./pieces.ts";
 import { checkLookalikes } from "./lookalikes.ts";
 import { checkSymmetry } from "./symmetry.ts";
 import { Power, powerReport } from "./power.ts";
-import { checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
+import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkToolAccess } from "./tool-access.ts";
@@ -181,6 +181,7 @@ export function check(whole: Assembly): Report {
     checkCorners(assembly, findings);
     checkRuns(assembly, findings);
     checkRunFit(assembly, findings);
+    checkRopes(assembly, findings);
     checkWrap(assembly, findings);
     checkTensioners(assembly, worlds, findings);
     checkEnergyChains(assembly, findings);
@@ -251,7 +252,7 @@ export function check(whole: Assembly): Report {
             )
         ),
         joints,
-        parts: parts.filter((part) => !isLaterLink(part)).length,
+        parts: parts.filter((part) => !isLaterPiece(part)).length,
         massGrams: rounded(massGrams),
         massUnknown,
         mockups: [
@@ -300,17 +301,19 @@ function settleOthers(
     settled: Pairs
 ): void {
     for (const { id, around, run } of assembly.runs) {
-        const [own] = worlds.filter(({ part }) => part.id === id);
+        // All of a rope's pieces
+        const own = worlds.filter(({ part }) => part.id === id);
+        const { folder } = own[0].part.entry;
         for (const world of worlds) {
             const isOn =
                 around.some(({ part }) => part === world.part) ||
                 [run.tensioner, ...(run.fixedTo ?? [])].some(
                     (each) =>
                         each !== undefined &&
-                        isPartOf(world.part, own.part.entry.folder + each)
+                        isPartOf(world.part, folder + each)
                 );
             if (!isOn) continue;
-            settled.add(own, world);
+            own.forEach((each) => settled.add(each, world));
             // The coil is drawn with some of its strip, in one place
             if (run.type !== "spring") continue;
             const [coil] = worlds.filter(({ part }) => part === around[0].part);
@@ -908,7 +911,7 @@ function checkGroups(
 function checkMechanisms({ file, parts }: Assembly, findings: Finding[]): void {
     if (file.kind !== "robot") return;
     const own = parts.filter(
-        (part) => !part.entry.folder && !isMockup(part) && !isLaterLink(part)
+        (part) => !part.entry.folder && !isMockup(part) && !isLaterPiece(part)
     );
     if (!own.length) return;
     findings.push({
