@@ -101,7 +101,7 @@ export function extentOf(
 /** A movement from one end to the other, with everything else staying where it is. */
 export function playMovement(
     motion: SceneMotion,
-    movement: Movement,
+    movement: Pick<Movement, "id">,
     amounts: Moved
 ): Playing {
     const mechanism = new Mechanism(motion);

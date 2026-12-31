@@ -1409,6 +1409,34 @@ describe("proven methods", () => {
         );
     });
 
+    it("are under an article that admins comment on, a section at a time", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        mocks.apiPost.mockResolvedValue({ comments: [] });
+        const article = ARTICLES["arm-pivot"]!;
+        const page = <ArticlePage topic="arm-pivot" article={article} />;
+        const { unmount } = renderWithProviders(page, client());
+        expect(screen.queryByText("Comments (0)")).toBeNull();
+        unmount();
+
+        renderWithProviders(page, client(true, AccessLevel.ADMIN));
+        const [{ id, title }] = article.sections;
+        const heading = screen.getByRole("heading", { name: title });
+        fireEvent.click(within(heading.parentElement!).getByRole("button"));
+        await userEvent.type(
+            screen.getByPlaceholderText("What do you want to change or ask?"),
+            "Too long{Enter}"
+        );
+        expect(mocks.apiPost).toHaveBeenCalledWith(
+            "/designs/articles/comments",
+            {
+                body: expect.objectContaining({
+                    file: `arm-pivot#${id}`,
+                    text: "Too long"
+                })
+            }
+        );
+    });
+
     it("aren't passed off as the words of a team whose CAD they're from", () => {
         renderLibrary(false, { ...method.robot, builtBy: 9999 });
         screen.getByText("Read from CAD");

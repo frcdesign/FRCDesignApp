@@ -1,0 +1,161 @@
+import {
+    Box,
+    Center,
+    ColorSwatch,
+    Group,
+    Loader,
+    Stack,
+    Text,
+    useMantineTheme
+} from "@mantine/core";
+import { useInViewport } from "@mantine/hooks";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
+import {
+    FILLED_SHADE,
+    RENDER_BACKGROUND,
+    StatusColor
+} from "../../../lib/style-constants";
+import { m } from "../../../paraglide/messages";
+import {
+    AssemblyCanvas,
+    type CanvasHandle
+} from "../../assemblies/components/assembly-canvas";
+import {
+    PlayBar,
+    type PlayBarHandle
+} from "../../assemblies/components/play-bar";
+import { focusOnExample } from "../../assemblies/example-focus";
+import type { GuidesShown } from "../../assemblies/guides";
+import { DEFAULT_MOUSE_CONTROLS } from "../../assemblies/mouse-controls";
+import {
+    useExampleDocumentQuery,
+    usePackQueries,
+    useSceneQuery
+} from "../queries";
+import styles from "./example-model.module.css";
+
+const NO_GUIDES: GuidesShown = { hasOrigin: false, hasLimits: false };
+const NO_PINS: never[] = [];
+const ignore = () => undefined;
+
+interface ExampleModelProps {
+    /** A library robot's id, or an example's. */
+    robot: string;
+    /** The assembly in it. The whole robot without. */
+    file?: string;
+    parts?: string[];
+    view?: ViewId;
+}
+
+/** What an article's example is about on the robot itself, to turn and to play. */
+export function ExampleModel(props: ExampleModelProps): ReactNode {
+    const { ref, inViewport } = useInViewport<HTMLDivElement>();
+    // A browser draws only a few models at once
+    return (
+        <Box ref={ref} className={styles.model} bg={RENDER_BACKGROUND}>
+            {inViewport && <LoadedModel {...props} />}
+        </Box>
+    );
+}
+
+function LoadedModel(props: ExampleModelProps): ReactNode {
+    const { robot, file } = props;
+    const { data: document, isError } = useExampleDocumentQuery(robot, file);
+    const sceneQuery = useSceneQuery(robot, undefined, document);
+    const scene = sceneQuery.data?.scene;
+    if (scene) return <Model {...props} scene={scene} />;
+    return (
+        <Center h="100%">
+            {isError || sceneQuery.isError ? (
+                <Text c={StatusColor.DIMMED}>{m.asterRobotFailed()}</Text>
+            ) : (
+                <Loader />
+            )}
+        </Center>
+    );
+}
+
+interface ModelProps extends ExampleModelProps {
+    scene: AssemblyScene;
+}
+
+function Model(props: ModelProps): ReactNode {
+    const { robot, parts, view, scene } = props;
+    const { colors } = useMantineTheme();
+    const canvasRef = useRef<CanvasHandle>(null);
+    const playBarRef = useRef<PlayBarHandle>(null);
+    const [isPlaying, setIsPlaying] = useState(true);
+    const focus = useMemo(
+        () =>
+            focusOnExample(
+                scene,
+                { parts, view },
+                (name) => colors[name][FILLED_SHADE]
+            ),
+        [scene, parts, view, colors]
+    );
+    const { shown, around, from, legend } = focus;
+    const drawn = useMemo(() => {
+        const { hidden } = shown;
+        return new Set(
+            scene.parts.flatMap(({ id }) => (hidden.has(id) ? [] : [id]))
+        );
+    }, [scene, shown]);
+    const { packs } = usePackQueries(robot, undefined, scene, drawn);
+    useEffect(() => canvasRef.current?.fit(around, from), [around, from]);
+    const { playing } = shown;
+    const slide = (moved: Parameters<CanvasHandle["slideTo"]>[0]) => {
+        setIsPlaying(false);
+        canvasRef.current?.slideTo(moved);
+    };
+    return (
+        <Stack gap={0} h="100%">
+            {legend.length > 0 && (
+                <Group gap="md" p="sm">
+                    {legend.map(({ name, color }) => (
+                        <Group key={color + name} gap="xs">
+                            <ColorSwatch color={color} size={14} />
+                            <Text>{name ?? m.assemblyViewerStill()}</Text>
+                        </Group>
+                    ))}
+                </Group>
+            )}
+            <Box pos="relative" flex={1}>
+                <AssemblyCanvas
+                    ref={canvasRef}
+                    scene={scene}
+                    packs={packs}
+                    shown={shown}
+                    mouse={DEFAULT_MOUSE_CONTROLS}
+                    guides={NO_GUIDES}
+                    pins={NO_PINS}
+                    isInPage
+                    onPick={ignore}
+                    onDoubleTap={ignore}
+                    onMenu={ignore}
+                    onMove={ignore}
+                    onPlaced={(moved) => playBarRef.current?.follow(moved)}
+                />
+            </Box>
+            {playing && (
+                <Group p="sm" justify="center">
+                    <PlayBar
+                        ref={playBarRef}
+                        stops={playing.stops}
+                        isPlaying={isPlaying}
+                        onPlay={(isOn) => {
+                            setIsPlaying(isOn);
+                            canvasRef.current?.slideTo(
+                                isOn ? undefined : canvasRef.current.moved()
+                            );
+                        }}
+                        onSlide={slide}
+                        onSlid={slide}
+                    />
+                </Group>
+            )}
+        </Stack>
+    );
+}

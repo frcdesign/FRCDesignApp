@@ -14,6 +14,7 @@ import type {
     NewComment,
     ReplyExtras
 } from "../../../../skill/src/assembly/comment.ts";
+import type { Article } from "../../../../skill/src/assembly/articles.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { teams } from "../../db/schema";
@@ -154,6 +155,26 @@ export const designCommenters = sqliteTable("design_commenters", {
     userId: text("user_id").primaryKey(),
     name: text("name").notNull()
 });
+
+/** One of Aster's own articles as it was published once in the app. The newest is shown while its number is higher than its file's. */
+export const articleVersions = sqliteTable(
+    "article_versions",
+    {
+        topic: text("topic").$type<TopicId>().notNull(),
+        // The article's own `version`.
+        number: integer("number").notNull(),
+        article: text("article", { mode: "json" }).$type<Article>().notNull(),
+        // What changed and why. Null for the file's, kept from before the first change.
+        note: text("note"),
+        // The comment it answers.
+        commentId: text("comment_id"),
+        // Null for the file's.
+        by: text("by").$type<Author>(),
+        createdBy: text("created_by"),
+        createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull()
+    },
+    (t) => [primaryKey({ columns: [t.topic, t.number] })]
+);
 
 /** What a robot that was built and played did. Only one with this has methods. */
 export const designRecords = sqliteTable("design_records", {

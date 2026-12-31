@@ -69,6 +69,8 @@ export interface NewComment {
     detail?: ProposalDetail;
     /** The ids of the parts it's about. */
     parts: string[];
+    /** The words of an article it's about. */
+    quote?: string;
     /** Those behind what's drawn on its picture, which someone may not have meant: for an AI to go by. */
     drawnOn?: string[];
     /** Where on its first part its pin is, in that part's axes and meters. */

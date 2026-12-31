@@ -53,7 +53,9 @@ export interface Commented {
     id: string;
     /** Absent for an example. */
     teamId?: string;
-    manifest: DesignManifest | null;
+    manifest: {
+        documents: Pick<DesignManifest["documents"][number], "file">[];
+    } | null;
 }
 
 /** Who writes, and for whom. */
@@ -165,7 +167,7 @@ export async function addComment(
 ): Promise<void> {
     if (!design.manifest?.documents.some((each) => each.file === file)) {
         throw handledError(
-            "That assembly isn't in the robot anymore.",
+            "What that's about isn't there anymore.",
             HttpStatus.CONFLICT
         );
     }
