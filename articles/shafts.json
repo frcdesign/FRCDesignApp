@@ -226,8 +226,8 @@
                 },
                 {
                     "title": "FRC 1778, 2025: bronze in the middle of a roller",
-                    "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. With nothing slowing the motor, the shaft turns at 5,400 rpm, so they slide at about 1,060 ft/min. That's close to what bronze can take. We don't know how they lasted.",
-                    "verdict": "maybe",
+                    "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. With nothing slowing the motor, the shaft turns at 5,400 rpm, so they slide at about 1,060 ft/min. That's close to what bronze can take. They worked, but we wouldn't copy them. Use ball bearings here.",
+                    "verdict": "dont",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Intake Arm.assembly.json",
