@@ -49,16 +49,27 @@ export const libraryTubePlug = defineFeature(function(context is Context, id is 
         const plug = choices.made;
 
         // 1. Its block, below the tube's end
-        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
-        skRoundedRectangle(sketch, plug.width, plug.height, CORNER_RADIUS);
-        skSolve(sketch);
-        opExtrude(context, id + "block", {
-                    "entities" : qSketchRegion(id + "sketch"),
-                    "direction" : -Z_DIRECTION,
-                    "endBound" : BoundingType.BLIND,
-                    "endDepth" : LENGTH
-                });
-        const body = qCreatedBy(id + "block", EntityType.BODY);
+        const length = plugLength(plug);
+        if (plug.pocket == undefined)
+        {
+            const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : XY_PLANE });
+            skRoundedRectangle(sketch, plug.width, plug.height, CORNER_RADIUS);
+            skSolve(sketch);
+            opExtrude(context, id + "block", {
+                        "entities" : qSketchRegion(id + "sketch"),
+                        "direction" : -Z_DIRECTION,
+                        "endBound" : BoundingType.BLIND,
+                        "endDepth" : length
+                    });
+        }
+        else
+        {
+            buildPiece(context, id + "block", BLACK, [
+                        [prism(Z_DIRECTION, -length / inch, 0, [machinedOutline(plug)])],
+                        [prism(Z_DIRECTION, -length / inch - PAST, -POCKET_START, [pocketOutline(plug.pocket)])]
+                    ]);
+        }
+        const body = qCreatedBy(id + "block", EntityType.BODY)->qBodyType(BodyType.SOLID);
 
         // 2. Its holes, down the end face and across it
         cutHoles(context, id + "holes", body, plug);
@@ -69,7 +80,7 @@ export const libraryTubePlug = defineFeature(function(context is Context, id is 
                     "owner" : body
                 });
         opMateConnector(context, id + "bottomMateConnector", {
-                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, -LENGTH), X_DIRECTION, -Z_DIRECTION),
+                    "coordSystem" : coordSystem(vector(0 * meter, 0 * meter, -length), X_DIRECTION, -Z_DIRECTION),
                     "owner" : body
                 });
 
@@ -285,6 +296,11 @@ const CORNER_RADIUS = 0.06 * inch;
 const THREAD = { "size" : "#10", "pitch" : "32 tpi", "majorDiameter" : 0.19 * inch, "tapDrillDiameter" : 0.159 * inch };
 // A #10 screw's free clearance
 const CLEARANCE_DIAMETER = 0.201 * inch;
+// REV's plugs are a little shorter, their pockets from here down
+const MACHINED_LENGTH = 0.74 * inch;
+const POCKET_START = 0.2;
+// Half a notched plug's height, but for the 2 x 1's
+const NOTCHED_HALF = 0.455;
 // From the axis of a hole along Y to where the holes along X stop: its radius and a little more
 const CROSSING_CLEARANCE = 0.1 * inch;
 
@@ -311,6 +327,36 @@ function skRoundedRectangle(sketch is Sketch, width is ValueWithUnits, height is
     }
 }
 
+function plugLength(plug is map) returns ValueWithUnits
+{
+    return plug.pocket == undefined ? LENGTH : MACHINED_LENGTH;
+}
+
+/** A pocketed plug's section, in inches: a rounded rectangle, or notched to clear the screw channels in a MAXTube's corners. */
+function machinedOutline(plug is map) returns array
+{
+    const x = plug.width / inch / 2;
+    const y = plug.height / inch / 2;
+    if (!plug.notched)
+    {
+        return roundedRectangle([-x, -y], [x, y], CORNER_RADIUS / inch);
+    }
+    // From its right side round its top right corner, as if it were `NOTCHED_HALF` high: a thinner one is cut off past its first slot
+    const corner = (across, down) => [x - across, NOTCHED_HALF - down];
+    const arc = (end, mid) => concatenateArrays([corner(end[0], end[1]), corner(mid[0], mid[1])]);
+    const first = [corner(0, 0.268), corner(0.067, 0.268), arc([0.122, 0.181], [0.117, 0.239])];
+    const rest = y < NOTCHED_HALF - 0.01 ? [arc([0.231, NOTCHED_HALF - y], [0.156, 0.142])] : [corner(0.181, 0.122), arc([0.268, 0.067], [0.239, 0.117]), corner(0.268, 0)];
+    const quarter = concatenateArrays([first, rest]);
+    return roundTrip(concatenateArrays([quarter, mirroredLoop(turnedBack(quarter), 0)]));
+}
+
+/** Its pocket's: half its width and height, its ends round. */
+function pocketOutline(half is array)
+{
+    const straight = half[0] - half[1];
+    return straight > 0 ? slot([-straight, 0], [straight, 0], 2 * half[1]) : circle([0, 0], 2 * half[1]);
+}
+
 /**
  * The holes of `plug`, grouped by the way they're drilled: down the end face, across along Y, and along X from each side.
  * Each group has where its holes start (`plane`, facing the way they're drilled), how deep they go (`depth`), whether
@@ -325,7 +371,7 @@ function holeGroups(plug is map) returns array
         {
             return { "center" : vector(hole[0], hole[1], 0 * meter), "tapped" : hole[2] };
         });
-    var groups = [{ "plane" : plane(WORLD_ORIGIN, -Z_DIRECTION, X_DIRECTION), "depth" : LENGTH, "blind" : false, "holes" : end }];
+    var groups = [{ "plane" : plane(WORLD_ORIGIN, -Z_DIRECTION, X_DIRECTION), "depth" : plugLength(plug), "blind" : false, "holes" : end }];
 
     const alongY = filter(plug.sideHoles, hole => hole[0] == "Y");
     const yStart = -Y_DIRECTION * plug.height / 2 - Z_DIRECTION * SIDE_HOLE_DEPTH;
@@ -350,7 +396,8 @@ function holeGroups(plug is map) returns array
         const xStart = X_DIRECTION * side * plug.width / 2 - Z_DIRECTION * SIDE_HOLE_DEPTH;
         groups = append(groups, {
                     "plane" : plane(xStart, -side * X_DIRECTION, Y_DIRECTION),
-                    "depth" : plug.width / 2 - outermost - CROSSING_CLEARANCE,
+                    // Into its pocket, whose end is round, where it has one
+                    "depth" : plug.pocket == undefined ? plug.width / 2 - outermost - CROSSING_CLEARANCE : plug.width / 2 - plug.pocket[0] * inch + 0.05 * inch,
                     "blind" : true,
                     "holes" : mapArray(alongX, function(hole)
                         {
