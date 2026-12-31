@@ -181,3 +181,34 @@ export const buildMitoCandria = function(context is Context, id is Id)
                     [prism(X_DIRECTION, -66, -61.2, [rectangle([-17.6, 7.9], [-11.8, 13.3]), rectangle([-10.3, 7.9], [-4.1, 13.3])])]], millimeter);
         buildPiece(context, id + "contacts", MEDIUM_GRAY, [[prism(X_DIRECTION, -63.5, -60.8, mapArray([-16.08, -13.55, -8.47, -5.93], y => rectangle([y - 0.32, 9.5], [y + 0.32, 10.2])))]], millimeter);
     };
+
+/** Redux's printed case for the Orange Pi 5, with one in it, from its CAD: the board's network and USB ports toward +X. */
+export const buildOrangePiCase = function(context is Context, id is Id)
+    {
+        const TOP = 29.2;
+        const ears = grid([-63.5, 63.5], [-25.4, 25.4]);
+        buildPiece(context, id + "case", CHIP, [
+                    [
+                        prism(Z_DIRECTION, 0, TOP, [roundedRectangle([-52.3, -34.75], [52.3, 34.75], 2)]),
+                        prism(Z_DIRECTION, 0, 6, mapArray(ears, at => slot([at[0] * 0.75, at[1]], at, 12.3)))
+                    ],
+                    [
+                        prism(Z_DIRECTION, 2, 27.2, [rectangle([-50.3, -32.75], [50.3, 32.75])]),
+                        prism(Z_DIRECTION, 4, 7, mapArray(ears, at => circle(at, 10.04))),
+                        prism(Z_DIRECTION, -1, 5, mapArray(ears, at => circle(at, 5.33))),
+                        prism(X_DIRECTION, 49, 53, [rectangle([-24.74, 7.6], [-17.96, 22]), rectangle([-13.24, 7.6], [3.34, 22]), rectangle([7.74, 7.6], [21.64, 24])]),
+                        prism(Y_DIRECTION, -36, -32, [
+                                    rectangle([7.6, -43.4], [11.8, -33.8]), rectangle([7.6, -31.4], [13.7, -24.7]), rectangle([7.6, -20.4], [14.8, -4.7]),
+                                    rectangle([7.6, 0], [11.8, 9.7])
+                                ]),
+                        prism(Z_DIRECTION, 27, 30, mapArray([[-18, 17], [-14, 13], [18, 13], [22, 17], [-18, -23], [-14, -19], [18, -19], [22, -23]], at => circle(at, 3)))
+                    ]
+                ], millimeter);
+        const BOARD = [-0.1, -1.6];
+        const mounts = mapArray(grid([-47, 47], [-27.9, 27.9]), at => [at[0] + BOARD[0], at[1] + BOARD[1]]);
+        buildPiece(context, id + "standoffs", CHIP, [[prism(Z_DIRECTION, 1, 7.3, mapArray(mounts, at => circle(at, 5)))]], millimeter);
+        buildPiece(context, id + "screws", MEDIUM_GRAY, [[prism(Z_DIRECTION, 28, 31.1, mapArray([mounts[2], mounts[3]], at => circle(at, 5.5)))],
+                    [prism(Z_DIRECTION, 30, 32, mapArray([mounts[2], mounts[3]], at => hexagon(at, 2.5)))]], millimeter);
+        buildOrangePi5(context, id + "board");
+        movePort(context, id + "board", coordSystem(vector(BOARD[0], BOARD[1], 7) * millimeter, X_DIRECTION, Z_DIRECTION));
+    };

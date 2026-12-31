@@ -1,5 +1,6 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
+import type { Run } from "./file.ts";
 import type { Motion, Place } from "./motion.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 
@@ -51,6 +52,8 @@ export interface ScenePart {
     placed: Partial<Record<string, number[]>>;
     /** What moves it, in millimeters. Absent where nothing does. */
     place?: Place;
+    /** Only a belt's, chain's, cable's or spring's: the ids of the parts it goes around, in order. Absent where an older command published it. */
+    run?: Pick<Run, "type"> & { around: string[] };
 }
 
 /** What can be moved, and how far each pose moves it, by its id. */

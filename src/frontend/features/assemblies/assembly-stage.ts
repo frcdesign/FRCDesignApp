@@ -109,6 +109,8 @@ const TAG_WIDTH = 4;
 const RULER_END = 5;
 /** Too small to see, in millimeters or radians. */
 const NUDGE = 1e-2;
+/** How many times thicker what's traced is drawn. */
+const TRACED_GIRTH = 2;
 /** How many pixels across each point of a screenshot that knows its part is. */
 const SEEN_STEP = 2;
 
@@ -117,6 +119,8 @@ export interface Tint {
     color: string;
     /** Whether it's see-through, for what's in its place now to show. */
     isFaint: boolean;
+    /** Whether it's a cord to follow: drawn thicker than it is, and through what's in front of it. */
+    isTraced?: boolean;
 }
 
 export interface StageColors extends CubeColors, GuideColors {
@@ -141,6 +145,19 @@ export interface Shown {
     isTagging?: boolean;
     /** Those drawn in one color, unless they're selected. */
     tints?: ReadonlyMap<string, Tint>;
+    /** What it goes through over and over, in place of staying in its pose. */
+    playing?: Playing;
+    /** What the drawing is centered on, and so turns around, wherever all of it is fitted. The middle of what's fitted, without. */
+    centeredOn?: ReadonlySet<string>;
+}
+
+export interface Playing {
+    /** How far each driver is at each stop, by its id. It goes evenly from one to the next, slowing only at the ends. */
+    stops: readonly Moved[];
+    /** From the first stop to the last. */
+    seconds: number;
+    /** Whether it starts over from the first, rather than coming back the way it went. */
+    isOneWay?: boolean;
 }
 
 export type Moved = Readonly<Record<string, number>>;
@@ -475,22 +492,29 @@ export class AssemblyStage {
                     child instanceof LineSegments ? edge : face;
                 // A see-through face would show where its decals lie
                 child.visible = !child.userData.isDecal || face === material;
+                child.renderOrder = !isSelected && tint?.isTraced ? 1 : 0;
             }
         }
         // Meshes still come while someone drags
-        if (!this.drag?.isMoving) this.goTo(this.goalOf(shown), !before);
+        if (shown.playing) {
+            if (shown.playing !== before?.playing) this.play(shown.playing);
+        } else if (!this.drag?.isMoving) {
+            this.goTo(this.goalOf(shown), !before);
+        }
         this.handles.show(this.handlesOn(shown));
         this.queue();
     }
 
-    private tintedAs({ color, isFaint }: Tint) {
-        const key = `${color} ${isFaint}`;
+    private tintedAs({ color, isFaint, isTraced = false }: Tint) {
+        const key = `${color} ${isFaint} ${isTraced}`;
         const found = this.tinted.get(key);
         if (found) return found;
         const look = {
             color: threeColor(color),
-            transparent: isFaint,
-            depthWrite: !isFaint
+            // What's traced is drawn with what's see-through, after the rest
+            transparent: isFaint || isTraced,
+            depthWrite: !isFaint,
+            depthTest: !isTraced
         };
         const made: [MeshStandardMaterial, LineBasicMaterial] = [
             new MeshStandardMaterial({
@@ -525,12 +549,12 @@ export class AssemblyStage {
     }
 
     /** A handle for each way that everything picked moves together. */
-    private handlesOn({ selected, isFixed }: Shown): Handle[] {
+    private handlesOn({ selected, isFixed, playing }: Shown): Handle[] {
         const { motion, mechanism, position } = this;
         const picked = this.parts.filter(
             ({ part, object }) => object.visible && selected.has(part.id)
         );
-        if (!motion || isFixed || picked.length === 0) return [];
+        if (!motion || isFixed || playing || picked.length === 0) return [];
         const [first, ...others] = picked.map(({ part }) =>
             part.place ? mechanism.driversOf(part.place) : []
         );
@@ -757,26 +781,44 @@ export class AssemblyStage {
     /** Fits what's shown, or some of it, to the canvas, turning to a view if it's given one. */
     fit(isAnimated = true, { only, from, covered = 0 }: Fit = {}): void {
         const around = new Box3();
+        const center = new Box3();
+        const { mechanism, shown } = this;
+        const centeredOn = shown?.centeredOn ?? new Set<string>();
+        // Where it's going, when it's on its way to another pose, or everywhere it plays through
+        const positions = shown?.playing?.stops.map(
+            (amounts) => mechanism.moveTo(amounts).position
+        ) ?? [this.goal];
         for (const placed of this.parts) {
             const { part, object, bodies } = placed;
             if (!object.visible || (only && !only.has(part.id))) continue;
-            // Where it's going, when it's on its way to another pose
-            const places = this.placesOf(placed, this.goal);
-            for (const [i, place] of places.entries()) {
-                for (const { geometry } of bodies[i].children as Mesh[]) {
-                    geometry.computeBoundingBox();
-                    around.union(
-                        geometry.boundingBox!.clone().applyMatrix4(place)
-                    );
+            for (const position of positions) {
+                const places = this.placesOf(placed, position);
+                for (const [i, place] of places.entries()) {
+                    for (const { geometry } of bodies[i].children as Mesh[]) {
+                        geometry.computeBoundingBox();
+                        const box = geometry
+                            .boundingBox!.clone()
+                            .applyMatrix4(place);
+                        around.union(box);
+                        if (centeredOn.has(part.id)) center.union(box);
+                    }
                 }
             }
         }
         if (around.isEmpty()) return;
         if (!only) around.union(this.guides.bounds());
-        const target = around.getCenter(new Vector3());
+        const isWhole = !only || [...centeredOn].every((id) => only.has(id));
+        const target = (
+            isWhole && !center.isEmpty() ? center : around
+        ).getCenter(new Vector3());
         const direction = from ? new Vector3(...from) : this.direction();
         const { right, up } = axesOf(direction);
-        const size = around.getSize(new Vector3());
+        // As far each way as the side that goes furthest
+        const size = around.max
+            .clone()
+            .sub(target)
+            .max(target.clone().sub(around.min))
+            .multiplyScalar(2);
         const reach = (axis: Vector3) =>
             Math.abs(axis.x) * size.x +
             Math.abs(axis.y) * size.y +
@@ -958,13 +1000,45 @@ export class AssemblyStage {
             ).entries()) {
                 const { position, quaternion, scale } = placed.bodies[i];
                 place.decompose(position, quaternion, scale);
+                if (this.shown?.tints?.get(placed.part.id)?.isTraced) {
+                    // A cord's pieces are each along X
+                    scale.y *= TRACED_GIRTH;
+                    scale.z *= TRACED_GIRTH;
+                }
             }
         }
         this.queue();
     }
 
+    /** How far each driver now is, by its id, even on its way somewhere. */
+    moved(): Moved {
+        return this.mechanism.drivenIn(this.position);
+    }
+
+    /** Goes to the first stop, then through them all until something else is shown. */
+    private play({ stops, seconds, isOneWay }: Playing): void {
+        const { mechanism } = this;
+        cancelAnimationFrame(this.moving);
+        this.goal = mechanism.moveTo(stops[0], this.position).position;
+        this.move(() => {
+            const start = performance.now();
+            const next = () => {
+                const passes = (performance.now() - start) / 1000 / seconds;
+                const part = passes % 1;
+                const isBack = !isOneWay && Math.floor(passes) % 2 === 1;
+                const amounts = amountsAt(
+                    stops,
+                    eased(isBack ? 1 - part : part)
+                );
+                this.place(mechanism.moveTo(amounts, this.position).position);
+                this.moving = requestAnimationFrame(next);
+            };
+            next();
+        });
+    }
+
     /** Moves everything to where it's going, the way it would go there. */
-    private move(): void {
+    private move(onThere?: () => void): void {
         const { mechanism, goal } = this;
         const from = mechanism.drivenIn(this.position);
         const to = mechanism.drivenIn(goal);
@@ -984,7 +1058,8 @@ export class AssemblyStage {
                 // They're put on what's picked where it ends up
                 if (part === 1) this.handles.show(this.handlesOn(this.shown!));
             },
-            (id) => (this.moving = id)
+            (id) => (this.moving = id),
+            onThere
         );
     }
 
@@ -1062,7 +1137,7 @@ export class AssemblyStage {
     }
 
     private takePart(event: PointerEvent): void {
-        if (!this.motion || this.shown?.isFixed) return;
+        if (!this.motion || this.shown?.isFixed || this.shown?.playing) return;
         if (this.cubeView(event)) return;
         const hit = this.hitAt(event.offsetX, event.offsetY);
         const place = this.parts.find(({ part }) => part.id === hit?.id)?.part
@@ -1354,16 +1429,39 @@ function axesOf(direction: Vector3): { right: Vector3; up: Vector3 } {
     return { right, up: new Vector3().crossVectors(from, right) };
 }
 
+/** Slow at both ends, from 0 to 1. */
+function eased(part: number): number {
+    return part * part * (3 - 2 * part);
+}
+
+/** How far each driver is some of the way, from 0 to 1, through the stops. */
+function amountsAt(stops: readonly Moved[], part: number): Moved {
+    const along = part * (stops.length - 1);
+    const i = Math.min(Math.floor(along), stops.length - 2);
+    // One stop is held
+    if (i < 0) return stops[0];
+    const [from, to] = [stops[i], stops[i + 1]];
+    const ids = new Set([...Object.keys(from), ...Object.keys(to)]);
+    return Object.fromEntries(
+        [...ids].map((id) => {
+            const [a, b] = [from[id] ?? 0, to[id] ?? 0];
+            return [id, a + (b - a) * (along - i)];
+        })
+    );
+}
+
 /** Runs `step` from 0 to 1, easing out. Each frame's id goes to `onFrame`, to cancel it by. */
 function animate(
     step: (part: number) => void,
-    onFrame: (id: number) => void
+    onFrame: (id: number) => void,
+    onDone?: () => void
 ): number {
     const start = performance.now();
     const next = () => {
         const part = Math.min(1, (performance.now() - start) / MOVE_MS);
         step(1 - (1 - part) ** 3);
         if (part < 1) onFrame(requestAnimationFrame(next));
+        else onDone?.();
     };
     return requestAnimationFrame(next);
 }

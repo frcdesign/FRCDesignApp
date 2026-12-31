@@ -1,0 +1,652 @@
+{
+    "format": 1,
+    "name": "Barge",
+    "units": "in",
+    "parts": {
+        "Blue Post": {
+            "assembly": "../2022/Truss 5 Ft.assembly.json",
+            "at": [-168.75, 0, 1.685],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Blue Corner": {
+            "assembly": "../2022/Truss Corner.assembly.json",
+            "at": [-168.75, 0, 68.055]
+        },
+        "Blue Base": {
+            "shape": "box",
+            "size": [12.5, 72, 1.4],
+            "color": "#22252a",
+            "at": [-168.75, 0, 0.125],
+            "gamePiece": true
+        },
+        "Middle Post": {
+            "assembly": "../2022/Truss 5 Ft.assembly.json",
+            "at": [0, 0, 1.685],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Middle Corner": {
+            "assembly": "../2022/Truss Corner.assembly.json",
+            "at": [0, 0, 68.055]
+        },
+        "Middle Base": {
+            "shape": "box",
+            "size": [24, 24, 1.4],
+            "color": "#22252a",
+            "at": [0, 0, 0.125],
+            "gamePiece": true
+        },
+        "Red Post": {
+            "assembly": "../2022/Truss 5 Ft.assembly.json",
+            "at": [168.75, 0, 1.685],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Red Corner": {
+            "assembly": "../2022/Truss Corner.assembly.json",
+            "at": [168.75, 0, 68.055]
+        },
+        "Red Base": {
+            "shape": "box",
+            "size": [12.5, 72, 1.4],
+            "color": "#22252a",
+            "at": [168.75, 0, 0.125],
+            "gamePiece": true
+        },
+        "Red Beam 1": {
+            "assembly": "../2022/Truss 4 Ft.assembly.json",
+            "at": [6.38, 0, 68.055]
+        },
+        "Red Beam 2": {
+            "assembly": "../2022/Truss 5 Ft.assembly.json",
+            "at": [54.38, 0, 68.055]
+        },
+        "Red Beam 3": {
+            "assembly": "../2022/Truss 4 Ft.assembly.json",
+            "at": [114.38, 0, 68.055]
+        },
+        "Red Deep Cage 1": {
+            "assembly": "Red Cage.assembly.json",
+            "at": [41.44, 0, 3.125]
+        },
+        "Red Deep Cage 1 Chain": {
+            "shape": "cylinder",
+            "diameter": 0.6,
+            "length": 32.2,
+            "color": "#c3c8cf",
+            "at": [41.44, 0, 29.425],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Red Rib 1A": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [6.4, 64.0],
+                [12.25, 67.1],
+                [15.8, 70.7],
+                [18.6, 74.2],
+                [20.4, 78.1],
+                [21.3, 81.9],
+                [21.5, 88.5],
+                [18.5, 88.5],
+                [18.5, 84.4],
+                [17.4, 79],
+                [14.6, 74.8],
+                [10.6, 71.9],
+                [6.4, 71.05]
+            ],
+            "color": "#b3282d",
+            "at": [39.99, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Red Rib 1B": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [-6.4, 71.05],
+                [-10.6, 71.9],
+                [-14.6, 74.8],
+                [-17.4, 79],
+                [-18.5, 84.4],
+                [-18.5, 88.5],
+                [-21.5, 88.5],
+                [-21.3, 81.9],
+                [-20.4, 78.1],
+                [-18.6, 74.2],
+                [-15.8, 70.7],
+                [-12.25, 67.1],
+                [-6.4, 64.0]
+            ],
+            "color": "#b3282d",
+            "at": [39.99, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Red Shallow Cage": {
+            "assembly": "Red Cage.assembly.json",
+            "at": [84.38, 0, 30.125]
+        },
+        "Red Shallow Cage Chain": {
+            "shape": "cylinder",
+            "diameter": 0.6,
+            "length": 5.2,
+            "color": "#c3c8cf",
+            "at": [84.38, 0, 56.425],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Red Rib 2A": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [6.4, 64.0],
+                [12.25, 67.1],
+                [15.8, 70.7],
+                [18.6, 74.2],
+                [20.4, 78.1],
+                [21.3, 81.9],
+                [21.5, 88.5],
+                [18.5, 88.5],
+                [18.5, 84.4],
+                [17.4, 79],
+                [14.6, 74.8],
+                [10.6, 71.9],
+                [6.4, 71.05]
+            ],
+            "color": "#b3282d",
+            "at": [82.93, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Red Rib 2B": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [-6.4, 71.05],
+                [-10.6, 71.9],
+                [-14.6, 74.8],
+                [-17.4, 79],
+                [-18.5, 84.4],
+                [-18.5, 88.5],
+                [-21.5, 88.5],
+                [-21.3, 81.9],
+                [-20.4, 78.1],
+                [-18.6, 74.2],
+                [-15.8, 70.7],
+                [-12.25, 67.1],
+                [-6.4, 64.0]
+            ],
+            "color": "#b3282d",
+            "at": [82.93, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Red Deep Cage 2": {
+            "assembly": "Red Cage.assembly.json",
+            "at": [127.31, 0, 3.125]
+        },
+        "Red Deep Cage 2 Chain": {
+            "shape": "cylinder",
+            "diameter": 0.6,
+            "length": 32.2,
+            "color": "#c3c8cf",
+            "at": [127.31, 0, 29.425],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Red Rib 3A": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [6.4, 64.0],
+                [12.25, 67.1],
+                [15.8, 70.7],
+                [18.6, 74.2],
+                [20.4, 78.1],
+                [21.3, 81.9],
+                [21.5, 88.5],
+                [18.5, 88.5],
+                [18.5, 84.4],
+                [17.4, 79],
+                [14.6, 74.8],
+                [10.6, 71.9],
+                [6.4, 71.05]
+            ],
+            "color": "#b3282d",
+            "at": [125.86, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Red Rib 3B": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [-6.4, 71.05],
+                [-10.6, 71.9],
+                [-14.6, 74.8],
+                [-17.4, 79],
+                [-18.5, 84.4],
+                [-18.5, 88.5],
+                [-21.5, 88.5],
+                [-21.3, 81.9],
+                [-20.4, 78.1],
+                [-18.6, 74.2],
+                [-15.8, 70.7],
+                [-12.25, 67.1],
+                [-6.4, 64.0]
+            ],
+            "color": "#b3282d",
+            "at": [125.86, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Red Net 1": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [78.5, -16.888, 83.272],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.761981, 0.647599],
+            "gamePiece": true
+        },
+        "Red Net 2": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [78.5, -11.009, 78.389],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.496724, 0.867908],
+            "gamePiece": true
+        },
+        "Red Net 3": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [78.5, -3.821, 75.794],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.172408, 0.985026],
+            "gamePiece": true
+        },
+        "Red Net 4": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [78.5, 3.821, 75.794],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -0.172408, 0.985026],
+            "gamePiece": true
+        },
+        "Red Net 5": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [78.5, 11.009, 78.389],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -0.496724, 0.867908],
+            "gamePiece": true
+        },
+        "Red Net 6": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [78.5, 16.888, 83.272],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -0.761981, 0.647599],
+            "gamePiece": true
+        },
+        "Red Net Edge A": {
+            "shape": "cylinder",
+            "diameter": 1.16,
+            "length": 148.1,
+            "color": "#55595f",
+            "at": [5.4, 20, 87.555],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 74],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [0, 1, 0]
+                }
+            }
+        },
+        "Red Net Edge B": {
+            "shape": "cylinder",
+            "diameter": 1.16,
+            "length": 148.1,
+            "color": "#55595f",
+            "at": [5.4, -20, 87.555],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 74],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [0, 1, 0]
+                }
+            }
+        },
+        "Red Backboard": {
+            "shape": "box",
+            "size": [0.25, 44, 26.8],
+            "color": "#b9e3e6",
+            "at": [6.6, 0, 74.225],
+            "gamePiece": true,
+            "material": "polycarbonate"
+        },
+        "Red End Board": {
+            "shape": "box",
+            "size": [0.25, 44, 14.8],
+            "color": "#b9e3e6",
+            "at": [152.9, 0, 74.225],
+            "gamePiece": true,
+            "material": "polycarbonate"
+        },
+        "Blue Beam 1": {
+            "assembly": "../2022/Truss 4 Ft.assembly.json",
+            "at": [-54.38, 0, 68.055]
+        },
+        "Blue Beam 2": {
+            "assembly": "../2022/Truss 5 Ft.assembly.json",
+            "at": [-114.38, 0, 68.055]
+        },
+        "Blue Beam 3": {
+            "assembly": "../2022/Truss 4 Ft.assembly.json",
+            "at": [-162.38, 0, 68.055]
+        },
+        "Blue Deep Cage 1": {
+            "assembly": "Blue Cage.assembly.json",
+            "at": [-41.44, 0, 3.125]
+        },
+        "Blue Deep Cage 1 Chain": {
+            "shape": "cylinder",
+            "diameter": 0.6,
+            "length": 32.2,
+            "color": "#c3c8cf",
+            "at": [-41.44, 0, 29.425],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Blue Rib 1A": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [6.4, 64.0],
+                [12.25, 67.1],
+                [15.8, 70.7],
+                [18.6, 74.2],
+                [20.4, 78.1],
+                [21.3, 81.9],
+                [21.5, 88.5],
+                [18.5, 88.5],
+                [18.5, 84.4],
+                [17.4, 79],
+                [14.6, 74.8],
+                [10.6, 71.9],
+                [6.4, 71.05]
+            ],
+            "color": "#20489c",
+            "at": [-40.49, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Blue Rib 1B": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [-6.4, 71.05],
+                [-10.6, 71.9],
+                [-14.6, 74.8],
+                [-17.4, 79],
+                [-18.5, 84.4],
+                [-18.5, 88.5],
+                [-21.5, 88.5],
+                [-21.3, 81.9],
+                [-20.4, 78.1],
+                [-18.6, 74.2],
+                [-15.8, 70.7],
+                [-12.25, 67.1],
+                [-6.4, 64.0]
+            ],
+            "color": "#20489c",
+            "at": [-40.49, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Blue Shallow Cage": {
+            "assembly": "Blue Cage.assembly.json",
+            "at": [-84.38, 0, 30.125]
+        },
+        "Blue Shallow Cage Chain": {
+            "shape": "cylinder",
+            "diameter": 0.6,
+            "length": 5.2,
+            "color": "#c3c8cf",
+            "at": [-84.38, 0, 56.425],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Blue Rib 2A": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [6.4, 64.0],
+                [12.25, 67.1],
+                [15.8, 70.7],
+                [18.6, 74.2],
+                [20.4, 78.1],
+                [21.3, 81.9],
+                [21.5, 88.5],
+                [18.5, 88.5],
+                [18.5, 84.4],
+                [17.4, 79],
+                [14.6, 74.8],
+                [10.6, 71.9],
+                [6.4, 71.05]
+            ],
+            "color": "#20489c",
+            "at": [-83.43, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Blue Rib 2B": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [-6.4, 71.05],
+                [-10.6, 71.9],
+                [-14.6, 74.8],
+                [-17.4, 79],
+                [-18.5, 84.4],
+                [-18.5, 88.5],
+                [-21.5, 88.5],
+                [-21.3, 81.9],
+                [-20.4, 78.1],
+                [-18.6, 74.2],
+                [-15.8, 70.7],
+                [-12.25, 67.1],
+                [-6.4, 64.0]
+            ],
+            "color": "#20489c",
+            "at": [-83.43, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Blue Deep Cage 2": {
+            "assembly": "Blue Cage.assembly.json",
+            "at": [-127.31, 0, 3.125]
+        },
+        "Blue Deep Cage 2 Chain": {
+            "shape": "cylinder",
+            "diameter": 0.6,
+            "length": 32.2,
+            "color": "#c3c8cf",
+            "at": [-127.31, 0, 29.425],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Blue Rib 3A": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [6.4, 64.0],
+                [12.25, 67.1],
+                [15.8, 70.7],
+                [18.6, 74.2],
+                [20.4, 78.1],
+                [21.3, 81.9],
+                [21.5, 88.5],
+                [18.5, 88.5],
+                [18.5, 84.4],
+                [17.4, 79],
+                [14.6, 74.8],
+                [10.6, 71.9],
+                [6.4, 71.05]
+            ],
+            "color": "#20489c",
+            "at": [-126.36, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Blue Rib 3B": {
+            "shape": "plate",
+            "thickness": 0.5,
+            "outline": [
+                [-6.4, 71.05],
+                [-10.6, 71.9],
+                [-14.6, 74.8],
+                [-17.4, 79],
+                [-18.5, 84.4],
+                [-18.5, 88.5],
+                [-21.5, 88.5],
+                [-21.3, 81.9],
+                [-20.4, 78.1],
+                [-18.6, 74.2],
+                [-15.8, 70.7],
+                [-12.25, 67.1],
+                [-6.4, 64.0]
+            ],
+            "color": "#20489c",
+            "at": [-126.36, 0, 0.125],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Blue Net 1": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [-78.5, -16.888, 83.272],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.761981, 0.647599],
+            "gamePiece": true
+        },
+        "Blue Net 2": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [-78.5, -11.009, 78.389],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.496724, 0.867908],
+            "gamePiece": true
+        },
+        "Blue Net 3": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [-78.5, -3.821, 75.794],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, 0.172408, 0.985026],
+            "gamePiece": true
+        },
+        "Blue Net 4": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [-78.5, 3.821, 75.794],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -0.172408, 0.985026],
+            "gamePiece": true
+        },
+        "Blue Net 5": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [-78.5, 11.009, 78.389],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -0.496724, 0.867908],
+            "gamePiece": true
+        },
+        "Blue Net 6": {
+            "shape": "box",
+            "size": [144, 7.708, 0.1],
+            "material": "polycarbonate",
+            "at": [-78.5, 16.888, 83.272],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -0.761981, 0.647599],
+            "gamePiece": true
+        },
+        "Blue Net Edge A": {
+            "shape": "cylinder",
+            "diameter": 1.16,
+            "length": 148.1,
+            "color": "#55595f",
+            "at": [-5.4, 20, 87.555],
+            "zAxis": [-1.0, 0.0, 0.0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 74],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [0, 1, 0]
+                }
+            }
+        },
+        "Blue Net Edge B": {
+            "shape": "cylinder",
+            "diameter": 1.16,
+            "length": 148.1,
+            "color": "#55595f",
+            "at": [-5.4, -20, 87.555],
+            "zAxis": [-1.0, 0.0, 0.0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 74],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [0, 1, 0]
+                }
+            }
+        },
+        "Blue Backboard": {
+            "shape": "box",
+            "size": [0.25, 44, 26.8],
+            "color": "#b9e3e6",
+            "at": [-6.6, 0, 74.225],
+            "gamePiece": true,
+            "material": "polycarbonate"
+        },
+        "Blue End Board": {
+            "shape": "box",
+            "size": [0.25, 44, 14.8],
+            "color": "#b9e3e6",
+            "at": [-152.9, 0, 74.225],
+            "gamePiece": true,
+            "material": "polycarbonate"
+        }
+    }
+}

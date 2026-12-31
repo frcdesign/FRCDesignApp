@@ -112,7 +112,9 @@ describe("the mounting holes", () => {
         ["THRIFTY_PULSAR", { "#10-32": 4, "M4x0.7": 4 }],
         ["FALCON_500_V3", { "#10-32": 6 }],
         ["NEO", { "#10-32": 4 }],
-        ["NEO_550", { "M3x0.5": 4 }]
+        ["NEO_550", { "M3x0.5": 4 }],
+        ["MINION", { "#10-32": 5, "M3x0.5": 2, "M4x0.7": 2 }],
+        ["RS_775", { "M4x0.7": 2 }]
     ])("of a %s are tapped", (motor, holes) => {
         expect(Object.fromEntries(measure({ motor }).holes)).toEqual(holes);
     });

@@ -8,7 +8,7 @@ import {
 } from "@testing-library/react";
 import { OrthographicCamera } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import type {
@@ -37,6 +37,7 @@ import {
 import { AssemblyViewer } from "./assembly-viewer";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import { type Drawn, findTagged, geometryAt } from "../tagged-geometry";
+import { playRigging } from "../views";
 import { DrawingEditor } from "./drawing-editor";
 import { MeasureWindow } from "./measure-window";
 
@@ -59,9 +60,13 @@ function show(
     findings: Finding[] | undefined,
     comments?: CommentStore,
     rest?: Partial<
-        Pick<AssemblyScene, "limits" | "poses" | "motion" | "startingPose">
+        Pick<
+            AssemblyScene,
+            "limits" | "poses" | "motion" | "startingPose" | "parts"
+        >
     >,
-    team?: Pick<Report, "off" | "guides">
+    team?: Pick<Report, "off" | "guides">,
+    isChecked?: boolean
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
@@ -131,6 +136,7 @@ function show(
             onOpen={onOpen}
             renderMethods={(topic) => <p>Methods on {topic}</p>}
             comments={comments}
+            isChecked={isChecked}
         />
     );
     return onOpen;
@@ -556,6 +562,37 @@ it("comments on what's picked, with no screenshot", async () => {
     expect(await screen.findByText("No comments yet")).toBeDefined();
 });
 
+it("sends a comment on Enter, and closes it on Escape or a Backspace with nothing written", async () => {
+    const add = vi.fn(() => Promise.resolve());
+    show([], {
+        comments: [],
+        add,
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    expand("Arm");
+    const prompt = "What do you want to change or ask?";
+    for (const key of ["Escape", "Backspace"]) {
+        await choose("Screws", "Comment");
+        const input = screen.getByPlaceholderText(prompt);
+        fireEvent.keyDown(input, { key: "Enter" });
+        fireEvent.keyDown(input, { key: "Backspace", repeat: true });
+        expect(screen.getByText("New comment")).toBeDefined();
+        fireEvent.keyDown(input, { key });
+        expect(screen.queryByText("New comment")).toBeNull();
+    }
+    await choose("Screws", "Comment");
+    const input = screen.getByPlaceholderText(prompt);
+    fireEvent.change(input, { target: { value: "Use longer ones" } });
+    fireEvent.keyDown(input, { key: "Backspace" });
+    fireEvent.keyDown(input, { key: "Enter", shiftKey: true });
+    expect(add).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(add).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByText("New comment")).toBeNull());
+});
+
 /** 100 by 100 pixels: a part on its left half, and another on its right. */
 const screenshot: Screenshot = {
     picture: document.createElement("canvas"),
@@ -799,6 +836,14 @@ it("shows a comment's parts and replies, and resolves it", async () => {
     expect(screen.getByText("Ada's AI")).toBeDefined();
     expect(screen.getByText("AI")).toBeDefined();
     expect(screen.getByText("WCP-0253")).toBeDefined();
+
+    const input = screen.getByPlaceholderText("Reply");
+    fireEvent.change(input, { target: { value: "All of them" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    await waitFor(() =>
+        expect(reply).toHaveBeenCalledWith(comment, { text: "All of them" })
+    );
+    await waitFor(() => expect(input).toHaveProperty("value", ""));
 
     fireEvent.click(screen.getByText("Resolve"));
     await waitFor(() =>
@@ -1288,4 +1333,93 @@ it("turns with one finger after another's lifting was never reported", () => {
     forgetFingers(controls);
     press(3);
     expect(stateOf()).toBe(turning);
+});
+
+it("has no tabs where there are only instances, whichever was open before", () => {
+    sessionStorage.setItem("assembly-viewer-tab", JSON.stringify("comments"));
+    show([], undefined, undefined, undefined, false);
+    expect(screen.queryByText("Instances")).toBeNull();
+    expect(row("Arm")).toBeDefined();
+});
+
+describe("the rigging view", () => {
+    const held = (joint: number | undefined, z: number) => ({
+        joint,
+        at: { x: [0, 1, 0], y: [0, 0, 1], z: [1, 0, 0], origin: [0, 0, z] }
+    });
+    const slide = { type: "slide", units: "in" } as const;
+    /** A cord from the plate over a pulley on a stage that slides on an arm that turns. */
+    const rigged = {
+        motion: {
+            movers: [
+                { id: "Pivot", type: "turn", units: "in", range: [0, 90] },
+                { id: "Lift/Stage", ...slide, range: [0, 10] }
+            ],
+            joints: [
+                { mover: 0, origin: [0, 0, 0], axis: [1, 0, 0] },
+                { mover: 1, parent: 0, origin: [0, 0, 0], axis: [0, 0, 1] }
+            ],
+            linkages: [],
+            poses: { start: {} }
+        },
+        parts: [
+            ["Plate", undefined],
+            ["Winch", held(0, 0)],
+            ["Pulley", held(1, 100)],
+            ["Loose", undefined]
+        ]
+            .map(([id, place]) => ({
+                id,
+                entry: id,
+                category: "cots",
+                model: 0,
+                placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] },
+                place
+            }))
+            .concat([
+                {
+                    id: "Cord",
+                    entry: "Cord",
+                    category: "cots",
+                    model: 1,
+                    placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] },
+                    place: {
+                        rope: [held(0, 0), held(1, 100)],
+                        path: { wheels: [], diameter: 3 }
+                    },
+                    run: { type: "cable", around: ["Winch", "Pulley"] }
+                } as never
+            ])
+    } as unknown as Pick<AssemblyScene, "motion" | "parts">;
+
+    it("follows a cord through what it goes around, with the rest hidden", () => {
+        show([], undefined, rigged);
+        fireEvent.click(screen.getByText("Rigging"));
+        // Only the pivot and the stage carry it
+        const stage = screen.getByText("Stage");
+        expect(screen.getByText("Pivot")).toBeDefined();
+        const eye = (label: string) =>
+            within(row(label)).getAllByRole("button").at(-1)!;
+        expect(eye("Loose").dataset.hidden).toBe("true");
+        expect(eye("Pulley").dataset.hidden).toBeUndefined();
+
+        fireEvent.click(stage);
+        expect(isPicked("Pulley")).toBe(true);
+        fireEvent.click(screen.getByText("Everything"));
+        expect(eye("Loose").dataset.hidden).toBeUndefined();
+        expect(screen.queryByText("Stage")).toBeNull();
+    });
+
+    it("plays what moves the pulleys apart, and leaves the rest where it is", () => {
+        const played = playRigging(rigged as AssemblyScene, { Pivot: 45 });
+        expect(played?.stops).toEqual([
+            { Pivot: 45, "Lift/Stage": 0 },
+            { Pivot: 45, "Lift/Stage": 10 }
+        ]);
+    });
+
+    it("isn't offered where there's no cord", () => {
+        show([]);
+        expect(screen.queryByText("Rigging")).toBeNull();
+    });
 });

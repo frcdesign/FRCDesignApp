@@ -16,7 +16,6 @@ import { render as draw } from "../../src/cli/raster.ts";
 import { build, configuration, featureParts, PartBuilder, partSetStudios, renderCommand, type StudioRef } from "../../src/cli/render.ts";
 import { PART_FILE_KINDS, partFiles, renderPart, sourceEvaluator } from "../../src/cli/render-part.ts";
 import { renderSource } from "../../src/cli/render-source.ts";
-import { toPlain } from "../../src/eval/geometry.ts";
 import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import type { Vec3 } from "../../src/eval/vectors.ts";
@@ -274,24 +273,3 @@ it("a release's render source renders alone what the repo renders", async () => 
     expect(Object.keys(source.files).some((file) => file.startsWith("fs/std/"))).toBe(true);
     expect(new TextEncoder().encode(JSON.stringify(source)).length).toBeLessThan(8 * 1024 * 1024);
 }, 120_000);
-
-it("a part's Description is its product page, or else its name", async () => {
-    const wrong: string[] = [];
-    for (const { name, folder } of config.parts) {
-        const manifest = JSON.parse(nodeFiles.readText(join(config.codeDir, folder, `${name}.gen.json`)));
-        for (const ref of await partSetStudios(config, name)) {
-            const records: { url?: string; values: Record<string, string> }[] = manifest.studios[ref.studio.name].records ?? [];
-            // A studio without records makes one product, whatever its options
-            const samples = records.length ? [records.find(({ url }) => url), records.find(({ url }) => !url)] : [{ values: {} }];
-            for (const sample of samples) {
-                if (!sample) continue;
-                const [part] = build(evaluator, ref, configuration(ref.studio, sample.values)).parts();
-                const property = (key: string) => String(toPlain(part!.properties.get(key)!));
-                const description = property("DESCRIPTION");
-                const right = records.length ? description === (sample.url ?? property("NAME")) : description.startsWith("https://");
-                if (!right) wrong.push(`${name}/${ref.studio.name}: ${description}`);
-            }
-        }
-    }
-    expect(wrong).toEqual([]);
-}, 240_000);

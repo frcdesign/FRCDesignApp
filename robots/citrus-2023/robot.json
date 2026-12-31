@@ -118,7 +118,8 @@
                 "String",
                 "Return String"
             ],
-            "picture": "three-nested-stages-from-plain-2x1.jpg"
+            "view": "rigging",
+            "picture": "three-nested-stages-from-plain-2x1.webp"
         },
         {
             "id": "wide-rollers-that-turn-on-bearings",

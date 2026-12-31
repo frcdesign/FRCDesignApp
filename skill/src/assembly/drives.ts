@@ -8,6 +8,7 @@ import { type Driven, loadText, type Power, travelOf } from "./power.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
 import { pitchesIn } from "./runs.ts";
 import { isShaft, turnedBy } from "./shaft-slide.ts";
+import { HXL } from "./strength.ts";
 import { length, type World } from "./world.ts";
 
 /** An arm that takes this much to hold level is a big one, in newton meters: about 45 in lb. */
@@ -298,8 +299,8 @@ export function checkJackshafts(
                 check: "thin-jackshaft",
                 severity: "consideration",
                 parts: [id, ...ends],
-                message: `${labelOf(id)} is thin for how far it carries the load.`,
-                fix: `Consider a larger tube shaft, or moving them closer together. It's ${length(apart, assembly.file.units)} between ${listed(ends)}.`
+                message: `${labelOf(id)} could twist, as it's thin for how far it carries the load.`,
+                fix: `Consider ${HXL}, or moving them closer together. It's ${length(apart, assembly.file.units)} between ${listed(ends)}.`
             });
         }
     }

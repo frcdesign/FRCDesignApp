@@ -17,6 +17,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Powerpole board
     Spacer
     Pinion

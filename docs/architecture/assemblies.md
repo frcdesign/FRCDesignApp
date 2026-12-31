@@ -53,6 +53,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   shape that can't be read is a box that's named in the answer, and one left out is named too.
 - A part or assembly that's in a STEP file many times is in it once, and is one file when it's imported.
   Importing the same export again gives the same file names, since other things refer to an assembly by its own.
+- A view of some of a robot, such as its rigging, is worked out from what its file says, and never set up for one robot. One
+  with nothing to show isn't offered.
 - Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
@@ -164,6 +166,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   guess. One that doesn't fit stays as it was drawn.
 - **A hex spacer is the one thing known by shape alone**, since nothing else is a plain round with a hex through it, and CAD
   names them by their length or not at all.
+- **What plays goes through amounts, as a pose does** (`Playing` in `assembly-stage.ts`), so anything that moves, from an
+  elevator to a climb, is played by the same code, and there's no video to keep up with the model.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks.
 - **A motor is checked by what it holds alone.** What holding something up takes is
