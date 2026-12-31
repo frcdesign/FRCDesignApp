@@ -1409,7 +1409,7 @@ describe("proven methods", () => {
         );
         // A library robot's opens with the parts it's about picked out
         expect(linkOf(/72 links \(FRC 1678, 2023\)/)).toContain(
-            "/aster/citrus-2023?assembly=Arm.assembly.json&parts=Base%2FChain"
+            "/aster/citrus-2023?assembly=Arm.assembly.json&parts=Base%2FLeft+Arm+Chain"
         );
         expect(linkOf(/How teams did it/)).toBe(
             "/aster/proven?topic=chain-tension"

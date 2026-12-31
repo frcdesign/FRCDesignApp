@@ -204,7 +204,7 @@ function withMotion(
         },
         placeIn: (place) => {
             if ("chain" in place) {
-                return { ...place, chain: bothIn(place.chain) };
+                return { ...place, chain: place.chain.map(heldIn) };
             }
             if ("strip" in place) {
                 return { ...place, strip: bothIn(place.strip) };

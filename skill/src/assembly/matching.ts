@@ -106,6 +106,9 @@ export class Matcher {
             .replace(/\([^()]*\d{3}[^()]*\)|\b\d{4,5}[A-Z]\d{2,4}\b/g, " ")
             .replace(/(\d)in\b/g, "$1")
             .replace(/\bx(?=\d)/gi, "x ")
+            // Onshape's own button and flat head screws
+            .replace(/\bsocket button head cap\b/gi, "button head")
+            .replace(/\bsocket countersunk head cap\b/gi, "flat head")
             .replace(/[()_",#']/g, " ")
             .split(/\s+/)
             .filter(

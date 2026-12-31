@@ -414,7 +414,7 @@ describe("a hosted robot", () => {
                 team: 1678,
                 readFromCadBy: "FRCDesignApp",
                 model: expect.stringContaining(
-                    `${APP}/aster/citrus-2022?assembly=Intake.assembly.json&parts=Frame%2FChain`
+                    `${APP}/aster/citrus-2022?assembly=Intake.assembly.json&parts=Frame%2FLeft+Chain`
                 ),
                 blueAlliance: "https://www.thebluealliance.com/team/1678/2022"
             })

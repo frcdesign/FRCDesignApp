@@ -586,6 +586,37 @@ it("comments on what's picked, with no screenshot", async () => {
     expect(await screen.findByText("No comments yet")).toBeDefined();
 });
 
+it("sends a comment on Enter, and closes it on Escape or a Backspace with nothing written", async () => {
+    const add = vi.fn(() => Promise.resolve());
+    show([], {
+        comments: [],
+        add,
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    expand("Arm");
+    const prompt = "What do you want to change or ask?";
+    for (const key of ["Escape", "Backspace"]) {
+        await choose("Screws", "Comment");
+        const input = screen.getByPlaceholderText(prompt);
+        fireEvent.keyDown(input, { key: "Enter" });
+        fireEvent.keyDown(input, { key: "Backspace", repeat: true });
+        expect(screen.getByText("New comment")).toBeDefined();
+        fireEvent.keyDown(input, { key });
+        expect(screen.queryByText("New comment")).toBeNull();
+    }
+    await choose("Screws", "Comment");
+    const input = screen.getByPlaceholderText(prompt);
+    fireEvent.change(input, { target: { value: "Use longer ones" } });
+    fireEvent.keyDown(input, { key: "Backspace" });
+    fireEvent.keyDown(input, { key: "Enter", shiftKey: true });
+    expect(add).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(add).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByText("New comment")).toBeNull());
+});
+
 /** 100 by 100 pixels: a part on its left half, and another on its right. */
 const screenshot: Screenshot = {
     picture: document.createElement("canvas"),
@@ -829,6 +860,14 @@ it("shows a comment's parts and replies, and resolves it", async () => {
     expect(screen.getByText("Ada's AI")).toBeDefined();
     expect(screen.getByText("AI")).toBeDefined();
     expect(screen.getByText("WCP-0253")).toBeDefined();
+
+    const input = screen.getByPlaceholderText("Reply");
+    fireEvent.change(input, { target: { value: "All of them" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    await waitFor(() =>
+        expect(reply).toHaveBeenCalledWith(comment, { text: "All of them" })
+    );
+    await waitFor(() => expect(input).toHaveProperty("value", ""));
 
     fireEvent.click(screen.getByText("Resolve"));
     await waitFor(() =>
@@ -1401,6 +1440,25 @@ describe("the rigging view", () => {
             { Pivot: 45, "Lift/Stage": 0 },
             { Pivot: 45, "Lift/Stage": 10 }
         ]);
+        expect(played?.seconds).toBe(2.5);
+    });
+
+    it("plays slowly enough to follow what spins", () => {
+        const { motion } = rigged;
+        const spool = {
+            id: "Spool",
+            type: "turn",
+            units: "in",
+            follows: { mover: 1, ratio: 270 }
+        } as const;
+        const played = playRigging(
+            {
+                ...rigged,
+                motion: { ...motion!, movers: [...motion!.movers, spool] }
+            } as AssemblyScene,
+            {}
+        );
+        expect(played?.seconds).toBe(5);
     });
 
     it("isn't offered where there's no cord", () => {

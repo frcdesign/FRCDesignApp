@@ -10,7 +10,6 @@ import {
     NavLink,
     Stack,
     Text,
-    Textarea,
     Tooltip
 } from "@mantine/core";
 import { GitBranchIcon, LinkBreakIcon } from "@phosphor-icons/react";
@@ -36,6 +35,7 @@ import { tagName } from "../tag-name";
 import { commentTypeName } from "../comment-type-name";
 import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
+import { CommentInput } from "./comment-input";
 import { ViewerMenu } from "./viewer-menu";
 
 interface CommentsListProps {
@@ -151,6 +151,7 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                         comment={comment}
                         onShowParts={onShowParts}
                         versions={versions}
+                        onClose={() => onShow(undefined)}
                     />
                 )}
             </div>
@@ -183,6 +184,8 @@ interface ThreadProps extends Pick<
     "store" | "parts" | "onShowParts" | "versions"
 > {
     comment: PlacedComment;
+    /** Absent where it's always open. */
+    onClose?: () => void;
 }
 
 /** When a comment was last written on, after its author where that's an AI. */
@@ -194,7 +197,7 @@ function whenSaid({ messages }: PlacedComment): string {
 
 /** A comment's picture and replies, and a box for another. */
 export function Thread(props: ThreadProps): ReactNode {
-    const { store, parts, comment, onShowParts, versions } = props;
+    const { store, parts, comment, onShowParts, versions, onClose } = props;
     const [text, setText] = useState("");
     const [isSending, setIsSending] = useState(false);
     const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -307,13 +310,15 @@ export function Thread(props: ThreadProps): ReactNode {
                         {m.assemblyViewerNotHeard()}
                     </Text>
                 )}
-            <Textarea
+            <CommentInput
                 ref={inputRef}
-                autosize
-                maxRows={6}
                 placeholder={m.assemblyViewerReply()}
                 value={text}
-                onChange={(event) => setText(event.currentTarget.value)}
+                onChange={setText}
+                onSubmit={() => {
+                    if (text.trim() && !isSending) void send({});
+                }}
+                onQuit={onClose ?? (() => inputRef.current?.blur())}
             />
             <Group gap="xs">
                 <Button

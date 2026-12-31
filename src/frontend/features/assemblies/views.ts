@@ -30,6 +30,8 @@ const CORD_COLORS = ["orange", "red"];
 /** The least a cord's wheels move from each other to be worth playing, in millimeters. */
 const LEAST_TRAVEL = 1;
 const PLAY_SECONDS = 2.5;
+/** The fastest anything turns, in degrees a second, or its spokes seem to flash. */
+const FASTEST_TURN = 540;
 /** Mostly along the wheels' axis, to see around them, and a little from beside, the front and above. */
 const LOOK_ASIDE: Vec3 = [0.2, -0.2, 0.25];
 /** How steep an axis is looked straight along, and always from above, as a sine. */
@@ -192,7 +194,27 @@ export function playRigging(
         const travel = Math.max(...from.map((gap, i) => Math.abs(gap - to[i])));
         if (travel > (best?.travel ?? LEAST_TRAVEL)) best = { travel, stops };
     }
-    return best && { stops: best.stops, seconds: PLAY_SECONDS };
+    return (
+        best && {
+            stops: best.stops,
+            seconds: secondsFor(motion, mechanism, best.stops)
+        }
+    );
+}
+
+/** How long to take from one stop to the last. */
+function secondsFor(
+    { movers }: SceneMotion,
+    mechanism: Mechanism,
+    stops: readonly Moved[]
+): number {
+    const [from, to] = [stops[0], stops[stops.length - 1]].map(
+        (stop) => mechanism.moveTo(stop).position.amounts
+    );
+    const turns = movers.map(({ type }, i) =>
+        type === "turn" ? Math.abs(to[i] - from[i]) : 0
+    );
+    return Math.max(PLAY_SECONDS, Math.max(...turns) / FASTEST_TURN);
 }
 
 /** How far the poses take something that nothing limits. */
