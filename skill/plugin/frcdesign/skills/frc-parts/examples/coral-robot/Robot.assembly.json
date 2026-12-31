@@ -137,24 +137,6 @@
         {
             "check": "tool-access",
             "parts": [
-                "Elevator/Stages/Base Stage/Left Clamp Mounting Screw#1",
-                "Funnel/Right Wall"
-            ],
-            "why": "They go in before the funnel does",
-            "state": "76a1fbd3"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Elevator/Stages/Base Stage/Right Clamp Mounting Screw#2",
-                "Funnel/Left Wall"
-            ],
-            "why": "They go in before the funnel does",
-            "state": "9d4cadd6"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
                 "Elevator/Braces/Gusset Screws",
                 "Funnel/Left Leg",
                 "Funnel/Left Leg Foot Block"
@@ -189,6 +171,24 @@
             ],
             "why": "The braces are bolted together before the swerve modules and the funnel go on",
             "state": "d46ca511"
+        },
+        {
+            "check": "nut-side",
+            "parts": [
+                "Elevator/Stages/Base Stage/Left Clamp Nuts#1",
+                "Elevator/Stages/Base Stage/Left Clamp Nuts#2"
+            ],
+            "why": "The screw's head and washer clamp the rope, so the nut goes on the far side",
+            "state": "a5c45704"
+        },
+        {
+            "check": "nut-side",
+            "parts": [
+                "Elevator/Stages/Base Stage/Right Clamp Nuts#1",
+                "Elevator/Stages/Base Stage/Right Clamp Nuts#2"
+            ],
+            "why": "The screw's head and washer clamp the rope, so the nut goes on the far side",
+            "state": "a5c45704"
         }
     ]
 }

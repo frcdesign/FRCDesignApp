@@ -159,6 +159,24 @@
             ],
             "why": "It goes on before the gearbox",
             "state": "4717e0cb"
+        },
+        {
+            "check": "nut-side",
+            "parts": [
+                "Elevator/Stages/Base Stage/Left Clamp Nuts#1",
+                "Elevator/Stages/Base Stage/Left Clamp Nuts#2"
+            ],
+            "why": "The screw's head and washer clamp the rope, so the nut goes on the far side",
+            "state": "a5c45704"
+        },
+        {
+            "check": "nut-side",
+            "parts": [
+                "Elevator/Stages/Base Stage/Right Clamp Nuts#1",
+                "Elevator/Stages/Base Stage/Right Clamp Nuts#2"
+            ],
+            "why": "The screw's head and washer clamp the rope, so the nut goes on the far side",
+            "state": "a5c45704"
         }
     ]
 }

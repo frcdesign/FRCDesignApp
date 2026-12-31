@@ -444,8 +444,8 @@
                 [-0.125, -1.0],
                 [0, -1.0],
                 [0, -0.9325],
-                [5, -0.9325],
-                [5, 0.9325],
+                [4.625, -0.9325],
+                [4.625, 0.9325],
                 [0, 0.9325],
                 [0, 1.0],
                 [-0.125, 1.0]
@@ -460,10 +460,8 @@
                 },
                 "clamp": {
                     "at": [
-                        [3, -0.5],
-                        [3, 0.5],
-                        [4.5, -0.5],
-                        [4.5, 0.5]
+                        [4, -0.5],
+                        [4, 0.5]
                     ],
                     "diameter": 0.201
                 }
@@ -483,63 +481,66 @@
                 },
                 {
                     "outline": [
-                        [3.4, -0.5],
-                        [4.1, -0.5],
-                        [4.1, 0.5],
-                        [3.4, 0.5]
+                        [2.85, -0.5],
+                        [3.6, -0.5],
+                        [3.6, 0.5],
+                        [2.85, 0.5]
                     ],
                     "corner": 0.2
                 }
             ]
         },
-        "Left Clamp Base": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_BASE"
-            },
-            "at": [-3.75, -2.375, 34.5],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "connectors": {
-                "rope": {
-                    "at": [0.25, 0, 0.2205]
-                }
-            }
-        },
-        "Left Clamp Top": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_TOP"
-            },
-            "on": "Left Clamp Base.top",
-            "at": [0, 0, 0.065]
-        },
-        "Left Clamp Mounting Screw": {
-            "part": "fasteners/screw",
+        "Left Clamp Washers": {
+            "part": "fasteners/washer",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_1_25"
+                "type": "OD_1_2_X_0_049",
+                "finish": "BLACK"
             },
-            "on": [
-                "Crossbar.right1#6",
-                "Crossbar.right1#9",
-                "Crossbar.right3#6",
-                "Crossbar.right3#9"
-            ]
+            "on": ["Crossbar.left1#8", "Crossbar.left3#8"],
+            "at": [0, 0, 0.1575]
         },
-        "Left Clamp Screw": {
+        "Left Lower Clamp Screw": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_375"
+                "length": "IN_1_5"
             },
-            "on": "Left Clamp Top.holes"
+            "on": "Left Clamp Washers#1.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
+        },
+        "Left Upper Clamp Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Left Clamp Washers#2.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
+        },
+        "Left Clamp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Crossbar.right1#8", "Crossbar.right3#8"]
         },
         "Right Upright": {
             "shape": "tube",
@@ -922,8 +923,8 @@
                 [-0.125, -1.0],
                 [0, -1.0],
                 [0, -0.9325],
-                [5, -0.9325],
-                [5, 0.9325],
+                [4.625, -0.9325],
+                [4.625, 0.9325],
                 [0, 0.9325],
                 [0, 1.0],
                 [-0.125, 1.0]
@@ -938,10 +939,8 @@
                 },
                 "clamp": {
                     "at": [
-                        [3, -0.5],
-                        [3, 0.5],
-                        [4.5, -0.5],
-                        [4.5, 0.5]
+                        [4, -0.5],
+                        [4, 0.5]
                     ],
                     "diameter": 0.201
                 }
@@ -961,63 +960,66 @@
                 },
                 {
                     "outline": [
-                        [3.4, -0.5],
-                        [4.1, -0.5],
-                        [4.1, 0.5],
-                        [3.4, 0.5]
+                        [2.85, -0.5],
+                        [3.6, -0.5],
+                        [3.6, 0.5],
+                        [2.85, 0.5]
                     ],
                     "corner": 0.2
                 }
             ]
         },
-        "Right Clamp Base": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_BASE"
-            },
-            "at": [3.75, -2.375, 34.5],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "connectors": {
-                "rope": {
-                    "at": [-0.25, 0, 0.2205]
-                }
-            }
-        },
-        "Right Clamp Top": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_TOP"
-            },
-            "on": "Right Clamp Base.top",
-            "at": [0, 0, 0.065]
-        },
-        "Right Clamp Mounting Screw": {
-            "part": "fasteners/screw",
+        "Right Clamp Washers": {
+            "part": "fasteners/washer",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "head": "SOCKET",
-                "finish": "BLACK",
-                "length": "IN_1_25"
+                "type": "OD_1_2_X_0_049",
+                "finish": "BLACK"
             },
-            "on": [
-                "Crossbar.right1#21",
-                "Crossbar.right1#24",
-                "Crossbar.right3#21",
-                "Crossbar.right3#24"
-            ]
+            "on": ["Crossbar.left1#22", "Crossbar.left3#22"],
+            "at": [0, 0, 0.1575]
         },
-        "Right Clamp Screw": {
+        "Right Lower Clamp Screw": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_375"
+                "length": "IN_1_5"
             },
-            "on": "Right Clamp Top.holes"
+            "on": "Right Clamp Washers#1.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
+        },
+        "Right Upper Clamp Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Right Clamp Washers#2.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
+        },
+        "Right Clamp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Crossbar.right1#22", "Crossbar.right3#22"]
         },
         "Bottom Shaft": {
             "shape": "shaft",
