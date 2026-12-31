@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Lightening plates",
     "intro": "Pockets take weight out of a plate where the plate isn't doing much. Most of a good plate is decided before that, by the holes and the outline. Here's how, then plates from real robots by kind.",
     "sections": [
@@ -9,23 +9,9 @@
             "text": [
                 "Place every hole first. Draw a larger circle around each, then join the outermost circles with straight lines that just touch them. That's right for about nine plates in ten."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Go around a bearing, a motor or a ring of screws in one arc."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Trim what's outside the holes before you cut pockets inside them. No weight is easier to lose."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Run straight lines between the small screws of a ring. That leaves flats where there should be a curve."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Add dips to the edge. If you want a long side to curve in, use one long arc, last."
-                }
+            "points": [
+                "Trim what's outside the holes before you cut pockets inside them. No weight is easier to lose.",
+                "If you want a long side to curve in, use one long arc, last."
             ],
             "examples": [
                 {
@@ -78,35 +64,11 @@
             "text": [
                 "A rib is what's left between two pockets. Each should join two things that need holding, so run it from hole to hole."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Aim each rib at the middle of the holes at both ends."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Make a plate symmetric when what the plate holds is."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Use one width of rib and one size of corner in a plate. Make the corner a little bigger than the cutter's radius."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Make up a point for ribs to meet at, unless there's no hole anywhere near."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Leave a bearing on a single rib. Give each bearing at least two, from different sides."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Cut pockets hardly bigger than the cutter. They take time and save almost nothing."
-                }
+            "points": [
+                "Start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more.",
+                "Use one width of rib and one size of corner in a plate, a little bigger than the cutter's radius.",
+                "Give each bearing at least two ribs, from different sides.",
+                "Make a plate symmetric when what the plate holds is."
             ],
             "examples": [
                 {

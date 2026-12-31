@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Architecture and block CAD",
     "intro": "A robot's architecture is what its mechanisms are, where each one sits, and how the game piece gets from one end to the other. The architecture decides more about how good a robot is than any part does, and is cheap to change for about a week. Block CAD is how you try a few in that time.",
     "sections": [
@@ -10,31 +10,10 @@
                 "List everything the game lets a robot do. Then sort the list into what your robot must do, what it could do if that turns out easy, and what it won't do.",
                 "FRC 2910 [makes those three lists](https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310) together at kickoff, and gives the musts numbers. In 2025, a coral had to be ready to score less than a second after pickup, and one mechanism had to score at every level. That second one points straight at the robot they built."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Work out what a trip is worth: the points, divided by the seconds the trip takes. Time the driving by walking the route, or from matches in a similar game."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Write down what you won't do. That saves more work than anything else on the list."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Give each must a number, such as a height, a time or a distance. The block CAD can then show whether you meet the limit."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Start from a mechanism you'd like to build. Start from the list, and see which mechanisms do the job."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Make everything a must. A robot that does two things well usually beats one that does five badly."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Add something you use once a match, such as a climber. Compare the points with the trips you'd make in the same time, and with the weight and the weeks of work."
-                }
+            "points": [
+                "Work out what a trip is worth: the points, divided by the seconds the trip takes. Time the driving by walking the route.",
+                "Give each must a number, such as a height, a time or a distance, so that the block CAD can show whether you meet it.",
+                "For something you use once a match, such as a climber, compare the points with the trips you'd make in the same time."
             ]
         },
         {
@@ -167,41 +146,10 @@
                 "Wheels matter most. Where they touch the game piece decides where everything that holds them goes. [Choosing wheels](/aster/articles/wheels) helps you pick a size."
             ],
             "points": [
-                "Size the blocks from the articles on [arms](/aster/articles/arm-pivot), [elevators](/aster/articles/elevator), [intakes](/aster/articles/intake) and [frames](/aster/articles/frames)."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Draw every wheel and roller that touches the game piece, as a cylinder of the real diameter and width."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Draw every tube at the real size. Frames, stages and arms take more room than they do in a sketch."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put in the game piece, and each part of the field the robot reaches or fits under."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put in the bumpers, and swerve modules as blocks of the real size. The real modules take the same place later."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Draw a rough plate around the wheels and pivots that the plate holds. Straight edges and no pockets are enough."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Draw a mechanism as one box. A box shows that there's room for something, and not whether that thing works."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Draw motors, gears, belts, bearings, screws or pockets yet. They all move when the layout does."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Draw a gearbox as a block, if the gearbox is big or in a tight place. Leave about the real room, and work out the gears later."
-                }
+                "Size the blocks from the articles on [arms](/aster/articles/arm-pivot), [elevators](/aster/articles/elevator), [intakes](/aster/articles/intake) and [frames](/aster/articles/frames).",
+                "Draw at their real size: every wheel and roller that touches the game piece, every tube, the game piece, the bumpers, and what the robot reaches on the field.",
+                "Swerve modules and big gearboxes can be plain blocks, and plates rough shapes with straight edges.",
+                "Leave out motors, gears, belts, bearings, screws and pockets. They all move when the layout does."
             ],
             "examples": [
                 {
@@ -303,45 +251,11 @@
                 "Kickoff day: the three lists, then ideas on a whiteboard. Look up how robots did it in games like this one.",
                 "The next 2 days: a side view sketch of each idea, with the frame, bumpers, limits, field and every position. [Draw what they share once](https://www.frcdesign.org/best-practices/master-sketch-setup/), and copy that sketch for each.",
                 "2 to 5 more days: block CAD of the best two or three. Try out wheels and compression on real game pieces while you do, and use the numbers you find.",
-                "By about day 10: pick one. [Most teams who said when they lock theirs](https://www.chiefdelphi.com/t/when-do-you-lock-in-your-team-s-robot-design/475083) said between 5 days and 2 weeks after kickoff."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Start from a robot you know. On kickoff evening, FRC 2910 put their 2023 robot on the 2025 field, and it nearly fit."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put last year's drivetrain and bumpers in first. They hardly change, and everything else goes on them."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Work on the part you're least sure of first. If an idea can't work, you want to know today."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Insert ready-made blocks where you can. [KrayonCAD](https://www.frcdesign.org/resources/krayoncad/) has common mechanisms to set the size of, and is in FRCDesignApp."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Make the real robot from the blocks, one part at a time. Finish a plate, then add the gears."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Wait for the whole team to agree on every detail. Agree on the layout, then split the robot up by mechanism."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Go back to choosing once you've picked, unless you find that a must can't be met."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Skip the blocks and stay in sketches, if a few people do all the CAD and can read them. Blocks help most when others need to see the plan."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Keep the block CAD up to date all season, as [FRC 3005 does](https://www.chiefdelphi.com/t/3005-robochargers-high-fidelity-block-cad/470483). That takes more care, and makes big changes easier. One designer in that thread timed a whole robot at about 5-1/2 hours, 3 of them on sketches."
-                }
+                "By about day 10: pick one. [Most teams who said when they lock theirs](https://www.chiefdelphi.com/t/when-do-you-lock-in-your-team-s-robot-design/475083) said between 5 days and 2 weeks after kickoff.",
+                "Start from a robot you know. On kickoff evening, FRC 2910 put their 2023 robot on the 2025 field, and it nearly fit.",
+                "Work on the part you're least sure of first. If an idea can't work, you want to know today.",
+                "[KrayonCAD](https://www.frcdesign.org/resources/krayoncad/), in FRCDesignApp, has common mechanisms as blocks to set the size of.",
+                "Some teams keep the block CAD up to date all season, as [FRC 3005 does](https://www.chiefdelphi.com/t/3005-robochargers-high-fidelity-block-cad/470483). One designer in that thread timed a whole robot at about 5-1/2 hours."
             ],
             "examples": [
                 {

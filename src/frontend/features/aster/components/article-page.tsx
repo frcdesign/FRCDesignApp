@@ -19,15 +19,13 @@ import { type ReactNode, useMemo, useRef, useState } from "react";
 import { modelPath } from "@backend/features/aster/records-contract";
 import {
     type Article,
+    type ArticleAlert,
     type ArticleExample,
     type ArticleLink,
     articlePath,
-    type ArticleRule,
     LESSON_IDS,
     type ArticleSection,
-    type ArticleWay,
-    type Verdict,
-    VERDICTS
+    type ArticleWay
 } from "../../../../../skill/src/assembly/articles.ts";
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
 import {
@@ -50,7 +48,6 @@ import { m } from "../../../paraglide/messages";
 import { useCommentDraft } from "../../assemblies/use-comment-draft";
 import { ArticleText } from "../../assemblies/components/article-text";
 import { robotOf } from "../article-groups";
-import { verdictName } from "../verdict-name";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { useArticlesQuery } from "../queries";
 import { useArticleComments } from "../use-article-comments";
@@ -285,7 +282,7 @@ interface SectionProps {
 
 function Section(props: SectionProps): ReactNode {
     const { section, onComment } = props;
-    const { id, title, text, ways, points, rules, examples } = section;
+    const { id, title, text, ways, points, alerts, examples } = section;
     return (
         <Stack gap="md" id={id} component="section">
             <Group gap="xs">
@@ -305,7 +302,9 @@ function Section(props: SectionProps): ReactNode {
                     ))}
                 </List>
             )}
-            {rules && <Rules rules={rules} />}
+            {alerts?.map((alert) => (
+                <SectionAlert key={alert.title} alert={alert} />
+            ))}
             {examples && <Examples examples={examples} onComment={onComment} />}
         </Stack>
     );
@@ -435,47 +434,35 @@ function inRows(examples: ArticleExample[]): ArticleExample[][] {
     return rows;
 }
 
-interface RulesProps {
-    rules: ArticleRule[];
-}
-
-const RULE_STATUS: Record<Verdict, Status> = {
-    do: Status.INFO,
-    dont: Status.ERROR,
-    maybe: Status.WARNING
+const ALERT_STATUS: Record<ArticleAlert["severity"], Status> = {
+    info: Status.INFO,
+    warning: Status.WARNING,
+    error: Status.ERROR
 };
 
-/** An alert for each verdict there is. Frames are for examples, which can be compared at a glance. */
-function Rules(props: RulesProps): ReactNode {
-    return VERDICTS.map((verdict) => {
-        const rules = props.rules.filter((rule) => rule.verdict === verdict);
-        if (!rules.length) return null;
-        const status = RULE_STATUS[verdict];
-        return (
-            <Alert
-                key={verdict}
-                color={STATUS_COLOR[status]}
-                // The others would say the opposite without theirs
-                title={verdict === "do" ? undefined : verdictName(verdict)}
-                icon={
-                    <StatusIcon
-                        status={status}
-                        size={IconSize.MEDIUM}
-                        weight="fill"
-                        color="var(--alert-icon-color)"
-                    />
-                }
-            >
-                <List spacing="xs">
-                    {rules.map(({ text }) => (
-                        <List.Item key={text}>
-                            <ArticleText>{text}</ArticleText>
-                        </List.Item>
-                    ))}
-                </List>
-            </Alert>
-        );
-    });
+interface SectionAlertProps {
+    alert: ArticleAlert;
+}
+
+function SectionAlert(props: SectionAlertProps): ReactNode {
+    const { severity, title, text } = props.alert;
+    const status = ALERT_STATUS[severity];
+    return (
+        <Alert
+            color={STATUS_COLOR[status]}
+            title={title}
+            icon={
+                <StatusIcon
+                    status={status}
+                    size={IconSize.MEDIUM}
+                    weight="fill"
+                    color="var(--alert-icon-color)"
+                />
+            }
+        >
+            <ArticleText>{text}</ArticleText>
+        </Alert>
+    );
 }
 
 interface ExampleProps {

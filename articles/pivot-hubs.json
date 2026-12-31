@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Pivot hubs",
     "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs, blocks and collars that hold them.",
     "sections": [
@@ -194,24 +194,14 @@
             ],
             "points": [
                 "If the shaft turns, put bearings in the frame, and the collars just outside them.",
-                "For the ways to stop a shaft from sliding, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
+                "For the ways to stop a shaft from sliding, see [Keeping a shaft from sliding](/aster/articles/shafts#ends).",
+                "In a tube with a hole for MAXSpline, use 1/8 in walls and bolt the collar or a plate over the hole. That takes 1-1/2 in out of a 2 in tube."
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Hold the shaft on both sides of the arm."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Use 1/8 in walls where a tube has a hole for MAXSpline, and bolt the collar or a plate over the hole. That takes 1-1/2 in out of a 2 in tube. Or put the shaft in a plate instead."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Hold the shaft from one side only. The arm bends the mount."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Count on a block alone to stop the shaft sliding. Add a collar or a bolt."
+                    "severity": "warning",
+                    "title": "A block alone lets the shaft slide",
+                    "text": "Add a collar, or a bolt through the shaft."
                 }
             ]
         },
@@ -292,28 +282,15 @@
                 }
             ],
             "points": [
-                "[A team on Chief Delphi](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) pivoted their arm on MAXSpline, and bolted the arm to a large sprocket so the spline carried no twist. They liked how well MAXSpline lined things up, and the parts sold for it."
+                "[A team on Chief Delphi](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) pivoted their arm on MAXSpline, and bolted the arm to a large sprocket so the spline carried no twist. They liked how well MAXSpline lined things up, and the parts sold for it.",
+                "Put a spacer between the two bearings, and one out to the frame on each side, touching only the inner rings. Leave a few thousandths of an inch in the row, so that the bearings don't drag.",
+                "Screw the last sprocket or gear to the arm directly, and cut the sprocket's middle out to clear the shaft. Then the joint has no play."
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Put a spacer between the two bearings, and one out to the frame on each side. They should touch only the inner rings, or they'll rub."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Screw the last sprocket or gear to the arm directly, and cut the sprocket's middle out to clear the shaft. Then the shaft carries none of the twist, and the joint has no play."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Leave a few thousandths of an inch in the row of spacers."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Squeeze the bearings tight between the spacers. They drag."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Slide a bushing on a spline or a hex. Bushings need a smooth round shaft. One with a hex hole turns with the shaft, and slides in the plate instead."
+                    "severity": "error",
+                    "title": "Bushings don't slide on a spline or a hex",
+                    "text": "Bushings need a smooth round shaft. One with a hex hole turns with the shaft, and slides in the plate instead."
                 }
             ]
         },
@@ -328,21 +305,9 @@
                 "[Intakes](/aster/articles/intake#drive) compares this with a chain up to each side.",
                 "WCP says HXL held 175 ft-lb with 1/16 in walls, and 355 ft-lb with 1/8 in. Your screws and hubs will most likely give out before that.",
                 "Plan for sideways loads too. [One team](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) wore out bearings and spacers from loads they hadn't expected.",
-                "Try the fits early. [Another team](https://www.chiefdelphi.com/t/maxspline-vs-splinexl/450149) needed a lot of force to put MAXSpline together."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Clamp what carries the most, and slide on only what has to come off."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put the sprocket near a bearing, so the chain's pull doesn't bend the shaft much."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Turn a long, heavy arm through its shaft. Fixing the sprocket to the arm, as in [Putting the arm on the shaft](/aster/articles/pivot-hubs#arm), leaves less play."
-                }
+                "Try the fits early. [Another team](https://www.chiefdelphi.com/t/maxspline-vs-splinexl/450149) needed a lot of force to put MAXSpline together.",
+                "Clamp what carries the most, and slide on only what has to come off.",
+                "For a long, heavy arm, fixing the sprocket to the arm leaves less play, as in [Putting the arm on the shaft](/aster/articles/pivot-hubs#arm)."
             ],
             "examples": [
                 {
