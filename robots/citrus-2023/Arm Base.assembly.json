@@ -291,7 +291,7 @@
             0
           ],
           "xAxis": [
-            -9.2e-8,
+            -9.2e-08,
             -0.866025515,
             -0.499999807
           ]
@@ -989,7 +989,7 @@
             0
           ],
           "xAxis": [
-            -9.2e-8,
+            -9.2e-08,
             -0.866025515,
             -0.499999807
           ]
@@ -1370,6 +1370,150 @@
         0,
         0
       ]
+    },
+    "Left Front Pivot Block Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -6.794,
+        11.013,
+        12.36
+      ],
+      "zAxis": [
+        0,
+        0.78183,
+        0.62349
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Back Pivot Block Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -6.794,
+        11.936,
+        11.201
+      ],
+      "zAxis": [
+        0,
+        0.78183,
+        0.62349
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Pivot Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -7.419,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Front Pivot Block Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        6.794,
+        11.013,
+        12.36
+      ],
+      "zAxis": [
+        0,
+        0.78183,
+        0.62349
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Back Pivot Block Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        6.794,
+        11.936,
+        11.201
+      ],
+      "zAxis": [
+        0,
+        0.78183,
+        0.62349
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Pivot Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        7.419,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
     }
   },
   "folders": {
@@ -1444,7 +1588,13 @@
       "Pivot Plate 4",
       "Right Pivot Block",
       "Right Pivot Washer",
-      "Washer"
+      "Washer",
+      "Left Front Pivot Block Screw",
+      "Left Back Pivot Block Screw",
+      "Left Pivot Axle Screw",
+      "Right Front Pivot Block Screw",
+      "Right Back Pivot Block Screw",
+      "Right Pivot Axle Screw"
     ],
     "Frame": [
       "Back Left Gusset",

@@ -1074,6 +1074,482 @@
         0,
         0
       ]
+    },
+    "Small Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -11.1427,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Small Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -11.1427,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Small Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        12.3767,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Small Bearing 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        11.3648,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Small Bearing 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        12.3767,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Small Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        11.3648,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Small Bearing 12": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        11.458,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Middle Roller Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        -12.4985,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Middle Roller Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -11.1427,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Middle Bearing Spacer": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.375,
+      "bore": 0.257,
+      "length": 0.8238,
+      "material": "aluminum",
+      "at": [
+        -12.1545,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Middle Roller Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        12.5641,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Middle Roller Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        11.1773,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Middle Bearing Spacer": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.375,
+      "bore": 0.257,
+      "length": 0.8239,
+      "material": "aluminum",
+      "at": [
+        11.3648,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Inner Roller Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        -12.4985,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Inner Roller Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -11.1427,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Inner Bearing Spacer": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.375,
+      "bore": 0.257,
+      "length": 0.8238,
+      "material": "aluminum",
+      "at": [
+        -12.1545,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Inner Roller Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        12.5017,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Inner Roller Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        11.1773,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Inner Bearing Spacer": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.375,
+      "bore": 0.257,
+      "length": 0.8239,
+      "material": "aluminum",
+      "at": [
+        11.3648,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Outer Roller Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        -12.4985,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Outer Roller Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -11.1427,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Outer Bearing Spacer": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.375,
+      "bore": 0.257,
+      "length": 0.8238,
+      "material": "aluminum",
+      "at": [
+        -12.1545,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Outer Roller Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        12.5017,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Outer Roller Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        11.2705,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Outer Bearing Spacer": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 0.375,
+      "bore": 0.257,
+      "length": 0.7307,
+      "material": "aluminum",
+      "at": [
+        11.458,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ]
     }
   },
   "folders": {
@@ -1097,7 +1573,32 @@
       "Thin Spacer 3",
       "Thin Spacer 4",
       "Thin Spacer 5",
-      "Thin Spacer 6"
+      "Thin Spacer 6",
+      "Small Bearing 6",
+      "Small Bearing 7",
+      "Small Bearing 8",
+      "Small Bearing 9",
+      "Small Bearing 10",
+      "Small Bearing 11",
+      "Small Bearing 12",
+      "Left Middle Roller Screw",
+      "Left Middle Roller Nut",
+      "Left Middle Bearing Spacer",
+      "Right Middle Roller Screw",
+      "Right Middle Roller Nut",
+      "Right Middle Bearing Spacer",
+      "Left Inner Roller Screw",
+      "Left Inner Roller Nut",
+      "Left Inner Bearing Spacer",
+      "Right Inner Roller Screw",
+      "Right Inner Roller Nut",
+      "Right Inner Bearing Spacer",
+      "Left Outer Roller Screw",
+      "Left Outer Roller Nut",
+      "Left Outer Bearing Spacer",
+      "Right Outer Roller Screw",
+      "Right Outer Roller Nut",
+      "Right Outer Bearing Spacer"
     ],
     "Roller Drive": [
       "Motor",

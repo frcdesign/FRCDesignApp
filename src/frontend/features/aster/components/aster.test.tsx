@@ -1443,11 +1443,15 @@ describe("articles", () => {
     it("can hide what's around a model drawn for one, which is on no robot", () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const { sections, ...rest } = ARTICLES.shafts!;
-        const rollers = sections.filter(({ id }) => id === "rollers");
-        const [{ examples }] = rollers;
+        const stub = sections
+            .find(({ id }) => id === "rollers")!
+            .ways!.flatMap(({ examples = [] }) => examples)
+            .find(({ held }) => held)!;
         const article = {
             ...rest,
-            sections: [{ ...rollers[0], examples: examples!.slice(0, 1) }]
+            sections: [
+                { id: "rollers", title: "Rollers", text: [], examples: [stub] }
+            ]
         };
         renderWithProviders(
             <ArticlePage topic="shafts" article={article} />,

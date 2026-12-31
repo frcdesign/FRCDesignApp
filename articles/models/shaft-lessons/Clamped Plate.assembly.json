@@ -1,0 +1,202 @@
+{
+    "format": 1,
+    "name": "Clamped Plate",
+    "units": "in",
+    "parts": {
+        "Left Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "screws": {
+                    "at": [
+                        [0.72, 0],
+                        [-0.72, 0]
+                    ],
+                    "diameter": 0.196
+                },
+                "standoffs": {
+                    "at": [
+                        [1.35, 0.9],
+                        [-1.35, 0.9],
+                        [0, -1.6]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "outline": {
+                "wall": 0.25
+            },
+            "corner": 0.25
+        },
+        "Right Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [3.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "screws": {
+                    "at": [
+                        [0.72, 0],
+                        [-0.72, 0]
+                    ],
+                    "diameter": 0.196
+                },
+                "standoffs": {
+                    "at": [
+                        [1.35, 0.9],
+                        [-1.35, 0.9],
+                        [0, -1.6]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "outline": {
+                "wall": 0.25
+            },
+            "corner": 0.25
+        },
+        "Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.159,
+            "length": 3,
+            "material": "aluminum",
+            "on": "Left Plate.standoffs"
+        },
+        "Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": ["Right Plate.standoffs", "Left Plate.standoffs.back"]
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "TTB-0068",
+            "length": 4.8,
+            "at": [-0.9, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Bearing": {
+            "partNumber": "WCP-0783",
+            "at": [0.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Bearing": {
+            "partNumber": "WCP-0783",
+            "at": [3.25, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Left Plate.screws",
+            "at": [0, 0, 0.063]
+        },
+        "Left Bearing Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Plate.screws.back"
+        },
+        "Right Bearing Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Plate.screws.back",
+            "at": [0, 0, 0.063]
+        },
+        "Right Bearing Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Plate.screws"
+        },
+        "Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.58,
+            "length": 0.125,
+            "material": "PLA",
+            "color": "#4dd188",
+            "at": [0.32, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Outer Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.58,
+            "length": 0.125,
+            "material": "PLA",
+            "color": "#4dd188",
+            "at": [-0.1325, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Inner Collar": {
+            "partNumber": "WCP-0799",
+            "at": [0.57, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Outer Collar": {
+            "partNumber": "WCP-0799",
+            "at": [-0.2575, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        }
+    },
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Left Bearing Nuts", "Outer Collar"],
+            "why": "The nuts are tightened before the collar goes on"
+        }
+    ]
+}
