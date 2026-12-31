@@ -2171,6 +2171,7 @@
     "asterArticleRealCad": "Real CAD",
     "asterArticleHide": "Hide {name}",
     "asterArticleHeldNone": "None",
+    "asterArticleCopyLink": "Copy link",
     "asterArticleIntro": "Introduction",
     "asterArticleAbout": "On {section}",
     "asterArticleChangeFailed": "Failed to load the change",

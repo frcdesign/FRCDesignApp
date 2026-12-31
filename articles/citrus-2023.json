@@ -1,7 +1,7 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Tangerine Tumbler, FRC 1678's 2023 robot",
-    "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end. This is how Citrus Circuits laid the robot out.",
+    "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end.",
     "sections": [
         {
             "id": "layout",
@@ -328,14 +328,6 @@
                         }
                     ]
                 }
-            ]
-        },
-        {
-            "id": "weigh",
-            "title": "Before you copy this robot",
-            "text": [
-                "An arm like this scores everywhere from one mechanism, and everything then depends on that mechanism.",
-                "Can you cut plates accurately? This arm's chains only fit if you can. Is the arm wide enough to need driving at both sides? How will you tighten each cord and chain, and who checks them between matches?"
             ]
         }
     ],

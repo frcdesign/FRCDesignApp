@@ -48,6 +48,7 @@ import { PushType } from "@backend/features/push/contract";
 import { type DesignRecord } from "@backend/features/aster/records-contract";
 import {
     type Article,
+    FRONT_PAGE,
     type ArticleId,
     ARTICLES
 } from "../../../../skill/src/assembly/articles.ts";
@@ -317,7 +318,7 @@ const ARTICLES_PATH = "/articles";
 
 /** What comments on an article are under: all of Aster's own are as one, and each of a team's is by itself. */
 export function commentedIdOf(topic: string): string {
-    return isArticleId(topic) ? ARTICLES_ID : topic;
+    return topic === FRONT_PAGE || isArticleId(topic) ? ARTICLES_ID : topic;
 }
 
 /** The built-in ones until the rest have come. */

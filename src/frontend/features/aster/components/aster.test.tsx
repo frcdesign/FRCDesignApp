@@ -54,6 +54,7 @@ import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { compareScenes } from "../compare-scene";
 import { placeComments } from "../place-comments";
 import { withSafeLinks } from "../safe-links";
+import { ARTICLES_URL } from "../navigation";
 
 const mocks = vi.hoisted(() => ({
     apiPost: vi.fn(),
@@ -546,6 +547,9 @@ it("shows the examples to somebody signed out, and asks them to sign in for the 
     screen.getByText("Robot a");
     screen.getByText("Sign in to see your team's robots");
     screen.getByRole("button", { name: "Sign in" });
+    expect(screen.getByText("Wiki").closest("a")!.getAttribute("href")).toBe(
+        ARTICLES_URL
+    );
     expect(screen.queryByText("New robot")).toBeNull();
 });
 
@@ -1433,6 +1437,10 @@ describe("articles", () => {
             client()
         );
         screen.getByRole("heading", { name: "HXL or another large tube" });
+        const { sections } = ARTICLES["arm-pivot"]!;
+        expect(screen.getAllByTitle("Copy link")).toHaveLength(
+            sections.length + 1
+        );
         expect(
             screen
                 .getAllByText("View on robot")

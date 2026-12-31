@@ -49,6 +49,7 @@ import {
     wordsIn
 } from "../article-words";
 import type { ArticleCommentStore } from "../use-article-comments";
+import type { ArticleQuote, Commenting } from "../use-commenting";
 import styles from "./article-comments.module.css";
 
 const HIGHLIGHT = "article-quote";
@@ -57,26 +58,35 @@ const HOLD_MS = 350;
 const HOLD_REACH = 10;
 const NO_PARTS: never[] = [];
 
-/** What a new comment is on. */
-export interface ArticleQuote {
-    section: string;
-    quote?: string;
+interface ArticleCommentsProps {
+    /** What names each section that's commented on. */
+    article: Pick<Article, "title" | "sections">;
+    commenting: Commenting;
 }
 
-interface ArticleCommentsProps {
-    article: Article;
-    store: ArticleCommentStore;
-    /** What's being commented on, if anything is. */
-    draft?: ArticleQuote;
-    onDraft: (draft: ArticleQuote | undefined) => void;
-    /** Once a comment is sent: another can have been started meanwhile. */
-    onSent: (draft: ArticleQuote) => void;
-    onClose: () => void;
+interface ArticleCommentingProps
+    extends ArticleCommentsProps, Pick<QuoteButtonsProps, "articleRef"> {}
+
+/** What offers to comment on a page's words, and its comments once they're open. */
+export function ArticleCommenting(props: ArticleCommentingProps): ReactNode {
+    const { articleRef, ...shown } = props;
+    const { comment, askToDelete, isOpen } = shown.commenting;
+    return (
+        <>
+            <QuoteButtons
+                articleRef={articleRef}
+                onComment={comment}
+                onDelete={(on) => void askToDelete(on)}
+            />
+            {isOpen && <ArticleComments {...shown} />}
+        </>
+    );
 }
 
 /** An article's comments beside it, or over it where there's no room. */
-export function ArticleComments(props: ArticleCommentsProps): ReactNode {
-    const { article, store, draft, onDraft, onSent, onClose } = props;
+function ArticleComments(props: ArticleCommentsProps): ReactNode {
+    const { article, commenting } = props;
+    const { store, draft, setDraft, onSent, setIsOpen } = commenting;
     const hasRoom = useHasRoom(1300);
     const isTouchscreen = useIsTouchscreen();
     const [active, setActive] = useState<string>();
@@ -100,7 +110,7 @@ export function ArticleComments(props: ArticleCommentsProps): ReactNode {
                     store={store}
                     about={`${article.title} ${draft.section} ${draft.quote}`}
                     onSent={() => onSent(draft)}
-                    onClose={() => onDraft(undefined)}
+                    onClose={() => setDraft(undefined)}
                 />
             ) : (
                 <Text size="sm" c={StatusColor.DIMMED} p="sm">
@@ -136,7 +146,7 @@ export function ArticleComments(props: ArticleCommentsProps): ReactNode {
             closeOnClickOutside={!draft}
             // Dragging over words to select them would close it too
             withSwipe={false}
-            onClose={onClose}
+            onClose={() => setIsOpen(false)}
         >
             {list}
         </Drawer>
@@ -236,7 +246,7 @@ interface QuoteButtonsProps {
 }
 
 /** Offers to comment on some of the article, or to ask for it to be deleted. */
-export function QuoteButtons(props: QuoteButtonsProps): ReactNode {
+function QuoteButtons(props: QuoteButtonsProps): ReactNode {
     const isTouchscreen = useIsTouchscreen();
     return isTouchscreen ? (
         <PickedButtons {...props} />

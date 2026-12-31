@@ -2326,6 +2326,8 @@ describe("an example", () => {
         expect(asked.quote).toBe("Rope");
         const onTitle = { ...comment, file: "elevator#intro" };
         expect((await send(AccessLevel.ADMIN, onTitle)).status).toBe(200);
+        const onFrontPage = { ...comment, file: "wiki#intro" };
+        expect((await send(AccessLevel.ADMIN, onFrontPage)).status).toBe(200);
 
         const file = await use("owner", "read_article", {
             topic: "elevator",

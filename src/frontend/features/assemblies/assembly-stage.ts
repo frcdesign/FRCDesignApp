@@ -980,6 +980,7 @@ export class AssemblyStage {
     fit(isAnimated = true, { only, from, covered = 0 }: Fit = {}): void {
         const around = new Box3();
         const center = new Box3();
+        const corners: Vector3[] = [];
         const { mechanism, shown } = this;
         const centeredOn = shown?.centeredOn ?? new Set<string>();
         // Where it's going, when it's on its way to another pose, or everywhere it plays through
@@ -1000,37 +1001,50 @@ export class AssemblyStage {
                                 ? (child as InstancedMesh)
                                 : child.geometry;
                         bounded.computeBoundingBox();
-                        const box = bounded
-                            .boundingBox!.clone()
-                            .applyMatrix4(place);
+                        const own = bounded.boundingBox!;
+                        if (own.isEmpty()) continue;
+                        const box = own.clone().applyMatrix4(place);
                         around.union(box);
                         if (centeredOn.has(part.id)) center.union(box);
+                        corners.push(
+                            ...cornersOf(own).map((at) =>
+                                at.applyMatrix4(place)
+                            )
+                        );
                     }
                 }
             }
         }
         if (around.isEmpty()) return;
-        if (!only) around.union(this.guides.bounds());
+        const guides = this.guides.bounds();
+        if (!only && !guides.isEmpty()) {
+            around.union(guides);
+            corners.push(...cornersOf(guides));
+        }
         const isWhole = !only || [...centeredOn].every((id) => only.has(id));
-        const target = (
-            isWhole && !center.isEmpty() ? center : around
-        ).getCenter(new Vector3());
+        const isCentered = isWhole && !center.isEmpty();
+        const target = (isCentered ? center : around).getCenter(new Vector3());
         const direction = from ? new Vector3(...from) : this.direction();
         const { right, up } = axesOf(direction);
-        // As far each way as the side that goes furthest
-        const size = around.max
-            .clone()
-            .sub(target)
-            .max(target.clone().sub(around.min))
-            .multiplyScalar(2);
-        const reach = (axis: Vector3) =>
-            Math.abs(axis.x) * size.x +
-            Math.abs(axis.y) * size.y +
-            Math.abs(axis.z) * size.z;
+        // How far across the picture it all reaches, seen from there
+        const reach = (axis: Vector3) => {
+            const middle = target.dot(axis);
+            let low = Infinity;
+            let high = -Infinity;
+            for (const corner of corners) {
+                const at = corner.dot(axis) - middle;
+                low = Math.min(low, at);
+                high = Math.max(high, at);
+            }
+            if (isCentered) return 2 * Math.max(high, -low);
+            target.addScaledVector(axis, (low + high) / 2);
+            return high - low;
+        };
+        const [across, upward] = [reach(right), reach(up)];
         const { clientWidth, clientHeight } = this.box;
         const free = Math.max(clientHeight - covered, clientHeight / 4, 1);
         const aspect = clientWidth / free;
-        const fitted = Math.max(reach(up), reach(right) / aspect, 1e-3);
+        const fitted = Math.max(upward, across / aspect, 1e-3);
         const height = (fitted * MARGIN * clientHeight) / free;
         this.look(
             direction,
@@ -1980,6 +1994,14 @@ function foundOn(body: Object3D, tag: TaggedGeometry) {
     const found = findTagged(tag, drawn);
     foundByTag.set(tag, { drawn, found });
     return found;
+}
+
+function cornersOf({ min, max }: Box3): Vector3[] {
+    return [min.x, max.x].flatMap((x) =>
+        [min.y, max.y].flatMap((y) =>
+            [min.z, max.z].map((z) => new Vector3(x, y, z))
+        )
+    );
 }
 
 /** Which ways are right and up, seen from a direction. */

@@ -10,12 +10,26 @@ import {
 } from "@mantine/core";
 import { BookOpenIcon, PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
+import {
+    FRONT_PAGE,
+    INTRO_ID
+} from "../../../../../skill/src/assembly/articles.ts";
+import { ArticleCommenting } from "../../../features/aster/components/article-comments";
+import {
+    CommentButton,
+    CommentsButton
+} from "../../../features/aster/components/comment-buttons";
+import { useCommenting } from "../../../features/aster/use-commenting";
 import { ArticleSummary } from "../../../features/aster/components/article-page";
 import { ArticleSearch } from "../../../features/aster/components/article-nav";
 import { CardPicture } from "../../../features/aster/components/card-picture";
 import { openNewArticle } from "../../../features/aster/open-modals";
-import { useArticlesQuery } from "../../../features/aster/queries";
+import {
+    commentedIdOf,
+    useArticlesQuery,
+    useDesignPushes
+} from "../../../features/aster/queries";
 import { useArticleGroups } from "../../../features/aster/use-article-groups";
 import { useNeedsIdentity } from "../../../features/auth/access-level";
 import { useTeamContextQuery } from "../../../features/teams/queries";
@@ -34,6 +48,9 @@ function ArticleList(): ReactNode {
     // Beside it, otherwise
     const hasRoom = useHasRoom(1000);
     const { isPlaceholderData } = useArticlesQuery();
+    const commenting = useCommenting(FRONT_PAGE);
+    useDesignPushes(commentedIdOf(FRONT_PAGE));
+    const pageRef = useRef<HTMLDivElement>(null);
     const groups = useArticleGroups().map(({ name, articles }) => (
         <Stack key={name} gap="sm">
             <Title order={3}>{name}</Title>
@@ -66,31 +83,63 @@ function ArticleList(): ReactNode {
         </Stack>
     ));
     return (
-        <Container size="md" py="xl">
-            <Stack gap="xl">
-                <Group justify="space-between" wrap="wrap">
-                    <Title order={2}>{m.asterArticles()}</Title>
-                    <Group gap="xs">
-                        {!needsSignIn && (
-                            <Button
-                                leftSection={<PlusIcon />}
-                                onClick={() =>
-                                    openNewArticle(teamsQuery.data?.teams ?? [])
-                                }
-                            >
-                                {m.asterArticleAdd()}
-                            </Button>
-                        )}
+        <Container size={commenting?.isOpen ? "xl" : "md"} py="xl">
+            <Group align="start" gap="xl" wrap="nowrap">
+                <Stack
+                    gap="xl"
+                    ref={pageRef}
+                    id={INTRO_ID}
+                    component="section"
+                    flex={1}
+                    miw={0}
+                >
+                    <Group justify="space-between" wrap="wrap">
+                        <Group gap="xs">
+                            <Title order={2}>{m.asterArticles()}</Title>
+                            {commenting && (
+                                <CommentButton
+                                    onComment={() =>
+                                        commenting.comment({
+                                            section: INTRO_ID
+                                        })
+                                    }
+                                />
+                            )}
+                        </Group>
+                        <Group gap="xs">
+                            {commenting && (
+                                <CommentsButton commenting={commenting} />
+                            )}
+                            {!needsSignIn && (
+                                <Button
+                                    leftSection={<PlusIcon />}
+                                    onClick={() =>
+                                        openNewArticle(
+                                            teamsQuery.data?.teams ?? []
+                                        )
+                                    }
+                                >
+                                    {m.asterArticleAdd()}
+                                </Button>
+                            )}
+                        </Group>
                     </Group>
-                </Group>
-                {hasRoom ? (
-                    groups
-                ) : (
-                    <ArticleSearch>
-                        <Stack gap="xl">{groups}</Stack>
-                    </ArticleSearch>
+                    {hasRoom ? (
+                        groups
+                    ) : (
+                        <ArticleSearch>
+                            <Stack gap="xl">{groups}</Stack>
+                        </ArticleSearch>
+                    )}
+                </Stack>
+                {commenting && (
+                    <ArticleCommenting
+                        commenting={commenting}
+                        article={{ title: m.asterArticles(), sections: [] }}
+                        articleRef={pageRef}
+                    />
                 )}
-            </Stack>
+            </Group>
         </Container>
     );
 }
