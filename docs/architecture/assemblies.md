@@ -171,6 +171,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   the check only speaks up where holding still is too much, and stays quiet where a
   spring's force isn't given. `assembly drives`
   shows the numbers, so that students choose a ratio rather than being given one.
+- **Gear ratios are worked out here, with no other calculator**, since only the file knows the weights, and nobody should have to
+  connect a service. `assembly ratio` answers with a range and its trade-offs, never with one ratio to use.
 - **A team's own part says what it `acts` as**, with its numbers, and every check that asks what a part does
   counts it (`acts.ts`). A motor or bearing known only by its library id would leave teams a reason to fork.
 - **Strength is a rough estimate that says so.** Gear teeth and shafts are checked against what their motors give at 80 A,
