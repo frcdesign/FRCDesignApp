@@ -3,6 +3,7 @@ import { type ReactNode } from "react";
 import { LockIcon } from "@phosphor-icons/react";
 import { ApiErrorKind } from "@backend/lib/api-error";
 import * as z from "zod";
+import { VIEW_IDS } from "../../../../skill/src/assembly/view-ids.ts";
 import {
     PageError,
     PageLoading,
@@ -32,7 +33,9 @@ const RobotSearchType = z.object({
     /** The file of an assembly inside the robot, shown by itself. */
     assembly: z.string().optional().catch(undefined),
     /** What to point out in it, with commas between. */
-    parts: z.string().optional().catch(undefined)
+    parts: z.string().optional().catch(undefined),
+    /** Which of its parts to show, and how. */
+    view: z.enum(VIEW_IDS).optional().catch(undefined)
 });
 
 type RobotSearch = z.infer<typeof RobotSearchType>;
@@ -45,7 +48,7 @@ export const Route = createFileRoute("/aster/$designId")({
 
 function RobotPage(): ReactNode {
     const { designId } = Route.useParams();
-    const { link, version, compare, to, changes, assembly, parts } =
+    const { link, version, compare, to, changes, assembly, parts, view } =
         Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
     useDesignPushes(designId);
@@ -87,6 +90,7 @@ function RobotPage(): ReactNode {
             changes={changes}
             assembly={assembly}
             parts={parts?.split(",")}
+            view={view}
         />
     );
 }

@@ -18,6 +18,7 @@ import { Status } from "../../../lib/status";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { AssemblyViewer } from "../../assemblies/components/assembly-viewer";
+import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import type { Packs } from "../../assemblies/assembly-stage";
 import { ASTER_URL } from "../navigation";
 import { CleanupNotice } from "./cleanup-notice";
@@ -52,12 +53,14 @@ interface HostedRobotProps {
     assembly?: string;
     /** What to point out in it. */
     parts?: string[];
+    /** Which of its parts to show, and how. */
+    view?: ViewId;
 }
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
     const { design, link, version, compare, to } = props;
-    const { changes, assembly, parts } = props;
+    const { changes, assembly, parts, view } = props;
     const navigate = useNavigate();
     const router = useRouter();
     const canGoBack = useCanGoBack();
@@ -70,6 +73,13 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
             to: `${ASTER_URL}/$designId`,
             params: { designId: design.id },
             search: { link, ...search }
+        });
+    const showView = (view: ViewId | undefined) =>
+        void navigate({
+            to: `${ASTER_URL}/$designId`,
+            params: { designId: design.id },
+            search: { link, version, assembly, view },
+            replace: true
         });
     const closeCompared = () => (canGoBack ? router.history.back() : show({}));
     const open = (file: string) => show({ version, assembly: file });
@@ -100,6 +110,8 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 design={design}
                 number={version}
                 assembly={assembly}
+                view={view}
+                onView={showView}
                 onOpen={open}
             />
         );
@@ -111,6 +123,8 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 link={link}
                 assembly={assembly}
                 parts={parts}
+                view={view}
+                onView={showView}
                 onOpen={open}
                 onCompare={(from) => show({ compare: from })}
                 notice={
@@ -154,13 +168,13 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
 
 interface EarlierVersionProps extends Pick<
     PublishedRobotProps,
-    "design" | "assembly" | "onOpen"
+    "design" | "assembly" | "view" | "onView" | "onOpen"
 > {
     number: number;
 }
 
 function EarlierVersion(props: EarlierVersionProps): ReactNode {
-    const { design, number, assembly, onOpen } = props;
+    const { design, number, assembly, view, onView, onOpen } = props;
     const versionQuery = useVersionQuery(design.id, number);
     const navigate = useNavigate();
     if (versionQuery.isPending) {
@@ -181,6 +195,8 @@ function EarlierVersion(props: EarlierVersionProps): ReactNode {
             design={{ ...design, documents, canComment: false }}
             link={undefined}
             assembly={assembly}
+            view={view}
+            onView={onView}
             onOpen={onOpen}
             notice={
                 <Callout
@@ -220,6 +236,8 @@ interface PublishedRobotProps {
     assembly: string | undefined;
     /** What to point out in it at first. */
     parts?: string[];
+    view: ViewId | undefined;
+    onView: (view: ViewId | undefined) => void;
     onOpen: (file: string) => void;
     notice?: ReactNode;
     /** Shows what changed since a version; absent where there's no other to compare with. */
@@ -227,7 +245,8 @@ interface PublishedRobotProps {
 }
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
-    const { design, link, assembly, parts, onOpen, notice, onCompare } = props;
+    const { design, link, assembly, parts, view, onView } = props;
+    const { onOpen, notice, onCompare } = props;
     const { id, documents, version } = design;
     const asked =
         documents.find((document) => document.file === assembly) ??
@@ -283,6 +302,8 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             report={reportQuery.data}
             documents={documents}
             pointedOut={parts}
+            startingView={view}
+            onView={onView}
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}
             isChecked={!(design.isExample && design.record)}
