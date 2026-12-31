@@ -1,8 +1,8 @@
 {
-    "overlap": 105,
+    "overlap": 97,
     "loose-part": 87,
     "tool-access": 47,
-    "hole-size": 37,
+    "hole-size": 35,
     "bearing-retention": 34,
     "print-bore": 28,
     "screw-hold": 22,
