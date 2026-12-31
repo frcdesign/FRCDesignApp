@@ -5,11 +5,7 @@ import {
     type AgentRobotsOut,
     ARTICLES_ID
 } from "./contract";
-import {
-    canCommentOnExamples,
-    getExamples,
-    toExampleSummary
-} from "./examples";
+import { canCommentOnExamples, listExamples } from "./examples";
 import { listOpenProposals } from "./proposals";
 import { articlePath } from "../../../../skill/src/assembly/articles.ts";
 import { getOpenComments, listDesigns } from "./store";
@@ -24,9 +20,7 @@ export async function getRobotSummaries(
     const { mine } = await listDesigns(db, userId);
     const teamArticles = await listTeamArticles(db, userId);
     const isAdmin = await canCommentOnExamples(c);
-    const robots = isAdmin
-        ? [...mine, ...(await getExamples(c)).map(toExampleSummary)]
-        : mine;
+    const robots = isAdmin ? [...mine, ...(await listExamples(c))] : mine;
     const proposals = await listOpenProposals(
         db,
         robots.map(({ id }) => id)

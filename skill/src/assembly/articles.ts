@@ -8,6 +8,7 @@ import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
+import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
 import wheels from "../../../articles/wheels.json" with { type: "json" };
@@ -22,6 +23,9 @@ export type ArticleId =
     | "chill-out-2025"
     | "citrus-2022"
     | "citrus-2023";
+
+/** Plates drawn for an article, to copy and to avoid. It's no robot, so no list has it. */
+export const LESSON_ID = "plate-lessons";
 
 /** `articles/ID.json`, or one published in the app since. */
 export interface Article {
@@ -65,7 +69,7 @@ export interface ArticleExample {
         parts?: string[];
         view?: ViewId;
     };
-    /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't. */
+    /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't, so none shows its parts alone. */
     around?: string[];
     /** What its parts are for, such as a battery, which can be hidden to see them alone. */
     held?: { name: string; parts: string[] };
@@ -85,6 +89,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     elevator: elevator as Article,
     wheels,
     manufacturing,
+    plates,
     prints,
     fits,
     servicing,
@@ -106,6 +111,12 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     lookalike: "servicing#wrong-way",
     "loose-part": "servicing#joining",
     "motor-load": "arm-pivot#holding",
+    "plate-dips": "plates#outline",
+    "plate-flimsy": "plates#solid",
+    "plate-pockets": "plates#ribs",
+    "plate-rib": "plates#ribs",
+    "plate-round": "plates#outline",
+    "plate-size": "plates#outline",
     "print-bore": "prints#shafts",
     "print-gearbox": "prints#what",
     "print-teeth": "prints#shafts",

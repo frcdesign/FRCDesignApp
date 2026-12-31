@@ -72,6 +72,7 @@ export function AiSetup(props: AiSetupProps): ReactNode {
     const [kind, setKind] = useState<AgentKind>("claude");
     return (
         <AppModalBody gap="lg">
+            {status?.detail && <Text>{status.detail}</Text>}
             <AgentList isEmptyShown={false} isTitled={false} />
             {status?.isIdle && (
                 <Step

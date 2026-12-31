@@ -19,6 +19,7 @@ import {
     type ArticleExample,
     type ArticleLink,
     articlePath,
+    LESSON_ID,
     type ArticleSection
 } from "../../../../../skill/src/assembly/articles.ts";
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
@@ -40,7 +41,7 @@ import { useArticleComments } from "../use-article-comments";
 import {
     ArticleComments,
     type ArticleQuote,
-    SelectionButton
+    QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
 import { ExampleModel } from "./example-model";
@@ -157,7 +158,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
         <Group align="start" gap="xl" wrap="nowrap">
             {words}
             {aside}
-            <SelectionButton
+            <QuoteButtons
                 articleRef={articleRef}
                 onComment={comment}
                 onDelete={(on) => void askToDelete(on)}
@@ -342,7 +343,7 @@ function Example(props: ExampleProps): ReactNode {
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
-                {shown && (
+                {shown && shown.robot !== LESSON_ID && (
                     <Group wrap="wrap">
                         <Button
                             variant="default"

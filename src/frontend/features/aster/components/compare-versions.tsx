@@ -369,6 +369,7 @@ function Changes(props: ChangesProps): ReactNode {
     return (
         <HoverContext value={hoverContext}>
             <ViewerLayout
+                phoneList="under"
                 list={
                     <ScrollArea h="100%">
                         <Stack gap="xs" p="sm">
