@@ -10,6 +10,8 @@ interface PosePickerProps {
     /** Absent once something was dragged from it. */
     pose?: string;
     onChange: (pose: string) => void;
+    /** Whether it opens as a list, as it does on a phone. */
+    isSelect?: boolean;
 }
 
 function labelOf(pose: string, startingPose: string): string {
@@ -25,16 +27,17 @@ function labelOf(pose: string, startingPose: string): string {
 
 /** Which pose is drawn, in the drawing's corner; nothing where there's only one. */
 export function PosePicker(props: PosePickerProps): ReactNode {
-    const { poses, startingPose = "start", pose, onChange } = props;
+    const { poses, startingPose = "start", pose, onChange, isSelect } = props;
     const isPhone = useIsPhone();
     if (poses.length < 2 && pose) return null;
     const data = poses.map((value) => ({
         value,
         label: labelOf(value, startingPose)
     }));
-    return isPhone ? (
+    return isSelect || isPhone ? (
         <Select
-            w="9rem"
+            w={isSelect ? undefined : "9rem"}
+            flex={isSelect ? 1 : undefined}
             value={pose ?? null}
             placeholder={m.assemblyViewerMoved()}
             onChange={(value) => value && onChange(value)}

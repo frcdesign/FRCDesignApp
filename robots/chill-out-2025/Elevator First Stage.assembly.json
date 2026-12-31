@@ -1591,7 +1591,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         6,
@@ -1638,7 +1638,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         -6,

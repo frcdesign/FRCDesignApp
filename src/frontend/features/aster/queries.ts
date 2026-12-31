@@ -12,21 +12,30 @@ import {
 import { HttpStatus } from "http-status-ts";
 import { useEffect, useId } from "react";
 import type {
-    ComparedVersionsOut,
-    CreateDesignIn,
-    NewDesignComment,
-    DesignCommentsOut,
-    DesignDocument,
-    ProposalStatusIn,
-    DesignOut,
-    DesignProposalsOut,
-    DesignSettingsIn,
-    DesignsOut,
-    DesignVersionOut,
-    DesignVersionsOut,
-    NewVersionIn,
-    UploadKeyOut,
-    VersionNameIn
+    ArticleChangeOut,
+    ArticleChangesOut,
+    ArticlesOut,
+    UndoArticleIn
+} from "@backend/features/aster/articles-contract";
+import {
+    ARTICLES_ID,
+    type DesignExample,
+    EXAMPLES_PATH,
+    type ComparedVersionsOut,
+    type CreateDesignIn,
+    type NewDesignComment,
+    type DesignCommentsOut,
+    type DesignDocument,
+    type ProposalStatusIn,
+    type DesignOut,
+    type DesignProposalsOut,
+    type DesignSettingsIn,
+    type DesignsOut,
+    type DesignVersionOut,
+    type DesignVersionsOut,
+    type NewVersionIn,
+    type UploadKeyOut,
+    type VersionNameIn
 } from "@backend/features/aster/contract";
 import { PushType } from "@backend/features/push/contract";
 import {
@@ -36,6 +45,11 @@ import {
     type MethodIn,
     type MethodsOut
 } from "@backend/features/aster/methods-contract";
+import {
+    type Article,
+    ARTICLES
+} from "../../../../skill/src/assembly/articles.ts";
+import { summarizeArticle } from "../../../../skill/src/assembly/read-article.ts";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { needsReply } from "../../../../skill/src/assembly/comment.ts";
 import {
@@ -251,6 +265,86 @@ export function useSceneQuery(
     });
 }
 
+/** An example robot's assembly, or the whole robot without a file. Not counted as opening it, as `useDesignQuery` is. */
+export function useExampleDocumentQuery(robotId: string, file?: string) {
+    return useQuery({
+        queryKey: [DESIGNS_KEY, "examples"],
+        queryFn: async ({ signal }): Promise<DesignExample[]> => {
+            const found = await fetch(EXAMPLES_PATH, { signal });
+            if (!found.ok) throw new Error(`No examples: ${found.status}`);
+            return found.json() as Promise<DesignExample[]>;
+        },
+        staleTime: Infinity,
+        select: (examples) => {
+            const documents =
+                examples.find(({ id }) => id === robotId)?.manifest.documents ??
+                [];
+            return (
+                documents.find((each) => each.file === file) ?? documents.at(0)
+            );
+        }
+    });
+}
+
+/** Under the id comments on them are, for a push to have them all read again. */
+const ARTICLES_KEY = [DESIGNS_KEY, ARTICLES_ID];
+
+/** The built-in ones until the rest have come. */
+export function useArticlesQuery() {
+    return useQuery({
+        queryKey: [...ARTICLES_KEY, "list"],
+        queryFn: () => apiGet<ArticlesOut>("/articles"),
+        placeholderData: {
+            articles: Object.entries(ARTICLES).map(([topic, article]) => ({
+                topic: topic as TopicId,
+                ...summarizeArticle(article)
+            }))
+        }
+    });
+}
+
+/** The built-in one until it has come, which is nearly always the same. */
+export function useArticleQuery(topic: TopicId) {
+    return useQuery({
+        queryKey: articleQueryKey(topic),
+        queryFn: () => apiGet<Article>(`/articles/${topic}`),
+        placeholderData: ARTICLES[topic]
+    });
+}
+
+export function articleQueryKey(topic: TopicId) {
+    return [...ARTICLES_KEY, "article", topic];
+}
+
+export function useArticleChangesQuery(topic: TopicId, isEnabled: boolean) {
+    return useQuery({
+        queryKey: [...ARTICLES_KEY, "changes", topic],
+        queryFn: () => apiGet<ArticleChangesOut>(`/articles/${topic}/changes`),
+        enabled: isEnabled
+    });
+}
+
+export function useArticleChangeQuery(topic: TopicId, number: number) {
+    return useQuery({
+        queryKey: [...ARTICLES_KEY, "change", topic, number],
+        queryFn: () =>
+            apiGet<ArticleChangeOut>(`/articles/${topic}/changes/${number}`)
+    });
+}
+
+/** Puts back what a change to an article replaced. */
+export function useUndoArticleMutation(topic: TopicId) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (body: UndoArticleIn) =>
+            apiPost<Article>(`/articles/${topic}/undo`, { body }),
+        onError: (error) =>
+            showReportableErrorToast(m.asterArticleUndoFailed(), error),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: ARTICLES_KEY })
+    });
+}
+
 /** So that the largest parts, which come first, aren't slowed by the rest. */
 const inTurn = takeTurns(6);
 
@@ -274,10 +368,18 @@ function nextBatch(): Promise<void> {
 export function usePackQueries(
     designId: string,
     link: string | undefined,
-    scene: AssemblyScene | undefined
+    scene: AssemblyScene | undefined,
+    /** The parts to read the packs of. All of them, without. */
+    only?: ReadonlySet<string>
 ) {
+    const needed = new Set(
+        scene?.parts.flatMap(({ id, model }) =>
+            !only || only.has(id) ? (scene.models[model].packed?.[0] ?? []) : []
+        )
+    );
     return useQueries({
-        queries: (scene?.packs ?? []).map((pack) => ({
+        queries: (scene?.packs ?? []).map((pack, i) => ({
+            enabled: needed.has(i),
             queryKey: [DESIGNS_KEY, designId, "pack", pack],
             queryFn: async ({ signal, client }: QueryFunctionContext) => {
                 const meshes = await inTurn(async () =>

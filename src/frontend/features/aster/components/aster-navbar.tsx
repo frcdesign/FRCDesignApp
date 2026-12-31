@@ -10,7 +10,10 @@ import {
 } from "@phosphor-icons/react";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-import type { OpenedProposal } from "@backend/features/aster/contract";
+import {
+    ARTICLES_ID,
+    type OpenedProposal
+} from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
 import { NavbarMenu } from "../../../components/navbar-menu";
@@ -28,7 +31,7 @@ import { useSignIn } from "../../accounts/use-sign-in";
 import { openAiSetup } from "../../agents/open-ai-setup";
 import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
-import { robotTeamLabel } from "../record-values";
+import { robotTeamLine } from "../record-values";
 import {
     openMethods,
     openProposals,
@@ -40,7 +43,7 @@ import { AsterBrand } from "./aster-brand";
 
 /** The brand, then the robot that's open, and the robot's sharing for whoever can change it. */
 export function AsterNavbar(): ReactNode {
-    const { designId } = useParams({ strict: false });
+    const { designId, topic } = useParams({ strict: false });
     const isNarrow = useIsNarrow();
     if (designId && isNarrow) return <NarrowRobotNavbar designId={designId} />;
     return (
@@ -52,7 +55,7 @@ export function AsterNavbar(): ReactNode {
             )}
             <Group gap="xs" ml="auto" className={styles.noShrink}>
                 {designId && <RobotButtons designId={designId} />}
-                <AiButton designId={designId} />
+                <AiButton designId={designId ?? (topic && ARTICLES_ID)} />
                 <SettingsControls />
             </Group>
         </NavbarRow>
@@ -94,7 +97,7 @@ function RobotName(props: RobotProps): ReactNode {
                 <Text span inherit c={StatusColor.DIMMED}>
                     {" "}
                     {design.isExample
-                        ? (robotTeamLabel(design.team, design.record) ??
+                        ? (robotTeamLine(design.team, design.record) ??
                           m.asterExample())
                         : design.team && teamLabel(design.team)}
                 </Text>

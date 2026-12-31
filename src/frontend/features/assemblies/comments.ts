@@ -3,6 +3,7 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { ScenePart } from "../../../../skill/src/assembly/scene.ts";
+import type { Plate } from "./plates";
 
 /** An assembly's comments, wherever they're kept. */
 export interface CommentStore {
@@ -85,4 +86,18 @@ export function namesOf(
                 .map(({ id, entry }) => (isWhole(entry) ? entry : id))
         )
     ];
+}
+
+/** The open comments that name a plate, rather than an assembly it's in. */
+export function openOnPlate(
+    store: CommentStore | undefined,
+    { parts }: Pick<Plate, "parts">,
+    { entry }: ScenePart
+): PlacedComment[] {
+    const names = new Set([...parts, entry]);
+    return (store?.comments ?? []).filter(
+        (comment) =>
+            comment.status === "open" &&
+            comment.parts.some((name) => names.has(name))
+    );
 }

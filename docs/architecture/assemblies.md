@@ -88,6 +88,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
   on the left, or under the drawing on a phone held upright, and its mouse controls
   are Onshape's unless someone picks another program's.
+- **Views are one of the sidebar's lists.** One rail picks what's listed, so nothing about views is over the robot. The view
+  open under Views is what's drawn, and stays drawn in the other lists until it's closed or everything is shown.
+- **Plate review is for fixing plates**, so it's a list of its own and not a view. It goes through pocketed plates first,
+  since those are what a generator can get wrong, and each comment asks for a change.
 - **A click picks a part, where CAD picks a face.** People look at parts and comment on them here, and build elsewhere.
   Edges and faces are a switch away. Picking opens nothing in the instance list, which someone may have arranged.
 - **A hole's or pocket's wall is one face**, all the way around, since CAD splits it into a face for each side and corner. A
@@ -141,6 +145,18 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   quotes it and links to its section, and lists no fixes of its own. A finding with
   one right answer keeps its fix and has no article. What's true of any robot is kept
   apart from what one robot did. Articles are taking the place of guides.
+- **An article is JSON, and the newest version wins.** Each is `articles/<topic>.json`,
+  so the command has it offline. Admins and their agents publish newer versions in the
+  app, which are read as long as their number is higher than the file's. Before editing
+  a file, bring the published version into it (`read_article` with `isForEditing`) and
+  raise its `version`, or the edit isn't shown, or hides theirs. The command only knows
+  the file's.
+- **A topic's or section's id never goes away.** Checks, comments and links name them, so
+  publishing refuses to remove a section.
+- **Articles are commented on as a robot is.** All of them are one thing, `articles`, whose
+  files are `topic#section`, so an agent hears and answers their comments with the same
+  tools. Only the main library's admins can.
+- **An example is drawn live**, never from a picture, so every one looks the same.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.

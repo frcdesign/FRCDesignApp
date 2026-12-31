@@ -406,7 +406,9 @@ export class AssemblyStage {
         private readonly box: HTMLElement,
         labels: CubeLabels,
         colors: StageColors,
-        private readonly actions: StageActions
+        private readonly actions: StageActions,
+        /** Whether it's a figure in a page: it only turns, and the page still scrolls over it. */
+        private readonly isInPage = false
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
         this.setPixels();
@@ -462,6 +464,11 @@ export class AssemblyStage {
 
         this.controls = new OrbitControls(this.camera, canvas);
         this.controls.zoomToCursor = true;
+        if (isInPage) {
+            this.controls.enableZoom = false;
+            this.controls.enablePan = false;
+            canvas.style.touchAction = "pan-y";
+        }
         this.controls.addEventListener("change", this.changed);
         // Captured, so that they come before the controls' own
         box.addEventListener("pointerdown", this.steer, { capture: true });
@@ -1108,7 +1115,9 @@ export class AssemblyStage {
         this.renderer.render(this.scene, this.camera);
         this.drawOutline();
         const up = new Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
-        this.cube.draw(this.renderer, this.direction(), up);
+        if (!this.isInPage) {
+            this.cube.draw(this.renderer, this.direction(), up);
+        }
         this.placePins();
     };
 
@@ -1285,7 +1294,9 @@ export class AssemblyStage {
             ).entries()) {
                 const { position, quaternion, scale } = placed.bodies[i];
                 place.decompose(position, quaternion, scale);
-                if (this.shown?.tints?.get(placed.part.id)?.isTraced) {
+                const { id, run } = placed.part;
+                const isTraced = this.shown?.tints?.get(id)?.isTraced;
+                if (isTraced && run?.type === "cable") {
                     // A cord's pieces are each along X
                     scale.y *= TRACED_GIRTH;
                     scale.z *= TRACED_GIRTH;
@@ -1376,6 +1387,10 @@ export class AssemblyStage {
         }
         controls.zoomSpeed = 1;
         controls.enabled = !this.takeHandle(event);
+        if (this.isInPage) {
+            controls.mouseButtons = { LEFT: MOUSE.ROTATE };
+            return;
+        }
         const action = dragAction(mouse.program, event);
         // The controls swap rotating and panning while one of these is held
         const isSwapped = event.ctrlKey || event.metaKey || event.shiftKey;
@@ -1400,6 +1415,7 @@ export class AssemblyStage {
 
     /** The view of the cube at a pointer, or undefined off it. */
     private cubeView({ offsetX, offsetY }: MouseEvent): Vector3 | undefined {
+        if (this.isInPage) return undefined;
         const x = offsetX - (this.box.clientWidth - CUBE_SIZE);
         if (x < 0 || offsetY > CUBE_SIZE) return undefined;
         return this.cube.viewAt(
@@ -1645,7 +1661,8 @@ export class AssemblyStage {
 
     private readonly release = (event: PointerEvent) => {
         if (this.drag && event.isPrimary && event.button === 0) this.letGo();
-        if (event.button === 2 && this.isClick(event)) this.openMenu(event);
+        if (event.button !== 2 || this.isInPage) return;
+        if (this.isClick(event)) this.openMenu(event);
     };
 
     private readonly lift = (event: TouchEvent) => {
@@ -1655,7 +1672,7 @@ export class AssemblyStage {
     /** Waits for the button to be let go, since a Mac sends this as it's pressed, before it can be a drag. */
     private readonly steerMenu = (event: MouseEvent) => {
         // The one `openMenu` sends, or one on a pin, which has a menu of its own
-        if (event.target !== this.renderer.domElement) return;
+        if (event.target !== this.renderer.domElement || this.isInPage) return;
         event.preventDefault();
         event.stopPropagation();
         // A held finger, or Ctrl and a click on a Mac, which are no drag
@@ -1866,8 +1883,11 @@ function faceOf(triangles = new Float32Array()): BufferGeometry {
 
 /** A part's edges, two points to a piece. */
 function edgesOf(body: Object3D): ArrayLike<number> {
-    const lines = body.children.find((child) => child instanceof LineSegments);
-    const geometry = lines?.geometry as BufferGeometry | undefined;
+    const lines = body.children.find(
+        (child): child is LineSegments =>
+            child instanceof LineSegments && !child.userData.isInstanced
+    );
+    const geometry = lines?.geometry;
     return geometry?.getAttribute("position").array ?? [];
 }
 

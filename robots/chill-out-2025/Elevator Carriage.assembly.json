@@ -2029,7 +2029,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         4.75,
@@ -2512,7 +2512,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         -4.75,
@@ -2538,7 +2538,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         4.7497,
@@ -2569,7 +2569,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         -4.75,

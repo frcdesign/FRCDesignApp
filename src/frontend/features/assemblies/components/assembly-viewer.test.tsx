@@ -6,7 +6,7 @@ import {
     waitFor,
     within
 } from "@testing-library/react";
-import { OrthographicCamera } from "three";
+import { OrthographicCamera, Vector3 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
@@ -15,7 +15,10 @@ import type {
     Finding,
     Report
 } from "../../../../../skill/src/assembly/report.ts";
-import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    ScenePart
+} from "../../../../../skill/src/assembly/scene.ts";
 import type { CommentStore } from "../comments";
 import { pulled } from "../drag";
 import {
@@ -27,6 +30,7 @@ import {
     zoomAt
 } from "../drawing";
 import { outlineAround } from "../guides";
+import { type Handle, Handles } from "../handles";
 import { forgetFingers } from "../lost-fingers";
 import {
     distancesBetween,
@@ -41,7 +45,7 @@ import {
     wheelZoomsInToward
 } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
-import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
+import type { Frame, Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import {
     type Drawn,
     findTagged,
@@ -92,7 +96,15 @@ function show(
         units: "in",
         poses: ["start"],
         models: [
-            { name: "0.25 in aluminum plate", massGrams: 453.59237, mesh },
+            {
+                name: "0.25 in aluminum plate",
+                massGrams: 453.59237,
+                mesh,
+                bounds: [
+                    [0, 0, 0],
+                    [0.1, 0.1, 0.00635]
+                ]
+            },
             { name: "Button Head Screw", partNumber: "WCP-0253", mesh }
         ],
         parts: [
@@ -185,7 +197,7 @@ const openViewOptions = () =>
 it("lists a problem its copies share once, with how to fix it, and picks their parts", () => {
     show([tight(1), tight(2)]);
     expect(screen.getByText("At least 1.00 lb")).toBeDefined();
-    fireEvent.click(screen.getByText("Problems"));
+    fireEvent.click(rail("Problems"));
 
     expect(
         screen.getByText("Drill the hole for Screws to 0.196 in")
@@ -206,9 +218,9 @@ it("lists what's a matter of judgment apart, with more about it", () => {
             guide: "bearings"
         }
     ]);
-    fireEvent.click(screen.getByText("Problems"));
+    fireEvent.click(rail("Problems"));
     expect(screen.getByText("No problems found")).toBeDefined();
-    fireEvent.click(screen.getByText("Guidance"));
+    fireEvent.click(rail("Guidance"));
     fireEvent.click(screen.getByText("Only a tight fit holds Plate in."));
     expect(screen.getByText("Holding bearings in")).toBeDefined();
     screen.getByText("Methods on bearing-retention");
@@ -226,7 +238,7 @@ it("quotes the article a finding is about, and links to the rest of it", () => {
             article: "arm-pivot#across"
         }
     ]);
-    fireEvent.click(screen.getByText("Guidance"));
+    fireEvent.click(rail("Guidance"));
     fireEvent.click(screen.getByText("Plate could twist."));
     screen.getByText(/A shaft winds up like a spring/);
     expect(
@@ -254,7 +266,7 @@ it("says why a team has a check of its own, and why it turned one of ours off", 
             [check]: { title: "No small screws", points: ["They strip"] }
         }
     });
-    fireEvent.click(screen.getByText("Guidance"));
+    fireEvent.click(rail("Guidance"));
     fireEvent.click(screen.getByText("Plate has small screws."));
     expect(screen.getByText("They strip")).toBeDefined();
     expect(screen.getByText("Turned off")).toBeDefined();
@@ -289,7 +301,7 @@ const isLit = (label: string) => row(label).dataset.hovered === "true";
 
 it("lights up what's hovered in the instance list, and the closed group it's in", async () => {
     show([tight(1)]);
-    fireEvent.click(screen.getByText("Problems"));
+    fireEvent.click(rail("Problems"));
     const problem = screen
         .getByText("Screws <1> is too big for its hole in Plate")
         .closest("button, a")!;
@@ -299,7 +311,7 @@ it("lights up what's hovered in the instance list, and the closed group it's in"
     fireEvent.pointerLeave(problem);
     expect(isLit("Arm")).toBe(false);
 
-    fireEvent.click(screen.getByText("Instances"));
+    fireEvent.click(rail("Instances"));
     expand("Arm");
     expand("Screws");
     fireEvent.contextMenu(row("Screws <1>"));
@@ -314,11 +326,11 @@ it("lights up what's hovered in the instance list, and the closed group it's in"
 
 it("leaves groups closed around what's picked, until it's revealed", async () => {
     show([tight(1)]);
-    fireEvent.click(screen.getByText("Problems"));
+    fireEvent.click(rail("Problems"));
     fireEvent.click(
         screen.getByText("Screws <1> is too big for its hole in Plate")
     );
-    fireEvent.click(screen.getByText("Instances"));
+    fireEvent.click(rail("Instances"));
     expect(screen.queryByTitle("Screws")).toBeNull();
     expect(row("Arm").dataset.pickedInside).toBe("true");
 
@@ -584,17 +596,13 @@ it("opens on the starting configuration, and says which pose it is", () => {
         poses: ["start", "Stowed", "Up"],
         startingPose: "Stowed"
     });
-    expect(
-        screen.getByRole<HTMLInputElement>("radio", { name: "Stowed (start)" })
-            .checked
-    ).toBe(true);
-    expect(screen.getByRole("radio", { name: "As drawn" })).toBeDefined();
+    const picker = screen.getByDisplayValue("Stowed (start)");
+    fireEvent.click(picker);
+    expect(screen.getByText("As drawn")).toBeDefined();
     cleanup();
 
     show([], undefined, { poses: ["start", "Up"] });
-    expect(
-        screen.getByRole<HTMLInputElement>("radio", { name: "Start" }).checked
-    ).toBe(true);
+    expect(screen.getByDisplayValue("Start")).toBeDefined();
 });
 
 it("offers the extension limits only where the assembly has them", async () => {
@@ -652,7 +660,7 @@ it("opens a comment from its mark on a part, until marks are turned off", async 
     // The part it's about is picked, and its card's last button closes it
     fireEvent.click(screen.getAllByRole("button").at(-1)!);
     openViewOptions();
-    fireEvent.click(await screen.findByLabelText("Comments"));
+    fireEvent.click(await screen.findByRole("switch", { name: "Comments" }));
     expect(screen.queryByRole("button", { name: "1" })).toBeNull();
 });
 
@@ -1087,7 +1095,7 @@ it("shows a comment's parts and replies, and resolves it", async () => {
         pictureUrl: () => "",
         canPropose: true
     });
-    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(rail("Comments"));
     fireEvent.click(screen.getByText("Too short"));
     expect(screen.getByText("Which ones?")).toBeDefined();
     expect(screen.getByText("Ada")).toBeDefined();
@@ -1137,7 +1145,7 @@ it("says when no agent is there to hear a comment", () => {
         canPropose: true,
         notHeard: { label: "AI not listening", onOpen }
     });
-    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(rail("Comments"));
     fireEvent.click(screen.getByText("A auto"));
     fireEvent.click(screen.getByText("AI not listening"));
     expect(onOpen).toHaveBeenCalled();
@@ -1165,7 +1173,7 @@ it("shows that an AI is on a comment, opened or not", () => {
         pictureUrl: () => "",
         canPropose: true
     });
-    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(rail("Comments"));
     const spinners = () => document.querySelectorAll(".mantine-Loader-root");
     expect(spinners()).toHaveLength(1);
     fireEvent.click(screen.getByText("Too thin"));
@@ -1192,7 +1200,7 @@ it("marks what's gone from a comment, and highlights the rest again once let go 
         pictureUrl: () => "",
         canPropose: true
     });
-    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(rail("Comments"));
     fireEvent.click(screen.getByText("Too thin"));
     const isPicked = () =>
         screen.queryByText("0.25 in aluminum plate") !== null;
@@ -1231,7 +1239,7 @@ it("isolates what a comment is about, or resolves it, from its menu", async () =
         canPropose: true
     });
     expand("Drivetrain");
-    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(rail("Comments"));
     const pick = async (name: string) => {
         fireEvent.contextMenu(screen.getByText("Too short"));
         fireEvent.click(await screen.findByRole("menuitem", { name }));
@@ -1281,7 +1289,7 @@ it("starts a reply with the option picked, for a person to say why", async () =>
         pictureUrl: () => "",
         canPropose: true
     });
-    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(rail("Comments"));
     screen.getByText("Idea");
     fireEvent.click(screen.getByText("Lighter?"));
     fireEvent.click(screen.getByRole("button", { name: "Screws" }));
@@ -1331,14 +1339,58 @@ it("shows where a comment's parts were dragged, until a pose is picked", () => {
             }
         }
     );
-    const isShown = (pose: string) =>
-        screen.getByRole<HTMLInputElement>("radio", { name: pose }).checked;
+    const isShown = (pose: string) => screen.queryByDisplayValue(pose) !== null;
     expect(isShown("Start")).toBe(true);
-    fireEvent.click(screen.getByText("Comments"));
+    fireEvent.click(rail("Comments"));
     fireEvent.click(screen.getByText("Hits"));
     expect(isShown("Start")).toBe(false);
-    fireEvent.click(screen.getByRole("radio", { name: "Start" }));
+    fireEvent.click(screen.getByPlaceholderText("Moved"));
+    fireEvent.click(screen.getByText("Start"));
     expect(isShown("Start")).toBe(true);
+});
+
+it("keeps an elevator's arrows clear of the ring that turns the arm on it", () => {
+    const home = { x: [0, 1, 0], y: [0, 0, 1], z: [1, 0, 0] } as const;
+    const up = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] } as const;
+    const origin = [0, 0, 0] as const;
+    // jsdom has no canvas to read the color with
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+        fillRect: () => undefined,
+        getImageData: () => ({ data: [0, 0, 0, 255] })
+    } as never);
+    const handles = new Handles("orange");
+    handles.show([
+        {
+            driver: { mover: 0, joint: 0 },
+            type: "turn",
+            home: { ...home, origin }
+        },
+        {
+            driver: { mover: 1, joint: 0 },
+            type: "slide",
+            home: { ...up, origin }
+        }
+    ] as unknown as Handle[]);
+    const still = {
+        x: [1, 0, 0],
+        y: [0, 1, 0],
+        z: [0, 0, 1],
+        origin
+    } as unknown as Frame;
+    // A millimeter to each pixel, seen along the arm's axis
+    handles.place([still], 1e-3, new Vector3(1, 0, 0));
+    const found = (y: number, z: number) =>
+        handles.near([y, z], (at) => [at.y * 1000, at.z * 1000], 6)?.handle
+            .type;
+    expect(found(46, 0)).toBe("turn");
+    expect(found(0, 46)).toBe("turn");
+    expect(found(0, 90)).toBe("slide");
+    expect(found(0, -90)).toBe("slide");
+    expect(found(0, 20)).toBeUndefined();
+    // Looked straight along, an arrow has no length to take hold of
+    handles.place([still], 1e-3, new Vector3(0, 0, 1));
+    expect(found(0, 90)).toBeUndefined();
+    handles.dispose();
 });
 
 it("drags a part as near the pointer as it goes", () => {
@@ -1381,7 +1433,7 @@ it("shows an assembly before it's checked", () => {
     show(undefined);
     expect(row("Arm")).toBeDefined();
     expect(screen.getByText("At least 1.00 lb")).toBeDefined();
-    fireEvent.click(screen.getByText("Problems"));
+    fireEvent.click(rail("Problems"));
     expect(screen.queryByText("No problems found")).toBeNull();
 });
 
@@ -1595,12 +1647,26 @@ it("turns with one finger after another's lifting was never reported", () => {
     expect(stateOf()).toBe(turning);
 });
 
-it("has no tabs where there are only instances, whichever was open before", () => {
+it("has no comments or problems where there can't be, whichever was open before", () => {
     sessionStorage.setItem("assembly-viewer-tab", JSON.stringify("comments"));
     show([], undefined, undefined, undefined, false);
-    expect(screen.queryByText("Instances")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Comments" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Problems" })).toBeNull();
     expect(row("Arm")).toBeDefined();
 });
+
+/** What opens one of the sidebar's lists. */
+function rail(name: string): HTMLElement {
+    return screen.getByRole("button", { name });
+}
+
+/** Opens or closes a view, from the list of them. */
+function openView(name: string): void {
+    if (!screen.queryByRole("button", { name: /^Mechanisms|^Rigging/ })) {
+        fireEvent.click(rail("Views"));
+    }
+    fireEvent.click(rail(name));
+}
 
 describe("a view of some of it", () => {
     const held = (joint: number | undefined, z: number) => ({
@@ -1654,19 +1720,40 @@ describe("a view of some of it", () => {
 
     it("follows a cord through what it goes around, with the rest hidden", () => {
         show([], undefined, rigged);
-        fireEvent.click(screen.getByText("Rigging"));
+        openView("Rigging");
         // Only the pivot and the stage carry it
         const stage = screen.getByText("Stage");
         expect(screen.getByText("Pivot")).toBeDefined();
         const eye = (label: string) =>
-            within(row(label)).getAllByRole("button").at(-1)!;
+            within(row(label)).getAllByRole("button", { hidden: true }).at(-1)!;
         expect(eye("Loose").dataset.hidden).toBe("true");
         expect(eye("Pulley").dataset.hidden).toBeUndefined();
 
         fireEvent.click(stage);
         expect(isPicked("Pulley")).toBe(true);
-        fireEvent.click(screen.getByText("Everything"));
+        // Another list leaves it drawn
+        fireEvent.click(rail("Instances"));
+        expect(eye("Loose").dataset.hidden).toBe("true");
+        fireEvent.click(rail("Views"));
+        fireEvent.click(rail("Rigging"));
         expect(eye("Loose").dataset.hidden).toBeUndefined();
+        expect(screen.queryByText("Stage")).toBeNull();
+    });
+
+    it("reveals a part picked in a view", async () => {
+        show([], undefined, rigged);
+        openView("Rigging");
+        fireEvent.click(screen.getByText("Stage"));
+        const card = document.querySelector<HTMLElement>(
+            ".mantine-FloatingWindow-root"
+        )!;
+        fireEvent.click(within(card).getAllByRole("button").at(-2)!);
+        fireEvent.click(
+            await screen.findByRole("menuitem", {
+                name: "Reveal in instance list"
+            })
+        );
+        expect(isPicked("Pulley")).toBe(true);
         expect(screen.queryByText("Stage")).toBeNull();
     });
 
@@ -1699,7 +1786,7 @@ describe("a view of some of it", () => {
 
     it("plays each way something moves, and how far, by mechanism", () => {
         show([], undefined, rigged);
-        fireEvent.click(screen.getByText("Mechanisms"));
+        openView("Mechanisms");
         // The whole of what's open is one, and what's in an assembly in it another
         expect(screen.getByText("90.0°")).toBeDefined();
         expect(screen.getByText("Lift")).toBeDefined();
@@ -1745,15 +1832,42 @@ describe("a view of some of it", () => {
     it("has a slider only for what plays", () => {
         show([], undefined, rigged);
         expect(screen.queryByRole("slider")).toBeNull();
-        fireEvent.click(screen.getByText("Mechanisms"));
+        openView("Mechanisms");
         const slider = screen.getByRole("slider");
         fireEvent.keyDown(slider, { key: "End" });
         expect(slider.getAttribute("aria-valuenow")).toBe("1");
     });
 
+    it("opens the list of the view a link names, whichever was open before", () => {
+        sessionStorage.setItem(
+            "assembly-viewer-tab",
+            JSON.stringify("comments")
+        );
+        renderWithProviders(
+            <AssemblyViewer
+                scene={
+                    {
+                        name: "Robot",
+                        units: "in",
+                        poses: ["start"],
+                        models: [{ name: "Part" }, { name: "Cord" }],
+                        assemblies: [],
+                        folders: [],
+                        ...rigged
+                    } as unknown as AssemblyScene
+                }
+                file="robot.assembly.json"
+                documents={[]}
+                onOpen={vi.fn()}
+                startingView="rigging"
+            />
+        );
+        expect(screen.getByText("Pivot")).toBeDefined();
+    });
+
     it("isn't offered where there's no cord", () => {
         show([]);
-        expect(screen.queryByText("Rigging")).toBeNull();
+        expect(screen.queryByRole("button", { name: "Views" })).toBeNull();
     });
 });
 
@@ -1840,5 +1954,155 @@ describe("what a motor turns", () => {
         const quick = new DetailPicker("medium");
         for (let i = 0; i < 40; i++) quick.sees((now += 16));
         expect(quick.detail).toBe("high");
+    });
+});
+
+describe("the plate review", () => {
+    const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
+    const plate = (id: string, entry: string, model: number) =>
+        ({ id, entry, category: "plate", model, placed }) as ScenePart;
+    const scene = {
+        name: "Robot",
+        units: "in",
+        poses: ["start"],
+        models: [0.3, 0.1].map((width) => ({
+            name: "0.25 in aluminum plate",
+            bounds: [
+                [0, 0, 0],
+                [width, 0.1, 0.00635]
+            ]
+        })),
+        parts: [
+            plate("Gusset", "Gusset", 1),
+            plate("Arm/Side#1", "Arm/Side", 0),
+            plate("Arm/Side#2", "Arm/Side", 0)
+        ],
+        assemblies: [],
+        folders: []
+    } as unknown as AssemblyScene;
+
+    function Reviewed(props: {
+        scene?: AssemblyScene;
+        comments?: CommentStore;
+    }) {
+        return (
+            <AssemblyViewer
+                scene={props.scene ?? scene}
+                file="robot.assembly.json"
+                documents={[]}
+                onOpen={vi.fn()}
+                comments={props.comments}
+            />
+        );
+    }
+    const prompt = "What should change?";
+
+    it("goes through each different plate from the keyboard, commenting on all its copies", () => {
+        const add = vi.fn(() => Promise.resolve());
+        renderWithProviders(
+            <Reviewed
+                comments={{
+                    comments: [],
+                    add,
+                    reply: vi.fn(),
+                    pictureUrl: () => "",
+                    canPropose: true
+                }}
+            />
+        );
+        fireEvent.click(rail("Plate review"));
+        const review = within(screen.getByRole("tabpanel"));
+        expect(review.getByText("Arm · 0.250 in · 2 copies")).toBeDefined();
+        fireEvent.click(review.getByText("Side"));
+        expect(review.getByText("1 of 2")).toBeDefined();
+
+        const input = review.getByPlaceholderText(prompt);
+        fireEvent.change(input, { target: { value: "Pocket it" } });
+        fireEvent.keyDown(input, { key: "ArrowRight" });
+        expect(review.getByText("1 of 2")).toBeDefined();
+        fireEvent.keyDown(input, { key: "Enter" });
+        expect(add).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({
+                text: "Pocket it",
+                type: "change",
+                parts: ["Arm/Side"]
+            })
+        );
+        expect(input).toHaveProperty("value", "");
+
+        fireEvent.keyDown(input, { key: "Enter" });
+        expect(review.getByText("2 of 2")).toBeDefined();
+        fireEvent.keyDown(input, { key: "ArrowLeft" });
+        expect(review.getByText("1 of 2")).toBeDefined();
+        fireEvent.keyDown(input, { key: "Backspace" });
+        expect(review.queryByPlaceholderText(prompt)).toBeNull();
+        expect(review.getByText("Gusset")).toBeDefined();
+        expect(add).toHaveBeenCalledOnce();
+    });
+
+    it("puts pocketed plates first, and leaves out the rest on the next visit too", () => {
+        const lightened = {
+            ...scene,
+            models: scene.models.map((model, i) => ({
+                ...model,
+                plate: {
+                    thickness: 6.35,
+                    normal: [0, 0, 1],
+                    area: 1000,
+                    cutAway: i === 0 ? 0.4 : 0.05
+                }
+            }))
+        } as AssemblyScene;
+        const open = () => {
+            renderWithProviders(<Reviewed scene={lightened} />);
+            fireEvent.click(rail("Plate review"));
+            return within(screen.getByRole("tabpanel"));
+        };
+        const review = open();
+        const names = review.getAllByText(/^(Side|Gusset)$/);
+        expect(names.map((name) => name.textContent)).toEqual([
+            "Side",
+            "Gusset"
+        ]);
+        fireEvent.click(review.getByLabelText("Hide unpocketed"));
+        expect(review.queryByText("Gusset")).toBeNull();
+        cleanup();
+
+        const again = open();
+        expect(again.queryByText("Gusset")).toBeNull();
+        fireEvent.click(again.getByText("Side"));
+        expect(again.getByText("1 of 1")).toBeDefined();
+    });
+
+    it("keeps what's written when it's left, or when it can't be saved", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const add = vi.fn(() => Promise.reject(new Error("offline")));
+        renderWithProviders(
+            <Reviewed
+                comments={{
+                    comments: [],
+                    add,
+                    reply: vi.fn(),
+                    pictureUrl: () => "",
+                    canPropose: true
+                }}
+            />
+        );
+        fireEvent.click(rail("Plate review"));
+        const review = within(screen.getByRole("tabpanel"));
+        fireEvent.click(review.getByText("Side"));
+        const write = () => review.getByPlaceholderText(prompt);
+        fireEvent.change(write(), { target: { value: "Pocket it" } });
+        fireEvent.keyDown(write(), { key: "Escape" });
+        fireEvent.click(review.getByText("Side"));
+        expect(write()).toHaveProperty("value", "Pocket it");
+
+        // Sent, and on to the next before it fails
+        fireEvent.keyDown(write(), { key: "Enter" });
+        fireEvent.keyDown(write(), { key: "Enter" });
+        await waitFor(() => expect(console.error).toHaveBeenCalled());
+        expect(write()).toHaveProperty("value", "");
+        fireEvent.keyDown(write(), { key: "ArrowLeft" });
+        expect(write()).toHaveProperty("value", "Pocket it");
     });
 });
