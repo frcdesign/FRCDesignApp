@@ -2808,28 +2808,20 @@
       ]
     },
     "54t Sprocket": {
-      "part": "sprockets/sprocket",
-      "choices": {
+      "step": "step/54t Aluminum Plate Sprocket.step",
+      "color": "#c0c0c0",
+      "buy": {
+        "name": "54t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
         "vendor": "WCP",
-        "chain": "ANSI_25",
-        "bore": "SPLINE_XL",
-        "teeth": "T54_ALUMINUM"
+        "partNumber": "WCP-0969"
       },
-      "at": [
-        0,
-        1.41,
-        0
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+      "at": [0.22715, 2.16, -8.74705],
+      "zAxis": [-0.02596049, 0, 0.99966297],
+      "xAxis": [0.99966297, 0, 0.02596049],
+      "connectors": {
+        "axis": { "at": [0, -0.75, 8.75], "zAxis": [0, -1, 0] }
+      },
+      "acts": { "as": "sprocket", "axis": "axis", "teeth": 54, "chain": "#25" }
     }
   },
   "folders": {
