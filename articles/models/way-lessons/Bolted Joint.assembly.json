@@ -1,0 +1,71 @@
+{
+    "format": 1,
+    "name": "Bolted Joint",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "size": [2, 1],
+            "wall": 0.0625,
+            "length": 4,
+            "material": "aluminum",
+            "holes": {
+                "joint": {
+                    "face": "+z",
+                    "at": [
+                        [1, -0.5],
+                        [1, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Gusset": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "at": [0, 0, 0.5],
+            "outline": [
+                [0, -1],
+                [4, -1],
+                [4, 1],
+                [0, 1]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [1, -0.5],
+                        [1, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Gusset.bolts"
+        },
+        "Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Tube.joint.back"
+        }
+    }
+}

@@ -25,6 +25,9 @@ const example = z
                 pose: line.optional()
             })
             .optional(),
+        labels: some(z.strictObject({ name: line, parts: some(line) }))
+            .max(6)
+            .optional(),
         around: z.array(line).max(100).optional(),
         faint: z.array(line).max(30).optional(),
         held: z.union([held, some(held)]).optional(),
@@ -36,6 +39,13 @@ const example = z
         ({ model, around, faint, held }) =>
             (!around && !faint && !held) || (model?.parts && !model.view),
         "Only an example that picks out parts, and has no view, has something around them"
+    )
+    .refine(
+        ({ model, labels = [] }) =>
+            labels.every(({ parts }) =>
+                parts.every((name) => model?.parts?.includes(name))
+            ),
+        "A label names only parts that its example picks out"
     );
 
 const section = z.strictObject({

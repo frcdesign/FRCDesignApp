@@ -6,7 +6,12 @@ import {
     waitFor,
     within
 } from "@testing-library/react";
-import { OrthographicCamera, Vector3 } from "three";
+import {
+    CylinderGeometry,
+    OrthographicCamera,
+    Raycaster,
+    Vector3
+} from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
@@ -55,6 +60,7 @@ import {
     isSameGeometry
 } from "../tagged-geometry";
 import { DetailPicker } from "../detail";
+import { buildSimplePart, loadSimplifier, SimpleMesh } from "../simple-part";
 import { plateAlone } from "../plate-look";
 import { platesOf } from "../plates";
 import { focusOnExample, type RestShown, showRest } from "../example-focus";
@@ -1939,6 +1945,11 @@ describe("a view of some of it", () => {
         expect([...shown.tints!.keys()]).toEqual(["Pulley"]);
         // What's behind them can be far larger
         expect([...around]).toEqual(["Pulley", "Cord"]);
+        const labels = [{ name: "Turns", parts: ["Pulley"] }];
+        const labeled = focusOnExample(scene, { ...example, labels }, String);
+        const [{ name, color }] = labeled.legend;
+        expect(name).toBe("Turns");
+        expect(labeled.shown.tints!.get("Pulley")!.color).toBe(color);
         const alone = { parts: ["Pulley"] };
         const close = focusOnExample(scene, alone, String);
         const drawn = (rest: RestShown, isHighlighted: boolean) =>
@@ -2182,6 +2193,37 @@ describe("what a motor turns", () => {
             ["Arm"],
             ["Arm"]
         ]);
+    });
+
+    it("draws a part simply in low detail, and still hits its own triangles", async () => {
+        const simplifier = (await loadSimplifier())!;
+        const cylinder = new CylinderGeometry(0.02, 0.02, 0.1, 200, 20);
+        const floats = (name: string) =>
+            Float32Array.from(cylinder.getAttribute(name).array);
+        const primitive = {
+            color: [1, 0, 0],
+            positions: floats("position"),
+            normals: floats("normal"),
+            indices: Uint32Array.from(cylinder.index!.array)
+        };
+        const mesh = {
+            primitives: [primitive, { ...primitive, color: [0, 0, 1, 0.5] }],
+            edges: new Float32Array(),
+            metallic: 0
+        };
+        const [solid, clear] = buildSimplePart(mesh, simplifier)
+            .children as SimpleMesh[];
+        const whole = primitive.indices.length / 3;
+        expect(solid.geometry.index!.count / 3).toBeLessThan(whole / 10);
+        expect(clear.material.transparent).toBe(true);
+
+        const ray = new Raycaster(new Vector3(1, 0, 0), new Vector3(-1, 0, 0));
+        const [hit] = ray.intersectObject(solid.clone());
+        expect(hit.point.x).toBeCloseTo(0.02, 5);
+        expect(hit.object).toBeInstanceOf(SimpleMesh);
+        expect(hit.faceIndex).toBeLessThan(whole);
+        const [behind] = ray.intersectObject(clear);
+        expect(behind.faceIndex).toBe(hit.faceIndex! + whole);
     });
 
     it("draws less when it can't keep up, and doesn't go back to what was too much", () => {

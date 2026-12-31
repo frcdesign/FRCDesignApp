@@ -1,0 +1,17 @@
+{
+    "format": 1,
+    "name": "Solid Wheel",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "AM",
+                "wheelType": "STEALTH",
+                "bore": "HEX_1_2",
+                "size": "D4_W1"
+            }
+        }
+    }
+}

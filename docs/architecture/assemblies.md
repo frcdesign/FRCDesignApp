@@ -183,6 +183,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   What holds a part, its screws and what it's mounted on are around it. Each can also be seen on
   the rest of its robot, see-through or as it's drawn. It holds still unless a movement is the
   point, and then plays only that one (`moves`).
+  Where it picks out parts of several sorts, `labels` gives each sort a color, named above it.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.
@@ -237,6 +238,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An idler slides because it's in a slot**, which the file doesn't say otherwise. The checks leave it where it's drawn.
 - **Detail is judged by how long frames take**, since a browser says little of its computer. One that was too slow isn't
   gone back to, so it doesn't flicker between two.
+- **Low detail draws a simpler shape of every part, worked out in the browser**, not its library's block model. Tubes with holes,
+  screws and pulleys are most of a robot's triangles, and swerves a tenth, so blocks for the few parts that have one would save
+  little. It works for imported and already published robots too. What's clicked, tagged and measured is still the part's exact shape.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks, and `check` does in block CAD, which has few parts and
   where it decides the layout.

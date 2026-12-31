@@ -1,0 +1,84 @@
+{
+    "format": 1,
+    "name": "Row Of Holes",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, 0],
+            "outline": [
+                [-2, -2],
+                [2, -2],
+                [2, 2],
+                [-2, 2]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "row": {
+                    "at": [
+                        [-1.4, -1.5],
+                        [-1.4, -1],
+                        [-1.4, -0.5],
+                        [-1.4, 0],
+                        [-1.4, 0.5],
+                        [-1.4, 1],
+                        [-1.4, 1.5],
+                        [1.4, -1.5],
+                        [1.4, -1],
+                        [1.4, -0.5],
+                        [1.4, 0],
+                        [1.4, 0.5],
+                        [1.4, 1],
+                        [1.4, 1.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Hard Stop": {
+            "shape": "plate",
+            "material": "polycarbonate",
+            "thickness": 0.5,
+            "at": [0, 0.5, 0.25],
+            "outline": [
+                [-1.8, -0.3],
+                [1.8, -0.3],
+                [1.8, 0.3],
+                [-1.8, 0.3]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [-1.4, 0],
+                        [1.4, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": "Hard Stop.bolts"
+        },
+        "Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Plate.row#5.back", "Plate.row#12.back"]
+        }
+    }
+}

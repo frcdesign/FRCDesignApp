@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Designing parts you can make",
     "intro": "A part isn't finished when the CAD looks right. Someone has to make the part, often late and in a hurry, so the best design is one your team can make well with the tools you have.",
     "sections": [
@@ -13,7 +13,29 @@
                 {
                     "title": "Buy the part",
                     "goodFor": "Gears, hubs, bearings, plugs and brackets that somebody already sells",
-                    "costs": "Money, shipping, and only their sizes"
+                    "costs": "Money, shipping, and only their sizes",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: bought swerve modules",
+                            "text": "All four are bought complete, and bolt onto the frame.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Drivetrain.assembly.json",
+                                "parts": [
+                                    "Front Left Swerve",
+                                    "Front Right Swerve",
+                                    "Back Left Swerve",
+                                    "Back Right Swerve"
+                                ]
+                            },
+                            "around": [
+                                "Front Rail",
+                                "Back Rail",
+                                "Left Rail",
+                                "Right Rail"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Saw and drill",
@@ -23,7 +45,32 @@
                 {
                     "title": "Cut on a router",
                     "goodFor": "Flat plates, and holes in tube, on the day you need them",
-                    "costs": "Somebody who can run the router, and a queue when everyone needs it"
+                    "costs": "Somebody who can run the router, and a queue when everyone needs it",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: a gearbox's plates",
+                            "text": "Flat, with holes that all have to line up. Standoffs hold the plates apart.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Arm Inner Stage.assembly.json",
+                                "parts": [
+                                    "Left Gearbox Plate",
+                                    "Right Gearbox Plate"
+                                ]
+                            },
+                            "around": [
+                                "Gearbox Standoff",
+                                "Wrist Motor",
+                                "72t Gear",
+                                "72t Gear 2",
+                                "20t Gear",
+                                "10t Pinion",
+                                "24t Sprocket",
+                                "Gear Shaft",
+                                "Gear Shaft 2"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "3D print",
@@ -119,17 +166,51 @@
                 {
                     "title": "Prepunched tube",
                     "goodFor": "Most of a robot. Cut to length, and every hole is there",
-                    "costs": "Holes only where the pattern puts them, and a little weaker"
+                    "costs": "Holes only where the pattern puts them, and a little weaker",
+                    "examples": [
+                        {
+                            "title": "Holes every half inch",
+                            "text": "They're on every side already, so there's only a length to cut.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Prepunched Tube.assembly.json"
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Plain tube, cut on a router or mill",
                     "goodFor": "Holes anywhere, such as for a bearing",
-                    "costs": "A fixture, and turning the tube for each side"
+                    "costs": "A fixture, and turning the tube for each side",
+                    "examples": [
+                        {
+                            "title": "A bearing right in the tube",
+                            "text": "The large hole is off the usual pattern, and too big for a drill.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Tube With A Bearing.assembly.json"
+                            },
+                            "from": [0.6, 1, 0.5]
+                        }
+                    ]
                 },
                 {
                     "title": "Plain tube, drilled through a guide",
                     "goodFor": "A few holes, without a machine",
-                    "costs": "A guide to print or make, and care"
+                    "costs": "A guide to print or make, and care",
+                    "examples": [
+                        {
+                            "title": "A printed drill guide",
+                            "text": "The guide sits against the tube, and keeps the drill in the right place.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Drill Guide.assembly.json",
+                                "parts": ["Drill Guide"]
+                            },
+                            "around": ["Drilled Tube"],
+                            "from": [0.6, -1, 0.5]
+                        }
+                    ]
                 }
             ]
         },

@@ -1,0 +1,18 @@
+{
+    "format": 1,
+    "name": "Firm Wheel",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "AM",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D4_W1",
+                "durometer": "A60"
+            }
+        }
+    }
+}

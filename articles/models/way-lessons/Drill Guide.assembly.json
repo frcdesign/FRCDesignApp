@@ -1,0 +1,52 @@
+{
+    "format": 1,
+    "name": "Drill Guide",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Drilled Tube": {
+            "shape": "tube",
+            "size": [1, 2],
+            "wall": 0.0625,
+            "length": 6,
+            "material": "aluminum",
+            "at": [0, 0, 0],
+            "holes": {
+                "few": {
+                    "face": "+y",
+                    "at": [
+                        [1, 0.5],
+                        [1, -0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Drill Guide": {
+            "shape": "plate",
+            "material": "PETG",
+            "thickness": 0.4,
+            "at": [0, -0.5, 0],
+            "outline": [
+                [-0.2, -1],
+                [2, -1],
+                [2, 1],
+                [-0.2, 1]
+            ],
+            "corner": 0.125,
+            "category": "print",
+            "color": "#4dd188",
+            "holes": {
+                "few": {
+                    "at": [
+                        [1, -0.5],
+                        [1, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        }
+    }
+}

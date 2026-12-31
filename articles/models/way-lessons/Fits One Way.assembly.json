@@ -1,0 +1,39 @@
+{
+    "format": 1,
+    "name": "Fits One Way",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, 0],
+            "outline": [
+                [-2, -1],
+                [2, -1],
+                [2, 1],
+                [-2, 1]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bearing": {
+                    "at": [-0.6, 0],
+                    "diameter": 1.125
+                },
+                "bolts": {
+                    "at": [
+                        [-1.6, -0.6],
+                        [1.6, -0.6],
+                        [-1.6, 0.6]
+                    ],
+                    "diameter": 0.201
+                },
+                "key": {
+                    "at": [1.1, 0.6],
+                    "diameter": 0.201
+                }
+            }
+        }
+    }
+}

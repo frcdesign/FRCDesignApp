@@ -1,0 +1,63 @@
+{
+    "format": 1,
+    "name": "Riveted Joint",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "size": [2, 1],
+            "wall": 0.0625,
+            "length": 4,
+            "material": "aluminum",
+            "holes": {
+                "joint": {
+                    "face": "+z",
+                    "at": [
+                        [1, -0.5],
+                        [1, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.193,
+                    "through": false
+                }
+            }
+        },
+        "Gusset": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "at": [0, 0, 0.5],
+            "outline": [
+                [0, -1],
+                [4, -1],
+                [4, 1],
+                [0, 1]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "rivets": {
+                    "at": [
+                        [1, -0.5],
+                        [1, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.193
+                }
+            }
+        },
+        "Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_16"
+            },
+            "on": "Gusset.rivets"
+        }
+    }
+}

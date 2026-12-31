@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Putting the robot together and fixing it",
     "intro": "Everything on a robot gets put together once, and much of it is taken apart again, sometimes with a match in ten minutes. Both are decided while you're still in CAD.",
     "sections": [
@@ -56,22 +56,74 @@
                 {
                     "title": "Screw and lock nut",
                     "goodFor": "Nearly everything. Doesn't shake loose, and a stripped nut is simply replaced",
-                    "costs": "A tool on both sides"
+                    "costs": "A tool on both sides",
+                    "examples": [
+                        {
+                            "title": "Screws all the way through",
+                            "text": "A tool on the head, and another on the nut.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Bolted Joint.assembly.json",
+                                "parts": ["Screws", "Nuts"]
+                            },
+                            "around": ["Gusset"],
+                            "faint": ["Tube"]
+                        }
+                    ]
                 },
                 {
                     "title": "Screw into a tapped hole",
                     "goodFor": "Where no nut fits. Aim for five threads: about 5/32 in of aluminum for a 10-32",
-                    "costs": "Stripping the thread ruins the part, and the screw needs threadlocker or a patch to stay tight"
+                    "costs": "Stripping the thread ruins the part, and the screw needs threadlocker or a patch to stay tight",
+                    "examples": [
+                        {
+                            "title": "Threads in a thick block",
+                            "text": "The block is thick enough for plenty of threads, and only the top has to be in reach.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Tapped Joint.assembly.json",
+                                "parts": ["Screws"]
+                            },
+                            "around": [],
+                            "faint": ["Block", "Bracket"]
+                        }
+                    ]
                 },
                 {
                     "title": "Rivet",
                     "goodFor": "Gussets on tube that stays together, and places with only one side. Quick and light",
-                    "costs": "Has to be drilled out, and can work loose over a season. Put at least one screw beside them"
+                    "costs": "Has to be drilled out, and can work loose over a season. Put at least one screw beside them",
+                    "examples": [
+                        {
+                            "title": "Rivets from one side",
+                            "text": "Nothing has to reach inside the tube.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Riveted Joint.assembly.json",
+                                "parts": ["Rivets"]
+                            },
+                            "around": [],
+                            "faint": ["Tube", "Gusset"]
+                        }
+                    ]
                 },
                 {
                     "title": "Rivet nut",
                     "goodFor": "Threads in a thin plate or tube",
-                    "costs": "A special tool, and the nut can spin in the hole"
+                    "costs": "A special tool, and the nut can spin in the hole",
+                    "examples": [
+                        {
+                            "title": "Rivet nuts in a thin wall",
+                            "text": "The wall alone is too thin for threads. Each rivet nut adds its own.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Rivet Nut Joint.assembly.json",
+                                "parts": ["Rivet Nuts"]
+                            },
+                            "around": ["Screws"],
+                            "faint": ["Tube", "Bracket"]
+                        }
+                    ]
                 },
                 {
                     "title": "Weld",
@@ -102,6 +154,21 @@
                             "Outer Stage/Pivot Sprocket Standoff 4"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Sprocket",
+                            "parts": ["Outer Stage/Pivot Sprocket"]
+                        },
+                        {
+                            "name": "Standoffs",
+                            "parts": [
+                                "Outer Stage/Pivot Sprocket Standoff 1",
+                                "Outer Stage/Pivot Sprocket Standoff 2",
+                                "Outer Stage/Pivot Sprocket Standoff 3",
+                                "Outer Stage/Pivot Sprocket Standoff 4"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Outer Stage/Left Side Plate",
                         "Outer Stage/Right Side Plate",
@@ -120,12 +187,32 @@
                 {
                     "title": "Make the part the same both ways",
                     "goodFor": "Plates, blocks and spacers. There's no wrong way left",
-                    "costs": "Sometimes a few extra holes"
+                    "costs": "Sometimes a few extra holes",
+                    "examples": [
+                        {
+                            "title": "The same from both sides",
+                            "text": "Turn this plate over or end for end, and every hole is still in the right place.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Same Both Ways.assembly.json"
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Make the part fit only one way",
                     "goodFor": "A part that has to be different at each end",
-                    "costs": "One hole or edge moved far enough to notice"
+                    "costs": "One hole or edge moved far enough to notice",
+                    "examples": [
+                        {
+                            "title": "One hole moved",
+                            "text": "The top right hole is half an inch in from the corner, so the plate goes on only one way.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Fits One Way.assembly.json"
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Mark the part",
@@ -162,6 +249,24 @@
                                     "Pivot/Locknut 9"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Plugs",
+                                    "parts": [
+                                        "Pivot/Left Pivot Axle Plug",
+                                        "Pivot/Right Pivot Axle Plug"
+                                    ]
+                                },
+                                {
+                                    "name": "Bolt, washers and nut",
+                                    "parts": [
+                                        "Pivot/Pivot Axle Screw",
+                                        "Pivot/Pivot Axle Washer 1",
+                                        "Pivot/Pivot Axle Washer 2",
+                                        "Pivot/Locknut 9"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Pivot/Left Inner Tower Plate",
                                 "Pivot/Right Inner Tower Plate",

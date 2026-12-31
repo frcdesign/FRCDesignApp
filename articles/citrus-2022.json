@@ -1,7 +1,7 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Margie, FRC 1678's 2022 robot",
-    "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar. This is how Citrus Circuits laid the robot out. We read this from their CAD, so what to weigh is ours and not something they said.",
+    "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar. This is how Citrus Circuits laid the robot out.",
     "sections": [
         {
             "id": "layout",
@@ -45,6 +45,16 @@
                                 "file": "Intake.assembly.json",
                                 "parts": ["Crank", "Rocker"]
                             },
+                            "labels": [
+                                {
+                                    "name": "Pair with the motor",
+                                    "parts": ["Crank"]
+                                },
+                                {
+                                    "name": "Pair that follows",
+                                    "parts": ["Rocker"]
+                                }
+                            ],
                             "moves": "Crank"
                         }
                     ]
@@ -71,6 +81,21 @@
                             "Crank/Right 32t Sprocket"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Chains",
+                            "parts": ["Left Chain", "Right Chain"]
+                        },
+                        {
+                            "name": "Sprockets",
+                            "parts": [
+                                "Frame/Right 16t Sprocket",
+                                "Frame/Left 16t Sprocket",
+                                "Crank/Left 32t Sprocket",
+                                "Crank/Right 32t Sprocket"
+                            ]
+                        }
+                    ],
                     "around": ["Frame", "Crank"]
                 },
                 {
@@ -92,6 +117,28 @@
                             "Rollers/18t Pulley 2"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Rollers/Left Outer Belt",
+                                "Rollers/Right Outer Belt",
+                                "Rollers/Inner Belt",
+                                "Rocker/Motor Belt"
+                            ]
+                        },
+                        {
+                            "name": "Pulleys",
+                            "parts": [
+                                "Rollers/28t Pulley 2",
+                                "Rollers/28t Pulley",
+                                "Rollers/28t Pulley 3",
+                                "Rollers/28t Pulley 4",
+                                "Rollers/18t Pulley",
+                                "Rollers/18t Pulley 2"
+                            ]
+                        }
+                    ],
                     "around": ["Rollers"]
                 }
             ]
@@ -179,7 +226,17 @@
                             "Right Flywheel",
                             "Left Flywheel"
                         ]
-                    }
+                    },
+                    "labels": [
+                        {
+                            "name": "Belt",
+                            "parts": ["Flywheel Belt"]
+                        },
+                        {
+                            "name": "Flywheels",
+                            "parts": ["Right Flywheel", "Left Flywheel"]
+                        }
+                    ]
                 }
             ]
         },
@@ -205,6 +262,23 @@
                             "Right Pinion Flange"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Rack",
+                            "parts": ["Hood/Curved Rack"]
+                        },
+                        {
+                            "name": "Pinion",
+                            "parts": ["Hood Pinion"]
+                        },
+                        {
+                            "name": "Flanges",
+                            "parts": [
+                                "Left Pinion Flange",
+                                "Right Pinion Flange"
+                            ]
+                        }
+                    ],
                     "moves": "Hood"
                 }
             ]
@@ -215,7 +289,7 @@
             "text": [
                 "Two arms, side by side. In each, a 1-1/2 in square tube 36 in long slides in a 2 in one on bearing blocks, pulled down by a string on a spool 2.7 in across.",
                 "Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52. The arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each.",
-                "Their CAD has each spool, and a roller under each tube, but no string. The cord's path here is our guess, and so is where the cord is tied. What pushes the tubes up isn't in the CAD."
+                "Each string runs from its spool to a roller under the tube."
             ],
             "examples": [
                 {

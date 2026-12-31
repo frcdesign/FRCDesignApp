@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Driving an arm",
     "intro": "An arm is a long lever, so a small force at the end is a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without anything bending, slipping or winding up.",
     "sections": [
@@ -27,7 +27,21 @@
                                     "Pivot Kraken 3",
                                     "Pivot Chain"
                                 ]
-                            }
+                            },
+                            "labels": [
+                                {
+                                    "name": "Motors",
+                                    "parts": [
+                                        "Pivot Kraken 1",
+                                        "Pivot Kraken 2",
+                                        "Pivot Kraken 3"
+                                    ]
+                                },
+                                {
+                                    "name": "Chain",
+                                    "parts": ["Pivot Chain"]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -70,6 +84,48 @@
                                     "Base/MAXPlanetary Stage 4"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Motors",
+                                    "parts": [
+                                        "Base/Left Motor",
+                                        "Base/Right Motor"
+                                    ]
+                                },
+                                {
+                                    "name": "Planetaries",
+                                    "parts": [
+                                        "Base/Left MAXPlanetary Input Block",
+                                        "Base/Right MAXPlanetary Input Block",
+                                        "Base/Left MAXPlanetary Coupler",
+                                        "Base/Right MAXPlanetary Coupler",
+                                        "Base/Left MAXPlanetary Output Block",
+                                        "Base/Right MAXPlanetary Output Block",
+                                        "Base/MAXPlanetary Stage",
+                                        "Base/MAXPlanetary Stage 2",
+                                        "Base/MAXPlanetary Stage 3",
+                                        "Base/MAXPlanetary Stage 4"
+                                    ]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": [
+                                        "Base/Left 30t Gear",
+                                        "Base/Right 30t Gear",
+                                        "Base/Left 64t Gear",
+                                        "Base/Right 64t Gear"
+                                    ]
+                                },
+                                {
+                                    "name": "Sprockets",
+                                    "parts": [
+                                        "Base/Left 12t Sprocket",
+                                        "Base/Right 12t Sprocket",
+                                        "Outer Stage/Left 54t Sprocket",
+                                        "Outer Stage/Right 54t Sprocket"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Base/Cross Shaft",
                                 "Base/Left Output Shaft",
@@ -135,7 +191,25 @@
                 {
                     "title": "HXL or another large tube",
                     "goodFor": "A long way across. HXL with 1/16 in walls is about 9 times as hard to twist as 1/2 in hex",
-                    "costs": "Bigger bearings and hubs, and bigger holes in the plates"
+                    "costs": "Bigger bearings and hubs, and bigger holes in the plates",
+                    "examples": [
+                        {
+                            "title": "One HXL shaft between two arms",
+                            "text": "The sprocket turns the shaft, and the shaft turns both arms.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven HXL Pivot.assembly.json",
+                                "parts": ["Turning Arm/Shaft"]
+                            },
+                            "around": [
+                                "Turning Arm",
+                                "Left Bearing",
+                                "Right Bearing",
+                                "Left Bearing Plate",
+                                "Right Bearing Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A shorter way",
@@ -195,6 +269,28 @@
                             "Pivot/Locknut 9"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Axle",
+                            "parts": ["Arm/Outer Stage/Pivot Axle"]
+                        },
+                        {
+                            "name": "Plugs",
+                            "parts": [
+                                "Pivot/Left Pivot Axle Plug",
+                                "Pivot/Right Pivot Axle Plug"
+                            ]
+                        },
+                        {
+                            "name": "Bolt, washers and nut",
+                            "parts": [
+                                "Pivot/Pivot Axle Screw",
+                                "Pivot/Pivot Axle Washer 1",
+                                "Pivot/Pivot Axle Washer 2",
+                                "Pivot/Locknut 9"
+                            ]
+                        }
+                    ],
                     "around": ["Pivot/Left Inner Tower Plate"],
                     "faint": [
                         "Pivot/Right Inner Tower Plate",
@@ -217,6 +313,23 @@
                             "Arm/54t Sprocket"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Tube",
+                            "parts": ["Carriage/Pivot Tube"]
+                        },
+                        {
+                            "name": "Bearings",
+                            "parts": [
+                                "Arm/Pivot Bearing",
+                                "Arm/Pivot Bearing 2"
+                            ]
+                        },
+                        {
+                            "name": "Sprocket",
+                            "parts": ["Arm/54t Sprocket"]
+                        }
+                    ],
                     "around": ["Carriage"]
                 }
             ]
@@ -236,7 +349,30 @@
                 {
                     "title": "Add a spring or counterweight",
                     "goodFor": "Keeping the arm's speed, as the spring cancels most of the weight",
-                    "costs": "Room, which is often hard to find. A counterweight is also more for the arm to swing"
+                    "costs": "Room, which is often hard to find. A counterweight is also more for the arm to swing",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: gas springs on the climber",
+                            "text": "A gas spring on each of the climber's arms pushes the arm around its pivot.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Climber.assembly.json",
+                                "parts": [
+                                    "Base/Left Gas Spring Body",
+                                    "Base/Left Gas Spring Rod",
+                                    "Base/Right Gas Spring Body",
+                                    "Base/Right Gas Spring Rod"
+                                ]
+                            },
+                            "around": [
+                                "Base",
+                                "Left Arm/Gas Spring Mount",
+                                "Right Arm/Gas Spring Mount",
+                                "Left Arm/Outer Tube",
+                                "Right Arm/Outer Tube"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Make the arm's end lighter",
@@ -258,6 +394,30 @@
                                     "Wrist Chain"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Motor",
+                                    "parts": ["Inner Stage/Wrist Motor"]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": [
+                                        "Inner Stage/10t Pinion",
+                                        "Inner Stage/72t Gear 2"
+                                    ]
+                                },
+                                {
+                                    "name": "Sprockets",
+                                    "parts": [
+                                        "Inner Stage/24t Sprocket",
+                                        "Wrist/48t Sprocket"
+                                    ]
+                                },
+                                {
+                                    "name": "Chain",
+                                    "parts": ["Wrist Chain"]
+                                }
+                            ],
                             "around": ["Inner Stage", "Wrist"]
                         }
                     ]
@@ -315,6 +475,30 @@
                             "9t Sprocket"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Plates that swing",
+                            "parts": [
+                                "Left Outer Swing Plate",
+                                "Left Inner Swing Plate",
+                                "Left Swing Block",
+                                "Right Outer Swing Plate",
+                                "Right Inner Swing Plate",
+                                "Right Swing Block"
+                            ]
+                        },
+                        {
+                            "name": "Blocks that push them",
+                            "parts": [
+                                "Left Chain Tension Block",
+                                "Right Chain Tension Block"
+                            ]
+                        },
+                        {
+                            "name": "Sprocket",
+                            "parts": ["9t Sprocket"]
+                        }
+                    ],
                     "links": [
                         {
                             "title": "2910's 2023 CAD and tech binder",
@@ -381,6 +565,29 @@
                                     "Carriage/Back 36t Gear"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Encoder",
+                                    "parts": ["Carriage/Arm Encoder"]
+                                },
+                                {
+                                    "name": "Belt and pulleys",
+                                    "parts": [
+                                        "Carriage/60t Encoder Pulley",
+                                        "Carriage/24t Encoder Pulley",
+                                        "Carriage/Encoder Belt"
+                                    ]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": [
+                                        "Carriage/Upper 18t Gear",
+                                        "Carriage/Lower 18t Gear",
+                                        "Carriage/Front 36t Gear",
+                                        "Carriage/Back 36t Gear"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Carriage/Encoder Pulley Shaft",
                                 "Carriage/Encoder Gear Shaft",

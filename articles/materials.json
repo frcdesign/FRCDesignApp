@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Choosing a material",
     "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether the part has to be stiff, survive hits or be light, and one part can rarely be all three.",
     "sections": [
@@ -18,7 +18,31 @@
                 {
                     "title": "Polycarbonate",
                     "goodFor": "What gets hit, and covers that you need to see through",
-                    "costs": "Bends about 30 times as easily as aluminum of the same thickness"
+                    "costs": "Bends about 30 times as easily as aluminum of the same thickness",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: the rollers' side plates",
+                            "text": "They reach out past the bumpers, so they bend when something hits them.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Wrist.assembly.json",
+                                "parts": [
+                                    "Left Side Plate",
+                                    "Right Side Plate",
+                                    "Left Wrist Plate",
+                                    "Right Wrist Plate"
+                                ]
+                            },
+                            "around": [
+                                "Inner Roller",
+                                "Middle Roller",
+                                "Outer Roller",
+                                "2x1 Cross Tube",
+                                "1x1 Cross Tube",
+                                "Neck Tube"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "SRPP",
