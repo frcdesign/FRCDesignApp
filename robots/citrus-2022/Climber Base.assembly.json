@@ -72,7 +72,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            7.125,
+            -4.0775,
+            2.75
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0.508076091,
+            0,
+            0.861312188
+          ]
+        }
+      }
     },
     "Right Axle Cap": {
       "step": "step/1678-22-P-0610.step",

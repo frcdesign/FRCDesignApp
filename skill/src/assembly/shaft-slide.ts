@@ -13,6 +13,7 @@ import {
     type Vec3
 } from "./frames.ts";
 import { Groups } from "./groups.ts";
+import { isCollar } from "./hardware.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
 import {
@@ -26,6 +27,7 @@ import {
 
 /** How far a shaft can slide and still count as held, in millimeters: 1/8 in. Steps, so nothing thin is jumped over. */
 const PLAY = [1, 2, 3.2];
+const FARTHEST = Math.max(...PLAY);
 /** How far off a shaft's axis what it goes through can be, in millimeters. */
 const ON_SHAFT = 1;
 /** How far from a shaft's end the head of a screw in it can be, in millimeters: 1/4 in, for a spacer that sticks out past it. */
@@ -38,26 +40,7 @@ export function checkShafts(
     welds: readonly (readonly string[])[],
     findings: Finding[]
 ): void {
-    const groups = new Groups<World>();
-    const byId = new Map(worlds.map((world) => [world.part.id, world]));
-    const isJoined = new Set<World>();
-    for (const { screw, nuts, held } of fastened) {
-        groups.join([screw, ...nuts, ...held]);
-        if (held.length > 1) held.forEach((each) => isJoined.add(each));
-    }
-    for (const pair of welds) {
-        const both = pair.map((id) => byId.get(id)!);
-        groups.join(both);
-        both.forEach((each) => isJoined.add(each));
-    }
-
-    const endScrews = worlds.filter(
-        ({ part }) => part.model.part === "hardware/shaftEndScrew"
-    );
-    for (const shaft of worlds.filter(isShaft)) {
-        const inEnds = endScrews.filter((screw) => isInEnd(screw, shaft));
-        groups.join([shaft, ...inEnds]);
-    }
+    const { groups, isJoined } = joinedTo(worlds, fastened, welds);
 
     for (const shaft of worlds) {
         if (!isShaft(shaft)) continue;
@@ -102,7 +85,8 @@ export function checkShafts(
                 worlds,
                 riding,
                 scale(axisOf(shaft).z, way),
-                isGround
+                isGround,
+                (each) => groups.of(each)
             );
             return pushed ? [{ name, pushed }] : [];
         });
@@ -129,16 +113,62 @@ export function checkShafts(
     }
 }
 
+/** What goes along with each part, as screws and `fixedTo` hold it, shafts among them, and which are held to another. */
+export function joinedTo(
+    worlds: readonly World[],
+    fastened: readonly Fastened[],
+    welds: readonly (readonly string[])[]
+): { groups: Groups<World>; isJoined: Set<World> } {
+    const groups = new Groups<World>();
+    const byId = new Map(worlds.map((world) => [world.part.id, world]));
+    const isJoined = new Set<World>();
+    for (const { screw, nuts, held } of fastened) {
+        groups.join([screw, ...nuts, ...held]);
+        if (held.length > 1) held.forEach((each) => isJoined.add(each));
+    }
+    for (const pair of welds) {
+        const both = pair.map((id) => byId.get(id)!);
+        groups.join(both);
+        both.forEach((each) => isJoined.add(each));
+    }
+
+    const endScrews = worlds.filter(isEndScrew);
+    const collars = worlds.filter(isCollar);
+    for (const shaft of worlds.filter(isShaft)) {
+        const inEnds = endScrews.filter((screw) => isInEnd(screw, shaft));
+        const clamped = collars.filter((collar) => isClampedOn(collar, shaft));
+        groups.join([shaft, ...inEnds, ...clamped]);
+    }
+    return { groups, isJoined };
+}
+
+function isEndScrew({ part }: World): boolean {
+    return part.model.part === "hardware/shaftEndScrew";
+}
+
 /** Whether a screw is on a shaft's axis, with the underside of its head by one of its ends. */
 function isInEnd(screw: World, shaft: World): boolean {
-    const { at, long } = shaftSize(shaft);
-    const away = sub(screw.at.origin, at.origin);
+    const along = placeOn(screw, shaft);
+    if (along === undefined) return false;
+    const { long } = shaftSize(shaft);
+    return Math.min(Math.abs(along), Math.abs(along - long)) < PAST_END;
+}
+
+/** Whether a collar is on a shaft. Its bore can be hex, which isn't a hole, so its axis tells. */
+function isClampedOn(collar: World, shaft: World): boolean {
+    const along = placeOn(collar, shaft);
+    return along !== undefined && along > 0 && along < shaftSize(shaft).long;
+}
+
+/** How far along a shaft a part on the same axis is, in millimeters. */
+function placeOn({ at: { origin, z } }: World, shaft: World) {
+    const { at } = shaftSize(shaft);
+    const away = sub(origin, at.origin);
     const along = dot(away, at.z);
-    return (
+    const isOn =
         Math.hypot(...sub(away, scale(at.z, along))) < ON_SHAFT &&
-        Math.abs(dot(screw.at.z, at.z)) > PARALLEL &&
-        Math.min(Math.abs(along), Math.abs(along - long)) < PAST_END
-    );
+        Math.abs(dot(z, at.z)) > PARALLEL;
+    return isOn ? along : undefined;
 }
 
 /** All that goes along with a shaft that's joined to more than itself: the bearings in it, and what turns in those. */
@@ -348,12 +378,36 @@ export function isIn(bearing: World, world: World): boolean {
     });
 }
 
-/** What parts sliding together push ahead of them, or undefined if they run into something that holds. */
+/** Whether all of one part is behind another but for a sliver, as two that touch are when they're drawn a little into each other. */
+function isBehind(world: World, other: World, way: Vec3): boolean {
+    const { high } = reachAlong(world, way);
+    return high - reachAlong(other, way).low < PLAY[0];
+}
+
+function reachAlong({ part, at }: World, way: Vec3) {
+    const { triangles } = part.model.geometry.mesh;
+    const [x, y, z] = [dot(at.x, way), dot(at.y, way), dot(at.z, way)];
+    const start = dot(at.origin, way);
+    let [low, high] = [Infinity, -Infinity];
+    for (let i = 0; i < triangles.length; i += 3) {
+        const to =
+            start +
+            triangles[i] * x +
+            triangles[i + 1] * y +
+            triangles[i + 2] * z;
+        low = Math.min(low, to);
+        high = Math.max(high, to);
+    }
+    return { low, high };
+}
+
+/** What parts sliding together push ahead of them, with what's joined to it, or undefined if they run into something that holds. */
 export function slid(
     worlds: readonly World[],
     own: ReadonlySet<World>,
     way: Vec3,
-    isGround: (each: World) => boolean
+    isGround: (each: World) => boolean,
+    joined: (each: World) => Iterable<World> = (each) => [each]
 ): World[] | undefined {
     const moving = new Set(own);
     let pushing = [...own];
@@ -366,10 +420,16 @@ export function slid(
                     if (moving.has(other) || pushed.has(other)) continue;
                     if (!near(now, other)) continue;
                     if (!overlaps(now.placed, other.placed)) continue;
-                    // Already in it, such as a shaft in a part drawn with a smaller bore
-                    if (overlaps(each.placed, other.placed)) continue;
-                    if (isGround(other)) return undefined;
-                    pushed.add(other);
+                    // Already in it, such as a shaft in a part drawn with a smaller bore. An end screw's head only starts in what it holds
+                    const isAgainst =
+                        (isEndScrew(each) && distance === FARTHEST) ||
+                        isBehind(each, other, way);
+                    if (!isAgainst && overlaps(each.placed, other.placed))
+                        continue;
+                    for (const one of joined(other)) {
+                        if (isGround(one)) return undefined;
+                        if (!moving.has(one)) pushed.add(one);
+                    }
                 }
             }
         }
