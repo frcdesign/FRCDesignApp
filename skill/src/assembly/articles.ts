@@ -105,7 +105,6 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     elevator: elevator as Article,
     intake: intake as Article,
     "pivot-hubs": pivotHubs as Article,
-    intake: intake as Article,
     wheels: wheels as Article,
     manufacturing,
     plates: plates as Article,
