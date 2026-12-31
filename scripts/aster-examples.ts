@@ -116,6 +116,12 @@ const LESSONS = [
         name: "Intakes with game pieces",
         file: "articles/models/intake-lessons/Arm With Cube.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "component-lessons",
+        name: "Components articles name",
+        file: "articles/models/component-lessons/Components.assembly.json",
+        isLesson: true as const
     }
 ];
 

@@ -212,6 +212,9 @@ export type ArticlePictures = Record<string, string>;
 /** Holds {@link ArticlePictures}, among the app's static files. */
 export const ARTICLE_PICTURES_PATH = "/aster-article-pictures.json";
 
+/** Holds the picture's hash of each component that articles name, by its id. */
+export const COMPONENT_PICTURES_PATH = "/aster-component-pictures.json";
+
 export function articlePicturePath(hash: string): string {
     return `/assets/aster-articles/${hash}.png`;
 }

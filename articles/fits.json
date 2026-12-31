@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Making parts fit",
     "intro": "No part comes out exactly the size you drew. Most of the time the exact size doesn't matter. The skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
@@ -7,7 +7,9 @@
             "id": "room",
             "title": "How much is enough",
             "text": [
-                "Two parts of the same size don't go together. One has to be a little smaller, and how much depends on what they should do. These are three standard fits to start from, for a shaft or tube from 7/16 to 4 in across."
+                "Two parts of the same size don't go together. One has to be a little smaller, and how much depends on what they should do. These are three standard fits to start from, for a shaft or tube from 7/16 to 4 in across.",
+                "Smaller sizes need less. At 3/8 in, close is 0.011 in bigger and free is 0.022 in. At 1/4 in, they're 0.007 and 0.016 in.",
+                "Something that turns or slides with no wobble needs less than close, about 0.002 to 0.005 in. This only works if both parts are made well, so buy a bearing or bushing where you can."
             ],
             "ways": [
                 {
@@ -25,39 +27,22 @@
                     "goodFor": "Bearings and pins that push in and should stay",
                     "costs": "A few thousandths decide if the part is loose, right or won't go in, so test first"
                 }
-            ],
-            "points": [
-                "Smaller sizes need less. At 3/8 in, close is 0.011 in bigger and free is 0.022 in. At 1/4 in, they're 0.007 and 0.016 in.",
-                "They're the ANSI clearance holes for a screw that size. Fit in FRCDesign's Onshape features, such as Robot spacer and Robot gear, uses the same ones.",
-                "Something that turns or slides with no wobble needs less than close, about 0.002 to 0.005 in. This only works if both parts are made well, so buy a bearing or bushing where you can.",
-                "Know what your machines can do. A good router or mill is within about 0.005 in, a printer about 0.2 mm (0.008 in), and a hand drill about 1/32 in.",
-                "Measure instead of guessing: calipers are the most useful tool for this."
             ]
         },
         {
             "id": "holes",
             "title": "Holes for screws",
             "text": [
-                "A screw squeezes parts together, and that squeeze is what holds them. So the hole can be a little big, and should be, or the holes won't all line up."
-            ],
-            "points": [
-                "For a 10-32 screw, draw 0.196 in for a close fit, or 0.201 in for a free one. For a 1/4-20, 0.257 or 0.266 in.",
-                "A hole to tap for 10-32 is 0.159 in, and for 1/4-20 is 0.201 in. They look the same as clearance holes on the screen, so mark which is which.",
-                "The more screws in a row, the more room each needs. With two parts from different machines, go up a size.",
-                "Where parts have to line up exactly, use two pins or one close hole and one slot, and let the screws only clamp."
+                "A screw squeezes parts together, and that squeeze is what holds them. So the hole can be a little big, and should be, or the holes won't all line up.",
+                "For a 10-32 screw, draw 0.196 in for a close fit, or 0.201 in for a free one. For a 1/4-20, 0.257 or 0.266 in. A hole to tap for 10-32 is 0.159 in, and for 1/4-20 is 0.201 in. They look the same as clearance holes on the screen, so mark which is which."
             ]
         },
         {
             "id": "bearings",
             "title": "Holes for bearings",
             "text": [
-                "A bearing should push in by hand or with a light tap. Too loose, and the bearing wobbles and wears the hole. Too tight squeezes the bearing so that it drags."
-            ],
-            "points": [
-                "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time.",
-                "Have the machine go around the hole a second time. The second pass takes off what was left when the cutter bent.",
-                "Don't rely on the fit to hold a bearing in. Something has to overlap the bearing's edge as well.",
-                "In a print, make the hole a little small and ream it, or print a few sizes and keep the best."
+                "A bearing should push in by hand or with a light tap. Too loose, and the bearing wobbles and wears the hole. Too tight squeezes the bearing so that it drags.",
+                "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time. In a print, make the hole a little small and ream it, or print a few sizes and keep the best."
             ],
             "examples": [
                 {
@@ -100,13 +85,43 @@
             "id": "stack",
             "title": "Small errors add up",
             "text": [
-                "Ten parts on a shaft that are each 0.005 in too long are 0.050 in too long together. Then the last screw doesn't reach, or the bearings are squeezed and drag."
+                "Ten parts on a shaft that are each 0.005 in too long are 0.050 in too long together. Then the last screw doesn't reach, or the bearings are squeezed and drag.",
+                "Leave about 1/32 in of play along a shaft. The shaft has to turn, and plates are never exactly as far apart as you drew. Measure every hole from the same edge or hole, not each from the last."
             ],
             "ways": [
                 {
                     "title": "Leave a gap, and fill it with thin shims",
                     "goodFor": "Shafts with several parts on them",
-                    "costs": "Somebody has to measure, and shims are easy to lose"
+                    "costs": "Somebody has to measure, and shims are easy to lose",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: shims beside the rollers",
+                            "text": "In their CAD, bought shims of 1/32 and 3/32 in sit beside the bearings that guide the arm's inner stage.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Arm Inner Stage.assembly.json",
+                                "parts": [
+                                    "Shim 1",
+                                    "Shim 2",
+                                    "Shim 3",
+                                    "Shim 4",
+                                    "Shim 5",
+                                    "Shim 6",
+                                    "Shim 7",
+                                    "Shim 8"
+                                ]
+                            },
+                            "around": [
+                                "Rear Bearing Block",
+                                "Bearing 3",
+                                "Bearing 4",
+                                "Bearing 5",
+                                "Bearing 6",
+                                "Bearing 7",
+                                "Bearing 8"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Make one spacer last, to measure",
@@ -118,51 +133,14 @@
                     "goodFor": "Anything. Fewer parts have fewer errors",
                     "costs": "Longer ones to make"
                 }
-            ],
-            "points": [
-                "Leave about 1/32 in of play along a shaft. The shaft has to turn, and plates are never exactly as far apart as you drew.",
-                "Measure every hole from the same edge or hole, not each from the last."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2025: shims beside the rollers",
-                    "text": "In their CAD, bought shims of 1/32 and 3/32 in sit beside the bearings that guide the arm's inner stage.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Arm Inner Stage.assembly.json",
-                        "parts": [
-                            "Shim 1",
-                            "Shim 2",
-                            "Shim 3",
-                            "Shim 4",
-                            "Shim 5",
-                            "Shim 6",
-                            "Shim 7",
-                            "Shim 8"
-                        ]
-                    },
-                    "around": [
-                        "Rear Bearing Block",
-                        "Bearing 3",
-                        "Bearing 4",
-                        "Bearing 5",
-                        "Bearing 6",
-                        "Bearing 7",
-                        "Bearing 8"
-                    ]
-                }
             ]
         },
         {
             "id": "stock",
             "title": "Stock isn't the size on the label",
             "text": [
-                "Plate and tube are sold by a name that's only close. Measure what's on your shelf, and draw that."
-            ],
-            "points": [
-                "Polycarbonate is often metric: 1/8 in can be 0.118 in, and 1/4 in can be 6 mm, or 0.236 in.",
-                "This matters where the edge of one plate goes into a slot in another, and in a stack of several plates.",
-                "The inside corners of tube are often rounded, so round the corners of a block that goes inside."
+                "Plate and tube are sold by a name that's only close. Measure what's on your shelf, and draw that.",
+                "Polycarbonate is often metric: 1/8 in can be 0.118 in, and 1/4 in can be 6 mm, or 0.236 in. The inside corners of tube are often rounded, so round the corners of a block that goes inside."
             ]
         },
         {
@@ -185,46 +163,46 @@
                 {
                     "title": "A cam",
                     "goodFor": "Small, exact changes, such as a chain's tension",
-                    "costs": "One more part, which has to be locked"
+                    "costs": "One more part, which has to be locked",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: a cam for the chain",
+                            "text": "A 16 tooth idler sits on a cam, and turning the cam presses the idler against the arm's chain. In back, a screw through a NutStrip pushes the other end of the idler's bolt.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator.assembly.json",
+                                "parts": [
+                                    "Carriage/Chain Cam",
+                                    "Carriage/Chain Idler",
+                                    "Carriage/Shoulder Screw",
+                                    "Carriage/Nylock Nut",
+                                    "Carriage/Nut Strip",
+                                    "Carriage/Socket Screw",
+                                    "Carriage/Nylock Nut 2"
+                                ]
+                            },
+                            "around": [
+                                "Arm Chain",
+                                "Carriage/12t Sprocket",
+                                "Carriage/Pivot Sprocket Shaft",
+                                "Arm/54t Sprocket",
+                                "Carriage/Left Side Tube",
+                                "Carriage/Button Screw 10",
+                                "Carriage/Button Screw 2",
+                                "Carriage/Button Screw 3",
+                                "Carriage/Round Spacer"
+                            ],
+                            "faint": [
+                                "Carriage/Front Plate",
+                                "Carriage/Back Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A printed part, made again",
                     "goodFor": "Angles and compression that you find by trying",
                     "costs": "Hours for each try"
-                }
-            ],
-            "points": [
-                "Once you know the right place, put a plain hole there on the next version."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1778, 2025: a cam for the chain",
-                    "text": "A 16 tooth idler sits on a cam, and turning the cam presses the idler against the arm's chain. In back, a screw through a NutStrip pushes the other end of the idler's bolt.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator.assembly.json",
-                        "parts": [
-                            "Carriage/Chain Cam",
-                            "Carriage/Chain Idler",
-                            "Carriage/Shoulder Screw",
-                            "Carriage/Nylock Nut",
-                            "Carriage/Nut Strip",
-                            "Carriage/Socket Screw",
-                            "Carriage/Nylock Nut 2"
-                        ]
-                    },
-                    "around": [
-                        "Arm Chain",
-                        "Carriage/12t Sprocket",
-                        "Carriage/Pivot Sprocket Shaft",
-                        "Arm/54t Sprocket",
-                        "Carriage/Left Side Tube",
-                        "Carriage/Button Screw 10",
-                        "Carriage/Button Screw 2",
-                        "Carriage/Button Screw 3",
-                        "Carriage/Round Spacer"
-                    ],
-                    "faint": ["Carriage/Front Plate", "Carriage/Back Plate"]
                 }
             ]
         }

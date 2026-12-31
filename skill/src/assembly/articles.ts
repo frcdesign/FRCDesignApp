@@ -21,7 +21,8 @@ export const LESSON_IDS: readonly string[] = [
     "frame-lessons",
     "drive-lessons",
     "pivot-lessons",
-    "intake-lessons"
+    "intake-lessons",
+    "component-lessons"
 ];
 
 /** `articles/ID.json`, or one published in the app since. */
@@ -45,6 +46,7 @@ export interface ArticleSection {
     text: string[];
     /** What there is to choose from. */
     ways?: ArticleWay[];
+    /** More paragraphs, short enough to stand alone. */
     points?: string[];
     alerts?: ArticleAlert[];
     examples?: ArticleExample[];
@@ -56,7 +58,7 @@ export type Verdict = (typeof VERDICTS)[number];
 
 export const ALERT_SEVERITIES = ["info", "warning", "error"] as const;
 
-/** What few would guess, and that costs them something. Its title says what, and any other point is one of `points`. */
+/** What few would guess, and that costs them something. Its title says what. */
 export interface ArticleAlert {
     severity: (typeof ALERT_SEVERITIES)[number];
     title: string;
@@ -67,7 +69,7 @@ export interface ArticleWay {
     title: string;
     goodFor: string;
     costs: string;
-    /** Robots built this way. Once one of a section's has some, each is shown as a section and not in a table. */
+    /** Robots built this way. */
     examples?: ArticleExample[];
 }
 

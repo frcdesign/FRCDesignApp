@@ -15,6 +15,8 @@ export interface PlayBarHandle {
 interface PlayBarProps {
     /** None where it only turns, with nowhere to slide to. */
     stops?: readonly Moved[];
+    /** Where it is as this is first shown: the first stop, without. */
+    at?: Moved;
     isPlaying: boolean;
     onPlay: (isPlaying: boolean) => void;
     onSlide: (moved: Moved) => void;
@@ -25,8 +27,10 @@ interface PlayBarProps {
 
 /** Plays what's shown, stops it, and slides through it. */
 export function PlayBar(props: PlayBarProps): ReactNode {
-    const { stops, isPlaying, onPlay, onSlide, onSlid, ref } = props;
-    const [part, setPart] = useState(0);
+    const { stops, at, isPlaying, onPlay, onSlide, onSlid, ref } = props;
+    const [part, setPart] = useState(() =>
+        stops && at ? partOf(stops, at) : 0
+    );
     useImperativeHandle(
         ref,
         () => ({

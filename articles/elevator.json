@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Rigging an elevator",
     "intro": "An elevator's rigging is how one motor lifts every stage. Cascade and continuous are the two ways to route the lines, and either works with rope, belt or chain.",
     "sections": [
@@ -67,7 +67,9 @@
             "id": "line",
             "title": "Rope, belt or chain",
             "text": [
-                "Any of them is strong enough at the right size. They differ in how tightly they turn, what pulls them, and how they're held at the ends."
+                "Any of them is strong enough at the right size. They differ in how tightly they turn, what pulls them, and how they're held at the ends.",
+                "Use rope that's made to carry a load, such as Dyneema or another UHMWPE. Dyneema hardly stretches, where nylon cord does.",
+                "For how belts and chain wear and slip, see [Belts and chain](/aster/articles/belts-and-chain)."
             ],
             "ways": [
                 {
@@ -83,28 +85,24 @@
                 {
                     "title": "Chain",
                     "goodFor": "A cascade's first stage, which carries the most. Attachments bolt straight on",
-                    "costs": "Weight, and a way to take up slack"
-                }
-            ],
-            "points": [
-                "Use rope that's made to carry a load, such as Dyneema or another UHMWPE. Dyneema hardly stretches, where nylon cord does.",
-                "For how belts and chain wear and slip, see [Belts and chain](/aster/articles/belts-and-chain)."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2025: chain, then rope",
-                    "text": "Their arm extends as a cascade, with two #25 chains for the first stage and 3 mm rope for the second: one rope pulls out and one pulls in.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Extend String",
-                            "Retract String",
-                            "Left Extension Chain",
-                            "Right Extension Chain"
-                        ]
-                    },
-                    "moves": "Middle Stage"
+                    "costs": "Weight, and a way to take up slack",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: chain, then rope",
+                            "text": "Their arm extends as a cascade, with two #25 chains for the first stage and 3 mm rope for the second: one rope pulls out and one pulls in.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Extend String",
+                                    "Retract String",
+                                    "Left Extension Chain",
+                                    "Right Extension Chain"
+                                ]
+                            },
+                            "moves": "Middle Stage"
+                        }
+                    ]
                 }
             ]
         },
@@ -131,13 +129,9 @@
             "id": "even",
             "title": "Keeping the elevator straight",
             "text": [
-                "A stage that's pulled on one side only tips, and jams in the bearings. Pull both sides, and join them so that neither gets ahead."
-            ],
-            "points": [
-                "One shaft across turns both sides together. Make the shaft wide enough that it doesn't wind up: see [Getting the load across](/aster/articles/arm-pivot#across).",
-                "A motor on each side works too, with their controllers set to follow each other.",
-                "Space each stage's bearings well apart, up and down. The further out the load hangs, the more that matters.",
-                "Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides. Keep the plates that join them small, since a long flat plate bends."
+                "A stage that's pulled on one side only tips, and jams in the bearings. Pull both sides, and join them so that neither gets ahead.",
+                "One shaft across turns both sides together. Make the shaft wide enough that it doesn't wind up: see [Getting the load across](/aster/articles/arm-pivot#across). A motor on each side works too, with their controllers set to follow each other.",
+                "Space each stage's bearings well apart, up and down. The further out the load hangs, the more that matters. Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides. Keep the plates that join them small, since a long flat plate bends."
             ],
             "examples": [
                 {
@@ -177,21 +171,14 @@
                     "goodFor": "Speed and holding both",
                     "costs": "Usually the most redesign"
                 }
-            ],
-            "points": [
-                "Springs that pull a little less than the elevator weighs still let the elevator come down."
             ]
         },
         {
             "id": "tension",
             "title": "Tightening the rope or belt",
             "text": [
-                "A rope or belt keeps its length, so every pulley's place has to add up to that length at every height. If the numbers don't, the rope goes slack somewhere, or stops the elevator."
-            ],
-            "points": [
-                "Put a tensioner on every line, where a tool gets to it with the elevator down.",
-                "Tighten both sides the same, or one carries most of the load.",
-                "Tie a rope off around something round, or in a clamp or cam. Rope breaks at a tight bend or a knot."
+                "A rope or belt keeps its length, so every pulley's place has to add up to that length at every height. If the numbers don't, the rope goes slack somewhere, or stops the elevator.",
+                "Tighten both sides the same, or one carries most of the load. Tie a rope off around something round, or in a clamp or cam. Rope breaks at a tight bend or a knot."
             ],
             "examples": [
                 {

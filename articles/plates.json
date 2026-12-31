@@ -7,11 +7,8 @@
             "id": "outline",
             "title": "Start with the outline",
             "text": [
-                "Place every hole first. Draw a larger circle around each, then join the outermost circles with straight lines that just touch them. That's right for about nine plates in ten."
-            ],
-            "points": [
-                "Trim what's outside the holes before you cut pockets inside them. No weight is easier to lose.",
-                "If you want a long side to curve in, use one long arc, last."
+                "Place every hole first. Draw a larger circle around each, then join the outermost circles with straight lines that just touch them. That's right for about nine plates in ten.",
+                "Trim what's outside the holes before you cut pockets inside them. No weight is easier to lose."
             ],
             "examples": [
                 {
@@ -62,13 +59,8 @@
             "id": "ribs",
             "title": "Then place the ribs",
             "text": [
-                "A rib is what's left between two pockets. Each should join two things that need holding, so run it from hole to hole."
-            ],
-            "points": [
-                "Start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more.",
-                "Use one width of rib and one size of corner in a plate, a little bigger than the cutter's radius.",
-                "Give each bearing at least two ribs, from different sides.",
-                "Make a plate symmetric when what the plate holds is."
+                "A rib is what's left between two pockets. Each should join two things that need holding, so run it from hole to hole.",
+                "Start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more."
             ],
             "examples": [
                 {

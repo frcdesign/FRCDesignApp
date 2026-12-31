@@ -23,6 +23,9 @@ import type {
 } from "@backend/features/aster/articles-contract";
 import {
     ARTICLES_ID,
+    articlePicturePath,
+    COMPONENT_PICTURES_PATH,
+    type ArticlePictures,
     type DesignExample,
     EXAMPLES_PATH,
     type ComparedVersionsOut,
@@ -255,6 +258,21 @@ export function useSceneQuery(
         ...FILE_QUERY,
         structuralSharing: false
     });
+}
+
+/** Of a component that articles name. */
+export function useComponentPicture(id: string): string | undefined {
+    const { data } = useQuery({
+        queryKey: ["component-pictures"],
+        queryFn: async ({ signal }): Promise<ArticlePictures> => {
+            const found = await fetch(COMPONENT_PICTURES_PATH, { signal });
+            if (!found.ok) throw new Error(`No pictures: ${found.status}`);
+            return found.json() as Promise<ArticlePictures>;
+        },
+        staleTime: Infinity
+    });
+    const hash = data?.[id];
+    return hash && articlePicturePath(hash);
 }
 
 /** An example robot's assembly, or the whole robot without a file. Not counted as opening it, as `useDesignQuery` is. */

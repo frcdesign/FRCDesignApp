@@ -7,7 +7,7 @@
             "id": "kinds",
             "title": "Plate or tube",
             "text": [
-                "Tube is stiff in every direction. A plate is stiff only along the face, and bends easily across it. A 1/4 in plate 2 in wide weighs more than 2x1 tube with a 1/16 in wall. Stood on edge, a plate is about as stiff, but laid flat it bends over 20 times as easily.",
+                "Tube is stiff in every direction. A plate is stiff only along the face, and bends easily across it. Stood on edge, a 1/4 in plate 2 in wide is about as stiff as thin 2x1 tube. Laid flat, the plate bends over 20 times as easily.",
                 "So use tube for anything long, and plate where a lot has to be held in exact places. Most mechanisms use both."
             ],
             "ways": [
@@ -74,16 +74,14 @@
                         }
                     ]
                 }
-            ],
-            "points": [
-                "Tie two plates together near what loads them, such as beside a pivot, and out at their ends."
             ]
         },
         {
             "id": "tube",
             "title": "Which tube",
             "text": [
-                "2x1 aluminum with a 1/16 in wall suits most of a robot. A 1/8 in wall is about 1.8 times as stiff, and weighs 1.9 times as much. A taller tube gets you more for the same weight."
+                "2x1 aluminum with a 1/16 in wall suits most of a robot. A 1/8 in wall is about 1.8 times as stiff, and weighs 1.9 times as much. A taller tube gets you more for the same weight.",
+                "Stand 2x1 on the narrow side where it carries weight. That way up is 3 times as stiff. Use the same prepunched tube everywhere, so that every gusset and block fits every tube."
             ],
             "ways": [
                 {
@@ -106,17 +104,14 @@
                     "goodFor": "Rollers, axles and spacers between plates",
                     "costs": "Nothing bolts flat to a round tube"
                 }
-            ],
-            "points": [
-                "Stand 2x1 on the narrow side where it carries weight. That way up is 3 times as stiff.",
-                "Use the same prepunched tube everywhere, so that every gusset and block fits every tube."
             ]
         },
         {
             "id": "joints",
             "title": "Joining tubes",
             "text": [
-                "Where two tubes meet, something has to keep them square as well as together. The further apart the screws are, the squarer the joint stays."
+                "Where two tubes meet, something has to keep them square as well as together. The further apart the screws are, the squarer the joint stays.",
+                "Two to four screws in a plug are enough for most joints. You don't need every hole. Match the plug to the tube's wall. One made for a 1/8 in wall needs a sleeve in thinner tube, bought or printed."
             ],
             "ways": [
                 {
@@ -174,25 +169,14 @@
                     "goodFor": "A light, stiff frame that won't change",
                     "costs": "Takes skill, warps, softens the aluminum beside the weld, and can't be undone"
                 }
-            ],
-            "points": [
-                "Two to four screws in a plug are enough for most joints. You don't need every hole.",
-                "Match the plug to the tube's wall. One made for a 1/8 in wall needs a sleeve in thinner tube, bought or printed.",
-                "To screw through a tube into a plug beyond, open up the hole in the near wall so that the head goes through and clamps the far one.",
-                "Cut tubes to whole or half inches, and square. A plug can only sit as true as the tube's end."
             ]
         },
         {
             "id": "gussets",
             "title": "Good gussets",
             "text": [
-                "A gusset holds a corner by the distance between the screws. Two that are close together act as a hinge, however thick the plate is."
-            ],
-            "points": [
-                "Use one gusset in as many places as you can. See [Make fewer different parts](/aster/articles/manufacturing#repeat).",
-                "Reach a few holes along both tubes, in two directions.",
-                "1/16 to 1/8 in aluminum is plenty, as the tube's wall gives first.",
-                "Bought gussets fit prepunched tube, and are quicker than a turn on the router. Cut your own for odd angles."
+                "A gusset holds a corner by the distance between the screws. Two that are close together act as a hinge, however thick the plate is.",
+                "1/16 to 1/8 in aluminum is plenty, as the tube's wall gives first."
             ],
             "examples": [
                 {
@@ -237,7 +221,8 @@
             "title": "Bolting through a tube",
             "text": [
                 "A bolt through both walls squeezes them together, and a thin wall caves in before the bolt is tight. Then the joint is loose, and the dent is a weak spot. A crush block fills the tube there, so there's something solid to tighten against.",
-                "Most joints don't need one. A bolt that only has to stay in place can be tightened until snug."
+                "Most joints don't need one. A bolt that only has to stay in place can be tightened until snug.",
+                "Give a block a lip as wide as the tube, so that the block can't slide in and the holes stay lined up. Print the block so that the bolts squeeze the layers together, with plenty of walls."
             ],
             "ways": [
                 {
@@ -248,7 +233,32 @@
                 {
                     "title": "A printed crush block",
                     "goodFor": "A tube's end, where something heavy is bolted on. Cheap and light",
-                    "costs": "Has to be put in from the end, and one far down the tube is hard to place or replace"
+                    "costs": "Has to be put in from the end, and one far down the tube is hard to place or replace",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: a block under the elevator",
+                            "text": "The whole elevator bolts to the middle of two frame rails. Each rail has a printed block inside, right where those bolts go through. Hide the side rails to see them.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Drivetrain.assembly.json",
+                                "parts": [
+                                    "Left Frame Tube Block",
+                                    "Right Frame Tube Block"
+                                ]
+                            },
+                            "around": [
+                                "Front 2x1 Frame Tube",
+                                "Back 2x1 Frame Tube"
+                            ],
+                            "held": {
+                                "name": "side rails",
+                                "parts": [
+                                    "Left 2x1 Frame Tube",
+                                    "Right 2x1 Frame Tube"
+                                ]
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Clamp one wall only",
@@ -260,11 +270,6 @@
                     "goodFor": "A tube's end that also needs threads",
                     "costs": "The most expensive and heaviest of these"
                 }
-            ],
-            "points": [
-                "Give a block a lip as wide as the tube, so that the block can't slide in and the holes stay lined up.",
-                "Print the block so that the bolts squeeze the layers together, with plenty of walls.",
-                "In the middle of a tube, plan how the block gets in, and what holds the block while you find the holes."
             ],
             "examples": [
                 {
@@ -292,23 +297,6 @@
                         "parts": ["Tube"]
                     },
                     "around": ["Bolts", "Nuts"]
-                },
-                {
-                    "title": "FRC 1778, 2025: a block under the elevator",
-                    "text": "The whole elevator bolts to the middle of two frame rails. Each rail has a printed block inside, right where those bolts go through. Hide the side rails to see them.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Drivetrain.assembly.json",
-                        "parts": [
-                            "Left Frame Tube Block",
-                            "Right Frame Tube Block"
-                        ]
-                    },
-                    "around": ["Front 2x1 Frame Tube", "Back 2x1 Frame Tube"],
-                    "held": {
-                        "name": "side rails",
-                        "parts": ["Left 2x1 Frame Tube", "Right 2x1 Frame Tube"]
-                    }
                 }
             ]
         },
@@ -316,7 +304,9 @@
             "id": "threads",
             "title": "Threads where no nut fits",
             "text": [
-                "A lock nut is best wherever a wrench reaches. Inside a tube or a tight corner none does, so put something in there that's already threaded."
+                "A lock nut is best wherever a wrench reaches. Inside a tube or a tight corner none does, so put something in there that's already threaded.",
+                "Check a strip's pattern before you drill. The holes on neighboring sides are a quarter inch off from each other.",
+                "For screws in the end of a shaft, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
             ],
             "ways": [
                 {
@@ -389,11 +379,6 @@
                     "costs": "A special tool, and the nut can spin in the hole. Drill exactly the size the maker asks for"
                 }
             ],
-            "points": [
-                "For screws in the end of a shaft, see [Keeping a shaft from sliding](/aster/articles/shafts#ends).",
-                "Pick screws that reach the far side of a nut strip. More threads share the load.",
-                "Check a strip's pattern before you drill. The holes on neighboring sides are a quarter inch off from each other."
-            ],
             "alerts": [
                 {
                     "severity": "error",
@@ -412,7 +397,8 @@
             "title": "Rivets or screws",
             "text": [
                 "Both hold a frame together for a season. Rivets are lighter, quick to put in, and need only one side. Screws are stronger, clamp harder, and come apart. Many teams rivet the frame, and bolt the mechanisms on.",
-                "If you rivet, use 3/16 in ones with an aluminum body and a steel mandrel, the pin that the tool pulls. The steel pulls the joint tighter than an aluminum one before it snaps, and the body still drills out easily."
+                "If you rivet, use 3/16 in ones with an aluminum body and a steel mandrel, the pin that the tool pulls. The steel pulls the joint tighter than an aluminum one before it snaps, and the body still drills out easily.",
+                "Put at least one screw in each riveted joint. The screw pulls the parts together before you rivet, and holds if the rivets loosen. Add up the thickness of the parts, and buy the grip range that covers the total. The wrong one is the usual reason rivets loosen."
             ],
             "ways": [
                 {
@@ -435,13 +421,6 @@
                     "goodFor": "Anything that comes off, gets pulled on, or takes hard hits. A few times as strong as any of these rivets",
                     "costs": "Both sides have to be reached, and bolts are heavier"
                 }
-            ],
-            "points": [
-                "Four at each tube is a good start. If they break, add more or change them for screws. A 3/16 in rivet and a #10 screw go in the same hole.",
-                "The strengths are each vendor's typical ones for a 3/16 in rivet that's put in well. Yours will be lower, so don't design close to them.",
-                "Put at least one screw in each riveted joint. The screw pulls the parts together before you rivet, and holds if the rivets loosen.",
-                "Add up the thickness of the parts, and buy the grip range that covers the total. The wrong one is the usual reason rivets loosen.",
-                "Drill with a #11 bit, 0.191 in, where only rivets go. A #10 screw still fits."
             ],
             "examples": [
                 {
@@ -491,10 +470,7 @@
             "id": "square",
             "title": "Keeping the frame square",
             "text": [
-                "Four tubes in a rectangle lean into a diamond as soon as the corners give a little. A triangle can't. So close off each large opening with a diagonal, or with a plate over it."
-            ],
-            "points": [
-                "For how elevators are braced, see [Keeping it straight](/aster/articles/elevator#even).",
+                "Four tubes in a rectangle lean into a diamond as soon as the corners give a little. A triangle can't. So close off each large opening with a diagonal, or with a plate over it.",
                 "Rivet or screw the belly pan to every rail, all the way around. The plate stops the frame from leaning, and holds the electronics too.",
                 "Run a brace from high on a tall part to far away on the frame, and down at a corner or where another tube crosses. A long tube bends in the middle."
             ],

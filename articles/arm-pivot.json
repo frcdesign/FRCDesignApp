@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Driving an arm",
     "intro": "An arm is a long lever, so a small force at the end is a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without anything bending, slipping or winding up.",
     "sections": [
@@ -126,7 +126,8 @@
             "title": "Getting the load across",
             "text": [
                 "A shaft winds up like a spring before the arm moves. How far depends on the shaft's length, and most of all on how wide the shaft is: twice as wide is 16 times as stiff.",
-                "So a long 1/2 in hex shaft can be strong enough and still let one end of the arm lag the other."
+                "So a long 1/2 in hex shaft can be strong enough and still let one end of the arm lag the other.",
+                "At the arm, bolt the last gear or sprocket to its plate, or clamp both to one large tube. A thin shaft between them winds up too."
             ],
             "ways": [
                 {
@@ -142,32 +143,28 @@
                 {
                     "title": "More of the reduction after the shaft",
                     "goodFor": "A shaft you can't make bigger. The shaft carries less twist",
-                    "costs": "The last gear or sprocket gets bigger"
+                    "costs": "The last gear or sprocket gets bigger",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2023: one shaft between two gearboxes",
+                            "text": "The second stage's shaft runs across the robot and joins the two gearboxes, so that neither side can get ahead and twist the arm.",
+                            "links": [
+                                {
+                                    "title": "2910's 2023 CAD and tech binder",
+                                    "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2023/436653"
+                                },
+                                {
+                                    "title": "FRCDesign.org's writeup",
+                                    "url": "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
+                                }
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A steel shaft",
                     "goodFor": "Keeping the same parts. Steel is about three times as stiff as aluminum",
                     "costs": "About three times the weight"
-                }
-            ],
-            "points": [
-                "At the arm, bolt the last gear or sprocket to its plate, or clamp both to one large tube. A thin shaft between them winds up too.",
-                "Put gears and sprockets between their shaft's bearings. Hung out past them, they bend the shaft."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2023: one shaft between two gearboxes",
-                    "text": "The second stage's shaft runs across the robot and joins the two gearboxes, so that neither side can get ahead and twist the arm.",
-                    "links": [
-                        {
-                            "title": "2910's 2023 CAD and tech binder",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2023/436653"
-                        },
-                        {
-                            "title": "FRCDesign.org's writeup",
-                            "url": "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
-                        }
-                    ]
                 }
             ]
         },
@@ -176,13 +173,8 @@
             "title": "What the arm turns on",
             "text": [
                 "Let the pivot hold the arm up, and something else turn it. An axle that stays still can be large and stiff, as no gear or sprocket has to fit on it.",
-                "[Pivot hubs](/aster/articles/pivot-hubs) covers what to make the axle from, and how to hold the axle and the arm."
-            ],
-            "points": [
-                "Put the pivot's bearings as far apart as there's room for. The further the arm hangs out past them, the more each has to take.",
-                "Keep the pivot low, and near the frame. Everything on the arm gets lower and closer too.",
-                "Clamp a pivot tube and its spacers with one long bolt down the middle. The tube takes the load, the bolt only squeezes, and one nut lets the arm off.",
-                "Bushings suit a pivot: it's slow and heavily loaded, and they're smaller and lighter than ball bearings. For where they don't, see [Bearing or bushing](/aster/articles/shafts#bushings)."
+                "[Pivot hubs](/aster/articles/pivot-hubs) covers what to make the axle from, and how to hold the axle and the arm.",
+                "Clamp a pivot tube and its spacers with one long bolt down the middle. The tube takes the load, the bolt only squeezes, and one nut lets the arm off."
             ],
             "examples": [
                 {
@@ -247,34 +239,31 @@
                 {
                     "title": "Make the arm's end lighter",
                     "goodFor": "Speed and holding both. Weight at the end counts the most",
-                    "costs": "Usually the most redesign"
+                    "costs": "Usually the most redesign",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: the wrist's motor, 19 in back",
+                            "text": "The wrist's motor is at the bottom end of the arm's innermost tubes, with a chain out to the wrist.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Inner Stage/Wrist Motor",
+                                    "Inner Stage/10t Pinion",
+                                    "Inner Stage/72t Gear 2",
+                                    "Inner Stage/24t Sprocket",
+                                    "Wrist/48t Sprocket",
+                                    "Wrist Chain"
+                                ]
+                            },
+                            "around": ["Inner Stage", "Wrist"]
+                        }
+                    ]
                 },
                 {
                     "title": "Another motor",
                     "goodFor": "Speed and holding both",
                     "costs": "Weight, room, and power the rest of the robot may need"
-                }
-            ],
-            "points": [
-                "On an arm that extends, put the end's motor back near the pivot. The motor weighs the same, but on a shorter lever."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1678, 2023: the wrist's motor, 19 in back",
-                    "text": "The wrist's motor is at the bottom end of the arm's innermost tubes, with a chain out to the wrist.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Inner Stage/Wrist Motor",
-                            "Inner Stage/10t Pinion",
-                            "Inner Stage/72t Gear 2",
-                            "Inner Stage/24t Sprocket",
-                            "Wrist/48t Sprocket",
-                            "Wrist Chain"
-                        ]
-                    },
-                    "around": ["Inner Stage", "Wrist"]
                 }
             ]
         },
@@ -282,13 +271,8 @@
             "id": "ratio",
             "title": "Choosing a ratio",
             "text": [
-                "Start from how long the move should take, not from a ratio. Too little gearing can't lift the arm, too much is slow, and there's a range between them where the time hardly changes."
-            ],
-            "points": [
-                "In that range, more gearing means cooler motors, and less gearing means an arm that gives in a hit.",
-                "Test with everything on the arm, and with a game piece in the intake.",
-                "For an arm that's modeled in Aster, your AI agent can work out the time and current of each ratio with `assembly ratio`.",
-                "Once you have a ratio, [split it into stages](/aster/articles/gearbox#stages)."
+                "Start from how long the move should take, not from a ratio. Too little gearing can't lift the arm, too much is slow, and there's a range between them where the time hardly changes.",
+                "Once you have a ratio, [split it into stages](/aster/articles/gearbox#stages). For an arm that's modeled in Aster, your AI agent can work out the time and current of each ratio with `assembly ratio`."
             ],
             "examples": [
                 {
@@ -369,7 +353,8 @@
             "id": "sensing",
             "title": "Knowing where the arm is",
             "text": [
-                "Measure the arm itself, or a shaft that makes less than one turn over the arm's whole travel. An encoder back at the motor can't see slack, and one that turns more than once reads the same in two places."
+                "Measure the arm itself, or a shaft that makes less than one turn over the arm's whole travel. An encoder back at the motor can't see slack, and one that turns more than once reads the same in two places.",
+                "Give the arm solid stops at each end of its travel either way, on the robot's structure rather than on something soft."
             ],
             "ways": [
                 {
@@ -424,9 +409,6 @@
                     "goodFor": "Fewer parts, if the arm starts every match in the same place",
                     "costs": "Somebody has to put the arm there and set zero every time, and if the chain or belt skips, the arm no longer knows where it is"
                 }
-            ],
-            "points": [
-                "Give the arm solid stops at each end of its travel either way, on the robot's structure rather than on something soft."
             ]
         }
     ],

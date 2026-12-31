@@ -96,10 +96,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   on the left, or over the drawing on a phone held upright, and its mouse controls
   are Onshape's unless someone picks another program's.
 - **A phone held upright shows the drawing or one list, never both**, as half a screen is too little for either. What's picked
-  from a list goes back to the drawing, unless there's more to read under it. Which list is open is in the url, so that going
+  from a list, but not a view that's opened in one, goes back to the drawing, unless there's more to read under it. Which list is open is in the url, so that going
   back closes it.
 - **Views are one of the sidebar's lists.** One rail picks what's listed, so nothing about views is over the robot. The view
   open under Views is what's drawn, and stays drawn in the other lists until it's closed or everything is shown.
+- **A view opens still**, and moves once someone presses play.
 - **Plate review is for fixing plates**, so it's a list of its own and not a view. It goes through pocketed plates first,
   since those are what a generator can get wrong, and each comment asks for a change.
 - **A click picks a part, where CAD picks a face.** People look at parts and comment on them here, and build elsewhere.

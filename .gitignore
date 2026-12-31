@@ -52,6 +52,7 @@ public/aster-examples.json
 public/aster-library.json
 public/aster-parts.json
 public/aster-article-pictures.json
+public/aster-component-pictures.json
 # Parts they're made of, kept for the next build
 .aster-parts/
 
