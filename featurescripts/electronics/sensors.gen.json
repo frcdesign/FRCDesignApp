@@ -510,6 +510,10 @@
     {
       "id": "TP_LINK",
       "name": "TP-Link"
+    },
+    {
+      "id": "ANDERSON",
+      "name": "Anderson Power"
     }
   ],
   "electronics": [
