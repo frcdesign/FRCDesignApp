@@ -117,6 +117,8 @@ interface AssemblyViewerProps {
     pointedOut?: string[];
     /** Where it opens, as far as it has that. */
     place?: Place;
+    /** The pose it opens in, by its name. Its first one without. */
+    posed?: string;
     /** Once someone goes elsewhere in it. */
     onPlace?: (place: Place) => void;
     /** The one that's on its way instead. */
@@ -182,7 +184,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
 function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
-    const { appUrl, isChecked = true, pointedOut } = props;
+    const { appUrl, isChecked = true, pointedOut, posed } = props;
     const { place = NOWHERE, onPlace } = props;
     const { colors } = useMantineTheme();
     const isNarrow = useIsNarrow();
@@ -193,7 +195,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const layoutRef = useRef<LayoutHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
     const firstPose = scene.startingPose ?? scene.poses[0];
-    const [chosenPose, setChosenPose] = useState(firstPose);
+    const [chosenPose, setChosenPose] = useState(posed ?? firstPose);
     const [draggedTo, setDraggedTo] = useState<Moved>();
     const [selected, setSelected] = useState<ReadonlySet<string>>(
         () =>

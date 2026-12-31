@@ -21,7 +21,7 @@ import {
     type ArticleLink,
     articlePath,
     type ArticleRule,
-    LESSON_ID,
+    LESSON_IDS,
     type ArticleSection,
     VERDICTS
 } from "../../../../../skill/src/assembly/articles.ts";
@@ -403,7 +403,7 @@ function Example(props: ExampleProps): ReactNode {
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
-                {shown && shown.robot !== LESSON_ID && (
+                {shown && !LESSON_IDS.includes(shown.robot) && (
                     <Group wrap="wrap">
                         <Button
                             variant="default"

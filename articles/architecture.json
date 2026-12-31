@@ -1,0 +1,371 @@
+{
+    "version": 1,
+    "title": "Architecture and block CAD",
+    "intro": "A robot's architecture is what its mechanisms are, where each one sits, and how the game piece gets from one end to the other. It decides more about how good a robot is than any part of it, and it's cheap to change for about a week. Block CAD is how you try a few in that time.",
+    "sections": [
+        {
+            "id": "needs",
+            "title": "Decide what it has to do",
+            "text": [
+                "List everything the game lets a robot do. Then sort the list into what yours must do, what it could do if that turns out easy, and what it won't do.",
+                "FRC 2910 [makes those three lists](https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310) together at kickoff, and gives the musts numbers. In 2025, a coral had to be ready to score less than a second after they had hold of it, and one mechanism had to score at every level. That second one points straight at the robot they built."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Work out what a trip is worth: its points, divided by the seconds it takes. Time the driving by walking it, or from matches in a similar game."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Write down what you won't do. It saves more work than anything else on the list."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Give each must a number, such as a height, a time or a distance. The block CAD can then show whether you meet it."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Start from a mechanism you'd like to build. Start from the list, and see which ones do it."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Make everything a must. A robot that does two things well usually beats one that does five badly."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Add something you use once a match, such as a climber. Compare its points with the trips you'd make in the same time, and with the weight and the weeks it takes."
+                }
+            ]
+        },
+        {
+            "id": "layouts",
+            "title": "Follow the game piece",
+            "text": [
+                "Draw the path a game piece takes, from where you pick it up to where you score it. The robot goes around that path. Most robots are one of these four, or two of them put together."
+            ],
+            "ways": [
+                {
+                    "title": "Straight through",
+                    "goodFor": "Speed and few motors. The piece goes in one side and out the other, and hardly anything has to move",
+                    "costs": "The path takes up the middle of the robot. You turn around between picking up and scoring, and it's hard to pick up in more than one way"
+                },
+                {
+                    "title": "An elevator, with a wrist or arm on it",
+                    "goodFor": "Scoring at many heights. The elevator only goes up and down, so it's simple to control",
+                    "costs": "It's tall, and its weight goes up with it. It takes braces, and room in the middle"
+                },
+                {
+                    "title": "One arm that does it all",
+                    "goodFor": "Picking up and scoring everywhere with one mechanism, and no handing over",
+                    "costs": "Everything waits on it, and all of it stops if it breaks. A long arm is hard to build stiff, and it moves the robot's balance"
+                },
+                {
+                    "title": "An intake that hands over",
+                    "goodFor": "Two simpler mechanisms, each good at one job. The intake can stay low while the other one scores",
+                    "costs": "The two have to line up every time, and you carry the weight of both"
+                }
+            ],
+            "points": [
+                "Count what has to move, apart from driving and rollers. Each one is a motor, a gearbox, wires, a sensor and code, so make each earn its place.",
+                "[One designer's rule](https://www.chiefdelphi.com/t/how-to-cad-a-good-robot-quickly/464139) is that adding a movement should hurt. If two layouts score the same, take the one that moves less.",
+                "The fewer times a piece is let go of and grabbed again, the fewer places it can get stuck.",
+                "Plan for motors and anything else heavy to sit low. Leave them room down there, as it's hard to find later."
+            ],
+            "examples": [
+                {
+                    "title": "Simple coral robot: straight through",
+                    "text": "A coral slides down one straight slope, from the station into the rollers. Only the elevator moves, and it was made an inch wider so that the coral fits through it. It can't pick up from the floor.",
+                    "model": {
+                        "robot": "coral-robot",
+                        "pose": "Passing Through"
+                    }
+                },
+                {
+                    "title": "FRC 1678, 2022: straight through, and up",
+                    "text": "Balls come in over the bumper, go up the middle and leave from the top. The intake folds and the hood turns, but the path between them never moves. [How it's laid out](/aster/articles/citrus-2022).",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "pose": "Intaking"
+                    }
+                },
+                {
+                    "title": "FRC 1778, 2025: an intake that hands over",
+                    "text": "The intake lifts a coral to the middle of the robot. The arm hangs straight down from the elevator and takes it from there, so it never has to reach the floor. [How it's laid out](/aster/articles/chill-out-2025).",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "pose": "Handoff"
+                    }
+                },
+                {
+                    "title": "FRC 2910, 2025: one arm that does it all",
+                    "text": "It picks up, scores at every level and lifts the robot, with one arm. The motors that turn and extend it stay down on the frame, and it still needed brass in the front to balance it. [How it's laid out](/aster/articles/2910-2025).",
+                    "model": {
+                        "robot": "2910-2025",
+                        "pose": "Scoring High"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "compare",
+            "title": "Compare two or three",
+            "text": [
+                "One idea always looks good by itself. Take two or three as far as blocks, then put them side by side: what each scores, where it picks up, how many motors it takes, and its hardest part.",
+                "Here are three for a game we made up. A crate scores 2 points on the floor, 4 on a 30 in shelf and 7 on a 58 in one, and hanging from a bar at the end is 12. A 28 in tunnel under the middle of the field saves about 10 s on each round trip."
+            ],
+            "examples": [
+                {
+                    "title": "Tunnel Runner: the shortest trip",
+                    "text": "It's low enough to fit under the tunnel with a crate, and one arm swings over the top to score. It gives up the high shelf and the bar.",
+                    "model": {
+                        "robot": "tunnel-runner",
+                        "pose": "Tunnel"
+                    }
+                },
+                {
+                    "title": "Bridge Lift: the most points for each crate",
+                    "text": "An elevator and an arm reach every shelf. It's too tall for the tunnel, can't hang, and has the most to build.",
+                    "model": {
+                        "robot": "bridge-lift",
+                        "pose": "Score Bridge"
+                    }
+                },
+                {
+                    "title": "Anchor Chute: simple, with a big finish",
+                    "text": "A belt carries crates straight through, and two hooks lift it at the end. It can't pick up from the floor, so it depends on people feeding it.",
+                    "model": {
+                        "robot": "anchor-chute",
+                        "pose": "Anchor Reach"
+                    }
+                }
+            ],
+            "points": [
+                "Which wins comes down to one number. If a round trip through the tunnel takes under 13 s, the 4 point shelf earns more each second than going around to the 7 point one. So time that first.",
+                "Ask what each one gives up, and whether another could borrow its best idea.",
+                "Ask which hardest part you could have working with time left to practice. A good robot with two weeks of driving usually beats a better one with none."
+            ]
+        },
+        {
+            "id": "blocks",
+            "title": "What goes in block CAD",
+            "text": [
+                "Block CAD is the whole robot in simple shapes, all at their real size. Its job is to answer questions, so put in what can change an answer and leave out the rest.",
+                "Wheels matter most. Where they touch the game piece decides where everything that holds them goes. [Choosing wheels](/aster/articles/wheels) helps you pick a size."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Draw every wheel and roller that touches the game piece, as a cylinder of its real diameter and width."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Draw every tube, at its real size. Frames, stages and arms take more room than they do in a sketch."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Put in the game piece, and each part of the field the robot reaches or fits under."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Put in the bumpers, and swerve modules as blocks of the real size. The real modules take the same place later."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Draw a rough plate around the wheels and pivots it holds. Straight edges and no pockets are enough."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Draw a mechanism as one box. A box shows that there's room for something, and not whether it works."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Draw motors, gears, belts, bearings, screws or pockets yet. They all move when the layout does."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Draw a gearbox as a block, if it's big or in a tight place. Leave about its real room, and work out the gears later."
+                }
+            ],
+            "examples": [
+                {
+                    "verdict": "do",
+                    "title": "An outtake in wheels, tubes and plates",
+                    "text": "It shows where the four pairs of wheels touch the coral, which way the coral leaves, and what the plates have to reach.",
+                    "model": {
+                        "robot": "block-lessons",
+                        "file": "Outtake.assembly.json",
+                        "parts": [
+                            "Upper Back Left Wheel",
+                            "Upper Back Right Wheel",
+                            "Upper Front Left Wheel",
+                            "Upper Front Right Wheel",
+                            "Lower Back Left Wheel",
+                            "Lower Back Right Wheel",
+                            "Lower Front Left Wheel",
+                            "Lower Front Right Wheel"
+                        ]
+                    },
+                    "around": [
+                        "Left Post",
+                        "Right Post",
+                        "Post Crossbar",
+                        "Left Side Plate",
+                        "Right Side Plate",
+                        "Upper Back Shaft",
+                        "Upper Front Shaft",
+                        "Lower Back Shaft",
+                        "Lower Front Shaft",
+                        "Lead In",
+                        "Coral"
+                    ]
+                },
+                {
+                    "verdict": "dont",
+                    "title": "The same outtake as a box",
+                    "text": "It takes up the same room, and the coral goes straight through its walls. Nobody can tell how it holds one, or whether it can.",
+                    "model": {
+                        "robot": "block-lessons",
+                        "file": "Box Outtake.assembly.json",
+                        "parts": ["Outtake Box"]
+                    },
+                    "around": [
+                        "Left Post",
+                        "Right Post",
+                        "Post Crossbar",
+                        "Coral"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "check",
+            "title": "What to find out from it",
+            "text": [
+                "Make a pose for each thing the robot does: starting, picking up, each place it scores, and climbing. Then go through these in every one."
+            ],
+            "points": [
+                "Does it reach? Put the field against the bumpers, as that's where the robot will be.",
+                "Is it legal? Look at the height it starts at, and at how far it goes past the frame, also halfway through a movement.",
+                "Is the game piece's path clear, all the way? Slide it along the path and look for what it hits.",
+                "Does anything hit anything else as it moves between two poses?",
+                "Where's the weight? Give each block a guess in pounds, and see how high and how far out the center of gravity goes.",
+                "Is there room left for the battery, the electronics, and a hand to reach them?",
+                "What's closest to not fitting? Write it down, since that's what to watch as the parts get real."
+            ],
+            "examples": [
+                {
+                    "title": "The coral robot at its highest",
+                    "text": "In blocks, scoring on L4 took 26.8 in of the elevator's 27.5. That's close, so it was worth knowing before anything was drawn in detail. The finished robot takes 26.95.",
+                    "model": {
+                        "robot": "block-lessons",
+                        "file": "Coral Robot.assembly.json",
+                        "pose": "Score L4"
+                    }
+                },
+                {
+                    "title": "FRC 2910, 2025: a climber that slides",
+                    "text": "About a week after kickoff, they moved the center of gravity around in their sketches to see how much room a climb left. It was 1/2 to 1-1/2 in at best, and might have been none. So they put the climber on a carriage, while there was still room for one.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": ["Climber"]
+                    },
+                    "moves": "Climber"
+                }
+            ]
+        },
+        {
+            "id": "quick",
+            "title": "Getting there quickly",
+            "text": [
+                "Aim to be driving early, not to have the perfect layout. One of the rules FRC 2910 works by is that the wrong choice early is better than the right one too late.",
+                "Here's a pace that works for many teams. The times for sketches and blocks are [what one FRC 254 designer gives](https://www.chiefdelphi.com/t/progression-of-cad/440533)."
+            ],
+            "points": [
+                "Kickoff day: the three lists, then ideas on a whiteboard. Look up how robots did it in games like this one.",
+                "The next 2 days: a side view sketch of each idea, with the frame, bumpers, limits, field and every position. [Draw what they share once](https://www.frcdesign.org/best-practices/master-sketch-setup/), and copy it for each.",
+                "2 to 5 more days: block CAD of the best two or three. Try out wheels and compression on real game pieces while you do, and use the numbers you find.",
+                "By about day 10: pick one. [Most teams who said when they lock theirs](https://www.chiefdelphi.com/t/when-do-you-lock-in-your-team-s-robot-design/475083) said between 5 days and 2 weeks after kickoff."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Start from a robot you know. On kickoff evening, FRC 2910 put their 2023 robot on the 2025 field, and it nearly fit."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Put last year's drivetrain and bumpers in first. They hardly change, and everything else goes on them."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Work on the part you're least sure of first. If it can't work, you want to know today."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Insert ready-made blocks where you can. [KrayonCAD](https://www.frcdesign.org/resources/krayoncad/) has common mechanisms to set the size of, and it's in FRCDesignApp."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Make the real robot from the blocks, one part at a time. Finish a plate, then add its gears."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Wait for the whole team to agree on every detail. Agree on the layout, then split it up by mechanism."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Go back to choosing once you've picked, unless you find that a must can't be met."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Skip the blocks and stay in sketches, if a few people do all the CAD and can read them. Blocks help most when others need to see it."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Keep the block CAD up to date all season, as [FRC 3005 does](https://www.chiefdelphi.com/t/3005-robochargers-high-fidelity-block-cad/470483). It takes more care, and makes big changes easier. One designer in that thread timed a whole robot at about 5-1/2 hours, 3 of them on sketches."
+                }
+            ],
+            "examples": [
+                {
+                    "title": "The coral robot in blocks",
+                    "text": "Tubes, wheels and rough plates. Every height and angle was settled here.",
+                    "model": {
+                        "robot": "block-lessons",
+                        "file": "Coral Robot.assembly.json",
+                        "pose": "Loaded"
+                    }
+                },
+                {
+                    "title": "The same robot, finished",
+                    "text": "The layout didn't change. The plates got their holes and edges, and the gears, belts, bearings and screws went in around the same wheels.",
+                    "model": {
+                        "robot": "coral-robot",
+                        "pose": "Loaded"
+                    }
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "FRC 254 designer on the steps of CAD, on Chief Delphi",
+            "url": "https://www.chiefdelphi.com/t/progression-of-cad/440533"
+        },
+        {
+            "title": "FRC 3005's block CAD talk, on Chief Delphi",
+            "url": "https://www.chiefdelphi.com/t/3005-robochargers-high-fidelity-block-cad/470483"
+        },
+        {
+            "title": "FRC 3005's 2025 robot, with its block CAD",
+            "url": "https://www.chiefdelphi.com/t/3005-robochargers-cad-release-2025/504887"
+        },
+        {
+            "title": "FRC 3255: Choosing an architecture, day by day",
+            "url": "https://frcteam3255.github.io/Wiki/Build%20Season/Day%202-4%20-%20Robot%20Architecture%20Phase"
+        },
+        {
+            "title": "FRCDesign.org: Layout sketches",
+            "url": "https://www.frcdesign.org/best-practices/master-sketch-setup/"
+        }
+    ]
+}

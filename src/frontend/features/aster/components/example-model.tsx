@@ -58,6 +58,8 @@ interface ExampleModelProps {
     held?: string[];
     isHeldHidden?: boolean;
     view?: ViewId;
+    /** The pose it's in. Its first one without. */
+    pose?: string;
     /** What it plays. It holds still without. */
     moves?: string;
 }
@@ -95,7 +97,7 @@ interface ModelProps extends ExampleModelProps {
 }
 
 function Model(props: ModelProps): ReactNode {
-    const { robot, parts, around: rest, view, moves, scene } = props;
+    const { robot, parts, around: rest, view, pose, moves, scene } = props;
     const { held, isHeldHidden } = props;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
@@ -105,10 +107,10 @@ function Model(props: ModelProps): ReactNode {
         () =>
             focusOnExample(
                 scene,
-                { parts, around: rest, held, view, moves },
+                { parts, around: rest, held, view, pose, moves },
                 (name) => colors[name][FILLED_SHADE]
             ),
-        [scene, parts, rest, held, view, moves, colors]
+        [scene, parts, rest, held, view, pose, moves, colors]
     );
     const { around, from, legend } = focus;
     const shown = useMemo(() => {

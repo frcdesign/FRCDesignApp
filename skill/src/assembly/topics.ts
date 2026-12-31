@@ -2,6 +2,7 @@
 
 /** Named in urls, and stored with every article, so one is never renamed. */
 export const TOPIC_IDS = [
+    "architecture",
     "arm-pivot",
     "bearing-retention",
     "belt-tension",
