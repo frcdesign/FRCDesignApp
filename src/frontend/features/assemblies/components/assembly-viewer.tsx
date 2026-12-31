@@ -24,6 +24,7 @@ import {
     useWindowEvent
 } from "@mantine/hooks";
 import {
+    CardsThreeIcon,
     ChatCircleIcon,
     ClockCounterClockwiseIcon,
     CornersOutIcon,
@@ -82,8 +83,10 @@ import { PartMenuItems, SpaceMenuItems, StatusMenuItem } from "./menu-items";
 import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
+import { PlateReview } from "./plate-review";
 import { PosePicker } from "./pose-picker";
 import { canRun, playRunning, playTravel } from "../running";
+import { platesOf } from "../plates";
 import { MechanismsWindow } from "./mechanisms-window";
 import { PlayBar, type PlayBarHandle } from "./play-bar";
 import { RiggingWindow } from "./rigging-window";
@@ -122,6 +125,8 @@ interface AssemblyViewerProps {
     isChecked?: boolean;
     /** Links to how teams solved what a problem or guidance is about. */
     renderMethods?: (topic: TopicId) => ReactNode;
+    /** Whether its plates are being gone through; absent where they can't be. */
+    review?: { isOpen: boolean; onChange: (isOpen: boolean) => void };
     /** Said above the assembly, such as that its file is broken. */
     notice?: ReactNode;
 }
@@ -159,7 +164,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { renderMethods, isChecked = true, pointedOut } = props;
-    const { startingView, onView } = props;
+    const { startingView, onView, review } = props;
     const { colors } = useMantineTheme();
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
@@ -175,6 +180,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             new Set(partsOf(scene.parts, pointedOut ?? []).map(({ id }) => id))
     );
     const views = useMemo(() => viewsOf(scene), [scene]);
+    const canReview = review !== undefined;
+    const plates = useMemo(
+        () => (canReview ? platesOf(scene) : []),
+        [canReview, scene]
+    );
     const [chosenView, setChosenView] = useState(startingView);
     // A saved file can lose what it shows
     const only = views.find((each) => each === chosenView);
@@ -973,6 +983,18 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 view={only}
                                 onChange={showView}
                             />
+                            {review && plates.length > 0 && (
+                                <Button
+                                    size="compact-md"
+                                    variant="default"
+                                    leftSection={
+                                        <CardsThreeIcon size={IconSize.SMALL} />
+                                    }
+                                    onClick={() => review.onChange(true)}
+                                >
+                                    {m.assemblyViewerReviewPlates()}
+                                </Button>
+                            )}
                         </Stack>
                         <div className={styles.dock} ref={dockRef}>
                             {/* A phone has no room for both */}
@@ -1174,6 +1196,20 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 )}
                         </div>
                     </div>
+                    {review?.isOpen && plates.length > 0 && (
+                        <PlateReview
+                            scene={scene}
+                            packs={packs}
+                            plates={plates}
+                            pose={pose}
+                            comments={comments}
+                            onShow={(names) => {
+                                review.onChange(false);
+                                showParts(names);
+                            }}
+                            onClose={() => review.onChange(false)}
+                        />
+                    )}
                 </div>
             }
         />
