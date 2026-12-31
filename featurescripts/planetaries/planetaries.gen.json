@@ -31,6 +31,18 @@
       "mateConnector": "mateConnector",
       "location": null
     },
+    "planetaryX": {
+      "name": "PlanetaryX",
+      "feature": "planetaryX",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
+    "thriftyCycloidal": {
+      "name": "Thriftycycloidal",
+      "feature": "thriftyCycloidal",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
     "max90Gearbox": {
       "name": "Max90gearbox",
       "feature": "max90Gearbox",
