@@ -1,7 +1,4 @@
-import type {
-    AssemblyScene,
-    SceneMotion
-} from "../../../../skill/src/assembly/scene.ts";
+import type { AssemblyScene } from "../../../../skill/src/assembly/scene.ts";
 import type { Moved, Playing } from "./assembly-stage";
 
 /** How fast the fastest part of a train turns, in turns a second: slow enough to follow. */
@@ -16,18 +13,16 @@ const UNLIMITED_TURNS = 12;
 export const RUNNING_SPEED = TURNS_A_SECOND * WHOLE;
 
 /** Whether there's anything to see once an assembly's motors run. */
-export function canRun({ trains, motion }: AssemblyScene): boolean {
+export function canRun(scene: AssemblyScene): boolean {
     // One published before its gears could turn has none
-    if (!trains) return false;
-    return trains.length > 0 || stopsOf(trains, motion).length > 1;
+    if (!scene.trains) return false;
+    return scene.trains.length > 0 || stopsOf(scene).length > 1;
 }
 
 /** What its motors move it through, over and over: its poses, or as far as it goes. Nothing where they only turn. */
-export function playRunning({
-    trains = [],
-    motion
-}: AssemblyScene): Playing | undefined {
-    const stops = stopsOf(trains, motion);
+export function playRunning(scene: AssemblyScene): Playing | undefined {
+    const { trains = [], motion } = scene;
+    const stops = stopsOf(scene);
     if (!motion || stops.length < 2) return undefined;
     const seconds = stops.slice(1).map((stop, i) =>
         Math.max(
@@ -47,10 +42,7 @@ export function playRunning({
     };
 }
 
-function stopsOf(
-    trains: NonNullable<AssemblyScene["trains"]>,
-    motion: SceneMotion | undefined
-): Moved[] {
+function stopsOf({ trains = [], motion, parts }: AssemblyScene): Moved[] {
     if (!motion) return [];
     const { movers, linkages, poses } = motion;
     const posed = Object.values(poses);
@@ -61,8 +53,10 @@ function stopsOf(
     );
     if (isPosed) return posed;
     const solved = new Set(linkages.flatMap(({ solves }) => solves));
+    // Nobody slides one while it runs
+    const idlers = new Set(parts.map(({ run }) => run?.loop?.slides?.mover));
     const ends = movers.flatMap(({ id, range, follows }, i) => {
-        if (follows || solved.has(i)) return [];
+        if (follows || solved.has(i) || idlers.has(i)) return [];
         if (range) return [{ id, from: range[0], to: range[1] }];
         const train = trains.find(({ mover }) => mover?.index === i);
         const { turns } = train?.mover ?? {};

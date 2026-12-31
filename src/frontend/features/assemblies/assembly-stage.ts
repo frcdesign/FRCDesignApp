@@ -236,6 +236,8 @@ interface PlacedPart {
     own: Map<Object3D, Material>;
     /** Only a belt's or chain's, in enough detail to have them. */
     links?: LoopLinks;
+    /** Only an inline tensioner's: the chain it goes along with. */
+    along?: PlacedPart;
 }
 
 /** What someone is moving, or will be once the pointer goes far enough. */
@@ -447,6 +449,13 @@ export class AssemblyStage {
             if (pieces) object.add(...bodies);
             return { part, object, bodies, own: new Map<Object3D, Material>() };
         });
+        for (const chain of this.parts) {
+            const joined = chain.part.run?.loop?.joined;
+            const tensioner = this.parts.find(
+                ({ part }) => part.id === joined?.part
+            );
+            if (tensioner) tensioner.along = chain;
+        }
         this.parts.forEach(this.dress);
         this.motion = scene.motion;
         this.trains = scene.trains ?? [];
@@ -1055,7 +1064,10 @@ export class AssemblyStage {
     }
 
     /** Where each of a part's bodies goes. None where it's left out. */
-    private placesOf({ part }: PlacedPart, position: Position): Matrix4[] {
+    private placesOf(
+        { part, along }: PlacedPart,
+        position: Position
+    ): Matrix4[] {
         const { place, spin } = part;
         const posed = placeOf(part, this.shown!.pose);
         const places = place
@@ -1063,6 +1075,14 @@ export class AssemblyStage {
             : posed
               ? [posed]
               : [];
+        if (along?.links) {
+            const [loop] = this.placesOf(along, position);
+            const by = loop
+                .clone()
+                .multiply(along.links.joinedBy())
+                .multiply(loop.clone().invert());
+            return places.map((each) => each.premultiply(by));
+        }
         if (!spin) return places;
         const { train, turns, clocked = 0 } = spin;
         const turned = this.turnedIn(train, position);
@@ -1094,7 +1114,8 @@ export class AssemblyStage {
             if (!this.shown?.playing) {
                 this.place(
                     this.position,
-                    this.parts.filter(({ part: { spin, run } }) => {
+                    this.parts.filter(({ part, along }) => {
+                        const { spin, run } = along?.part ?? part;
                         const train = spin?.train ?? run?.loop?.train?.index;
                         return train !== undefined && !this.trains[train].mover;
                     })
@@ -1107,13 +1128,15 @@ export class AssemblyStage {
 
     private place(position: Position, parts = this.parts): void {
         this.position = position;
+        // First, since an inline tensioner goes where its chain does
+        for (const { part, links } of parts) {
+            const { train, slides } = part.run?.loop ?? {};
+            links?.move(
+                train ? train.links * this.turnedIn(train.index, position) : 0,
+                slides && position.amounts[slides.mover]
+            );
+        }
         for (const placed of parts) {
-            const train = placed.part.run?.loop?.train;
-            if (placed.links && train) {
-                placed.links.move(
-                    train.links * this.turnedIn(train.index, position)
-                );
-            }
             for (const [i, place] of this.placesOf(
                 placed,
                 position

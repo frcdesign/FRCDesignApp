@@ -16,6 +16,7 @@ import type {
 } from "./scene.ts";
 import { MM_IN } from "./shapes.ts";
 import { spinsOf } from "./spins.ts";
+import { withSlides } from "./tensioner-slides.ts";
 
 /** Names files by their path from the top assembly's folder. */
 export function fileNamer(top: string): (path: string) => string {
@@ -46,10 +47,10 @@ export function toScene(
     fileOf: (path: string) => string
 ): AssemblyScene {
     const { file, parts, poses, placed, isLeftOut } = assembly;
-    const { motion, places } = assembly;
+    const { motion, places, slides } = withSlides(assembly);
     const models: SceneModel[] = [];
     const indices = new Map<string, number>();
-    const { trains, spins, loops } = spinsOf(assembly);
+    const { trains, spins, loops } = spinsOf(assembly, slides);
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
     return {
         name: file.name,

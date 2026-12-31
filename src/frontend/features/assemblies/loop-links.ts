@@ -10,12 +10,16 @@ import {
     MeshStandardMaterial,
     Path,
     Shape,
-    Vector2
+    Vector2,
+    Vector3
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
+    linksTo,
     type LoopPath,
     loopPath,
+    type LoopWheel,
+    nearestOn,
     pointOn
 } from "../../../../skill/src/assembly/loop-path.ts";
 import type { SceneLoop } from "../../../../skill/src/assembly/scene.ts";
@@ -49,95 +53,163 @@ interface Links {
 /** A belt or chain whose links go around it, in meters. */
 export class LoopLinks {
     readonly object = new Group();
-    private readonly links: Links[];
+    private readonly links: Links[] = [];
+    /** What's behind a belt's teeth, or all of a loop with no links drawn. */
+    private readonly band: Mesh | undefined;
+    private wheels: readonly LoopWheel[];
+    /** Between which of its links an inline tensioner is, at the start. */
+    private readonly gap: [number, number] | undefined;
+    private slid = 0;
+    private past = 0;
 
     private constructor(
         private readonly loop: SceneLoop,
-        private readonly path: LoopPath,
-        links: Links[],
-        still: Mesh[]
+        private readonly isChain: boolean,
+        private readonly detail: Detail,
+        private path: LoopPath
     ) {
-        this.links = links;
-        this.object.add(...still, ...links.map(({ mesh }) => mesh));
-        this.move(0);
+        this.wheels = loop.wheels;
+        const { count } = path;
+        if (isChain && detail !== "low") {
+            this.links = [true, false].map((isInner, from): Links => {
+                const material = new MeshStandardMaterial({
+                    color: isInner ? INNER_LINK : OUTER_LINK,
+                    metalness: 0.6,
+                    roughness: 0.42
+                });
+                const geometry = linkGeometry(loop, isInner, detail);
+                const mesh = new InstancedMesh(geometry, material, count / 2);
+                return { mesh, from, every: 2 };
+            });
+        } else {
+            const material = new MeshStandardMaterial({
+                color: isChain ? OUTER_LINK : RUBBER,
+                roughness: 0.8
+            });
+            this.band = new Mesh(this.bandGeometry(), material);
+            this.object.add(this.band);
+            if (detail !== "low") {
+                const geometry = toothGeometry(loop, detail);
+                const mesh = new InstancedMesh(
+                    geometry,
+                    material.clone(),
+                    count
+                );
+                this.links = [{ mesh, from: 0, every: 1 }];
+            }
+        }
+        for (const { mesh } of this.links) this.object.add(mesh);
+        const { joined } = loop;
+        const ends = joined && [joined.from, joined.to].map(this.linksAt);
+        if (ends) {
+            const [from, to] = ends.sort((a, b) => a - b);
+            this.gap = to - from < count / 2 ? [from, to] : [to, from + count];
+        }
+        this.lay();
     }
 
-    /** Nothing where it can't be laid out, or is only drawn as a band. */
+    /** Nothing where it can't be laid out. */
     static of(
         loop: SceneLoop,
         isChain: boolean,
         detail: Detail
     ): LoopLinks | undefined {
-        if (detail === "low") return undefined;
+        // One with a tensioner in it has a gap only its own shape shows
+        if (detail === "low" && loop.joined) return undefined;
         const path = loopPath(loop.wheels, loop.pitch, isChain);
-        if (!path) return undefined;
-        const { count } = path;
-        if (!isChain) {
-            const material = new MeshStandardMaterial({
-                color: RUBBER,
-                roughness: 0.8
-            });
-            const mesh = new InstancedMesh(
-                toothGeometry(loop, detail),
-                material,
-                count
-            );
-            const band = new Mesh(bandGeometry(loop, path), material.clone());
-            return new LoopLinks(
-                loop,
-                path,
-                [{ mesh, from: 0, every: 1 }],
-                [band]
-            );
-        }
-        const each = [true, false].map((isInner, from): Links => {
-            const material = new MeshStandardMaterial({
-                color: isInner ? INNER_LINK : OUTER_LINK,
-                metalness: 0.6,
-                roughness: 0.42
-            });
-            const geometry = linkGeometry(loop, isInner, detail);
-            const mesh = new InstancedMesh(geometry, material, count / 2);
-            return { mesh, from, every: 2 };
-        });
-        return new LoopLinks(loop, path, each, []);
+        return path && new LoopLinks(loop, isChain, detail, path);
     }
 
-    /** Puts its links where they are once that many have gone past, counterclockwise. */
-    move(past: number): void {
-        const { wheels, first } = this.loop;
+    private readonly linksAt = (at: readonly [number, number]) =>
+        nearestOn(this.wheels, this.path, at)?.links ?? 0;
+
+    /** Puts it where it is once that many links have gone past, counterclockwise, and its idler has slid by an amount. */
+    move(past: number, slid = 0): void {
+        const { slides, wheels, pitch } = this.loop;
+        const hasSlid = slides !== undefined && slid !== this.slid;
+        if (!hasSlid && past === this.past) return;
+        this.past = past;
+        if (hasSlid) {
+            this.slid = slid;
+            const idler = wheels[wheels.length - 1];
+            const [x, y] = idler.center;
+            const [byX, byY] = slides.by;
+            this.wheels = [
+                ...wheels.slice(0, -1),
+                { ...idler, center: [x + byX * slid, y + byY * slid] }
+            ];
+            this.path =
+                loopPath(this.wheels, pitch, this.isChain, this.path.count) ??
+                this.path;
+            if (this.band) {
+                this.band.geometry.dispose();
+                this.band.geometry = this.bandGeometry();
+            }
+        }
+        this.lay();
+    }
+
+    /** What going around that far does to an inline tensioner, in the loop's axes. */
+    joinedBy(): Matrix4 {
+        if (!this.gap) return new Matrix4();
+        const middle = (this.gap[0] + this.gap[1]) / 2;
+        const at = (links: number) => {
+            const { x, y, out } = pointOn(this.wheels, this.path, links);
+            return new Matrix4()
+                .makeRotationZ(out)
+                .setPosition(x / 1000, y / 1000, 0);
+        };
+        return at(middle + this.past).multiply(at(middle).invert());
+    }
+
+    private lay(): void {
+        const { wheels, path, past } = this;
+        const { fits, pitch } = this.loop;
+        const first =
+            (fits && linksTo(wheels, path, fits.wheel, fits.angle)) ?? 0;
         const matrix = new Matrix4();
         for (const { mesh, from, every } of this.links) {
             for (let i = 0; i < mesh.count; i++) {
-                const link = first + past + from + i * every;
-                const a = pointOn(wheels, this.path, link);
-                const b = pointOn(wheels, this.path, link + 1);
+                const link = first + from + i * every;
+                if (this.isInGap(link + 0.5)) {
+                    mesh.setMatrixAt(i, matrix.makeScale(0, 0, 0));
+                    continue;
+                }
+                const a = pointOn(wheels, path, link + past);
+                const b = pointOn(wheels, path, link + past + 1);
                 const [x, y] = [b.x - a.x, b.y - a.y];
                 const size = Math.hypot(x, y);
+                const long = size / pitch;
                 const [along, up] = [x / size, y / size];
                 // X goes along it, and Y in toward its wheels
-                matrix.set(
-                    along * (size / this.loop.pitch),
-                    -up,
-                    0,
-                    a.x / 1000,
-                    up * (size / this.loop.pitch),
-                    along,
-                    0,
-                    a.y / 1000,
-                    0,
-                    0,
-                    1,
-                    0,
-                    0,
-                    0,
-                    0,
-                    1
-                );
+                matrix
+                    .makeBasis(
+                        new Vector3(along * long, up * long, 0),
+                        new Vector3(-up, along, 0),
+                        new Vector3(0, 0, 1)
+                    )
+                    .setPosition(a.x / 1000, a.y / 1000, 0);
                 mesh.setMatrixAt(i, matrix);
             }
             mesh.instanceMatrix.needsUpdate = true;
+            // What's clicked and fitted is found by these
+            mesh.boundingSphere = null;
+            mesh.boundingBox = null;
         }
+    }
+
+    private isInGap(link: number): boolean {
+        if (!this.gap) return false;
+        const [from, to] = this.gap;
+        const { count } = this.path;
+        return (((link - from) % count) + count) % count < to - from;
+    }
+
+    private bandGeometry(): BufferGeometry {
+        const { loop, wheels, path, detail } = this;
+        const { inside, pitch } = loop;
+        const depth = detail === "low" ? inside : CORD_DEPTH * pitch;
+        return bandAround(loop, wheels, path, depth);
     }
 
     dispose(): void {
@@ -257,23 +329,28 @@ function toothGeometry(
     );
 }
 
-/** The part of a belt behind its teeth, which looks the same as it goes around, in meters. */
-function bandGeometry(loop: SceneLoop, { stretches }: LoopPath) {
-    const { wheels, pitch, outside, width } = loop;
+/** All of a loop from `depth` inside its pitch line out, which looks the same as it goes around, in meters. */
+function bandAround(
+    { outside, width }: SceneLoop,
+    wheels: readonly LoopWheel[],
+    { stretches }: LoopPath,
+    depth: number
+): BufferGeometry {
     const around = (past: number) =>
         stretches.flatMap(({ wheel, from, sweep }) => {
-            const { center, radius } = wheels[wheel];
-            const pieces = Math.max(1, Math.ceil(sweep / BEND));
+            const { center, radius, isOutside } = wheels[wheel];
+            const reach = (isOutside ? -radius : radius) + past;
+            const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / BEND));
             return Array.from({ length: pieces + 1 }, (_, i) => {
                 const out = from + (sweep * i) / pieces;
                 return new Vector2(
-                    center[0] + (radius + past) * Math.cos(out),
-                    center[1] + (radius + past) * Math.sin(out)
+                    center[0] + reach * Math.cos(out),
+                    center[1] + reach * Math.sin(out)
                 );
             });
         });
     const shape = new Shape(around(outside));
-    shape.holes.push(new Path(around(-CORD_DEPTH * pitch).reverse()));
+    shape.holes.push(new Path(around(-depth).reverse()));
     return inMeters(
         new ExtrudeGeometry(shape, {
             depth: width,

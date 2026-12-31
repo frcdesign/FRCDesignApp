@@ -82,14 +82,19 @@ export interface SceneSpin {
 
 /** A belt's or chain's shape in its own XY plane, in millimeters. */
 export interface SceneLoop {
+    /** Its idler last, if it has one. */
     wheels: LoopWheel[];
     pitch: number;
     /** How far it reaches inside and outside its pitch line. */
     inside: number;
     outside: number;
     width: number;
-    /** How far along it the first of its links is. */
-    first: number;
+    /** The angle a link's pin or tooth starts at on one of its wheels, by index. */
+    fits?: { wheel: number; angle: number };
+    /** What slides its idler, by index, and which way that goes for each of its amount, in millimeters. */
+    slides?: { mover: number; by: [number, number] };
+    /** Where an inline tensioner joins it, which goes along with it. */
+    joined?: { part: string; from: [number, number]; to: [number, number] };
     /** What drives it, and how many of its links go past, counterclockwise, for each radian of that train. */
     train?: { index: number; links: number };
 }

@@ -1,5 +1,5 @@
 /** How gears, belts and chains turn, for the viewer to show. */
-import { axisOf } from "./acts.ts";
+import { axisOf, boundsOnAxis } from "./acts.ts";
 import { fixed } from "./checks.ts";
 import {
     add,
@@ -14,14 +14,15 @@ import {
     within
 } from "./frames.ts";
 import type { Assembly, Part } from "./load.ts";
-import { linksTo, loopPath, type LoopWheel } from "./loop-path.ts";
+import { linksTo, loopPath, type LoopWheel, nearestOn } from "./loop-path.ts";
 import { sizeOfAmount } from "./motion.ts";
 import { isMotor } from "./motors.ts";
 import { gearOf, partsNamed } from "./names.ts";
 import { isGearbox, moverNode, Power } from "./power.ts";
 import { middleOfPulley, type RunPart, teethOf } from "./runs.ts";
 import type { SceneLoop, SceneSpin, SceneTrain } from "./scene.ts";
-import { isBearing, near, type World, worldOf } from "./world.ts";
+import { isRound, type TensionerSlide } from "./tensioner-slides.ts";
+import { isBearing, near, PARALLEL, type World, worldOf } from "./world.ts";
 
 const WHOLE = 2 * Math.PI;
 /** What goes along with whatever it's on. */
@@ -51,7 +52,10 @@ export interface Spins {
     loops: Map<Part, SceneLoop>;
 }
 
-export function spinsOf(assembly: Assembly): Spins {
+export function spinsOf(
+    assembly: Assembly,
+    slides: ReadonlyMap<Part, TensionerSlide> = new Map()
+): Spins {
     const { motion, runs } = assembly;
     const at = assembly.placed("start");
     const worlds = assembly.parts.map((part, i) => worldOf(part, at[i]));
@@ -144,7 +148,7 @@ export function spinsOf(assembly: Assembly): Spins {
         });
     }
     const loops = new Map<Part, SceneLoop>();
-    for (const run of runs) if (isLoop(run)) loops.set(run, loopIn(run));
+    for (const run of runs) if (isLoop(run)) loops.set(run, loopOf(run));
 
     const trains: SceneTrain[] = [];
     const spins = new Map<Part, SceneSpin>();
@@ -235,12 +239,79 @@ export function spinsOf(assembly: Assembly): Spins {
                 index: train,
                 links: (speed * facing * sizeAround(run as RunPart, i)) / WHOLE
             };
+            turnIdler(run as RunPart, loop, loop.train);
         }
+    }
+
+    /** An idler rolls along with what it presses on. */
+    function turnIdler(
+        run: RunPart,
+        { wheels, pitch, inside }: SceneLoop,
+        { index, links }: NonNullable<SceneLoop["train"]>
+    ): void {
+        const idler = idlerOf(run);
+        const wheel = wheels.at(-1);
+        if (!idler || !wheel || spins.has(idler.part)) return;
+        const { at } = byId.get(run.id)!;
+        const own = inverse(idler.at);
+        const facing = wheel.isOutside ? -1 : 1;
+        spins.set(idler.part, {
+            train: index,
+            turns: (facing * links * pitch) / (wheel.radius - inside),
+            origin: pointFrom(own, axisOf(idler).origin),
+            axis: pointFrom({ ...own, origin: [0, 0, 0] }, at.z)
+        });
+    }
+
+    /** What presses on a belt or chain to tighten it, if it's round. */
+    function idlerOf({ entry: { folder }, run }: RunPart): World | undefined {
+        return partsNamed(assembly, folder + (run.tensioner ?? ""))
+            .filter(isRound)
+            .map(({ id }) => byId.get(id)!)
+            .at(0);
+    }
+
+    function loopOf(run: RunPart): SceneLoop {
+        const loop = loopIn(run);
+        const { at } = byId.get(run.id)!;
+        const { joint } = run;
+        if (joint) {
+            const [{ id }] = partsNamed(
+                assembly,
+                run.entry.folder + run.run.tensioner!
+            );
+            loop.joined = { part: id, from: joint.from, to: joint.to };
+        }
+        const idler = idlerOf(run);
+        if (!idler || Math.abs(dot(axisOf(idler).z, at.z)) < PARALLEL) {
+            return loop;
+        }
+        const [x, y] = pointFrom(inverse(at), axisOf(idler).origin);
+        const path = loopPath(loop.wheels, loop.pitch, isChain(run));
+        const near = path && nearestOn(loop.wheels, path, [x, y]);
+        if (!near) return loop;
+        const [, [across]] = boundsOnAxis(idler.part);
+        loop.wheels.push({
+            center: [x, y],
+            radius: across + loop.inside,
+            ...(near.out > 0 && { isOutside: true })
+        });
+        const slide = slides.get(idler.part);
+        if (slide) {
+            const { mover, way } = slide;
+            loop.slides = { mover, by: [dot(way, at.x), dot(way, at.y)] };
+        }
+        return loop;
     }
 
     /** How far to turn each rotor of a train for its teeth to go between those it meets, from its first on. */
     function clock(speeds: Map<Rotor, number>): Map<Rotor, number> {
-        const [first] = speeds.keys();
+        // What it moves is where its pose has it
+        const moved = motion.movers.findIndex(
+            ({ type, id }) =>
+                type === "turn" && speeds.has(rotor(moverNode(id)))
+        );
+        const first = moved < 0 ? [...speeds.keys()][0] : rotor(nodes[moved]);
         const clocked = new Map<Rotor, number>([[first, 0]]);
         const done = new Set<Part>();
         /** A tooth's angle about an axis, once its rotor is turned. */
@@ -306,35 +377,30 @@ export function spinsOf(assembly: Assembly): Spins {
                 isMore = true;
                 const { at } = byId.get(part.id)!;
                 const path = loopPath(loop.wheels, loop.pitch, isChain(part));
-                /** How many links along it the gap after a wheel's tooth is. */
+                /** The angle of the gap after a wheel's tooth. */
                 const gapOf = (i: number) => {
                     const { teeth } = loop.wheels[i];
                     const world = byId.get(around[i].part.id)!;
                     const { origin } = middleOfPulley(around[i], world.at);
                     const tooth =
                         teeth && toothOf(world, teeth, { ...at, origin });
-                    return tooth === undefined || !teeth || !path
+                    return tooth === undefined || !teeth
                         ? undefined
-                        : linksTo(
-                              loop.wheels,
-                              path,
-                              i,
-                              tooth + Math.PI / teeth
-                          );
+                        : tooth + Math.PI / teeth;
                 };
-                const first = gapOf(from);
-                if (first !== undefined) loop.first = first;
+                const linksOf = (i: number, gap: number | undefined) =>
+                    path && gap !== undefined
+                        ? linksTo(loop.wheels, path, i, gap)
+                        : undefined;
+                const angle = gapOf(from);
+                const first = linksOf(from, angle);
+                if (angle !== undefined) loop.fits = { wheel: from, angle };
                 around.forEach(({ part: { id } }, i) => {
                     if (clocked.has(rotor(id))) return;
-                    const gap = gapOf(i);
+                    const gap = linksOf(i, gapOf(i));
                     clocked.set(rotor(id), 0);
-                    if (gap === undefined) return;
-                    turnBy(
-                        rotor(id),
-                        at,
-                        loop.first - gap,
-                        loop.wheels[i].teeth!
-                    );
+                    if (gap === undefined || first === undefined) return;
+                    turnBy(rotor(id), at, first - gap, loop.wheels[i].teeth!);
                 });
             }
         }
@@ -369,8 +435,7 @@ function loopIn(run: RunPart): SceneLoop {
         pitch: band.pitch,
         inside: band.inside,
         outside: band.outside,
-        width: high[2] - low[2],
-        first: 0
+        width: high[2] - low[2]
     };
 }
 
