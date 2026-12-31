@@ -27,6 +27,8 @@ export interface FoundGeometry {
     lines?: number[];
     /** Three points to a triangle, for a face. The same one each time it's found on a part. */
     triangles?: Float32Array<ArrayBuffer>;
+    /** How far through a hole or pocket goes, for its wall. */
+    depth?: number;
 }
 
 /** How far a change can move something for it still to be taken as the same, in meters. */
@@ -436,9 +438,14 @@ function wallAlong(
 }
 
 function faceWith(first: number, at: Vec3, drawn: Drawn): FoundGeometry {
-    const { triangles, lines } = faceOf(first, drawn);
+    const { triangles, lines, height } = faceOf(first, drawn);
     const normal = facing(cornersOf(drawn.triangles, first));
-    return { tag: { kind: "face", at, normal }, triangles, lines };
+    return {
+        tag: { kind: "face", at, normal },
+        triangles,
+        lines,
+        depth: height
+    };
 }
 
 const middleOf = ([a, b, c]: [Vec3, Vec3, Vec3]) =>

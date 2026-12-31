@@ -92,6 +92,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   Edges and faces are a switch away. Picking opens nothing in the instance list, which someone may have arranged.
 - **A hole's or pocket's wall is one face**, all the way around, since CAD splits it into a face for each side and corner. A
   click where a part is looked through means the hole there. `tagged-geometry.ts` finds both from the part's triangles.
+- **People measure edges, faces and parts, never points.** A click can't land on an exact point. A round hole is measured as
+  the circle it's made as, since its drawn sides cut the corner.
 - **A sub-assembly is isolated in place**, so it's seen where it is on the robot.
   Only the list of files opens one by itself, for its own origin, poses, limits
   and checks.
