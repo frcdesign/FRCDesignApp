@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "blockSwerves/blockSwerveTables.gen.fs", version : "");
+import(path : "blockSwerves/turnWheel.fs", version : "");
 import(path : "blockSwerves/wcpShapes.fs", version : "");
 
 /**
@@ -118,6 +119,7 @@ const FORK_CORNER_HEIGHT = 2.6875 * inch;
  *      @field driveMotor {BlockMotorType}
  *      @field steerMotor {BlockMotorType}
  *      @field mounting {WcpX2sMounting} : Whether it has a support plate below the frame.
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildWcpX2s(context is Context, id is Id, definition is map)
@@ -161,7 +163,7 @@ export function buildWcpX2s(context is Context, id is Id, definition is map)
     }
 
     // 2. Its swerve and motors
-    buildSwerve(context, id + "swerve", frame);
+    buildSwerve(context, id + "swerve", frame, definition.wheelAngle);
     addMotor(context, id + "drive", frame, {
                 "motorType" : definition.driveMotor,
                 "center" : isX2st ? X2ST_DRIVE_MOTOR : CENTER,
@@ -254,7 +256,7 @@ function buildSupport(context is Context, id is Id, frame is map)
     extrudeCylinders(context, id + "spacer", frame, [SUPPORT_SPACER], SUPPORT_SPACER_DIAMETER, SUPPORT_TOP, BOTTOM);
 }
 
-function buildSwerve(context is Context, id is Id, frame is map)
+function buildSwerve(context is Context, id is Id, frame is map, angle is ValueWithUnits)
 {
     const slant = vector(1, -1) / sqrt(2) * FORK_CORNER_RADIUS;
     const cornerX = FORK_HALF_WIDTH - FORK_CORNER_RADIUS;
@@ -296,4 +298,5 @@ function buildSwerve(context is Context, id is Id, frame is map)
                 skCircle(sketch, name, { "center" : vector(0 * inch, AXLE_HEIGHT), "radius" : sizes[0] / 2 });
             });
     }
+    turnWheel(context, id + "turn", solidsOf(id), axlePlane(frame, CENTER, AXLE_DIRECTION, 0 * inch).origin, angle - 45 * degree);
 }

@@ -3,6 +3,7 @@
 import { ConfiguredStudio } from "../../../fs/src/cli/configured-studios.ts";
 import { Enum } from "../../../fs/src/cli/tables.ts";
 import { DRIVE_MOTOR_INPUT, enumInput, L_PLATE_INPUTS, powerpoleInput } from "./sdsMk5.ts";
+import { WHEEL_ANGLE_INPUT } from "./wheelAngle.ts";
 
 /** Which side of the module its motors are on: B is A's mirror image. */
 export const SdsMk5nType = new Enum("SdsMk5nType", ["A", "B"], { A: "A", B: "B" });
@@ -21,7 +22,8 @@ export const sdsMk5n = new ConfiguredStudio({
         powerpoleInput("drivePowerpoleBoard", "Drive powerpole board", "driveMotor", "KRAKEN_X60", true),
         enumInput("steerMotor", "Steer motor", SdsMk5nSteerMotor),
         powerpoleInput("steerPowerpoleBoard", "Steer powerpole board", "steerMotor", "KRAKEN_X44", true),
-        ...L_PLATE_INPUTS
+        ...L_PLATE_INPUTS,
+        WHEEL_ANGLE_INPUT
     ],
     tab: "Block MK5n",
     mateConnector: "mateConnector"

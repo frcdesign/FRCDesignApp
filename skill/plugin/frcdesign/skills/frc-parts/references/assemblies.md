@@ -62,6 +62,7 @@ worked out, so good block CAD already looks much like it:
     - **Every tube and other structural part**: the frame, uprights, stages and arms, at their real size. Make each a `tube` with
       `"mockup": true`.
     - **Real swerve modules, and bumpers at their real size.** The example robot's `Drivetrain` and `Bumpers` are a place to start.
+      Leave the modules' `wheelAngle` at its default, which points the wheels round the robot's center.
 
     A `box` does for anything else that takes up room, such as the battery. Give each `massLb` if you can guess it. `check` lists all but the
     swerves as `mockups`, and skips what doesn't matter yet, such as how they're fastened. It still checks overlaps, reach, size

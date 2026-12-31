@@ -1355,7 +1355,8 @@
       "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
+        "steerMotor": "FALCON_500_V1_V2",
+        "wheelAngle": "45 deg"
       },
       "at": [
         13,
@@ -1367,7 +1368,8 @@
       "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
+        "steerMotor": "FALCON_500_V1_V2",
+        "wheelAngle": "45 deg"
       },
       "at": [
         -13,
@@ -1389,7 +1391,8 @@
       "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
+        "steerMotor": "FALCON_500_V1_V2",
+        "wheelAngle": "45 deg"
       },
       "at": [
         13,
@@ -1411,7 +1414,8 @@
       "part": "swerves/mk4i",
       "choices": {
         "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
+        "steerMotor": "FALCON_500_V1_V2",
+        "wheelAngle": "45 deg"
       },
       "at": [
         -13,

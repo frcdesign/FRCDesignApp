@@ -40,6 +40,13 @@ Kraken X44 to steer. The rest are there for teams that make their own. A Thrifty
 The MK4i's motors are offered as the block one's are: any that bolts on a 2 in circle, to drive or to steer. From its CAD's
 gears, the motor along the frame's X side drives, and the one along its Y side steers.
 
+**Wheel angle** is from the module's X to the way its wheel rolls, 45° by default, as on the block swerves
+(`blockSwerves/blockSwerves.md`). The turret, forks, wheel and the gear the turret carries turn together.
+
+On the MK4i, what turns is joined before it's turned, so only its joins with the rest depend on the angle. Its L plate is
+joined last, and its tread is turned so many of its knobs' width: other ways, joining never finished at some L plate spacings,
+3 in one of them.
+
 Every piece runs into the next rather than only touching it. Faces that only touch, such as the turret's on its plate, made
 uniting the module take minutes.
 
@@ -51,4 +58,7 @@ An MK5n takes about 10 seconds to build and an MK4i about 35, a third of it its 
 - The MK4i's gears are an L2's, 6.75 to 1, as Citrus's are. SDS's other ratios differ only in a few gears' sizes.
 - Their weights are unknown, as the block swerves' are.
 - The MK4i has no decals but its motors': its CAD has no markings.
+- The MK4i's offline build never finishes at an L plate spacing of 1 in. 1.5, 2, 2.5, 2.98, 3, 3.01 and 3.05 in build.
+- Offline, some wheel angles fail after minutes, as the turned pieces can't be joined with the rest: 60° for both, 30° for the
+  MK4i, and -45° and -135° for the MK5n. 0°, 45° and 90° build. The block swerves build at every angle tried.
 - Not tried in Onshape.
