@@ -69,7 +69,19 @@ import type { Screenshot } from "./drawing";
 import { formatAmount, roundAmount } from "./format-amount";
 import { type GuideColors, Guides, type GuidesShown } from "./guides";
 import { type Handle, handleAt, Handles } from "./handles";
-import { addLights, buildPart, dispose } from "../generated-parts/part-object";
+import {
+    addLights,
+    buildPart,
+    dispose,
+    type DrawnMesh,
+    floatsOf
+} from "../generated-parts/part-object";
+import {
+    buildSimplePart,
+    loadSimplifier,
+    SimpleMesh,
+    type Simplifier
+} from "./simple-part";
 import { LoopLinks } from "./loop-links";
 import { forgetFingers } from "./lost-fingers";
 import { type Measured, measuredFrom } from "./measured";
@@ -138,6 +150,8 @@ const SEEN_MS = 100;
 const SEEN_LAYER = 2;
 /** How far a train's fastest part turns before every gear's teeth are between the next one's, in radians. */
 const CLOCKED = Math.PI;
+/** The most of a frame spent drawing parts another way, in ms, for the view to still turn meanwhile. */
+const REDRAWING_MS = 25;
 /** The most time one frame moves things on by, in seconds. */
 const LONGEST_FRAME = 0.1;
 
@@ -361,6 +375,13 @@ export class AssemblyStage {
     private models: Group[] = [];
     /** The models still held by a placeholder, by index, and where their meshes will be. */
     private awaited = new Map<number, [number, number]>();
+    /** What each model is drawn from, once it has come. */
+    private meshes: (DrawnMesh | undefined)[] = [];
+    /** The models to draw another way, by index. */
+    private stale = new Set<number>();
+    private redrawing: number | undefined;
+    private simplifier: Simplifier | undefined;
+    private isDisposed = false;
     private parts: PlacedPart[] = [];
     private shown: Shown | undefined;
     /** What moves the parts. A robot published before they could be dragged has none. */
@@ -502,9 +523,12 @@ export class AssemblyStage {
     load(scene: AssemblyScene): void {
         const isFirst = this.models.length === 0;
         this.clear();
+        this.meshes = scene.models.map(({ mesh }) => mesh);
         this.models = scene.models.map((model, i) => {
-            if (model.mesh) return buildPart(model.mesh);
+            const built = model.mesh && this.buildNow(model.mesh);
+            if (built) return built;
             if (model.packed) this.awaited.set(i, model.packed);
+            else this.stale.add(i);
             return buildPlaceholder(model);
         });
         this.parts = scene.parts.map((part) => {
@@ -548,6 +572,60 @@ export class AssemblyStage {
             isGhosted: false
         });
         if (isFirst) this.fit(false);
+        this.redraw();
+    }
+
+    /** A model as it's drawn in full, or undefined in low detail, where making it can take longer. */
+    private buildNow(mesh: DrawnMesh): Group | undefined {
+        return this.detail === "low" ? undefined : buildPart(mesh);
+    }
+
+    /** Draws each model that's stale as the detail now has it, a few a frame. */
+    private redraw(): void {
+        if (this.stale.size === 0) return;
+        this.redrawing ??= requestAnimationFrame(this.redrawSome);
+        if (this.detail !== "low" || this.simplifier) return;
+        cancelAnimationFrame(this.redrawing);
+        this.redrawing = undefined;
+        void loadSimplifier().then((simplifier) => {
+            // Without one, they're drawn in full
+            if (this.isDisposed) return;
+            this.simplifier = simplifier;
+            this.redrawing ??= requestAnimationFrame(this.redrawSome);
+        });
+    }
+
+    private readonly redrawSome = () => {
+        this.redrawing = undefined;
+        const { simplifier, detail } = this;
+        const start = performance.now();
+        const done = new Set<number>();
+        for (const i of this.stale) {
+            const mesh = this.meshes[i];
+            this.stale.delete(i);
+            if (!mesh) continue;
+            dispose(this.models[i]);
+            this.models[i] =
+                detail === "low" && simplifier
+                    ? buildSimplePart(mesh, simplifier)
+                    : buildPart(mesh);
+            done.add(i);
+            if (performance.now() - start > REDRAWING_MS) break;
+        }
+        this.dressAll(done);
+        if (this.stale.size > 0) {
+            this.redrawing = requestAnimationFrame(this.redrawSome);
+        }
+    };
+
+    /** Draws every part of some models as they now are. */
+    private dressAll(models: ReadonlySet<number>): void {
+        if (models.size === 0) return;
+        this.parts
+            .filter(({ part }) => models.has(part.model))
+            .forEach(this.dress);
+        this.show(this.shown!);
+        this.showTags(this.tags);
     }
 
     /** Puts each model in its placeholder's place, once its mesh has come. */
@@ -556,17 +634,19 @@ export class AssemblyStage {
         for (const [i, [pack, place]] of this.awaited) {
             const mesh = packs[pack]?.[place];
             if (!mesh) continue;
-            dispose(this.models[i]);
-            this.models[i] = buildPart(mesh);
             this.awaited.delete(i);
+            this.meshes[i] = mesh;
+            const built = this.buildNow(mesh);
+            if (!built) {
+                this.stale.add(i);
+                continue;
+            }
+            dispose(this.models[i]);
+            this.models[i] = built;
             come.add(i);
         }
-        if (come.size === 0) return;
-        this.parts
-            .filter(({ part }) => come.has(part.model))
-            .forEach(this.dress);
-        this.show(this.shown!);
-        this.showTags(this.tags);
+        this.dressAll(come);
+        this.redraw();
     }
 
     /** Draws a part as its model now is. */
@@ -613,8 +693,13 @@ export class AssemblyStage {
 
     private drawIn(detail: Detail): void {
         if (detail === this.detail) return;
+        const isOtherShape = (detail === "low") !== (this.detail === "low");
         this.detail = detail;
         this.setPixels();
+        if (isOtherShape) {
+            this.meshes.forEach((mesh, i) => mesh && this.stale.add(i));
+            this.redraw();
+        }
         this.parts.filter(({ part }) => part.run?.loop).forEach(this.dress);
         if (this.shown) this.show(this.shown);
     }
@@ -648,7 +733,8 @@ export class AssemblyStage {
                     child instanceof LineSegments
                         ? this.detail !== "low"
                         : // A see-through face would show where its decals lie
-                          !child.userData.isDecal || face === material;
+                          !child.userData.isDecal ||
+                          (face === material && this.detail !== "low");
                 // See-through parts are blended in one order, or they'd change color as they pass each other
                 child.renderOrder =
                     face === material || isSelected
@@ -1062,6 +1148,8 @@ export class AssemblyStage {
     }
 
     dispose(): void {
+        this.isDisposed = true;
+        cancelAnimationFrame(this.redrawing ?? 0);
         cancelAnimationFrame(this.turning);
         cancelAnimationFrame(this.queued ?? 0);
         this.observer.disconnect();
@@ -1110,7 +1198,9 @@ export class AssemblyStage {
         }
         this.models.forEach(dispose);
         this.models = [];
+        this.meshes = [];
         this.awaited.clear();
+        this.stale.clear();
         this.parts = [];
     }
 
@@ -1134,7 +1224,8 @@ export class AssemblyStage {
     private readonly draw = () => {
         cancelAnimationFrame(this.queued ?? 0);
         this.queued = undefined;
-        if (this.picker?.sees(performance.now())) {
+        // Frames that also draw parts another way are slow for that
+        if (this.stale.size === 0 && this.picker?.sees(performance.now())) {
             this.drawIn(this.picker.detail);
         }
         const metersPerPixel = this.metersPerPixel();
@@ -1855,6 +1946,10 @@ export class AssemblyStage {
         const at = object.parent!.worldToLocal(point.clone()).toArray();
         const body = object.parent!;
         const before = facesOf(body).indexOf(object as Mesh<BufferGeometry>);
+        if (object instanceof SimpleMesh) {
+            const triangle = hit.faceIndex ?? undefined;
+            return { id, at: isLink ? undefined : at, point, body, triangle };
+        }
         const triangle =
             before < 0 || typeof hit.faceIndex !== "number"
                 ? undefined
@@ -1954,7 +2049,10 @@ function drawnOf(body: Object3D): Drawn {
     const faces = facesOf(body);
     const known = faces.length > 0 && drawnByFace.get(faces[0].geometry);
     if (known) return known;
-    const each = faces.map(
+    const [first] = faces;
+    const exact = first instanceof SimpleMesh ? first.exact : undefined;
+    const shapes = exact ? exact.faces() : faces;
+    const each = shapes.map(
         ({ geometry }) =>
             (geometry.index ? geometry.toNonIndexed() : geometry).getAttribute(
                 "position"
@@ -1968,7 +2066,10 @@ function drawnOf(body: Object3D): Drawn {
         triangles.set(some, at);
         at += some.length;
     }
-    const drawn = { triangles, edges: edgesOf(body) };
+    const drawn = {
+        triangles,
+        edges: exact ? floatsOf(exact.mesh.edges) : edgesOf(body)
+    };
     if (faces.length > 0) drawnByFace.set(faces[0].geometry, drawn);
     return drawn;
 }
