@@ -42,15 +42,18 @@ export interface ShownModel {
     parts?: string[];
     /** The view that shows it best, in place of `parts`. */
     view?: ViewId;
+    /** The pose to open it in, by its name. */
+    pose?: string;
 }
 
 /** Where the app shows a robot, one of its assemblies, or some parts in it. */
 export function modelPath(
     robotId: string,
-    { file, parts, view }: ShownModel = {}
+    { file, parts, view, pose }: ShownModel = {}
 ): string {
     const search = new URLSearchParams();
     if (file) search.set("assembly", file);
+    if (pose) search.set("pose", pose);
     if (view) search.set("view", view);
     // A view picks out its own
     else if (parts) search.set("parts", parts.join(","));

@@ -242,7 +242,8 @@
             "points": [
                 "In that range, more gearing means cooler motors, and less gearing means an arm that gives when it's hit.",
                 "Try it with everything on the arm, and with a game piece in it.",
-                "For an arm that's modeled in Aster, your AI agent can work out the time and current of each ratio with `assembly ratio`."
+                "For an arm that's modeled in Aster, your AI agent can work out the time and current of each ratio with `assembly ratio`.",
+                "Once you have it, [split it into stages](/aster/articles/gearbox#stages)."
             ],
             "examples": [
                 {
@@ -261,69 +262,10 @@
             "id": "slack",
             "title": "Taking up slack",
             "text": [
-                "Slack in the last chain moves the end of the arm the most. Each 1/16 in of it at a 6 in sprocket is over 1/2 in at the end of a 30 in arm."
-            ],
-            "ways": [
-                {
-                    "title": "An idler that slides in slots",
-                    "goodFor": "A long chain",
-                    "costs": "Only its screws hold it, so check them. It has to stay straight as it's tightened"
-                },
-                {
-                    "title": "A tensioner that's part of the chain",
-                    "goodFor": "A joint that turns less than once",
-                    "costs": "It can't go around a sprocket, so it needs a straight stretch for its whole travel"
-                },
-                {
-                    "title": "Moving one of the sprockets",
-                    "goodFor": "Any chain, with nothing added to it",
-                    "costs": "The whole shaft has to move, with whatever turns it"
-                },
-                {
-                    "title": "Sprockets spaced for a whole number of links",
-                    "goodFor": "A short chain, with no parts at all",
-                    "costs": "Nothing takes up its wear, and the plates have to be cut accurately"
-                }
+                "Slack in the last chain moves the end of the arm the most. Each 1/16 in of it at a 6 in sprocket is over 1/2 in at the end of a 30 in arm.",
+                "[Belts and chain](/aster/articles/belts-and-chain#slack) compares each way to take it up. On an arm, pick one that still holds when the load changes sides: an idler that's clamped down, a cam, or a shaft that moves. A spring gives way."
             ],
             "examples": [
-                {
-                    "title": "FRC 1678, 2023: spaced for 72 links",
-                    "text": "The arm's last chain has no tensioner. Its shafts are 6.854 in apart, which fits 72 links exactly.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Left Arm Chain",
-                            "Right Arm Chain",
-                            "Base/Right 12t Sprocket",
-                            "Base/Left 12t Sprocket",
-                            "Outer Stage/Left 54t Sprocket",
-                            "Outer Stage/Right 54t Sprocket"
-                        ]
-                    },
-                    "around": [
-                        "Base/Left Output Shaft",
-                        "Base/Right Output Shaft",
-                        "Outer Stage/Left Outer Tube",
-                        "Outer Stage/Right Outer Tube",
-                        "Outer Stage/Top Cross Tube"
-                    ]
-                },
-                {
-                    "title": "FRC 1678, 2023: two bearings as an idler",
-                    "text": "Two flanged bearings on one standoff press on the wrist's long chain, and slide along slots in both plates.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Inner Stage/Round Bearing",
-                            "Inner Stage/Round Bearing 2",
-                            "Inner Stage/Idler Standoff",
-                            "Inner Stage/Idler Spacer",
-                            "Wrist Chain"
-                        ]
-                    }
-                },
                 {
                     "title": "FRC 2910, 2023 and 2025: a shaft that swings",
                     "text": "The shaft with the chain's small sprocket is on plates that swing around the shaft before it. That tightens the chain and leaves the gears' spacing alone.",
@@ -350,21 +292,20 @@
                             "title": "FRCDesign.org's writeup",
                             "url": "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
                         }
+                    ],
+                    "around": [
+                        "9t Sprocket",
+                        "Pivot Chain",
+                        "60t Gear 2",
+                        "16t Gear",
+                        "Pivot Output Shaft",
+                        "Swing Shaft",
+                        "Front Cross Shaft",
+                        "Socket Head Screw 3",
+                        "Socket Head Screw 4",
+                        "Socket Head Screw 5",
+                        "Socket Head Screw 6"
                     ]
-                },
-                {
-                    "title": "FRC 1778, 2025: an idler on a cam",
-                    "text": "A 16 tooth idler presses on the arm's #25 chain, which runs from 12 teeth to 54. Turning its cam moves it.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator.assembly.json",
-                        "parts": [
-                            "Arm Chain",
-                            "Carriage/Chain Cam",
-                            "Carriage/Chain Idler"
-                        ]
-                    },
-                    "around": ["Carriage", "Arm/54t Sprocket"]
                 }
             ]
         },

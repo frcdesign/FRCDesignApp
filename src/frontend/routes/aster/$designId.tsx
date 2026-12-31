@@ -37,6 +37,8 @@ const RobotSearchType = z.object({
     parts: z.string().optional().catch(undefined),
     /** Which of its parts to show, and how. */
     view: z.enum(VIEW_IDS).optional().catch(undefined),
+    /** The pose it opens in. */
+    pose: z.string().optional().catch(undefined),
     /** The list that's over it on a phone. */
     list: z.enum(SECTIONS).optional().catch(undefined)
 });
@@ -51,8 +53,18 @@ export const Route = createFileRoute("/aster/$designId")({
 
 function RobotPage(): ReactNode {
     const { designId } = Route.useParams();
-    const { link, version, compare, to, changes, assembly, parts, view, list } =
-        Route.useSearch();
+    const {
+        link,
+        version,
+        compare,
+        to,
+        changes,
+        assembly,
+        parts,
+        view,
+        pose,
+        list
+    } = Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
     useDesignPushes(designId);
     const { canComment = false, isExample } = designQuery.data ?? {};
@@ -94,6 +106,7 @@ function RobotPage(): ReactNode {
             assembly={assembly}
             parts={parts?.split(",")}
             view={view}
+            pose={pose}
             list={list}
         />
     );

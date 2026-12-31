@@ -1909,6 +1909,15 @@ describe("a view of some of it", () => {
         expect(focusOnExample(solid, example, String).from).toBeUndefined();
     });
 
+    it("is an example in the pose it names, or the first one", () => {
+        const scene = { ...rigged, poses: ["start", "Up"] } as AssemblyScene;
+        const poseOf = (pose?: string) =>
+            focusOnExample(scene, { pose }, String).shown.pose;
+        expect(poseOf("Up")).toBe("Up");
+        expect(poseOf("Gone")).toBe("start");
+        expect(poseOf()).toBe("start");
+    });
+
     it("is an example that holds still, or plays only what it names", () => {
         const scene = { ...rigged, poses: ["start"] } as AssemblyScene;
         const playing = (moves?: string) =>

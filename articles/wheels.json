@@ -194,7 +194,7 @@
             ],
             "examples": [
                 {
-                    "title": "Our Reefscape robot: 1/4 in on each side",
+                    "title": "Reefscape robot: 1/4 in on each side",
                     "text": "The gap between the two rows of 2 in wheels is 4 in, and a coral is 4-1/2 in across. So each wheel is pressed in 1/4 in.",
                     "model": {
                         "robot": "reefscape",
@@ -388,6 +388,9 @@
                     "goodFor": "Wide rollers that carry a lot of load",
                     "costs": "Fewer wheels to choose from"
                 }
+            ],
+            "points": [
+                "For rollers on a shaft, an axle or stubs, see [Rollers and stub shafts](/aster/articles/shafts#rollers)."
             ],
             "rules": [
                 {

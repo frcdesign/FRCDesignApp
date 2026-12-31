@@ -272,7 +272,9 @@
             ],
             "points": [
                 "How to clamp an arm to the tube, and the tube to the frame, is in [Turning the arm through the shaft](/aster/articles/pivot-hubs#torque).",
-                "The three below are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio)."
+                "The three below are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio).",
+                "For what each shape costs and gains, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing).",
+                "For keeping its chains tight, see [Taking up a chain's slack](/aster/articles/belts-and-chain#slack)."
             ],
             "examples": [
                 {
@@ -350,7 +352,8 @@
             "points": [
                 "The rollers' surface has to move faster than the robot drives, or it pushes the game piece ahead of it: see [Size and speed](/aster/articles/wheels#size).",
                 "Belts are light and quiet, but one that turns a small pulley or isn't tight skips when the rollers stall.",
-                "Rollers that need to turn opposite ways need gears between them, or a belt with teeth on both sides."
+                "Rollers that need to turn opposite ways need gears between them, or a belt with teeth on both sides.",
+                "For how each roller is held in, see [Rollers and stub shafts](/aster/articles/shafts#rollers)."
             ],
             "examples": [
                 {
