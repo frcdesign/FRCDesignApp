@@ -210,6 +210,26 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                                 url: "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
                             }
                         ]
+                    },
+                    {
+                        title: "FRC 1778, 2025: a large tube to turn on",
+                        text: "The pivot is a wide tube, sanded down to fit its bearings. They chose it wide because that's where a tube gets its strength for its weight.",
+                        model: {
+                            robot: "chill-out-2025",
+                            file: "Elevator.assembly.json",
+                            parts: [
+                                "Carriage/Pivot Tube",
+                                "Arm/Pivot Bearing",
+                                "Arm/Pivot Bearing 2",
+                                "Arm/54t Sprocket"
+                            ]
+                        },
+                        links: [
+                            {
+                                title: "1778's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1778-2025-cad-code-release/501460"
+                            }
+                        ]
                     }
                 ]
             },
@@ -348,6 +368,25 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                                 url: "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
                             }
                         ]
+                    },
+                    {
+                        title: "FRC 1778, 2025: an idler on a cam",
+                        text: "A 16 tooth idler presses on the arm's #25 chain, which runs from 12 teeth to 54. Turning its cam moves it.",
+                        model: {
+                            robot: "chill-out-2025",
+                            file: "Elevator.assembly.json",
+                            parts: [
+                                "Arm Chain",
+                                "Carriage/Chain Cam",
+                                "Carriage/Chain Idler"
+                            ]
+                        },
+                        links: [
+                            {
+                                title: "1778's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1778-2025-cad-code-release/501460"
+                            }
+                        ]
                     }
                 ]
             },
@@ -385,6 +424,26 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                             {
                                 title: "2910's CAD and tech binder",
                                 url: "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
+                            }
+                        ]
+                    },
+                    {
+                        title: "FRC 1778, 2025: an encoder geared down",
+                        text: "It's geared 2.22:1, so one turn of it covers 800 degrees of the arm. The arm moves 580, so no two places read the same. They read it only at the start of a match.",
+                        model: {
+                            robot: "chill-out-2025",
+                            file: "Elevator.assembly.json",
+                            parts: [
+                                "Carriage/Arm Encoder",
+                                "Carriage/60t Encoder Pulley",
+                                "Carriage/24t Encoder Pulley",
+                                "Carriage/Encoder Belt"
+                            ]
+                        },
+                        links: [
+                            {
+                                title: "1778's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1778-2025-cad-code-release/501460"
                             }
                         ]
                     }
@@ -448,6 +507,10 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "FRC 1778, 2025: continuous, belt",
                         text: "A 15 mm wide belt on each side, about 13.5 ft long, goes through both stages. Both of its ends are on the carriage, so the motors pull it down as well as up.",
+                        method: {
+                            robot: "chill-out-2025",
+                            id: "two-belts-clamped-at-the-carriage"
+                        },
                         links: [
                             {
                                 title: "1778's CAD release",
@@ -542,6 +605,14 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "FRC 1778, 2025: what they'd change",
                         text: "Theirs wobbled. They'd run its braces to the frame's corners, to hold it up at the sides as well.",
+                        model: {
+                            robot: "chill-out-2025",
+                            file: "Elevator.assembly.json",
+                            parts: [
+                                "Base/Left A Frame Tube",
+                                "Base/Right A Frame Tube"
+                            ]
+                        },
                         links: [
                             {
                                 title: "1778's CAD release",
@@ -592,12 +663,16 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "FRC 1778, 2025: a clamp that moves",
                         text: "In their CAD, a cam moves the clamp at the upper end of each belt. That looks like how they tighten it.",
-                        links: [
-                            {
-                                title: "1778's CAD",
-                                url: "https://cad.onshape.com/documents/07beed2a16f5d7898cc42c9c/w/a74e4d796ba952dabae8ff7e/e/42c6b0e68334934d197bf369"
-                            }
-                        ]
+                        model: {
+                            robot: "chill-out-2025",
+                            file: "Elevator.assembly.json",
+                            parts: [
+                                "Carriage/Left Belt Cam",
+                                "Carriage/Right Belt Cam",
+                                "Carriage/Left Belt Cam Slider",
+                                "Carriage/Right Belt Cam Slider"
+                            ]
+                        }
                     },
                     {
                         title: "Our Thrifty Bot elevator: a cam at each end",
