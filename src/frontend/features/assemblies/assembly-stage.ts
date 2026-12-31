@@ -870,9 +870,14 @@ export class AssemblyStage {
             for (const position of positions) {
                 const places = this.placesOf(placed, position);
                 for (const [i, place] of places.entries()) {
-                    for (const { geometry } of bodies[i].children as Mesh[]) {
-                        geometry.computeBoundingBox();
-                        const box = geometry
+                    for (const child of bodies[i].children as Mesh[]) {
+                        // All of a belt's or chain's links, not one
+                        const bounded =
+                            child instanceof InstancedMesh
+                                ? (child as InstancedMesh)
+                                : child.geometry;
+                        bounded.computeBoundingBox();
+                        const box = bounded
                             .boundingBox!.clone()
                             .applyMatrix4(place);
                         around.union(box);
