@@ -22,6 +22,8 @@ export interface ChainStock {
 interface Series {
     name: string;
     url: string;
+    pitch: number;
+    brackets: string;
     height: number;
     insideHeight: number;
     bends: number[];
@@ -29,11 +31,29 @@ interface Series {
     widths: Record<number, [outside: number, kgPerMeter: number]>;
 }
 
-const IGUS_PITCH = 20;
 const IGUS: Series[] = [
+    {
+        name: "045",
+        url: "https://www.igus.com/us/pdf/s045.pdf",
+        pitch: 13,
+        brackets: "0450",
+        height: 12.5,
+        insideHeight: 10.3,
+        bends: [18, 28, 38],
+        widths: {
+            6: [12, 0.09],
+            10: [16, 0.1],
+            16: [22, 0.11],
+            20: [26, 0.13],
+            30: [36, 0.16],
+            64: [70, 0.19]
+        }
+    },
     {
         name: "E06",
         url: "https://www.igus.com/us/pdf/se06.pdf",
+        pitch: 20,
+        brackets: "060",
         height: 15,
         insideHeight: 10.7,
         bends: [18, 28, 38],
@@ -42,6 +62,8 @@ const IGUS: Series[] = [
     {
         name: "E08",
         url: "https://www.igus.com/us/pdf/se08.pdf",
+        pitch: 20,
+        brackets: "080",
         height: 19.3,
         insideHeight: 14.6,
         bends: [28, 38, 48],
@@ -56,24 +78,26 @@ const IGUS: Series[] = [
     }
 ];
 
-const igus = IGUS.flatMap(({ name, url, height, insideHeight, ...series }) =>
-    Object.entries(series.widths).flatMap(([width, [outside, kgPerMeter]]) =>
-        series.bends.map((bend): ChainStock => {
-            const partNumber = `${name}-${width}-0${bend}-0`;
-            return {
-                vendor: "igus",
-                partNumber,
-                name: `${partNumber} energy chain`,
-                url,
-                pitch: IGUS_PITCH,
-                bend,
-                size: [outside, height],
-                inside: [Number(width), insideHeight],
-                gramsPerLink: kgPerMeter * IGUS_PITCH,
-                brackets: `0${name.slice(2)}0-${width}-12`
-            };
-        })
-    )
+const igus = IGUS.flatMap(
+    ({ name, url, pitch, height, insideHeight, brackets, ...series }) =>
+        Object.entries(series.widths).flatMap(
+            ([width, [outside, kgPerMeter]]) =>
+                series.bends.map((bend): ChainStock => {
+                    const partNumber = `${name}-${width}-0${bend}-0`;
+                    return {
+                        vendor: "igus",
+                        partNumber,
+                        name: `${partNumber} energy chain`,
+                        url,
+                        pitch,
+                        bend,
+                        size: [outside, height],
+                        inside: [Number(width), insideHeight],
+                        gramsPerLink: kgPerMeter * pitch,
+                        brackets: `${brackets}-${width}-12`
+                    };
+                })
+        )
 );
 
 /** Only ones that bend one way, as those that hang in a loop do. */
