@@ -83,6 +83,18 @@ export class LoopLinks {
                 const mesh = new InstancedMesh(geometry, material, count / 2);
                 return { mesh, from, every: 2 };
             });
+        } else if (loop.joined ?? loop.breaks) {
+            // Its gaps move, which a band's can't
+            const material = new MeshStandardMaterial({
+                color: OUTER_LINK,
+                roughness: 0.8
+            });
+            const mesh = new InstancedMesh(
+                blockGeometry(loop),
+                material,
+                count
+            );
+            this.links = [{ mesh, from: 0, every: 1 }];
         } else {
             const material = new MeshStandardMaterial({
                 color: isChain ? OUTER_LINK : RUBBER,
@@ -121,8 +133,6 @@ export class LoopLinks {
         isChain: boolean,
         detail: Detail
     ): LoopLinks | undefined {
-        // One that stops and starts has gaps only its own shape shows
-        if (detail === "low" && (loop.joined ?? loop.breaks)) return undefined;
         const path = loopPath(loop.wheels, loop.pitch, isChain);
         return path && new LoopLinks(loop, isChain, detail, path);
     }
@@ -230,6 +240,22 @@ export class LoopLinks {
 }
 
 const inMeters = (geometry: BufferGeometry) => geometry.scale(1e-3, 1e-3, 1e-3);
+
+/** All of a link that a plain chain shows, from its pin at the origin along X, in meters. */
+function blockGeometry({
+    pitch,
+    inside,
+    outside,
+    width
+}: SceneLoop): BufferGeometry {
+    return inMeters(
+        new BoxGeometry(pitch, inside + outside, width).translate(
+            pitch / 2,
+            (inside - outside) / 2,
+            0
+        )
+    );
+}
 
 /** A chain's link from its pin at the origin to its next along X, in meters. */
 function linkGeometry(
