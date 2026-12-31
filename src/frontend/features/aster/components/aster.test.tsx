@@ -1437,7 +1437,7 @@ describe("articles", () => {
         screen.getByText("Rigging an elevator");
         screen.getByText("Jack in the Bot - 2910");
         await userEvent.type(
-            screen.getByPlaceholderText("Search articles"),
+            screen.getByPlaceholderText("Search the wiki"),
             "brass"
         );
         expect(screen.queryByText("Mechanisms")).toBeNull();

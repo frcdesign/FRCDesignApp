@@ -64,7 +64,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly publish <file>`          | Shows it on the team's page in Aster                              |
 | `assembly comments <file>`         | What people asked in `view`, with any screenshots                 |
 | `assembly listen <file>`           | Waits for the next comment there, for you to answer               |
-| `articles [topic or robot]`        | Ways to build part of a robot, what each costs, and who did it    |
+| `articles [topic or robot]`        | Aster's wiki: ways to build part of a robot, and what each costs  |
 | `login`                            | Signs in to FRCDesignApp. `--wait` ends once the person connects  |
 | `robots`                           | Those robots, and how many comments are open on each              |
 | `robot pull <robot>`               | The files one is designed in, to change and publish               |
@@ -104,7 +104,7 @@ other, and what each check means. When the person gives you such a file, `check`
 `comments` if `check` counts any as open. Always answer a question someone left there.
 
 **Show what's worked before.** At a decision teams have made many times, such as how to tension a chain or hold a bearing in,
-look for an article on it first: `articles` alone lists them. Show the person its ways, what each costs and the examples, with its `url`, and let them choose. The examples say what one robot did, and not that it's best: each has its
+look for an article on it in Aster's wiki first: `articles` alone lists them. Show the person its ways, what each costs and the examples, with its `url`, and let them choose. The examples say what one robot did, and not that it's best: each has its
 `model` link, which opens the parts it's about, its `cad` link, to that team's own CAD, and its `blueAlliance` link, to how its
 season went. Some articles are on one robot that played, such as `articles citrus-2023`: how it's laid out, and what to weigh before you copy it.
 If there's nothing on a topic, say so, and don't make one up.
