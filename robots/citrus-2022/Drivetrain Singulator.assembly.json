@@ -1,0 +1,1095 @@
+{
+  "format": 1,
+  "name": "Drivetrain Singulator",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "26t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T26_ALUMINUM"
+      },
+      "at": [
+        6.53293,
+        -6.53293,
+        2.15803
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.81465848,
+        -0.579941,
+        0
+      ]
+    },
+    "26t Gear 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T26_ALUMINUM"
+      },
+      "at": [
+        5.4566,
+        -5.79854,
+        2.15803
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.81465848,
+        -0.579941,
+        0
+      ]
+    },
+    "Hex Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -6.53273,
+        -6.53327,
+        1.66025
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.49999395,
+        0.8660289,
+        0
+      ]
+    },
+    "Hex Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        6.53313,
+        -6.53327,
+        1.66025
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.49999395,
+        0.8660289,
+        0
+      ]
+    },
+    "Hex Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        5.4568,
+        -5.79888,
+        1.66025
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.49999395,
+        0.8660289,
+        0
+      ]
+    },
+    "Hex Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -6.53273,
+        -6.53259,
+        6.06475
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.49999395,
+        -0.8660289,
+        0
+      ]
+    },
+    "Hex Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        6.53313,
+        -6.53259,
+        6.06475
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.49999395,
+        -0.8660289,
+        0
+      ]
+    },
+    "Hex Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        5.4568,
+        -5.7982,
+        6.06475
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.49999395,
+        -0.8660289,
+        0
+      ]
+    },
+    "Left 16t Sprocket": {
+      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
+      "color": "#404040",
+      "at": [
+        -6.53293,
+        -6.53293,
+        1.34625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Beam Break": {
+      "part": "sensors/breakBeamEmitter3",
+      "choices": {},
+      "at": [
+        -4.4546,
+        -2.7065,
+        6.905
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Left Beam Break Bracket": {
+      "step": "step/Singulator Sheet Metal.step",
+      "color": "#adb3ba"
+    },
+    "Left Beam Break Housing": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#666b75",
+      "at": [
+        0.26,
+        1.55719,
+        20.47719
+      ],
+      "zAxis": [
+        0,
+        0.60006864,
+        -0.79994852
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Omni Shaft": {
+      "step": "step/1678-22-P-0712.step",
+      "color": "#adb3ba"
+    },
+    "Left Omni Wheel": {
+      "step": "step/4- Vexpro Omni Wheel V2 (217-6194).step",
+      "at": [
+        -6.53293,
+        -6.53293,
+        10.815
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Long Standoff": {
+      "step": "step/1678-22-P-0710.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        -16.21342,
+        7.565
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Long Standoff 2": {
+      "step": "step/1678-22-P-0710.step",
+      "color": "#adb3ba",
+      "at": [
+        13.06586,
+        0,
+        0
+      ]
+    },
+    "Long Standoff 3": {
+      "step": "step/1678-22-P-0710.step",
+      "color": "#adb3ba",
+      "at": [
+        14.03813,
+        2.10931,
+        0
+      ]
+    },
+    "Long Standoff 4": {
+      "step": "step/1678-22-P-0710.step",
+      "color": "#adb3ba",
+      "at": [
+        1.29132,
+        2.50706,
+        0
+      ]
+    },
+    "Lower Standoff": {
+      "step": "step/1678-22-P-0708.step",
+      "color": "#adb3ba",
+      "at": [
+        -2.81875,
+        -3.165,
+        0
+      ]
+    },
+    "Lower Standoff 2": {
+      "step": "step/1678-22-P-0708.step",
+      "color": "#adb3ba",
+      "at": [
+        7.04375,
+        -3.165,
+        0
+      ]
+    },
+    "Lower Standoff 3": {
+      "step": "step/1678-22-P-0708.step",
+      "color": "#adb3ba",
+      "at": [
+        -1.6875,
+        -1.1025,
+        0
+      ]
+    },
+    "Lower Standoff 4": {
+      "step": "step/1678-22-P-0708.step",
+      "color": "#adb3ba",
+      "at": [
+        5.9125,
+        -1.1025,
+        0
+      ]
+    },
+    "Lower Standoff 5": {
+      "step": "step/1678-22-P-0708.step",
+      "color": "#adb3ba"
+    },
+    "Lower Standoff 6": {
+      "step": "step/1678-22-P-0708.step",
+      "color": "#adb3ba",
+      "at": [
+        4.225,
+        0,
+        0
+      ]
+    },
+    "Middle Plate": {
+      "step": "step/1678-22-P-0703-.09-6061-x1.step",
+      "color": "#adb3ba"
+    },
+    "Motor": {
+      "part": "motors/falcon500V1V2",
+      "at": [
+        -7.4662,
+        -4.0559,
+        6.765
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Motor Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "GT2_3MM",
+        "bore": "FALCON",
+        "width": "MM_9"
+      },
+      "at": [
+        -7.466481,
+        -4.05578,
+        6.516922
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.721111648,
+        -0.692818873,
+        0
+      ]
+    },
+    "Motor Standoff": {
+      "step": "step/1678-22-P-0716.step",
+      "color": "#7f7f7f",
+      "at": [
+        -2.04427,
+        3.04427,
+        11.88
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Motor Standoff 2": {
+      "step": "step/1678-22-P-0716.step",
+      "color": "#7f7f7f",
+      "at": [
+        -3.54427,
+        3.91029,
+        11.88
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Motor Standoff 3": {
+      "step": "step/1678-22-P-0716.step",
+      "color": "#7f7f7f",
+      "at": [
+        -2.04427,
+        4.77632,
+        11.88
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Omni Chain": {
+      "step": "step/#25 Chain.step",
+      "color": "#8c9199"
+    },
+    "Omni Motor Belt": {
+      "step": "step/Belt.step",
+      "color": "#212124"
+    },
+    "Omni Pulley": {
+      "step": "step/217-5876-001 Rev3.step",
+      "color": "#4c4c4c"
+    },
+    "Reversing Shaft": {
+      "step": "step/1678-22-P-0714.step",
+      "color": "#adb3ba"
+    },
+    "Right 16t Sprocket": {
+      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
+      "color": "#404040",
+      "at": [
+        5.4566,
+        -5.79854,
+        1.34625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Beam Break": {
+      "part": "sensors/breakBeamEmitter3",
+      "choices": {},
+      "at": [
+        4.4546,
+        -2.7065,
+        6.955
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Right Beam Break Bracket": {
+      "step": "step/Right Beam Break Bracket.step",
+      "color": "#adb3ba"
+    },
+    "Right Beam Break Housing": {
+      "step": "step/1678-21o-P-0211.step",
+      "color": "#666b75",
+      "at": [
+        -0.26,
+        1.55719,
+        -6.61713
+      ],
+      "zAxis": [
+        0,
+        0.60006864,
+        0.79994852
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Omni Shaft": {
+      "step": "step/1678-22-P-0713.step",
+      "color": "#adb3ba"
+    },
+    "Right Omni Wheel": {
+      "step": "step/4- Vexpro Omni Wheel V2 (217-6194).step",
+      "at": [
+        6.53293,
+        -6.53293,
+        10.8155
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.1363 in",
+        "color": "666b75"
+      },
+      "at": [
+        5.456758,
+        -5.79878,
+        2.406064
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.499997434,
+        0.866026885,
+        0
+      ]
+    },
+    "Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.1363 in",
+        "color": "666b75"
+      },
+      "at": [
+        6.533088,
+        -6.53317,
+        3.542384
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.499997434,
+        0.866026885,
+        0
+      ]
+    },
+    "Spacer 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.1363 in",
+        "color": "666b75"
+      },
+      "at": [
+        6.533088,
+        -6.53269,
+        3.542366
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 4": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.1363 in",
+        "color": "666b75"
+      },
+      "at": [
+        5.456758,
+        -5.7983,
+        4.678676
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 5": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.1363 in",
+        "color": "666b75"
+      },
+      "at": [
+        5.456758,
+        -5.79878,
+        4.678694
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.499997434,
+        0.866026885,
+        0
+      ]
+    },
+    "Spacer 6": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.1363 in",
+        "color": "666b75"
+      },
+      "at": [
+        6.533088,
+        -6.53269,
+        5.814996
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 7": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -6.533216,
+        -6.532946,
+        6.1275
+      ]
+    },
+    "Spacer 8": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.969 in",
+        "color": "666b75"
+      },
+      "at": [
+        6.533088,
+        -6.53269,
+        8.0965
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 9": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.625 in",
+        "color": "666b75"
+      },
+      "at": [
+        -6.532772,
+        -6.53269,
+        8.44
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 10": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.625 in",
+        "color": "666b75"
+      },
+      "at": [
+        -6.532772,
+        -6.53269,
+        10.065
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 11": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "1.969 in",
+        "color": "666b75"
+      },
+      "at": [
+        6.533088,
+        -6.53269,
+        10.0655
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 12": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "666b75"
+      },
+      "at": [
+        -6.532772,
+        -6.53269,
+        12.065
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Spacer 13": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "666b75"
+      },
+      "at": [
+        6.533088,
+        -6.53269,
+        12.0655
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.499997434,
+        -0.866026885,
+        0
+      ]
+    },
+    "Top Plate": {
+      "step": "step/1678-22-P-0706.step",
+      "color": "#adb3ba"
+    },
+    "Upper Standoff": {
+      "step": "step/1678-22-P-0709.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        -12.42,
+        9.655
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Standoff 2": {
+      "step": "step/1678-22-P-0709.step",
+      "color": "#adb3ba",
+      "at": [
+        7.6,
+        0,
+        0
+      ]
+    },
+    "Upper Standoff 3": {
+      "step": "step/1678-22-P-0709.step",
+      "color": "#adb3ba",
+      "at": [
+        1.6875,
+        1.1025,
+        0
+      ]
+    },
+    "Upper Standoff 4": {
+      "step": "step/1678-22-P-0709.step",
+      "color": "#adb3ba",
+      "at": [
+        5.9125,
+        1.1025,
+        0
+      ]
+    },
+    "Versahub": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -6.53293,
+        -6.53293,
+        10.1275
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Versahub 2": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        6.53293,
+        -6.53293,
+        10.128
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Versahub 3": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        -6.53293,
+        -6.53293,
+        11.5025
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Versahub 4": {
+      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
+      "color": "#404040",
+      "at": [
+        6.53293,
+        -6.53293,
+        11.503
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "folders": {
+    "Left Shaft": [
+      "Hex Bearing",
+      "Hex Bearing 4",
+      "Left 16t Sprocket",
+      "Left Omni Shaft",
+      "Left Omni Wheel",
+      "Omni Pulley",
+      "Spacer 7",
+      "Spacer 9",
+      "Spacer 10",
+      "Spacer 12",
+      "Versahub",
+      "Versahub 3"
+    ],
+    "Right Shaft": [
+      "26t Gear",
+      "Hex Bearing 2",
+      "Hex Bearing 5",
+      "Right Omni Shaft",
+      "Right Omni Wheel",
+      "Spacer 2",
+      "Spacer 3",
+      "Spacer 6",
+      "Spacer 8",
+      "Spacer 11",
+      "Spacer 13",
+      "Versahub 2",
+      "Versahub 4"
+    ],
+    "Reversing Shaft": [
+      "26t Gear 2",
+      "Hex Bearing 3",
+      "Hex Bearing 6",
+      "Reversing Shaft",
+      "Right 16t Sprocket",
+      "Spacer",
+      "Spacer 4",
+      "Spacer 5"
+    ],
+    "Drive": [
+      "Motor",
+      "Motor Pulley",
+      "Motor Standoff",
+      "Motor Standoff 2",
+      "Motor Standoff 3",
+      "Omni Chain",
+      "Omni Motor Belt"
+    ],
+    "Beam Breaks": [
+      "Left Beam Break",
+      "Left Beam Break Bracket",
+      "Left Beam Break Housing",
+      "Right Beam Break",
+      "Right Beam Break Bracket",
+      "Right Beam Break Housing"
+    ],
+    "Frame": [
+      "Long Standoff",
+      "Long Standoff 2",
+      "Long Standoff 3",
+      "Long Standoff 4",
+      "Lower Standoff",
+      "Lower Standoff 2",
+      "Lower Standoff 3",
+      "Lower Standoff 4",
+      "Lower Standoff 5",
+      "Lower Standoff 6",
+      "Middle Plate",
+      "Top Plate",
+      "Upper Standoff",
+      "Upper Standoff 2",
+      "Upper Standoff 3",
+      "Upper Standoff 4"
+    ]
+  }
+}

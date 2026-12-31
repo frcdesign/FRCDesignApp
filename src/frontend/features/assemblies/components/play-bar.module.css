@@ -1,0 +1,16 @@
+.bar {
+    flex: 1 1 14rem;
+    min-width: 10rem;
+    margin-right: auto;
+    max-width: 40rem;
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    /* As tall as the buttons beside it */
+    height: 2.125rem;
+    padding-inline: 0.25rem var(--mantine-spacing-sm);
+}
+
+.slider {
+    flex: 1;
+}

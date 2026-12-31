@@ -1,0 +1,83 @@
+{
+    "id": "chill-out-2025",
+    "name": "Chill Out's SubZero",
+    "file": "SubZero.assembly.json",
+    "record": {
+        "season": 2025,
+        "builtBy": 1778,
+        "results": "Won Glacier Peak and Bonney Lake, and finalist at the Pacific Northwest championship",
+        "cadUrl": "https://cad.onshape.com/documents/07beed2a16f5d7898cc42c9c/w/a74e4d796ba952dabae8ff7e/e/42c6b0e68334934d197bf369"
+    },
+    "models": [
+        {
+            "topic": "drivetrain",
+            "file": "Drivetrain.assembly.json"
+        },
+        {
+            "topic": "electronics",
+            "file": "Drivetrain.assembly.json",
+            "parts": [
+                "Battery",
+                "Battery Connector",
+                "Battery Connector 2",
+                "Battery Plate",
+                "Battery Standoff",
+                "Battery Standoff 2",
+                "Battery Wire Clamp",
+                "Left Orange Pi",
+                "Pigeon",
+                "Power Distribution Hub",
+                "Right Orange Pi",
+                "RoboRIO",
+                "VRM"
+            ]
+        },
+        {
+            "topic": "elevator",
+            "file": "Elevator.assembly.json"
+        },
+        {
+            "topic": "belt-tension",
+            "file": "Elevator Carriage.assembly.json",
+            "parts": [
+                "Left Belt Cam",
+                "Right Belt Cam",
+                "Left Belt Cam Slider",
+                "Right Belt Cam Slider"
+            ]
+        },
+        {
+            "topic": "arm-pivot",
+            "file": "Elevator Carriage.assembly.json"
+        },
+        {
+            "topic": "claw",
+            "file": "Arm.assembly.json"
+        },
+        {
+            "topic": "intake",
+            "file": "Intake.assembly.json"
+        }
+    ],
+    "methods": [
+        {
+            "id": "two-belts-clamped-at-the-carriage",
+            "topic": "elevator",
+            "title": "Two belts, clamped at the carriage",
+            "works": "Two open-ended belts, 15 mm wide with a 5 mm pitch and about 13.5 ft long, run from the carriage around both stages and back to it. Two Krakens turn them through 9t to 36t gears and 24t pulleys.\n\nEach end is clamped between aluminum and a printed part with the belt's teeth. In the CAD, a cam sits at each upper clamp.",
+            "change": "The team says the elevator wobbled. They'd run the A-frame out to the corners rather than straight back, for support at the sides.",
+            "file": "Elevator.assembly.json",
+            "parts": [
+                "Left Belt",
+                "Right Belt",
+                "Base/Left 24t Belt Pulley",
+                "Base/Right 24t Belt Pulley",
+                "Carriage/Left Lower Belt Clamp",
+                "Carriage/Right Lower Belt Clamp",
+                "Carriage/Left Upper Belt Clamp",
+                "Carriage/Right Upper Belt Clamp"
+            ],
+            "picture": "two-belts-clamped-at-the-carriage.jpg"
+        }
+    ]
+}

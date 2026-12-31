@@ -1,0 +1,25 @@
+.list {
+    max-height: min(24rem, 50vh);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    padding: 2px 4px;
+    border-radius: var(--mantine-radius-sm);
+
+    &[data-active] {
+        background-color: var(--mantine-primary-color-light);
+    }
+
+    &:hover:not([data-active]) {
+        background-color: var(--mantine-color-default-hover);
+    }
+}
+
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+    .list {
+        max-height: 7rem;
+    }
+}
