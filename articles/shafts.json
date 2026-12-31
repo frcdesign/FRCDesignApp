@@ -170,17 +170,112 @@
                 {
                     "title": "Ball bearing",
                     "goodFor": "Anything that keeps turning: gearboxes, rollers and flywheels",
-                    "costs": "Bigger and heavier. Hits and dirt can ruin the bearing"
+                    "costs": "Bigger and heavier. Hits and dirt can ruin the bearing",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: ball bearings on the flywheel",
+                            "text": "The flywheel turns as fast as its motors, so the shaft is on ball bearings. The inner bearing on each side is in the shooter's plate. The outer one is in the hood's plate, so the hood tips around the same shaft.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Shooter.assembly.json",
+                                "parts": [
+                                    "Thunderhex Bearing 7",
+                                    "Thunderhex Bearing 8",
+                                    "Thunderhex Bearing 9",
+                                    "Thunderhex Bearing 10"
+                                ]
+                            },
+                            "around": [
+                                "Flywheel Shaft",
+                                "Left Flywheel",
+                                "Right Flywheel",
+                                "Stealth Wheel 5",
+                                "Stealth Wheel 6",
+                                "Stealth Wheel 7",
+                                "Stealth Wheel 8",
+                                "Spacer 12",
+                                "Spacer 13",
+                                "24t Pulley",
+                                "18t Pulley 2",
+                                "Hood/Left Side Plate",
+                                "Hood/Right Side Plate"
+                            ],
+                            "faint": ["Left Side Plate", "Right Side Plate"]
+                        }
+                    ]
                 },
                 {
                     "title": "Oiled bronze bushing",
                     "goodFor": "Slow and heavily loaded, such as an arm's pivot or a climber",
-                    "costs": "More drag. Wears a soft aluminum shaft, so steel is better"
+                    "costs": "More drag. Wears a soft aluminum shaft, so steel is better",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: bronze on the arm's pivot",
+                            "text": "The arm turns slowly and weighs a lot, which suits bronze. On each side, two oil-filled bushings sit in a block between the frame's plates. This is the left one.",
+                            "verdict": "do",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Base/Pivot Bushing",
+                                    "Base/Pivot Bushing 2"
+                                ]
+                            },
+                            "around": [
+                                "Outer Stage/Left Pivot Axle",
+                                "Base/Left Pivot Block",
+                                "Base/Pivot Plate",
+                                "Base/Pivot Plate 2"
+                            ]
+                        },
+                        {
+                            "title": "FRC 1778, 2025: bronze in the middle of a roller",
+                            "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. With nothing slowing the motor, the shaft turns at 5,400 rpm, so they slide at about 1,060 ft/min. That's close to what bronze can take. They worked, but we wouldn't copy them. Use ball bearings here.",
+                            "verdict": "dont",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Intake Arm.assembly.json",
+                                "parts": [
+                                    "Upper Left Bronze Bushing",
+                                    "Upper Right Bronze Bushing"
+                                ]
+                            },
+                            "around": [
+                                "Upper Roller Shaft",
+                                "Left Upper Center Plate",
+                                "Right Upper Center Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Plastic bushing",
                     "goodFor": "Slow and light, such as a hinge. Needs no oil",
-                    "costs": "The first to melt. Common ones are only good for about 1,500 rpm on a round 1/2 in shaft, even with almost no load"
+                    "costs": "The first to melt. Common ones are only good for about 1,500 rpm on a round 1/2 in shaft, even with almost no load",
+                    "examples": [
+                        {
+                            "title": "A light hinge on nylon",
+                            "text": "The shaft stays still, with a screw in each end, and the arm turns around it on two nylon bushings. Their flanges keep the arm from rubbing on the plates. Hide the front plate to see one.",
+                            "model": {
+                                "robot": "shaft-lessons",
+                                "file": "Bushed Hinge.assembly.json",
+                                "parts": ["Bushings"]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Back Arm",
+                                "Front Arm",
+                                "Arm Standoff",
+                                "Arm Screws",
+                                "Back Plate",
+                                "Standoffs"
+                            ],
+                            "held": {
+                                "name": "front plate",
+                                "parts": ["Front Plate", "Pivot Screws"]
+                            }
+                        }
+                    ]
                 }
             ],
             "rules": [
@@ -206,42 +301,6 @@
                 "A bushing with a hex hole turns with the shaft, and slides on its outside, in the plate. That's usually 3/4 in across for a 1/2 in hex shaft, so the sliding is half as fast again.",
                 "Load matters as much as speed. At 5,000 rpm, a bushing 1/2 in long can take about 19 lb in bronze, and under 5 lb in plastic. A tight belt can pull harder than that.",
                 "Bushings suit [an arm's pivot](/aster/articles/arm-pivot#pivot), as an arm never makes even one full turn."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1678, 2023: bronze on the arm's pivot",
-                    "text": "The arm turns slowly and weighs a lot, which suits bronze. On each side, two oil-filled bushings sit in a block between the frame's plates. This is the left one.",
-                    "verdict": "do",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
-                        "parts": ["Base/Pivot Bushing", "Base/Pivot Bushing 2"]
-                    },
-                    "around": [
-                        "Outer Stage/Left Pivot Axle",
-                        "Base/Left Pivot Block",
-                        "Base/Pivot Plate",
-                        "Base/Pivot Plate 2"
-                    ]
-                },
-                {
-                    "title": "FRC 1778, 2025: bronze in the middle of a roller",
-                    "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. With nothing slowing the motor, the shaft turns at 5,400 rpm, so they slide at about 1,060 ft/min. That's close to what bronze can take. They worked, but we wouldn't copy them. Use ball bearings here.",
-                    "verdict": "dont",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Intake Arm.assembly.json",
-                        "parts": [
-                            "Upper Left Bronze Bushing",
-                            "Upper Right Bronze Bushing"
-                        ]
-                    },
-                    "around": [
-                        "Upper Roller Shaft",
-                        "Left Upper Center Plate",
-                        "Right Upper Center Plate"
-                    ]
-                }
             ]
         },
         {
