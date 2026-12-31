@@ -6,7 +6,8 @@ import {
     type ArticleExample,
     articlePath,
     type ArticleSection,
-    ARTICLES
+    ARTICLES,
+    type Excerpt
 } from "./articles.ts";
 import { LIBRARY_METHODS, LIBRARY_ROBOTS } from "./library-robots.ts";
 import type { TopicId } from "./topics.ts";
@@ -69,6 +70,20 @@ export function methodOf({ method }: ArticleExample) {
 export function cadOf({ method, model }: ArticleExample): string | undefined {
     const id = method?.robot ?? model?.robot;
     return LIBRARY_ROBOTS.find((robot) => robot.id === id)?.record.cadUrl;
+}
+
+/** Each section of an article with an example from a robot. */
+export function articleSectionsOn(robotId: string): Excerpt[] {
+    return Object.entries(ARTICLES).flatMap(([topic, article]) =>
+        article.sections
+            .filter(({ examples = [] }) =>
+                examples.some(
+                    ({ method, model }) =>
+                        (method?.robot ?? model?.robot) === robotId
+                )
+            )
+            .map((section) => ({ topic: topic as TopicId, article, section }))
+    );
 }
 
 function shownBy(example: ArticleExample, app: string) {
