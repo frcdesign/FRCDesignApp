@@ -41,7 +41,8 @@
                 "Pick one large shape for the whole robot. Then the hubs, bearings, spacers and spares fit everywhere.",
                 "Before you go bigger, see if the shaft can be shorter, or if its bearings can go closer to the load.",
                 "Plastic wears round on hex. Put a metal insert between them: see [Shafts, pulleys and gears](/aster/articles/prints#shafts).",
-                "For a shaft that carries an arm's load from side to side, see [Getting the load across](/aster/articles/arm-pivot#across)."
+                "For a shaft that carries an arm's load from side to side, see [Getting the load across](/aster/articles/arm-pivot#across).",
+                "For a shaft that an arm or intake turns on, see [Pivot hubs](/aster/articles/pivot-hubs)."
             ]
         },
         {
@@ -66,7 +67,8 @@
             "points": [
                 "Give a live shaft two bearings, as far apart as there's room for. A third is hard to line up, and makes it drag.",
                 "Put gears, sprockets and pulleys between the two bearings. Hung out past them, they bend the shaft.",
-                "Make sure a dead axle can't turn. If it does, it unscrews the bolts in its ends."
+                "Make sure a dead axle can't turn. If it does, it unscrews the bolts in its ends.",
+                "For keeping a dead axle still, see [Holding the shaft to the frame](/aster/articles/pivot-hubs#frame). For screws in the end of a round tube, see [Threads where no nut fits](/aster/articles/frames#threads)."
             ]
         },
         {

@@ -389,6 +389,9 @@
                     "costs": "Fewer wheels to choose from"
                 }
             ],
+            "points": [
+                "For rollers on a shaft, an axle or stubs, see [Rollers and stub shafts](/aster/articles/shafts#rollers)."
+            ],
             "rules": [
                 {
                     "verdict": "do",

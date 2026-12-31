@@ -385,6 +385,9 @@
                     "costs": "A special tool, and it can spin in its hole. Drill exactly the size it asks for"
                 }
             ],
+            "points": [
+                "For screws in the end of a shaft, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
+            ],
             "rules": [
                 {
                     "verdict": "do",

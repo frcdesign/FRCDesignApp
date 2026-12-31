@@ -145,7 +145,8 @@
             "points": [
                 "Cut to whole or half inches, so that the pattern lines up at both ends.",
                 "Cut tubes that have to match together, in one setup against one stop.",
-                "Don't draw a hole through both walls unless something goes through both."
+                "Don't draw a hole through both walls unless something goes through both.",
+                "For joining tubes, and bolting through them, see [Frames and structure](/aster/articles/frames)."
             ]
         },
         {

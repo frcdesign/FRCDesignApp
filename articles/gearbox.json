@@ -166,6 +166,9 @@
             "text": [
                 "Gears push each other apart when they work. If a shaft or plate gives, they move out of mesh and skip, or wear only one edge of their teeth."
             ],
+            "points": [
+                "For keeping bearings in their plates and shafts from sliding, see [Shafts and bearings](/aster/articles/shafts#bearings)."
+            ],
             "rules": [
                 {
                     "verdict": "do",

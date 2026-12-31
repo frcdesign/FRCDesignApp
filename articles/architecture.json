@@ -152,6 +152,9 @@
                 "Block CAD is the whole robot in simple shapes, all at their real size. Its job is to answer questions, so put in what can change an answer and leave out the rest.",
                 "Wheels matter most. Where they touch the game piece decides where everything that holds them goes. [Choosing wheels](/aster/articles/wheels) helps you pick a size."
             ],
+            "points": [
+                "Size the blocks from the articles on [arms](/aster/articles/arm-pivot), [elevators](/aster/articles/elevator), [intakes](/aster/articles/intake) and [frames](/aster/articles/frames)."
+            ],
             "rules": [
                 {
                     "verdict": "do",

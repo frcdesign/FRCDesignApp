@@ -30,7 +30,8 @@
             "points": [
                 "For each foot, the pipe weighs 0.33 lb, MAXSpline 0.32 lb and HXL with 1/16 in walls 0.26 lb.",
                 "SplineXL is WCP's own spline, close to MAXSpline. Some parts fit both, so check each one.",
-                "Pick by the parts you need, too. If you already have one kind's sprockets and collars, that's a good reason to stay with it."
+                "Pick by the parts you need, too. If you already have one kind's sprockets and collars, that's a good reason to stay with it.",
+                "For shafts that aren't pivots, and when 1/2 in hex is enough, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing)."
             ],
             "examples": [
                 {
@@ -84,7 +85,8 @@
                 }
             ],
             "points": [
-                "If the shaft turns, it goes in bearings in the frame, and the collars go just outside them."
+                "If the shaft turns, it goes in bearings in the frame, and the collars go just outside them.",
+                "For the ways to stop a shaft from sliding, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
             ],
             "rules": [
                 {
