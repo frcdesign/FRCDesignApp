@@ -109,8 +109,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   along a narrow arm, and never in open plate, even where that would be stiffer.
 - **A plate is drawn as a person draws one**: its holes, a circle around each, then lines that touch them. Arcs in place of
   lines are an optional last step, so nothing adds them unless asked. `assembly plate` answers with each step, for a student to follow.
-- **A pocket's sides are straight, and touch the circles around holes**, unless that would take much of the pocket, as beside
-  a bearing. It's the plate's outline from the inside.
+- **Screws in a ring around a hole count as one round thing**, for the plate's edge and its pockets, with no ribs from screw to
+  screw. Pocket sides go around single screws, and aren't straightened: that filled in around groups of holes.
+- **Rib sizes and advice on plates come from teams' own plates**, in the library robots. Change them by measuring more of those.
 - **A plate that's the same on both sides gets pockets that are**, and a left plate gets its right one's. The search
   starts from one way around, so neither depends on which hand it is. Only a long arm's ribs, which go back and forth, don't match.
 - **A tight outline doesn't look at what's around the plate**, only at its holes, so the same plate is the same shape
