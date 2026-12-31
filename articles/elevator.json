@@ -26,7 +26,7 @@
             "examples": [
                 {
                     "title": "Thriftybot Elevator: cascade, chain then rope",
-                    "text": "A chain on each side lifts the second stage. Rope goes over that stage's pulleys, from the base to the carriage, so the carriage rises twice as fast. A screw and washer clamp it to the base's tube.",
+                    "text": "A chain on each side lifts the second stage. Rope goes over that stage's pulleys, from the base to the carriage, so the carriage rises twice as fast. Clamp plates hold it to the base's crossbar.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "view": "rigging"
@@ -218,24 +218,66 @@
                 },
                 {
                     "title": "Thriftybot Elevator: a cam at each end",
-                    "text": "Each end of a rope goes around a screw, which clamps it under a washer, and then onto a cam. Turning the cam takes up the slack.",
+                    "text": "Each end of a rope goes around a cam, then around a screw. A washer under the screw's head clamps it to the tube. Turning the cam takes up the slack.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "file": "Elevator.assembly.json",
                         "parts": [
                             "Carriage/Left Top Cable Cam",
+                            "Carriage/Left Top Cable Screw",
                             "Carriage/Left Bottom Cable Cam",
+                            "Carriage/Left Bottom Cable Screw",
                             "Carriage/Right Top Cable Cam",
-                            "Carriage/Right Bottom Cable Cam"
+                            "Carriage/Right Top Cable Screw",
+                            "Carriage/Right Bottom Cable Cam",
+                            "Carriage/Right Bottom Cable Screw",
+                            "Carriage/Cable Washers"
                         ]
                     },
-                    "around": ["Carriage"],
+                    "around": [
+                        "Carriage/Bottom Rail",
+                        "Carriage/Top Rail",
+                        "Carriage/Left Upright",
+                        "Carriage/Right Upright",
+                        "Carriage/Cable Cam Screws",
+                        "Left Cable",
+                        "Right Cable",
+                        "Carriage/Cable Screw Nuts"
+                    ],
                     "links": [
                         {
                             "title": "Thriftybot Elevator release",
                             "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
                         }
-                    ]
+                    ],
+                    "from": [-0.4, -1, 0.3]
+                },
+                {
+                    "title": "Thriftybot Elevator: clamp plates on the crossbar",
+                    "text": "Where a rope passes the base, two plates squeeze it, and two screws hold them. It can't slip there, so raising the second stage pulls the carriage up.",
+                    "model": {
+                        "robot": "thrifty-elevator",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Base Stage/Left Clamp Base",
+                            "Base Stage/Left Clamp Top",
+                            "Base Stage/Left Clamp Screw",
+                            "Base Stage/Left Clamp Mounting Screw"
+                        ]
+                    },
+                    "around": [
+                        "Left Cable",
+                        "Base Stage/Crossbar",
+                        "Base Stage/Left Crossbar Strap",
+                        "Base Stage/Left Upright"
+                    ],
+                    "links": [
+                        {
+                            "title": "Thriftybot Elevator release",
+                            "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
+                        }
+                    ],
+                    "from": [-0.5, 1, 0.4]
                 }
             ]
         }

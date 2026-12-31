@@ -301,9 +301,11 @@ it("has what each article points to, and an article for each check that names on
         const shown = examples.flatMap((example) => {
             const drawn = example.model;
             if (!drawn) return [];
-            const { around = [], held, moves = ALL_MOVES } = example;
+            const { around = [], faint = [], held } = example;
+            const { moves = ALL_MOVES } = example;
             const rest = [
                 ...around,
+                ...faint,
                 ...(held?.parts ?? []),
                 ...(moves === ALL_MOVES ? [] : [moves])
             ];

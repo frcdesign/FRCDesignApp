@@ -6,6 +6,7 @@ import {
     Checkbox,
     Group,
     List,
+    SegmentedControl,
     SimpleGrid,
     Stack,
     Table,
@@ -47,6 +48,7 @@ import {
     QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
+import { restAtFirst } from "../../assemblies/example-focus";
 import { ExampleModel } from "./example-model";
 import { VerdictFrame } from "./verdict-frame";
 import { RobotThumbnail } from "./robot-thumbnail";
@@ -386,11 +388,17 @@ function Example(props: ExampleProps): ReactNode {
         verdict,
         model: shown,
         around,
+        faint,
         held,
         moves,
+        from,
         links = []
     } = props.example;
     const [isHeldHidden, setIsHeldHidden] = useState(false);
+    const [rest, setRest] = useState(() =>
+        restAtFirst({ ...shown, around, faint, held: held?.parts })
+    );
+    const isPartOfIt = !!shown?.parts?.length || !!shown?.view;
     const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
     const all: ArticleLink[] = [
         ...(cad ? [{ title: m.asterOpenCad(), url: cad }] : []),
@@ -406,8 +414,11 @@ function Example(props: ExampleProps): ReactNode {
                     <ExampleModel
                         {...shown}
                         around={around}
+                        faint={faint}
+                        rest={rest}
                         held={held?.parts}
                         moves={moves}
+                        from={from}
                         isHeldHidden={isHeldHidden}
                     />
                 </Card.Section>
@@ -432,6 +443,26 @@ function Example(props: ExampleProps): ReactNode {
                             >
                                 {m.asterArticleViewOnRobot()}
                             </Button>
+                        )}
+                        {robot && isPartOfIt && (
+                            <SegmentedControl
+                                value={rest}
+                                onChange={setRest}
+                                data={[
+                                    {
+                                        value: "hidden",
+                                        label: m.asterArticleCloseUp()
+                                    },
+                                    {
+                                        value: "ghost",
+                                        label: m.asterArticleGhost()
+                                    },
+                                    {
+                                        value: "real",
+                                        label: m.asterArticleRealCad()
+                                    }
+                                ]}
+                            />
                         )}
                         {held && (
                             <Checkbox

@@ -75,7 +75,7 @@
             ],
             "points": [
                 "It's two of every part. One side is simpler if the arm is narrow, or if a large tube carries the turn across.",
-                "The last chain has no tensioner. Its shafts are 6.854 in apart, which fits 72 links exactly, with no half link.",
+                "The last chain is tightened by moving the pivot itself. On each side, the arm turns in a block that slides in a slot, with 5/16 in left to go.",
                 "Nothing takes up slack as that chain wears, and slack there moves the whole arm. The plates have to be cut accurately. Slots cost little if you have the room."
             ],
             "examples": [
@@ -86,25 +86,52 @@
                         "robot": "citrus-2023",
                         "file": "Arm.assembly.json",
                         "parts": [
-                            "Base/Right Motor",
                             "Base/Left Motor",
-                            "Base/Right 30t Gear",
+                            "Base/Right Motor",
+                            "Base/Left MAXPlanetary Input Block",
+                            "Base/Right MAXPlanetary Input Block",
+                            "Base/Left MAXPlanetary Coupler",
+                            "Base/Right MAXPlanetary Coupler",
+                            "Base/Left MAXPlanetary Output Block",
+                            "Base/Right MAXPlanetary Output Block",
                             "Base/Left 30t Gear",
+                            "Base/Right 30t Gear",
                             "Base/Left 64t Gear",
                             "Base/Right 64t Gear",
+                            "Base/Left 12t Sprocket",
+                            "Base/Right 12t Sprocket",
                             "Outer Stage/Left 54t Sprocket",
-                            "Outer Stage/Right 54t Sprocket"
+                            "Outer Stage/Right 54t Sprocket",
+                            "Base/MAXPlanetary Stage",
+                            "Base/MAXPlanetary Stage 2",
+                            "Base/MAXPlanetary Stage 3",
+                            "Base/MAXPlanetary Stage 4"
                         ]
                     },
                     "around": [
                         "Base/Cross Shaft",
                         "Base/Left Output Shaft",
                         "Base/Right Output Shaft",
-                        "Left Arm Chain",
-                        "Right Arm Chain",
+                        "Base/Left Hex Standoff",
+                        "Base/Right Hex Standoff",
                         "Outer Stage/Left Outer Tube",
                         "Outer Stage/Right Outer Tube",
-                        "Outer Stage/Top Cross Tube"
+                        "Outer Stage/Left Pivot Tube Plate",
+                        "Outer Stage/Right Pivot Tube Plate",
+                        "Outer Stage/Left Pivot Tube Plug",
+                        "Outer Stage/Right Pivot Tube Plug",
+                        "Outer Stage/Left Pivot Hub",
+                        "Outer Stage/Right Pivot Hub",
+                        "Outer Stage/Left Pivot Axle",
+                        "Outer Stage/Right Pivot Axle",
+                        "Left Arm Chain",
+                        "Right Arm Chain"
+                    ],
+                    "faint": [
+                        "Base/Left Inner Gearbox Plate",
+                        "Base/Right Inner Gearbox Plate",
+                        "Base/Left Outer Gearbox Plate",
+                        "Base/Right Outer Gearbox Plate"
                     ]
                 }
             ]
@@ -138,7 +165,7 @@
             "id": "wrist",
             "title": "The wrist",
             "text": [
-                "The wrist's Falcon 500 isn't at the wrist. It's at the bottom end of the innermost tubes, 19.3 in back, which keeps its weight near the arm's pivot. It's geared 43.2:1: 12 to 72 teeth, 20 to 72, then a #25 chain from 24 to 48.",
+                "The wrist's Falcon 500 isn't at the wrist. It's at the bottom end of the innermost tubes, 19.3 in back, which keeps its weight near the arm's pivot. It's geared 51.8:1: 10 to 72 teeth, 20 to 72, then a #25 chain from 24 to 48.",
                 "The motor rides on the same stage as the wrist, so the chain stays the same length as the arm extends."
             ],
             "points": [
@@ -162,7 +189,8 @@
                             "Wrist Chain"
                         ]
                     },
-                    "moves": "Wrist"
+                    "moves": "Wrist",
+                    "around": ["Inner Stage", "Wrist"]
                 },
                 {
                     "title": "Two bearings as an idler",
@@ -180,9 +208,18 @@
                     "around": [
                         "Wrist Chain",
                         "Inner Stage/24t Sprocket",
-                        "Inner Stage/Left Gearbox Plate",
-                        "Inner Stage/Left Inner Tube"
-                    ]
+                        "Inner Stage/Gear Shaft",
+                        "Inner Stage/Gear Shaft 2",
+                        "Inner Stage/Gearbox Standoff"
+                    ],
+                    "held": {
+                        "name": "plates",
+                        "parts": [
+                            "Inner Stage/Left Gearbox Plate",
+                            "Inner Stage/Right Gearbox Plate"
+                        ]
+                    },
+                    "from": [-1, -0.7, 0.3]
                 }
             ]
         },

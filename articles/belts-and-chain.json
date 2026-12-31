@@ -124,26 +124,6 @@
                         ]
                     },
                     "around": ["Rollers"]
-                },
-                {
-                    "title": "FRC 1678, 2023: spaced for 72 links",
-                    "text": "The arm's last chain has no tensioner. The math puts its shafts 6.848 in apart for 72 links of #35, and they used 6.854 in.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Left Arm Chain",
-                            "Right Arm Chain",
-                            "Base/Right 12t Sprocket",
-                            "Base/Left 12t Sprocket",
-                            "Outer Stage/Left 54t Sprocket",
-                            "Outer Stage/Right 54t Sprocket"
-                        ]
-                    },
-                    "around": [
-                        "Base/Left Output Shaft",
-                        "Base/Right Output Shaft"
-                    ]
                 }
             ]
         },
@@ -275,6 +255,41 @@
                     ]
                 },
                 {
+                    "title": "FRC 1678, 2023: a pivot that slides",
+                    "text": "The arm turns in a block inside each brace, and the brace has a slot for it. Two holes in the cap at the brace's end line up with two in the block, for screws that pull it up and tighten the #35 chain. It has 5/16 in left to go. The screws aren't in their CAD, so that part is read from the holes.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Base/Left Pivot Block",
+                            "Base/Right Pivot Block",
+                            "Base/Left Upright Cap",
+                            "Base/Right Upright Cap"
+                        ]
+                    },
+                    "around": [
+                        "Left Arm Chain",
+                        "Right Arm Chain",
+                        "Base/Left 12t Sprocket",
+                        "Base/Right 12t Sprocket",
+                        "Base/Left Output Shaft",
+                        "Base/Right Output Shaft",
+                        "Outer Stage/Left 54t Sprocket",
+                        "Outer Stage/Right 54t Sprocket",
+                        "Outer Stage/Left Pivot Hub",
+                        "Outer Stage/Right Pivot Hub",
+                        "Outer Stage/Left Pivot Axle",
+                        "Outer Stage/Right Pivot Axle",
+                        "Base/Pivot Bushing",
+                        "Base/Pivot Bushing 2",
+                        "Base/Pivot Bushing 3",
+                        "Base/Pivot Bushing 4",
+                        "Base/Left Brace",
+                        "Base/Right Brace"
+                    ],
+                    "from": [-1, -0.5, 0.35]
+                },
+                {
                     "title": "FRC 2910, 2025: a shaft that swings",
                     "text": "The arm's 9 tooth sprocket is on plates that swing around the shaft before it, so the gears' spacing never changes. Two long screws on each side pull them toward a fixed shaft, which tightens the #35 chain. Their 2023 arm did the same.",
                     "model": {
@@ -295,6 +310,7 @@
                     "around": [
                         "Pivot Chain",
                         "60t Gear 2",
+                        "60t Gear 1",
                         "16t Gear",
                         "Pivot Output Shaft",
                         "Swing Shaft",
@@ -302,7 +318,17 @@
                         "Socket Head Screw 3",
                         "Socket Head Screw 4",
                         "Socket Head Screw 5",
-                        "Socket Head Screw 6"
+                        "Socket Head Screw 6",
+                        "Locknut 1",
+                        "Locknut 2",
+                        "Locknut 3",
+                        "Locknut 4",
+                        "Button Head Screw 25",
+                        "Button Head Screw 26",
+                        "Button Head Screw 31",
+                        "Button Head Screw 32",
+                        "Swing Plate Spacer 1",
+                        "Swing Plate Spacer 2"
                     ],
                     "links": [
                         {
@@ -331,23 +357,47 @@
                     "around": [
                         "Wrist Chain",
                         "Inner Stage/24t Sprocket",
-                        "Inner Stage/Left Gearbox Plate"
-                    ]
+                        "Inner Stage/Gear Shaft",
+                        "Inner Stage/Gear Shaft 2",
+                        "Inner Stage/Gearbox Standoff"
+                    ],
+                    "held": {
+                        "name": "plates",
+                        "parts": [
+                            "Inner Stage/Left Gearbox Plate",
+                            "Inner Stage/Right Gearbox Plate"
+                        ]
+                    },
+                    "from": [-1, -0.7, 0.3]
                 },
                 {
-                    "title": "FRC 1778, 2025: an idler on a cam",
-                    "text": "A 16 tooth idler pushes out on the arm's #25 chain from inside the loop, just past the small sprocket. Turning its cam moves it.",
+                    "title": "FRC 1778, 2025: an idler on a cam and a screw",
+                    "text": "A 16 tooth idler pushes out on the arm's #25 chain from inside the loop, just past the small sprocket. A cam moves the front of its bolt. In back, a screw through a NutStrip on the side tube pushes the other end, so the bolt isn't pushed at one end only. That's an unusual way to do it.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
-                        "parts": ["Carriage/Chain Cam", "Carriage/Chain Idler"]
+                        "parts": [
+                            "Carriage/Chain Cam",
+                            "Carriage/Chain Idler",
+                            "Carriage/Shoulder Screw",
+                            "Carriage/Nylock Nut",
+                            "Carriage/Nut Strip",
+                            "Carriage/Socket Screw",
+                            "Carriage/Nylock Nut 2"
+                        ]
                     },
                     "around": [
                         "Arm Chain",
                         "Carriage/12t Sprocket",
                         "Carriage/Pivot Sprocket Shaft",
-                        "Arm/54t Sprocket"
-                    ]
+                        "Arm/54t Sprocket",
+                        "Carriage/Left Side Tube",
+                        "Carriage/Button Screw 10",
+                        "Carriage/Button Screw 2",
+                        "Carriage/Button Screw 3",
+                        "Carriage/Round Spacer"
+                    ],
+                    "faint": ["Carriage/Front Plate", "Carriage/Back Plate"]
                 },
                 {
                     "title": "FRC 2910, 2025: a tensioner in the chain",
