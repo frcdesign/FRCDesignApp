@@ -43,7 +43,8 @@
                                         "Pivot/Pivot Kraken 1",
                                         "Pivot/Pivot Kraken 2",
                                         "Pivot/Pivot Kraken 3"
-                                    ]
+                                    ],
+                                    "names": ["Kraken X60"]
                                 },
                                 {
                                     "name": "Chain",
@@ -105,7 +106,8 @@
                                     "parts": [
                                         "Base/Left Motor",
                                         "Base/Right Motor"
-                                    ]
+                                    ],
+                                    "names": ["Falcon 500"]
                                 },
                                 {
                                     "name": "Gears",
@@ -185,7 +187,8 @@
                                     "parts": [
                                         "Turning Arm/Left Arm Hub",
                                         "Turning Arm/Right Arm Hub"
-                                    ]
+                                    ],
+                                    "names": ["hub"]
                                 }
                             ],
                             "around": [
@@ -297,7 +300,8 @@
                     "labels": [
                         {
                             "name": "Hex shaft",
-                            "parts": ["Base/Cross Shaft"]
+                            "parts": ["Base/Cross Shaft"],
+                            "names": ["shaft"]
                         },
                         {
                             "name": "Gears",
@@ -375,7 +379,8 @@
                                 "Pivot/Pivot Axle Washer 1",
                                 "Pivot/Pivot Axle Washer 2",
                                 "Pivot/Locknut 9"
-                            ]
+                            ],
+                            "names": ["bolt"]
                         }
                     ],
                     "around": ["Pivot", "Kickstand", "Arm/Outer Stage"],
@@ -471,7 +476,8 @@
                                 "Pivot/16t Gear",
                                 "Pivot/60t Gear 2",
                                 "Pivot/Left 36t Gear"
-                            ]
+                            ],
+                            "names": ["pinion"]
                         },
                         {
                             "name": "Sprockets",
@@ -671,7 +677,8 @@
                                 "Pivot/Right Outer Swing Plate",
                                 "Pivot/Right Inner Swing Plate",
                                 "Pivot/Right Swing Block"
-                            ]
+                            ],
+                            "names": ["plate"]
                         },
                         {
                             "name": "Blocks that push them",
