@@ -19,8 +19,10 @@ import {
     type Article,
     type ArticleAlert,
     type ArticleExample,
+    type ArticleLabel,
     type ArticleLink,
     articlePath,
+    INTRO_ID,
     LESSON_IDS,
     type ArticleSection,
     type ArticleWay
@@ -51,11 +53,15 @@ import { useArticleComments } from "../use-article-comments";
 import {
     ArticleComments,
     type ArticleQuote,
-    INTRO_ID,
     QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
-import { ArticleWords, SectionMentions } from "./article-words";
+import {
+    ArticleWords,
+    PointingProvider,
+    SectionMentions
+} from "./article-words";
+import { WikiLink } from "./wiki-link";
 import { ExampleModel } from "./example-model";
 import { VerdictFrame } from "./verdict-frame";
 import { RobotThumbnail } from "./robot-thumbnail";
@@ -239,13 +245,13 @@ function RobotsShown(props: ArticlePageProps): ReactNode {
                     <Group key={id} gap="sm" wrap="nowrap">
                         <RobotThumbnail topic={id} />
                         <Stack gap={0}>
-                            <AppLink
+                            <WikiLink
                                 href={
                                     own ? articlePath(own.topic) : modelPath(id)
                                 }
                             >
                                 {name}
-                            </AppLink>
+                            </WikiLink>
                             <RobotLines record={record} />
                         </Stack>
                     </Group>
@@ -325,11 +331,16 @@ interface WaysProps {
 /** What there is to choose from, a section each. */
 function Ways(props: WaysProps): ReactNode {
     const { ways, onComment } = props;
-    return ways.map(({ title, goodFor, costs, examples }) => (
+    return ways.map(({ title, text, goodFor, costs, examples }) => (
         <Stack key={title} gap="sm">
-            <Title order={4}>{title}</Title>
-            <WayPoint name={m.asterArticlePros()}>{goodFor}</WayPoint>
-            <WayPoint name={m.asterArticleCons()}>{costs}</WayPoint>
+            <Title order={4}>
+                <ArticleWords>{title}</ArticleWords>
+            </Title>
+            {text && <ArticleWords>{text}</ArticleWords>}
+            {goodFor && (
+                <WayPoint name={m.asterArticlePros()}>{goodFor}</WayPoint>
+            )}
+            {costs && <WayPoint name={m.asterArticleCons()}>{costs}</WayPoint>}
             {examples && <Examples examples={examples} onComment={onComment} />}
         </Stack>
     ));
@@ -447,6 +458,11 @@ function Example(props: ExampleProps): ReactNode {
         links = []
     } = props.example;
     const { onComment } = props;
+    const [pointed, setPointed] = useState<ArticleLabel>();
+    const pointing = useMemo(
+        () => labels && { labels, pointed, onPoint: setPointed },
+        [labels, pointed]
+    );
     const choices = heldIn(props.example);
     /** One is drawn at a time, or none. */
     const [heldName, setHeldName] = useState(choices[0]?.name ?? "");
@@ -475,6 +491,8 @@ function Example(props: ExampleProps): ReactNode {
                     <ExampleModel
                         {...shown}
                         labels={labels}
+                        pointed={pointed}
+                        onPoint={setPointed}
                         around={around}
                         faint={faint}
                         held={held?.parts}
@@ -499,7 +517,9 @@ function Example(props: ExampleProps): ReactNode {
                         <CommentButton onComment={() => onComment(title)} />
                     )}
                 </Group>
-                <ArticleWords>{text}</ArticleWords>
+                <PointingProvider value={pointing}>
+                    <ArticleWords>{text}</ArticleWords>
+                </PointingProvider>
                 {robot && (
                     <Button
                         variant="default"

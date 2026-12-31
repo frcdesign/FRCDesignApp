@@ -1965,6 +1965,39 @@ describe("a view of some of it", () => {
         expect(drawn("real", false).tints!.size).toBe(0);
     });
 
+    it("is an example on a robot with what's near its parts, unless that covers them", () => {
+        const at = (x: number, y: number, z: number) => ({
+            start: [1, 0, 0, 0, 1, 0, 0, 0, 1, x, y, z]
+        });
+        const [part] = rigged.parts;
+        const scene = {
+            ...rigged,
+            poses: ["start"],
+            models: [
+                {
+                    ...rigged.models[0],
+                    bounds: [
+                        [-0.05, -0.05, -0.05],
+                        [0.05, 0.05, 0.05]
+                    ]
+                }
+            ],
+            parts: [
+                { ...part, id: "Pulley", model: 0, placed: at(0, 0, 0) },
+                { ...part, id: "Before", model: 0, placed: at(0.1, 0, 0) },
+                { ...part, id: "Behind", model: 0, placed: at(-0.1, 0, 0) },
+                { ...part, id: "Far", model: 0, placed: at(-2, 0, 0) }
+            ]
+        } as unknown as AssemblyScene;
+        const example = { parts: ["Pulley"], from: [1, 0, 0] as Vec3 };
+        const hidden = (isOnRobot: boolean) => [
+            ...focusOnExample(scene, { ...example, isOnRobot }, String).shown
+                .hidden
+        ];
+        expect(hidden(true)).toEqual(["Before", "Far"]);
+        expect(hidden(false)).toEqual(["Before", "Behind", "Far"]);
+    });
+
     it("is an article's plates from square on, with all of them in the picture", () => {
         const [plate] = rigged.parts;
         const shape = { thickness: 6, normal: [0, 0, 1], area: 1, cutAway: 0 };

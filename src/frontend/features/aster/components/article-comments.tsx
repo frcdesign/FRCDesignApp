@@ -19,7 +19,10 @@ import {
     useRef,
     useState
 } from "react";
-import type { Article } from "../../../../../skill/src/assembly/articles.ts";
+import {
+    type Article,
+    INTRO_ID
+} from "../../../../../skill/src/assembly/articles.ts";
 import {
     COMMENT_TYPES,
     type CommentType,
@@ -47,9 +50,6 @@ import {
 } from "../article-words";
 import type { ArticleCommentStore } from "../use-article-comments";
 import styles from "./article-comments.module.css";
-
-/** What comes before an article's sections, which can be commented on as they are. */
-export const INTRO_ID = "intro";
 
 const HIGHLIGHT = "article-quote";
 /** How long to hold a sentence, and how far a finger may slip. */
