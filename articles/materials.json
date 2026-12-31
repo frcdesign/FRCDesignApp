@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Choosing a material",
     "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether it has to be stiff, survive hits or be light, and it can rarely be all three.",
     "sections": [
@@ -101,7 +101,17 @@
                         "robot": "2910-2025",
                         "file": "Climber.assembly.json",
                         "parts": ["Left Side Plate", "Right Side Plate"]
-                    }
+                    },
+                    "around": [
+                        "Bracket Tube",
+                        "Front Bracket",
+                        "Rear Bracket",
+                        "Left Swing Arm",
+                        "Right Swing Arm",
+                        "Swing Arm Cap",
+                        "Left Climber Wheel",
+                        "Right Climber Wheel"
+                    ]
                 }
             ]
         },
@@ -139,7 +149,15 @@
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
                         "parts": ["Brass Front Rail"]
-                    }
+                    },
+                    "around": [
+                        "Belly Pan",
+                        "Left Inner Rail",
+                        "Right Inner Rail",
+                        "Left Side Rail",
+                        "Right Side Rail",
+                        "Back Rail"
+                    ]
                 }
             ]
         }

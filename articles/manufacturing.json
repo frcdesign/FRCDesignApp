@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Designing parts you can make",
     "intro": "A part isn't finished when it looks right in CAD. Someone has to make it, often late and in a hurry, so the best design is one your team can make well with the tools it has.",
     "sections": [
@@ -57,7 +57,12 @@
                             "Inner Stage/Rear Bearing Block",
                             "Outer Stage/Pivot Axle"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Middle Stage/Middle Tube",
+                        "Inner Stage/Inner Tube",
+                        "Outer Stage/Pivot Sprocket"
+                    ]
                 }
             ]
         },
@@ -91,6 +96,24 @@
                             "Right Inner Gearbox Plate",
                             "Left Outer Gearbox Plate",
                             "Right Outer Gearbox Plate"
+                        ]
+                    },
+                    "around": [
+                        "Left Rear Tower Tube",
+                        "Left Front Tower Tube",
+                        "Right Rear Tower Tube",
+                        "Right Front Tower Tube",
+                        "Front Cross Shaft"
+                    ],
+                    "held": {
+                        "name": "motors",
+                        "parts": [
+                            "Extension Kraken 1",
+                            "Extension Kraken 2",
+                            "Extension Kraken 3",
+                            "Pivot Kraken 1",
+                            "Pivot Kraken 2",
+                            "Pivot Kraken 3"
                         ]
                     }
                 }
@@ -146,6 +169,26 @@
                         "robot": "2910-2025",
                         "file": "Arm Inner Stage.assembly.json",
                         "parts": ["Rear Bearing Block"]
+                    },
+                    "around": ["Inner Tube"],
+                    "held": {
+                        "name": "bearings and shims",
+                        "parts": [
+                            "Bearing 3",
+                            "Bearing 4",
+                            "Bearing 5",
+                            "Bearing 6",
+                            "Bearing 7",
+                            "Bearing 8",
+                            "Shim 1",
+                            "Shim 2",
+                            "Shim 3",
+                            "Shim 4",
+                            "Shim 5",
+                            "Shim 6",
+                            "Shim 7",
+                            "Shim 8"
+                        ]
                     }
                 },
                 {
@@ -158,6 +201,20 @@
                             "Pivot Gear Shaft",
                             "Encoder Gear Shaft",
                             "Encoder Gear Shaft 2"
+                        ]
+                    },
+                    "around": ["Back Plate"],
+                    "held": {
+                        "name": "gears and encoder",
+                        "parts": [
+                            "20t Gear",
+                            "Front 60t Gear",
+                            "Back 60t Gear",
+                            "Lower 18t Gear",
+                            "Upper 18t Gear",
+                            "Front 36t Gear",
+                            "Back 36t Gear",
+                            "Arm Encoder"
                         ]
                     }
                 }
@@ -187,7 +244,8 @@
                             "Lower Left Cross Tube Gusset",
                             "Lower Right Cross Tube Gusset"
                         ]
-                    }
+                    },
+                    "around": ["Cross Tube", "Left Rail", "Right Rail"]
                 },
                 {
                     "title": "FRC 2910, 2025: the same foot on both sides",
@@ -201,7 +259,8 @@
                             "Right Rear Foot Plate 1",
                             "Right Rear Foot Plate 2"
                         ]
-                    }
+                    },
+                    "around": ["Left Rear Tower Tube", "Right Rear Tower Tube"]
                 }
             ]
         },
