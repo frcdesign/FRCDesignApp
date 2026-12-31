@@ -1,0 +1,680 @@
+{
+    "format": 1,
+    "name": "Braces",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Foot Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [-7.0, 13, 2.75],
+            "zAxis": [0, 1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Upper Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [-7.0, 2, 34.25],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Foot Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [-7.0, 12.255, 2.75],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Upper Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [-7.0, 2.745, 34.25],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Brace": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 30.0,
+            "firstHole": 0.5,
+            "at": [-7.0, 12.4499, 4.0903],
+            "xAxis": [0.0, -0.2778, 0.9606],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Brace Lower End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-7.4325, 12.4499, 4.0903],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0.0, -0.2778, 0.9606]
+        },
+        "Left Brace Upper End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-7.4325, 4.1167, 32.9097],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0.0, 0.2778, -0.9606]
+        },
+        "Left Brace Left Foot Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-7.625, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [12.5, 2.25],
+                        [12.5, 3.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [12.311, 4.5706],
+                        [12.0332, 5.5313]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Brace Left Upper Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-7.625, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [2.5, 33.75],
+                        [2.5, 34.75]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [4.2556, 32.4294],
+                        [4.5334, 31.4687]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Brace Right Foot Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-6.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [12.5, 2.25],
+                        [12.5, 3.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [12.311, 4.5706],
+                        [12.0332, 5.5313]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Brace Right Upper Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-6.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [2.5, 33.75],
+                        [2.5, 34.75]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [4.2556, 32.4294],
+                        [4.5334, 31.4687]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Foot Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [7.0, 13, 2.75],
+            "zAxis": [0, 1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Upper Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [7.0, 2, 34.25],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Foot Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [7.0, 12.255, 2.75],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Upper Sleeve": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.745,
+            "at": [7.0, 2.745, 34.25],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-0.5, -1],
+                [0.5, -1],
+                [0.5, 1],
+                [-0.5, 1]
+            ],
+            "corner": 0.06,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.4375, -0.9375],
+                        [0.4375, -0.9375],
+                        [0.4375, 0.9375],
+                        [-0.4375, 0.9375]
+                    ],
+                    "corner": 0.05
+                }
+            ],
+            "drilled": {
+                "screws": {
+                    "at": [
+                        [0.5, -0.5, 0.245],
+                        [0.5, 0.5, 0.245]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 1,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Brace": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 30.0,
+            "firstHole": 0.5,
+            "at": [7.0, 12.4499, 4.0903],
+            "xAxis": [0.0, -0.2778, 0.9606],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Brace Lower End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [6.5675, 12.4499, 4.0903],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0.0, -0.2778, 0.9606]
+        },
+        "Right Brace Upper End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.8, -0.4325],
+                [1.8, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [6.5675, 4.1167, 32.9097],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0.0, 0.2778, -0.9606]
+        },
+        "Right Brace Left Foot Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [6.375, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [12.5, 2.25],
+                        [12.5, 3.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [12.311, 4.5706],
+                        [12.0332, 5.5313]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Brace Left Upper Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [6.375, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [2.5, 33.75],
+                        [2.5, 34.75]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [4.2556, 32.4294],
+                        [4.5334, 31.4687]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Brace Right Foot Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [7.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [12.5, 2.25],
+                        [12.5, 3.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [12.311, 4.5706],
+                        [12.0332, 5.5313]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Brace Right Upper Gusset": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [7.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "plug": {
+                    "at": [
+                        [2.5, 33.75],
+                        [2.5, 34.75]
+                    ],
+                    "diameter": 0.201
+                },
+                "brace": {
+                    "at": [
+                        [4.2556, 32.4294],
+                        [4.5334, 31.4687]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Upper Plug Lower Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "at": [-7.0, 0, 33.75],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Upper Plug Upper Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "at": [-7.0, 0, 34.75],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Upper Plug Lower Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "at": [7.0, 0, 33.75],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Upper Plug Upper Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "at": [7.0, 0, 34.75],
+            "zAxis": [0, -1, 0]
+        },
+        "Gusset Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": [
+                "Left Brace Left Foot Gusset.plug.back",
+                "Left Brace Right Foot Gusset.plug",
+                "Left Brace Left Upper Gusset.plug.back",
+                "Left Brace Right Upper Gusset.plug",
+                "Right Brace Left Foot Gusset.plug.back",
+                "Right Brace Right Foot Gusset.plug",
+                "Right Brace Left Upper Gusset.plug.back",
+                "Right Brace Right Upper Gusset.plug"
+            ]
+        },
+        "Brace Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Left Brace Left Foot Gusset.brace.back",
+                "Left Brace Left Upper Gusset.brace.back",
+                "Right Brace Right Foot Gusset.brace",
+                "Right Brace Right Upper Gusset.brace"
+            ]
+        },
+        "Brace Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Brace Right Foot Gusset.brace",
+                "Left Brace Right Upper Gusset.brace",
+                "Right Brace Left Foot Gusset.brace.back",
+                "Right Brace Left Upper Gusset.brace.back"
+            ]
+        },
+        "Lower Foot Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": ["Left Foot Plug", "Right Foot Plug"],
+            "at": [-0.5, 0, 1]
+        },
+        "Upper Foot Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": ["Left Foot Plug", "Right Foot Plug"],
+            "at": [0.5, 0, 1]
+        }
+    }
+}

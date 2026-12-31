@@ -1,0 +1,183 @@
+{
+    "format": 1,
+    "name": "Top Pulleys",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Plate": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    [
+                        "legs#1",
+                        [-5.3645, 0, 0.3505],
+                        "pulleys",
+                        [5.3645, 0, 0.3505],
+                        "legs#4"
+                    ],
+                    ["legs#1", "legs#2", "legs#3"],
+                    ["legs#4", "legs#5", "legs#6"]
+                ]
+            },
+            "holes": {
+                "legs": {
+                    "at": [
+                        [-5.495, 0],
+                        [-5.495, -1],
+                        [-5.495, -2],
+                        [5.495, 0],
+                        [5.495, -1],
+                        [5.495, -2]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.12
+                },
+                "pulleys": {
+                    "at": [
+                        [-4.25, 0],
+                        [-2.75, 0],
+                        [2.75, 0],
+                        [4.25, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, -0.125, 0],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0]
+        },
+        "Front Plate": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    [
+                        "legs#1",
+                        [-5.3645, 0, 0.3505],
+                        "pulleys",
+                        [5.3645, 0, 0.3505],
+                        "legs#4"
+                    ],
+                    ["legs#1", "legs#2", "legs#3"],
+                    ["legs#4", "legs#5", "legs#6"]
+                ]
+            },
+            "holes": {
+                "legs": {
+                    "at": [
+                        [-5.495, 0],
+                        [-5.495, -1],
+                        [-5.495, -2],
+                        [5.495, 0],
+                        [5.495, -1],
+                        [5.495, -2]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.12
+                },
+                "pulleys": {
+                    "at": [
+                        [-4.25, 0],
+                        [-2.75, 0],
+                        [2.75, 0],
+                        [4.25, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 2, 0],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0]
+        },
+        "Left Pulley Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY_BRACKET"
+            },
+            "at": [-3.5, -0.125, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Pulley": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY"
+            },
+            "on": "Left Pulley Bracket.axle"
+        },
+        "Left Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Left Pulley Bracket.axleHoles#1"
+        },
+        "Left Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Left Pulley Bracket.axleHoles#2"
+        },
+        "Right Pulley Bracket": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY_BRACKET"
+            },
+            "at": [3.5, -0.125, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Pulley": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "PULLEY"
+            },
+            "on": "Right Pulley Bracket.axle"
+        },
+        "Right Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": "Right Pulley Bracket.axleHoles#2"
+        },
+        "Right Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "THIN_NYLOCK"
+            },
+            "on": "Right Pulley Bracket.axleHoles#1"
+        },
+        "Bracket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": "Front Plate.pulleys"
+        }
+    }
+}
