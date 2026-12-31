@@ -35,7 +35,8 @@ The configuration only offers what's sold, so this shows only in the feature's o
 
 ## Parts
 
-Sizes are in inches, from The Thrifty Bot's 2024 elevator CAD, which each kit's page links.
+Sizes are in inches, from The Thrifty Bot's 2024 elevator CAD, which each kit's page links. WCP's belt in tube hardstop,
+WCP-2169, is its STEP file's, its black finish assumed.
 
 | Part number | Part | Size | Marked holes |
 | --- | --- | --- | --- |

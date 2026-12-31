@@ -113,9 +113,13 @@ export const CollarBore = new Enum("CollarBore", ["HEX_1_2", "HEX_3_8", "ROUND_1
 });
 export const CollarOutside = new Enum(
     "CollarOutside",
-    ["OD_0_709", "OD_22MM", "OD_7_8", "OD_1", "OD_1_1", "OD_1_1_8", "OD_1_1_4", "OD_1_3_8", "OD_1_7_8", "OD_2", "OD_2_1_2", "OD_2_5_8"],
+    ["OD_0_52", "OD_0_55", "OD_0_709", "OD_0_84", "OD_0_87", "OD_22MM", "OD_7_8", "OD_1", "OD_1_1", "OD_1_1_8", "OD_1_1_4", "OD_1_3_8", "OD_1_7_8", "OD_2", "OD_2_1_2", "OD_2_5_8"],
     {
+        OD_0_52: "0.52 in",
+        OD_0_55: "0.55 in",
         OD_0_709: "0.709 in",
+        OD_0_84: "0.84 in",
+        OD_0_87: "0.87 in",
         OD_22MM: "22 mm",
         OD_7_8: "7/8 in",
         OD_1: "1 in",
@@ -129,10 +133,11 @@ export const CollarOutside = new Enum(
         OD_2_5_8: "2-5/8 in"
     }
 );
-export const CollarType = new Enum("CollarType", ["ONE_PIECE", "SPLIT", "BALANCED"], {
+export const CollarType = new Enum("CollarType", ["ONE_PIECE", "SPLIT", "BALANCED", "SET_SCREW"], {
     ONE_PIECE: "One piece",
     SPLIT: "Split",
-    BALANCED: "Balanced split"
+    BALANCED: "Balanced split",
+    SET_SCREW: "Set screw"
 });
 export const SpacerBore = new Enum("SpacerBore", ["HEX_1_2", "HEX_3_8", "ROUND_8MM", "SPLINE_XS", "MAX_SPLINE", "HXL"], {
     HEX_1_2: "1/2 in hex",
@@ -795,6 +800,7 @@ const PRINT_INSERTS = table([
 const CLAMPING_SCREWS = {
     "#4-40": { diameter: 0.112, headHeight: 0.112, key: 3 / 32, tapped: 0.089 },
     M3: { diameter: 3 / 25.4, headHeight: 3 / 25.4, key: 2.5 / 25.4, tapped: 2.5 / 25.4 },
+    "#6-32": { diameter: 0.138, headHeight: 0.138, key: 7 / 64, tapped: 0.107 },
     "#8-32": { diameter: 0.164, headHeight: 0.164, key: 9 / 64, tapped: 0.136 },
     "#10-32": { diameter: 0.19, headHeight: 0.19, key: 5 / 32, tapped: 0.159 }
 };
@@ -893,7 +899,7 @@ function collar(
     ];
 }
 /** A screw's volume in the vendors' STEP files, in cubic inches. */
-const COLLAR_SCREW_VOLUMES: Record<keyof typeof CLAMPING_SCREWS, number> = { "#4-40": 0.0051, M3: 0.0085, "#8-32": 0.0147, "#10-32": 0.0263 };
+const COLLAR_SCREW_VOLUMES: Record<keyof typeof CLAMPING_SCREWS, number> = { "#4-40": 0.0051, M3: 0.0085, "#6-32": 0.0087, "#8-32": 0.0147, "#10-32": 0.0263 };
 
 // WCP's with a #4-40 screw, 1/4 in wide
 const WCP_COLLAR = { width: 0.25, gap: 0.0394, chamfer: 0.02 };
@@ -957,6 +963,44 @@ const REV_MAX_SPLINE_HOLES: Holes[] = [
     { circle: Math.sqrt(5), angles: [63.435, 116.565, 243.435, 296.565], tapped: false }
 ];
 
+// SWYFT's: its 1/2 in round one, its two 3/8 in ones, and its light ones, wider around their screw
+const SWYFT_COLLAR: CollarShape = {
+    outside: 1.125,
+    width: 0.4,
+    gap: 0.09,
+    gapEnd: 0.385,
+    bore: 0.5,
+    chamfer: 0.009,
+    screw: { size: "#8-32", length: 0.5, x: 0.403, seat: 0.235, pocket: 0.33 }
+};
+const SWYFT_SMALL: CollarShape = {
+    ...SWYFT_COLLAR,
+    outside: 0.87,
+    width: 0.34,
+    gapEnd: 0.295,
+    bore: 0.375,
+    screw: { size: "#6-32", length: 0.375, x: 0.307, seat: 0.185, pocket: 0.28 }
+};
+const SWYFT_LIGHT = { width: 6 / 25.4, gap: 0.04 };
+const swyftLightScrew = (x: number, seat: number) => ({ size: "M3", length: 8 / 25.4, x, seat, pocket: 5.75 / 25.4 }) as const;
+/** Two M4 screws, 4 mm long, 90 degrees apart, against an 8 mm shaft. */
+const swyftSetScrewCollar: Part = {
+    partNumber: "SR-COLLAR-8mm-SETSCREW",
+    name: "8mm Round Set Screw Shaft Collar",
+    material: "ALUMINUM",
+    dimensions: {
+        outside: 0.5472,
+        width: 0.315,
+        bore: 0.315,
+        chamfer: 0.02,
+        setScrewDiameter: 4 / 25.4,
+        setScrewStart: 0.159,
+        setScrewLength: 4 / 25.4,
+        setScrewKey: 2 / 25.4
+    },
+    mass: (0.0419 * 2.7 + 2 * 0.0024 * 7.85) * 25.4 ** 3 * 1e-3
+};
+
 const COLLARS = table([
     collar(["WCP", "HEX_1_2", "OD_1", "ONE_PIECE"], "WCP-0799", undefined, 0.1254, { ...WCP_COLLAR, outside: 1, bore: 0.51, gapEnd: 0.375, screw: wcpScrew(0.377) }),
     collar(["WCP", "HEX_1_2", "OD_1", "SPLIT"], "WCP-0071", undefined, 0.1249, { ...WCP_COLLAR, outside: 1, bore: 0.51, screw: wcpScrew(0.377) }),
@@ -1011,7 +1055,38 @@ const COLLARS = table([
         screw: { size: "M3", length: 10 / 25.4, x: 0.778, seat: 0.189, pocket: 0.226 }
     }),
     collar(["THRIFTYBOT", "HEX_1_2", "OD_1_1_8", "SPLIT"], "TTB-0002", undefined, 0.2518, THRIFTY_COLLAR, { boreTurned: true }),
-    collar(["THRIFTYBOT", "HEX_1_2", "OD_1_1_8", "BALANCED"], "TTB-0013", undefined, 0.2518, THRIFTY_COLLAR, { boreTurned: true })
+    collar(["THRIFTYBOT", "HEX_1_2", "OD_1_1_8", "BALANCED"], "TTB-0013", undefined, 0.2518, THRIFTY_COLLAR, { boreTurned: true }),
+    collar(["SWYFT", "HEX_1_2", "OD_1_3_8", "BALANCED"], "SR-HUB-01", "High Strength", 0.3524, {
+        outside: 1.378,
+        width: 0.4,
+        gap: 0.04,
+        bore: 0.51,
+        screw: { size: "#10-32", length: 0.5, x: 0.469, seat: 0.11, pocket: 0.34 }
+    }, {
+        boreTurned: true,
+        holes: [
+            { circle: 1, angles: [90, 270], tapped: true },
+            { circle: Math.sqrt(1.25), angles: [63.435, 116.565, 243.435, 296.565], tapped: true }
+        ]
+    }),
+    collar(["SWYFT", "HEX_1_2", "OD_0_84", "ONE_PIECE"], "SR-HUB-03", "Ultra Light", 0.0818, {
+        ...SWYFT_LIGHT,
+        outside: 0.8412,
+        gapEnd: 0.3025,
+        bore: 0.505,
+        screw: swyftLightScrew(0.3775, 0.2169)
+    }, { boreTurned: true, dimensions: { screwHeadOutside: 5.5 / 25.4, earStart: 0.307, earHeight: 0.592, earEnd: 0.4907, earEndHeight: 0.42 } }),
+    collar(["SWYFT", "HEX_3_8", "OD_0_87", "ONE_PIECE"], "SHC-0005", undefined, 0.1378, { ...SWYFT_SMALL, screw: { ...SWYFT_SMALL.screw, x: 0.31 } }, { boreTurned: true }),
+    collar(["SWYFT", "ROUND_1_2", "OD_1_1_8", "ONE_PIECE"], "SHC-0003", undefined, 0.2787, SWYFT_COLLAR),
+    collar(["SWYFT", "ROUND_3_8", "OD_0_87", "ONE_PIECE"], "SHC-0004", undefined, 0.1421, SWYFT_SMALL),
+    collar(["SWYFT", "SPLINE_XS", "OD_0_52", "ONE_PIECE"], "SR-COLLAR-HEXSPLINE-CLAMP-01", undefined, 0.0392, {
+        ...SWYFT_LIGHT,
+        width: 6.5 / 25.4,
+        outside: 0.5217,
+        gapEnd: 0.19,
+        screw: swyftLightScrew(0.2648, 0.0987)
+    }, { dimensions: { screwHeadOutside: 5.5 / 25.4, earStart: 0.312, earHeight: 0.438, earEnd: 0.3905, earEndHeight: 0.18, row: 0.25 / 25.4, lipDiameter: 10 / 25.4, lipHeight: 0.5 / 25.4 } }),
+    [["SWYFT", "ROUND_8MM", "OD_0_55", "SET_SCREW"], swyftSetScrewCollar]
 ]);
 
 const SPACER_WIDTHS: Record<string, [string, number]> = {

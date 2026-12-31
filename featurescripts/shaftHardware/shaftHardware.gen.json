@@ -1045,6 +1045,85 @@
           "partNumber": "TTB-0013",
           "material": "Aluminum - 6061",
           "url": "https://www.thethriftybot.com/products/qty-5-balanced-1-2-inch-hex-bore-split-clamping-collar"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "bore": "HEX_1_2",
+            "outside": "OD_1_3_8"
+          },
+          "name": "1/2\" Hex Clamping Shaft Collar (High Strength, Split, Balanced)",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-HUB-01",
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/shaft-collars"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "bore": "HEX_1_2",
+            "outside": "OD_0_84"
+          },
+          "name": "1/2\" Hex Clamping Shaft Collar (Ultra Light)",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-HUB-03",
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/shaft-collars"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "bore": "HEX_3_8"
+          },
+          "name": "3/8\" Hex Clamping Shaft Collar",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SHC-0005",
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/shaft-collars"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "bore": "ROUND_1_2"
+          },
+          "name": "1/2\" Round Clamping Shaft Collar",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SHC-0003",
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/shaft-collars"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "bore": "ROUND_3_8"
+          },
+          "name": "3/8\" Round Clamping Shaft Collar",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SHC-0004",
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/shaft-collars"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "bore": "SPLINE_XS"
+          },
+          "name": "8mm SplineXS Clamping Shaft Collar",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-COLLAR-HEXSPLINE-CLAMP-01",
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/shaft-collars"
+        },
+        {
+          "values": {
+            "vendor": "SWYFT",
+            "bore": "ROUND_8MM"
+          },
+          "name": "8mm Round Set Screw Shaft Collar",
+          "vendor": "SWYFT Robotics",
+          "partNumber": "SR-COLLAR-8mm-SETSCREW",
+          "material": "Aluminum - 6061",
+          "url": "https://swyftrobotics.com/structure/shaft-collars"
         }
       ]
     },

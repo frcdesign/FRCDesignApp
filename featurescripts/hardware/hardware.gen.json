@@ -225,7 +225,8 @@
             "type": "HEAT_SET"
           },
           "locked": {
-            "thread": "NO_10_32"
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
           },
           "name": "#10-32 x 3/8 in Heat Set Insert",
           "vendor": "West Coast Products",
@@ -240,7 +241,8 @@
             "type": "EXPAND_FRONT"
           },
           "locked": {
-            "thread": "NO_10_32"
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
           },
           "name": "#10-32 x 3/8 in Front Side Screw to Expand Insert",
           "vendor": "West Coast Products",
@@ -254,7 +256,8 @@
             "type": "EXPAND_BACK"
           },
           "locked": {
-            "thread": "NO_10_32"
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
           },
           "name": "#10-32 x 3/8 in Back Side Screw to Expand Insert",
           "vendor": "West Coast Products",
@@ -268,6 +271,9 @@
             "type": "RIVET_NUT",
             "thread": "NO_10_32"
           },
+          "locked": {
+            "length": "IN_0_61"
+          },
           "name": "#10-32 Rivet Nut (0.020 to 0.165 in grip)",
           "vendor": "West Coast Products",
           "partNumber": "WCP-0305",
@@ -279,6 +285,9 @@
             "vendor": "WCP",
             "type": "RIVET_NUT",
             "thread": "QUARTER_20"
+          },
+          "locked": {
+            "length": "IN_0_61"
           },
           "name": "1/4-20 Rivet Nut (0.020 to 0.165 in grip)",
           "vendor": "West Coast Products",
@@ -292,13 +301,206 @@
           },
           "locked": {
             "type": "EXPAND_FRONT",
-            "thread": "NO_10_32"
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
           },
           "name": "#10-32 x 3/8 in Front Side Screw to Expand Insert",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0074",
           "url": "https://www.thethriftybot.com/products/qty-25-10-32-brass-flanged-screw-to-expand-inserts-for-plastic",
           "material": "Brass"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_10_32",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#10-32 x 1/4 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A340",
+          "url": "https://www.mcmaster.com/94459A340/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_10_32",
+            "length": "IN_0_31"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#10-32 x 0.31 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A350",
+          "url": "https://www.mcmaster.com/94459A350/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_10_32",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#10-32 x 3/8 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A360",
+          "url": "https://www.mcmaster.com/94459A360/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "QUARTER_20",
+            "length": "IN_0_312"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "1/4-20 x 0.312 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A370",
+          "url": "https://www.mcmaster.com/94459A370/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "QUARTER_20",
+            "length": "IN_0_375"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "1/4-20 x 3/8 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A380",
+          "url": "https://www.mcmaster.com/94459A380/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "QUARTER_20",
+            "length": "IN_0_5"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "1/4-20 x 1/2 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A390",
+          "url": "https://www.mcmaster.com/94459A390/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_4_40",
+            "length": "IN_0_135"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#4-40 x 0.135 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A250",
+          "url": "https://www.mcmaster.com/94459A250/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_4_40",
+            "length": "IN_0_17"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#4-40 x 0.17 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A260",
+          "url": "https://www.mcmaster.com/94459A260/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_4_40",
+            "length": "IN_0_226"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#4-40 x 0.226 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A270",
+          "url": "https://www.mcmaster.com/94459A270/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_8_32",
+            "length": "IN_0_185"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#8-32 x 0.185 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A310",
+          "url": "https://www.mcmaster.com/94459A310/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_8_32",
+            "length": "IN_0_25"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#8-32 x 1/4 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A320",
+          "url": "https://www.mcmaster.com/94459A320/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
+        },
+        {
+          "values": {
+            "vendor": "MCMASTER",
+            "thread": "NO_8_32",
+            "length": "IN_0_321"
+          },
+          "locked": {
+            "type": "HEAT_SET"
+          },
+          "name": "#8-32 x 0.321 in Heat Set Insert",
+          "vendor": "McMaster-Carr",
+          "partNumber": "94459A330",
+          "url": "https://www.mcmaster.com/94459A330/",
+          "material": "Brass",
+          "topMateConnector": "mateConnector"
         }
       ]
     },

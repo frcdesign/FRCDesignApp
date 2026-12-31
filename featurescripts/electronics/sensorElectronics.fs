@@ -184,3 +184,72 @@ export const buildBreakBeamReceiver3 = function(context is Context, id is Id)
     {
         buildBreakBeam(context, id, 3, 11.5, RECEIVER);
     };
+
+/** WCP's magnets for encoders, up along Z from the origin, their sizes from their names. */
+export const buildLongEncoderMagnet = function(context is Context, id is Id)
+    {
+        buildMagnet(context, id, 6.35, 12.7, 0);
+    };
+
+export const buildFlatEncoderMagnet = function(context is Context, id is Id)
+    {
+        buildMagnet(context, id, 6, 2.5, 0);
+    };
+
+export const buildRingEncoderMagnet = function(context is Context, id is Id)
+    {
+        buildMagnet(context, id, 12.7, 5, 3.175);
+    };
+
+function buildMagnet(context is Context, id is Id, diameter is number, height is number, bore is number)
+{
+    const edge = 0.127;
+    const outside = diameter / 2;
+    buildPiece(context, id + "magnet", STEEL_GRAY, [[turned([0, 0, 0], Z_DIRECTION, [
+                        [bore / 2, 0], [outside - edge, 0], [outside, edge], [outside, height - edge], [outside - edge, height], [bore / 2, height]
+                    ])]], millimeter);
+}
+
+/** A 38 mm square USB camera board with an M12 lens, from FRCDesignLib's CAD: the back of its board at the origin, looking up. */
+export const buildUsbCamera38 = function(context is Context, id is Id)
+    {
+        // Its parts leave room round the four screws nearer its middle
+        const populated = half =>
+        {
+            const room = 2.78;
+            const reach = 14 - sqrt(room ^ 2 - (half - 14) ^ 2);
+            const inner = 14 - room / sqrt(2);
+            return [
+                    [half, -reach], [half, reach], [reach, half, inner, inner],
+                    [-reach, half], [-half, reach, -inner, inner],
+                    [-half, -reach], [-reach, -half, -inner, -inner],
+                    [reach, -half], [half, -reach, inner, -inner]
+                ];
+        };
+        var cuts = [];
+        for (var x in [-1, 1])
+        {
+            for (var y in [-1, 1])
+            {
+                cuts = concatenateArrays([cuts, [circle([17 * x, 17 * y], 2.6), slot([7.5 * x, 16.5 * y], [16.6 * x, 16.5 * y], 1), slot([16.5 * x, 7.5 * y], [16.5 * x, 16.6 * y], 1)]]);
+            }
+            cuts = concatenateArrays([cuts, [slot([-3, 16.5 * x], [3, 16.5 * x], 1), slot([16.5 * x, -3], [16.5 * x, 3], 1)]]);
+        }
+        buildPiece(context, id + "board", BLACK, [
+                    [prism(Z_DIRECTION, 0, 1.6, [rectangle([-19, -19], [19, 19])])],
+                    mapArray(cuts, loop => prism(Z_DIRECTION, -1, 3, [loop]))
+                ], millimeter);
+        buildPiece(context, id + "parts", color(0.23, 0.24, 0.25), [[
+                    prism(Z_DIRECTION, 1.5, 3.1, [populated(15)]),
+                    prism(Z_DIRECTION, -1.5, 0.1, [populated(15.47)])
+                ]], millimeter);
+        buildPiece(context, id + "plug", WHITE, [[prism(Z_DIRECTION, -4.5, -1.4, [rectangle([-11, -15.4], [-3.3, -11.8])])]], millimeter);
+        buildPiece(context, id + "holder", BLACK, [[
+                    prism(Z_DIRECTION, 3, 5.6, [hull([[9, 0, 2], [-9, 0, 2]])]),
+                    prism(Z_DIRECTION, 2.9, 5.5, [rectangle([-6.65, -6.65], [6.65, 6.65])]),
+                    prism(Z_DIRECTION, 5, 11.6, [circle([0, 0], 14)]),
+                    prism(Z_DIRECTION, 11, 15.5, [circle([0, 0], 12)]),
+                    prism(Z_DIRECTION, 14.9, 19.1, [circle([0, 0], 14.02)])
+                ], [prism(Z_DIRECTION, 18.3, 20, [circle([0, 0], 10)])]], millimeter);
+        buildPiece(context, id + "lens", LENS, [[prism(Z_DIRECTION, 18, 18.6, [circle([0, 0], 9.9)])]], millimeter);
+    };

@@ -51,10 +51,9 @@ export const RJ45_DEPTH = 14;
 
 /**
  * An Ethernet jack, its latch toward -Y, its lights beside it, `height`
- * tall with what's past `RJ45_HEIGHT` on +Y. `activity` gives it its
- * second light.
+ * tall with what's past `RJ45_HEIGHT` on +Y. It has up to two `lights`.
  */
-export function buildRj45(context is Context, id is Id, at is CoordSystem, width is number, height is number, shell is Color, activity is boolean)
+export function buildRj45(context is Context, id is Id, at is CoordSystem, width is number, height is number, shell is Color, lights is number)
 {
     const x = width / 2;
     const y = height / 2;
@@ -72,8 +71,11 @@ export function buildRj45(context is Context, id is Id, at is CoordSystem, width
                 [prism(Z_DIRECTION, 1.6 - RJ45_DEPTH, 1, [mapArray(plug, point => [point[0] * 0.97, (point[1] - down) * 0.97 + down])])]], millimeter);
     const contacts = mapArray(range(0, 7), i => low((i - 3.5) * 1.02 - 0.2, 0, (i - 3.5) * 1.02 + 0.2, 4.5));
     buildPiece(context, id + "contacts", GOLD, [[prism(Z_DIRECTION, 1.5 - RJ45_DEPTH, -6, contacts)]], millimeter);
-    buildPiece(context, id + "link", STANDARD_COLORS[StandardColor.CAN_LOW], [[prism(Z_DIRECTION, -2, 0.1, [low(-7.3, -6.2, -4.3, -4)])]], millimeter);
-    if (activity)
+    if (lights > 0)
+    {
+        buildPiece(context, id + "link", STANDARD_COLORS[StandardColor.CAN_LOW], [[prism(Z_DIRECTION, -2, 0.1, [low(-7.3, -6.2, -4.3, -4)])]], millimeter);
+    }
+    if (lights > 1)
     {
         buildPiece(context, id + "activity", STANDARD_COLORS[StandardColor.STATUS_LIGHT], [[prism(Z_DIRECTION, -2, 0.1, [low(4.3, -6.2, 7.3, -4)])]], millimeter);
     }

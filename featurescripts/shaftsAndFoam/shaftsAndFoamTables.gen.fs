@@ -27,6 +27,20 @@ export enum OutputShaftLength
     IN_8
 }
 
+export enum LiveAxleVendor
+{
+    annotation { "Name" : "WCP" }
+    WCP
+}
+
+export enum LiveAxleLength
+{
+    annotation { "Name" : "1-1/4 in" }
+    IN_1_25,
+    annotation { "Name" : "3 in" }
+    IN_3
+}
+
 export enum BumperFoamVendor
 {
     annotation { "Name" : "ThriftyBot" }
@@ -48,6 +62,14 @@ export const OUTPUT_SHAFTS = {
             OutputShaftLength.IN_6 : { "length" : 6 * inch, "turned" : 0.4375 * inch, "name" : "6\" Long x 1/2\" Rounded Hex Shaft (1/2\" Round, 1/2\" Snapring Groove)", "vendor" : "West Coast Products", "partNumber" : "WCP-1505", "url" : "https://wcproducts.com/products/wcp-1505" },
             OutputShaftLength.IN_8 : { "length" : 8 * inch, "turned" : 0.4375 * inch, "name" : "8\" Long x 1/2\" Rounded Hex Shaft (1/2\" Round, 1/2\" Snapring Groove)", "vendor" : "West Coast Products", "partNumber" : "WCP-1506", "url" : "https://wcproducts.com/products/wcp-1506" }
         }
+    }
+};
+
+/** The live axle inserts each vendor sells, by the feature's parameters in order. */
+export const LIVE_AXLE_INSERTS = {
+    LiveAxleVendor.WCP : {
+        LiveAxleLength.IN_1_25 : { "length" : 1.4375 * inch, "name" : "1-1/4\" Long x 1/2\" Hex OD Live Axle Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-1397", "url" : "https://wcproducts.com/products/wcp-1397" },
+        LiveAxleLength.IN_3 : { "length" : 3.0625 * inch, "tapped" : 0.75 * inch, "name" : "3\" Long x 1/2\" Hex OD Live Axle Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-1396", "url" : "https://wcproducts.com/products/wcp-1396" }
     }
 };
 

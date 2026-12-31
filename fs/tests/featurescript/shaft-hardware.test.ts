@@ -170,16 +170,27 @@ const COLLARS: Record<string, [outside: number, width: number, gap: number, isSp
     "REV-21-3476": [1.875, 0.25, 0.0625, true, 0, 0.3],
     // Its bore's corners are on Y
     "TTB-0002": [1.125, 0.406, 0.0625, true, 0, 0.2802],
-    "TTB-0013": [1.125, 0.406, 0.0625, true, 0, 0.2802]
+    "TTB-0013": [1.125, 0.406, 0.0625, true, 0, 0.2802],
+    "SR-HUB-01": [1.378, 0.4, 0.04, true, 0, 0.4054],
+    "SHC-0003": [1.125, 0.4, 0.09, false, 0.5, 0.2943],
+    "SHC-0004": [0.87, 0.34, 0.09, false, 0.375, 0.1508],
+    "SHC-0005": [0.87, 0.34, 0.09, false, 0, 0.1465]
+};
+/** SWYFT's that aren't round: what they measure, and their volumes with their screws. */
+const SWYFT_COLLARS: Record<string, [size: [number, number, number], volume: number]> = {
+    "SR-HUB-03": [[0.9113, 0.8412, 0.2362], 0.0889],
+    "SR-COLLAR-HEXSPLINE-CLAMP-01": [[0.6514, 0.5217, 0.2559], 0.0463],
+    "SR-COLLAR-8mm-SETSCREW": [[0.5901, 0.5901, 0.315], 0.0467]
 };
 Object.assign(
     DRAWN,
     Object.fromEntries(
         Object.entries(COLLARS).map(([number, [outside, width, gap, isSplit, bore]]) => {
             const right = splitWidth(outside, gap) / 2;
-            return [number, [[isSplit ? 2 * right : outside / 2 + right, outside, width], bore, 0, number === "REV-21-2581" ? 6 : 0]];
+            return [number, [[isSplit ? 2 * right : outside / 2 + right, outside, width], bore, number === "SR-HUB-01" ? 6 : 0, number === "REV-21-2581" ? 6 : 0]];
         })
-    )
+    ),
+    Object.fromEntries(Object.entries(SWYFT_COLLARS).map(([number, [size]]) => [number, [size, 0, 0, 0]]))
 );
 /** Hubs' volumes in their vendors' STEP files, in cubic inches. TTB-0271's and TTB-0272's files have each other's names. */
 const HUB_VOLUMES: Record<string, number> = {
@@ -197,7 +208,7 @@ const UNMEASURED = {
     "REV-21-2550": true,
     "REV-21-2551": true,
     "am-1560": true,
-    "REV-21-2376": true, ...SPLINE_SPACERS, ...SPLINE_ADAPTERS, ...SPLINE_INSERTS, ...Object.fromEntries(Object.entries(COLLARS).filter(([, each]) => each[4] === 0)) };
+    "REV-21-2376": true, ...SPLINE_SPACERS, ...SPLINE_ADAPTERS, ...SPLINE_INSERTS, ...Object.fromEntries(Object.entries(COLLARS).filter(([, each]) => each[4] === 0)), ...SWYFT_COLLARS };
 /** What their stores' pages say some weigh, in grams. */
 const WEIGHTS: Record<string, number> = {
     ...{ "WCP-1122": 44.9, "WCP-1124": 64.4, "WCP-1388": 36.3 },
@@ -285,6 +296,11 @@ describe("shaft hardware", () => {
         if (partNumber in COLLARS) {
             const volume = model.solids.volume(solid).volume / INCH ** 3;
 expect(Math.abs(volume / COLLARS[partNumber]![5] - 1)).toBeLessThan(0.08);
+        }
+
+        if (partNumber in SWYFT_COLLARS) {
+            const volume = model.solids.volume(solid).volume / INCH ** 3;
+            expect(Math.abs(volume / SWYFT_COLLARS[partNumber]![1] - 1)).toBeLessThan(0.08);
         }
 
         if (partNumber in HUB_VOLUMES) {

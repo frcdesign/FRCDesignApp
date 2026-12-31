@@ -1,7 +1,7 @@
 /**
  * FRCDesign's library tube plugs, generated for FRCDesignApp: WCP's, REV's, The Thrifty Bot's, Swyft's, SDS's and Last
  * Anvil's plugs for the end of box tube, each modeled from what its vendor publishes (`PLUGS`), and WCP's sleeves
- * (`SLEEVES`), which fit its 1/8 in wall plugs to thinner tube.
+ * (`SLEEVES`), which fit its 1/8 in wall plugs to thinner tube, and REV's internal supports (`SUPPORTS`).
  *
  * The studio asks Vendor, Dimensions and Wall, each offering only what's made with the choices above it, and shown only
  * where that's more than one (`LookupTable`). A plug for a thinner wall than its vendor machines it for comes with a
@@ -334,7 +334,7 @@ export const PLUG_RECORDS = new KeyMap<Key, Record_>(
     keyOf,
     PLUGS.items().map(([key, plug]): [Key, Record_] => [key, new Record_(TABLE.shown(key), key, plug)])
 );
-export const RECORDS: Record<string, KeyMap<Key, Record_ | SleeveRecord>> = {
+export const RECORDS: Record<string, KeyMap<Key, Record_ | SleeveRecord | SupportRecord>> = {
     tubePlug: PLUG_RECORDS
 };
 
@@ -410,6 +410,80 @@ export const SLEEVE_RECORDS = new KeyMap<Key, SleeveRecord>(
 );
 RECORDS.sleeve = SLEEVE_RECORDS;
 
+// Internal supports
+
+interface Support {
+    partNumber: string;
+    /** Half its outside along each way across the tube, in inches. */
+    outside: [number, number];
+    /** Its end tabs' half widths, where it's rounded down to them, and the radius it's rounded to about its end holes */
+    rounded?: { tabs: [number, number]; radius: number };
+    /** A 1 x 1 in one's pockets: the middle one's half length, and where the outer ones start */
+    pockets?: [number, number];
+    appearance: Appearance | "MEDIUM_GRAY";
+    /** As REV lists it */
+    grams: number;
+}
+
+const MEDIUM_POCKETS: [number, number] = [0.29, 0.209];
+
+/** REV's, from their STEP files, and their weights from https://www.revrobotics.com/maxtube-internal-supports/. */
+export const SUPPORTS = new KeyMap<Key, Support>(keyOf, [
+    [["REV", "TUBE_1X1", "MAXTUBE_CLASSIC"], { partNumber: "REV-21-2717", outside: [0.455, 0.455], rounded: { tabs: [0.1855, 0.1855], radius: 0.431 }, pockets: MEDIUM_POCKETS, appearance: "BLACK", grams: 5 }],
+    // Its drawing and STEP file call it REV-21-3617
+    [["REV", "TUBE_1X1", "WALL_1_16"], { partNumber: "REV-21-3717", outside: [0.4325, 0.4325], pockets: MEDIUM_POCKETS, appearance: "BLACK", grams: 5 }],
+    [["REV", "TUBE_1X1", "WALL_1_8"], { partNumber: "REV-21-3618", outside: [0.37, 0.37], pockets: [0.246, 0.205], appearance: "MEDIUM_GRAY", grams: 4 }],
+    [["REV", "TUBE_2X1", "MAXTUBE_CLASSIC_LIGHT"], { partNumber: "REV-21-2716", outside: [0.955, 0.455], rounded: { tabs: [0.1875, 0.186], radius: 0.4325 }, appearance: "BLACK", grams: 9 }],
+    [["REV", "TUBE_2X1", "MAXTUBE_CLASSIC"], { partNumber: "REV-21-2715", outside: [0.955, 0.37], rounded: { tabs: [0.1875, 0.224], radius: 0.4325 }, appearance: "BLACK", grams: 9 }],
+    [["REV", "TUBE_2X1", "WALL_1_16"], { partNumber: "REV-21-3619", outside: [0.9325, 0.4325], appearance: "BLACK", grams: 11 }],
+    [["REV", "TUBE_2X1", "WALL_1_8"], { partNumber: "REV-21-3620", outside: [0.87, 0.37], appearance: "MEDIUM_GRAY", grams: 8 }],
+    [["REV", "TUBE_2X1", "WALL_3_16"], { partNumber: "REV-21-3623", outside: [0.8075, 0.3075], appearance: "LIGHT_GRAY", grams: 7 }]
+] as [Key, Support][]);
+
+const SUPPORT_TABLE = new LookupTable(COLUMNS, SUPPORTS.keys());
+const supportName = ([, tube, wall]: Key): string => `Tube Internal Support (${TUBES[tube]![0]}, ${wallName(wall)})`;
+export const SUPPORT_MATERIAL = "Glass-Filled Nylon";
+
+class SupportRecord {
+    constructor(
+        readonly values: Record<string, string>,
+        readonly key: Key,
+        readonly support: Support
+    ) {}
+
+    get name(): string {
+        return supportName(this.key);
+    }
+
+    manifest(): Record<string, unknown> {
+        const { partNumber, grams } = this.support;
+        return partManifest(this.values, {
+            name: this.name,
+            vendor: company(this.key),
+            partNumber,
+            material: SUPPORT_MATERIAL,
+            mass: grams / 1000,
+            url: productPage(this.key[0], partNumber)
+        });
+    }
+}
+
+STUDIOS.support = new ConfiguredStudio({
+    name: "support",
+    feature: "libraryTubeSupport",
+    inputs: COLUMNS.map((id, index) => {
+        const [name, enumeration] = ENUMS[id]!;
+        return SUPPORT_TABLE.input(listInput({ id, name, enumeration, default: id === "vendor" ? "REV" : DEFAULTS[index]! }));
+    }),
+    tab: "Tube Internal Support",
+    mateConnector: "mateConnector"
+});
+export const SUPPORT_RECORDS = new KeyMap<Key, SupportRecord>(
+    keyOf,
+    SUPPORTS.items().map(([key, each]): [Key, SupportRecord] => [key, new SupportRecord(SUPPORT_TABLE.shown(key), key, each)])
+);
+RECORDS.support = SUPPORT_RECORDS;
+
 // Where each studio was last released: `fs release tubePlugs` records it beside this file
 export const LOCATIONS = readLocations(FILES, modulePath(import.meta.url));
 
@@ -452,6 +526,41 @@ function sleeveFields(key: Key, { partNumber, outside, cavity, opening }: Sleeve
     });
 }
 
+/** A support's outline at +x, from the bottom up, each [x, y] or [x, y, mx, my] of an arc, then its other end's. */
+function supportLoop({ outside: [x, y], rounded }: Support): number[][] {
+    if (rounded === undefined) return [];
+    const { tabs, radius } = rounded;
+    // About its end holes, which are 1/2 in in from a 2 in wide one's ends
+    const center = x > 0.5 ? 0.5 : 0;
+    const from: [number, number] = [x > 0.5 ? center + Math.sqrt(radius ** 2 - tabs[0] ** 2) : Math.sqrt(radius ** 2 - tabs[1] ** 2), tabs[0]];
+    const angles = [Math.atan2(from[1], from[0] - center), Math.atan2(Math.min(y, Math.sqrt(radius ** 2 - tabs[1] ** 2)), tabs[1])];
+    const on = (angle: number): [number, number] => [center + radius * Math.cos(angle), radius * Math.sin(angle)];
+    const [start, middle, end] = [on(angles[0]!), on((angles[0]! + angles[1]!) / 2), on(angles[1]!)];
+    const quarter = [[x, tabs[0]], start, [...end, ...middle], ...(end[1] < y - 1e-3 ? [[end[0], y]] : [])];
+    const turn = (points: number[][], across: number, up: number): number[][] => points.map((point) => point.map((value, i) => value * (i % 2 === 0 ? across : up)));
+    // Backward, each arc's middle goes with the point before it
+    const back = (points: number[][]): number[][] =>
+        [...points].reverse().map((point, i, all) => [...point.slice(0, 2), ...(i > 0 && all[i - 1]!.length === 4 ? all[i - 1]!.slice(2) : [])]);
+    return [quarter, back(turn(quarter, -1, 1)), turn(quarter, -1, -1), back(turn(quarter, 1, -1))].flat().map((point) => point.map((value) => pyRound(value, 4) + 0));
+}
+
+function supportFields(key: Key, support: Support): string {
+    const { partNumber, outside, pockets, appearance, grams } = support;
+    const [, width] = TUBES[key[1]]!;
+    return fsFields({
+        outside: list(outside.map(number)),
+        outline: list(supportLoop(support).map((point) => list(point.map(number)))),
+        across: list(row(width).map(number)),
+        ...(pockets === undefined ? {} : { pockets: list(pockets.map(number)) }),
+        name: string(supportName(key)),
+        vendor: string(company(key)),
+        partNumber: string(partNumber),
+        mass: `${number(grams / 1000)} * kilogram`,
+        appearance: string(appearance),
+        url: string(productPage(key[0], partNumber)!)
+    });
+}
+
 export const CONTENTS = [
     TubePlugVendor,
     TubePlugDimensions,
@@ -470,6 +579,15 @@ export const CONTENTS = [
             "export const TUBE_PLUG_SLEEVES = " +
             nested(
                 SLEEVES.items().map(([key, each]): [Key, string] => [key, sleeveFields(key, each)]),
+                [TubePlugVendor, TubePlugDimensions, TubePlugWall]
+            ) +
+            ";"
+    ),
+    new Code(
+        "/** The internal supports each vendor sells, by vendor, dimensions and wall, in inches. */\n" +
+            "export const TUBE_SUPPORTS = " +
+            nested(
+                SUPPORTS.items().map(([key, each]): [Key, string] => [key, supportFields(key, each)]),
                 [TubePlugVendor, TubePlugDimensions, TubePlugWall]
             ) +
             ";"

@@ -25,3 +25,7 @@ export const MAX_CARTRIDGES = {
     MaxCartridge.RATIO_5 : { "ratio" : 5, "label" : { "width" : 10.4 * millimeter, "height" : 7.65 * millimeter, "center" : vector(0, -0.375) * millimeter } },
     MaxCartridge.RATIO_9 : { "ratio" : 9, "label" : { "width" : 10.4 * millimeter, "height" : 7.75 * millimeter, "center" : vector(0, -0.355) * millimeter } }
 };
+
+/** The MAX 90 Degree Gearbox's label, from the middle of its bottom. */
+export const MAX_90_LABEL = { "width" : 24 * millimeter, "height" : 38.95 * millimeter, "center" : vector(0.07, 34.185) * millimeter };
+export const MAX_90_PAGE = "https://www.revrobotics.com/rev-21-2120/";

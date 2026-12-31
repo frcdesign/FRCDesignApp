@@ -39,12 +39,13 @@ describe("tube plugs", () => {
     let evaluator: Evaluator;
     let studio: StudioRef;
     let sleeves: StudioRef;
+    let supports: StudioRef;
 
     beforeAll(async () => {
         const config = loadConfig(nodeFiles, process.cwd());
         await loadGeometryKernel();
         evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
-        [studio, sleeves] = (await partSetStudios(config, "tubePlugs")) as [StudioRef, StudioRef];
+        [studio, sleeves, supports] = (await partSetStudios(config, "tubePlugs")) as [StudioRef, StudioRef, StudioRef];
     }, 60_000);
 
     it.each(RECORDS.map((record) => [record.key.join(" "), record] as const))("%s is one solid filling its tube, with its vendor's properties", (_, record) => {
@@ -97,6 +98,24 @@ describe("tube plugs", () => {
         const plug = DEFINITION.PLUGS.get(["WCP", record.key[1], "WALL_1_8"])!;
         plug.section.forEach((width, i) => expect(2 * record.sleeve.cavity[i]!).toBeGreaterThanOrEqual(width));
         expect(metadata(model)).toMatchObject({ parts: [{ partNumber, vendor: "West Coast Products", material: "ABS" }] });
+    });
+
+    /** Their STEP files' volumes, in cubic inches. */
+    const SUPPORT_VOLUMES: Record<string, number> = {
+        ...{ "REV-21-2717": 0.1842, "REV-21-3717": 0.2401, "REV-21-3618": 0.1647, "REV-21-2716": 0.4334 },
+        ...{ "REV-21-2715": 0.3761, "REV-21-3619": 0.4515, "REV-21-3620": 0.36, "REV-21-3623": 0.2826 }
+    };
+
+    it.each(DEFINITION.SUPPORT_RECORDS.values().map((record) => [record.support.partNumber, record] as const))("%s, a support, is one solid of REV's volume that fits in its tube", (partNumber, record) => {
+        const model = build(evaluator, supports, configuration(supports.studio, record.values));
+        const bodies = model.parts();
+        expect(bodies).toHaveLength(1);
+        const solid = bodies[0]!.shape!.solid!;
+        expect(model.solids.pieces(solid)).toHaveLength(1);
+        const [, hi] = model.solids.bounds([solid]);
+        DEFINITION.inside(record.key[1], record.key[2]).forEach((width, i) => expect(hi[i]! / INCH).toBeLessThan(width / 2));
+        expect(Math.abs(model.solids.volume(solid).volume / INCH ** 3 / SUPPORT_VOLUMES[partNumber]! - 1)).toBeLessThan(0.05);
+        expect(metadata(model)).toMatchObject({ parts: [{ partNumber, vendor: "REV Robotics", material: "Glass-Filled Nylon", mass: record.support.grams / 1000 }] });
     });
 
     it("taps #10-32 through the end and along Y, and in from each side along X", () => {

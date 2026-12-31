@@ -13,7 +13,7 @@ import { nodeFiles } from "../../src/util/node-files.ts";
 
 const INCH = 0.0254;
 
-/** Each part's size, in inches, and how many holes it has in each set, from The Thrifty Bot's 2024 elevator CAD. */
+/** Each part's size, in inches, and how many holes it has in each set, from The Thrifty Bot's 2024 elevator CAD and WCP's. */
 const DRAWN: Record<string, [size: [number, number, number], holes: Record<string, number>]> = {
     TOP_BEARING_PLATE: [[4.5, 1.5, 0.25], { holes: 9, retention: 2 }],
     PLANETARY_PLATE: [[4.5, 2.875, 0.2362], { holes: 15, gearbox: 28 }],
@@ -30,7 +30,8 @@ const DRAWN: Record<string, [size: [number, number, number], holes: Record<strin
     SPRING: [[1.9, 2.7, 1.25], { end: 1 }],
     SPRING_BRACKET: [[1, 1.188, 1.438], { tapped: 2, axleHoles: 1 }],
     SPRING_SPOOL: [[1.395, 1.395, 1.3], {}],
-    SPRING_RETAINER: [[1.925, 1.925, 0.15], {}]
+    SPRING_RETAINER: [[1.925, 1.925, 0.15], {}],
+    HARDSTOP: [[1.989, 0.928, 0.25], { holes: 5 }]
 };
 
 const records = Object.entries({ ...HARDWARE, ...PLATES, ...CHAIN }).flatMap(([name, made]) =>

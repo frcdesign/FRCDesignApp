@@ -6,6 +6,12 @@
       "feature": "maxPlanetary",
       "mateConnector": "mateConnector",
       "location": null
+    },
+    "max90Gearbox": {
+      "name": "Max90gearbox",
+      "feature": "max90Gearbox",
+      "mateConnector": "mateConnector",
+      "location": null
     }
   }
 }

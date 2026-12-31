@@ -13,6 +13,7 @@ import(path : "electronics/powerElectronics.fs", version : "");
 import(path : "electronics/revElectronics.fs", version : "");
 import(path : "electronics/sensorElectronics.fs", version : "");
 import(path : "electronics/signalElectronics.fs", version : "");
+import(path : "electronics/swyftElectronics.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enum used as a parameter type
 export import(path : "electronics/electronicTables.gen.fs", version : "");
@@ -90,6 +91,8 @@ const BUILDERS = {
         "buildBattery" : buildBattery,
         "buildMainBreaker" : buildMainBreaker,
         "buildTerminalBlock" : buildTerminalBlock,
+        "buildCannectDirect" : buildCannectDirect,
+        "buildCannectInject" : buildCannectInject,
         "buildRadio" : buildRadio,
         "buildSignalLight" : buildSignalLight,
         "buildCanRange" : buildCanRange,
@@ -109,7 +112,11 @@ const BUILDERS = {
         "buildBreakBeamReceiver3" : buildBreakBeamReceiver3,
         "buildThroughBoreEncoder" : buildThroughBoreEncoder,
         "buildWcpThroughBoreEncoder" : buildWcpThroughBoreEncoder,
-        "buildPigeon" : buildPigeon
+        "buildPigeon" : buildPigeon,
+        "buildLongEncoderMagnet" : buildLongEncoderMagnet,
+        "buildFlatEncoderMagnet" : buildFlatEncoderMagnet,
+        "buildRingEncoderMagnet" : buildRingEncoderMagnet,
+        "buildUsbCamera38" : buildUsbCamera38
     };
 
 function makeMountingHoles(context is Context, id is Id, body is Query, device is map)

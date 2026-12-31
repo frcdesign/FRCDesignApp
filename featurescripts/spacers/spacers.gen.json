@@ -2835,6 +2835,7 @@
       "records": [
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "boltCircle": "CIRCLE_2"
           },
           "name": "Billet Motor Spacer for SDS MK4 Modules",
@@ -2845,12 +2846,72 @@
         },
         {
           "values": {
+            "vendor": "THRIFTYBOT",
             "boltCircle": "KRAKEN_X44"
           },
           "name": "Billet Motor Spacer for Kraken X44 Motor",
           "vendor": "The Thrifty Bot",
           "partNumber": "TTB-0293",
           "url": "https://www.thethriftybot.com/products/billet-motor-spacer-for-kraken-x44-motor",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "boltCircle": "CIRCLE_2",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" Motor Spacer (Kraken X60)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1465",
+          "url": "https://wcproducts.com/products/wcp-1465",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "boltCircle": "CIRCLE_2",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" Motor Spacer (Kraken X60)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1462",
+          "url": "https://wcproducts.com/products/wcp-1462",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "boltCircle": "BOTH"
+          },
+          "name": "5/8\" Motor Spacer (Kraken X60 / X44)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-1733",
+          "url": "https://wcproducts.com/products/wcp-1733",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "boltCircle": "KRAKEN_X44",
+            "length": "IN_0_25"
+          },
+          "name": "1/4\" Motor Spacer (Kraken X44)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2082",
+          "url": "https://wcproducts.com/products/wcp-2082",
+          "material": "Aluminum - 6061"
+        },
+        {
+          "values": {
+            "vendor": "WCP",
+            "boltCircle": "KRAKEN_X44",
+            "length": "IN_0_5"
+          },
+          "name": "1/2\" Motor Spacer (Kraken X44)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-2083",
+          "url": "https://wcproducts.com/products/wcp-2083",
           "material": "Aluminum - 6061"
         }
       ]

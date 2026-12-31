@@ -18,6 +18,7 @@ import { vendorEnum, type VendorId, VENDORS } from "../../fs/src/cli/vendors.ts"
 import { dirname } from "../../fs/src/util/path.ts";
 import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
+import { type MotorSpacerShape, WCP_MOTOR_SPACERS } from "./lib/wcpMotorSpacers.ts";
 
 const CODE_FOLDER = dirname(dirname(modulePath(import.meta.url)));
 const productPage = productPages(definitionFiles(), CODE_FOLDER);
@@ -54,6 +55,8 @@ export interface Part {
     flange?: { diameter: number; thickness: number };
     /** A motor spacer's bolt circle's radius */
     boltRadius?: number;
+    /** A round motor spacer's own shape */
+    shape?: MotorSpacerShape;
     /** Anodized black, where aluminum is otherwise bare */
     isBlack?: boolean;
 }
@@ -430,26 +433,53 @@ const STANDOFF_LIST: Standoff[] = [
 export const StandoffOutside = sizeEnum("StandoffOutside", STANDOFF_LIST.map(({ outside }) => outside));
 export const StandoffLength = sizeEnum("StandoffLength", STANDOFF_LIST.map(({ length }) => length));
 
-// Motor spacers: half rings on 1/8 in plates, measured from their STEP files
+// Motor spacers, measured from their STEP files: The Thrifty Bot's half rings on 1/8 in plates, and WCP's round ones
 
-export const MotorSpacerPattern = new Enum("MotorSpacerPattern", ["CIRCLE_2", "KRAKEN_X44"], { CIRCLE_2: "2 in", KRAKEN_X44: "1.375 in (Kraken X44)" });
+export const MotorSpacerPattern = new Enum("MotorSpacerPattern", ["CIRCLE_2", "KRAKEN_X44", "BOTH"], {
+    CIRCLE_2: "2 in (Kraken X60)",
+    KRAKEN_X44: "1.375 in (Kraken X44)",
+    BOTH: "2 in and 1.375 in"
+});
 
-const motorSpacer = (partNumber: string, name: string, length: number, boltCircle: number) => ({
-    vendor: "THRIFTYBOT" as VendorId,
+interface MotorSpacer extends Part {
+    vendor: VendorId;
+    pattern: string;
+}
+const halfRing = (partNumber: string, name: string, pattern: string, length: number, boltCircle: number): MotorSpacer => ({
+    vendor: "THRIFTYBOT",
+    pattern,
     partNumber,
     name,
-    material: "ALUMINUM" as Material,
+    material: "ALUMINUM",
     length,
     outside: boltCircle + 5 / 16,
     boltRadius: boltCircle / 2,
     bore: 0.196
 });
-const MOTOR_SPACERS: Record<string, ReturnType<typeof motorSpacer>> = {
-    CIRCLE_2: motorSpacer("TTB-0286", "Billet Motor Spacer for SDS MK4 Modules", 1.125, 2),
-    KRAKEN_X44: motorSpacer("TTB-0293", "Billet Motor Spacer for Kraken X44 Motor", 1, 1.375)
-};
+const round = (partNumber: string, name: string, pattern: string, length: number, outside: number, shape: MotorSpacerShape): MotorSpacer => ({
+    vendor: "WCP",
+    pattern,
+    partNumber,
+    name,
+    material: "ALUMINUM",
+    length,
+    outside,
+    bore: 0.196,
+    isBlack: true,
+    shape
+});
+const MOTOR_SPACERS: MotorSpacer[] = [
+    halfRing("TTB-0286", "Billet Motor Spacer for SDS MK4 Modules", "CIRCLE_2", 1.125, 2),
+    halfRing("TTB-0293", "Billet Motor Spacer for Kraken X44 Motor", "KRAKEN_X44", 1, 1.375),
+    round("WCP-1465", '1/4" Motor Spacer (Kraken X60)', "CIRCLE_2", 1 / 4, 2.3622, WCP_MOTOR_SPACERS.X60_QUARTER),
+    round("WCP-1462", '1/2" Motor Spacer (Kraken X60)', "CIRCLE_2", 1 / 2, 2.3622, WCP_MOTOR_SPACERS.X60_HALF),
+    round("WCP-1733", '5/8" Motor Spacer (Kraken X60 / X44)', "BOTH", 5 / 8, 2.3622, WCP_MOTOR_SPACERS.X60_X44),
+    round("WCP-2082", '1/4" Motor Spacer (Kraken X44)', "KRAKEN_X44", 1 / 4, 1.7323, WCP_MOTOR_SPACERS.X44_QUARTER),
+    round("WCP-2083", '1/2" Motor Spacer (Kraken X44)', "KRAKEN_X44", 1 / 2, 1.7323, WCP_MOTOR_SPACERS.X44_HALF)
+];
+export const MotorSpacerLength = sizeEnum("MotorSpacerLength", MOTOR_SPACERS.map(({ length }) => length));
 
-for (const { vendor, partNumber } of [...SPACER_LIST, ...STANDOFF_LIST, ...Object.values(MOTOR_SPACERS)]) {
+for (const { vendor, partNumber } of [...SPACER_LIST, ...STANDOFF_LIST, ...MOTOR_SPACERS]) {
     if (isDiscontinued(vendor, partNumber)) throw new Error(`${partNumber} is discontinued`);
 }
 
@@ -496,10 +526,11 @@ const SPECS: Record<string, StudioSpec> = {
     motorSpacer: {
         feature: "libraryMotorSpacer",
         tab: "Motor spacer",
-        parts: new KeyMap<Key, Part>(keyOf, Object.entries(MOTOR_SPACERS).map(([pattern, part]): [Key, Part] => [[part.vendor, pattern], part])),
+        parts: table(MOTOR_SPACERS, ({ vendor, pattern, length }) => [vendor, pattern, idOf(length)]),
         inputs: {
-            vendor: ["Vendor", SpacerVendor, "THRIFTYBOT"],
-            boltCircle: ["Bolt circle", MotorSpacerPattern, "CIRCLE_2"]
+            vendor: ["Vendor", SpacerVendor, "WCP"],
+            boltCircle: ["Bolt circle", MotorSpacerPattern, "CIRCLE_2"],
+            length: ["Length", MotorSpacerLength, idOf(1 / 4)]
         }
     }
 };
@@ -563,9 +594,18 @@ export const LOCATIONS = readLocations(definitionFiles(), modulePath(import.meta
 
 // FeatureScript
 
+const numbers = (value: unknown): string => (Array.isArray(value) ? `[${value.map(numbers).join(", ")}]` : String(value));
+const shapeFields = ({ profile, outline, pockets, holes }: MotorSpacerShape): string =>
+    fsFields({
+        profile: numbers(profile),
+        ...(outline === undefined ? {} : { outline: fsFields({ loop: numbers(outline.loop), bore: String(outline.bore) }) }),
+        pockets: `[${pockets.map(({ loop, from, to, turns }) => fsFields({ from: String(from), to: String(to), turns: numbers(turns), loop: numbers(loop) })).join(", ")}]`,
+        holes: numbers(holes)
+    });
+
 function partFields(key: Key, part: Part): string {
     const { name, vendor, partNumber, url } = propertiesOf(key, part);
-    const { length, outside, bore, flange, roundedDiameter, threadDepth, boltRadius, isBlack, material } = part;
+    const { length, outside, bore, flange, roundedDiameter, threadDepth, boltRadius, shape, isBlack, material } = part;
     return fsFields({
         length: inch(length),
         outside: outside === MM_7 ? mm(7) : inch(outside),
@@ -574,6 +614,7 @@ function partFields(key: Key, part: Part): string {
         ...(roundedDiameter === undefined ? {} : { roundedDiameter: mm(13.75) }),
         ...(threadDepth === undefined ? {} : { threadDepth: inch(threadDepth) }),
         ...(boltRadius === undefined ? {} : { boltRadius: inch(boltRadius) }),
+        ...(shape === undefined ? {} : { shape: shapeFields(shape) }),
         ...(isBlack ? { isBlack: "true" } : {}),
         material: string(material),
         url: string(url),
@@ -600,6 +641,7 @@ export const CONTENTS = [
     StandoffOutside,
     StandoffLength,
     MotorSpacerPattern,
+    MotorSpacerLength,
     partsTable("SPACERS", "The spacers each vendor sells, by the spacer feature's parameters in order.", "spacer"),
     partsTable("STANDOFFS", "The standoffs each vendor sells, by the standoff feature's parameters in order.", "standoff"),
     partsTable("MOTOR_SPACERS", "The motor spacers each vendor sells, by the motor spacer feature's parameters in order.", "motorSpacer")
