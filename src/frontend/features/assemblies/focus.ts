@@ -57,15 +57,13 @@ export function focusOn(
     movement?: string
 ): Focus | undefined {
     switch (view) {
+        // Plates are gone through on the whole robot
         case undefined:
+        case "plates":
             return undefined;
         case "rigging": {
             const rigging = riggingOf(scene, colorOf);
             return rigging && { ...rigging, rigging };
-        }
-        case "plates": {
-            const plates = platesOf(scene).flatMap(({ parts }) => parts);
-            return plates.length ? { shown: new Set(plates) } : undefined;
         }
         case "mechanisms":
             return focusOnMovement(scene, colorOf(STILL_COLOR), movement);

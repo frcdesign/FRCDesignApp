@@ -202,21 +202,22 @@
       ]
     },
     "Battery Connector": {
-      "step": "step/Battery Connector.step",
+      "part": "electronics/batteryConnector",
+      "choices": {},
       "at": [
-        -2.375,
-        9.5625,
+        -2.434,
+        8.9365,
         3.2225
       ],
       "zAxis": [
         0,
-        -1,
+        1,
         0
       ],
       "xAxis": [
         0,
         0,
-        1
+        -1
       ]
     },
     "Front Left Bumper Support": {
@@ -398,21 +399,22 @@
       ]
     },
     "Battery Connector 2": {
-      "step": "step/Battery Connector.step",
+      "part": "electronics/batteryConnector",
+      "choices": {},
       "at": [
-        -0.435,
-        8.7505,
+        -1.123,
+        9.5625,
         3.2225
       ],
       "zAxis": [
         0,
-        1,
+        -1,
         0
       ],
       "xAxis": [
         0,
         0,
-        1
+        -1
       ]
     },
     "Back Left Swerve": {

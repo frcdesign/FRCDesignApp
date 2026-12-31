@@ -106,6 +106,7 @@ const { designQueryKey, designsQueryKey, methodsQueryKey } =
 const { openMethodForm } = await import("../open-method-forms");
 const { MethodForm } = await import("./method-form");
 const { ArticlePage } = await import("./article-page");
+const { ArticleNav } = await import("./article-nav");
 const { MethodLibrary } = await import("./method-library");
 const { RobotMethods } = await import("./robot-methods");
 const { MethodLinks } = await import("./method-links");
@@ -662,7 +663,7 @@ it("replies to a comment on a hosted robot, for its team alone", async () => {
         client()
     );
     await screen.findByText("Instances");
-    expect(screen.queryByText("Comments")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Comments" })).toBeNull();
     expect(mocks.apiGet.mock.calls.flat()).not.toContain(
         "/designs/one/comments"
     );
@@ -672,7 +673,9 @@ it("replies to a comment on a hosted robot, for its team alone", async () => {
         <HostedRobot design={design(true)} link={undefined} />,
         client()
     );
-    await userEvent.click(await screen.findByText("Comments"));
+    await userEvent.click(
+        await screen.findByRole("button", { name: "Comments" })
+    );
     await userEvent.click(await screen.findByText("Thicker"));
     await userEvent.type(screen.getByPlaceholderText("Reply"), "Done");
     const resolved = [{ ...comments[0], status: "resolved" }];
@@ -747,7 +750,9 @@ describe("what an AI changed", () => {
             <HostedRobot design={design} link={undefined} />,
             client()
         );
-        await userEvent.click(await screen.findByText("Comments"));
+        await userEvent.click(
+            await screen.findByRole("button", { name: "Comments" })
+        );
         await userEvent.click(await screen.findByText("Thicker"));
         await screen.findByText("Changed in version 3");
         screen.getByText("Now 1/4 in");
@@ -882,7 +887,7 @@ describe("versions", () => {
             client()
         );
         await screen.findByText("You're viewing Week 1.");
-        expect(screen.queryByText("Comments")).toBeNull();
+        expect(screen.queryByRole("button", { name: "Comments" })).toBeNull();
         await userEvent.click(
             screen.getByRole("button", { name: "Back to current" })
         );
@@ -1055,7 +1060,9 @@ describe("proposals", () => {
             <HostedRobot design={design} link={undefined} />,
             client()
         );
-        await userEvent.click(await screen.findByText("Comments"));
+        await userEvent.click(
+            await screen.findByRole("button", { name: "Comments" })
+        );
         await userEvent.click(await screen.findByText("Thicker"));
         await userEvent.click(await screen.findByText("Climber"));
         expect(screen.queryByText("Turret")).toBeNull();
@@ -1228,7 +1235,9 @@ it("compares a robot with how it was when a comment was written", async () => {
         <HostedRobot design={design} link={undefined} />,
         client()
     );
-    await userEvent.click(await screen.findByText("Comments"));
+    await userEvent.click(
+        await screen.findByRole("button", { name: "Comments" })
+    );
     await userEvent.click(await screen.findByText("It hits"));
     await userEvent.click(
         screen.getByRole("button", { name: "See changes since" })
@@ -1407,6 +1416,35 @@ describe("proven methods", () => {
         ).toContainEqual(
             expect.stringMatching(/^\/aster\/citrus-2023\?assembly=Arm/)
         );
+    });
+
+    it("are under articles listed by what they're about, or by what's searched for", async () => {
+        const hits = [
+            {
+                topic: "2910-2025",
+                article: "Spectre",
+                section: "weight",
+                title: "Weight, low"
+            }
+        ];
+        mocks.apiGet.mockImplementation((path: string) =>
+            path === "/articles/search"
+                ? Promise.resolve({ hits })
+                : new Promise(() => undefined)
+        );
+        renderWithProviders(<ArticleNav />, client());
+        screen.getByText("Mechanisms");
+        screen.getByText("Rigging an elevator");
+        screen.getByText("Jack in the Bot - 2910");
+        await userEvent.type(
+            screen.getByPlaceholderText("Search articles"),
+            "brass"
+        );
+        expect(screen.queryByText("Mechanisms")).toBeNull();
+        await screen.findByText("Weight, low");
+        expect(mocks.apiGet).toHaveBeenLastCalledWith("/articles/search", {
+            query: { q: "brass" }
+        });
     });
 
     it("are under an article that admins comment on, a section at a time", async () => {

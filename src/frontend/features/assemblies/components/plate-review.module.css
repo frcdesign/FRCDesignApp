@@ -1,0 +1,21 @@
+.card {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        border-color: var(--mantine-primary-color-filled);
+    }
+}
+
+.picture {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Over the robot, which is kept as it was for when the plate is closed. */
+.drawing {
+    position: absolute;
+    inset: 0;
+    background-color: var(--mantine-color-body);
+}

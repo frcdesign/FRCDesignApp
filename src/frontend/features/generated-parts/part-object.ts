@@ -32,7 +32,7 @@ import {
     type PackedMesh
 } from "../../../../skill/src/assembly/mesh-pack.ts";
 
-const EDGE_COLOR = 0x14181d;
+export const EDGE_COLOR = 0x14181d;
 
 type DrawnMesh = PageMesh | PackedMesh;
 
@@ -128,7 +128,7 @@ function decalMesh({
 }
 
 /** Keeps the edges drawn over the faces they bound. */
-const BEHIND_EDGES = {
+export const BEHIND_EDGES = {
     polygonOffset: true,
     polygonOffsetFactor: 1,
     polygonOffsetUnits: 1
