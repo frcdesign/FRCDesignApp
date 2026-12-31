@@ -1,9 +1,8 @@
 .model {
-    height: 36rem;
-
-    @media (max-width: 700px) {
-        height: 26rem;
-    }
+    width: 100%;
+    min-height: 24rem;
+    max-height: 36rem;
+    aspect-ratio: 1;
 }
 
 .zooms {
