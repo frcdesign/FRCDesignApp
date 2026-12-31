@@ -379,25 +379,19 @@
                             "Outer Roller"
                         ]
                     }
-                },
-                {
-                    "title": "What teams say about each",
-                    "text": "Teams compare the three in this thread. Several like stubs on intakes, since they're light and survive hits, and warn that their bolts loosen. Others find a dead axle worth the weight for its stiffness.",
-                    "links": [
-                        {
-                            "title": "Dead axle, stub roller or live axle",
-                            "url": "https://www.chiefdelphi.com/t/dead-axle-vs-stub-roller-vs-live-axle/526018"
-                        },
-                        {
-                            "title": "Did your intake survive a full competition?",
-                            "url": "https://www.chiefdelphi.com/t/did-your-intake-survive-a-full-competition/515856"
-                        }
-                    ]
                 }
             ]
         }
     ],
     "links": [
+        {
+            "title": "Chief Delphi: Dead axle, stub roller or live axle",
+            "url": "https://www.chiefdelphi.com/t/dead-axle-vs-stub-roller-vs-live-axle/526018"
+        },
+        {
+            "title": "Chief Delphi: Did your intake survive a full competition?",
+            "url": "https://www.chiefdelphi.com/t/did-your-intake-survive-a-full-competition/515856"
+        },
         {
             "title": "FRCDesign.org: Bearings, bushings and axles",
             "url": "https://www.frcdesign.org/design-handbook/power-transmission/motion-components/"
