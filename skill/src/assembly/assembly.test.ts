@@ -38,6 +38,7 @@ import { partLibrary } from "../../part-library.ts";
 import { check, drives, ratios, sweep } from "./checks.ts";
 import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
+import { snapped } from "./snap.ts";
 import { swapFor, swaps } from "./swaps.ts";
 import { buildRobot } from "./build-robot.ts";
 import { loadSandbox } from "./sandbox.ts";
@@ -8586,6 +8587,89 @@ describe("a STEP file of a whole assembly", () => {
         expect(
             swaps(loader, library, mounted, { isApplied: true }).left
         ).toEqual(["Bolt"]);
+    });
+
+    it("puts a roughly drawn motor where its bolt holes are", () => {
+        const motor = loader.modelOf({
+            part: "blockMotors/blockMotor",
+            choices: { motor: "KRAKEN_X60" }
+        })!.geometry;
+        const turn = (17 * Math.PI) / 180;
+        const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+        const { origin, x } = snapped(
+            motor,
+            motor,
+            {
+                origin: [1.2, -0.7, 0.38],
+                x: [cos, sin, 0],
+                y: [-sin, cos, 0],
+                z: [0, 0, 1]
+            },
+            3
+        )!;
+        [...origin, x[1]].forEach((each) => expect(each).toBeCloseTo(0));
+        expect(x[0]).toBeCloseTo(1);
+    });
+
+    it("makes an imported belt a run around its pulleys, and says what a gear does", () => {
+        const pulley = (teeth: number) => ({
+            shape: "pulley",
+            teeth,
+            belt: "5mm HTD",
+            beltWidth: 0.59,
+            bore: { profile: "hex", across: 0.5 }
+        });
+        const { file } = exported(
+            saveAs(
+                "Belted",
+                {
+                    "23t HTD Pulley": pulley(23),
+                    "37t HTD Pulley": { ...pulley(37), at: [6, 0, 0] },
+                    "40t Gear": {
+                        shape: "gear",
+                        teeth: 40,
+                        pitch: 20,
+                        thickness: 0.5,
+                        bore: { profile: "hex", across: 0.5 },
+                        at: [0, 5, 0]
+                    }
+                },
+                {
+                    runs: {
+                        "Drive Belt": {
+                            type: "belt",
+                            around: ["23t HTD Pulley", "37t HTD Pulley"]
+                        }
+                    }
+                }
+            )
+        );
+        const { file: path } = imported(file, "belted");
+        const read = () =>
+            JSON.parse(readFileSync(path, "utf-8")) as {
+                parts: Record<string, object>;
+                folders?: object;
+            };
+        const belt = Object.keys(read().parts).find((name) =>
+            /belt/i.test(name)
+        )!;
+        expect(read().parts["40t Gear"]).toMatchObject({
+            acts: { as: "gear", axis: "axis", teeth: 40, pitch: 20 }
+        });
+        // Something else that names it would be left without it
+        const { parts, ...rest } = read();
+        writeFileSync(
+            path,
+            JSON.stringify({ ...rest, parts, folders: { Drive: [belt] } })
+        );
+        const report = swaps(loader, library, path, { isApplied: true });
+        expect(report.runs).toEqual([
+            { part: belt, around: ["23t HTD Pulley", "37t HTD Pulley"] }
+        ]);
+        expect(read().parts).not.toHaveProperty([belt]);
+        expect(read().folders).toEqual({ Drive: [belt] });
+        const { runs } = loader.load(path);
+        expect(runs.map(({ id }) => id)).toEqual([belt]);
     });
 
     it("goes by a part's name first, and leaves the team's own alone", () => {

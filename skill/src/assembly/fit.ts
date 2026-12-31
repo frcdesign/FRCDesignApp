@@ -14,6 +14,7 @@ import {
     within
 } from "./frames.ts";
 import type { Geometry } from "./geometry.ts";
+import { snapped } from "./snap.ts";
 
 /** How far apart two models of the same part can be, in millimeters: one can leave out threads, pockets and rounds. */
 const SAME_SIZE = 1;
@@ -29,6 +30,8 @@ export const OUTLINE: Loose = {
 };
 /** The same for another version of a device, which only its name says is one. */
 export const VERSION: Loose = { size: 16, share: 0.32, surface: 6, most: 0.4 };
+/** How much further its surface can be once its holes line up, since its outline was made to fit best. */
+const SNAPPED = 0.5;
 const LOOSE_FAR = 8;
 const FIELD_CELLS = 100;
 /** Near enough that no other way it could turn is worth trying. */
@@ -93,7 +96,22 @@ export class Fitter {
             best = this.near(model, from, points, few, volume, best);
             if (best && best.off < CLOSE) break;
         }
-        return best;
+        return best && this.loose
+            ? this.settled(model, points, best, this.loose)
+            : best;
+    }
+
+    /** Where its holes say it goes, unless its outline then fits much worse. */
+    private settled(
+        model: Geometry,
+        points: Vec3[],
+        fit: Fit,
+        { surface }: Loose
+    ): Fit {
+        const at = snapped(model, this.target, fit.at, surface);
+        if (!at) return fit;
+        const off = this.surface.offOf(points, at);
+        return off < fit.off + SNAPPED ? { ...fit, at } : fit;
     }
 
     private near(
