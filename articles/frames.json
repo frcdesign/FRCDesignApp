@@ -7,24 +7,72 @@
             "id": "kinds",
             "title": "Plate or tube",
             "text": [
-                "Tube is stiff in every direction. A plate is stiff only along its face, and bends easily across it. A 1/4 in plate 2 in wide weighs more than 2x1 tube with a 1/16 in wall. Stood on edge it's about as stiff, but laid flat it bends over 20 times as easily.",
+                "Tube is stiff in every direction. A plate is stiff only along the face, and bends easily across it. A 1/4 in plate 2 in wide weighs more than 2x1 tube with a 1/16 in wall. Stood on edge, a plate is about as stiff, but laid flat it bends over 20 times as easily.",
                 "So use tube for anything long, and plate where a lot has to be held in exact places. Most mechanisms use both."
             ],
             "ways": [
                 {
                     "title": "Box tube",
-                    "goodFor": "Frames, uprights, arms, and anything longer than about a foot. Prepunched, it needs only a saw",
-                    "costs": "Parts have to line up with its holes, and thin walls crush or tear if all the load is on one screw"
+                    "goodFor": "Frames, uprights, arms, and anything longer than about a foot. Prepunched, tube needs only a saw",
+                    "costs": "Parts have to line up with the holes, and thin walls crush or tear if all the load is on one screw"
                 },
                 {
                     "title": "Two plates, held apart",
                     "goodFor": "Gearboxes, pivots, and mechanisms full of shafts and bearings. Every hole is cut in one go, so they line up",
-                    "costs": "Each plate alone is floppy, so it needs standoffs or tube across, and a router or somebody to cut it"
+                    "costs": "Each plate alone is floppy, so a pair needs standoffs or tube across, and a router or somebody to cut them",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: plates, held apart",
+                            "text": "The climber is small and full of bearings, so two plates hold everything. Standoffs and a square bracket between them keep them parallel.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Climber.assembly.json",
+                                "parts": ["Left Side Plate", "Right Side Plate"]
+                            },
+                            "around": [
+                                "Front Cross Standoff",
+                                "Rear Cross Standoff",
+                                "Bracket Tube",
+                                "Chain Clamp Block"
+                            ]
+                        }
+                    ]
                 },
                 {
-                    "title": "Tube with plates on it",
+                    "title": "Tube with plates on the sides",
                     "goodFor": "Most mechanisms. Tube makes the shape, and plates hold the motors and bearings",
-                    "costs": "More joints to design"
+                    "costs": "More joints to design",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: tube for the shape, plate for the details",
+                            "text": "The shooter stands on upright and diagonal tubes. Large side plates bolt to them, and hold the shafts, bearings and motors where they belong.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Shooter.assembly.json",
+                                "parts": [
+                                    "Left Upright",
+                                    "Right Upright",
+                                    "Left Diagonal Tube",
+                                    "Right Diagonal Tube",
+                                    "Cross Tube",
+                                    "Left Base Tube",
+                                    "Right Base Tube"
+                                ]
+                            },
+                            "around": [
+                                "Left Upright Base Gusset",
+                                "Right Upright Base Gusset",
+                                "Left Diagonal Gusset",
+                                "Right Diagonal Gusset",
+                                "Left Cross Tube Gusset",
+                                "Right Cross Tube Gusset"
+                            ],
+                            "held": {
+                                "name": "side plates",
+                                "parts": ["Left Side Plate", "Right Side Plate"]
+                            }
+                        }
+                    ]
                 }
             ],
             "rules": [
@@ -38,53 +86,7 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Hang something heavy from the face of one plate. Give it a second plate, or a tube behind it."
-                }
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1678, 2022: tube for the shape, plate for the details",
-                    "text": "The shooter stands on upright and diagonal tubes. Large side plates bolt to them, and hold the shafts, bearings and motors where they belong.",
-                    "model": {
-                        "robot": "citrus-2022",
-                        "file": "Shooter.assembly.json",
-                        "parts": [
-                            "Left Upright",
-                            "Right Upright",
-                            "Left Diagonal Tube",
-                            "Right Diagonal Tube",
-                            "Cross Tube",
-                            "Left Base Tube",
-                            "Right Base Tube"
-                        ]
-                    },
-                    "around": [
-                        "Left Upright Base Gusset",
-                        "Right Upright Base Gusset",
-                        "Left Diagonal Gusset",
-                        "Right Diagonal Gusset",
-                        "Left Cross Tube Gusset",
-                        "Right Cross Tube Gusset"
-                    ],
-                    "held": {
-                        "name": "side plates",
-                        "parts": ["Left Side Plate", "Right Side Plate"]
-                    }
-                },
-                {
-                    "title": "FRC 2910, 2025: plates, held apart",
-                    "text": "The climber is small and full of bearings, so it's two plates. Standoffs and a square bracket between them keep them parallel.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Climber.assembly.json",
-                        "parts": ["Left Side Plate", "Right Side Plate"]
-                    },
-                    "around": [
-                        "Front Cross Standoff",
-                        "Rear Cross Standoff",
-                        "Bracket Tube",
-                        "Chain Clamp Block"
-                    ]
+                    "text": "Hang something heavy from the face of one plate. Add a second plate, or a tube behind."
                 }
             ]
         },
@@ -98,7 +100,7 @@
                 {
                     "title": "2x1, 1/16 in wall",
                     "goodFor": "Uprights, stages, crossbars and arms",
-                    "costs": "It crushes if a bolt through it is tightened hard."
+                    "costs": "Crushes if a bolt through the tube is tightened hard."
                 },
                 {
                     "title": "2x1, 1/8 in wall",
@@ -113,13 +115,13 @@
                 {
                     "title": "Round tube",
                     "goodFor": "Rollers, axles and spacers between plates",
-                    "costs": "Nothing bolts flat to it"
+                    "costs": "Nothing bolts flat to a round tube"
                 }
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Stand 2x1 on its narrow side where it carries weight. It's 3 times as stiff that way up."
+                    "text": "Stand 2x1 on the narrow side where it carries weight. That way up is 3 times as stiff."
                 },
                 {
                     "verdict": "do",
@@ -135,80 +137,82 @@
             "id": "joints",
             "title": "Joining tubes",
             "text": [
-                "Where two tubes meet, something has to keep them square as well as together. The further apart its screws are, the better it does that."
+                "Where two tubes meet, something has to keep them square as well as together. The further apart the screws are, the squarer the joint stays."
             ],
             "ways": [
                 {
                     "title": "Gussets",
                     "goodFor": "Any joint. They're flat, cheap, and hold the corner square. Best on both sides",
-                    "costs": "They stick out by their thickness, where a bearing block or another tube may have to go"
+                    "costs": "They stick out by their thickness, where a bearing block or another tube may have to go",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: gussets above",
+                            "text": "At the top there's room, so the crossbar is held by a gusset on the front and one on the back, at each end.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator First Stage.assembly.json",
+                                "parts": [
+                                    "Front Left Top Gusset",
+                                    "Front Right Top Gusset",
+                                    "Back Left Top Gusset",
+                                    "Back Right Top Gusset"
+                                ]
+                            },
+                            "around": [
+                                "Upper Cross Tube",
+                                "Left Upright Tube",
+                                "Right Upright Tube"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Tube plugs",
                     "goodFor": "A tube that ends at another tube or a plate. The screws go in from the end, so the sides stay clear for bearing blocks",
-                    "costs": "They cost more, and the end has to be cut square. All the screws are within the tube's end, so a long tube can still lever on it"
+                    "costs": "They cost more, and the end has to be cut square. All the screws are within the tube's end, so a long tube can still lever on them",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: plugs below",
+                            "text": "The elevator's first stage uses both. At the bottom, the crossbar has a plug in each end, with screws through the bearing block into the plug. No gusset gets in the way of the bearings.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator First Stage.assembly.json",
+                                "parts": [
+                                    "Lower Left 2x1 Tube Plug",
+                                    "Lower Right 2x1 Tube Plug"
+                                ]
+                            },
+                            "around": [
+                                "Lower Cross Tube",
+                                "Left Bearing Block",
+                                "Right Bearing Block"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Welding",
                     "goodFor": "A light, stiff frame that won't change",
-                    "costs": "It takes skill, warps, softens the aluminum beside it, and can't be undone"
+                    "costs": "Takes skill, warps, softens the aluminum beside the weld, and can't be undone"
                 }
             ],
             "points": [
                 "Two to four screws in a plug are enough for most joints. You don't need every hole.",
                 "Match the plug to the tube's wall. One made for a 1/8 in wall needs a sleeve in thinner tube, bought or printed.",
-                "To screw through a tube into a plug beyond it, open up the hole in the near wall so that the head goes through and clamps the far one.",
-                "Cut tubes to whole or half inches, and square. A plug can only sit as true as the end it's in."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1778, 2025: plugs below",
-                    "text": "The elevator's first stage uses both. At the bottom, the crossbar has a plug in each end, with screws through the bearing block into it. No gusset gets in the way of the bearings.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator First Stage.assembly.json",
-                        "parts": [
-                            "Lower Left 2x1 Tube Plug",
-                            "Lower Right 2x1 Tube Plug"
-                        ]
-                    },
-                    "around": [
-                        "Lower Cross Tube",
-                        "Left Bearing Block",
-                        "Right Bearing Block"
-                    ]
-                },
-                {
-                    "title": "FRC 1778, 2025: gussets above",
-                    "text": "At the top there's room, so the crossbar is held by a gusset on the front and one on the back, at each end.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator First Stage.assembly.json",
-                        "parts": [
-                            "Front Left Top Gusset",
-                            "Front Right Top Gusset",
-                            "Back Left Top Gusset",
-                            "Back Right Top Gusset"
-                        ]
-                    },
-                    "around": [
-                        "Upper Cross Tube",
-                        "Left Upright Tube",
-                        "Right Upright Tube"
-                    ]
-                }
+                "To screw through a tube into a plug beyond, open up the hole in the near wall so that the head goes through and clamps the far one.",
+                "Cut tubes to whole or half inches, and square. A plug can only sit as true as the tube's end."
             ]
         },
         {
             "id": "gussets",
             "title": "Good gussets",
             "text": [
-                "A gusset holds a corner by the distance between its screws. Two that are close together act as a hinge, however thick the plate is."
+                "A gusset holds a corner by the distance between the screws. Two that are close together act as a hinge, however thick the plate is."
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Put one on each side of the joint. With only one, all of the load is off to one side, and it twists the joint."
+                    "text": "Put one on each side of the joint. With only one, all of the load is off to one side, and twists the joint."
                 },
                 {
                     "verdict": "do",
@@ -247,7 +251,7 @@
                 },
                 {
                     "title": "Only on one side",
-                    "text": "Push the upright toward or away from you, and only the bend in one plate resists it.",
+                    "text": "Push the upright toward or away from you, and only the bend in one plate resists.",
                     "verdict": "dont",
                     "model": {
                         "robot": "frame-lessons",
@@ -269,18 +273,18 @@
             "title": "Bolting through a tube",
             "text": [
                 "A bolt through both walls squeezes them together, and a thin wall caves in before the bolt is tight. Then the joint is loose, and the dent is a weak spot. A crush block fills the tube there, so there's something solid to tighten against.",
-                "Most joints don't need one. A bolt that only has to stay in place can be tightened until it's snug."
+                "Most joints don't need one. A bolt that only has to stay in place can be tightened until snug."
             ],
             "ways": [
                 {
                     "title": "A gusset or plate on each side",
                     "goodFor": "Joints, as you often have them anyway. They spread the load over more of the wall",
-                    "costs": "Tighten it hard, and the wall can still give"
+                    "costs": "The wall can still give if you tighten hard"
                 },
                 {
                     "title": "A printed crush block",
-                    "goodFor": "A tube's end, where something heavy is bolted on. It's cheap and light",
-                    "costs": "It has to be put in from the end, and one far down the tube is hard to place or replace"
+                    "goodFor": "A tube's end, where something heavy is bolted on. Cheap and light",
+                    "costs": "Has to be put in from the end, and one far down the tube is hard to place or replace"
                 },
                 {
                     "title": "Clamp one wall only",
@@ -296,11 +300,11 @@
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Give a block a lip as wide as the tube, so that it can't slide in and its holes stay lined up."
+                    "text": "Give a block a lip as wide as the tube, so that the block can't slide in and the holes stay lined up."
                 },
                 {
                     "verdict": "do",
-                    "text": "Print it so that the bolts squeeze its layers together, with plenty of walls."
+                    "text": "Print the block so that the bolts squeeze the layers together, with plenty of walls."
                 },
                 {
                     "verdict": "dont",
@@ -308,13 +312,13 @@
                 },
                 {
                     "verdict": "maybe",
-                    "text": "Put one in the middle of a tube. If something heavy bolts on there, plan how the block gets in, and what holds it while you find its holes."
+                    "text": "Put one in the middle of a tube. If something heavy bolts on there, plan how the block gets in, and what holds the block while you find the holes."
                 }
             ],
             "examples": [
                 {
                     "title": "Something solid inside",
-                    "text": "The block takes the squeeze, so the bolts can be as tight as you like. Hide the tube to see it.",
+                    "text": "The block takes the squeeze, so the bolts can be as tight as you like. Hide the tube to see the block.",
                     "verdict": "do",
                     "model": {
                         "robot": "frame-lessons",
@@ -329,7 +333,7 @@
                 },
                 {
                     "title": "Tightened hard on an empty tube",
-                    "text": "The walls bow in, and the bolts are loose again as soon as they settle. It's drawn worse than it usually looks.",
+                    "text": "The walls bow in, and the bolts are loose again as soon as they settle. This is drawn worse than usual.",
                     "verdict": "dont",
                     "model": {
                         "robot": "frame-lessons",
@@ -361,28 +365,77 @@
             "id": "threads",
             "title": "Threads where no nut fits",
             "text": [
-                "A lock nut is best wherever a wrench reaches it. Inside a tube or a tight corner none does, so put something in there that's already threaded."
+                "A lock nut is best wherever a wrench reaches. Inside a tube or a tight corner none does, so put something in there that's already threaded."
             ],
             "ways": [
                 {
                     "title": "Nut strip",
-                    "goodFor": "A row of screws along a tube, or two plates that meet at a corner. It's a bar with tapped holes on all four sides",
-                    "costs": "Its threads are aluminum, and strip if you cross them or use short screws. Nothing keeps screws from shaking loose but threadlocker"
+                    "goodFor": "A row of screws along a tube, or two plates that meet at a corner. A bar with tapped holes on all four sides",
+                    "costs": "The threads are aluminum, and strip if you cross them or use short screws. Nothing keeps screws from shaking loose but threadlocker",
+                    "examples": [
+                        {
+                            "title": "Nut strip in a tube",
+                            "text": "The strip slides in from the end, and the screws pull it against the wall. No tool has to reach inside. Hide the tube to see the block.",
+                            "model": {
+                                "robot": "frame-lessons",
+                                "file": "Strip Inside Tube.assembly.json",
+                                "parts": ["Nut Strip"]
+                            },
+                            "around": ["Plate", "Screws"],
+                            "held": {
+                                "name": "tube",
+                                "parts": ["Tube"]
+                            }
+                        },
+                        {
+                            "title": "FRC 2910, 2025: nut strip in a corner",
+                            "text": "A brace ties the two sides of the arm's tower together. Nut strip in each corner takes screws from both plates, at a right angle, with no bent part.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Pivot.assembly.json",
+                                "parts": ["Left Nut Strip", "Right Nut Strip"]
+                            },
+                            "around": [
+                                "Front Brace",
+                                "Left Inner Gearbox Plate",
+                                "Right Inner Gearbox Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Tube nut",
-                    "goodFor": "The end of a round tube, such as an axle or a spacer between two plates. Press it in, and its steel petals grip the wall",
-                    "costs": "Only friction holds it, so it can work loose or spin. It's made for one inside diameter"
+                    "goodFor": "The end of a round tube, such as an axle or a spacer between two plates. Press the nut in, and steel petals grip the wall",
+                    "costs": "Only friction holds the nut, so it can work loose or spin. Each is made for one inside diameter",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: tube nuts in a spacer",
+                            "text": "A round tube holds the arm's two side plates apart. A tube nut in each end takes the screw. Hide the tube to see them.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Arm Outer Stage.assembly.json",
+                                "parts": [
+                                    "Left Fork Tube Insert",
+                                    "Right Fork Tube Insert"
+                                ]
+                            },
+                            "around": ["Left Side Plate", "Right Side Plate"],
+                            "held": {
+                                "name": "tube",
+                                "parts": ["Fork Cross Tube"]
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Tube plug",
                     "goodFor": "The end of a box tube",
-                    "costs": "It's the heaviest and costs the most, and only fits at the end"
+                    "costs": "Heaviest, costs the most, and only fits at the end"
                 },
                 {
                     "title": "Rivet nut",
-                    "goodFor": "One thread in a thin wall, anywhere along it",
-                    "costs": "A special tool, and it can spin in its hole. Drill exactly the size it asks for"
+                    "goodFor": "One thread in a thin wall, anywhere along the tube",
+                    "costs": "A special tool, and the nut can spin in the hole. Drill exactly the size the maker asks for"
                 }
             ],
             "points": [
@@ -399,58 +452,11 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Trust a tube nut with a load that pulls it out, or one that turns back and forth. Put a bolt or threaded rod all the way through the tube instead."
+                    "text": "Trust a tube nut with a load that pulls the nut out, or one that turns back and forth. Put a bolt or threaded rod all the way through the tube instead."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Drill all the holes before you know the strip's pattern. Its holes on neighboring sides are a quarter inch off from each other."
-                }
-            ],
-            "examples": [
-                {
-                    "title": "Nut strip in a tube",
-                    "text": "The strip slides in from the end, and the screws pull it against the wall. No tool has to reach inside. Hide the tube to see it.",
-                    "model": {
-                        "robot": "frame-lessons",
-                        "file": "Strip Inside Tube.assembly.json",
-                        "parts": ["Nut Strip"]
-                    },
-                    "around": ["Plate", "Screws"],
-                    "held": {
-                        "name": "tube",
-                        "parts": ["Tube"]
-                    }
-                },
-                {
-                    "title": "FRC 2910, 2025: nut strip in a corner",
-                    "text": "A brace ties the two sides of the arm's tower together. Nut strip in each corner takes screws from both plates, at a right angle, with no bent part.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Pivot.assembly.json",
-                        "parts": ["Left Nut Strip", "Right Nut Strip"]
-                    },
-                    "around": [
-                        "Front Brace",
-                        "Left Inner Gearbox Plate",
-                        "Right Inner Gearbox Plate"
-                    ]
-                },
-                {
-                    "title": "FRC 1678, 2023: tube nuts in a spacer",
-                    "text": "A round tube holds the arm's two side plates apart. A tube nut in each end takes the screw. Hide the tube to see them.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm Outer Stage.assembly.json",
-                        "parts": [
-                            "Left Fork Tube Insert",
-                            "Right Fork Tube Insert"
-                        ]
-                    },
-                    "around": ["Left Side Plate", "Right Side Plate"],
-                    "held": {
-                        "name": "tube",
-                        "parts": ["Fork Cross Tube"]
-                    }
+                    "text": "Drill all the holes before you know the strip's pattern. The holes on neighboring sides are a quarter inch off from each other."
                 }
             ]
         },
@@ -458,29 +464,29 @@
             "id": "rivets",
             "title": "Rivets or screws",
             "text": [
-                "Both hold a frame together for a season. Rivets are lighter, quick to put in, and need only one side. Screws are stronger, clamp harder, and come apart. Many teams rivet the frame, and bolt the mechanisms to it.",
+                "Both hold a frame together for a season. Rivets are lighter, quick to put in, and need only one side. Screws are stronger, clamp harder, and come apart. Many teams rivet the frame, and bolt the mechanisms on.",
                 "If you rivet, use 3/16 in ones with an aluminum body and a steel mandrel, the pin that the tool pulls. The steel pulls the joint tighter than an aluminum one before it snaps, and the body still drills out easily."
             ],
             "ways": [
                 {
                     "title": "Aluminum rivet, steel mandrel",
                     "goodFor": "Gussets on tube. The usual pick: about 465 lb each, sideways",
-                    "costs": "Some of the steel pin can stay inside. Punch it out before you drill"
+                    "costs": "Some of the steel pin can stay inside. Punch the steel out before you drill"
                 },
                 {
                     "title": "All-aluminum rivet",
                     "goodFor": "Light parts and thin sheet, with plenty of rivets. About 260 lb each",
-                    "costs": "It clamps less, so it works loose sooner"
+                    "costs": "Clamps less, so works loose sooner"
                 },
                 {
                     "title": "All-steel rivet",
                     "goodFor": "Places where only a few fit. About 610 lb each",
-                    "costs": "Hard to drill out, and the drill wanders into the softer aluminum around it"
+                    "costs": "Hard to drill out, and the drill wanders into the softer aluminum around the rivet"
                 },
                 {
                     "title": "#10-32 screw and lock nut",
                     "goodFor": "Anything that comes off, gets pulled on, or takes hard hits. A few times as strong as any of these rivets",
-                    "costs": "Both sides have to be reached, and it's heavier"
+                    "costs": "Both sides have to be reached, and bolts are heavier"
                 }
             ],
             "rules": [
@@ -490,11 +496,11 @@
                 },
                 {
                     "verdict": "do",
-                    "text": "Put at least one screw in each riveted joint. It pulls the parts together before you rivet, and holds if the rivets loosen."
+                    "text": "Put at least one screw in each riveted joint. The bolt pulls the parts together before you rivet, and holds if the rivets loosen."
                 },
                 {
                     "verdict": "do",
-                    "text": "Add up the thickness of what's joined, and buy the grip range that it's in. The wrong one is the usual reason rivets loosen."
+                    "text": "Add up the thickness of the parts, and buy the grip range that covers the total. The wrong one is the usual reason rivets loosen."
                 },
                 {
                     "verdict": "do",
@@ -523,7 +529,7 @@
                 },
                 {
                     "title": "Pulled straight out",
-                    "text": "A load that pulls this bracket away from the tube pulls the rivets out through its thin wall. Use screws with nuts here.",
+                    "text": "A load that pulls this bracket away from the tube pulls the rivets out through the thin wall. Use screws with nuts here.",
                     "verdict": "dont",
                     "model": {
                         "robot": "frame-lessons",
@@ -555,22 +561,22 @@
         },
         {
             "id": "square",
-            "title": "Keeping it square",
+            "title": "Keeping the frame square",
             "text": [
                 "Four tubes in a rectangle lean into a diamond as soon as the corners give a little. A triangle can't. So close off each large opening with a diagonal, or with a plate over it."
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Rivet or screw the belly pan to every rail, all the way around. It stops the frame from leaning, and holds the electronics too."
+                    "text": "Rivet or screw the belly pan to every rail, all the way around. The plate stops the frame from leaning, and holds the electronics too."
                 },
                 {
                     "verdict": "do",
-                    "text": "Run a brace from high on a tall part to far away on the frame. The wider its triangle, the less it carries."
+                    "text": "Run a brace from high on a tall part to far away on the frame. The wider the triangle, the less the brace carries."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Rest a brace on the middle of a long tube, which bends. Bring it down at a corner, or where another tube crosses."
+                    "text": "Rest a brace on the middle of a long tube, which bends. Bring the brace down at a corner, or where another tube crosses."
                 }
             ],
             "points": [
@@ -579,7 +585,7 @@
             "examples": [
                 {
                     "title": "FRC 1778, 2025: a diagonal on each side",
-                    "text": "A 1x1 tube runs from high on each upright down to the far end of its base. Its ends have a gusset, and a printed block inside for the bolts.",
+                    "text": "A 1x1 tube runs from high on each upright down to the far end of the base. The ends have a gusset, and a printed block inside for the bolts.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator Base.assembly.json",
@@ -600,7 +606,7 @@
                 },
                 {
                     "title": "FRC 1678, 2023: a pan and a crossbar",
-                    "text": "The belly pan covers the front of the frame from rail to rail. The tube across the middle closes off its open edge.",
+                    "text": "The belly pan covers the front of the frame from rail to rail. The tube across the middle closes off the frame's open edge.",
                     "model": {
                         "robot": "citrus-2023",
                         "file": "Drivetrain.assembly.json",

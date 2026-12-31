@@ -7,8 +7,8 @@
             "id": "choosing",
             "title": "Hex, HXL or MAXSpline",
             "text": [
-                "Start with 1/2 in hex. Nearly every gear, sprocket, pulley and wheel comes with that bore, and its bearings are small. Go bigger where a shaft is long, or where it would bend or wind up.",
-                "How wide a shaft is matters far more than how much is in it. HXL is a hollow tube that weighs about the same as solid 1/2 in hex, and it's about 9 times as stiff."
+                "Start with 1/2 in hex. Nearly every gear, sprocket, pulley and wheel comes with that bore, and the bearings are small. Go bigger where a shaft is long, or would bend or wind up.",
+                "How wide a shaft is matters far more than how much metal is in it. HXL is a hollow tube that weighs about the same as solid 1/2 in hex, and is about 9 times as stiff."
             ],
             "ways": [
                 {
@@ -18,28 +18,28 @@
                 },
                 {
                     "title": "1/2 in hex",
-                    "goodFor": "Gearboxes and short shafts, as the most parts fit it",
-                    "costs": "Over a long span it bends and winds up. After a hard hit it stays bent"
+                    "goodFor": "Gearboxes and short shafts, as the most parts fit",
+                    "costs": "Bends and winds up over a long span. Stays bent after a hard hit"
                 },
                 {
                     "title": "HXL, a 1-1/8 in hex tube",
                     "goodFor": "Long shafts that turn something, such as one across the robot",
-                    "costs": "Bearings 1-1/4 in inside, so bigger holes in the plates. Fewer gears and sprockets fit it"
+                    "costs": "Bearings 1-1/4 in inside, so bigger holes in the plates. Fewer gears and sprockets fit"
                 },
                 {
                     "title": "MAXSpline, a 1-3/8 in splined tube",
-                    "goodFor": "The same jobs as HXL. It's about 13 times as stiff as 1/2 in hex to bend, and 8 to twist",
+                    "goodFor": "The same jobs as HXL. About 13 times as stiff as 1/2 in hex to bend, and 8 to twist",
                     "costs": "About a quarter more weight than HXL, bearings 47 mm across, and mostly REV's parts"
                 },
                 {
                     "title": "Round tube",
-                    "goodFor": "A shaft that stays still while something turns on it. It's the stiffest for its weight, and cheap",
-                    "costs": "Nothing on it can be turned by it, unless you bolt or clamp it on"
+                    "goodFor": "A shaft that stays still while something turns on it. The stiffest for the weight, and cheap",
+                    "costs": "Can't turn anything, unless you bolt or clamp the part on"
                 }
             ],
             "points": [
                 "Pick one large shape for the whole robot. Then the hubs, bearings, spacers and spares fit everywhere.",
-                "Before you go bigger, see if the shaft can be shorter, or if its bearings can go closer to the load.",
+                "Before you go bigger, see if the shaft can be shorter, or if the bearings can go closer to the load.",
                 "Plastic wears round on hex. Put a metal insert between them: see [Shafts, pulleys and gears](/aster/articles/prints#shafts).",
                 "For a shaft that carries an arm's load from side to side, see [Getting the load across](/aster/articles/arm-pivot#across).",
                 "For a shaft that an arm or intake turns on, see [Pivot hubs](/aster/articles/pivot-hubs)."
@@ -49,25 +49,25 @@
             "id": "turning",
             "title": "Should the shaft turn?",
             "text": [
-                "A live shaft turns, in bearings in the plates, and turns what's on it. A dead one is bolted to the plates and stays still, and what's on it turns on bearings of its own.",
-                "If the shaft doesn't have to turn anything, make it dead. It can then hold the plates apart too, which makes the whole mechanism stiffer."
+                "A live shaft turns, in bearings in the plates, and turns what's on the shaft. A dead one is bolted to the plates and stays still, and the parts on the shaft turn on bearings of their own.",
+                "If the shaft doesn't have to turn anything, make it dead. A dead shaft can then hold the plates apart too, which makes the whole mechanism stiffer."
             ],
             "ways": [
                 {
                     "title": "Live",
-                    "goodFor": "Gearboxes, and anything the shaft itself has to turn",
+                    "goodFor": "Gearboxes, and anything the shaft has to turn",
                     "costs": "The bearings are in the plates, where a hit can pop them out. The shaft has to be kept from sliding"
                 },
                 {
                     "title": "Dead",
-                    "goodFor": "Pivots, idlers and rollers. It holds the plates together, and its bearings are inside what turns",
-                    "costs": "What turns it, such as a sprocket, has to be joined to the arm or roller itself"
+                    "goodFor": "Pivots, idlers and rollers. Holds the plates together, and the bearings are inside the part that turns",
+                    "costs": "A sprocket, or whatever turns the roller, has to be joined to the arm or roller directly"
                 }
             ],
             "points": [
-                "Give a live shaft two bearings, as far apart as there's room for. A third is hard to line up, and makes it drag.",
+                "Give a live shaft two bearings, as far apart as there's room for. A third is hard to line up, and makes the shaft drag.",
                 "Put gears, sprockets and pulleys between the two bearings. Hung out past them, they bend the shaft.",
-                "Make sure a dead axle can't turn. If it does, it unscrews the bolts in its ends.",
+                "Make sure a dead axle can't turn. If the axle does turn, it unscrews the bolts in both ends.",
                 "For keeping a dead axle still, see [Holding the shaft to the frame](/aster/articles/pivot-hubs#frame). For screws in the end of a round tube, see [Threads where no nut fits](/aster/articles/frames#threads)."
             ]
         },
@@ -75,51 +75,51 @@
             "id": "bearings",
             "title": "Holding bearings in",
             "text": [
-                "A tight hole doesn't hold a bearing in. It lets go once the plate bends or the hole wears, so something has to overlap the bearing's edge.",
-                "A flange stops a bearing one way only. For each one, ask what stops it from going the other way."
+                "A tight hole doesn't hold a bearing in. A press fit lets go once the plate bends or the hole wears, so something has to overlap the bearing's edge.",
+                "A flange stops a bearing one way only. For each one, ask what stops the bearing from going the other way."
             ],
             "ways": [
                 {
                     "title": "Flanges inside, with spacers between",
-                    "goodFor": "Two plates bolted close together, as in a gearbox. It takes no extra screws",
-                    "costs": "It only works while the plates can't spread apart"
+                    "goodFor": "Two plates bolted close together, as in a gearbox. No extra screws",
+                    "costs": "Only works while the plates can't spread apart"
                 },
                 {
-                    "title": "Two screws beside it",
+                    "title": "Two screws beside the bearing",
                     "goodFor": "Any plate, with parts you already have",
                     "costs": "The screws have to be in the right place, with room for nuts behind"
                 },
                 {
                     "title": "A retention plate or bearing hat",
-                    "goodFor": "Plastic plates, and anything that gets hit. Buy or print it",
-                    "costs": "One more part, and its screw holes"
+                    "goodFor": "Plastic plates, and anything that gets hit. Buy or print a retainer",
+                    "costs": "One more part, and more screw holes"
                 }
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Put the heads on the flange's side. The plate already stops it from going the other way."
+                    "text": "Put the heads on the flange's side. The plate already stops the bearing from going the other way."
                 },
                 {
                     "verdict": "do",
-                    "text": "In plastic plates, and anywhere outside the frame, hold each bearing to its own plate. Those plates bend and spread when they're hit."
+                    "text": "In plastic plates, and anywhere outside the frame, hold each bearing to the plate around it. Those plates bend and spread when they're hit."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Let a spacer rub on the bearing's outer ring, as it drags. What's next to a bearing should touch only its inner ring."
+                    "text": "Let a spacer rub on the bearing's outer ring, as that drags. What's next to a bearing should touch only the inner ring."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Use threadlocker near polycarbonate, as it can crack it. Use lock nuts there."
+                    "text": "Use threadlocker near polycarbonate, as the plastic can crack. Use lock nuts there."
                 }
             ],
             "points": [
-                "For a 1-1/8 in flanged bearing, put #10 screws 0.72 in from its middle. They clear its flange, and their heads cover its edge.",
+                "For a 1-1/8 in flanged bearing, put #10 screws 0.72 in from the bearing's middle. They clear the flange, and their heads cover the edge.",
                 "For the size of the hole, see [Holes for bearings](/aster/articles/fits#bearings)."
             ],
             "examples": [
                 {
-                    "title": "Two screws over its edge",
+                    "title": "Two screws over the bearing's edge",
                     "text": "The heads overlap the flange, and lock nuts hold them from behind. The bearing can't come out unless a screw does.",
                     "verdict": "do",
                     "model": {
@@ -131,7 +131,7 @@
                 },
                 {
                     "title": "Only a tight hole",
-                    "text": "Nothing stops this one from coming out toward its flange. It'll be fine on the bench, and come out when the plate bends.",
+                    "text": "Nothing stops this one from coming out toward its flange. This is fine on the bench, and comes out when the plate bends.",
                     "verdict": "dont",
                     "model": {
                         "robot": "shaft-lessons",
@@ -178,34 +178,132 @@
             "id": "ends",
             "title": "Keeping a shaft from sliding",
             "text": [
-                "Every shaft needs a stop in each direction. In CAD, push it left and then right, and see what it runs into. If the answer is nothing, or a bearing with nothing behind it, it'll come out."
+                "Every shaft needs a stop in each direction. In CAD, push the shaft left and then right, and see what stops it. If the answer is nothing, or a bearing with nothing behind, the shaft will come out."
             ],
             "ways": [
                 {
                     "title": "A screw and washer in each end",
-                    "goodFor": "Most shafts. It takes little room, and holds the bearings in as well",
-                    "costs": "The ends have to be tapped, and the screws can work loose. Use threadlocker"
+                    "goodFor": "Most shafts. Takes little room, and holds the bearings in as well",
+                    "costs": "The ends have to be tapped, and the screws can work loose. Use threadlocker",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: a screw in each end",
+                            "text": "Both of the arm's rollers turn on hex shafts, with a flanged screw in each end. The flange is wider than the shaft, so the screw needs no washer.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Shaft End Screw",
+                                    "Shaft End Screw 3",
+                                    "Shaft End Screw 4",
+                                    "Shaft End Screw 5",
+                                    "Front Roller Shaft",
+                                    "Back Roller Shaft"
+                                ]
+                            },
+                            "around": [
+                                "Right Side Plate",
+                                "Left Side Plate",
+                                "Shaft Bearing",
+                                "Shaft Bearing 5",
+                                "Shaft Bearing 11",
+                                "Shaft Bearing 12",
+                                "Front Left 3in Compliant Wheel",
+                                "Front Right 3in Compliant Wheel",
+                                "Back Left 3in Compliant Wheel",
+                                "Back Right 3in Compliant Wheel"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "E-clips or snap rings",
                     "goodFor": "Short shafts between stiff plates, where there's no room for a screw's head",
-                    "costs": "Each needs a groove, usually cut on a lathe, that can't be moved later"
+                    "costs": "Each needs a groove, usually cut on a lathe, that can't be moved later",
+                    "examples": [
+                        {
+                            "title": "Clips outside, spacers inside",
+                            "text": "The bearings' flanges are inside the plates, and spacers fill the space between them. A clip outside each bearing stops the shaft, so nothing can slide either way.",
+                            "verdict": "do",
+                            "model": {
+                                "robot": "shaft-lessons",
+                                "file": "Clipped Shaft.assembly.json",
+                                "parts": [
+                                    "Left Clip",
+                                    "Right Clip",
+                                    "Left Spacer",
+                                    "Right Spacer",
+                                    "Shaft"
+                                ]
+                            },
+                            "around": [
+                                "Left Bearing",
+                                "Right Bearing",
+                                "Gear",
+                                "Left Plate",
+                                "Standoffs",
+                                "Left Screws"
+                            ],
+                            "held": {
+                                "name": "front plate",
+                                "parts": ["Right Plate", "Right Screws"]
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Shaft collars",
                     "goodFor": "Prototypes, and shafts whose length isn't settled",
-                    "costs": "They're wide and heavy, and only friction holds them, so they can slip in a hit"
+                    "costs": "They're wide and heavy, and only friction holds them, so they can slip in a hit",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: collars on the climber",
+                            "text": "Each of the climber's two 3/8 in hex drive shafts has a collar against its gear, with spacers past that.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Climber.assembly.json",
+                                "parts": [
+                                    "Left Shaft Collar",
+                                    "Right Shaft Collar",
+                                    "Left Drive Shaft",
+                                    "Right Drive Shaft"
+                                ]
+                            },
+                            "around": [
+                                "Left 30t Gear",
+                                "Right 30t Gear",
+                                "Left Side Plate",
+                                "Right Side Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A step turned on each end",
                     "goodFor": "Gearboxes. The step rests on the bearing, and the bearing can be smaller",
-                    "costs": "Time on a lathe for every shaft"
+                    "costs": "Time on a lathe for every shaft",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: a step at each end",
+                            "text": "The ends are turned down to 3/8 in round. Where the hex starts, the shaft is too wide to go through the bearing. That took them a week of work on the lathe.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator Carriage.assembly.json",
+                                "parts": [
+                                    "Pivot Gear Shaft",
+                                    "Encoder Gear Shaft",
+                                    "Encoder Gear Shaft 2"
+                                ]
+                            },
+                            "around": ["Back Plate"]
+                        }
+                    ]
                 }
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Fill the space along the shaft with spacers, so that what's on it can't slide either. Leave about 1/32 in of play."
+                    "text": "Fill the space along the shaft with spacers, so that the parts on the shaft can't slide either. Leave about 1/32 in of play."
                 },
                 {
                     "verdict": "do",
@@ -213,112 +311,20 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Tighten an end screw against the spacers. It squeezes the bearings, and they drag."
+                    "text": "Tighten an end screw against the spacers. That squeezes the bearings, and they drag."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Rely on a #10 button head alone. It's only 0.36 in across, so it goes right through a bearing for 1/2 in hex. Add a washer, or use a flanged screw wider than the shaft."
+                    "text": "Rely on a #10 button head alone. Only 0.36 in across, so goes right through a bearing for 1/2 in hex. Add a washer, or use a flanged screw wider than the shaft."
                 },
                 {
                     "verdict": "maybe",
-                    "text": "Use an e-clip. Its groove leaves a 1/2 in shaft about 0.4 in across, and about half as strong. It's fine past the last bearing, where nothing twists the shaft."
+                    "text": "Use an e-clip. The groove leaves a 1/2 in shaft about 0.4 in across, and about half as strong. A groove is fine past the last bearing, where nothing twists the shaft."
                 }
             ],
             "points": [
                 "On hex, use an e-clip and not a snap ring, which barely reaches past the corners.",
                 "Choose collars that clamp all the way around. A set screw digs into the shaft, and then the collar is hard to get off."
-            ],
-            "examples": [
-                {
-                    "title": "Clips outside, spacers inside",
-                    "text": "The bearings' flanges are inside the plates, and spacers fill the space between them. A clip outside each bearing stops the shaft, so nothing can slide either way.",
-                    "verdict": "do",
-                    "model": {
-                        "robot": "shaft-lessons",
-                        "file": "Clipped Shaft.assembly.json",
-                        "parts": [
-                            "Left Clip",
-                            "Right Clip",
-                            "Left Spacer",
-                            "Right Spacer",
-                            "Shaft"
-                        ]
-                    },
-                    "around": [
-                        "Left Bearing",
-                        "Right Bearing",
-                        "Gear",
-                        "Left Plate",
-                        "Standoffs",
-                        "Left Screws"
-                    ],
-                    "held": {
-                        "name": "front plate",
-                        "parts": ["Right Plate", "Right Screws"]
-                    }
-                },
-                {
-                    "title": "FRC 1778, 2025: a screw in each end",
-                    "text": "Both of the arm's rollers turn on hex shafts, with a flanged screw in each end. The flange is wider than the shaft, so it needs no washer.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Shaft End Screw",
-                            "Shaft End Screw 3",
-                            "Shaft End Screw 4",
-                            "Shaft End Screw 5",
-                            "Front Roller Shaft",
-                            "Back Roller Shaft"
-                        ]
-                    },
-                    "around": [
-                        "Right Side Plate",
-                        "Left Side Plate",
-                        "Shaft Bearing",
-                        "Shaft Bearing 5",
-                        "Shaft Bearing 11",
-                        "Shaft Bearing 12",
-                        "Front Left 3in Compliant Wheel",
-                        "Front Right 3in Compliant Wheel",
-                        "Back Left 3in Compliant Wheel",
-                        "Back Right 3in Compliant Wheel"
-                    ]
-                },
-                {
-                    "title": "FRC 1778, 2025: a step at each end",
-                    "text": "The ends are turned down to 3/8 in round. Where the hex starts, it's too wide to go through the bearing. It took them a week of work on the lathe.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator Carriage.assembly.json",
-                        "parts": [
-                            "Pivot Gear Shaft",
-                            "Encoder Gear Shaft",
-                            "Encoder Gear Shaft 2"
-                        ]
-                    },
-                    "around": ["Back Plate"]
-                },
-                {
-                    "title": "FRC 2910, 2025: collars on the climber",
-                    "text": "Each of the climber's two 3/8 in hex drive shafts has a collar against its gear, with spacers past that.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Climber.assembly.json",
-                        "parts": [
-                            "Left Shaft Collar",
-                            "Right Shaft Collar",
-                            "Left Drive Shaft",
-                            "Right Drive Shaft"
-                        ]
-                    },
-                    "around": [
-                        "Left 30t Gear",
-                        "Right 30t Gear",
-                        "Left Side Plate",
-                        "Right Side Plate"
-                    ]
-                }
             ]
         },
         {
@@ -326,7 +332,7 @@
             "title": "Rollers and stub shafts",
             "text": [
                 "Rollers on an intake get hit more than any other shaft, so choose how their ends are held with that in mind.",
-                "A stub roller has no shaft through it. A short stub is bolted to each side plate and stays still, and the tube turns on bearings inside its ends."
+                "A stub roller has no shaft through the middle. A short stub is bolted to each side plate and stays still, and the tube turns on bearings inside each end."
             ],
             "ways": [
                 {
@@ -336,19 +342,19 @@
                 },
                 {
                     "title": "A dead axle through",
-                    "goodFor": "The stiffest. It ties the side plates together",
-                    "costs": "It's heavier. If a hit bends it, it can jam the tube"
+                    "goodFor": "The stiffest. Ties the side plates together",
+                    "costs": "Heavier. A bent shaft can jam the tube"
                 },
                 {
                     "title": "A stub in each end",
-                    "goodFor": "The lightest. The plates can bend in a hit without bending a shaft, and one screw at each end lets it off",
-                    "costs": "Something else has to hold the plates together, and it takes more care to put together"
+                    "goodFor": "The lightest. The plates can bend in a hit without bending a shaft, and one screw at each end lets the roller off",
+                    "costs": "Something else has to hold the plates together, and the roller takes more care to put together"
                 }
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Pull the stub tight against the plate with a screw all the way through it, into a lock nut. It mustn't turn."
+                    "text": "Pull the stub tight against the plate with a screw all the way through, into a lock nut. The stub mustn't turn."
                 },
                 {
                     "verdict": "do",
@@ -361,13 +367,13 @@
             ],
             "points": [
                 "Trap the bearings on the stub, between a wider head inside the tube and a snap ring at the plate.",
-                "Polycarbonate tube bends and comes back, so it suits a roller that gets hit.",
-                "Fasten the tube to its hubs with several screws. One team's tube pulled off its hub once the screws had shaken out."
+                "Polycarbonate tube bends and comes back, so suits a roller that gets hit.",
+                "Fasten the tube to the hubs with several screws. One team's tube pulled off the hub once the screws had shaken out."
             ],
             "examples": [
                 {
                     "title": "Everything trapped on a stub",
-                    "text": "WCP's stub shafts and hubs, in a polycarbonate HXL tube. Hide the tube and hubs to see a stub: a wide head with a nut in it, a ring by the plate, and one long screw through it all. The hub's two bearings are trapped between the head and the ring. Bars hold the plates together.",
+                    "text": "WCP's stub shafts and hubs, in a polycarbonate HXL tube. Hide the tube and hubs to see a stub: a wide head with a nut inside, a ring by the plate, and one long screw through everything. The hub's two bearings are trapped between the head and the ring. Bars hold the plates together.",
                     "verdict": "do",
                     "model": {
                         "robot": "shaft-lessons",

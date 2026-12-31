@@ -1,42 +1,42 @@
 {
     "version": 1,
     "title": "Pivot hubs",
-    "intro": "A pivot needs a shaft that's stiff enough, a way to hold it to the frame, and a way to put the arm on it. A plain pipe is the lightest for its stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs, blocks and collars that hold them.",
+    "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs, blocks and collars that hold them.",
     "sections": [
         {
             "id": "choosing",
             "title": "Pipe, MAXSpline or HXL",
             "text": [
-                "First decide what the shaft has to do. If it stays still and only holds the arm up, any of these works, as nothing has to grip it hard. If it turns the arm, it needs flats or teeth to push on.",
+                "First decide what the shaft has to do. If the shaft stays still and only holds the arm up, any of these works, as nothing has to grip hard. If the shaft turns the arm, it needs flats or teeth to push on.",
                 "All of them are far stiffer than 1/2 in hex, because they're wide. Against bending, a 1.5 in pipe is about 19 times as stiff, MAXSpline 13 and HXL 9."
             ],
             "ways": [
                 {
                     "title": "Round pipe",
-                    "goodFor": "A shaft that stays still. It comes in many sizes, and a 1.5 in one with 1/16 in walls weighs about what MAXSpline does and is half as stiff again",
-                    "costs": "Few hubs to buy, so you make its plugs, clamps or plates. Nothing stops it turning but how hard it's squeezed"
+                    "goodFor": "A shaft that stays still. Comes in many sizes, and a 1.5 in one with 1/16 in walls weighs about what MAXSpline does and is half as stiff again",
+                    "costs": "Few hubs to buy, so you make the plugs, clamps or plates. Only the squeeze of the clamp stops the pipe turning"
                 },
                 {
                     "title": "MAXSpline",
-                    "goodFor": "Buying nearly everything. REV sells its bearings, clamps, blocks, spacers, sprockets and gears, and it runs in common 35 mm bearings",
-                    "costs": "Its shape is hard to cut into your own parts, and fits can be tight to put together"
+                    "goodFor": "Buying nearly everything. REV sells bearings, clamps, blocks, spacers, sprockets and gears for the shape, and MAXSpline runs in common 35 mm bearings",
+                    "costs": "The shape is hard to cut into your own parts, and fits can be tight to put together"
                 },
                 {
                     "title": "HXL",
-                    "goodFor": "A shaft that turns the arm. It's a plain hex, 1-1/8 in across, so your own plates can have its hole, and WCP sells gears, sprockets, hubs and collars for it",
-                    "costs": "It's newer, so there are fewer parts, and fewer teams to ask. It needs a 1-1/4 in bearing, and WCP's own was still listed as coming soon in December 2026"
+                    "goodFor": "A shaft that turns the arm. A plain hex, 1-1/8 in across, so your own plates can have the hole, and WCP sells gears, sprockets, hubs and collars",
+                    "costs": "Newer, so there are fewer parts, and fewer teams to ask. Needs a 1-1/4 in bearing, and WCP's own was still listed as coming soon in December 2026"
                 }
             ],
             "points": [
                 "For each foot, the pipe weighs 0.33 lb, MAXSpline 0.32 lb and HXL with 1/16 in walls 0.26 lb.",
                 "SplineXL is WCP's own spline, close to MAXSpline. Some parts fit both, so check each one.",
-                "Pick by the parts you need, too. If you already have one kind's sprockets and collars, that's a good reason to stay with it.",
+                "Pick by the parts you need, too. If you already have one kind's sprockets and collars, that's a good reason to stay with that kind.",
                 "For shafts that aren't pivots, and when 1/2 in hex is enough, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing)."
             ],
             "examples": [
                 {
                     "title": "FRC 1778, 2025: a 2.5 in pipe",
-                    "text": "A wide pipe bought as it was, and sanded until its bearings went on. The arm's two bearings are about 2.7 in apart on it.",
+                    "text": "A wide pipe bought off the shelf, and sanded until the bearings went on. The arm's two bearings are about 2.7 in apart on the pipe.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
@@ -65,27 +65,135 @@
             "ways": [
                 {
                     "title": "A clamp collar, screwed to the frame",
-                    "goodFor": "MAXSpline and HXL. It stops turning and sliding, with no play, and one part does it",
-                    "costs": "It has to be on both ends, and its screws need checking"
+                    "goodFor": "MAXSpline and HXL. One part stops the shaft turning and sliding, with no play",
+                    "costs": "Has to be on both ends, and the screws need checking",
+                    "examples": [
+                        {
+                            "title": "MAXSpline in clamps",
+                            "text": "REV's wide clamp collar has holes 1/2 in apart, which match a 2x1 tube's. Four screws go through each upright into nuts, and the clamp does the rest.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "MAXSpline Pivot.assembly.json",
+                                "parts": ["Left Clamp", "Right Clamp"]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Left Upright",
+                                "Right Upright",
+                                "Base Rail",
+                                "Left Clamp Screws",
+                                "Right Clamp Screws",
+                                "Left Clamp Nuts",
+                                "Right Clamp Nuts",
+                                "Left Back Gusset",
+                                "Left Front Gusset",
+                                "Right Back Gusset",
+                                "Right Front Gusset"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A block with the shaft's shape cut in it",
                     "goodFor": "Taking a lot of twist, such as MAXSpline's pillow block or HXL's motion block",
-                    "costs": "The shaft slides through it, with a little play, so it needs a collar or a bolt as well"
+                    "costs": "The shaft slides through with a little play, so needs a collar or a bolt as well",
+                    "examples": [
+                        {
+                            "title": "HXL in motion blocks",
+                            "text": "WCP's motion block fits over the side of a 2 in tube, and four screws come through the tube into the block. That stops the shaft turning. The collar outside each block stops the shaft sliding.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "HXL Pivot.assembly.json",
+                                "parts": [
+                                    "Left Motion Block",
+                                    "Right Motion Block",
+                                    "Left Collar",
+                                    "Right Collar"
+                                ]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Left Upright",
+                                "Right Upright",
+                                "Base Rail",
+                                "Left Block Screws",
+                                "Right Block Screws",
+                                "Left Back Gusset",
+                                "Left Front Gusset",
+                                "Right Back Gusset",
+                                "Right Front Gusset"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A plug in each end, and one long bolt",
-                    "goodFor": "A pipe. The plugs sit in the frame's plates, the bolt pulls them into the pipe, and taking it out lets the whole arm off",
-                    "costs": "The plugs are usually made on a lathe, and only the squeeze keeps the pipe from turning"
+                    "goodFor": "A pipe. The plugs sit in the frame's plates, the bolt pulls them into the pipe, and taking the bolt out lets the whole arm off",
+                    "costs": "The plugs are usually made on a lathe, and only the squeeze keeps the pipe from turning",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: plugs and one bolt",
+                            "text": "The pipe is about 2.6 in wide. A plug goes through two of the frame's plates into each end, and a 7-1/2 in long 1/4-20 screw pulls the two together. With the screw out, the arm comes off.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "2910 2025.assembly.json",
+                                "parts": [
+                                    "Pivot/Pivot Axle Screw",
+                                    "Pivot/Left Pivot Axle Plug",
+                                    "Pivot/Right Pivot Axle Plug"
+                                ]
+                            },
+                            "around": [
+                                "Arm/Outer Stage/Pivot Axle",
+                                "Pivot/Left Outer Tower Plate",
+                                "Pivot/Left Inner Tower Plate",
+                                "Pivot/Right Outer Tower Plate",
+                                "Pivot/Right Inner Tower Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A short axle on each side",
-                    "goodFor": "An arm with something in its middle, as nothing crosses it",
-                    "costs": "Each side has to hold its axle straight by itself, and the two have to line up"
+                    "goodFor": "An arm with something in the middle, as nothing crosses there",
+                    "costs": "Each side has to hold an axle straight alone, and the two have to line up",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: a short axle on each side",
+                            "text": "Each side has a 1 in axle, 3 in long, fixed to the arm. The axle turns in two bronze bushings in a block between the frame's plates, so the middle of the arm stays open.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Outer Stage/Left Pivot Axle",
+                                    "Outer Stage/Right Pivot Axle",
+                                    "Base/Left Pivot Block",
+                                    "Base/Right Pivot Block"
+                                ]
+                            },
+                            "around": [
+                                "Base/Pivot Bushing",
+                                "Base/Pivot Bushing 2",
+                                "Base/Pivot Bushing 3",
+                                "Base/Pivot Bushing 4",
+                                "Base/Pivot Plate",
+                                "Base/Pivot Plate 2",
+                                "Base/Pivot Plate 3",
+                                "Base/Pivot Plate 4",
+                                "Outer Stage/Left 54t Sprocket",
+                                "Outer Stage/Right 54t Sprocket",
+                                "Outer Stage/Left Pivot Tube Plate",
+                                "Outer Stage/Right Pivot Tube Plate",
+                                "Outer Stage/Left Outer Tube",
+                                "Outer Stage/Right Outer Tube",
+                                "Outer Stage/Top Cross Tube"
+                            ]
+                        }
+                    ]
                 }
             ],
             "points": [
-                "If the shaft turns, it goes in bearings in the frame, and the collars go just outside them.",
+                "If the shaft turns, put bearings in the frame, and the collars just outside them.",
                 "For the ways to stop a shaft from sliding, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
             ],
             "rules": [
@@ -95,117 +203,15 @@
                 },
                 {
                     "verdict": "do",
-                    "text": "Use 1/8 in walls where a tube has a hole for MAXSpline, and bolt the collar or a plate over the hole. It takes 1-1/2 in out of a 2 in tube. Or put the shaft in a plate instead."
+                    "text": "Use 1/8 in walls where a tube has a hole for MAXSpline, and bolt the collar or a plate over the hole. That takes 1-1/2 in out of a 2 in tube. Or put the shaft in a plate instead."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Hold it from one side only. The arm bends its mount."
+                    "text": "Hold the shaft from one side only. The arm bends the mount."
                 },
                 {
                     "verdict": "dont",
                     "text": "Count on a block alone to stop the shaft sliding. Add a collar or a bolt."
-                }
-            ],
-            "examples": [
-                {
-                    "title": "MAXSpline in clamps",
-                    "text": "REV's wide clamp collar has holes 1/2 in apart, which match a 2x1 tube's. Four screws go through each upright into nuts, and the clamp does the rest.",
-                    "model": {
-                        "robot": "pivot-lessons",
-                        "file": "MAXSpline Pivot.assembly.json",
-                        "parts": ["Left Clamp", "Right Clamp"]
-                    },
-                    "around": [
-                        "Shaft",
-                        "Left Upright",
-                        "Right Upright",
-                        "Base Rail",
-                        "Left Clamp Screws",
-                        "Right Clamp Screws",
-                        "Left Clamp Nuts",
-                        "Right Clamp Nuts",
-                        "Left Back Gusset",
-                        "Left Front Gusset",
-                        "Right Back Gusset",
-                        "Right Front Gusset"
-                    ]
-                },
-                {
-                    "title": "HXL in motion blocks",
-                    "text": "WCP's motion block fits over the side of a 2 in tube, and four screws come through the tube into it. That stops the shaft turning. The collar outside each block stops it sliding.",
-                    "model": {
-                        "robot": "pivot-lessons",
-                        "file": "HXL Pivot.assembly.json",
-                        "parts": [
-                            "Left Motion Block",
-                            "Right Motion Block",
-                            "Left Collar",
-                            "Right Collar"
-                        ]
-                    },
-                    "around": [
-                        "Shaft",
-                        "Left Upright",
-                        "Right Upright",
-                        "Base Rail",
-                        "Left Block Screws",
-                        "Right Block Screws",
-                        "Left Back Gusset",
-                        "Left Front Gusset",
-                        "Right Back Gusset",
-                        "Right Front Gusset"
-                    ]
-                },
-                {
-                    "title": "FRC 2910, 2025: plugs and one bolt",
-                    "text": "The pipe is about 2.6 in wide. A plug goes through two of the frame's plates into each end, and a 7-1/2 in long 1/4-20 screw pulls the two together. With the screw out, the arm comes off.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "2910 2025.assembly.json",
-                        "parts": [
-                            "Pivot/Pivot Axle Screw",
-                            "Pivot/Left Pivot Axle Plug",
-                            "Pivot/Right Pivot Axle Plug"
-                        ]
-                    },
-                    "around": [
-                        "Arm/Outer Stage/Pivot Axle",
-                        "Pivot/Left Outer Tower Plate",
-                        "Pivot/Left Inner Tower Plate",
-                        "Pivot/Right Outer Tower Plate",
-                        "Pivot/Right Inner Tower Plate"
-                    ]
-                },
-                {
-                    "title": "FRC 1678, 2023: a short axle on each side",
-                    "text": "Each side has its own 1 in axle, 3 in long, fixed to the arm. It turns in two bronze bushings in a block between the frame's plates, so the middle of the arm stays open.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Outer Stage/Left Pivot Axle",
-                            "Outer Stage/Right Pivot Axle",
-                            "Base/Left Pivot Block",
-                            "Base/Right Pivot Block"
-                        ]
-                    },
-                    "around": [
-                        "Base/Pivot Bushing",
-                        "Base/Pivot Bushing 2",
-                        "Base/Pivot Bushing 3",
-                        "Base/Pivot Bushing 4",
-                        "Base/Pivot Plate",
-                        "Base/Pivot Plate 2",
-                        "Base/Pivot Plate 3",
-                        "Base/Pivot Plate 4",
-                        "Outer Stage/Left 54t Sprocket",
-                        "Outer Stage/Right 54t Sprocket",
-                        "Outer Stage/Left Pivot Tube Plate",
-                        "Outer Stage/Right Pivot Tube Plate",
-                        "Outer Stage/Left Outer Tube",
-                        "Outer Stage/Right Outer Tube",
-                        "Outer Stage/Top Cross Tube"
-                    ]
                 }
             ]
         },
@@ -219,7 +225,31 @@
                 {
                     "title": "Ball bearings in the arm's plates",
                     "goodFor": "Most arms. A flanged one in each side, flanges out, can't come through",
-                    "costs": "A big accurate hole in each plate, and spacers to keep them in place"
+                    "costs": "A big accurate hole in each plate, and spacers to keep them in place",
+                    "examples": [
+                        {
+                            "title": "An arm that spins on MAXSpline",
+                            "text": "The clamps on the frame keep the shaft still, and the arm spins on two bearings in the arm's plates, about 2 in apart. The sprocket is on standoffs from the plate, bored out so that nothing touches the shaft. The spacers out to the frame are left out, so you can see the shaft.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "MAXSpline Pivot.assembly.json",
+                                "parts": [
+                                    "Left Bearing",
+                                    "Right Bearing",
+                                    "Left Clamp",
+                                    "Right Clamp"
+                                ]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Left Upright",
+                                "Right Upright",
+                                "Middle Spacer",
+                                "Arm"
+                            ],
+                            "moves": "Arm"
+                        }
+                    ]
                 },
                 {
                     "title": "Bushings",
@@ -234,11 +264,37 @@
                 {
                     "title": "A clamp collar, screwed to the arm's plate",
                     "goodFor": "A shaft that turns, with no play",
-                    "costs": "A split part with more screws to check"
+                    "costs": "A split part with more screws to check",
+                    "examples": [
+                        {
+                            "title": "The same arm on HXL",
+                            "text": "The motion blocks keep the shaft still. The arm is the same one, on 1-1/4 in bearings that sit on the hex's rounded corners. Their outside is the same 47 mm, so the plates don't change. The bearing is drawn from what WCP has announced, so check the size before you cut anything. The spacers are left out here too.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "HXL Pivot.assembly.json",
+                                "parts": [
+                                    "Left Bearing",
+                                    "Right Bearing",
+                                    "Left Motion Block",
+                                    "Right Motion Block"
+                                ]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Left Collar",
+                                "Right Collar",
+                                "Left Upright",
+                                "Right Upright",
+                                "Middle Spacer",
+                                "Arm"
+                            ],
+                            "moves": "Arm"
+                        }
+                    ]
                 }
             ],
             "points": [
-                "[A team on Chief Delphi](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) pivoted their arm on MAXSpline, and bolted it to a large sprocket so the spline carried no twist. They liked how well it lined things up, and the parts sold for it."
+                "[A team on Chief Delphi](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) pivoted their arm on MAXSpline, and bolted the arm to a large sprocket so the spline carried no twist. They liked how well MAXSpline lined things up, and the parts sold for it."
             ],
             "rules": [
                 {
@@ -247,7 +303,7 @@
                 },
                 {
                     "verdict": "do",
-                    "text": "Screw the last sprocket or gear to the arm itself, and cut its middle out so that it clears the shaft. Then the shaft carries none of the twist, and the joint has no play."
+                    "text": "Screw the last sprocket or gear to the arm directly, and cut the sprocket's middle out to clear the shaft. Then the shaft carries none of the twist, and the joint has no play."
                 },
                 {
                     "verdict": "do",
@@ -259,55 +315,7 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Run a bushing on a spline or a hex. It needs a smooth round shaft."
-                }
-            ],
-            "examples": [
-                {
-                    "title": "An arm that spins on MAXSpline",
-                    "text": "The clamps on the frame keep the shaft still, and the arm spins on two bearings in its plates, about 2 in apart. The sprocket is on standoffs from the plate, bored out so that it doesn't touch the shaft. The spacers out to the frame are left out, so you can see the shaft.",
-                    "model": {
-                        "robot": "pivot-lessons",
-                        "file": "MAXSpline Pivot.assembly.json",
-                        "parts": [
-                            "Left Bearing",
-                            "Right Bearing",
-                            "Left Clamp",
-                            "Right Clamp"
-                        ]
-                    },
-                    "around": [
-                        "Shaft",
-                        "Left Upright",
-                        "Right Upright",
-                        "Middle Spacer",
-                        "Arm"
-                    ],
-                    "moves": "Arm"
-                },
-                {
-                    "title": "The same arm on HXL",
-                    "text": "The motion blocks keep the shaft still. The arm is the same one, on 1-1/4 in bearings that sit on the hex's rounded corners. Their outside is the same 47 mm, so the plates don't change. The bearing is drawn from what WCP has announced, so check its size before you cut anything. The spacers are left out here too.",
-                    "model": {
-                        "robot": "pivot-lessons",
-                        "file": "HXL Pivot.assembly.json",
-                        "parts": [
-                            "Left Bearing",
-                            "Right Bearing",
-                            "Left Motion Block",
-                            "Right Motion Block"
-                        ]
-                    },
-                    "around": [
-                        "Shaft",
-                        "Left Collar",
-                        "Right Collar",
-                        "Left Upright",
-                        "Right Upright",
-                        "Middle Spacer",
-                        "Arm"
-                    ],
-                    "moves": "Arm"
+                    "text": "Run a bushing on a spline or a hex. Needs a smooth round shaft."
                 }
             ]
         },
@@ -315,12 +323,12 @@
             "id": "torque",
             "title": "Turning the arm through the shaft",
             "text": [
-                "Here the shaft turns in the frame, and the arm is fixed to it. It suits two sides driven from one place, as on many intakes, because the shaft keeps them together.",
-                "What costs you is play. A part that only slides onto the shaft has a little, and at the end of a long arm a little is a lot. A wide shaft has less than 1/2 in hex, as the same gap is further from its middle."
+                "Here the shaft turns in the frame, and the arm is fixed to it. This suits two sides driven from one place, as on many intakes, because the shaft keeps them together.",
+                "What costs you is play. A part that only slides onto the shaft has a little, and at the end of a long arm a little is a lot. A wide shaft has less play than 1/2 in hex, as the same gap is further from the middle."
             ],
             "points": [
                 "[Intakes](/aster/articles/intake#drive) compares this with a chain up to each side.",
-                "WCP says its HXL held 175 ft-lb with 1/16 in walls, and 355 ft-lb with 1/8 in. Your screws and hubs will most likely give out before that.",
+                "WCP says HXL held 175 ft-lb with 1/16 in walls, and 355 ft-lb with 1/8 in. Your screws and hubs will most likely give out before that.",
                 "Plan for sideways loads too. [One team](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) wore out bearings and spacers from loads they hadn't expected.",
                 "Try the fits early. [Another team](https://www.chiefdelphi.com/t/maxspline-vs-splinexl/450149) needed a lot of force to put MAXSpline together."
             ],
@@ -341,7 +349,7 @@
             "examples": [
                 {
                     "title": "HXL that turns two arms",
-                    "text": "The sprocket is screwed to a clamp collar, so it has no play. Each arm is a 2x1 tube on WCP's hub, whose hole fits the hex. The shaft turns in a bearing at each end, with a collar outside each.",
+                    "text": "The sprocket is screwed to a clamp collar, so has no play. Each arm is a 2x1 tube on WCP's hub, whose hole fits the hex. The shaft turns in a bearing at each end, with a collar outside each.",
                     "model": {
                         "robot": "pivot-lessons",
                         "file": "Driven HXL Pivot.assembly.json",

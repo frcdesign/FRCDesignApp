@@ -1,7 +1,7 @@
 {
     "version": 3,
     "title": "Making parts fit",
-    "intro": "No part comes out exactly the size you drew. Most of the time it doesn't matter, and the skill is knowing the few places where it does, and leaving room everywhere else.",
+    "intro": "No part comes out exactly the size you drew. Most of the time the exact size doesn't matter. The skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
         {
             "id": "room",
@@ -13,23 +13,23 @@
                 {
                     "title": "Free: 1/32 in bigger",
                     "goodFor": "What only has to go on, and holes in two parts that all have to line up",
-                    "costs": "It shifts and rattles until something clamps it"
+                    "costs": "The part shifts and rattles until something clamps it"
                 },
                 {
                     "title": "Close: 1/64 in bigger",
                     "goodFor": "Spacers, hubs and prints on a shaft, and parts that have to be in the right place",
-                    "costs": "It still wobbles a little, and holes made by hand won't all line up"
+                    "costs": "Still wobbles a little, and holes made by hand won't all line up"
                 },
                 {
                     "title": "None: the same size",
                     "goodFor": "Bearings and pins that push in and should stay",
-                    "costs": "A few thousandths decide if it's loose, right or won't go in, so test it first"
+                    "costs": "A few thousandths decide if the part is loose, right or won't go in, so test first"
                 }
             ],
             "points": [
                 "Smaller sizes need less. At 3/8 in, close is 0.011 in bigger and free is 0.022 in. At 1/4 in, they're 0.007 and 0.016 in.",
                 "They're the ANSI clearance holes for a screw that size. Fit in FRCDesign's Onshape features, such as Robot spacer and Robot gear, uses the same ones.",
-                "Something that turns or slides with no wobble needs less than close, about 0.002 to 0.005 in. It only works if both parts are made well, so buy a bearing or bushing where you can.",
+                "Something that turns or slides with no wobble needs less than close, about 0.002 to 0.005 in. This only works if both parts are made well, so buy a bearing or bushing where you can.",
                 "Know what your machines can do. A good router or mill is within about 0.005 in, a printer about 0.2 mm (0.008 in), and a hand drill about 1/32 in.",
                 "Measure instead of guessing: calipers are the most useful tool for this."
             ]
@@ -38,11 +38,11 @@
             "id": "holes",
             "title": "Holes for screws",
             "text": [
-                "A screw squeezes parts together, and it's that squeeze that holds them. So its hole can be a little big, and it should be, or the holes won't all line up."
+                "A screw squeezes parts together, and that squeeze is what holds them. So the hole can be a little big, and should be, or the holes won't all line up."
             ],
             "points": [
                 "For a 10-32 screw, draw 0.196 in for a close fit, or 0.201 in for a free one. For a 1/4-20, 0.257 or 0.266 in.",
-                "A hole to tap for 10-32 is 0.159 in, and for 1/4-20 it's 0.201 in. They look the same as clearance holes on the screen, so mark which is which.",
+                "A hole to tap for 10-32 is 0.159 in, and for 1/4-20 is 0.201 in. They look the same as clearance holes on the screen, so mark which is which.",
                 "The more screws in a row, the more room each needs. With two parts from different machines, go up a size.",
                 "Where parts have to line up exactly, use two pins or one close hole and one slot, and let the screws only clamp."
             ]
@@ -51,12 +51,12 @@
             "id": "bearings",
             "title": "Holes for bearings",
             "text": [
-                "A bearing should push in by hand or with a light tap. Too loose and it wobbles and wears the hole, and too tight squeezes it so that it drags."
+                "A bearing should push in by hand or with a light tap. Too loose, and the bearing wobbles and wears the hole. Too tight squeezes the bearing so that it drags."
             ],
             "points": [
                 "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time.",
-                "Have the machine go around the hole a second time. It takes off what was left when the cutter bent.",
-                "Don't rely on the fit to hold a bearing in. Something has to overlap its edge as well.",
+                "Have the machine go around the hole a second time. The second pass takes off what was left when the cutter bent.",
+                "Don't rely on the fit to hold a bearing in. Something has to overlap the bearing's edge as well.",
                 "In a print, make the hole a little small and ream it, or print a few sizes and keep the best."
             ],
             "examples": [
@@ -72,7 +72,7 @@
                 },
                 {
                     "title": "FRC 1778, 2025: sanding a tube to fit",
-                    "text": "The arm's pivot is a large tube bought as it was, and sanded down until its bearings went on. It's slow, but it needs no machine.",
+                    "text": "The arm's pivot is a large tube bought off the shelf, and sanded down until the bearings went on. Sanding is slow, but needs no machine.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
@@ -110,8 +110,8 @@
                 },
                 {
                     "title": "Make one spacer last, to measure",
-                    "goodFor": "A printed spacer. Measure what's left, then print it",
-                    "costs": "It fits only that robot"
+                    "goodFor": "A printed spacer. Measure the room that's left, then print to that",
+                    "costs": "Fits only that robot"
                 },
                 {
                     "title": "Use fewer, longer spacers",
@@ -120,7 +120,7 @@
                 }
             ],
             "points": [
-                "Leave about 1/32 in of play along a shaft. It has to turn, and plates are never exactly as far apart as you drew.",
+                "Leave about 1/32 in of play along a shaft. The shaft has to turn, and plates are never exactly as far apart as you drew.",
                 "Measure every hole from the same edge or hole, not each from the last."
             ],
             "examples": [
@@ -155,27 +155,27 @@
         },
         {
             "id": "stock",
-            "title": "Stock isn't the size it says",
+            "title": "Stock isn't the size on the label",
             "text": [
                 "Plate and tube are sold by a name that's only close. Measure what's on your shelf, and draw that."
             ],
             "points": [
                 "Polycarbonate is often metric: 1/8 in can be 0.118 in, and 1/4 in can be 6 mm, or 0.236 in.",
-                "It matters where the edge of one plate goes into a slot in another, and in a stack of several plates.",
-                "The inside corners of tube are often rounded, so round the corners of a block that goes in it."
+                "This matters where the edge of one plate goes into a slot in another, and in a stack of several plates.",
+                "The inside corners of tube are often rounded, so round the corners of a block that goes inside."
             ]
         },
         {
             "id": "adjust",
-            "title": "Let it move",
+            "title": "Let the part move",
             "text": [
-                "Where you can't be sure of a size, make it one you can change. That's quicker than being right the first time."
+                "Where you can't be sure of a size, let that size change. That's quicker than being right the first time."
             ],
             "ways": [
                 {
                     "title": "Slots",
                     "goodFor": "Sliding a motor, a sensor or a hard stop",
-                    "costs": "Only friction holds it, so it can slip when it's hit"
+                    "costs": "Only friction holds a slot, so a hit can make it slip"
                 },
                 {
                     "title": "A row of holes",
@@ -185,7 +185,7 @@
                 {
                     "title": "A cam",
                     "goodFor": "Small, exact changes, such as a chain's tension",
-                    "costs": "One more part, and it has to be locked"
+                    "costs": "One more part, which has to be locked"
                 },
                 {
                     "title": "A printed part, made again",
@@ -199,7 +199,7 @@
             "examples": [
                 {
                     "title": "FRC 1778, 2025: a cam for the chain",
-                    "text": "A 16 tooth idler sits on a cam, and turning it presses the idler against the arm's chain. In back, a screw through a NutStrip pushes the other end of its bolt.",
+                    "text": "A 16 tooth idler sits on a cam, and turning the cam presses the idler against the arm's chain. In back, a screw through a NutStrip pushes the other end of the idler's bolt.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",

@@ -1,17 +1,17 @@
 {
     "version": 2,
     "title": "Choosing wheels for game pieces",
-    "intro": "The wheels in an intake, indexer or shooter are what hold the game piece. Pick them by what it's made of, then set how far they press into it. This isn't about the wheels a robot drives on.",
+    "intro": "The wheels in an intake, indexer or shooter are what hold the game piece. Pick them by what the game piece is made of, then set how far they press in. This isn't about the wheels a robot drives on.",
     "sections": [
         {
             "id": "kinds",
             "title": "Kinds of wheels",
             "text": [
-                "Most are silicone or rubber, and differ in how far they give. A wheel with spokes gives a lot, a solid one gives little, and a roller gives only as much as what covers it.",
+                "Most are silicone or rubber, and differ in how far they give. A wheel with spokes gives a lot, a solid one gives little, and a roller gives only as much as the cover.",
                 "They mix well. Many robots use one kind to catch a game piece and another to move it."
             ],
             "points": [
-                "The way a roller faces matters as much as what's on it: see [Intakes](/aster/articles/intake#rollers)."
+                "The way a roller faces matters as much as what's on the roller: see [Intakes](/aster/articles/intake#rollers)."
             ],
             "ways": [
                 {
@@ -22,11 +22,11 @@
                 {
                     "title": "Star wheels",
                     "goodFor": "Reaching out for a game piece that comes in at any angle or size",
-                    "costs": "Only the tips touch, so they don't place it exactly"
+                    "costs": "Only the tips touch, so they don't place a game piece exactly"
                 },
                 {
                     "title": "Covered rollers, such as silicone over a tube",
-                    "goodFor": "The same grip all the way across, with little weight. It's also cheap",
+                    "goodFor": "The same grip all the way across, with little weight. Also cheap",
                     "costs": "The tube doesn't bend, so something else has to: the game piece, foam under the cover, or the arms that hold the roller"
                 },
                 {
@@ -36,7 +36,7 @@
                 },
                 {
                     "title": "Mecanum or omni wheels",
-                    "goodFor": "Moving a game piece sideways, or letting it slide to the middle",
+                    "goodFor": "Moving a game piece sideways, or letting one slide to the middle",
                     "costs": "Hard, small rollers with less grip"
                 }
             ],
@@ -107,9 +107,9 @@
                 }
             ],
             "points": [
-                "Hard plastic, such as 2025's coral: it won't give at all. Use compliant wheels, or a cover with foam under it, and a light squeeze.",
-                "A ball full of air, such as 2022's cargo or 2025's algae: it gives by itself, so nearly any grippy wheel works. Leave room for it to be more or less full.",
-                "Foam, such as 2024's notes or 2026's fuel: it grips well, but it tears. Smooth, wide wheels are kinder to it, and sharp plate edges aren't.",
+                "Hard plastic, such as 2025's coral, won't give at all. Use compliant wheels, or a cover with foam under it, and a light squeeze.",
+                "A ball full of air, such as 2022's cargo or 2025's algae, gives plenty, so nearly any grippy wheel works. Leave room for a ball that's more or less full.",
+                "Foam, such as 2024's notes or 2026's fuel, grips well but tears. Smooth, wide wheels are kinder to foam, and sharp plate edges aren't.",
                 "Odd shapes, such as 2023's cones: rollers all the way across, or stars, as you can't tell which part comes in first.",
                 "More than one kind of game piece: pick for the harder one to hold, then check the other.",
                 "Colors aren't the same between vendors. Go by the number."
@@ -168,11 +168,11 @@
             "id": "squeeze",
             "title": "How hard to squeeze",
             "text": [
-                "The squeeze, or compression, is how much smaller the gap is than the game piece. It's what makes a wheel grip, and it matters as much as which wheel you pick.",
+                "The squeeze, or compression, is how much smaller the gap is than the game piece. Squeeze is what makes a wheel grip, and matters as much as which wheel you pick.",
                 "Too little and the wheel spins against the game piece. Too much and the motor stalls, the plates spread apart, or the game piece gets damaged."
             ],
             "points": [
-                "For something hard, start near 1/8 to 1/4 in for each wheel that touches it. For a soft ball, start near 1/2 in and go up. These are places to start, not answers."
+                "For something hard, start near 1/8 to 1/4 in for each wheel that touches. For a soft ball, start near 1/2 in and go up. These are places to start, not answers."
             ],
             "rules": [
                 {
@@ -181,11 +181,11 @@
                 },
                 {
                     "verdict": "do",
-                    "text": "Try a grippier wheel first if it slips. More squeeze costs motor power, and bends plates."
+                    "text": "If the game piece slips, try a grippier wheel first. More squeeze costs motor power, and bends plates."
                 },
                 {
                     "verdict": "maybe",
-                    "text": "Let something move, such as a sprung roller. It helps if game pieces vary in size, but it's more parts."
+                    "text": "Let something move, such as a sprung roller. Helps if game pieces vary in size, but means more parts."
                 },
                 {
                     "verdict": "dont",
@@ -218,7 +218,7 @@
                 },
                 {
                     "title": "FRC 1678, 2022: far more, to shoot",
-                    "text": "In their CAD, the gap between the flywheel and the hood's rollers is 8-1/4 in. A 9-1/2 in ball is squeezed by 1-1/4 in as it goes through.",
+                    "text": "In their CAD, the gap between the flywheel and the hood's rollers is 8-1/4 in. A 9-1/2 in ball is squeezed by 1-1/4 in on the way through.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Shooter.assembly.json",
@@ -276,7 +276,7 @@
             "id": "size",
             "title": "Size and speed",
             "text": [
-                "What a game piece feels is how fast the wheel's edge moves, called its surface speed. In feet per second, it's about the wheel's diameter in inches, times its rpm, divided by 229.",
+                "What a game piece feels is how fast the wheel's edge moves, called its surface speed. In feet per second, that's about the wheel's diameter in inches, times the rpm, divided by 229.",
                 "A bigger wheel is faster at the same rpm, but pushes with less force. So pick the size for the space and the reach, then the gearing for the speed."
             ],
             "ways": [
@@ -292,10 +292,10 @@
                 }
             ],
             "points": [
-                "An intake's edge should move faster than the robot, or it pushes game pieces away as you drive at them. Twice as fast is an old rule. Robots are faster now, and FRC 254 used about 15 ft/s in both [2024](https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf) and [2025](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf).",
-                "Too fast isn't free: the wheels can skid on a hard game piece rather than grab it.",
+                "An intake's edge should move faster than the robot, or the wheels push game pieces away as you drive at them. Twice as fast is an old rule. Robots are faster now, and FRC 254 used about 15 ft/s in both [2024](https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf) and [2025](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf).",
+                "Too fast isn't free: the wheels can skid on a hard game piece rather than grab.",
                 "Rollers on the same belt but of different sizes move at different speeds. A faster one behind pulls game pieces apart, and a faster one in front can jam them.",
-                "A shooter's wheel limits how fast you can shoot, so its size and top rpm go together. Look up the wheel's highest rpm, as soft ones have lower limits."
+                "A shooter's wheel limits how fast you can shoot, so choose the size and top rpm together. Look up the wheel's highest rpm, as soft ones have lower limits."
             ],
             "examples": [
                 {
@@ -368,20 +368,69 @@
         },
         {
             "id": "mounting",
-            "title": "Holding it on the shaft",
+            "title": "Holding the wheel on the shaft",
             "text": [
-                "A wheel that slips on its hub looks just like one that slips on the game piece. Decide how it's held before you order, as the same wheel comes with different middles."
+                "A wheel that slips on its hub looks just like one that slips on the game piece. Decide how you'll hold the wheel before you order, as the same wheel comes with different middles."
             ],
             "ways": [
                 {
-                    "title": "Its own hex bore",
+                    "title": "A hex bore in the wheel",
                     "goodFor": "Sliding straight onto a hex shaft, where nothing can slip",
-                    "costs": "A hex shaft all the way across, which weighs more than a tube"
+                    "costs": "A hex shaft all the way across, which weighs more than a tube",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: wheels with a hex of their own",
+                            "text": "On their first intake, stretched wheels slipped on printed hubs. They changed the four upright ones to wheels with a hex middle.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Wrist.assembly.json",
+                                "parts": [
+                                    "Front Left Compliant Wheel",
+                                    "Front Right Compliant Wheel",
+                                    "Back Left Compliant Wheel",
+                                    "Back Right Compliant Wheel"
+                                ]
+                            },
+                            "around": [
+                                "Front Left Compliant Wheel Hub",
+                                "Front Right Compliant Wheel Hub",
+                                "Back Left Compliant Wheel Hub",
+                                "Back Right Compliant Wheel Hub",
+                                "Left Wheel Shaft",
+                                "Right Wheel Shaft",
+                                "Right Side Plate",
+                                "Left Side Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A stretchy middle, over a hub or tube",
                     "goodFor": "Light, wide rollers, and wheels on a pulley or gear",
-                    "costs": "Only its grip holds it, so it can slip under load. The hub's size and finish matter"
+                    "costs": "Only grip holds the middle, so the wheel can slip under load. The hub's size and finish matter",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: wheels stretched over hubs",
+                            "text": "The climber's two 4 in wheels, 45A, are stretched over hubs, and pull a bar of the cage in.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Climber.assembly.json",
+                                "parts": [
+                                    "Left Climber Wheel",
+                                    "Right Climber Wheel"
+                                ]
+                            },
+                            "around": [
+                                "Left Wheel Hub",
+                                "Right Wheel Hub",
+                                "Left Wheel Shaft",
+                                "Right Wheel Shaft",
+                                "Left Swing Arm",
+                                "Right Swing Arm",
+                                "Swing Arm Cap"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A MAXSpline bore",
@@ -395,59 +444,15 @@
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Put a spacer on both sides of each wheel, so it can't walk along the shaft."
+                    "text": "Put a spacer on both sides of each wheel, so that none can walk along the shaft."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Leave a gap that the game piece can fall into, at any angle it can come in. Add wheels, or use a roller."
+                    "text": "Leave a gap that the game piece can fall into, at any angle. Add wheels, or use a roller."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Count on a stretched wheel to hold a heavy load until you've pulled on it. Watch whether the hub turns inside it."
-                }
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2025: wheels stretched over hubs",
-                    "text": "The climber's two 4 in wheels, 45A, are stretched over hubs, and pull a bar of the cage in.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Climber.assembly.json",
-                        "parts": ["Left Climber Wheel", "Right Climber Wheel"]
-                    },
-                    "around": [
-                        "Left Wheel Hub",
-                        "Right Wheel Hub",
-                        "Left Wheel Shaft",
-                        "Right Wheel Shaft",
-                        "Left Swing Arm",
-                        "Right Swing Arm",
-                        "Swing Arm Cap"
-                    ]
-                },
-                {
-                    "title": "FRC 2910, 2025: wheels with a hex of their own",
-                    "text": "On their first intake, stretched wheels slipped on printed hubs. They changed the four upright ones to wheels with a hex middle.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Wrist.assembly.json",
-                        "parts": [
-                            "Front Left Compliant Wheel",
-                            "Front Right Compliant Wheel",
-                            "Back Left Compliant Wheel",
-                            "Back Right Compliant Wheel"
-                        ]
-                    },
-                    "around": [
-                        "Front Left Compliant Wheel Hub",
-                        "Front Right Compliant Wheel Hub",
-                        "Back Left Compliant Wheel Hub",
-                        "Back Right Compliant Wheel Hub",
-                        "Left Wheel Shaft",
-                        "Right Wheel Shaft",
-                        "Right Side Plate",
-                        "Left Side Plate"
-                    ]
+                    "text": "Count on a stretched wheel to hold a heavy load until you've pulled on one. Watch whether the hub turns inside the wheel."
                 }
             ]
         },
@@ -464,7 +469,7 @@
                 },
                 {
                     "verdict": "do",
-                    "text": "Keep spares of the exact wheel, and note its hardness."
+                    "text": "Keep spares of the exact wheel, and note the hardness."
                 },
                 {
                     "verdict": "do",
@@ -472,7 +477,7 @@
                 },
                 {
                     "verdict": "maybe",
-                    "text": "Wrap a roller in grippy tape. It's quick to try, but wears out fast, so plan to replace it."
+                    "text": "Wrap a roller in grippy tape. Quick to try, but wears out fast, so plan to replace the tape."
                 }
             ],
             "examples": [
@@ -504,7 +509,7 @@
         },
         {
             "id": "try",
-            "title": "Try it before you decide",
+            "title": "Try the wheels before you decide",
             "text": [
                 "Nobody can tell you the right wheel for a new game piece. Two boards, a few shafts and a drill will, in an afternoon."
             ],
@@ -519,7 +524,7 @@
                 },
                 {
                     "verdict": "do",
-                    "text": "Write down what failed as well. It tells you which way to go as game pieces wear."
+                    "text": "Write down what failed as well. That tells you which way to go as game pieces wear."
                 },
                 {
                     "verdict": "dont",

@@ -2169,6 +2169,8 @@
     "asterArticleGhost": "Ghost",
     "asterArticleRealCad": "Real CAD",
     "asterArticleHide": "Hide {name}",
+    "asterArticleHeldNone": "None",
+    "asterArticleIntro": "Introduction",
     "asterArticleAbout": "On {section}",
     "asterArticleChangeFailed": "Failed to load the change",
     "asterArticleUndoFailed": "Failed to undo the change",
