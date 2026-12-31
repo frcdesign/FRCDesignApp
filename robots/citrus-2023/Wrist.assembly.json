@@ -4,18 +4,56 @@
   "units": "in",
   "kind": "mechanism",
   "parts": {
-    "1678 23 P 1005": {
-      "step": "step/1678-23-P-1005.step",
-      "material": "polycarbonate",
+    "30t Roller Pulley": {
+      "step": "step/30T HTD Pulley 22mm Wide.step",
+      "color": "#666b75",
       "at": [
-        0,
-        -13.29967,
-        -25.05716
+        12.314,
+        5.46117,
+        10.62258
       ],
       "zAxis": [
         0,
-        0.45596458,
-        0.88999792
+        -0.98899157,
+        0.14797188
+      ],
+      "xAxis": [
+        0,
+        -0.14797188,
+        -0.98899157
+      ]
+    },
+    "30t Roller Pulley 2": {
+      "step": "step/30T HTD Pulley 22mm Wide.step",
+      "color": "#666b75",
+      "at": [
+        12.314,
+        2.54068,
+        11.05954
+      ],
+      "zAxis": [
+        0,
+        -0.98899157,
+        0.14797188
+      ],
+      "xAxis": [
+        0,
+        -0.14797188,
+        -0.98899157
+      ]
+    },
+    "Inner Roller": {
+      "step": "step/1678-23-P-1006.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.1265,
+        23.41169,
+        -3.61322
+      ],
+      "zAxis": [
+        0,
+        0.14797188,
+        0.98899157
       ],
       "xAxis": [
         1,
@@ -23,39 +61,158 @@
         0
       ]
     },
-    "60T HTD Belt": {
-      "step": "step/60T HTD Belt.step",
-      "color": "#212124",
+    "Middle Roller": {
+      "step": "step/1678-23-P-1006.step",
+      "color": "#e6e6e6",
       "at": [
-        0,
-        -13.29967,
-        -25.05716
+        0.1265,
+        26.33219,
+        -4.05018
       ],
       "zAxis": [
         0,
-        0.45596458,
-        0.88999792
+        0.14797188,
+        0.98899157
       ],
       "xAxis": [
         1,
         0,
         0
-      ],
-      "buy": {
-        "name": "60T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
+      ]
     },
-    "12t 3mm GT2 500 Motor Pinion REV 21 1908": {
-      "part": "pulleys/pulley",
+    "Outer Roller": {
+      "step": "step/1678-23-P-1007.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.1265,
+        28.82276,
+        -0.92015
+      ],
+      "zAxis": [
+        0,
+        0.14797188,
+        0.98899157
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Roller Plug": {
+      "step": "step/1678-23-P-0809.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.5015,
+        33.43464,
+        20.00954
+      ],
+      "zAxis": [
+        0,
+        -0.14797188,
+        -0.98899157
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Roller Plug 2": {
+      "step": "step/1678-23-P-0809.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.5015,
+        30.51414,
+        20.4465
+      ],
+      "zAxis": [
+        0,
+        -0.14797188,
+        -0.98899157
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Roller Plug 3": {
+      "step": "step/1678-23-P-0809 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.5015,
+        17.3387,
+        -14.22086
+      ],
+      "zAxis": [
+        0,
+        -0.98899157,
+        0.14797188
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Roller Plug 4": {
+      "step": "step/1678-23-P-0809 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        -0.3735,
+        -18.23353,
+        0.15256
+      ],
+      "zAxis": [
+        0,
+        0.81417422,
+        -0.58062066
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Small Bearing": {
+      "part": "bearings/bearing",
       "choices": {
-        "vendor": "REV",
-        "bore": "RS550"
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
       },
       "at": [
-        12.04648,
-        5.6519,
-        6.83845
+        -12.1545,
+        5.46117,
+        10.62258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.31745366,
+        0.94827379
+      ]
+    },
+    "Small Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -12.3425,
+        2.54068,
+        11.05954
       ],
       "zAxis": [
         -1,
@@ -64,22 +221,116 @@
       ],
       "xAxis": [
         0,
-        -0.73249867,
-        0.68076846
+        0.02600558,
+        -0.9996618
       ]
     },
-    "Tube 1 X1 X25": {
-      "step": "step/Tube 1-x1-x25-.step",
-      "color": "#adb3ba",
+    "Small Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
       "at": [
+        -12.1545,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
         0,
-        -13.29967,
-        -25.05716
+        0
+      ],
+      "xAxis": [
+        0,
+        0.31745366,
+        0.94827379
+      ]
+    },
+    "Small Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -11.14275,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86472656,
+        0.50224294
+      ]
+    },
+    "Small Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        12.37675,
+        7.95174,
+        13.7526
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.84665941,
+        -0.53213517
+      ]
+    },
+    "Thin Spacer": {
+      "step": "step/1-8- spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.5015,
+        33.43464,
+        20.00954
       ],
       "zAxis": [
         0,
-        0.45596458,
-        0.88999792
+        -0.14797188,
+        -0.98899157
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Thin Spacer 2": {
+      "step": "step/1-8- spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.4985,
+        -18.53986,
+        27.78591
+      ],
+      "zAxis": [
+        0,
+        -0.14797188,
+        -0.98899157
       ],
       "xAxis": [
         1,
@@ -87,18 +338,37 @@
         0
       ]
     },
-    "Tube 2 X1 X25": {
-      "step": "step/Tube 2-x1-x25-.step",
-      "color": "#adb3ba",
+    "Thin Spacer 3": {
+      "step": "step/1-8- spacer.step",
+      "color": "#e6e6e6",
       "at": [
-        0,
-        -13.29967,
-        -25.05716
+        0.5015,
+        11.92764,
+        -16.91392
       ],
       "zAxis": [
         0,
-        0.45596458,
-        0.88999792
+        -0.98899157,
+        0.14797188
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Thin Spacer 4": {
+      "step": "step/1-8- spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.4985,
+        -21.46036,
+        28.22287
+      ],
+      "zAxis": [
+        0,
+        -0.14797188,
+        -0.98899157
       ],
       "xAxis": [
         1,
@@ -106,18 +376,37 @@
         0
       ]
     },
-    "Small Plug": {
-      "step": "step/small plug.step",
-      "color": "#666b75",
+    "Thin Spacer 5": {
+      "step": "step/1-8- spacer.step",
+      "color": "#e6e6e6",
       "at": [
-        0,
-        -13.29967,
-        -25.05716
+        0.5015,
+        35.92521,
+        23.13956
       ],
       "zAxis": [
         0,
-        0.45596458,
-        0.88999792
+        -0.14797188,
+        -0.98899157
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Thin Spacer 6": {
+      "step": "step/1-8- spacer.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.4985,
+        -11.32459,
+        36.09209
+      ],
+      "zAxis": [
+        0,
+        -0.3770366,
+        -0.92619836
       ],
       "xAxis": [
         1,
@@ -125,121 +414,25 @@
         0
       ]
     },
-    "Tube 2 X1 X5 5": {
-      "step": "step/Tube 2-x1-x5.5-.step",
-      "color": "#adb3ba",
+    "Motor": {
+      "part": "motors/falcon500V1V2",
       "at": [
-        0,
-        -13.29967,
-        -25.05716
+        11.3765,
+        5.6519,
+        6.83844
       ],
       "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
-      ],
-      "xAxis": [
         1,
         0,
         0
-      ]
-    },
-    "1678 23 P 1002": {
-      "step": "step/1678-23-P-1002.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        -13.29967,
-        -25.05716
-      ],
-      "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
       ],
       "xAxis": [
-        1,
         0,
-        0
+        0.73222214,
+        -0.68106589
       ]
     },
-    "48t Plate 25 Chain Sprocket 217 2634": {
-      "step": "step/48t Plate 25 Chain Sprocket (217-2634).step",
-      "color": "#404040",
-      "at": [
-        0,
-        -13.29967,
-        -25.05716
-      ],
-      "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Part 43": {
-      "step": "step/Part 43.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        -13.29967,
-        -25.05716
-      ],
-      "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 1008": {
-      "step": "step/1678-23-P-1008.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        -13.29967,
-        -25.05716
-      ],
-      "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1 125 Bearing Bore Plastic Versahub Spacer 1 2 Wide 217 2591": {
-      "step": "step/1.125- Bearing Bore Plastic Versahub Spacer (1-2- Wide) (217-2591).step",
-      "color": "#404040",
-      "at": [
-        0,
-        -13.29967,
-        -25.05716
-      ],
-      "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "60T HTD Belt 2": {
+    "Motor Belt": {
       "step": "step/60T HTD Belt 2.step",
       "color": "#212124",
       "at": [
@@ -262,7 +455,7 @@
         "vendor": "Any"
       }
     },
-    "1678 23 P 1003": {
+    "Motor Plate": {
       "step": "step/1678-23-P-1003.step",
       "color": "#adb3ba",
       "at": [
@@ -281,9 +474,282 @@
         0
       ]
     },
-    "1678 23 P 1004": {
-      "step": "step/1678-23-P-1004.step",
+    "Motor Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "REV",
+        "bore": "RS550"
+      },
+      "at": [
+        12.04648,
+        5.6519,
+        6.83845
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.73249867,
+        0.68076846
+      ]
+    },
+    "Motor Standoff": {
+      "step": "step/Motor Standoff.step",
+      "color": "#adb3ba",
+      "at": [
+        23.7515,
+        -14.25839,
+        -3.42573
+      ],
+      "zAxis": [
+        0,
+        0.14797188,
+        0.98899157
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Motor Standoff 2": {
+      "step": "step/Motor Standoff.step",
+      "color": "#adb3ba",
+      "at": [
+        0.0015,
+        1.37136,
+        27.33998
+      ],
+      "zAxis": [
+        0,
+        -0.68106504,
+        -0.73222293
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Motor Standoff 3": {
+      "step": "step/Motor Standoff.step",
+      "color": "#adb3ba",
+      "at": [
+        23.7515,
+        -14.99359,
+        -2.74788
+      ],
+      "zAxis": [
+        0,
+        0.14797188,
+        0.98899157
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Motor Standoff 4": {
+      "step": "step/Motor Standoff.step",
+      "color": "#adb3ba",
+      "at": [
+        23.7515,
+        -14.88175,
+        10.60017
+      ],
+      "zAxis": [
+        0,
+        0.68106504,
+        0.73222293
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Roller Belt": {
+      "step": "step/60T HTD Belt.step",
+      "color": "#212124",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "48t Sprocket": {
+      "step": "step/48t Plate 25 Chain Sprocket (217-2634).step",
+      "color": "#404040",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Wrist Plate": {
+      "step": "step/1678-23-P-1009.step",
       "material": "polycarbonate",
+      "at": [
+        -2.186,
+        -9.21158,
+        -10.24843
+      ],
+      "zAxis": [
+        0,
+        0.98899157,
+        -0.14797188
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Neck Bracket": {
+      "step": "step/1678-23-P-1008.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Neck Gusset": {
+      "step": "step/1678-23-P-1001.step",
+      "color": "#adb3ba",
+      "at": [
+        0.0015,
+        -9.21158,
+        -10.24843
+      ],
+      "zAxis": [
+        0,
+        0.98899157,
+        -0.14797188
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Neck Gusset 2": {
+      "step": "step/1678-23-P-1001.step",
+      "color": "#adb3ba",
+      "at": [
+        0.0015,
+        -8.19279,
+        -9.94683
+      ],
+      "zAxis": [
+        0,
+        0.98899157,
+        -0.14797188
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Neck Tube": {
+      "step": "step/Tube 2-x1-x5.5-.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Wrist Plate": {
+      "step": "step/1678-23-P-1009.step",
+      "material": "polycarbonate",
+      "at": [
+        0.0015,
+        -9.21158,
+        -10.24843
+      ],
+      "zAxis": [
+        0,
+        0.98899157,
+        -0.14797188
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Sprocket Spacer": {
+      "step": "step/1.125- Bearing Bore Plastic Versahub Spacer (1-2- Wide) (217-2591).step",
+      "color": "#404040",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Neck Gusset": {
+      "step": "step/1678-23-P-1002.step",
+      "color": "#adb3ba",
       "at": [
         0,
         -13.29967,
@@ -319,18 +785,18 @@
         0
       ]
     },
-    "Part 32": {
-      "step": "step/Part 32.step",
+    "1x1 Cross Tube": {
+      "step": "step/Tube 1-x1-x25-.step",
       "color": "#adb3ba",
       "at": [
-        0.0015,
-        1.37136,
-        27.33998
+        0,
+        -13.29967,
+        -25.05716
       ],
       "zAxis": [
         0,
-        -0.68106504,
-        -0.73222293
+        0.45596458,
+        0.88999792
       ],
       "xAxis": [
         1,
@@ -338,7 +804,64 @@
         0
       ]
     },
-    "Small Sleeve": {
+    "1x1 Tube Plug": {
+      "step": "step/small plug.step",
+      "color": "#666b75",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2x1 Cross Tube": {
+      "step": "step/Tube 2-x1-x25-.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Cross Standoff": {
+      "step": "step/Cross Standoff.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        -13.29967,
+        -25.05716
+      ],
+      "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 1x1 Tube Sleeve": {
       "step": "step/small sleeve.step",
       "color": "#666b75",
       "at": [
@@ -357,487 +880,7 @@
         -0.28385783
       ]
     },
-    "1 8 Spacer": {
-      "step": "step/1-8- spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        -0.4985,
-        -21.46036,
-        28.22287
-      ],
-      "zAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0809": {
-      "step": "step/1678-23-P-0809.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.5015,
-        33.43464,
-        20.00954
-      ],
-      "zAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0809 2": {
-      "step": "step/1678-23-P-0809 2.step",
-      "color": "#4c4c4c",
-      "at": [
-        -0.3735,
-        -18.23353,
-        0.15256
-      ],
-      "zAxis": [
-        0,
-        0.81417422,
-        -0.58062066
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "25 Round ID 5 OD Radial Bearing 217 3489": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "GENERIC",
-        "type": "RADIAL",
-        "bore": "ROUND",
-        "size": "IN_1_4",
-        "dimensions": "OD_0_5_X_0_188"
-      },
-      "at": [
-        -11.14275,
-        7.95174,
-        13.7526
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.86472656,
-        0.50224294
-      ]
-    },
-    "Part 32 2": {
-      "step": "step/Part 32.step",
-      "color": "#adb3ba",
-      "at": [
-        23.7515,
-        -14.99359,
-        -2.74788
-      ],
-      "zAxis": [
-        0,
-        0.14797188,
-        0.98899157
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0809 3": {
-      "step": "step/1678-23-P-0809.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.5015,
-        30.51414,
-        20.4465
-      ],
-      "zAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 1007": {
-      "step": "step/1678-23-P-1007.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.1265,
-        28.82276,
-        -0.92015
-      ],
-      "zAxis": [
-        0,
-        0.14797188,
-        0.98899157
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Big Sleeve": {
-      "step": "step/big sleeve.step",
-      "color": "#666b75",
-      "at": [
-        -11.6235,
-        2.81892,
-        6.65946
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.44135964,
-        -0.8973303
-      ]
-    },
-    "25 Round ID 5 OD Radial Bearing 217 3489 2": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "GENERIC",
-        "type": "RADIAL",
-        "bore": "ROUND",
-        "size": "IN_1_4",
-        "dimensions": "OD_0_5_X_0_188"
-      },
-      "at": [
-        -12.3425,
-        2.54068,
-        11.05954
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.02600558,
-        -0.9996618
-      ]
-    },
-    "Big Sleeve 2": {
-      "step": "step/big sleeve.step",
-      "color": "#666b75",
-      "at": [
-        11.6265,
-        2.81892,
-        6.65946
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.44135964,
-        0.8973303
-      ]
-    },
-    "1678 23 P 1006": {
-      "step": "step/1678-23-P-1006.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.1265,
-        23.41169,
-        -3.61322
-      ],
-      "zAxis": [
-        0,
-        0.14797188,
-        0.98899157
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 1007 2": {
-      "step": "step/1678-23-P-1007.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.1265,
-        -12.91927,
-        28.42536
-      ],
-      "zAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "30T HTD Pulley 22mm Wide": {
-      "step": "step/30T HTD Pulley 22mm Wide.step",
-      "color": "#666b75",
-      "at": [
-        12.314,
-        5.46117,
-        10.62258
-      ],
-      "zAxis": [
-        0,
-        -0.98899157,
-        0.14797188
-      ],
-      "xAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
-      ]
-    },
-    "1678 23 P 1001": {
-      "step": "step/1678-23-P-1001.step",
-      "color": "#adb3ba",
-      "at": [
-        0.0015,
-        -9.21158,
-        -10.24843
-      ],
-      "zAxis": [
-        0,
-        0.98899157,
-        -0.14797188
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Big Plug": {
-      "step": "step/big plug.step",
-      "color": "#666b75",
-      "at": [
-        12.5015,
-        2.72919,
-        6.70359
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.44135964,
-        -0.8973303
-      ]
-    },
-    "1 8 Spacer 2": {
-      "step": "step/1-8- spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.5015,
-        11.92764,
-        -16.91392
-      ],
-      "zAxis": [
-        0,
-        -0.98899157,
-        0.14797188
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "25 Round ID 5 OD Radial Bearing 217 3489 3": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "GENERIC",
-        "type": "RADIAL",
-        "bore": "ROUND",
-        "size": "IN_1_4",
-        "dimensions": "OD_0_5_X_0_188"
-      },
-      "at": [
-        -12.1545,
-        7.95174,
-        13.7526
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.31745366,
-        0.94827379
-      ]
-    },
-    "1678 23 P 0809 4": {
-      "step": "step/1678-23-P-0809 2.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.5015,
-        17.3387,
-        -14.22086
-      ],
-      "zAxis": [
-        0,
-        -0.98899157,
-        0.14797188
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "25 Round ID 5 OD Radial Bearing 217 3489 4": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "GENERIC",
-        "type": "RADIAL",
-        "bore": "ROUND",
-        "size": "IN_1_4",
-        "dimensions": "OD_0_5_X_0_188"
-      },
-      "at": [
-        12.37675,
-        7.95174,
-        13.7526
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.84665941,
-        -0.53213517
-      ]
-    },
-    "1678 23 P 1009": {
-      "step": "step/1678-23-P-1009.step",
-      "material": "polycarbonate",
-      "at": [
-        -2.186,
-        -9.21158,
-        -10.24843
-      ],
-      "zAxis": [
-        0,
-        0.98899157,
-        -0.14797188
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1 8 Spacer 3": {
-      "step": "step/1-8- spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        -0.4985,
-        -11.32459,
-        36.09209
-      ],
-      "zAxis": [
-        0,
-        -0.3770366,
-        -0.92619836
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 1006 2": {
-      "step": "step/1678-23-P-1006.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.1265,
-        26.33219,
-        -4.05018
-      ],
-      "zAxis": [
-        0,
-        0.14797188,
-        0.98899157
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1 8 Spacer 4": {
-      "step": "step/1-8- spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.5015,
-        33.43464,
-        20.00954
-      ],
-      "zAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 1001 2": {
-      "step": "step/1678-23-P-1001.step",
-      "color": "#adb3ba",
-      "at": [
-        0.0015,
-        -8.19279,
-        -9.94683
-      ],
-      "zAxis": [
-        0,
-        0.98899157,
-        -0.14797188
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Big Plug 2": {
+    "Left 2x1 Tube Plug": {
       "step": "step/big plug.step",
       "color": "#666b75",
       "at": [
@@ -856,45 +899,26 @@
         -0.8973303
       ]
     },
-    "Part 32 3": {
-      "step": "step/Part 32.step",
-      "color": "#adb3ba",
+    "Left 2x1 Tube Sleeve": {
+      "step": "step/big sleeve.step",
+      "color": "#666b75",
       "at": [
-        23.7515,
-        -14.25839,
-        -3.42573
+        -11.6235,
+        2.81892,
+        6.65946
       ],
       "zAxis": [
-        0,
-        0.14797188,
-        0.98899157
-      ],
-      "xAxis": [
         -1,
         0,
         0
-      ]
-    },
-    "1 8 Spacer 5": {
-      "step": "step/1-8- spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        0.5015,
-        35.92521,
-        23.13956
-      ],
-      "zAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
       ],
       "xAxis": [
-        -1,
         0,
-        0
+        -0.44135964,
+        -0.8973303
       ]
     },
-    "Small Sleeve 2": {
+    "Right 1x1 Tube Sleeve": {
       "step": "step/small sleeve.step",
       "color": "#666b75",
       "at": [
@@ -913,100 +937,56 @@
         0.28385783
       ]
     },
-    "Part 32 4": {
-      "step": "step/Part 32.step",
-      "color": "#adb3ba",
+    "Right 2x1 Tube Plug": {
+      "step": "step/big plug.step",
+      "color": "#666b75",
       "at": [
-        23.7515,
-        -14.88175,
-        10.60017
+        12.5015,
+        2.72919,
+        6.70359
       ],
       "zAxis": [
-        0,
-        0.68106504,
-        0.73222293
-      ],
-      "xAxis": [
         -1,
         0,
         0
-      ]
-    },
-    "1 8 Spacer 6": {
-      "step": "step/1-8- spacer.step",
-      "color": "#e6e6e6",
-      "at": [
-        -0.4985,
-        -18.53986,
-        27.78591
-      ],
-      "zAxis": [
-        0,
-        -0.14797188,
-        -0.98899157
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "25 Round ID 5 OD Radial Bearing 217 3489 5": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "GENERIC",
-        "type": "RADIAL",
-        "bore": "ROUND",
-        "size": "IN_1_4",
-        "dimensions": "OD_0_5_X_0_188"
-      },
-      "at": [
-        -12.1545,
-        5.46117,
-        10.62258
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
       ],
       "xAxis": [
         0,
-        0.31745366,
-        0.94827379
+        -0.44135964,
+        -0.8973303
       ]
     },
-    "30T HTD Pulley 22mm Wide 2": {
-      "step": "step/30T HTD Pulley 22mm Wide.step",
+    "Right 2x1 Tube Sleeve": {
+      "step": "step/big sleeve.step",
       "color": "#666b75",
       "at": [
-        12.314,
-        2.54068,
-        11.05954
+        11.6265,
+        2.81892,
+        6.65946
       ],
       "zAxis": [
+        1,
         0,
-        -0.98899157,
-        0.14797188
+        0
       ],
       "xAxis": [
         0,
-        -0.14797188,
-        -0.98899157
+        0.44135964,
+        0.8973303
       ]
     },
-    "1678 23 P 1009 2": {
-      "step": "step/1678-23-P-1009.step",
+    "Left Side Plate": {
+      "step": "step/1678-23-P-1005.step",
       "material": "polycarbonate",
       "at": [
-        0.0015,
-        -9.21158,
-        -10.24843
+        0,
+        -13.29967,
+        -25.05716
       ],
       "zAxis": [
         0,
-        0.98899157,
-        -0.14797188
+        0.45596458,
+        0.88999792
       ],
       "xAxis": [
         1,
@@ -1014,23 +994,87 @@
         0
       ]
     },
-    "Falcon 1": {
-      "part": "motors/falcon500V1V2",
+    "Right Side Plate": {
+      "step": "step/1678-23-P-1004.step",
+      "material": "polycarbonate",
       "at": [
-        11.3765,
-        5.6519,
-        6.83844
+        0,
+        -13.29967,
+        -25.05716
       ],
       "zAxis": [
+        0,
+        0.45596458,
+        0.88999792
+      ],
+      "xAxis": [
         1,
         0,
         0
-      ],
-      "xAxis": [
-        0,
-        0.73222214,
-        -0.68106589
       ]
     }
+  },
+  "folders": {
+    "Rollers": [
+      "30t Roller Pulley",
+      "30t Roller Pulley 2",
+      "Inner Roller",
+      "Middle Roller",
+      "Outer Roller",
+      "Roller Plug",
+      "Roller Plug 2",
+      "Roller Plug 3",
+      "Roller Plug 4",
+      "Small Bearing",
+      "Small Bearing 2",
+      "Small Bearing 3",
+      "Small Bearing 4",
+      "Small Bearing 5",
+      "Thin Spacer",
+      "Thin Spacer 2",
+      "Thin Spacer 3",
+      "Thin Spacer 4",
+      "Thin Spacer 5",
+      "Thin Spacer 6"
+    ],
+    "Roller Drive": [
+      "Motor",
+      "Motor Belt",
+      "Motor Plate",
+      "Motor Pulley",
+      "Motor Standoff",
+      "Motor Standoff 2",
+      "Motor Standoff 3",
+      "Motor Standoff 4",
+      "Roller Belt"
+    ],
+    "Neck": [
+      "48t Sprocket",
+      "Left Wrist Plate",
+      "Neck Bracket",
+      "Neck Gusset",
+      "Neck Gusset 2",
+      "Neck Tube",
+      "Right Wrist Plate",
+      "Sprocket Spacer",
+      "Upper Neck Gusset",
+      "Wrist Spacer"
+    ],
+    "Cross Tubes": [
+      "1x1 Cross Tube",
+      "1x1 Tube Plug",
+      "2x1 Cross Tube",
+      "Cross Standoff",
+      "Left 1x1 Tube Sleeve",
+      "Left 2x1 Tube Plug",
+      "Left 2x1 Tube Sleeve",
+      "Right 1x1 Tube Sleeve",
+      "Right 2x1 Tube Plug",
+      "Right 2x1 Tube Sleeve"
+    ],
+    "Side Plates": [
+      "Left Side Plate",
+      "Right Side Plate"
+    ]
   }
 }
