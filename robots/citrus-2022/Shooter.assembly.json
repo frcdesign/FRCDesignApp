@@ -3439,12 +3439,7 @@
         ]
     },
     "Falcon 1": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         5.13832,
         2.34017,
@@ -3457,17 +3452,12 @@
       ],
       "xAxis": [
         0,
-        0,
-        -1
+        -0.866025404,
+        0.5
       ]
     },
     "Falcon 2": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         -5.07919,
         2.39588,
@@ -3480,17 +3470,12 @@
       ],
       "xAxis": [
         0,
-        1,
-        0
+        -0.5,
+        0.866025404
       ]
     },
     "Falcon 3": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         5.13832,
         6.07545,
@@ -3503,17 +3488,12 @@
       ],
       "xAxis": [
         0,
-        0,
-        -1
+        -0.866025404,
+        0.5
       ]
     },
     "Falcon 4": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         -5.11167,
         8.55441,
@@ -3526,17 +3506,12 @@
       ],
       "xAxis": [
         0,
-        1,
-        0
+        -0.5,
+        0.866025404
       ]
     },
     "Falcon 5": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         5.13832,
         9.00016,
@@ -3549,17 +3524,12 @@
       ],
       "xAxis": [
         0,
-        0,
-        -1
+        -0.866025404,
+        0.5
       ]
     },
     "Falcon 6": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         -5.11167,
         5.09588,
@@ -3572,8 +3542,8 @@
       ],
       "xAxis": [
         0,
-        1,
-        0
+        -0.5,
+        0.866025404
       ]
     },
     "Hood": {

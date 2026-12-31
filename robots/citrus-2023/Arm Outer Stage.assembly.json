@@ -714,10 +714,7 @@
       ]
     },
     "Simplified Falcon 500 Motor 217 6515": {
-        "part": "blockMotors/blockMotor",
-        "choices": {
-            "motor": "FALCON_500_V1_V2"
-        },
+        "part": "motors/falcon500V1V2",
         "at": [
             3.999809,
             -2.123534,
@@ -974,10 +971,7 @@
       ]
     },
     "Simplified Falcon 500 Motor 217 6515 2": {
-        "part": "blockMotors/blockMotor",
-        "choices": {
-            "motor": "FALCON_500_V1_V2"
-        },
+        "part": "motors/falcon500V1V2",
         "at": [
             -3.999809,
             -2.121643,
