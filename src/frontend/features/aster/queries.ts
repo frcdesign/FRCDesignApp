@@ -14,6 +14,7 @@ import { useEffect, useId } from "react";
 import type {
     ArticleChangeOut,
     ArticleChangesOut,
+    ArticleHitsOut,
     ArticlesOut,
     UndoArticleIn
 } from "@backend/features/aster/articles-contract";
@@ -47,6 +48,7 @@ import {
 } from "@backend/features/aster/methods-contract";
 import {
     type Article,
+    type ArticleId,
     ARTICLES
 } from "../../../../skill/src/assembly/articles.ts";
 import { summarizeArticle } from "../../../../skill/src/assembly/read-article.ts";
@@ -288,15 +290,25 @@ export function useArticlesQuery() {
         queryFn: () => apiGet<ArticlesOut>("/articles"),
         placeholderData: {
             articles: Object.entries(ARTICLES).map(([topic, article]) => ({
-                topic: topic as TopicId,
+                topic: topic as ArticleId,
                 ...summarizeArticle(article)
             }))
         }
     });
 }
 
+export function useArticleSearch(query: string) {
+    return useQuery({
+        queryKey: [...ARTICLES_KEY, "search", query],
+        queryFn: () =>
+            apiGet<ArticleHitsOut>("/articles/search", { query: { q: query } }),
+        enabled: query !== "",
+        placeholderData: keepPreviousData
+    });
+}
+
 /** The built-in one until it has come, which is nearly always the same. */
-export function useArticleQuery(topic: TopicId) {
+export function useArticleQuery(topic: ArticleId) {
     return useQuery({
         queryKey: articleQueryKey(topic),
         queryFn: () => apiGet<Article>(`/articles/${topic}`),
@@ -304,11 +316,11 @@ export function useArticleQuery(topic: TopicId) {
     });
 }
 
-export function articleQueryKey(topic: TopicId) {
+export function articleQueryKey(topic: ArticleId) {
     return [...ARTICLES_KEY, "article", topic];
 }
 
-export function useArticleChangesQuery(topic: TopicId, isEnabled: boolean) {
+export function useArticleChangesQuery(topic: ArticleId, isEnabled: boolean) {
     return useQuery({
         queryKey: [...ARTICLES_KEY, "changes", topic],
         queryFn: () => apiGet<ArticleChangesOut>(`/articles/${topic}/changes`),
@@ -316,7 +328,7 @@ export function useArticleChangesQuery(topic: TopicId, isEnabled: boolean) {
     });
 }
 
-export function useArticleChangeQuery(topic: TopicId, number: number) {
+export function useArticleChangeQuery(topic: ArticleId, number: number) {
     return useQuery({
         queryKey: [...ARTICLES_KEY, "change", topic, number],
         queryFn: () =>
@@ -325,7 +337,7 @@ export function useArticleChangeQuery(topic: TopicId, number: number) {
 }
 
 /** Puts back what a change to an article replaced. */
-export function useUndoArticleMutation(topic: TopicId) {
+export function useUndoArticleMutation(topic: ArticleId) {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: (body: UndoArticleIn) =>

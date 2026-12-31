@@ -38,6 +38,7 @@ import { Route as PagesFusionRouteImport } from './routes/_pages/fusion'
 import { Route as PagesDocumentAccessRouteImport } from './routes/_pages/document-access'
 import { Route as PagesCookieErrorRouteImport } from './routes/_pages/cookie-error'
 import { Route as PagesBetaCompleteRouteImport } from './routes/_pages/beta-complete'
+import { Route as AsterArticlesRouteRouteImport } from './routes/aster/articles/route'
 import { Route as AppFeaturescriptsRouteRouteImport } from './routes/app/featurescripts/route'
 import { Route as AsterArticlesIndexRouteImport } from './routes/aster/articles/index'
 import { Route as AppFeaturescriptsIndexRouteImport } from './routes/app/featurescripts/index'
@@ -196,15 +197,20 @@ const PagesBetaCompleteRoute = PagesBetaCompleteRouteImport.update({
   path: '/beta-complete',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AsterArticlesRouteRoute = AsterArticlesRouteRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => AsterRouteRoute,
+} as any)
 const AppFeaturescriptsRouteRoute = AppFeaturescriptsRouteRouteImport.update({
   id: '/featurescripts',
   path: '/featurescripts',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AsterArticlesIndexRoute = AsterArticlesIndexRouteImport.update({
-  id: '/articles/',
-  path: '/articles/',
-  getParentRoute: () => AsterRouteRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AsterArticlesRouteRoute,
 } as any)
 const AppFeaturescriptsIndexRoute = AppFeaturescriptsIndexRouteImport.update({
   id: '/',
@@ -222,9 +228,9 @@ const AsterJoinTokenRoute = AsterJoinTokenRouteImport.update({
   getParentRoute: () => AsterRouteRoute,
 } as any)
 const AsterArticlesTopicRoute = AsterArticlesTopicRouteImport.update({
-  id: '/articles/$topic',
-  path: '/articles/$topic',
-  getParentRoute: () => AsterRouteRoute,
+  id: '/$topic',
+  path: '/$topic',
+  getParentRoute: () => AsterArticlesRouteRoute,
 } as any)
 const DashboardLibraryLibraryIdRouteRoute =
   DashboardLibraryLibraryIdRouteRouteImport.update({
@@ -271,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
+  '/aster/articles': typeof AsterArticlesRouteRouteWithChildren
   '/beta-complete': typeof PagesBetaCompleteRoute
   '/cookie-error': typeof PagesCookieErrorRoute
   '/document-access': typeof PagesDocumentAccessRoute
@@ -353,6 +360,7 @@ export interface FileRoutesById {
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
+  '/aster/articles': typeof AsterArticlesRouteRouteWithChildren
   '/_pages/beta-complete': typeof PagesBetaCompleteRoute
   '/_pages/cookie-error': typeof PagesCookieErrorRoute
   '/_pages/document-access': typeof PagesDocumentAccessRoute
@@ -398,6 +406,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
+    | '/aster/articles'
     | '/beta-complete'
     | '/cookie-error'
     | '/document-access'
@@ -479,6 +488,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
+    | '/aster/articles'
     | '/_pages/beta-complete'
     | '/_pages/cookie-error'
     | '/_pages/document-access'
@@ -740,6 +750,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesBetaCompleteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aster/articles': {
+      id: '/aster/articles'
+      path: '/articles'
+      fullPath: '/aster/articles'
+      preLoaderRoute: typeof AsterArticlesRouteRouteImport
+      parentRoute: typeof AsterRouteRoute
+    }
     '/app/featurescripts': {
       id: '/app/featurescripts'
       path: '/featurescripts'
@@ -749,10 +766,10 @@ declare module '@tanstack/react-router' {
     }
     '/aster/articles/': {
       id: '/aster/articles/'
-      path: '/articles'
+      path: '/'
       fullPath: '/aster/articles/'
       preLoaderRoute: typeof AsterArticlesIndexRouteImport
-      parentRoute: typeof AsterRouteRoute
+      parentRoute: typeof AsterArticlesRouteRoute
     }
     '/app/featurescripts/': {
       id: '/app/featurescripts/'
@@ -777,10 +794,10 @@ declare module '@tanstack/react-router' {
     }
     '/aster/articles/$topic': {
       id: '/aster/articles/$topic'
-      path: '/articles/$topic'
+      path: '/$topic'
       fullPath: '/aster/articles/$topic'
       preLoaderRoute: typeof AsterArticlesTopicRouteImport
-      parentRoute: typeof AsterRouteRoute
+      parentRoute: typeof AsterArticlesRouteRoute
     }
     '/dashboard/library/$libraryId': {
       id: '/dashboard/library/$libraryId'
@@ -882,26 +899,37 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
   AppRouteRouteChildren,
 )
 
+interface AsterArticlesRouteRouteChildren {
+  AsterArticlesTopicRoute: typeof AsterArticlesTopicRoute
+  AsterArticlesIndexRoute: typeof AsterArticlesIndexRoute
+}
+
+const AsterArticlesRouteRouteChildren: AsterArticlesRouteRouteChildren = {
+  AsterArticlesTopicRoute: AsterArticlesTopicRoute,
+  AsterArticlesIndexRoute: AsterArticlesIndexRoute,
+}
+
+const AsterArticlesRouteRouteWithChildren =
+  AsterArticlesRouteRoute._addFileChildren(AsterArticlesRouteRouteChildren)
+
 interface AsterRouteRouteChildren {
+  AsterArticlesRouteRoute: typeof AsterArticlesRouteRouteWithChildren
   AsterDesignIdRoute: typeof AsterDesignIdRoute
   AsterAllowRoute: typeof AsterAllowRoute
   AsterConnectRoute: typeof AsterConnectRoute
   AsterProvenRoute: typeof AsterProvenRoute
   AsterIndexRoute: typeof AsterIndexRoute
-  AsterArticlesTopicRoute: typeof AsterArticlesTopicRoute
   AsterJoinTokenRoute: typeof AsterJoinTokenRoute
-  AsterArticlesIndexRoute: typeof AsterArticlesIndexRoute
 }
 
 const AsterRouteRouteChildren: AsterRouteRouteChildren = {
+  AsterArticlesRouteRoute: AsterArticlesRouteRouteWithChildren,
   AsterDesignIdRoute: AsterDesignIdRoute,
   AsterAllowRoute: AsterAllowRoute,
   AsterConnectRoute: AsterConnectRoute,
   AsterProvenRoute: AsterProvenRoute,
   AsterIndexRoute: AsterIndexRoute,
-  AsterArticlesTopicRoute: AsterArticlesTopicRoute,
   AsterJoinTokenRoute: AsterJoinTokenRoute,
-  AsterArticlesIndexRoute: AsterArticlesIndexRoute,
 }
 
 const AsterRouteRouteWithChildren = AsterRouteRoute._addFileChildren(
