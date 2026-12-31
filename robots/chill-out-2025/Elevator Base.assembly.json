@@ -6,7 +6,12 @@
   "parts": {
     "1x1 Tube Plug": {
       "step": "step/1- x 1- Tube Plug .060- Wall, #10-32 Tapped (WCP-0376 & WCP-0383).step",
-      "color": "#4d4d4d"
+    "color": "#4d4d4d",
+    "buy": {
+        "name": "Tube Plug Sleeve (1 x 1 in, 1/16 in Wall)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0383"
+    }
     },
     "Left Back A Frame Gusset": {
       "step": "step/BackRightAGusset.step",
@@ -1028,7 +1033,12 @@
         0,
         1,
         0
-      ]
+    ],
+    "buy": {
+        "name": "2\" x 2\" Tube Plug 0.060\" Wall, #10-32 Tapped",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0373"
+    }
     },
     "Socket Screw 7": {
       "part": "fasteners/screw",
@@ -2388,7 +2398,12 @@
         0,
         -1,
         0
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Button Screw 14": {
       "part": "fasteners/screw",
@@ -2761,7 +2776,12 @@
         0,
         -1,
         0
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Shaft Bearing 3": {
       "part": "bearings/bearing",
@@ -3675,7 +3695,12 @@
         0,
         -1,
         0
-      ]
+    ],
+    "buy": {
+        "name": "2\" x 2\" Tube Plug 0.060\" Wall, #10-32 Tapped",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0373"
+    }
     },
     "Button Screw 21": {
       "part": "fasteners/screw",
