@@ -48,6 +48,7 @@ const TOP_CORNER_SCREW = vector(-4.9022, 4.9022) * inch;
  *      @field steerPowerpoleBoard {boolean}
  *      @field lPlate {SdsLPlate}
  *      @field lPlateSpacing {ValueWithUnits} : @requiredif {`lPlate` is `CUSTOM`.}
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildSdsMk4i(context is Context, id is Id, definition is map)
@@ -93,7 +94,7 @@ export function buildSdsMk4i(context is Context, id is Id, definition is map)
                 "upright" : false,
                 "bump" : vector(-1, 0)
             });
-    buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
+    buildSdsWheel(context, id + "wheel", ORIGIN, CENTER, definition.wheelAngle);
     const accessoryHoles = buildSdsAccessories(context, id + "accessories", {
                 "origin" : ORIGIN,
                 "lPlate" : definition.lPlate,

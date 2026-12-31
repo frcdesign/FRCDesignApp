@@ -44,6 +44,7 @@ const ENCODER_HEIGHT = 0.5 * inch;
  *      @field steerMotor {BlockMotorType}
  *      @field lPlate {SdsLPlate}
  *      @field lPlateSpacing {ValueWithUnits} : @requiredif {`lPlate` is `CUSTOM`.}
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildSdsMk4c(context is Context, id is Id, definition is map)
@@ -103,7 +104,7 @@ export function buildSdsMk4c(context is Context, id is Id, definition is map)
                 "upright" : true,
                 "bump" : vector(-1, 0)
             });
-    buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
+    buildSdsWheel(context, id + "wheel", ORIGIN, CENTER, definition.wheelAngle);
     const accessoryHoles = buildSdsAccessories(context, id + "accessories", {
                 "origin" : ORIGIN,
                 "lPlate" : definition.lPlate,

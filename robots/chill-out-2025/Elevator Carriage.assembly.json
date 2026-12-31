@@ -315,7 +315,11 @@
     },
     "Nut Strip": {
       "step": "step/Nut Strip (1-2- Square ,3-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
-      "color": "#373737"
+    "color": "#373737",
+    "buy": {
+        "name": "Nut Strip (1/2\" Square ,3\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+    }
     },
     "Button Screw 3": {
       "part": "fasteners/screw",
@@ -635,23 +639,26 @@
       ]
     },
     "Left Belt Cam": {
-      "step": "step/WCP Nautilus Cam.step",
-      "color": "#373737",
-      "at": [
-        -3.5,
-        1,
-        10.5
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "tensioners/tensioner",
+        "choices": {
+            "vendor": "WCP",
+            "tensioner": "CAM"
+        },
+        "at": [
+            -3.5,
+            0.99954,
+            10.499854
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.999998886,
+            -0.001492455
+        ]
     },
     "Hex Spacer 2": {
       "part": "shaftSpacers/spacer",
@@ -1922,23 +1929,26 @@
       ]
     },
     "Right Belt Cam": {
-      "step": "step/WCP Nautilus Cam.step",
-      "color": "#373737",
-      "at": [
-        3.5,
-        1,
-        10.5
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
+        "part": "tensioners/tensioner",
+        "choices": {
+            "vendor": "WCP",
+            "tensioner": "CAM"
+        },
+        "at": [
+            3.5,
+            1.00046,
+            10.499854
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.999998886,
+            -0.001492455
+        ]
     },
     "Hex Spacer 16": {
       "part": "customSpacers/customSpacer",

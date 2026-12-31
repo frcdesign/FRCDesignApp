@@ -171,7 +171,7 @@ export function extrudeEdgeHoles(context is Context, id is Id, side, starts is a
  * Builds a wheel, and a fork leg on each side of it.
  * @param wheel {{
  *      @field center {Vector} : In 3D, before `side`.
- *      @field axis {Vector} : A 2D unit vector, before `side`.
+ *      @field angle {ValueWithUnits} : From X to the way it rolls, after `side`.
  *      @field diameter {ValueWithUnits}
  *      @field width {ValueWithUnits}
  *      @field legInset {ValueWithUnits} : The distance along the axis from the wheel's center to a leg.
@@ -184,8 +184,7 @@ export function buildWheel(context is Context, id is Id, side, wheel is map)
 {
     const middle = onSide(vector(wheel.center[0], wheel.center[1]), side);
     const center = vector(middle[0], middle[1], wheel.center[2]);
-    const flat = onSide(wheel.axis, side);
-    const axis = vector(flat[0], flat[1], 0);
+    const axis = vector(sin(wheel.angle), -cos(wheel.angle), 0);
     extrudeAlong(context, id + "wheel", planeAcross(center - axis * wheel.width / 2, axis), wheel.width, function(sketch)
         {
             skCircle(sketch, "wheel", { "center" : at(0, 0), "radius" : wheel.diameter / 2 });

@@ -44,6 +44,9 @@ export const sdsMk4iBlock = defineFeature(function(context is Context, id is Id,
 
         annotation { "Name" : "Custom L plate spacing", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.lPlateSpacing, SDS_L_PLATE_SPACING_BOUNDS);
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildSdsMk4i(context, id, definition);
@@ -74,6 +77,9 @@ export const sdsMk4nBlock = defineFeature(function(context is Context, id is Id,
 
         annotation { "Name" : "Custom L plate spacing", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.lPlateSpacing, SDS_L_PLATE_SPACING_BOUNDS);
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildSdsMk4n(context, id, definition);
@@ -95,6 +101,9 @@ export const sdsMk4cBlock = defineFeature(function(context is Context, id is Id,
 
         annotation { "Name" : "Custom L plate spacing", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.lPlateSpacing, SDS_L_PLATE_SPACING_BOUNDS);
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildSdsMk4c(context, id, definition);
@@ -110,6 +119,9 @@ export const sdsMk4Block = defineFeature(function(context is Context, id is Id, 
 
         annotation { "Name" : "Steer motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.steerMotor is BlockMotorType;
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildSdsMk4(context, id, definition);
@@ -131,6 +143,9 @@ export const sdsMk5iBlock = defineFeature(function(context is Context, id is Id,
 
         annotation { "Name" : "Custom L plate spacing", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.lPlateSpacing, SDS_L_PLATE_SPACING_BOUNDS);
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildSdsMk5i(context, id, definition);
@@ -161,6 +176,9 @@ export const sdsMk5nBlock = defineFeature(function(context is Context, id is Id,
 
         annotation { "Name" : "Custom L plate spacing", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.lPlateSpacing, SDS_L_PLATE_SPACING_BOUNDS);
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildSdsMk5n(context, id, definition);
@@ -180,6 +198,9 @@ export const revMaxSwerveBlock = defineFeature(function(context is Context, id i
 
         annotation { "Name" : "Motor controller bracket" }
         definition.motorControllerBracket is boolean;
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildRevMaxSwerve(context, id, definition);
@@ -202,6 +223,9 @@ export const thriftySwerveBlock = defineFeature(function(context is Context, id 
 
         annotation { "Name" : "Bottom plate", "Default" : true }
         definition.bottomPlate is boolean;
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildThriftySwerve(context, id, definition);
@@ -227,6 +251,9 @@ export const thriftySwerveNarrowBlock = defineFeature(function(context is Contex
 
         annotation { "Name" : "Encoder cover", "Default" : true }
         definition.encoderCover is boolean;
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildThriftySwerveNarrow(context, id, definition);
@@ -258,6 +285,9 @@ export const wcpX2Block = defineFeature(function(context is Context, id is Id, d
 
         annotation { "Name" : "Encoder orientation", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.encoderOrientation is WcpX2EncoderOrientation;
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildWcpX2(context, id, definition);
@@ -280,6 +310,9 @@ export const wcpX2sBlock = defineFeature(function(context is Context, id is Id, 
 
         annotation { "Name" : "Mounting", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.mounting is WcpX2sMounting;
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildWcpX2s(context, id, definition);

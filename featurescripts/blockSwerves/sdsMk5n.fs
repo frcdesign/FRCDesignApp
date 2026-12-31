@@ -93,5 +93,5 @@ export function buildSdsMk5n(context is Context, id is Id, definition is map)
                     {
                         return mergeMaps(motor, { "center" : mirrorPoint(motor.center), "direction" : mirrorPoint(motor.direction) });
                     })
-            }, definition.lPlate, definition.lPlateSpacing);
+            }, definition);
 }

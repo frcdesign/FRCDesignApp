@@ -45,6 +45,7 @@ const COVER_FLAT = 0.915 * inch;
  *      @field steerMotor {ThriftySwerveMotor}
  *      @field bottomPlate {boolean}
  *      @field encoderCover {boolean}
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildThriftySwerveNarrow(context is Context, id is Id, definition is map) returns Query
@@ -73,7 +74,7 @@ export function buildThriftySwerveNarrow(context is Context, id is Id, definitio
     hangThriftyMotor(context, id + "driveMotor", side, definition.driveMotor, DRIVE_CENTER, vector(0, 1), TOP_PLATE_BOTTOM);
     hangThriftyMotor(context, id + "steerMotor", side, definition.steerMotor, STEER_CENTER, vector(0, 1), TOP_PLATE_BOTTOM);
     buildWheel(context, id + "wheel", side,
-        thriftyWheel(vector(WHEEL_CENTER[0], WHEEL_CENTER[1], -2.1167 * inch), normalize(vector(0.7271, 0.6866)), FRAME_PLATE_BOTTOM));
+        thriftyWheel(vector(WHEEL_CENTER[0], WHEEL_CENTER[1], -2.1167 * inch), definition.wheelAngle, FRAME_PLATE_BOTTOM));
 
     return finishModule(context, id, {
                 "name" : "Thrifty Swerve Narrow Module",

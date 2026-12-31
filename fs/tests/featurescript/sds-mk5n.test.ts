@@ -40,7 +40,8 @@ it("asks its side, its motors with their powerpole boards, then its L plate", ()
         steerMotor: "KRAKEN_X44",
         steerPowerpoleBoard: "true",
         lPlate: "BELOW_FRAME",
-        lPlateSpacing: "2 in"
+        lPlateSpacing: "2 in",
+        wheelAngle: "45 deg"
     });
 });
 
