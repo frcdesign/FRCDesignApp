@@ -4323,6 +4323,81 @@ describe("what drives something", () => {
         expect(loads(geared("NEO_550", { Motor: apart }))).toEqual([]);
     });
 
+    it("knows when a motor can break a gear's teeth", () => {
+        const teeth = (thickness: number, material: string) => {
+            const thin = { ...gear(12, 32), thickness, material };
+            const parts = geared("KRAKEN_X60");
+            return load({
+                ...parts,
+                Motor: motor("KRAKEN_X60", {
+                    zAxis: [1, 0, 0],
+                    at: [0, 1.125, 0]
+                }),
+                Pinion: { ...parts.Pinion, ...thin },
+                Big: { ...parts.Big, ...thin, teeth: 60 }
+            });
+        };
+        const broken = (assembly: Assembly) =>
+            allOf(assembly).filter(({ check }) => check === "gear-strength");
+        expect(broken(teeth(0.125, "aluminum"))).toMatchObject([
+            { severity: "warning", parts: ["Pinion"] },
+            { severity: "warning", parts: ["Big"] }
+        ]);
+        expect(broken(teeth(0.5, "steel"))).toEqual([]);
+        // 13.7 in lb at 80 A, 0.1875 in out, on a tooth with a form factor of 0.21
+        const [pinion] = drives(teeth(0.5, "steel")).strength.teeth;
+        expect(pinion).toMatchObject({ part: "Pinion", toothTakes: "73 lb" });
+        expect(pinion.shareOfLimit).toBeCloseTo(0.37, 1);
+    });
+
+    it("knows when a motor can twist a shaft", () => {
+        const { Motor, Pinion } = geared("KRAKEN_X60");
+        const rolling = (across: number) =>
+            load({
+                Motor,
+                Pinion,
+                Shaft: {
+                    shape: "shaft",
+                    profile: "hex",
+                    across,
+                    length: 6,
+                    material: "aluminum",
+                    zAxis: [1, 0, 0]
+                },
+                Big: {
+                    ...gear(60),
+                    on: "Shaft",
+                    at: [0, 0, 1],
+                    fixedTo: ["Shaft"]
+                },
+                Wheel: {
+                    part: "wheels/wheel",
+                    choices: {
+                        vendor: "WCP",
+                        wheelType: "FLEX",
+                        bore: "HEX_1_2",
+                        size: "D2_W0_5",
+                        durometer: "A45"
+                    },
+                    on: "Shaft",
+                    at: [0, 0, 4],
+                    fixedTo: ["Shaft"]
+                }
+            });
+        const weak = (across: number) =>
+            allOf(rolling(across)).filter(
+                ({ check }) => check === "shaft-strength"
+            );
+        expect(weak(0.2)).toMatchObject([
+            { severity: "warning", message: "Shaft could twist." }
+        ]);
+        expect(weak(0.5)).toEqual([]);
+        // 5 times the motor's 13.7 in lb
+        expect(drives(rolling(0.5)).strength.shafts).toMatchObject([
+            { part: "Shaft", twistedBy: "69 in lb" }
+        ]);
+    });
+
     it("asks what turns an arm that nothing does", () => {
         const { Big, Arm } = geared("KRAKEN_X60");
         const asked = (parts: object) =>

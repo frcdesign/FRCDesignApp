@@ -92,6 +92,7 @@ import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
 import { checkLookalikes } from "./lookalikes.ts";
+import { checkStrength, strengthReport } from "./strength.ts";
 import { checkSymmetry } from "./symmetry.ts";
 import { Power, powerReport } from "./power.ts";
 import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
@@ -189,6 +190,7 @@ export function check(whole: Assembly): Report {
     checkArms(assembly, worlds, joints, power, findings);
     checkJackshafts(assembly, worlds, power, findings);
     checkOverhang(worlds, turning, file.units, findings);
+    checkStrength(assembly, worlds, power, turning, findings);
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
@@ -433,11 +435,16 @@ export function drives(whole: Assembly) {
     const worlds = assembly.parts.map((part, i) =>
         worldOf(part, assembly.placed("start")[i])
     );
-    return powerReport(
-        assembly,
-        worlds,
-        new Power(assembly, worlds, fixed(assembly))
-    );
+    const power = new Power(assembly, worlds, fixed(assembly));
+    return {
+        ...powerReport(assembly, worlds, power),
+        strength: strengthReport(
+            assembly,
+            worlds,
+            power,
+            shaftsInBearings(worlds)
+        )
+    };
 }
 
 /** A list that never takes what these checks find, so the checks that go by what's in it don't see it either. */
