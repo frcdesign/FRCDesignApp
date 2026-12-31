@@ -5,6 +5,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 export import(path : "blockSwerves/blockSwerveTables.gen.fs", version : "");
 import(path : "blockSwerves/sdsAccessories.fs", version : "");
 import(path : "blockSwerves/sdsShapes.fs", version : "");
+import(path : "blockSwerves/turnWheel.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 import(path : "swerves/mk4iOutlines.fs", version : "");
@@ -14,7 +15,8 @@ export import(path : "swerves/moduleParts.fs", version : "");
 /**
  * SDS's MK4i in full detail, in millimeters, from the CAD of it in Citrus Circuits' 2022 robot. It's built from the outside
  * corner of its plate, 1/16 in over the plate's top as in that CAD, then moved to where the block MK4i
- * (blockSwerves/sdsMk4i.fs) is. Its wheel's axle is along Y.
+ * (blockSwerves/sdsMk4i.fs) is. Its wheel is built rolling
+ * along X, then turned.
  */
 
 // From its CAD's origin to where the block's is, on top of its plate
@@ -37,6 +39,8 @@ const STEER = [-56.515, 158.75];
 const DRIVE_IDLER = [-128.05, 83.26];
 const STEER_SHAFT = [-77.63, 123.94];
 const WHEEL_SHAFT = [-66.675, 94.69];
+// The end of the double gear that drives the wheel's shaft
+const DOUBLE_LOWER = { "center" : CENTER, "teeth" : 27, "turn" : 0 * degree };
 
 // Standoffs from the top plate, to the motors and to the plate on the frame
 const MOTOR_STANDOFFS = [[-184.15, 56.515], [-171.45, 34.52], [-146.05, 34.52], [-171.45, 78.51], [-56.515, 184.15], [-34.52, 171.45], [-34.52, 146.05], [-78.51, 171.45]];
@@ -57,15 +61,21 @@ export function buildMk4i(context is Context, id is Id, definition is map)
     buildTopPlate(context, id + "topPlate");
     buildEncoder(context, id + "encoder");
     buildGears(context, id + "gears", definition);
-    buildTurret(context, id + "turret");
+    buildTurret(context, id + "turret", definition.wheelAngle);
     buildForks(context, id + "forks");
     buildWheel(context, id + "wheel");
+    const turning = qUnion(mapArray(["turret", "forks", "wheel"], name => solidsOf(id + name)));
+    uniteSolids(context, id + "uniteTurning", turning);
+    turnWheel(context, id + "turn", turning, vector(CENTER) * millimeter, definition.wheelAngle);
     opTransform(context, id + "place", { "bodies" : solidsOf(id), "transform" : PLACE });
 
     const motors = buildModuleMotors(context, id, {
                 "drive" : { "motor" : definition.driveMotor, "wiring" : definition.driveWiring, "center" : DRIVE, "seat" : SEAT, "bump" : 90 * degree },
                 "steer" : { "motor" : definition.steerMotor, "wiring" : definition.steerWiring, "center" : STEER, "seat" : SEAT, "bump" : 180 * degree }
             }, PLACE);
+
+    // Before there's an L plate: joined with it sooner, the module fails at some spacings
+    uniteSolids(context, id + "uniteModule", solidsOf(id));
 
     const origin = PLACE * (vector(0, 0, FRAME_FACE) * millimeter);
     const holes = buildSdsAccessories(context, id + "accessories", {
@@ -77,6 +87,7 @@ export function buildMk4i(context is Context, id is Id, definition is map)
     if (definition.lPlate != SdsLPlate.NONE)
     {
         cutLPlatePockets(context, id + "pockets", solidsOf(id + "accessories" + "lPlate" + "plate"), definition.lPlate == SdsLPlate.ABOVE_FRAME);
+        uniteSolids(context, id + "uniteAccessories", solidsOf(id + "accessories"));
         colorFaces(context, solidsOf(id + "accessories"), LIGHT_GRAY);
     }
     finishSdsModule(context, id, origin, {
@@ -221,24 +232,21 @@ function gearPrism(gear is map, from is number, to is number) returns map
     return prism(Z_DIRECTION, from, to, [gearLoop(gear.center, gear.teeth, gear.turn)]);
 }
 
-/** The gears from its motors down to its turret, each on its shaft. */
+/** The gears from its motors down to the one its turret carries, each on its shaft. */
 function buildGears(context is Context, id is Id, definition is map)
 {
     const idler = { "center" : DRIVE_IDLER, "teeth" : 50, "turn" : 0 * degree };
     const upper = meshed(CENTER, 50, idler);
-    const lower = { "center" : CENTER, "teeth" : 27, "turn" : 0 * degree };
-    const last = meshed(WHEEL_SHAFT, 17, lower);
     const steering = { "center" : STEER_SHAFT, "teeth" : 50, "turn" : 0 * degree };
 
     buildGear(context, id + "idler", idler, 31.94, 34.3, 42.23, 44.59);
     buildGear(context, id + "steering", steering, 20.56, 22.92, 30.85, 33.21);
     // The double gear, driven at its top and driving at its bottom, turning on the column in its middle
     buildPiece(context, id + "double", GEAR_BLACK, [
-                [gearPrism(upper, 33.4, 43.02), gearPrism(lower, 8.52, 20), cylinder(Z_DIRECTION, CENTER, 30, 19, 34)],
+                [gearPrism(upper, 33.4, 43.02), gearPrism(DOUBLE_LOWER, 8.52, 20), cylinder(Z_DIRECTION, CENTER, 30, 19, 34)],
                 [tube(append(CENTER, 35.5), Z_DIRECTION, 35.5, 61.2, 10), cylinder(Z_DIRECTION, CENTER, 24, 39.4, 45)]
             ], millimeter);
     buildPiece(context, id + "doubleBearing", STEEL_GRAY, [[tube(append(CENTER, 34.42), Z_DIRECTION, 14, 24.6, 5.6)]], millimeter);
-    buildPiece(context, id + "last", GEAR_BLACK, [[gearPrism(last, 7.84, 20.54)]], millimeter);
 
     buildPiece(context, id + "shafts", SCREW_BLACK, [[
                     cylinder(Z_DIRECTION, DRIVE_IDLER, 13.36, PLATE_FACE + 0.6, 32),
@@ -254,6 +262,12 @@ function buildGears(context is Context, id is Id, definition is map)
                 ]], millimeter);
     const around = radii => hull([append(CENTER, radii[0]), append(STEER_SHAFT, radii[1])]);
     buildPiece(context, id + "belt", BLACK, [[prism(Z_DIRECTION, 0.65, 15.65, [around([48.89, 10.1]), around([46.5, 8])])]], millimeter);
+    // The turret's rim, which the belt drives. It's here, not turned with the turret, as the two only join facing this way
+    buildPiece(context, id + "rim", LIGHT_GRAY, [[
+                    turned(append(CENTER, 0), Z_DIRECTION, [
+                                [43.7, -3.175], [47.175, -3.175], [47.175, 16.03], [49.21, 16.8], [49.21, 17.56], [43.7, 17.56]
+                            ])
+                ]], millimeter);
 
     for (var name, each in {
         "drive" : { "motor" : definition.driveMotor, "center" : DRIVE, "gear" : idler, "from" : 31.63 },
@@ -291,12 +305,14 @@ function buildGear(context is Context, id is Id, gear is map, bottom is number, 
 }
 
 /** The turret, its forks bolted under its floor, driven round by the belt and turning about the column in its middle. */
-function buildTurret(context is Context, id is Id)
+function buildTurret(context is Context, id is Id, angle is ValueWithUnits)
 {
+    // Meshed with the double gear, which stays as the turret turns
+    const last = meshed(WHEEL_SHAFT, 17, mergeMaps(DOUBLE_LOWER, { "turn" : -angle }));
+    buildPiece(context, id + "last", GEAR_BLACK, [[gearPrism(last, 7.84, 20.54)]], millimeter);
     buildPiece(context, id + "drum", LIGHT_GRAY, [
                 [turned(append(CENTER, 0), Z_DIRECTION, [
-                                [0, 2.38], [40, 2.38], [40, PAD_FACE], [44.45, PAD_FACE], [44.45, -3.175], [47.175, -3.175], [47.175, 16.03], [49.21, 16.8],
-                                [49.21, 17.56], [42.9, 17.56], [42.9, 3.91], [0, 3.91]
+                                [0, 2.38], [40, 2.38], [40, PAD_FACE], [44.45, PAD_FACE], [44.45, 17], [42.9, 17], [42.9, 3.91], [0, 3.91]
                             ]), prism(Z_DIRECTION, 3.8, 6.84, TURRET_RIBS), cylinder(Z_DIRECTION, CENTER, 17.9, 3.8, 8.4)],
                 [cylinder(Z_DIRECTION, WHEEL_SHAFT, 22.2, 0, 8)]
             ], millimeter);
@@ -403,8 +419,8 @@ function treadLoop() returns array
     return concatenateArrays(mapArray(range(0, count - 1), function(i)
                 {
                     const at = (angle, radius) => [AXLE_HEIGHT + radius * cos(angle), CENTER[0] + radius * sin(angle)];
-                    // Turned so that no edge is level with an L plate's faces, which makes the union hang
-                    const middle = (i + 0.21) * 360 * degree / count;
+                    // Turned to where it joins at the L plate's usual spacings: at others, the union can hang
+                    const middle = (i + 0.91) * 360 * degree / count;
                     return [at(middle - 2 * degree, 50.17), at(middle + 2 * degree, 50.17), at(middle + 3 * degree, 48.6), at(middle + 5.2 * degree, 48.6)];
                 }));
 }

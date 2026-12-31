@@ -64,6 +64,7 @@ worked out, so good block CAD already looks much like it:
     - **A rough plate** wherever plates will hold wheels, rollers or a pivot: a `plate` with `"mockup": true` and a simple
       `outline` around what it holds. It has no pockets, and no holes but for what goes through it.
     - **Real swerve modules, and bumpers at their real size.** The example robot's `Drivetrain` and `Bumpers` are a place to start.
+      Leave the modules' `wheelAngle` at its default, which points the wheels round the robot's center.
 
     A `box` does for anything else that takes up room, such as the battery. Give each `massLb` if you can guess it. `check` lists all but the
     swerves as `mockups`, and skips what doesn't matter yet, such as how they're fastened. It still checks overlaps, reach, size
@@ -375,7 +376,9 @@ or its motors are strong enough, isn't checked.
 - `runs`: each chain or belt, by the sprockets or pulleys it's `around`. For a pulley in a `hub`, that's `Hub.name`. `tensioner` is the part that takes up its slack: a
   tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, though
   a short one can do without if its sprockets are spaced for a whole, even number of links. A belt on the right spacing doesn't.
-  An inline tensioner is part of the chain, which is drawn to its two ends.
+  An inline tensioner is part of the chain, which is drawn to its two ends. For a tensioner or clamp block you made, give it a
+  connector on the pin at each end, its Z along the pins, and list the pair in `breaks`: `[["Block.front", "Block.rear"]]`. The
+  chain stops at each one and starts again at the other.
   The belt or chain is drawn, weighed and listed for you, as a part with the run's name. Its size and a belt's width come from
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
   says how far to move a pulley when that doesn't fit. An idler can be a `cylinder`. Add `buy` for its part number.
@@ -390,6 +393,8 @@ or its motors are strong enough, isn't checked.
   its +Z.
   [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
   the carriage over the second stage's top pulley, through a clamp on the base, and back under the bottom pulley to another cam.
+- A `belt` can have two ends too, such as one clamped to an elevator's carriage: `ends`, `radius`, `ways` and `fixedTo` work as they do for
+  a `cable`, with its `size` and `width`. It's drawn flat on each pulley, and listed by its length.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil. The library's coils know how hard
@@ -406,6 +411,9 @@ or its motors are strong enough, isn't checked.
   across it. Put the fixed end near the middle of the travel, and it needs about half the travel, plus 3.14 times `bend`, plus two
   links. For one that isn't listed, leave out `partNumber` and give `pitch` from link to link, `bend` to the middle of its links,
   `size`, a link's width and height outside, `massKg` and `buy`, all from the vendor's page.
+  One that lies flat and then goes back over a roller or round guide names a connector on its axis: `"over": "Base/Roller.axle"`.
+  A guide with two rounded corners names both centers, the upper one first: `"over": ["Base/Guide.top", "Base/Guide.bottom"]`.
+  Its two ends then point opposite ways.
 - A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
   shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with
   `--on "PART,PART"`, for the connectors to add to them.
@@ -479,6 +487,9 @@ file, checks again, and puts back any that made a new problem. If a script write
 `findings` are what's wrong. `guidance` is apart: what's often a mistake, and has to be decided. How to build a robot that
 lasts is there, not here, and much of it is about choices to make early, such as how an arm is driven or where the battery
 goes. So `check` a rough layout too, and act on its guidance before adding detail.
+
+One with an `article`, such as `arm-pivot#across`, is only the measured part. Read `articles arm-pivot`, and its section `across`,
+and give the person the ways there with what each costs. It takes the place of the `guide`.
 
 One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
 `assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its

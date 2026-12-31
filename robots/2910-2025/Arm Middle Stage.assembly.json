@@ -1,0 +1,2231 @@
+{
+  "format": 1,
+  "name": "Arm Middle Stage",
+  "units": "in",
+  "folders": {
+    "Strings": [
+      "Rear String Pulley",
+      "Rear String Pulley Spacer 2",
+      "Front String Pulley Spacer 1",
+      "Rear String Pulley Spacer 1",
+      "Front String Pulley Spacer 2",
+      "Front String Pulley"
+    ],
+    "Climb Lock": [
+      "Left Climb Lock Hook",
+      "Right Climb Lock Hook"
+    ],
+    "Slides": [
+      "Set Screw 2",
+      "Shim 11",
+      "Shim 5",
+      "Bearing 5",
+      "Bearing 17",
+      "Bearing 18",
+      "Shim 13",
+      "Right Slide Pad",
+      "Bearing 3",
+      "Bearing 10",
+      "Bearing 4",
+      "Set Screw 1",
+      "Shim 15",
+      "Left Slide Pad",
+      "Bearing 1",
+      "Bearing 8",
+      "Bearing 19",
+      "Bearing 2",
+      "Bearing 9",
+      "Right Dowel Pin",
+      "Bearing 7",
+      "Washer 3",
+      "Bearing 16",
+      "Bearing 14",
+      "Washer 5",
+      "Washer 6",
+      "Bearing 15",
+      "Washer 4",
+      "Shim 6",
+      "Shim 14",
+      "Shim 16",
+      "Washer 2",
+      "Shim 1",
+      "Bearing 11",
+      "Shim 12",
+      "Bearing 12",
+      "Shim 10",
+      "Bearing 13",
+      "Bearing 20",
+      "Shim 9",
+      "Bearing 6",
+      "Washer 1",
+      "Shim 2",
+      "Shim 7",
+      "Left Dowel Pin",
+      "Shim 3",
+      "Shim 8",
+      "Shim 4"
+    ],
+    "Frame": [
+      "Front Standoff",
+      "Rear Bearing Block",
+      "Middle Tube",
+      "Right Chain Clamp Block",
+      "Left Chain Clamp Block"
+    ],
+    "Fasteners": [
+      "Low Profile Screw 12",
+      "Low Profile Screw 11",
+      "Socket Head Screw 7",
+      "Socket Head Screw 11",
+      "Socket Head Screw 10",
+      "Low Profile Screw 8",
+      "Low Profile Screw 3",
+      "Low Profile Screw 5",
+      "Low Profile Screw 1",
+      "Socket Head Screw 6",
+      "Low Profile Screw 7",
+      "Socket Head Screw 9",
+      "Socket Head Screw 1",
+      "Socket Head Screw 4",
+      "Socket Head Screw 13",
+      "Socket Head Screw 14",
+      "Low Profile Screw 2",
+      "Socket Head Screw 3",
+      "Socket Head Screw 2",
+      "Low Profile Screw 9",
+      "Socket Head Screw 5",
+      "Low Profile Screw 4",
+      "Low Profile Screw 6",
+      "Low Profile Screw 10",
+      "Socket Head Screw 8",
+      "Socket Head Screw 12"
+    ]
+  },
+  "parts": {
+    "Rear String Pulley": {
+      "step": "step/61-02-10 [2].step",
+      "color": "#4c4c4c",
+      "connectors": {
+        "string": {
+          "at": [
+            0,
+            14.5,
+            8.8
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Low Profile Screw 12": {
+      "step": "step/Screw, .25-20 X .75, Ultra Low Profile, 90357A015.step",
+      "color": "#4c4c4c",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X .75, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A015",
+        "url": "https://www.mcmaster.com/90357A015"
+      }
+    },
+    "Front Standoff": {
+      "step": "step/61-02-06.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rear Bearing Block": {
+      "step": "step/61-02-02.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Low Profile Screw 11": {
+      "step": "step/Screw, .25-20 X 1.75, Ultra Low Profile, 90357A019.step",
+      "color": "#4c4c4c",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X 1.75, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A019",
+        "url": "https://www.mcmaster.com/90357A019"
+      }
+    },
+    "Rear String Pulley Spacer 2": {
+      "step": "step/61-02-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front String Pulley Spacer 1": {
+      "step": "step/61-02-05 {2}.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rear String Pulley Spacer 1": {
+      "step": "step/61-02-07 [2].step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Middle Tube": {
+      "step": "step/61-02-01.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front String Pulley Spacer 2": {
+      "step": "step/61-02-05.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front String Pulley": {
+      "step": "step/61-02-10.step",
+      "color": "#4c4c4c",
+      "connectors": {
+        "string": {
+          "at": [
+            0,
+            -12.28,
+            9.2
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Climb Lock Hook": {
+      "step": "step/61-02-09.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Climb Lock Hook": {
+      "step": "step/61-02-08.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -7.8125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Set Screw 2": {
+      "step": "step/Set Screw, .25-20 X .875, Flat, 94105A352.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.995,
+        -14.4995,
+        -0.00491
+      ],
+      "zAxis": [
+        -0.7516618,
+        0.65954873,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "buy": {
+        "name": "Set Screw, .25-20 X .875, Flat",
+        "vendor": "McMaster-Carr",
+        "partNumber": "94105A352",
+        "url": "https://www.mcmaster.com/94105A352"
+      }
+    },
+    "Shim 11": {
+      "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        0.995,
+        -14.4995,
+        -0.15488
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
+    },
+    "Shim 5": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        -1.25,
+        11.1255,
+        0.649
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Socket Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.4375,
+        10.65675,
+        -0.999
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.61866445,
+        0.78565533
+      ]
+    },
+    "Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_17",
+        "dimensions": "MM_26_X_5"
+      },
+      "at": [
+        -0.740645,
+        12.281753,
+        1.388105
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.641024044,
+        0.767520798
+      ]
+    },
+    "Bearing 17": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        0.031,
+        -14.4995,
+        0.98419
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.500328506,
+        -0.865835658
+      ]
+    },
+    "Bearing 18": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -0.031,
+        -14.4995,
+        0.98419
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500328506,
+        -0.865835658
+      ]
+    },
+    "Shim 13": {
+      "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        0.234,
+        -14.4995,
+        0.98419
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
+    },
+    "Right Slide Pad": {
+      "step": "step/62-01-12.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        10.5005,
+        0.126
+      ]
+    },
+    "Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        0.219,
+        12.28175,
+        1.38781
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.979026702,
+        -0.203731972
+      ]
+    },
+    "Socket Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -0.87503,
+        -11.81199,
+        1.3125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.75625393,
+        -0.65427823,
+        0
+      ]
+    },
+    "Bearing 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -1.24994,
+        11.12577,
+        -0.803
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.37515878,
+        0.92696057,
+        0
+      ]
+    },
+    "Socket Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.4375,
+        10.65675,
+        -0.999
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.98975693,
+        -0.14276282
+      ]
+    },
+    "Right Chain Clamp Block": {
+      "step": "step/62-01-11.step",
+      "color": "#eaeaea",
+      "at": [
+        -1.75,
+        10.5005,
+        0.126
+      ],
+      "connectors": {
+        "front": {
+          "at": [
+            0.875,
+            -21.6255,
+            1.1855
+          ],
+          "zAxis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "rear": {
+          "at": [
+            0.875,
+            -23.6255,
+            1.1855
+          ],
+          "zAxis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -0.219,
+        12.28175,
+        1.38781
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.66538421,
+        0.746501074
+      ]
+    },
+    "Set Screw 1": {
+      "step": "step/Set Screw, .25-20 X .875, Flat, 94105A352.step",
+      "color": "#4c4c4c",
+      "at": [
+        -0.99356,
+        -14.49823,
+        -0.00491
+      ],
+      "zAxis": [
+        -0.7516618,
+        -0.65954873,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "buy": {
+        "name": "Set Screw, .25-20 X .875, Flat",
+        "vendor": "McMaster-Carr",
+        "partNumber": "94105A352",
+        "url": "https://www.mcmaster.com/94105A352"
+      }
+    },
+    "Low Profile Screw 8": {
+      "step": "step/Screw, 10-32 X .5, Ultra Low Profile, 90357A008 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.25,
+        -13.7495,
+        -0.874
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
+    },
+    "Shim 15": {
+      "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        -0.995,
+        -14.4995,
+        0.15687
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
+    },
+    "Low Profile Screw 3": {
+      "step": "step/Screw, 4-40 X .1875, Low Profile, 92220A313.step",
+      "color": "#4c4c4c",
+      "at": [
+        1.156,
+        -11.14012,
+        0.626
+      ],
+      "zAxis": [
+        0,
+        0.77838957,
+        0.62778155
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
+    },
+    "Left Slide Pad": {
+      "step": "step/62-01-12.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -33.03075,
+        0.126
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_17",
+        "dimensions": "MM_26_X_5"
+      },
+      "at": [
+        0.937505,
+        12.281747,
+        1.388105
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.641762248,
+        0.766903656
+      ]
+    },
+    "Low Profile Screw 5": {
+      "step": "step/Screw, 10-32 X .5, Ultra Low Profile, 90357A008 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        1.25,
+        -13.7495,
+        0.876
+      ],
+      "zAxis": [
+        0,
+        -0.15855275,
+        0.98735051
+      ],
+      "xAxis": [
+        0,
+        -0.98735051,
+        -0.15855275
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
+    },
+    "Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -0.68762,
+        12.157024,
+        -1.374086
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.241754897,
+        0.970337348
+      ]
+    },
+    "Low Profile Screw 1": {
+      "step": "step/Screw, 4-40 X .1875, Low Profile, 92220A313.step",
+      "color": "#4c4c4c",
+      "at": [
+        1.156,
+        -11.14012,
+        -0.624
+      ],
+      "zAxis": [
+        0,
+        0.85199036,
+        0.52355747
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
+    },
+    "Bearing 19": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -0.99519,
+        -14.499284,
+        -0.1395
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.788732067,
+        0.61473712,
+        0
+      ]
+    },
+    "Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_17",
+        "dimensions": "MM_26_X_5"
+      },
+      "at": [
+        0.740645,
+        12.281747,
+        1.388105
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.641024044,
+        0.767520798
+      ]
+    },
+    "Bearing 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -1.2499,
+        11.12576,
+        0.68
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.20405102,
+        0.97896026,
+        0
+      ]
+    },
+    "Socket Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.4375,
+        11.59425,
+        1.001
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.97204696,
+        0.23478652
+      ]
+    },
+    "Right Dowel Pin": {
+      "step": "step/98105A219_Undersized Dowel Pin.step",
+      "color": "#bfbfbf",
+      "at": [
+        -1.25,
+        11.1255,
+        -0.062
+      ],
+      "zAxis": [
+        -0.95386847,
+        0.30022482,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "Undersized Dowel Pin",
+        "vendor": "McMaster-Carr",
+        "partNumber": "98105A219",
+        "url": "https://www.mcmaster.com/98105A219"
+      }
+    },
+    "Low Profile Screw 7": {
+      "step": "step/Screw, 10-32 X .5, Ultra Low Profile, 90357A008 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        1.25,
+        -13.7495,
+        -0.874
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
+    },
+    "Socket Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.4375,
+        10.65675,
+        1.001
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86506009,
+        0.50166825
+      ]
+    },
+    "Socket Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.2995,
+        12.28184,
+        1.38754
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.92424247,
+        0.38180606
+      ]
+    },
+    "Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        0.68762,
+        12.156563,
+        -1.374218
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.719477449,
+        0.694515803
+      ]
+    },
+    "Socket Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.4375,
+        11.59425,
+        -0.999
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99987244,
+        0.01597175
+      ]
+    },
+    "Socket Head Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        0.87497,
+        -12.437,
+        1.3125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.86600518,
+        -0.50003503,
+        0
+      ]
+    },
+    "Socket Head Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -0.87497,
+        -12.437,
+        1.3125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.86600518,
+        0.50003503,
+        0
+      ]
+    },
+    "Washer 3": {
+      "step": "step/AS75-14-4.step",
+      "color": "#eaeaea",
+      "at": [
+        0.9375,
+        12.28175,
+        1.38781
+      ]
+    },
+    "Bearing 16": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        0.995123,
+        -14.499759,
+        -0.1395
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.926734203,
+        -0.375717603,
+        0
+      ]
+    },
+    "Low Profile Screw 2": {
+      "step": "step/Screw, 4-40 X .1875, Low Profile, 92220A313.step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.156,
+        -11.14012,
+        -0.624
+      ],
+      "zAxis": [
+        0,
+        -0.85199036,
+        -0.52355747
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
+    },
+    "Bearing 14": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -0.96888,
+        -14.374247,
+        -0.869136
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.421679779,
+        0.906744817
+      ]
+    },
+    "Socket Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.4375,
+        11.59425,
+        -0.999
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.48627084,
+        0.87380814
+      ]
+    },
+    "Washer 5": {
+      "step": "step/AS38-14-14.step",
+      "color": "#eaeaea",
+      "at": [
+        0.96875,
+        12.15675,
+        -1.374
+      ],
+      "zAxis": [
+        0,
+        -0.07770389,
+        0.99697648
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Washer 6": {
+      "step": "step/AS38-14-14.step",
+      "color": "#eaeaea",
+      "at": [
+        -0.96875,
+        12.15675,
+        -1.374
+      ],
+      "zAxis": [
+        0,
+        -0.07770389,
+        0.99697648
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Bearing 15": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_17",
+        "dimensions": "MM_26_X_5"
+      },
+      "at": [
+        1.312505,
+        -14.499518,
+        0.984485
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.600484703,
+        0.799636243
+      ]
+    },
+    "Left Chain Clamp Block": {
+      "step": "step/62-01-11.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        10.5005,
+        0.126
+      ],
+      "connectors": {
+        "front": {
+          "at": [
+            0.875,
+            -21.6255,
+            1.1855
+          ],
+          "zAxis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "rear": {
+          "at": [
+            0.875,
+            -23.6255,
+            1.1855
+          ],
+          "zAxis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Washer 4": {
+      "step": "step/AS75-14-4.step",
+      "color": "#eaeaea",
+      "at": [
+        -0.9375,
+        12.28175,
+        1.38781
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Shim 6": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        -1.25,
+        11.1255,
+        0.907
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Shim 14": {
+      "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        -0.234,
+        -14.4995,
+        0.98419
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
+    },
+    "Shim 16": {
+      "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        -0.995,
+        -14.4995,
+        -0.15488
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
+    },
+    "Washer 2": {
+      "step": "step/AS38-14-12.step",
+      "color": "#eaeaea",
+      "at": [
+        -1,
+        12.28175,
+        1.38781
+      ],
+      "zAxis": [
+        0,
+        -0.96180403,
+        0.27373893
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Socket Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.2995,
+        12.15688,
+        -1.37425
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.85201487,
+        0.52351759
+      ]
+    },
+    "Shim 1": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        1.25,
+        11.1255,
+        -1.03
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        1.25004,
+        11.12522,
+        -0.803
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.0093524,
+        -0.99995627,
+        0
+      ]
+    },
+    "Shim 12": {
+      "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        0.995,
+        -14.4995,
+        0.15687
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
+    },
+    "Low Profile Screw 9": {
+      "step": "step/Screw, .25-20 X .875, Ultra Low Profile, 90357A140 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.8515,
+        -14.3745,
+        -0.869
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X .875, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A140",
+        "url": "https://www.mcmaster.com/90357A140"
+      }
+    },
+    "Bearing 12": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        1.25012,
+        11.12524,
+        0.68
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.56415941,
+        -0.82566589,
+        0
+      ]
+    },
+    "Socket Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.4375,
+        11.59425,
+        1.001
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.28287522,
+        0.95915672
+      ]
+    },
+    "Low Profile Screw 4": {
+      "step": "step/Screw, 4-40 X .1875, Low Profile, 92220A313.step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.156,
+        -11.14012,
+        0.626
+      ],
+      "zAxis": [
+        0,
+        -0.77838957,
+        -0.62778155
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
+    },
+    "Shim 10": {
+      "step": "step/Shim, .25 ID, .375 OD, X .093 L, 3088A509 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        0.9055,
+        -14.3745,
+        -0.869
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93155213,
+        -0.36360781
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD, X .093 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A509",
+        "url": "https://www.mcmaster.com/3088A509"
+      }
+    },
+    "Low Profile Screw 6": {
+      "step": "step/Screw, 10-32 X .5, Ultra Low Profile, 90357A008 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        -1.25,
+        -13.7495,
+        0.876
+      ],
+      "zAxis": [
+        0,
+        0.15855275,
+        -0.98735051
+      ],
+      "xAxis": [
+        0,
+        -0.98735051,
+        -0.15855275
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
+    },
+    "Bearing 13": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        0.96888,
+        -14.374725,
+        -0.869178
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.574445493,
+        0.818542837
+      ]
+    },
+    "Bearing 20": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_17",
+        "dimensions": "MM_26_X_5"
+      },
+      "at": [
+        -1.312505,
+        -14.499512,
+        0.984485
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.679848748,
+        0.733352357
+      ]
+    },
+    "Low Profile Screw 10": {
+      "step": "step/Screw, .25-20 X .875, Ultra Low Profile, 90357A140 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        -0.8515,
+        -14.3745,
+        -0.869
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X .875, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A140",
+        "url": "https://www.mcmaster.com/90357A140"
+      }
+    },
+    "Shim 9": {
+      "step": "step/Shim, .25 ID, .375 OD, X .093 L, 3088A509 2.step",
+      "color": "#bfbfbf",
+      "at": [
+        -0.9055,
+        -14.3745,
+        -0.869
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93155213,
+        -0.36360781
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD, X .093 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A509",
+        "url": "https://www.mcmaster.com/3088A509"
+      }
+    },
+    "Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_17",
+        "dimensions": "MM_26_X_5"
+      },
+      "at": [
+        -0.937505,
+        12.281753,
+        1.388105
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.640285246,
+        0.76813723
+      ]
+    },
+    "Washer 1": {
+      "step": "step/AS38-14-12.step",
+      "color": "#eaeaea",
+      "at": [
+        1,
+        12.28175,
+        1.38781
+      ],
+      "zAxis": [
+        0,
+        -0.96180403,
+        0.27373893
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shim 2": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        1.25,
+        11.1255,
+        -0.772
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Shim 7": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        -1.25,
+        11.1255,
+        -0.772
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Left Dowel Pin": {
+      "step": "step/98105A219_Undersized Dowel Pin.step",
+      "color": "#bfbfbf",
+      "at": [
+        1.25,
+        11.1255,
+        -0.062
+      ],
+      "zAxis": [
+        0.95386847,
+        0.30022482,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "Undersized Dowel Pin",
+        "vendor": "McMaster-Carr",
+        "partNumber": "98105A219",
+        "url": "https://www.mcmaster.com/98105A219"
+      }
+    },
+    "Shim 3": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        1.25,
+        11.1255,
+        0.649
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Shim 8": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        -1.25,
+        11.1255,
+        -1.03
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Socket Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -1.4375,
+        10.65675,
+        1.001
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86708247,
+        -0.49816463
+      ]
+    },
+    "Shim 4": {
+      "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464.step",
+      "color": "#bfbfbf",
+      "at": [
+        1.25,
+        11.1255,
+        0.907
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.99541792,
+        -0.09561985,
+        0
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
+    },
+    "Socket Head Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        0.87497,
+        -11.81201,
+        1.3125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.944722,
+        -0.32787243,
+        0
+      ]
+    }
+  }
+}

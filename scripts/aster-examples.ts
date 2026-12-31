@@ -13,9 +13,11 @@ import {
     LIBRARY_ROBOTS,
     libraryPicturePath
 } from "../skill/src/assembly/library-robots.ts";
-import { Loader } from "../skill/src/assembly/load.ts";
+import { floatingIn } from "../skill/src/assembly/floating.ts";
+import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/build-robot.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
+import { worldOf } from "../skill/src/assembly/world.ts";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
@@ -56,17 +58,33 @@ const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
 async function build(id: string): Promise<DesignExample> {
     const { name, file, record } = all.find((each) => each.id === id)!;
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
-    const { files, manifest, source } = buildRobot(
-        new Loader(await partLibrary(root, "examples")),
-        join(root, file),
-        { isChecked: !record }
-    );
+    const loader = new Loader(await partLibrary(root, "examples"));
+    if (record) checkImport(loader.load(join(root, file)));
+    const { files, manifest, source } = buildRobot(loader, join(root, file), {
+        isChecked: !record
+    });
     const sources = new Set(Object.values(source.files));
     for (const [hash, bytes] of files) {
         if (sources.has(hash)) continue;
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
     return { id, name, record, manifest };
+}
+
+/** Parts that touch nothing mean an import left out what's between. Visitors see no checks on these, so it stops here. */
+function checkImport(robot: Assembly): void {
+    const at = robot.placed("start");
+    const floating = floatingIn(
+        robot.parts.map((part, i) => worldOf(part, at[i])),
+        robot.runs
+    );
+    if (!floating.length) return;
+    const names = floating.map((group) =>
+        group.map(({ part }) => part.id).join(", ")
+    );
+    throw new Error(
+        `${robot.file.name} has parts that touch nothing else:\n${names.join("\n")}`
+    );
 }
 
 /** Each in a process of its own, since one alone takes minutes. */
@@ -82,13 +100,26 @@ function buildApart(id: string): Promise<DesignExample> {
     });
 }
 
+/** A robot takes over 3 GB, and CI's runners have 16. */
+const AT_ONCE = 3;
+
+async function buildAll(): Promise<DesignExample[]> {
+    const examples: DesignExample[] = [];
+    const left = all.entries();
+    const work = async () => {
+        for (const [i, { id }] of left) examples[i] = await buildApart(id);
+    };
+    await Promise.all(Array.from({ length: AT_ONCE }, work));
+    return examples;
+}
+
 const [only] = process.argv.slice(2);
 if (only) {
     process.send!(await build(only), () => process.disconnect());
 } else {
     rmSync(folder, { recursive: true, force: true });
     mkdirSync(folder, { recursive: true });
-    const examples = await Promise.all(all.map(({ id }) => buildApart(id)));
+    const examples = await buildAll();
     for (const { id, methods } of LIBRARY_ROBOTS) {
         for (const { picture } of methods) {
             const served = inPublic(libraryPicturePath(id, picture));

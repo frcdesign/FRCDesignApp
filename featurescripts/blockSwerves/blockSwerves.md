@@ -21,6 +21,15 @@ are built by `blockMotors/blockMotor.fs`.
 
 Unreleased.
 
+## Wheel angle
+
+Every module takes a **Wheel angle**, from its X to the way its wheel rolls, from -180° to 180°. At the default, 45°, the wheel
+rolls square to the line from the module's frame corner through its middle. So with a module at each corner of a robot, the
+wheels point round its center, and it could turn in place. A mirrored module's angle is measured the same way, so 45° suits
+it too. `turnWheel.fs` turns what each builds at 45°.
+
+The reference's MAXSwerve and Thrifty Swerve Narrow point their wheels at the robot's center instead.
+
 ## Strings
 
 Its labels, descriptions and messages are in [blockSwerves.strings.txt](blockSwerves.strings.txt), which `fs gen` writes.

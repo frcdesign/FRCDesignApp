@@ -1,0 +1,4885 @@
+{
+  "format": 1,
+  "name": "Bumpers",
+  "units": "in",
+  "kind": "bumpers",
+  "folders": {
+    "Foam": [
+      "Center Bumper",
+      "Left Back Bumper",
+      "Left Front Bumper",
+      "Right Back Bumper",
+      "Right Front Bumper",
+      "Left Side Bumper",
+      "Right Side Bumper"
+    ],
+    "Panels": [
+      "Center Inner Panel",
+      "Center Outer Panel",
+      "Left Front Panel",
+      "Right Back Panel",
+      "Left Back Panel",
+      "Left Side Panel",
+      "Right Side Panel",
+      "Left Side Cover",
+      "Right Side Cover",
+      "Right Front Panel"
+    ],
+    "Frame": [
+      "Climb Lock Bar",
+      "Center Rail",
+      "Corner Gusset 3",
+      "Spacer 5",
+      "Spacer 10",
+      "Right Center Mount Tube",
+      "Spacer 11",
+      "Right Front Rail",
+      "Spacer 4",
+      "Left Back Rail",
+      "Right Side Rail",
+      "Spacer 2",
+      "Spacer 8",
+      "Spacer 6",
+      "Spacer 9",
+      "Corner Gusset 7",
+      "Spacer 1",
+      "Left Front Rail",
+      "Upper Right Center Mount Gusset",
+      "Right Back Rail",
+      "Corner Gusset 1",
+      "Lower Right Center Mount Gusset",
+      "Corner Gusset 2",
+      "Spacer 3",
+      "Spacer 12",
+      "Left Side Rail",
+      "Lower Left Center Mount Gusset",
+      "Corner Gusset 5",
+      "Upper Left Center Mount Gusset",
+      "Left Center Mount Tube",
+      "Corner Gusset 8",
+      "Spacer 7",
+      "Corner Gusset 6",
+      "Corner Gusset 4"
+    ],
+    "Fasteners": [
+      "Rivet 73",
+      "Rivet 57",
+      "Rivet 29",
+      "Locknut 12",
+      "Locknut 9",
+      "Rivet 69",
+      "Socket Head Screw 7",
+      "Socket Head Screw 6",
+      "Locknut 8",
+      "Rivet 71",
+      "Locknut 11",
+      "Rivet 72",
+      "Button Head Screw 17",
+      "Button Head Screw 12",
+      "Button Head Screw 3",
+      "Rivet 81",
+      "Tee Nut 2",
+      "Button Head Screw 15",
+      "Rivet 52",
+      "Button Head Screw 6",
+      "Button Head Screw 10",
+      "Rivet 77",
+      "Rivet 15",
+      "Rivet 59",
+      "Rivet 5",
+      "Button Head Screw 25",
+      "Socket Head Screw 8",
+      "Rivet 85",
+      "Locknut 4",
+      "Button Head Screw 7",
+      "Button Head Screw 2",
+      "Rivet 19",
+      "Tee Nut 12",
+      "Button Head Screw 8",
+      "Rivet 70",
+      "Tee Nut 4",
+      "Rivet 47",
+      "Rivet 25",
+      "Rivet 3",
+      "Tee Nut 13",
+      "Rivet 9",
+      "Rivet 53",
+      "Rivet 12",
+      "Tee Nut 18",
+      "Rivet 48",
+      "Button Head Screw 1",
+      "Rivet 55",
+      "Tee Nut 15",
+      "Rivet 39",
+      "Rivet 1",
+      "Socket Head Screw 3",
+      "Locknut 1",
+      "Rivet 56",
+      "Rivet 41",
+      "Rivet 4",
+      "Button Head Screw 23",
+      "Tee Nut 17",
+      "Rivet 75",
+      "Washer 1",
+      "Rivet 2",
+      "Rivet 51",
+      "Locknut 10",
+      "Button Head Screw 16",
+      "Locknut 7",
+      "Rivet 23",
+      "Rivet 65",
+      "Button Head Screw 22",
+      "Rivet 60",
+      "Rivet 13",
+      "Rivet 37",
+      "Rivet 61",
+      "Rivet 58",
+      "Rivet 63",
+      "Socket Head Screw 1",
+      "Rivet 27",
+      "Rivet 21",
+      "Rivet 14",
+      "Locknut 3",
+      "Socket Head Screw 4",
+      "Tee Nut 1",
+      "Tee Nut 7",
+      "Socket Head Screw 5",
+      "Rivet 35",
+      "Rivet 87",
+      "Rivet 7",
+      "Tee Nut 5",
+      "Rivet 38",
+      "Rivet 46",
+      "Rivet 33",
+      "Rivet 28",
+      "Rivet 62",
+      "Button Head Screw 18",
+      "Rivet 76",
+      "Rivet 88",
+      "Rivet 17",
+      "Button Head Screw 14",
+      "Socket Head Screw 11",
+      "Washer 3",
+      "Rivet 10",
+      "Rivet 40",
+      "Rivet 86",
+      "Rivet 67",
+      "Rivet 26",
+      "Washer 2",
+      "Rivet 34",
+      "Rivet 54",
+      "Button Head Screw 24",
+      "Tee Nut 9",
+      "Tee Nut 3",
+      "Rivet 64",
+      "Button Head Screw 20",
+      "Tee Nut 19",
+      "Tee Nut 14",
+      "Rivet 42",
+      "Rivet 16",
+      "Rivet 74",
+      "Rivet 11",
+      "Button Head Screw 4",
+      "Button Head Screw 19",
+      "Socket Head Screw 12",
+      "Rivet 78",
+      "Locknut 6",
+      "Tee Nut 11",
+      "Rivet 20",
+      "Rivet 45",
+      "Rivet 82",
+      "Rivet 43",
+      "Button Head Screw 21",
+      "Rivet 83",
+      "Rivet 79",
+      "Rivet 6",
+      "Tee Nut 8",
+      "Tee Nut 16",
+      "Rivet 31",
+      "Locknut 2",
+      "Button Head Screw 11",
+      "Rivet 66",
+      "Rivet 18",
+      "Button Head Screw 9",
+      "Rivet 32",
+      "Locknut 5",
+      "Rivet 22",
+      "Rivet 36",
+      "Rivet 30",
+      "Rivet 44",
+      "Rivet 80",
+      "Tee Nut 10",
+      "Rivet 68",
+      "Tee Nut 6",
+      "Button Head Screw 5",
+      "Rivet 50",
+      "Socket Head Screw 10",
+      "Button Head Screw 13",
+      "Rivet 8",
+      "Socket Head Screw 9",
+      "Tee Nut 20",
+      "Socket Head Screw 2",
+      "Rivet 84",
+      "Rivet 49",
+      "Rivet 24"
+    ]
+  },
+  "parts": {
+    "Center Bumper": {
+      "step": "step/Mini Bumper Foam.step",
+      "color": "#488c29"
+    },
+    "Center Inner Panel": {
+      "step": "step/21-03-28.step",
+      "color": "#f0dfad"
+    },
+    "Left Back Bumper": {
+      "step": "step/Rear Bumper Foam.step",
+      "color": "#488c29"
+    },
+    "Climb Lock Bar": {
+      "step": "step/21-03-27.step",
+      "color": "#4d4d4d"
+    },
+    "Center Rail": {
+      "step": "step/21-03-20.step",
+      "color": "#eaeaea"
+    },
+    "Center Outer Panel": {
+      "step": "step/21-03-29.step",
+      "color": "#a5a5a5"
+    },
+    "Left Front Bumper": {
+      "step": "step/Front Bumper Foam.step",
+      "color": "#488c29"
+    },
+    "Right Back Bumper": {
+      "step": "step/Rear Bumper Foam 2.step",
+      "color": "#488c29"
+    },
+    "Right Front Bumper": {
+      "step": "step/Front Bumper Foam 2.step",
+      "color": "#488c29"
+    },
+    "Left Front Panel": {
+      "step": "step/21-03-17.step",
+      "color": "#f0dfad"
+    },
+    "Corner Gusset 3": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        11.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 73": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -11.499753,
+        13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 57": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        11.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 29": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -11.999865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Locknut 12": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        12.5,
+        13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.86606537,
+        0.49993077,
+        0
+      ]
+    },
+    "Locknut 9": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -12.5,
+        13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Rivet 69": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        13.000135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Socket Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -4.5,
+        -10.5,
+        5.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.000845571,
+        0.999999643,
+        0
+      ]
+    },
+    "Socket Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        12.5,
+        -13.5,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.86599445,
+        -0.50005361,
+        0
+      ]
+    },
+    "Locknut 8": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        4.5,
+        -10.5,
+        4.42188
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Rivet 71": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        13.000135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Locknut 11": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        3,
+        13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.86606537,
+        0.49993077,
+        0
+      ]
+    },
+    "Rivet 72": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        12.999865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 17": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        12.9065,
+        2.50025,
+        5.62512
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599222,
+        -0.50005748
+      ]
+    },
+    "Button Head Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -12.9065,
+        -7.50025,
+        5.62512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599222,
+        -0.50005748
+      ]
+    },
+    "Button Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        5.00025,
+        -13.9765,
+        3.25013
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.86599222,
+        0,
+        -0.50005748
+      ]
+    },
+    "Spacer 5": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        7,
+        -13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.85108318,
+        -0.52503087,
+        0
+      ]
+    },
+    "Spacer 10": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        -3,
+        13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Right Center Mount Tube": {
+      "step": "step/21-03-21.step",
+      "color": "#eaeaea",
+      "at": [
+        9,
+        0,
+        0
+      ]
+    },
+    "Rivet 81": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        9.999753,
+        13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 2": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -8,
+        -14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Button Head Screw 15": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        12.9065,
+        -2.49975,
+        5.62512
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599222,
+        -0.50005748
+      ]
+    },
+    "Spacer 11": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        3,
+        13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.85108318,
+        -0.52503087,
+        0
+      ]
+    },
+    "Right Front Rail": {
+      "step": "step/21-03-01.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        11.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 4": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        4.5,
+        -13.5,
+        3.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Rivet 52": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        9.500135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        8.00025,
+        -13.9065,
+        5.62512
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.86599222,
+        0,
+        -0.50005748
+      ]
+    },
+    "Left Back Rail": {
+      "step": "step/21-03-02.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -12.9065,
+        -12.50025,
+        5.62512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599222,
+        -0.50005748
+      ]
+    },
+    "Rivet 77": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.499753,
+        13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 15": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.499753,
+        -13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Right Side Rail": {
+      "step": "step/21-03-03.step",
+      "color": "#eaeaea",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 59": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        11.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 5": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.499753,
+        -13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Right Back Panel": {
+      "step": "step/21-03-15.step",
+      "color": "#f0dfad",
+      "at": [
+        0,
+        28.5,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Back Panel": {
+      "step": "step/21-03-15.step",
+      "color": "#f0dfad"
+    },
+    "Button Head Screw 25": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        8.50025,
+        13.9065,
+        5.62488
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86599222,
+        0,
+        0.50005748
+      ]
+    },
+    "Left Side Bumper": {
+      "step": "step/Side Bumper Foam.step",
+      "color": "#488c29"
+    },
+    "Socket Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        4.5,
+        -10.5,
+        5.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.000845571,
+        0.999999643,
+        0
+      ]
+    },
+    "Rivet 85": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.999753,
+        13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Locknut 4": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        4.5,
+        -13.5,
+        4.42188
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Left Side Panel": {
+      "step": "step/21-03-16.step",
+      "color": "#f0dfad"
+    },
+    "Button Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        11.00025,
+        -13.9065,
+        5.62512
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.86599222,
+        0,
+        -0.50005748
+      ]
+    },
+    "Button Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0.00025,
+        -13.9765,
+        3.25013
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.86599222,
+        0,
+        -0.50005748
+      ]
+    },
+    "Rivet 19": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        11.499753,
+        -13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 12": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        13.55,
+        2.5,
+        5.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Button Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -5.00025,
+        -13.8755,
+        5.24988
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599222,
+        0,
+        0.50005748
+      ]
+    },
+    "Rivet 70": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        12.999865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        -7,
+        -13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Spacer 8": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        4.5,
+        -10.5,
+        3.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Tee Nut 4": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        11,
+        -14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Spacer 6": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        12.5,
+        -13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.85108318,
+        -0.52503087,
+        0
+      ]
+    },
+    "Spacer 9": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        -12.5,
+        13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Rivet 47": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        1.999865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 25": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -12.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 3": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.999753,
+        -13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 13": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -13.55,
+        7.5,
+        5.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Rivet 9": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -8.499753,
+        -13.500135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 53": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        11.000135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 12": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        8.499753,
+        -13.499865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 18": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -4,
+        14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Corner Gusset 7": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -1.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 1": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        -12.5,
+        -13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Rivet 48": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        2.000135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -4.99975,
+        -13.9765,
+        3.25013
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.86599222,
+        0,
+        -0.50005748
+      ]
+    },
+    "Rivet 55": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        11.000135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 15": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -13.55,
+        12.5,
+        5.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Rivet 39": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -11.000135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 1": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -11.499753,
+        -13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Socket Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -4.5,
+        -13.5,
+        5.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.000845571,
+        0.999999643,
+        0
+      ]
+    },
+    "Locknut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -12.5,
+        -13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Rivet 56": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        10.999865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 41": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -9.500135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 4": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.999753,
+        -13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Right Side Panel": {
+      "step": "step/21-03-16.step",
+      "color": "#f0dfad",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 23": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -4.00025,
+        13.9065,
+        5.62512
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.86599222,
+        0,
+        -0.50005748
+      ]
+    },
+    "Tee Nut 17": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -8.5,
+        14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Rivet 75": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.999753,
+        13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Washer 1": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_7_16_X_0_03",
+        "finish": "BLACK"
+      },
+      "at": [
+        -5,
+        -13.973,
+        3.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.99288756,
+        0,
+        -0.11905588
+      ]
+    },
+    "Rivet 2": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -11.499753,
+        -13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 51": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        9.499865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Left Front Rail": {
+      "step": "step/21-03-01.step",
+      "color": "#eaeaea"
+    },
+    "Locknut 10": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -3,
+        13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Button Head Screw 16": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -12.9065,
+        2.49975,
+        5.62512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599222,
+        -0.50005748
+      ]
+    },
+    "Upper Right Center Mount Gusset": {
+      "step": "step/21-03-22.step",
+      "color": "#eaeaea",
+      "at": [
+        9,
+        0,
+        0
+      ]
+    },
+    "Locknut 7": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -4.5,
+        -10.5,
+        4.42188
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Rivet 23": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -12.999865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 65": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        12.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 22": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -8.50025,
+        13.9065,
+        5.62512
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.86599222,
+        0,
+        -0.50005748
+      ]
+    },
+    "Rivet 60": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        11.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 13": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        9.999753,
+        -13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 37": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -11.000135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 61": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        12.000135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 58": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        11.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Right Back Rail": {
+      "step": "step/21-03-02.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        11.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 63": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        11.999865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Socket Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -12.5,
+        -13.5,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.86599445,
+        0.50005361,
+        0
+      ]
+    },
+    "Rivet 27": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -12.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 21": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -13.000135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 14": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        9.999753,
+        -13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Locknut 3": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -4.5,
+        -13.5,
+        4.42188
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Socket Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        4.5,
+        -13.5,
+        5.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.000845571,
+        0.999999643,
+        0
+      ]
+    },
+    "Tee Nut 1": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -11,
+        -14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Tee Nut 7": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -13.55,
+        -7.5,
+        5.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Socket Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        7,
+        -13.5,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.86599445,
+        -0.50005361,
+        0
+      ]
+    },
+    "Rivet 35": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -11.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Corner Gusset 1": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -1.125
+      ]
+    },
+    "Rivet 87": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        11.499753,
+        13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 7": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -9.999753,
+        -13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 5": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -13.55,
+        -12.5,
+        5.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Rivet 38": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -10.999865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 46": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -1.999865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 33": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -11.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 28": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -12.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 62": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        11.999865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 18": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -12.9065,
+        7.49975,
+        5.62512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599222,
+        -0.50005748
+      ]
+    },
+    "Lower Right Center Mount Gusset": {
+      "step": "step/21-03-22.step",
+      "color": "#eaeaea",
+      "at": [
+        9,
+        0,
+        -2.125
+      ]
+    },
+    "Rivet 76": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.999753,
+        13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 88": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        11.499753,
+        13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 17": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.999753,
+        -13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -12.9065,
+        -2.50025,
+        5.62512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599222,
+        -0.50005748
+      ]
+    },
+    "Corner Gusset 2": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea"
+    },
+    "Socket Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        3,
+        13.5,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.86599445,
+        -0.50005361,
+        0
+      ]
+    },
+    "Spacer 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        -4.5,
+        -13.5,
+        3.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Spacer 12": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        12.5,
+        13.5,
+        5.219
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.85108318,
+        -0.52503087,
+        0
+      ]
+    },
+    "Washer 3": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_7_16_X_0_03",
+        "finish": "BLACK"
+      },
+      "at": [
+        5,
+        -13.973,
+        3.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.99288756,
+        0,
+        -0.11905588
+      ]
+    },
+    "Rivet 10": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -7.499753,
+        -13.500135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 40": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -10.999865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 86": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.999753,
+        13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 67": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        12.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 26": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -12.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Washer 2": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_7_16_X_0_03",
+        "finish": "BLACK"
+      },
+      "at": [
+        0,
+        -13.973,
+        3.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.99288756,
+        0,
+        -0.11905588
+      ]
+    },
+    "Rivet 34": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -11.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Left Side Rail": {
+      "step": "step/21-03-03.step",
+      "color": "#eaeaea"
+    },
+    "Rivet 54": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        10.999865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Lower Left Center Mount Gusset": {
+      "step": "step/21-03-22.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        -2.125
+      ]
+    },
+    "Button Head Screw 24": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        4.00025,
+        13.9065,
+        5.62488
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86599222,
+        0,
+        0.50005748
+      ]
+    },
+    "Tee Nut 9": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -13.55,
+        -2.5,
+        5.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Tee Nut 3": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        8,
+        -14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Rivet 64": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        12.000135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 20": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -12.9065,
+        12.49975,
+        5.62512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599222,
+        -0.50005748
+      ]
+    },
+    "Tee Nut 19": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        4,
+        14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Tee Nut 14": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        13.55,
+        7.5,
+        5.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Corner Gusset 5": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        12.375
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Rivet 42": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -9.499865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 16": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.499753,
+        -13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 74": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -11.499753,
+        13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 11": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        7.499753,
+        -13.499865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -11.00025,
+        -13.9065,
+        5.62488
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599222,
+        0,
+        0.50005748
+      ]
+    },
+    "Upper Left Center Mount Gusset": {
+      "step": "step/21-03-22.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 19": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        12.9065,
+        7.50025,
+        5.62512
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599222,
+        -0.50005748
+      ]
+    },
+    "Socket Head Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        12.5,
+        13.5,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.86599445,
+        -0.50005361,
+        0
+      ]
+    },
+    "Rivet 78": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.499753,
+        13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Locknut 6": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        12.5,
+        -13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.86606537,
+        0.49993077,
+        0
+      ]
+    },
+    "Tee Nut 11": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        -13.55,
+        2.5,
+        5.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Left Center Mount Tube": {
+      "step": "step/21-03-21.step",
+      "color": "#eaeaea"
+    },
+    "Rivet 20": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        11.499753,
+        -13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 45": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -2.000135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 82": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        9.999753,
+        13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 43": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -7.000135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 21": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        12.9065,
+        12.50025,
+        5.62512
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599222,
+        -0.50005748
+      ]
+    },
+    "Rivet 83": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.499753,
+        13.499865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 79": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -9.999753,
+        13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Left Side Cover": {
+      "step": "step/21-03-23.step",
+      "color": "#a5a5a5"
+    },
+    "Rivet 6": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -10.499753,
+        -13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 8": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        13.55,
+        -7.5,
+        5.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Tee Nut 16": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        13.55,
+        12.5,
+        5.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Right Side Cover": {
+      "step": "step/21-03-23.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        0,
+        12.3125
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Corner Gusset 8": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 31": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -12.000135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Locknut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -7,
+        -13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86606537,
+        -0.49993077,
+        0
+      ]
+    },
+    "Button Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        12.9065,
+        -12.49975,
+        5.62512
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599222,
+        -0.50005748
+      ]
+    },
+    "Spacer 7": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.5 in",
+        "length": "0.3125 in",
+        "color": "cccccc"
+      },
+      "at": [
+        -4.5,
+        -10.5,
+        3.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.85108318,
+        0.52503087,
+        0
+      ]
+    },
+    "Rivet 66": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        12.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Right Front Panel": {
+      "step": "step/21-03-17.step",
+      "color": "#f0dfad",
+      "at": [
+        0,
+        -28.5,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 18": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.999753,
+        -13.499865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Button Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        4.99975,
+        -13.8755,
+        5.24988
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599222,
+        0,
+        0.50005748
+      ]
+    },
+    "Rivet 32": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -11.999865,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Locknut 5": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        7,
+        -13.5,
+        5.76588
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.86606537,
+        0.49993077,
+        0
+      ]
+    },
+    "Rivet 22": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -12.999865,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 36": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -11.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 30": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        -12.000135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 44": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -6.999865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 80": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -9.999753,
+        13.500135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 10": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        13.55,
+        -2.5,
+        5.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Rivet 68": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        12.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Tee Nut 6": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        13.55,
+        -12.5,
+        5.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Button Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -8.00025,
+        -13.9065,
+        5.62488
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599222,
+        0,
+        0.50005748
+      ]
+    },
+    "Rivet 50": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        7.000135,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Right Side Bumper": {
+      "step": "step/Side Bumper Foam.step",
+      "color": "#488c29",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Corner Gusset 6": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        11.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Socket Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -3,
+        13.5,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.86599445,
+        0.50005361,
+        0
+      ]
+    },
+    "Button Head Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        12.9065,
+        -7.49975,
+        5.62512
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599222,
+        -0.50005748
+      ]
+    },
+    "Rivet 8": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -9.999753,
+        -13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Socket Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -12.5,
+        13.5,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.86599445,
+        0.50005361,
+        0
+      ]
+    },
+    "Tee Nut 20": {
+      "step": "step/10-32 Tee Nut, 90975A148.step",
+      "color": "#c0c0c0",
+      "at": [
+        8.5,
+        14.55,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "10-32 Tee Nut",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A148",
+        "url": "https://www.mcmaster.com/90975A148"
+      }
+    },
+    "Socket Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -7,
+        -13.5,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.86599445,
+        0.50005361,
+        0
+      ]
+    },
+    "Corner Gusset 4": {
+      "step": "step/21-03-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        12.375
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 84": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        10.499753,
+        13.500135,
+        6.254343
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.845899607,
+        -0.533342155,
+        0
+      ]
+    },
+    "Rivet 49": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        -12.499753,
+        6.999865,
+        6.191843
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.845899607,
+        0.533342155,
+        0
+      ]
+    },
+    "Rivet 24": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
+      "at": [
+        12.499753,
+        -13.000135,
+        4.995657
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.845899607,
+        0.533342155,
+        0
+      ]
+    }
+  }
+}

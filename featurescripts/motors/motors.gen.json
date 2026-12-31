@@ -165,6 +165,21 @@
           "url": "https://andymark.com/products/andymark-775-redline-motor"
         }
       ]
+    },
+    "cim": {
+      "name": "CIM",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CIM Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "url": "https://andymark.com/products/2-5-in-cim-motor"
+        }
+      ]
     }
   }
 }

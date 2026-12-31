@@ -1,0 +1,1293 @@
+{
+  "format": 1,
+  "name": "Drivetrain",
+  "units": "in",
+  "kind": "drivetrain",
+  "folders": {
+    "Swerves": [
+      "Front Left Swerve",
+      "Front Right Swerve",
+      "Back Left Swerve",
+      "Back Right Swerve"
+    ],
+    "Frame": [
+      "Belly Pan",
+      "Brass Front Rail",
+      "Back Rail",
+      "Left Inner Rail",
+      "Right Side Rail",
+      "Right Back Gusset",
+      "Right Inner Rail",
+      "Bumper Mount Screw 4",
+      "Bumper Mount Screw 5",
+      "Left Front Gusset",
+      "Right Front Gusset",
+      "Bumper Mount Screw 1",
+      "Left Side Rail",
+      "Bumper Mount Screw 6",
+      "Bumper Mount Screw 2",
+      "Bumper Mount Screw 3",
+      "Left Back Gusset"
+    ],
+    "Battery": [
+      "Battery Connector Pin Boss",
+      "Battery Box",
+      "Battery",
+      "Battery Connector Pin",
+      "Battery Connector 2",
+      "Battery Connector 1"
+    ],
+    "Color Sensor": [
+      "Color Sensor Mount",
+      "Color Sensor USB Port",
+      "Color Sensor LED 2",
+      "Color Sensor Cover 1",
+      "Color Sensor Part 1",
+      "Color Sensor Light Pipe",
+      "Color Sensor Chip",
+      "Color Sensor Board",
+      "Color Sensor Part 3",
+      "Color Sensor Cover 2",
+      "Color Sensor Connector",
+      "Color Sensor LED 1",
+      "Color Sensor Part 2"
+    ],
+    "Electronics": [
+      "Electronics Plate",
+      "Button Head Screw 3",
+      "Radio",
+      "Homing Button",
+      "Button Mount",
+      "Ethernet Switch",
+      "RoboRIO Cover",
+      "Main Breaker",
+      "CANdle",
+      "Button Head Screw 2",
+      "Main Breaker Shield",
+      "Brake Switch 1",
+      "Brake Switch 2",
+      "Button Head Screw 1",
+      "Pigeon",
+      "Power Distribution Panel",
+      "Right Power Terminal Cover",
+      "Left Power Terminal Cover",
+      "RoboRIO"
+    ],
+    "Wire Grommets": [
+      "Wire Grommet 5",
+      "Wire Grommet 2",
+      "Wire Grommet 6",
+      "Wire Grommet 1",
+      "Wire Grommet 10",
+      "Wire Grommet 4",
+      "Wire Grommet 11",
+      "Wire Grommet 8",
+      "Wire Grommet 9",
+      "Wire Grommet 7",
+      "Wire Grommet 3",
+      "Wire Grommet 12"
+    ],
+    "Fasteners": [
+      "Spacer 3",
+      "Cotter Ring",
+      "Socket Head Screw 4",
+      "Socket Head Screw 5",
+      "Socket Head Screw 6",
+      "Socket Head Screw 3",
+      "Spacer 1",
+      "Spacer 2",
+      "Socket Head Screw 1",
+      "Socket Head Screw 2"
+    ]
+  },
+  "parts": {
+    "Electronics Plate": {
+      "step": "step/21-01-13.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_25"
+      },
+      "at": [
+        2.71875,
+        0.88287,
+        0.7505
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.86598495,
+        0.50007006,
+        0
+      ]
+    },
+    "Battery Connector Pin Boss": {
+      "step": "step/21-01-15.step",
+      "color": "#4d4d4d"
+    },
+    "Color Sensor Mount": {
+      "step": "step/21-01-14.step",
+      "color": "#eaeaea"
+    },
+    "Belly Pan": {
+      "step": "step/21-02-01.step",
+      "color": "#eaeaea"
+    },
+    "Battery Box": {
+      "step": "step/21-01-12.step",
+      "color": "#399a3c"
+    },
+    "Spacer 3": {
+      "step": "step/92510A254.step",
+      "color": "#eaeaea",
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A254",
+        "url": "https://www.mcmaster.com/92510A254"
+      }
+    },
+    "Radio": {
+      "part": "electronics/radio",
+      "choices": {},
+      "at": [
+        8.49485,
+        2.7405,
+        3
+      ]
+    },
+    "Homing Button": {
+      "step": "step/PV2S240NN.step",
+      "color": "#b2b2b2"
+    },
+    "Button Mount": {
+      "step": "step/21-01-11.step",
+      "color": "#4d4d4d"
+    },
+    "Brass Front Rail": {
+      "step": "step/21-01-13 2.step",
+      "color": "#f5d578"
+    },
+    "Ethernet Switch": {
+      "step": "step/Part 2.step"
+    },
+    "RoboRIO Cover": {
+      "step": "step/21-05-01.step",
+      "color": "#399a3c"
+    },
+    "Battery": {
+      "part": "electronics/battery",
+      "choices": {},
+      "at": [
+        0,
+        -12.8724,
+        2.5
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Main Breaker": {
+      "part": "electronics/mainBreaker",
+      "choices": {},
+      "at": [
+        6.445,
+        5.8,
+        3
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Back Rail": {
+      "step": "step/21-01-02.step",
+      "color": "#eaeaea"
+    },
+    "Cotter Ring": {
+      "step": "step/Straight pin 1-8 x 1.step",
+      "color": "#9aa5af"
+    },
+    "Socket Head Screw 4": {
+      "step": "step/91920A288.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        0,
+        6.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A288",
+        "url": "https://www.mcmaster.com/91920A288"
+      }
+    },
+    "Socket Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.16783,
+        -1.37549,
+        3.105
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.86604396,
+        0.49996786,
+        0
+      ]
+    },
+    "Wire Grommet 5": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        -4.94531,
+        4.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Wire Grommet 2": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        -4.05469,
+        2.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Left Inner Rail": {
+      "step": "step/21-01-04.step",
+      "color": "#eaeaea",
+      "at": [
+        -9,
+        0,
+        0
+      ]
+    },
+    "CANdle": {
+      "part": "electronics/candle",
+      "at": [
+        10.25,
+        4.50908,
+        3.00228
+      ]
+    },
+    "Wire Grommet 6": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        -4.05469,
+        4.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Wire Grommet 1": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        -4.94531,
+        2.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Right Side Rail": {
+      "step": "step/21-01-03.step",
+      "color": "#eaeaea"
+    },
+    "Right Back Gusset": {
+      "step": "step/21-01-06.step",
+      "color": "#eaeaea"
+    },
+    "Socket Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        0.46072,
+        -0.66838,
+        3.105
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.86604396,
+        0.49996786,
+        0
+      ]
+    },
+    "Right Inner Rail": {
+      "step": "step/21-01-04.step",
+      "color": "#eaeaea"
+    },
+    "Wire Grommet 10": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        -4.05469,
+        6.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Socket Head Screw 3": {
+      "step": "step/91920A288.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        -21,
+        6.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A288",
+        "url": "https://www.mcmaster.com/91920A288"
+      }
+    },
+    "Wire Grommet 4": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        4.94531,
+        2.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Button Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        2.20206,
+        0.36621,
+        2.188
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.965943,
+        -0.25875493,
+        0
+      ]
+    },
+    "Spacer 1": {
+      "step": "step/92510A561_Aluminum Unthreaded Spacer.step",
+      "color": "#7f7f7f",
+      "at": [
+        1.672,
+        -0.16421,
+        2.78125
+      ],
+      "zAxis": [
+        -0.70710678,
+        -0.70710678,
+        0
+      ],
+      "xAxis": [
+        -0.70710678,
+        0.70710678,
+        0
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A561",
+        "url": "https://www.mcmaster.com/92510A561"
+      }
+    },
+    "Spacer 2": {
+      "step": "step/92510A561_Aluminum Unthreaded Spacer.step",
+      "color": "#7f7f7f",
+      "at": [
+        2.20233,
+        0.36612,
+        2.78125
+      ],
+      "zAxis": [
+        -0.70710678,
+        -0.70710678,
+        0
+      ],
+      "xAxis": [
+        -0.70710678,
+        0.70710678,
+        0
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A561",
+        "url": "https://www.mcmaster.com/92510A561"
+      }
+    },
+    "Main Breaker Shield": {
+      "step": "step/Main Breaker Shield.step",
+      "color": "#4d4d4d"
+    },
+    "Wire Grommet 11": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        4.05469,
+        6.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Brake Switch 1": {
+      "step": "step/Frame.step",
+      "color": "#494949"
+    },
+    "Brake Switch 2": {
+      "step": "step/Actuator.step",
+      "color": "#333333"
+    },
+    "Button Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        1.67173,
+        -0.16412,
+        2.188
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.965943,
+        -0.25875493,
+        0
+      ]
+    },
+    "Wire Grommet 8": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        4.94531,
+        4.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Wire Grommet 9": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        -4.94531,
+        6.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Battery Connector Pin": {
+      "step": "step/90985A101_Knob-Grip Locking Quick-Release Pin.step",
+      "color": "#7f7f7f",
+      "buy": {
+        "name": "Knob-Grip Locking Quick-Release Pin",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90985A101",
+        "url": "https://www.mcmaster.com/90985A101"
+      }
+    },
+    "Bumper Mount Screw 4": {
+      "step": "step/Modified 91920A072 - 2.125- Long.step",
+      "color": "#a5a5a5",
+      "at": [
+        16.5,
+        9,
+        8.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw, cut to 2.125\"",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A072",
+        "url": "https://www.mcmaster.com/91920A072"
+      }
+    },
+    "Bumper Mount Screw 5": {
+      "step": "step/Modified 91920A304 - 1.063-.step",
+      "color": "#a5a5a5",
+      "at": [
+        -26,
+        1,
+        8.6875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw, cut to 1.063\"",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A304",
+        "url": "https://www.mcmaster.com/91920A304"
+      }
+    },
+    "Left Front Gusset": {
+      "step": "step/21-01-05.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        5.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Front Gusset": {
+      "step": "step/21-01-05.step",
+      "color": "#eaeaea"
+    },
+    "Wire Grommet 7": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        4.05469,
+        4.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Pigeon": {
+      "part": "sensors/pigeon",
+      "choices": {},
+      "at": [
+        0,
+        0,
+        1.385
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        2.6e-07,
+        1,
+        0
+      ]
+    },
+    "Socket Head Screw 1": {
+      "step": "step/91920A288.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        -24,
+        6.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A288",
+        "url": "https://www.mcmaster.com/91920A288"
+      }
+    },
+    "Bumper Mount Screw 1": {
+      "step": "step/Modified 91920A304 - 1.063-.step",
+      "color": "#a5a5a5",
+      "at": [
+        26,
+        -1,
+        8.6875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw, cut to 1.063\"",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A304",
+        "url": "https://www.mcmaster.com/91920A304"
+      }
+    },
+    "Battery Connector 2": {
+      "step": "step/SB50 Housing.step",
+      "at": [
+        1.72375,
+        -0.11246,
+        3.34631
+      ],
+      "zAxis": [
+        0.70710678,
+        0.70710678,
+        0
+      ],
+      "xAxis": [
+        0.70710678,
+        -0.70710678,
+        0
+      ]
+    },
+    "Left Side Rail": {
+      "step": "step/21-01-03.step",
+      "color": "#eaeaea",
+      "at": [
+        -25,
+        0,
+        0
+      ]
+    },
+    "Wire Grommet 3": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        4.05469,
+        2.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Socket Head Screw 2": {
+      "step": "step/91920A288.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        -3,
+        6.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A288",
+        "url": "https://www.mcmaster.com/91920A288"
+      }
+    },
+    "Wire Grommet 12": {
+      "step": "step/9600K51_SBR Rubber Grommet_9600K51.step",
+      "color": "#4c4c4c",
+      "at": [
+        4.94531,
+        6.5,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "SBR Rubber Grommet",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9600K51",
+        "url": "https://www.mcmaster.com/9600K51"
+      }
+    },
+    "Bumper Mount Screw 6": {
+      "step": "step/Modified 91920A072 - 2.125- Long.step",
+      "color": "#a5a5a5",
+      "at": [
+        10.5,
+        18,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw, cut to 2.125\"",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A072",
+        "url": "https://www.mcmaster.com/91920A072"
+      }
+    },
+    "Bumper Mount Screw 2": {
+      "step": "step/Modified 91920A304 - 1.063-.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        -27,
+        8.6875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw, cut to 1.063\"",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A304",
+        "url": "https://www.mcmaster.com/91920A304"
+      }
+    },
+    "Power Distribution Panel": {
+      "part": "electronics/powerDistributionPanel",
+      "at": [
+        0,
+        6.01181,
+        0.891
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Power Terminal Cover": {
+      "step": "step/terminal with cover.step",
+      "color": "#404040",
+      "at": [
+        0.75086,
+        1.70772,
+        1.64439
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.99998303,
+        0.00582599,
+        0
+      ]
+    },
+    "Left Power Terminal Cover": {
+      "step": "step/terminal with cover.step",
+      "color": "#404040",
+      "at": [
+        -1.34284,
+        2.22504,
+        1.64439
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.99997958,
+        -0.00639107,
+        0
+      ]
+    },
+    "Bumper Mount Screw 3": {
+      "step": "step/Modified 91920A304 - 1.063-.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        27,
+        8.6875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Socket Head Screw, cut to 1.063\"",
+        "vendor": "McMaster-Carr",
+        "partNumber": "91920A304",
+        "url": "https://www.mcmaster.com/91920A304"
+      }
+    },
+    "Color Sensor USB Port": {
+      "step": "step/USB_C_Receptacle_16P_TopMnt_Horizontal_GCT_USB4105-xx-A.step",
+      "color": "#dbbc7e"
+    },
+    "Color Sensor LED 2": {
+      "step": "step/LED.step",
+      "color": "#eaeaea"
+    },
+    "Color Sensor Cover 1": {
+      "step": "step/004-1-00-P-01-00.step"
+    },
+    "Color Sensor Part 1": {
+      "step": "step/Fusion_sp.step",
+      "color": "#d2d1c7"
+    },
+    "Color Sensor Light Pipe": {
+      "step": "step/004-2-01-P-99461A916-01.step",
+      "color": "#eaeaea",
+      "buy": {
+        "name": "Color Sensor Light Pipe",
+        "vendor": "McMaster-Carr",
+        "partNumber": "99461A916",
+        "url": "https://www.mcmaster.com/99461A916"
+      }
+    },
+    "Color Sensor Chip": {
+      "step": "step/APDS-9151.step",
+      "color": "#9dcfed"
+    },
+    "Color Sensor Board": {
+      "step": "step/004-3-00-A-00-02_PCB.step",
+      "color": "#a5a5a5"
+    },
+    "Color Sensor Part 3": {
+      "step": "step/C_0402_1005Metric_2.step",
+      "color": "#fab601"
+    },
+    "Color Sensor Cover 2": {
+      "step": "step/004-1-00-P-00-00.step"
+    },
+    "Color Sensor Connector": {
+      "step": "step/S08B-PASK-2.step",
+      "color": "#c0c0c0"
+    },
+    "Color Sensor LED 1": {
+      "step": "step/LED_0603_1608Metric.step",
+      "color": "#dbbc7e"
+    },
+    "Color Sensor Part 2": {
+      "step": "step/4020_01.step",
+      "color": "#f88701"
+    },
+    "Left Back Gusset": {
+      "step": "step/21-01-06.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        5.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Battery Connector 1": {
+      "step": "step/SB50 Housing.step",
+      "at": [
+        0.76235,
+        -1.07387,
+        1.65369
+      ],
+      "zAxis": [
+        -0.70710678,
+        -0.70710678,
+        0
+      ],
+      "xAxis": [
+        0.70710678,
+        -0.70710678,
+        0
+      ]
+    },
+    "Front Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -13,
+        -14,
+        3.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        13,
+        -14,
+        3.9375
+      ]
+    },
+    "Back Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -13,
+        14,
+        3.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        13,
+        14,
+        3.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "RoboRIO": {
+      "part": "electronics/roboRio",
+      "at": [
+        -8.8,
+        3.18,
+        1
+      ]
+    }
+  }
+}

@@ -85,6 +85,8 @@ const MEASURED: Record<string, Measured> = {
     sparkMax: { low: [-40.62, -17.25, 0], high: [40.62, 17.25, 25] },
     // ES17-12.pdf
     battery: { low: [-90.5, -38, 0], high: [90.5, 38, 167] },
+    // Anderson's SB50 datasheet: 1.89 by 1.38 by 0.63 in, with its ribs and its wires' ends
+    batteryConnector: { low: [-18.4, -24, 0], high: [18.4, 28, 15.9], diameter: 3.7, holes: [[0, -1.5], [0, 17.6]] },
     // bussmann-series-180.pdf, its trip button above the 1.44 in it gives for its cover
     mainBreaker: { low: [-24.13, -36.71, 0], high: [24.13, 36.71, 41.5], diameter: 6.86, holes: [[-13.34, 28.32], [13.34, -28.32]] },
     // Citrus Circuits' CAD, with its levers

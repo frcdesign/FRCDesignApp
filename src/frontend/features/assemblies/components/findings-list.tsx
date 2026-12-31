@@ -1,6 +1,11 @@
 import { Divider, NavLink, Stack, Text } from "@mantine/core";
 import { Fragment, type ReactNode } from "react";
 import {
+    articlePath,
+    type Excerpt,
+    excerptOf
+} from "../../../../../skill/src/assembly/articles.ts";
+import {
     type Guide,
     GUIDES
 } from "../../../../../skill/src/assembly/guides.ts";
@@ -13,11 +18,14 @@ import {
     type TopicId,
     topicsFor
 } from "../../../../../skill/src/assembly/topics.ts";
+import { AppLink } from "../../../components/app-link";
 import { StatusIcon } from "../../../components/status-icon";
 import { Status } from "../../../lib/status";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { findingStatus } from "../finding-status";
+import { useHover } from "../hovering";
+import { ArticleText } from "./article-text";
 import { GuideText } from "./guide-text";
 
 interface FindingsListProps {
@@ -30,6 +38,8 @@ interface FindingsListProps {
     guides?: Report["guides"];
     /** Links to how teams solved something. */
     renderMethods?: (topic: TopicId) => ReactNode;
+    /** Where the app is, for links to its articles. @default this page's */
+    appUrl?: string;
     /** Said where there are none. */
     empty: string;
     /** Shows the parts of findings that are the same but for the copy, in the pose they're in. */
@@ -39,7 +49,8 @@ interface FindingsListProps {
 /** What the checks found, in their own words, with more to go on where there is any. */
 export function FindingsList(props: FindingsListProps): ReactNode {
     const { findings, accepted, off = [], guides, empty, onShow } = props;
-    const { renderMethods } = props;
+    const hover = useHover();
+    const { renderMethods, appUrl = "" } = props;
     const shownGuides: Record<string, Guide | undefined> = {
         ...GUIDES,
         ...guides
@@ -60,9 +71,12 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                 />
             )}
             {groupCopies(findings).map(({ message, fix, group }) => {
-                const [{ check, guide: name }] = group;
-                const guide = name && shownGuides[name];
-                const topics = renderMethods ? topicsFor(check, name) : [];
+                const [{ check, guide: name, article: part }] = group;
+                const excerpt = part && excerptOf(part);
+                // An article has what its guide and methods do, and more
+                const guide = excerpt ? undefined : name && shownGuides[name];
+                const topics =
+                    renderMethods && !excerpt ? topicsFor(check, name) : [];
                 return (
                     <NavLink
                         key={`${message} ${fix}`}
@@ -75,9 +89,16 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                             />
                         }
                         onClick={() => onShow(group)}
+                        {...hover(group.flatMap(({ parts }) => parts))}
                     >
-                        {(guide || topics.length > 0) && (
+                        {(excerpt || guide || topics.length > 0) && (
                             <>
+                                {excerpt && (
+                                    <ArticleExcerpt
+                                        excerpt={excerpt}
+                                        appUrl={appUrl}
+                                    />
+                                )}
                                 {guide && <GuideText guide={guide} />}
                                 {topics.map((topic) => (
                                     <Fragment key={topic}>
@@ -103,6 +124,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                     label={<Message group={group}>{message}</Message>}
                     description={group[0].why}
                     onClick={() => onShow(group)}
+                    {...hover(group.flatMap(({ parts }) => parts))}
                 />
             ))}
             {off.length > 0 && (
@@ -121,6 +143,28 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                     description={why}
                 />
             ))}
+        </Stack>
+    );
+}
+
+interface ArticleExcerptProps {
+    excerpt: Excerpt;
+    appUrl: string;
+}
+
+/** The start of what an article says of it, and the way to the rest. */
+function ArticleExcerpt(props: ArticleExcerptProps): ReactNode {
+    const { excerpt, appUrl } = props;
+    const { topic, article, section } = excerpt;
+    return (
+        <Stack gap="xs" pb="sm" pe="md">
+            <ArticleText appUrl={appUrl}>{section.text[0]}</ArticleText>
+            <AppLink href={appUrl + articlePath(topic, section.id)} size="sm">
+                {m.asterArticleSection({
+                    article: article.title,
+                    section: section.title
+                })}
+            </AppLink>
         </Stack>
     );
 }

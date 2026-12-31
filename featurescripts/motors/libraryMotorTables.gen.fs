@@ -30,6 +30,8 @@ export enum LibraryMotor
     MINION,
     annotation { "Name" : "775 RedLine" }
     RS_775,
+    annotation { "Name" : "CIM" }
+    CIM,
     annotation { "Name" : "None" }
     NONE
 }
@@ -55,7 +57,8 @@ export const BLOCK_MOTOR_TYPES = {
     LibraryMotor.NEO_1_0 : BlockMotorType.NEO_1_0,
     LibraryMotor.NEO_550 : BlockMotorType.NEO_550,
     LibraryMotor.MINION : BlockMotorType.MINION,
-    LibraryMotor.RS_775 : BlockMotorType.RS_775
+    LibraryMotor.RS_775 : BlockMotorType.RS_775,
+    LibraryMotor.CIM : BlockMotorType.CIM
 };
 
 /** The properties of each in full detail. */
@@ -70,7 +73,8 @@ export const LIBRARY_MOTORS = {
     LibraryMotor.FALCON_500_V1_V2 : { "name" : "Falcon 500 Brushless Motor (V1/2)", "vendor" : "VEXpro", "partNumber" : "217-6515 (Discontinued)", "url" : "https://wcproducts.com/products/brushless-motors" },
     LibraryMotor.MINION : { "name" : "Minion Brushless Motor", "vendor" : "CTR Electronics", "partNumber" : "24-777378", "url" : "https://store.ctr-electronics.com/products/minion-brushless-motor" },
     LibraryMotor.THRIFTY_PULSAR : { "name" : "Thrifty Pulsar 775 Brushless Motor", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0350", "url" : "https://www.thethriftybot.com/products/pulsar-775" },
-    LibraryMotor.RS_775 : { "name" : "775 RedLine Motor", "vendor" : "AndyMark", "partNumber" : "am-3775a", "url" : "https://andymark.com/products/andymark-775-redline-motor" }
+    LibraryMotor.RS_775 : { "name" : "775 RedLine Motor", "vendor" : "AndyMark", "partNumber" : "am-3775a", "url" : "https://andymark.com/products/andymark-775-redline-motor" },
+    LibraryMotor.CIM : { "name" : "CIM Motor", "vendor" : "AndyMark", "partNumber" : "am-0255", "url" : "https://andymark.com/products/2-5-in-cim-motor" }
 };
 
 /** Each decal's size, and its middle: across then up as it's read, from the shaft and the mounting face. */

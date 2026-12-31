@@ -38,6 +38,7 @@ messages of its own.
 | Power Distribution Panel 2.0 | Power Distribution Panel 2.0 (PDP) | CTRE | 24-806880 | 1.2 lb | FRCDesignLib's CAD |
 | AndyMark Power Distribution | AndyMark Power Distribution (AMPD) | AndyMark | am-5754 | 1.25 lb | FRCDesignLib's CAD |
 | Robot Battery | Robot Battery | MK Battery | ES17-12 | 5.86 kg | MK's data sheet |
+| SB50 Battery Connector | SB50 Battery Connector | Anderson Power | 992G1, its red housing | 28 g, assumed, with its contacts | [Anderson's data sheet](https://www.andersonpower.com/product/sb50-standard-housings-red-bk/) |
 | 120A Main Breaker | 120A Main Breaker | AndyMark | am-0282a | 109 g | Bussmann's Series 185 sheet, and AndyMark's STEP file of the 185 |
 | CANnect Direct, CANnect Inject | CANnect V2 Direct, CANnect V2 Inject | SWYFT Robotics | SR-CAN-DIRECT-02, SR-CAN-INJECT-02 | 32 g, 16 g, assumed | Its STEP files, and [its page's](https://swyftrobotics.com/kits/swyft-cannect-v2) photographs |
 | Terminal Block | 2x12 Position Terminal Block (16A) | CZH-LABS | B091F9CGQF, Amazon's | 38 g, assumed | The CAD of it in Citrus Circuits' 2022 robot, and [its listing](https://www.amazon.com/dp/B091F9CGQF) |
@@ -164,6 +165,9 @@ number, so a robot's parts list counts it twice for a pair.
   am-6000_2GB and am-6000_4GB, alike but for their memory, so its part number is what they share.
 - Housings' materials are assumed to be ABS, but for the battery's and the signal light's.
 - The battery's terminals and the recesses they stand in are scaled off MK's drawing, which gives only its size.
+- The SB50 Battery Connector has 6 AWG contacts, the largest it takes and the smallest FRC allows from the battery. Its nose's
+  walls and its contacts' places are scaled off its data sheet's drawing, and its molded lettering and springs are left out. The
+  same part is both halves: turn one over about X at the other's `plug` to plug them in.
 - Only MK's battery is here. FRCDesignLib offers five others, which 14% of its inserts choose.
 - The radio is the first VH-109. V2 (WCP-2212) has another housing, whose dimensions aren't published.
 - **Terminals nobody has labeled:** which of the main breaker's studs is the battery's. The SystemCore's and the radio's are

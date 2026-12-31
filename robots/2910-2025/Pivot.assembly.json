@@ -1,0 +1,5418 @@
+{
+  "format": 1,
+  "name": "Pivot",
+  "units": "in",
+  "folders": {
+    "Pivot Motors": [
+      "Motor Pinion 4",
+      "Motor Pinion 5",
+      "Motor Pinion 2",
+      "Pivot Kraken 2",
+      "Pivot Kraken 1",
+      "Pivot Kraken 3"
+    ],
+    "Extension Motors": [
+      "Motor Pinion 6",
+      "Motor Pinion 1",
+      "Motor Pinion 3",
+      "Extension Kraken 2",
+      "Extension Kraken 3",
+      "Extension Kraken 1"
+    ],
+    "Swing Shaft": [
+      "Right 36t Gear",
+      "Swing Shaft",
+      "Spacer 5",
+      "16t Gear",
+      "Swing Shaft Spacer",
+      "Spacer 4",
+      "Shaft End Screw 1",
+      "Thread Patch 1",
+      "Shaft End Screw 3",
+      "Thread Patch 3",
+      "60t Gear 1",
+      "Spacer 6",
+      "Bearing 13",
+      "Bearing 9",
+      "Spacer 8",
+      "Spacer 2",
+      "Bearing 10",
+      "Spacer 7",
+      "Spacer 9",
+      "Bearing 5",
+      "Bearing 11",
+      "Bearing 6",
+      "Bearing 7",
+      "Bearing 15",
+      "Spacer 1",
+      "Bearing 8"
+    ],
+    "Pivot Output Shaft": [
+      "9t Sprocket",
+      "Pivot Output Shaft",
+      "Shaft End Screw 5",
+      "Thread Patch 5",
+      "Spacer 10",
+      "Bearing 17",
+      "Shaft End Screw 6",
+      "Thread Patch 6",
+      "60t Gear 2",
+      "Bearing 16",
+      "Spacer 11"
+    ],
+    "Extension Output Shaft": [
+      "20t Sprocket",
+      "40t Gear",
+      "Extension Output Shaft",
+      "Bearing 19",
+      "Spacer 12",
+      "Bearing 18",
+      "Shaft End Screw 7",
+      "Thread Patch 7",
+      "Spacer 13"
+    ],
+    "Pivot First Gear Shaft": [
+      "Left 36t Gear",
+      "Bearing 1",
+      "Bearing 2",
+      "Left First Gear Shaft"
+    ],
+    "Extension First Gear Shaft": [
+      "32t Gear 1",
+      "Bearing 3",
+      "Bearing 4",
+      "Right First Gear Shaft"
+    ],
+    "Extension Gear Shaft": [
+      "Extension Gear Shaft",
+      "32t Gear 2",
+      "26t Gear",
+      "Shaft End Screw 2",
+      "Thread Patch 2",
+      "Shaft End Screw 4",
+      "Thread Patch 4",
+      "Bearing 14",
+      "Bearing 12",
+      "Spacer 3"
+    ],
+    "Pivot Axle Ends": [
+      "Pivot Axle Screw",
+      "Locknut 9",
+      "Left Pivot Axle Plug",
+      "Pivot Axle Washer 1",
+      "Pivot Axle Washer 2",
+      "Right Pivot Axle Plug"
+    ],
+    "Chains": [
+      "Pivot Chain",
+      "Extension Transfer Chain"
+    ],
+    "Swinging Chain Tensioners": [
+      "Swing Plate Spacer 1",
+      "Right Inner Swing Plate",
+      "Right Outer Swing Plate",
+      "Right Swing Block",
+      "Left Swing Block",
+      "Swing Plate Spacer 2",
+      "Left Outer Swing Plate",
+      "Right Chain Tension Block",
+      "Left Chain Tension Block",
+      "Left Inner Swing Plate"
+    ],
+    "Kickstand Mounts": [
+      "Extension Spring",
+      "Kickstand Stop",
+      "Kickstand Spring Mount",
+      "Shoulder Screw 1",
+      "Right Bushing",
+      "Left Kickstand Mount",
+      "Left Bushing",
+      "Shoulder Screw 2",
+      "Right Kickstand Mount"
+    ],
+    "Sensors And Lights": [
+      "Right Rear Limelight Mount",
+      "Right Front Limelight Mount",
+      "Left Rear Limelight Mount",
+      "Signal Light",
+      "Left Front Limelight Mount",
+      "Front Left LED Strip",
+      "Back Left LED Strip",
+      "Front Right Limelight",
+      "Front Right LED Strip",
+      "Back Left Limelight",
+      "Back Right LED Strip",
+      "Front Left Limelight",
+      "Back Right Limelight"
+    ],
+    "Arm Cradles": [
+      "Right Arm Cradle",
+      "Left Arm Cradle",
+      "Front Brace"
+    ],
+    "Frame": [
+      "Right Outer Tower Plate",
+      "Front Cross Shaft",
+      "Left Outer Tower Plate",
+      "Right Inner Gearbox Plate",
+      "Right Front Tower Tube",
+      "Right Rear Foot Plate 1",
+      "Left Rear Tower Tube",
+      "Motor Plate Spacer 7",
+      "Right Rear Tower Tube",
+      "Left Rear Foot Plate 1",
+      "Left Inner Tower Plate",
+      "Motor Plate Spacer 1",
+      "Spacer 16",
+      "Motor Plate Spacer 3",
+      "Left Front Tower Tube",
+      "Motor Plate Spacer 9",
+      "Threaded Spacer 2",
+      "Left Outer Gearbox Plate",
+      "Left Inner Gearbox Plate",
+      "Threaded Spacer 1",
+      "Right Outer Gearbox Plate",
+      "Spacer 17",
+      "Motor Plate Spacer 2",
+      "Spacer 20",
+      "Motor Plate Spacer 5",
+      "Spacer 14",
+      "Right Rear Foot Plate 2",
+      "Motor Plate Spacer 4",
+      "Motor Plate Spacer 10",
+      "Spacer 21",
+      "Spacer 18",
+      "Spacer 15",
+      "Motor Plate Spacer 6",
+      "Right Motor Plate",
+      "Spacer 19",
+      "Left Rear Foot Plate 2",
+      "Right Inner Tower Plate",
+      "Motor Plate Spacer 8",
+      "Left Motor Plate"
+    ],
+    "Fasteners": [
+      "Button Head Screw 27",
+      "Button Head Screw 65",
+      "Button Head Screw 60",
+      "Button Head Screw 50",
+      "Button Head Screw 35",
+      "Button Head Screw 39",
+      "Button Head Screw 71",
+      "Flat Head Screw 1",
+      "Button Head Screw 74",
+      "Button Head Screw 23",
+      "Button Head Screw 66",
+      "Button Head Screw 51",
+      "Button Head Screw 7",
+      "Button Head Screw 58",
+      "Locknut 10",
+      "Button Head Screw 78",
+      "Button Head Screw 57",
+      "Button Head Screw 36",
+      "Button Head Screw 25",
+      "Button Head Screw 31",
+      "Button Head Screw 81",
+      "Button Head Screw 80",
+      "Button Head Screw 21",
+      "Button Head Screw 73",
+      "Flat Head Screw 4",
+      "Button Head Screw 61",
+      "Button Head Screw 75",
+      "Button Head Screw 28",
+      "Locknut 12",
+      "Button Head Screw 46",
+      "Button Head Screw 1",
+      "Button Head Screw 8",
+      "Button Head Screw 42",
+      "Locknut 5",
+      "Locknut 6",
+      "Button Head Screw 3",
+      "Button Head Screw 69",
+      "Button Head Screw 2",
+      "Button Head Screw 45",
+      "Button Head Screw 38",
+      "Flat Head Screw 2",
+      "Button Head Screw 47",
+      "Button Head Screw 59",
+      "Locknut 2",
+      "Socket Head Screw 4",
+      "Locknut 3",
+      "Button Head Screw 63",
+      "Locknut 7",
+      "Button Head Screw 4",
+      "Button Head Screw 56",
+      "Button Head Screw 33",
+      "Button Head Screw 12",
+      "Button Head Screw 19",
+      "Button Head Screw 40",
+      "Button Head Screw 43",
+      "Left Nut Strip",
+      "Button Head Screw 72",
+      "Locknut 8",
+      "Button Head Screw 77",
+      "Button Head Screw 62",
+      "Button Head Screw 76",
+      "Button Head Screw 68",
+      "Button Head Screw 29",
+      "Button Head Screw 54",
+      "Button Head Screw 53",
+      "Button Head Screw 13",
+      "Right Nut Strip",
+      "Button Head Screw 16",
+      "Button Head Screw 11",
+      "Locknut 4",
+      "Button Head Screw 5",
+      "Button Head Screw 55",
+      "Button Head Screw 14",
+      "Button Head Screw 26",
+      "Button Head Screw 67",
+      "Button Head Screw 34",
+      "Button Head Screw 49",
+      "Button Head Screw 79",
+      "Button Head Screw 52",
+      "Button Head Screw 44",
+      "Button Head Screw 9",
+      "Button Head Screw 37",
+      "Locknut 13",
+      "Button Head Screw 17",
+      "Locknut 11",
+      "Locknut 1",
+      "Flat Head Screw 5",
+      "Socket Head Screw 3",
+      "Button Head Screw 20",
+      "Button Head Screw 64",
+      "Button Head Screw 32",
+      "Button Head Screw 24",
+      "Socket Head Screw 1",
+      "Button Head Screw 15",
+      "Button Head Screw 6",
+      "Button Head Screw 48",
+      "Button Head Screw 18",
+      "Socket Head Screw 2",
+      "Socket Head Screw 5",
+      "Button Head Screw 10",
+      "Button Head Screw 30",
+      "Button Head Screw 41",
+      "Flat Head Screw 6",
+      "Button Head Screw 22",
+      "Flat Head Screw 3",
+      "Button Head Screw 70",
+      "Socket Head Screw 6"
+    ]
+  },
+  "parts": {
+    "20t Sprocket": {
+      "step": "step/Modified WCP-0580 20T Sprocket.step",
+      "color": "#4c4c4c",
+      "buy": {
+        "name": "20t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0580"
+      }
+    },
+    "9t Sprocket": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "REV",
+        "chain": "ANSI_35",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        -2.6246,
+        -2.03995,
+        5.36737
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50005174,
+        0.86599553
+      ]
+    },
+    "Extension Spring": {
+      "step": "step/3114T56_Extension Springs with Hook Ends.step",
+      "color": "#3c3c3c",
+      "buy": {
+        "name": "Extension Springs with Hook Ends",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3114T56",
+        "url": "https://www.mcmaster.com/3114T56"
+      }
+    },
+    "Right Arm Cradle": {
+      "step": "step/31-01-48.step",
+      "color": "#399a3c"
+    },
+    "Right Rear Limelight Mount": {
+      "step": "step/31-01-50.step",
+      "color": "#4d4d4d"
+    },
+    "Pivot Output Shaft": {
+      "step": "step/31-01-37.step",
+      "color": "#4d4a43"
+    },
+    "Right Front Limelight Mount": {
+      "step": "step/31-01-53.step",
+      "color": "#4d4d4d"
+    },
+    "Right 36t Gear": {
+      "step": "step/36T 20DP Steel MAXSpline Gear (REV-21-3012).step",
+      "color": "#202020",
+      "buy": {
+        "name": "36T 20DP Steel MAXSpline Gear",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-3012"
+      }
+    },
+    "Pivot Chain": {
+      "step": "step/#35 Chain.step",
+      "color": "#f0dfad",
+      "buy": {
+        "name": "#35 Chain",
+        "vendor": "Any"
+      }
+    },
+    "Swing Shaft": {
+      "step": "step/31-01-21.step",
+      "color": "#4d4a43"
+    },
+    "Left 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        -5.564,
+        -4.68416,
+        1.93064
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50000035,
+        -0.8660252
+      ]
+    },
+    "Right Outer Tower Plate": {
+      "step": "step/31-01-03.step",
+      "color": "#eaeaea"
+    },
+    "Extension Transfer Chain": {
+      "step": "step/#25 Chain.step",
+      "color": "#f0dfad",
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
+    },
+    "Left Rear Limelight Mount": {
+      "step": "step/31-01-51.step",
+      "color": "#4d4d4d"
+    },
+    "Signal Light": {
+      "part": "electronics/signalLight",
+      "choices": {},
+      "at": [
+        -5.29753,
+        9.23592,
+        10.09914
+      ]
+    },
+    "Spacer 5": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -3.15675,
+        -2.3156,
+        3.48825
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86602694,
+        0.49999733
+      ]
+    },
+    "Front Cross Shaft": {
+      "step": "step/31-01-22.step",
+      "color": "#4d4a43"
+    },
+    "40t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "REV",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T40_STEEL_POCKETED"
+      },
+      "at": [
+        3.4067,
+        -2.04206,
+        5.36082
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        -9.97e-06
+      ]
+    },
+    "Extension Gear Shaft": {
+      "step": "step/31-01-23.step",
+      "color": "#4d4a43"
+    },
+    "Pivot Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_7_5"
+      },
+      "at": [
+        3.81,
+        10.25025,
+        12.75013
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50007044,
+        0.86598473
+      ]
+    },
+    "Left Arm Cradle": {
+      "step": "step/31-01-49.step",
+      "color": "#399a3c"
+    },
+    "32t Gear 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "REV",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T32_STEEL_POCKETED"
+      },
+      "at": [
+        5.562,
+        -2.31584,
+        1.93064
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1.03e-06,
+        1
+      ]
+    },
+    "16t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "REV",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T16_STEEL_ROUNDED"
+      },
+      "at": [
+        -3.438,
+        -2.31584,
+        3.48841
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        2.898e-05
+      ]
+    },
+    "Kickstand Stop": {
+      "step": "step/31-01-43.step",
+      "color": "#4d4d4d"
+    },
+    "Front Brace": {
+      "step": "step/31-01-31.step",
+      "color": "#eaeaea"
+    },
+    "Left Outer Tower Plate": {
+      "step": "step/31-01-38.step",
+      "color": "#eaeaea"
+    },
+    "Swing Shaft Spacer": {
+      "step": "step/31-01-28.step",
+      "color": "#eaeaea"
+    },
+    "Extension Output Shaft": {
+      "step": "step/31-01-19.step",
+      "color": "#4d4a43"
+    },
+    "Kickstand Spring Mount": {
+      "step": "step/31-01-42.step",
+      "color": "#4d4d4d"
+    },
+    "Left Front Limelight Mount": {
+      "step": "step/31-01-52.step",
+      "color": "#4d4d4d"
+    },
+    "26t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "REV",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T26_STEEL"
+      },
+      "at": [
+        3.40675,
+        -2.31584,
+        1.93064
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -3.39e-05,
+        1
+      ]
+    },
+    "32t Gear 1": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T32_ALUMINUM"
+      },
+      "at": [
+        5.564,
+        -4.68416,
+        1.93064
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99999998,
+        -0.00018427
+      ]
+    },
+    "Right Inner Gearbox Plate": {
+      "step": "step/31-01-08.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 27": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.8755,
+        -1.13181,
+        1.12525
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        -0.86599831
+      ]
+    },
+    "Motor Pinion 4": {
+      "step": "step/Modified 12T Kraken Spline Gear - 0.5- Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        -5.69537,
+        -3.5,
+        2.125
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.5,
+        0.8660254
+      ],
+      "buy": {
+        "name": "Modified 12T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
+    },
+    "Right Front Tower Tube": {
+      "step": "step/31-01-01.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 65": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        8.16727,
+        9.91456,
+        8.32115
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Right Rear Foot Plate 1": {
+      "step": "step/31-01-04.step",
+      "color": "#eaeaea",
+      "at": [
+        -1.125,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 60": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -5.1245,
+        9.63997,
+        11.37964
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Button Head Screw 50": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        5.33237,
+        3.36658,
+        6.93459
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Spacer 4": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        3.75045,
+        -2.31556,
+        3.48063
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        3e-06
+      ]
+    },
+    "Locknut 9": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        3.44025,
+        10.25,
+        12.75
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.49992485,
+        0.86606879
+      ]
+    },
+    "Front Left LED Strip": {
+      "step": "step/LED Strip.step",
+      "color": "#7f7f7f",
+      "at": [
+        0,
+        13.56718,
+        11.05246
+      ],
+      "zAxis": [
+        0,
+        -0.97934912,
+        0.20217641
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Shaft End Screw 5": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.68805,
+        -1.94976,
+        5.36531
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Thread Patch 5": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -3.68805,
+        -1.94976,
+        5.36531
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Button Head Screw 35": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        6.1245,
+        -0.13156,
+        1.12475
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        0.86598988
+      ]
+    },
+    "Motor Pinion 6": {
+      "step": "step/Modified 16T Kraken Spline Gear - 0.5- Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        5.656,
+        -0.26074,
+        2.61648
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.5,
+        0.8660254
+      ],
+      "buy": {
+        "name": "Modified 16T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
+    },
+    "Shoulder Screw 1": {
+      "step": "step/22059 1-4- OD x 1-4- L x 10-32 Shoulder Screw.step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.5625,
+        4.20691,
+        6.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "buy": {
+        "name": "1/4\" OD x 1/4\" L x 10-32 Shoulder Screw",
+        "vendor": "Any"
+      }
+    },
+    "Button Head Screw 39": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        1.84061,
+        7.83373
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Swing Plate Spacer 1": {
+      "step": "step/31-01-20.step",
+      "color": "#4d4a43",
+      "at": [
+        -5.18755,
+        0,
+        0.00777
+      ]
+    },
+    "Shaft End Screw 1": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -5.813,
+        -2.22084,
+        3.48065
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Thread Patch 1": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -5.813,
+        -2.22084,
+        3.48065
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Button Head Screw 71": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -5.33273,
+        10.58259,
+        6.89505
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Left Rear Tower Tube": {
+      "step": "step/31-01-02.step",
+      "color": "#eaeaea",
+      "at": [
+        -9,
+        0,
+        0
+      ]
+    },
+    "Right Inner Swing Plate": {
+      "step": "step/31-01-10.step",
+      "color": "#eaeaea"
+    },
+    "Left Pivot Axle Plug": {
+      "step": "step/Phantom Axle Plug.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        20.5,
+        26
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Flat Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        3.5,
+        -5.61659,
+        3.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.77069117,
+        0,
+        0.63720885
+      ]
+    },
+    "Button Head Screw 74": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -5.1245,
+        11.61998,
+        12.13959
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86598757,
+        0.50006553
+      ]
+    },
+    "Back Left LED Strip": {
+      "step": "step/LED Strip 2.step",
+      "color": "#7f7f7f",
+      "at": [
+        -9,
+        0,
+        0
+      ]
+    },
+    "Shaft End Screw 3": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        4.062,
+        -2.22084,
+        3.48065
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Thread Patch 3": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        4.062,
+        -2.22084,
+        3.48065
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Button Head Screw 23": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.8755,
+        -3.50013,
+        1.12475
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        0.86599831
+      ]
+    },
+    "Right Bushing": {
+      "step": "step/2705T79.step",
+      "at": [
+        0,
+        -3.28117,
+        8.97389
+      ],
+      "zAxis": [
+        0,
+        0.96592583,
+        0.25881905
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2705T79",
+        "url": "https://www.mcmaster.com/2705T79"
+      }
+    },
+    "Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        5.2499,
+        -4.6841,
+        1.93016
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Button Head Screw 66": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.0005,
+        10.57583,
+        6.13313
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Right Outer Swing Plate": {
+      "step": "step/31-01-09.step",
+      "color": "#eaeaea"
+    },
+    "Shaft End Screw 2": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.15675,
+        -2.22084,
+        1.93064
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Thread Patch 2": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        3.15675,
+        -2.22084,
+        1.93064
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Motor Plate Spacer 7": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        6.73663,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Kickstand Mount": {
+      "step": "step/31-01-39.step",
+      "color": "#eaeaea",
+      "at": [
+        -7.8125,
+        0,
+        0
+      ]
+    },
+    "Right Rear Tower Tube": {
+      "step": "step/31-01-02.step",
+      "color": "#eaeaea"
+    },
+    "60t Gear 1": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "REV",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T60_STEEL_POCKETED"
+      },
+      "at": [
+        -5.562,
+        -2.31584,
+        3.48065
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99999998,
+        -0.00018514
+      ]
+    },
+    "Spacer 6": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -2.56305,
+        -2.31609,
+        3.48857
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602694,
+        -0.49999733
+      ]
+    },
+    "Button Head Screw 51": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        8.16702,
+        3.36658,
+        6.93459
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Bearing 13": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        3.9999,
+        -2.31578,
+        3.48016
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Front Right Limelight": {
+      "part": "sensors/limelight4",
+      "choices": {},
+      "at": [
+        6.74972,
+        3.70199,
+        7.64943
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        0.42419942
+      ],
+      "xAxis": [
+        1,
+        8e-08,
+        1.7e-07
+      ]
+    },
+    "Button Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.8755,
+        -5.86844,
+        3.12475
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        0.86599831
+      ]
+    },
+    "Button Head Screw 58": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -5.1245,
+        8.87951,
+        13.36016
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86598757,
+        0.50006553
+      ]
+    },
+    "Left Rear Foot Plate 1": {
+      "step": "step/31-01-04.step",
+      "color": "#eaeaea",
+      "at": [
+        -10.125,
+        0,
+        0
+      ]
+    },
+    "Locknut 10": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -3.875,
+        10.86029,
+        14.12024
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499930767,
+        -0.866065372
+      ]
+    },
+    "Left Inner Tower Plate": {
+      "step": "step/31-01-07.step",
+      "color": "#eaeaea",
+      "at": [
+        -7.875,
+        0,
+        0
+      ]
+    },
+    "Front Right LED Strip": {
+      "step": "step/LED Strip.step",
+      "color": "#7f7f7f",
+      "at": [
+        9,
+        -7.9711,
+        7.01397
+      ],
+      "zAxis": [
+        0,
+        0.97934912,
+        -0.20217641
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 78": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.0005,
+        12.02488,
+        7.20564
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Motor Plate Spacer 1": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        0,
+        2.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Bearing 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -2.87515,
+        -2.31578,
+        3.48793
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Left Bushing": {
+      "step": "step/2705T79.step",
+      "at": [
+        0,
+        9.51734,
+        12.40324
+      ],
+      "zAxis": [
+        0,
+        -0.96592583,
+        -0.25881905
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2705T79",
+        "url": "https://www.mcmaster.com/2705T79"
+      }
+    },
+    "Shaft End Screw 4": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        5.78175,
+        -2.21225,
+        1.93064
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Thread Patch 4": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        5.78175,
+        -2.21225,
+        1.93064
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Button Head Screw 57": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.8125,
+        4.09235,
+        3.12895
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.25886656,
+        -0.96591309
+      ]
+    },
+    "Right Swing Block": {
+      "step": "step/31-01-13.step",
+      "color": "#eaeaea"
+    },
+    "Motor Pinion 1": {
+      "step": "step/Modified 16T Kraken Spline Gear - 0.5- Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        5.656,
+        -5.37323,
+        2.9825
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.8660254,
+        0.5
+      ],
+      "buy": {
+        "name": "Modified 16T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
+    },
+    "Button Head Screw 36": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        6.1245,
+        -0.13156,
+        3.12475
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        0.86598988
+      ]
+    },
+    "Spacer 8": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -2.75055,
+        -2.31583,
+        3.48812
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -3e-06,
+        1
+      ]
+    },
+    "Button Head Screw 25": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        -2.12505,
+        -3.33195,
+        4.59262
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599296,
+        -0.5000562
+      ]
+    },
+    "Button Head Screw 31": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        -2.11919,
+        -1.03455,
+        4.25809
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599296,
+        -0.5000562
+      ]
+    },
+    "Button Head Screw 81": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        12.07402,
+        6.2066
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Motor Pinion 5": {
+      "step": "step/Modified 12T Kraken Spline Gear - 0.5- Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        -5.69537,
+        -1.13169,
+        2.125
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.8660254,
+        -0.5
+      ],
+      "buy": {
+        "name": "Modified 12T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
+    },
+    "Spacer 16": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "at": [
+        -9,
+        -1.22057,
+        -2.74047
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Bearing 19": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        2.8126,
+        -2.042,
+        5.3613
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -5.8751,
+        -4.6841,
+        1.93016
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Motor Plate Spacer 3": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        0,
+        2
+      ]
+    },
+    "Button Head Screw 80": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.0005,
+        12.07402,
+        6.20685
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Button Head Screw 21": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.8755,
+        -3.50013,
+        1.12525
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        -0.86599831
+      ]
+    },
+    "Button Head Screw 73": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        8.16727,
+        10.58259,
+        6.89505
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Flat Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -3.5,
+        -5.60675,
+        4.125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.77069117,
+        0,
+        0.63720885
+      ]
+    },
+    "Button Head Screw 61": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        5.1245,
+        9.63946,
+        11.37989
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86598757,
+        -0.50006553
+      ]
+    },
+    "Spacer 10": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        -2.35988,
+        -2.04447,
+        5.36529
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        3e-06
+      ]
+    },
+    "Button Head Screw 75": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        5.1245,
+        11.61998,
+        12.13984
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86598757,
+        -0.50006553
+      ]
+    },
+    "Button Head Screw 28": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.8755,
+        -1.13181,
+        3.12525
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        -0.86599831
+      ]
+    },
+    "Locknut 12": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -3.875,
+        11.62024,
+        12.13971
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499930767,
+        -0.866065372
+      ]
+    },
+    "Button Head Screw 46": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -3.7505,
+        2.7875,
+        6.67103
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86598757,
+        -0.50006553
+      ]
+    },
+    "Button Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -6.1245,
+        -6.86819,
+        3.12525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        -0.86598988
+      ]
+    },
+    "Button Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.8755,
+        -5.86844,
+        1.12475
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        0.86599831
+      ]
+    },
+    "Button Head Screw 42": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.0005,
+        2.22826,
+        8.14977
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Left Front Tower Tube": {
+      "step": "step/31-01-01.step",
+      "color": "#eaeaea",
+      "at": [
+        -9,
+        0,
+        0
+      ]
+    },
+    "Motor Plate Spacer 9": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        6.73663,
+        0
+      ]
+    },
+    "Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        3.06295,
+        -2.31556,
+        3.48063
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        3e-06
+      ]
+    },
+    "Locknut 5": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -4.008,
+        4.20691,
+        6.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.49992684,
+        0.86606764
+      ]
+    },
+    "Locknut 6": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        4.008,
+        4.20691,
+        6.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.49992684,
+        -0.86606764
+      ]
+    },
+    "Threaded Spacer 2": {
+      "step": "step/93013A340.step",
+      "color": "#4d4a43",
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "93013A340",
+        "url": "https://www.mcmaster.com/93013A340"
+      }
+    },
+    "Shoulder Screw 2": {
+      "step": "step/22059 1-4- OD x 1-4- L x 10-32 Shoulder Screw.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.5625,
+        4.20691,
+        6.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "1/4\" OD x 1/4\" L x 10-32 Shoulder Screw",
+        "vendor": "Any"
+      }
+    },
+    "Button Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        6.1245,
+        -6.86819,
+        1.12475
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        0.86598988
+      ]
+    },
+    "Button Head Screw 69": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        5.1245,
+        10.86003,
+        14.12036
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86598757,
+        -0.50006553
+      ]
+    },
+    "Button Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -6.1245,
+        -6.86819,
+        1.12525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        -0.86598988
+      ]
+    },
+    "Button Head Screw 45": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        2.61591,
+        8.46532
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Button Head Screw 38": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.0005,
+        1.84061,
+        7.83397
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Bearing 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        2.3124,
+        -2.31578,
+        3.48016
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Flat Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        3.5,
+        -5.61659,
+        4.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.77069117,
+        0,
+        0.63720885
+      ]
+    },
+    "Left Swing Block": {
+      "step": "step/31-01-13.step",
+      "color": "#eaeaea",
+      "at": [
+        -5.18755,
+        -0.0027,
+        0.00449
+      ]
+    },
+    "Button Head Screw 47": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        2.788,
+        6.67078
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Left Outer Gearbox Plate": {
+      "step": "step/31-01-05.step",
+      "color": "#eaeaea",
+      "at": [
+        -10.25,
+        0,
+        0
+      ]
+    },
+    "Bearing 17": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.12495,
+        -2.042,
+        5.36906
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Button Head Screw 59": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        5.1245,
+        8.88002,
+        13.36041
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Spacer 12": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        2.40575,
+        -2.04177,
+        5.3608
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        3e-06
+      ]
+    },
+    "Locknut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        2.5625,
+        -3.63335,
+        5.09701
+      ],
+      "zAxis": [
+        0,
+        0.85706359,
+        0.51521063
+      ],
+      "xAxis": [
+        -0.49992485,
+        0.44620785,
+        -0.74227603
+      ]
+    },
+    "Swing Plate Spacer 2": {
+      "step": "step/31-01-20.step",
+      "color": "#4d4a43"
+    },
+    "Left Inner Gearbox Plate": {
+      "step": "step/31-01-08.step",
+      "color": "#eaeaea",
+      "at": [
+        -7.75,
+        0,
+        0
+      ]
+    },
+    "Motor Pinion 2": {
+      "step": "step/Modified 12T Kraken Spline Gear - 0.5- Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        -5.69537,
+        -5.86831,
+        2.125
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.5,
+        0.8660254
+      ],
+      "buy": {
+        "name": "Modified 12T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
+    },
+    "Socket Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        2.56237,
+        -4.81189,
+        4.38825
+      ],
+      "zAxis": [
+        0,
+        -0.85706359,
+        -0.51521063
+      ],
+      "xAxis": [
+        0.86599602,
+        0.25763154,
+        -0.42857542
+      ]
+    },
+    "Locknut 3": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -2.62505,
+        -3.02424,
+        4.08374
+      ],
+      "zAxis": [
+        0,
+        0.85706359,
+        0.51521063
+      ],
+      "xAxis": [
+        -0.49992485,
+        0.44620785,
+        -0.74227603
+      ]
+    },
+    "Spacer 7": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_4"
+      },
+      "at": [
+        2.6255,
+        -2.31609,
+        3.48081
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602694,
+        -0.49999733
+      ]
+    },
+    "Button Head Screw 63": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -5.33273,
+        9.91456,
+        8.32115
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Shaft End Screw 6": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -2.06305,
+        -1.94976,
+        5.36531
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Thread Patch 6": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -2.06305,
+        -1.94976,
+        5.36531
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Locknut 7": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -3.875,
+        9.63971,
+        11.37976
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499930767,
+        -0.866065372
+      ]
+    },
+    "Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        5.8751,
+        -4.6841,
+        1.93113
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Button Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        6.1245,
+        -6.86819,
+        3.12475
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        0.86598988
+      ]
+    },
+    "Threaded Spacer 1": {
+      "step": "step/93013A340.step",
+      "color": "#4d4a43",
+      "at": [
+        -9,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "93013A340",
+        "url": "https://www.mcmaster.com/93013A340"
+      }
+    },
+    "Right Outer Gearbox Plate": {
+      "step": "step/31-01-05.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 56": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -3.8125,
+        4.0921,
+        3.12888
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.70714156,
+        -0.707072
+      ]
+    },
+    "Spacer 17": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -1.22057,
+        -2.74047
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Button Head Screw 33": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -6.1245,
+        -0.13156,
+        3.12525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        -0.86598988
+      ]
+    },
+    "Motor Plate Spacer 2": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        0,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 20": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0.75995,
+        26.25995
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Back Left Limelight": {
+      "part": "sensors/limelight4",
+      "choices": {},
+      "at": [
+        -6.75007,
+        10.24718,
+        7.6099
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        0.42419942
+      ],
+      "xAxis": [
+        -1,
+        -8e-08,
+        1.7e-07
+      ]
+    },
+    "Motor Plate Spacer 5": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        2.43081,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 14": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -1.98052,
+        27.48052
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Button Head Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        1.83225,
+        -4.86375,
+        6.97864
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599378,
+        0,
+        0.50005476
+      ]
+    },
+    "Button Head Screw 19": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -6.1245,
+        -4.43738,
+        3.12525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        -0.86598988
+      ]
+    },
+    "Button Head Screw 40": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.9995,
+        2.0127,
+        6.03918
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Button Head Screw 43": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        2.22826,
+        8.14952
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Left Nut Strip": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336).step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.5,
+        -5.11325,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+      }
+    },
+    "Button Head Screw 72": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        5.33263,
+        10.58259,
+        6.89505
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Left Outer Swing Plate": {
+      "step": "step/31-01-09.step",
+      "color": "#eaeaea",
+      "at": [
+        -5.93755,
+        0,
+        0.00777
+      ]
+    },
+    "Back Right LED Strip": {
+      "step": "step/LED Strip 2.step",
+      "color": "#7f7f7f"
+    },
+    "Locknut 8": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        3.875,
+        9.63971,
+        11.37976
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499930767,
+        0.866065372
+      ]
+    },
+    "Button Head Screw 77": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        11.95116,
+        8.70358
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Right Rear Foot Plate 2": {
+      "step": "step/31-01-04.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 62": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -8.16737,
+        9.91456,
+        8.32115
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -5.2499,
+        -4.6841,
+        1.93113
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Bearing 18": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        2.3124,
+        -2.042,
+        5.36033
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "60t Gear 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "REV",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T60_STEEL_POCKETED"
+      },
+      "at": [
+        -3.43705,
+        -2.04206,
+        5.36858
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99999998,
+        -0.00018514
+      ]
+    },
+    "Button Head Screw 76": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.0005,
+        11.95116,
+        8.70383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Motor Plate Spacer 4": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43"
+    },
+    "Spacer 9": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        2.438,
+        -2.31583,
+        3.48036
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -3e-06,
+        1
+      ]
+    },
+    "Pivot Axle Washer 1": {
+      "step": "step/90377A159.step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.4075,
+        10.25,
+        12.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "buy": {
+        "name": "Pivot Axle Washer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90377A159",
+        "url": "https://www.mcmaster.com/90377A159"
+      }
+    },
+    "Button Head Screw 68": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -5.1245,
+        10.86003,
+        14.12011
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86598757,
+        0.50006553
+      ]
+    },
+    "Right Chain Tension Block": {
+      "step": "step/31-01-12.step",
+      "color": "#eaeaea"
+    },
+    "Motor Plate Spacer 10": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        6.73663,
+        2
+      ]
+    },
+    "Spacer 21": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0.75995,
+        -1.98052
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -2.37495,
+        -2.31849,
+        3.48562
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Spacer 18": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0,
+        28.24047
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Button Head Screw 29": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.8755,
+        -1.13181,
+        1.12475
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        0.86599831
+      ]
+    },
+    "Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        2.8126,
+        -2.31578,
+        3.48113
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Right Kickstand Mount": {
+      "step": "step/31-01-39.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 54": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        5.33237,
+        4.03461,
+        8.36068
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Button Head Screw 53": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -5.33263,
+        4.03461,
+        8.36068
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Button Head Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -3.9995,
+        -5.1135,
+        4.37488
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599378,
+        0.50005476
+      ]
+    },
+    "Right Nut Strip": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336).step",
+      "color": "#4d4d4d",
+      "at": [
+        3.5,
+        -5.11325,
+        1.875
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+      }
+    },
+    "Button Head Screw 16": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        3.9995,
+        -5.1135,
+        3.87513
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599378,
+        -0.50005476
+      ]
+    },
+    "Button Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        1.14475,
+        -4.86375,
+        6.12488
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599378,
+        0,
+        0.50005476
+      ]
+    },
+    "Locknut 4": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        2.5625,
+        -3.02154,
+        4.07925
+      ],
+      "zAxis": [
+        0,
+        0.85706359,
+        0.51521063
+      ],
+      "xAxis": [
+        -0.49992485,
+        0.44620785,
+        -0.74227603
+      ]
+    },
+    "Button Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.8755,
+        -5.86844,
+        3.12525
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        -0.86599831
+      ]
+    },
+    "Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        3.65645,
+        -2.316,
+        3.48028
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.40151441,
+        0.91585271
+      ]
+    },
+    "Button Head Screw 55": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        8.16702,
+        4.03461,
+        8.36068
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -5.2499,
+        -2.31578,
+        3.48113
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Button Head Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -3.9995,
+        -5.1135,
+        3.37487
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599378,
+        0.50005476
+      ]
+    },
+    "Button Head Screw 26": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        2.0625,
+        -3.32925,
+        4.58787
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599296,
+        0.5000562
+      ]
+    },
+    "Bearing 14": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        5.2499,
+        -2.31578,
+        1.93016
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Button Head Screw 67": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        10.57583,
+        6.13288
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Button Head Screw 34": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -6.1245,
+        -0.13156,
+        1.12525
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        -0.86598988
+      ]
+    },
+    "Button Head Screw 49": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -5.33263,
+        3.36658,
+        6.93459
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Bearing 16": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -2.12515,
+        -2.0447,
+        5.36483
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Right First Gear Shaft": {
+      "step": "step/31-01-27.step",
+      "color": "#4d4d4d",
+      "at": [
+        -0.0005,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 79": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.0005,
+        12.02488,
+        7.20539
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        0.50006307
+      ]
+    },
+    "Spacer 15": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -1.98052,
+        -0.75995
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Left Chain Tension Block": {
+      "step": "step/31-01-12.step",
+      "color": "#eaeaea",
+      "at": [
+        -5.18755,
+        -0.0027,
+        0.00449
+      ]
+    },
+    "Front Left Limelight": {
+      "part": "sensors/limelight4",
+      "choices": {},
+      "at": [
+        -6.74993,
+        3.70199,
+        7.64943
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        0.42419942
+      ],
+      "xAxis": [
+        1,
+        8e-08,
+        1.7e-07
+      ]
+    },
+    "Button Head Screw 52": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -8.16727,
+        4.03461,
+        8.36068
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Button Head Screw 44": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -4.0005,
+        2.61591,
+        8.46557
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Motor Plate Spacer 6": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        2.43081,
+        2
+      ]
+    },
+    "Shaft End Screw 7": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.6558,
+        -1.94706,
+        5.36082
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Thread Patch 7": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        3.6558,
+        -1.94706,
+        5.36082
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Motor Plate": {
+      "step": "step/31-01-06.step",
+      "color": "#eaeaea"
+    },
+    "Button Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -1.83275,
+        -4.86375,
+        6.97864
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599378,
+        0,
+        0.50005476
+      ]
+    },
+    "Button Head Screw 37": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.9995,
+        0.84975,
+        5.09204
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Locknut 13": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        3.875,
+        11.62024,
+        12.13971
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499930767,
+        0.866065372
+      ]
+    },
+    "Button Head Screw 17": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        3.9995,
+        -5.1135,
+        3.37512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599378,
+        -0.50005476
+      ]
+    },
+    "Locknut 11": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        3.875,
+        10.86029,
+        14.12024
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.499930767,
+        0.866065372
+      ]
+    },
+    "Spacer 19": {
+      "step": "step/92510A569.step",
+      "color": "#eaeaea",
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
+    },
+    "Locknut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -2.62505,
+        -3.63605,
+        5.1015
+      ],
+      "zAxis": [
+        0,
+        0.85706359,
+        0.51521063
+      ],
+      "xAxis": [
+        -0.49992485,
+        0.44620785,
+        -0.74227603
+      ]
+    },
+    "Flat Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -3.5,
+        -5.60675,
+        3.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.77069117,
+        0,
+        0.63720885
+      ]
+    },
+    "Spacer 11": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        -2.89023,
+        -2.04177,
+        5.36857
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        3e-06
+      ]
+    },
+    "Socket Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -2.62518,
+        -4.81459,
+        4.39274
+      ],
+      "zAxis": [
+        0,
+        -0.85706359,
+        -0.51521063
+      ],
+      "xAxis": [
+        0.86599602,
+        0.25763154,
+        -0.42857542
+      ]
+    },
+    "Left First Gear Shaft": {
+      "step": "step/31-01-27.step",
+      "color": "#4d4d4d",
+      "at": [
+        -11.1245,
+        0,
+        0
+      ]
+    },
+    "Bearing 12": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        3.7501,
+        -2.31578,
+        1.93113
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        -0.91997488
+      ]
+    },
+    "Back Right Limelight": {
+      "part": "sensors/limelight4",
+      "choices": {},
+      "at": [
+        6.74993,
+        10.24718,
+        7.6099
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        0.42419942
+      ],
+      "xAxis": [
+        -1,
+        -8e-08,
+        1.7e-07
+      ]
+    },
+    "Pivot Axle Washer 2": {
+      "step": "step/90377A159.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.4075,
+        10.25,
+        12.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "buy": {
+        "name": "Pivot Axle Washer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90377A159",
+        "url": "https://www.mcmaster.com/90377A159"
+      }
+    },
+    "Button Head Screw 20": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        6.1245,
+        -4.43738,
+        3.12475
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50006152,
+        0.86598988
+      ]
+    },
+    "Button Head Screw 64": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        5.33263,
+        9.91456,
+        8.32115
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Button Head Screw 32": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        2.0625,
+        -1.03185,
+        4.25333
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86599296,
+        0.5000562
+      ]
+    },
+    "Left Rear Foot Plate 2": {
+      "step": "step/31-01-04.step",
+      "color": "#eaeaea",
+      "at": [
+        -9,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 24": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.8755,
+        -3.50013,
+        3.12475
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        0.86599831
+      ]
+    },
+    "Socket Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -5.25,
+        -4.613531,
+        3.815163
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.000699626,
+        0.999999755
+      ]
+    },
+    "Motor Pinion 3": {
+      "step": "step/Modified 16T Kraken Spline Gear - 0.5- Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        5.656,
+        -2.6389,
+        1.61648
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.5,
+        0.8660254
+      ],
+      "buy": {
+        "name": "Modified 16T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
+    },
+    "Left Inner Swing Plate": {
+      "step": "step/31-01-10.step",
+      "color": "#eaeaea",
+      "at": [
+        -4.43755,
+        -0.0027,
+        0.00449
+      ]
+    },
+    "Right Inner Tower Plate": {
+      "step": "step/31-01-07.step",
+      "color": "#eaeaea"
+    },
+    "Bearing 15": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        3.15695,
+        -2.31569,
+        3.48028
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.40151441,
+        0.91585271
+      ]
+    },
+    "Button Head Screw 15": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -3.9995,
+        -5.1135,
+        3.87487
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599378,
+        0.50005476
+      ]
+    },
+    "Button Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.8755,
+        -5.86844,
+        1.12525
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        -0.86599831
+      ]
+    },
+    "Button Head Screw 48": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -8.16727,
+        3.36658,
+        6.93459
+      ],
+      "zAxis": [
+        0,
+        0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        0.50006307,
+        0.36735203,
+        0.78421261
+      ]
+    },
+    "Button Head Screw 18": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        3.9995,
+        -5.1135,
+        4.37512
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599378,
+        -0.50005476
+      ]
+    },
+    "Spacer 1": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        -3.10988,
+        -2.31556,
+        3.48839
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        3e-06
+      ]
+    },
+    "Socket Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        5.25,
+        -4.613531,
+        3.815197
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.000699626,
+        -0.999999755
+      ]
+    },
+    "Socket Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -2.62518,
+        -4.20278,
+        3.37498
+      ],
+      "zAxis": [
+        0,
+        -0.85706359,
+        -0.51521063
+      ],
+      "xAxis": [
+        0.86599602,
+        0.25763154,
+        -0.42857542
+      ]
+    },
+    "Motor Plate Spacer 8": {
+      "step": "step/31-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        6.73663,
+        2.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -1.14525,
+        -4.86375,
+        6.12488
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86599378,
+        0,
+        0.50005476
+      ]
+    },
+    "Button Head Screw 30": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.8755,
+        -1.13181,
+        3.12475
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        0.86599831
+      ]
+    },
+    "Button Head Screw 41": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        4.9995,
+        2.0127,
+        6.03943
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86598899,
+        -0.50006307
+      ]
+    },
+    "Flat Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -3.5,
+        -5.60675,
+        4.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.77069117,
+        0,
+        0.63720885
+      ]
+    },
+    "Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.7501,
+        -2.31578,
+        3.48016
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.39197733,
+        0.91997488
+      ]
+    },
+    "Button Head Screw 22": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.8755,
+        -3.50013,
+        3.12525
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004692,
+        -0.86599831
+      ]
+    },
+    "Spacer 13": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        3.0942,
+        -2.04177,
+        5.3608
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        3e-06
+      ]
+    },
+    "Flat Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        3.5,
+        -5.61659,
+        4.125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.77069117,
+        0,
+        0.63720885
+      ]
+    },
+    "Button Head Screw 70": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        -8.16737,
+        10.58259,
+        6.89505
+      ],
+      "zAxis": [
+        0,
+        -0.9055688,
+        -0.42419942
+      ],
+      "xAxis": [
+        -0.50006307,
+        -0.36735203,
+        0.78421261
+      ]
+    },
+    "Right Pivot Axle Plug": {
+      "step": "step/Phantom Axle Plug.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        20.5,
+        -0.5
+      ]
+    },
+    "Socket Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        2.56237,
+        -4.20008,
+        3.37049
+      ],
+      "zAxis": [
+        0,
+        -0.85706359,
+        -0.51521063
+      ],
+      "xAxis": [
+        0.86599602,
+        0.25763154,
+        -0.42857542
+      ]
+    },
+    "Left Motor Plate": {
+      "step": "step/31-01-06.step",
+      "color": "#eaeaea",
+      "at": [
+        -12,
+        0,
+        0
+      ]
+    },
+    "Spacer 3": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        3.67238,
+        -2.31556,
+        1.93066
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        -3e-06
+      ]
+    },
+    "Extension Kraken 2": {
+      "part": "motors/krakenX60",
+      "at": [
+        6.12496,
+        -3.5,
+        2.125
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.5,
+        0.8660254
+      ]
+    },
+    "Extension Kraken 3": {
+      "part": "motors/krakenX60",
+      "at": [
+        6.12496,
+        -1.13169,
+        2.125
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.5,
+        0.8660254
+      ]
+    },
+    "Pivot Kraken 2": {
+      "part": "motors/krakenX60",
+      "at": [
+        -6.12496,
+        -3.5,
+        2.125
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.5,
+        0.8660254
+      ]
+    },
+    "Pivot Kraken 1": {
+      "part": "motors/krakenX60",
+      "at": [
+        -6.12496,
+        -5.86831,
+        2.125
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.5,
+        0.8660254
+      ]
+    },
+    "Extension Kraken 1": {
+      "part": "motors/krakenX60",
+      "at": [
+        6.12496,
+        -5.86831,
+        2.125
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.5,
+        0.8660254
+      ]
+    },
+    "Pivot Kraken 3": {
+      "part": "motors/krakenX60",
+      "at": [
+        -6.12496,
+        -1.13169,
+        2.125
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.5,
+        0.8660254
+      ]
+    }
+  }
+}

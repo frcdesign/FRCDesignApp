@@ -21,8 +21,7 @@ import {
 } from "./frames.ts";
 import { type Geometry, geometryOf, together } from "./geometry.ts";
 import type { Loader } from "./load.ts";
-import { boughtBelt } from "./made-to-size.ts";
-import { Recognizer } from "./recognize.ts";
+import { type Recognized, Recognizer } from "./recognize.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     readable,
@@ -41,6 +40,8 @@ interface Imported {
     parts: number;
     /** How many of those are the library's own now. */
     fromLibrary: number;
+    /** Those of the library's that are only about the shape in the file, which was an outline or another version. */
+    roughly: string[];
     /** Parts whose shape can't be read, or isn't a solid, which are boxes of their size. */
     asBoxes: string[];
     /** Parts with neither a solid nor a surface in the file, which aren't there. */
@@ -64,7 +65,14 @@ export function importStep(
     const title = basename(path, extname(path));
     const { file, roots } = readFile(path);
     const top = topOf(title, roots);
-    const importing = new Import(loader, library, file, resolve(out), units);
+    const importing = new Import(
+        loader,
+        library,
+        file,
+        namesIn(top),
+        resolve(out),
+        units
+    );
     const written = importing.whole(top);
     if (!importing.parts) {
         throw new PartsError(`${title} has no solid parts in it`);
@@ -86,6 +94,7 @@ export function importStep(
         ),
         parts: importing.parts,
         fromLibrary: importing.fromLibrary,
+        roughly: importing.roughly,
         asBoxes: importing.asBoxes,
         leftOut: importing.leftOut
     };
@@ -132,6 +141,7 @@ function topOf(name: string, roots: readonly StepProduct[]): StepProduct {
 class Import {
     /** What to write, by path. */
     readonly files = new Map<string, string>();
+    readonly roughly: string[] = [];
     readonly asBoxes: string[] = [];
     readonly leftOut: string[] = [];
     parts = 0;
@@ -150,10 +160,11 @@ class Import {
         loader: Loader,
         library: PartLibrary,
         private readonly step: StepFile,
+        names: Iterable<string>,
         private readonly folder: string,
         private readonly units: Units
     ) {
-        this.recognizer = new Recognizer(loader, library);
+        this.recognizer = new Recognizer(loader, library, names);
     }
 
     whole(top: StepProduct): string {
@@ -252,9 +263,9 @@ class Import {
             const shape = () =>
                 (known ??= geometryOf(solids, handles, ROUGHLY));
             const own = this.recognizer.part(name, color, shape);
-            if (own) return { ...own, isLibrary: true };
+            if (own) return this.known(name, own);
             if (product.surfaces.length) throw new Error(`${name} isn't solid`);
-            buy = boughtBelt(name, shape());
+            buy = this.recognizer.bought(name, shape);
         } catch {
             if (!this.asBoxes.includes(name)) this.asBoxes.push(name);
             const mm = this.step.millimeters(context!);
@@ -269,6 +280,13 @@ class Import {
         return { entry, by: WORLD, isLibrary: false };
     }
 
+    private known(name: string, own: Recognized): Made {
+        if (own.isOutline && !this.roughly.includes(name)) {
+            this.roughly.push(name);
+        }
+        return { ...own, isLibrary: true };
+    }
+
     /** An assembly that's one thing to buy, such as a motor with everything in it. */
     private device(product: StepProduct): Made | undefined {
         const { id, name } = product;
@@ -276,7 +294,7 @@ class Import {
             const own = this.recognizer.device(name, () =>
                 this.shapeOf(product)
             );
-            this.devices.set(id, own && { ...own, isLibrary: true });
+            this.devices.set(id, own && this.known(name, own));
         }
         return this.devices.get(id);
     }
@@ -358,6 +376,20 @@ const hasShape = ({ solids, surfaces }: StepProduct) =>
 function isDrawable(solids: Solids, handle: number): boolean {
     const faces = [...solids.mesh(handle, 1e-3, 1).values()];
     return faces.some(({ indices }) => indices.length > 0);
+}
+
+/** What every part in an assembly is called, however deep. */
+function namesIn(top: StepProduct): Set<string> {
+    const names = new Set<string>();
+    const read = new Set<number>();
+    const visit = ({ id, name, children }: StepProduct) => {
+        if (read.has(id)) return;
+        read.add(id);
+        if (!children.length) names.add(name);
+        for (const { product } of children) visit(product);
+    };
+    visit(top);
+    return names;
 }
 
 /** The parts in an assembly, however deep, in its axes. */

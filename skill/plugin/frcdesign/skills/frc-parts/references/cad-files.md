@@ -17,7 +17,8 @@ out. A spring in `notToLength` is only as long as it's drawn, so say so.
 **In:** the person exports the assembly's tab from Onshape as STEP. Then `assembly import <STEP file> --out <folder>`
 writes a file for each assembly, and each part's shape in `step/`. SolidWorks and Fusion exports work too. Then:
 
-1. Tell the person what it found: `parts`, how many are `fromLibrary`, any in `asBoxes`, whose shape couldn't be read, so that each is a box of
+1. Tell the person what it found: `parts`, how many are `fromLibrary`, any in `roughly`, which are the library's by name but were
+   drawn as a block or an older version, any in `asBoxes`, whose shape couldn't be read, so that each is a box of
    about its size, and any in `leftOut`, which had no solid.
 2. `show` it, so that they can see it's all there.
 3. If it's a robot, its origin is wherever the CAD had it. The limits need it in the middle of the frame, on the floor, with its front
@@ -30,17 +31,21 @@ does this and publishes: `robot pull` one, then start from step 2.
 number that a shape doesn't:
 
 1. `assembly swaps <file>` looks through it and every assembly inside. `fits` are the library's by name and shape. One with
-   `isOutline` was only a block of it, such as a simplified PDH, so its place is close, and not exact.
+   `isOutline` was only a block of it, such as a simplified PDH, or another version, so its place is close, and not exact: look at each.
 2. Show the person `fits`, then add `--apply`. Each part keeps its name and place. Any in `left` has others mounted on it: do that one by hand.
-   With `isInPieces`, `parts` were loose pieces of one device, which takes their place. `belts` stay as drawn, and `--apply`
-   writes what to buy. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
+   With `isInPieces`, `parts` were loose pieces of one device, which takes their place. `belts` and `bought`, which the library doesn't have, stay as drawn, and
+   `--apply` writes what to buy. Their `couldBe` are the nearest the library has. One drawn as
+   several solids, such as a gas spring's rod and body, gets a `buy` on each: keep only one. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
 3. `maybe` are named like something in the library, but aren't its shape: an older version, another vendor's, or a part drawn
    wrong. Ask the person which it is. Then `assembly swap <file> "<part>" <part number>` swaps it and every copy. When
    it's in several pieces, name the rest with `--with "<part>"`, each on its own. When `isPlacedByShape` is false, it only knew where the middle was, so `show` it and turn it.
-4. `unknown` are mostly the team's own plates and prints. Ask what a few of the biggest are and name them. Look for one that's
-   bought with `find`.
+4. `own` have the team's own part numbers, so it makes them. `unknown` are mostly its plates and prints too. Ask what a few of
+   the biggest are and name them. Look for one that's bought with `find`.
 5. Take `"imported": true` out of the file once the person agrees it's clean. That's what clears "Needs cleanup" when it's
    published, and every check runs from then on.
+
+It can be run again on a robot that's been worked on, such as after an update: it only swaps parts that are still imported
+shapes, and keeps their names, folders and places.
 
 **To make an import move,** work out its joints from its shape, and have the person confirm them:
 

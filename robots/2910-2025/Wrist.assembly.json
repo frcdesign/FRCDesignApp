@@ -1,0 +1,6780 @@
+{
+  "format": 1,
+  "name": "Wrist",
+  "units": "in",
+  "kind": "mechanism",
+  "folders": {
+    "Lower Roller": [
+      "16t Sprocket",
+      "Roller Spacer 6",
+      "Roller Spacer 5",
+      "Roller Wheel 4",
+      "Spacer 27",
+      "Roller Wheel 3",
+      "Roller Spacer 8",
+      "Roller Spacer 4",
+      "Roller Wheel 2",
+      "Roller Spacer 2",
+      "Spacer 26",
+      "Roller Spacer 3",
+      "Roller Wheel 8",
+      "Bearing 17",
+      "Spacer 29",
+      "Roller Wheel 7",
+      "Shoulder Screw 1",
+      "Roller Wheel 6",
+      "Bearing 18",
+      "Roller Spacer 7",
+      "Shoulder Screw 2",
+      "Front Roller Shaft",
+      "Roller Wheel 9",
+      "Spacer 28",
+      "Roller Spacer 1",
+      "Roller Wheel 1",
+      "Roller Wheel 5"
+    ],
+    "Upper Roller": [
+      "Roller Spacer 9",
+      "Roller Pulley",
+      "Spacer 47",
+      "Spacer 35",
+      "Roller Wheel 11",
+      "Spacer 39",
+      "Roller Wheel 12",
+      "Roller Wheel 14",
+      "Spacer 36",
+      "Roller Wheel 10",
+      "Shoulder Screw 3",
+      "Spacer 43",
+      "Spacer 32",
+      "Spacer 30",
+      "Spacer 41",
+      "Spacer 42",
+      "Hex Insert 1",
+      "Spacer 40",
+      "Roller Wheel 17",
+      "Bearing 20",
+      "Rear Roller Shaft",
+      "Roller Wheel 15",
+      "Roller Wheel 13",
+      "Spacer 45",
+      "Spacer 44",
+      "Roller Wheel 16",
+      "Shoulder Screw 4",
+      "Roller Wheel 18",
+      "Bearing 19",
+      "Hex Insert 2",
+      "Spacer 34",
+      "Spacer 33",
+      "Spacer 46",
+      "Spacer 38",
+      "Spacer 31",
+      "Spacer 37"
+    ],
+    "Wrist Shaft": [
+      "Wrist Shaft",
+      "Wrist Spacer",
+      "50t Gear",
+      "Bearing 3",
+      "Shaft End Screw 4",
+      "Thread Patch 4",
+      "12t Sprocket 1",
+      "Bearing 4",
+      "Shaft End Screw 3",
+      "Thread Patch 3"
+    ],
+    "Second Stage Shaft": [
+      "Second Stage Shaft",
+      "Shaft Collar 2",
+      "12t Sprocket 2",
+      "12t Sprocket 4",
+      "Shaft Collar 1",
+      "12t Sprocket 3",
+      "Shaft Collar 3",
+      "Shaft End Screw 7",
+      "Thread Patch 7"
+    ],
+    "First Stage Shaft": [
+      "First Stage Spacer 3",
+      "First Stage Shaft",
+      "First Stage Sprocket",
+      "First Stage Spacer 2",
+      "Spacer 22",
+      "12t Sprocket 5",
+      "First Stage Spacer 1",
+      "Shaft End Screw 12",
+      "Thread Patch 13",
+      "Shaft End Screw 13",
+      "Thread Patch 12",
+      "Bearing 11",
+      "12t Sprocket 6",
+      "Spacer 23",
+      "Bearing 12"
+    ],
+    "Roller Drive Shaft": [
+      "Roller Drive Spacer 2",
+      "Roller Drive Spacer 1",
+      "24t Gear",
+      "Right Roller Drive Shaft",
+      "10t Sprocket",
+      "Spacer 25",
+      "Bearing 16",
+      "Bearing 15",
+      "40t Gear 5",
+      "Shaft Collar 5"
+    ],
+    "Roller Gear Shaft": [
+      "Left Roller Drive Shaft",
+      "28t Gear",
+      "15t Pulley",
+      "Hex Adapter 2",
+      "Hex Adapter 1",
+      "Shaft Collar 4",
+      "Shaft End Screw 14",
+      "Thread Patch 15",
+      "Shaft End Screw 15",
+      "Thread Patch 14",
+      "Bearing 13",
+      "Bearing 14",
+      "Spacer 24"
+    ],
+    "Motors": [
+      "Wrist Kraken X44",
+      "Left Wheel Kraken X44",
+      "Motor Pinion 2",
+      "Motor Pinion 3",
+      "Motor Pinion 4",
+      "Right Wheel Kraken X44",
+      "Motor Pinion 1",
+      "Roller Kraken X60"
+    ],
+    "Chains And Belts": [
+      "Roller Chain",
+      "Belt",
+      "Wrist Chain 3",
+      "Wrist Chain 1",
+      "Left Tensioner Cam",
+      "Wrist Chain 2",
+      "Right Tensioner Cam"
+    ],
+    "Sensors": [
+      "CANrange 2",
+      "CANrange 4",
+      "CANrange 1",
+      "CANrange 3"
+    ],
+    "Left Wheels": [
+      "Left Wheel Gear Shaft",
+      "Front Left Compliant Wheel Hub",
+      "Front Left Compliant Wheel",
+      "40t Gear 3",
+      "Back Left Compliant Wheel Hub",
+      "Back Left Compliant Wheel",
+      "Left 14t Gear",
+      "Wheel Spacer 1",
+      "40t Gear 1",
+      "Left Wheel Shaft"
+    ],
+    "Right Wheels": [
+      "40t Gear 4",
+      "Back Right Compliant Wheel Hub",
+      "Back Right Compliant Wheel",
+      "Wheel Spacer 2",
+      "Right Wheel Gear Shaft",
+      "Right 14t Gear",
+      "Right Wheel Shaft",
+      "Front Right Compliant Wheel Hub",
+      "Front Right Compliant Wheel",
+      "40t Gear 2"
+    ],
+    "Plates": [
+      "Left Side Plate",
+      "Right Side Plate",
+      "Right Gearbox Plate",
+      "Cross Plate",
+      "Left Gearbox Plate",
+      "Nut Strip 1",
+      "Nut Strip 6",
+      "Nut Strip 3",
+      "Nut Strip 7",
+      "Right Wheel Gearbox Plate",
+      "Nut Strip 8",
+      "Right Wheel Plate Standoff",
+      "Nut Strip 5",
+      "Left Wheel Gearbox Plate",
+      "Nut Strip 10",
+      "Left Front Wheel Plate",
+      "Right Front Wheel Plate",
+      "Nut Strip 4",
+      "Left Wheel Plate Standoff",
+      "Nut Strip 2",
+      "Nut Strip 9"
+    ],
+    "Fasteners": [
+      "Button Head Screw 28",
+      "Button Head Screw 14",
+      "Shaft End Screw 2",
+      "Thread Patch 2",
+      "Socket Head Screw 2",
+      "Socket Head Screw 1",
+      "Button Head Screw 16",
+      "Button Head Screw 45",
+      "Button Head Screw 6",
+      "Socket Head Screw 20",
+      "Button Head Screw 48",
+      "Button Head Screw 2",
+      "Button Head Screw 29",
+      "Button Head Screw 19",
+      "Button Head Screw 26",
+      "Button Head Screw 18",
+      "Socket Head Screw 5",
+      "Button Head Screw 39",
+      "Socket Head Screw 19",
+      "Button Head Screw 35",
+      "Socket Head Screw 18",
+      "Button Head Screw 3",
+      "Shaft End Screw 9",
+      "Thread Patch 8",
+      "Button Head Screw 52",
+      "Socket Head Screw 12",
+      "Button Head Screw 17",
+      "Button Head Screw 15",
+      "Button Head Screw 40",
+      "Button Head Screw 32",
+      "Shaft End Screw 10",
+      "Thread Patch 9",
+      "Button Head Screw 41",
+      "Button Head Screw 27",
+      "Shaft End Screw 8",
+      "Thread Patch 10",
+      "Socket Head Screw 16",
+      "Socket Head Screw 10",
+      "Socket Head Screw 3",
+      "Button Head Screw 20",
+      "Socket Head Screw 4",
+      "Button Head Screw 49",
+      "Shaft End Screw 6",
+      "Thread Patch 6",
+      "Button Head Screw 42",
+      "Button Head Screw 8",
+      "Socket Head Screw 11",
+      "Button Head Screw 24",
+      "Socket Head Screw 8",
+      "Button Head Screw 44",
+      "Button Head Screw 21",
+      "Button Head Screw 13",
+      "Button Head Screw 7",
+      "Button Head Screw 5",
+      "Button Head Screw 23",
+      "Socket Head Screw 9",
+      "Shaft End Screw 5",
+      "Thread Patch 5",
+      "Button Head Screw 33",
+      "Socket Head Screw 6",
+      "Button Head Screw 1",
+      "Socket Head Screw 15",
+      "Shaft End Screw 11",
+      "Thread Patch 11",
+      "Button Head Screw 12",
+      "Button Head Screw 4",
+      "Button Head Screw 37",
+      "Button Head Screw 11",
+      "Button Head Screw 46",
+      "Socket Head Screw 13",
+      "Button Head Screw 38",
+      "Button Head Screw 50",
+      "Button Head Screw 9",
+      "Button Head Screw 10",
+      "Button Head Screw 34",
+      "Button Head Screw 43",
+      "Button Head Screw 36",
+      "Socket Head Screw 7",
+      "Button Head Screw 51",
+      "Button Head Screw 25",
+      "Button Head Screw 31",
+      "Socket Head Screw 14",
+      "Button Head Screw 30",
+      "Shaft End Screw 1",
+      "Thread Patch 1",
+      "Button Head Screw 22",
+      "Socket Head Screw 17",
+      "Button Head Screw 47"
+    ],
+    "Spacers And Bearings": [
+      "Spacer 4",
+      "Spacer 2",
+      "Spacer 19",
+      "Bearing 5",
+      "Spacer 20",
+      "Spacer 14",
+      "Spacer 17",
+      "Spacer 7",
+      "Spacer 10",
+      "Bearing 7",
+      "Spacer 12",
+      "Spacer 9",
+      "Bearing 9",
+      "Spacer 13",
+      "Bearing 8",
+      "Bearing 6",
+      "Spacer 11",
+      "Spacer 8",
+      "Spacer 18",
+      "Spacer 15",
+      "Spacer 16",
+      "Spacer 3",
+      "Spacer 1",
+      "Spacer 21",
+      "Bearing 1",
+      "Spacer 5",
+      "Spacer 6",
+      "Bearing 10",
+      "Bearing 2"
+    ]
+  },
+  "parts": {
+    "Wrist Shaft": {
+      "step": "step/53-01-03.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Wrist Spacer": {
+      "step": "step/53-08-23.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Left Side Plate": {
+      "step": "step/53-01-28.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Second Stage Shaft": {
+      "step": "step/53-01-02.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Roller Drive Spacer 2": {
+      "step": "step/53-08-14.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Left Roller Drive Shaft": {
+      "step": "step/53-01-13.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "16t Sprocket": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "REV",
+        "chain": "ANSI_25",
+        "bore": "HEX_1_2",
+        "teeth": "T16_STEEL"
+      },
+      "at": [
+        5.18785,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.81916216,
+        0.57356199
+      ]
+    },
+    "Roller Chain": {
+      "step": "step/40L #25 Chain.step",
+      "color": "#f0dfad",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ],
+      "buy": {
+        "name": "40L #25 Chain",
+        "vendor": "Any"
+      }
+    },
+    "First Stage Spacer 3": {
+      "step": "step/53-08-20.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "First Stage Shaft": {
+      "step": "step/53-01-04.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Roller Drive Spacer 1": {
+      "step": "step/53-08-13.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Belt": {
+      "step": "step/105T 5M 15mm Wide Belt.step",
+      "color": "#333333",
+      "buy": {
+        "name": "105T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "24t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T24_ALUMINUM"
+      },
+      "at": [
+        2.3115,
+        3.43194,
+        6.00115
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.42279542,
+        0.90622515
+      ]
+    },
+    "Roller Spacer 9": {
+      "step": "step/53-08-11.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "28t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T28_ALUMINUM"
+      },
+      "at": [
+        2.31053,
+        2.13196,
+        6.00862
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.57361746,
+        0.81912331
+      ]
+    },
+    "Wrist Chain 3": {
+      "step": "step/66L #25 Chain.step",
+      "color": "#f0dfad",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ],
+      "buy": {
+        "name": "66L #25 Chain",
+        "vendor": "Any"
+      }
+    },
+    "Right Side Plate": {
+      "step": "step/53-01-26.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Roller Spacer 6": {
+      "step": "step/53-08-17.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "50t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T50_ALUMINUM_POCKETED"
+      },
+      "at": [
+        1.53125,
+        0,
+        0
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57346946,
+        -0.81922694
+      ]
+    },
+    "Right Gearbox Plate": {
+      "step": "step/53-01-01.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "First Stage Sprocket": {
+      "step": "step/53-21-01.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Cross Plate": {
+      "step": "step/53-01-07.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Left Gearbox Plate": {
+      "step": "step/53-01-14.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Right Roller Drive Shaft": {
+      "step": "step/53-01-30.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "10t Sprocket": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "SPLINE_XS",
+        "teeth": "T10_STEEL"
+      },
+      "at": [
+        5.18785,
+        3.43194,
+        6.00115
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.59384215,
+        0.80458157
+      ]
+    },
+    "15t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T15_ALUMINUM",
+        "width": "MM_15"
+      },
+      "at": [
+        -5.5325,
+        2.13168,
+        6.00866
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08715129,
+        0.99619509
+      ]
+    },
+    "Roller Pulley": {
+      "step": "step/53-20-01.step",
+      "color": "#4b4b4b",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ]
+    },
+    "Hex Adapter 2": {
+      "step": "step/-.125 3-8- Hex to 1-2- Rounded Hex Adapter (1-2- WD) (5-Pack) (WCP-0063).step",
+      "color": "#a69e96",
+      "at": [
+        0,
+        14.5005,
+        -7.751
+      ],
+      "buy": {
+        "name": "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0063"
+      }
+    },
+    "Nut Strip 1": {
+      "step": "step/Modified Nutstrip.step",
+      "color": "#4d4d4d",
+      "at": [
+        -5.75,
+        -2.65141,
+        6.12925
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Button Head Screw 28": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        3.0866,
+        0.09712,
+        4.9323
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86598563,
+        -0.28682772,
+        -0.40963244
+      ]
+    },
+    "Spacer 47": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -5.93875,
+        10.29855,
+        6.12258
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.81914931,
+        0.57358034
+      ]
+    },
+    "Spacer 35": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_2"
+      },
+      "at": [
+        -2.10765,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Spacer 4": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        3.74981,
+        -1.91262,
+        8.05389
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -1,
+        2.73e-06,
+        3.9e-06
+      ]
+    },
+    "Roller Wheel 11": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -3.66034,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Nut Strip 6": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -5.75,
+        -0.48658,
+        3.22784
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Button Head Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.9995,
+        -0.12834,
+        3.73925
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Spacer 39": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_2"
+      },
+      "at": [
+        3.0325,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Roller Spacer 5": {
+      "step": "step/53-08-01.step",
+      "color": "#eaeaea",
+      "at": [
+        3.12535,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Roller Wheel 12": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -2.60765,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Shaft End Screw 2": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.75,
+        -2.72867,
+        8.74087
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Thread Patch 2": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        3.75,
+        -2.72867,
+        8.74087
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Socket Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_3_75"
+      },
+      "at": [
+        2.75,
+        -3.4971,
+        5.79319
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86598722,
+        -0.28682615,
+        -0.4096302
+      ]
+    },
+    "Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_32"
+      },
+      "at": [
+        3.74981,
+        -1.95102,
+        8.08078
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -1,
+        2.73e-06,
+        3.9e-06
+      ]
+    },
+    "Nut Strip 3": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -1.5,
+        1.30564,
+        5.7874
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Roller Wheel 4": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -1.53045,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Socket Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_3_75"
+      },
+      "at": [
+        -2.75,
+        -3.4971,
+        5.79319
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.86598722,
+        0.28682615,
+        0.4096302
+      ]
+    },
+    "Button Head Screw 16": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -3.41589,
+        -0.12253,
+        4.34969
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.85411844,
+        -0.2983048,
+        -0.42602341
+      ]
+    },
+    "Spacer 27": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_32"
+      },
+      "at": [
+        5.89187,
+        3.87233,
+        9.34348
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357253,
+        -0.81915478
+      ]
+    },
+    "Button Head Screw 45": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -6.2495,
+        2.95463,
+        8.14262
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "Button Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.74975,
+        -1.48331,
+        8.66832
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.86599831,
+        0.28681513,
+        0.40961446
+      ]
+    },
+    "40t Gear 4": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
+      "at": [
+        3.75,
+        1.33533,
+        5.77925
+      ],
+      "zAxis": [
+        0,
+        -0.819152041,
+        0.573576441
+      ],
+      "xAxis": [
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
+      ]
+    },
+    "Socket Head Screw 20": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2,
+        4.29423,
+        4.79668
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.08711265,
+        -0.99619847
+      ]
+    },
+    "First Stage Spacer 2": {
+      "step": "step/53-08-19.step",
+      "color": "#eaeaea",
+      "at": [
+        -5.3125,
+        1.58558,
+        4.06147
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Roller Wheel 14": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        1.50125,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Spacer 36": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -1.8264,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Roller Wheel 10": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -4.71302,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Spacer 19": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        3.74981,
+        1.10558,
+        5.93972
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.50000411,
+        -0.4967304,
+        -0.70940453
+      ]
+    },
+    "Button Head Screw 48": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        6.2495,
+        2.95483,
+        8.14248
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Nut Strip 7": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -5.75,
+        4.10203,
+        9.78106
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Wrist Chain 1": {
+      "step": "step/66L #25 Chain 2.step",
+      "color": "#f0dfad",
+      "at": [
+        -0.87528,
+        -14.66529,
+        -7.43249
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "66L #25 Chain",
+        "vendor": "Any"
+      }
+    },
+    "Shaft Collar 2": {
+      "step": "step/60695K2 Shortened.step",
+      "color": "#c0c0c0",
+      "at": [
+        -0.4375,
+        0.67635,
+        2.07619
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "buy": {
+        "name": "Shaft Collar",
+        "vendor": "McMaster-Carr",
+        "partNumber": "60695K2",
+        "url": "https://www.mcmaster.com/60695K2"
+      }
+    },
+    "Back Right Compliant Wheel Hub": {
+      "step": "step/2in Wheel Intergrated 0375 HEX Hub.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.75,
+        0.33884,
+        6.47701
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Back Right Compliant Wheel": {
+      "step": "step/4IN Compliant Wheel FINAL Overmold.step",
+      "color": "#399a3c",
+      "at": [
+        3.75,
+        0.33884,
+        6.47701
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
+    },
+    "Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -4.41477,
+        0.43451,
+        4.97393
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.1309059,
+        0.56864069,
+        0.81210308
+      ]
+    },
+    "Button Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.74975,
+        -2.34368,
+        7.43959
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.86599831,
+        0.28681513,
+        0.40961446
+      ]
+    },
+    "Button Head Screw 29": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -6.2495,
+        1.0905,
+        5.48037
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "Spacer 20": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        5.30227,
+        1.88915,
+        5.09522
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.50081145,
+        -0.49646276,
+        -0.7090223
+      ]
+    },
+    "Wheel Spacer 2": {
+      "step": "step/53-08-16.step",
+      "color": "#eaeaea",
+      "at": [
+        3.75,
+        -1.65785,
+        7.8751
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Button Head Screw 19": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -3.74568,
+        -0.59489,
+        3.94402
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86598563,
+        -0.28682772,
+        -0.40963244
+      ]
+    },
+    "Spacer 22": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -2.0317,
+        1.58573,
+        4.06172
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357398,
+        -0.81915376
+      ]
+    },
+    "Shoulder Screw 3": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_3_8",
+        "thread": "IN_5_16_18",
+        "length": "IN_0_375"
+      },
+      "at": [
+        6.24772,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08712182,
+        0.99619767
+      ]
+    },
+    "Right Wheel Gearbox Plate": {
+      "step": "step/53-01-27.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -4.01631,
+        -14.88898
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 14": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -3.08612,
+        0.30133,
+        4.78897
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50081145,
+        -0.49646276,
+        -0.7090223
+      ]
+    },
+    "CANrange 2": {
+      "part": "sensors/canRange",
+      "choices": {},
+      "at": [
+        -4.0625,
+        2.50345,
+        7.93391
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Button Head Screw 26": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        6.2495,
+        0.80392,
+        5.07066
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Roller Wheel 3": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -2.87625,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Button Head Screw 18": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.9995,
+        0.15845,
+        4.14882
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Hex Adapter 1": {
+      "part": "shaftHardware/adapter",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        -5.345,
+        2.13196,
+        6.00862
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Socket Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.75,
+        -0.12747,
+        2.17616
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90632607,
+        -0.42257906
+      ]
+    },
+    "Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        -1.99975,
+        -0.00035,
+        0.00018
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.88945733,
+        -0.45701823
+      ]
+    },
+    "Button Head Screw 39": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2.25025,
+        2.40239,
+        8.22457
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Spacer 17": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        3.75033,
+        0.7995,
+        6.15421
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.86602303,
+        0.28679058,
+        0.40957939
+      ]
+    },
+    "Roller Spacer 8": {
+      "step": "step/53-08-03.step",
+      "color": "#eaeaea",
+      "at": [
+        3.27955,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Socket Head Screw 19": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2,
+        3.3361,
+        3.75649
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.08711265,
+        -0.99619847
+      ]
+    },
+    "CANrange 4": {
+      "part": "sensors/canRange",
+      "choices": {},
+      "at": [
+        4.0625,
+        2.50345,
+        7.93391
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Spacer 43": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_2"
+      },
+      "at": [
+        5.095,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Left Tensioner Cam": {
+      "part": "tensioners/tensioner",
+      "choices": {
+        "vendor": "WCP",
+        "tensioner": "CAM"
+      },
+      "at": [
+        -1.75,
+        1.32391,
+        1.82391
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57479835,
+        -0.8182951
+      ]
+    },
+    "Button Head Screw 35": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2.25025,
+        2.1156,
+        7.81499
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "12t Sprocket 2": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        -2.25,
+        0.67635,
+        2.07619
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99937247,
+        -0.03542138
+      ]
+    },
+    "Socket Head Screw 18": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        4.0625,
+        3.2633,
+        8.01225
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.50005311,
+        0.49671417,
+        0.70938136
+      ]
+    },
+    "12t Sprocket 4": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        0.5,
+        0.67635,
+        2.07619
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99937247,
+        -0.03542138
+      ]
+    },
+    "Left Wheel Gear Shaft": {
+      "step": "step/53-01-23.step",
+      "color": "#4d4d4d",
+      "at": [
+        14.41026,
+        -1.33654,
+        11.60511
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Spacer 7": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "SPLINE_XS",
+        "width": "IN_1_4"
+      },
+      "at": [
+        3.41602,
+        -0.02047,
+        4.27838
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.5200851,
+        -0.48989992,
+        -0.6996496
+      ]
+    },
+    "Button Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -6.2495,
+        -2.07808,
+        6.94827
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "Shaft End Screw 9": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -4.31974,
+        1.53255,
+        4.20675
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Thread Patch 8": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -4.31974,
+        1.53255,
+        4.20675
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Shaft Collar 4": {
+      "part": "shaftHardware/collar",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        -4.97,
+        2.13196,
+        6.00862
+      ],
+      "zAxis": [
+        -1,
+        1.2e-07,
+        1.7e-07
+      ],
+      "xAxis": [
+        -2e-07,
+        -0.5735638,
+        -0.81916089
+      ]
+    },
+    "Spacer 10": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        3.74617,
+        -0.39067,
+        3.80068
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50081145,
+        -0.49646276,
+        -0.7090223
+      ]
+    },
+    "Button Head Screw 52": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        6.2495,
+        10.88792,
+        6.22622
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90632362,
+        -0.4225843
+      ]
+    },
+    "Spacer 32": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -3.93177,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Right Wheel Gear Shaft": {
+      "step": "step/53-01-23.step",
+      "color": "#4d4d4d",
+      "at": [
+        23.23974,
+        -1.33654,
+        11.60511
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Socket Head Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2,
+        2.29592,
+        4.71462
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.08711265,
+        -0.99619847
+      ]
+    },
+    "Front Left Compliant Wheel Hub": {
+      "step": "step/2in Wheel Intergrated 0375 HEX Hub 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.75,
+        -2.39652,
+        8.39232
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Front Left Compliant Wheel": {
+      "step": "step/4IN Compliant Wheel FINAL Overmold 2.step",
+      "color": "#3b61b4",
+      "at": [
+        -3.75,
+        -2.39652,
+        8.39232
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
+    },
+    "12t Sprocket 5": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        -0.5,
+        1.58558,
+        4.06147
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Roller Spacer 4": {
+      "step": "step/53-08-05.step",
+      "color": "#eaeaea",
+      "at": [
+        -0.22045,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shaft End Screw 14": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -6.3125,
+        2.07747,
+        5.9308
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Thread Patch 15": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -6.3125,
+        2.07747,
+        5.9308
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Spacer 25": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        2.59175,
+        3.4321,
+        6.00081
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357253,
+        -0.81915478
+      ]
+    },
+    "Roller Wheel 2": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -4.25125,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Button Head Screw 17": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -1.2505,
+        0.15824,
+        4.14897
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633451,
+        0.42256095
+      ]
+    },
+    "Wrist Kraken X44": {
+      "part": "motors/krakenX44",
+      "at": [
+        2.21875,
+        -0.18739,
+        1.49127
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -3.75137,
+        0.89953,
+        6.08437
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.9913948,
+        0.07508454,
+        0.10723184
+      ]
+    },
+    "Button Head Screw 15": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.4164,
+        -0.12253,
+        4.34968
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.87740848,
+        -0.27516989,
+        -0.39298333
+      ]
+    },
+    "Button Head Screw 40": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.75025,
+        2.40239,
+        8.22457
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Button Head Screw 32": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        5.30225,
+        2.09369,
+        4.95235
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.86598649,
+        -0.28682688,
+        -0.40963123
+      ]
+    },
+    "Spacer 12": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "SPLINE_XS",
+        "width": "IN_1_4"
+      },
+      "at": [
+        3.41628,
+        0.18431,
+        4.13499
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.55929118,
+        -0.47547839,
+        -0.67905351
+      ]
+    },
+    "Shaft End Screw 10": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        4.50974,
+        1.53255,
+        4.20675
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Thread Patch 9": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        4.50974,
+        1.53255,
+        4.20675
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 41": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -6.2495,
+        2.66784,
+        7.73304
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "First Stage Spacer 1": {
+      "step": "step/53-08-19.step",
+      "color": "#eaeaea",
+      "at": [
+        5.3125,
+        1.58558,
+        4.06147
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Nut Strip 8": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -2.25,
+        4.10203,
+        9.78106
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Spacer 9": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -3.7457,
+        -0.39067,
+        3.80068
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50081145,
+        -0.49646276,
+        -0.7090223
+      ]
+    },
+    "40t Gear 3": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
+      "at": [
+        -3.75,
+        1.33533,
+        5.77925
+      ],
+      "zAxis": [
+        0,
+        -0.819152041,
+        0.573576441
+      ],
+      "xAxis": [
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
+      ]
+    },
+    "Button Head Screw 27": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -3.0861,
+        0.09712,
+        4.9323
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86598563,
+        -0.28682772,
+        -0.40963244
+      ]
+    },
+    "Shaft End Screw 8": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.75,
+        1.46188,
+        5.57467
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Thread Patch 10": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -3.75,
+        1.46188,
+        5.57467
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Bearing 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -4.41471,
+        1.35114,
+        4.3321
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.1309059,
+        0.56864069,
+        0.81210308
+      ]
+    },
+    "Socket Head Screw 16": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -4.0625,
+        3.2633,
+        8.01225
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50005311,
+        -0.49671417,
+        -0.70938136
+      ]
+    },
+    "Right Wheel Plate Standoff": {
+      "step": "step/51-01-09.step",
+      "color": "#4d4a43",
+      "at": [
+        5.5,
+        -14.66529,
+        -7.43249
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Roller Spacer 2": {
+      "step": "step/53-08-01.step",
+      "color": "#eaeaea",
+      "at": [
+        -4.00125,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shaft End Screw 12": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -2.44363,
+        1.50776,
+        4.11596
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Thread Patch 13": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -2.44363,
+        1.50776,
+        4.11596
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Bearing 16": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        2.003,
+        3.43118,
+        6.00002
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.46140886,
+        0.88718762
+      ]
+    },
+    "Spacer 13": {
+      "step": "step/92510A201_Aluminum Unthreaded Spacer.step",
+      "color": "#eaeaea",
+      "at": [
+        2.10938,
+        0.4975,
+        1.43135
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A201",
+        "url": "https://www.mcmaster.com/92510A201"
+      }
+    },
+    "Spacer 26": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_32"
+      },
+      "at": [
+        -5.89187,
+        3.87179,
+        9.34386
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57358034,
+        -0.81914931
+      ]
+    },
+    "Left Wheel Kraken X44": {
+      "part": "motors/krakenX44",
+      "at": [
+        -3.41614,
+        1.08176,
+        3.50628
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.02328785,
+        -0.57342088,
+        -0.81892989
+      ]
+    },
+    "Motor Pinion 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_STEEL"
+      },
+      "at": [
+        3.41614,
+        0.59538,
+        3.84685
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.01712308,
+        0.57349234,
+        0.81903195
+      ]
+    },
+    "Motor Pinion 3": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_STEEL"
+      },
+      "at": [
+        -3.41614,
+        0.59538,
+        3.84685
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.02945174,
+        0.57332762,
+        0.8187967
+      ]
+    },
+    "Roller Spacer 3": {
+      "step": "step/53-08-05.step",
+      "color": "#eaeaea",
+      "at": [
+        -4.62625,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shaft Collar 1": {
+      "step": "step/60695K2 Shortened.step",
+      "color": "#c0c0c0",
+      "at": [
+        -2.1875,
+        0.67635,
+        2.07619
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "buy": {
+        "name": "Shaft Collar",
+        "vendor": "McMaster-Carr",
+        "partNumber": "60695K2",
+        "url": "https://www.mcmaster.com/60695K2"
+      }
+    },
+    "Spacer 30": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_32"
+      },
+      "at": [
+        -5.89187,
+        10.29814,
+        6.12223
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57358034,
+        -0.81914931
+      ]
+    },
+    "Nut Strip 5": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        5.75,
+        2.2379,
+        7.11881
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Shaft End Screw 15": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        2.5625,
+        2.18645,
+        6.08644
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Thread Patch 14": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        2.5625,
+        2.18645,
+        6.08644
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Spacer 41": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_2"
+      },
+      "at": [
+        4.06375,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Socket Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -2,
+        1.32376,
+        1.82345
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90632607,
+        -0.42257906
+      ]
+    },
+    "Socket Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.75,
+        -0.87227,
+        1.55119
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90632607,
+        -0.42257906
+      ]
+    },
+    "Button Head Screw 20": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        3.74619,
+        -0.59489,
+        3.94402
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86598563,
+        -0.28682772,
+        -0.40963244
+      ]
+    },
+    "Socket Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0,
+        -0.04357,
+        3.28955
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50005311,
+        -0.49671417,
+        -0.70938136
+      ]
+    },
+    "Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        3.74997,
+        0.90033,
+        6.08551
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.1309059,
+        -0.56864069,
+        -0.81210308
+      ]
+    },
+    "Button Head Screw 49": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -6.2495,
+        9.7094,
+        6.01859
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.08711842,
+        -0.99619796
+      ]
+    },
+    "Shaft End Screw 6": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        4.31974,
+        0.25262,
+        5.10296
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Thread Patch 6": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        4.31974,
+        0.25262,
+        5.10296
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 42": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -1.7505,
+        2.66805,
+        7.7329
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        4.41471,
+        0.43451,
+        4.97393
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.1309059,
+        0.56864069,
+        0.81210308
+      ]
+    },
+    "Spacer 11": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "SPLINE_XS",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -3.41602,
+        0.18432,
+        4.13499
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.5200851,
+        -0.48989992,
+        -0.6996496
+      ]
+    },
+    "Button Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        6.2495,
+        -1.21751,
+        8.17685
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Shaft End Screw 4": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -2.4375,
+        -0.07782,
+        0.05449
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Thread Patch 4": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -2.4375,
+        -0.07782,
+        0.05449
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Socket Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2,
+        1.32376,
+        1.82345
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.08711265,
+        -0.99619847
+      ]
+    },
+    "Back Left Compliant Wheel Hub": {
+      "step": "step/2in Wheel Intergrated 0375 HEX Hub.step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.75,
+        0.33884,
+        6.47701
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Back Left Compliant Wheel": {
+      "step": "step/4IN Compliant Wheel FINAL Overmold.step",
+      "color": "#399a3c",
+      "at": [
+        -3.75,
+        0.33884,
+        6.47701
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
+    },
+    "Shaft End Screw 13": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        1.9692,
+        1.6634,
+        4.00698
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ]
+    },
+    "Thread Patch 12": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        1.9692,
+        1.6634,
+        4.00698
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ]
+    },
+    "Bearing 15": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        5.997,
+        3.43113,
+        6.00005
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.67587253,
+        0.73701853
+      ]
+    },
+    "Right 14t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T14_ALUMINUM"
+      },
+      "at": [
+        4.41474,
+        0.688,
+        4.79811
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.91712777,
+        0.22862375,
+        0.32650856
+      ]
+    },
+    "Left Wheel Gearbox Plate": {
+      "step": "step/53-01-27.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -14.66529,
+        -7.43249
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Roller Wheel 8": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        4.25035,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Spacer 42": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        4.32937,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Hex Insert 1": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -5.62625,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.0871734,
+        0.99619315
+      ]
+    },
+    "Spacer 40": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        3.29813,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Bearing 17": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        6.1905,
+        3.8708,
+        9.34405
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.38108361,
+        -0.92454058
+      ]
+    },
+    "40t Gear 5": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
+      "at": [
+        2.872,
+        3.43194,
+        6.00115
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.573487506,
+        -0.819214307
+      ]
+    },
+    "Button Head Screw 24": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.75025,
+        0.53826,
+        5.56233
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Socket Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -2.81291,
+        0.68781,
+        3.37953
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.86600378,
+        0.2868097,
+        0.40960671
+      ]
+    },
+    "Right Wheel Shaft": {
+      "step": "step/53-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        -14.42446,
+        -7.60112
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Spacer 8": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "SPLINE_XS",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -3.41628,
+        -0.02047,
+        4.27838
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.55929118,
+        -0.47547839,
+        -0.67905351
+      ]
+    },
+    "Button Head Screw 44": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        6.2495,
+        2.66805,
+        7.7329
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Button Head Screw 21": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.74975,
+        0.25148,
+        5.15275
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Spacer 18": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -3.75019,
+        1.10558,
+        5.93972
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.50000411,
+        -0.4967304,
+        -0.70940453
+      ]
+    },
+    "Spacer 15": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        3.08658,
+        0.30133,
+        4.78897
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50081145,
+        -0.49646276,
+        -0.7090223
+      ]
+    },
+    "Button Head Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -1.2505,
+        -0.12855,
+        3.73939
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633451,
+        0.42256095
+      ]
+    },
+    "CANrange 1": {
+      "part": "sensors/canRange",
+      "choices": {},
+      "at": [
+        0,
+        -0.22984,
+        4.03037
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Roller Wheel 17": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        4.595,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Spacer 16": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -3.74967,
+        0.7995,
+        6.15421
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0.86602303,
+        0.28679058,
+        0.40957939
+      ]
+    },
+    "Left 14t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T14_ALUMINUM"
+      },
+      "at": [
+        -4.41474,
+        0.688,
+        4.79811
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.91712777,
+        0.22862375,
+        0.32650856
+      ]
+    },
+    "Button Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -6.2495,
+        -1.21772,
+        8.17699
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "Bearing 20": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -6.1905,
+        10.2992,
+        6.12099
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.73844569,
+        -0.67431296
+      ]
+    },
+    "Spacer 3": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -3.74981,
+        -1.913,
+        8.05335
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        1,
+        -2.73e-06,
+        -3.9e-06
+      ]
+    },
+    "Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        1.7501,
+        1.58522,
+        4.06179
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.97842826,
+        -0.20658688
+      ]
+    },
+    "Front Right Compliant Wheel Hub": {
+      "step": "step/2in Wheel Intergrated 0375 HEX Hub 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.75,
+        -2.37358,
+        8.37626
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Front Right Compliant Wheel": {
+      "step": "step/4IN Compliant Wheel FINAL Overmold 2.step",
+      "color": "#3b61b4",
+      "at": [
+        3.75,
+        -2.37358,
+        8.37626
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
+    },
+    "Rear Roller Shaft": {
+      "step": "step/53-01-29.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        -8.23894,
+        -10.65411
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Spacer 1": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_32"
+      },
+      "at": [
+        -3.74981,
+        -1.9514,
+        8.08024
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        1,
+        -2.73e-06,
+        -3.9e-06
+      ]
+    },
+    "Button Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.74975,
+        -1.48317,
+        8.66852
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "CANrange 3": {
+      "part": "sensors/canRange",
+      "choices": {},
+      "at": [
+        0,
+        2.50345,
+        7.93391
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Button Head Screw 23": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.74975,
+        0.53826,
+        5.56233
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Nut Strip 10": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        5.75,
+        4.10203,
+        9.78106
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Socket Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2.81291,
+        0.68781,
+        3.37953
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86600378,
+        -0.2868097,
+        -0.40960671
+      ]
+    },
+    "12t Sprocket 6": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        0.5,
+        1.58558,
+        4.06147
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Shaft End Screw 5": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -4.50974,
+        0.25262,
+        5.10296
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Thread Patch 5": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -4.50974,
+        0.25262,
+        5.10296
+      ],
+      "zAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Wrist Chain 2": {
+      "step": "step/66L #25 Chain 2.step",
+      "color": "#f0dfad",
+      "at": [
+        0.12472,
+        -14.66529,
+        -7.43249
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "66L #25 Chain",
+        "vendor": "Any"
+      }
+    },
+    "Motor Pinion 4": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T9_STEEL_CD10"
+      },
+      "at": [
+        2.72097,
+        3.29484,
+        4.75592
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.92277596,
+        -0.3853369
+      ]
+    },
+    "Spacer 21": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -5.30227,
+        1.88933,
+        5.09548
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.50081145,
+        0.49646276,
+        0.7090223
+      ]
+    },
+    "Spacer 29": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -5.93875,
+        3.87221,
+        9.3442
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.81914931,
+        0.57358034
+      ]
+    },
+    "Button Head Screw 33": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.74975,
+        2.1156,
+        7.81499
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Spacer 23": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        -1.98483,
+        1.58573,
+        4.06172
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357398,
+        -0.81915376
+      ]
+    },
+    "Socket Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0,
+        0.53001,
+        4.1087
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50005311,
+        -0.49671417,
+        -0.70938136
+      ]
+    },
+    "Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -3.75003,
+        -1.70737,
+        7.90811
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.1309059,
+        0.56864069,
+        0.81210308
+      ]
+    },
+    "Roller Wheel 15": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        2.5325,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Roller Wheel 7": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        2.87535,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Roller Wheel 13": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -1.54515,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Button Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.74975,
+        -2.34353,
+        7.43979
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Socket Head Screw 15": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        4.0625,
+        2.68972,
+        7.1931
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.50005311,
+        0.49671417,
+        0.70938136
+      ]
+    },
+    "12t Sprocket 1": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        -2.25,
+        0,
+        0
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Shaft End Screw 11": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.75,
+        1.48481,
+        5.55861
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Thread Patch 11": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        3.75,
+        1.48481,
+        5.55861
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Spacer 45": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_32"
+      },
+      "at": [
+        5.89187,
+        10.29868,
+        6.12186
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357253,
+        -0.81915478
+      ]
+    },
+    "Shoulder Screw 1": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_3_8",
+        "thread": "IN_5_16_18",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -6.24772,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90632218,
+        0.4225874
+      ]
+    },
+    "Button Head Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.50025,
+        -0.394,
+        4.23092
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Shaft Collar 5": {
+      "part": "shaftHardware/collar",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        3.246,
+        3.43194,
+        6.00115
+      ],
+      "zAxis": [
+        -1,
+        1.2e-07,
+        1.7e-07
+      ],
+      "xAxis": [
+        -2e-07,
+        -0.5735638,
+        -0.81916089
+      ]
+    },
+    "Roller Wheel 6": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        1.52955,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Button Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        6.2495,
+        -2.07788,
+        6.94812
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Button Head Screw 37": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.74975,
+        2.40239,
+        8.22457
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Button Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -1.49975,
+        -0.394,
+        4.23092
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Spacer 44": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        5.36063,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Left Front Wheel Plate": {
+      "step": "step/53-01-08.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -14.66529,
+        -7.43249
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Spacer 5": {
+      "step": "step/92510A201_Aluminum Unthreaded Spacer.step",
+      "color": "#eaeaea",
+      "at": [
+        2.10938,
+        -0.87227,
+        1.55119
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A201",
+        "url": "https://www.mcmaster.com/92510A201"
+      }
+    },
+    "Roller Wheel 16": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        3.56375,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "12t Sprocket 3": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        -0.5,
+        0.67635,
+        2.07619
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99937247,
+        -0.03542138
+      ]
+    },
+    "Shoulder Screw 4": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_3_8",
+        "thread": "IN_5_16_18",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -6.24772,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90632218,
+        0.4225874
+      ]
+    },
+    "Roller Wheel 18": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        5.62625,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_125_X_0_313"
+      },
+      "at": [
+        1.99975,
+        0.00029,
+        -0.00027
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.73366898,
+        0.67950704
+      ]
+    },
+    "Bearing 12": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -1.7501,
+        1.58601,
+        4.06124
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.52877034,
+        0.84876494
+      ]
+    },
+    "Button Head Screw 46": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -1.7505,
+        2.95483,
+        8.14248
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Socket Head Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -4.0625,
+        2.68972,
+        7.1931
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.50005311,
+        -0.49671417,
+        -0.70938136
+      ]
+    },
+    "Button Head Screw 38": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -2.24975,
+        2.40239,
+        8.22457
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Spacer 6": {
+      "step": "step/92510A201_Aluminum Unthreaded Spacer.step",
+      "color": "#eaeaea",
+      "at": [
+        2.10938,
+        -0.12747,
+        2.17616
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A201",
+        "url": "https://www.mcmaster.com/92510A201"
+      }
+    },
+    "Bearing 19": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        6.1905,
+        10.29714,
+        6.12243
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.38108361,
+        -0.92454058
+      ]
+    },
+    "40t Gear 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
+      "at": [
+        4.41474,
+        1.09594,
+        4.51246
+      ],
+      "zAxis": [
+        0,
+        -0.819152041,
+        0.573576441
+      ],
+      "xAxis": [
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
+      ]
+    },
+    "Bearing 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        4.41477,
+        1.35114,
+        4.3321
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.1309059,
+        0.56864069,
+        0.81210308
+      ]
+    },
+    "Button Head Screw 50": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        6.2495,
+        9.7096,
+        6.01845
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90632362,
+        -0.4225843
+      ]
+    },
+    "Button Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -1.49975,
+        -0.68079,
+        3.82134
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Right Tensioner Cam": {
+      "part": "tensioners/tensioner",
+      "choices": {
+        "vendor": "WCP",
+        "tensioner": "CAM"
+      },
+      "at": [
+        1.75,
+        1.3237,
+        1.82297
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.17511777,
+        0.98454749
+      ]
+    },
+    "Bearing 18": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -6.1905,
+        3.87285,
+        9.34261
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.73844569,
+        -0.67431296
+      ]
+    },
+    "Roller Spacer 7": {
+      "step": "step/53-08-03.step",
+      "color": "#eaeaea",
+      "at": [
+        1.74955,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Front Wheel Plate": {
+      "step": "step/53-01-08.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -11.90065,
+        -9.36831
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Bearing 13": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -6.253,
+        2.13115,
+        6.00752
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.67587253,
+        0.73701853
+      ]
+    },
+    "Hex Insert 2": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -5.2032,
+        10.29852,
+        6.1222
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.9063003,
+        -0.42263432
+      ]
+    },
+    "Button Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.50025,
+        -0.68079,
+        3.82134
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Button Head Screw 34": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -2.24975,
+        2.1156,
+        7.81499
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Button Head Screw 43": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.7505,
+        2.66784,
+        7.73304
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "Spacer 34": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -2.87909,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Shaft End Screw 3": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        2.0625,
+        0.07782,
+        -0.05449
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ]
+    },
+    "Thread Patch 3": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        2.0625,
+        0.07782,
+        -0.05449
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ]
+    },
+    "Spacer 33": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_2"
+      },
+      "at": [
+        -3.16034,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Shaft Collar 3": {
+      "step": "step/60695K2 Shortened.step",
+      "color": "#c0c0c0",
+      "at": [
+        0.5625,
+        0.67635,
+        2.07619
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "buy": {
+        "name": "Shaft Collar",
+        "vendor": "McMaster-Carr",
+        "partNumber": "60695K2",
+        "url": "https://www.mcmaster.com/60695K2"
+      }
+    },
+    "Bearing 14": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        2.003,
+        2.13121,
+        6.00748
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.46140886,
+        0.88718762
+      ]
+    },
+    "Wheel Spacer 1": {
+      "step": "step/53-08-16.step",
+      "color": "#eaeaea",
+      "at": [
+        -3.75,
+        -1.65785,
+        7.8751
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ]
+    },
+    "Button Head Screw 36": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.75025,
+        2.1156,
+        7.81499
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Spacer 46": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        5.93875,
+        10.29886,
+        6.12236
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915478,
+        -0.57357253
+      ]
+    },
+    "40t Gear 1": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
+      "at": [
+        -4.41474,
+        1.09594,
+        4.51246
+      ],
+      "zAxis": [
+        0,
+        -0.819152041,
+        0.573576441
+      ],
+      "xAxis": [
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
+      ]
+    },
+    "Nut Strip 4": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        1.5,
+        -1.41885,
+        1.89643
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Left Wheel Shaft": {
+      "step": "step/53-01-18.step",
+      "color": "#4d4a43",
+      "at": [
+        -7.5,
+        -14.44739,
+        -7.58506
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Spacer 38": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_32"
+      },
+      "at": [
+        2.26688,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Socket Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.75,
+        0.4975,
+        1.43135
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90632607,
+        -0.42257906
+      ]
+    },
+    "Button Head Screw 51": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -6.2495,
+        10.88772,
+        6.22636
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.08711842,
+        -0.99619796
+      ]
+    },
+    "Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        3.75003,
+        -1.7058,
+        7.91035
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.1309059,
+        -0.56864069,
+        -0.81210308
+      ]
+    },
+    "Shoulder Screw 2": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "WCP",
+        "diameter": "IN_3_8",
+        "thread": "IN_5_16_18",
+        "length": "IN_0_375"
+      },
+      "at": [
+        6.24772,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08712182,
+        0.99619767
+      ]
+    },
+    "Spacer 31": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_2"
+      },
+      "at": [
+        -4.21302,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Spacer 24": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -6.00125,
+        2.13231,
+        6.00878
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915478,
+        -0.57357253
+      ]
+    },
+    "Button Head Screw 25": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -6.2495,
+        0.80372,
+        5.0708
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "Front Roller Shaft": {
+      "step": "step/53-01-29.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        -14.66529,
+        -7.43249
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shaft End Screw 7": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        2,
+        0.75417,
+        2.0217
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ]
+    },
+    "Thread Patch 7": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        2,
+        0.75417,
+        2.0217
+      ],
+      "zAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ],
+      "xAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ]
+    },
+    "Right Wheel Kraken X44": {
+      "part": "motors/krakenX44",
+      "at": [
+        3.41614,
+        1.08176,
+        3.50628
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.02328785,
+        -0.57342088,
+        -0.81892989
+      ]
+    },
+    "Left Wheel Plate Standoff": {
+      "step": "step/51-01-09.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        -14.66529,
+        -7.43249
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 31": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_75"
+      },
+      "at": [
+        -5.30225,
+        2.09354,
+        4.95214
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        -0.86598649,
+        0.28682688,
+        0.40963123
+      ]
+    },
+    "Spacer 37": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_2"
+      },
+      "at": [
+        2.00125,
+        10.29829,
+        6.12238
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915032,
+        -0.57357889
+      ]
+    },
+    "Roller Wheel 9": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        5.62535,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Socket Head Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0,
+        2.68972,
+        7.1931
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.50005311,
+        0.49671417,
+        0.70938136
+      ]
+    },
+    "Motor Pinion 1": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "FALCON",
+        "teeth": "T9_STEEL_CD10"
+      },
+      "at": [
+        1.625,
+        -0.18774,
+        1.49136
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.08170696,
+        0.9966564
+      ]
+    },
+    "Nut Strip 2": {
+      "step": "step/Modified Nutstrip.step",
+      "color": "#4d4d4d",
+      "at": [
+        5.75,
+        -2.65141,
+        6.12925
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Spacer 28": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_16"
+      },
+      "at": [
+        5.93875,
+        3.87252,
+        9.34399
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.81915478,
+        -0.57357253
+      ]
+    },
+    "Roller Spacer 1": {
+      "step": "step/53-08-01.step",
+      "color": "#eaeaea",
+      "at": [
+        -5.37625,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Nut Strip 9": {
+      "step": "step/Modified Nutstrip 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        2.25,
+        4.10203,
+        9.78106
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0,
+        0.57357644,
+        0.81915204
+      ]
+    },
+    "Button Head Screw 30": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        6.2495,
+        1.09071,
+        5.48023
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.08710177,
+        0.99619942
+      ]
+    },
+    "Shaft End Screw 1": {
+      "step": "step/Part 2 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -3.75,
+        -2.7516,
+        8.75693
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Thread Patch 1": {
+      "step": "step/Part 1.step",
+      "color": "#cbd2ef",
+      "at": [
+        -3.75,
+        -2.7516,
+        8.75693
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ]
+    },
+    "Button Head Screw 22": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.75025,
+        0.25148,
+        5.15275
+      ],
+      "zAxis": [
+        0,
+        -0.81915204,
+        0.57357644
+      ],
+      "xAxis": [
+        -0.86599831,
+        -0.28681513,
+        -0.40961446
+      ]
+    },
+    "Socket Head Screw 17": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_4_40",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0,
+        3.2633,
+        8.01225
+      ],
+      "zAxis": [
+        0,
+        0.81915204,
+        -0.57357644
+      ],
+      "xAxis": [
+        0.50005311,
+        0.49671417,
+        0.70938136
+      ]
+    },
+    "Roller Wheel 1": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -5.62625,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Button Head Screw 47": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        1.7505,
+        2.95463,
+        8.14262
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.90633068,
+        0.42256916
+      ]
+    },
+    "Roller Wheel 5": {
+      "step": "step/WCP-1287-001 Rev1.step",
+      "color": "#404040",
+      "at": [
+        -0.00045,
+        3.87217,
+        9.34383
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.57357644,
+        -0.81915204
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
+    },
+    "Roller Kraken X60": {
+      "part": "motors/krakenX60",
+      "at": [
+        1.75,
+        3.2951,
+        4.7557
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.46329604,
+        0.88620358
+      ]
+    }
+  }
+}

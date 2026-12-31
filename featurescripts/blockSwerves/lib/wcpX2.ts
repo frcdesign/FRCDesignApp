@@ -2,6 +2,7 @@
 
 import { type Combinations, ConfiguredStudio, Input, Option } from "../../../fs/src/cli/configured-studios.ts";
 import { Enum } from "../../../fs/src/cli/tables.ts";
+import { WHEEL_ANGLE_INPUT } from "./wheelAngle.ts";
 
 export const WcpX2Configuration = new Enum(
     "WcpX2Configuration",
@@ -108,7 +109,8 @@ export const wcpX2 = new ConfiguredStudio({
         wcpListInput("encoderOrientation", "Encoder Orientation", WcpX2EncoderOrientation, {
             default: "DIAGONAL",
             shownWhen: configurations((id) => id === "X2I" || id.startsWith("X2T") || isX2c(id))
-        })
+        }),
+        WHEEL_ANGLE_INPUT
     ],
     tab: "Block Swerve X2",
     mateConnector: "mateConnector"

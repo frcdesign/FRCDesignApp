@@ -5,6 +5,7 @@ import {
     BufferGeometry,
     DoubleSide,
     Group,
+    InstancedMesh,
     Line,
     LineBasicMaterial,
     LineSegments,
@@ -39,7 +40,9 @@ import type { PackedMesh } from "../../../../skill/src/assembly/mesh-pack.ts";
 import type {
     AssemblyScene,
     SceneModel,
-    ScenePart
+    ScenePart,
+    SceneSpin,
+    SceneTrain
 } from "../../../../skill/src/assembly/scene.ts";
 import type {
     CommentView,
@@ -53,21 +56,39 @@ import {
     type Position,
     sizeOfAmount
 } from "../../../../skill/src/assembly/motion.ts";
+import {
+    type Detail,
+    DetailPicker,
+    type DetailSetting,
+    PIXEL_RATIOS,
+    startingDetail
+} from "./detail";
 import { pulled } from "./drag";
 import type { Screenshot } from "./drawing";
 import { formatAmount, roundAmount } from "./format-amount";
 import { type GuideColors, Guides, type GuidesShown } from "./guides";
 import { type Handle, handleAt, Handles } from "./handles";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
+import { LoopLinks } from "./loop-links";
 import { forgetFingers } from "./lost-fingers";
-import { measuredAt } from "./measure";
+import { type Measured, measuredFrom } from "./measured";
+import { Outline, OUTLINED_LAYER } from "./outline";
 import {
     DEFAULT_MOUSE_CONTROLS,
     dragAction,
     type MouseControls,
     wheelZoomsInToward
 } from "./mouse-controls";
-import { type Drawn, findTagged, geometryAt } from "./tagged-geometry";
+import { amountsAt, eased, partOf, uneased } from "./playback";
+import { RUNNING_SPEED } from "./running";
+import {
+    type Drawn,
+    findTagged,
+    type FoundGeometry,
+    geometryAt,
+    holeAround,
+    isSameGeometry
+} from "./tagged-geometry";
 import { threeColor } from "./three-color";
 import {
     CUBE_SIZE,
@@ -89,8 +110,6 @@ const TOUCH_SLOP = 12;
 /** The longest between a double tap's two, and the furthest apart, in pixels. */
 const DOUBLE_TAP_MS = 300;
 const DOUBLE_TAP_REACH = 30;
-/** A phone's screen has more pixels than it can draw a whole robot on smoothly. */
-const MOST_PIXEL_RATIO = 2;
 const MARGIN = 1.15;
 /** How close to a handle takes hold of it, in pixels. */
 const HANDLE_REACH = 10;
@@ -99,8 +118,6 @@ const HANDLE_TOUCH_REACH = 22;
 const FLAT = 0.15;
 /** The furthest a drag goes at a try, in millimeters or radians. */
 const MOST_PULL = { slide: 100, turn: Math.PI / 12 };
-/** How close to a part's edge measures from it, in pixels. */
-const EDGE_REACH = 10;
 /** To tag one, which leaves room to tag the faces between. */
 const TAG_REACH = 6;
 /** How thick a tagged edge is drawn, in pixels. */
@@ -111,8 +128,16 @@ const RULER_END = 5;
 const NUDGE = 1e-2;
 /** How many times thicker what's traced is drawn. */
 const TRACED_GIRTH = 2;
-/** How many pixels across each point of a screenshot that knows its part is. */
+/** How many pixels across each point that knows its part is. */
 const SEEN_STEP = 2;
+/** The least time between working out which part is at each, in ms, while the view changes. */
+const SEEN_MS = 100;
+/** The layer of only what has a part's color in that. */
+const SEEN_LAYER = 2;
+/** How far a train's fastest part turns before every gear's teeth are between the next one's, in radians. */
+const CLOCKED = Math.PI;
+/** The most time one frame moves things on by, in seconds. */
+const LONGEST_FRAME = 0.1;
 
 /** How a part is told apart from the rest. */
 export interface Tint {
@@ -126,6 +151,7 @@ export interface Tint {
 export interface StageColors extends CubeColors, GuideColors {
     selected: string;
     handle: string;
+    hovered: string;
 }
 
 /** What's shown of an assembly, each by part id. */
@@ -139,14 +165,18 @@ export interface Shown {
     isGhosted: boolean;
     /** Whether nothing can be dragged. */
     isFixed?: boolean;
-    /** Whether a click measures from there rather than picks what's under it. */
+    /** Whether a click measures what's under it rather than picks it. */
     isMeasuring?: boolean;
     /** Whether a click tags the edge or the face under it rather than picks its part. */
     isTagging?: boolean;
+    /** Those picked for an edge or a face of theirs, which is marked in place of all of it. */
+    taggedOn?: ReadonlySet<string>;
     /** Those drawn in one color, unless they're selected. */
     tints?: ReadonlyMap<string, Tint>;
     /** What it goes through over and over, in place of staying in its pose. */
     playing?: Playing;
+    /** Whether what its motors drive turns, over and over. What moves turns what drives it either way. */
+    isRunning?: boolean;
     /** What the drawing is centered on, and so turns around, wherever all of it is fitted. The middle of what's fitted, without. */
     centeredOn?: ReadonlySet<string>;
 }
@@ -187,12 +217,16 @@ export interface StageActions {
     onDoubleTap: (id: string | undefined, at: Pin["at"]) => void;
     /** Before a `contextmenu` event for it, which only comes when the press wasn't a drag. */
     onMenu: (id: string | undefined) => void;
+    /** Once the pointer is over another part, or over none. */
+    onHover?: (id: string | undefined) => void;
     /** Once a drag is done. */
     onMove: (moved: Moved) => void;
-    /** Where to measure from, in meters: the middle of a hole, a corner, or right there. */
-    onMeasure?: (at: Vec3) => void;
+    /** What to measure, or nothing for a click past everything. */
+    onMeasure?: (measured: Measured | undefined) => void;
     /** What of a part to tag. */
     onTag?: (tag: TaggedGeometry) => void;
+    /** Each time anything is moved, with how far each driver then is, by its id. */
+    onPlaced?: (moved: Moved) => void;
 }
 
 /** A scene's packs, each once it has come. */
@@ -204,6 +238,15 @@ interface Hit {
     point: Vector3;
     /** What of the part is under the pointer. */
     body: Object3D;
+    /** Which of that's triangles, in `drawnOf`. */
+    triangle: number | undefined;
+}
+
+/** An edge or a face of a part, or the wall of a hole in it. */
+interface TaggableOn {
+    id: string;
+    body: Object3D;
+    found: FoundGeometry;
 }
 
 interface Tap {
@@ -218,6 +261,10 @@ interface PlacedPart {
     /** What moves by itself: each link of an energy chain, or just `object`. */
     bodies: Group[];
     own: Map<Object3D, Material>;
+    /** Only a belt's or chain's, in enough detail to have them. */
+    links?: LoopLinks;
+    /** Only an inline tensioner's: the chain it goes along with. */
+    along?: PlacedPart;
 }
 
 /** What someone is moving, or will be once the pointer goes far enough. */
@@ -259,6 +306,13 @@ function buildPlaceholder({ bounds: [low, high] }: SceneModel): Group {
             })
         )
     );
+}
+
+/** What turning a part about its own axis does, in meters. */
+function turnedBy({ origin, axis }: SceneSpin, angle: number): Matrix4 {
+    const at = new Vector3(...origin).divideScalar(1000);
+    const turn = new Matrix4().makeRotationAxis(new Vector3(...axis), angle);
+    return turn.setPosition(at.clone().sub(at.clone().applyMatrix4(turn)));
 }
 
 const NOTHING_MOVES = new Mechanism({ movers: [], joints: [], linkages: [] });
@@ -307,11 +361,35 @@ export class AssemblyStage {
     /** Where it's on its way to. */
     private goal = NOTHING_MOVES.start;
     private drag: Drag | undefined;
+    /** Whether it's wherever someone slides it, over whatever is shown. */
+    private isSliding = false;
     private readout: HTMLElement | undefined;
     private tags: readonly TaggedGeometry[] = [];
     private readonly tagMarks: Mesh[] = [];
     private readonly tagEdge: LineMaterial;
     private readonly tagFace: MeshBasicMaterial;
+    private readonly outline: Outline;
+    private highlighted: ReadonlySet<string> = new Set();
+    /** Where the pointer is, while it's over the drawing and no button is down. */
+    private pointer: [number, number] | undefined;
+    /** The part it was last found over. */
+    private under: string | undefined;
+    private seeking: number | undefined;
+    /** The place of the part at each point of what's drawn now, once that's needed. */
+    private seen: Uint8Array | undefined;
+    private seenAt = 0;
+    private readonly seenTarget = new WebGLRenderTarget(1, 1);
+    private seenAs: MeshBasicMaterial[] = [];
+    private hovered: (TaggableOn & { mark: Mesh }) | undefined;
+    private readonly hoverEdge: LineMaterial;
+    private readonly hoverFace: MeshBasicMaterial;
+    private trains: readonly SceneTrain[] = [];
+    /** How far each train that moves nothing has turned, in radians of its fastest part. */
+    private turned: number[] = [];
+    private running = 0;
+    private detail: Detail = startingDetail();
+    /** Only while nobody has picked how much is drawn. */
+    private picker: DetailPicker | undefined = new DetailPicker(this.detail);
     private pins: { pin: Pin; element: HTMLElement }[] = [];
     private mouse: MouseControls = DEFAULT_MOUSE_CONTROLS;
     private pressed:
@@ -331,9 +409,7 @@ export class AssemblyStage {
         private readonly actions: StageActions
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
-        this.renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio || 1, MOST_PIXEL_RATIO)
-        );
+        this.setPixels();
         const canvas = this.renderer.domElement;
         canvas.style.display = "block";
         canvas.style.touchAction = "none";
@@ -342,6 +418,8 @@ export class AssemblyStage {
         this.camera.position.copy(HOME).multiplyScalar(DISTANCE);
         addLights(this.scene, this.camera, 0.7);
         this.scene.add(this.camera);
+        // Or drawing a layer they aren't on has every part's lighting set up again
+        this.scene.traverse((each) => each.layers.enableAll());
         this.selectedFace = new MeshStandardMaterial({
             color: threeColor(colors.selected),
             roughness: 0.5,
@@ -373,11 +451,18 @@ export class AssemblyStage {
             polygonOffsetFactor: -1,
             polygonOffsetUnits: -1
         });
+        const hovered = threeColor(colors.hovered);
+        this.outline = new Outline(hovered);
+        this.hoverEdge = this.tagEdge.clone();
+        this.hoverFace = this.tagFace.clone();
+        for (const material of [this.hoverEdge, this.hoverFace]) {
+            material.color = hovered;
+        }
         this.scene.add(this.guides.root, this.handles.root, this.ruler);
 
         this.controls = new OrbitControls(this.camera, canvas);
         this.controls.zoomToCursor = true;
-        this.controls.addEventListener("change", this.queue);
+        this.controls.addEventListener("change", this.changed);
         // Captured, so that they come before the controls' own
         box.addEventListener("pointerdown", this.steer, { capture: true });
         box.addEventListener("wheel", this.steerWheel, {
@@ -417,8 +502,24 @@ export class AssemblyStage {
             if (pieces) object.add(...bodies);
             return { part, object, bodies, own: new Map<Object3D, Material>() };
         });
+        for (const chain of this.parts) {
+            const joined = chain.part.run?.loop?.joined;
+            const tensioner = this.parts.find(
+                ({ part }) => part.id === joined?.part
+            );
+            if (tensioner) tensioner.along = chain;
+        }
         this.parts.forEach(this.dress);
+        // Each part's color is its place in the list, counted from 1
+        this.seenAs = this.parts.map((_, i) => {
+            const material = new MeshBasicMaterial();
+            const place = i + 1;
+            material.color.setRGB((place & 255) / 255, (place >> 8) / 255, 0);
+            return material;
+        });
         this.motion = scene.motion;
+        this.trains = scene.trains ?? [];
+        this.turned = this.trains.map(() => 0);
         this.mechanism = scene.motion
             ? new Mechanism(scene.motion)
             : NOTHING_MOVES;
@@ -454,18 +555,54 @@ export class AssemblyStage {
     }
 
     /** Draws a part as its model now is. */
-    private readonly dress = ({ part, bodies, own }: PlacedPart) => {
+    private readonly dress = (placed: PlacedPart) => {
+        const { part, bodies, own } = placed;
         own.clear();
+        // It could be on what's drawn over
+        this.markHovered(undefined);
+        placed.links?.dispose();
+        const { run } = part;
+        placed.links =
+            run?.loop &&
+            LoopLinks.of(run.loop, run.type === "chain", this.detail);
         for (const body of bodies) {
             body.clear();
-            const { children } = this.models[part.model].clone();
+            const { children } =
+                placed.links?.object ?? this.models[part.model].clone();
             for (const child of children.slice()) {
                 child.userData.part = part.id;
+                if (child instanceof LineSegments === false) {
+                    child.layers.enable(SEEN_LAYER);
+                    if (this.highlighted.has(part.id)) {
+                        child.layers.enable(OUTLINED_LAYER);
+                    }
+                }
                 own.set(child, (child as Mesh).material as Material);
                 body.add(child);
             }
         }
     };
+
+    setDetail(setting: DetailSetting): void {
+        const isAuto = setting === "auto";
+        if (isAuto && this.picker) return;
+        this.picker = isAuto ? new DetailPicker(this.detail) : undefined;
+        if (!isAuto) this.drawIn(setting);
+    }
+
+    private setPixels(): void {
+        this.renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, PIXEL_RATIOS[this.detail])
+        );
+    }
+
+    private drawIn(detail: Detail): void {
+        if (detail === this.detail) return;
+        this.detail = detail;
+        this.setPixels();
+        this.parts.filter(({ part }) => part.run?.loop).forEach(this.dress);
+        if (this.shown) this.show(this.shown);
+    }
 
     setMouse(mouse: MouseControls): void {
         this.mouse = mouse;
@@ -478,7 +615,8 @@ export class AssemblyStage {
             object.visible =
                 !shown.hidden.has(part.id) &&
                 part.placed[shown.pose] !== undefined;
-            const isSelected = shown.selected.has(part.id);
+            const isSelected =
+                shown.selected.has(part.id) && !shown.taggedOn?.has(part.id);
             const tint = shown.tints?.get(part.id);
             for (const [child, material] of own) {
                 const [face, edge] = isSelected
@@ -490,8 +628,11 @@ export class AssemblyStage {
                         : [material, material];
                 (child as Mesh).material =
                     child instanceof LineSegments ? edge : face;
-                // A see-through face would show where its decals lie
-                child.visible = !child.userData.isDecal || face === material;
+                child.visible =
+                    child instanceof LineSegments
+                        ? this.detail !== "low"
+                        : // A see-through face would show where its decals lie
+                          !child.userData.isDecal || face === material;
                 // See-through parts are blended in one order, or they'd change color as they pass each other
                 child.renderOrder =
                     face === material || isSelected
@@ -501,13 +642,34 @@ export class AssemblyStage {
                           : i / this.parts.length;
             }
         }
+        if (shown.isRunning !== before?.isRunning) {
+            if (shown.isRunning) this.run();
+            else cancelAnimationFrame(this.running);
+        }
         // Meshes still come while someone drags
-        if (shown.playing) {
+        if (this.isSliding) {
+            this.place(this.position);
+        } else if (shown.playing) {
             if (shown.playing !== before?.playing) this.play(shown.playing);
         } else if (!this.drag?.isMoving) {
             this.goTo(this.goalOf(shown), !before);
         }
         this.handles.show(this.handlesOn(shown));
+        this.changed();
+    }
+
+    /** Outlines some parts, even those that are hidden or behind others. */
+    highlight(ids: ReadonlySet<string>): void {
+        if (ids === this.highlighted) return;
+        this.highlighted = ids;
+        for (const { part, own } of this.parts) {
+            const isOn = ids.has(part.id);
+            for (const child of own.keys()) {
+                if (child instanceof LineSegments) continue;
+                if (isOn) child.layers.enable(OUTLINED_LAYER);
+                else child.layers.disable(OUTLINED_LAYER);
+            }
+        }
         this.queue();
     }
 
@@ -546,12 +708,15 @@ export class AssemblyStage {
     private goTo(goal: Position, isFirst: boolean): void {
         cancelAnimationFrame(this.moving);
         this.goal = goal;
-        const isElsewhere = goal.amounts.some(
-            (amount, i) => Math.abs(amount - this.position.amounts[i]) > 1e-3
-        );
-        if (isElsewhere && !isFirst) this.move();
+        if (this.isElsewhere(goal) && !isFirst) this.move();
         // A pose can still bring back a part, or place one that nothing says how to move
         else this.place(goal);
+    }
+
+    private isElsewhere(goal: Position): boolean {
+        return goal.amounts.some(
+            (amount, i) => Math.abs(amount - this.position.amounts[i]) > 1e-3
+        );
     }
 
     /** A handle for each way that everything picked moves together. */
@@ -632,19 +797,12 @@ export class AssemblyStage {
     showTags(tags: readonly TaggedGeometry[]): void {
         this.tags = tags;
         this.clearTags();
-        for (const { part: id, ...tag } of tags) {
-            const on = this.parts.find(({ part }) => part.id === id);
+        for (const tag of tags) {
+            const on = this.parts.find(({ part }) => part.id === tag.part);
             const body = on?.bodies[0];
-            const found = body && findTagged(tag, drawnOf(body));
+            const found = body && foundOn(body, tag);
             if (!found) continue;
-            const mark = found.lines
-                ? new LineSegments2(
-                      new LineSegmentsGeometry().setPositions(found.lines),
-                      this.tagEdge
-                  )
-                : new Mesh(faceOf(found.triangles ?? []), this.tagFace);
-            mark.userData.isTag = true;
-            if (found.lines) mark.renderOrder = 2;
+            const mark = markOf(found, this.tagEdge, this.tagFace);
             this.tagMarks.push(mark);
             body.add(mark);
         }
@@ -653,10 +811,27 @@ export class AssemblyStage {
 
     private clearTags(): void {
         for (const mark of this.tagMarks) {
-            mark.removeFromParent();
-            mark.geometry.dispose();
+            clear(mark);
         }
         this.tagMarks.length = 0;
+    }
+
+    private markHovered(on: TaggableOn | undefined): void {
+        const { hovered } = this;
+        if (!hovered && !on) return;
+        const isSame =
+            on &&
+            hovered?.body === on.body &&
+            isSameGeometry(hovered.found, on.found);
+        if (isSame) return;
+        if (hovered) clear(hovered.mark);
+        this.hovered = undefined;
+        if (on) {
+            const mark = markOf(on.found, this.hoverEdge, this.hoverFace);
+            this.hovered = { ...on, mark };
+            on.body.add(mark);
+        }
+        this.queue();
     }
 
     private clearRuler(): void {
@@ -737,51 +912,47 @@ export class AssemblyStage {
 
     /** Finds the part at a point of what's shown now, even once that changes. */
     private partsSeen(): Screenshot["partAt"] {
-        const shown = this.shown!;
-        const { clientWidth, clientHeight } = this.box;
-        const width = Math.ceil(clientWidth / SEEN_STEP);
-        const height = Math.ceil(clientHeight / SEEN_STEP);
-        // Each part is drawn in a color that's its place in the list, counted from 1
-        const materials = this.parts.map(({ part, object, own }, i) => {
-            const material = new MeshBasicMaterial();
-            material.color.setRGB(
-                ((i + 1) & 255) / 255,
-                ((i + 1) >> 8) / 255,
-                0
-            );
-            object.visible &&= !shown.isGhosted || shown.selected.has(part.id);
-            for (const child of own.keys()) {
-                if (child instanceof LineSegments) child.visible = false;
-                else (child as Mesh).material = material;
-            }
-            return material;
-        });
-        this.guides.root.visible = false;
-        const target = new WebGLRenderTarget(width, height);
-        const seen = new Uint8Array(width * height * 4);
-        this.renderer.setRenderTarget(target);
-        this.renderer.render(this.scene, this.camera);
-        this.renderer.readRenderTargetPixels(target, 0, 0, width, height, seen);
-        this.renderer.setRenderTarget(null);
-        target.dispose();
-        materials.forEach((material) => material.dispose());
-        this.guides.root.visible = true;
-        for (const { own } of this.parts) {
-            for (const child of own.keys()) child.visible = true;
-        }
-        this.show(shown);
+        const { isGhosted, selected } = this.shown!;
+        const { parts, seenTarget } = this;
+        const ghosts = parts.filter(
+            ({ part, object }) =>
+                isGhosted && object.visible && !selected.has(part.id)
+        );
+        for (const { object } of ghosts) object.visible = false;
+        const seen = this.see();
+        for (const { object } of ghosts) object.visible = true;
+        const { width, height } = seenTarget;
+        return (x, y) => partIn(seen, width, height, parts, x, y);
+    }
 
-        const ids = this.parts.map(({ part }) => part.id);
-        return (x, y) => {
-            const column = Math.floor((x / clientWidth) * width);
-            // It's read from the bottom up
-            const row = height - 1 - Math.floor((y / clientHeight) * height);
-            if (column < 0 || column >= width || row < 0 || row >= height) {
-                return undefined;
-            }
-            const i = (row * width + column) * 4;
-            return ids[seen[i] + seen[i + 1] * 256 - 1];
-        };
+    /** Draws each part in the color of its place in the list, and reads that back. */
+    private see(): Uint8Array {
+        const { renderer, camera, seenTarget: target } = this;
+        const width = Math.ceil(this.box.clientWidth / SEEN_STEP);
+        const height = Math.ceil(this.box.clientHeight / SEEN_STEP);
+        const drawn = this.parts.flatMap(({ object, own }, i) =>
+            object.visible
+                ? [...own.keys()].map((child) => {
+                      const mesh = child as Mesh;
+                      const { material } = mesh;
+                      if (mesh.layers.isEnabled(SEEN_LAYER)) {
+                          mesh.material = this.seenAs[i];
+                      }
+                      return { mesh, material };
+                  })
+                : []
+        );
+        const { mask: layers } = camera.layers;
+        camera.layers.set(SEEN_LAYER);
+        target.setSize(width, height);
+        renderer.setRenderTarget(target);
+        renderer.render(this.scene, camera);
+        const seen = new Uint8Array(width * height * 4);
+        renderer.readRenderTargetPixels(target, 0, 0, width, height, seen);
+        renderer.setRenderTarget(null);
+        camera.layers.mask = layers;
+        for (const { mesh, material } of drawn) mesh.material = material;
+        return seen;
     }
 
     /** Fits what's shown, or some of it, to the canvas, turning to a view if it's given one. */
@@ -800,9 +971,14 @@ export class AssemblyStage {
             for (const position of positions) {
                 const places = this.placesOf(placed, position);
                 for (const [i, place] of places.entries()) {
-                    for (const { geometry } of bodies[i].children as Mesh[]) {
-                        geometry.computeBoundingBox();
-                        const box = geometry
+                    for (const child of bodies[i].children as Mesh[]) {
+                        // All of a belt's or chain's links, not one
+                        const bounded =
+                            child instanceof InstancedMesh
+                                ? (child as InstancedMesh)
+                                : child.geometry;
+                        bounded.computeBoundingBox();
+                        const box = bounded
                             .boundingBox!.clone()
                             .applyMatrix4(place);
                         around.union(box);
@@ -843,7 +1019,6 @@ export class AssemblyStage {
     }
 
     dispose(): void {
-        cancelAnimationFrame(this.moving);
         cancelAnimationFrame(this.turning);
         cancelAnimationFrame(this.queued ?? 0);
         this.observer.disconnect();
@@ -859,6 +1034,10 @@ export class AssemblyStage {
         this.clearTags();
         this.tagFace.dispose();
         this.tagEdge.dispose();
+        this.hoverFace.dispose();
+        this.hoverEdge.dispose();
+        this.outline.dispose();
+        this.seenTarget.dispose();
         this.rulerLine.dispose();
         this.rulerEnd.dispose();
         this.selectedFace.dispose();
@@ -875,8 +1054,16 @@ export class AssemblyStage {
 
     private clear(): void {
         cancelAnimationFrame(this.moving);
+        cancelAnimationFrame(this.running);
         this.letGo();
-        for (const { object } of this.parts) this.scene.remove(object);
+        this.markHovered(undefined);
+        this.pointAt(undefined);
+        this.seenAs.forEach((material) => material.dispose());
+        this.seenAs = [];
+        for (const { object, links } of this.parts) {
+            this.scene.remove(object);
+            links?.dispose();
+        }
         this.models.forEach(dispose);
         this.models = [];
         this.awaited.clear();
@@ -890,6 +1077,12 @@ export class AssemblyStage {
             .normalize();
     }
 
+    /** Draws again once something moved, or is seen from elsewhere. */
+    private readonly changed = () => {
+        this.seen = undefined;
+        this.queue();
+    };
+
     private readonly queue = () => {
         this.queued ??= requestAnimationFrame(this.draw);
     };
@@ -897,6 +1090,9 @@ export class AssemblyStage {
     private readonly draw = () => {
         cancelAnimationFrame(this.queued ?? 0);
         this.queued = undefined;
+        if (this.picker?.sees(performance.now())) {
+            this.drawIn(this.picker.detail);
+        }
         const metersPerPixel = this.metersPerPixel();
         this.guides.resize(metersPerPixel);
         for (const child of this.ruler.children) {
@@ -910,10 +1106,27 @@ export class AssemblyStage {
             this.direction()
         );
         this.renderer.render(this.scene, this.camera);
+        this.drawOutline();
         const up = new Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
         this.cube.draw(this.renderer, this.direction(), up);
         this.placePins();
     };
+
+    private drawOutline(): void {
+        const { highlighted, under, shown } = this;
+        const isMarkOnly =
+            shown?.isTagging && under !== undefined && highlighted.has(under);
+        if (highlighted.size === 0 || isMarkOnly) return;
+        const hidden = this.parts.filter(
+            ({ part, object }) =>
+                highlighted.has(part.id) &&
+                !object.visible &&
+                part.placed[shown!.pose] !== undefined
+        );
+        for (const { object } of hidden) object.visible = true;
+        this.outline.draw(this.renderer, this.scene, this.camera);
+        for (const { object } of hidden) object.visible = false;
+    }
 
     private metersPerPixel(): number {
         return this.span / this.camera.zoom / this.box.clientHeight;
@@ -948,6 +1161,7 @@ export class AssemblyStage {
         const { clientWidth, clientHeight } = this.box;
         if (!clientWidth || !clientHeight) return;
         this.renderer.setSize(clientWidth, clientHeight);
+        this.seen = undefined;
         const { camera, span } = this;
         const aspect = clientWidth / clientHeight;
         camera.top = span / 2;
@@ -984,22 +1198,87 @@ export class AssemblyStage {
             camera.zoom = start.zoom * (zoom / start.zoom) ** part;
             camera.updateProjectionMatrix();
             controls.update();
-            this.queue();
+            this.changed();
         };
         if (!isAnimated) step(1);
         else this.turning = animate(step, (id) => (this.turning = id));
     }
 
     /** Where each of a part's bodies goes. None where it's left out. */
-    private placesOf({ part }: PlacedPart, position: Position): Matrix4[] {
-        if (part.place) return framesOf(part.place, position).map(matrixOf);
-        const place = placeOf(part, this.shown!.pose);
-        return place ? [place] : [];
+    private placesOf(
+        { part, along }: PlacedPart,
+        position: Position
+    ): Matrix4[] {
+        const { place, spin } = part;
+        const posed = placeOf(part, this.shown!.pose);
+        const places = place
+            ? framesOf(place, position).map(matrixOf)
+            : posed
+              ? [posed]
+              : [];
+        if (along?.links) {
+            const [loop] = this.placesOf(along, position);
+            const by = loop
+                .clone()
+                .multiply(along.links.joinedBy())
+                .multiply(loop.clone().invert());
+            return places.map((each) => each.premultiply(by));
+        }
+        if (!spin) return places;
+        const { train, turns, clocked = 0 } = spin;
+        const turned = this.turnedIn(train, position);
+        // Its teeth go between the next ones' as it starts, since parts are drawn however they were put in
+        const angle =
+            turned * turns + clocked * Math.min(1, Math.abs(turned) / CLOCKED);
+        return places.map((each) => each.multiply(turnedBy(spin, angle)));
     }
 
-    private place(position: Position): void {
+    /** How far a train's fastest part has turned, in radians. */
+    private turnedIn(train: number, { amounts }: Position): number {
+        const { mover } = this.trains[train];
+        return mover ? amounts[mover.index] * mover.turns : this.turned[train];
+    }
+
+    /** Turns each train that moves nothing, until something else is shown. */
+    private run(): void {
+        cancelAnimationFrame(this.running);
+        let before = performance.now();
+        const next = () => {
+            const now = performance.now();
+            // A tab that was hidden goes on from where it was
+            const seconds = Math.min((now - before) / 1000, LONGEST_FRAME);
+            before = now;
+            this.running = requestAnimationFrame(next);
+            if (this.isSliding) return;
+            this.turned = this.turned.map(
+                (each) => each + RUNNING_SPEED * seconds
+            );
+            // What plays places everything as it goes
+            if (!this.shown?.playing) {
+                this.place(
+                    this.position,
+                    this.parts.filter(({ part, along }) => {
+                        const { spin, run } = along?.part ?? part;
+                        const train = spin?.train ?? run?.loop?.train?.index;
+                        return train !== undefined && !this.trains[train].mover;
+                    })
+                );
+            }
+        };
+        this.running = requestAnimationFrame(next);
+    }
+
+    private place(position: Position, parts = this.parts): void {
         this.position = position;
-        for (const placed of this.parts) {
+        // First, since an inline tensioner goes where its chain does
+        for (const { part, links } of parts) {
+            const { train, slides } = part.run?.loop ?? {};
+            links?.move(
+                train ? train.links * this.turnedIn(train.index, position) : 0,
+                slides && position.amounts[slides.mover]
+            );
+        }
+        for (const placed of parts) {
             for (const [i, place] of this.placesOf(
                 placed,
                 position
@@ -1013,7 +1292,19 @@ export class AssemblyStage {
                 }
             }
         }
-        this.queue();
+        this.changed();
+        this.actions.onPlaced?.(this.moved());
+    }
+
+    /** Puts everything somewhere at once, for as long as someone slides it. */
+    slideTo(amounts: Moved | undefined): void {
+        this.isSliding = amounts !== undefined;
+        if (amounts) {
+            cancelAnimationFrame(this.moving);
+            const { mechanism, position } = this;
+            this.goal = mechanism.moveTo(amounts, position).position;
+            this.place(this.goal);
+        } else if (this.shown?.playing) this.play(this.shown.playing);
     }
 
     /** How far each driver now is, by its id, even on its way somewhere. */
@@ -1021,15 +1312,21 @@ export class AssemblyStage {
         return this.mechanism.drivenIn(this.position);
     }
 
-    /** Goes to the first stop, then through them all until something else is shown. */
+    /** Goes to the nearest of what it plays, then through it all until something else is shown. */
     private play({ stops, seconds, isOneWay }: Playing): void {
         const { mechanism } = this;
         cancelAnimationFrame(this.moving);
-        this.goal = mechanism.moveTo(stops[0], this.position).position;
-        this.move(() => {
+        const first = partOf(stops, this.moved());
+        const begun = uneased(first);
+        this.goal = mechanism.moveTo(
+            amountsAt(stops, first),
+            this.position
+        ).position;
+        const go = () => {
             const start = performance.now();
             const next = () => {
-                const passes = (performance.now() - start) / 1000 / seconds;
+                const passes =
+                    begun + (performance.now() - start) / 1000 / seconds;
                 const part = passes % 1;
                 const isBack = !isOneWay && Math.floor(passes) % 2 === 1;
                 const amounts = amountsAt(
@@ -1040,7 +1337,9 @@ export class AssemblyStage {
                 this.moving = requestAnimationFrame(next);
             };
             next();
-        });
+        };
+        if (this.isElsewhere(this.goal)) this.move(go);
+        else go();
     }
 
     /** Moves everything to where it's going, the way it would go there. */
@@ -1259,9 +1558,51 @@ export class AssemblyStage {
         const canGrab = !event.buttons && !view && this.handleUnder(event);
         style.cursor = view ? "pointer" : canGrab ? "grab" : "";
         if (this.cube.highlight(view)) this.queue();
+        // A finger would leave the last it was on lit
+        const isOver = !view && !canGrab && event.pointerType !== "touch";
+        if (!event.buttons) {
+            this.pointAt(isOver ? [event.offsetX, event.offsetY] : undefined);
+        }
     };
 
+    private pointAt(pointer: [number, number] | undefined): void {
+        this.pointer = pointer;
+        if (!pointer) {
+            clearTimeout(this.seeking);
+            this.seeking = undefined;
+            this.setUnder(undefined);
+            return;
+        }
+        const wait = this.seen ? 0 : this.seenAt + SEEN_MS - performance.now();
+        this.seeking ??= window.setTimeout(this.seek, Math.max(wait, 0));
+    }
+
+    private readonly seek = () => {
+        this.seeking = undefined;
+        const { pointer, parts } = this;
+        if (!pointer || parts.length === 0) return;
+        if (!this.seen) {
+            this.seen = this.see();
+            this.seenAt = performance.now();
+        }
+        const { width, height } = this.seenTarget;
+        const id = partIn(this.seen, width, height, parts, ...pointer);
+        const on = this.shown?.isTagging
+            ? this.taggableAt(...pointer, id)
+            : undefined;
+        this.setUnder(on?.id ?? id);
+        this.markHovered(on);
+    };
+
+    private setUnder(id: string | undefined): void {
+        if (!id) this.markHovered(undefined);
+        if (id === this.under) return;
+        this.under = id;
+        this.actions.onHover?.(id);
+    }
+
     private readonly leave = () => {
+        this.pointAt(undefined);
         if (this.cube.highlight(undefined)) this.queue();
     };
 
@@ -1277,15 +1618,15 @@ export class AssemblyStage {
         }
         const at = new Vector2(event.offsetX, event.offsetY);
         if (this.shown?.isMeasuring) {
-            const hit = this.hitAt(at.x, at.y);
-            if (hit) this.actions.onMeasure?.(this.measuredOn(hit));
+            this.actions.onMeasure?.(this.measuredAt(at.x, at.y));
             return;
         }
         if (this.shown?.isTagging) {
-            const hit = this.hitAt(at.x, at.y);
-            // One link of an energy chain is no part of its own
-            const found = hit?.at && this.tagOn(hit);
-            if (found) this.actions.onTag?.({ part: hit.id, ...found.tag });
+            const on = this.taggableAt(at.x, at.y);
+            if (on) this.actions.onTag?.(this.tagFor(on));
+            else if (!this.hitAt(at.x, at.y)) {
+                this.actions.onPick(undefined, undefined);
+            }
             return;
         }
         const isSecond =
@@ -1344,26 +1685,90 @@ export class AssemblyStage {
         );
     }
 
-    private tagOn({ body, point }: Hit) {
-        return geometryAt(
-            body.worldToLocal(point.clone()).toArray(),
-            drawnOf(body),
-            this.edgeReach(TAG_REACH)
-        );
+    /** The edge or face at a point of the canvas, or the hole or pocket that's looked through there. */
+    private taggableAt(
+        x: number,
+        y: number,
+        only?: string
+    ): TaggableOn | undefined {
+        const hit = this.hitAt(x, y, only);
+        if (!hit) return this.holeAt();
+        const { id, at, body, point, triangle } = hit;
+        // One link of an energy chain is no part of its own
+        const found =
+            at &&
+            geometryAt(
+                body.worldToLocal(point.clone()).toArray(),
+                drawnOf(body),
+                this.edgeReach(TAG_REACH),
+                triangle
+            );
+        return found && { id, body, found };
     }
 
-    /** Where to measure from, for a click on a part. */
-    private measuredOn({ body, point }: Hit): Vec3 {
-        const at = measuredAt(
-            body.worldToLocal(point.clone()).toArray(),
-            edgesOf(body),
-            this.edgeReach(EDGE_REACH)
+    /** The hole or pocket the ray that was last cast goes through. */
+    private holeAt(): TaggableOn | undefined {
+        const { ray } = this.raycaster;
+        let nearest: (TaggableOn & { away: number }) | undefined;
+        for (const { part, object, bodies } of this.parts) {
+            if (!object.visible || bodies.length > 1) continue;
+            const [body] = bodies;
+            const drawn = drawnOf(body);
+            const inside = ray
+                .clone()
+                .applyMatrix4(body.matrixWorld.clone().invert());
+            if (!inside.intersectsBox(boxOf(drawn))) continue;
+            const hole = holeAround(
+                inside.origin.toArray(),
+                inside.direction.toArray(),
+                drawn
+            );
+            if (!hole || (nearest && hole.away >= nearest.away)) continue;
+            nearest = { id: part.id, body, ...hole };
+        }
+        return nearest;
+    }
+
+    /** The tag that's already on something, or a new one. */
+    private tagFor({ id, body, found }: TaggableOn): TaggedGeometry {
+        const already = this.tags.find((tag) => {
+            const known = tag.part === id && foundOn(body, tag);
+            return known && isSameGeometry(known, found);
+        });
+        if (already) return already;
+        const tag = { part: id, ...found.tag };
+        foundByTag.set(tag, { drawn: drawnOf(body), found });
+        return tag;
+    }
+
+    private measuredAt(x: number, y: number): Measured | undefined {
+        if (this.shown?.isTagging) {
+            const on = this.taggableAt(x, y);
+            if (!on) return undefined;
+            const { triangles, lines = [], depth } = on.found;
+            const points = placedPoints(on.body, triangles ?? lines);
+            const tag = this.tagFor(on);
+            return measuredFrom(on.id, points, { tag, depth });
+        }
+        const id = this.hitAt(x, y)?.id;
+        const placed = this.parts.find(({ part }) => part.id === id);
+        if (!id || !placed) return undefined;
+        const each = placed.bodies.map((body) =>
+            placedPoints(body, drawnOf(body).triangles)
         );
-        return body.localToWorld(new Vector3(...at)).toArray();
+        const points = new Float64Array(
+            each.reduce((sum, { length }) => sum + length, 0)
+        );
+        let at = 0;
+        for (const some of each) {
+            points.set(some, at);
+            at += some.length;
+        }
+        return points.length > 0 ? measuredFrom(id, points) : undefined;
     }
 
     /** The part at a point of the canvas, and where on it in its own axes. */
-    private hitAt(x: number, y: number): Hit | undefined {
+    private hitAt(x: number, y: number, only?: string): Hit | undefined {
         const { clientWidth, clientHeight } = this.box;
         this.raycaster.setFromCamera(
             new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2),
@@ -1371,7 +1776,10 @@ export class AssemblyStage {
         );
         // Lines are hit from metres away, so only faces count
         const faces = this.parts
-            .filter(({ object }) => object.visible)
+            .filter(
+                ({ part, object }) =>
+                    object.visible && (!only || part.id === only)
+            )
             .flatMap(({ own }) =>
                 [...own.keys()].filter(
                     (child): child is Mesh<BufferGeometry> =>
@@ -1386,12 +1794,73 @@ export class AssemblyStage {
             ({ part, bodies }) => part.id === id && bodies.length > 1
         );
         const at = object.parent!.worldToLocal(point.clone()).toArray();
-        return { id, at: isLink ? undefined : at, point, body: object.parent! };
+        const body = object.parent!;
+        const before = facesOf(body).indexOf(object as Mesh<BufferGeometry>);
+        const triangle =
+            before < 0 || typeof hit.faceIndex !== "number"
+                ? undefined
+                : facesOf(body)
+                      .slice(0, before)
+                      .reduce((sum, each) => sum + trianglesIn(each), 0) +
+                  hit.faceIndex;
+        return { id, at: isLink ? undefined : at, point, body, triangle };
     }
 }
 
-function faceOf(triangles: number[]): BufferGeometry {
-    const points = new BufferAttribute(new Float32Array(triangles), 3);
+/** The part at a point of the canvas, from what `see` read. */
+function partIn(
+    seen: Uint8Array,
+    width: number,
+    height: number,
+    parts: readonly PlacedPart[],
+    x: number,
+    y: number
+): string | undefined {
+    const column = Math.floor(x / SEEN_STEP);
+    // It's read from the bottom up
+    const row = height - 1 - Math.floor(y / SEEN_STEP);
+    if (column < 0 || column >= width || row < 0 || row >= height) {
+        return undefined;
+    }
+    const i = (row * width + column) * 4;
+    return parts[seen[i] + seen[i + 1] * 256 - 1]?.part.id;
+}
+
+function markOf(
+    { lines, triangles }: FoundGeometry,
+    edge: LineMaterial,
+    face: MeshBasicMaterial
+): Mesh {
+    const outline =
+        lines &&
+        new LineSegments2(new LineSegmentsGeometry().setPositions(lines), edge);
+    if (outline) outline.renderOrder = 2;
+    const mark =
+        outline && !triangles ? outline : new Mesh(faceOf(triangles), face);
+    if (outline && mark !== outline) mark.add(outline);
+    mark.userData.isTag = true;
+    return mark;
+}
+
+/** Points of a body, where they are on the robot. */
+function placedPoints(body: Object3D, points: ArrayLike<number>) {
+    const placed = Float64Array.from(points);
+    const at = new Vector3();
+    for (let i = 0; i < placed.length; i += 3) {
+        at.fromArray(placed, i)
+            .applyMatrix4(body.matrixWorld)
+            .toArray(placed, i);
+    }
+    return placed;
+}
+
+function clear(mark: Mesh): void {
+    mark.removeFromParent();
+    mark.traverse((each) => (each as Mesh).geometry.dispose());
+}
+
+function faceOf(triangles = new Float32Array()): BufferGeometry {
+    const points = new BufferAttribute(triangles, 3);
     return new BufferGeometry().setAttribute("position", points);
 }
 
@@ -1402,13 +1871,27 @@ function edgesOf(body: Object3D): ArrayLike<number> {
     return geometry?.getAttribute("position").array ?? [];
 }
 
-function drawnOf(body: Object3D): Drawn {
-    const faces = body.children.filter(
+function facesOf(body: Object3D): Mesh<BufferGeometry>[] {
+    return body.children.filter(
         (child): child is Mesh<BufferGeometry> =>
             child instanceof Mesh &&
+            !(child instanceof InstancedMesh) &&
             !child.userData.isDecal &&
             !child.userData.isTag
     );
+}
+
+function trianglesIn({ geometry }: Mesh<BufferGeometry>): number {
+    return (geometry.index ?? geometry.getAttribute("position")).count / 3;
+}
+
+/** By their first face, since every copy of a part shares its faces. */
+const drawnByFace = new WeakMap<BufferGeometry, Drawn>();
+
+function drawnOf(body: Object3D): Drawn {
+    const faces = facesOf(body);
+    const known = faces.length > 0 && drawnByFace.get(faces[0].geometry);
+    if (known) return known;
     const each = faces.map(
         ({ geometry }) =>
             (geometry.index ? geometry.toNonIndexed() : geometry).getAttribute(
@@ -1423,7 +1906,32 @@ function drawnOf(body: Object3D): Drawn {
         triangles.set(some, at);
         at += some.length;
     }
-    return { triangles, edges: edgesOf(body) };
+    const drawn = { triangles, edges: edgesOf(body) };
+    if (faces.length > 0) drawnByFace.set(faces[0].geometry, drawn);
+    return drawn;
+}
+
+const boxes = new WeakMap<Drawn, Box3>();
+
+function boxOf(drawn: Drawn): Box3 {
+    const box = boxes.get(drawn) ?? new Box3().setFromArray(drawn.triangles);
+    boxes.set(drawn, box);
+    return box;
+}
+
+/** What each tag was found as, until its part is drawn another way. */
+const foundByTag = new WeakMap<
+    TaggedGeometry,
+    { drawn: Drawn; found?: FoundGeometry }
+>();
+
+function foundOn(body: Object3D, tag: TaggedGeometry) {
+    const drawn = drawnOf(body);
+    const known = foundByTag.get(tag);
+    if (known?.drawn === drawn) return known.found;
+    const found = findTagged(tag, drawn);
+    foundByTag.set(tag, { drawn, found });
+    return found;
 }
 
 /** Which ways are right and up, seen from a direction. */
@@ -1433,27 +1941,6 @@ function axesOf(direction: Vector3): { right: Vector3; up: Vector3 } {
     if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
     right.normalize();
     return { right, up: new Vector3().crossVectors(from, right) };
-}
-
-/** Slow at both ends, from 0 to 1. */
-function eased(part: number): number {
-    return part * part * (3 - 2 * part);
-}
-
-/** How far each driver is some of the way, from 0 to 1, through the stops. */
-function amountsAt(stops: readonly Moved[], part: number): Moved {
-    const along = part * (stops.length - 1);
-    const i = Math.min(Math.floor(along), stops.length - 2);
-    // One stop is held
-    if (i < 0) return stops[0];
-    const [from, to] = [stops[i], stops[i + 1]];
-    const ids = new Set([...Object.keys(from), ...Object.keys(to)]);
-    return Object.fromEntries(
-        [...ids].map((id) => {
-            const [a, b] = [from[id] ?? 0, to[id] ?? 0];
-            return [id, a + (b - a) * (along - i)];
-        })
-    );
 }
 
 /** Runs `step` from 0 to 1, easing out. Each frame's id goes to `onFrame`, to cancel it by. */

@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "name": "Arm",
+  "units": "in",
+  "kind": "mechanism",
+  "runs": {
+    "Left Extension Chain": {
+      "type": "chain",
+      "around": [
+        "Outer Stage/Front Left 16t Sprocket",
+        "Outer Stage/Back Left 16t Sprocket"
+      ],
+      "breaks": [
+        [
+          "Energy Chain Pulley/Front Left Chain Tab.pin",
+          "Energy Chain Pulley/Rear Left Chain Tab.pin"
+        ],
+        [
+          "Middle Stage/Left Chain Clamp Block.front",
+          "Middle Stage/Left Chain Clamp Block.rear"
+        ]
+      ],
+      "fixedTo": [
+        "Middle Stage/Left Chain Clamp Block"
+      ]
+    },
+    "Right Extension Chain": {
+      "type": "chain",
+      "around": [
+        "Outer Stage/Front Right 16t Sprocket",
+        "Outer Stage/Back Right 16t Sprocket"
+      ],
+      "breaks": [
+        [
+          "Energy Chain Pulley/Front Right Chain Tab.pin",
+          "Energy Chain Pulley/Rear Right Chain Tab.pin"
+        ],
+        [
+          "Middle Stage/Right Chain Clamp Block.front",
+          "Middle Stage/Right Chain Clamp Block.rear"
+        ]
+      ],
+      "fixedTo": [
+        "Middle Stage/Right Chain Clamp Block"
+      ]
+    },
+    "Climber Chain": {
+      "type": "chain",
+      "around": [
+        "Outer Stage/Front 12t Sprocket",
+        "Outer Stage/Rear 12t Sprocket"
+      ],
+      "breaks": [
+        [
+          "Climber/Chain Tensioner 1.pin",
+          "Climber/Chain Tensioner 2.pin"
+        ]
+      ],
+      "fixedTo": [
+        "Climber/Chain Clamp Block"
+      ]
+    },
+    "Extend String": {
+      "type": "cable",
+      "ends": true,
+      "diameter": 0.118,
+      "around": [
+        "Inner Stage/Inner Tube.extendString",
+        "Middle Stage/Front String Pulley.string",
+        "Outer Stage/Outer Tube.extendHole",
+        "Outer Stage/Outer Tube.extendCorner",
+        "Outer Stage/Left String Tensioner.string"
+      ],
+      "radius": [
+        0,
+        0.42,
+        0,
+        0,
+        0
+      ]
+    },
+    "Retract String": {
+      "type": "cable",
+      "ends": true,
+      "diameter": 0.118,
+      "around": [
+        "Inner Stage/Inner Tube.retractString",
+        "Middle Stage/Rear String Pulley.string",
+        "Outer Stage/Outer Tube.retractHole",
+        "Outer Stage/Outer Tube.retractCorner",
+        "Outer Stage/Right String Tensioner.string"
+      ],
+      "radius": [
+        0,
+        0.42,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "energyChains": {
+    "Energy Chain": {
+      "from": "Outer Stage/Energy Chain End.chain",
+      "to": "Inner Stage/Energy Chain End.chain",
+      "over": [
+        "Outer Stage/Energy Chain Guide.top",
+        "Outer Stage/Energy Chain Guide.bottom"
+      ],
+      "links": 99,
+      "partNumber": "045-20-018-0"
+    }
+  },
+  "parts": {
+    "Outer Stage": {
+      "assembly": "Arm Outer Stage.assembly.json",
+      "at": [
+        0,
+        10.26,
+        12.77
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          0,
+          90
+        ]
+      }
+    },
+    "Middle Stage": {
+      "assembly": "Arm Middle Stage.assembly.json",
+      "on": "Outer Stage",
+      "at": [
+        0,
+        10.26,
+        -4.9575
+      ],
+      "moves": {
+        "type": "slide",
+        "axis": "y",
+        "range": [
+          0,
+          20.2
+        ]
+      }
+    },
+    "Energy Chain Pulley": {
+      "assembly": "Energy Chain Pulley.assembly.json",
+      "on": "Outer Stage",
+      "moves": {
+        "type": "slide",
+        "axis": "y",
+        "follows": {
+          "part": "Middle Stage",
+          "ratio": -1
+        }
+      }
+    },
+    "Inner Stage": {
+      "assembly": "Arm Inner Stage.assembly.json",
+      "on": "Middle Stage",
+      "moves": {
+        "type": "slide",
+        "axis": "y",
+        "follows": {
+          "part": "Middle Stage",
+          "ratio": 1
+        }
+      }
+    },
+    "Wrist": {
+      "assembly": "Wrist.assembly.json",
+      "on": "Inner Stage",
+      "at": [
+        0,
+        14.5005,
+        -0.0615
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          0,
+          185
+        ]
+      }
+    },
+    "Climber": {
+      "assembly": "Climber.assembly.json",
+      "on": "Outer Stage",
+      "at": [
+        0,
+        4.9,
+        -4.8325
+      ],
+      "moves": {
+        "type": "slide",
+        "axis": "y",
+        "range": [
+          0,
+          11
+        ]
+      }
+    }
+  }
+}

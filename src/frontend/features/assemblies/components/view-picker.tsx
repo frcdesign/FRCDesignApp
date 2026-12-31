@@ -10,6 +10,10 @@ function viewName(view: ViewId): string {
     switch (view) {
         case "rigging":
             return m.assemblyViewerRigging();
+        case "plates":
+            return m.assemblyViewerPlates();
+        case "mechanisms":
+            return m.assemblyViewerMechanisms();
     }
 }
 

@@ -1,0 +1,574 @@
+{
+  "format": 1,
+  "name": "Drivetrain",
+  "units": "in",
+  "kind": "drivetrain",
+  "parts": {
+    "VRM": {
+      "part": "electronics/voltageRegulatorModule",
+      "choices": {},
+      "at": [
+        0,
+        -5.905,
+        0.750287
+      ]
+    },
+    "Battery Wire Clamp": {
+      "step": "step/Battery Wire Clamp.step",
+      "color": "#eaeaea"
+    },
+    "Front 1x1 Frame Tube": {
+      "step": "step/Tube 1-x1-x20.5-.step"
+    },
+    "Front 2x1 Frame Tube": {
+      "step": "step/Tube 2-x1-x20.5-.step"
+    },
+    "Right 1x1 Frame Tube": {
+      "step": "step/Tube 1-x1-x20.5- 2.step"
+    },
+    "Right 2x1 Frame Tube": {
+      "step": "step/Tube 2-x1-x20.5- 2.step"
+    },
+    "Back 1x1 Frame Tube": {
+      "step": "step/Tube 1-x1-x20.5- 3.step"
+    },
+    "Back 2x1 Frame Tube": {
+      "step": "step/Tube 2-x1-x20.5- 3.step"
+    },
+    "Left 1x1 Frame Tube": {
+      "step": "step/Tube 1-x1-x20.5- 4.step"
+    },
+    "Left 2x1 Frame Tube": {
+      "step": "step/Tube 2-x1-x20.5- 4.step"
+    },
+    "Left Side Bumper Mount": {
+      "step": "step/Side Bumper Mount.step",
+      "color": "#eaeaea"
+    },
+    "Pigeon": {
+      "part": "sensors/pigeon",
+      "choices": {},
+      "at": [
+        0.001,
+        -1.816748,
+        0.745
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Battery Plate": {
+      "step": "step/BatteryPlate.step",
+      "color": "#eaeaea"
+    },
+    "Battery": {
+      "part": "electronics/battery",
+      "choices": {},
+      "at": [
+        0,
+        12,
+        0.7526
+      ]
+    },
+    "Bellypan": {
+      "step": "step/Bellypan.step",
+      "color": "#e6e6e6"
+    },
+    "RoboRIO": {
+      "part": "electronics/roboRio",
+      "choices": {},
+      "at": [
+        0,
+        -10,
+        0.749988
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Panel": {
+      "step": "step/FrontPanel.step",
+      "color": "#666666"
+    },
+    "Right Side Bumper Mount": {
+      "step": "step/SingleBumperMount.step",
+      "color": "#eaeaea"
+    },
+    "Right Side Panel": {
+      "step": "step/SidePanel.step",
+      "color": "#666666",
+      "at": [
+        0,
+        0,
+        0.0625
+      ]
+    },
+    "Left Frame Tube Block": {
+      "step": "step/ChassisCrushBlock.step",
+      "color": "#3b61b4",
+      "at": [
+        -28.00787,
+        0,
+        0
+      ]
+    },
+    "Battery Standoff": {
+      "step": "step/ROUND Spacer 2.75 in.step",
+      "color": "#3b61b4",
+      "at": [
+        7.99632,
+        0,
+        -0.25
+      ]
+    },
+    "Back Right Swerve Corner Guard": {
+      "step": "step/25' Swerve Corner.step",
+      "color": "#3b61b4",
+      "at": [
+        14,
+        14,
+        0.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Battery Standoff 2": {
+      "step": "step/ROUND Spacer 2.75 in.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        0,
+        -0.25
+      ]
+    },
+    "Left Orange Pi": {
+      "step": "step/OrangePi5 Case Lid.step",
+      "color": "#4d4d4d",
+      "at": [
+        -6.77756,
+        -2.8329,
+        1.07283
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Orange Pi": {
+      "step": "step/OrangePi5 Case Lid.step",
+      "color": "#4d4d4d",
+      "at": [
+        4.22244,
+        -2.8329,
+        1.07283
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Battery Connector": {
+      "step": "step/Battery Connector.step",
+      "at": [
+        -2.375,
+        9.5625,
+        3.2225
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Front Left Bumper Support": {
+      "step": "step/BumperSupport.step",
+      "color": "#eaeaea",
+      "at": [
+        -2.5,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Side Panel": {
+      "step": "step/SidePanel.step",
+      "color": "#666666",
+      "at": [
+        0,
+        0,
+        12.1875
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Right Bumper Support": {
+      "step": "step/BumperSupport.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        9.5,
+        0
+      ]
+    },
+    "Back Left Swerve Corner Guard": {
+      "step": "step/25' Swerve Corner.step",
+      "color": "#3b61b4",
+      "at": [
+        -14,
+        14,
+        0.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Right Bumper Support": {
+      "step": "step/BumperSupport.step",
+      "color": "#eaeaea",
+      "at": [
+        10.5,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Right Frame Tube Block": {
+      "step": "step/ChassisCrushBlock.step",
+      "color": "#3b61b4",
+      "at": [
+        0.00787,
+        0,
+        0
+      ]
+    },
+    "Front Right Swerve Corner Guard": {
+      "step": "step/25' Swerve Corner.step",
+      "color": "#3b61b4",
+      "at": [
+        14,
+        -14,
+        0.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Front End Bumper Mount": {
+      "step": "step/DoubleBumperMount.step",
+      "color": "#eaeaea"
+    },
+    "Back Left Bumper Support": {
+      "step": "step/BumperSupport.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        9.5,
+        4.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Left Swerve Corner Guard": {
+      "step": "step/25' Swerve Corner.step",
+      "color": "#3b61b4",
+      "at": [
+        -14,
+        -14,
+        0.75
+      ]
+    },
+    "Power Distribution Hub": {
+      "part": "electronics/powerDistributionHub",
+      "choices": {},
+      "at": [
+        0.003,
+        5.78125,
+        0.74927
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Back End Bumper Mount": {
+      "step": "step/DoubleBumperMount.step",
+      "color": "#eaeaea",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Battery Connector 2": {
+      "step": "step/Battery Connector.step",
+      "at": [
+        -0.435,
+        8.7505,
+        3.2225
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Back Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -14.5,
+        14.5,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        14.5,
+        14.5,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Front Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        -14.5,
+        -14.5,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "KRAKEN_X60",
+        "steerMotor": "KRAKEN_X60",
+        "lPlate": "CUSTOM",
+        "lPlateSpacing": "3 in",
+        "wheelAngle": "45 deg"
+      },
+      "at": [
+        14.5,
+        -14.5,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "folders": {
+    "Swerve Modules": [
+      "Back Left Swerve",
+      "Back Right Swerve",
+      "Front Left Swerve",
+      "Front Right Swerve"
+    ],
+    "Bumper Mounts": [
+      "Back End Bumper Mount",
+      "Back Left Bumper Support",
+      "Back Left Swerve Corner Guard",
+      "Back Right Bumper Support",
+      "Back Right Swerve Corner Guard",
+      "Front End Bumper Mount",
+      "Front Left Bumper Support",
+      "Front Left Swerve Corner Guard",
+      "Front Right Bumper Support",
+      "Front Right Swerve Corner Guard",
+      "Left Side Bumper Mount",
+      "Right Side Bumper Mount"
+    ],
+    "Frame": [
+      "Back 1x1 Frame Tube",
+      "Back 2x1 Frame Tube",
+      "Bellypan",
+      "Front 1x1 Frame Tube",
+      "Front 2x1 Frame Tube",
+      "Left 1x1 Frame Tube",
+      "Left 2x1 Frame Tube",
+      "Left Frame Tube Block",
+      "Right 1x1 Frame Tube",
+      "Right 2x1 Frame Tube",
+      "Right Frame Tube Block"
+    ],
+    "Panels": [
+      "Front Panel",
+      "Left Side Panel",
+      "Right Side Panel"
+    ],
+    "Electronics": [
+      "Battery",
+      "Battery Connector",
+      "Battery Connector 2",
+      "Battery Plate",
+      "Battery Standoff",
+      "Battery Standoff 2",
+      "Battery Wire Clamp",
+      "Left Orange Pi",
+      "Pigeon",
+      "Power Distribution Hub",
+      "Right Orange Pi",
+      "RoboRIO",
+      "VRM"
+    ]
+  }
+}

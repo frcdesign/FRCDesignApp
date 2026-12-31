@@ -29,7 +29,7 @@ export enum FeedbackCategory {
 
 /** Where the report was started, which decides what it carries. */
 export enum FeedbackSource {
-    /** The form in settings, or any other that names no part or error. */
+    /** The form in the navbar, or any other that names no part or error. */
     GENERAL = "general",
     /** A part's menu: the report names the part. */
     PART = "part",

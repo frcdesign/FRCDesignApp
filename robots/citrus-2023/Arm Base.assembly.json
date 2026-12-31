@@ -24,7 +24,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0973"
+      }
     },
     "Left 30t Gear": {
       "part": "gears/gear",
@@ -118,7 +123,12 @@
         0,
         0.99793334,
         -0.06425768
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Coupler",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2124"
+      }
     },
     "Left MAXPlanetary Input Block": {
       "step": "step/REV-21-2106.step",
@@ -137,7 +147,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Input Block",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2106"
+      }
     },
     "Left MAXPlanetary Output Block": {
       "step": "step/REV-21-2104.step",
@@ -156,7 +171,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Output Block",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2104"
+      }
     },
     "Left Motor": {
       "part": "motors/falcon500V1V2",
@@ -192,7 +212,12 @@
         0,
         0.06425768,
         0.99793334
-      ]
+      ],
+      "buy": {
+        "name": "Falcon 500 Shaft",
+        "vendor": "VEXpro",
+        "partNumber": "217-6515-201"
+      }
     },
     "Left Motor Shaft Ring": {
       "step": "step/217-6515-202 Rev7.step",
@@ -210,29 +235,40 @@
         0,
         0.06425768,
         0.99793334
-      ]
+      ],
+      "buy": {
+        "name": "Falcon 500 Shaft Ring",
+        "vendor": "VEXpro",
+        "partNumber": "217-6515-202"
+      }
     },
     "Left Outer Gearbox Plate": {
       "step": "step/1678-23-P-203.step",
       "color": "#adb3ba"
     },
     "Left Output Screw": {
-      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
-      "color": "#202020",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
       "at": [
-        -5.7375,
-        4.59983,
-        2.94306
+        -5.737,
+        4.600111,
+        2.943077
       ],
       "zAxis": [
+        -1,
         0,
-        0,
-        -1
+        0
       ],
       "xAxis": [
         0,
-        -1,
-        0
+        -0.999998955,
+        0.001445865
       ]
     },
     "Left Output Shaft": {
@@ -301,7 +337,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Stage",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2103"
+      }
     },
     "MAXPlanetary Stage 2": {
       "step": "step/REV-21-2103.step",
@@ -320,44 +361,61 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Stage",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2103"
+      }
     },
     "Motor Screw": {
-      "step": "step/#10 Socket Head Cap Screw.step",
-      "color": "#202020",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
       "at": [
         -7.625,
         5.43211,
         2.38845
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        -1
+        0
       ],
       "xAxis": [
         0,
-        1,
-        0
+        -0.866005769,
+        -0.500034006
       ]
     },
     "Motor Screw 2": {
-      "step": "step/#10 Socket Head Cap Screw.step",
-      "color": "#202020",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
       "at": [
         -7.625,
         3.76789,
         3.49768
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        -1
+        0
       ],
       "xAxis": [
         0,
-        1,
-        0
+        -0.866005769,
+        -0.500034006
       ]
     },
     "Plate Spacer": {
@@ -516,7 +574,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Stage",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2103"
+      }
     },
     "MAXPlanetary Stage 4": {
       "step": "step/REV-21-2103.step",
@@ -535,44 +598,61 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Stage",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2103"
+      }
     },
     "Motor Screw 3": {
-      "step": "step/#10 Socket Head Cap Screw.step",
-      "color": "#202020",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
       "at": [
         7.625,
         3.76789,
         2.38845
       ],
       "zAxis": [
+        -1,
         0,
-        0,
-        -1
+        0
       ],
       "xAxis": [
         0,
-        -1,
-        0
+        0.866005769,
+        -0.500034006
       ]
     },
     "Motor Screw 4": {
-      "step": "step/#10 Socket Head Cap Screw.step",
-      "color": "#202020",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
       "at": [
         7.625,
         5.43211,
         3.49768
       ],
       "zAxis": [
+        -1,
         0,
-        0,
-        -1
+        0
       ],
       "xAxis": [
         0,
-        -1,
-        0
+        0.866005769,
+        -0.500034006
       ]
     },
     "Plate Spacer 3": {
@@ -628,7 +708,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0973"
+      }
     },
     "Right 30t Gear": {
       "part": "gears/gear",
@@ -722,7 +807,12 @@
         0,
         -0.99793334,
         -0.06425768
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Coupler",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2124"
+      }
     },
     "Right MAXPlanetary Input Block": {
       "step": "step/REV-21-2106.step",
@@ -741,7 +831,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Input Block",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2106"
+      }
     },
     "Right MAXPlanetary Output Block": {
       "step": "step/REV-21-2104.step",
@@ -760,7 +855,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "MAXPlanetary Output Block",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-2104"
+      }
     },
     "Right Motor": {
       "part": "motors/falcon500V1V2",
@@ -796,7 +896,12 @@
         0,
         -0.06425768,
         0.99793334
-      ]
+      ],
+      "buy": {
+        "name": "Falcon 500 Shaft",
+        "vendor": "VEXpro",
+        "partNumber": "217-6515-201"
+      }
     },
     "Right Motor Shaft Ring": {
       "step": "step/217-6515-202 Rev7.step",
@@ -814,7 +919,12 @@
         0,
         -0.06425768,
         0.99793334
-      ]
+      ],
+      "buy": {
+        "name": "Falcon 500 Shaft Ring",
+        "vendor": "VEXpro",
+        "partNumber": "217-6515-202"
+      }
     },
     "Right Outer Gearbox Plate": {
       "step": "step/1678-23-P-203.step",
@@ -826,22 +936,28 @@
       ]
     },
     "Right Output Screw": {
-      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
-      "color": "#202020",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
       "at": [
-        5.7375,
-        4.60018,
-        2.94306
+        5.737,
+        4.599899,
+        2.943077
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        -1
+        0
       ],
       "xAxis": [
         0,
-        1,
-        0
+        0.999998955,
+        0.001445865
       ]
     },
     "Right Output Shaft": {
@@ -1002,7 +1118,11 @@
     },
     "Nut": {
       "step": "step/Nut.step",
-      "color": "#c0c0c0"
+      "color": "#c0c0c0",
+      "buy": {
+        "name": "Nut",
+        "vendor": "Any"
+      }
     },
     "Pivot Bushing": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
@@ -1021,7 +1141,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Pivot Bushing 2": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
@@ -1040,7 +1166,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Pivot Bushing 3": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
@@ -1059,7 +1191,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Pivot Bushing 4": {
       "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
@@ -1078,7 +1216,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Pivot Plate": {
       "step": "step/1678-23-P-0201.step",
@@ -1131,7 +1275,11 @@
     },
     "Washer": {
       "step": "step/Washer.step",
-      "color": "#c0c0c0"
+      "color": "#c0c0c0",
+      "buy": {
+        "name": "Washer",
+        "vendor": "Any"
+      }
     },
     "Back Left Gusset": {
       "step": "step/1678-23-P-0225 2.step",

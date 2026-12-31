@@ -6,8 +6,8 @@ import {
 } from "../../../fs/src/eval/index.ts";
 import type { Solids } from "../../../fs/src/eval/solids.ts";
 import { PartsError } from "../library.ts";
-import { norm, sub, type Vec3 } from "./frames.ts";
-import { type RopeLay, startOf } from "./rope-path.ts";
+import { norm, sub, unit, type Vec3 } from "./frames.ts";
+import { across, type RopeLay, startOf } from "./rope-path.ts";
 
 /** The FeatureScript these call, from the repo root. */
 export const OPERATIONS = "featurescripts/operations/robotOperations.fs";
@@ -334,23 +334,22 @@ export class Operations {
         return toPython(length, "millimeter") as number;
     }
 
-    /** A belt in the XY plane, half its width either side. A chain ends at a joint's two pins. */
+    /** A belt in the XY plane, half its width either side. A chain stops at each joint's two pins. */
     belt(
         pulleys: readonly Pulley[],
         band: Band,
         widthMm: number,
-        joint?: ChainJoint
+        joints: readonly ChainJoint[] = []
     ): Made {
         return this.build(
             `opRobotBelt(context, makeId("belt"), { "plane" : XY_PLANE, "pulleys" : ${pulleysOf(pulleys)},
                 "inside" : ${mm(band.inside)}, "outside" : ${mm(band.outside)}, "width" : ${mm(widthMm)} })`,
-            ...(joint
-                ? [
-                      `opRobotChainEnds(context, makeId("ends"), { "chain" : qCreatedBy(makeId("belt"), EntityType.BODY), "plane" : XY_PLANE,
+            ...joints.map(
+                (joint, i) =>
+                    `opRobotChainEnds(context, makeId("ends${i || ""}"), { "chain" : qCreatedBy(makeId("belt"), EntityType.BODY), "plane" : XY_PLANE,
                 "pins" : [${vector(joint.from)}, ${vector(joint.to)}], "pinRadius" : ${mm(joint.pin)}, "width" : ${mm(widthMm)},
                 "thickness" : ${mm(band.inside + band.outside)}, "slotWidth" : ${mm(joint.tab + 2 * TAB_ROOM)}, "slotRadius" : ${mm(band.pitch / 2 + TAB_ROOM)} })`
-                  ]
-                : [])
+            )
         );
     }
 
@@ -373,29 +372,53 @@ export class Operations {
         );
     }
 
-    /** A whole rope as it lies: each straight part, and each bend. */
-    rope({ bends, strands }: RopeLay, diameterMm: number): Made {
-        const radius = mm(diameterMm / 2);
+    /** A whole rope as it lies: each straight part, and each bend. With a `widthMm`, it's a flat belt that thick. */
+    rope(
+        { bends, strands }: RopeLay,
+        diameterMm: number,
+        widthMm?: number
+    ): Made {
+        const profile = (id: string, from: Vec3, along: Vec3, axis: Vec3) => {
+            const { y } = across(along, axis);
+            const half = [diameterMm / 2, (widthMm ?? 0) / 2];
+            return `const profile = newSketchOnPlane(context, makeId("${id}"), { "sketchPlane" : plane(${point(from)}, ${direction(along)}, ${direction(y)}) });
+                    ${
+                        widthMm === undefined
+                            ? `skCircle(profile, "rope", { "center" : vector(0, 0) * millimeter, "radius" : ${mm(half[0])} });`
+                            : `skRectangle(profile, "belt", { "firstCorner" : vector(${-half[0]}, ${-half[1]}) * millimeter, "secondCorner" : vector(${half[0]}, ${half[1]}) * millimeter });`
+                    }
+                    skSolve(profile);`;
+        };
         const straight = strands
-            .filter(([from, to]) => norm(sub(to, from)) > 0.01)
-            .map(
-                ([from, to], i) =>
-                    `fCylinder(context, makeId("strand${i}"), { "bottomCenter" : ${point(from)},
-                        "topCenter" : ${point(to)}, "radius" : ${radius} })`
-            );
+            .map(([from, to], i) => ({
+                from,
+                to,
+                size: norm(sub(to, from)),
+                axis: bends[i].at.z
+            }))
+            .filter(({ size }) => size > 0.01)
+            .map(({ from, to, size, axis }, i) => {
+                const along = unit(sub(to, from));
+                const id = `straight${i}`;
+                return `(function()
+                {
+                    ${profile(id, from, along, axis)}
+                    opExtrude(context, makeId("strand${i}"), { "entities" : qSketchRegion(makeId("${id}")),
+                        "direction" : ${direction(along)}, "endBound" : BoundingType.BLIND, "endDepth" : ${mm(size)} });
+                    opDeleteBodies(context, makeId("cut${i}"), { "entities" : qCreatedBy(makeId("${id}"), EntityType.BODY) });
+                })()`;
+            });
         const bent = bends
             .filter(({ turn }) => Math.abs(turn) > 1e-3)
             .map((bend, i) => {
                 const { from, along, axis } = startOf(bend);
-                const sketch = `makeId("sketch${i}")`;
+                const id = `sketch${i}`;
                 return `(function()
                 {
-                    const profile = newSketchOnPlane(context, ${sketch}, { "sketchPlane" : plane(${point(from)}, vector(${along.join(", ")})) });
-                    skCircle(profile, "rope", { "center" : vector(0, 0) * millimeter, "radius" : ${radius} });
-                    skSolve(profile);
-                    opRevolve(context, makeId("bend${i}"), { "entities" : qSketchRegion(${sketch}),
-                        "axis" : line(${point(bend.at.origin)}, vector(${axis.join(", ")})), "angleForward" : ${Math.abs(bend.turn)} * radian });
-                    opDeleteBodies(context, makeId("done${i}"), { "entities" : qCreatedBy(${sketch}, EntityType.BODY) });
+                    ${profile(id, from, along, axis)}
+                    opRevolve(context, makeId("bend${i}"), { "entities" : qSketchRegion(makeId("${id}")),
+                        "axis" : line(${point(bend.at.origin)}, ${direction(axis)}), "angleForward" : ${Math.abs(bend.turn)} * radian });
+                    opDeleteBodies(context, makeId("done${i}"), { "entities" : qCreatedBy(makeId("${id}"), EntityType.BODY) });
                 })()`;
             });
         return this.build(...straight, ...bent);
@@ -588,6 +611,7 @@ function pocketFor(id: string, partNumber?: string): string[] {
 
 const mm = (value: number) => `${value} * millimeter`;
 const point = (at: Vec3) => `vector(${at.join(", ")}) * millimeter`;
+const direction = (way: Vec3) => `vector(${way.join(", ")})`;
 const vector = ([x, y]: Point) => `vector(${x}, ${y}) * millimeter`;
 const pulleysOf = (pulleys: readonly Pulley[]) =>
     `[${pulleys.map(({ center, radius, height = 0 }) => `{ "center" : ${vector(center)}, "radius" : ${mm(radius)}, "height" : ${mm(height)} }`).join(", ")}]`;

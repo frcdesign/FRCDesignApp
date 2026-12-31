@@ -47,7 +47,8 @@ export const MOTORS: Record<string, MotorSpec> = {
     NEO_VORTEX: { stallTorque: 3.6, stallAmps: 211, freeRpm: 6784 },
     THRIFTY_PULSAR: { stallTorque: 3.1, stallAmps: 189, freeRpm: 7500 },
     MINION: { stallTorque: 3.17, stallAmps: 212, freeRpm: 7704 },
-    RS_775: { stallTorque: 0.7, stallAmps: 130, freeRpm: 21020 }
+    RS_775: { stallTorque: 0.7, stallAmps: 130, freeRpm: 21020 },
+    CIM: { stallTorque: 2.42, stallAmps: 133, freeRpm: 5310 }
 };
 
 const GRAVITY = 9.81;
@@ -143,6 +144,11 @@ export class Power {
         this.meshGears();
         this.linkRuns();
         this.driven = this.findDriven(welds);
+    }
+
+    /** Everything that turns together with something, by its id or a mover's `moverNode`. */
+    rotorOf(id: string): ReadonlySet<string> {
+        return this.groups.of(id);
     }
 
     /** Whether a motor turns a part by what it meets, not through the shaft it's on. */
@@ -501,7 +507,7 @@ const TURNERS =
     /^(gears|pulleys|sprockets|customPulleys|wheels|rollerHardware|hubs)\//;
 
 const inputOf = (id: string) => `${id}>in`;
-const moverNode = (id: string) => `${id}>moves`;
+export const moverNode = (id: string) => `${id}>moves`;
 
 const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
     from: to,
@@ -511,9 +517,9 @@ const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
     ...(teeth && { teeth: [teeth[1], teeth[0]] })
 });
 
-function isGearbox({ model, entry: { entry } }: Part): boolean {
+export function isGearbox({ model, entry: { entry } }: Part): boolean {
     return (
-        (model.part ?? "").startsWith("blockPlanetaries/") ||
+        /^(blockPlanetaries|planetaries)\//.test(model.part ?? "") ||
         ("reduction" in entry && entry.reduction !== undefined)
     );
 }

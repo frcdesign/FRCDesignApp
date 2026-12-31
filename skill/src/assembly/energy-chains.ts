@@ -7,6 +7,7 @@ import {
     framesOf,
     type Held,
     lanesOf,
+    lanesOver,
     straightOf
 } from "./motion.ts";
 import { eachFile } from "./names.ts";
@@ -32,7 +33,8 @@ export interface LinkPart extends Part {
 
 export interface EnergyChainPlace {
     id: string;
-    ends: [Held, Held];
+    /** With any rounds it goes back over last. */
+    ends: readonly Held[];
     /** The connectors they're on. */
     from: string;
     to: string;
@@ -118,16 +120,18 @@ export function energyChainParts(
                 chain,
                 mm
             );
-            const ends = [chain.from, chain.to].map((reference) => {
+            const { from, to, over } = chain;
+            const ends = [from, to, ...[over ?? []].flat()].map((reference) => {
                 const held = heldAt(id, folder, reference);
                 if (held.length === 1) return held[0];
                 throw new PartsError(
                     `${id} is on ${reference}, which is ${held.length} places. Name one, like ${reference}#1`
                 );
-            }) as [Held, Held];
-            if (dot(ends[0].at.z, ends[1].at.z) < PARALLEL) {
+            });
+            const way = over ? -1 : 1;
+            if (way * dot(ends[0].at.z, ends[1].at.z) < PARALLEL) {
                 throw new PartsError(
-                    `${id} has to leave ${chain.from} and ${chain.to} the same way: turn one of those connectors, so their Z axes match`
+                    `${id} has to leave ${chain.from} and ${chain.to} ${over ? "opposite ways" : "the same way"}: turn one of those connectors, so their Z axes ${over ? "are opposite" : "match"}`
                 );
             }
             const link: Model = {
@@ -189,8 +193,17 @@ export function checkEnergyChains(
         const own = labelOf(id);
         const lanesIn = poses.map((pose) => {
             const position = positionIn(pose);
-            const [a, b] = ends.map((end) => framesOf(end, position)[0]);
-            return { pose, turned: dot(a.z, b.z), ...lanesOf(a, b) };
+            const [a, b, over, last] = ends.map(
+                (end) => framesOf(end, position)[0]
+            );
+            if (!over) {
+                const { ahead, apart } = lanesOf(a, b);
+                const needs = Math.abs(ahead);
+                return { pose, turned: dot(a.z, b.z), apart, needs };
+            }
+            const { apart, round, beyond } = lanesOver(a, b, over, last);
+            const needs = beyond - round + 2 * Math.max(round, 0);
+            return { pose, turned: -dot(a.z, b.z), apart, needs };
         });
         const where = (pose: string) => (pose === "start" ? "" : ` in ${pose}`);
         const inPose = (pose: string) => (pose === "start" ? {} : { pose });
@@ -217,10 +230,8 @@ export function checkEnergyChains(
             continue;
         }
         const straight = straightOf(path);
-        const furthest = lanesIn.reduce((a, b) =>
-            Math.abs(b.ahead) > Math.abs(a.ahead) ? b : a
-        );
-        const short = Math.abs(furthest.ahead) - straight;
+        const furthest = lanesIn.reduce((a, b) => (b.needs > a.needs ? b : a));
+        const short = furthest.needs - straight;
         if (short <= 0) continue;
         const more = Math.ceil(short / path.pitch);
         findings.push({

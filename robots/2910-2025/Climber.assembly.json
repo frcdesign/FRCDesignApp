@@ -1,0 +1,2813 @@
+{
+  "format": 1,
+  "name": "Climber",
+  "units": "in",
+  "kind": "mechanism",
+  "folders": {
+    "Drive": [
+      "Motor Pinion",
+      "Kraken X44",
+      "Right Drive Shaft",
+      "Left 30t Gear",
+      "Left Belt",
+      "Left Drive Shaft",
+      "Right 30t Gear",
+      "Right Belt",
+      "Left 15t Pulley",
+      "Right 15t Pulley"
+    ],
+    "Wheels": [
+      "Extension Spring",
+      "Swing Arm Cap",
+      "Right Swing Arm",
+      "Left Swing Arm",
+      "Right Climber Wheel",
+      "Left Climber Wheel",
+      "Left Shaft Collar",
+      "Right Shaft Collar",
+      "Left Wheel Hub",
+      "Right Wheel Hub",
+      "Right Wheel Shaft",
+      "Left Wheel Shaft"
+    ],
+    "Chain Clamp": [
+      "Chain Tensioner Bolt 1",
+      "Chain Tensioner 2",
+      "Chain Tensioner Bolt 2",
+      "Chain Tensioner 1",
+      "Right Chain Clamp Standoff",
+      "Left Chain Clamp Standoff",
+      "Chain Clamp Block"
+    ],
+    "Slides": [
+      "Slide Pad 3",
+      "Slide Pad 7",
+      "Slide Pad 1",
+      "Slide Pad 5",
+      "Slide Pad 8",
+      "Slide Pad 6",
+      "Slide Pad 4",
+      "Slide Pad 2"
+    ],
+    "Frame": [
+      "Bracket Tube",
+      "Front Bracket",
+      "Left Side Plate",
+      "Right Side Plate",
+      "Rear Bracket",
+      "Front Cross Standoff",
+      "Rear Cross Standoff"
+    ],
+    "Fasteners": [
+      "Button Head Screw 4",
+      "Locknut 1",
+      "Socket Head Screw 7",
+      "Locknut 2",
+      "Button Head Screw 9",
+      "Button Head Screw 6",
+      "Socket Head Screw 11",
+      "Button Head Screw 11",
+      "Socket Head Screw 9",
+      "Socket Head Screw 1",
+      "Button Head Screw 2",
+      "Socket Head Screw 10",
+      "Socket Head Screw 4",
+      "Socket Head Screw 5",
+      "Button Head Screw 7",
+      "Socket Head Screw 3",
+      "Socket Head Screw 2",
+      "Button Head Screw 5",
+      "Button Head Screw 10",
+      "Button Head Screw 8",
+      "Socket Head Screw 8",
+      "Button Head Screw 12",
+      "Button Head Screw 3",
+      "Socket Head Screw 6",
+      "Button Head Screw 1"
+    ],
+    "Spacers And Bearings": [
+      "Spacer 5",
+      "Threaded Spacer 1",
+      "Spacer 3",
+      "Left Hex Adapter 2",
+      "Right Hex Adapter 2",
+      "Bearing 9",
+      "Spacer 12",
+      "Bearing 8",
+      "Spacer 4",
+      "Bearing 5",
+      "Spacer 8",
+      "Spacer 15",
+      "Spacer 19",
+      "Spacer 7",
+      "Spacer 13",
+      "Left Bushing",
+      "Bearing 11",
+      "Bearing 7",
+      "Threaded Spacer 2",
+      "Spacer 18",
+      "Right Bushing",
+      "Bearing 2",
+      "Bearing 10",
+      "Bearing 6",
+      "Bearing 14",
+      "Spacer 21",
+      "Spacer 22",
+      "Bearing 15",
+      "Bearing 1",
+      "Right Hex Adapter 1",
+      "Bearing 12",
+      "Spacer 6",
+      "Spacer 17",
+      "Spacer 9",
+      "Bearing 16",
+      "Spacer 11",
+      "Bearing 13",
+      "Spacer 20",
+      "Spacer 16",
+      "Spacer 1",
+      "Spacer 2",
+      "Spacer 14",
+      "Spacer 10",
+      "Bearing 3",
+      "Left Hex Adapter 1",
+      "Bearing 4"
+    ]
+  },
+  "parts": {
+    "Bracket Tube": {
+      "step": "step/41-01-02.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Motor Pinion": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T9_STEEL_CD10"
+      },
+      "at": [
+        0.09273,
+        -1.08275,
+        6.87737
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202015
+      ],
+      "xAxis": [
+        0.68986899,
+        -0.24760009,
+        -0.68027566
+      ]
+    },
+    "Chain Tensioner Bolt 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_8_32"
+      },
+      "at": [
+        0,
+        1.03249,
+        -2.60337
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49988822,
+        0,
+        -0.86608993
+      ]
+    },
+    "Extension Spring": {
+      "step": "step/9654K114_Steel Extension Spring.step",
+      "color": "#cccccc",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Steel Extension Spring",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9654K114",
+        "url": "https://www.mcmaster.com/9654K114"
+      }
+    },
+    "Front Bracket": {
+      "step": "step/41-01-01.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Chain Tensioner 2": {
+      "step": "step/WCP-0051-001 Rev2.step",
+      "color": "#4c4c4c",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0.0,
+            5.893,
+            5.633
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Left Side Plate": {
+      "step": "step/41-01-21.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Side Plate": {
+      "step": "step/41-01-20.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Swing Arm Cap": {
+      "step": "step/41-01-04.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Swing Arm": {
+      "step": "step/41-01-16.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Chain Tensioner Bolt 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_8_32"
+      },
+      "at": [
+        0,
+        1.03249,
+        -2.00462
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49988822,
+        0,
+        -0.86608993
+      ]
+    },
+    "Rear Bracket": {
+      "step": "step/41-01-03.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Swing Arm": {
+      "step": "step/41-01-05.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Kraken X44": {
+      "part": "motors/krakenX44",
+      "at": [
+        0.0885,
+        -1.782,
+        7.1315
+      ],
+      "zAxis": [
+        0,
+        0.93969263,
+        -0.34202011
+      ],
+      "xAxis": [
+        0,
+        -0.34202011,
+        -0.93969263
+      ]
+    },
+    "Chain Tensioner 1": {
+      "step": "step/WCP-0051-001 Rev2_1.step",
+      "color": "#4c4c4c",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0.0,
+            4.21,
+            5.633
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Spacer 5": {
+      "step": "step/92510A565.step",
+      "color": "#eaeaea",
+      "at": [
+        1.98241,
+        32.33323,
+        15.7058
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A565",
+        "url": "https://www.mcmaster.com/92510A565"
+      }
+    },
+    "Button Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -1.1565,
+        2.68485,
+        1.87533
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.98479828,
+        0.17370187
+      ]
+    },
+    "Threaded Spacer 1": {
+      "step": "step/92510A745.step",
+      "color": "#eaeaea",
+      "at": [
+        3,
+        33.39429,
+        18.62103
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A745",
+        "url": "https://www.mcmaster.com/92510A745"
+      }
+    },
+    "Slide Pad 3": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        -27.55679,
+        -3.20759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Locknut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_8_32"
+      },
+      "at": [
+        0,
+        0.56639,
+        -2.00462
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86606425,
+        0,
+        -0.49993271
+      ]
+    },
+    "Spacer 3": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        -2.9375,
+        5.01699,
+        -32.11418
+      ],
+      "zAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Slide Pad 7": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        -31.68179,
+        -3.20759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Hex Adapter 2": {
+      "part": "shaftHardware/adapter",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        0.75,
+        0.4111,
+        7.13177
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ]
+    },
+    "Slide Pad 1": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.1875,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Hex Adapter 2": {
+      "part": "shaftHardware/adapter",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        -0.75,
+        0.4111,
+        7.13177
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ]
+    },
+    "Slide Pad 5": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.1875,
+        -31.68179,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Bearing 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        2.49997,
+        -0.47974,
+        9.48218
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        -0.33907699,
+        -0.93160638
+      ]
+    },
+    "Spacer 12": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -0.74164,
+        0.58719,
+        7.06737
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -3e-06,
+        0.34202014,
+        0.93969262
+      ]
+    },
+    "Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -0.75003,
+        1.52651,
+        6.72725
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        -0.33907699,
+        -0.93160638
+      ]
+    },
+    "Socket Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        0.77604,
+        -1.54672,
+        7.04625
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.86600377,
+        0.17102288,
+        0.46988151
+      ]
+    },
+    "Right Drive Shaft": {
+      "step": "step/41-01-07.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        -27.55796,
+        -0.45716
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 4": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        -2.9375,
+        5.01699,
+        -28.36418
+      ],
+      "zAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        2.49997,
+        2.02102,
+        8.56907
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        0.33907699,
+        0.93160638
+      ]
+    },
+    "Right Climber Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "ROUND_1_25_STRETCH",
+        "size": "D4_W1",
+        "durometer": "A45"
+      },
+      "at": [
+        -2.5,
+        1.57819,
+        8.7317
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        8e-06,
+        2.198e-05
+      ]
+    },
+    "Left Climber Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "ROUND_1_25_STRETCH",
+        "size": "D4_W1",
+        "durometer": "A45"
+      },
+      "at": [
+        2.5,
+        1.57819,
+        8.7317
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        8e-06,
+        2.198e-05
+      ]
+    },
+    "Spacer 8": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -2.49971,
+        2.12087,
+        8.5342
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -1,
+        -1.03e-06,
+        -2.82e-06
+      ]
+    },
+    "Spacer 15": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        2.50019,
+        -0.58064,
+        9.5178
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -0.50000411,
+        0.29619732,
+        0.81379545
+      ]
+    },
+    "Front Cross Standoff": {
+      "step": "step/41-01-15.step",
+      "color": "#4d4a43",
+      "at": [
+        -0.00025,
+        22.92895,
+        -17.01304
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 30t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        0.75,
+        -0.64512,
+        7.5162
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.86602494,
+        0.17101035,
+        0.46984707
+      ]
+    },
+    "Right Chain Clamp Standoff": {
+      "step": "step/41-01-14.step",
+      "color": "#4d4a43",
+      "at": [
+        -1.6575,
+        22.62045,
+        -18.72061
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Spacer 19": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0.01699,
+        -28.36418
+      ],
+      "zAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Locknut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_8_32"
+      },
+      "at": [
+        0,
+        0.56639,
+        -2.60337
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.86606425,
+        0,
+        -0.49993271
+      ]
+    },
+    "Button Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        2.49975,
+        -0.87398,
+        9.62408
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.86599576,
+        0.17102763,
+        0.46989456
+      ]
+    },
+    "Spacer 7": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        2.50029,
+        2.12087,
+        8.5342
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -1,
+        -1.03e-06,
+        -2.82e-06
+      ]
+    },
+    "Spacer 13": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        0.75019,
+        -0.35251,
+        7.40935
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.50000411,
+        -0.29619732,
+        -0.81379545
+      ]
+    },
+    "Button Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        -0.99146,
+        2.85764,
+        7.45338
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.86599094,
+        -0.17103049,
+        -0.4699024
+      ]
+    },
+    "Left Bushing": {
+      "step": "step/7634N16.step",
+      "color": "#eab97d",
+      "at": [
+        0,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "7634N16",
+        "url": "https://www.mcmaster.com/7634N16"
+      }
+    },
+    "Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        0.74997,
+        -1.28786,
+        7.74869
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        0.33907699,
+        0.93160638
+      ]
+    },
+    "Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        0.74997,
+        1.52651,
+        6.72725
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        -0.33907699,
+        -0.93160638
+      ]
+    },
+    "Left Belt": {
+      "step": "step/58T 5M 15mm Wide Belt.step",
+      "color": "#333333",
+      "buy": {
+        "name": "58T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "at": [
+        0,
+        16.59467,
+        -16.52741
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Drive Shaft": {
+      "step": "step/41-01-07.step",
+      "color": "#4d4a43",
+      "at": [
+        1.5,
+        -27.55796,
+        -0.45716
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Socket Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_3_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -1.75,
+        -2.31664,
+        -1.87372
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.98479538,
+        0.17371832
+      ]
+    },
+    "Threaded Spacer 2": {
+      "step": "step/92510A745.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A745",
+        "url": "https://www.mcmaster.com/92510A745"
+      }
+    },
+    "Right 30t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        -0.75,
+        -0.64512,
+        7.5162
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.86602494,
+        0.17101035,
+        0.46984707
+      ]
+    },
+    "Spacer 18": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -0.74981,
+        -1.17264,
+        7.70856
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -0.50000411,
+        0.29619732,
+        0.81379545
+      ]
+    },
+    "Right Bushing": {
+      "step": "step/7634N16.step",
+      "color": "#eab97d",
+      "at": [
+        -3.48454,
+        -27.54188,
+        -0.41663
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.99968703,
+        0.00855629,
+        0.02350822
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "7634N16",
+        "url": "https://www.mcmaster.com/7634N16"
+      }
+    },
+    "Button Head Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        1.1565,
+        -2.31506,
+        1.87558
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.64274584,
+        -0.76607949
+      ]
+    },
+    "Socket Head Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        0.43229,
+        -1.75036,
+        6.48676
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.86600377,
+        0.17102288,
+        0.46988151
+      ]
+    },
+    "Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -1.4375,
+        2.68367,
+        -1.87393
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.17356345,
+        -0.98482269
+      ]
+    },
+    "Socket Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_3_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -1.75,
+        2.68336,
+        -1.87372
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.98479538,
+        0.17371832
+      ]
+    },
+    "Button Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        -1.50025,
+        3.38817,
+        8.911
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.86599094,
+        -0.17103049,
+        -0.4699024
+      ]
+    },
+    "Bearing 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -2.50003,
+        -0.47974,
+        9.48218
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        -0.33907699,
+        -0.93160638
+      ]
+    },
+    "Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -2.50003,
+        2.02102,
+        8.56907
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        0.33907699,
+        0.93160638
+      ]
+    },
+    "Slide Pad 8": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        -31.68179,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Bearing 14": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -1.437,
+        -2.31633,
+        -1.87393
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.17356345,
+        -0.98482269
+      ]
+    },
+    "Socket Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -0.25521,
+        -1.75036,
+        6.48676
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.86600377,
+        0.17102288,
+        0.46988151
+      ]
+    },
+    "Socket Head Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_8_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        0,
+        -0.40814,
+        -2.00462
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.50005742,
+        0,
+        -0.86599225
+      ]
+    },
+    "Spacer 21": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        -2.9375,
+        0.01699,
+        -28.36418
+      ],
+      "zAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Spacer 22": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        0.0005,
+        -23.54225,
+        -23.53932
+      ],
+      "zAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Socket Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_8_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        0,
+        -0.40814,
+        -2.60337
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.50005742,
+        0,
+        -0.86599225
+      ]
+    },
+    "Bearing 15": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -1.4375,
+        -2.31633,
+        1.87607
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.17356345,
+        -0.98482269
+      ]
+    },
+    "Right Belt": {
+      "step": "step/58T 5M 15mm Wide Belt.step",
+      "color": "#333333",
+      "buy": {
+        "name": "58T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "at": [
+        15.82649,
+        21.57347,
+        -2.84827
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.08341641,
+        0.34082813,
+        0.93641758
+      ]
+    },
+    "Button Head Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        2.49975,
+        2.41409,
+        8.42759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.86599576,
+        -0.17102763,
+        -0.46989456
+      ]
+    },
+    "Left Shaft Collar": {
+      "part": "shaftHardware/collar",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        0.74591,
+        -0.99656,
+        7.64412
+      ],
+      "zAxis": [
+        2e-07,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        -5.08e-06,
+        -1.456e-05
+      ]
+    },
+    "Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        1.156,
+        2.68367,
+        -1.87393
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.17356345,
+        -0.98482269
+      ]
+    },
+    "Right Hex Adapter 1": {
+      "part": "shaftHardware/adapter",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        -0.75,
+        -0.05875,
+        7.30278
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ]
+    },
+    "Bearing 12": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -0.75003,
+        -1.28786,
+        7.74869
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.1309059,
+        0.33907699,
+        0.93160638
+      ]
+    },
+    "Right Shaft Collar": {
+      "part": "shaftHardware/collar",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        -0.75409,
+        -0.99656,
+        7.64412
+      ],
+      "zAxis": [
+        2e-07,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        -5.08e-06,
+        -1.456e-05
+      ]
+    },
+    "Socket Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_3125"
+      },
+      "at": [
+        1.32493,
+        2.31265,
+        7.16942
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.87824512,
+        0.16355771,
+        0.4493711
+      ]
+    },
+    "Left Wheel Hub": {
+      "step": "step/41-02-01.step",
+      "color": "#4b4b4b",
+      "at": [
+        2.5,
+        1.04961,
+        8.92409
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 6": {
+      "step": "step/92510A565.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A565",
+        "url": "https://www.mcmaster.com/92510A565"
+      }
+    },
+    "Spacer 17": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        0.75019,
+        -1.17264,
+        7.70856
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -0.50000411,
+        0.29619732,
+        0.81379545
+      ]
+    },
+    "Left Chain Clamp Standoff": {
+      "step": "step/41-01-14.step",
+      "color": "#4d4a43",
+      "at": [
+        1.6575,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 9": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_3_8_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.875 in",
+        "color": "404040"
+      },
+      "at": [
+        0.75016,
+        0.6461,
+        7.04649
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.4999966,
+        -0.2961988,
+        -0.81379953
+      ]
+    },
+    "Bearing 16": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        1.4375,
+        -2.31643,
+        1.87577
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.76598914,
+        0.64285351
+      ]
+    },
+    "Socket Head Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_3125"
+      },
+      "at": [
+        -1.32493,
+        2.31265,
+        7.16942
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.85322659,
+        0.17837732,
+        0.49008766
+      ]
+    },
+    "Right Wheel Hub": {
+      "step": "step/41-02-01.step",
+      "color": "#4b4b4b",
+      "at": [
+        -2.5,
+        1.04961,
+        8.92409
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left 15t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T15_ALUMINUM",
+        "width": "MM_15"
+      },
+      "at": [
+        0.75026,
+        0.1174,
+        7.23853
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.50000388,
+        0.29619737,
+        0.81379558
+      ]
+    },
+    "Button Head Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        0.99095,
+        2.85764,
+        7.45338
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.86599094,
+        -0.17103049,
+        -0.4699024
+      ]
+    },
+    "Spacer 11": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        0.75836,
+        0.58719,
+        7.06737
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -3e-06,
+        0.34202014,
+        0.93969262
+      ]
+    },
+    "Bearing 13": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        1.1565,
+        -2.31633,
+        -1.87393
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.17356345,
+        -0.98482269
+      ]
+    },
+    "Slide Pad 6": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.1875,
+        -31.68179,
+        -3.20759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 20": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        0.01699,
+        -32.11418
+      ],
+      "zAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Slide Pad 4": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        0,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 16": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -2.49981,
+        -0.58064,
+        9.5178
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        -0.50000411,
+        0.29619732,
+        0.81379545
+      ]
+    },
+    "Rear Cross Standoff": {
+      "step": "step/41-01-15.step",
+      "color": "#4d4a43",
+      "at": [
+        0.00025,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Spacer 1": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        2.9375,
+        23.90904,
+        23.54132
+      ],
+      "zAxis": [
+        0,
+        -0.34202014,
+        -0.93969262
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Spacer 2": {
+      "step": "step/92510A398.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.01699,
+        -32.11418
+      ],
+      "zAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A398",
+        "url": "https://www.mcmaster.com/92510A398"
+      }
+    },
+    "Button Head Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -2.50025,
+        -0.87398,
+        9.62408
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.86599576,
+        0.17102763,
+        0.46989456
+      ]
+    },
+    "Right 15t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T15_ALUMINUM",
+        "width": "MM_15"
+      },
+      "at": [
+        -0.74974,
+        0.1174,
+        7.23853
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0.50000388,
+        0.29619737,
+        0.81379558
+      ]
+    },
+    "Spacer 14": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -0.74981,
+        -0.35251,
+        7.40935
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.50000411,
+        -0.29619732,
+        -0.81379545
+      ]
+    },
+    "Spacer 10": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_3_8_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.875 in",
+        "color": "404040"
+      },
+      "at": [
+        -0.74984,
+        0.6461,
+        7.04649
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.4999966,
+        -0.2961988,
+        -0.81379953
+      ]
+    },
+    "Button Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -2.50025,
+        2.41409,
+        8.42759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.86599576,
+        -0.17102763,
+        -0.46989456
+      ]
+    },
+    "Right Wheel Shaft": {
+      "step": "step/41-01-06.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Socket Head Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -0.59896,
+        -1.54672,
+        7.04625
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -0.86600377,
+        0.17102288,
+        0.46988151
+      ]
+    },
+    "Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        -1.4375,
+        2.68367,
+        1.87607
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.17356345,
+        -0.98482269
+      ]
+    },
+    "Left Hex Adapter 1": {
+      "part": "shaftHardware/adapter",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_3_8"
+      },
+      "at": [
+        0.75,
+        -0.05875,
+        7.30278
+      ],
+      "zAxis": [
+        0,
+        -0.93969262,
+        0.34202014
+      ],
+      "xAxis": [
+        0,
+        0.34202014,
+        0.93969262
+      ]
+    },
+    "Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
+      "at": [
+        1.4375,
+        2.68357,
+        1.87577
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.76598914,
+        0.64285351
+      ]
+    },
+    "Left Wheel Shaft": {
+      "step": "step/41-01-06.step",
+      "color": "#4d4a43",
+      "at": [
+        5,
+        -27.55679,
+        -0.45759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Slide Pad 2": {
+      "step": "step/41-01-19.step",
+      "color": "#4d4d4d",
+      "at": [
+        3.1875,
+        -27.55679,
+        -3.20759
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Head Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -1.1565,
+        -2.31515,
+        1.87533
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.98479828,
+        0.17370187
+      ]
+    },
+    "Button Head Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        1.1565,
+        2.68494,
+        1.87558
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.64274584,
+        -0.76607949
+      ]
+    },
+    "Socket Head Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_3_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -1.75,
+        0.18336,
+        -2.30372
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.98479538,
+        0.17371832
+      ]
+    },
+    "Button Head Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1"
+      },
+      "at": [
+        1.49975,
+        3.38817,
+        8.911
+      ],
+      "zAxis": [
+        0,
+        0.93969262,
+        -0.34202014
+      ],
+      "xAxis": [
+        0.86599094,
+        -0.17103049,
+        -0.4699024
+      ]
+    },
+    "Chain Clamp Block": {
+      "step": "step/41-01-13.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        5.36,
+        -7.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    }
+  }
+}

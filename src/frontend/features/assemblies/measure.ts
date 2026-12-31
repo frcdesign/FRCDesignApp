@@ -16,32 +16,6 @@ const MOST_BEND = Math.PI / 5;
 /** The most pieces a circle's drawn in. */
 const MOST_PIECES = 500;
 
-/**
- * What someone means by a point on a part: the middle of a hole whose edge it's by, or else that edge's nearest corner or
- * point. `edges` are the part's, two points each, and `reach` is how close counts.
- */
-export function measuredAt(
-    point: Vec3,
-    edges: ArrayLike<number>,
-    reach: number
-): Vec3 {
-    const nearest = nearestPiece(point, edges, reach);
-    if (!nearest) return point;
-    const circle = circleOf(edges, nearest.piece);
-    if (circle) return circle.middle;
-    const corner = [
-        start(edges, nearest.piece),
-        end(edges, nearest.piece)
-    ].reduce((a, b) => (apart(point, b) < apart(point, a) ? b : a));
-    return apart(point, corner) <= reach ? corner : nearest.at;
-}
-
-/** How far apart two points are, and along each axis. */
-export function lengthsBetween(a: Vec3, b: Vec3) {
-    const [x, y, z] = sub(b, a).map(Math.abs);
-    return { straight: apart(a, b), x, y, z };
-}
-
 /** The piece of an edge that's closest to a point, within `reach`. */
 export function nearestPiece(
     point: Vec3,
@@ -50,12 +24,28 @@ export function nearestPiece(
 ): { at: Vec3; piece: number } | undefined {
     let nearest: { at: Vec3; piece: number; away: number } | undefined;
     for (let piece = 0; piece * 6 < edges.length; piece++) {
+        if (isBeyond(edges, piece * 6, point, nearest?.away ?? reach)) continue;
         const at = closest(point, start(edges, piece), end(edges, piece));
         const away = apart(point, at);
         if (away > reach || (nearest && away >= nearest.away)) continue;
         nearest = { at, piece, away };
     }
     return nearest;
+}
+
+/** Whether a piece is further than `reach` from a point along any axis. */
+function isBeyond(
+    edges: ArrayLike<number>,
+    i: number,
+    point: Vec3,
+    reach: number
+): boolean {
+    for (let axis = 0; axis < 3; axis++) {
+        const a = edges[i + axis] - point[axis];
+        const b = edges[i + 3 + axis] - point[axis];
+        if ((a > reach && b > reach) || (a < -reach && b < -reach)) return true;
+    }
+    return false;
 }
 
 export interface Circle {
@@ -119,7 +109,7 @@ function nextPiece(
 ): [Vec3, Vec3] | undefined {
     let next: [Vec3, Vec3] | undefined;
     let straightest = Math.cos(mostTurn);
-    for (let piece = 0; piece * 6 < edges.length; piece++) {
+    for (const piece of endingNear(edges, to)) {
         const ends = [start(edges, piece), end(edges, piece)];
         const near = ends.findIndex((each) => apart(each, to) < SAME);
         if (near < 0) continue;
@@ -132,6 +122,40 @@ function nextPiece(
         next = [to, far];
     }
     return next;
+}
+
+/** Wider than two ends of one edge are apart, in meters. */
+const CELL = 1e-4;
+const cellOf = (point: number[]) =>
+    point.map((each) => Math.floor(each / CELL)).join();
+const endsByCell = new WeakMap<object, Map<string, number[]>>();
+
+/** The pieces with an end by a point, in order, and maybe some others. */
+function endingNear(edges: ArrayLike<number>, point: Vec3): number[] {
+    let cells = endsByCell.get(edges);
+    if (!cells) {
+        cells = new Map();
+        for (let piece = 0; piece * 6 < edges.length; piece++) {
+            for (const each of [start(edges, piece), end(edges, piece)]) {
+                const cell = cellOf(each);
+                const there = cells.get(cell);
+                if (!there) cells.set(cell, [piece]);
+                else if (there.at(-1) !== piece) there.push(piece);
+            }
+        }
+        endsByCell.set(edges, cells);
+    }
+    const found = new Set<number>();
+    // The other end can be just across a side of the cell
+    for (const x of [-SAME, SAME]) {
+        for (const y of [-SAME, SAME]) {
+            for (const z of [-SAME, SAME]) {
+                const near = cellOf([point[0] + x, point[1] + y, point[2] + z]);
+                cells.get(near)?.forEach((piece) => found.add(piece));
+            }
+        }
+    }
+    return [...found].sort((a, b) => a - b);
 }
 
 function closest(point: Vec3, a: Vec3, b: Vec3): Vec3 {

@@ -65,8 +65,8 @@
         0.83561803
       ]
     },
-    "Left Sprocket Spacer": {
-      "step": "step/Sprocket Spacer.step",
+    "Left VersaKey Spacer": {
+      "step": "step/VersaKey Spacer.step",
       "color": "#e6e6e6",
       "at": [
         0.0625,
@@ -146,8 +146,8 @@
         -0.83561803
       ]
     },
-    "Right Sprocket Spacer": {
-      "step": "step/Sprocket Spacer.step",
+    "Right VersaKey Spacer": {
+      "step": "step/VersaKey Spacer.step",
       "color": "#e6e6e6",
       "at": [
         -0.1125,

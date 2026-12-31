@@ -9,6 +9,7 @@ import {
 import {
     type ReactNode,
     type Ref,
+    use,
     useEffect,
     useImperativeHandle,
     useRef,
@@ -34,6 +35,8 @@ import {
 } from "../assembly-stage";
 import type { Screenshot } from "../drawing";
 import type { GuidesShown } from "../guides";
+import { HoverContext, useHover } from "../hovering";
+import { useDetail } from "../use-detail";
 import styles from "./assembly-viewer.module.css";
 
 export interface CanvasHandle {
@@ -49,9 +52,11 @@ export interface CanvasHandle {
     capture: () => Screenshot | undefined;
     /** How far each driver is right now, by its id. */
     moved: () => Moved | undefined;
+    /** Puts it somewhere at once, until it's given nothing. */
+    slideTo: (moved: Moved | undefined) => void;
 }
 
-interface AssemblyCanvasProps extends StageActions {
+interface AssemblyCanvasProps extends Omit<StageActions, "onHover"> {
     scene: AssemblyScene;
     /** Its packs, if its meshes come apart from it. */
     packs?: Packs;
@@ -74,7 +79,9 @@ interface AssemblyCanvasProps extends StageActions {
 export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
     const { onPick, onDoubleTap, onMenu, onMove, onMeasure, onTag } = props;
+    const { onPlaced } = props;
     const { ruler, tags, pins, onPin, onPinMenu, ref } = props;
+    const [detail] = useDetail();
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
     const boxRef = useRef<HTMLDivElement>(null);
@@ -84,12 +91,17 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         onMenu,
         onMove,
         onMeasure,
-        onTag
+        onTag,
+        onPlaced
     });
     const stageRef = useRef<AssemblyStage | undefined>(undefined);
     const readoutRef = useRef<HTMLDivElement>(null);
     const pinsRef = useRef(new Map<string, HTMLElement>());
     const [isDrawable] = useState(hasWebGL);
+    const hovering = use(HoverContext)?.hovering;
+    const hover = useHover();
+    /** What the stage last found under the pointer. */
+    const underRef = useRef<ReadonlySet<string>>(new Set());
 
     useEffect(() => {
         actionsRef.current = {
@@ -98,7 +110,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             onMenu,
             onMove,
             onMeasure,
-            onTag
+            onTag,
+            onPlaced
         };
     });
 
@@ -123,6 +136,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 hover: colors.blue[5],
                 selected: colors.blue[5],
                 handle: colors.yellow[6],
+                hovered: colors.orange[5],
                 x: colors.red[6],
                 y: colors.green[6],
                 z: colors.blue[6],
@@ -133,8 +147,17 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 onDoubleTap: (id, at) => actionsRef.current.onDoubleTap(id, at),
                 onMenu: (id) => actionsRef.current.onMenu(id),
                 onMove: (moved) => actionsRef.current.onMove(moved),
-                onMeasure: (at) => actionsRef.current.onMeasure?.(at),
-                onTag: (tag) => actionsRef.current.onTag?.(tag)
+                onMeasure: (measured) =>
+                    actionsRef.current.onMeasure?.(measured),
+                onTag: (tag) => actionsRef.current.onTag?.(tag),
+                onHover: (id) => {
+                    // React has said what was entered before this says it was left
+                    hovering?.leave(underRef.current);
+                    if (!id) return;
+                    underRef.current = new Set([id]);
+                    hovering?.enter(underRef.current);
+                },
+                onPlaced: (moved) => actionsRef.current.onPlaced?.(moved)
             }
         );
         stage.setReadout(readoutRef.current ?? undefined);
@@ -143,8 +166,13 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             stageRef.current = undefined;
             stage.dispose();
         };
-    }, [colors, isDark, isDrawable]);
+    }, [colors, isDark, isDrawable, hovering]);
 
+    // First, so that nothing is built twice
+    useEffect(
+        () => stageRef.current?.setDetail(detail),
+        [detail, colors, isDark]
+    );
     // Again for a new stage, which has nothing on it
     useEffect(() => stageRef.current?.load(scene), [scene, colors, isDark]);
     useEffect(() => {
@@ -154,6 +182,12 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         () => stageRef.current?.show(shown),
         [shown, scene, colors, isDark]
     );
+    useEffect(() => {
+        if (!hovering) return;
+        const highlight = () => stageRef.current?.highlight(hovering.get());
+        highlight();
+        return hovering.subscribe(highlight);
+    }, [hovering, scene, colors, isDark]);
     useEffect(() => stageRef.current?.setMouse(mouse), [mouse, colors, isDark]);
     useEffect(
         () => stageRef.current?.showGuides(guides),
@@ -182,7 +216,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         lookFrom: (view, covered) => stageRef.current?.lookFrom(view, covered),
         capture: () =>
             stageRef.current?.capture(isDark ? colors.dark[7] : "white"),
-        moved: () => stageRef.current?.moved()
+        moved: () => stageRef.current?.moved(),
+        slideTo: (moved) => stageRef.current?.slideTo(moved)
     }));
 
     return (
@@ -194,7 +229,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     </Text>
                 </Center>
             )}
-            {pins.map(({ key, content, color }) => (
+            {pins.map(({ key, content, color, part }) => (
                 <ActionIcon
                     key={key}
                     ref={(element) => {
@@ -208,6 +243,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     className={styles.pin}
                     onClick={() => onPin?.(key)}
                     onContextMenu={() => onPinMenu?.(key)}
+                    {...hover([part])}
                 >
                     {content}
                 </ActionIcon>

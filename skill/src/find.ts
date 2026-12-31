@@ -74,13 +74,13 @@ function matches(terms: ReadonlySet<string>, sought: string): number {
     return 0;
 }
 
-interface Indexed {
+export interface Indexed {
     terms: ReadonlySet<string>;
     numbers: ReadonlySet<string>;
 }
 
 /** How well a word matches; 0 when it doesn't. */
-function score(indexed: Indexed, word: string): number {
+export function score(indexed: Indexed, word: string): number {
     if (indexed.numbers.has(word.toLowerCase())) return 10;
     const sought = pieces(word);
     if (!sought.length) return 1;
@@ -93,6 +93,24 @@ function score(indexed: Indexed, word: string): number {
         total += best;
     }
     return total / sought.length;
+}
+
+/** Each configuration of a program's parts, with what it's found by. */
+export function indexAll(
+    library: PartLibrary,
+    program: LibraryPart["program"]
+): { part: string; record: PartRecord; indexed: Indexed }[] {
+    return Object.entries(library.parts)
+        .filter(([, entry]) => entry.program === program)
+        .flatMap(([part, entry]) => {
+            const { studio } = findPart(library, part);
+            const optionNames = optionNamesOf(studio);
+            return entry.records.map((record) => ({
+                part,
+                record,
+                indexed: index(entry, studio.tabName, record, optionNames)
+            }));
+        });
 }
 
 /** The parts every word of `query` describes, best first. */
@@ -113,14 +131,7 @@ export function find(
     for (const [id, entry] of Object.entries(library.parts)) {
         if (entry.program !== options.program) continue;
         const { studio } = findPart(library, id);
-        const optionNames = new Map(
-            studio.inputs.flatMap((input) =>
-                input.options.map((option) => [
-                    `${input.id}=${option.id}`,
-                    option.name
-                ])
-            )
-        );
+        const optionNames = optionNamesOf(studio);
         // A part with no records is found by its name and any of its options
         const isListed = entry.records.length > 0;
         const records: PartRecord[] = isListed
@@ -191,6 +202,19 @@ export function find(
             offers: each.offers
         }))
     };
+}
+
+function optionNamesOf({
+    inputs
+}: ReturnType<typeof findPart>["studio"]): Map<string, string> {
+    return new Map(
+        inputs.flatMap((input) =>
+            input.options.map((option): [string, string] => [
+                `${input.id}=${option.id}`,
+                option.name
+            ])
+        )
+    );
 }
 
 function isVendor(record: PartRecord, vendor: string | undefined): boolean {

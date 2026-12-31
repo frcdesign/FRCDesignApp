@@ -14,10 +14,13 @@ import {
     DotsThreeIcon,
     EyeIcon,
     EyeSlashIcon,
+    PauseIcon,
+    PlayIcon,
     SelectionForegroundIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
+import type { TaggedGeometry } from "../../../../../skill/src/assembly/comment.ts";
 import type {
     AssemblyScene,
     SceneAssembly,
@@ -32,7 +35,11 @@ import {
 import { m } from "../../../paraglide/messages";
 import { assembliesAround, partsInside } from "../assemblies-around";
 import { categoryName } from "../category-name";
+import { formatAmount } from "../format-amount";
 import { formatMass } from "../format-mass";
+import { formatLength } from "../format-length";
+import { useHover } from "../hovering";
+import { gearingOf, travelOf } from "../running";
 import { ViewerWindow } from "./viewer-window";
 
 /** The most kinds of part named one by one. */
@@ -42,6 +49,8 @@ interface PartDetailsProps {
     scene: AssemblyScene;
     /** At least one. */
     picked: ScenePart[];
+    /** Edges and faces of theirs that are picked. */
+    tagged: readonly TaggedGeometry[];
     onPickAssembly: (assembly: SceneAssembly) => void;
     isHidden: boolean;
     onHide: () => void;
@@ -49,6 +58,9 @@ interface PartDetailsProps {
     onIsolate: () => void;
     /** None where comments can't be kept. */
     onComment?: () => void;
+    /** Whether it's being moved as far as it goes. */
+    isTraveling: boolean;
+    onTravel: (isTraveling: boolean) => void;
     /** Everything else that can be done with them. */
     menuItems: ReactNode;
     onClose: () => void;
@@ -56,8 +68,19 @@ interface PartDetailsProps {
 
 /** What's picked, one kind of part or several, and what can be done with it. */
 export function PartDetails(props: PartDetailsProps): ReactNode {
-    const { scene, picked, isHidden, onHide, onIsolate } = props;
+    const { scene, picked, tagged, isHidden, onHide, onIsolate } = props;
     const { onComment, menuItems, onPickAssembly, onClose } = props;
+    const hover = useHover();
+    const diameters = tagged.flatMap(({ radius }) =>
+        radius === undefined
+            ? []
+            : [
+                  m.assemblyViewerDiameter({
+                      length: formatLength(2 * radius, scene.units)
+                  })
+              ]
+    );
+    const { isTraveling, onTravel } = props;
     const names = [...new Set(picked.map(({ entry }) => entry))];
     const [first] = picked;
     const around = assembliesAround(
@@ -149,6 +172,7 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
                                     component="button"
                                     inherit
                                     onClick={() => onPickAssembly(assembly)}
+                                    {...hover([assembly.id])}
                                 >
                                     {labelOf(assembly.id)}
                                 </Anchor>
@@ -164,7 +188,20 @@ export function PartDetails(props: PartDetailsProps): ReactNode {
             onClose={onClose}
             canSwipe
         >
+            {diameters.length > 0 && (
+                <Text px="sm" pb="sm">
+                    {diameters.join(" · ")}
+                </Text>
+            )}
             {names.length === 1 && <PartFacts scene={scene} part={first} />}
+            {picked.length === 1 && (
+                <PartMotion
+                    scene={scene}
+                    part={first}
+                    isTraveling={isTraveling}
+                    onTravel={onTravel}
+                />
+            )}
         </ViewerWindow>
     );
 }
@@ -194,6 +231,53 @@ function PartFacts(props: PartFactsProps): ReactNode {
                 )}
                 <Text inherit>{facts.join(" · ")}</Text>
             </Group>
+        </Stack>
+    );
+}
+
+interface PartMotionProps {
+    scene: AssemblyScene;
+    part: ScenePart;
+    isTraveling: boolean;
+    onTravel: (isTraveling: boolean) => void;
+}
+
+/** How fast it turns for its motor, and how far it can go. */
+function PartMotion(props: PartMotionProps): ReactNode {
+    const { scene, part, isTraveling, onTravel } = props;
+    const ratio = gearingOf(scene, part);
+    const travel = travelOf(scene, part.id);
+    if (!ratio && !travel) return undefined;
+    const [from, to] = travel?.range ?? [0, 0];
+    const far = travel && formatAmount(to - from, travel);
+    const TravelIcon = isTraveling ? PauseIcon : PlayIcon;
+    return (
+        <Stack gap={2} px="sm" pb="sm" fz="sm">
+            {ratio && <Text inherit>{m.assemblyViewerGeared({ ratio })}</Text>}
+            {travel && far && (
+                <Group gap="xs">
+                    <Text inherit>
+                        {travel.type === "slide"
+                            ? m.assemblyViewerSlides({ distance: far })
+                            : m.assemblyViewerTurns({ angle: far })}
+                    </Text>
+                    <Tooltip
+                        label={
+                            isTraveling
+                                ? m.assemblyViewerPause()
+                                : m.assemblyViewerPlay()
+                        }
+                    >
+                        <ActionIcon
+                            variant="subtle"
+                            color={StatusColor.NEUTRAL}
+                            onClick={() => onTravel(!isTraveling)}
+                        >
+                            <TravelIcon size={IconSize.SMALL} />
+                        </ActionIcon>
+                    </Tooltip>
+                </Group>
+            )}
         </Stack>
     );
 }

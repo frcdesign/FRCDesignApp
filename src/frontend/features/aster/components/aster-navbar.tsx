@@ -1,38 +1,34 @@
-import { ActionIcon, Anchor, Button, Group, Menu, Text } from "@mantine/core";
+import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import {
     ArrowLeftIcon,
     ClockCounterClockwiseIcon,
-    DotsThreeIcon,
-    GearIcon,
     GitBranchIcon,
-    type Icon,
     LightbulbIcon,
-    MoonIcon,
     ShareNetworkIcon,
     SignInIcon,
-    SparkleIcon,
-    SunIcon,
-    UsersThreeIcon
+    SparkleIcon
 } from "@phosphor-icons/react";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import type { OpenedProposal } from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
+import { NavbarMenu } from "../../../components/navbar-menu";
+import {
+    type NavbarAction,
+    useSettingsActions
+} from "../../../components/settings-actions";
 import { useIsNarrow } from "../../../lib/layout";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import styles from "../../../lib/styles.module.css";
-import { useThemeToggle } from "../../../lib/theme-toggle";
 import { m } from "../../../paraglide/messages";
-import { useIsIdentified, useNeedsIdentity } from "../../auth/access-level";
+import { useNeedsIdentity } from "../../auth/access-level";
 import { SignInButton } from "../../accounts/components/sign-in-button";
 import { useSignIn } from "../../accounts/use-sign-in";
 import { openAiSetup } from "../../agents/open-ai-setup";
 import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
-import { openSettingsMenu } from "../../settings/open-settings-menu";
-import { openTeamPanel } from "../../teams/open-team-panel";
-import { robotTeamLabel } from "../record-values";
+import { robotTeamLine } from "../record-values";
 import {
     openMethods,
     openProposals,
@@ -98,7 +94,7 @@ function RobotName(props: RobotProps): ReactNode {
                 <Text span inherit c={StatusColor.DIMMED}>
                     {" "}
                     {design.isExample
-                        ? (robotTeamLabel(design.team, design.record) ??
+                        ? (robotTeamLine(design.team, design.record) ??
                           m.asterExample())
                         : design.team && teamLabel(design.team)}
                 </Text>
@@ -145,12 +141,6 @@ function ProposalName(props: ProposalNameProps): ReactNode {
             {` / ${name}`}
         </Text>
     );
-}
-
-interface NavbarAction {
-    label: string;
-    icon: Icon;
-    onClick: () => void;
 }
 
 /** What the caller can open about a robot. */
@@ -226,8 +216,7 @@ function RobotMenu(props: RobotProps): ReactNode {
     const { link } = useSearch({ strict: false });
     const { data: design } = useDesignQuery(designId, link);
     const robotActions = useRobotActions(designId);
-    const themeToggle = useThemeToggle();
-    const isIdentified = useIsIdentified();
+    const settingsActions = useSettingsActions();
     const needsIdentity = useNeedsIdentity();
     const signIn = useSignIn();
     const aiStatus = useAiStatus();
@@ -250,47 +239,7 @@ function RobotMenu(props: RobotProps): ReactNode {
                   }
               ]
             : []),
-        {
-            label: themeToggle.label,
-            icon: themeToggle.isDark ? SunIcon : MoonIcon,
-            onClick: themeToggle.onClick
-        },
-        ...(isIdentified
-            ? [
-                  {
-                      label: m.teamButton(),
-                      icon: UsersThreeIcon,
-                      onClick: () => openTeamPanel()
-                  }
-              ]
-            : []),
-        {
-            label: m.navbarSettings(),
-            icon: GearIcon,
-            onClick: () => openSettingsMenu()
-        }
+        ...settingsActions
     ];
-    const itemOf = ({ label, icon: ItemIcon, onClick }: NavbarAction) => (
-        <Menu.Item
-            key={label}
-            leftSection={<ItemIcon size={IconSize.SMALL} />}
-            onClick={onClick}
-        >
-            {label}
-        </Menu.Item>
-    );
-    return (
-        <Menu position="bottom-end" width={200}>
-            <Menu.Target>
-                <ActionIcon title={m.asterMenu()} my="auto" size="input-sm">
-                    <DotsThreeIcon size={IconSize.CONTROL} />
-                </ActionIcon>
-            </Menu.Target>
-            <Menu.Dropdown>
-                {robotActions.map(itemOf)}
-                {robotActions.length > 0 && <Menu.Divider />}
-                {appActions.map(itemOf)}
-            </Menu.Dropdown>
-        </Menu>
-    );
+    return <NavbarMenu groups={[robotActions, appActions]} />;
 }

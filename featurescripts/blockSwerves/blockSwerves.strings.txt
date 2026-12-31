@@ -19,6 +19,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Drive powerpole board
     Steer motor:
         | Kraken X60
@@ -33,6 +34,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer powerpole board
     L plate:
         | Below frame
@@ -43,6 +45,7 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
+    Wheel angle
 
 Block MK4n
 ==========
@@ -64,6 +67,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Drive powerpole board
     Steer motor:
         | Kraken X60
@@ -78,6 +82,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer powerpole board
     L plate:
         | Below frame
@@ -88,6 +93,7 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
+    Wheel angle
 
 Block MK4c
 ==========
@@ -108,6 +114,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -121,6 +128,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     L plate:
         | Below frame
         | Below frame + TTB corner block
@@ -130,6 +138,7 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
+    Wheel angle
 
 Block MK4
 =========
@@ -150,6 +159,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -163,6 +173,8 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
+    Wheel angle
 
 Block MK5i
 ==========
@@ -190,6 +202,7 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
+    Wheel angle
 
 Block MK5n
 ==========
@@ -211,6 +224,7 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
+    Wheel angle
 
 Block MAXSwerve
 ===============
@@ -221,6 +235,7 @@ Dialog
     Drive motor: NEO Vortex | NEO | Kraken X60 | Falcon 500 V1/V2
     Assembly direction: Left | Right
     Motor controller bracket
+    Wheel angle
 
 Block Thrifty Swerve
 ====================
@@ -232,6 +247,7 @@ Dialog
     Steer motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO 1.1 | NEO 1.0 | NEO 2.0 | Thrifty Pulsar 775
     Corner block
     Bottom plate
+    Wheel angle
 
 Block Thrifty Swerve Narrow
 ===========================
@@ -244,6 +260,7 @@ Dialog
     Steer motor: Kraken X60 | Kraken X44 | NEO Vortex | NEO 1.1 | NEO 1.0 | NEO 2.0 | Thrifty Pulsar 775
     Bottom plate
     Encoder cover
+    Wheel angle
 
 Block Swerve X2
 ===============
@@ -268,6 +285,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -281,7 +299,9 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Encoder orientation: Straight | Diagonal
+    Wheel angle
 
 Block Swerve X2S
 ================
@@ -303,6 +323,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -316,4 +337,6 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Mounting: Standard | Lower Support
+    Wheel angle
