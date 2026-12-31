@@ -1539,6 +1539,49 @@ describe("articles", () => {
         );
     });
 
+    it("can have a sentence held to delete it on a phone", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        mocks.apiPost.mockResolvedValue({ comments: [] });
+        // jsdom lays nothing out
+        Range.prototype.getClientRects = () =>
+            [new DOMRect()] as unknown as DOMRectList;
+        const touch = vi
+            .spyOn(window, "matchMedia")
+            .mockImplementation((query) => ({
+                ...new EventTarget(),
+                matches: query === "(pointer: coarse)",
+                media: query,
+                onchange: null,
+                addListener: () => undefined,
+                removeListener: () => undefined,
+                addEventListener: () => undefined,
+                removeEventListener: () => undefined,
+                dispatchEvent: () => true
+            }));
+        onTestFinished(() => touch.mockRestore());
+        const article = ARTICLES["arm-pivot"]!;
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client(true, AccessLevel.ADMIN)
+        );
+        const [{ id, title }] = article.sections;
+        const heading = screen.getByRole("heading", { name: title });
+        fireEvent.pointerDown(heading, { isPrimary: true });
+        fireEvent.click(await screen.findByText("Delete"));
+        await waitFor(() =>
+            expect(mocks.apiPost).toHaveBeenCalledWith(
+                "/designs/articles/comments",
+                {
+                    body: expect.objectContaining({
+                        file: `arm-pivot#${id}`,
+                        quote: title
+                    })
+                }
+            )
+        );
+        expect(screen.queryByText("Copy")).toBeNull();
+    });
+
     it("are listed on each robot they show", async () => {
         mocks.apiGet.mockRejectedValue(new Error("Only hosted robots are"));
         renderWithProviders(

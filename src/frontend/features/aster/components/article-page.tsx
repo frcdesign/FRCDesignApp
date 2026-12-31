@@ -40,7 +40,7 @@ import { useArticleComments } from "../use-article-comments";
 import {
     ArticleComments,
     type ArticleQuote,
-    SelectionButton
+    QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
 import { ExampleModel } from "./example-model";
@@ -157,7 +157,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
         <Group align="start" gap="xl" wrap="nowrap">
             {words}
             {aside}
-            <SelectionButton
+            <QuoteButtons
                 articleRef={articleRef}
                 onComment={comment}
                 onDelete={(on) => void askToDelete(on)}
