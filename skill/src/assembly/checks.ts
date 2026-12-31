@@ -25,11 +25,12 @@ import {
     type Point
 } from "./footprint.ts";
 import { longer, resized } from "./changes.ts";
-import { missedHoles } from "./missed-holes.ts";
+import { emptyHoles, missedHoles } from "./missed-holes.ts";
 import { heldByShafts } from "./on-shaft.ts";
 import { clearanceFor, THREADED } from "./clearance.ts";
 import { actsOf, axisOf } from "./acts.ts";
 import { accept } from "./accept.ts";
+import { clearsTurnedOver } from "./turned-over.ts";
 import type { Known } from "./check-facts.ts";
 import {
     checkArms,
@@ -145,6 +146,8 @@ const OFF_CENTER = 1.6;
 const BESIDE_BEARING = 0.76;
 /** The least between a motor's screw and the edge, in millimeters: 1/16 in. The plate ends where the motor does, and is clamped to it. */
 const BESIDE_MOTOR = 1.5875;
+/** Less than this, an overlap is only a loose drawing, in millimeters. */
+const BACKWARDS = 0.6;
 /** 1/32 in: less of a difference in a plate's edge isn't seen. */
 const UNEVEN = 0.8;
 
@@ -1082,7 +1085,10 @@ function checkMechanisms({ file, parts }: Assembly, findings: Finding[]): void {
     });
 }
 
-/** The team's own parts, held by nothing, or by one screw they can turn on. */
+/** The library's parts that are often held some other way: electronics on tape, and plugs by a check of their own. */
+const HELD_OTHERWISE = /^(electronics|sensors|tubePlugs)\//;
+
+/** The team's own parts, held by nothing, or by one screw they can turn on, and bought ones with no screws in them. */
 function checkHeld(
     assembly: Assembly,
     worlds: readonly World[],
@@ -1107,13 +1113,29 @@ function checkHeld(
     };
     const isOnShaft = heldByShafts(worlds);
     if (assembly.parts.length > 1) {
-        for (const { id } of assembly.parts) {
-            if (!isStructure(id)) continue;
+        for (const { id, model } of assembly.parts) {
+            const isBought =
+                model.part &&
+                !model.fastener &&
+                !HELD_OTHERWISE.test(model.part);
+            if (!isStructure(id) && !isBought) continue;
             const isHeld =
                 joints.some(({ between }) => between.includes(id)) ||
                 welds.some((pair) => pair.includes(id));
             if (isHeld) continue;
             const world = worlds.find(({ part }) => part.id === id)!;
+            if (isBought) {
+                const on = emptyHoles(world, worlds);
+                if (!on || isOnShaft(world)) continue;
+                findings.push({
+                    check: "loose-part",
+                    severity: "warning",
+                    parts: [id],
+                    message: `Nothing holds ${labelOf(id)}. Its holes line up with ${labelOf(on.part.id)}'s, but there are no screws in them.`,
+                    inFile: "Fasten it, or list what it's welded or glued to in fixedTo"
+                });
+                continue;
+            }
             if (isOnShaft(world)) continue;
             const off = missedHoles(world, worlds);
             findings.push({
@@ -1574,16 +1596,23 @@ function checkOverlaps(
                     reported.add(both);
                 }
                 const change = changeTo(a.part) ?? changeTo(b.part);
-                const depth = length(depthOf(a.placed, b.placed), file.units);
+                const deep = depthOf(a.placed, b.placed);
+                const depth = length(deep, file.units);
                 const by = depth.startsWith("0 ") ? "" : ` by ${depth}`;
+                const backwards =
+                    deep > BACKWARDS
+                        ? [a, b].find((each) => clearsTurnedOver(each, worlds))
+                        : undefined;
+                const fix = change
+                    ? `Check that "${change}" makes the room.`
+                    : backwards &&
+                      `${labelOf(backwards.part.id)} may be on backwards. Turned over, it clears everything.`;
                 findings.push({
                     check: "overlap",
                     severity: change ? "consideration" : "error",
                     parts: names,
                     message: `${listed(names)} overlap${by}${pose === "start" ? "" : ` in ${pose}`}.`,
-                    ...(change && {
-                        fix: `Check that "${change}" makes the room.`
-                    }),
+                    ...(fix && { fix }),
                     atMm: at,
                     ...(pose === "start" ? {} : { pose })
                 });

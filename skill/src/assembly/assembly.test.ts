@@ -6650,6 +6650,66 @@ it("says how far a block nothing holds is from the holes it's meant for", () => 
     expect(block(row(0.5, 15, 0.5), 3.7)).toContain("Nothing holds Block.");
 });
 
+it("notices a bought plate that's on backwards, or has nothing in its holes", () => {
+    const [far, close] = [0.25 + 0.118, 0.25];
+    const parts = {
+        Plate: plate({
+            holes: {
+                bearing: { at: [[0, 0]], diameter: 0.875 },
+                m: {
+                    at: [
+                        [-0.625, 0],
+                        [0.625, 0]
+                    ],
+                    diameter: 0.201
+                }
+            }
+        }),
+        Bearing: {
+            part: "bearings/bearing",
+            choices: {
+                vendor: "GENERIC",
+                type: "FLANGED",
+                bore: "ROUND",
+                size: "IN_3_8",
+                dimensions: "OD_0_875_X_0_281",
+                seal: "SHIELDED"
+            },
+            at: [0, 0, close]
+        }
+    };
+    const retainer = (at: number, zAxis: number) => ({
+        part: "bearingHats/bearingHat",
+        choices: {
+            vendor: "WCP",
+            plateType: "RETENTION",
+            size: "OD_0_875",
+            centers: "IN_1_25"
+        },
+        at: [0, 0, at],
+        zAxis: [0, 0, zAxis],
+        xAxis: [1, 0, 0]
+    });
+    const about = (rest: object) =>
+        allOf(load({ ...parts, ...rest }))
+            .filter((each) => each.parts.includes("Retainer"))
+            .map(({ message, fix }) => [message, fix].join(" "));
+    const empty = expect.stringContaining(
+        "Nothing holds Retainer. Its holes line up with Plate's, but there are no screws in them."
+    );
+    const backwards = expect.stringContaining(
+        "Retainer may be on backwards. Turned over, it clears everything."
+    );
+    expect(about({ Retainer: retainer(far, -1) })).toEqual(
+        expect.arrayContaining([empty, backwards])
+    );
+    const Retainer = retainer(close, 1);
+    expect(about({ Retainer })).toEqual([empty]);
+    const { part, choices } = screw("IN_0_625", "Plate");
+    const Left = { part, choices, at: [-0.625, 0, far] };
+    expect(about({ Retainer, Left }).join()).not.toContain("Nothing holds");
+});
+
 describe("how electronics are mounted", () => {
     const names = (parts: object, rest: object = {}) =>
         found(parts, { kind: "robot", ...rest }).filter((each) =>
@@ -9242,6 +9302,44 @@ describe("a STEP file of a whole assembly", () => {
             return text;
         };
         expect(tall("Out")).not.toBe(tall("start"));
+    });
+
+    it("puts back a plate that's nearly the same both ways the right way around", () => {
+        const Retainer = {
+            part: "bearingHats/bearingHat",
+            choices: {
+                vendor: "WCP",
+                plateType: "RETENTION",
+                size: "OD_0_875",
+                centers: "IN_1_25"
+            }
+        };
+        const path = saveAs("Retainers", {
+            Up: Retainer,
+            Down: { ...Retainer, at: [3, 0, 0], zAxis: [0, 0, -1] },
+            Side: { ...Retainer, at: [0, 3, 0], zAxis: [1, 0, 0] },
+            Tilted: { ...Retainer, at: [3, 3, 0], zAxis: [0, 0.6, 0.8] }
+        });
+        /** Where each one's wide side is. */
+        const wide = (path: string) => {
+            const assembly = loader.load(path);
+            const frames = assembly.placed("start");
+            return assembly.parts
+                .flatMap(({ model }, i) =>
+                    model.geometry.holes
+                        .filter(({ radius }) => radius > 12)
+                        .flatMap(({ start, end }) =>
+                            [start, end].map((each) =>
+                                pointFrom(frames[i], each)
+                                    .map((value) => (value + 0).toFixed(1))
+                                    .join()
+                            )
+                        )
+                )
+                .sort();
+        };
+        const back = imported(exported(path).file, "Retainers back");
+        expect(wide(back.file)).toEqual(wide(path));
     });
 
     it("comes back as it was, with the library's parts", async () => {
