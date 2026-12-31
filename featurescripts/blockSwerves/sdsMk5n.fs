@@ -57,8 +57,8 @@ export function buildSdsMk5n(context is Context, id is Id, definition is map)
         ];
 
     const motors = [
-            { "center" : DRIVE_CENTER, "clearanceRadius" : 1.193 * inch, "direction" : DRIVE_DIRECTION, "motorType" : MK5_DRIVE_MOTORS[definition.driveMotor], "powerpoleBoard" : definition.drivePowerpoleBoard },
-            { "center" : STEER_CENTER, "clearanceRadius" : 0.87614 * inch, "direction" : STEER_DIRECTION, "motorType" : STEER_MOTORS[definition.steerMotor], "powerpoleBoard" : definition.steerPowerpoleBoard }
+            { "center" : DRIVE_CENTER, "clearanceRadius" : 1.193 * inch, "direction" : DRIVE_DIRECTION, "motorType" : MK5_DRIVE_MOTORS[definition.driveMotor], "powerpoleBoard" : definition.drivePowerpoleBoard, "name" : "drive" },
+            { "center" : STEER_CENTER, "clearanceRadius" : 0.87614 * inch, "direction" : STEER_DIRECTION, "motorType" : STEER_MOTORS[definition.steerMotor], "powerpoleBoard" : definition.steerPowerpoleBoard, "name" : "steer" }
         ];
     const housing = [
             [WHEEL_CENTER, 1.625 * inch],

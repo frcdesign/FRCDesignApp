@@ -79,8 +79,8 @@ export function buildSdsMk5i(context is Context, id is Id, definition is map)
                 "forkDrop" : 0 * inch,
                 "cornerHole" : false,
                 "motors" : [
-                    { "center" : DRIVE_CENTER, "clearanceRadius" : MOTOR_CLEARANCE_RADIUS, "direction" : MOTOR_DIRECTION, "motorType" : MK5_DRIVE_MOTORS[definition.driveMotor], "powerpoleBoard" : false },
-                    { "center" : STEER_CENTER, "clearanceRadius" : MOTOR_CLEARANCE_RADIUS, "direction" : MOTOR_DIRECTION, "motorType" : STEER_MOTORS[definition.steerMotor], "powerpoleBoard" : false }
+                    { "center" : DRIVE_CENTER, "clearanceRadius" : MOTOR_CLEARANCE_RADIUS, "direction" : MOTOR_DIRECTION, "motorType" : MK5_DRIVE_MOTORS[definition.driveMotor], "powerpoleBoard" : false, "name" : "drive" },
+                    { "center" : STEER_CENTER, "clearanceRadius" : MOTOR_CLEARANCE_RADIUS, "direction" : MOTOR_DIRECTION, "motorType" : STEER_MOTORS[definition.steerMotor], "powerpoleBoard" : false, "name" : "steer" }
                 ]
             }, definition);
 }

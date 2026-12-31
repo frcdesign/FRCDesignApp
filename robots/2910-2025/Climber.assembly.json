@@ -304,7 +304,29 @@
         -1,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "wireEnd": {
+          "at": [
+            -2.05,
+            6.45,
+            12.6
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        }
+      }
     },
     "Right Side Plate": {
       "step": "step/41-01-20.step",
@@ -402,7 +424,29 @@
         -1,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "wireTop": {
+          "at": [
+            -2.05,
+            8.6,
+            15.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        }
+      }
     },
     "Left Swing Arm": {
       "step": "step/41-01-05.step",
@@ -439,7 +483,38 @@
         0,
         -0.34202011,
         -0.93969263
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      },
+      "connectors": {
+        "powerLead": {
+          "at": [
+            1.5509,
+            -0.0015,
+            -3.3283
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "joins": "power"
+        },
+        "canLead": {
+          "at": [
+            1.5509,
+            0.3385,
+            -3.3283
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "joins": "can"
+        }
+      }
     },
     "Chain Tensioner 1": {
       "step": "step/WCP-0051-001 Rev2_1.step",

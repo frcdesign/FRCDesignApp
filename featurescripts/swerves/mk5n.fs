@@ -99,7 +99,7 @@ export function buildMk5n(context is Context, id is Id, definition is map)
             }, holes);
 
     const body = solidsOf(id);
-    printModuleMotors(context, id, body, motors);
+    finishModuleMotors(context, id, body, motors);
     const cap = PLACE * coordSystem(vector(CENTER[0], CENTER[1], CAP_TOP) * millimeter, X_DIRECTION, Z_DIRECTION);
     printFlat(context, id + "print" + "logo", body, cap.origin, Logo::BLOB_DATA, MK5N_LOGO, cap);
 }

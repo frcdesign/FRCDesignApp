@@ -22,7 +22,7 @@ export function categoryOf(part: Part): PartCategory {
         entry: { entry },
         model
     } = part;
-    if ("around" in entry || "links" in entry) return "cots";
+    if ("around" in entry || "links" in entry || "wire" in entry) return "cots";
     if ("mockup" in entry && entry.mockup) return "mockup";
     if (model.part) return model.vendor === OWN ? "print" : "cots";
     if ("buy" in entry && entry.buy) return "cots";

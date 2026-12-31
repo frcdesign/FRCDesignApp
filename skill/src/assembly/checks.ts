@@ -43,6 +43,7 @@ import {
     isLink,
     type LinkPart
 } from "./energy-chains.ts";
+import { alongLine, type CablePart, checkCables, isCable } from "./cables.ts";
 import { checkElectronics, checkWireRoom, isBattery } from "./electronics.ts";
 import { isMockup, isSpringStrip, modificationOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
@@ -203,6 +204,7 @@ export function check(whole: Assembly): Report {
     checkStrength(assembly, worlds, power, turning, findings);
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
+    checkCables(assembly, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
     checkStartingConfiguration(assembly, worlds, findings);
     checkMechanisms(assembly, findings);
@@ -224,10 +226,15 @@ export function check(whole: Assembly): Report {
     checkPocketed(worlds, findings);
     checkStandoffs(fastened, turning, findings);
     settleOthers(assembly, worlds, turning, settled);
+    settleCables(worlds, settled, findings);
     checkOverlaps(assembly, worlds, settled, findings);
+    const housings = housingsIn(assembly);
     checkFloating(
         assembly,
-        worlds.filter(({ part }) => !isMockup(part)),
+        worlds.filter(
+            ({ part }) =>
+                !isMockup(part) && !isCable(part) && !housings.has(part.id)
+        ),
         findings
     );
     checkPieces(whole, assembly, worlds, findings);
@@ -532,6 +539,42 @@ function settleLinks(worlds: readonly World[], settled: Pairs): void {
         for (const world of worlds) {
             if (isPartOf(world.part, from)) settled.add(links[0], world);
             if (isPartOf(world.part, to)) settled.add(links.at(-1)!, world);
+        }
+    }
+}
+
+/** A wire meets what it's on at its ends and ties, and lies against other wires as it crosses them. */
+function settleCables(
+    worlds: readonly World[],
+    settled: Pairs,
+    findings: Finding[]
+): void {
+    for (const one of worlds.filter(({ part }) => isCable(part))) {
+        const { from, to, through, line } = (one.part as CablePart).cable;
+        for (const world of worlds) {
+            if (world === one) continue;
+            const isEnd =
+                isCable(world.part) ||
+                [from, to].some((id) => isPartOf(world.part, id));
+            const isTied = through.some((id) => isPartOf(world.part, id));
+            if (!isEnd && !isTied) continue;
+            settled.add(one, world);
+            // A wire bends over the edge of what it's tied to, but mustn't pass through it
+            const inside =
+                isTied && !isEnd
+                    ? alongLine(line).find((point) =>
+                          holds(world.placed, point)
+                      )
+                    : undefined;
+            if (!inside) continue;
+            findings.push({
+                check: "overlap",
+                severity: "error",
+                parts: [one.part.id, world.part.id],
+                message: `${labelOf(one.part.id)} runs through ${labelOf(world.part.id)}.`,
+                fix: "Move its ties so that it goes around, or through a hole.",
+                atMm: inside
+            });
         }
     }
 }
@@ -975,11 +1018,22 @@ function checkGroups(
     }
 }
 
+/** The connectors that routed wires end in, which nothing but their wires holds. */
+function housingsIn({ parts }: Pick<Assembly, "parts">) {
+    return new Set(parts.filter(isCable).map(({ cable }) => cable.housing?.id));
+}
+
 /** That everything on a robot is in one of its mechanisms. */
 function checkMechanisms({ file, parts }: Assembly, findings: Finding[]): void {
     if (file.kind !== "robot") return;
+    const connectors = housingsIn({ parts });
     const own = parts.filter(
-        (part) => !part.entry.folder && !isMockup(part) && !isLaterPiece(part)
+        (part) =>
+            !part.entry.folder &&
+            !connectors.has(part.id) &&
+            !isMockup(part) &&
+            !isLaterPiece(part) &&
+            !isCable(part)
     );
     if (!own.length) return;
     findings.push({
@@ -1009,7 +1063,7 @@ function checkHeld(
         const part = byId.get(id)!;
         const { entry: made } = part.entry;
         const isShaft = "shape" in made && made.shape === "shaft";
-        const isRun = "around" in made || "links" in made;
+        const isRun = "around" in made || "links" in made || "wire" in made;
         return (
             !part.model.part &&
             !actsOf(part.entry) &&

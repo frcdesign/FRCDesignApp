@@ -115,7 +115,7 @@ function buildCover(context is Context, id is Id)
                 ]], millimeter);
     buildKrakenScrews(context, id + "screws", COVER_SCREWS, CAP_END + 2.2);
     buildKrakenTerminals(context, id + "terminals", [10.19, 11.89, CAP_FLOOR + 0.4], [16.23, 6.3, CAN_FLOOR + 0.3]);
-    buildKrakenRings(context, id + "rings", [10.19, 11.89, CAP_FLOOR + 0.4], [16.23, 6.3, CAN_FLOOR + 0.25], 3);
+    buildKrakenRings(context, id + "rings", [10.19, 11.89, CAP_FLOOR + 0.4], [16.23, 6.3, CAN_FLOOR + 0.25], 3, X44_RING_ANGLE);
 }
 
 /** The board and its cover, flipped so its connectors are beside the motor: Powerpoles for power, and Molex SLs for CAN. */

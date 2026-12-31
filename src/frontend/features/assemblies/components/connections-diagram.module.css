@@ -1,0 +1,91 @@
+.diagram {
+    position: relative;
+    margin-bottom: var(--mantine-spacing-xs);
+
+    svg {
+        position: absolute;
+        inset: 0;
+    }
+}
+
+.wire {
+    fill: none;
+    cursor: pointer;
+
+    &[data-planned] .line {
+        stroke-dasharray: 5 4;
+    }
+
+    &[data-negative] .line {
+        stroke: var(--mantine-color-gray-6);
+    }
+
+    &:hover .line,
+    &[data-active] .line {
+        stroke: var(--mantine-primary-color-filled);
+        stroke-width: 4;
+    }
+}
+
+.reach {
+    stroke: transparent;
+}
+
+.line {
+    stroke: var(--wire);
+    stroke-width: 2;
+}
+
+.label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    height: 2.5rem;
+    line-height: 1;
+    pointer-events: none;
+
+    /* Over the line, and under it */
+    > * {
+        height: 50%;
+        line-height: 1.25rem;
+    }
+
+    &[data-beside] {
+        flex-direction: row;
+        gap: var(--mantine-spacing-xs);
+        height: 1.5rem;
+
+        > * {
+            height: 100%;
+            line-height: 1.5rem;
+        }
+
+        > :empty {
+            display: none;
+        }
+    }
+}
+
+.device {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--mantine-spacing-xs);
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: var(--mantine-radius-sm);
+    background-color: var(--mantine-color-default);
+
+    &:hover {
+        background-color: var(--mantine-color-default-hover);
+    }
+
+    &[data-active] {
+        border-color: var(--mantine-primary-color-filled);
+        background-color: var(--mantine-primary-color-light);
+    }
+
+    &[data-open] {
+        border-style: dashed;
+    }
+}

@@ -50,8 +50,18 @@ export async function partLibrary(
         ...folders,
         files,
         parts,
-        checks: checkScripts(join(root, "skill/checks"))
+        checks: checkScripts(join(root, "skill/checks")),
+        models: models(join(root, "skill/models"))
     };
+}
+
+function models(folder: string): Record<string, string> {
+    return Object.fromEntries(
+        readdirSync(folder).map((file) => [
+            basename(file, ".step"),
+            readFileSync(join(folder, file), "utf-8")
+        ])
+    );
 }
 
 function checkScripts(folder: string): CheckScripts {

@@ -1,5 +1,5 @@
 {
-    "overlap": 344,
+    "overlap": 343,
     "loose-part": 242,
     "tool-access": 65,
     "hole-size": 42,
@@ -7,8 +7,8 @@
     "bearing-retention": 17,
     "screw-hold": 13,
     "chain-run": 12,
-    "wire-room": 8,
     "print-bore": 7,
+    "wire-room": 6,
     "uneven-pair": 5,
     "gear-spacing": 3,
     "bearing-fit": 3,

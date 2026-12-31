@@ -128,6 +128,24 @@ export function buildBlockMotor(context is Context, id is Id, definition is map)
 }
 
 /**
+ * Where a motor's own leads leave it, each with the way its wire goes: a Kraken's ring terminals on its back, power
+ * then CAN, each lead running flat along the back past its edge at the bump (+X). Other motors have none.
+ */
+export function motorLeads(motor is map) returns array
+{
+    if (motor.bumpDistance == undefined)
+    {
+        return [];
+    }
+    // Estimated from a photo of one: the X60's and X44's are the same
+    const back = -motor.frontLength - 3 * millimeter;
+    return [
+            { "id" : "power", "at" : vector(8 * millimeter, 0 * millimeter, back), "out" : X_DIRECTION },
+            { "id" : "can", "at" : vector(13.6 * millimeter, 1 * millimeter, back), "out" : X_DIRECTION }
+        ];
+}
+
+/**
  * The section of what's in front of the mounting face, as (radius, z) points: the boss, then the shaft, or the spacer
  * over it and its screw's head.
  */

@@ -3,7 +3,7 @@ import { dirname, relative, resolve } from "node:path";
 import { isBattery } from "./electronics.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
-import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
+import { isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
 import { type Assembly, drawnOf, movedIn, type Part } from "./load.ts";
 import type { Place } from "./motion.ts";
 import { plateShapeOf } from "./plate-shape.ts";
@@ -18,6 +18,7 @@ import type {
 import { MM_IN } from "./shapes.ts";
 import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
+import { wiringOf } from "./wiring.ts";
 
 /** Names files by their path from the top assembly's folder. */
 export function fileNamer(top: string): (path: string) => string {
@@ -66,7 +67,7 @@ export function toScene(
         },
         parts: parts.flatMap((part, i) => {
             // An energy chain or rope is one part to look at
-            if (isLaterPiece(part)) return [];
+            if (isPiece(part) && part.index > 0) return [];
             const { entry } = part;
             const id = isLink(part) ? entry.id : part.id;
             const model = isPiece(part)
@@ -134,6 +135,7 @@ export function toScene(
             }))
         ),
         startingPose: assembly.file.startingPose,
+        wiring: wiringOf(assembly),
         limits: limitsOf(assembly),
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,

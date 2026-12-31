@@ -1,6 +1,6 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
-import type { Run } from "./file.ts";
+import type { Cable, Run } from "./file.ts";
 import type { Vec3 } from "./frames.ts";
 import type { LoopWheel } from "./loop-path.ts";
 import type { Motion, Place } from "./motion.ts";
@@ -145,6 +145,39 @@ export interface SceneLimits {
     height?: number;
 }
 
+/** Where a wire ends. */
+export interface SceneTerminal {
+    part: string;
+    /** Its connector there. Absent where the file only names the part. */
+    terminal?: string;
+}
+
+/** A wire from one device to another, whole where two meet in a joint. */
+export interface SceneLink {
+    /** Absent, as all but its ends are, where the file only says that the two are wired. */
+    wire?: Cable["wire"];
+    /** In AWG. Absent where it's its kind's own. */
+    gauge?: number;
+    /** Which one of a pair it is. Absent for both. */
+    conductor?: Cable["conductor"];
+    /** The connector it goes through on its way. */
+    joint?: Cable["joint"];
+    from: SceneTerminal;
+    /** Absent where nothing plugs into its joint. */
+    to?: SceneTerminal;
+    /** The ids of what's drawn of it. None where it isn't routed. */
+    parts: string[];
+}
+
+/** What's wired to what. */
+export interface SceneWiring {
+    links: SceneLink[];
+    /** The parts that are two halves of one connector. */
+    mated: [string, string][];
+    /** What each device is for, such as `robot-controller`, by its part's id, where that's known. */
+    roles: Record<string, string>;
+}
+
 /** An assembly that can be shown by itself. */
 export interface AssemblyDocument {
     /** Its path from the top assembly's folder. */
@@ -168,6 +201,8 @@ export interface AssemblyScene {
     assemblies: SceneAssembly[];
     /** At any depth. */
     folders: SceneFolder[];
+    /** Absent where nothing is wired, or an older command published it. */
+    wiring?: SceneWiring;
     /** Where the file says how far it may reach. */
     limits?: SceneLimits;
     /** The files its meshes are in, those of its largest parts first, where they come apart from it. */

@@ -1,4 +1,5 @@
 import { isMotor } from "./motors.ts";
+import { isCable } from "./cables.ts";
 import { categoryOf } from "./category.ts";
 import { isBattery } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
@@ -74,6 +75,7 @@ export function checkToolAccess(
         // They bend out of the way, or come off
         isLink(part) ||
         isLoop(part) ||
+        isCable(part) ||
         isBattery(part) ||
         bumpers.some((folder) => part.id.startsWith(folder));
 

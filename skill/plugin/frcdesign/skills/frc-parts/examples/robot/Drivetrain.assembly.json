@@ -54,8 +54,8 @@
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
+                "driveWiring": "RING_TERMINALS",
+                "steerWiring": "RING_TERMINALS",
                 "lPlate": "CORNER_BLOCK",
                 "lPlateSpacing": "2 in",
                 "wheelAngle": "45 deg"
@@ -80,8 +80,8 @@
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
+                "driveWiring": "RING_TERMINALS",
+                "steerWiring": "RING_TERMINALS",
                 "lPlate": "CORNER_BLOCK",
                 "lPlateSpacing": "2 in",
                 "wheelAngle": "45 deg"
@@ -106,8 +106,8 @@
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
+                "driveWiring": "RING_TERMINALS",
+                "steerWiring": "RING_TERMINALS",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in",
                 "wheelAngle": "45 deg"
@@ -132,8 +132,8 @@
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
+                "driveWiring": "RING_TERMINALS",
+                "steerWiring": "RING_TERMINALS",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in",
                 "wheelAngle": "45 deg"
@@ -220,11 +220,55 @@
         ]
     },
     "wires": [
-        ["Electronics/Power Distribution Hub", "Front Left Module"],
-        ["Electronics/Power Distribution Hub", "Front Right Module"],
         ["Electronics/Power Distribution Hub", "Back Left Module"],
         ["Electronics/Power Distribution Hub", "Back Right Module"]
     ],
+    "cables": {
+        "Front Left Drive Power": {
+            "wire": "power",
+            "gauge": 12,
+            "from": "Electronics/Power Distribution Hub.channel0",
+            "to": "Front Left Module.drivePower",
+            "through": [
+                "Electronics/Belly Pan.harness#1",
+                "Electronics/Belly Pan.harness#2",
+                "Electronics/Belly Pan.pair#8",
+                "Electronics/Belly Pan.edge#1"
+            ]
+        },
+        "Front Left Steer Power": {
+            "wire": "power",
+            "gauge": 12,
+            "from": "Electronics/Power Distribution Hub.channel1",
+            "to": "Front Left Module.steerPower",
+            "through": [
+                "Electronics/Belly Pan.harness#1",
+                "Electronics/Belly Pan.harness#2",
+                "Electronics/Belly Pan.pair#8",
+                "Electronics/Belly Pan.edge#3"
+            ]
+        },
+        "Front Right Steer Power": {
+            "wire": "power",
+            "gauge": 12,
+            "from": "Electronics/Power Distribution Hub.channel3",
+            "to": "Front Right Module.steerPower",
+            "through": [
+                "Electronics/Belly Pan.pair#1",
+                "Electronics/Belly Pan.edge#4"
+            ]
+        },
+        "Front Right Drive Power": {
+            "wire": "power",
+            "gauge": 12,
+            "from": "Electronics/Power Distribution Hub.channel4",
+            "to": "Front Right Module.drivePower",
+            "through": [
+                "Electronics/Belly Pan.pair#1",
+                "Electronics/Belly Pan.edge#2"
+            ]
+        }
+    },
     "accept": [
         {
             "check": "mass",
@@ -259,7 +303,7 @@
                 "Electronics/Belly Pan"
             ],
             "why": "This season's field is flat, and these mount the ordinary way, with screws from above",
-            "state": "8272e06f"
+            "state": "47050612"
         }
     ]
 }

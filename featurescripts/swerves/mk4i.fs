@@ -94,7 +94,12 @@ export function buildMk4i(context is Context, id is Id, definition is map)
                 "name" : "MK4i Swerve Module",
                 "url" : "https://www.swervedrivespecialties.com/products/mk4i-swerve-module"
             }, append(holes, sdsFrameHoles(origin, frameHoles())));
-    printModuleMotors(context, id, solidsOf(id), motors);
+    finishModuleMotors(context, id, solidsOf(id), motors);
+    // Where its encoder's cable leaves it, toward the outside corner's side
+    opMateConnector(context, id + "encoderWire", {
+                "coordSystem" : PLACE * coordSystem(vector(-83.5, 70.7, 58.7) * millimeter, Z_DIRECTION, vector(-0.966, 0.259, 0)),
+                "owner" : solidsOf(id)
+            });
 }
 
 /** The holes along the frame, every half inch from 1 in. */

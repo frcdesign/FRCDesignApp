@@ -269,6 +269,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "upright-electronics": "electronics",
     "signal-light": "electronics",
     "wire-room": "electronics",
+    "wire-route": "electronics",
     "wrong-way": "symmetry"
 };
 

@@ -40,10 +40,10 @@ import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 import { CANNECT_DIRECT, CANNECT_INJECT } from "./lib/swyftArt.ts";
 import { TERMINAL_BLOCK_LABELS } from "./lib/terminalBlockArt.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT", "ARDUCAM", "THRIFTYBOT", "REDUX", "ORANGE_PI", "BRAINBOXES", "TP_LINK", "ANDERSON"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT", "ARDUCAM", "THRIFTYBOT", "REDUX", "ORANGE_PI", "BRAINBOXES", "TP_LINK", "ANDERSON", "FERRULES_DIRECT"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
-const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4", NEODYMIUM: "Neodymium magnet" };
+const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4", NEODYMIUM: "Neodymium magnet", TINNED_COPPER: "Tin-plated copper" };
 
 export interface Device {
     /** Its option of the feature's Device. */
@@ -61,12 +61,12 @@ export interface Device {
     /** What its housing is made of. */
     material: keyof typeof MATERIALS;
     /** Its housing's color, as robotProperties.fs names it, or slate. */
-    color: "BLACK" | "LIGHT_GRAY" | "WHITE" | "SLATE" | "RED";
+    color: "BLACK" | "LIGHT_GRAY" | "WHITE" | "SLATE" | "RED" | "MEDIUM_GRAY";
     /** In kilograms. */
     mass: number;
     /** What it does in a robot, for FRCDesign's assembly checks. */
     role?: "battery" | "main-breaker" | "power-distribution" | "robot-controller" | "radio" | "signal-light" | "motor-controller" | "sensor" | "imu";
-    /** Where its power wires go, each with a mate connector its wire leaves along. */
+    /** Where its wires go, each with a mate connector its wire leaves along. */
     terminals?: Terminal[];
     /** The boxes its wires need clear to bend in, from one corner to the other, in its millimeters. */
     wireRoom?: { name: string; from: Point; to: Point }[];
@@ -140,6 +140,48 @@ const RESET_TURN = -Math.atan2(4.7, 14.1);
 
 const POUND = 0.45359237;
 
+/** Ferrules Direct's 90 degree lugs for 4 AWG, by the stud they fit. */
+function lug(id: string, stud: string, partNumber: string, slug: string, builder: string): Device {
+    return {
+        id,
+        studio: partNumber.toLowerCase(),
+        tab: `4 AWG 90 Degree Lug, ${stud} Stud`,
+        name: `4 AWG 90 Degree Lug, ${stud} Stud`,
+        vendor: "FERRULES_DIRECT",
+        partNumber,
+        url: `https://www.ferrulesdirect.com/products/${slug}`,
+        builder,
+        material: "TINNED_COPPER",
+        color: "MEDIUM_GRAY",
+        // The shop's shipping weight
+        mass: 0.012,
+        terminals: [{ id: "wire", name: "The wire, in its barrel", at: [LUG_BARREL, 0, 28.9], out: [0, 0, 1] }]
+    };
+}
+
+/** Ferrules Direct's straight lugs for 4 AWG, by the stud they fit. `tip` is from the hole to where the wire goes in. */
+function straightLug(id: string, stud: string, partNumber: string, mass: number, tip: number, builder: string): Device {
+    const slug = partNumber.toLowerCase();
+    return {
+        id,
+        studio: slug,
+        tab: `4 AWG Straight Lug, ${stud} Stud`,
+        name: `4 AWG Straight Lug, ${stud} Stud`,
+        vendor: "FERRULES_DIRECT",
+        partNumber,
+        url: `https://www.ferrulesdirect.com/products/${slug}`,
+        builder,
+        material: "TINNED_COPPER",
+        color: "MEDIUM_GRAY",
+        // The shop's shipping weight
+        mass,
+        terminals: [{ id: "wire", name: "The wire, in its barrel", at: [tip, 0, 4.55], out: [1, 0, 0] }]
+    };
+}
+
+/** From a lug's hole to its barrel's middle, in millimeters. TODO: scaled off the shop's photo: measure one. */
+const LUG_BARREL = 14;
+
 const CANNECT_URL = "https://swyftrobotics.com/kits/swyft-cannect-v2";
 
 /** Adafruit's IR break beam, by its lights' diameter: a studio for each half, since each is placed by itself. */
@@ -169,6 +211,48 @@ function breakBeam(light: 3 | 5, partNumber: string, rangeMm: number, tip: numbe
             beam: { from: [5, 0, tip], along: [0, 0, 1], rangeMm, spreadDegrees: 10, facing: emits ? "receiver" : "emitter" }
         };
     });
+}
+
+/**
+ * The Power Distribution Panel 2.0's channels, each a hole for + and one for - beside it, its wires leaving sideways. From
+ * above with the battery terminals at the left, 0 to 11 run along the near side, and 23 down to 12 along the far one.
+ */
+function panelChannels(): Terminal[] {
+    // Its two blocks of twelve holes, 7.5 mm apart
+    const holes = [-83.3, 8.3].flatMap((start) => Array.from({ length: 12 }, (_, i) => start + (i + 0.5) * 7.5));
+    return Array.from({ length: 24 }, (_, channel) => {
+        const isNear = channel < 12;
+        const side = isNear ? -1 : 1;
+        const pair = 2 * (isNear ? channel : 23 - channel);
+        const terminal = (half: string, sign: string, hole: number): Terminal => ({
+            id: `channel${channel}${half}`,
+            name: `Channel ${channel}, ${sign}`,
+            at: [holes[hole]!, side * 52, 24.5],
+            out: [0, side, 0]
+        });
+        return [terminal("Positive", "+", isNear ? pair + 1 : pair), terminal("Negative", "-", isNear ? pair : pair + 1)];
+    }).flat();
+}
+
+/**
+ * The Power Distribution Hub's channels, each a pair of lever terminals, + above -, its wire leaving sideways. From
+ * above with the battery terminals nearest, 0 to 9 run up the right (+X) from the battery end, 10 to 19 back down the
+ * left, and the small 20 to 23 run down toward its CAN.
+ */
+function hubChannels(): Terminal[] {
+    const channel = (number: number, x: number, y: number, z: number, out: number): Terminal => ({
+        id: `channel${number}`,
+        name: `Channel ${number}`,
+        at: [x, y, z],
+        out: [out, 0, 0]
+    });
+    // Each side's levers: two blocks of ten, 7.5 mm apart, from REV's STEP file
+    const big = [-54.21, 23.79].flatMap((start) => [0, 1, 2, 3, 4].map((pair) => start + 3.55 + 15 * pair + 3.75));
+    return [
+        ...big.map((y, i) => channel(i, 45.1, y, 22, 1)),
+        ...big.map((y, i) => channel(19 - i, -45.1, y + 0.7, 22, -1)),
+        ...[0, 1, 2, 3].map((pair) => channel(23 - pair, -49.5, -86.4 + 1.45 + 7 * pair + 1.75, 18, -1))
+    ];
 }
 
 /** Every device, the most used of each kind first. */
@@ -224,7 +308,8 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "powerPositive", name: "V, power +", at: [-37.3, 60.85, 25], out: [1, 0, 0] },
             { id: "powerNegative", name: "C, power -", at: [-37.3, 57.45, 25], out: [1, 0, 0] },
             { id: "canLow", name: "CAN L, green", at: [-66.4, 53.6, 22.6], out: [0, 0, 1] },
-            { id: "canHigh", name: "CAN H, yellow", at: [-66.4, 50.1, 22.6], out: [0, 0, 1] }
+            { id: "canHigh", name: "CAN H, yellow", at: [-66.4, 50.1, 22.6], out: [0, 0, 1] },
+            { id: "ethernet", name: "Ethernet", at: [21.65, 58.3, 29], out: [0, 0, 1] }
         ],
         wireRoom: [
             { name: "PWM and DIO", from: [-70, -56, 21], to: [-60, 21, 21 + BEND] },
@@ -249,8 +334,12 @@ export const CONTROL_DEVICES: Device[] = [
         // Limelight's alpha specification
         mass: 0.215,
         role: "robot-controller",
-        // As its housing is labeled in Limelight's picture: its STEP file doesn't say
+        // Its connectors face up. Its label names them: power comes in on the 2x2 PWR/BRIDGE, which carries a CAN bus too
         terminals: [
+            { id: "power", name: "PWR/BRIDGE: power, and a CAN bus", at: [-38.2, 26, 24], out: [0, 0, 1] },
+            ...[0, 1, 2, 3, 4].map((bus): Terminal => ({ id: `can${bus}`, name: `CAN bus S${bus}`, at: [-4.9 + 13.69 * bus, 28.5, 24], out: [0, 0, 1] })),
+            { id: "ethernet", name: "Ethernet", at: [58.7, 6.3, 28.6], out: [0, 0, 1] },
+            // As its housing is labeled in Limelight's picture: its STEP file doesn't say
             { id: "powerNegative", name: "Power -, black", at: [-51.45, 27, 23.6], out: [0, 0, 1] },
             { id: "powerPositive", name: "Power +, red", at: [-48.55, 27, 23.6], out: [0, 0, 1] }
         ],
@@ -274,7 +363,9 @@ export const CONTROL_DEVICES: Device[] = [
         // REV's drawing labels them, + on the left with the input toward the reader
         terminals: [
             { id: "batteryPositive", name: "Battery +, from the main breaker", at: [20, -112, 20], out: [0, -1, 0] },
-            { id: "batteryNegative", name: "Battery -, from the battery", at: [33, -112, 20], out: [0, -1, 0] }
+            { id: "batteryNegative", name: "Battery -, from the battery", at: [33, -112, 20], out: [0, -1, 0] },
+            { id: "can", name: "CAN", at: [-20.4, -108, 20], out: [0, -1, 0] },
+            ...hubChannels()
         ],
         wireRoom: [
             { name: "battery", from: [13, -115 - HEAVY_BEND, 8], to: [40, -115, 36] },
@@ -303,8 +394,8 @@ export const CONTROL_DEVICES: Device[] = [
         role: "battery",
         // MK's drawing labels them
         terminals: [
-            { id: "positive", name: "+, to the main breaker", at: [70, -24.6, 163.3], out: [0, 0, 1] },
-            { id: "negative", name: "-, to the power distribution's -", at: [-70, -24.6, 163.3], out: [0, 0, 1] }
+            { id: "positive", name: "+, to the main breaker", at: [69, -24.6, 158.3], out: [-1, 0, 0] },
+            { id: "negative", name: "-, to the power distribution's -", at: [-69, -24.6, 158.3], out: [1, 0, 0] }
         ],
         wireRoom: [{ name: "battery", from: [-90, -38, 168], to: [90, -10, 168 + HEAVY_BEND] }],
         decals: { label: { art: BATTERY_LABEL, on: { origin: [0, -38, 0], across: [1, 0, 0], out: [0, -1, 0] }, pixelsPerMm: 14 } }
@@ -347,8 +438,8 @@ export const CONTROL_DEVICES: Device[] = [
         role: "main-breaker",
         // TODO: which is the battery's: the sheet doesn't say, but the breaker's own label does
         terminals: [
-            { id: "stud1", name: "Stud, battery or load as the breaker is labeled", at: [13.34, 28.32, 21.2], out: [0, 1, 0] },
-            { id: "stud2", name: "Stud, battery or load as the breaker is labeled", at: [-13.34, -28.32, 21.2], out: [0, -1, 0] }
+            { id: "stud1", name: "Stud, battery or load as the breaker is labeled", at: [13.34, 28.32, 11.2], out: [0, 0, 1] },
+            { id: "stud2", name: "Stud, battery or load as the breaker is labeled", at: [-13.34, -28.32, 11.2], out: [0, 0, 1] }
         ],
         wireRoom: [
             { name: "battery", from: [3, 37, 11], to: [24, 37 + HEAVY_BEND, 24] },
@@ -375,7 +466,14 @@ export const CONTROL_DEVICES: Device[] = [
         mass: 0.4 * POUND,
         role: "radio",
         // Its drawing leaves its polarity to frc-radio.vivid-hosting.net
-        terminals: [{ id: "power", name: "Power", at: [59.7, 13.7, 12.1], out: [1, 0, 0] }],
+        // Its four Ethernet ports, two at each end: which is which is assumed
+        terminals: [
+            { id: "power", name: "Power", at: [59.7, 13.7, 12.1], out: [1, 0, 0] },
+            { id: "ethernet1", name: "Ethernet 1", at: [57.5, 1, 13.2], out: [1, 0, 0] },
+            { id: "ethernet2", name: "Ethernet 2", at: [57.5, -13.5, 13.2], out: [1, 0, 0] },
+            { id: "ethernet3", name: "Ethernet 3", at: [-57.5, 7.2, 13.2], out: [-1, 0, 0] },
+            { id: "ethernet4", name: "Ethernet 4", at: [-57.5, -7.5, 13.2], out: [-1, 0, 0] }
+        ],
         wireRoom: [
             { name: "power and Ethernet", from: [60, -20, 5], to: [60 + BEND, 18, 20] },
             { name: "Ethernet", from: [-58 - BEND, -15, 5], to: [-58, 15, 20] }
@@ -624,7 +722,8 @@ export const CONTROL_DEVICES: Device[] = [
         // Its label names them
         terminals: [
             { id: "batteryPositive", name: "Battery +, from the main breaker", at: [-109, -2.5, 26.3], out: [0, 1, 0] },
-            { id: "batteryNegative", name: "Battery -, from the battery", at: [-96, 50.6, 26.3], out: [0, 1, 0] }
+            { id: "batteryNegative", name: "Battery -, from the battery", at: [-96, 50.6, 26.3], out: [0, 1, 0] },
+            ...panelChannels()
         ],
         wireRoom: [
             { name: "battery +", from: [-118, -2.5, 19.3], to: [-100.1, 17.5, 35.6] },
@@ -854,10 +953,47 @@ export const CONTROL_DEVICES: Device[] = [
         // TODO: weigh one: assumed
         mass: 0.08,
         terminals: [{ id: "power", name: "Power", at: [51.4, 3.85, 11.25], out: [1, 0, 0] }]
-    }
+    },
+    {
+        id: "POWERPOLE_PAIR",
+        studio: "powerpolePair",
+        tab: "Powerpole Pair",
+        name: "Powerpole 45A Pair",
+        vendor: "WCP",
+        // Its red housing's; the black is WCP-2530
+        partNumber: "WCP-2529",
+        url: "https://wcproducts.com/products/wcp-2529",
+        builder: "buildPowerpolePair",
+        material: "POLYCARBONATE",
+        color: "BLACK",
+        // TODO: assumed, with their contacts
+        mass: 0.006,
+        terminals: [
+            { id: "red", name: "+", at: [3.96, 0, 20.6], out: [0, 0, 1] },
+            { id: "black", name: "-", at: [-3.96, 0, 20.6], out: [0, 0, 1] }
+        ]
+    },
+    {
+        id: "MOLEX_SL",
+        studio: "molexSl",
+        tab: "Molex SL 2-Pin",
+        name: "Molex SL 2-Pin Locking Housing",
+        vendor: "ANDYMARK",
+        partNumber: "am-5222",
+        url: "https://andymark.com/products/locking-2-pin-connector-kits",
+        builder: "buildMolexSl",
+        material: "NYLON",
+        color: "BLACK",
+        // TODO: assumed, with its terminals
+        mass: 0.001,
+        terminals: [{ id: "wires", name: "CAN high and low", at: [0, 0, 11.7], out: [0, 0, 1] }]
+    },
+    lug("LUG_4_AWG_NO_10", "#10", "LBF410", "lbf410", "buildLug10"),
+    lug("LUG_4_AWG_1_4", "1/4 in.", "LBF414", "lbf414-90-degree-long-barrel-compression-lug-4awg-1-4-stud", "buildLug14"),
+    straightLug("STRAIGHT_LUG_4_AWG_NO_10", "#10", "LB410", 0.012, 35.5, "buildStraightLug10"),
+    straightLug("STRAIGHT_LUG_4_AWG_1_4", "1/4 in.", "LB414", 0.011, 36.7, "buildStraightLug14")
 ];
 
-/** FRCDesignLib's Sensors & Cameras, which sensorTables.ts makes a part set of. */
 export const SENSORS: Device[] = [
     {
         id: "LIMELIGHT_4",
@@ -1394,7 +1530,7 @@ export const CONTENTS = [
         Object.keys(decals).map((name) => new Import(`electronics/${studio}${capitalize(name)}.png`, false, imageName(studio, name)))
     ),
     ElectronicDevice,
-    new Code('const SLATE = STANDARD_COLORS[StandardColor.DARK_GREY];\nconst RED = STANDARD_COLORS[StandardColor.RED];\nconst CIRCUIT_BOARD = material("FR-4", 1.85 * gram / centimeter ^ 3);'),
+    new Code('const SLATE = STANDARD_COLORS[StandardColor.DARK_GREY];\nconst RED = STANDARD_COLORS[StandardColor.RED];\nconst CIRCUIT_BOARD = material("FR-4", 1.85 * gram / centimeter ^ 3);\nconst TINNED_COPPER = material("Tin-plated copper", 8.9 * gram / centimeter ^ 3);'),
     new Code(
         "/** What builds each device, and its properties. */\n" +
             `export const ELECTRONIC_DEVICES = ${nested(

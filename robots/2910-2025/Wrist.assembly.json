@@ -583,7 +583,109 @@
         0,
         14.5005,
         -7.751
-      ]
+      ],
+      "connectors": {
+        "wireTop": {
+          "at": [
+            1.88,
+            -11.5,
+            14.95
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        },
+        "wireBack": {
+          "at": [
+            2.35,
+            -9.6,
+            13.9
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        },
+        "wireLow": {
+          "at": [
+            1.88,
+            -12.9,
+            10.9
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        },
+        "wireDown": {
+          "at": [
+            2.25,
+            -12.3,
+            8.9
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        },
+        "wireSide": {
+          "at": [
+            2.3,
+            -9.75,
+            12.3
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        }
+      }
     },
     "First Stage Sprocket": {
       "step": "step/53-21-01.step",
@@ -610,7 +712,69 @@
         0,
         14.5005,
         -7.751
-      ]
+      ],
+      "connectors": {
+        "wireBack": {
+          "at": [
+            -2.3,
+            -9.85,
+            13.2
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        },
+        "wireTop": {
+          "at": [
+            -1.88,
+            -11.4,
+            14.95
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        },
+        "wireBehind": {
+          "at": [
+            0.0,
+            -10.55,
+            15.2
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "hole": {
+            "diameter": 0.63
+          }
+        }
+      }
     },
     "Right Roller Drive Shaft": {
       "step": "step/53-01-30.step",
@@ -2650,7 +2814,10 @@
         0,
         0.81915204,
         -0.57357644
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      }
     },
     "Bearing 7": {
       "part": "bearings/bearing",
@@ -3197,7 +3364,10 @@
         0.02328785,
         -0.57342088,
         -0.81892989
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      }
     },
     "Motor Pinion 2": {
       "part": "gears/gear",
@@ -6443,7 +6613,10 @@
         -0.02328785,
         -0.57342088,
         -0.81892989
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      }
     },
     "Left Wheel Plate Standoff": {
       "step": "step/51-01-09.step",
@@ -6867,7 +7040,10 @@
         0,
         0.46329604,
         0.88620358
-      ]
+      ],
+      "choices": {
+        "wiring": "RING_TERMINALS"
+      }
     }
   }
 }
