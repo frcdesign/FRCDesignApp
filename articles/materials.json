@@ -101,13 +101,7 @@
                         "robot": "2910-2025",
                         "file": "Climber.assembly.json",
                         "parts": ["Left Side Plate", "Right Side Plate"]
-                    },
-                    "links": [
-                        {
-                            "title": "2910's answers in their release thread",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
-                        }
-                    ]
+                    }
                 }
             ]
         },
@@ -145,13 +139,7 @@
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
                         "parts": ["Brass Front Rail"]
-                    },
-                    "links": [
-                        {
-                            "title": "2910's answers in their release thread",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
-                        }
-                    ]
+                    }
                 }
             ]
         }

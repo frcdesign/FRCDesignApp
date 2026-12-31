@@ -38,7 +38,7 @@
                     "model": {
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
-                        "parts": ["RoboRIO Cover", "RoboRIO"]
+                        "parts": ["RoboRIO Cover"]
                     }
                 },
                 {
@@ -46,12 +46,12 @@
                     "text": "The elevator's belts end in clamps on the carriage. One side of each is aluminum, and the other is printed with the belt's own tooth shape.",
                     "model": {
                         "robot": "chill-out-2025",
-                        "file": "Elevator.assembly.json",
+                        "file": "Elevator Carriage.assembly.json",
                         "parts": [
-                            "Carriage/Left Lower Toothed Belt Clamp",
-                            "Carriage/Left Upper Toothed Belt Clamp",
-                            "Carriage/Right Lower Toothed Belt Clamp",
-                            "Carriage/Right Upper Toothed Belt Clamp"
+                            "Left Lower Toothed Belt Clamp",
+                            "Left Upper Toothed Belt Clamp",
+                            "Right Lower Toothed Belt Clamp",
+                            "Right Upper Toothed Belt Clamp"
                         ]
                     }
                 }
@@ -211,12 +211,12 @@
                     "text": "Both of the elevator's 24 tooth pulleys turn on a hex shaft through a metal insert made for prints.",
                     "model": {
                         "robot": "chill-out-2025",
-                        "file": "Elevator.assembly.json",
+                        "file": "Elevator Base.assembly.json",
                         "parts": [
-                            "Base/Left 24t Belt Pulley",
-                            "Base/Right 24t Belt Pulley",
-                            "Base/Left Pulley Hex Insert",
-                            "Base/Right Pulley Hex Insert"
+                            "Left 24t Belt Pulley",
+                            "Right 24t Belt Pulley",
+                            "Left Pulley Hex Insert",
+                            "Right Pulley Hex Insert"
                         ]
                     }
                 },
@@ -277,13 +277,7 @@
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
                         "parts": ["RoboRIO Cover", "Battery Box"]
-                    },
-                    "links": [
-                        {
-                            "title": "2910's answers in their release thread",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
-                        }
-                    ]
+                    }
                 }
             ]
         },

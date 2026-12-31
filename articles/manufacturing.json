@@ -57,13 +57,7 @@
                             "Inner Stage/Rear Bearing Block",
                             "Outer Stage/Pivot Axle"
                         ]
-                    },
-                    "links": [
-                        {
-                            "title": "2910's answers in their release thread",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
-                        }
-                    ]
+                    }
                 }
             ]
         },
@@ -150,29 +144,20 @@
                     "text": "The arm's rear bearing blocks were the hardest parts on the robot, because of how many setups they took. Even so, any 3-axis mill and a plain vise can make them.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Inner Stage/Rear Bearing Block",
-                            "Middle Stage/Rear Bearing Block"
-                        ]
-                    },
-                    "links": [
-                        {
-                            "title": "2910's answers in their release thread",
-                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
-                        }
-                    ]
+                        "file": "Arm Inner Stage.assembly.json",
+                        "parts": ["Rear Bearing Block"]
+                    }
                 },
                 {
                     "title": "FRC 1778, 2025: a week on the lathe",
                     "text": "They turned down hex shafts to take smaller bearings. That made the gearbox smaller, and the shoulders hold the shafts in place. It also took a week.",
                     "model": {
                         "robot": "chill-out-2025",
-                        "file": "Elevator.assembly.json",
+                        "file": "Elevator Carriage.assembly.json",
                         "parts": [
-                            "Carriage/Pivot Gear Shaft",
-                            "Carriage/Encoder Gear Shaft",
-                            "Carriage/Encoder Gear Shaft 2"
+                            "Pivot Gear Shaft",
+                            "Encoder Gear Shaft",
+                            "Encoder Gear Shaft 2"
                         ]
                     }
                 }

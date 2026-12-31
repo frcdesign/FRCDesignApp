@@ -115,16 +115,16 @@
                     "text": "In their CAD, bought shims of 1/32 and 3/32 in sit beside the bearings that guide the arm's inner stage.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Arm.assembly.json",
+                        "file": "Arm Inner Stage.assembly.json",
                         "parts": [
-                            "Inner Stage/Shim 1",
-                            "Inner Stage/Shim 2",
-                            "Inner Stage/Shim 3",
-                            "Inner Stage/Shim 4",
-                            "Inner Stage/Shim 5",
-                            "Inner Stage/Shim 6",
-                            "Inner Stage/Shim 7",
-                            "Inner Stage/Shim 8"
+                            "Shim 1",
+                            "Shim 2",
+                            "Shim 3",
+                            "Shim 4",
+                            "Shim 5",
+                            "Shim 6",
+                            "Shim 7",
+                            "Shim 8"
                         ]
                     }
                 }
