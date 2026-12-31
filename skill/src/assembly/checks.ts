@@ -94,6 +94,8 @@ import {
     type Report
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
+import { checkBushings } from "./bushings.ts";
+import { checkAlone, checkScrewOverhang, checkSupport } from "./cantilever.ts";
 import { checkFloating } from "./floating.ts";
 import { depthOf } from "./depth.ts";
 import { gathered } from "./gather.ts";
@@ -174,7 +176,7 @@ export function check(whole: Assembly): Report {
         worldOf(part, assembly.placed("start")[i])
     );
     const settled = new Pairs();
-    const { joints, fastened } = checkFasteners(
+    const { joints, fastened, alone } = checkFasteners(
         worlds,
         file.units,
         settled,
@@ -182,6 +184,7 @@ export function check(whole: Assembly): Report {
     );
     const turning = shaftsInBearings(worlds);
     checkHeld(assembly, worlds, joints, turning, findings);
+    checkAlone(assembly, worlds, alone, findings);
     checkBearings(worlds, file.units, settled, findings);
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
@@ -203,6 +206,9 @@ export function check(whole: Assembly): Report {
     checkArms(assembly, worlds, joints, power, findings);
     checkJackshafts(assembly, worlds, power, findings);
     checkOverhang(worlds, turning, file.units, findings);
+    checkSupport(worlds, turning, power, findings);
+    checkScrewOverhang(fastened, file.units, findings);
+    checkBushings(worlds, turning, power, findings);
     checkStrength(assembly, worlds, power, turning, findings);
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
@@ -642,8 +648,13 @@ function checkFasteners(
     units: Units,
     settled: Pairs,
     findings: Finding[]
-): { joints: Joint[]; fastened: Fastened[] } {
+): {
+    joints: Joint[];
+    fastened: Fastened[];
+    alone: Pick<Fastened, "screw" | "nuts" | "held">[];
+} {
     const fastened: Fastened[] = [];
+    const alone: Pick<Fastened, "screw" | "nuts" | "held">[] = [];
     const mm = (value: number) => length(value, units);
     const joined = new Map<string, Joint>();
     const usedNuts = new Set<World>();
@@ -933,6 +944,9 @@ function checkFasteners(
                 shortIn: ownNuts.length ? [] : shortIn
             });
         }
+        if (isCaught && held.size === 1) {
+            alone.push({ screw, nuts: ownNuts, held: [...held] });
+        }
         const between = [...held].map(({ part }) => part.id).sort();
         between.forEach((a, i) => {
             for (const b of between.slice(i + 1)) {
@@ -956,7 +970,7 @@ function checkFasteners(
             atMm: nut.at.origin
         });
     }
-    return { joints: [...joined.values()], fastened };
+    return { joints: [...joined.values()], fastened, alone };
 }
 
 /** The parts each is fixed to, as the file says. */

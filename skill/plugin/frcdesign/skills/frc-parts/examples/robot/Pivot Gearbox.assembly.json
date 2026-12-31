@@ -545,7 +545,7 @@
                 "length": "IN_1_25"
             },
             "on": ["Motor Side Nut Strip.right1#1", "Outer Nut Strip.right1#1"],
-            "at": [0, 0, 0.195]
+            "at": [0, 0, 0.155]
         },
         "Pivot Shaft": {
             "shape": "shaft",

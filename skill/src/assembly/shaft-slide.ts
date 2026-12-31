@@ -307,11 +307,17 @@ export function turnedBy(
             z
         );
         if (!at || at.offset > 0.5 || at.to < 0 || at.from > long) return [];
-        // One with a round bore turns on a bearing, not with the shaft
-        const isLoose = world.holes.some((hole) => {
-            const beside = besideAxis(hole, origin, z);
-            return beside !== undefined && beside.offset < 0.5;
-        });
+        // One with a round bore turns on a bearing, not with the shaft, unless a hex insert is pressed into it
+        const isLoose =
+            world.holes.some((hole) => {
+                const beside = besideAxis(hole, origin, z);
+                return beside !== undefined && beside.offset < 0.5;
+            }) &&
+            !worlds.some(
+                (each) =>
+                    each.part.model.part === "shaftHardware/printInsert" &&
+                    isIn(each, world)
+            );
         return isLoose ? [] : [{ part: world.part, at: at.from }];
     });
 }
@@ -384,7 +390,8 @@ function isBehind(world: World, other: World, way: Vec3): boolean {
     return high - reachAlong(other, way).low < PLAY[0];
 }
 
-function reachAlong({ part, at }: World, way: Vec3) {
+/** How far a part reaches along a direction, from where to where, in millimeters. */
+export function reachAlong({ part, at }: World, way: Vec3) {
     const { triangles } = part.model.geometry.mesh;
     const [x, y, z] = [dot(at.x, way), dot(at.y, way), dot(at.z, way)];
     const start = dot(at.origin, way);

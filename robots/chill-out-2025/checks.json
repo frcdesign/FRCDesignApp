@@ -20,6 +20,7 @@
     "battery": 2,
     "arm-encoder": 2,
     "lookalike": 2,
+    "bushing-speed": 2,
     "energy-chain": 1,
     "wire-room": 1
 }
