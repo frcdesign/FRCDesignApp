@@ -19,9 +19,9 @@ import type {
     SceneMotion,
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
-import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Moved, Playing, Tint } from "./assembly-stage";
+import { extentOf, secondsFor } from "./mechanisms";
 
 /** Mantine's names for the colors of what moves as one, in turn. Blue is what's selected everywhere else. */
 const CARRIER_COLORS = ["teal", "violet", "lime", "pink", "cyan", "yellow"];
@@ -29,9 +29,6 @@ const STILL_COLOR = "gray";
 const CORD_COLORS = ["orange", "red"];
 /** The least a cord's wheels move from each other to be worth playing, in millimeters. */
 const LEAST_TRAVEL = 1;
-const PLAY_SECONDS = 2.5;
-/** The fastest anything turns, in degrees a second, or its spokes seem to flash. */
-const FASTEST_TURN = 540;
 /** Mostly along the wheels' axis, to see around them, and a little from beside, the front and above. */
 const LOOK_ASIDE: Vec3 = [0.2, -0.2, 0.25];
 /** How steep an axis is looked straight along, and always from above, as a sine. */
@@ -74,9 +71,8 @@ function isRope(part: ScenePart): part is RopePart {
     return part.run?.type === "cable" && !!part.place && "rope" in part.place;
 }
 
-/** The views there's something to see in. */
-export function viewsOf({ parts, motion }: AssemblyScene): ViewId[] {
-    return motion && parts.some(isRope) ? ["rigging"] : [];
+export function hasRigging({ parts, motion }: AssemblyScene): boolean {
+    return motion !== undefined && parts.some(isRope);
 }
 
 /** Which entry a place moves with, the nearest. None for what stays still. */
@@ -183,8 +179,7 @@ export function playRigging(
     let best: { travel: number; stops: Moved[] } | undefined;
     for (const mover of movers) {
         const { id } = motion.movers[mover];
-        const range =
-            mechanism.rangeIn(mover, position) ?? posedRange(motion, id);
+        const range = extentOf(motion, mechanism, mover, position);
         const stops = range.map((amount) => ({ ...amounts, [id]: amount }));
         const [from, to] = stops.map((stop) =>
             ropes.flatMap(({ place }) =>
@@ -200,27 +195,6 @@ export function playRigging(
             seconds: secondsFor(motion, mechanism, best.stops)
         }
     );
-}
-
-/** How long to take from one stop to the last. */
-function secondsFor(
-    { movers }: SceneMotion,
-    mechanism: Mechanism,
-    stops: readonly Moved[]
-): number {
-    const [from, to] = [stops[0], stops[stops.length - 1]].map(
-        (stop) => mechanism.moveTo(stop).position.amounts
-    );
-    const turns = movers.map(({ type }, i) =>
-        type === "turn" ? Math.abs(to[i] - from[i]) : 0
-    );
-    return Math.max(PLAY_SECONDS, Math.max(...turns) / FASTEST_TURN);
-}
-
-/** How far the poses take something that nothing limits. */
-function posedRange({ poses }: SceneMotion, id: string): [number, number] {
-    const amounts = Object.values(poses).map((pose) => pose[id] ?? 0);
-    return [Math.min(...amounts), Math.max(...amounts)];
 }
 
 /** How far each of a rope's wheels is from the next. */
@@ -241,7 +215,11 @@ export function lookAtRigging(
     const { position } = new Mechanism(motion).moveTo(amounts);
     // The end wheels can be spools or clamps that face another way
     const held = rope.place.rope[Math.floor(rope.place.rope.length / 2)];
-    const { z: axis } = framesOf(held, position)[0];
+    return lookAlong(framesOf(held, position)[0].z);
+}
+
+/** From near enough along an axis to see what goes around it. */
+export function lookAlong(axis: Vec3): CommentView["direction"] {
     // From the right or the front
     const isOther =
         Math.abs(axis[0]) > Math.abs(axis[1]) ? axis[0] < 0 : axis[1] > 0;
