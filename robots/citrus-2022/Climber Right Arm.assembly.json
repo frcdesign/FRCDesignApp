@@ -940,7 +940,31 @@
         -7.12,
         2.675,
         -2.75
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            8.37,
+            -3.6775,
+            2.7125
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            -0.857744507,
+            0,
+            0.514076221
+          ]
+        }
+      }
     },
     "String Roller Washer": {
       "step": "step/1678-22-P-0611.step",
@@ -1122,7 +1146,31 @@
         -7.09434,
         2.675,
         -1.04719
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            10.15,
+            -4.6775,
+            5.971681
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            -0.866025786,
+            0,
+            -0.499999338
+          ]
+        }
+      }
     },
     "Inside Gearbox Plate": {
       "step": "step/1678-22-P-0601.step",
@@ -1344,7 +1392,31 @@
         -7.14566,
         2.675,
         -4.45281
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            10.175656,
+            -3.9075,
+            7.674488
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0.866022039,
+            0,
+            -0.500005828
+          ]
+        }
+      }
     },
     "Spacer": {
       "part": "customSpacers/customSpacer",

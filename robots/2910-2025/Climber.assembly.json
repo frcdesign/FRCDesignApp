@@ -839,7 +839,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0.750008,
+            16.697251,
+            21.6875
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "Spacer 4": {
       "step": "step/92510A398.step",
@@ -1304,7 +1328,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0.750008,
+            16.697251,
+            21.6875
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "Socket Head Screw 11": {
       "part": "fasteners/screw",
@@ -2554,7 +2602,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            2.499992,
+            18.59986,
+            21.875
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            -0.866025868,
+            0.499999196,
+            0
+          ]
+        }
+      }
     },
     "Socket Head Screw 8": {
       "part": "fasteners/screw",
@@ -2668,7 +2740,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            2.499992,
+            18.59986,
+            21.875
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            -0.866025868,
+            0.499999196,
+            0
+          ]
+        }
+      }
     },
     "Slide Pad 2": {
       "step": "step/41-01-19.step",

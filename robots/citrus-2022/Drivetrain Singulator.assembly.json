@@ -264,7 +264,31 @@
     },
     "Left Omni Shaft": {
       "step": "step/1678-22-P-0712.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.532936,
+            -6.532929,
+            1.116
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            -0.866025786,
+            0.499999338,
+            0
+          ]
+        }
+      }
     },
     "Left Omni Wheel": {
       "step": "step/4- Vexpro Omni Wheel V2 (217-6194).step",
@@ -529,7 +553,31 @@
     },
     "Reversing Shaft": {
       "step": "step/1678-22-P-0714.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            5.456593,
+            -5.798541,
+            1.116
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            -0.866025786,
+            0.499999338,
+            0
+          ]
+        }
+      }
     },
     "Right 16t Sprocket": {
       "part": "sprockets/sprocket",
@@ -599,7 +647,31 @@
     },
     "Right Omni Shaft": {
       "step": "step/1678-22-P-0713.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            6.532922,
+            -6.532929,
+            1.4775
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            0.866025786,
+            0.499999338,
+            0
+          ]
+        }
+      }
     },
     "Right Omni Wheel": {
       "step": "step/4- Vexpro Omni Wheel V2 (217-6194).step",
