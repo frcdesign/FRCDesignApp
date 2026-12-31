@@ -1544,7 +1544,7 @@ describe("articles", () => {
         renderWithProviders(page, client(true, AccessLevel.ADMIN));
         const [{ id, title }] = article.sections;
         const heading = screen.getByRole("heading", { name: title });
-        fireEvent.click(within(heading.parentElement!).getByRole("button"));
+        fireEvent.click(within(heading.parentElement!).getByTitle("Comment"));
         await userEvent.type(
             screen.getByPlaceholderText("What do you want to change or ask?"),
             "Too long{Enter}"
@@ -1567,7 +1567,9 @@ describe("articles", () => {
         const comment = (index: number) => {
             const name = article.sections[index].title;
             const heading = screen.getByRole("heading", { name });
-            fireEvent.click(within(heading.parentElement!).getByRole("button"));
+            fireEvent.click(
+                within(heading.parentElement!).getByTitle("Comment")
+            );
         };
         const input = () =>
             screen.getByPlaceholderText("What do you want to change or ask?");
@@ -1707,7 +1709,9 @@ describe("articles", () => {
 
         const comment = (title: string) => {
             const heading = screen.getByRole("heading", { name: title });
-            fireEvent.click(within(heading.parentElement!).getByRole("button"));
+            fireEvent.click(
+                within(heading.parentElement!).getByTitle("Comment")
+            );
             const input = screen.getByPlaceholderText(
                 "What do you want to change or ask?"
             );
