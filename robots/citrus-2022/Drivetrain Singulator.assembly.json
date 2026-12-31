@@ -513,7 +513,7 @@
       ]
     },
     "Right Beam Break": {
-      "part": "sensors/breakBeamEmitter3",
+      "part": "sensors/breakBeamReceiver3",
       "choices": {},
       "at": [
         4.4546,

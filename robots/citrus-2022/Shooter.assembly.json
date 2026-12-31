@@ -3289,6 +3289,44 @@
       "step": "step/1678-22-P-0852.step",
       "material": "polycarbonate"
     },
+    "Bottom Left Beam Break": {
+      "part": "sensors/breakBeamEmitter3",
+      "choices": {},
+      "at": [
+        -5.44134,
+        11.23186,
+        7.07373
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.99572,
+        0.09237
+      ]
+    },
+    "Bottom Right Beam Break": {
+      "part": "sensors/breakBeamReceiver3",
+      "choices": {},
+      "at": [
+        5.46798,
+        11.22942,
+        7.07191
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.99452,
+        0.10453
+      ]
+    },
     "Lower Left Beam Break": {
       "part": "sensors/breakBeamEmitter3",
       "choices": {},
@@ -3309,7 +3347,7 @@
       ]
     },
     "Lower Right Beam Break": {
-      "part": "sensors/breakBeamEmitter3",
+      "part": "sensors/breakBeamReceiver3",
       "choices": {},
       "at": [
         5.59298,
@@ -3347,7 +3385,7 @@
       ]
     },
     "Upper Right Beam Break": {
-      "part": "sensors/breakBeamEmitter3",
+      "part": "sensors/breakBeamReceiver3",
       "choices": {},
       "at": [
         5.59298,
@@ -3553,7 +3591,11 @@
       ]
     },
     "Radio": {
-      "step": "step/Robot Radio.step"
+      "step": "step/Robot Radio.step",
+      "buy": {
+        "name": "OM5P Robot Radio",
+        "vendor": "Open Mesh"
+      }
     },
     "Radio Mount Block": {
       "step": "step/1678-22-P-0841.step",
@@ -3801,6 +3843,8 @@
       "Limelight Mount",
       "Limelight Plate",
       "Limelight Side Shield",
+      "Bottom Left Beam Break",
+      "Bottom Right Beam Break",
       "Lower Left Beam Break",
       "Lower Right Beam Break",
       "Upper Left Beam Break",
