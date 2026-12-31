@@ -83,7 +83,13 @@ function draw(
         from
     } = focusOnExample(
         scene,
-        { parts: model.parts, view: model.view, around, held: held?.parts },
+        {
+            parts: model.parts,
+            view: model.view,
+            pose: model.pose,
+            around,
+            held: held?.parts
+        },
         (name) => name
     );
     const whole = emptyMesh();

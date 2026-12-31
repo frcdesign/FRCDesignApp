@@ -1,0 +1,71 @@
+{
+    "format": 1,
+    "name": "Filled Tube",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 3,
+            "firstHole": 0.5
+        },
+        "Crush Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "at": [3, -0.4325, 0],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0],
+            "outline": [
+                [-0.125, -1],
+                [0, -1],
+                [0, -0.9325],
+                [2, -0.9325],
+                [2, 0.9325],
+                [0, 0.9325],
+                [0, 1],
+                [-0.125, 1]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": ["Tube.right2#3", "Tube.right2#5"]
+        },
+        "Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Tube.left2#3", "Tube.left2#5"]
+        }
+    },
+    "accept": [
+        {
+            "check": "wrong-way",
+            "parts": ["Crush Block"],
+            "why": "Its lip shows which way it goes",
+            "state": "52f388bb"
+        }
+    ]
+}

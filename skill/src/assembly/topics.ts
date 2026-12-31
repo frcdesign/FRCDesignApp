@@ -2,9 +2,11 @@
 
 /** Named in urls, and stored with every article, so one is never renamed. */
 export const TOPIC_IDS = [
+    "architecture",
     "arm-pivot",
     "bearing-retention",
     "belt-tension",
+    "belts-and-chain",
     "bumpers",
     "chain-tension",
     "claw",
@@ -13,6 +15,7 @@ export const TOPIC_IDS = [
     "electronics",
     "elevator",
     "fits",
+    "frames",
     "gearbox",
     "indexer",
     "intake",
@@ -27,6 +30,7 @@ export const TOPIC_IDS = [
     "sensing",
     "servicing",
     "shaft-retention",
+    "shafts",
     "shooter",
     "tube-joints",
     "turret",

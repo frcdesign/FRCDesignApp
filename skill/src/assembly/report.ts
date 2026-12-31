@@ -86,6 +86,7 @@ export const CHECK_IDS = [
     "tube-plug",
     "uneven-edge",
     "uneven-pair",
+    "uneven-shaft",
     "uneven-sides",
     "upright-electronics",
     "signal-light",

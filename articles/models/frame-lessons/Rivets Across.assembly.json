@@ -1,0 +1,74 @@
+{
+    "format": 1,
+    "name": "Rivets Across",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 4,
+            "firstHole": 0.5,
+            "at": [-2, 0, 0]
+        },
+        "Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "at": [0, -0.5, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "holes": {
+                "rivets": {
+                    "at": [
+                        [-0.5, 0],
+                        [0.5, 0],
+                        [-0.5, -0.5],
+                        [0.5, -0.5]
+                    ],
+                    "diameter": 0.193,
+                    "wall": 0.3
+                },
+                "load": {
+                    "at": [0, -1.75],
+                    "diameter": 0.257,
+                    "wall": 0.35
+                }
+            },
+            "outline": {
+                "wall": 0.3
+            }
+        },
+        "Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": "Plate.rivets"
+        },
+        "Load Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Plate.load.back"
+        },
+        "Load Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Plate.load"
+        }
+    }
+}

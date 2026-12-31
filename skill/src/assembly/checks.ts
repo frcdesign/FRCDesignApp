@@ -102,6 +102,7 @@ import { checkPieces } from "./pieces.ts";
 import { checkLookalikes } from "./lookalikes.ts";
 import { checkStrength, strengthReport } from "./strength.ts";
 import { checkSymmetry } from "./symmetry.ts";
+import { checkShaftEnds } from "./uneven-shaft.ts";
 import { Power, powerReport } from "./power.ts";
 import { type RatioOptions, ratiosFor } from "./ratio.ts";
 import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
@@ -222,6 +223,7 @@ export function check(whole: Assembly): Report {
     checkPrintedGearboxes(worlds, findings);
     checkPockets(assembly, findings);
     checkSymmetry(assembly, worlds, file.units, findings);
+    checkShaftEnds(worlds, file.units, findings);
     checkLookalikes(assembly, file.units, findings);
     checkPocketed(worlds, findings);
     checkStandoffs(fastened, turning, findings);

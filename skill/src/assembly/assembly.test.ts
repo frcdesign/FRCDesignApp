@@ -247,6 +247,17 @@ const JOINT = {
 
 const ROBOTS = join(import.meta.dirname, "../../../robots");
 
+const wholeOf = (id: string) =>
+    LIBRARY_ROBOTS.find((robot) => robot.id === id)?.file ??
+    "Robot.assembly.json";
+
+const hasPose = (folder: string, file: string, pose: string): boolean => {
+    const { poses = {} } = JSON.parse(
+        readFileSync(join(folder, file), "utf8")
+    ) as { poses?: Record<string, unknown> };
+    return Object.hasOwn(poses, pose);
+};
+
 const partIn = (folder: string, file: string, name: string): boolean => {
     const { parts, runs, energyChains } = JSON.parse(
         readFileSync(join(folder, file), "utf8")
@@ -274,6 +285,13 @@ const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 const OURS: Partial<Record<string, string>> = {
     reefscape: join(EXAMPLES, "robot"),
     "thrifty-elevator": join(EXAMPLES, "elevator"),
+    "coral-robot": join(EXAMPLES, "coral-robot"),
+    ...Object.fromEntries(
+        ["tunnel-runner", "bridge-lift", "anchor-chute"].map((id) => [
+            id,
+            join(ROOT, "src/frontend/features/aster/examples", id)
+        ])
+    ),
     ...Object.fromEntries(
         LESSON_IDS.map((id) => [id, join(ROOT, "articles/models", id)])
     )
@@ -299,12 +317,18 @@ it("has what each article points to, and an article for each check that names on
                 { ...drawn, parts: drawn.parts && [...drawn.parts, ...rest] }
             ];
         });
-        const gone = shown.flatMap(({ robot: id, file, parts = [], view }) => {
-            const folder = OURS[id] ?? join(ROBOTS, id);
-            // A robot's own article can show all of it. Any other picks something out
-            if (!parts.length && !view && topic !== id) return [id];
-            return parts.filter((part) => !partIn(folder, file!, part));
-        });
+        const gone = shown.flatMap(
+            ({ robot: id, file, parts = [], view, pose }) => {
+                const folder = OURS[id] ?? join(ROBOTS, id);
+                // A robot's own article can show all of it. Any other picks something out, or a pose
+                if (!parts.length && !view && !pose && topic !== id)
+                    return [id];
+                if (pose && !hasPose(folder, file ?? wholeOf(id), pose)) {
+                    return [`${id} ${pose}`];
+                }
+                return parts.filter((part) => !partIn(folder, file!, part));
+            }
+        );
         expect(gone).toEqual([]);
         const read = JSON.stringify(readArticle(topic, "https://a"));
         const own = [
@@ -4322,6 +4346,40 @@ describe("symmetry", () => {
             { check: "uneven-pair", parts: ["Left Hand", "Right Hand"] }
         ]);
         expect(uneven(parts(9))).toEqual([]);
+    });
+
+    it("finds a shaft that reaches further on one side for nothing", () => {
+        const disk = (diameter: number, z: number, length = 0.5) => ({
+            shape: "cylinder",
+            diameter,
+            length,
+            at: [0, 0, z]
+        });
+        const parts = (length: number, more: object = {}) => ({
+            Shaft: { shape: "shaft", stock: "WCP-0914", length, at: [0, 0, 0] },
+            "Left Gear": disk(3, 2),
+            "Right Gear": disk(3, 7.5),
+            "Left Block": disk(1.5, -0.75, 1.5),
+            "Right Block": disk(1.5, 9.25, 1.5),
+            ...more
+        });
+        expect(uneven(parts(10))).toEqual([]);
+        expect(uneven(parts(10.5))).toMatchObject([
+            {
+                check: "uneven-shaft",
+                parts: ["Shaft"],
+                message: expect.stringContaining("0.5 in further") as string
+            }
+        ]);
+        // What's only on that side needs it
+        const pulley = { Pulley: disk(2, 10.1) };
+        expect(uneven(parts(10.5, pulley))).toEqual([]);
+        // Bare past the block, it may be to turn by hand
+        const short = {
+            "Left Block": disk(1.5, 0.25),
+            "Right Block": disk(1.5, 9.25)
+        };
+        expect(uneven(parts(10.5, short))).toEqual([]);
     });
 });
 

@@ -17,5 +17,6 @@
     "shaft-slide": 1,
     "electronics": 1,
     "battery": 1,
-    "arm-encoder": 1
+    "arm-encoder": 1,
+    "uneven-shaft": 1
 }
