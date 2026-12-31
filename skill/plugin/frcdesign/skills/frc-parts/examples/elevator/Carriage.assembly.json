@@ -16,14 +16,14 @@
             "shape": "tube",
             "stock": "WCP-0895",
             "length": 5.98,
-            "at": [-2.99, 0, 10.079],
+            "at": [-2.99, 0, 9.079],
             "zAxis": [0, -1, 0],
             "firstHole": 0.49
         },
         "Left Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 8.5,
+            "length": 7.5,
             "at": [-3.49, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
@@ -32,7 +32,7 @@
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 8.5,
+            "length": 7.5,
             "at": [3.49, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
@@ -52,7 +52,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-3.496, -1, 10.079],
+            "at": [-3.496, -1, 9.079],
             "zAxis": [0, -1, 0],
             "xAxis": [0, 0, -1]
         },
@@ -70,7 +70,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [3.496, -1, 10.079],
+            "at": [3.496, -1, 9.079],
             "zAxis": [0, -1, 0],
             "xAxis": [-1, 0, 0]
         },
@@ -88,7 +88,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [-3.496, 1, 10.079],
+            "at": [-3.496, 1, 9.079],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
         },
@@ -106,7 +106,7 @@
             "choices": {
                 "hardwareType": "GUSSET"
             },
-            "at": [3.496, 1, 10.079],
+            "at": [3.496, 1, 9.079],
             "zAxis": [0, 1, 0],
             "xAxis": [0, 0, -1]
         },
@@ -162,7 +162,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [-4.495, 0, 9.754],
+            "at": [-4.495, 0, 8.754],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -182,7 +182,7 @@
                 "vendor": "THRIFTYBOT",
                 "version": "V2"
             },
-            "at": [4.495, 0, 9.754],
+            "at": [4.495, 0, 8.754],
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 0, -1]
         },
@@ -216,12 +216,12 @@
             "on": [
                 "Left Upright.right1#1",
                 "Left Upright.right3#1",
-                "Left Upright.right1#16",
-                "Left Upright.right3#16",
+                "Left Upright.right1#14",
+                "Left Upright.right3#14",
                 "Right Upright.right1#1",
                 "Right Upright.right3#1",
-                "Right Upright.right1#16",
-                "Right Upright.right3#16"
+                "Right Upright.right1#14",
+                "Right Upright.right3#14"
             ]
         },
         "Left Bottom Cable Cam": {
@@ -229,7 +229,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Left Bottom Front Gusset.holes#3",
+            "on": "Left Bottom Front Gusset.holes#5",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -241,7 +241,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Left Top Front Gusset.holes#7",
+            "on": "Left Top Front Gusset.holes#9",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -253,7 +253,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Right Bottom Front Gusset.holes#7",
+            "on": "Right Bottom Front Gusset.holes#9",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -265,7 +265,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Right Top Front Gusset.holes#3",
+            "on": "Right Top Front Gusset.holes#5",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -283,10 +283,10 @@
                 "fullyThreaded": "false"
             },
             "on": [
-                "Left Bottom Back Gusset.holes#7",
-                "Left Top Back Gusset.holes#3",
-                "Right Bottom Back Gusset.holes#3",
-                "Right Top Back Gusset.holes#7"
+                "Left Bottom Back Gusset.holes#9",
+                "Left Top Back Gusset.holes#5",
+                "Right Bottom Back Gusset.holes#5",
+                "Right Top Back Gusset.holes#9"
             ]
         },
         "Cable Washers": {
@@ -298,10 +298,10 @@
                 "finish": "BLACK"
             },
             "on": [
-                "Left Bottom Front Gusset.holes#5",
-                "Left Top Front Gusset.holes#9",
-                "Right Bottom Front Gusset.holes#9",
-                "Right Top Front Gusset.holes#5"
+                "Left Bottom Front Gusset.holes#3",
+                "Left Top Front Gusset.holes#7",
+                "Right Bottom Front Gusset.holes#7",
+                "Right Top Front Gusset.holes#3"
             ],
             "at": [0, 0, 0.1575]
         },
@@ -377,10 +377,10 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Left Bottom Back Gusset.holes#9",
-                "Left Top Back Gusset.holes#5",
-                "Right Bottom Back Gusset.holes#5",
-                "Right Top Back Gusset.holes#9"
+                "Left Bottom Back Gusset.holes#7",
+                "Left Top Back Gusset.holes#3",
+                "Right Bottom Back Gusset.holes#3",
+                "Right Top Back Gusset.holes#7"
             ]
         },
         "Spring Spacer": {
@@ -429,13 +429,13 @@
             "check": "tube-plug",
             "parts": ["Bottom Rail", "Left Upright", "Right Upright"],
             "why": "Gussets on both sides hold it, as The Thrifty Bot's do",
-            "state": "15d99333"
+            "state": "564c0c2d"
         },
         {
             "check": "tube-plug",
             "parts": ["Top Rail", "Left Upright", "Right Upright"],
             "why": "Gussets on both sides hold it, as The Thrifty Bot's do",
-            "state": "60879db4"
+            "state": "c0354b63"
         }
     ],
     "folders": {
