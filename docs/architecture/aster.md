@@ -35,8 +35,8 @@ a robot or a proposal for one a design.
   model with the parts it's about picked out. A reason nobody gave is left out.
 - **No check runs on a library robot.** It was played with, and ours can't see how it was meant.
 - **Aster's video is acted out, and its page says so.** `scripts/aster-film.ts` draws it from the
-  example robot, so what it shows is real CAD. What its checks say is
-  what they said of the first intake that script builds.
+  example robot, so what it shows is real CAD. Its two older intakes are the ones that robot had,
+  frozen in `features/aster/film/`, and what the checks say in it is what they say of those.
 - **What the page says a run took was recorded from that run** (`features/aster/examples/`): its
   model and its minutes.
 - A robot is seen by its team, by everyone while it's public, and by whoever has

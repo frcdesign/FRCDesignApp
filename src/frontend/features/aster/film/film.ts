@@ -363,13 +363,17 @@ function isSame(a: Drawn, b: Drawn): boolean {
             0
         )
     );
+    const [colors, otherColors] = [a, b].map(({ mesh }) =>
+        mesh.primitives
+            .map(({ color }) => String(color))
+            .sort()
+            .join()
+    );
     return (
         one.min.distanceTo(other.min) < NUDGED &&
         one.max.distanceTo(other.max) < NUDGED &&
         (!ARM.test(a.id) || size === otherSize) &&
-        a.mesh.primitives[0].color.every(
-            (value, i) => value === b.mesh.primitives[0].color[i]
-        )
+        colors === otherColors
     );
 }
 
@@ -597,7 +601,7 @@ function open(given: Given) {
             .filter(({ id, comes }) => pattern.test(id) && comes < CHECKS)
             .concat(
                 drawn.filter(
-                    ({ id }) => pattern.test(id) && !/^Intake/.test(id)
+                    ({ id }) => pattern.test(id) && !id.startsWith("Intake")
                 )
             );
         const each = [...new Set(held)];
