@@ -2,11 +2,12 @@
 import type { MiddlewareHandler } from "hono";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
-import { summarizeArticle } from "../../../../skill/src/assembly/read-article.ts";
 import {
-    TOPIC_IDS,
-    type TopicId
-} from "../../../../skill/src/assembly/topics.ts";
+    isArticleId,
+    searchArticles,
+    summarizeArticle
+} from "../../../../skill/src/assembly/read-article.ts";
+import type { ArticleId } from "../../../../skill/src/assembly/articles.ts";
 import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
 import { runInBackground } from "../../lib/background";
@@ -25,6 +26,7 @@ import {
 } from "./articles";
 import type {
     ArticleChangesOut,
+    ArticleHitsOut,
     ArticlesOut,
     UndoArticleIn
 } from "./articles-contract";
@@ -53,7 +55,7 @@ const requireAdminMiddleware: MiddlewareHandler<AppContextEnv> = async (
 /** Publishes an article for whoever asks, and tells those reading it. */
 export async function changeArticle(
     c: AppContext,
-    topic: TopicId,
+    topic: ArticleId,
     change: Parameters<typeof publishArticle>[2],
     by: Writer["by"]
 ) {
@@ -69,9 +71,9 @@ export async function changeArticle(
     return article;
 }
 
-function topicOf(c: AppContext): TopicId {
-    const topic = getRequiredParam(c, "topic") as TopicId;
-    if (TOPIC_IDS.includes(topic)) return topic;
+function topicOf(c: AppContext): ArticleId {
+    const topic = getRequiredParam(c, "topic");
+    if (isArticleId(topic)) return topic;
     throw noArticleError();
 }
 
@@ -83,11 +85,23 @@ asterArticleRoutes.get("/articles", async (c) => {
     const articles = await listLiveArticles(getDb(c.env.DB));
     return c.json({
         articles: Object.entries(articles).map(([topic, article]) => ({
-            topic: topic as TopicId,
+            topic: topic as ArticleId,
             ...summarizeArticle(article)
         }))
     } satisfies ArticlesOut);
 });
+
+asterArticleRoutes.get(
+    "/articles/search",
+    validate("query", z.object({ q: z.string().max(200) })),
+    async (c) => {
+        const articles = await listLiveArticles(getDb(c.env.DB));
+        const { q } = c.req.valid("query");
+        return c.json({
+            hits: searchArticles(articles, q)
+        } satisfies ArticleHitsOut);
+    }
+);
 
 asterArticleRoutes.get("/articles/:topic", async (c) => {
     const article = await getLiveArticle(getDb(c.env.DB), topicOf(c));

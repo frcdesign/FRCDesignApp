@@ -1,5 +1,5 @@
 import type { Article } from "../../../../skill/src/assembly/articles.ts";
-import type { ArticleChangesOut } from "./articles-contract";
+import type { ArticleChangesOut, ArticleHitsOut } from "./articles-contract";
 import { env as bindings } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -2185,6 +2185,26 @@ describe("an example", () => {
             { id: "played", openComments: 0 }
         ]);
         expect((await robotsOf("outsider")).robots).toEqual([]);
+    });
+
+    it("has articles beside it, searched by any words in a section", async () => {
+        const search = async (q: string) => {
+            const response = await as("nobody").request(
+                `/api/articles/search?q=${encodeURIComponent(q)}`,
+                {},
+                env
+            );
+            return (await response.json<ArticleHitsOut>()).hits;
+        };
+        expect(await search("Brass practice")).toMatchObject([
+            { topic: "2910-2025", section: "weight" }
+        ]);
+        expect((await search("tightening"))[0]).toMatchObject({
+            topic: "elevator",
+            section: "tension"
+        });
+        expect(await search("brass zzz")).toEqual([]);
+        expect(await search(" ")).toEqual([]);
     });
 
     it("has articles beside it, whose comments an admin's agent answers by changing them", async () => {

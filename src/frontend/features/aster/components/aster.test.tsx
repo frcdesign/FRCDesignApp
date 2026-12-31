@@ -106,6 +106,7 @@ const { designQueryKey, designsQueryKey, methodsQueryKey } =
 const { openMethodForm } = await import("../open-method-forms");
 const { MethodForm } = await import("./method-form");
 const { ArticlePage } = await import("./article-page");
+const { ArticleNav } = await import("./article-nav");
 const { MethodLibrary } = await import("./method-library");
 const { RobotMethods } = await import("./robot-methods");
 const { MethodLinks } = await import("./method-links");
@@ -1415,6 +1416,35 @@ describe("proven methods", () => {
         ).toContainEqual(
             expect.stringMatching(/^\/aster\/citrus-2023\?assembly=Arm/)
         );
+    });
+
+    it("are under articles listed by what they're about, or by what's searched for", async () => {
+        const hits = [
+            {
+                topic: "2910-2025",
+                article: "Spectre",
+                section: "weight",
+                title: "Weight, low"
+            }
+        ];
+        mocks.apiGet.mockImplementation((path: string) =>
+            path === "/articles/search"
+                ? Promise.resolve({ hits })
+                : new Promise(() => undefined)
+        );
+        renderWithProviders(<ArticleNav />, client());
+        screen.getByText("Mechanisms");
+        screen.getByText("Rigging an elevator");
+        screen.getByText("Jack in the Bot - 2910");
+        await userEvent.type(
+            screen.getByPlaceholderText("Search articles"),
+            "brass"
+        );
+        expect(screen.queryByText("Mechanisms")).toBeNull();
+        await screen.findByText("Weight, low");
+        expect(mocks.apiGet).toHaveBeenLastCalledWith("/articles/search", {
+            query: { q: "brass" }
+        });
     });
 
     it("are under an article that admins comment on, a section at a time", async () => {

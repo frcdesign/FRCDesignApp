@@ -1,0 +1,9 @@
+.nav {
+    position: sticky;
+    top: 0;
+    flex: none;
+    width: 16rem;
+    height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    border-right: 1px solid var(--mantine-color-default-border);
+}
