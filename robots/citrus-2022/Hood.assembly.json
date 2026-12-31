@@ -73,7 +73,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Roller 7": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -92,7 +97,13 @@
         0,
         0.75221004,
         -0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Roller 8": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -111,7 +122,13 @@
         0,
         0.75221004,
         -0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Roller 9": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -130,7 +147,13 @@
         0,
         0.75221004,
         -0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Spacer 19": {
       "part": "shaftSpacers/spacer",
@@ -463,7 +486,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Middle Roller Shaft": {
       "step": "step/1678-22-P-0904.step",
@@ -501,7 +529,13 @@
         0,
         0.75221004,
         -0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Roller 5": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -520,7 +554,13 @@
         0,
         0.75221004,
         -0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Roller 6": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -539,7 +579,13 @@
         0,
         0.75221004,
         -0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Spacer 8": {
       "part": "customSpacers/customSpacer",
@@ -853,7 +899,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Printed Spacer": {
       "step": "step/Bottom right for the new pulley.step",
@@ -881,7 +932,13 @@
         0,
         -0.75221004,
         0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Roller 2": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -900,7 +957,13 @@
         0,
         -0.75221004,
         0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Roller 3": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -919,7 +982,13 @@
         0,
         -0.75221004,
         0.6589234
-      ]
+      ],
+      "buy": {
+        "name": "Abrasion-Resistant Roller",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2477K22",
+        "url": "https://www.mcmaster.com/2477K22"
+      }
     },
     "Spacer": {
       "part": "customSpacers/customSpacer",
