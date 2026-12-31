@@ -1,0 +1,281 @@
+{
+    "version": 1,
+    "title": "Lightening plates",
+    "intro": "Pockets take weight out of a plate where it isn't doing much. Most of a good plate is decided before that, by its holes and its outline. Here's how, then plates from real robots by kind.",
+    "sections": [
+        {
+            "id": "outline",
+            "title": "Start with the outline",
+            "text": [
+                "Place every hole first. Draw a larger circle around each, then join the outermost circles with straight lines that just touch them. That's right for about nine plates in ten."
+            ],
+            "points": [
+                "Do go around a bearing, a motor or a ring of screws in one arc.",
+                "Do trim what's outside the holes before you cut pockets inside them. It's the easiest weight to lose.",
+                "Don't run straight lines between the small screws of a ring. It leaves flats where there should be a curve.",
+                "Don't add dips to the edge. If you want a long side to curve in, use one long arc, last."
+            ],
+            "examples": [
+                {
+                    "title": "Do and don't: a ring of screws",
+                    "text": "Orange goes around the whole ring in one arc, then runs straight to the pivot. Gray has the same holes, but its edge runs from screw to screw.",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Round Group"]
+                    },
+                    "around": ["Cut Straight Group"]
+                },
+                {
+                    "title": "FRC 2910, 2025: around a large axle",
+                    "text": "The edge follows the axle's ring of screws in one arc. Straight lines run from it to the other corners.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": ["Left Inner Tower Plate"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 2910, 2025: a small gearbox",
+                    "text": "Two bearings and the screws around them set the whole shape.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Wrist.assembly.json",
+                        "parts": ["Right Wheel Gearbox Plate"]
+                    },
+                    "around": []
+                }
+            ]
+        },
+        {
+            "id": "ribs",
+            "title": "Then place the ribs",
+            "text": [
+                "A rib is what's left between two pockets. Each should join two things that need holding, so run it from hole to hole."
+            ],
+            "points": [
+                "Do aim each rib at the middle of the holes it joins.",
+                "Do make a plate symmetric when what it holds is.",
+                "Do start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more.",
+                "Do use one width of rib and one size of corner in a plate. Make the corner a little bigger than the cutter's radius.",
+                "Don't make up a point for ribs to meet at, unless there's no hole anywhere near.",
+                "Don't leave a bearing on a single rib. Give it at least two, from different sides.",
+                "Don't cut pockets hardly bigger than the cutter. They take time and save almost nothing."
+            ],
+            "examples": [
+                {
+                    "title": "Do and don't: where ribs go",
+                    "text": "Orange has four ribs, each from the bearing to a corner screw. Gray has more, but they meet in open plate, and one corner has no rib at all.",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Hole To Hole"]
+                    },
+                    "around": ["Made Up Points"]
+                },
+                {
+                    "title": "Do and don't: symmetry",
+                    "text": "The holes are the same on both sides, and so are orange's ribs. One of gray's ribs ends partway along an edge instead, so its two sides hold differently.",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Symmetric"]
+                    },
+                    "around": ["Lopsided"]
+                },
+                {
+                    "title": "Do and don't: how many pockets",
+                    "text": "Orange has four pockets. Gray has far more to cut, and its ribs miss the holes.",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Few Pockets"]
+                    },
+                    "around": ["Many Pockets"]
+                }
+            ]
+        },
+        {
+            "id": "gearboxes",
+            "title": "Gearbox plates",
+            "text": [
+                "Bearings have to stay the same distance apart, or gears skip. Tie each bearing to its neighbors first, then out to the screws at the edge."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: the arm's gearbox",
+                    "text": "Ribs run between the bearings, and from them to the screws around the edge.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": ["Left Outer Gearbox Plate"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 1778, 2025: the elevator's carriage",
+                    "text": "A web of ribs joins bearings of several sizes, and reaches out to the screws along the edges.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator Carriage.assembly.json",
+                        "parts": ["Back Plate"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 2910, 2025: a row of motors",
+                    "text": "Each large hole in the row is tied to the next, and to screws on both sides.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": ["Right Motor Plate"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 1678, 2023: solid under the motor",
+                    "text": "The plate stays whole around the motor's ring of screws, and has pockets past it.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm Inner Stage.assembly.json",
+                        "parts": ["Right Gearbox Plate"]
+                    },
+                    "around": []
+                }
+            ]
+        },
+        {
+            "id": "tubes",
+            "title": "Plates on tubes",
+            "text": [
+                "A pocket with three sides holds its own shape, and one with four can lean. Over a tube that doesn't matter, as the tube keeps the plate square. So run ribs straight across between the screws there, and use triangles past the end of the tube."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: a foot plate",
+                    "text": "Four-sided pockets sit where it screws to a tube, and a triangle fills the corner between.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": ["Right Rear Foot Plate 1"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 1778, 2025: a cross tube's plate",
+                    "text": "It joins a cross tube to an upright. Triangles run down the middle, with a four-sided pocket between four screws at the end.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator Base.assembly.json",
+                        "parts": ["Left Top Cross Tube Plate"]
+                    },
+                    "around": []
+                }
+            ]
+        },
+        {
+            "id": "arms",
+            "title": "Long arms and brackets",
+            "text": [
+                "A long, narrow arm has few holes, so ribs may have to end along its edges. Zigzag them from side to side."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: the wrist's side",
+                    "text": "The ribs zigzag up the arm. Lower down, where there are holes, they go from hole to hole.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Wrist.assembly.json",
+                        "parts": ["Left Side Plate"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 1678, 2023: crossed ribs",
+                    "text": "With no holes along its middle, the ribs cross in open plate. It's a fair place to make up a point.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Arm Middle Stage.assembly.json",
+                        "parts": ["Top Cross Plate"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 2910, 2025: a climber's bracket",
+                    "text": "Both sides match. It stays wide and solid around the bearings, and thins out toward the ends.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Climber.assembly.json",
+                        "parts": ["Rear Bracket"]
+                    },
+                    "around": []
+                }
+            ]
+        },
+        {
+            "id": "large",
+            "title": "Belly pans and big plates",
+            "text": [
+                "Only a big plate needs a pattern. A grid of squares on their corners is quick to draw. Give each hole that lands in a pocket a small round tab."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: the belly pan",
+                    "text": "A wide grid in 1/8 in plate. About two thirds of it is cut away.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": ["Belly Pan"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 1678, 2022: the front belly pan",
+                    "text": "A finer grid, in plate only 0.09 in thick.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": ["Front Belly Pan"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "FRC 1678, 2022: the shooter's side",
+                    "text": "Here long ribs do it, from one shaft to the next, with long arcs across them.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Shooter.assembly.json",
+                        "parts": ["Right Side Plate"]
+                    },
+                    "around": []
+                }
+            ]
+        },
+        {
+            "id": "solid",
+            "title": "Plates to leave whole",
+            "text": [
+                "Small plates and plastic ones are usually better solid. Pockets save little there, and plastic bends a lot more with them."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: the end of the arm",
+                    "text": "It's short, and most of it is screwed to the end of a tube. Its outline does the lightening.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm Inner Stage.assembly.json",
+                        "parts": ["Left Wrist Side Plate"]
+                    },
+                    "around": []
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "Robot Concepts: Plate",
+            "url": "https://robothandbook.dev/design/plate/plate.html"
+        }
+    ]
+}

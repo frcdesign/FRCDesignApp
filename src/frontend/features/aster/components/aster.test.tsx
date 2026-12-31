@@ -86,6 +86,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     useNavigate: () => mocks.navigate,
     useCanGoBack: () => true,
     useRouter: () => ({ history: { back: mocks.back } }),
+    useLocation: () => ({}),
     useParams: () => ({ designId: "one" }),
     useSearch: () => ({})
 }));
@@ -330,14 +331,14 @@ describe("the navbar's AI button", () => {
     });
 
     it.each<[string, AgentPresence, boolean?]>([
-        ["AI not listening", { isListening: false }],
-        ["AI not listening", { isListening: false, checkedAt: 5 }],
+        ["Not listening for comments", { isListening: false }],
+        ["Not listening for comments", { isListening: false, checkedAt: 5 }],
         [
-            "AI checked 5 minutes ago",
+            "Last checked for comments 5 minutes ago",
             { isListening: false, checkedAt: Date.now() - 5.5 * 60_000 }
         ],
         [
-            "AI checks in 12 minutes",
+            "Checks for comments in 12 minutes",
             {
                 isListening: false,
                 checkedAt: Date.now(),
@@ -345,14 +346,14 @@ describe("the navbar's AI button", () => {
             }
         ],
         [
-            "AI checked 5 minutes ago",
+            "Last checked for comments 5 minutes ago",
             {
                 isListening: false,
                 checkedAt: Date.now() - 5.5 * 60_000,
                 nextCheckAt: Date.now() - 1000
             }
         ],
-        ["AI listening", { isListening: true }],
+        ["Listening for comments", { isListening: true }],
         ["AI working", { isListening: false }, true],
         ["AI working", { isListening: true, workingUntil: Date.now() + 60_000 }]
     ])("says %s of the robot that's open", (label, agents, isWorking) => {
@@ -365,7 +366,7 @@ describe("the navbar's AI button", () => {
             agents
         });
         renderWithProviders(<AiButton designId="one" />, queryClient);
-        screen.getByRole("button", { name: label });
+        screen.getByTitle(label);
     });
 
     it("isn't there for somebody signed out", () => {

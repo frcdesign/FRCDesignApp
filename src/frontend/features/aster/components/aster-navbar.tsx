@@ -1,6 +1,8 @@
 import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import {
     ArrowLeftIcon,
+    CaretLeftIcon,
+    CaretRightIcon,
     ClockCounterClockwiseIcon,
     GitBranchIcon,
     InfoIcon,
@@ -8,7 +10,14 @@ import {
     SignInIcon,
     SparkleIcon
 } from "@phosphor-icons/react";
-import { Link, useParams, useSearch } from "@tanstack/react-router";
+import {
+    Link,
+    useCanGoBack,
+    useLocation,
+    useParams,
+    useRouter,
+    useSearch
+} from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import {
     ARTICLES_ID,
@@ -47,18 +56,48 @@ export function AsterNavbar(): ReactNode {
     const isNarrow = useIsNarrow();
     if (designId && isNarrow) return <NarrowRobotNavbar designId={designId} />;
     return (
-        <NavbarRow brand={<AsterBrand />} isDivided={designId !== undefined}>
-            {designId && (
-                <Group gap="sm" miw={0}>
-                    <RobotName designId={designId} />
-                </Group>
-            )}
+        <NavbarRow brand={<AsterBrand />}>
+            <Group gap="sm" miw={0}>
+                <HistoryButtons />
+                {designId && <RobotName designId={designId} />}
+            </Group>
             <Group gap="xs" ml="auto" className={styles.noShrink}>
                 {designId && <RobotButtons designId={designId} />}
                 <AiButton designId={designId ?? (topic && ARTICLES_ID)} />
-                <SettingsControls />
+                <SettingsControls isFolded={isNarrow} />
             </Group>
         </NavbarRow>
+    );
+}
+
+/** Back to where someone was, and forward again, since an installed app or a phone may have no buttons for it. */
+function HistoryButtons(): ReactNode {
+    const { history } = useRouter();
+    const canGoBack = useCanGoBack();
+    // Read again wherever they go
+    useLocation();
+    // An older browser doesn't say, and does nothing where it can't
+    const canGoForward =
+        (window as Partial<Window>).navigation?.canGoForward ?? true;
+    return (
+        <Group gap={0} className={styles.noShrink}>
+            <ActionIcon
+                title={m.asterBack()}
+                disabled={!canGoBack}
+                variant="subtle"
+                onClick={() => history.back()}
+            >
+                <CaretLeftIcon size={IconSize.CONTROL} />
+            </ActionIcon>
+            <ActionIcon
+                title={m.asterForward()}
+                disabled={!canGoForward}
+                variant="subtle"
+                onClick={() => history.forward()}
+            >
+                <CaretRightIcon size={IconSize.CONTROL} />
+            </ActionIcon>
+        </Group>
     );
 }
 
@@ -72,6 +111,7 @@ function NarrowRobotNavbar(props: RobotProps): ReactNode {
     return (
         <NavbarRow brand={<AsterBrand isMarkOnly />}>
             <Group gap="sm" miw={0} flex={1}>
+                <HistoryButtons />
                 <RobotName designId={designId} />
             </Group>
             <RobotMenu designId={designId} />

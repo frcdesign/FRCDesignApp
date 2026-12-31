@@ -1,0 +1,49 @@
+{
+    "format": 1,
+    "name": "Coral Station",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Wall Below": {
+            "shape": "box",
+            "size": [76, 0.5, 37.5],
+            "at": [0, 0.25, 0],
+            "color": "#55595f",
+            "gamePiece": true
+        },
+        "Wall Above": {
+            "shape": "box",
+            "size": [76, 0.5, 20],
+            "at": [0, 0.25, 44.5],
+            "color": "#55595f",
+            "gamePiece": true
+        },
+        "Chute": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "color": "#9aa0a6",
+            "outline": [
+                [-38, 0],
+                [38, 0],
+                [38, 22],
+                [-38, 22]
+            ],
+            "at": [0, 0.7048, 37.3566],
+            "zAxis": [0, -0.8192, 0.5736],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true
+        },
+        "Next Coral": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "gamePiece": true,
+            "at": [0, 0.5367, 41.2767],
+            "zAxis": [0, 0.5736, 0.8192],
+            "xAxis": [1, 0, 0]
+        }
+    }
+}

@@ -22,7 +22,7 @@ const example = z
                 view: z.enum(VIEW_IDS).optional()
             })
             .optional(),
-        around: some(line).optional(),
+        around: z.array(line).max(30).optional(),
         held: z.strictObject({ name: line, parts: some(line) }).optional(),
         moves: line.optional(),
         links: links.optional()
