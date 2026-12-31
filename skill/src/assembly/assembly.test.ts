@@ -3688,6 +3688,15 @@ describe("considering how it's made and put together", () => {
             expect(stuck(shaft(one))).toEqual(["toward its end"]);
         });
 
+        it("holds its bearings in with the screws in its ends", () => {
+            const loose = (parts: object) =>
+                allOf(load(parts))
+                    .filter((each) => each.check === "bearing-retention")
+                    .flatMap(({ parts }) => parts);
+            expect(loose(shaft({}))).toHaveLength(2);
+            expect(loose(shaft(ends))).toEqual([]);
+        });
+
         it("counts as one from CAD, and with a screw made for its end", () => {
             const { Shaft } = shaft({}) as { Shaft: object };
             saveStep("Axle.step", Shaft);
@@ -3721,6 +3730,25 @@ describe("considering how it's made and put together", () => {
                 }
             };
             expect(stuck(shaft(screws))).toEqual([]);
+            // Its heads a little in the bearings
+            expect(stuck(shaft(screws, { length: 4.35 }))).toEqual([]);
+        });
+
+        it("counts as one with a collar on it", () => {
+            const collars = [0.4, 3.82].map((at) => ({
+                part: "shaftHardware/collar",
+                on: "Shaft",
+                at: [0, 0, at]
+            }));
+            const [A, B] = collars;
+            const inward = {
+                ...shaft({ A, B }, { on: "Bearings#1.bottom", length: 4.25 }),
+                Bearings: {
+                    partNumber: "WCP-0783",
+                    on: ["Left.b", "Right.b.back"]
+                }
+            };
+            expect(stuck(inward)).toEqual([]);
         });
 
         it("can be stopped by what's fixed to it, or spacers", () => {
