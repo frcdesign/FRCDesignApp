@@ -7513,6 +7513,70 @@ describe("moving", () => {
             }
         });
 
+        it("goes back over a round to an end that slides inside", () => {
+            const rolled = (links: number) =>
+                load(
+                    {
+                        Tube: {
+                            ...box,
+                            connectors: {
+                                top: { at: [0, 0, 4], zAxis: [0, 1, 0] },
+                                back: { at: [0, -1, 3] }
+                            }
+                        },
+                        Slide: {
+                            ...box,
+                            moves: { type: "slide", axis: "y" },
+                            connectors: {
+                                back: { at: [0, -1, 0], zAxis: [0, -1, 0] }
+                            }
+                        }
+                    },
+                    {
+                        poses: { Out: { Slide: 20 } },
+                        energyChains: {
+                            Chain: {
+                                from: "Tube.top",
+                                to: "Slide.back",
+                                over: "Tube.back",
+                                links,
+                                pitch: 0.5,
+                                bend: 1,
+                                size: [1, 0.5]
+                            }
+                        }
+                    }
+                );
+            const assembly = rolled(72);
+            expect(problems(assembly)).toEqual([]);
+            const pinsIn = (pose: string) =>
+                assembly
+                    .placed(pose)
+                    .slice(2)
+                    .map(({ origin, x }) =>
+                        origin.map((value, i) => value / 25.4 + x[i] * 0.25)
+                    );
+            for (const [pose, front] of [
+                ["start", 12.5],
+                ["Out", 2.5]
+            ] as const) {
+                const pins = pinsIn(pose);
+                const along = pins.map(([, y]) => y);
+                const above = pins.filter(([, , z]) => z > 3);
+                expect(Math.max(...above.map(([, y]) => y))).toBeCloseTo(
+                    front,
+                    0
+                );
+                // Around the back, wherever it's gone to
+                expect(Math.min(...along)).toBeCloseTo(-4, 0);
+                expect(Math.max(...pins.map(([, , z]) => z))).toBeCloseTo(6, 1);
+                expect(pins.at(-1)![2]).toBeCloseTo(0, 0);
+            }
+            expect(problems(rolled(40))).toMatchObject([
+                { message: "Chain is too short in Out." }
+            ]);
+        });
+
         it("is one part to buy and to look at", () => {
             const assembly = chained(4, 8);
             const scene = toScene(assembly, (path) => path);
@@ -8084,14 +8148,23 @@ describe("a STEP file of a whole assembly", () => {
                 "utf-8"
             ).replaceAll("Fastener A", "BOLT BHCS 10-32 0.5")
         );
+        writeFileSync(
+            join(folder, "kit/step/Onshape.step"),
+            readFileSync(named, "utf-8").replaceAll(
+                "BOLT BHCS 10-32 0.5",
+                "Socket button head cap screw 10-32 x 0.5"
+            )
+        );
         const old = saveAs("kit/Old", {
             Bolt: { step: "step/Named.step", at: [1, 2, 3] },
+            "Other Bolt": { step: "step/Onshape.step", at: [6, 2, 3] },
             Post: { shape: "box", size: [1, 1, 1], at: [4, 0, 0] }
         });
         const placed = middles(old);
         const { fits } = swaps(loader, library, old, { isApplied: true });
         expect(fits).toMatchObject([
-            { parts: ["Bolt"], to: { part: "fasteners/screw" } }
+            { parts: ["Bolt"], to: { part: "fasteners/screw" } },
+            { parts: ["Other Bolt"], to: { part: "fasteners/screw" } }
         ]);
         expect(middles(old)).toEqual(placed);
 
