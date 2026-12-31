@@ -4,24 +4,13 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { format } from "../format.ts";
 import { type PartLibrary, PartsError } from "../library.ts";
-import {
-    type AssemblyFile,
-    type Bought,
-    type PartEntry,
-    type Units
-} from "./file.ts";
-import {
-    type Frame,
-    norm,
-    scale,
-    sub,
-    type Vec3,
-    within,
-    WORLD
-} from "./frames.ts";
+import { type AssemblyFile, type Bought, type Units } from "./file.ts";
+import { type Frame, scale, sub, type Vec3, within, WORLD } from "./frames.ts";
 import { type Geometry, geometryOf, together } from "./geometry.ts";
 import type { Loader } from "./load.ts";
+import { placeOf, rounded } from "./placing.ts";
 import { type Recognized, Recognizer } from "./recognize.ts";
+import { type Role, roleFields, roleOf } from "./roles.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     readable,
@@ -254,6 +243,7 @@ class Import {
         const text = this.fileOf(product);
         const solids = new Solids();
         let buy: Bought | undefined;
+        let role: Role | undefined;
         try {
             const handles = solids.fromStep(readable(text));
             if (!handles.every((handle) => isDrawable(solids, handle))) {
@@ -266,6 +256,7 @@ class Import {
             if (own) return this.known(name, own);
             if (product.surfaces.length) throw new Error(`${name} isn't solid`);
             buy = this.recognizer.bought(name, shape);
+            role = roleOf([name], shape());
         } catch {
             if (!this.asBoxes.includes(name)) this.asBoxes.push(name);
             const mm = this.step.millimeters(context!);
@@ -276,7 +267,12 @@ class Import {
         }
         const path = this.pathFor("step", name || "Part", ".step");
         this.files.set(path, text);
-        const entry = { step: `step/${basename(path)}`, color, buy };
+        const entry = {
+            step: `step/${basename(path)}`,
+            color,
+            buy,
+            ...(role && roleFields(role, this.units))
+        };
         return { entry, by: WORLD, isLibrary: false };
     }
 
@@ -415,28 +411,9 @@ export function entryName(name: string): string {
     return words.join(" ") || "Part";
 }
 
-function unused(taken: object, name: string): string {
+export function unused(taken: object, name: string): string {
     if (!(name in taken)) return name;
     for (let copy = 2; ; copy++) {
         if (!(`${name} ${copy}` in taken)) return `${name} ${copy}`;
     }
-}
-
-function rounded(value: number, places: number): number {
-    return Number(value.toFixed(places)) + 0;
-}
-
-export function placeOf(
-    { origin, x, z }: Frame,
-    units: Units
-): Pick<PartEntry, "at" | "zAxis" | "xAxis"> {
-    const at = origin.map((each) => rounded(each / MM_IN[units], 6)) as Vec3;
-    const axis = (values: Vec3) =>
-        values.map((each) => rounded(each, 9)) as Vec3;
-    const [zAxis, xAxis] = [axis(z), axis(x)];
-    const isTurned = zAxis[2] !== 1 || xAxis[0] !== 1;
-    return {
-        ...(norm(at) > 0 && { at }),
-        ...(isTurned && { zAxis, xAxis })
-    };
 }
