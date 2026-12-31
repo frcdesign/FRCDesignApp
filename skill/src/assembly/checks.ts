@@ -26,6 +26,7 @@ import {
 } from "./footprint.ts";
 import { longer, resized } from "./changes.ts";
 import { missedHoles } from "./missed-holes.ts";
+import { heldByShafts } from "./on-shaft.ts";
 import { clearanceFor, THREADED } from "./clearance.ts";
 import { actsOf, axisOf } from "./acts.ts";
 import { accept } from "./accept.ts";
@@ -1017,6 +1018,7 @@ function checkHeld(
             !isMockup(part)
         );
     };
+    const isOnShaft = heldByShafts(worlds);
     if (assembly.parts.length > 1) {
         for (const { id } of assembly.parts) {
             if (!isStructure(id)) continue;
@@ -1024,10 +1026,9 @@ function checkHeld(
                 joints.some(({ between }) => between.includes(id)) ||
                 welds.some((pair) => pair.includes(id));
             if (isHeld) continue;
-            const off = missedHoles(
-                worlds.find(({ part }) => part.id === id)!,
-                worlds
-            );
+            const world = worlds.find(({ part }) => part.id === id)!;
+            if (isOnShaft(world)) continue;
+            const off = missedHoles(world, worlds);
             findings.push({
                 check: "loose-part",
                 severity: "warning",
@@ -1078,6 +1079,7 @@ function checkBearings(
     settled: Pairs,
     findings: Finding[]
 ): void {
+    const fits: Finding[] = [];
     for (const bearing of worlds) {
         if (!isBearing(bearing.part)) continue;
         const { origin, z } = axisOf(bearing);
@@ -1110,14 +1112,14 @@ function checkBearings(
                 };
                 if (room < -BEARING_TIGHT) {
                     settled.add(bearing, world);
-                    findings.push({
+                    fits.push({
                         ...finding,
                         severity: "error",
                         message: `${labelOf(id)} is too big for ${holeIn}.`,
                         fix
                     });
                 } else if (room > BEARING_LOOSE) {
-                    findings.push({
+                    fits.push({
                         ...finding,
                         severity: "warning",
                         message: `${labelOf(id)} is loose in ${holeIn}.`,
@@ -1127,7 +1129,28 @@ function checkBearings(
             }
         }
     }
+    const byFit = Map.groupBy(fits, ({ severity, fix }) => severity + fix);
+    for (const same of byFit.values()) {
+        if (same.length < MANY_ALIKE) {
+            findings.push(...same);
+            continue;
+        }
+        const [first] = same;
+        const ids = [...new Set(same.map(({ parts: [id] }) => id))];
+        const isTight = first.severity === "error";
+        findings.push({
+            ...first,
+            parts: ids,
+            message: `${ids.length} bearings are ${isTight ? "too big for" : "loose in"} their holes.`,
+            fix: first
+                .fix!.replace("the hole", "each hole")
+                .replace("It's", "They're")
+        });
+    }
 }
+
+/** This many of one bearing in one size of hole is one thing to change. */
+const MANY_ALIKE = 5;
 
 /** What's wrong with a part wherever it is. */
 function checkParts(
@@ -1390,6 +1413,8 @@ function meshing(
         const ideal = ((one.spaced + other.spaced) / (2 * one.pitch)) * 25.4;
         const off = apart - ideal;
         if (Math.abs(off) <= GEAR_SPACING) return {};
+        // Twice as far as their teeth reach, they were never meant to
+        if (off > (4 / one.pitch) * 25.4) return {};
         return {
             finding: {
                 check: "gear-spacing",
