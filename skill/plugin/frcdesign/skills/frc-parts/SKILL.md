@@ -113,7 +113,7 @@ touch one. That's the team's decision, never a way to make a finding go away.
 
 **Leave comments where they should look.** When you review a design, or make a guess while you design, put a comment on the part
 with `assembly comment`, or `robot comment` for one in Aster: what could go wrong, why, and how they could check. Then leave the
-decision to them. The reference says when, under Leaving your own.
+decision to them. [references/comments.md](references/comments.md) says when, and how to answer theirs: read it before you do either.
 
 **Publish what you change on a robot in Aster as you go**, without asking each time. Its team is told, sees what changed, and can
 undo it. Only the first publish of a design, and merging a proposal, need a person to say so.
@@ -122,8 +122,8 @@ undo it. Only the first publish of a design, and merging a proposal, need a pers
 
 **Don't start major work on the design itself.** That's a redesign, a new or different mechanism, another layout, or anything
 that changes many parts or undoes what the team settled. Model it apart from the design, usually in a few blocks, say what it
-gains and costs, and stop there. Change the design only once a person approves it. The same reference says how, under
-Proposals. Go straight ahead only when:
+gains and costs, and stop there. Change the design only once a person approves it.
+[references/publishing.md](references/publishing.md) says how, under Proposals, and holds versions and publishing. Go straight ahead only when:
 
 - **The robot is at an early stage**: mostly blocks, or a mechanism that isn't there yet, so there's little to undo. Still stop
   at each decision.
