@@ -37,7 +37,11 @@ import {
 import { AssemblyViewer } from "./assembly-viewer";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import { type Drawn, findTagged, geometryAt } from "../tagged-geometry";
-import { playRigging } from "../views";
+import { DetailPicker } from "../detail";
+import { focusOn, playFocus } from "../focus";
+import { amountsAt, eased, partOf, uneased } from "../playback";
+import { playRigging } from "../rigging";
+import { playRunning } from "../running";
 import { DrawingEditor } from "./drawing-editor";
 import { MeasureWindow } from "./measure-window";
 
@@ -62,7 +66,7 @@ function show(
     rest?: Partial<
         Pick<
             AssemblyScene,
-            "limits" | "poses" | "motion" | "startingPose" | "parts"
+            "limits" | "poses" | "motion" | "startingPose" | "parts" | "trains"
         >
     >,
     team?: Pick<Report, "off" | "guides">,
@@ -1366,7 +1370,7 @@ it("has no tabs where there are only instances, whichever was open before", () =
     expect(row("Arm")).toBeDefined();
 });
 
-describe("the rigging view", () => {
+describe("a view of some of it", () => {
     const held = (joint: number | undefined, z: number) => ({
         joint,
         at: { x: [0, 1, 0], y: [0, 0, 1], z: [1, 0, 0], origin: [0, 0, z] }
@@ -1461,8 +1465,148 @@ describe("the rigging view", () => {
         expect(played?.seconds).toBe(5);
     });
 
+    it("plays each way something moves, and how far, by mechanism", () => {
+        show([], undefined, rigged);
+        fireEvent.click(screen.getByText("Mechanisms"));
+        // The whole of what's open is one, and what's in an assembly in it another
+        expect(screen.getByText("90.0°")).toBeDefined();
+        expect(screen.getByText("Lift")).toBeDefined();
+        fireEvent.click(screen.getByText("Stage"));
+        expect(screen.getByText("10.00 in")).toBeDefined();
+    });
+
+    it("shows only the mechanism, with what stays still faint", () => {
+        const [plate, , pulley] = rigged.parts;
+        const scene = {
+            ...rigged,
+            parts: [
+                ...rigged.parts,
+                { ...pulley, id: "Lift/Pulley" },
+                { ...plate, id: "Lift/Frame" }
+            ]
+        } as AssemblyScene;
+        const focus = focusOn(scene, "mechanisms", String, "Lift/Stage")!;
+        expect([...focus.shown]).toEqual(["Lift/Pulley", "Lift/Frame"]);
+        expect([...focus.tints!.keys()]).toEqual(["Lift/Frame"]);
+        const played = playFocus(scene, focus, { Pivot: 45 });
+        expect(played?.stops).toEqual([
+            { Pivot: 45, "Lift/Stage": 0 },
+            { Pivot: 45, "Lift/Stage": 10 }
+        ]);
+    });
+
+    it("slides through what it plays, and says where that is", () => {
+        const stops = [
+            { Pivot: 0, Lift: 5 },
+            { Pivot: 90, Lift: 5 },
+            { Pivot: 90, Lift: 15 }
+        ];
+        expect(amountsAt(stops, 0.75)).toEqual({ Pivot: 90, Lift: 10 });
+        for (const part of [0, 0.3, 0.5, 0.75, 1]) {
+            expect(partOf(stops, amountsAt(stops, part))).toBeCloseTo(part);
+            expect(eased(uneased(part))).toBeCloseTo(part);
+        }
+        // Somewhere it never goes, it's at the nearest
+        expect(partOf(stops, { Pivot: 45, Lift: 6 })).toBeCloseTo(0.25);
+    });
+
+    it("has a slider only for what plays", () => {
+        show([], undefined, rigged);
+        expect(screen.queryByRole("slider")).toBeNull();
+        fireEvent.click(screen.getByText("Mechanisms"));
+        const slider = screen.getByRole("slider");
+        fireEvent.keyDown(slider, { key: "End" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("1");
+    });
+
     it("isn't offered where there's no cord", () => {
         show([]);
         expect(screen.queryByText("Rigging")).toBeNull();
+    });
+});
+
+describe("what a motor turns", () => {
+    const part = (id: string, spin?: object) => ({
+        id,
+        entry: id,
+        category: "cots",
+        model: 0,
+        placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] },
+        spin
+    });
+    const spin = { train: 0, origin: [0, 0, 0], axis: [0, 0, 1] };
+    const slide = { type: "slide", units: "in", range: [-0.25, 0.35] };
+    const chain = {
+        wheels: [
+            { center: [0, 0], radius: 20, teeth: 20 },
+            { center: [100, 0], radius: 20, teeth: 20 }
+        ],
+        slides: { mover: 0, by: [0, 25.4] }
+    };
+    const geared = {
+        trains: [
+            { motor: "Motor", motorTurns: 1 },
+            {
+                motor: "Motor",
+                motorTurns: 1,
+                mover: { index: 1, turns: (-60 * Math.PI) / 180 }
+            }
+        ],
+        motion: {
+            movers: [
+                { id: "Idler", ...slide },
+                { id: "Arm", type: "turn", units: "in" }
+            ],
+            joints: [
+                { mover: 0, origin: [0, 0, 0], axis: [0, 1, 0] },
+                { mover: 1, origin: [0, 0, 0], axis: [1, 0, 0] }
+            ],
+            linkages: [],
+            poses: { start: {} }
+        },
+        parts: [
+            part("Motor"),
+            part("Arm"),
+            part("Gear", { ...spin, turns: -0.02 }),
+            part("Idler", { ...spin, turns: 0.5 }),
+            { ...part("Chain"), run: { type: "chain", loop: chain } }
+        ]
+    } as unknown as Pick<AssemblyScene, "motion" | "parts" | "trains">;
+
+    it("says how a gear is geared, and how far an idler slides", () => {
+        show([], undefined, geared);
+        fireEvent.click(row("Gear"));
+        expect(screen.getByText("Geared 50:1 from its motor")).toBeDefined();
+        fireEvent.click(row("Gear"));
+        fireEvent.click(row("Idler"));
+        expect(screen.getByText("Slides 0.60 in")).toBeDefined();
+        expect(screen.queryByText(/Geared/)).toBeNull();
+        fireEvent.click(row("Idler"));
+        fireEvent.click(row("Arm"));
+        expect(screen.getByText("Geared 60:1 from its motor")).toBeDefined();
+    });
+
+    it("leaves a tensioner where it is as the rest runs", () => {
+        const stops = playRunning(geared as AssemblyScene)?.stops;
+        expect(stops?.map((stop) => Object.keys(stop))).toEqual([
+            ["Arm"],
+            ["Arm"]
+        ]);
+    });
+
+    it("draws less when it can't keep up, and doesn't go back to what was too much", () => {
+        const picker = new DetailPicker("medium");
+        let now = 0;
+        const draw = (frames: number, took: number) => {
+            for (let i = 0; i < frames; i++) picker.sees((now += took));
+        };
+        draw(40, 50);
+        expect(picker.detail).toBe("low");
+        draw(200, 16);
+        expect(picker.detail).toBe("low");
+
+        const quick = new DetailPicker("medium");
+        for (let i = 0; i < 40; i++) quick.sees((now += 16));
+        expect(quick.detail).toBe("high");
     });
 });

@@ -862,7 +862,7 @@ function checkFasteners(
 }
 
 /** The parts each is fixed to, as the file says. */
-function fixed(assembly: Assembly): [string, string][] {
+export function fixed(assembly: Assembly): [string, string][] {
     return assembly.parts.flatMap(({ id, entry }) =>
         (entry.entry.fixedTo ?? [])
             .flatMap((other) => partsOf(assembly, entry.folder + other))

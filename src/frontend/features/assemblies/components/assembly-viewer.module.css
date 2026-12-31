@@ -117,6 +117,21 @@
     }
 }
 
+/* The playbar takes what the buttons leave of its row. */
+.bar {
+    justify-content: flex-end;
+    max-width: 100%;
+
+    &:has(> :global(.mantine-Paper-root)) {
+        width: 100%;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
+    }
+}
+
 /* Safari on a phone zooms into a field with smaller text. */
 @media (pointer: coarse) {
     .viewer :is(input, textarea) {
