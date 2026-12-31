@@ -19,6 +19,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Powerpole board
     Spacer
     Pinion

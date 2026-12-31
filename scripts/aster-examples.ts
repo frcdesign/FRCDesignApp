@@ -100,13 +100,26 @@ function buildApart(id: string): Promise<DesignExample> {
     });
 }
 
+/** A robot takes over 3 GB, and CI's runners have 16. */
+const AT_ONCE = 3;
+
+async function buildAll(): Promise<DesignExample[]> {
+    const examples: DesignExample[] = [];
+    const left = all.entries();
+    const work = async () => {
+        for (const [i, { id }] of left) examples[i] = await buildApart(id);
+    };
+    await Promise.all(Array.from({ length: AT_ONCE }, work));
+    return examples;
+}
+
 const [only] = process.argv.slice(2);
 if (only) {
     process.send!(await build(only), () => process.disconnect());
 } else {
     rmSync(folder, { recursive: true, force: true });
     mkdirSync(folder, { recursive: true });
-    const examples = await Promise.all(all.map(({ id }) => buildApart(id)));
+    const examples = await buildAll();
     for (const { id, methods } of LIBRARY_ROBOTS) {
         for (const { picture } of methods) {
             const served = inPublic(libraryPicturePath(id, picture));

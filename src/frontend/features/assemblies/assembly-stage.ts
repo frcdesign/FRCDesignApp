@@ -85,7 +85,9 @@ import {
     type Drawn,
     findTagged,
     type FoundGeometry,
-    geometryAt
+    geometryAt,
+    holeAround,
+    isSameGeometry
 } from "./tagged-geometry";
 import { threeColor } from "./three-color";
 import {
@@ -242,6 +244,13 @@ interface Hit {
     triangle: number | undefined;
 }
 
+/** An edge or a face of a part, or the wall of a hole in it. */
+interface TaggableOn {
+    id: string;
+    body: Object3D;
+    found: FoundGeometry;
+}
+
 interface Tap {
     at: Vector2;
     time: number;
@@ -373,7 +382,7 @@ export class AssemblyStage {
     private seenAt = 0;
     private readonly seenTarget = new WebGLRenderTarget(1, 1);
     private seenAs: MeshBasicMaterial[] = [];
-    private hoverMark: Mesh | undefined;
+    private hovered: (TaggableOn & { mark: Mesh }) | undefined;
     private readonly hoverEdge: LineMaterial;
     private readonly hoverFace: MeshBasicMaterial;
     private trains: readonly SceneTrain[] = [];
@@ -790,10 +799,10 @@ export class AssemblyStage {
     showTags(tags: readonly TaggedGeometry[]): void {
         this.tags = tags;
         this.clearTags();
-        for (const { part: id, ...tag } of tags) {
-            const on = this.parts.find(({ part }) => part.id === id);
+        for (const tag of tags) {
+            const on = this.parts.find(({ part }) => part.id === tag.part);
             const body = on?.bodies[0];
-            const found = body && findTagged(tag, drawnOf(body));
+            const found = body && foundOn(body, tag);
             if (!found) continue;
             const mark = markOf(found, this.tagEdge, this.tagFace);
             this.tagMarks.push(mark);
@@ -804,19 +813,26 @@ export class AssemblyStage {
 
     private clearTags(): void {
         for (const mark of this.tagMarks) {
-            mark.removeFromParent();
-            mark.geometry.dispose();
+            clear(mark);
         }
         this.tagMarks.length = 0;
     }
 
-    private markHovered(hit: Hit | undefined): void {
-        const found = hit?.at && this.tagOn(hit);
-        if (!found && !this.hoverMark) return;
-        this.hoverMark?.removeFromParent();
-        this.hoverMark?.geometry.dispose();
-        this.hoverMark = found && markOf(found, this.hoverEdge, this.hoverFace);
-        if (hit && this.hoverMark) hit.body.add(this.hoverMark);
+    private markHovered(on: TaggableOn | undefined): void {
+        const { hovered } = this;
+        if (!hovered && !on) return;
+        const isSame =
+            on &&
+            hovered?.body === on.body &&
+            isSameGeometry(hovered.found, on.found);
+        if (isSame) return;
+        if (hovered) clear(hovered.mark);
+        this.hovered = undefined;
+        if (on) {
+            const mark = markOf(on.found, this.hoverEdge, this.hoverFace);
+            this.hovered = { ...on, mark };
+            on.body.add(mark);
+        }
         this.queue();
     }
 
@@ -1574,10 +1590,9 @@ export class AssemblyStage {
         const { width, height } = this.seenTarget;
         const id = partIn(this.seen, width, height, parts, ...pointer);
         const isTagging = this.shown?.isTagging && !this.shown.isMeasuring;
-        this.markHovered(
-            isTagging && id ? this.hitAt(...pointer, id) : undefined
-        );
-        this.setUnder(id);
+        const on = isTagging ? this.taggableAt(...pointer, id) : undefined;
+        this.setUnder(on?.id ?? id);
+        this.markHovered(on);
     };
 
     private setUnder(id: string | undefined): void {
@@ -1609,11 +1624,11 @@ export class AssemblyStage {
             return;
         }
         if (this.shown?.isTagging) {
-            const hit = this.hitAt(at.x, at.y);
-            if (!hit) this.actions.onPick(undefined, undefined);
-            // One link of an energy chain is no part of its own
-            const found = hit?.at && this.tagOn(hit);
-            if (found) this.actions.onTag?.({ part: hit.id, ...found.tag });
+            const on = this.taggableAt(at.x, at.y);
+            if (on) this.actions.onTag?.(this.tagFor(on));
+            else if (!this.hitAt(at.x, at.y)) {
+                this.actions.onPick(undefined, undefined);
+            }
             return;
         }
         const isSecond =
@@ -1672,13 +1687,60 @@ export class AssemblyStage {
         );
     }
 
-    private tagOn({ body, point, triangle }: Hit) {
-        return geometryAt(
-            body.worldToLocal(point.clone()).toArray(),
-            drawnOf(body),
-            this.edgeReach(TAG_REACH),
-            triangle
-        );
+    /** The edge or face at a point of the canvas, or the hole or pocket that's looked through there. */
+    private taggableAt(
+        x: number,
+        y: number,
+        only?: string
+    ): TaggableOn | undefined {
+        const hit = this.hitAt(x, y, only);
+        if (!hit) return this.holeAt();
+        const { id, at, body, point, triangle } = hit;
+        // One link of an energy chain is no part of its own
+        const found =
+            at &&
+            geometryAt(
+                body.worldToLocal(point.clone()).toArray(),
+                drawnOf(body),
+                this.edgeReach(TAG_REACH),
+                triangle
+            );
+        return found && { id, body, found };
+    }
+
+    /** The hole or pocket the ray that was last cast goes through. */
+    private holeAt(): TaggableOn | undefined {
+        const { ray } = this.raycaster;
+        let nearest: (TaggableOn & { away: number }) | undefined;
+        for (const { part, object, bodies } of this.parts) {
+            if (!object.visible || bodies.length > 1) continue;
+            const [body] = bodies;
+            const drawn = drawnOf(body);
+            const inside = ray
+                .clone()
+                .applyMatrix4(body.matrixWorld.clone().invert());
+            if (!inside.intersectsBox(boxOf(drawn))) continue;
+            const hole = holeAround(
+                inside.origin.toArray(),
+                inside.direction.toArray(),
+                drawn
+            );
+            if (!hole || (nearest && hole.away >= nearest.away)) continue;
+            nearest = { id: part.id, body, ...hole };
+        }
+        return nearest;
+    }
+
+    /** The tag that's already on something, or a new one. */
+    private tagFor({ id, body, found }: TaggableOn): TaggedGeometry {
+        const already = this.tags.find((tag) => {
+            const known = tag.part === id && foundOn(body, tag);
+            return known && isSameGeometry(known, found);
+        });
+        if (already) return already;
+        const tag = { part: id, ...found.tag };
+        foundByTag.set(tag, { drawn: drawnOf(body), found });
+        return tag;
     }
 
     /** Where to measure from, for a click on a part. */
@@ -1755,19 +1817,24 @@ function markOf(
     edge: LineMaterial,
     face: MeshBasicMaterial
 ): Mesh {
-    const mark = lines
-        ? new LineSegments2(
-              new LineSegmentsGeometry().setPositions(lines),
-              edge
-          )
-        : new Mesh(faceOf(triangles ?? []), face);
+    const outline =
+        lines &&
+        new LineSegments2(new LineSegmentsGeometry().setPositions(lines), edge);
+    if (outline) outline.renderOrder = 2;
+    const mark =
+        outline && !triangles ? outline : new Mesh(faceOf(triangles), face);
+    if (outline && mark !== outline) mark.add(outline);
     mark.userData.isTag = true;
-    if (lines) mark.renderOrder = 2;
     return mark;
 }
 
-function faceOf(triangles: number[]): BufferGeometry {
-    const points = new BufferAttribute(new Float32Array(triangles), 3);
+function clear(mark: Mesh): void {
+    mark.removeFromParent();
+    mark.traverse((each) => (each as Mesh).geometry.dispose());
+}
+
+function faceOf(triangles = new Float32Array()): BufferGeometry {
+    const points = new BufferAttribute(triangles, 3);
     return new BufferGeometry().setAttribute("position", points);
 }
 
@@ -1816,6 +1883,29 @@ function drawnOf(body: Object3D): Drawn {
     const drawn = { triangles, edges: edgesOf(body) };
     if (faces.length > 0) drawnByFace.set(faces[0].geometry, drawn);
     return drawn;
+}
+
+const boxes = new WeakMap<Drawn, Box3>();
+
+function boxOf(drawn: Drawn): Box3 {
+    const box = boxes.get(drawn) ?? new Box3().setFromArray(drawn.triangles);
+    boxes.set(drawn, box);
+    return box;
+}
+
+/** What each tag was found as, until its part is drawn another way. */
+const foundByTag = new WeakMap<
+    TaggedGeometry,
+    { drawn: Drawn; found?: FoundGeometry }
+>();
+
+function foundOn(body: Object3D, tag: TaggedGeometry) {
+    const drawn = drawnOf(body);
+    const known = foundByTag.get(tag);
+    if (known?.drawn === drawn) return known.found;
+    const found = findTagged(tag, drawn);
+    foundByTag.set(tag, { drawn, found });
+    return found;
 }
 
 /** Which ways are right and up, seen from a direction. */

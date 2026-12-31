@@ -51,7 +51,8 @@ export const OWN_MOTORS: Record<string, string | undefined> = {
     "motors/falcon500V3": "FALCON_500_V3",
     "motors/minion": "MINION",
     "motors/thriftyPulsar": "THRIFTY_PULSAR",
-    "motors/redLine775": "RS_775"
+    "motors/redLine775": "RS_775",
+    "motors/cim": "CIM"
 };
 
 export function isMotor(part: World["part"]): boolean {

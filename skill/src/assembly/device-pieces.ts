@@ -26,8 +26,10 @@ const LARGER = 2;
 export function wholesIn<T extends Piece>(
     loader: Loader,
     recognizer: Recognizer,
-    pieces: readonly T[]
+    all: readonly T[]
 ): Whole<T>[] {
+    // A team's own block is seldom a piece of what it's bolted to
+    const pieces = all.filter(({ name }) => !recognizer.isOwn(name));
     const used = new Set<T>();
     const found: Whole<T>[] = [];
     for (const named of pieces) {

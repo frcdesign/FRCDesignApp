@@ -114,7 +114,8 @@ describe("the mounting holes", () => {
         ["NEO", { "#10-32": 4 }],
         ["NEO_550", { "M3x0.5": 4 }],
         ["MINION", { "#10-32": 5, "M3x0.5": 2, "M4x0.7": 2 }],
-        ["RS_775", { "M4x0.7": 2 }]
+        ["RS_775", { "M4x0.7": 2 }],
+        ["CIM", { "#10-32": 2 }]
     ])("of a %s are tapped", (motor, holes) => {
         expect(Object.fromEntries(measure({ motor }).holes)).toEqual(holes);
     });

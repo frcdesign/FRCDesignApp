@@ -10,7 +10,7 @@ import {
     type Vec3
 } from "../../../../skill/src/assembly/frames.ts";
 import { join, type Joined } from "./joined-triangles";
-import { circleOf, edgeOf, nearestPiece } from "./measure";
+import { type Circle, circleOf, edgeOf, nearestPiece } from "./measure";
 
 /** What a part is drawn with, in its own axes and meters. */
 export interface Drawn {
@@ -95,24 +95,55 @@ export function holeAround(
         const corners = cornersOf(triangles, i);
         const off = sub(from, corners[0]);
         const isFacing = dot(facing(corners), off) > 0;
-        if (!isFacing || !faceOf(i, drawn).height) continue;
-        let piece: number | undefined;
-        let closest = away + SAME_WITHIN;
-        for (let each = 0; each < edges.length; each += 6) {
-            const next = flat(edges, each, each + 3);
-            if (next >= closest) continue;
-            closest = next;
-            piece = each / 6;
-        }
-        const circle = piece === undefined ? undefined : roundAt(edges, piece);
-        const isAround =
-            circle && flattenedApart(circle.middle, from, way) < circle.radius;
-        const found = isAround
+        const { height } = faceOf(i, drawn);
+        if (!isFacing || !height) continue;
+        const circle = rimAround(from, way, away + SAME_WITHIN, height, edges);
+        const found = circle
             ? fromCircle(circle)
             : faceWith(i, middleOf(corners), drawn);
         return { found, away };
     }
     return undefined;
+}
+
+/** The nearer end of a round hole that a line goes through, whose edge the line is within `reach` of. */
+function rimAround(
+    from: Vec3,
+    way: Vec3,
+    reach: number,
+    height: number,
+    edges: ArrayLike<number>
+): Circle | undefined {
+    const flat = flattener(from, way);
+    let piece: number | undefined;
+    let closest = reach;
+    for (let i = 0; i < edges.length; i += 6) {
+        const each = flat(edges, i, i + 3);
+        if (each >= closest) continue;
+        closest = each;
+        piece = i / 6;
+    }
+    const first = piece === undefined ? undefined : roundAt(edges, piece);
+    const isAround = ({ middle, radius }: Circle) =>
+        apartAcross(middle, from, way) < radius;
+    if (!first || !isAround(first)) return undefined;
+    const { middle, radius } = first;
+    const seen = new Set(first.pieces.map(([each]) => each.join()));
+    let nearest = first;
+    for (let i = 0; i < edges.length; i += 6) {
+        const start = pointIn(edges, i);
+        const away = apart(start, middle);
+        if (away > height + radius || away < radius || seen.has(start.join())) {
+            continue;
+        }
+        const next = roundAt(edges, i / 6);
+        next?.pieces.forEach(([each]) => seen.add(each.join()));
+        if (!next || Math.abs(next.radius - radius) > radius / 100) continue;
+        const isNearer = dot(sub(next.middle, nearest.middle), way) < 0;
+        const isSameHole = apart(next.middle, middle) < height + SAME_POINT;
+        if (isNearer && isSameHole && isAround(next)) nearest = next;
+    }
+    return nearest;
 }
 
 /** Whether two things found on a part are the same edge or face of it. */
@@ -439,7 +470,7 @@ function across(way: Vec3): [Vec3, Vec3] {
     return [unit, cross(way, unit)];
 }
 
-function flattenedApart(point: Vec3, from: Vec3, way: Vec3): number {
+function apartAcross(point: Vec3, from: Vec3, way: Vec3): number {
     const off = sub(point, from);
     return norm(sub(off, scale(way, dot(off, way))));
 }

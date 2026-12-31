@@ -89,7 +89,8 @@ it.each([
     ["falcon500V3", "FALCON_500_V3", [6], 2],
     ["minion", "MINION", [5, 2, 2], 3],
     ["thriftyPulsar", "THRIFTY_PULSAR", [4, 4], 0],
-    ["redLine775", "RS_775", [2], 0]
+    ["redLine775", "RS_775", [2], 0],
+    ["cim", "CIM", [2], 0]
 ])("%s is one part with its published weight, its maker's mounting holes, its block motor's shaft, and its decals", (studio, id, holes, decals) => {
     const motor = MOTORS[id]!;
     const built = make(studio);
