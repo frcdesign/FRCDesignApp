@@ -76,6 +76,7 @@
             "change": "Whatever extends the arm has to carry the motor, and its wires have to follow it. A long chain has more slop than gears at the joint.",
             "file": "Arm.assembly.json",
             "parts": [
+                "Inner Stage/Simplified Falcon 500 Motor 217 6515",
                 "Inner Stage/10T 12T Center Distance 20DP Steel Falcon Pinion 217 6917",
                 "Inner Stage/72t 20dp Aluminum 1 2 Hex Bore Gear 217 3576",
                 "Inner Stage/24T 25 Hub Sprocket 1 2 Hex REV 21 2017",
@@ -117,8 +118,16 @@
             "topic": "intake",
             "title": "Wide rollers that turn on bearings in their ends",
             "works": "The rollers are 2 in tubes about 23 in long, with no shaft. A plug in each end holds a small bearing that turns on a screw through the side plate.\n\nOne motor drives the nearest two, by belts to a 30 tooth pulley on the end of each. The third isn't driven.",
-            "change": "The plugs can't be allowed to turn or slide in the tube, and the side plates have to hold the rollers' ends apart by themselves.",
+            "change": "The plugs can't be allowed to turn or slide in the tube, and the side plates have to hold the rollers' ends apart by themselves.\n\nThis isn't about the thin 1x1 and 2x1 aluminum tubes behind the rollers. Citrus is thought to have swapped them for carbon fiber on the robot it competed with, so don't copy them.",
             "file": "Wrist.assembly.json",
+            "parts": [
+                "1678 23 P 1006",
+                "1678 23 P 1006 2",
+                "1678 23 P 1007",
+                "1678 23 P 1007 2",
+                "30T HTD Pulley 22mm Wide",
+                "30T HTD Pulley 22mm Wide 2"
+            ],
             "picture": "wide-rollers-that-turn-on-bearings.jpg"
         },
         {

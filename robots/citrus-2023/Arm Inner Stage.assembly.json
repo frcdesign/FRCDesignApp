@@ -42,28 +42,28 @@
       ]
     },
     "1 2 Hex High Strength Clamping Shaft Collar 217 4106": {
-        "part": "shaftHardware/collar",
-        "choices": {
-            "vendor": "WCP",
-            "bore": "HEX_1_2",
-            "outside": "OD_1_1_8",
-            "collarType": "SPLIT"
-        },
-        "at": [
-            0.507874,
-            0.014329,
-            -1.62419
-        ],
-        "zAxis": [
-            -1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            -1,
-            -1e-8
-        ]
+      "part": "shaftHardware/collar",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "outside": "OD_1_1_8",
+        "collarType": "SPLIT"
+      },
+      "at": [
+        0.507874,
+        0.014329,
+        -1.62419
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        -1e-08
+      ]
     },
     "WCP 0039 Rev1 2": {
       "part": "fasteners/washer",
@@ -1516,6 +1516,24 @@
         0,
         -0.78801075,
         0.61566148
+      ]
+    },
+    "Simplified Falcon 500 Motor 217 6515": {
+      "part": "motors/falcon500V1V2",
+      "at": [
+        1.250191,
+        2.968495,
+        -10.044521
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.866058,
+        -0.499943
       ]
     }
   }
