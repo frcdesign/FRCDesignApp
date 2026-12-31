@@ -1,0 +1,1097 @@
+{
+    "format": 1,
+    "name": "Funnel",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Floor": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.1,
+            "at": [0.0, 3.7125, 29.1991],
+            "zAxis": [0.0, -0.5, 0.866],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-3.45, 0],
+                [3.45, 0],
+                [3.45, 2.6558],
+                [11.95, 2.6558],
+                [11.95, 11.1429],
+                [-11.95, 11.1429],
+                [-11.95, 2.6558],
+                [-3.45, 2.6558]
+            ],
+            "holes": {
+                "walls": {
+                    "at": [
+                        [-3.025, 1.5499],
+                        [-4.6907, 4.2897],
+                        [-9.7862, 9.5172],
+                        [3.025, 1.55],
+                        [4.6907, 4.2897],
+                        [9.7862, 9.5172]
+                    ],
+                    "diameter": 0.201
+                },
+                "braces": {
+                    "at": [
+                        [-7.1, 4.4039],
+                        [-7.1, 6.1038],
+                        [7.1, 6.1038],
+                        [7.1, 4.4039]
+                    ],
+                    "diameter": 0.177
+                },
+                "legs": {
+                    "at": [
+                        [-5.6, 6.7133],
+                        [-5.6, 8.4132],
+                        [5.6, 8.4132],
+                        [5.6, 6.7133]
+                    ],
+                    "diameter": 0.177,
+                    "countersink": 0.36
+                },
+                "hinges": {
+                    "at": [
+                        [-11.525, 10.4859],
+                        [-11.525, 9.8159],
+                        [11.525, 10.4859],
+                        [11.525, 9.8159]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Throat Wall Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.48,
+            "corner": 0.06,
+            "at": [-2.625, 4.3514, 29.7123],
+            "zAxis": [0.0, 0.866, 0.5],
+            "xAxis": [-1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.29],
+                        [0, 0.4, 1.19]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [[0.4, 0, 0.74]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Throat Wall": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.1,
+            "at": [-2.625, 3.65, 29.3073],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.866, 0.5],
+            "outline": [
+                [0, 0.01],
+                [2.598, 0.01],
+                [2.598, 4.2],
+                [1.963, 3.4]
+            ],
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [1.0999, 0.4],
+                        [1.9999, 0.4]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Wall Block 1": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2,
+            "corner": 0.06,
+            "at": [-3.7063, 6.9866, 31.2338],
+            "zAxis": [-0.698, 0.6202, 0.358],
+            "xAxis": [-0.7161, -0.6045, -0.349],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.3],
+                        [0, 0.4, 1.7]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [[0.4, 0, 1.0]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Wall Block 2": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2,
+            "corner": 0.06,
+            "at": [-8.8018, 11.5137, 33.8476],
+            "zAxis": [-0.698, 0.6202, 0.358],
+            "xAxis": [-0.7161, -0.6045, -0.349],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.3],
+                        [0, 0.4, 1.7]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [[0.4, 0, 1.0]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Wall": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.1,
+            "at": [-2.5895, 5.9944, 30.6609],
+            "zAxis": [0.7161, 0.6045, 0.349],
+            "xAxis": [-0.698, 0.6202, 0.3581],
+            "outline": [
+                [0, 0.01],
+                [11.175, 0.01],
+                [11.175, 6],
+                [1.9, 4.6]
+            ],
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [1.9, 0.4],
+                        [3.3, 0.3999],
+                        [9.2001, 0.4001],
+                        [10.6001, 0.4]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Throat Wall Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.48,
+            "corner": 0.06,
+            "at": [2.625, 5.6332, 30.4523],
+            "zAxis": [0.0, -0.866, -0.5],
+            "xAxis": [1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.29],
+                        [0, 0.4, 1.19]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [[0.4, 0, 0.74]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Throat Wall": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.1,
+            "at": [2.5, 3.65, 29.3073],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.866, 0.5],
+            "outline": [
+                [0, 0.01],
+                [2.598, 0.01],
+                [2.598, 4.2],
+                [1.963, 3.4]
+            ],
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [2.0, 0.3999],
+                        [1.1, 0.4]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Wall Block 1": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2,
+            "corner": 0.06,
+            "at": [5.1023, 8.227, 31.9498],
+            "zAxis": [-0.698, -0.6202, -0.358],
+            "xAxis": [0.7161, -0.6045, -0.349],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.3],
+                        [0, 0.4, 1.7]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [[0.4, 0, 1.0]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Wall Block 2": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2,
+            "corner": 0.06,
+            "at": [10.1978, 12.7541, 34.5636],
+            "zAxis": [-0.698, -0.6202, -0.358],
+            "xAxis": [0.7161, -0.6045, -0.349],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.3],
+                        [0, 0.4, 1.7]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [[0.4, 0, 1.0]],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Wall": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.1,
+            "at": [2.5, 6.07, 30.7045],
+            "zAxis": [0.7161, -0.6045, -0.349],
+            "xAxis": [0.698, 0.6202, 0.3581],
+            "outline": [
+                [0, 0.01],
+                [11.175, 0.01],
+                [11.175, 6],
+                [1.9, 4.6]
+            ],
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [3.3, 0.4],
+                        [1.9, 0.4001],
+                        [10.6, 0.4],
+                        [9.2, 0.4001]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Wall Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": [
+                "Left Throat Wall.blocks",
+                "Left Wall.blocks",
+                "Right Throat Wall.blocks.back",
+                "Right Wall.blocks.back"
+            ]
+        },
+        "Wall Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Throat Wall Block.side.back",
+                "Left Wall Block 1.side.back",
+                "Left Wall Block 2.side.back",
+                "Right Throat Wall Block.side.back",
+                "Right Wall Block 1.side.back",
+                "Right Wall Block 2.side.back"
+            ]
+        },
+        "Floor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Floor.walls.back"
+        },
+        "Floor Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Throat Wall Block.floor.back",
+                "Left Wall Block 1.floor.back",
+                "Left Wall Block 2.floor.back",
+                "Right Throat Wall Block.floor.back",
+                "Right Wall Block 1.floor.back",
+                "Right Wall Block 2.floor.back"
+            ]
+        },
+        "Left Brace Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2.3,
+            "corner": 0.06,
+            "at": [-7.5, 7.2666, 31.251],
+            "zAxis": [0.0, 0.866, 0.5],
+            "xAxis": [1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.8],
+                        [0, 0.4, 1.5]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [
+                        [0.4, 0, 0.3],
+                        [0.4, 0, 2.0]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.177
+                }
+            }
+        },
+        "Left Brace Bracket": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-7.625, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "corner": 0.25,
+            "holes": {
+                "brace": {
+                    "at": [
+                        [6.2, 25.7049],
+                        [5.9222, 26.6655],
+                        [5.6445, 27.6261]
+                    ],
+                    "diameter": 0.191
+                },
+                "block": {
+                    "at": [
+                        [8.1594, 31.3046],
+                        [8.7656, 31.6546]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Leg": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 31.5,
+            "firstHole": 0.375,
+            "at": [-5.5, 12.5, 1.875],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Leg Foot Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.875, -0.4325],
+                [1.875, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.375, 0],
+                        [1.375, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-5.5, 12.9325, 1.875],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Leg Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2.3,
+            "corner": 0.06,
+            "at": [-6.0, 9.2666, 32.4057],
+            "zAxis": [0.0, 0.866, 0.5],
+            "xAxis": [1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.8],
+                        [0, 0.4, 1.5]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [
+                        [0.4, 0, 0.3],
+                        [0.4, 0, 2.0]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.177
+                }
+            }
+        },
+        "Left Leg Bracket": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [-6.125, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "corner": 0.25,
+            "holes": {
+                "leg": {
+                    "at": [
+                        [12.5, 32.75],
+                        [12.5, 31.75],
+                        [12.5, 30.75]
+                    ],
+                    "diameter": 0.191
+                },
+                "block": {
+                    "at": [
+                        [10.1594, 32.4593],
+                        [10.7656, 32.8093]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Brace Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2.3,
+            "corner": 0.06,
+            "at": [7.5, 9.2584, 32.401],
+            "zAxis": [0.0, -0.866, -0.5],
+            "xAxis": [-1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.8],
+                        [0, 0.4, 1.5]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [
+                        [0.4, 0, 0.3],
+                        [0.4, 0, 2.0]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.177
+                }
+            }
+        },
+        "Right Brace Bracket": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [7.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "corner": 0.25,
+            "holes": {
+                "brace": {
+                    "at": [
+                        [6.2, 25.7049],
+                        [5.9222, 26.6655],
+                        [5.6445, 27.6261]
+                    ],
+                    "diameter": 0.191
+                },
+                "block": {
+                    "at": [
+                        [8.1594, 31.3046],
+                        [8.7656, 31.6546]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Leg": {
+            "shape": "tube",
+            "stock": "am-5177",
+            "length": 31.5,
+            "firstHole": 0.375,
+            "at": [5.5, 12.5, 1.875],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Leg Foot Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -0.5],
+                [0, -0.5],
+                [0, -0.4325],
+                [1.875, -0.4325],
+                [1.875, 0.4325],
+                [0, 0.4325],
+                [0, 0.5],
+                [-0.125, 0.5]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.375, 0],
+                        [1.375, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [5.5, 12.9325, 1.875],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Leg Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 2.3,
+            "corner": 0.06,
+            "at": [6.0, 11.2584, 33.5557],
+            "zAxis": [0.0, -0.866, -0.5],
+            "xAxis": [-1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.8],
+                        [0, 0.4, 1.5]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [
+                        [0.4, 0, 0.3],
+                        [0.4, 0, 2.0]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.177
+                }
+            }
+        },
+        "Right Leg Bracket": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "at": [6, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "corner": 0.25,
+            "holes": {
+                "leg": {
+                    "at": [
+                        [12.5, 32.75],
+                        [12.5, 31.75],
+                        [12.5, 30.75]
+                    ],
+                    "diameter": 0.191
+                },
+                "block": {
+                    "at": [
+                        [10.1594, 32.4593],
+                        [10.7656, 32.8093]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Bracket Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_16"
+            },
+            "on": [
+                "Left Brace Bracket.brace.back",
+                "Right Brace Bracket.brace",
+                "Left Leg Bracket.leg.back",
+                "Right Leg Bracket.leg"
+            ]
+        },
+        "Bracket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": [
+                "Left Brace Bracket.block.back",
+                "Right Brace Bracket.block",
+                "Left Leg Bracket.block.back",
+                "Right Leg Bracket.block"
+            ]
+        },
+        "Bracket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Brace Block.side.back",
+                "Right Brace Block.side.back",
+                "Left Leg Block.side.back",
+                "Right Leg Block.side.back"
+            ]
+        },
+        "Brace Floor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Floor.braces"
+        },
+        "Leg Floor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "head": "FLAT",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Floor.legs"
+        },
+        "Brace Floor Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Brace Block.floor.back",
+                "Right Brace Block.floor.back"
+            ]
+        },
+        "Leg Floor Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Leg Block.floor.back", "Right Leg Block.floor.back"]
+        },
+        "Leg Foot Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "on": [
+                "Left Leg Foot Block.bolts.back",
+                "Right Leg Foot Block.bolts.back"
+            ],
+            "at": [0, 0, 1.0675]
+        },
+        "Leg Foot Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Leg Foot Block.bolts", "Right Leg Foot Block.bolts"],
+            "at": [0, 0, 0.0675]
+        },
+        "Left Hinge Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.85,
+            "at": [-11.95, 13.145, 35.1934],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0.0, 0.866, 0.5],
+            "outline": [
+                [-1.65, -0.35],
+                [-0.1, -0.35],
+                [0.16, -0.2771],
+                [0.29, -0.1352],
+                [0.3151, 0.0556],
+                [0.2263, 0.2263],
+                [0.0556, 0.3151],
+                [-0.1352, 0.29],
+                [-0.2771, 0.16],
+                [-0.45, 0.05],
+                [-1.65, 0.05]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.266
+                }
+            },
+            "drilled": {
+                "floor": {
+                    "at": [
+                        [-0.68, -0.35, 0.425],
+                        [-1.35, -0.35, 0.425]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.4,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Hinge Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.85,
+            "at": [11.1, 13.145, 35.1934],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0.0, 0.866, 0.5],
+            "outline": [
+                [-1.65, -0.35],
+                [-0.1, -0.35],
+                [0.16, -0.2771],
+                [0.29, -0.1352],
+                [0.3151, 0.0556],
+                [0.2263, 0.2263],
+                [0.0556, 0.3151],
+                [-0.1352, 0.29],
+                [-0.2771, 0.16],
+                [-0.45, 0.05],
+                [-1.65, 0.05]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.266
+                }
+            },
+            "drilled": {
+                "floor": {
+                    "at": [
+                        [-0.68, -0.35, 0.425],
+                        [-1.35, -0.35, 0.425]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.4,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Hinge Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Floor.hinges.back"
+        },
+        "Hinge Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Hinge Block.floor.back",
+                "Right Hinge Block.floor.back"
+            ]
+        },
+        "Flap": {
+            "assembly": "Flap.assembly.json",
+            "at": [0.0, 13.145, 35.1934],
+            "zAxis": [0.0, -0.9962, -0.0872],
+            "xAxis": [1, 0, 0],
+            "moves": {
+                "type": "turn",
+                "axis": "x",
+                "range": [-65, 0]
+            }
+        },
+        "Pivot Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": ["Flap/Left Arm.pivot.back", "Flap/Right Arm.pivot"]
+        },
+        "Pivot Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Hinge Block.pivot", "Right Hinge Block.pivot.back"]
+        }
+    },
+    "folders": {
+        "Walls": [
+            "Left Throat Wall Block",
+            "Left Throat Wall",
+            "Left Wall Block 1",
+            "Left Wall Block 2",
+            "Left Wall",
+            "Right Throat Wall Block",
+            "Right Throat Wall",
+            "Right Wall Block 1",
+            "Right Wall Block 2",
+            "Right Wall",
+            "Wall Screws",
+            "Wall Nuts"
+        ],
+        "Mounts": [
+            "Left Brace Block",
+            "Left Brace Bracket",
+            "Left Leg",
+            "Left Leg Foot Block",
+            "Left Leg Block",
+            "Left Leg Bracket",
+            "Right Brace Block",
+            "Right Brace Bracket",
+            "Right Leg",
+            "Right Leg Foot Block",
+            "Right Leg Block",
+            "Right Leg Bracket",
+            "Bracket Rivets",
+            "Bracket Screws",
+            "Bracket Nuts",
+            "Brace Floor Screws",
+            "Leg Floor Screws",
+            "Brace Floor Nuts",
+            "Leg Floor Nuts",
+            "Leg Foot Bolts",
+            "Leg Foot Nuts"
+        ],
+        "Hinge": [
+            "Left Hinge Block",
+            "Right Hinge Block",
+            "Hinge Screws",
+            "Hinge Nuts",
+            "Pivot Bolts",
+            "Pivot Nuts"
+        ]
+    },
+    "poses": {
+        "Open": {
+            "Flap": -65
+        }
+    },
+    "accept": [
+        {
+            "check": "plate-size",
+            "parts": ["Floor"],
+            "why": "The coral slides over all of it",
+            "state": "08edab8a"
+        },
+        {
+            "check": "plate-size",
+            "parts": ["Left Wall"],
+            "why": "It guides the coral all along",
+            "state": "a50096d6"
+        },
+        {
+            "check": "plate-size",
+            "parts": ["Right Wall"],
+            "why": "It guides the coral all along",
+            "state": "28d13e95"
+        },
+        {
+            "check": "wrong-way",
+            "parts": ["Floor"],
+            "why": "Its countersinks show which side goes up",
+            "state": "08edab8a"
+        }
+    ]
+}

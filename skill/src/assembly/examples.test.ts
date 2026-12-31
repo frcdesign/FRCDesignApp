@@ -24,7 +24,7 @@ beforeAll(async () => {
 
 // Apart from assembly.test.ts, since a whole robot takes as long as every test there
 it.each(
-    ["robot", "elevator"].flatMap((folder) =>
+    ["robot", "elevator", "coral-robot"].flatMap((folder) =>
         readdirSync(join(EXAMPLES, folder))
             .filter((file) => file.endsWith(".assembly.json"))
             .map((file) => [folder, file])

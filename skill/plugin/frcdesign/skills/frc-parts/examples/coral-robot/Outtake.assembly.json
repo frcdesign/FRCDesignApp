@@ -1,0 +1,1480 @@
+{
+    "format": 1,
+    "name": "Outtake",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Post": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 24,
+            "firstHole": 0.5,
+            "at": [-3.74, -1.4, 5.579],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Post Lower Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1],
+                [0, -1],
+                [0, -0.9325],
+                [5, -0.9325],
+                [5, 0.9325],
+                [0, 0.9325],
+                [0, 1],
+                [-0.125, 1]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5],
+                        [2, -0.5],
+                        [2, 0.5],
+                        [4.5, -0.5],
+                        [4.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-4.1725, -1.4, 5.579],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Post Upper Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1],
+                [0, -1],
+                [0, -0.9325],
+                [7.5, -0.9325],
+                [7.5, 0.9325],
+                [0, 0.9325],
+                [0, 1],
+                [-0.125, 1]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5],
+                        [5, -0.5],
+                        [5, 0.5],
+                        [7, -0.5],
+                        [7, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-4.1725, -1.4, 29.579],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Right Post": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 24,
+            "firstHole": 0.5,
+            "at": [3.74, -1.4, 5.579],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Post Lower Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1],
+                [0, -1],
+                [0, -0.9325],
+                [8.5, -0.9325],
+                [8.5, 0.9325],
+                [0, 0.9325],
+                [0, 1],
+                [-0.125, 1]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5],
+                        [2, -0.5],
+                        [2, 0.5],
+                        [4.5, -0.5],
+                        [4.5, 0.5],
+                        [7, -0.5],
+                        [7, 0.5],
+                        [8, -0.5],
+                        [8, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [3.3075, -1.4, 5.579],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Post Upper Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1],
+                [0, -1],
+                [0, -0.9325],
+                [7.5, -0.9325],
+                [7.5, 0.9325],
+                [0, 0.9325],
+                [0, 1],
+                [-0.125, 1]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5],
+                        [5, -0.5],
+                        [5, 0.5],
+                        [7, -0.5],
+                        [7, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [3.3075, -1.4, 29.579],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Left Side Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [-2.99, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "upperBack": {
+                    "at": [-8.3867, 28.3046],
+                    "diameter": 1.125
+                },
+                "upperFront": {
+                    "at": [-12.819, 25.7456],
+                    "diameter": 1.125
+                },
+                "lowerBack": {
+                    "at": [-6.7858, 22.5317],
+                    "diameter": 1.125
+                },
+                "lowerFront": {
+                    "at": [-11.2181, 19.9727],
+                    "diameter": 1.125
+                },
+                "jackshaft": {
+                    "at": [-8.2587, 17.9228],
+                    "diameter": 1.125
+                },
+                "posts": {
+                    "at": [
+                        [-0.9, 29.079],
+                        [-1.9, 29.079],
+                        [-0.9, 24.579],
+                        [-1.9, 24.579],
+                        [-0.9, 22.579],
+                        [-1.9, 22.579]
+                    ],
+                    "diameter": 0.201
+                },
+                "standoffs": {
+                    "at": [
+                        [-10.929, 27.4719],
+                        [-5.3915, 20.6808]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.35
+                },
+                "leadIn": {
+                    "at": [
+                        [-5.6081, 23.3559],
+                        [-3.0101, 24.8559]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "motors": {
+                "motor": {
+                    "motor": "KRAKEN_X44",
+                    "at": [-6.3535, 19.0228],
+                    "bore": 0.95,
+                    "screws": [30, 90, 330]
+                }
+            }
+        },
+        "Right Side Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [2.74, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "upperBack": {
+                    "at": [-8.3867, 28.3046],
+                    "diameter": 1.125
+                },
+                "upperFront": {
+                    "at": [-12.819, 25.7456],
+                    "diameter": 1.125
+                },
+                "lowerBack": {
+                    "at": [-6.7858, 22.5317],
+                    "diameter": 1.125
+                },
+                "lowerFront": {
+                    "at": [-11.2181, 19.9727],
+                    "diameter": 1.125
+                },
+                "jackshaft": {
+                    "at": [-8.2587, 17.9228],
+                    "diameter": 1.125
+                },
+                "posts": {
+                    "at": [
+                        [-0.9, 29.079],
+                        [-1.9, 29.079],
+                        [-0.9, 24.579],
+                        [-1.9, 24.579],
+                        [-0.9, 22.579],
+                        [-1.9, 22.579]
+                    ],
+                    "diameter": 0.201
+                },
+                "standoffs": {
+                    "at": [
+                        [-10.929, 27.4719],
+                        [-5.3915, 20.6808]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.35
+                },
+                "leadIn": {
+                    "at": [
+                        [-5.6081, 23.3559],
+                        [-3.0101, 24.8559]
+                    ],
+                    "diameter": 0.201
+                },
+                "sensor": {
+                    "at": [
+                        [-8.0383, 20.3652],
+                        [-8.7311, 19.9652]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Post Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 0.25,
+            "material": "aluminum",
+            "on": ["Left Side Plate.posts.back", "Right Side Plate.posts"]
+        },
+        "Side Plate Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": ["Left Side Plate.posts", "Right Side Plate.posts.back"]
+        },
+        "Side Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Post Upper Block.bolts.back",
+                "Right Post Upper Block.bolts"
+            ],
+            "at": [0, 0, 0.0675]
+        },
+        "Carriage Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Left Post Lower Block.bolts.back#1",
+                "Left Post Lower Block.bolts.back#2",
+                "Left Post Lower Block.bolts.back#3",
+                "Left Post Lower Block.bolts.back#4",
+                "Left Post Lower Block.bolts.back#5",
+                "Left Post Lower Block.bolts.back#6",
+                "Right Post Lower Block.bolts#1",
+                "Right Post Lower Block.bolts#2",
+                "Right Post Lower Block.bolts#3",
+                "Right Post Lower Block.bolts#4",
+                "Right Post Lower Block.bolts#5",
+                "Right Post Lower Block.bolts#6"
+            ],
+            "at": [0, 0, 0.3175]
+        },
+        "Carriage Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Post Lower Block.bolts#1",
+                "Left Post Lower Block.bolts#2",
+                "Left Post Lower Block.bolts#3",
+                "Left Post Lower Block.bolts#4",
+                "Left Post Lower Block.bolts#5",
+                "Left Post Lower Block.bolts#6",
+                "Right Post Lower Block.bolts.back#1",
+                "Right Post Lower Block.bolts.back#2",
+                "Right Post Lower Block.bolts.back#3",
+                "Right Post Lower Block.bolts.back#4",
+                "Right Post Lower Block.bolts.back#5",
+                "Right Post Lower Block.bolts.back#6"
+            ],
+            "at": [0, 0, 0.0675]
+        },
+        "Post Tie Plate": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "aluminum",
+            "corner": 0.25,
+            "at": [0, -2.4, 5.579000000000001],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "outline": {
+                "wall": 0.35
+            },
+            "holes": {
+                "posts": {
+                    "at": [
+                        [-3.74, 9.5],
+                        [-3.74, 12],
+                        [-3.74, 14.5],
+                        [3.74, 9.5],
+                        [3.74, 12],
+                        [3.74, 14.5]
+                    ],
+                    "diameter": 0.191
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.3,
+                "tab": 0.2,
+                "rib": 0.4,
+                "corner": 0.1875
+            }
+        },
+        "Post Tie Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": "Post Tie Plate.posts"
+        },
+        "Upper Back Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 6.645,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "at": [-2.99, -8.3867, 28.3046],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Upper Back Left Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Upper Back Shaft",
+            "at": [0, 0, 1.89],
+            "fixedTo": ["Upper Back Shaft"]
+        },
+        "Upper Back Right Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Upper Back Shaft",
+            "at": [0, 0, 4.09],
+            "fixedTo": ["Upper Back Shaft"]
+        },
+        "Upper Back Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Upper Back Shaft",
+            "at": [0, 0, 0.3175],
+            "fixedTo": ["Upper Back Shaft"]
+        },
+        "Upper Back Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.69,
+            "material": "PLA",
+            "on": "Upper Back Shaft",
+            "at": [0, 0, 2.145],
+            "fixedTo": ["Upper Back Shaft"]
+        },
+        "Upper Back Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Upper Back Shaft",
+            "at": [0, 0, 4.345],
+            "fixedTo": ["Upper Back Shaft"]
+        },
+        "Upper Back Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T18_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Upper Back Shaft",
+            "at": [0, 0, 6.3637],
+            "fixedTo": ["Upper Back Shaft"]
+        },
+        "Upper Back Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.0955,
+            "material": "PLA",
+            "on": "Upper Back Shaft",
+            "at": [0, 0, 5.984],
+            "fixedTo": ["Upper Back Shaft"]
+        },
+        "Upper Front Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 7.8125,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "at": [-4.1575, -12.819, 25.7456],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Upper Front Left Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 3.0575],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Upper Front Right Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 5.2575],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Upper Front Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 1.485],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Upper Front Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.69,
+            "material": "PLA",
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 3.3125],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Upper Front Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 5.5125],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Upper Front Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T18_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 7.5312],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Upper Front Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.0955,
+            "material": "PLA",
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 7.1515],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Lower Back Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 6.645,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "at": [-2.99, -6.7858, 22.5317],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Lower Back Left Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Lower Back Shaft",
+            "at": [0, 0, 1.89],
+            "fixedTo": ["Lower Back Shaft"]
+        },
+        "Lower Back Right Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Lower Back Shaft",
+            "at": [0, 0, 4.09],
+            "fixedTo": ["Lower Back Shaft"]
+        },
+        "Lower Back Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Lower Back Shaft",
+            "at": [0, 0, 0.3175],
+            "fixedTo": ["Lower Back Shaft"]
+        },
+        "Lower Back Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.69,
+            "material": "PLA",
+            "on": "Lower Back Shaft",
+            "at": [0, 0, 2.145],
+            "fixedTo": ["Lower Back Shaft"]
+        },
+        "Lower Back Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Lower Back Shaft",
+            "at": [0, 0, 4.345],
+            "fixedTo": ["Lower Back Shaft"]
+        },
+        "Lower Back Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T18_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Lower Back Shaft",
+            "at": [0, 0, 6.3637],
+            "fixedTo": ["Lower Back Shaft"]
+        },
+        "Lower Back Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.0955,
+            "material": "PLA",
+            "on": "Lower Back Shaft",
+            "at": [0, 0, 5.984],
+            "fixedTo": ["Lower Back Shaft"]
+        },
+        "Lower Front Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 7.25,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "at": [-3.595, -11.2181, 19.9727],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Lower Front Left Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 2.495],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Right Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A45"
+            },
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 4.695],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 0.9225],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.69,
+            "material": "PLA",
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 2.75],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.3175,
+            "material": "PLA",
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 4.95],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T18_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 6.9688],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Pulley Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.0955,
+            "material": "PLA",
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 6.589],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T72_ALUMINUM_POCKETED"
+            },
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 0.25],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Lower Front Gear Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.098,
+            "material": "PLA",
+            "on": "Lower Front Shaft",
+            "at": [0, 0, 0.503],
+            "fixedTo": ["Lower Front Shaft"]
+        },
+        "Upper Front Drive Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T18_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 0.2813],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Upper Front Drive Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.597,
+            "material": "PLA",
+            "on": "Upper Front Shaft",
+            "at": [0, 0, 0.5665],
+            "fixedTo": ["Upper Front Shaft"]
+        },
+        "Jackshaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 7.25,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "at": [-4.1575, -8.2587, 17.9228],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Jackshaft End Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.0985,
+            "material": "PLA",
+            "on": "Jackshaft",
+            "at": [0, 0, 7.1515],
+            "fixedTo": ["Jackshaft"]
+        },
+        "Jackshaft Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2",
+                "teeth": "T72_ALUMINUM_POCKETED"
+            },
+            "on": "Jackshaft",
+            "at": [0, 0, 0.8125],
+            "fixedTo": ["Jackshaft"]
+        },
+        "Jackshaft Gear Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.098,
+            "material": "PLA",
+            "on": "Jackshaft",
+            "at": [0, 0, 1.0655],
+            "fixedTo": ["Jackshaft"]
+        },
+        "Jackshaft Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T18_ALUMINUM",
+                "width": "MM_9"
+            },
+            "on": "Jackshaft",
+            "at": [0, 0, 0.2813],
+            "fixedTo": ["Jackshaft"]
+        },
+        "Jackshaft Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 5.345,
+            "material": "PLA",
+            "on": "Jackshaft",
+            "at": [0, 0, 1.485],
+            "fixedTo": ["Jackshaft"]
+        },
+        "Shaft Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Left Side Plate.upperBack",
+                "Left Side Plate.upperFront",
+                "Left Side Plate.lowerBack",
+                "Left Side Plate.lowerFront",
+                "Left Side Plate.jackshaft",
+                "Right Side Plate.upperBack.back",
+                "Right Side Plate.upperFront.back",
+                "Right Side Plate.lowerBack.back",
+                "Right Side Plate.lowerFront.back",
+                "Right Side Plate.jackshaft.back"
+            ]
+        },
+        "Shaft Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_3_4_X_0_062",
+                "finish": "BLACK"
+            },
+            "on": [
+                "Upper Back Shaft.start",
+                "Upper Back Shaft.end",
+                "Upper Front Shaft.start",
+                "Upper Front Shaft.end",
+                "Lower Back Shaft.start",
+                "Lower Back Shaft.end",
+                "Lower Front Shaft.start",
+                "Lower Front Shaft.end",
+                "Jackshaft.start",
+                "Jackshaft.end"
+            ]
+        },
+        "Shaft Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Shaft Washers.top"
+        },
+        "Standoffs": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 5.48,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "on": "Left Side Plate.standoffs"
+        },
+        "Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": [
+                "Left Side Plate.standoffs.back",
+                "Right Side Plate.standoffs"
+            ]
+        },
+        "Outtake Motor": {
+            "part": "motors/krakenX44",
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
+            "on": "Left Side Plate.motor",
+            "flip": true
+        },
+        "Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Side Plate.motorScrews.back"
+        },
+        "Motor Pinion": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "SPLINE_XS",
+                "teeth": "T16_STEEL_WIDE"
+            },
+            "on": "Outtake Motor",
+            "at": [0, 0, 0.605],
+            "fixedTo": ["Outtake Motor"]
+        },
+        "Lead In": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.1,
+            "at": [0.0, -0.4388, 26.8023],
+            "zAxis": [0.0, -0.5, 0.866],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-2.72, 0],
+                [-2.72, -6.6],
+                [2.72, -6.6],
+                [2.72, 0]
+            ],
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [-2.34, -5.6],
+                        [-2.34, -3.8],
+                        [2.34, -3.8],
+                        [2.34, -5.6]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Lead In Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 3.7,
+            "corner": 0.06,
+            "at": [-2.74, -6.1112, 23.5273],
+            "zAxis": [0.0, 0.866, 0.5],
+            "xAxis": [1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.35],
+                        [0, 0.4, 3.35]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [
+                        [0.4, 0, 0.95],
+                        [0.4, 0, 2.75]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Lead In Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 3.7,
+            "corner": 0.06,
+            "at": [2.74, -2.907, 25.3773],
+            "zAxis": [0.0, -0.866, -0.5],
+            "xAxis": [-1.0, 0.0, 0.0],
+            "outline": [
+                [0, 0],
+                [0.8, 0],
+                [0.8, 0.8],
+                [0, 0.8]
+            ],
+            "drilled": {
+                "side": {
+                    "at": [
+                        [0, 0.4, 0.35],
+                        [0, 0.4, 3.35]
+                    ],
+                    "zAxis": [-1, 0, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                },
+                "floor": {
+                    "at": [
+                        [0.4, 0, 0.95],
+                        [0.4, 0, 2.75]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.8,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Lead In Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Lead In.blocks"
+        },
+        "Lead In Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Lead In Block.floor.back",
+                "Right Lead In Block.floor.back"
+            ]
+        },
+        "Lead In Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": ["Left Side Plate.leadIn.back", "Right Side Plate.leadIn"]
+        },
+        "Lead In Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Lead In Block.side.back",
+                "Right Lead In Block.side.back"
+            ]
+        },
+        "Sensor Mount": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.4,
+            "corner": 0.06,
+            "at": [0.0, -9.8535, 24.1092],
+            "zAxis": [0.0, -0.866, -0.5],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [2.74, -3.9],
+                [2.49, -3.9],
+                [2.49, -5.2],
+                [1.0, -5.2],
+                [1.0, -5.45],
+                [2.74, -5.45]
+            ],
+            "drilled": {
+                "plate": {
+                    "at": [
+                        [2.74, -4.15, 0.3],
+                        [2.74, -4.15, 1.1]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.25,
+                    "diameter": 0.201
+                },
+                "sensor": {
+                    "at": [
+                        [1.75, -5.2, 0.2],
+                        [1.75, -5.2, 1.2]
+                    ],
+                    "zAxis": [0, 1, 0],
+                    "depth": 0.25,
+                    "diameter": 0.129
+                }
+            }
+        },
+        "Coral Sensor": {
+            "partNumber": "WCP-1699",
+            "at": [1.75, -7.8597, 19.2558],
+            "zAxis": [0.0, -0.5, 0.866],
+            "xAxis": [0.0, -0.866, -0.5],
+            "connectors": {
+                "mounts": {
+                    "at": [
+                        [-0.5, 0, 0.6],
+                        [0.5, 0, 0.6]
+                    ]
+                }
+            }
+        },
+        "Sensor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1",
+                "fullyThreaded": "false"
+            },
+            "on": "Coral Sensor.mounts"
+        },
+        "Sensor Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_4_40",
+                "type": "NYLOCK"
+            },
+            "on": "Sensor Mount.sensor.back"
+        },
+        "Sensor Mount Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Side Plate.sensor"
+        },
+        "Sensor Mount Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Sensor Mount.plate.back"
+        },
+        "Chain Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.9,
+            "corner": 0.06,
+            "at": [0, 0, 12.129000000000001],
+            "zAxis": [0, 0, 1],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [4.24, -0.42],
+                [4.8048, -0.42],
+                [4.8048, -2.38],
+                [4.24, -2.38]
+            ],
+            "drilled": {
+                "post": {
+                    "at": [
+                        [4.8048, -0.9, 0.45],
+                        [4.8048, -0.9, 1.45]
+                    ],
+                    "zAxis": [1, 0, 0],
+                    "depth": 0.5648,
+                    "diameter": 0.201
+                }
+            },
+            "connectors": {
+                "chain": {
+                    "at": [5.1, -1.75, 0.95],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [0, 1, 0]
+                }
+            }
+        },
+        "Chain Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2"
+            },
+            "on": "Chain Block.post"
+        },
+        "Chain Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Chain Block.post.back",
+            "at": [0, 0, 1]
+        },
+        "Coral": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "gamePiece": true,
+            "at": [0.0, -4.928, 26.9529],
+            "zAxis": [0.0, -0.866, -0.5],
+            "xAxis": [1, 0, 0],
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "range": [-28, 8]
+            }
+        }
+    },
+    "runs": {
+        "Upper Belt": {
+            "type": "belt",
+            "around": ["Upper Back Pulley", "Upper Front Pulley"],
+            "teeth": 70,
+            "width": 0.354,
+            "buy": {
+                "name": "70t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0619",
+                "url": "https://wcproducts.com/products/wcp-0619"
+            }
+        },
+        "Lower Belt": {
+            "type": "belt",
+            "around": ["Lower Back Pulley", "Lower Front Pulley"],
+            "teeth": 70,
+            "width": 0.354,
+            "buy": {
+                "name": "70t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0619",
+                "url": "https://wcproducts.com/products/wcp-0619"
+            }
+        },
+        "Drive Belt": {
+            "type": "belt",
+            "around": ["Jackshaft Pulley", "Upper Front Drive Pulley"],
+            "teeth": 110,
+            "width": 0.354,
+            "buy": {
+                "name": "110t x 9mm Wide Timing Belt (HTD 5mm)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0628",
+                "url": "https://wcproducts.com/products/wcp-0628"
+            }
+        }
+    },
+    "folders": {
+        "Upper Back Roller": [
+            "Upper Back Shaft",
+            "Upper Back Left Wheel",
+            "Upper Back Right Wheel",
+            "Upper Back Left Spacer",
+            "Upper Back Middle Spacer",
+            "Upper Back Right Spacer",
+            "Upper Back Pulley",
+            "Upper Back Pulley Spacer"
+        ],
+        "Upper Front Roller": [
+            "Upper Front Shaft",
+            "Upper Front Left Wheel",
+            "Upper Front Right Wheel",
+            "Upper Front Left Spacer",
+            "Upper Front Middle Spacer",
+            "Upper Front Right Spacer",
+            "Upper Front Pulley",
+            "Upper Front Pulley Spacer",
+            "Upper Front Drive Pulley",
+            "Upper Front Drive Spacer"
+        ],
+        "Lower Back Roller": [
+            "Lower Back Shaft",
+            "Lower Back Left Wheel",
+            "Lower Back Right Wheel",
+            "Lower Back Left Spacer",
+            "Lower Back Middle Spacer",
+            "Lower Back Right Spacer",
+            "Lower Back Pulley",
+            "Lower Back Pulley Spacer"
+        ],
+        "Lower Front Roller": [
+            "Lower Front Shaft",
+            "Lower Front Left Wheel",
+            "Lower Front Right Wheel",
+            "Lower Front Left Spacer",
+            "Lower Front Middle Spacer",
+            "Lower Front Right Spacer",
+            "Lower Front Pulley",
+            "Lower Front Pulley Spacer",
+            "Lower Front Gear",
+            "Lower Front Gear Spacer"
+        ],
+        "Jackshaft Drive": [
+            "Jackshaft",
+            "Jackshaft End Spacer",
+            "Jackshaft Gear",
+            "Jackshaft Gear Spacer",
+            "Jackshaft Pulley",
+            "Jackshaft Middle Spacer",
+            "Outtake Motor",
+            "Motor Screws",
+            "Motor Pinion"
+        ],
+        "Posts": [
+            "Left Post",
+            "Left Post Lower Block",
+            "Left Post Upper Block",
+            "Right Post",
+            "Right Post Lower Block",
+            "Right Post Upper Block",
+            "Post Spacers",
+            "Post Tie Plate",
+            "Post Tie Rivets"
+        ],
+        "Lead In Guide": [
+            "Lead In",
+            "Left Lead In Block",
+            "Right Lead In Block",
+            "Lead In Screws",
+            "Lead In Nuts",
+            "Lead In Block Screws",
+            "Lead In Block Nuts"
+        ],
+        "Sensor": [
+            "Sensor Mount",
+            "Coral Sensor",
+            "Sensor Screws",
+            "Sensor Nuts",
+            "Sensor Mount Screws",
+            "Sensor Mount Nuts"
+        ]
+    },
+    "accept": [
+        {
+            "check": "plate-size",
+            "parts": ["Left Side Plate"],
+            "why": "It's also the wall that keeps a coral from sliding out sideways",
+            "state": "7cc2ed2f"
+        },
+        {
+            "check": "plate-size",
+            "parts": ["Right Side Plate"],
+            "why": "It's also the wall that keeps a coral from sliding out sideways",
+            "state": "338678eb"
+        },
+        {
+            "check": "plate-size",
+            "parts": ["Lead In"],
+            "why": "The coral slides over all of it",
+            "state": "6e2836e9"
+        },
+        {
+            "check": "plate-round",
+            "parts": ["Left Side Plate"],
+            "why": "It goes straight from one bearing to the next, and nothing there needs a curve",
+            "state": "7cc2ed2f"
+        },
+        {
+            "check": "plate-round",
+            "parts": ["Right Side Plate"],
+            "why": "It goes straight from one bearing to the next, and nothing there needs a curve",
+            "state": "338678eb"
+        }
+    ]
+}

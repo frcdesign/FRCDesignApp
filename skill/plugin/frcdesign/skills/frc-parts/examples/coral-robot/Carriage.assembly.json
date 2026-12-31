@@ -1,0 +1,484 @@
+{
+    "format": 1,
+    "name": "Carriage",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.25,
+            "outline": {
+                "wall": 0.4
+            },
+            "holes": {
+                "strips": {
+                    "at": [
+                        [-3.99, 0.25],
+                        [-3.99, 2.25],
+                        [-3.99, 5.25],
+                        [-3.99, 7.25],
+                        [3.99, 0.25],
+                        [3.99, 2.25],
+                        [3.99, 5.25],
+                        [3.99, 7.25]
+                    ],
+                    "diameter": 0.201
+                },
+                "cams": {
+                    "at": [
+                        [-1.9, 0],
+                        [1.9, 0],
+                        [-1.9, 7.5],
+                        [1.9, 7.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "posts": {
+                    "at": [
+                        [-3.326, 1.75],
+                        [3.326, 1.75],
+                        [-3.326, 5.75],
+                        [3.326, 5.75]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875,
+                "ribs": [
+                    ["posts#1", "posts#2"],
+                    ["posts#3", "posts#4"]
+                ]
+            },
+            "connectors": {
+                "zero": {
+                    "at": [0, -4.329000000000001, -1.75],
+                    "zAxis": [0, 1, 0],
+                    "xAxis": [-1, 0, 0]
+                }
+            },
+            "at": [0, -0.75, 2.579],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Side Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["blocks", "back", [0.75, 1.25, 0.25], [0.75, 6.25, 0.25]],
+                    [[0.75, 1.25, 0.25], [0.75, 6.25, 0.25], "posts"]
+                ]
+            },
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [-0.502, 0],
+                        [0.502, 0],
+                        [-0.502, 7.5],
+                        [0.502, 7.5]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1475
+                },
+                "back": {
+                    "at": [
+                        [-0.5, 2.5],
+                        [-0.5, 5]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                },
+                "posts": {
+                    "at": [
+                        [1.9, 1.75],
+                        [2.9, 1.75],
+                        [1.9, 3.25],
+                        [2.9, 3.25],
+                        [1.9, 5.75],
+                        [2.9, 5.75]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "at": [-4.49, 0, 2.579],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Bottom Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-1553",
+            "length": 3,
+            "at": [-3.99, -0.5, 2.329],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Top Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-1553",
+            "length": 3,
+            "at": [-3.99, -0.5, 7.329],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Bottom Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [-4.995, 0, 2.904],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Top Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [-4.995, 0, 9.754],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Right Side Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.5,
+            "outline": {
+                "wall": 0.25,
+                "links": [
+                    ["blocks", "back", [0.75, 1.25, 0.25], [0.75, 6.25, 0.25]],
+                    [[0.75, 1.25, 0.25], [0.75, 6.25, 0.25], "posts"]
+                ]
+            },
+            "holes": {
+                "blocks": {
+                    "at": [
+                        [-0.502, 0],
+                        [0.502, 0],
+                        [-0.502, 7.5],
+                        [0.502, 7.5]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1475
+                },
+                "back": {
+                    "at": [
+                        [-0.5, 2.5],
+                        [-0.5, 5]
+                    ],
+                    "diameter": 0.201,
+                    "wall": 0.1495
+                },
+                "posts": {
+                    "at": [
+                        [1.9, 1.75],
+                        [2.9, 1.75],
+                        [1.9, 3.25],
+                        [2.9, 3.25],
+                        [1.9, 5.75],
+                        [2.9, 5.75]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "at": [4.24, 0, 2.579],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Bottom Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-1553",
+            "length": 3,
+            "at": [3.99, -0.5, 2.329],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Top Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-1553",
+            "length": 3,
+            "at": [3.99, -0.5, 7.329],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Bottom Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [4.995, 0, 2.904],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Top Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [4.995, 0, 9.754],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": [
+                "Left Bottom Bearing Block.holes#1",
+                "Left Top Bearing Block.holes#3",
+                "Right Bottom Bearing Block.holes#3",
+                "Right Top Bearing Block.holes#1"
+            ]
+        },
+        "Block Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": [
+                "Left Bottom Bearing Block.holes#3",
+                "Left Top Bearing Block.holes#1",
+                "Right Bottom Bearing Block.holes#1",
+                "Right Top Bearing Block.holes#3"
+            ]
+        },
+        "Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Side Plate.blocks#2",
+                "Left Side Plate.blocks#4",
+                "Right Side Plate.blocks.back#2",
+                "Right Side Plate.blocks.back#4"
+            ]
+        },
+        "Side Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": ["Left Side Plate.back.back", "Right Side Plate.back"]
+        },
+        "Back Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Back Plate.strips"
+        },
+        "Left Bottom Cable Cam": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
+            "on": "Back Plate.cams#1",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
+        },
+        "Left Top Cable Cam": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
+            "on": "Back Plate.cams#3",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
+        },
+        "Right Bottom Cable Cam": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
+            "on": "Back Plate.cams#2",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
+        },
+        "Right Top Cable Cam": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "TENSIONING_CAM"
+            },
+            "on": "Back Plate.cams#4",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, 0.225]
+                }
+            }
+        },
+        "Cable Cam Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": "Back Plate.cams.back"
+        },
+        "Cable Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_1_2_X_0_049",
+                "finish": "BLACK"
+            },
+            "on": "Back Plate.posts",
+            "at": [0, 0, 0.1575]
+        },
+        "Left Bottom Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Cable Washers#1.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Top Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Cable Washers#3.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Bottom Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Cable Washers#2.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Top Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Cable Washers#4.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Cable Screw Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.posts.back"
+        }
+    },
+    "accept": [
+        {
+            "check": "plate-dips",
+            "parts": ["Left Side Plate"],
+            "why": "The bearing blocks' ribs hook over a tube's edge there",
+            "state": "3a6f5b23"
+        },
+        {
+            "check": "plate-dips",
+            "parts": ["Right Side Plate"],
+            "why": "The bearing blocks' ribs hook over a tube's edge there",
+            "state": "3a6f5b23"
+        }
+    ]
+}
