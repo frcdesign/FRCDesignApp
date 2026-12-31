@@ -117,10 +117,10 @@
             },
             "lighten": {
                 "pattern": "truss",
-                "wall": 0.25,
-                "tab": 0.2,
-                "rib": 0.25,
-                "corner": 0.1875
+                "wall": 0.1875,
+                "tab": 0.1875,
+                "rib": 0.1875,
+                "corner": 0.156
             }
         },
         "Outer Plate": {
@@ -237,10 +237,10 @@
             },
             "lighten": {
                 "pattern": "truss",
-                "wall": 0.25,
-                "tab": 0.2,
-                "rib": 0.25,
-                "corner": 0.1875
+                "wall": 0.1875,
+                "tab": 0.1875,
+                "rib": 0.1875,
+                "corner": 0.156
             },
             "at": [0, 0, 2.25]
         },

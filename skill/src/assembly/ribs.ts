@@ -5,6 +5,8 @@ import {
     crossing,
     isInside,
     nearestTo,
+    RING,
+    RING_OF,
     type Arc,
     type Connection,
     type Point,
@@ -482,7 +484,34 @@ function canJoin(
     // One along the edge only makes the wall thicker
     const isAcross = [from, to].some(({ kind }) => kind === "line");
     const least = wall + rib / 2 + 2 * corner;
-    return isIn && (isAcross || nearestTo(outline, along(side, 0.5)) >= least);
+    if (!isIn || isAcross) return isIn;
+    return (
+        nearestTo(outline, along(side, 0.5)) >= least &&
+        !(
+            [from, to].every(
+                ({ at, radius }) =>
+                    nearestTo(outline, at) < radius + tab + wall + rib
+            ) && isRingSide(places, [from, to])
+        )
+    );
+}
+
+/**
+ * Whether a rib goes from screw to screw of a ring around a larger hole. By the edge, it would only leave flat sides where the
+ * plate is round.
+ */
+function isRingSide(places: readonly Connection[], [from, to]: Pair): boolean {
+    return places.some((middle) => {
+        const out = distance(middle.at, from.at);
+        const isInRing = ({ at, radius }: Connection) =>
+            radius < middle.radius / 2 &&
+            Math.abs(distance(middle.at, at) - out) < RING * out;
+        return (
+            isInRing(from) &&
+            isInRing(to) &&
+            places.filter(isInRing).length >= RING_OF
+        );
+    });
 }
 
 /** Whether two ribs cross, or meet too sharply. */
