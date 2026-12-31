@@ -1,8 +1,11 @@
 /** The small parts, built offline as `fs render` builds them: each one solid, of its CAD's size and volume, its holes marked. */
 
 import { beforeAll, expect, it } from "vitest";
+import { RECORDS as ACTUATORS } from "../../../featurescripts/smallParts/actuatorTables.ts";
 import { RECORDS as BELT_TENSIONERS } from "../../../featurescripts/smallParts/beltTensionerTables.ts";
+import { RECORDS as BREAKER_SHROUDS } from "../../../featurescripts/smallParts/breakerShroudTables.ts";
 import { RECORDS as BUMPER_HARDWARE } from "../../../featurescripts/smallParts/bumperHardwareTables.ts";
+import { RECORDS as LATCHES } from "../../../featurescripts/smallParts/latchTables.ts";
 import { RECORDS as ROLLER_INSERTS } from "../../../featurescripts/smallParts/rollerInsertTables.ts";
 import { RECORDS as SERVOS } from "../../../featurescripts/smallParts/servoTables.ts";
 import { RECORDS as CHAIN_BRACKETS } from "../../../featurescripts/smallParts/chainBracketTables.ts";
@@ -14,7 +17,7 @@ import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 
-const SETS = ["smallParts", "servos", "chainBrackets", "beltTensioners", "rollerInserts", "bumperHardware"];
+const SETS = ["smallParts", "servos", "chainBrackets", "beltTensioners", "rollerInserts", "bumperHardware", "latches", "breakerShrouds", "actuators"];
 
 interface Measured {
     /** In inches, from FRCDesignLib's CAD. */
@@ -25,6 +28,11 @@ interface Measured {
 }
 
 const PROGRAMMABLE: Measured = { size: [2.5, 1.645, 1.764], holes: { holes: 6, output: 1 } };
+const ACTUATOR_HOLES = { base: 1, rod: 1 };
+const ACTUATOR_50: Measured = { size: [0.787, 0.713, 4.976], holes: ACTUATOR_HOLES };
+const ACTUATOR_100: Measured = { size: [0.787, 0.713, 6.945], holes: ACTUATOR_HOLES };
+const ACTUATOR_140: Measured = { size: [0.787, 0.713, 8.52], holes: ACTUATOR_HOLES };
+const CLAMP_HOLES = { tapped: 3, clamp: 4, side: 2 };
 const MEASURED: Record<Type, Measured> = {
     HIGH_TORQUE_1_TURN_FEEDBACK: PROGRAMMABLE,
     HIGH_TORQUE_5_TURN_FEEDBACK: PROGRAMMABLE,
@@ -47,10 +55,34 @@ const MEASURED: Record<Type, Measured> = {
     ROLLER_INSERT: { size: [0.74, 0.74, 2.25], volume: 0.4604, holes: { tapped: 1, shaft: 1 } },
     BUMPER_STUD: { size: [1.417, 1.417, 1.594], volume: 0.1366, holes: {} },
     BUMPER_NUT: { size: [0.68, 0.68, 0.344], volume: 0.0607, holes: {} },
-    ZIP_TIE: { size: [0.394, 0.313, 0.138], volume: 0.0043, holes: {} }
+    ZIP_TIE: { size: [0.394, 0.313, 0.138], volume: 0.0043, holes: {} },
+    HEX_SHAFT: { size: [0.5, 0.541, 2.625], volume: 0.3686, holes: {} },
+    CHAIN_IDLER: { size: [1.057, 1.057, 0.5], volume: 0.1817, holes: {} },
+    BELT_IDLER_SMOOTH: { size: [1.181, 1.181, 0.915], volume: 0.5567, holes: {} },
+    BELT_IDLER_14T: { size: [1.181, 1.181, 0.915], volume: 0.4372, holes: {} },
+    BELT_CLAMP_9: { size: [1.125, 1.5, 0.888], volume: 1.1914, holes: CLAMP_HOLES },
+    BELT_CLAMP_18: { size: [1.375, 1.5, 0.888], volume: 1.2938, holes: CLAMP_HOLES },
+    OPEN_LOOP_TENSIONER_9: { size: [2.127, 2, 0.562], volume: 1.1532, holes: {} },
+    OPEN_LOOP_TENSIONER_18: { size: [2.377, 2, 0.562], volume: 1.3199, holes: {} },
+    ROPE_PULLEY_1625: { size: [1.5, 1.5, 0.498], holes: {} },
+    ROPE_PULLEY_2: { size: [1.875, 1.875, 0.498], holes: {} },
+    SNAP_LATCH: { size: [1, 3.438, 0.584], volume: 0.1853, holes: { holes: 3 } },
+    BREAKER_SHROUD: { size: [2.905, 2.12, 1.619], volume: 2.5937, holes: { holes: 2 } },
+    BREAKER_SHROUD_INSERTS_10: { size: [2.905, 2.12, 1.619], volume: 2.5856, holes: {} },
+    BREAKER_SHROUD_INSERTS_14: { size: [2.905, 2.12, 1.619], volume: 2.5252, holes: {} },
+    BREAKER_SHROUD_ZIP_TIE: { size: [2.905, 2.12, 1.619], volume: 2.563, holes: {} },
+    ACTUATOR_50_FAST: ACTUATOR_50,
+    ACTUATOR_100_FAST: ACTUATOR_100,
+    ACTUATOR_140_FAST: ACTUATOR_140,
+    ACTUATOR_50_MEDIUM: ACTUATOR_50,
+    ACTUATOR_100_MEDIUM: ACTUATOR_100,
+    ACTUATOR_140_MEDIUM: ACTUATOR_140,
+    ACTUATOR_50_STRONG: ACTUATOR_50,
+    ACTUATOR_100_STRONG: ACTUATOR_100,
+    ACTUATOR_140_STRONG: ACTUATOR_140
 };
 
-const records = Object.entries({ ...SMALL_PARTS, ...SERVOS, ...CHAIN_BRACKETS, ...BELT_TENSIONERS, ...ROLLER_INSERTS, ...BUMPER_HARDWARE }).flatMap(([name, made]) =>
+const records = Object.entries({ ...SMALL_PARTS, ...SERVOS, ...CHAIN_BRACKETS, ...BELT_TENSIONERS, ...ROLLER_INSERTS, ...BUMPER_HARDWARE, ...LATCHES, ...BREAKER_SHROUDS, ...ACTUATORS }).flatMap(([name, made]) =>
     made.values().map((record) => ({ name, record }))
 );
 let evaluator: Evaluator;

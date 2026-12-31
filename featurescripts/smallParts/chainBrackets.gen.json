@@ -28,12 +28,32 @@
           "url": "https://wcproducts.com/products/wcp-0583"
         }
       ]
+    },
+    "chainIdler": {
+      "name": "Chain idler",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Idler Sprocket (#25, 12t)",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "250161",
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/idler-sprocket"
+        }
+      ]
     }
   },
   "vendors": [
     {
       "id": "WCP",
       "name": "WCP"
+    },
+    {
+      "id": "LAI",
+      "name": "LAI"
     }
   ]
 }

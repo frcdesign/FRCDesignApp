@@ -1,0 +1,118 @@
+{
+  "source": "featurescripts/smallParts/actuatorTables.ts",
+  "studios": {
+    "linearActuator": {
+      "name": "Linear servo actuator",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "ACTUATOR_50_FAST"
+          },
+          "name": "Miniature Linear Servo Actuator (50 mm Stroke, 35:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0407",
+          "material": "Nylon 6/6",
+          "mass": 0.056,
+          "url": "https://wcproducts.com/products/wcp-0407"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_100_FAST"
+          },
+          "name": "Miniature Linear Servo Actuator (100 mm Stroke, 35:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0408",
+          "material": "Nylon 6/6",
+          "mass": 0.074,
+          "url": "https://wcproducts.com/products/wcp-0408"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_140_FAST"
+          },
+          "name": "Miniature Linear Servo Actuator (140 mm Stroke, 35:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0409",
+          "material": "Nylon 6/6",
+          "mass": 0.084,
+          "url": "https://wcproducts.com/products/wcp-0409"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_50_MEDIUM"
+          },
+          "name": "Miniature Linear Servo Actuator (50 mm Stroke, 63:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0410",
+          "material": "Nylon 6/6",
+          "mass": 0.056,
+          "url": "https://wcproducts.com/products/wcp-0410"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_100_MEDIUM"
+          },
+          "name": "Miniature Linear Servo Actuator (100 mm Stroke, 63:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0411",
+          "material": "Nylon 6/6",
+          "mass": 0.074,
+          "url": "https://wcproducts.com/products/wcp-0411"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_140_MEDIUM"
+          },
+          "name": "Miniature Linear Servo Actuator (140 mm Stroke, 63:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0412",
+          "material": "Nylon 6/6",
+          "mass": 0.084,
+          "url": "https://wcproducts.com/products/wcp-0412"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_50_STRONG"
+          },
+          "name": "Miniature Linear Servo Actuator (50 mm Stroke, 150:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0413",
+          "material": "Nylon 6/6",
+          "mass": 0.056,
+          "url": "https://wcproducts.com/products/wcp-0413"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_100_STRONG"
+          },
+          "name": "Miniature Linear Servo Actuator (100 mm Stroke, 150:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0414",
+          "material": "Nylon 6/6",
+          "mass": 0.074,
+          "url": "https://wcproducts.com/products/wcp-0414"
+        },
+        {
+          "values": {
+            "partType": "ACTUATOR_140_STRONG"
+          },
+          "name": "Miniature Linear Servo Actuator (140 mm Stroke, 150:1)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0415",
+          "material": "Nylon 6/6",
+          "mass": 0.084,
+          "url": "https://wcproducts.com/products/wcp-0415"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}

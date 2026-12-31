@@ -1,0 +1,27 @@
+{
+  "source": "featurescripts/smallParts/latchTables.ts",
+  "studios": {
+    "snapLatch": {
+      "name": "Snap latch",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Snap Latch",
+          "vendor": "AndyMark",
+          "partNumber": "am-5286a",
+          "material": "Steel",
+          "url": "https://andymark.com/products/snap-latch-a"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    }
+  ]
+}
