@@ -36,7 +36,13 @@ import {
 } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
-import { type Drawn, findTagged, geometryAt } from "../tagged-geometry";
+import {
+    type Drawn,
+    findTagged,
+    geometryAt,
+    holeAround,
+    isSameGeometry
+} from "../tagged-geometry";
 import { DetailPicker } from "../detail";
 import { focusOn, playFocus } from "../focus";
 import { amountsAt, eased, partOf, uneased } from "../playback";
@@ -269,6 +275,57 @@ it("lists a folder's parts under it, and picks them together", () => {
     expect(screen.queryByTitle("Plate")).toBeNull();
     fireEvent.click(row("Drivetrain"));
     expand("Drivetrain");
+    expect(isPicked("Plate")).toBe(true);
+});
+
+const isLit = (label: string) => row(label).dataset.hovered === "true";
+
+it("lights up what's hovered in the instance list, and the closed group it's in", async () => {
+    show([tight(1)]);
+    fireEvent.click(screen.getByText("Problems"));
+    const problem = screen
+        .getByText("Screws <1> is too big for its hole in Plate")
+        .closest("button, a")!;
+    fireEvent.pointerEnter(problem);
+    expect(isLit("Arm")).toBe(true);
+    expect(isLit("Drivetrain")).toBe(true);
+    fireEvent.pointerLeave(problem);
+    expect(isLit("Arm")).toBe(false);
+
+    fireEvent.click(screen.getByText("Instances"));
+    expand("Arm");
+    expand("Screws");
+    fireEvent.contextMenu(row("Screws <1>"));
+    fireEvent.pointerEnter(
+        await screen.findByRole("menuitem", { name: "Arm" }),
+        { pointerType: "mouse" }
+    );
+    expect(isLit("Arm")).toBe(true);
+    expect(isLit("Screws")).toBe(true);
+    expect(isLit("Drivetrain")).toBe(false);
+});
+
+it("leaves groups closed around what's picked, until it's revealed", async () => {
+    show([tight(1)]);
+    fireEvent.click(screen.getByText("Problems"));
+    fireEvent.click(
+        screen.getByText("Screws <1> is too big for its hole in Plate")
+    );
+    fireEvent.click(screen.getByText("Instances"));
+    expect(screen.queryByTitle("Screws")).toBeNull();
+    expect(row("Arm").dataset.pickedInside).toBe("true");
+
+    const card = document.querySelector<HTMLElement>(
+        ".mantine-FloatingWindow-root"
+    )!;
+    fireEvent.click(within(card).getAllByRole("button").at(-2)!);
+    fireEvent.click(
+        await screen.findByRole("menuitem", {
+            name: "Reveal in instance list"
+        })
+    );
+    await screen.findByTitle("Screws <1>");
+    expect(isPicked("Screws <1>")).toBe(true);
     expect(isPicked("Plate")).toBe(true);
 });
 
@@ -788,6 +845,8 @@ it("tags an edge, a hole or a face, and finds each again once the part changes",
 
     const face = tagged([0.02, 0.03, 0.003]);
     expect(face.tag).toMatchObject({ kind: "face", normal: [0, 0, 1] });
+    const known = geometryAt([0.02, 0.03, 0.003], before, 0.001, 0);
+    expect(known?.triangles).toHaveLength(18);
     // All of the top, and none of the side past its edge
     expect(face.triangles).toHaveLength(18);
     expect(findTagged(face.tag, after)?.triangles).toHaveLength(18);
@@ -796,6 +855,86 @@ it("tags an edge, a hole or a face, and finds each again once the part changes",
     expect(findTagged(hole, { triangles: after.triangles, edges: [] })).toBe(
         undefined
     );
+});
+
+it("finds the whole wall of a hole or pocket, from its middle or any of its sides", () => {
+    /** A plate that's 0.01 thick and 0.1 across, with an opening through it. */
+    const plate = (opening: [number, number][]): Drawn => {
+        const angled = (scaled: number) =>
+            opening.map(([x, y]) => {
+                const far = Math.max(Math.abs(x), Math.abs(y));
+                return scaled
+                    ? [(x / far) * scaled, (y / far) * scaled]
+                    : [x, y];
+            });
+        const [inner, outer] = [angled(0), angled(0.05)];
+        const triangles = inner.flatMap((_, i) => {
+            const next = (i + 1) % inner.length;
+            const [a, b, c, d] = [
+                inner[i],
+                inner[next],
+                outer[next],
+                outer[i]
+            ].map(([x, y]) => [
+                [x, y, 0],
+                [x, y, 0.01]
+            ]);
+            return [
+                ...[a[1], c[1], b[1], a[1], d[1], c[1]],
+                ...[a[0], b[0], c[0], a[0], c[0], d[0]],
+                ...[a[0], a[1], b[1], a[0], b[1], b[0]],
+                ...[d[0], c[1], d[1], d[0], c[0], c[1]]
+            ].flat();
+        });
+        const rims = [0, 0.01].flatMap((z) =>
+            inner.flatMap((each, i) => [
+                ...[...each, z],
+                ...[...inner[(i + 1) % inner.length], z]
+            ])
+        );
+        // A side of the wall ends at each drawn edge down it
+        const down = inner
+            .slice(0, 2)
+            .flatMap(([x, y]) => [x, y, 0, x, y, 0.01]);
+        return {
+            triangles: new Float32Array(triangles),
+            edges: [...rims, ...down]
+        };
+    };
+    const through: Vec3 = [0, 0, -1];
+    const square = plate([
+        [0.02, 0.02],
+        [-0.02, 0.02],
+        [-0.02, -0.02],
+        [0.02, -0.02]
+    ]);
+    const wall = holeAround([0.005, 0.001, 1], through, square)!.found;
+    expect(wall.tag.kind).toBe("face");
+    expect(wall.triangles).toHaveLength(4 * 2 * 9);
+    expect(wall.lines).toHaveLength(4 * 2 * 6);
+    const side = geometryAt([0.02, 0, 0.005], square, 0.003)!;
+    expect(isSameGeometry(side, wall)).toBe(true);
+    const across = findTagged(side.tag, square)!;
+    expect(isSameGeometry(across, wall)).toBe(true);
+    const top = geometryAt([0.04, 0.001, 0.01], square, 0.001)!;
+    expect(isSameGeometry(top, wall)).toBe(false);
+    expect(holeAround([0.06, 0, 1], through, square)).toBeUndefined();
+
+    const round = plate(
+        Array.from({ length: 16 }, (_, i) => {
+            const angle = (i * Math.PI) / 8;
+            return [0.02 * Math.cos(angle), 0.02 * Math.sin(angle)];
+        })
+    );
+    const rim = holeAround([0.005, 0.001, 1], through, round)!.found;
+    expect(rim.tag.kind).toBe("circle");
+    expect(rim.tag.radius).toBeCloseTo(0.02, 5);
+    // The end that's nearer to whoever's looking
+    expect(rim.tag.at[2]).toBeCloseTo(0.01, 5);
+    const again = geometryAt([0, 0.02, 0.01], round, 0.001)!;
+    expect(isSameGeometry(again, rim)).toBe(true);
+    const bore = geometryAt([0, 0.0199, 0.005], round, 0.001)!;
+    expect(bore.triangles).toHaveLength(16 * 2 * 9);
 });
 
 it("draws the extension limits as far out from a corner as from a side", () => {
