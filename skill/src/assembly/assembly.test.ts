@@ -47,6 +47,7 @@ import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
+import { stackShaft } from "./shaft-stack.ts";
 import { type Assembly, Loader } from "./load.ts";
 import { LIBRARY_ROBOTS } from "./library-robots.ts";
 import type { Finding } from "./report.ts";
@@ -4218,6 +4219,67 @@ describe("a shaft's layout", () => {
         const { resized, notFilled } = fillShaft(loader, path, "Shaft");
         expect(resized).toEqual([]);
         expect(notFilled).toEqual(["Spacer"]);
+        expect(readFileSync(path, "utf8")).toBe(text);
+    });
+
+    it("puts what's named in order between the bearings, each touching the last", () => {
+        const { Shaft, Gear, ...rest } = parts();
+        const loose = {
+            // Lying down, so that along it isn't up
+            Shaft: { ...Shaft, at: [5, 1, 2], zAxis: [0, 1, 0] },
+            ...rest,
+            Gear: { ...Gear, on: undefined, at: [0, 0, 0] },
+            Spacer: tube(0.4, 0.1),
+            "Far Spacer": { ...tube(0.25, 0), on: undefined, flip: true }
+        };
+        const path = saved(loose);
+        const names = [
+            "First Bearing",
+            "Spacer",
+            "Gear",
+            "Far Spacer",
+            "Last Bearing"
+        ];
+        const stacked = stackShaft(loader, path, "Shaft", names);
+        expect(stacked).toMatchObject({
+            saved: true,
+            stayed: ["First Bearing", "Last Bearing"]
+        });
+        const [{ order }] = stacked.shafts;
+        expect(order.map(({ part }) => part)).toEqual(names);
+        for (const i of [1, 2, 3]) {
+            expect(Number.parseFloat(order[i].from)).toBeCloseTo(
+                Number.parseFloat(order[i - 1].to),
+                2
+            );
+        }
+        // From the far bearing when it's the only one named
+        const back = stackShaft(loader, path, "Shaft", [
+            "Gear",
+            "Last Bearing"
+        ]);
+        const ends = back.shafts[0].order;
+        const [gear, last] = ["Gear", "Last Bearing"].map(
+            (name) => ends.find(({ part }) => part === name)!
+        );
+        expect(Number.parseFloat(gear.to)).toBeCloseTo(
+            Number.parseFloat(last.from),
+            2
+        );
+    });
+
+    it("changes nothing where what's named is too long for its room", () => {
+        const path = saved(parts({ Spacer: tube(2.5, 0.1) }));
+        const text = readFileSync(path, "utf8");
+        const names = ["First Bearing", "Spacer", "Gear", "Last Bearing"];
+        expect(stackShaft(loader, path, "Shaft", names)).toMatchObject({
+            saved: false,
+            tooLong: { before: "Last Bearing" }
+        });
+        expect(readFileSync(path, "utf8")).toBe(text);
+        expect(() =>
+            stackShaft(loader, path, "Shaft", ["Gear", "Nothing"])
+        ).toThrow(/no part named Nothing/);
         expect(readFileSync(path, "utf8")).toBe(text);
     });
 
