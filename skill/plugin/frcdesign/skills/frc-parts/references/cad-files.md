@@ -35,7 +35,7 @@ number that a shape doesn't:
 2. Show the person `fits`, then add `--apply`. Each part keeps its name and place. Any in `left` has others mounted on it: do that one by hand.
    With `isInPieces`, `parts` were loose pieces of one device, which takes their place. `belts` and `bought`, which the library doesn't have, stay as drawn, and
    `--apply` writes what to buy. Their `couldBe` are the nearest the library has. One drawn as
-   several solids, such as a gas spring's rod and body, gets a `buy` on each: keep only one. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
+   several solids that touch, such as a gas spring's rod and body, gets one `buy`, on the first. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
    `inside` are loose pieces of a motor that the library's already has in it, and `--apply` takes them out. `roles` are pulleys,
    sprockets, gears and wheels that stay as drawn, and what each does. `runs` are belts and chains drawn around pulleys they fit. `--apply` writes the
    roles as `acts`, and makes each of those belts a run, so the checks and the viewer know what turns what. One that still says it's out of line was drawn that way.
