@@ -1,0 +1,107 @@
+{
+  "source": "featurescripts/smallParts/pneumaticTables.ts",
+  "studios": {
+    "airCylinder": {
+      "name": "Air cylinder",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "AIR_CYLINDER_05"
+          },
+          "name": "Double Acting Air Cylinder (3/4\" Bore, 1/2\" Stroke)",
+          "vendor": "AndyMark",
+          "partNumber": "am-2034_05",
+          "material": "Steel",
+          "mass": 0.11,
+          "url": "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths"
+        },
+        {
+          "values": {
+            "partType": "AIR_CYLINDER_2"
+          },
+          "name": "Double Acting Air Cylinder (3/4\" Bore, 2\" Stroke)",
+          "vendor": "AndyMark",
+          "partNumber": "am-2034_2",
+          "material": "Steel",
+          "mass": 0.146,
+          "url": "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths"
+        },
+        {
+          "values": {
+            "partType": "AIR_CYLINDER_4"
+          },
+          "name": "Double Acting Air Cylinder (3/4\" Bore, 4\" Stroke)",
+          "vendor": "AndyMark",
+          "partNumber": "am-2034_4",
+          "material": "Steel",
+          "mass": 0.194,
+          "url": "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths"
+        },
+        {
+          "values": {
+            "partType": "AIR_CYLINDER_6"
+          },
+          "name": "Double Acting Air Cylinder (3/4\" Bore, 6\" Stroke)",
+          "vendor": "AndyMark",
+          "partNumber": "am-2034_6",
+          "material": "Steel",
+          "mass": 0.242,
+          "url": "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths"
+        },
+        {
+          "values": {
+            "partType": "AIR_CYLINDER_7"
+          },
+          "name": "Double Acting Air Cylinder (3/4\" Bore, 7\" Stroke)",
+          "vendor": "AndyMark",
+          "partNumber": "am-2034_7",
+          "material": "Steel",
+          "mass": 0.266,
+          "url": "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths"
+        }
+      ]
+    },
+    "airTank": {
+      "name": "Air tank",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "574 mL Air Reservoir",
+          "vendor": "AndyMark",
+          "partNumber": "am-2649",
+          "material": "Nylon 6/6",
+          "url": "https://andymark.com/products/574-ml-air-reservoir-with-push-connect-fittings"
+        }
+      ]
+    },
+    "compressor": {
+      "name": "Air compressor",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Viair 90C Air Compressor",
+          "vendor": "AndyMark",
+          "partNumber": "am-2005",
+          "material": "Steel",
+          "mass": 1.0886,
+          "url": "https://andymark.com/products/viair-90c-air-compressor"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    }
+  ]
+}

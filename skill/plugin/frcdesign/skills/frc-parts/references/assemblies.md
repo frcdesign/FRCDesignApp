@@ -98,6 +98,9 @@ Each holds all that's part of it:
 - **Only what joins two mechanisms**, such as wires, is in the robot's file.
 - **What moves on its own** is its own assembly, even when it sits on another mechanism: a hood is apart from its shooter.
 - **What the team makes more than one of** is one file used again, such as two climber arms.
+- **A part's name says what it is**, such as `Left Side Plate` or `48t Gear`, never `Part 21` or only a number. After an import,
+  rename those first. Say `Left`, `Right`, `Front`, `Back`, `Upper` or `Lower` where copies mirror each other, and number the rest.
+- **A long list goes in `folders`**, one for each shaft with all that's on it, then each drive, the frame, guards and electronics.
 
 Ask whether the team numbers its parts. If it does, follow that. If not, offer it: two digits for the mechanism and two for the part,
 so 0201 is the arm's first. `proven organizing` shows how a team that played on Einstein did both.
@@ -403,6 +406,8 @@ or its motors are strong enough, isn't checked.
   across it. Put the fixed end near the middle of the travel, and it needs about half the travel, plus 3.14 times `bend`, plus two
   links. For one that isn't listed, leave out `partNumber` and give `pitch` from link to link, `bend` to the middle of its links,
   `size`, a link's width and height outside, `massKg` and `buy`, all from the vendor's page.
+  One that lies flat and then goes back over a roller or round guide names a connector on its axis: `"over": "Base/Roller.axle"`.
+  Its two ends then point opposite ways.
 - A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
   shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with
   `--on "PART,PART"`, for the connectors to add to them.
@@ -524,7 +529,8 @@ One finding stands for all of an entry's copies with the same problem, and names
   them, and `withoutSprings` is what it would be. A spring that's too strong has to be held back, so more isn't always better.
 - `rolls`: each other motor, with the wheels it turns, their `freeRpm` and their `surfaceSpeed`.
 - `strength`: how close each gear's `teeth` and each of the `shafts` between a motor and what it moves is to its limit, the
-  closest first. `assumed` is what its vendor doesn't say, such as the alloy. Printed gears and large tube shafts aren't in it.
+  closest first. `assumed` is what its vendor doesn't say, such as the alloy. `windsUpDegrees` is how far
+  one end of a shaft turns past the other. Printed gears and large tube shafts aren't in it.
 - `notes`: what it couldn't tell.
 
 `check` uses the same numbers for `motor-load`. Go through them with the person as they choose a gear ratio, since more gearing

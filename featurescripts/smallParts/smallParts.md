@@ -3,13 +3,13 @@
 ## Summary
 
 Parts too unlike the library's others to share a set's dimensions, generated for FRCDesignApp: `librarySmallPart`, which
-makes each from its own function. Files: `smallParts.fs` (the feature), `beltParts.fs` and `deviceParts.fs` (more of the
+makes each from its own function. Files: `smallParts.fs` (the feature), `beltParts.fs`, `deviceParts.fs` and `pneumaticParts.fs` (more of the
 parts' shapes), `smallPartShapes.fs` (what they share), `smallPartTables.ts` (the catalog: the enums and data
 in `smallPartTables.gen.fs`, the Part Studios' configurations, and FRCDesign's manifest `smallParts.gen.json`), and
 `servoTables.ts`, `chainBracketTables.ts`, `beltTensionerTables.ts`, `rollerInsertTables.ts`, `bumperHardwareTables.ts`,
-`latchTables.ts`, `breakerShroudTables.ts` and `actuatorTables.ts` (the other eight sets' studios and manifests).
+`latchTables.ts`, `breakerShroudTables.ts`, `actuatorTables.ts` and `pneumaticTables.ts` (the other nine sets' studios and manifests).
 
-Unreleased. It's nine part sets (see docs/featurescripts/parts.md), one for each FRCDesignLib document its parts belong in:
+Unreleased. It's ten part sets (see docs/featurescripts/parts.md), one for each FRCDesignLib document its parts belong in:
 
 | Set | FRCDesignLib's | Studios |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ Unreleased. It's nine part sets (see docs/featurescripts/parts.md), one for each
 | `latches` | Bumper Mounting | `snapLatch` |
 | `breakerShrouds` | Useful 3D Prints | `breakerShroud` |
 | `actuators` | Linear Mechanism Components | `linearActuator` |
+| `pneumatics` | Pneumatics | `airCylinder`, `airTank`, `compressor` |
 
 The configuration asks Vendor, then Type, each hidden where there's one choice.
 
@@ -62,10 +63,14 @@ Each is sized from FRCDesignLib's CAD of it.
 | am-5286a | Snap latch | The button it hooks, at its base | 3 for #10 |
 | none | Breaker shroud, printed, for a 120 A breaker | Its button's axis, at its feet | 2 for #10, where it's screwed on |
 | WCP-0407 to 0415 | Miniature linear servo actuator: 50, 100 and 140 mm strokes, 35:1, 63:1 and 150:1 | Its base's hole | 1 for M4 at its `base`, 1 at its `rod` |
+| am-2034_05, 2, 4, 6, 7 | Double acting air cylinder, 3/4 in bore: 1/2, 2, 4, 6 and 7 in strokes | Its rear pivot's hole | 1 for 1/4 in at its `base` |
+| am-2649 | 574 mL air reservoir | Its capped end's port | none |
+| am-2005 | Viair 90C air compressor | Between its feet, at their bottoms | 4 for #10 |
 
 What turns has its axis on Z. A servo has a `mount` connector on its tabs, an adapter one where its hex shaft stops
 (`shaft`), the continuous belt tensioner one where its idler sits (`post`), what clamps a belt one where it lies (`belt`), an
-idler one on its end (`end`), and an actuator one at its rod's hole (`rod`).
+idler one on its end (`end`), an actuator one at its rod's hole (`rod`), an air cylinder
+one at its rod's end (`rod`) and one where its nose meets its plate (`nose`), an air tank one at its far port (`top`), and a compressor one at its `outlet`.
 
 ## Issues found
 
@@ -86,6 +91,10 @@ idler one on its end (`end`), and an actuator one at its rod's hole (`rod`).
 - The open loop tensioner is drawn half closed, a servo actuator pulled in, and the snap latch hooked.
 - FRCDesignLib gives LAI's idlers older part numbers (250152 to 250154): its store's are followed here.
 - The idler sprocket's teeth are flat, without the bevel to their tips, which the offline modeler draws wrong.
+- An air cylinder is drawn pulled in, with its nut on its nose. FRCDesignLib's second nut, for the rear pivot, is left out. Its CAD
+  is of the 1/2 in and 7 in strokes, and the rest are as much longer as their strokes.
+- **Weights assumed:** the air cylinders', from their volumes, and the air reservoir's, taken as nylon. AndyMark gives the compressor's.
+- The compressor's hose and wires aren't modeled, as the CAD has none.
 - The breaker shroud's slopes keep square edges, which FRCDesignLib's round.
 - **Left out:** AndyMark's idle end insert, am-4593, whose CAD isn't at hand; and CTRE's magnetic encoder housings, which its
   store no longer sells.

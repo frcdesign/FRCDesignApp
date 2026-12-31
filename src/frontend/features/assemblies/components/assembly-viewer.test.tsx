@@ -37,7 +37,9 @@ import {
 import { AssemblyViewer } from "./assembly-viewer";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import { type Drawn, findTagged, geometryAt } from "../tagged-geometry";
-import { playRigging } from "../views";
+import { focusOn, playFocus } from "../focus";
+import { amountsAt, eased, partOf, uneased } from "../playback";
+import { playRigging } from "../rigging";
 import { DrawingEditor } from "./drawing-editor";
 import { MeasureWindow } from "./measure-window";
 
@@ -562,6 +564,37 @@ it("comments on what's picked, with no screenshot", async () => {
     expect(await screen.findByText("No comments yet")).toBeDefined();
 });
 
+it("sends a comment on Enter, and closes it on Escape or a Backspace with nothing written", async () => {
+    const add = vi.fn(() => Promise.resolve());
+    show([], {
+        comments: [],
+        add,
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    expand("Arm");
+    const prompt = "What do you want to change or ask?";
+    for (const key of ["Escape", "Backspace"]) {
+        await choose("Screws", "Comment");
+        const input = screen.getByPlaceholderText(prompt);
+        fireEvent.keyDown(input, { key: "Enter" });
+        fireEvent.keyDown(input, { key: "Backspace", repeat: true });
+        expect(screen.getByText("New comment")).toBeDefined();
+        fireEvent.keyDown(input, { key });
+        expect(screen.queryByText("New comment")).toBeNull();
+    }
+    await choose("Screws", "Comment");
+    const input = screen.getByPlaceholderText(prompt);
+    fireEvent.change(input, { target: { value: "Use longer ones" } });
+    fireEvent.keyDown(input, { key: "Backspace" });
+    fireEvent.keyDown(input, { key: "Enter", shiftKey: true });
+    expect(add).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(add).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByText("New comment")).toBeNull());
+});
+
 /** 100 by 100 pixels: a part on its left half, and another on its right. */
 const screenshot: Screenshot = {
     picture: document.createElement("canvas"),
@@ -805,6 +838,14 @@ it("shows a comment's parts and replies, and resolves it", async () => {
     expect(screen.getByText("Ada's AI")).toBeDefined();
     expect(screen.getByText("AI")).toBeDefined();
     expect(screen.getByText("WCP-0253")).toBeDefined();
+
+    const input = screen.getByPlaceholderText("Reply");
+    fireEvent.change(input, { target: { value: "All of them" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    await waitFor(() =>
+        expect(reply).toHaveBeenCalledWith(comment, { text: "All of them" })
+    );
+    await waitFor(() => expect(input).toHaveProperty("value", ""));
 
     fireEvent.click(screen.getByText("Resolve"));
     await waitFor(() =>
@@ -1303,7 +1344,7 @@ it("has no tabs where there are only instances, whichever was open before", () =
     expect(row("Arm")).toBeDefined();
 });
 
-describe("the rigging view", () => {
+describe("a view of some of it", () => {
     const held = (joint: number | undefined, z: number) => ({
         joint,
         at: { x: [0, 1, 0], y: [0, 0, 1], z: [1, 0, 0], origin: [0, 0, z] }
@@ -1377,6 +1418,79 @@ describe("the rigging view", () => {
             { Pivot: 45, "Lift/Stage": 0 },
             { Pivot: 45, "Lift/Stage": 10 }
         ]);
+        expect(played?.seconds).toBe(2.5);
+    });
+
+    it("plays slowly enough to follow what spins", () => {
+        const { motion } = rigged;
+        const spool = {
+            id: "Spool",
+            type: "turn",
+            units: "in",
+            follows: { mover: 1, ratio: 270 }
+        } as const;
+        const played = playRigging(
+            {
+                ...rigged,
+                motion: { ...motion!, movers: [...motion!.movers, spool] }
+            } as AssemblyScene,
+            {}
+        );
+        expect(played?.seconds).toBe(5);
+    });
+
+    it("plays each way something moves, and how far, by mechanism", () => {
+        show([], undefined, rigged);
+        fireEvent.click(screen.getByText("Mechanisms"));
+        // The whole of what's open is one, and what's in an assembly in it another
+        expect(screen.getByText("90.0°")).toBeDefined();
+        expect(screen.getByText("Lift")).toBeDefined();
+        fireEvent.click(screen.getByText("Stage"));
+        expect(screen.getByText("10.00 in")).toBeDefined();
+    });
+
+    it("shows only the mechanism, with what stays still faint", () => {
+        const [plate, , pulley] = rigged.parts;
+        const scene = {
+            ...rigged,
+            parts: [
+                ...rigged.parts,
+                { ...pulley, id: "Lift/Pulley" },
+                { ...plate, id: "Lift/Frame" }
+            ]
+        } as AssemblyScene;
+        const focus = focusOn(scene, "mechanisms", String, "Lift/Stage")!;
+        expect([...focus.shown]).toEqual(["Lift/Pulley", "Lift/Frame"]);
+        expect([...focus.tints!.keys()]).toEqual(["Lift/Frame"]);
+        const played = playFocus(scene, focus, { Pivot: 45 });
+        expect(played?.stops).toEqual([
+            { Pivot: 45, "Lift/Stage": 0 },
+            { Pivot: 45, "Lift/Stage": 10 }
+        ]);
+    });
+
+    it("slides through what it plays, and says where that is", () => {
+        const stops = [
+            { Pivot: 0, Lift: 5 },
+            { Pivot: 90, Lift: 5 },
+            { Pivot: 90, Lift: 15 }
+        ];
+        expect(amountsAt(stops, 0.75)).toEqual({ Pivot: 90, Lift: 10 });
+        for (const part of [0, 0.3, 0.5, 0.75, 1]) {
+            expect(partOf(stops, amountsAt(stops, part))).toBeCloseTo(part);
+            expect(eased(uneased(part))).toBeCloseTo(part);
+        }
+        // Somewhere it never goes, it's at the nearest
+        expect(partOf(stops, { Pivot: 45, Lift: 6 })).toBeCloseTo(0.25);
+    });
+
+    it("has a slider only for what plays", () => {
+        show([], undefined, rigged);
+        expect(screen.queryByRole("slider")).toBeNull();
+        fireEvent.click(screen.getByText("Mechanisms"));
+        const slider = screen.getByRole("slider");
+        fireEvent.keyDown(slider, { key: "End" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("1");
     });
 
     it("isn't offered where there's no cord", () => {

@@ -30,8 +30,10 @@ import {
 } from "./lib/ctreArt.ts";
 import { LIMELIGHT_3_NAME, LIMELIGHT_3_POLARITY, LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
+import { PDP_END, PDP_LABELS, PDP_SIDE } from "./lib/pdpArt.ts";
 import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
 import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
+import { ORANGE_PI_CASE_LABELS } from "./lib/reduxArt.ts";
 import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, PH_LABELS, PH_PORTS, PH_VOLTAGES, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
 import { SIGNAL_LIGHT_BAND } from "./lib/signalLightArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
@@ -434,6 +436,27 @@ export const CONTROL_DEVICES: Device[] = [
         }
     },
     {
+        id: "VORTEX_SOLO_ADAPTER",
+        studio: "vortexSoloAdapter",
+        tab: "NEO Vortex Solo Adapter",
+        name: "NEO Vortex Solo Adapter",
+        vendor: "REV",
+        partNumber: "REV-11-2828",
+        url: "https://www.revrobotics.com/rev-11-2828/",
+        builder: "buildVortexSoloAdapter",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // REV's product page, with its wires
+        mass: 0.095,
+        terminals: [
+            { id: "motorA", name: "Motor phase A, red", at: [41.5, 6.5, 9.7], out: [1, 0, 0] },
+            { id: "motorB", name: "Motor phase B, black", at: [41.5, 0, 11.95], out: [1, 0, 0] },
+            { id: "motorC", name: "Motor phase C, white", at: [41.5, -6.5, 9.7], out: [1, 0, 0] },
+            { id: "data", name: "Encoder cable", at: [29.9, 0, 20.1], out: [1, 0, 0] }
+        ]
+    },
+    {
         id: "TALON_FXS",
         studio: "talonFxs",
         tab: "Talon FXS",
@@ -563,6 +586,90 @@ export const CONTROL_DEVICES: Device[] = [
         decals: { labels: { art: CANNECT_INJECT, on: 6.05, touching: [6, -14], pixelsPerMm: 24 } }
     },
     {
+        id: "POWER_DISTRIBUTION_PANEL_2",
+        studio: "powerDistributionPanel",
+        tab: "Power Distribution Panel 2.0",
+        name: "Power Distribution Panel 2.0 (PDP)",
+        vendor: "CTRE",
+        partNumber: "24-806880",
+        url: "https://store.ctr-electronics.com/products/pdp-2",
+        builder: "buildPowerDistributionPanel",
+        // TODO: assumed
+        material: "ABS",
+        color: "SLATE",
+        // CTRE's guide
+        mass: 1.2 * POUND,
+        role: "power-distribution",
+        // Its label names them
+        terminals: [
+            { id: "batteryPositive", name: "Battery +, from the main breaker", at: [-109, -2.5, 26.3], out: [0, 1, 0] },
+            { id: "batteryNegative", name: "Battery -, from the battery", at: [-96, 50.6, 26.3], out: [0, 1, 0] }
+        ],
+        wireRoom: [
+            { name: "battery +", from: [-118, -2.5, 19.3], to: [-100.1, 17.5, 35.6] },
+            { name: "battery -", from: [-105, 50.7, 19.1], to: [-87, 50.7 + HEAVY_BEND, 35.6] },
+            { name: "channels 12 to 23", from: [-83.3, 53.4, 14], to: [98.3, 53.4 + BEND, 32] },
+            { name: "channels 0 to 11", from: [-83.3, -53.4 - BEND, 14], to: [98.3, -53.4, 32] }
+        ],
+        holes: { spec: clearance(5.004, "#10"), at: [[-111.125, -45.97], [111.125, -45.97], [-111.125, 45.97], [111.125, 45.97]], from: 0, length: 8.12 },
+        decals: {
+            labels: { art: PDP_LABELS, on: 19.06, touching: [-90, -30], pixelsPerMm: 12 },
+            near: { art: PDP_SIDE, on: { origin: [6.6, -52.3, 0], across: [1, 0, 0], out: [0, -1, 0] } },
+            far: { art: PDP_SIDE, on: { origin: [6.6, 52.3, 0], across: [-1, 0, 0], out: [0, 1, 0] } },
+            left: { art: PDP_END, on: { origin: [-117.4, 0, 0], across: [0, -1, 0], out: [-1, 0, 0] } },
+            right: { art: PDP_END, on: { origin: [117.4, 0, 0], across: [0, 1, 0], out: [1, 0, 0] } }
+        }
+    },
+    {
+        id: "ANDYMARK_POWER_DISTRIBUTION",
+        studio: "andyMarkPowerDistribution",
+        tab: "AndyMark Power Distribution",
+        name: "AndyMark Power Distribution (AMPD)",
+        vendor: "ANDYMARK",
+        partNumber: "am-5754",
+        url: "https://andymark.com/products/ampd-andymark-power-distribution",
+        builder: "buildAndyMarkPowerDistribution",
+        // TODO: assumed
+        material: "ABS",
+        color: "SLATE",
+        // AndyMark's page
+        mass: 1.25 * POUND,
+        role: "power-distribution",
+        terminals: [
+            { id: "batteryPositive", name: "Battery +, from the main breaker", at: [-124.5, 6.5, 18.05], out: [-1, 0, 0] },
+            { id: "batteryNegative", name: "Battery -, from the battery", at: [-124.5, -4.3, 18.05], out: [-1, 0, 0] }
+        ],
+        wireRoom: [
+            { name: "battery", from: [-128.8 - HEAVY_BEND, -9.6, 12], to: [-128.8, 12, 24] },
+            { name: "outputs toward +Y", from: [-88.9, 51.1, 13], to: [91, 51.1 + BEND, 26] },
+            { name: "outputs toward -Y", from: [-88.3, -51.1 - BEND, 13], to: [91.6, -51.1, 26] }
+        ],
+        holes: { spec: clearance(5.14, "#10"), at: [[-101.6, -44.45], [101.6, -44.45], [-101.6, 44.45], [101.6, 44.45]], from: 0, length: 11.38 }
+    },
+    {
+        id: "CANDLE",
+        studio: "candle",
+        tab: "CANdle",
+        name: "CANdle LED Driver",
+        vendor: "CTRE",
+        partNumber: "20-676876",
+        url: "https://store.ctr-electronics.com/products/candle",
+        builder: "buildCandle",
+        // TODO: assumed
+        material: "ABS",
+        color: "WHITE",
+        // TODO: weigh one: assumed
+        mass: 0.03,
+        terminals: [
+            { id: "positive", name: "Power +, red", at: [-21.59, -7.62, -10.8], out: [0, 0, -1] },
+            { id: "negative", name: "Power -, black", at: [-21.59, -3.81, -10.8], out: [0, 0, -1] },
+            { id: "canHigh", name: "CAN H, yellow", at: [-21.59, 7.62, -10.8], out: [0, 0, -1] },
+            { id: "canLow", name: "CAN L, green", at: [-21.59, 3.81, -10.8], out: [0, 0, -1] },
+            { id: "lights", name: "Wires to the lights", at: [21.59, 0, -10.8], out: [0, 0, -1] }
+        ],
+        holes: { spec: clearance(4.88, "#10"), at: [[-31.75, 0], [31.75, 0]], from: -9.53, length: 12.7 }
+    },
+    {
         id: "VOLTAGE_REGULATOR_MODULE",
         studio: "voltageRegulatorModule",
         tab: "Voltage Regulator Module",
@@ -634,6 +741,26 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "ethernet", name: "Ethernet", at: [52, 16.1, 8.9], out: [1, 0, 0] }
         ],
         holes: { spec: clearance(3, "M2.5"), at: [[-47, -27.9], [47, -27.9], [-47, 27.9], [47, 27.9]], from: 0, length: 1.2 }
+    },
+    {
+        id: "ORANGE_PI_5_CASE",
+        studio: "orangePi5Case",
+        tab: "Orange Pi 5 Case",
+        name: "Orange Pi 5 in Redux's Case",
+        vendor: "REDUX",
+        url: "https://docs.reduxrobotics.com/zinc-v/",
+        builder: "buildOrangePiCase",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: the board's, and the printed case's estimated from its volume
+        mass: 0.12,
+        terminals: [
+            { id: "power", name: "USB-C power", at: [-38.6, -33.6, 9.75], out: [0, -1, 0] },
+            { id: "ethernet", name: "Ethernet", at: [51.9, 14.5, 15.9], out: [1, 0, 0] }
+        ],
+        holes: { spec: clearance(5.33, "#10"), at: [[-63.5, -25.4], [63.5, -25.4], [-63.5, 25.4], [63.5, 25.4]], from: 0, length: 4 },
+        decals: { labels: { art: ORANGE_PI_CASE_LABELS, on: 29.2, touching: [0, 0] } }
     },
     {
         id: "ZINC_V",

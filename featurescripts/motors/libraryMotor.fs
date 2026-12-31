@@ -9,6 +9,8 @@ import(path : "motors/krakenX44.fs", version : "");
 import(path : "motors/krakenX60.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "motors/libraryMotorTables.gen.fs", version : "");
+import(path : "motors/minion.fs", version : "");
+import(path : "motors/motors775.fs", version : "");
 import(path : "motors/neo.fs", version : "");
 import(path : "motors/neo20.fs", version : "");
 import(path : "motors/neo550.fs", version : "");
@@ -27,7 +29,10 @@ const DETAILED_MOTORS = {
         LibraryMotor.NEO : { "build" : buildNeo, "print" : printNeo },
         LibraryMotor.NEO_550 : { "build" : buildNeo550, "print" : printNeo550 },
         LibraryMotor.FALCON_500_V3 : { "build" : buildFalcon500V3, "print" : printFalcon500V3 },
-        LibraryMotor.FALCON_500_V1_V2 : { "build" : buildFalcon500V1V2, "print" : printFalcon500V1V2 }
+        LibraryMotor.FALCON_500_V1_V2 : { "build" : buildFalcon500V1V2, "print" : printFalcon500V1V2 },
+        LibraryMotor.MINION : { "build" : buildMinion, "print" : printMinion },
+        LibraryMotor.THRIFTY_PULSAR : { "build" : buildThriftyPulsar },
+        LibraryMotor.RS_775 : { "build" : build775RedLine }
     };
 
 /**
@@ -69,7 +74,7 @@ export function buildLibraryMotor(context is Context, id is Id, motor is map) re
 export function printLibraryMotor(context is Context, id is Id, body is Query, motor is map)
 {
     const detailed = DETAILED_MOTORS[motor.motor];
-    if (detailed != undefined)
+    if (detailed != undefined && detailed.print != undefined)
     {
         detailed.print(context, id, body, motor.wiring, motor.place);
     }

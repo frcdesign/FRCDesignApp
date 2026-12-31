@@ -70,6 +70,11 @@ const MEASURED: Record<string, Measured> = {
     limelight3G: { low: [-40.05, -24.15, 0], high: [40.65, 24.05, 29.46], diameter: 5.105, holes: corners(36, 20) },
     // CTRE's guide gives its size. Its holes are FRCDesignLib's.
     voltageRegulatorModule: { low: [-28.194, -25.781, 0], high: [28.194, 25.781, 19.91], diameter: 3.81, holes: corners(23.876, 21.463), height: 10 },
+    // FRCDesignLib's CAD
+    powerDistributionPanel: { low: [-118, -53.34, 0], high: [117.4, 53.34, 36.58], diameter: 5.004, holes: corners(111.125, 45.97) },
+    andyMarkPowerDistribution: { low: [-128.7, -51.04, 0], high: [110.7, 51.04, 39.88], diameter: 5.14, holes: corners(101.6, 44.45) },
+    candle: { low: [-38.1, -12.7, -10.8], high: [38.1, 12.7, 11.7], diameter: 4.88, holes: [[-31.75, 0], [31.75, 0]], height: -5 },
+    vortexSoloAdapter: { low: [-30, -25.4, 0], high: [41.56, 25.4, 28.26] },
     // SYSTEMCORE_SIMPLIFIED_STEP.step
     systemCore: { low: [-67.75, -35.75, 0], high: [67.75, 35.75, 28.62], diameter: 4.5, holes: corners(64, 32) },
     // REV-11-1850.STEP. Its levers' edges are drawn straight, so they stop 0.4 mm short of its bowed ones.
@@ -210,6 +215,8 @@ const MEASURED: Record<string, Measured> = {
     // FRCDesignLib's CAD
     pneumaticHub: { low: [-55.56, -23.81, 0], high: [55.56, 23.81, 18.6] },
     orangePi5: { low: [-50, -33.9, -3.2], high: [52.05, 30.9, 17], diameter: 3, holes: corners(47, 27.9), height: 0.6 },
+    // Its HDMI port stands out
+    orangePi5Case: { low: [-69.65, -35.5, 0], high: [69.65, 34.75, 31.1], diameter: 5.33, holes: corners(63.5, 25.4) },
     zincV: { low: [-36.5, -9, -1.85], high: [33.35, 9, 10.15], diameter: 3.2, holes: [[-19.05, 0], [19.05, 0]], height: 0.8 },
     mitoCandria: {
         low: [-67.6, -29.9, 0],

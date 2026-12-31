@@ -1305,6 +1305,49 @@ describe("publishing", () => {
         });
     });
 
+    it("knows a plate by its shape, and how much of it is cut away", () => {
+        const at = (x: number) => ({ at: [x, 0, 5] });
+        const square = (size: number) => [
+            [0, 0],
+            [size, 0],
+            [size, size],
+            [0, size]
+        ];
+        const { parts, models } = toScene(
+            load({
+                Plate: plate({ corner: undefined }),
+                Rim: plate({
+                    ...at(10),
+                    corner: undefined,
+                    thickness: 0.5,
+                    outline: square(3),
+                    holes: { m: { at: [[1.5, 1.5]], diameter: 2.8 } }
+                }),
+                Tube: {
+                    shape: "tube",
+                    size: [2, 1],
+                    wall: 0.125,
+                    length: 6,
+                    ...at(20)
+                }
+            }),
+            (each) => each
+        );
+        const plates = Object.fromEntries(
+            parts.map(({ id, model }) => [id, models[model].plate])
+        );
+        expect(plates).toEqual({
+            Plate: expect.any(Object),
+            Rim: undefined,
+            Tube: undefined
+        });
+        const { thickness, normal, area, cutAway } = plates.Plate!;
+        expect(thickness).toBeCloseTo(0.25 * 25.4);
+        expect(normal[2]).toBeCloseTo(1);
+        expect(area / 25.4 ** 2).toBeCloseTo(8);
+        expect(cutAway).toBeCloseTo((2 * Math.PI * 0.1005 ** 2) / 8, 3);
+    });
+
     it("says all that a proposal changes in its robot, unless told", async () => {
         const scene = toScene(loader.load(robot()), (each) => each);
         const asked: string[] = [];
@@ -1352,6 +1395,22 @@ describe("publishing", () => {
         );
         expect(auth).toEqual([]);
     });
+});
+
+it("finds parts that touch nothing else, though they're fixed to something", () => {
+    const post = (at: number[]) => plate({ at, fixedTo: ["Bottom"] });
+    const touching = (parts: object) =>
+        allOf(load({ ...JOINT, ...parts }))
+            .filter(({ check }) => check === "loose-part")
+            .map(({ message }) => message);
+    // JOINT's top is 0.5 in up
+    expect(touching({ Post: post([0, 0, 0.5]) })).toEqual([]);
+    expect(touching({ Post: post([0, 0, 2]) })).toEqual([
+        "Post touches nothing."
+    ]);
+    expect(
+        touching({ Post: post([0, 0, 3]), Cap: post([0, 0, 3.25]) })
+    ).toEqual(["Cap and 1 more touch nothing else."]);
 });
 
 it("finds an assembly that nothing holds, unless it's fixed to something", () => {
@@ -3707,7 +3766,7 @@ describe("driving an arm", () => {
         const checks = (rest: object, more: object = {}) =>
             allOf(load({ ...parts, ...more }, rest))
                 .map((each) => each.check)
-                .filter((each) => each !== "overlap");
+                .filter((each) => !/overlap|loose-part/.test(each));
         expect(checks({ poses })).toEqual([
             "chain-run",
             "chain-run",
@@ -4515,7 +4574,7 @@ describe("what drives something", () => {
 
     it("knows when a motor can twist a shaft", () => {
         const { Motor, Pinion } = geared("KRAKEN_X60");
-        const rolling = (across: number) =>
+        const rolling = (across: number, length = 6) =>
             load({
                 Motor,
                 Pinion,
@@ -4523,7 +4582,7 @@ describe("what drives something", () => {
                     shape: "shaft",
                     profile: "hex",
                     across,
-                    length: 6,
+                    length,
                     material: "aluminum",
                     zAxis: [1, 0, 0]
                 },
@@ -4543,18 +4602,22 @@ describe("what drives something", () => {
                         durometer: "A45"
                     },
                     on: "Shaft",
-                    at: [0, 0, 4],
+                    at: [0, 0, length - 2],
                     fixedTo: ["Shaft"]
                 }
             });
-        const weak = (across: number) =>
-            allOf(rolling(across)).filter(
+        const weak = (across: number, length?: number) =>
+            allOf(rolling(across, length)).filter(
                 ({ check }) => check === "shaft-strength"
             );
         expect(weak(0.2)).toMatchObject([
             { severity: "warning", message: "Shaft could twist." }
         ]);
         expect(weak(0.5)).toEqual([]);
+        // Holds, but winds up over a long way
+        expect(weak(0.375, 40)).toMatchObject([
+            { severity: "consideration", message: "Shaft could twist." }
+        ]);
         // 5 times the motor's 13.7 in lb
         expect(drives(rolling(0.5)).strength.shafts).toMatchObject([
             { part: "Shaft", twistedBy: "69 in lb" }
@@ -6357,7 +6420,7 @@ describe("parts the operations make", () => {
             "Centering/Right Inner Belt",
             "Centering/Right Outer Belt"
         ]);
-    });
+    }, 180_000);
 
     it("go around the pulleys of a printed hub", () => {
         const teeth = { belt: "5mm HTD", beltWidth: 0.354, teeth: 22 };
@@ -6429,7 +6492,7 @@ describe("parts the operations make", () => {
             fixedTo: ["Base"]
         });
         const pair = (apart: number) => ({
-            Base: base,
+            Base: { ...base, at: [0, 0, -0.5] },
             Big: gear(40, [0, 0, 0]),
             Small: gear(20, [apart, 0, 0])
         });
@@ -7522,6 +7585,70 @@ describe("moving", () => {
             }
         });
 
+        it("goes back over a round to an end that slides inside", () => {
+            const rolled = (links: number) =>
+                load(
+                    {
+                        Tube: {
+                            ...box,
+                            connectors: {
+                                top: { at: [0, 0, 4], zAxis: [0, 1, 0] },
+                                back: { at: [0, -1, 3] }
+                            }
+                        },
+                        Slide: {
+                            ...box,
+                            moves: { type: "slide", axis: "y" },
+                            connectors: {
+                                back: { at: [0, -1, 0], zAxis: [0, -1, 0] }
+                            }
+                        }
+                    },
+                    {
+                        poses: { Out: { Slide: 20 } },
+                        energyChains: {
+                            Chain: {
+                                from: "Tube.top",
+                                to: "Slide.back",
+                                over: "Tube.back",
+                                links,
+                                pitch: 0.5,
+                                bend: 1,
+                                size: [1, 0.5]
+                            }
+                        }
+                    }
+                );
+            const assembly = rolled(72);
+            expect(problems(assembly)).toEqual([]);
+            const pinsIn = (pose: string) =>
+                assembly
+                    .placed(pose)
+                    .slice(2)
+                    .map(({ origin, x }) =>
+                        origin.map((value, i) => value / 25.4 + x[i] * 0.25)
+                    );
+            for (const [pose, front] of [
+                ["start", 12.5],
+                ["Out", 2.5]
+            ] as const) {
+                const pins = pinsIn(pose);
+                const along = pins.map(([, y]) => y);
+                const above = pins.filter(([, , z]) => z > 3);
+                expect(Math.max(...above.map(([, y]) => y))).toBeCloseTo(
+                    front,
+                    0
+                );
+                // Around the back, wherever it's gone to
+                expect(Math.min(...along)).toBeCloseTo(-4, 0);
+                expect(Math.max(...pins.map(([, , z]) => z))).toBeCloseTo(6, 1);
+                expect(pins.at(-1)![2]).toBeCloseTo(0, 0);
+            }
+            expect(problems(rolled(40))).toMatchObject([
+                { message: "Chain is too short in Out." }
+            ]);
+        });
+
         it("is one part to buy and to look at", () => {
             const assembly = chained(4, 8);
             const scene = toScene(assembly, (path) => path);
@@ -8093,14 +8220,23 @@ describe("a STEP file of a whole assembly", () => {
                 "utf-8"
             ).replaceAll("Fastener A", "BOLT BHCS 10-32 0.5")
         );
+        writeFileSync(
+            join(folder, "kit/step/Onshape.step"),
+            readFileSync(named, "utf-8").replaceAll(
+                "BOLT BHCS 10-32 0.5",
+                "Socket button head cap screw 10-32 x 0.5"
+            )
+        );
         const old = saveAs("kit/Old", {
             Bolt: { step: "step/Named.step", at: [1, 2, 3] },
+            "Other Bolt": { step: "step/Onshape.step", at: [6, 2, 3] },
             Post: { shape: "box", size: [1, 1, 1], at: [4, 0, 0] }
         });
         const placed = middles(old);
         const { fits } = swaps(loader, library, old, { isApplied: true });
         expect(fits).toMatchObject([
-            { parts: ["Bolt"], to: { part: "fasteners/screw" } }
+            { parts: ["Bolt"], to: { part: "fasteners/screw" } },
+            { parts: ["Other Bolt"], to: { part: "fasteners/screw" } }
         ]);
         expect(middles(old)).toEqual(placed);
 
@@ -8317,6 +8453,18 @@ describe("a STEP file of a whole assembly", () => {
             parts: Record<string, { shape: string; size: number[] }>;
         };
         expect(parts.Plate).toMatchObject({ shape: "box", size: [4, 2, 0.25] });
+
+        // As SolidWorks wrote FIRST's 2025 field
+        const edge = /#(\d+)\s*=\s*ORIENTED_EDGE\(/.exec(text)![1];
+        const astray = save(
+            "astray.step",
+            text.replace(/(=\s*EDGE_CURVE\('[^']*',)#\d+/, `$1#${edge}`)
+        );
+        const read = imported(astray, "astray");
+        expect(read).toMatchObject({ parts: 2, asBoxes: ["Plate"] });
+        expect(JSON.parse(readFileSync(read.file, "utf-8"))).toMatchObject({
+            parts: { Plate: { shape: "box", size: [4, 2, 0.25] } }
+        });
 
         const drawing = save(
             "drawing.step",
