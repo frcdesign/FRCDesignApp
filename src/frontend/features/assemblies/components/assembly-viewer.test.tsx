@@ -58,7 +58,7 @@ import { DetailPicker } from "../detail";
 import { plateAlone } from "../plate-look";
 import { platesOf } from "../plates";
 import { focusOnExample, type RestShown, showRest } from "../example-focus";
-import { focusOn, playFocus } from "../focus";
+import { focusOn, plainTints, playFocus } from "../focus";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
 import { playRunning } from "../running";
@@ -1843,6 +1843,17 @@ describe("a view of some of it", () => {
     it("follows a cord through what it goes around, with the rest hidden", () => {
         show([], undefined, rigged);
         openView("Rigging");
+        const highlight = screen.getByLabelText<HTMLInputElement>("Highlight");
+        expect(highlight.checked).toBe(true);
+        fireEvent.click(highlight);
+        expect(highlight.checked).toBe(false);
+        const { tints } = focusOn(rigged as AssemblyScene, "rigging", String)!;
+        expect(tints!.has("Cord")).toBe(true);
+        const plain = plainTints(tints, String);
+        expect(plain.has("Cord")).toBe(false);
+        expect([...plain.values()].every((each) => each.color === "gray")).toBe(
+            true
+        );
         // Only the pivot and the stage carry it
         const stage = screen.getByText("Stage");
         expect(screen.getByText("Pivot")).toBeDefined();

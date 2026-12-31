@@ -59,7 +59,7 @@ import type { Moved, Packs, Pin } from "../assembly-stage";
 import { assembliesAround, partsInside } from "../assemblies-around";
 import { type CommentStore, isGone, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
-import { focusOn, lookAtFocus, playFocus, viewsOf } from "../focus";
+import { focusOn, lookAtFocus, plainTints, playFocus, viewsOf } from "../focus";
 import { formatMass } from "../format-mass";
 import { HoverContext, Hovering, useHover } from "../hovering";
 import {
@@ -211,6 +211,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     // A saved file can lose what it shows
     const only = views.find((each) => each === chosenView);
     const [movement, setMovement] = useState<string>();
+    const [isHighlighted, setIsHighlighted] = useState(true);
     const focus = useMemo(
         () =>
             focusOn(
@@ -385,6 +386,16 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         () => measuring.flatMap(({ tag }) => tag ?? []),
         [measuring]
     );
+    const tints = useMemo(
+        () =>
+            isHighlighted
+                ? focus?.tints
+                : plainTints(
+                      focus?.tints,
+                      (name) => colors[name][FILLED_SHADE]
+                  ),
+        [isHighlighted, focus, colors]
+    );
     const shown = useMemo(
         () => ({
             pose,
@@ -398,7 +409,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                 ? measurePicks === "geometry"
                 : isPickingGeometry,
             taggedOn: isMeasuring ? NONE : taggedOn,
-            tints: focus?.tints,
+            tints,
             centeredOn: focus?.middle,
             isRunning,
             playing,
@@ -416,6 +427,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             isPickingGeometry,
             taggedOn,
             focus,
+            tints,
             isRunning,
             playing,
             playback
@@ -1068,6 +1080,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                         views={drawnViews}
                                         view={only}
                                         focus={focus}
+                                        isHighlighted={isHighlighted}
+                                        onHighlight={setIsHighlighted}
                                         onView={showView}
                                         onMovement={(id) => {
                                             openView("mechanisms", id);
