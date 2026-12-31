@@ -404,6 +404,8 @@ or its motors are strong enough, isn't checked.
   across it. Put the fixed end near the middle of the travel, and it needs about half the travel, plus 3.14 times `bend`, plus two
   links. For one that isn't listed, leave out `partNumber` and give `pitch` from link to link, `bend` to the middle of its links,
   `size`, a link's width and height outside, `massKg` and `buy`, all from the vendor's page.
+  One that lies flat and then goes back over a roller or round guide names a connector on its axis: `"over": "Base/Roller.axle"`.
+  Its two ends then point opposite ways.
 - A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
   shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with
   `--on "PART,PART"`, for the connectors to add to them.

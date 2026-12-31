@@ -1420,6 +1420,25 @@ describe("the rigging view", () => {
             { Pivot: 45, "Lift/Stage": 0 },
             { Pivot: 45, "Lift/Stage": 10 }
         ]);
+        expect(played?.seconds).toBe(2.5);
+    });
+
+    it("plays slowly enough to follow what spins", () => {
+        const { motion } = rigged;
+        const spool = {
+            id: "Spool",
+            type: "turn",
+            units: "in",
+            follows: { mover: 1, ratio: 270 }
+        } as const;
+        const played = playRigging(
+            {
+                ...rigged,
+                motion: { ...motion!, movers: [...motion!.movers, spool] }
+            } as AssemblyScene,
+            {}
+        );
+        expect(played?.seconds).toBe(5);
     });
 
     it("isn't offered where there's no cord", () => {
