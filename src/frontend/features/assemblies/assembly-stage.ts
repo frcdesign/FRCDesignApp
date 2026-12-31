@@ -15,6 +15,7 @@ import {
     MeshBasicMaterial,
     MeshStandardMaterial,
     MOUSE,
+    TOUCH,
     type Object3D,
     OrthographicCamera,
     Quaternion,
@@ -79,6 +80,7 @@ import {
     type MouseControls,
     wheelZoomsInToward
 } from "./mouse-controls";
+import { passGestures } from "./pin-gestures";
 import { amountsAt, eased, partOf, uneased } from "./playback";
 import { RUNNING_SPEED } from "./running";
 import {
@@ -165,6 +167,8 @@ export interface Shown {
     isGhosted: boolean;
     /** Whether nothing can be dragged. */
     isFixed?: boolean;
+    /** Whether it's looked at square on, so that a finger moves it rather than turns it. */
+    isFlat?: boolean;
     /** Whether a click measures what's under it rather than picks it. */
     isMeasuring?: boolean;
     /** Whether a click tags the edge or the face under it rather than picks its part. */
@@ -323,6 +327,7 @@ export class AssemblyStage {
     private readonly scene = new Scene();
     private readonly camera = new OrthographicCamera();
     private readonly controls: OrbitControls;
+    private readonly stopPassing: () => void;
     private readonly cube: ViewCube;
     private readonly guides: Guides;
     private readonly handles: Handles;
@@ -407,7 +412,7 @@ export class AssemblyStage {
         labels: CubeLabels,
         colors: StageColors,
         private readonly actions: StageActions,
-        /** Whether it's a figure in a page: it only turns, and the page still scrolls over it. */
+        /** Whether it's a figure in a page, which still scrolls over it. */
         private readonly isInPage = false
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
@@ -465,8 +470,6 @@ export class AssemblyStage {
         this.controls = new OrbitControls(this.camera, canvas);
         this.controls.zoomToCursor = true;
         if (isInPage) {
-            this.controls.enableZoom = false;
-            this.controls.enablePan = false;
             canvas.style.touchAction = "pan-y";
         }
         this.controls.addEventListener("change", this.changed);
@@ -485,6 +488,7 @@ export class AssemblyStage {
         canvas.addEventListener("touchcancel", this.lift);
         canvas.addEventListener("click", this.click);
         canvas.addEventListener("pointerleave", this.leave);
+        this.stopPassing = passGestures(box, canvas);
         this.observer = new ResizeObserver(this.resize);
         this.observer.observe(box);
         this.resize();
@@ -618,6 +622,7 @@ export class AssemblyStage {
     show(shown: Shown): void {
         const before = this.shown;
         this.shown = shown;
+        this.controls.touches.ONE = shown.isFlat ? TOUCH.PAN : TOUCH.ROTATE;
         for (const [i, { part, object, own }] of this.parts.entries()) {
             object.visible =
                 !shown.hidden.has(part.id) &&
@@ -868,6 +873,12 @@ export class AssemblyStage {
         };
     }
 
+    /** Zooms on the middle of what's in view. */
+    zoomBy(times: number): void {
+        const zoom = this.camera.zoom * times;
+        this.look(this.direction(), this.controls.target.clone(), zoom, true);
+    }
+
     lookFrom({ direction, target, height }: CommentView, covered = 0): void {
         const from = new Vector3(...direction);
         this.look(
@@ -1029,6 +1040,7 @@ export class AssemblyStage {
         cancelAnimationFrame(this.turning);
         cancelAnimationFrame(this.queued ?? 0);
         this.observer.disconnect();
+        this.stopPassing();
         this.box.removeEventListener("pointerdown", this.steer, true);
         this.box.removeEventListener("wheel", this.steerWheel, true);
         this.box.removeEventListener("contextmenu", this.steerMenu, true);
@@ -1388,7 +1400,8 @@ export class AssemblyStage {
         controls.zoomSpeed = 1;
         controls.enabled = !this.takeHandle(event);
         if (this.isInPage) {
-            controls.mouseButtons = { LEFT: MOUSE.ROTATE };
+            controls.enableZoom = true;
+            controls.mouseButtons = { LEFT: MOUSE.ROTATE, RIGHT: MOUSE.PAN };
             return;
         }
         const action = dragAction(mouse.program, event);
@@ -1411,6 +1424,10 @@ export class AssemblyStage {
         // A pinch on a trackpad is a wheel with Ctrl, and goes one way everywhere
         const isReversed = !event.ctrlKey && wheelZoomsInToward(this.mouse);
         this.controls.zoomSpeed = isReversed ? -1 : 1;
+        // Otherwise the wheel is the page's
+        if (this.isInPage) {
+            this.controls.enableZoom = event.ctrlKey || event.metaKey;
+        }
     };
 
     /** The view of the cube at a pointer, or undefined off it. */

@@ -1,7 +1,16 @@
+import { ActionIcon } from "@mantine/core";
+import {
+    CornersOutIcon,
+    type Icon,
+    MagnifyingGlassMinusIcon,
+    MagnifyingGlassPlusIcon
+} from "@phosphor-icons/react";
 import { type ReactNode, type Ref, useEffect, useMemo, useRef } from "react";
 import { useMergedRef } from "@mantine/hooks";
 import type { TaggedGeometry } from "../../../../../skill/src/assembly/comment.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
+import { IconSize } from "../../../lib/style-constants";
+import { m } from "../../../paraglide/messages";
 import type { Packs, Shown } from "../assembly-stage";
 import { lookAtPlate, turnIn } from "../plate-look";
 import type { ReviewedPlate } from "../use-plate-review";
@@ -13,6 +22,7 @@ const NONE: ReadonlySet<string> = new Set();
 const NO_GUIDES = { hasOrigin: false, hasLimits: false };
 /** Mantine's gray 6. */
 const PLATE_COLOR = "#868e96";
+const ZOOM_STEP = 1.6;
 const ignore = () => undefined;
 const NO_PINS: never[] = [];
 
@@ -56,17 +66,20 @@ export function PlateDrawing(props: PlateDrawingProps): ReactNode {
             hidden: NONE,
             isGhosted: false,
             isFixed: true,
+            isFlat: true,
             // Bare metal whites out when it's looked at square on
             tints: new Map([[id, { color: PLATE_COLOR, isFaint: false }]]),
             isTagging: canTag
         }),
         [id, pose, canTag]
     );
-    useEffect(() => {
+    const fit = () =>
         canvasRef.current?.fit(
             undefined,
             lookAtPlate(plate.shape.normal, turnIn(part, pose))
         );
+    useEffect(() => {
+        fit();
         // A new version of the robot isn't a reason to look again
         // eslint-disable-next-line react-x/exhaustive-deps, react-hooks/exhaustive-deps
     }, [id]);
@@ -91,6 +104,38 @@ export function PlateDrawing(props: PlateDrawingProps): ReactNode {
                 onMenu={ignore}
                 onMove={ignore}
             />
+            <ActionIcon.Group className={styles.zoom}>
+                <PlateButton
+                    icon={MagnifyingGlassMinusIcon}
+                    label={m.plateReviewZoomOut()}
+                    onClick={() => canvasRef.current?.zoomBy(1 / ZOOM_STEP)}
+                />
+                <PlateButton
+                    icon={MagnifyingGlassPlusIcon}
+                    label={m.plateReviewZoomIn()}
+                    onClick={() => canvasRef.current?.zoomBy(ZOOM_STEP)}
+                />
+                <PlateButton
+                    icon={CornersOutIcon}
+                    label={m.assemblyViewerFit()}
+                    onClick={fit}
+                />
+            </ActionIcon.Group>
         </div>
+    );
+}
+
+interface PlateButtonProps {
+    icon: Icon;
+    label: string;
+    onClick: () => void;
+}
+
+function PlateButton(props: PlateButtonProps): ReactNode {
+    const { icon: ButtonIcon, label, onClick } = props;
+    return (
+        <ActionIcon variant="default" size="lg" title={label} onClick={onClick}>
+            <ButtonIcon size={IconSize.MEDIUM} />
+        </ActionIcon>
     );
 }

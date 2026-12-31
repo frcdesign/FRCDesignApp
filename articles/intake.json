@@ -112,7 +112,7 @@
             ],
             "examples": [
                 {
-                    "title": "Our Reefscape robot: centering behind the rollers",
+                    "title": "Reefscape robot: centering behind the rollers",
                     "text": "Two rollers go nearly the full width of the robot. Upright wheels behind them turn toward the middle, so a coral that comes in anywhere ends up in the same place.",
                     "model": {
                         "robot": "reefscape",
@@ -304,7 +304,7 @@
                     "around": ["Frame", "Crank"]
                 },
                 {
-                    "title": "Our Reefscape robot: one HXL across",
+                    "title": "Reefscape robot: one HXL across",
                     "text": "One chain turns a 36 tooth sprocket on the HXL, near its middle, for about 30:1 in all. A collar clamps the HXL at each end and is screwed to that arm.",
                     "model": {
                         "robot": "reefscape",
@@ -418,7 +418,7 @@
             ],
             "examples": [
                 {
-                    "title": "Our Reefscape robot: a bar in front",
+                    "title": "Reefscape robot: a bar in front",
                     "text": "A 3/4 in polycarbonate bar joins the tips of two 1/4 in polycarbonate arms, ahead of the rollers.",
                     "model": {
                         "robot": "reefscape",

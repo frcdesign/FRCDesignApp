@@ -36,8 +36,8 @@ interface FindingsListProps {
     appUrl?: string;
     /** Said where there are none. */
     empty: string;
-    /** Shows the parts of findings that are the same but for the copy, in the pose they're in. */
-    onShow: (findings: Finding[]) => void;
+    /** Shows the parts of findings that are the same but for the copy, in the pose they're in. `hasMore` is whether there's more to read under them. */
+    onShow: (findings: Finding[], hasMore: boolean) => void;
 }
 
 /** What the checks found, in their own words, with more to go on where there is any. */
@@ -69,6 +69,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                 const excerpt = part && excerptOf(part);
                 // An article has what its guide does, and more
                 const guide = excerpt ? undefined : name && shownGuides[name];
+                const hasMore = excerpt !== undefined || guide !== undefined;
                 return (
                     <NavLink
                         key={`${message} ${fix}`}
@@ -80,7 +81,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                                 size={IconSize.SMALL}
                             />
                         }
-                        onClick={() => onShow(group)}
+                        onClick={() => onShow(group, hasMore)}
                         {...hover(group.flatMap(({ parts }) => parts))}
                     >
                         {(excerpt || guide) && (
@@ -110,7 +111,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                     key={`${message} ${fix}`}
                     label={<Message group={group}>{message}</Message>}
                     description={group[0].why}
-                    onClick={() => onShow(group)}
+                    onClick={() => onShow(group, false)}
                     {...hover(group.flatMap(({ parts }) => parts))}
                 />
             ))}

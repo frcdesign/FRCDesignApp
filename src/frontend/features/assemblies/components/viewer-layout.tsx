@@ -1,6 +1,6 @@
 import { Splitter } from "@mantine/core";
 import { type SplitterPaneSize, useLocalStorage } from "@mantine/hooks";
-import { CaretRightIcon, CaretUpIcon } from "@phosphor-icons/react";
+import { CaretRightIcon } from "@phosphor-icons/react";
 import {
     type ReactNode,
     type Ref,
@@ -11,75 +11,58 @@ import {
 import { useIsNarrow } from "../../../lib/layout";
 import styles from "./assembly-viewer.module.css";
 
-/** Wide enough for a finger. */
-const HANDLE_HEIGHT = 20;
-/** Roomier once it's a button that opens the list. */
-const CLOSED_HANDLE_HEIGHT = 40;
 const DEFAULT_WIDTH = "24rem";
-const DEFAULT_HEIGHT = 45;
+const ALL_DRAWING = [100, 0];
+const HALVES = [55, 45];
 
 export interface LayoutHandle {
-    /** Opens the list, if it's closed. */
+    /** Opens the list, if it's closed beside the drawing. */
     openList: () => void;
 }
+
+/** How a phone held upright shows the list: over the drawing, under it, or not at all. */
+export type PhoneList = "over" | "under" | undefined;
 
 interface ViewerLayoutProps {
     ref?: Ref<LayoutHandle>;
     list: ReactNode;
     drawing: ReactNode;
+    phoneList: PhoneList;
+    /** Above and below both, on a phone. */
+    top?: ReactNode;
+    bottom?: ReactNode;
 }
 
-/** The list on the drawing's left, or under it on a phone, sized by dragging what's between them. A click there opens it once it's closed. */
+/** The list on the drawing's left, sized by dragging what's between them. A click there opens it once it's closed. A phone shows one at a time. */
 export function ViewerLayout(props: ViewerLayoutProps): ReactNode {
-    const { list, drawing, ref } = props;
+    const { list, drawing, phoneList, top, bottom, ref } = props;
     const isNarrow = useIsNarrow();
     const [width, setWidth] = useLocalStorage<SplitterPaneSize>({
         key: "assembly-viewer-list-width",
         defaultValue: DEFAULT_WIDTH,
         getInitialValueInEffect: false
     });
-    const [height, setHeight] = useLocalStorage<number>({
-        key: "assembly-viewer-list-height",
-        defaultValue: DEFAULT_HEIGHT,
-        getInitialValueInEffect: false
-    });
-    /** While they're being changed, and which way they were divided. */
-    const [changing, setChanging] = useState<{
-        isNarrow: boolean;
-        sizes: SplitterPaneSize[];
-    }>();
+    /** While they're being changed. */
+    const [changing, setChanging] = useState<SplitterPaneSize[]>();
     /** Whether this press moved it, which makes its end no click. */
     const wasMovedRef = useRef(false);
-    /** How large it was before it was closed. */
-    const openRef = useRef({
-        width: isZero(width) ? DEFAULT_WIDTH : width,
-        height: height || DEFAULT_HEIGHT
-    });
-    const kept = isNarrow ? [100 - height, height] : [width, 100];
-    const sizes = changing?.isNarrow === isNarrow ? changing.sizes : kept;
+    /** How wide it was before it was closed. */
+    const openRef = useRef(isZero(width) ? DEFAULT_WIDTH : width);
+    const wideSizes = changing ?? [width, 100];
+    const isClosed = !isNarrow && isZero(wideSizes[0]);
+    const isUnder = phoneList === "under";
 
-    const isClosed = isZero(sizes[isNarrow ? 1 : 0]);
-    const OpenIcon = isNarrow ? CaretUpIcon : CaretRightIcon;
-
-    const keep = (changed: SplitterPaneSize[]) => {
-        const size = changed[isNarrow ? 1 : 0];
-        if (isNarrow) setHeight(Number(size));
-        else setWidth(size);
-        if (!isZero(size)) {
-            openRef.current = isNarrow
-                ? { ...openRef.current, height: Number(size) }
-                : { ...openRef.current, width: size };
-        }
+    const keep = ([size]: SplitterPaneSize[]) => {
+        setWidth(size);
+        if (!isZero(size)) openRef.current = size;
         setChanging(undefined);
     };
     const change = (sizes: SplitterPaneSize[]) => {
         wasMovedRef.current = true;
-        setChanging({ isNarrow, sizes });
+        setChanging(sizes);
     };
     const openList = () => {
-        if (!isClosed) return;
-        if (isNarrow) setHeight(openRef.current.height);
-        else setWidth(openRef.current.width);
+        if (isClosed) setWidth(openRef.current);
     };
     const open = () => {
         if (!wasMovedRef.current) openList();
@@ -87,48 +70,56 @@ export function ViewerLayout(props: ViewerLayoutProps): ReactNode {
     useImperativeHandle(ref, () => ({ openList }));
 
     // By their keys, turning a phone moves them, rather than starting the drawing again
-    const listPane = (
+    const listPane = isNarrow ? (
         <Splitter.Pane
             key="list"
-            defaultSize={isNarrow ? DEFAULT_HEIGHT : DEFAULT_WIDTH}
-            min={isNarrow ? 15 : "14rem"}
-            max={isNarrow ? 80 : "50%"}
+            defaultSize={0}
+            className={isUnder ? undefined : styles.over}
+            data-open={phoneList !== undefined || undefined}
+            // A pane of no size is, though this one is over the drawing
+            inert={phoneList === undefined}
+        >
+            {list}
+        </Splitter.Pane>
+    ) : (
+        <Splitter.Pane
+            key="list"
+            defaultSize={DEFAULT_WIDTH}
+            min="14rem"
+            max="50%"
             collapsible
         >
             {list}
         </Splitter.Pane>
     );
     const drawingPane = (
-        <Splitter.Pane
-            key="drawing"
-            defaultSize={isNarrow ? 100 - DEFAULT_HEIGHT : 100}
-        >
+        <Splitter.Pane key="drawing" defaultSize={100}>
             {drawing}
         </Splitter.Pane>
     );
     return (
-        <Splitter
-            className={styles.viewer}
-            orientation={isNarrow ? "vertical" : "horizontal"}
-            lineSize={
-                isNarrow
-                    ? isClosed
-                        ? CLOSED_HANDLE_HEIGHT
-                        : HANDLE_HEIGHT
-                    : undefined
-            }
-            classNames={{ thumb: isClosed ? styles.closed : undefined }}
-            handleIcon={isClosed ? <OpenIcon /> : undefined}
-            getHandleProps={() => ({
-                onPointerDownCapture: () => (wasMovedRef.current = false),
-                onClick: open
-            })}
-            sizes={sizes}
-            onSizeChange={change}
-            onResizeEnd={(_, sizes) => keep(sizes)}
-        >
-            {isNarrow ? [drawingPane, listPane] : [listPane, drawingPane]}
-        </Splitter>
+        <div className={styles.viewer}>
+            {top}
+            <Splitter
+                key="panes"
+                className={styles.panes}
+                orientation={isNarrow ? "vertical" : "horizontal"}
+                lineSize={isNarrow ? 0 : undefined}
+                classNames={{ thumb: isClosed ? styles.closed : undefined }}
+                handleIcon={isClosed ? <CaretRightIcon /> : undefined}
+                getHandleProps={() => ({
+                    style: isNarrow ? { display: "none" } : undefined,
+                    onPointerDownCapture: () => (wasMovedRef.current = false),
+                    onClick: open
+                })}
+                sizes={isNarrow ? (isUnder ? HALVES : ALL_DRAWING) : wideSizes}
+                onSizeChange={change}
+                onResizeEnd={(_, sizes) => keep(sizes)}
+            >
+                {isNarrow ? [drawingPane, listPane] : [listPane, drawingPane]}
+            </Splitter>
+            {bottom}
+        </div>
     );
 }
 

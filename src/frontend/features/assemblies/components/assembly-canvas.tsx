@@ -46,6 +46,7 @@ export interface CanvasHandle {
         from?: CommentView["direction"],
         covered?: number
     ) => void;
+    zoomBy: (times: number) => void;
     view: () => CommentView | undefined;
     /** `covered` is how many pixels at the bottom are under something. */
     lookFrom: (view: CommentView, covered?: number) => void;
@@ -72,7 +73,7 @@ interface AssemblyCanvasProps extends Omit<StageActions, "onHover"> {
     onPin?: (key: string) => void;
     /** Before the menu opens for one. */
     onPinMenu?: (key: string) => void;
-    /** Whether it's a figure in a page, which only turns. It stays as it was made. */
+    /** Whether it's a figure in a page, which still scrolls over it. It stays as it was made. */
     isInPage?: boolean;
     ref: Ref<CanvasHandle>;
 }
@@ -215,6 +216,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     useImperativeHandle(ref, () => ({
         fit: (only, from, covered) =>
             stageRef.current?.fit(true, { only, from, covered }),
+        zoomBy: (times) => stageRef.current?.zoomBy(times),
         view: () => stageRef.current?.view(),
         lookFrom: (view, covered) => stageRef.current?.lookFrom(view, covered),
         capture: () =>

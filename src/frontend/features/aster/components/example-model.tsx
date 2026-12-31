@@ -1,4 +1,5 @@
 import {
+    ActionIcon,
     Box,
     Center,
     ColorSwatch,
@@ -6,14 +7,17 @@ import {
     Loader,
     Stack,
     Text,
+    Tooltip,
     useMantineTheme
 } from "@mantine/core";
+import { CornersOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useInViewport } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import {
     FILLED_SHADE,
+    IconSize,
     RENDER_BACKGROUND,
     StatusColor
 } from "../../../lib/style-constants";
@@ -39,6 +43,7 @@ import styles from "./example-model.module.css";
 
 const NO_GUIDES: GuidesShown = { hasOrigin: false, hasLimits: false };
 const NO_PINS: never[] = [];
+const ZOOM_STEP = 1.5;
 const ignore = () => undefined;
 
 interface ExampleModelProps {
@@ -155,6 +160,10 @@ function Model(props: ModelProps): ReactNode {
                     onMove={ignore}
                     onPlaced={(moved) => playBarRef.current?.follow(moved)}
                 />
+                <ZoomButtons
+                    onZoom={(times) => canvasRef.current?.zoomBy(times)}
+                    onFit={() => canvasRef.current?.fit(around, from)}
+                />
             </Box>
             {playing && (
                 <Group p="sm" justify="center">
@@ -174,5 +183,42 @@ function Model(props: ModelProps): ReactNode {
                 </Group>
             )}
         </Stack>
+    );
+}
+
+interface ZoomButtonsProps {
+    onZoom: (times: number) => void;
+    onFit: () => void;
+}
+
+function ZoomButtons(props: ZoomButtonsProps): ReactNode {
+    const { onZoom, onFit } = props;
+    const buttons = [
+        {
+            label: m.assemblyViewerZoomIn(),
+            icon: PlusIcon,
+            onClick: () => onZoom(ZOOM_STEP)
+        },
+        {
+            label: m.assemblyViewerZoomOut(),
+            icon: MinusIcon,
+            onClick: () => onZoom(1 / ZOOM_STEP)
+        },
+        {
+            label: m.assemblyViewerFit(),
+            icon: CornersOutIcon,
+            onClick: onFit
+        }
+    ];
+    return (
+        <ActionIcon.Group orientation="vertical" className={styles.zooms}>
+            {buttons.map(({ label, icon: Icon, onClick }) => (
+                <Tooltip key={label} label={label} position="left">
+                    <ActionIcon variant="default" size="lg" onClick={onClick}>
+                        <Icon size={IconSize.SMALL} />
+                    </ActionIcon>
+                </Tooltip>
+            ))}
+        </ActionIcon.Group>
     );
 }

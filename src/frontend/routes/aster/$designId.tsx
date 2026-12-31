@@ -11,6 +11,7 @@ import {
 } from "../../components/app-notice";
 import { useAgentJobs } from "../../features/aster/agent/agent-jobs";
 import { HostedRobot } from "../../features/aster/components/hosted-robot";
+import { SECTIONS } from "../../features/assemblies/section-name";
 import { SignInNotice } from "../../features/aster/components/sign-in-notice";
 import { useDesignPushes, useDesignQuery } from "../../features/aster/queries";
 import { useAiChanges } from "../../features/aster/use-ai-changes";
@@ -35,7 +36,9 @@ const RobotSearchType = z.object({
     /** What to point out in it, with commas between. */
     parts: z.string().optional().catch(undefined),
     /** Which of its parts to show, and how. */
-    view: z.enum(VIEW_IDS).optional().catch(undefined)
+    view: z.enum(VIEW_IDS).optional().catch(undefined),
+    /** The list that's over it on a phone. */
+    list: z.enum(SECTIONS).optional().catch(undefined)
 });
 
 type RobotSearch = z.infer<typeof RobotSearchType>;
@@ -48,7 +51,7 @@ export const Route = createFileRoute("/aster/$designId")({
 
 function RobotPage(): ReactNode {
     const { designId } = Route.useParams();
-    const { link, version, compare, to, changes, assembly, parts, view } =
+    const { link, version, compare, to, changes, assembly, parts, view, list } =
         Route.useSearch();
     const designQuery = useDesignQuery(designId, link);
     useDesignPushes(designId);
@@ -91,6 +94,7 @@ function RobotPage(): ReactNode {
             assembly={assembly}
             parts={parts?.split(",")}
             view={view}
+            list={list}
         />
     );
 }
