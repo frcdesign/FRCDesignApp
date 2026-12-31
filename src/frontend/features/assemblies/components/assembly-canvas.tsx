@@ -73,7 +73,7 @@ interface AssemblyCanvasProps extends Omit<StageActions, "onHover"> {
     onPin?: (key: string) => void;
     /** Before the menu opens for one. */
     onPinMenu?: (key: string) => void;
-    /** Whether it's a figure in a page, which only turns. It stays as it was made. */
+    /** Whether it's a figure in a page, which still scrolls over it. It stays as it was made. */
     isInPage?: boolean;
     ref: Ref<CanvasHandle>;
 }
