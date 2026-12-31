@@ -1,58 +1,113 @@
 /** Finds which of the library's parts a shape from another CAD program is, by its name and then its shape. */
 import type { PartLibrary, PartRecord } from "../library.ts";
-import { Fitter } from "./fit.ts";
+import type { Bought } from "./file.ts";
+import { Fitter, type Loose, OUTLINE, VERSION } from "./fit.ts";
 import { type Frame, norm, sub, type Vec3, within, WORLD } from "./frames.ts";
 import type { Geometry } from "./geometry.ts";
 import type { Loader } from "./load.ts";
-import { madeToSize } from "./made-to-size.ts";
+import { boughtBelt, madeToSize } from "./made-to-size.ts";
 import { Matcher, type Named } from "./matching.ts";
+import { boughtBy, isModified, Numbering } from "./part-names.ts";
 
 export interface Recognized {
     entry: { part: string; choices: Record<string, string> };
     record: PartRecord;
     /** From the shape's axes to those the part is placed by. */
     by: Frame;
-    /** Whether the shape was only its outline, so that it fits roughly. */
+    /** Whether it fits only roughly: the shape was an outline, or another version of it. */
     isOutline: boolean;
 }
 
+/** How a part has to fit what its name says it is. */
+interface Closeness {
+    /** Whose limits its size and surface have, where only roughly. */
+    loose?: Loose;
+    /** How different their volumes can be, of the whole. */
+    volume?: number;
+    /** How far apart their surfaces can be, on average. */
+    off?: number;
+}
+
+/** For a name that says only some of what it is, so that the shape has to say the rest. */
+const CLOSE: Closeness = { off: 0.15, volume: 0.12 };
+/** For one that says all of it, where the vendor changed it since, or a team lightened it. */
+const ROUGH: Closeness = { loose: OUTLINE, volume: 0.55 };
+/** More that a whole name says than this, and it doesn't say which. */
+const MOST_ROUGH = 6;
+
 export class Recognizer {
     readonly matcher: Matcher;
+    private readonly numbering: Numbering;
 
+    /** For a robot whose parts have these names. */
     constructor(
         private readonly loader: Loader,
-        private readonly library: PartLibrary
+        private readonly library: PartLibrary,
+        names: Iterable<string> = []
     ) {
         this.matcher = new Matcher(library);
+        this.numbering = new Numbering(names);
     }
 
-    /** What a single part is. */
+    /** Whether the team numbered it, and so makes it. */
+    isOwn(name: string): boolean {
+        return this.numbering.isOwn(name);
+    }
+
+    /** What a single part is: what its name says, once its shape agrees. */
     part(
         name: string,
         color: string | undefined,
         shape: () => Geometry
     ): Recognized | undefined {
         const own = { name, color };
-        const { named, isWhole } = this.matcher.described(name);
+        const fit = (named: readonly Named[], how?: Closeness) =>
+            libraryPart(this.loader, named, own, shape, how);
         return (
-            libraryPart(this.loader, this.matcher.named(name), own, shape) ??
-            this.device(name, shape) ??
-            libraryPart(this.loader, isWhole ? named : [], own, shape) ??
-            libraryPart(
-                this.loader,
-                madeToSize(this.library, own, shape()),
-                own,
-                shape
-            )
+            (this.isOwn(name) ? undefined : this.byName(name, fit, shape)) ??
+            fit(madeToSize(this.library, own, shape()))
         );
     }
 
-    /** What a motor, controller or other device is, which may be an assembly or only an outline. */
+    private byName(
+        name: string,
+        fit: (
+            named: readonly Named[],
+            how?: Closeness
+        ) => Recognized | undefined,
+        shape: () => Geometry
+    ): Recognized | undefined {
+        const numbered = this.matcher.named(name);
+        const { named, isWhole, close } = this.matcher.described(name);
+        const isRough = !isModified(name);
+        const sure = isWhole ? named.filter(({ doubt }) => !doubt) : [];
+        const isOne =
+            new Set(sure.map(({ record }) => record.name)).size <= MOST_ROUGH;
+        return (
+            fit(numbered) ??
+            this.device(name, shape) ??
+            (isWhole ? fit(named) : undefined) ??
+            fit([...close, ...this.matcher.numberedPiece(name)], CLOSE) ??
+            (isRough ? fit(numbered, ROUGH) : undefined) ??
+            (isRough && isOne ? fit(sure, ROUGH) : undefined)
+        );
+    }
+
+    /** What a motor, controller or other device is, which may be an assembly, only an outline or an older version. */
     device(
         name: string,
         shape: () => Geometry | undefined
     ): Recognized | undefined {
-        return this.fitted(this.matcher.devicesCalled(name), name, shape);
+        const named = this.matcher.devicesCalled(name);
+        const isOne = new Set(named.map(({ part }) => part)).size === 1;
+        return (
+            this.fitted(named, name, shape) ??
+            (isOne
+                ? libraryPart(this.loader, named, { name }, shape, {
+                      loose: VERSION
+                  })
+                : undefined)
+        );
     }
 
     /** Whichever of these is about the shape's outline. */
@@ -61,7 +116,24 @@ export class Recognizer {
         name: string,
         shape: () => Geometry | undefined
     ): Recognized | undefined {
-        return libraryPart(this.loader, named, { name }, shape, true);
+        return libraryPart(this.loader, named, { name }, shape, {
+            loose: OUTLINE
+        });
+    }
+
+    /** What to buy for a part the library doesn't have, or that was cut from one it does. */
+    bought(name: string, shape: () => Geometry): Bought | undefined {
+        if (this.isOwn(name)) return undefined;
+        const [known] = this.matcher.named(name);
+        if (known) {
+            const { record } = known;
+            return {
+                name: record.name,
+                vendor: record.vendor ?? "Any",
+                ...(record.partNumber && { partNumber: record.partNumber })
+            };
+        }
+        return boughtBelt(name, shape()) ?? boughtBy(name);
     }
 }
 
@@ -71,27 +143,33 @@ function libraryPart(
     named: readonly Named[],
     { name, color }: { name: string; color?: string },
     shape: () => Geometry | undefined,
-    isLoose = false
+    { loose, volume = Infinity, off = Infinity }: Closeness = {}
 ): Recognized | undefined {
     if (!named.length) return undefined;
     const target = shape();
     if (!target) return undefined;
-    const fitter = new Fitter(target, isLoose);
+    const fitter = new Fitter(target, loose);
     let best: { own: Recognized; score: number } | undefined;
-    for (const { part, record } of named) {
+    for (const { part, record, isDevice, doubt = 0 } of named) {
         const entry = { part, choices: record.values };
         const model = loader.modelOf(entry);
         const fit = model && fitter.fit(model.geometry);
-        if (!fit) continue;
+        if (!fit || fit.volume > volume || fit.off > off) continue;
         const score =
-            (isLoose ? fit.off : fit.volume) +
+            (loose ? fit.off : fit.volume) +
             durometerOff(name, color, record) +
             // A detailed model over an outline of the same thing
-            (isLoose && !record.partNumber ? 1 : 0);
+            (isDevice && loose && !record.partNumber ? 1 : 0) +
+            doubt;
         if (best && best.score <= score) continue;
         const [by] = model.connectors.get("main") ?? [WORLD];
         best = {
-            own: { entry, record, by: within(fit.at, by), isOutline: isLoose },
+            own: {
+                entry,
+                record,
+                by: within(fit.at, by),
+                isOutline: loose !== undefined
+            },
             score
         };
     }
