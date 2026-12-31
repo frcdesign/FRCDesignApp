@@ -35,6 +35,7 @@ import {
     responseHelp,
     responseName
 } from "../../assemblies/comment-type-name";
+import { useCommentDraft } from "../../assemblies/use-comment-draft";
 import { CommentInput } from "../../assemblies/components/comment-input";
 import { CommentsList } from "../../assemblies/components/comments-list";
 import {
@@ -65,12 +66,14 @@ interface ArticleCommentsProps {
     /** What's being commented on, if anything is. */
     draft?: ArticleQuote;
     onDraft: (draft: ArticleQuote | undefined) => void;
+    /** Once a comment is sent: another can have been started meanwhile. */
+    onSent: (draft: ArticleQuote) => void;
     onClose: () => void;
 }
 
 /** An article's comments beside it, or over it where there's no room. */
 export function ArticleComments(props: ArticleCommentsProps): ReactNode {
-    const { article, store, draft, onDraft, onClose } = props;
+    const { article, store, draft, onDraft, onSent, onClose } = props;
     const hasRoom = useHasRoom(1300);
     const isTouchscreen = useIsTouchscreen();
     const [active, setActive] = useState<string>();
@@ -90,6 +93,8 @@ export function ArticleComments(props: ArticleCommentsProps): ReactNode {
                     draft={draft}
                     title={titleOf(draft.section)}
                     store={store}
+                    about={`${article.title} ${draft.section} ${draft.quote}`}
+                    onSent={() => onSent(draft)}
                     onClose={() => onDraft(undefined)}
                 />
             ) : (
@@ -122,6 +127,8 @@ export function ArticleComments(props: ArticleCommentsProps): ReactNode {
             opened
             position="bottom"
             title={m.assemblyViewerComments()}
+            // A tap that only puts the keyboard away would close it
+            closeOnClickOutside={!draft}
             onClose={onClose}
         >
             {list}
@@ -134,6 +141,9 @@ function sectionOf({ file }: PlacedComment): string {
 }
 
 interface NewCommentProps {
+    /** What keeps its words apart from another's. */
+    about: string;
+    onSent: () => void;
     draft: ArticleQuote;
     title: string | undefined;
     store: ArticleCommentStore;
@@ -141,9 +151,9 @@ interface NewCommentProps {
 }
 
 function NewComment(props: NewCommentProps): ReactNode {
-    const { draft, title, store, onClose } = props;
+    const { about, draft, title, store, onSent, onClose } = props;
     const { section, quote } = draft;
-    const [text, setText] = useState("");
+    const [text, setText] = useCommentDraft(about, "");
     const [type, setType] = useState<CommentType>("auto");
     const [isSaving, setIsSaving] = useState(false);
     const save = async () => {
@@ -156,7 +166,8 @@ function NewComment(props: NewCommentProps): ReactNode {
                 quote,
                 parts: []
             });
-            onClose();
+            setText("");
+            onSent();
         } catch (error) {
             console.error(error);
             showErrorToast(m.assemblyViewerCommentFailed());

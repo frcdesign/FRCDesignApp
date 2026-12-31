@@ -203,7 +203,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     );
     const views = useMemo(() => viewsOf(scene), [scene]);
     const drawnViews = views.filter((view) => view !== "plates");
-    const review = usePlateReview(scene);
+    const about = `${window.location.pathname} ${file}`;
+    const review = usePlateReview(scene, about);
     const plateRef = useRef<CanvasHandle>(null);
     const [chosenView, setChosenView] = useState(place.view);
     // A saved file can lose what it shows
@@ -1374,6 +1375,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                             )}
                             {isCommenting && (
                                 <CommentWindow
+                                    about={about}
                                     names={namesOf(parts, selected)}
                                     onRemove={(name) =>
                                         toggle(

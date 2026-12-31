@@ -6,8 +6,11 @@ import type {
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 import { EMPTY_DRAFT, type PlateDraft } from "./plate-draft";
+import { useCommentDraft } from "./use-comment-draft";
 import { isPocketed, platesOf, type Plate } from "./plates";
 import { isSameTag } from "./tag-name";
+
+const NO_DRAFTS: Record<string, PlateDraft> = {};
 
 /** One of the plates, and the copy it's drawn as. */
 export interface ReviewedPlate {
@@ -37,7 +40,11 @@ export interface PlateReviewState {
 }
 
 /** Which of a robot's plates is being looked at, and what's written on each and not sent. */
-export function usePlateReview(scene: AssemblyScene): PlateReviewState {
+export function usePlateReview(
+    scene: AssemblyScene,
+    /** What keeps its words apart from another's. */
+    about: string
+): PlateReviewState {
     const [isPocketedOnly, setIsPocketedOnly] = useLocalStorage({
         key: "plate-review-pocketed-only",
         defaultValue: false,
@@ -46,7 +53,10 @@ export function usePlateReview(scene: AssemblyScene): PlateReviewState {
     /** By its first copy, which is what's kept if the robot changes meanwhile. */
     const [openId, setOpenId] = useState<string>();
     const [lastId, setLastId] = useState<string>();
-    const [drafts, setDrafts] = useState<Record<string, PlateDraft>>({});
+    const [drafts, setDrafts] = useCommentDraft<Record<string, PlateDraft>>(
+        `${about} plates`,
+        NO_DRAFTS
+    );
     const all = useMemo(() => {
         const byId = new Map(scene.parts.map((part) => [part.id, part]));
         return platesOf(scene).map(

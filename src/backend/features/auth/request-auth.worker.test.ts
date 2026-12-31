@@ -163,6 +163,64 @@ describe("access from a library's admin team", () => {
     });
 });
 
+describe("a session whose token has run out", () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    const askAccess = async () => {
+        const sessionId = crypto.randomUUID();
+        await saveSession(env.KV, sessionId, {
+            accessToken: "token",
+            refreshToken: "refresh",
+            expiresAt: 0,
+            userId: "someone"
+        });
+        return (kv: KVNamespace = env.KV) =>
+            app.request(
+                "/api/access-data/library/frc-design-lib",
+                {
+                    headers: {
+                        Cookie: `__Host-frc-design-app-session=${sessionId}`
+                    }
+                },
+                { ...env, KV: kv }
+            );
+    };
+    const answer = (status: number, body: unknown) =>
+        vi
+            .spyOn(globalThis, "fetch")
+            .mockResolvedValue(Response.json(body, { status }));
+
+    // Each library's access is asked for at once, and KV takes one of their writes
+    it("stays signed in when its new one can't be saved", async () => {
+        vi.spyOn(console, "warn").mockImplementation(() => undefined);
+        answer(200, {
+            access_token: "new",
+            refresh_token: "refresh",
+            expires_in: 3600
+        });
+        const ask = await askAccess();
+        const full = {
+            get: env.KV.get.bind(env.KV),
+            put: (key: string, value: string) =>
+                key.startsWith("session:")
+                    ? Promise.reject(new Error("KV PUT failed: 429"))
+                    : env.KV.put(key, value)
+        } as unknown as KVNamespace;
+        const res = await ask(full);
+        expect(await res.json()).toMatchObject({ signedIn: true });
+    });
+
+    it("is signed out only when Onshape refuses it", async () => {
+        const ask = await askAccess();
+        answer(503, {});
+        expect((await ask()).ok).toBe(false);
+        answer(400, { error: "invalid_grant" });
+        expect(await (await ask()).json()).toMatchObject({ signedIn: false });
+    });
+});
+
 describe("the launch's sign-in check", () => {
     afterEach(() => {
         vi.restoreAllMocks();
