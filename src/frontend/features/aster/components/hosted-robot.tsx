@@ -54,13 +54,15 @@ interface HostedRobotProps {
     parts?: string[];
     /** Which of its parts to show, and how. */
     view?: Place["view"];
+    /** The pose it opens in, by its name. */
+    pose?: string;
     list?: Place["list"];
 }
 
 /** A robot as it was last published or in an earlier version, or how to publish it. */
 export function HostedRobot(props: HostedRobotProps): ReactNode {
     const { design, link, version, compare, to } = props;
-    const { changes, assembly, parts, view, list } = props;
+    const { changes, assembly, parts, view, pose, list } = props;
     const navigate = useNavigate();
     const router = useRouter();
     const canGoBack = useCanGoBack();
@@ -118,6 +120,7 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
                 link={link}
                 assembly={assembly}
                 parts={parts}
+                pose={pose}
                 place={{ view, list }}
                 onPlace={goTo}
                 onOpen={open}
@@ -231,6 +234,8 @@ interface PublishedRobotProps {
     assembly: string | undefined;
     /** What to point out in it at first. */
     parts?: string[];
+    /** The pose it opens in. Its first one without. */
+    pose?: string;
     place: Place;
     onPlace: (place: Place) => void;
     onOpen: (file: string) => void;
@@ -240,7 +245,7 @@ interface PublishedRobotProps {
 }
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
-    const { design, link, assembly, parts, place, onPlace } = props;
+    const { design, link, assembly, parts, pose, place, onPlace } = props;
     const { onOpen, notice, onCompare } = props;
     const { id, documents, version } = design;
     const asked =
@@ -297,6 +302,7 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             report={reportQuery.data}
             documents={documents}
             pointedOut={parts}
+            posed={pose}
             place={place}
             onPlace={onPlace}
             opening={isFetching ? asked.file : undefined}

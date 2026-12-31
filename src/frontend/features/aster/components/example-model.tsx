@@ -67,6 +67,8 @@ interface ExampleModelProps {
     held?: string[];
     isHeldHidden?: boolean;
     view?: ViewId;
+    /** The pose it's in. Its first one without. */
+    pose?: string;
     /** What it plays. It holds still without. */
     moves?: string;
     /** Which side it's seen from. */
@@ -106,8 +108,8 @@ interface ModelProps extends ExampleModelProps {
 }
 
 function Model(props: ModelProps): ReactNode {
-    const { robot, parts, around: near, faint, view, moves, scene } = props;
-    const { held, isHeldHidden, rest = "hidden", from: side } = props;
+    const { robot, parts, around: near, faint, view, pose, scene } = props;
+    const { held, isHeldHidden, rest = "hidden", from: side, moves } = props;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
@@ -120,12 +122,25 @@ function Model(props: ModelProps): ReactNode {
             faint,
             held,
             view,
+            pose,
             moves,
             from: side
         };
         const close = focusOnExample(scene, example, colorOf);
         return showRest(scene, close, rest, colorOf);
-    }, [scene, parts, near, faint, held, view, moves, side, rest, colors]);
+    }, [
+        scene,
+        parts,
+        near,
+        faint,
+        held,
+        view,
+        pose,
+        moves,
+        side,
+        rest,
+        colors
+    ]);
     const { around, from, legend } = focus;
     const shown = useMemo(() => {
         if (!held || !isHeldHidden) return focus.shown;

@@ -398,7 +398,6 @@ function Example(props: ExampleProps): ReactNode {
     const [rest, setRest] = useState(() =>
         restAtFirst({ ...shown, around, faint, held: held?.parts })
     );
-    const isRobot = shown && !LESSON_IDS.includes(shown.robot);
     const isPartOfIt = !!shown?.parts?.length || !!shown?.view;
     const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
     const all: ArticleLink[] = [
@@ -406,6 +405,8 @@ function Example(props: ExampleProps): ReactNode {
         ...(thread ? [{ title: m.asterArticleThread(), url: thread }] : []),
         ...links
     ];
+    const robot =
+        shown && !LESSON_IDS.includes(shown.robot) ? shown : undefined;
     return (
         <VerdictFrame verdict={verdict}>
             {shown && (
@@ -425,23 +426,25 @@ function Example(props: ExampleProps): ReactNode {
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
-                {isRobot && (
+                {(robot || held) && (
                     <Group wrap="wrap">
-                        <Button
-                            variant="default"
-                            leftSection={<CubeIcon />}
-                            renderRoot={(others) => (
-                                <a
-                                    href={modelPath(shown.robot, shown)}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    {...others}
-                                />
-                            )}
-                        >
-                            {m.asterArticleViewOnRobot()}
-                        </Button>
-                        {isPartOfIt && (
+                        {robot && (
+                            <Button
+                                variant="default"
+                                leftSection={<CubeIcon />}
+                                renderRoot={(others) => (
+                                    <a
+                                        href={modelPath(robot.robot, robot)}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        {...others}
+                                    />
+                                )}
+                            >
+                                {m.asterArticleViewOnRobot()}
+                            </Button>
+                        )}
+                        {robot && isPartOfIt && (
                             <SegmentedControl
                                 value={rest}
                                 onChange={setRest}

@@ -19,7 +19,8 @@ const example = z
                 robot: line,
                 file: line.optional(),
                 parts: some(line).optional(),
-                view: z.enum(VIEW_IDS).optional()
+                view: z.enum(VIEW_IDS).optional(),
+                pose: line.optional()
             })
             .optional(),
         around: z.array(line).max(100).optional(),

@@ -267,6 +267,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "tube-length": "tubes",
     "tube-plug": "tubes",
     "uneven-pair": "symmetry",
+    "uneven-shaft": "symmetry",
     "uneven-sides": "symmetry",
     "upright-electronics": "electronics",
     "signal-light": "electronics",

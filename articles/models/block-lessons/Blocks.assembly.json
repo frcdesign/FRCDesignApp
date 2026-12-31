@@ -1,0 +1,14 @@
+{
+    "format": 1,
+    "name": "Blocks",
+    "units": "in",
+    "parts": {
+        "Coral Robot": {
+            "assembly": "Coral Robot.assembly.json"
+        },
+        "Box Outtake": {
+            "assembly": "Box Outtake.assembly.json",
+            "at": [80, 0, 0]
+        }
+    }
+}

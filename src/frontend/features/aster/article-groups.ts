@@ -7,6 +7,7 @@ import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { m } from "../../paraglide/messages";
 
 const GROUPS = [
+    "planning",
     "mechanisms",
     "drivetrain",
     "power",
@@ -19,12 +20,14 @@ const GROUPS = [
 type ArticleGroup = (typeof GROUPS)[number];
 
 const GROUP_OF: Record<TopicId, ArticleGroup> = {
+    architecture: "planning",
     "arm-pivot": "mechanisms",
     claw: "mechanisms",
     climber: "mechanisms",
     elevator: "mechanisms",
     indexer: "mechanisms",
     intake: "mechanisms",
+    "pivot-hubs": "mechanisms",
     shooter: "mechanisms",
     turret: "mechanisms",
     wheels: "mechanisms",
@@ -37,6 +40,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     gearbox: "power",
     "motor-mounting": "power",
     "bearing-retention": "power",
+    frames: "structure",
     organizing: "structure",
     plates: "structure",
     fits: "making",
@@ -45,6 +49,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     prints: "making",
     servicing: "making",
     "shaft-retention": "power",
+    shafts: "power",
     "tube-joints": "structure",
     electronics: "electronics",
     sensing: "electronics",
@@ -69,6 +74,8 @@ export function groupArticles<T extends { topic: ArticleId }>(
 
 export function groupName(group: ArticleGroup): string {
     switch (group) {
+        case "planning":
+            return m.asterArticlePlanning();
         case "mechanisms":
             return m.asterArticleMechanisms();
         case "drivetrain":
