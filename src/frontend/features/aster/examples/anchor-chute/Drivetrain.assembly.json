@@ -1,0 +1,120 @@
+{
+    "format": 1,
+    "name": "Drivetrain",
+    "units": "in",
+    "kind": "drivetrain",
+    "parts": {
+        "Front Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 18.375,
+            "at": [-9.1875, -13, 2.75],
+            "firstHole": 0.1875,
+            "mockup": true
+        },
+        "Back Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 18.375,
+            "at": [-9.1875, 13, 2.75],
+            "firstHole": 0.1875,
+            "mockup": true
+        },
+        "Left Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 18.375,
+            "at": [-13, -9.1875, 2.75],
+            "firstHole": 0.1875,
+            "mockup": true,
+            "xAxis": [0, 1, 0]
+        },
+        "Right Rail": {
+            "shape": "tube",
+            "stock": "WCP-1025",
+            "length": 18.375,
+            "at": [13, -9.1875, 2.75],
+            "firstHole": 0.1875,
+            "mockup": true,
+            "xAxis": [0, 1, 0]
+        },
+        "Front Left Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "B",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [-13, -13, 3.625],
+            "turn": -90,
+            "massLb": 8
+        },
+        "Front Right Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "A",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [13, -13, 3.625],
+            "turn": 0,
+            "massLb": 8
+        },
+        "Back Left Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "A",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [-13, 13, 3.625],
+            "turn": 180,
+            "massLb": 8
+        },
+        "Back Right Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "B",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in"
+            },
+            "at": [13, 13, 3.625],
+            "turn": 90,
+            "massLb": 8
+        },
+        "Front Cross Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "stock": "WCP-1025",
+            "length": 25,
+            "at": [-12.5, -4.5, 2.75]
+        },
+        "Back Cross Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "stock": "WCP-1025",
+            "length": 25,
+            "at": [-12.5, 4.5, 2.75]
+        },
+        "Battery": {
+            "partNumber": "ES17-12",
+            "at": [0.0, 1.5, 1.75]
+        }
+    }
+}

@@ -2088,7 +2088,12 @@ describe("an example", () => {
 
     beforeEach(() => {
         assets[EXAMPLES_PATH] = Response.json([
-            { id: "reefscape", name: "Reefscape robot", manifest },
+            {
+                id: "reefscape",
+                name: "Reefscape robot",
+                isMadeUp: true,
+                manifest
+            },
             {
                 id: "played",
                 name: "Played robot",
@@ -2106,6 +2111,7 @@ describe("an example", () => {
             await get("/designs/reefscape")
         ).json();
         expect(design.documents).toEqual(manifest.documents);
+        expect(design.isMadeUp).toBe(true);
         expect(design.manage).toBeUndefined();
         const deleted = await as("admin").request(
             "/api/designs/reefscape",

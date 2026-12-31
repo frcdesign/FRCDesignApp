@@ -1,0 +1,15 @@
+{
+    "format": 1,
+    "name": "Nose",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Flap": {
+            "shape": "box",
+            "size": [11.4, 8.0, 0.5],
+            "at": [0.0, 4.35, 0.0],
+            "massLb": 0.8,
+            "color": "#7a4fb0"
+        }
+    }
+}

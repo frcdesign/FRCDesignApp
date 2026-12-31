@@ -1,0 +1,18 @@
+{
+    "format": 1,
+    "name": "Chute",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Slide": {
+            "shape": "box",
+            "size": [13.0, 24.0, 0.5],
+            "at": [0.0, 25.8388, 42.1317],
+            "zAxis": [0.0, -0.7071, 0.7071],
+            "xAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true,
+            "material": "plywood",
+            "color": "#8a939c"
+        }
+    }
+}

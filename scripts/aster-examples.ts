@@ -39,6 +39,17 @@ const EXAMPLES = [
     }
 ];
 
+/** The block CAD that the page about Aster shows. */
+const MADE_UP = [
+    { id: "tunnel-runner", name: "Tunnel Runner block CAD" },
+    { id: "bridge-lift", name: "Bridge Lift block CAD" },
+    { id: "anchor-chute", name: "Anchor Chute block CAD" }
+].map((robot) => ({
+    ...robot,
+    file: `src/frontend/features/aster/examples/${robot.id}/Robot.assembly.json`,
+    isMadeUp: true as const
+}));
+
 /** Robots teams played with. Their pages show no checks. */
 const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
     id,
@@ -53,11 +64,14 @@ const folder = dirname(inPublic(exampleFilePath("")));
 
 const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
     ...EXAMPLES,
+    ...MADE_UP,
     ...LIBRARY
 ];
 
 async function build(id: string): Promise<DesignExample> {
-    const { name, file, record } = all.find((each) => each.id === id)!;
+    const { name, file, record, isMadeUp } = all.find(
+        (each) => each.id === id
+    )!;
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
     const loader = new Loader(await partLibrary(root, "examples"));
     if (record) checkImport(id, loader.load(join(root, file)));
@@ -69,7 +83,7 @@ async function build(id: string): Promise<DesignExample> {
         if (sources.has(hash)) continue;
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
-    return { id, name, record, manifest };
+    return { id, name, record, isMadeUp, manifest };
 }
 
 /** Parts that touch nothing mean an import left out what's between, and more for the checks to find means something moved. Visitors see no checks on these, so it stops here. */
