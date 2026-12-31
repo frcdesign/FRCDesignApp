@@ -450,13 +450,13 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         comments?.comments.find((comment) => comment.id === id);
     const wheelPins = useMemo(
         () =>
-            rigging?.cords.flatMap(({ id, wheels }) =>
-                wheels.map(({ part, at, color }, i) => ({
-                    key: `${id} ${i}`,
+            rigging?.cords.flatMap(({ wheels }) =>
+                wheels.map(({ number, part, at, color }) => ({
+                    key: `wheel ${number}`,
                     part,
                     at,
                     color,
-                    content: i + 1
+                    content: number
                 }))
             ),
         [rigging]

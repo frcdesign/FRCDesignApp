@@ -43,6 +43,8 @@ export interface Cord {
 }
 
 export interface CordWheel {
+    /** Counted on from one cord to the next, so that no two share one. */
+    number: number;
     /** Its part's id. */
     part: string;
     /** Where the cord goes around it, in its own axes and meters. */
@@ -101,6 +103,7 @@ export function riggingOf(
     };
     /** By what carries a wheel. */
     const colors = new Map<number | undefined, string>();
+    let count = 0;
     const cords = ropes.map(
         ({ id, place, run }, i): Cord => ({
             id,
@@ -119,6 +122,7 @@ export function riggingOf(
                     );
                 colors.set(mover, color);
                 return {
+                    number: ++count,
                     part: run.around[wheel],
                     at: pointFrom(
                         inverse(placeOf(run.around[wheel])),

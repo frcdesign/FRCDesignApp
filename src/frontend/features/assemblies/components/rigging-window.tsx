@@ -75,11 +75,9 @@ export function RiggingWindow(props: RiggingWindowProps): ReactNode {
                             <Text fz="sm" fw={FontWeight.SEMI_BOLD} c={color}>
                                 {labelOf(id)}
                             </Text>
-                            {wheels.map((wheel, i) => (
+                            {wheels.map((wheel) => (
                                 <UnstyledButton
-                                    // One part can be gone around twice
-                                    // eslint-disable-next-line react-x/no-array-index-key
-                                    key={i}
+                                    key={wheel.number}
                                     className={styles.wheel}
                                     onClick={() => onPick(wheel.part)}
                                 >
@@ -88,7 +86,7 @@ export function RiggingWindow(props: RiggingWindowProps): ReactNode {
                                         variant="filled"
                                         color={wheel.color}
                                     >
-                                        {i + 1}
+                                        {wheel.number}
                                     </Badge>
                                     <Text fz="sm" truncate>
                                         {wheel.carrier ??
