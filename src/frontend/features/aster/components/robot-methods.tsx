@@ -36,7 +36,7 @@ import {
     useArticlesQuery,
     useRobotMethodsQuery
 } from "../queries";
-import { builtByLabel } from "../record-values";
+import { robotTeamLine, seasonLine } from "../record-values";
 import { MethodCard } from "./method-card";
 
 interface RobotMethodsProps {
@@ -80,18 +80,12 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
     return (
         <Stack>
             <Group justify="space-between" wrap="wrap">
-                <Text c={StatusColor.DIMMED}>
-                    {[
-                        record.builtBy !== undefined &&
-                            m.asterBuiltByTeam({
-                                team: builtByLabel(team, record.builtBy)
-                            }),
-                        m.asterSeasonOf({ season: String(record.season) }),
-                        record.results
-                    ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                </Text>
+                <Stack gap={0}>
+                    <Text c={StatusColor.DIMMED}>
+                        {robotTeamLine(team, record)}
+                    </Text>
+                    <Text c={StatusColor.DIMMED}>{seasonLine(record)}</Text>
+                </Stack>
                 <Group gap="xs" wrap="wrap">
                     {cadUrl && (
                         <Button

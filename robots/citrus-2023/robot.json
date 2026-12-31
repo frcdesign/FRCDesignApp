@@ -1,11 +1,13 @@
 {
     "id": "citrus-2023",
-    "name": "Citrus Circuits' Tangerine Tumbler",
+    "name": "Tangerine Tumbler",
     "file": "Citrus 2023.assembly.json",
     "record": {
         "season": 2023,
         "builtBy": 1678,
-        "results": "Won the Galileo Division",
+        "builtByName": "Citrus Circuits",
+        "results": "Galileo Division winner",
+        "resultsUrl": "https://www.thebluealliance.com/team/1678/2023",
         "cadUrl": "https://1678.onshape.com/documents/9ba9c21c35a06156e891cb3f/w/dce427c99c4c237d6c20ed2c/e/5ad5e173df9a364f40c65ca7",
         "threadUrl": "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
     },

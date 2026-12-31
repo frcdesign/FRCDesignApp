@@ -1,11 +1,13 @@
 {
     "id": "2910-2025",
-    "name": "Jack in the Bot's Spectre",
+    "name": "Spectre",
     "file": "2910 2025.assembly.json",
     "record": {
         "season": 2025,
         "builtBy": 2910,
-        "results": "Won the Newton Division and the Championship",
+        "builtByName": "Jack in the Bot",
+        "results": "World champion",
+        "resultsUrl": "https://www.thebluealliance.com/event/2025cmptx",
         "cadUrl": "https://2910.onshape.com/documents/f33ab032b00dc4b711aa86a6/w/951c0955d38b370eab02b587/e/415a66cb7efdf4aba6199086",
         "threadUrl": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
     },

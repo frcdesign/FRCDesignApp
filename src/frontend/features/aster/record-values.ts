@@ -71,11 +71,31 @@ export function robotTeamLabel(
     return team && teamLabel(team);
 }
 
-/** The team that built another's robot, which plays in the same program: FRC's, on no team. */
-export function builtByLabel(
+/** Whose robot it is, under its name wherever it's introduced: "Citrus Circuits - 1678". */
+export function robotTeamLine(
     team: FirstTeam | undefined,
-    builtBy: number
-): string {
+    record: Pick<DesignRecord, "builtBy" | "builtByName"> | undefined
+): string | undefined {
+    const isOthers = record?.builtBy !== undefined;
+    const name = isOthers ? record.builtByName : team?.name;
+    const number = isOthers ? record.builtBy : team?.number;
+    return name && number !== undefined
+        ? m.asterTeamLine({ name, number: String(number) })
+        : robotTeamLabel(team, record);
+}
+
+/** When it played and the best it did, under its team. */
+export function seasonLine({
+    season,
+    results
+}: Pick<DesignRecord, "season" | "results">): string {
+    return results
+        ? m.asterSeasonLine({ season: String(season), result: results })
+        : m.asterSeasonOf({ season: String(season) });
+}
+
+/** The team that built another's robot, which plays in the same program: FRC's, on no team. */
+function builtByLabel(team: FirstTeam | undefined, builtBy: number): string {
     return `${team?.program ?? Program.FRC} ${builtBy}`;
 }
 

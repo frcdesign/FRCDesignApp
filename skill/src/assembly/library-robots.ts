@@ -14,6 +14,9 @@ export type LibraryRobot = Pick<ProvenMethod["robot"], "id" | "name"> & {
         builtBy: number;
         /** Where the team released it, on Chief Delphi. */
         threadUrl: string;
+        builtByName: string;
+        /** Where its results are shown. */
+        resultsUrl: string;
     };
     /** Its mechanisms, to open for what they're about. */
     models: (Pick<ProvenMethod, "topic" | "parts"> & { file: string })[];

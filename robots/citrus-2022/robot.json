@@ -1,11 +1,13 @@
 {
     "id": "citrus-2022",
-    "name": "Citrus Circuits' Margie",
+    "name": "Margie",
     "file": "Citrus 2022.assembly.json",
     "record": {
         "season": 2022,
         "builtBy": 1678,
-        "results": "Played on Einstein at the Championship",
+        "builtByName": "Citrus Circuits",
+        "results": "Hopper Division winner",
+        "resultsUrl": "https://www.thebluealliance.com/team/1678/2022",
         "cadUrl": "https://cad.onshape.com/documents/5171f477c0b2b518f0252641/w/cbf30882b3a7cbd588a0ad5a/e/a8d11c6d37daaefe163e2d01",
         "threadUrl": "https://www.chiefdelphi.com/t/citrus-circuits-2022-code-and-cad-release/412257"
     },

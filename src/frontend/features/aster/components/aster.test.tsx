@@ -199,6 +199,28 @@ describe("the robots listed", () => {
         expect(screen.getAllByText("Public")).toHaveLength(1);
         screen.getByText("New robot");
     });
+
+    it("introduces one that played by its team and its best result", () => {
+        const record = {
+            season: 2022,
+            builtBy: 1678,
+            builtByName: "Citrus Circuits",
+            results: "Hopper Division winner"
+        };
+        renderList({
+            mine: [],
+            examples: [],
+            library: [
+                robot("a", { record }),
+                robot("b", { record: { season: 2024 } })
+            ],
+            shared: []
+        });
+        screen.getByText("Citrus Circuits - 1678");
+        screen.getByText("2022 - Hopper Division winner");
+        screen.getByText("2024 season");
+        expect(screen.queryByText(/parts/)).toBeNull();
+    });
 });
 
 it("keeps to the robot's name and a menu in the navbar on a phone", async () => {
@@ -1359,7 +1381,8 @@ describe("proven methods", () => {
         renderLibrary(false);
         screen.getByText("Slots in both plates");
         screen.getByText("Easier to reach");
-        screen.getByText(/Lockdown · 2024 season/);
+        screen.getByText("Lockdown");
+        screen.getByText("2024 season");
         screen.getByText("In review");
         expect(screen.queryByText("Approve")).toBeNull();
     });
@@ -1417,7 +1440,7 @@ describe("proven methods", () => {
     it("aren't passed off as the words of a team whose CAD they're from", () => {
         renderLibrary(false, { ...method.robot, builtBy: 9999 });
         screen.getByText("Read from CAD");
-        screen.getByText(new RegExp(`${FIRST.program} 9999 · Lockdown`));
+        screen.getByText(`${FIRST.program} 9999`);
         screen.getByText("What it is");
         screen.getByText("What to weigh");
         expect(screen.queryByText("Why it worked")).toBeNull();
@@ -1526,7 +1549,9 @@ describe("proven methods", () => {
             <MethodLibrary topic="climber" onTopic={vi.fn()} />,
             queryClient
         );
-        screen.getByText(/FRC 1678 · Citrus Circuits' Margie/);
+        screen.getByText("Margie");
+        screen.getByText("Citrus Circuits - 1678");
+        screen.getByText("2022 - Hopper Division winner");
         screen.getByText("Open model");
         screen.getByText("The Blue Alliance");
         screen.getByText("Sign in to see other teams' methods");

@@ -28,7 +28,7 @@ import { useSignIn } from "../../accounts/use-sign-in";
 import { openAiSetup } from "../../agents/open-ai-setup";
 import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
-import { robotTeamLabel } from "../record-values";
+import { robotTeamLine } from "../record-values";
 import {
     openMethods,
     openProposals,
@@ -94,7 +94,7 @@ function RobotName(props: RobotProps): ReactNode {
                 <Text span inherit c={StatusColor.DIMMED}>
                     {" "}
                     {design.isExample
-                        ? (robotTeamLabel(design.team, design.record) ??
+                        ? (robotTeamLine(design.team, design.record) ??
                           m.asterExample())
                         : design.team && teamLabel(design.team)}
                 </Text>
