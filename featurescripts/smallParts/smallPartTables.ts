@@ -123,9 +123,10 @@ export const PARTS: Record<Type, Part> = {
         vendor: "LAI",
         name: "Continuous Belt Tensioner",
         builder: "buildBeltTensioner",
-        material: "ALUMINUM", // TODO: assumed
+        material: "ALUMINUM",
         color: "BLACK",
-        partNumber: "240333"
+        partNumber: "240333",
+        url: "https://lastanvil.com/products/continuous-belt-tensioner"
     },
     ROLLER_INSERT: {
         ...ZINC_STEEL,

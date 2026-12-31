@@ -125,10 +125,10 @@ const TAPPED_M3 = {
         "size" : "M3",
         "thread" : { "size" : "M3", "pitch" : "0.5 mm", "majorDiameter" : 3 * millimeter, "tapDrillDiameter" : 2.5 * millimeter }
     };
-const TAPPED_10_24 = {
+const POST_THREAD = {
         "holeDiameter" : 0.1495 * inch,
         "size" : "#10",
-        "thread" : { "size" : "#10", "pitch" : "24 tpi", "majorDiameter" : 0.19 * inch, "tapDrillDiameter" : 0.1495 * inch }
+        "thread" : { "size" : "#10", "pitch" : "32 tpi", "majorDiameter" : 0.19 * inch, "tapDrillDiameter" : 0.1495 * inch }
     };
 const TAPPED_5_16_18 = {
         "holeDiameter" : 0.257 * inch,
@@ -521,13 +521,13 @@ const buildBeltTensioner = function(context is Context, id is Id, appearance is 
                                         [33.5578, -6.5342, 35.6143, -4.5371],
                                         [19.4899, -11.2235]
                                     ]]),
-                        cylinder(Z_DIRECTION, post, TAPPED_10_24.holeDiameter / millimeter, -1, POST_TOP + 1)
+                        cylinder(Z_DIRECTION, post, POST_THREAD.holeDiameter / millimeter, -1, POST_TOP + 1)
                     ]
                 ], millimeter);
         return {
                 "holes" : [
                     { "at" : [[0, 0, THICKNESS]], "direction" : -Z_DIRECTION, "length" : THICKNESS, "spec" : mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : 2 * slotHalf * millimeter }) },
-                    { "at" : [[post[0], post[1], POST_TOP]], "direction" : -Z_DIRECTION, "length" : POST_TOP, "spec" : TAPPED_10_24, "set" : "post" }
+                    { "at" : [[post[0], post[1], POST_TOP]], "direction" : -Z_DIRECTION, "length" : POST_TOP, "spec" : POST_THREAD, "set" : "post" }
                 ],
                 "connectors" : { "post" : { "at" : [post[0], post[1], 9.525], "zAxis" : Z_DIRECTION } }
             };

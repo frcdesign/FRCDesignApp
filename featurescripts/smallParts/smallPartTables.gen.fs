@@ -95,7 +95,7 @@ export const SMALL_PARTS = {
         SmallPartType.CHAIN_BRACKET_RIGHT : { "builder" : "buildRightChainBracket", "material" : "ALUMINUM", "color" : "BLACK", "name" : "#25 Chain Attachment Bracket (Right)", "url" : "https://wcproducts.com/products/wcp-0583", "vendor" : "West Coast Products", "partNumber" : "WCP-0583-026" }
     },
     SmallPartVendor.LAI : {
-        SmallPartType.BELT_TENSIONER : { "builder" : "buildBeltTensioner", "material" : "ALUMINUM", "color" : "BLACK", "name" : "Continuous Belt Tensioner", "vendor" : "Last Anvil Innovations", "partNumber" : "240333" }
+        SmallPartType.BELT_TENSIONER : { "builder" : "buildBeltTensioner", "material" : "ALUMINUM", "color" : "BLACK", "name" : "Continuous Belt Tensioner", "url" : "https://lastanvil.com/products/continuous-belt-tensioner", "vendor" : "Last Anvil Innovations", "partNumber" : "240333" }
     },
     SmallPartVendor.MCMASTER : {
         SmallPartType.BUMPER_STUD : { "builder" : "buildBumperStud", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "name" : "Bumper Mounting Stud", "vendor" : "McMaster-Carr" },

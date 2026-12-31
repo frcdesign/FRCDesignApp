@@ -45,7 +45,7 @@ Each is sized from FRCDesignLib's CAD of it.
 | REV-41-1364 | 15 tooth servo gear, 0.75 module | Its servo's end | none |
 | WCP-0405-001, 002 | Ratchet gear and pawl | Its bore's middle | none |
 | WCP-0583-025, 026 | #25 chain attachment bracket, left and right | Its middle bolt | 3 for #10 |
-| 240333 | LAI's continuous belt tensioner | The hole it turns on | 1 for #10, and a #10-24 in `post` |
+| 240333 | LAI's continuous belt tensioner | The hole it turns on | 1 for #10, and a #10-32 in `post` |
 | am-4594 | Tube roller insert, hex end | Where its flange meets the tube | A #10-32 across it, and a 5/16-18 in `shaft` |
 | none | Bumper mounting stud and nut, 1/4 in | Its base | none |
 | none | Zip tie, closed | Its loop's middle | none |
@@ -56,13 +56,14 @@ What turns has its axis on Z. A servo has a `mount` connector on its tabs, an ad
 ## Issues found
 
 - Not yet tried in Onshape: none of it has regenerated there.
-- **Materials assumed:** the programmable servo's case, WCP's ratchet and pawl and its chain brackets, and LAI's belt tensioner. The servos weigh what
-  their pages say, so only their material's name is a guess. The double arm, horn and adapters are as REV's pages give.
+- **Materials assumed:** the programmable servo's case, and WCP's ratchet, pawl and chain brackets. The servos weigh what
+  their pages say, so only their material's name is a guess. REV's parts and LAI's tensioner are as their pages give.
 - AndyMark's six servos are alike outside, as the CAD is one for all of them.
 - WCP's chain brackets come only in its GreyT Elevator kit, WCP-0583. The left one is sized from FRCDesignLib's CAD, and the
   right is its mirror image. FRCDesignLib numbers them the other way round from WCP's kit list, which is followed here.
 - SWYFT sells its Nano Servo with no part number, and McMaster-Carr's stud and nut have none in FRCDesignLib.
-- The threads of the belt tensioner's post and the roller insert's cross hole are taken from their drills' sizes.
+- The belt tensioner's page asks for #10-32 screws, which its post is taken as tapped for, though its CAD's hole is a #10-24's
+  drill, 0.1495 in. The roller insert's cross hole's thread is taken from its drill's size.
 - Teeth in a servo spline's bore aren't cut: it's a plain hole. The gear's teeth are a standard involute's.
 - The zip tie has one size, FRCDesignLib's.
 - **Left out:** REV-21-2892, the 1/2 in hex servo shaft, and AndyMark's idle end insert, am-4593, whose CAD isn't at hand; and
