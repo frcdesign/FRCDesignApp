@@ -112,7 +112,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "belts-and-chain": beltsAndChain as Article,
     gearbox: gearbox as Article,
     intake: intake as Article,
-    wheels,
+    wheels: wheels as Article,
     manufacturing,
     plates: plates as Article,
     prints,

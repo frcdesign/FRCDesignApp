@@ -223,6 +223,10 @@ beforeEach(async () => {
     });
 });
 
+afterEach(() => {
+    for (const path of Object.keys(assets)) delete assets[path];
+});
+
 describe("a robot", () => {
     it("is only made by someone on the team it's for", async () => {
         const response = await as("outsider").request(
@@ -2117,10 +2121,6 @@ describe("proposals", () => {
 });
 
 describe("an example", () => {
-    afterEach(() => {
-        for (const path of Object.keys(assets)) delete assets[path];
-    });
-
     const manifest: DesignManifest = {
         documents: [
             {
@@ -2425,6 +2425,59 @@ describe("a team's own article", () => {
         const response = await as(userId).request("/api/articles", {}, env);
         return response.json<ArticlesOut>();
     };
+
+    it("has the picture of the robot it shows, but not of another team's", async () => {
+        const manifest = {
+            documents: [],
+            picture: "c".repeat(64),
+            parts: 3,
+            massGrams: 100,
+            isMassPartial: false,
+            units: "in"
+        };
+        assets[EXAMPLES_PATH] = Response.json([
+            { id: "reefscape", name: "Reefscape robot", manifest }
+        ]);
+        const { id: ours, uploadKey } = await create();
+        const { picture } = await publish(uploadKey);
+        const showing = (robot: string) =>
+            JSON.stringify({
+                title: robot,
+                intro: "What we do",
+                sections: [
+                    {
+                        id: "layout",
+                        title: "Layout",
+                        text: ["Words"],
+                        examples: [
+                            { title: "All", text: "Of it", model: { robot } }
+                        ]
+                    }
+                ],
+                links: []
+            });
+        const picturesOf = async (userId: string, teamId?: string) => {
+            for (const robot of ["reefscape", ours]) {
+                const added = await post(userId, "/articles", {
+                    teamId,
+                    content: showing(robot)
+                });
+                expect(added.status).toBe(200);
+            }
+            const { mine }: ArticlesOut = await (
+                await as(userId).request("/api/articles", {}, env)
+            ).json();
+            return Object.fromEntries(
+                mine!.map(({ title, picture }) => [title, picture])
+            );
+        };
+        const example = `/api/designs/reefscape/picture/${manifest.picture}`;
+        expect(await picturesOf("maker", TEAM)).toEqual({
+            reefscape: example,
+            [ours]: `/api/designs/${ours}/picture/${picture}`
+        });
+        expect(await picturesOf("outsider")).toEqual({ reefscape: example });
+    });
 
     it("is seen only by the team, wherever articles are read", async () => {
         const id = await add();

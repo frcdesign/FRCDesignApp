@@ -419,6 +419,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         guidance = [],
         accepted = [],
         off,
+        blockCad,
         guides
     } = report ?? {};
     const picked = parts.filter((part) => selected.has(part.id));
@@ -1111,6 +1112,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                         severity !==
                                                         "consideration"
                                                 )}
+                                                blockCad={blockCad}
                                                 guides={guides}
                                                 appUrl={appUrl}
                                                 empty={m.assemblyViewerNoProblems()}
@@ -1135,6 +1137,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                         "consideration"
                                                 )}
                                                 off={off}
+                                                blockCad={blockCad}
                                                 guides={guides}
                                                 appUrl={appUrl}
                                                 empty={m.assemblyViewerNoGuidance()}

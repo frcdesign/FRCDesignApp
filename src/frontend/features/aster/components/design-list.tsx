@@ -4,7 +4,6 @@ import {
     Button,
     Card,
     Group,
-    Image,
     SimpleGrid,
     Stack,
     Text,
@@ -13,7 +12,10 @@ import {
 import { BookOpenIcon, PlusIcon, RobotIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-import type { DesignSummary } from "@backend/features/aster/contract";
+import {
+    designPicturePath,
+    type DesignSummary
+} from "@backend/features/aster/contract";
 import {
     PageError,
     PageLoading,
@@ -23,7 +25,6 @@ import { useIsNarrow } from "../../../lib/layout";
 import {
     FontWeight,
     IconSize,
-    RENDER_BACKGROUND,
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -33,8 +34,9 @@ import { openCreateTeam } from "../../teams/open-create-team";
 import { useTeamContextQuery } from "../../teams/queries";
 import { ARTICLES_URL } from "../navigation";
 import { openNewRobot } from "../open-modals";
-import { pictureUrl, useDesignsQuery } from "../queries";
+import { useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
+import { CardPicture } from "./card-picture";
 import { SignInNotice } from "./sign-in-notice";
 
 const PICTURE_HEIGHT = 200;
@@ -200,16 +202,14 @@ function DesignCard(props: DesignCardProps): ReactNode {
                 />
             )}
         >
-            {published && (
-                <Card.Section bg={RENDER_BACKGROUND}>
-                    <Image
-                        src={pictureUrl(id, published.picture)}
-                        h={PICTURE_HEIGHT}
-                        fit="contain"
-                    />
-                </Card.Section>
-            )}
-            <Group justify="space-between" wrap="nowrap" mt={published && "md"}>
+            <Card.Section>
+                <CardPicture
+                    src={published && designPicturePath(id, published.picture)}
+                    height={PICTURE_HEIGHT}
+                    icon={RobotIcon}
+                />
+            </Card.Section>
+            <Group justify="space-between" wrap="nowrap" mt="md">
                 <Text fw={FontWeight.SEMI_BOLD} size="md" truncate>
                     {name}
                 </Text>

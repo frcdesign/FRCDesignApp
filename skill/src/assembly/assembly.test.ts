@@ -5665,6 +5665,115 @@ describe("what drives something", () => {
     });
 });
 
+describe("block CAD", () => {
+    const box = (at: number[], more: object = {}) => ({
+        shape: "box",
+        size: [1, 1, 1],
+        massLb: 1,
+        at,
+        ...more
+    });
+    const block = { stage: "block" };
+    const saveAs = (name: string, parts: object, rest: object = {}) =>
+        save(
+            name,
+            JSON.stringify({ format: 1, name, units: "in", parts, ...rest })
+        );
+    const loose = { Block: box([0, 0, 0]), Bottom: plate({ at: [9, 0, 0] }) };
+
+    it("asks nothing of how it's held, and says that it hasn't", () => {
+        expect(found(loose)).toContain("loose-part Bottom");
+        const report = check(load(loose, block));
+        expect([...report.findings, ...report.guidance]).toEqual([]);
+        expect(report.blockCad).toEqual({ isWhole: true, others: [] });
+        expect(check(load(loose)).blockCad).toBeUndefined();
+    });
+
+    it("still finds what's in the way, too large or too heavy", () => {
+        const parts = {
+            Block: box([0, 0, 0]),
+            Other: box([0.5, 0, 0]),
+            Post: box([0, 9, 0], { size: [1, 1, 60], massLb: 200 })
+        };
+        const limits = { startHeight: 42, massLb: 115 };
+        const checks = found(parts, { ...block, kind: "robot", limits });
+        expect(checks).toContain("overlap Block Other");
+        expect(checks.join()).toMatch(/size/);
+        expect(checks.join()).toMatch(/mass/);
+        expect(checks.join()).not.toMatch(/electronics|battery|imu/);
+    });
+
+    it("finds what two mechanisms hit on the way, once", () => {
+        saveAs("arm.assembly.json", {
+            Tube: box([0, 0, 0]),
+            Tip: box([0, 0, 1])
+        });
+        const parts = {
+            Arm: {
+                assembly: "arm.assembly.json",
+                moves: { type: "slide", axis: "x" }
+            },
+            Post: box([4, 0, 0], { size: [1, 1, 3] })
+        };
+        const poses = { Out: { Arm: 8 } };
+        const { guidance } = check(load(parts, { ...block, poses }));
+        expect(guidance).toMatchObject([
+            {
+                check: "on-the-way",
+                message: "Arm and Post hit on the way to Out."
+            }
+        ]);
+        expect(check(load(parts, { poses })).guidance).toEqual([]);
+    });
+
+    it("checks all of a mechanism that has moved on, and none it's joined to", () => {
+        const arm = { assembly: "arm.assembly.json" };
+        const intake = { assembly: "intake.assembly.json", at: [0, 20, 0] };
+        saveAs("arm.assembly.json", loose, { stage: "detailed" });
+        const inner = saveAs("intake.assembly.json", loose);
+        const parts = { Arm: arm, Intake: intake };
+        const robot = load(parts, block);
+        const report = check(robot);
+        expect(report.findings.map(({ parts }) => parts)).toEqual([
+            ["Arm/Bottom"]
+        ]);
+        expect(report.blockCad).toEqual({ isWhole: true, others: ["Arm"] });
+        // By itself, it's at the stage of the robot it's in
+        expect(check(loader.load(inner)).findings).toEqual([]);
+        load(parts);
+        expect(check(loader.load(inner)).findings).toHaveLength(1);
+    });
+
+    it("says when nothing is left to design", () => {
+        expect(found({ Bottom: plate() }, block)).toEqual(["stage"]);
+    });
+
+    it("runs a team's own check only if it's for blocks", () => {
+        const checks = join(folder, "checks");
+        const write = (more: string) => {
+            mkdirSync(checks, { recursive: true });
+            save("frcdesign.json", '{ "format": 1 }');
+            save(
+                "checks/no-blocks.js",
+                `export default { api: 1, why: "Ours", ${more} check({ parts, report }) {
+                    report({ parts: [parts[0]], message: "Block is one." });
+                } };`
+            );
+        };
+        try {
+            write("");
+            expect(found({ Block: box([0, 0, 0]) }, block)).toEqual([]);
+            write("inBlocks: true,");
+            expect(found({ Block: box([0, 0, 0]) }, block)).toEqual([
+                "team/no-blocks Block"
+            ]);
+        } finally {
+            rmSync(checks, { recursive: true, force: true });
+            rmSync(join(folder, "frcdesign.json"), { force: true });
+        }
+    });
+});
+
 describe("what's hit on the way to a pose", () => {
     const block = (at: number[], more: object = {}) => ({
         shape: "box",
