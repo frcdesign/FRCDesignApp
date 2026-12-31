@@ -16,6 +16,8 @@ export function topicLabel(topic: FeedbackTopic): string {
             return m.feedbackTopicAutoAssembly();
         case FeedbackTopic.MASS_ANALYSIS:
             return m.feedbackTopicMassAnalysis();
+        case FeedbackTopic.ASTER:
+            return m.asterTitle();
         case FeedbackTopic.FRC_DESIGN_LIB:
             return m.feedbackTopicFrcDesignLib();
         case FeedbackTopic.MKCAD:
@@ -39,6 +41,8 @@ export function areaLabel(area: FeedbackArea): string {
             return m.feedbackAreaAutoAssembly();
         case FeedbackArea.MASS_ANALYSIS:
             return m.feedbackAreaMassAnalysis();
+        case FeedbackArea.ASTER:
+            return m.asterTitle();
         case FeedbackArea.FEATURESCRIPTS:
             return m.feedbackAreaFeatureScripts();
     }

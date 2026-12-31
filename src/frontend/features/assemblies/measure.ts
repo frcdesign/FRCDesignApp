@@ -16,32 +16,6 @@ const MOST_BEND = Math.PI / 5;
 /** The most pieces a circle's drawn in. */
 const MOST_PIECES = 500;
 
-/**
- * What someone means by a point on a part: the middle of a hole whose edge it's by, or else that edge's nearest corner or
- * point. `edges` are the part's, two points each, and `reach` is how close counts.
- */
-export function measuredAt(
-    point: Vec3,
-    edges: ArrayLike<number>,
-    reach: number
-): Vec3 {
-    const nearest = nearestPiece(point, edges, reach);
-    if (!nearest) return point;
-    const circle = circleOf(edges, nearest.piece);
-    if (circle) return circle.middle;
-    const corner = [
-        start(edges, nearest.piece),
-        end(edges, nearest.piece)
-    ].reduce((a, b) => (apart(point, b) < apart(point, a) ? b : a));
-    return apart(point, corner) <= reach ? corner : nearest.at;
-}
-
-/** How far apart two points are, and along each axis. */
-export function lengthsBetween(a: Vec3, b: Vec3) {
-    const [x, y, z] = sub(b, a).map(Math.abs);
-    return { straight: apart(a, b), x, y, z };
-}
-
 /** The piece of an edge that's closest to a point, within `reach`. */
 export function nearestPiece(
     point: Vec3,

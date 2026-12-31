@@ -1,9 +1,5 @@
 /** Separate so the component file exports only components, which React Refresh needs. */
-import {
-    ChatCircleTextIcon,
-    FlagIcon,
-    WarningIcon
-} from "@phosphor-icons/react";
+import { FlagIcon, MegaphoneIcon, WarningIcon } from "@phosphor-icons/react";
 import {
     FeedbackSource,
     FeedbackTopic,
@@ -14,6 +10,7 @@ import { type LibraryId } from "@backend/features/library/library-id";
 import { openAppModal } from "../../components/open-app-modal";
 import { AppTitle } from "../../components/app-title";
 import { IconSize } from "../../lib/style-constants";
+import { ASTER_URL } from "../aster/navigation";
 import { m } from "../../paraglide/messages";
 import {
     FeedbackForm,
@@ -23,15 +20,21 @@ import { type ReportedError } from "./diagnostics";
 
 const REPORT_MODAL_SIZE = 500;
 
-/** The form in settings: anything about the app or a library. */
-export function openFeedbackForm(
-    initialTopic = FeedbackTopic.FRC_DESIGN_LIB
-): void {
+function isOnAster(): boolean {
+    const { pathname } = window.location;
+    return pathname === ASTER_URL || pathname.startsWith(`${ASTER_URL}/`);
+}
+
+/** The navbar's form: about Aster on its pages, and anything about the app or a library elsewhere. */
+export function openFeedbackForm(): void {
+    const initialTopic = isOnAster()
+        ? FeedbackTopic.ASTER
+        : FeedbackTopic.FRC_DESIGN_LIB;
     openAppModal({
         title: (
             <AppTitle
                 title={m.feedbackFormTitle()}
-                icon={<ChatCircleTextIcon size={IconSize.MEDIUM} />}
+                icon={<MegaphoneIcon size={IconSize.MEDIUM} />}
             />
         ),
         size: REPORT_MODAL_SIZE,
@@ -92,7 +95,7 @@ export function openFeatureScriptReport(feature: FeatureScriptOut): void {
 }
 
 interface ErrorReportOptions {
-    /** @default FeedbackTopic.APP */
+    /** @default Aster on its pages, else the app */
     topic?: FeedbackTopic;
     /** The part the error was about, such as one that failed to insert. */
     part?: ReportedPartChoice;
@@ -103,7 +106,10 @@ export function openErrorReport(
     error: ReportedError,
     options: ErrorReportOptions = {}
 ): void {
-    const { topic = FeedbackTopic.APP, part } = options;
+    const { part } = options;
+    const topic =
+        options.topic ??
+        (isOnAster() ? FeedbackTopic.ASTER : FeedbackTopic.APP);
     openAppModal({
         title: (
             <AppTitle

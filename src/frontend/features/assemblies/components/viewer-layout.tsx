@@ -1,7 +1,13 @@
 import { Splitter } from "@mantine/core";
 import { type SplitterPaneSize, useLocalStorage } from "@mantine/hooks";
 import { CaretRightIcon, CaretUpIcon } from "@phosphor-icons/react";
-import { type ReactNode, useRef, useState } from "react";
+import {
+    type ReactNode,
+    type Ref,
+    useImperativeHandle,
+    useRef,
+    useState
+} from "react";
 import { useIsNarrow } from "../../../lib/layout";
 import styles from "./assembly-viewer.module.css";
 
@@ -12,14 +18,20 @@ const CLOSED_HANDLE_HEIGHT = 40;
 const DEFAULT_WIDTH = "24rem";
 const DEFAULT_HEIGHT = 45;
 
+export interface LayoutHandle {
+    /** Opens the list, if it's closed. */
+    openList: () => void;
+}
+
 interface ViewerLayoutProps {
+    ref?: Ref<LayoutHandle>;
     list: ReactNode;
     drawing: ReactNode;
 }
 
 /** The list on the drawing's left, or under it on a phone, sized by dragging what's between them. A click there opens it once it's closed. */
 export function ViewerLayout(props: ViewerLayoutProps): ReactNode {
-    const { list, drawing } = props;
+    const { list, drawing, ref } = props;
     const isNarrow = useIsNarrow();
     const [width, setWidth] = useLocalStorage<SplitterPaneSize>({
         key: "assembly-viewer-list-width",
@@ -64,11 +76,15 @@ export function ViewerLayout(props: ViewerLayoutProps): ReactNode {
         wasMovedRef.current = true;
         setChanging({ isNarrow, sizes });
     };
-    const open = () => {
-        if (!isClosed || wasMovedRef.current) return;
+    const openList = () => {
+        if (!isClosed) return;
         if (isNarrow) setHeight(openRef.current.height);
         else setWidth(openRef.current.width);
     };
+    const open = () => {
+        if (!wasMovedRef.current) openList();
+    };
+    useImperativeHandle(ref, () => ({ openList }));
 
     // By their keys, turning a phone moves them, rather than starting the drawing again
     const listPane = (

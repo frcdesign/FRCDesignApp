@@ -33,6 +33,7 @@ import {
 import { m } from "../../../paraglide/messages";
 import { tagName } from "../tag-name";
 import { commentTypeName } from "../comment-type-name";
+import { useHover } from "../hovering";
 import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
 import { CommentInput } from "./comment-input";
@@ -60,6 +61,7 @@ export function CommentsList(props: CommentsListProps): ReactNode {
     const { store, parts, active, isHighlighted, versions } = props;
     const { onShow, onShowParts, onMenu, menuItems } = props;
     const isPhone = useIsPhone();
+    const hover = useHover();
     const activeRef = useRef<HTMLDivElement>(null);
     // What opens under a comment, or one opened from its pin, can be past the list's end
     useEffect(() => {
@@ -142,6 +144,7 @@ export function CommentsList(props: CommentsListProps): ReactNode {
                                 isActive && isHighlighted ? undefined : comment
                             )
                         }
+                        {...hover(comment.parts)}
                     />
                 </ViewerMenu>
                 {isActive && (
@@ -365,6 +368,7 @@ interface PartNamesProps {
 /** What a comment is about, with what's no longer there marked. */
 function PartNames(props: PartNamesProps): ReactNode {
     const { names, parts, onShow } = props;
+    const hover = useHover();
     const gone = names.filter((name) => isGone(parts, name));
     const there = names.filter((name) => !gone.includes(name));
     const label = there.map(labelOf).join(", ");
@@ -376,6 +380,7 @@ function PartNames(props: PartNamesProps): ReactNode {
                     inherit
                     ta="start"
                     onClick={() => onShow(there)}
+                    {...hover(there)}
                 >
                     {label}
                 </Anchor>

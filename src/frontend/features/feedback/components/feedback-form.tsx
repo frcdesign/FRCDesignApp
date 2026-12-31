@@ -84,7 +84,8 @@ export function FeedbackForm(props: FeedbackFormProps): ReactNode {
         (area === FeedbackArea.FEATURESCRIPTS
             ? pickedFeatureScriptId
             : undefined);
-    const picksAbout = !part && !featureScript;
+    const isAster = props.initialTopic === FeedbackTopic.ASTER;
+    const picksAbout = !part && !featureScript && !isAster;
     const categories = feedbackCategories(topic, source);
     const [chosenCategory, setChosenCategory] = useState(categories[0]);
     // A topic change can leave the chosen category behind.
@@ -157,6 +158,10 @@ export function FeedbackForm(props: FeedbackFormProps): ReactNode {
                         text={m.feedbackIncludesError({ error: error.shown })}
                     />
                 )}
+                {topic === FeedbackTopic.ASTER &&
+                    source === FeedbackSource.GENERAL && (
+                        <Callout text={m.feedbackAsterCallout()} />
+                    )}
                 {picksAbout && (
                     <Select
                         label={m.feedbackTopicLabel()}

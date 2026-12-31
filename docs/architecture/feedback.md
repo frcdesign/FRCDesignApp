@@ -47,6 +47,9 @@ who they are beyond what they typed, nor anything about their own documents.
 - **Every utility tab is a topic.** Each is its own area of the form, so a
   report says which tab it is about. The Version Manager's and Auto
   Assembly's run errors report under their topic.
+- **On Aster's pages, always about Aster.** The form there doesn't ask, and says
+  that a comment on a robot goes elsewhere, since people mix the two up. Errors
+  there report under Aster too.
 - **`/feedback` in the app, behind a redirect.** feedback.frcdesign.org is a
   Cloudflare redirect rule to app.frcdesign.org/feedback, so the page is the
   same form and Worker as the panel's, with nothing to deploy apart.

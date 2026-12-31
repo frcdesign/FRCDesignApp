@@ -7,6 +7,7 @@ import {
     CursorClickIcon,
     EyeIcon,
     EyeSlashIcon,
+    ListMagnifyingGlassIcon,
     MagnifyingGlassPlusIcon,
     SelectionForegroundIcon,
     SelectionSlashIcon
@@ -21,6 +22,7 @@ import type {
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { partsInside } from "../assemblies-around";
+import { useHover } from "../hovering";
 import { SubAssemblyIcon } from "./sub-assembly-icon";
 
 interface PartMenuItemsProps {
@@ -34,6 +36,8 @@ interface PartMenuItemsProps {
     onHide: (ids: string[], isHidden: boolean) => void;
     onIsolate: (ids: string[]) => void;
     onZoom: () => void;
+    /** Opens what they're in, in the instance list. None from the list itself. */
+    onReveal?: (ids: string[]) => void;
     /** None where comments can't be kept. */
     onComment?: () => void;
 }
@@ -41,7 +45,7 @@ interface PartMenuItemsProps {
 /** What can be done with the parts that are picked, and with each assembly around them. */
 export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
     const { parts, picked, hidden, assemblies, onSelect } = props;
-    const { onHide, onIsolate, onZoom, onComment } = props;
+    const { onHide, onIsolate, onZoom, onReveal, onComment } = props;
     const [openId, setOpenId] = useState<string>();
     const ids = [...picked];
     const around = assemblies
@@ -65,11 +69,13 @@ export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
             >
                 {m.assemblyViewerZoomToSelection()}
             </Menu.Item>
+            {onReveal && <RevealItem ids={ids} onReveal={onReveal} />}
             {onComment && <CommentItem onComment={onComment} />}
             {around.length > 0 && <Menu.Divider />}
             {around.map(({ id, inside }) => (
                 <AssemblyMenu
                     key={id}
+                    id={id}
                     label={labelOf(id)}
                     ids={inside}
                     isOpen={id === openId}
@@ -78,6 +84,7 @@ export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
                     onSelect={onSelect}
                     onHide={onHide}
                     onIsolate={onIsolate}
+                    onReveal={onReveal}
                 />
             ))}
         </>
@@ -86,8 +93,9 @@ export function PartMenuItems(props: PartMenuItemsProps): ReactNode {
 
 interface AssemblyMenuProps extends Pick<
     PartMenuItemsProps,
-    "hidden" | "onSelect" | "onHide" | "onIsolate"
+    "hidden" | "onSelect" | "onHide" | "onIsolate" | "onReveal"
 > {
+    id: string;
     label: string;
     ids: string[];
     isOpen: boolean;
@@ -96,8 +104,10 @@ interface AssemblyMenuProps extends Pick<
 
 /** What can be done with a whole assembly. */
 function AssemblyMenu(props: AssemblyMenuProps): ReactNode {
-    const { label, ids, isOpen, onOpen } = props;
-    const { hidden, onSelect, onHide, onIsolate } = props;
+    const { id, label, ids, isOpen, onOpen } = props;
+    const { hidden, onSelect, onHide, onIsolate, onReveal } = props;
+    const hover = useHover();
+    const hoverProps = hover([id]);
     const isMouseRef = useRef(true);
     // Mantine closes it when a mouse leaves, which it takes a lifted finger for
     const change = (isOpen: boolean) => {
@@ -108,15 +118,17 @@ function AssemblyMenu(props: AssemblyMenuProps): ReactNode {
             <Menu.Sub.Target>
                 <Menu.Sub.Item
                     leftSection={<SubAssemblyIcon size={IconSize.SMALL} />}
-                    onPointerEnter={({ pointerType }) =>
-                        (isMouseRef.current = pointerType === "mouse")
-                    }
+                    {...hoverProps}
+                    onPointerEnter={(event) => {
+                        isMouseRef.current = event.pointerType === "mouse";
+                        hoverProps.onPointerEnter(event);
+                    }}
                     onClick={() => onOpen(true)}
                 >
                     {label}
                 </Menu.Sub.Item>
             </Menu.Sub.Target>
-            <Menu.Sub.Dropdown>
+            <Menu.Sub.Dropdown {...hoverProps}>
                 <IsolateItem ids={ids} onIsolate={onIsolate} />
                 <HideItem ids={ids} hidden={hidden} onHide={onHide} />
                 <Menu.Item
@@ -125,6 +137,7 @@ function AssemblyMenu(props: AssemblyMenuProps): ReactNode {
                 >
                     {m.assemblyViewerSelect()}
                 </Menu.Item>
+                {onReveal && <RevealItem ids={ids} onReveal={onReveal} />}
             </Menu.Sub.Dropdown>
         </Menu.Sub>
     );
@@ -161,6 +174,23 @@ function IsolateItem(props: IsolateItemProps): ReactNode {
             onClick={() => onIsolate(ids)}
         >
             {m.assemblyViewerIsolate()}
+        </Menu.Item>
+    );
+}
+
+interface RevealItemProps {
+    ids: string[];
+    onReveal: (ids: string[]) => void;
+}
+
+function RevealItem(props: RevealItemProps): ReactNode {
+    const { ids, onReveal } = props;
+    return (
+        <Menu.Item
+            leftSection={<ListMagnifyingGlassIcon size={IconSize.SMALL} />}
+            onClick={() => onReveal(ids)}
+        >
+            {m.assemblyViewerReveal()}
         </Menu.Item>
     );
 }

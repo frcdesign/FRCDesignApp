@@ -1312,6 +1312,28 @@
         0.34646456
       ]
     },
+    "Hex Insert 9": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        0.7505,
+        -4.42731,
+        4.91563
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
+      ]
+    },
     "Hex Spacer 4": {
       "part": "shaftSpacers/spacer",
       "choices": {
@@ -2332,6 +2354,28 @@
         0
       ]
     },
+    "Hex Insert 10": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -6.4375,
+        -6.67636,
+        4.61797
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
+      ]
+    },
     "Right 2in Flex Wheel 14": {
       "part": "wheels/wheel",
       "choices": {
@@ -2531,6 +2575,28 @@
         1,
         0,
         0
+      ]
+    },
+    "Hex Insert 11": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -0.7505,
+        -4.42731,
+        4.91563
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
       ]
     },
     "Shaft Bearing 17": {
@@ -2932,6 +2998,28 @@
         1,
         0,
         0
+      ]
+    },
+    "Hex Insert 12": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        6.4375,
+        -6.50672,
+        4.15863
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
       ]
     },
     "Hex Spacer 9": {
@@ -6260,6 +6348,7 @@
       "Tape"
     ],
     "Left Center Gear Shaft": [
+      "Hex Insert 11",
       "Hex Spacer 11",
       "Hex Spacer 12",
       "Hex Spacer 3",
@@ -6271,6 +6360,7 @@
       "Shaft End Screw 8"
     ],
     "Right Center Gear Shaft": [
+      "Hex Insert 9",
       "Hex Spacer 13",
       "Hex Spacer 14",
       "Hex Spacer 8",
@@ -6296,6 +6386,7 @@
       "Shaft End Screw 9"
     ],
     "Left Centering Wheel Shaft 2": [
+      "Hex Insert 10",
       "Hex Insert 2",
       "Hex Spacer",
       "Hex Spacer 10",
@@ -6309,6 +6400,7 @@
       "Shaft End Screw 5"
     ],
     "Right Centering Wheel Shaft": [
+      "Hex Insert 12",
       "Hex Insert",
       "Hex Spacer 7",
       "Hex Spacer 9",
