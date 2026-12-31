@@ -45,7 +45,8 @@ const MOTOR_TURNS = {
         LibraryMotor.KRAKEN_X44 : 0 * degree,
         LibraryMotor.NEO_550 : 0 * degree,
         LibraryMotor.FALCON_500_V1_V2 : SCREW_ANGLE - 60 * degree,
-        LibraryMotor.FALCON_500_V3 : SCREW_ANGLE - 60 * degree
+        LibraryMotor.FALCON_500_V3 : SCREW_ANGLE - 60 * degree,
+        LibraryMotor.CIM : SCREW_ANGLE
     };
 const NEO_TURN = SCREW_ANGLE - 45 * degree;
 

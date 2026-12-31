@@ -114,6 +114,15 @@
           "vendor": "AndyMark",
           "partNumber": "am-3775a",
           "url": "https://andymark.com/products/andymark-775-redline-motor"
+        },
+        {
+          "values": {
+            "motor": "CIM"
+          },
+          "name": "CIM Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-0255",
+          "url": "https://andymark.com/products/2-5-in-cim-motor"
         }
       ]
     }
