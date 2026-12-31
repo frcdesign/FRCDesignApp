@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "name": "2910 2025",
+  "units": "in",
+  "kind": "robot",
+  "startingPose": "Starting",
+  "poses": {
+    "Starting": {
+      "Arm/Outer Stage": 46.7,
+      "Arm/Middle Stage": 0,
+      "Arm/Wrist": 0,
+      "Arm/Climber": 0,
+      "Kickstand": 74.8
+    },
+    "Ground Intake": {
+      "Arm/Outer Stage": 3,
+      "Arm/Middle Stage": 3,
+      "Arm/Wrist": 130,
+      "Arm/Climber": 0,
+      "Kickstand": 0
+    },
+    "Scoring High": {
+      "Arm/Outer Stage": 80,
+      "Arm/Middle Stage": 20.2,
+      "Arm/Wrist": 110,
+      "Arm/Climber": 0,
+      "Kickstand": 0
+    },
+    "Climbed": {
+      "Arm/Outer Stage": 0,
+      "Arm/Middle Stage": 1.7,
+      "Arm/Wrist": 0,
+      "Arm/Climber": 4,
+      "Kickstand": 0
+    }
+  },
+  "parts": {
+    "Drivetrain": {
+      "assembly": "Drivetrain.assembly.json"
+    },
+    "Bumpers": {
+      "assembly": "Bumpers.assembly.json"
+    },
+    "Pivot": {
+      "assembly": "Pivot.assembly.json"
+    },
+    "Kickstand": {
+      "assembly": "Kickstand.assembly.json",
+      "on": "Pivot",
+      "at": [
+        0,
+        4.2,
+        6.63
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "x",
+        "range": [
+          0,
+          90
+        ]
+      }
+    },
+    "Arm": {
+      "assembly": "Arm.assembly.json"
+    }
+  }
+}

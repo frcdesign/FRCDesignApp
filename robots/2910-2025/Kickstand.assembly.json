@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "name": "Kickstand",
+  "units": "in",
+  "parts": {
+    "Kickstand Bar": {
+      "step": "step/31-01-41.step",
+      "color": "#4d4a43",
+      "at": [
+        0,
+        -4.2,
+        -6.63
+      ]
+    },
+    "Right Kickstand Arm": {
+      "step": "step/31-01-40.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -7.48117,
+        2.34389
+      ],
+      "zAxis": [
+        0,
+        0.96592583,
+        0.25881905
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Kickstand Arm": {
+      "step": "step/31-01-40.step",
+      "color": "#eaeaea",
+      "at": [
+        -7.4375,
+        -7.48117,
+        2.34389
+      ],
+      "zAxis": [
+        0,
+        0.96592583,
+        0.25881905
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}
