@@ -98,6 +98,9 @@ Each holds all that's part of it:
 - **Only what joins two mechanisms**, such as wires, is in the robot's file.
 - **What moves on its own** is its own assembly, even when it sits on another mechanism: a hood is apart from its shooter.
 - **What the team makes more than one of** is one file used again, such as two climber arms.
+- **A part's name says what it is**, such as `Left Side Plate` or `48t Gear`, never `Part 21` or only a number. After an import,
+  rename those first. Say `Left`, `Right`, `Front`, `Back`, `Upper` or `Lower` where copies mirror each other, and number the rest.
+- **A long list goes in `folders`**, one for each shaft with all that's on it, then each drive, the frame, guards and electronics.
 
 Ask whether the team numbers its parts. If it does, follow that. If not, offer it: two digits for the mechanism and two for the part,
 so 0201 is the arm's first. `proven organizing` shows how a team that played on Einstein did both.

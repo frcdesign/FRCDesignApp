@@ -1,6 +1,7 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
 import type { Run } from "./file.ts";
+import type { Vec3 } from "./frames.ts";
 import type { Motion, Place } from "./motion.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 
@@ -20,6 +21,18 @@ export type PartCategory =
     /** Held by the robot, and not part of it. */
     | "game-piece";
 
+/** What a flat part of one thickness is, such as one cut from sheet. */
+export interface PlateShape {
+    /** In millimeters. */
+    thickness: number;
+    /** The way it faces, in the part's own axes. */
+    normal: Vec3;
+    /** Inside its outline, pockets and holes and all, in square millimeters. */
+    area: number;
+    /** How much of what's inside its outline is pockets and holes, from 0 to 1. */
+    cutAway: number;
+}
+
 export interface SceneModel {
     name: string;
     /** The same in every version for the same thing. Absent where an older command published it. */
@@ -29,6 +42,8 @@ export interface SceneModel {
     url?: string;
     material?: string;
     massGrams?: number;
+    /** Absent where it isn't one, is bought, or an older command published it. */
+    plate?: PlateShape;
     /** Two opposite corners of the box around it, in meters. */
     bounds: PageMesh["bounds"];
     /** Absent where it's in one of the scene's `packs`. */

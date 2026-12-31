@@ -4,31 +4,171 @@
   "units": "in",
   "kind": "drivetrain",
   "parts": {
-    "RSL Mount": {
-      "step": "step/RSL Mount.step",
-      "color": "#666b75"
+    "Bumpers": {
+      "assembly": "Drivetrain Bumpers.assembly.json"
     },
-    "Part 21": {
-      "step": "step/Part 21.step",
-      "color": "#e6e0cf"
+    "Singulator": {
+      "assembly": "Drivetrain Singulator.assembly.json"
     },
-    "1678 22 P 0706": {
-      "step": "step/1678-22-P-0706.step",
+    "Back Belly Pan": {
+      "step": "step/1678-22-P-0717.step",
+      "material": "polycarbonate"
+    },
+    "Back Rail": {
+      "step": "step/1678-22-P-0711.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        25,
+        0
+      ]
+    },
+    "Cross Tube": {
+      "step": "step/1678-22-P-0719.step",
       "color": "#adb3ba"
     },
-    "1678 22 P 0722": {
-      "step": "step/1678-22-P-0722.step",
-      "color": "#7f7f7f"
+    "Front Belly Pan": {
+      "step": "step/1678-22-P-0701-.09-6061-x1.step",
+      "color": "#adb3ba"
     },
-    "1678 22 P 0704 125 6061 X1": {
+    "Front Rail": {
+      "step": "step/1678-22-P-0711.step",
+      "color": "#adb3ba"
+    },
+    "Left Rail": {
+      "step": "step/1678-22-P-0711.step",
+      "color": "#adb3ba",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Lower Gusset": {
       "step": "step/1678-22-P-0704-.125-6061-x1.step",
       "color": "#adb3ba"
     },
-    "Belt": {
-      "step": "step/Belt.step",
-      "color": "#212124"
+    "Right Rail": {
+      "step": "step/1678-22-P-0711.step",
+      "color": "#adb3ba",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
     },
-    "Canivore 1 1": {
+    "Upper Gusset": {
+      "step": "step/1678-22-P-0705-.125-6061-x1.step",
+      "color": "#adb3ba"
+    },
+    "Back Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        -13,
+        13,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        13,
+        13,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Front Left Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        -13,
+        -13,
+        3.937
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Right Swerve": {
+      "part": "swerves/mk4i",
+      "choices": {
+        "driveMotor": "FALCON_500_V1_V2",
+        "steerMotor": "FALCON_500_V1_V2"
+      },
+      "at": [
+        13,
+        -13,
+        3.937
+      ]
+    },
+    "Battery": {
+      "part": "electronics/battery",
+      "choices": {},
+      "at": [
+        0,
+        -11.997401,
+        3.285
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "CANivore": {
       "part": "electronics/canivore",
       "choices": {},
       "at": [
@@ -47,15 +187,11 @@
         0
       ]
     },
-    "25 Chain": {
-      "step": "step/#25 Chain.step",
-      "color": "#8c9199"
-    },
-    "1678 22 P 0712": {
-      "step": "step/1678-22-P-0712.step",
+    "Electronics Plate": {
+      "step": "step/1678-22-P-0702-.09-6061-x1.step",
       "color": "#adb3ba"
     },
-    "Pigeon PCB": {
+    "Pigeon": {
       "part": "sensors/pigeon",
       "choices": {},
       "at": [
@@ -74,56 +210,45 @@
         0
       ]
     },
-    "1678 22 P 0705 125 6061 X1": {
-      "step": "step/1678-22-P-0705-.125-6061-x1.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0717": {
-      "step": "step/1678-22-P-0717.step",
-      "material": "polycarbonate"
-    },
-    "16t GT2 3mm Falcon Pulley": {
-      "part": "pulleys/pulley",
-      "choices": {
-        "vendor": "WCP",
-        "belt": "GT2_3MM",
-        "bore": "FALCON",
-        "width": "MM_9"
-      },
+    "Power Distribution Hub": {
+      "part": "electronics/powerDistributionHub",
+      "choices": {},
       "at": [
-        -7.466481,
-        -4.05578,
-        6.516922
+        1.74085,
+        7.187598,
+        3.75064
       ],
       "zAxis": [
         0,
         0,
-        1
+        -1
       ],
       "xAxis": [
-        -0.721111648,
-        -0.692818873,
+        -1,
+        0,
         0
       ]
     },
-    "Singulator Sheet Metal": {
-      "step": "step/Singulator Sheet Metal.step",
-      "color": "#adb3ba"
-    },
-    "1 8 LG 1 2 Hex Acetal Spacer": {
-      "part": "shaftSpacers/spacer",
-      "choices": {
-        "vendor": "WCP",
-        "bore": "HEX_1_2",
-        "width": "IN_1_8"
-      },
+    "Power Terminal Block": {
+      "part": "electronics/terminalBlock",
+      "choices": {},
       "at": [
-        -6.533216,
-        -6.532946,
-        6.1275
+        -8.583662,
+        3.213583,
+        3.749961
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
       ]
     },
-    "Simplified Roborio": {
+    "RoboRIO": {
       "part": "blockElectronics/blockElectronic",
       "choices": {
         "device": "ROBORIO"
@@ -144,1290 +269,60 @@
         0
       ]
     },
-    "Simplified 16 Amp AC DC 2x12 Position Terminal Block Distribution Module": {
-      "part": "electronics/terminalBlock",
+    "Signal Light": {
+      "part": "electronics/signalLight",
       "choices": {},
       "at": [
-        -8.583662,
-        3.213583,
-        3.749961
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
+        -8.395,
+        5.585,
+        5.84
       ]
     },
-    "Simplified PDH": {
-      "part": "electronics/powerDistributionHub",
-      "choices": {},
-      "at": [
-        1.74085,
-        7.187598,
-        3.75064
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
+    "Signal Light Mount": {
+      "step": "step/RSL Mount.step",
+      "color": "#666b75"
     },
-    "1678 22 P 0703 09 6061 X1": {
-      "step": "step/1678-22-P-0703-.09-6061-x1.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0714": {
-      "step": "step/1678-22-P-0714.step",
-      "color": "#adb3ba"
-    },
-    "Robot Signal Light": {
-      "step": "step/Robot Signal Light.step",
-      "color": "#4d4d4d"
-    },
-    "1678 22 P 0701 09 6061 X1": {
-      "step": "step/1678-22-P-0701-.09-6061-x1.step",
-      "color": "#adb3ba"
-    },
-    "Part 30": {
-      "step": "step/Part 30.step",
-      "color": "#adb3ba"
-    },
-    "Simplified Battery": {
-      "part": "electronics/battery",
-      "choices": {},
-      "at": [
-        0,
-        -11.997401,
-        3.285
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Part 22": {
-      "step": "step/Part 22.step",
-      "color": "#e6e0cf"
-    },
-    "1678 22 P 0719": {
-      "step": "step/1678-22-P-0719.step",
-      "color": "#adb3ba"
-    },
-    "217 5876 001 Rev3": {
-      "step": "step/217-5876-001 Rev3.step",
-      "color": "#4c4c4c"
-    },
-    "1678 22 P 0702 09 6061 X1": {
-      "step": "step/1678-22-P-0702-.09-6061-x1.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0723": {
+    "Left Side Guard": {
       "step": "step/1678-22-P-0723.step",
       "color": "#7f7f7f"
     },
-    "1678 22 P 0713": {
-      "step": "step/1678-22-P-0713.step",
-      "color": "#adb3ba"
-    },
-    "1 136 Gear Spacers": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.1363 in",
-        "color": "666b75"
-      },
-      "at": [
-        5.456758,
-        -5.7983,
-        4.678676
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "1 969 Omni Wheel Spacers": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.969 in",
-        "color": "666b75"
-      },
-      "at": [
-        6.533088,
-        -6.53269,
-        8.0965
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "1678 21o P 0211": {
-      "step": "step/1678-21o-P-0211.step",
-      "color": "#666b75",
-      "at": [
-        -0.26,
-        1.55719,
-        -6.61713
-      ],
-      "zAxis": [
-        0,
-        0.60006864,
-        0.79994852
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0716": {
-      "step": "step/1678-22-P-0716.step",
-      "color": "#7f7f7f",
-      "at": [
-        -2.04427,
-        3.04427,
-        11.88
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "Part 23": {
-      "step": "step/Part 23.step",
-      "color": "#adb3ba",
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "1678 22 P 0114": {
-      "step": "step/1678-22-P-0114.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0709": {
-      "step": "step/1678-22-P-0709.step",
-      "color": "#adb3ba",
-      "at": [
-        5.9125,
-        1.1025,
-        0
-      ]
-    },
-    "1 969 Omni Wheel Spacers 2": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.969 in",
-        "color": "666b75"
-      },
-      "at": [
-        6.533088,
-        -6.53269,
-        10.0655
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "26t 20dp Aluminum 1 2 Hex Bore Gear 217 5465": {
-      "part": "gears/gear",
-      "choices": {
-        "vendor": "WCP",
-        "pitch": "DP_20",
-        "bore": "HEX_1_2",
-        "teeth": "T26_ALUMINUM"
-      },
-      "at": [
-        5.4566,
-        -5.79854,
-        2.15803
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.81465848,
-        -0.579941,
-        0
-      ]
-    },
-    "1678 22 P 0711": {
-      "step": "step/1678-22-P-0711.step",
-      "color": "#adb3ba",
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "1 2 Hex Bore Plastic Versahub 217 4009": {
-      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
-      "color": "#404040",
-      "at": [
-        6.53293,
-        -6.53293,
-        10.128
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1 136 Gear Spacers 2": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.1363 in",
-        "color": "666b75"
-      },
-      "at": [
-        5.456758,
-        -5.79878,
-        4.678694
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.499997434,
-        0.866026885,
-        0
-      ]
-    },
-    "1678 22 P 0708": {
-      "step": "step/1678-22-P-0708.step",
-      "color": "#adb3ba",
-      "at": [
-        7.04375,
-        -3.165,
-        0
-      ]
-    },
-    "Part 23 2": {
-      "step": "step/Part 23.step",
-      "color": "#adb3ba",
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "1678 22 P 0709 2": {
-      "step": "step/1678-22-P-0709.step",
-      "color": "#adb3ba",
-      "at": [
-        7.6,
-        0,
-        0
-      ]
-    },
-    "Part 20": {
-      "step": "step/Part 20.step",
-      "color": "#e6e0cf",
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0716 2": {
-      "step": "step/1678-22-P-0716.step",
-      "color": "#7f7f7f",
-      "at": [
-        -2.04427,
-        4.77632,
-        11.88
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "1678 22 P 0711 2": {
-      "step": "step/1678-22-P-0711.step",
-      "color": "#adb3ba"
-    },
-    "1 136 Gear Spacers 3": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.1363 in",
-        "color": "666b75"
-      },
-      "at": [
-        6.533088,
-        -6.53269,
-        5.814996
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "1 136 Gear Spacers 4": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.1363 in",
-        "color": "666b75"
-      },
-      "at": [
-        5.456758,
-        -5.79878,
-        2.406064
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.499997434,
-        0.866026885,
-        0
-      ]
-    },
-    "Part 1": {
-      "step": "step/Part 1 2.step",
-      "color": "#9aa5af",
-      "at": [
-        -4.43996,
-        -2.51114,
-        7.31711
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.00594293,
-        -0.99998234
-      ]
-    },
-    "1 625 Omni Wheel Spacers": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.625 in",
-        "color": "666b75"
-      },
-      "at": [
-        -6.532772,
-        -6.53269,
-        10.065
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642": {
-      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
-      "color": "#404040",
-      "at": [
-        -6.53293,
-        -6.53293,
-        1.34625
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Part 19": {
-      "step": "step/Part 19.step",
-      "color": "#e6e0cf",
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0708 2": {
-      "step": "step/1678-22-P-0708.step",
-      "color": "#adb3ba",
-      "at": [
-        -1.6875,
-        -1.1025,
-        0
-      ]
-    },
-    "Part 19 2": {
-      "step": "step/Part 19.step",
-      "color": "#e6e0cf"
-    },
-    "1678 22 P 0708 3": {
-      "step": "step/1678-22-P-0708.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0711 3": {
-      "step": "step/1678-22-P-0711.step",
-      "color": "#adb3ba",
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "1 136 Gear Spacers 5": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.1363 in",
-        "color": "666b75"
-      },
-      "at": [
-        6.533088,
-        -6.53317,
-        3.542384
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.499997434,
-        0.866026885,
-        0
-      ]
-    },
-    "1678 22 P 0708 4": {
-      "step": "step/1678-22-P-0708.step",
-      "color": "#adb3ba",
-      "at": [
-        -2.81875,
-        -3.165,
-        0
-      ]
-    },
-    "0 5 Omni Wheel Spacers": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "0.5 in",
-        "color": "666b75"
-      },
-      "at": [
-        6.533088,
-        -6.53269,
-        12.0655
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "5 Hex ID 1 125 OD Flanged Bearing 217 2734": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "HEX",
-        "size": "IN_1_2"
-      },
-      "at": [
-        -6.53273,
-        -6.53327,
-        1.66025
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.49999395,
-        0.8660289,
-        0
-      ]
-    },
-    "1678 22 P 0710": {
-      "step": "step/1678-22-P-0710.step",
-      "color": "#adb3ba",
-      "at": [
-        13.06586,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0708 5": {
-      "step": "step/1678-22-P-0708.step",
-      "color": "#adb3ba",
-      "at": [
-        4.225,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0709 3": {
-      "step": "step/1678-22-P-0709.step",
-      "color": "#adb3ba",
-      "at": [
-        1.6875,
-        1.1025,
-        0
-      ]
-    },
-    "Part 24": {
-      "step": "step/Part 24 2.step",
-      "color": "#0b3767",
-      "at": [
-        0,
-        0,
-        7.5
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "Part 23 3": {
-      "step": "step/Part 23.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0114 2": {
-      "step": "step/1678-22-P-0114.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        -26.1875,
-        0
-      ]
-    },
-    "1678 22 P 0715": {
-      "step": "step/1678-22-P-0715.step",
-      "color": "#adb3ba",
-      "at": [
-        -26.1875,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0716 3": {
-      "step": "step/1678-22-P-0716.step",
-      "color": "#7f7f7f",
-      "at": [
-        -3.54427,
-        3.91029,
-        11.88
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "1678 22 P 0710 2": {
-      "step": "step/1678-22-P-0710.step",
-      "color": "#adb3ba",
-      "at": [
-        1.29132,
-        2.50706,
-        0
-      ]
-    },
-    "1678 22 P 0710 3": {
-      "step": "step/1678-22-P-0710.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        -16.21342,
-        7.565
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0715 2": {
-      "step": "step/1678-22-P-0715.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0710 4": {
-      "step": "step/1678-22-P-0710.step",
-      "color": "#adb3ba",
-      "at": [
-        14.03813,
-        2.10931,
-        0
-      ]
-    },
-    "5 Hex ID 1 125 OD Flanged Bearing 217 2734 2": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "HEX",
-        "size": "IN_1_2"
-      },
-      "at": [
-        6.53313,
-        -6.53259,
-        6.06475
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.49999395,
-        -0.8660289,
-        0
-      ]
-    },
-    "5 Hex ID 1 125 OD Flanged Bearing 217 2734 3": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "HEX",
-        "size": "IN_1_2"
-      },
-      "at": [
-        5.4568,
-        -5.7982,
-        6.06475
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.49999395,
-        -0.8660289,
-        0
-      ]
-    },
-    "1 2 Hex Bore Plastic Versahub 217 4009 2": {
-      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
-      "color": "#404040",
-      "at": [
-        -6.53293,
-        -6.53293,
-        10.1275
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Part 24 2": {
-      "step": "step/Part 24 2.step",
-      "color": "#0b3767"
-    },
-    "1 136 Gear Spacers 6": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.1363 in",
-        "color": "666b75"
-      },
-      "at": [
-        6.533088,
-        -6.53269,
-        3.542366
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "1 2 Hex Bore Plastic Versahub 217 4009 3": {
-      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
-      "color": "#404040",
-      "at": [
-        -6.53293,
-        -6.53293,
-        11.5025
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "5 Hex ID 1 125 OD Flanged Bearing 217 2734 4": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "HEX",
-        "size": "IN_1_2"
-      },
-      "at": [
-        6.53313,
-        -6.53327,
-        1.66025
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.49999395,
-        0.8660289,
-        0
-      ]
-    },
-    "Part 20 2": {
-      "step": "step/Part 20.step",
-      "color": "#e6e0cf"
-    },
-    "0 5 Omni Wheel Spacers 2": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "0.5 in",
-        "color": "666b75"
-      },
-      "at": [
-        -6.532772,
-        -6.53269,
-        12.065
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "5 Hex ID 1 125 OD Flanged Bearing 217 2734 5": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "HEX",
-        "size": "IN_1_2"
-      },
-      "at": [
-        5.4568,
-        -5.79888,
-        1.66025
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.49999395,
-        0.8660289,
-        0
-      ]
-    },
-    "4 Vexpro Omni Wheel V2 217 6194": {
-      "step": "step/4- Vexpro Omni Wheel V2 (217-6194).step",
-      "at": [
-        -6.53293,
-        -6.53293,
-        10.815
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1 625 Omni Wheel Spacers 2": {
-      "part": "customSpacers/customSpacer",
-      "choices": {
-        "boreType": "HEX_1_2_IN",
-        "fit": "NONE",
-        "outside": "0.75 in",
-        "length": "1.625 in",
-        "color": "666b75"
-      },
-      "at": [
-        -6.532772,
-        -6.53269,
-        8.44
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -0.499997434,
-        -0.866026885,
-        0
-      ]
-    },
-    "1678 22 P 0708 6": {
-      "step": "step/1678-22-P-0708.step",
-      "color": "#adb3ba",
-      "at": [
-        5.9125,
-        -1.1025,
-        0
-      ]
-    },
-    "Part 1 2": {
-      "step": "step/Part 1 2.step",
-      "color": "#9aa5af",
-      "at": [
-        4.43996,
-        -2.51114,
-        6.54295
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.00594293,
-        0.99998234
-      ]
-    },
-    "1678 22 P 0711 4": {
-      "step": "step/1678-22-P-0711.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        25,
-        0
-      ]
-    },
-    "Part 23 4": {
-      "step": "step/Part 23.step",
-      "color": "#adb3ba",
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 0709 4": {
-      "step": "step/1678-22-P-0709.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        -12.42,
-        9.655
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "4 Vexpro Omni Wheel V2 217 6194 2": {
-      "step": "step/4- Vexpro Omni Wheel V2 (217-6194).step",
-      "at": [
-        6.53293,
-        -6.53293,
-        10.8155
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 21o P 0211 2": {
-      "step": "step/1678-21o-P-0211.step",
-      "color": "#666b75",
-      "at": [
-        0.26,
-        1.55719,
-        20.47719
-      ],
-      "zAxis": [
-        0,
-        0.60006864,
-        -0.79994852
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642 2": {
-      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
-      "color": "#404040",
-      "at": [
-        5.4566,
-        -5.79854,
-        1.34625
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "26t 20dp Aluminum 1 2 Hex Bore Gear 217 5465 2": {
-      "part": "gears/gear",
-      "choices": {
-        "vendor": "WCP",
-        "pitch": "DP_20",
-        "bore": "HEX_1_2",
-        "teeth": "T26_ALUMINUM"
-      },
-      "at": [
-        6.53293,
-        -6.53293,
-        2.15803
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.81465848,
-        -0.579941,
-        0
-      ]
-    },
-    "1 2 Hex Bore Plastic Versahub 217 4009 4": {
-      "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
-      "color": "#404040",
-      "at": [
-        6.53293,
-        -6.53293,
-        11.503
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "5 Hex ID 1 125 OD Flanged Bearing 217 2734 6": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "HEX",
-        "size": "IN_1_2"
-      },
-      "at": [
-        -6.53273,
-        -6.53259,
-        6.06475
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -0.49999395,
-        -0.8660289,
-        0
-      ]
-    },
-    "Falcon 1": {
-      "part": "motors/falcon500V1V2",
-      "at": [
-        -7.4662,
-        -4.0559,
-        6.765
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "Back Right Swerve": {
-      "part": "swerves/mk4i",
-      "choices": {
-        "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
-      },
-      "at": [
-        13,
-        -13,
-        3.937
-      ]
-    },
-    "Front Left Swerve": {
-      "part": "swerves/mk4i",
-      "choices": {
-        "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
-      },
-      "at": [
-        -13,
-        13,
-        3.937
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "Front Right Swerve": {
-      "part": "swerves/mk4i",
-      "choices": {
-        "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
-      },
-      "at": [
-        13,
-        13,
-        3.937
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "Back Left Swerve": {
-      "part": "swerves/mk4i",
-      "choices": {
-        "driveMotor": "FALCON_500_V1_V2",
-        "steerMotor": "FALCON_500_V1_V2"
-      },
-      "at": [
-        -13,
-        -13,
-        3.937
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
+    "Right Side Guard": {
+      "step": "step/1678-22-P-0722.step",
+      "color": "#7f7f7f"
     }
+  },
+  "folders": {
+    "Frame": [
+      "Back Belly Pan",
+      "Back Rail",
+      "Cross Tube",
+      "Front Belly Pan",
+      "Front Rail",
+      "Left Rail",
+      "Lower Gusset",
+      "Right Rail",
+      "Upper Gusset"
+    ],
+    "Swerves": [
+      "Back Left Swerve",
+      "Back Right Swerve",
+      "Front Left Swerve",
+      "Front Right Swerve"
+    ],
+    "Electronics": [
+      "Battery",
+      "CANivore",
+      "Electronics Plate",
+      "Pigeon",
+      "Power Distribution Hub",
+      "Power Terminal Block",
+      "RoboRIO",
+      "Signal Light",
+      "Signal Light Mount"
+    ],
+    "Side Guards": [
+      "Left Side Guard",
+      "Right Side Guard"
+    ]
   }
 }

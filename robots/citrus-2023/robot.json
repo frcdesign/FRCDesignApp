@@ -17,11 +17,11 @@
             "topic": "electronics",
             "file": "Drivetrain.assembly.json",
             "parts": [
-                "Simplified Roborio",
-                "Simplified PDH",
-                "Simplified Battery",
-                "Simplified Main Breaker",
-                "Simplified 16 Amp AC DC 2x12 Position Terminal Block Distribution Module"
+                "RoboRIO",
+                "Power Distribution Hub",
+                "Battery",
+                "Main Breaker",
+                "Power Terminal Block"
             ]
         },
         {
@@ -50,12 +50,12 @@
             "change": "Nothing takes up slack as the chain wears, and slop here moves the whole arm. The plates have to be cut accurately. Slots cost little if you have the room.",
             "file": "Arm.assembly.json",
             "parts": [
-                "Base/Chain Mockup",
-                "Base/Chain Mockup 2",
-                "Base/12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662",
-                "Base/12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662 2",
-                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645",
-                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645 2"
+                "Base/Left Arm Chain",
+                "Base/Right Arm Chain",
+                "Base/Right 12t Sprocket",
+                "Base/Left 12t Sprocket",
+                "Outer Stage/Left 54t Sprocket",
+                "Outer Stage/Right 54t Sprocket"
             ],
             "picture": "arm-chain-with-no-tensioner-spaced.jpg"
         },
@@ -76,11 +76,11 @@
             "change": "Whatever extends the arm has to carry the motor, and its wires have to follow it. A long chain has more slop than gears at the joint.",
             "file": "Arm.assembly.json",
             "parts": [
-                "Inner Stage/Simplified Falcon 500 Motor 217 6515",
-                "Inner Stage/10T 12T Center Distance 20DP Steel Falcon Pinion 217 6917",
-                "Inner Stage/72t 20dp Aluminum 1 2 Hex Bore Gear 217 3576",
-                "Inner Stage/24T 25 Hub Sprocket 1 2 Hex REV 21 2017",
-                "Wrist/48t Plate 25 Chain Sprocket 217 2634"
+                "Inner Stage/Wrist Motor",
+                "Inner Stage/10t Pinion",
+                "Inner Stage/72t Gear 2",
+                "Inner Stage/24t Sprocket",
+                "Wrist/48t Sprocket"
             ],
             "picture": "wrist-motor-at-the-far-end.jpg"
         },
@@ -92,14 +92,14 @@
             "change": "It's two of every part. One side is simpler if the arm is narrow, or a large tube carries the turn across.",
             "file": "Arm.assembly.json",
             "parts": [
-                "Base/Falcon 1",
-                "Base/Falcon 2",
-                "Base/30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705",
-                "Base/30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705 2",
-                "Base/64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122",
-                "Base/64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122 2",
-                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645",
-                "Outer Stage/54t Bearing Bore Plate 35 Chain Sprocket 217 2645 2"
+                "Base/Right Motor",
+                "Base/Left Motor",
+                "Base/Right 30t Gear",
+                "Base/Left 30t Gear",
+                "Base/Left 64t Gear",
+                "Base/Right 64t Gear",
+                "Outer Stage/Left 54t Sprocket",
+                "Outer Stage/Right 54t Sprocket"
             ],
             "picture": "arm-driven-at-both-sides-on.jpg"
         },
@@ -129,12 +129,11 @@
             "change": "The plugs can't be allowed to turn or slide in the tube, and the side plates have to hold the rollers' ends apart by themselves.\n\nThis isn't about the thin 1x1 and 2x1 aluminum tubes behind the rollers. Citrus is thought to have swapped them for carbon fiber on the robot it competed with, so don't copy them.",
             "file": "Wrist.assembly.json",
             "parts": [
-                "1678 23 P 1006",
-                "1678 23 P 1006 2",
-                "1678 23 P 1007",
-                "1678 23 P 1007 2",
-                "30T HTD Pulley 22mm Wide",
-                "30T HTD Pulley 22mm Wide 2"
+                "Inner Roller",
+                "Middle Roller",
+                "Outer Roller",
+                "30t Roller Pulley",
+                "30t Roller Pulley 2"
             ],
             "picture": "wide-rollers-that-turn-on-bearings.jpg"
         },
@@ -151,8 +150,8 @@
             "id": "parts-numbered-by-mechanism",
             "topic": "organizing",
             "title": "Part numbers that say which mechanism",
-            "works": "Each part Citrus makes is numbered with the team, the year, then four digits, such as 1678-23-P-0201. The first two digits are the mechanism: 01 is the drivetrain, 02 the arm, 10 the rollers at its end. P marks a part and B an assembly, so B-0200 holds the parts from 0201 on.\n\nBought parts keep the vendor's number.",
-            "change": "Check the numbers before parts are cut: this robot has one that starts with 1786, and one still called \"Part 2\".",
+            "works": "Each part Citrus makes is numbered with the team, the year, then four digits, such as 1678-23-P-0201. The first two digits are the mechanism: 01 is the drivetrain, 02 the arm, 10 the rollers at its end. P marks a part and B an assembly, so B-0200 holds the parts from 0201 on.\n\nBought parts keep the vendor's number.\n\nHere we've named each part for what it is, with Citrus's number beside it.",
+            "change": "Check the numbers before parts are cut: Citrus's CAD has one that starts with 1786, and one still called \"Part 2\".",
             "file": "Citrus 2023.assembly.json",
             "picture": "parts-numbered-by-mechanism.jpg"
         }
