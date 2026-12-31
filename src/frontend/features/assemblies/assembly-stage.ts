@@ -181,6 +181,8 @@ export interface Shown {
     tints?: ReadonlyMap<string, Tint>;
     /** What it goes through over and over, in place of staying in its pose. */
     playing?: Playing;
+    /** Where it could go, for all of that to be fitted before it plays. */
+    reaches?: readonly Moved[];
     /** Whether what its motors drive turns, over and over. What moves turns what drives it either way. */
     isRunning?: boolean;
     /** What the drawing is centered on, and so turns around, wherever all of it is fitted. The middle of what's fitted, without. */
@@ -981,7 +983,8 @@ export class AssemblyStage {
         const { mechanism, shown } = this;
         const centeredOn = shown?.centeredOn ?? new Set<string>();
         // Where it's going, when it's on its way to another pose, or everywhere it plays through
-        const positions = shown?.playing?.stops.map(
+        const stops = shown?.playing?.stops ?? shown?.reaches;
+        const positions = stops?.map(
             (amounts) => mechanism.moveTo(amounts).position
         ) ?? [this.goal];
         for (const placed of this.parts) {

@@ -25,6 +25,7 @@ import {
     ChatCircleIcon,
     ClockCounterClockwiseIcon,
     CornersOutIcon,
+    EyeIcon,
     RulerIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -186,7 +187,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { appUrl, isChecked = true, pointedOut, posed } = props;
     const { place = NOWHERE, onPlace } = props;
-    const { colors } = useMantineTheme();
+    const { colors, primaryColor } = useMantineTheme();
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
     const isTouchscreen = useIsTouchscreen();
@@ -223,7 +224,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const [hidden, setHidden] = useState<ReadonlySet<string>>(() =>
         focus ? hiddenBut(scene, focus.shown) : NONE
     );
-    const [isPlaying, setIsPlaying] = useState(focus !== undefined);
+    const [isPlaying, setIsPlaying] = useState(false);
     /** The one picked part that's played by itself, until it's let go of. */
     const [traveling, setTraveling] = useState<string>();
     const [isGhosted, setIsGhosted] = useState(selected.size > 0);
@@ -353,12 +354,15 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const moved = scene.motion && draggedTo;
     const running = useMemo(() => playRunning(scene), [scene]);
+    const amountsNow = useMemo(
+        () => moved ?? scene.motion?.poses[pose] ?? {},
+        [moved, scene, pose]
+    );
     /** What there is to play, whether or not it is. */
     const playback = useMemo(() => {
-        const amounts = moved ?? scene.motion?.poses[pose] ?? {};
-        if (traveling) return playTravel(scene, traveling, amounts);
-        return focus ? playFocus(scene, focus, amounts) : running;
-    }, [traveling, focus, running, scene, moved, pose]);
+        if (traveling) return playTravel(scene, traveling, amountsNow);
+        return focus ? playFocus(scene, focus, amountsNow) : running;
+    }, [traveling, focus, running, scene, amountsNow]);
     const playing = isPlaying ? playback : undefined;
     /** Whether its motors do, rather than one part or what a view shows. */
     const isRunning = isPlaying && !traveling && !focus;
@@ -397,7 +401,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             tints: focus?.tints,
             centeredOn: focus?.middle,
             isRunning,
-            playing
+            playing,
+            reaches: focus && playback?.stops
         }),
         [
             pose,
@@ -412,7 +417,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             taggedOn,
             focus,
             isRunning,
-            playing
+            playing,
+            playback
         ]
     );
     const { parts, units } = scene;
@@ -702,7 +708,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         );
         setChosenView(next);
         setMovement(nextMovement);
-        setIsPlaying(nextFocus !== undefined);
+        // One that plays goes on with another movement, but a view opens still
+        setIsPlaying(isPlaying && next !== undefined && next === chosenView);
         setTraveling(undefined);
         setDraggedTo(undefined);
         select([]);
@@ -725,8 +732,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     };
     const showView = (next: ViewId | undefined) => {
         openView(next);
-        // On a phone, a view opens on the drawing, and closing it leaves the rest to pick from
-        goTo({ view: next, list: next ? undefined : list });
+        // Plates are listed by their view alone
+        goTo({ view: next, list: next === "plates" ? undefined : list });
     };
     // A link to somewhere else in what's already open, or back
     const [asked, setAsked] = useState(place);
@@ -1240,7 +1247,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                     {(playback ||
                                         (!focus && canRun(scene))) && (
                                         <PlayBar
+                                            // Another's slider starts from where that is
+                                            key={`${only} ${focus?.moving?.movement.id}`}
                                             ref={playBarRef}
+                                            at={amountsNow}
                                             stops={playback?.stops}
                                             isPlaying={isPlaying}
                                             onPlay={(isOn) =>
@@ -1268,17 +1278,29 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                             }
                                         />
                                     )}
-                                    {hidden.size > 0 && (
-                                        <Button
-                                            // As tall as the icons beside it
-                                            size="compact-lg"
-                                            fz="sm"
-                                            flex="none"
-                                            onClick={showAll}
-                                        >
-                                            {m.assemblyViewerShowAll()}
-                                        </Button>
-                                    )}
+                                    {hidden.size > 0 &&
+                                        (isNarrow ? (
+                                            <ActionIcon
+                                                size="lg"
+                                                variant="filled"
+                                                color={primaryColor}
+                                                onClick={showAll}
+                                            >
+                                                <EyeIcon
+                                                    size={IconSize.MEDIUM}
+                                                />
+                                            </ActionIcon>
+                                        ) : (
+                                            <Button
+                                                // As tall as the icons beside it
+                                                size="compact-lg"
+                                                fz="sm"
+                                                flex="none"
+                                                onClick={showAll}
+                                            >
+                                                {m.assemblyViewerShowAll()}
+                                            </Button>
+                                        ))}
                                     {comments && !isCommenting && (
                                         <Tooltip
                                             label={m.assemblyViewerComment()}
@@ -1315,7 +1337,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                             </ActionIcon>
                                         </Tooltip>
                                     )}
-                                    {versions && (
+                                    {versions && !isNarrow && (
                                         <Tooltip
                                             label={m.assemblyViewerCompare()}
                                         >

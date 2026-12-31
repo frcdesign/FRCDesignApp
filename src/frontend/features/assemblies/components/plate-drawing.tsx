@@ -12,7 +12,7 @@ import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Packs, Shown } from "../assembly-stage";
-import { lookAtPlate, turnIn } from "../plate-look";
+import { lookAtPlate, plateAlone, turnIn } from "../plate-look";
 import type { ReviewedPlate } from "../use-plate-review";
 import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
@@ -46,17 +46,8 @@ export function PlateDrawing(props: PlateDrawingProps): ReactNode {
     const [mouse] = useMouseControls();
     const canvasRef = useRef<CanvasHandle>(null);
     const mergedRef = useMergedRef(ref, canvasRef);
-    /** The plate where it is on the robot, with nothing else. */
     const alone = useMemo(
-        (): AssemblyScene => ({
-            name: scene.name,
-            units: scene.units,
-            poses: [pose],
-            models: [plate.model],
-            parts: [{ ...part, model: 0, place: undefined }],
-            assemblies: [],
-            folders: []
-        }),
+        () => plateAlone(scene, plate, part, pose),
         [scene, pose, plate, part]
     );
     const shown = useMemo(

@@ -11,6 +11,14 @@
     padding-inline: 0.25rem var(--mantine-spacing-sm);
 }
 
+/* On a phone it takes what the buttons leave of their row. */
+@media (max-width: 700px) {
+    .bar {
+        flex-basis: 0;
+        min-width: 0;
+    }
+}
+
 .slider {
     flex: 1;
 }

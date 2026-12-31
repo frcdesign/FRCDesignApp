@@ -13,7 +13,11 @@ import {
     fromBase64,
     type PackedMesh
 } from "../../../../skill/src/assembly/mesh-pack.ts";
-import type { ScenePart } from "../../../../skill/src/assembly/scene.ts";
+import type {
+    AssemblyScene,
+    ScenePart
+} from "../../../../skill/src/assembly/scene.ts";
+import type { Plate } from "./plates";
 
 const UP: Vec3 = [0, 0, 1];
 /** The side of a robot that's looked at unless something says otherwise: its front, right and top. */
@@ -26,6 +30,24 @@ export function turnIn({ placed }: ScenePart, pose: string): Frame {
     const at = placed[pose] ?? Object.values(placed)[0]!;
     const [x, y, z] = [0, 3, 6].map((i) => at.slice(i, i + 3) as Vec3);
     return { origin: [0, 0, 0], x, y, z };
+}
+
+/** A plate where it is on the robot, with nothing else, so nothing there is to move or turn it. */
+export function plateAlone(
+    { name, units }: AssemblyScene,
+    { model }: Plate,
+    { id, entry, category, placed }: ScenePart,
+    pose: string
+): AssemblyScene {
+    return {
+        name,
+        units,
+        poses: [pose],
+        models: [model],
+        parts: [{ id, entry, category, placed, model: 0 }],
+        assemblies: [],
+        folders: []
+    };
 }
 
 /** Which way to look at a plate on the robot, square on: from its right, its front or above. */
