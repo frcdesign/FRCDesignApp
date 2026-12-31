@@ -1,5 +1,7 @@
 import {
+    ActionIcon,
     Anchor,
+    Button,
     Card,
     Group,
     List,
@@ -9,7 +11,8 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import type { ReactNode } from "react";
+import { ChatCircleIcon } from "@phosphor-icons/react";
+import { type ReactNode, useRef, useState } from "react";
 import { modelPath } from "@backend/features/aster/methods-contract";
 import {
     type Article,
@@ -18,8 +21,8 @@ import {
     type ArticleSection
 } from "../../../../../skill/src/assembly/articles.ts";
 import {
-    cadOf,
-    methodOf
+    methodOf,
+    recordOf
 } from "../../../../../skill/src/assembly/read-article.ts";
 import type { TopicId } from "../../../../../skill/src/assembly/topics.ts";
 import { AppLink } from "../../../components/app-link";
@@ -28,8 +31,15 @@ import { m } from "../../../paraglide/messages";
 import { ArticleText } from "../../assemblies/components/article-text";
 import { useNeedsIdentity } from "../../auth/access-level";
 import { useMethodsQuery } from "../queries";
+import { useArticleComments } from "../use-article-comments";
+import {
+    ArticleComments,
+    type ArticleQuote,
+    SelectionButton
+} from "./article-comments";
 import { ExampleModel } from "./example-model";
 import { MethodCard } from "./method-card";
+import styles from "./article-page.module.css";
 
 interface ArticlePageProps {
     topic: TopicId;
@@ -40,10 +50,38 @@ interface ArticlePageProps {
 export function ArticlePage(props: ArticlePageProps): ReactNode {
     const { topic, article } = props;
     const { title, intro, sections, links } = article;
-    return (
-        <Stack gap="xl">
+    const store = useArticleComments(topic);
+    const articleRef = useRef<HTMLDivElement>(null);
+    const [areCommentsOpen, setAreCommentsOpen] = useState(false);
+    const [draft, setDraft] = useState<ArticleQuote>();
+    const comment = (on: ArticleQuote) => {
+        setDraft(on);
+        setAreCommentsOpen(true);
+    };
+    const open =
+        store?.comments.filter(({ status }) => status === "open") ?? [];
+    const words = (
+        <Stack
+            gap="xl"
+            ref={articleRef}
+            flex={1}
+            miw={0}
+            className={styles.words}
+        >
             <Stack gap="sm">
-                <Title order={2}>{title}</Title>
+                <Group justify="space-between" wrap="nowrap">
+                    <Title order={2}>{title}</Title>
+                    {store && (
+                        <Button
+                            flex="none"
+                            variant={areCommentsOpen ? "light" : "default"}
+                            leftSection={<ChatCircleIcon />}
+                            onClick={() => setAreCommentsOpen(!areCommentsOpen)}
+                        >
+                            {m.asterArticleComments({ count: open.length })}
+                        </Button>
+                    )}
+                </Group>
                 <ArticleText>{intro}</ArticleText>
                 <Group gap="md" wrap="wrap">
                     {sections.map(({ id, title }) => (
@@ -54,7 +92,13 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                 </Group>
             </Stack>
             {sections.map((section) => (
-                <Section key={section.id} section={section} />
+                <Section
+                    key={section.id}
+                    section={section}
+                    onComment={
+                        store && (() => comment({ section: section.id }))
+                    }
+                />
             ))}
             <TeamMethods topic={topic} />
             {links.length > 0 && (
@@ -65,17 +109,48 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             )}
         </Stack>
     );
+    if (!store) return words;
+    return (
+        <Group align="start" gap="xl" wrap="nowrap">
+            {words}
+            <SelectionButton articleRef={articleRef} onComment={comment} />
+            {areCommentsOpen && (
+                <ArticleComments
+                    article={article}
+                    store={store}
+                    draft={draft}
+                    onDraft={setDraft}
+                    onClose={() => setAreCommentsOpen(false)}
+                />
+            )}
+        </Group>
+    );
 }
 
 interface SectionProps {
     section: ArticleSection;
+    /** Only for whoever can. */
+    onComment?: () => void;
 }
 
 function Section(props: SectionProps): ReactNode {
-    const { id, title, text, ways, points, examples } = props.section;
+    const { section, onComment } = props;
+    const { id, title, text, ways, points, examples } = section;
     return (
-        <Stack gap="md" id={id}>
-            <Title order={3}>{title}</Title>
+        <Stack gap="md" id={id} component="section">
+            <Group gap="xs">
+                <Title order={3}>{title}</Title>
+                {onComment && (
+                    <ActionIcon
+                        title={m.assemblyViewerComment()}
+                        variant="subtle"
+                        color={StatusColor.NEUTRAL}
+                        onClick={onComment}
+                    >
+                        <ChatCircleIcon />
+                    </ActionIcon>
+                )}
+            </Group>
             {text.map((each) => (
                 <ArticleText key={each}>{each}</ArticleText>
             ))}
@@ -137,7 +212,7 @@ function Example(props: ExampleProps): ReactNode {
               view: method.view
           }
         : model;
-    const cad = cadOf(props.example);
+    const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
     const all: ArticleLink[] = [
         ...(shown
             ? [
@@ -148,6 +223,7 @@ function Example(props: ExampleProps): ReactNode {
               ]
             : []),
         ...(cad ? [{ title: m.asterMethodOpenCad(), url: cad }] : []),
+        ...(thread ? [{ title: m.asterArticleThread(), url: thread }] : []),
         ...links
     ];
     return (
@@ -208,7 +284,7 @@ function TeamMethods(props: TeamMethodsProps): ReactNode {
 }
 
 interface ArticleSummaryProps {
-    article: Article;
+    article: Pick<Article, "title" | "intro">;
 }
 
 /** What an article is about, for a list of them. */

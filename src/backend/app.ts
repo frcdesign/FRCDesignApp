@@ -50,6 +50,7 @@ import {
 } from "./features/agents/oauth-routes";
 import { agentRoutes } from "./features/agents/routes";
 import { asterAgentRoutes } from "./features/aster/agent-routes";
+import { asterArticleRoutes } from "./features/aster/article-routes";
 import { asterCommentRoutes } from "./features/aster/comment-routes";
 import { asterImportRoutes } from "./features/aster/import-routes";
 import { asterJobRoutes } from "./features/aster/job-routes";
@@ -113,6 +114,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["aster", asterRoutes],
     ["aster", asterUploadRoutes],
     ["aster", asterImportRoutes],
+    ["aster", asterArticleRoutes],
     ["aster", asterCommentRoutes],
     ["aster", asterVersionRoutes],
     ["aster", asterProposalRoutes],

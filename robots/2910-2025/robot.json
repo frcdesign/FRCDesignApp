@@ -6,7 +6,8 @@
         "season": 2025,
         "builtBy": 2910,
         "results": "Won the Newton Division and the Championship",
-        "cadUrl": "https://2910.onshape.com/documents/f33ab032b00dc4b711aa86a6/w/951c0955d38b370eab02b587/e/415a66cb7efdf4aba6199086"
+        "cadUrl": "https://2910.onshape.com/documents/f33ab032b00dc4b711aa86a6/w/951c0955d38b370eab02b587/e/415a66cb7efdf4aba6199086",
+        "threadUrl": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
     },
     "models": [
         { "topic": "drivetrain", "file": "Drivetrain.assembly.json" },

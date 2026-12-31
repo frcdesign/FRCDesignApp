@@ -10,9 +10,9 @@ import {
 import { LightbulbIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { ArticleSummary } from "../../../features/aster/components/article-page";
 import { PROVEN_URL } from "../../../features/aster/navigation";
+import { useArticlesQuery } from "../../../features/aster/queries";
 import { m } from "../../../paraglide/messages";
 
 export const Route = createFileRoute("/aster/articles/")({
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/aster/articles/")({
 });
 
 function ArticleList(): ReactNode {
+    const { data } = useArticlesQuery();
     return (
         <Container size="md" py="xl">
             <Stack gap="xl">
@@ -36,7 +37,7 @@ function ArticleList(): ReactNode {
                     </Button>
                 </Group>
                 <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                    {Object.entries(ARTICLES).map(([topic, article]) => (
+                    {data?.articles.map(({ topic, ...article }) => (
                         <Card
                             key={topic}
                             renderRoot={(others) => (

@@ -94,7 +94,9 @@ export async function requireCommentedDesign(
     id = getRequiredParam(c, "designId")
 ): Promise<Commented> {
     if (id === ARTICLES_ID) {
-        if (await canCommentOnExamples(c)) return commentedArticles();
+        if (await canCommentOnExamples(c)) {
+            return commentedArticles(getDb(c.env.DB));
+        }
         throw forbiddenError("Only admins can comment on an article.");
     }
     const example = await namedExample(c, id);

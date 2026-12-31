@@ -3,6 +3,7 @@ import {
     modelPath
 } from "../../../src/backend/features/aster/methods-contract.ts";
 import {
+    type Article,
     type ArticleExample,
     articlePath,
     type ArticleSection,
@@ -11,9 +12,11 @@ import {
 import { LIBRARY_METHODS, LIBRARY_ROBOTS } from "./library-robots.ts";
 import type { TopicId } from "./topics.ts";
 
+export type Articles = Partial<Record<TopicId, Article>>;
+
 /** The articles there are, for an agent to choose from. */
-export function listArticles(app: string) {
-    return Object.entries(ARTICLES).map(([topic, { title, intro }]) => ({
+export function listArticles(app: string, articles: Articles = ARTICLES) {
+    return Object.entries(articles).map(([topic, { title, intro }]) => ({
         article: topic,
         title,
         intro,
@@ -21,13 +24,38 @@ export function listArticles(app: string) {
     }));
 }
 
-/** An article for an agent, with every link whole. */
-export function readArticle(topic: TopicId, app: string) {
-    const article = ARTICLES[topic];
-    if (!article) return undefined;
-    const { title, intro, sections, links } = article;
+/** An article for a list of them, and which robots it shows where. */
+export function summarizeArticle({ title, intro, sections }: Article) {
     return {
         title,
+        intro,
+        shows: sections.flatMap((section) =>
+            [
+                ...new Set(
+                    section.examples?.map(
+                        ({ method, model }) => method?.robot ?? model?.robot
+                    )
+                )
+            ].flatMap((robot) =>
+                robot
+                    ? [{ robot, section: section.id, title: section.title }]
+                    : []
+            )
+        )
+    };
+}
+
+/** An article for an agent, with every link whole. */
+export function readArticle(
+    topic: TopicId,
+    app: string,
+    article: Article | undefined = ARTICLES[topic]
+) {
+    if (!article) return undefined;
+    const { version, title, intro, sections, links } = article;
+    return {
+        title,
+        version,
         url: app + articlePath(topic),
         about: "Show the person the ways and what each costs, and let them choose. Examples say what one robot did, and not that it's best",
         intro,
@@ -65,10 +93,10 @@ export function methodOf({ method }: ArticleExample) {
     );
 }
 
-/** Where an example's robot was published, when it's a team's. */
-export function cadOf({ method, model }: ArticleExample): string | undefined {
+/** What's known of an example's robot, when it's a team's. */
+export function recordOf({ method, model }: ArticleExample) {
     const id = method?.robot ?? model?.robot;
-    return LIBRARY_ROBOTS.find((robot) => robot.id === id)?.record.cadUrl;
+    return LIBRARY_ROBOTS.find((robot) => robot.id === id)?.record;
 }
 
 function shownBy(example: ArticleExample, app: string) {
@@ -80,14 +108,16 @@ function shownBy(example: ArticleExample, app: string) {
             // Read from their CAD, so these aren't their reasons
             whatItIs: works,
             whatToWeigh: change,
-            cad: cadOf(example),
+            cad: recordOf(example)?.cadUrl,
+            releaseThread: recordOf(example)?.threadUrl,
             blueAlliance: blueAllianceUrl(undefined, robot)
         };
     }
     return example.model
         ? {
               model: app + modelPath(example.model.robot, example.model),
-              cad: cadOf(example)
+              cad: recordOf(example)?.cadUrl,
+              releaseThread: recordOf(example)?.threadUrl
           }
         : {};
 }

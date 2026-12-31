@@ -14,6 +14,8 @@ import {
     PlusIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
+import { articlePath } from "../../../../../skill/src/assembly/articles.ts";
+import { AppLink } from "../../../components/app-link";
 import type { DesignOut } from "@backend/features/aster/contract";
 import { blueAllianceUrl } from "@backend/features/aster/methods-contract";
 import {
@@ -21,11 +23,19 @@ import {
     SectionLoading,
     SectionNotice
 } from "../../../components/app-notice";
-import { IconSize, StatusColor } from "../../../lib/style-constants";
+import {
+    FontWeight,
+    IconSize,
+    StatusColor
+} from "../../../lib/style-constants";
 import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
 import { openMethodForm, openRecordForm } from "../open-method-forms";
-import { useAddMethodsMutation, useRobotMethodsQuery } from "../queries";
+import {
+    useAddMethodsMutation,
+    useArticlesQuery,
+    useRobotMethodsQuery
+} from "../queries";
 import { builtByLabel } from "../record-values";
 import { MethodCard } from "./method-card";
 
@@ -129,6 +139,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                     {add}
                 </Group>
             </Group>
+            <InArticles robot={id} />
             {methodsQuery.isPending ? (
                 <SectionLoading title={m.asterMethodsLoading()} />
             ) : methodsQuery.isError ? (
@@ -164,6 +175,34 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                     ))}
                 </SimpleGrid>
             )}
+        </Stack>
+    );
+}
+
+interface InArticlesProps {
+    robot: string;
+}
+
+/** The sections of articles that show a robot, where any do. */
+function InArticles(props: InArticlesProps): ReactNode {
+    const { data } = useArticlesQuery();
+    const found = (data?.articles ?? []).flatMap(({ topic, title, shows }) =>
+        shows
+            .filter(({ robot }) => robot === props.robot)
+            .map(({ section, title: part }) => ({
+                url: articlePath(topic, section),
+                name: m.asterArticleSection({ article: title, section: part })
+            }))
+    );
+    if (!found.length) return null;
+    return (
+        <Stack gap="xs">
+            <Text fw={FontWeight.SEMI_BOLD}>{m.asterInArticles()}</Text>
+            {found.map(({ url, name }) => (
+                <AppLink key={url} href={url}>
+                    {name}
+                </AppLink>
+            ))}
         </Stack>
     );
 }

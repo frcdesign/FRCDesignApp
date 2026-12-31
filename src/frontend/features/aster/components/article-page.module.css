@@ -1,0 +1,6 @@
+/* The app lets nothing be selected, but an article is quoted and copied from */
+.words :is(h2, h3, h4, p, td, th),
+.words :is(h2, h3, h4, p, td, th) * {
+    user-select: text;
+    -webkit-user-select: text;
+}

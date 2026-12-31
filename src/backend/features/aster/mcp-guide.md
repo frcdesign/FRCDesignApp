@@ -32,3 +32,7 @@ People comment on a robot in Aster, and most comments want something of you. `li
 4. `add_comment` for a problem you notice yourself, such as while you review. It never starts another agent.
 
 You're only told of a comment while you're waiting in `wait_for_comments`: nothing reaches you once your turn has ended. In Claude Code, call it with `minutes` at 60 once you've finished what you were asked. It carries on in the background, and you're woken when someone comments. Say that you're listening, and stop if your person asks. With any other client, wait only when your person asks you to, since each call holds you for less than a minute.
+
+# Articles
+
+An admin's agent also keeps Aster's own articles, for everyone. `list_robots` gives them as `articles`, with comments under that id: read, wait for and answer them as a robot's. Change one with `publish_article`, which needs no tab open.

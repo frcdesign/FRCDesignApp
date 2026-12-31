@@ -135,6 +135,18 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   quotes it and links to its section, and lists no fixes of its own. A finding with
   one right answer keeps its fix and has no article. What's true of any robot is kept
   apart from what one robot did. Articles are taking the place of guides.
+- **An article is JSON, and the newest version wins.** Each is `articles/<topic>.json`,
+  so the command has it offline. Admins and their agents publish newer versions in the
+  app, which are read as long as their number is higher than the file's. Before editing
+  a file, bring the published version into it (`read_article` with `isForEditing`) and
+  raise its `version`, or the edit isn't shown, or hides theirs. The command only knows
+  the file's.
+- **A topic's or section's id never goes away.** Checks, comments and links name them, so
+  publishing refuses to remove a section.
+- **Articles are commented on as a robot is.** All of them are one thing, `articles`, whose
+  files are `topic#section`, so an agent hears and answers their comments with the same
+  tools. Only the main library's admins can.
+- **An example is drawn live**, never from a picture, so every one looks the same.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.

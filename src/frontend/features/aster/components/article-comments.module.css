@@ -1,0 +1,21 @@
+.panel {
+    position: sticky;
+    top: var(--mantine-spacing-md);
+    flex: none;
+    width: 22rem;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+}
+
+.commentButton {
+    position: fixed;
+    z-index: var(--mantine-z-index-popover);
+    transform: translate(-50%, calc(-100% - 0.5rem));
+}
+
+::highlight(article-quote) {
+    background-color: light-dark(
+        var(--mantine-color-yellow-2),
+        var(--mantine-color-yellow-9)
+    );
+}

@@ -1,4 +1,5 @@
 import { ARTICLES, articleFor, excerptOf } from "./articles.ts";
+import { articleSchema } from "./article-schema.ts";
 import { methodOf, readArticle } from "./read-article.ts";
 import type { TopicId } from "./topics.ts";
 import { Mechanism } from "./motion.ts";
@@ -249,7 +250,8 @@ it("has each library robot's assemblies, pictures and parts pointed out", () => 
 });
 
 it("has what each article points to, and an article for each check that names one", () => {
-    for (const [topic, { sections }] of Object.entries(ARTICLES)) {
+    for (const [topic, article] of Object.entries(ARTICLES)) {
+        const { sections } = article;
         const ids = sections.map(({ id }) => id);
         expect(new Set(ids).size).toBe(ids.length);
         const examples = sections.flatMap(({ examples = [] }) => examples);
@@ -257,12 +259,23 @@ it("has what each article points to, and an article for each check that names on
             (example) => example.method && !methodOf(example)
         );
         expect(missing).toEqual([]);
-        const gone = examples.flatMap(({ model }) =>
-            (model?.parts ?? []).filter(
-                (part) =>
-                    !partIn(join(ROBOTS, model!.robot), model!.file!, part)
-            )
+        expect(articleSchema.safeParse(article).error).toBeUndefined();
+        const shown = examples.flatMap(
+            (example) => methodOf(example) ?? example.model ?? []
         );
+        const gone = shown.flatMap(({ robot, file, parts = [], view }) => {
+            const id = typeof robot === "string" ? robot : robot.id;
+            const folder =
+                id === "thrifty-elevator"
+                    ? join(
+                          ROOT,
+                          "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
+                      )
+                    : join(ROBOTS, id);
+            // Without either, nothing is picked out of the rest
+            if (!parts.length && !view) return [id];
+            return parts.filter((part) => !partIn(folder, file!, part));
+        });
         expect(gone).toEqual([]);
         const read = JSON.stringify(readArticle(topic as TopicId, "https://a"));
         const own = [
