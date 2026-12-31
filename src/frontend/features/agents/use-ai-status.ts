@@ -1,20 +1,92 @@
+import { useInterval } from "@mantine/hooks";
+import { useReducer } from "react";
+import type { DesignCommentsOut } from "@backend/features/aster/contract";
+import { formatTimeAgo } from "../../lib/format-time";
 import { m } from "../../paraglide/messages";
+import { useCommentsQuery } from "../aster/queries";
 import { useIsIdentified } from "../auth/access-level";
 import { useAgentsQuery } from "./queries";
 
-interface AiStatus {
-    isConnected: boolean;
+const MINUTE_MS = 60_000;
+/** After this, an agent that checked isn't expected back. */
+const CHECKED_MS = 60 * MINUTE_MS;
+
+type AiState =
+    | "none"
+    /** Where no robot is open whose comments it could hear. */
+    | "connected"
+    | "idle"
+    | "checked"
+    | "listening"
+    | "working";
+
+export interface AiStatus {
     label: string;
+    /** Whether there's one at all, the person's own or a teammate's. */
+    isConnected: boolean;
+    /** Whether one hears of the open robot's comments, or is on one. */
+    isHearing: boolean;
+    /** Whether one is connected but could need asking to listen. */
+    isIdle: boolean;
 }
 
-/** Whether an agent acts for whoever is signed in; undefined until that's known. */
-export function useAiStatus(): AiStatus | undefined {
+/**
+ * The one place that says what AI is there: for the open robot, whoever's it is, and elsewhere, the person's own.
+ * Undefined until that's known.
+ */
+export function useAiStatus(
+    designId: string | undefined
+): AiStatus | undefined {
     const isIdentified = useIsIdentified();
-    const { data } = useAgentsQuery(isIdentified);
-    if (!isIdentified || !data) return undefined;
-    const isConnected = data.agents.length > 0;
+    const agentsQuery = useAgentsQuery(isIdentified);
+    // The robot's page reads them
+    const commentsQuery = useCommentsQuery(designId ?? "", false);
+    const [, tick] = useReducer((count: number) => count + 1, 0);
+    useInterval(tick, MINUTE_MS, { autoInvoke: true });
+    if (!isIdentified || !agentsQuery.data || commentsQuery.isLoading) {
+        return undefined;
+    }
+    const hasOwn = agentsQuery.data.agents.length > 0;
+    const { data } = commentsQuery;
+    const state = stateOf(hasOwn, data);
     return {
-        isConnected,
-        label: isConnected ? m.asterAiConnected() : m.asterAiConnect()
+        label: labelOf(state, data?.agents?.checkedAt),
+        isConnected: state !== "none",
+        isHearing: state === "listening" || state === "working",
+        isIdle: state === "idle" || state === "checked"
     };
+}
+
+function stateOf(
+    hasOwn: boolean,
+    comments: DesignCommentsOut | undefined
+): AiState {
+    const agents = comments?.agents;
+    if (agents) {
+        const { isListening, checkedAt = 0 } = agents;
+        if (comments.comments.some(({ isWorking }) => isWorking)) {
+            return "working";
+        }
+        if (isListening) return "listening";
+        if (Date.now() - checkedAt < CHECKED_MS) return "checked";
+        if (hasOwn) return "idle";
+    }
+    return hasOwn ? "connected" : "none";
+}
+
+function labelOf(state: AiState, checkedAt = 0): string {
+    switch (state) {
+        case "none":
+            return m.asterAiConnect();
+        case "connected":
+            return m.asterAiConnected();
+        case "idle":
+            return m.asterAiNotListening();
+        case "checked":
+            return m.asterAiChecked({ time: formatTimeAgo(checkedAt) });
+        case "listening":
+            return m.asterAiListening();
+        case "working":
+            return m.asterAiWorking();
+    }
 }

@@ -18,7 +18,7 @@ import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { getClientRelay } from "../push/client-relay";
-import { pushDesignChanged } from "../push/notify";
+import { noteCommentsChecked, pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
     addComment,
@@ -152,15 +152,18 @@ export function commentRoutes(
     const list = async (c: AppContext, design: Commented) =>
         c.json({
             comments: await listComments(getDb(c.env.DB), design, by),
-            isHeard:
+            agents:
                 by === "team"
-                    ? await getClientRelay(c.env).isHeard(design.id)
+                    ? await getClientRelay(c.env).presenceOf(
+                          [design.id, design.proposalFor ?? []].flat()
+                      )
                     : undefined
         } satisfies DesignCommentsOut);
 
     routes.get(`${base}/comments`, guard, async (c) => {
         const design = await requireCommentedDesign(c);
         await rememberName(c);
+        if (by === "ai") await noteCommentsChecked(c.env, design.id);
         return list(c, design);
     });
 

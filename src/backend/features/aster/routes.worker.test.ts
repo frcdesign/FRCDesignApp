@@ -1074,9 +1074,10 @@ describe("an AI agent", () => {
             );
         expect((await wait("theirs", 1)).status).toBe(404);
 
+        const presence = async () => getClientRelay(env).presenceOf([id]);
         const waiting = wait("key", 30);
         await vi.waitFor(async () => {
-            expect(await getClientRelay(env).isHeard(id)).toBe(true);
+            expect(await presence()).toMatchObject({ isListening: true });
         });
         await post("maker", path, { ...about, type: "note" });
         const told = Date.now();
@@ -1089,8 +1090,9 @@ describe("an AI agent", () => {
         expect(await (await wait("key", 0.2)).json()).toEqual({
             isAsked: false
         });
-        await vi.waitFor(async () => {
-            expect(await getClientRelay(env).isHeard(id)).toBe(false);
+        expect(await presence()).toEqual({
+            isListening: true,
+            checkedAt: expect.any(Number) as number
         });
     });
 
@@ -1122,13 +1124,14 @@ describe("an AI agent", () => {
             const [{ text: said }] = result.content;
             return { said, isError: result.isError, text };
         };
+        const presence = async () => getClientRelay(env).presenceOf([id]);
         const waiting = call(
             "wait_for_comments",
             { minutes: 5 },
             { progressToken: 7 }
         );
         await vi.waitFor(async () => {
-            expect(await getClientRelay(env).isHeard(id)).toBe(true);
+            expect(await presence()).toMatchObject({ isListening: true });
         });
         const about = { file: "Robot.yaml", text: "Move it", parts: [] };
         await post("maker", `/designs/${id}/comments`, about);

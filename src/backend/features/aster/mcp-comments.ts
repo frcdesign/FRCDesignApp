@@ -18,6 +18,7 @@ import type { AppContext } from "../../lib/context";
 import { McpPicture, mcpTool } from "../agents/mcp";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { noteCommentsChecked } from "../push/notify";
 import { answer, comment, startOn } from "./comment-routes";
 import {
     type Commented,
@@ -57,6 +58,7 @@ export const COMMENT_TOOLS = {
         isReadOnly: true,
         run: async (c, { robot, all }) => {
             const design = await requireCommentedDesign(c, robot);
+            await noteCommentsChecked(c.env, design.id);
             return readComments(
                 c,
                 design,
@@ -87,7 +89,7 @@ export const COMMENT_TOOLS = {
     }),
     wait_for_comments: mcpTool({
         description:
-            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code, set minutes to 60: it moves to the background and wakes you. Leave minutes out in any other client, as most cut a call off after a minute.",
+            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code on your person's own computer, set minutes to 60: it moves to the background and wakes you. Leave minutes out in a cloud session, Claude Code's too, and in any other client, as they cut a call off after a minute.",
         input: z.object({
             robot,
             after: z.iso

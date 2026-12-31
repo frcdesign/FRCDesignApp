@@ -303,13 +303,16 @@ export function Thread(props: ThreadProps): ReactNode {
                     </Text>
                 </Group>
             )}
-            {store.isHeard === false &&
-                needsReply(comment) &&
-                !comment.isWorking && (
-                    <Text size="sm" c={StatusColor.DIMMED}>
-                        {m.assemblyViewerNotHeard()}
-                    </Text>
-                )}
+            {store.notHeard && needsReply(comment) && !comment.isWorking && (
+                <Anchor
+                    component="button"
+                    size="sm"
+                    ta="start"
+                    onClick={store.notHeard.onOpen}
+                >
+                    {store.notHeard.label}
+                </Anchor>
+            )}
             <CommentInput
                 ref={inputRef}
                 placeholder={m.assemblyViewerReply()}

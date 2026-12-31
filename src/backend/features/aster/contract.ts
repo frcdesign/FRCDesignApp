@@ -5,6 +5,7 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
+import type { AgentPresence } from "../push/contract";
 import type { FirstTeam } from "../teams/contract";
 import type { DesignRecord } from "./methods-contract";
 
@@ -341,8 +342,8 @@ export interface NewDesignComment extends NewComment {
 /** Every comment on a robot, the oldest first; parts are named as in each one's own file. */
 export interface DesignCommentsOut {
     comments: PlacedComment[];
-    /** Whether an agent is waiting to be told of a new one. Only people are told. */
-    isHeard?: boolean;
+    /** What agents are doing about them. Only people are told. */
+    agents?: AgentPresence;
 }
 
 /** The longest one request waits for a comment, which is less than what sits between would cut it off at. */

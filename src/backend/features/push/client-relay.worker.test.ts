@@ -1,5 +1,6 @@
+import { runInDurableObject } from "cloudflare:test";
 import { env } from "cloudflare:workers";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createTestApp } from "../../../__test_utils__";
 import { LibraryId } from "../library/library-id";
 import { PUSH_ROUTE, type PushMessage, PushType } from "./contract";
@@ -64,6 +65,44 @@ describe("the push hub", () => {
         expect(two.received).toEqual([]);
         one.socket.close();
         two.socket.close();
+    });
+
+    it("tells a robot's viewers when an agent starts and stops listening", async () => {
+        const relay = getClientRelay(env);
+        await runInDurableObject(relay, (instance) => {
+            instance.lingerMs = 200;
+        });
+        const viewer = await connect({ design: "heard" });
+        const listen = async () => {
+            const { webSocket } = await relay.fetch(
+                "https://relay/?listening=heard",
+                { headers: { Upgrade: "websocket" } }
+            );
+            webSocket!.accept();
+            return webSocket!;
+        };
+        const push = { type: PushType.DESIGN_LISTENING, designId: "heard" };
+        const presence = () => relay.presenceOf(["heard"]);
+        expect(await presence()).toEqual({ isListening: false });
+
+        const first = await listen();
+        await settle();
+        expect(viewer.received).toEqual([push]);
+        first.close();
+        await settle();
+        // Between two waits, it's still listening
+        expect((await presence()).isListening).toBe(true);
+        const second = await listen();
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        expect(viewer.received).toEqual([push]);
+
+        second.close();
+        await vi.waitFor(() => expect(viewer.received).toEqual([push, push]));
+        expect(await presence()).toEqual({
+            isListening: false,
+            checkedAt: expect.any(Number) as number
+        });
+        viewer.socket.close();
     });
 
     it("sends a message for no library to everyone", async () => {

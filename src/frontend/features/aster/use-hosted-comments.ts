@@ -2,6 +2,8 @@ import { useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import type { DesignOut } from "@backend/features/aster/contract";
 import type { CommentStore } from "../assemblies/comments";
+import { openAiSetup } from "../agents/open-ai-setup";
+import { useAiStatus } from "../agents/use-ai-status";
 import { ASTER_URL } from "./navigation";
 import { placeComments } from "./place-comments";
 import {
@@ -30,7 +32,8 @@ export function useHostedComments(
     const versionsQuery = useVersionsQuery(id, canComment);
     const versions = versionsQuery.data?.versions ?? NONE;
     const comments = data?.comments ?? NONE;
-    const isHeard = data?.isHeard;
+    const aiStatus = useAiStatus(id);
+    const notHeard = aiStatus && !aiStatus.isHearing && aiStatus.label;
     const proposals = proposalsQuery.data?.proposals ?? NONE;
     return useMemo(() => {
         if (!canComment || !shown) return undefined;
@@ -48,7 +51,9 @@ export function useHostedComments(
             },
             pictureUrl: (comment) => commentPictureUrl(id, comment.id),
             canPropose,
-            isHeard,
+            notHeard: notHeard
+                ? { label: notHeard, onOpen: () => openAiSetup(id) }
+                : undefined,
             changesFor: (comment) =>
                 versions
                     .flatMap(({ number, at, note, comments }, i) => {
@@ -84,9 +89,9 @@ export function useHostedComments(
         comments,
         documents,
         id,
-        isHeard,
         mutateAsync,
         navigate,
+        notHeard,
         proposals,
         shown,
         versions

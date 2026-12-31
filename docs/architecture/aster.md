@@ -188,6 +188,9 @@ a robot or a proposal for one a design.
 - **Agents ask, and are answered once there's something to say.** An agent's computer can't be reached from outside,
   so it holds a request open, which the same push that updates people's pages ends. An idle one hears nothing.
   MCP's own events would reach one, but few clients take them yet, and only on a newer version of the protocol than ours.
+- **There's one AI status, `useAiStatus`.** The navbar shows it, and whatever else says whether an AI is there reads it.
+  Whether one is listening comes from the sockets their waits hold open, and lasts a few seconds past the last, since
+  some clients can only wait a minute at a time. Those that can't wait look on a schedule, so when one last looked is kept too.
 - **A comment is taken when an agent starts on it, not when it's told.** One that's told may do nothing, and would
   keep it from the others. Two agents can share a key, so taking one again has to be asked for.
 - **One file to each assembly inside, not one for the robot.** Opening one reads

@@ -56,7 +56,7 @@ export function AsterNavbar(): ReactNode {
             )}
             <Group gap="xs" ml="auto" className={styles.noShrink}>
                 {designId && <RobotButtons designId={designId} />}
-                <AiButton />
+                <AiButton designId={designId} />
                 <SettingsControls />
             </Group>
         </NavbarRow>
@@ -230,14 +230,14 @@ function RobotMenu(props: RobotProps): ReactNode {
     const isIdentified = useIsIdentified();
     const needsIdentity = useNeedsIdentity();
     const signIn = useSignIn();
-    const aiStatus = useAiStatus();
+    const aiStatus = useAiStatus(designId);
     const appActions: NavbarAction[] = [
         ...(aiStatus
             ? [
                   {
                       label: aiStatus.label,
                       icon: SparkleIcon,
-                      onClick: openAiSetup
+                      onClick: () => openAiSetup(designId)
                   }
               ]
             : []),

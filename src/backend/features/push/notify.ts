@@ -78,6 +78,18 @@ export function pushDesignChanged(
     return broadcast(env, { type: PushType.DESIGN, designId });
 }
 
+/** Notes that an agent read a robot's comments, and tells whoever is looking at it. */
+export async function noteCommentsChecked(
+    env: AppBindings,
+    designId: string
+): Promise<void> {
+    try {
+        await getClientRelay(env).noteChecked(designId);
+    } catch (error) {
+        console.error("Failed to note that an agent checked", error);
+    }
+}
+
 /** Has the tabs showing a hosted robot ask for what an agent wants done. */
 export function pushDesignJob(
     env: AppBindings,

@@ -14,12 +14,19 @@ export interface CommentStore {
     pictureUrl: (comment: PlacedComment) => string;
     /** Whether a comment can ask for a proposal. */
     canPropose: boolean;
-    /** Whether an AI agent is told of new ones at once; absent where that isn't known. */
-    isHeard?: boolean;
+    /** Why no AI is about to answer; absent where one is, or that isn't known. */
+    notHeard?: NotHeard;
     /** What was modeled for a comment; absent where proposals aren't kept. */
     proposalsFor?: (comment: PlacedComment) => CommentProposal[];
     /** The versions made for a comment, the oldest first; absent where there are none to look at. */
     changesFor?: (comment: PlacedComment) => CommentChange[];
+}
+
+export interface NotHeard {
+    /** The AI status, as the page's navbar has it. */
+    label: string;
+    /** Shows how to have one listen. */
+    onOpen: () => void;
 }
 
 export interface CommentChange {

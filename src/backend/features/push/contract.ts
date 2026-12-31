@@ -11,7 +11,8 @@ export enum PushType {
     ASSEMBLY_JOB = "assembly-job",
     FEATURESCRIPTS = "featurescripts",
     DESIGN = "design",
-    DESIGN_JOB = "design-job"
+    DESIGN_JOB = "design-job",
+    DESIGN_LISTENING = "design-listening"
 }
 
 /** A library's load jobs started or finished. */
@@ -68,9 +69,16 @@ export interface DesignJobPush {
     designId: string;
 }
 
+/** An agent started or stopped listening for a robot's comments, or checked them. */
+export interface DesignListeningPush {
+    type: PushType.DESIGN_LISTENING;
+    designId: string;
+}
+
 export type PushMessage =
     | DesignPush
     | DesignJobPush
+    | DesignListeningPush
     | FeatureScriptsPush
     | JobsPush
     | LibraryPush
@@ -89,3 +97,11 @@ export const PUSH_DESIGN_PARAM = "design";
 export const PUSH_LISTENING_PARAM = "listening";
 /** How many robots one socket can listen to, as it holds 10 tags. */
 export const MAX_LISTENING = 10;
+
+/** What a robot's agents are doing about its comments. */
+export interface AgentPresence {
+    /** Whether one is told of a new comment at once. */
+    isListening: boolean;
+    /** When one last read them or stopped listening, in Unix ms. */
+    checkedAt?: number;
+}
