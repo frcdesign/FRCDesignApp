@@ -10,6 +10,9 @@
                 "Most are silicone or rubber, and differ in how far they give. A wheel with spokes gives a lot, a solid one gives little, and a roller gives only as much as what covers it.",
                 "They mix well. Many robots use one kind to catch a game piece and another to move it."
             ],
+            "points": [
+                "The way a roller faces matters as much as what's on it: see [Intakes](/aster/articles/intake#rollers)."
+            ],
             "ways": [
                 {
                     "title": "Compliant (flex) wheels",
