@@ -146,6 +146,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   quotes it and links to its section, and lists no fixes of its own. A finding with
   one right answer keeps its fix and has no article. What's true of any robot is kept
   apart from what one robot did. Articles are taking the place of guides.
+- **What to do and what not to is never told by a part's color.** An article's `rules`, and an example's
+  `verdict`, are framed with a word and an icon, and the good and the bad are an example each.
 - **An article is JSON, and the newest version wins.** Each is `articles/<id>.json`, whose id is a topic's or a library robot's,
   so the command has it offline. Admins and their agents publish newer versions in the
   app, which are read as long as their number is higher than the file's. Before editing

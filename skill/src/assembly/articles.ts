@@ -44,7 +44,19 @@ export interface ArticleSection {
     /** What there is to choose from. */
     ways?: ArticleWay[];
     points?: string[];
+    /** Shown in a frame for each verdict. */
+    rules?: ArticleRule[];
     examples?: ArticleExample[];
+}
+
+export const VERDICTS = ["do", "dont", "maybe"] as const;
+
+export type Verdict = (typeof VERDICTS)[number];
+
+/** Its frame says "Do" or "Don't", so its text doesn't. */
+export interface ArticleRule {
+    verdict: Verdict;
+    text: string;
 }
 
 export interface ArticleWay {
@@ -57,6 +69,8 @@ export interface ArticleWay {
 export interface ArticleExample {
     title: string;
     text: string;
+    /** Whether to copy it. Those with one that come after each other are side by side. */
+    verdict?: Verdict;
     /** An example or library robot to draw, with one assembly's parts picked out, or a view of it. */
     model?: {
         robot: string;

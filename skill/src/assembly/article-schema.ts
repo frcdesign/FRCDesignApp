@@ -1,6 +1,6 @@
 /** What an article may hold, wherever it's kept. A leaf: the app's server reads it too. */
 import { z } from "zod";
-import type { Article } from "./articles.ts";
+import { type Article, VERDICTS } from "./articles.ts";
 import { VIEW_IDS } from "./view-ids.ts";
 
 const line = z.string().trim().min(1).max(200);
@@ -13,6 +13,7 @@ const example = z
     .strictObject({
         title: line,
         text: words,
+        verdict: z.enum(VERDICTS).optional(),
         model: z
             .strictObject({
                 robot: line,
@@ -40,6 +41,9 @@ const section = z.strictObject({
         z.strictObject({ title: line, goodFor: words, costs: words })
     ).optional(),
     points: some(words).optional(),
+    rules: some(
+        z.strictObject({ verdict: z.enum(VERDICTS), text: words })
+    ).optional(),
     examples: some(example).optional()
 });
 
