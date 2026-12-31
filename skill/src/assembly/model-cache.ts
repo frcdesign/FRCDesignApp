@@ -11,16 +11,16 @@ import {
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { deserialize, serialize } from "node:v8";
-import type { Model } from "./load.ts";
+import type { KeptPart, KeptParts } from "./load.ts";
 
-/** How many parts it keeps before the ones made longest ago go. */
-const MOST = 4000;
+/** How much it keeps before the parts made longest ago go. */
+const MOST_BYTES = 2e9;
 
 /**
  * Parts built before, kept on this computer, as building them is most of what a check takes. Any of it can be lost: what
  * can't be read or written is only built again.
  */
-export class ModelCache {
+export class ModelCache implements KeptParts {
     /** `made` is what makes parts what they are: another plugin builds them again. */
     static in(folder: string, made: string): ModelCache {
         const own = join(folder, hashed(made));
@@ -37,18 +37,18 @@ export class ModelCache {
 
     private constructor(private readonly folder: string) {}
 
-    get(key: string): Model | undefined {
+    get(key: string): KeptPart | undefined {
         return quietly(
-            () => deserialize(readFileSync(this.fileOf(key))) as Model
+            () => deserialize(readFileSync(this.fileOf(key))) as KeptPart
         );
     }
 
-    set(key: string, model: Model): void {
+    set(key: string, kept: KeptPart): void {
         quietly(() => {
             const file = this.fileOf(key);
             // Another check may be reading it
             const part = `${file}.${process.pid}`;
-            writeFileSync(part, serialize(model));
+            writeFileSync(part, serialize(kept));
             renameSync(part, file);
         });
     }
@@ -71,14 +71,22 @@ export function cacheFolder(): string {
 }
 
 function prune(folder: string): void {
-    const files = readdirSync(folder);
-    if (files.length <= MOST) return;
-    files
+    const files = readdirSync(folder)
         .map((name) => join(folder, name))
-        .map((path) => ({ path, at: statSync(path).mtimeMs }))
-        .sort((a, b) => a.at - b.at)
-        .slice(0, files.length - MOST / 2)
-        .forEach(({ path }) => rmSync(path));
+        .map((path) => ({ path, ...sizeAndTime(path) }))
+        .sort((a, b) => b.at - a.at);
+    let bytes = 0;
+    const whole = files.reduce((sum, { size }) => sum + size, 0);
+    if (whole <= MOST_BYTES) return;
+    for (const { path, size } of files) {
+        bytes += size;
+        if (bytes > MOST_BYTES / 2) rmSync(path);
+    }
+}
+
+function sizeAndTime(path: string): { size: number; at: number } {
+    const { size, mtimeMs } = statSync(path);
+    return { size, at: mtimeMs };
 }
 
 function hashed(text: string): string {

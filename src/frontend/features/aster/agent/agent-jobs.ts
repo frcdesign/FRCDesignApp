@@ -131,11 +131,7 @@ async function answerTo(
             robotId: designId,
             request,
             base,
-            libraryUrl: LIBRARY_PATH,
-            // A dev server's code changes under the same build
-            buildId: import.meta.env.DEV
-                ? undefined
-                : import.meta.env.VITE_BUILD_ID
+            libraryUrl: LIBRARY_PATH
         });
         if ("result" in reply) return { result: reply.result };
         if ("error" in reply) {

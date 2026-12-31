@@ -153,8 +153,12 @@ a robot or a proposal for one a design.
 - **An agent with nothing installed works through an open tab.** A whole robot takes minutes and gigabytes to build, which
   we'd pay for on a server and the person's own computer does for nothing. So we store files and pass jobs on, and nothing is built while
   no tab is open: the agent is told to ask for one.
-- **A check only measures, and publishing draws.** What's measured takes far less memory, and is kept in the
-  browser for next time. A tab holds only one of the two at once.
+- **A check only measures, and publishing draws.** What's measured takes far less memory. A tab holds only one of the two at once.
+- **The library's slow parts are built by the deploy**, and browsers download them as static files, which costs next to nothing to serve.
+  They're those most robots have, and those the examples do. A part that's quicker to build than to download isn't among them.
+- **What a browser builds itself it keeps, a few robots' worth**, through deploys that change nothing about how parts are made.
+  `whatMakesParts` hashes the code, kernel and library that do, so a changed FeatureScript is never shown as it was. A build of
+  the app uses only parts with its own hash.
 - **Jobs are in D1, and an agent's request waits on them.** A push only says to look, so one that's missed is found when the
   tab next connects. KV can be a minute behind.
 - **Agents sign in through the website.** The person is already signed in
