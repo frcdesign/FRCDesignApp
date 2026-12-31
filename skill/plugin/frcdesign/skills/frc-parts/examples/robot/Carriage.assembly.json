@@ -74,10 +74,10 @@
             },
             "lighten": {
                 "pattern": "truss",
-                "wall": 0.25,
-                "tab": 0.2,
-                "rib": 0.25,
-                "corner": 0.1875
+                "wall": 0.1875,
+                "tab": 0.1875,
+                "rib": 0.1875,
+                "corner": 0.156
             },
             "connectors": {
                 "mechanism": {
@@ -143,10 +143,10 @@
             },
             "lighten": {
                 "pattern": "truss",
-                "wall": 0.25,
-                "tab": 0.2,
-                "rib": 0.25,
-                "corner": 0.1875
+                "wall": 0.1875,
+                "tab": 0.1875,
+                "rib": 0.1875,
+                "corner": 0.156
             },
             "at": [-3.99, 0, 2.579],
             "zAxis": [1, 0, 0],
@@ -265,10 +265,10 @@
             },
             "lighten": {
                 "pattern": "truss",
-                "wall": 0.25,
-                "tab": 0.2,
-                "rib": 0.25,
-                "corner": 0.1875
+                "wall": 0.1875,
+                "tab": 0.1875,
+                "rib": 0.1875,
+                "corner": 0.156
             },
             "at": [3.74, 0, 2.579],
             "zAxis": [1, 0, 0],
@@ -658,13 +658,13 @@
             "check": "plate-dips",
             "parts": ["Left Side Plate"],
             "why": "The bearing blocks' ribs hook over a tube's edge there",
-            "state": "5e6d053b"
+            "state": "0a2254de"
         },
         {
             "check": "plate-dips",
             "parts": ["Right Side Plate"],
             "why": "The bearing blocks' ribs hook over a tube's edge there",
-            "state": "5e6d053b"
+            "state": "0a2254de"
         }
     ]
 }

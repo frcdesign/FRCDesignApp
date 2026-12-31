@@ -2451,7 +2451,7 @@ describe("considering how it's made and put together", () => {
         const holes = [0, 7, 14].flatMap((x) =>
             [0, 9].map((y) => ({ center: [x, y] as Point, radius: 0.1 }))
         );
-        const { ribs, pockets } = trussOf({
+        const { ribs } = trussOf({
             loops: [
                 [
                     [-0.4, -0.4],
@@ -2469,17 +2469,61 @@ describe("considering how it's made and put together", () => {
         expect(ribs.length).toBeGreaterThan(2);
         const centers = holes.map(({ center }) => center);
         for (const end of ribs.flat()) expect(centers).toContainEqual(end);
-        // Straight along each side, with no bump at a hole
-        for (const pocket of pockets) {
-            pocket.forEach((b, i) => {
-                const a = pocket.at(i - 1)!;
-                const c = pocket[(i + 1) % pocket.length];
-                const turn =
-                    (b[0] - a[0]) * (c[1] - b[1]) -
-                    (b[1] - a[1]) * (c[0] - b[0]);
-                expect(turn).toBeGreaterThan(-1e-6);
+    });
+
+    describe("a ring of screws around a hole", () => {
+        const ringAt = (out: number): Point[] =>
+            [30, 90, 150, 210, 270, 330].map((degrees) => {
+                const angle = (degrees * Math.PI) / 180;
+                return [out * Math.cos(angle), out * Math.sin(angle)];
             });
-        }
+        const pivot = { shape: "plate", material: "aluminum", thickness: 0.25 };
+        const lighten = { wall: 0.1875, tab: 0.1875, rib: 0.1875 };
+        const cutFrom = (holes: object, outline: object) => {
+            const entry = { ...pivot, holes, outline } as Parameters<
+                typeof ribbedOf
+            >[0];
+            return {
+                edge: outlineOf(entry).outline,
+                ...trussOf(ribbedOf(entry, { ...lighten, corner: 0.125 }, []))
+            };
+        };
+
+        it("has pockets and an edge that curve around all of it", () => {
+            const { edge, pockets } = cutFrom(
+                {
+                    pivot: { at: [0, 0], diameter: 1.5 },
+                    ring: { at: ringAt(1), diameter: 0.2 },
+                    far: {
+                        at: [
+                            [6, 2],
+                            [6, -2]
+                        ],
+                        diameter: 0.2
+                    }
+                },
+                { wall: 0.3 }
+            );
+            const outs = pockets.flat().map(([x, y]) => Math.hypot(x, y));
+            expect(outs.length).toBeGreaterThan(0);
+            expect(Math.min(...outs)).toBeGreaterThan(1.28);
+            const back = edge.filter(([x]) => x < 0);
+            for (const [x, y] of back) {
+                expect(Math.hypot(x, y)).toBeCloseTo(1.4, 1);
+            }
+        });
+
+        it("has no rib from screw to screw by a round edge", () => {
+            const { ribs } = cutFrom(
+                {
+                    pivot: { at: [0, 0], diameter: 1.5 },
+                    ring: { at: ringAt(2), diameter: 0.2 }
+                },
+                { wall: 0.3, links: [["pivot", "ring", [0, 0, 2.41]]] }
+            );
+            expect(ribs).toHaveLength(6);
+            for (const rib of ribs) expect(rib).toContainEqual([0, 0]);
+        });
     });
 
     it("holds a bearing from every side, with pockets a bit can cut", () => {
@@ -2869,7 +2913,7 @@ describe("considering how it's made and put together", () => {
                     corner: undefined,
                     fixedTo: ["A"],
                     holes: {
-                        pivot: { at: [0, 0], diameter: 1.35 },
+                        pivot: { at: [0, 0], diameter: 1.35, wall: 0.3 },
                         clamp: { at: ring, diameter: 0.201 },
                         far: { at: [-6, 2], diameter: 1 }
                     },
@@ -3216,8 +3260,7 @@ describe("considering how it's made and put together", () => {
                     mounts: {
                         at: [
                             [0, 0.6875],
-                            [0, -0.6875],
-                            [0.5954, -0.3438]
+                            [0, -0.6875]
                         ],
                         diameter: 0.201
                     },

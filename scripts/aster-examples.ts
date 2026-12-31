@@ -9,6 +9,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
+import { LESSON_ID } from "../skill/src/assembly/articles.ts";
 import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
 import { type Assembly, Loader } from "../skill/src/assembly/load.ts";

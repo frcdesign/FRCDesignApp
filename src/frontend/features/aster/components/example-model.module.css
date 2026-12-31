@@ -5,3 +5,9 @@
         height: 26rem;
     }
 }
+
+.zooms {
+    position: absolute;
+    top: var(--mantine-spacing-sm);
+    right: var(--mantine-spacing-sm);
+}
