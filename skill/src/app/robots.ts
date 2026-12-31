@@ -59,11 +59,22 @@ export async function robotComments(
     robot: string,
     {
         out,
-        isShown
-    }: { out: string; isShown: (comment: PlacedComment) => boolean }
+        isShown,
+        next
+    }: {
+        out: string;
+        isShown: (comment: PlacedComment) => boolean;
+        /** The minutes until the agent looks again. */
+        next?: number;
+    }
 ) {
     const path = `${robotPath(robot)}/comments`;
-    const { comments } = await ask<DesignCommentsOut>(send, "GET", path);
+    const query = next === undefined ? "" : `?next=${next}`;
+    const { comments } = await ask<DesignCommentsOut>(
+        send,
+        "GET",
+        path + query
+    );
     const folder = resolve(out);
     const answer = answerOf(comments, comments.filter(isShown));
     return {

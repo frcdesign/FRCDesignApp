@@ -99,5 +99,9 @@ background, do it only when they ask.
 3. Run the command in `next`, which listens for what's written after those. With nothing new for an hour, or `--minutes`, it
    ends too: listen again unless the person has said to stop.
 
+If you can't stay listening, as in a cloud session, you can look again on a schedule. Each look costs the person tokens even when
+there's nothing new, so do it only when they ask. Look with `robot comments <robot> --next 30`, with the minutes until your next
+look, so that Aster can show the team when that is. Give `--next 0` once you stop.
+
 Others' agents may be listening to the same robot. `work-on` gives a comment to one agent, and is refused to the rest: leave that
 comment to whoever has it. If it takes you longer than 30 minutes, keep it with `work-on --again`.

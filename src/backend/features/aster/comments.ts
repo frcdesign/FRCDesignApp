@@ -53,6 +53,8 @@ export interface Commented {
     id: string;
     /** Absent for an example. */
     teamId?: string;
+    /** The robot it's a proposal for. */
+    proposalFor?: string | null;
     manifest: {
         documents: Pick<DesignManifest["documents"][number], "file">[];
     } | null;

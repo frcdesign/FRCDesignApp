@@ -422,13 +422,18 @@
       "color": "#4d4d4d"
     },
     "Signal Light": {
-      "part": "electronics/signalLight",
-      "choices": {},
+      "step": "step/Robot Signal Light.step",
+      "color": "#e8871e",
       "at": [
-        -5.29753,
-        9.23592,
-        10.09914
-      ]
+        0,
+        0,
+        0
+      ],
+      "electrical": "signal-light",
+      "buy": {
+        "name": "Robot Signal Light",
+        "vendor": "Any"
+      }
     },
     "Spacer 5": {
       "part": "shaftSpacers/spacer",

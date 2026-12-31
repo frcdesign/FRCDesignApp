@@ -11,7 +11,8 @@ export enum PushType {
     ASSEMBLY_JOB = "assembly-job",
     FEATURESCRIPTS = "featurescripts",
     DESIGN = "design",
-    DESIGN_JOB = "design-job"
+    DESIGN_JOB = "design-job",
+    DESIGN_AGENTS = "design-agents"
 }
 
 /** A library's load jobs started or finished. */
@@ -68,9 +69,16 @@ export interface DesignJobPush {
     designId: string;
 }
 
+/** What an agent is doing on a robot changed: whether it's listening, when it checks the comments, or whether it's at work. */
+export interface DesignAgentsPush {
+    type: PushType.DESIGN_AGENTS;
+    designId: string;
+}
+
 export type PushMessage =
     | DesignPush
     | DesignJobPush
+    | DesignAgentsPush
     | FeatureScriptsPush
     | JobsPush
     | LibraryPush
@@ -87,5 +95,19 @@ export const PUSH_WORKSPACE_PARAM = "workspace";
 export const PUSH_DESIGN_PARAM = "design";
 /** A robot whose comments an agent waits for. Set by the server alone. */
 export const PUSH_LISTENING_PARAM = "listening";
+/** The furthest off an agent can say that its next look is. */
+export const MAX_NEXT_CHECK_MINUTES = 24 * 60;
 /** How many robots one socket can listen to, as it holds 10 tags. */
 export const MAX_LISTENING = 10;
+
+/** What a robot's agents are doing about its comments. */
+export interface AgentPresence {
+    /** Whether one is told of a new comment at once. */
+    isListening: boolean;
+    /** When one last read them or stopped listening, in Unix ms. */
+    checkedAt?: number;
+    /** When one that looks on a schedule said it will next, in Unix ms. */
+    nextCheckAt?: number;
+    /** Until when one that's changing the design counts as at work, in Unix ms. */
+    workingUntil?: number;
+}

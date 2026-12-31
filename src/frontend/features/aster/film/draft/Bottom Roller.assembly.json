@@ -1,0 +1,174 @@
+{
+    "format": 1,
+    "name": "Bottom Roller",
+    "units": "in",
+    "parts": {
+        "Axle": {
+            "shape": "shaft",
+            "stock": "WCP-0915",
+            "length": 27.626,
+            "bore": 0.201,
+            "boreDepth": 1,
+            "tap": "1/4-20",
+            "at": [-13.813, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "wheels": {
+                    "at": [
+                        [0, 0, 1.813],
+                        [0, 0, 4.213],
+                        [0, 0, 6.613],
+                        [0, 0, 9.013],
+                        [0, 0, 11.413],
+                        [0, 0, 16.213],
+                        [0, 0, 18.613],
+                        [0, 0, 21.013],
+                        [0, 0, 23.413],
+                        [0, 0, 25.813]
+                    ]
+                },
+                "before": {
+                    "at": [
+                        [0, 0, 9.518],
+                        [0, 0, 17.9805]
+                    ]
+                },
+                "after": {
+                    "at": [
+                        [0, 0, 9.968],
+                        [0, 0, 16.718]
+                    ]
+                },
+                "drums": {
+                    "at": [
+                        [0, 0, 0.363],
+                        [0, 0, 26.863]
+                    ]
+                }
+            }
+        },
+        "Wheels": {
+            "partNumber": "WCP-1297",
+            "on": "Axle.wheels",
+            "fixedTo": ["Axle"]
+        },
+        "Wheel Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.39,
+            "material": "PLA",
+            "on": [
+                "Axle.wheels#1",
+                "Axle.wheels#2",
+                "Axle.wheels#3",
+                "Axle.wheels#7",
+                "Axle.wheels#8",
+                "Axle.wheels#9"
+            ],
+            "at": [0, 0, 0.505],
+            "fixedTo": ["Axle"]
+        },
+        "Middle Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 3.79,
+            "material": "PLA",
+            "at": [0, 0, 0.505],
+            "fixedTo": ["Axle"],
+            "on": "Axle.wheels#5"
+        },
+        "Left Support Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.1275,
+            "material": "PLA",
+            "on": "Axle.before",
+            "fixedTo": ["Axle"]
+        },
+        "Right Support Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.94,
+            "material": "PLA",
+            "on": "Axle.after",
+            "fixedTo": ["Axle"]
+        },
+        "Drums": {
+            "shape": "hub",
+            "layers": [
+                {
+                    "across": 1,
+                    "length": 0.4
+                }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
+            },
+            "material": "PETG",
+            "color": "#4dd188",
+            "on": "Axle.drums",
+            "fixedTo": ["Axle"]
+        },
+        "Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.54,
+            "material": "PLA",
+            "on": "Axle",
+            "at": [0, 0, 0.768],
+            "fixedTo": ["Axle"]
+        },
+        "Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 0.54,
+            "material": "PLA",
+            "on": "Axle",
+            "at": [0, 0, 26.318],
+            "fixedTo": ["Axle"]
+        },
+        "End Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Axle.start", "Axle.end"]
+        },
+        "End Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "End Washers.top"
+        }
+    },
+    "accept": [
+        {
+            "check": "print-bore",
+            "parts": ["Drums"],
+            "why": "They only take the plungers' light drag",
+            "state": "4f53cda1"
+        }
+    ]
+}

@@ -1136,19 +1136,21 @@ it("says when no agent is there to hear a comment", () => {
             }
         ]
     });
+    const onOpen = vi.fn();
     show([], {
         comments: [comment("asked", "auto"), comment("noted", "note")],
         add: vi.fn(),
         reply: vi.fn(),
         pictureUrl: () => "",
         canPropose: true,
-        isHeard: false
+        notHeard: { label: "AI not listening", onOpen }
     });
     fireEvent.click(rail("Comments"));
     fireEvent.click(screen.getByText("A auto"));
-    screen.getByText(/No AI agent is listening/);
+    fireEvent.click(screen.getByText("AI not listening"));
+    expect(onOpen).toHaveBeenCalled();
     fireEvent.click(screen.getByText("A note"));
-    expect(screen.queryByText(/No AI agent is listening/)).toBeNull();
+    expect(screen.queryByText("AI not listening")).toBeNull();
 });
 
 it("shows that an AI is on a comment, opened or not", () => {

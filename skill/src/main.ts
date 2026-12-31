@@ -140,7 +140,7 @@ const USAGE = `Usage:
   parts robot restore <robot> <version>
   parts robot rename <robot> <version> <name>
   parts robot delete-version <robot> <version>
-  parts robot comments <robot> [--all] [--out DIR]
+  parts robot comments <robot> [--all] [--next MINUTES] [--out DIR]
   parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts robot work-on <robot> <comment> [--again]
@@ -468,6 +468,7 @@ export async function command(
                 case "comments":
                     return robotComments(send, robot, {
                         out: values.out ?? PARTS_FOLDER,
+                        next: numberIfGiven(values.next),
                         isShown: ({ status }) => values.all || status === "open"
                     });
                 case "listen":
@@ -846,6 +847,7 @@ function parse(argv: readonly string[]) {
                 after: { type: "string" },
                 wait: { type: "boolean", default: false },
                 minutes: { type: "string", default: "60" },
+                next: { type: "string" },
                 from: { type: "string" },
                 to: { type: "string" },
                 apply: { type: "boolean", default: false },

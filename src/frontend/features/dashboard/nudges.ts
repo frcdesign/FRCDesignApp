@@ -9,7 +9,9 @@ export enum NudgeKind {
     /** Something on the feature's own page suggesting a use of it. */
     SUGGESTION = "suggestion",
     /** A card on the splash screen everybody sees once at launch. */
-    SPLASH_SCREEN = "splash-screen"
+    SPLASH_SCREEN = "splash-screen",
+    /** A popup about it, shown once at launch. */
+    POPUP = "popup"
 }
 
 /** Which one, where its kind alone doesn't say: a marker is labelled by it in place of its kind. */
@@ -124,6 +126,21 @@ export const NUDGES: readonly Nudge[] = [
         feature: AppFeature.FRCSHAPER,
         kind: NudgeKind.SPLASH_SCREEN,
         change: NudgeChange.ADDED
+    },
+    {
+        feature: AppFeature.ASTER,
+        kind: NudgeKind.DOT,
+        change: NudgeChange.ADDED
+    },
+    {
+        feature: AppFeature.ASTER,
+        kind: NudgeKind.SPLASH_SCREEN,
+        change: NudgeChange.ADDED
+    },
+    {
+        feature: AppFeature.ASTER,
+        kind: NudgeKind.POPUP,
+        change: NudgeChange.ADDED
     }
 ];
 
@@ -210,6 +227,10 @@ export function nudgeLabel(nudge: Nudge): string {
             return added
                 ? m.dashboardNudgeSplashScreenAdded()
                 : m.dashboardNudgeSplashScreenRemoved();
+        case NudgeKind.POPUP:
+            return added
+                ? m.dashboardNudgePopupAdded()
+                : m.dashboardNudgePopupRemoved();
     }
 }
 

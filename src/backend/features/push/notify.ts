@@ -78,10 +78,38 @@ export function pushDesignChanged(
     return broadcast(env, { type: PushType.DESIGN, designId });
 }
 
+/** Notes that an agent read a robot's comments, and tells whoever is looking at it. */
+export async function noteCommentsChecked(
+    env: AppBindings,
+    designId: string,
+    /** Until it looks again, where it does so on a schedule. */
+    nextMinutes?: number
+): Promise<void> {
+    try {
+        await getClientRelay(env).noteChecked(designId, nextMinutes);
+    } catch (error) {
+        console.error("Failed to note that an agent checked", error);
+    }
+}
+
 /** Has the tabs showing a hosted robot ask for what an agent wants done. */
 export function pushDesignJob(
     env: AppBindings,
     designId: string
 ): Promise<void> {
     return broadcast(env, { type: PushType.DESIGN_JOB, designId });
+}
+
+/** Has a robot say that an agent is changing it, or no longer is, and the robot a proposal is for too. */
+export async function noteChanging(
+    env: AppBindings,
+    { id, proposalFor }: { id: string; proposalFor: string | null },
+    isChanging: boolean
+): Promise<void> {
+    const ids = proposalFor ? [id, proposalFor] : [id];
+    try {
+        await getClientRelay(env).noteChanging(ids, isChanging);
+    } catch (error) {
+        console.error("Failed to note that an agent is at work", error);
+    }
 }

@@ -38,6 +38,7 @@ import { partLibrary } from "../../part-library.ts";
 import { check, drives, ratios, sweep } from "./checks.ts";
 import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
+import { snapped } from "./snap.ts";
 import { swapFor, swaps } from "./swaps.ts";
 import { buildRobot } from "./build-robot.ts";
 import { loadSandbox } from "./sandbox.ts";
@@ -477,6 +478,9 @@ describe("checking what fits", () => {
         });
         expect(found(pair(1))).toEqual([]);
         expect(found(pair(0.98))).toEqual(["overlap A B"]);
+        expect(allOf(load(pair(0.98)))[0].message).toBe(
+            "A and B overlap by 0.02 in."
+        );
         // One wholly inside the other, whose surfaces never cross
         const inside = {
             ...pair(0),
@@ -599,6 +603,24 @@ describe("checking what fits", () => {
         expect(fits(shaft(0.5, 0))).toEqual([]);
         expect(fits(shaft(0.5, 17))).toEqual([]);
         expect(fits(shaft(0.625, 17))).toEqual(["overlap Bearing Shaft"]);
+    });
+
+    it("lets a wheel on a hex shaft be turned any way, but not be off its axis", () => {
+        const wheel = (turn: number, x = 0) =>
+            found({
+                Shaft: {
+                    shape: "shaft",
+                    profile: "hex",
+                    across: 0.5,
+                    length: 3,
+                    material: "steel",
+                    at: [x, 0, -1.5],
+                    turn
+                },
+                Gear: { partNumber: "am-4331" }
+            }).filter((each) => each.startsWith("overlap"));
+        expect(wheel(17)).toEqual([]);
+        expect(wheel(17, 0.1)).toEqual(["overlap Shaft Gear"]);
     });
 
     it("threads a screw into a block's own holes", () => {
@@ -5735,10 +5757,61 @@ it("finds what hangs down from a belly pan, but not button heads or what's on th
     expect(pan(...down, 12)).toEqual([]);
 });
 
+it("says how far a block nothing holds is from the holes it's meant for", () => {
+    const row = (from: number, count: number, step: number) =>
+        Array.from({ length: count }, (_, i) => [from + i * step, 0.5]);
+    const block = (holes: number[][], x: number) => {
+        const parts = {
+            Plate: plate({
+                outline: [
+                    [0, 0],
+                    [8, 0],
+                    [8, 2],
+                    [0, 2]
+                ],
+                holes: { m: { at: holes, diameter: 0.201 } }
+            }),
+            Block: plate({
+                at: [x, 0, 0.25],
+                outline: [
+                    [-2, 0],
+                    [2, 0],
+                    [2, 1],
+                    [-2, 1]
+                ],
+                holes: {
+                    m: {
+                        at: [
+                            [-1.5, 0.5],
+                            [0, 0.5],
+                            [1, 0.5]
+                        ],
+                        diameter: 0.201
+                    }
+                }
+            })
+        };
+        return allOf(load(parts))
+            .filter(({ parts }) => parts.join() === "Block")
+            .map(({ message }) => message);
+    };
+    const met = [
+        [2, 0.5],
+        [3.5, 0.5],
+        [4.5, 0.5]
+    ];
+    expect(block(met, 4.5)).toContain(
+        "Nothing holds Block. Its holes are 1 in off Plate's."
+    );
+    expect(block(met, 3.5)).toContain("Nothing holds Block.");
+    // It fits a grid of holes in many places
+    expect(block(row(0.5, 15, 0.5), 3.7)).toContain("Nothing holds Block.");
+});
+
 describe("how electronics are mounted", () => {
     const names = (parts: object, rest: object = {}) =>
         found(parts, { kind: "robot", ...rest }).filter((each) =>
-            /^(battery|upright|imu|wire-room)/.test(each)
+            /^(battery|upright|imu|signal-light|wire-room)/.test(each)
         );
     const upright = { zAxis: [0, -1, 0], xAxis: [1, 0, 0] };
     const sound = {
@@ -5772,6 +5845,14 @@ describe("how electronics are mounted", () => {
         expect(names({ ...sound, Hub: { ...Hub, ...upright } })).toEqual([
             "upright-electronics Hub"
         ]);
+        const light = (zAxis: number[]) =>
+            names({
+                ...sound,
+                Light: { partNumber: "am-3583", at: [0, 40, 6], zAxis }
+            });
+        expect(light([0, 0, 1])).toEqual([]);
+        expect(light([1, 0, 0])).toEqual([]);
+        expect(light([0, 0, -1])).toEqual(["signal-light Light"]);
         expect(
             names({ ...sound, Pigeon: { ...Pigeon, at: [6, 0, 1] } })
         ).toEqual([]);
@@ -6532,6 +6613,8 @@ describe("parts the operations make", () => {
                     }
                 },
                 {
+                    // The chain is drawn with its gap where the clamp starts
+                    poses: { Up: { Clamp: 4 } },
                     runs: {
                         Chain: {
                             type: "chain",
@@ -8504,6 +8587,89 @@ describe("a STEP file of a whole assembly", () => {
         expect(
             swaps(loader, library, mounted, { isApplied: true }).left
         ).toEqual(["Bolt"]);
+    });
+
+    it("puts a roughly drawn motor where its bolt holes are", () => {
+        const motor = loader.modelOf({
+            part: "blockMotors/blockMotor",
+            choices: { motor: "KRAKEN_X60" }
+        })!.geometry;
+        const turn = (17 * Math.PI) / 180;
+        const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+        const { origin, x } = snapped(
+            motor,
+            motor,
+            {
+                origin: [1.2, -0.7, 0.38],
+                x: [cos, sin, 0],
+                y: [-sin, cos, 0],
+                z: [0, 0, 1]
+            },
+            3
+        )!;
+        [...origin, x[1]].forEach((each) => expect(each).toBeCloseTo(0));
+        expect(x[0]).toBeCloseTo(1);
+    });
+
+    it("makes an imported belt a run around its pulleys, and says what a gear does", () => {
+        const pulley = (teeth: number) => ({
+            shape: "pulley",
+            teeth,
+            belt: "5mm HTD",
+            beltWidth: 0.59,
+            bore: { profile: "hex", across: 0.5 }
+        });
+        const { file } = exported(
+            saveAs(
+                "Belted",
+                {
+                    "23t HTD Pulley": pulley(23),
+                    "37t HTD Pulley": { ...pulley(37), at: [6, 0, 0] },
+                    "40t Gear": {
+                        shape: "gear",
+                        teeth: 40,
+                        pitch: 20,
+                        thickness: 0.5,
+                        bore: { profile: "hex", across: 0.5 },
+                        at: [0, 5, 0]
+                    }
+                },
+                {
+                    runs: {
+                        "Drive Belt": {
+                            type: "belt",
+                            around: ["23t HTD Pulley", "37t HTD Pulley"]
+                        }
+                    }
+                }
+            )
+        );
+        const { file: path } = imported(file, "belted");
+        const read = () =>
+            JSON.parse(readFileSync(path, "utf-8")) as {
+                parts: Record<string, object>;
+                folders?: object;
+            };
+        const belt = Object.keys(read().parts).find((name) =>
+            /belt/i.test(name)
+        )!;
+        expect(read().parts["40t Gear"]).toMatchObject({
+            acts: { as: "gear", axis: "axis", teeth: 40, pitch: 20 }
+        });
+        // Something else that names it would be left without it
+        const { parts, ...rest } = read();
+        writeFileSync(
+            path,
+            JSON.stringify({ ...rest, parts, folders: { Drive: [belt] } })
+        );
+        const report = swaps(loader, library, path, { isApplied: true });
+        expect(report.runs).toEqual([
+            { part: belt, around: ["23t HTD Pulley", "37t HTD Pulley"] }
+        ]);
+        expect(read().parts).not.toHaveProperty([belt]);
+        expect(read().folders).toEqual({ Drive: [belt] });
+        const { runs } = loader.load(path);
+        expect(runs.map(({ id }) => id)).toEqual([belt]);
     });
 
     it("goes by a part's name first, and leaves the team's own alone", () => {
