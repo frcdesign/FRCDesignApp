@@ -41,6 +41,7 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
+import { StepFile } from "./step-file.ts";
 import { OWN_MOTORS } from "./motors.ts";
 import { fix } from "./fix.ts";
 import { hang } from "./hang.ts";
@@ -4514,7 +4515,7 @@ describe("what drives something", () => {
 
     it("knows when a motor can twist a shaft", () => {
         const { Motor, Pinion } = geared("KRAKEN_X60");
-        const rolling = (across: number) =>
+        const rolling = (across: number, length = 6) =>
             load({
                 Motor,
                 Pinion,
@@ -4522,7 +4523,7 @@ describe("what drives something", () => {
                     shape: "shaft",
                     profile: "hex",
                     across,
-                    length: 6,
+                    length,
                     material: "aluminum",
                     zAxis: [1, 0, 0]
                 },
@@ -4542,18 +4543,22 @@ describe("what drives something", () => {
                         durometer: "A45"
                     },
                     on: "Shaft",
-                    at: [0, 0, 4],
+                    at: [0, 0, length - 2],
                     fixedTo: ["Shaft"]
                 }
             });
-        const weak = (across: number) =>
-            allOf(rolling(across)).filter(
+        const weak = (across: number, length?: number) =>
+            allOf(rolling(across, length)).filter(
                 ({ check }) => check === "shaft-strength"
             );
         expect(weak(0.2)).toMatchObject([
             { severity: "warning", message: "Shaft could twist." }
         ]);
         expect(weak(0.5)).toEqual([]);
+        // Holds, but winds up over a long way
+        expect(weak(0.375, 40)).toMatchObject([
+            { severity: "consideration", message: "Shaft could twist." }
+        ]);
         // 5 times the motor's 13.7 in lb
         expect(drives(rolling(0.5)).strength.shafts).toMatchObject([
             { part: "Shaft", twistedBy: "69 in lb" }
@@ -8261,13 +8266,62 @@ describe("a STEP file of a whole assembly", () => {
         };
         expect(parts.Plate).toMatchObject({ shape: "box", size: [4, 2, 0.25] });
 
-        const hollow = save(
-            "hollow.step",
-            text.replace("MANIFOLD_SOLID_BREP(", "SHELL_BASED_SURFACE_MODEL(")
+        const drawing = save(
+            "drawing.step",
+            text.replace("MANIFOLD_SOLID_BREP(", "GEOMETRIC_SET(")
         );
-        expect(() => imported(hollow, "hollow")).toThrow("no solid parts");
+        expect(() => imported(drawing, "drawing")).toThrow("no solid parts");
         expect(() => imported(save("no.step", "Hello"), "no")).toThrow(
             "isn't a STEP file"
+        );
+    });
+
+    it("brings in a part drawn as surfaces, as one box for each that's apart", () => {
+        const { file } = exported(saveAs("Skins", { Plate }));
+        const text = readFileSync(file, "utf-8");
+        const step = new StepFile(text);
+        const [solid] = step.roots()[0].children[0].product.solids;
+        // Another of it, 20 in along
+        const copies = step.closure([solid]).map((id) => {
+            const entity = step
+                .entity(id)
+                .replace(/#(\d+)/g, (_, each) => `#${100_000 + Number(each)}`)
+                .replace(
+                    /^(CARTESIAN_POINT\([^(]*\()([^,]*)/,
+                    (_, start: string, x: string) =>
+                        `${start}${(Number(x) + 508).toFixed(6)}`
+                );
+            return `#${100_000 + id}=${entity};`;
+        });
+        const skins = save(
+            "skins.step",
+            text
+                .replace(/^#\d+=\w*SHAPE_REPRESENTATION\(.*$/gm, (line) =>
+                    line.replace(`#${solid})`, `#${solid},#${100_000 + solid})`)
+                )
+                .replace(/ENDSEC;\s*END-ISO/, `${copies.join("\n")}\n$&`)
+                .replaceAll(
+                    "MANIFOLD_SOLID_BREP(",
+                    "SHELL_BASED_SURFACE_MODEL("
+                )
+        );
+        const back = imported(skins, "skins");
+        expect(back).toMatchObject({
+            parts: 2,
+            asBoxes: ["Plate"],
+            leftOut: []
+        });
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, { size: number[]; at?: number[] }>;
+        };
+        const [one, other] = [parts.Plate, parts["Plate 2"]];
+        expect([one.size, other.size]).toEqual([
+            [4, 2, 0.25],
+            [4, 2, 0.25]
+        ]);
+        expect(Math.abs((other.at?.[0] ?? 0) - (one.at?.[0] ?? 0))).toBeCloseTo(
+            20,
+            3
         );
     });
 

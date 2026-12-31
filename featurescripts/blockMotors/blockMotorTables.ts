@@ -63,8 +63,10 @@ const WCP = "West Coast Products";
 const REV = "REV Robotics";
 const VEX = "VEXpro";
 const TTB = "The Thrifty Bot";
+const CTRE = "CTR Electronics";
+const ANDYMARK = "AndyMark";
 // WCP sells VEXpro's motors
-const STORE_IDS: Record<string, string> = { [WCP]: "WCP", [VEX]: "WCP", [REV]: "REV", [TTB]: "TTB" };
+const STORE_IDS: Record<string, string> = { [WCP]: "WCP", [VEX]: "WCP", [REV]: "REV", [TTB]: "TTB", [CTRE]: "CTRE", [ANDYMARK]: "ANDYMARK" };
 
 const BOSS = { diameter: 19.05 };
 const FALCON_FLATS = { distance: 29.275, angles: [30, 150, 270] };
@@ -228,6 +230,42 @@ export const MOTORS: Record<string, Motor> = {
             shaft: { diameter: 3.2, end: 11.5 },
             // REV-21-1651-DR
             mountingHoles: [{ thread: "M3", circleDiameter: 25, angles: everyAngle(90), depth: 4.75 }]
+        }
+    },
+    MINION: {
+        label: "Minion",
+        name: "Minion Brushless Motor",
+        vendor: CTRE,
+        partNumber: "24-777378",
+        mass: 0.65 * POUND,
+        shape: {
+            frontDiameter: 38,
+            frontLength: 49.5,
+            boss: { diameter: 18.8, height: 2 },
+            shaft: { diameter: 8, end: 23 },
+            // FRCDesignLib's CAD's. Two more M4 are on a circle whose motor isn't known
+            mountingHoles: [
+                { thread: "10_32", circleDiameter: INCH, angles: everyAngle(60, 60), depth: 5.5 },
+                { thread: "M3", circleDiameter: 25, angles: [90, 270], depth: 5.5 },
+                { thread: "M4", circleDiameter: 29, angles: [143.5, 323.5], depth: 5.5 }
+            ]
+        }
+    },
+    RS_775: {
+        label: "775 RedLine",
+        name: "775 RedLine Motor",
+        vendor: ANDYMARK,
+        partNumber: "am-3775a",
+        // Two of its sellers'
+        mass: 0.806 * POUND,
+        shape: {
+            frontDiameter: 44.44,
+            frontLength: 65.5,
+            back: { diameter: 17.5, length: 4.58 },
+            boss: { diameter: 17.44, height: 4.5 },
+            shaft: { diameter: 5, end: 12.8 },
+            // am-3775's drawing. The depth is assumed: its face's is thinner
+            mountingHoles: [{ thread: "M4", circleDiameter: 29, angles: [0, 180], depth: 4 }]
         }
     }
 };

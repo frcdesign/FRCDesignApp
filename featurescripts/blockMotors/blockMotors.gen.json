@@ -96,6 +96,24 @@
           "vendor": "REV Robotics",
           "partNumber": "REV-21-1651",
           "url": "https://www.revrobotics.com/rev-21-1651/"
+        },
+        {
+          "values": {
+            "motor": "MINION"
+          },
+          "name": "Minion Brushless Motor",
+          "vendor": "CTR Electronics",
+          "partNumber": "24-777378",
+          "url": "https://store.ctr-electronics.com/products/minion-brushless-motor"
+        },
+        {
+          "values": {
+            "motor": "RS_775"
+          },
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "url": "https://andymark.com/products/andymark-775-redline-motor"
         }
       ]
     }
