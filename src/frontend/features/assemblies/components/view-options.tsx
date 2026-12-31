@@ -2,7 +2,6 @@ import {
     ActionIcon,
     Input,
     Popover,
-    SegmentedControl,
     Stack,
     Switch,
     Tooltip
@@ -11,9 +10,8 @@ import { SlidersHorizontalIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 import { IconSize } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { DETAILS, type DetailSetting } from "../detail";
 import type { GuidesShown } from "../guides";
-import { useDetail } from "../use-detail";
+import { DetailSwitch } from "./detail-switch";
 import { type Picks, PickSwitch } from "./pick-switch";
 
 export interface ViewShown extends GuidesShown {
@@ -33,24 +31,10 @@ interface ViewOptionsProps {
     onPicks: (picks: Picks) => void;
 }
 
-function detailName(detail: DetailSetting): string {
-    switch (detail) {
-        case "auto":
-            return m.assemblyViewerDetailAuto();
-        case "low":
-            return m.assemblyViewerDetailLow();
-        case "medium":
-            return m.assemblyViewerDetailMedium();
-        case "high":
-            return m.assemblyViewerDetailHigh();
-    }
-}
-
 /** What's drawn of the assembly, and around it. */
 export function ViewOptions(props: ViewOptionsProps): ReactNode {
     const { view, onChange, canShowLimits, canShowComments } = props;
     const { picks, onPicks } = props;
-    const [detail, setDetail] = useDetail();
     const [isOpen, setIsOpen] = useState(false);
     const toggle = (key: keyof ViewShown, label: string) => (
         <Switch
@@ -84,16 +68,7 @@ export function ViewOptions(props: ViewOptionsProps): ReactNode {
                             />
                         </Input.Wrapper>
                     )}
-                    <Input.Wrapper label={m.assemblyViewerDetail()}>
-                        <SegmentedControl
-                            fullWidth
-                            value={detail}
-                            onChange={setDetail}
-                            data={(["auto", ...DETAILS] as const).map(
-                                (value) => ({ value, label: detailName(value) })
-                            )}
-                        />
-                    </Input.Wrapper>
+                    <DetailSwitch />
                     {toggle("hasOrigin", m.assemblyViewerOrigin())}
                     {canShowLimits &&
                         toggle("hasLimits", m.assemblyViewerLimits())}

@@ -1651,7 +1651,7 @@
     "assemblyViewerViews": "Views",
     "assemblyViewerPlateReview": "Plate review",
     "assemblyViewerMechanisms": "Mechanisms",
-    "assemblyViewerMechanismsHelp": "Pick a movement to play it. Faint parts stay still.",
+    "assemblyViewerMechanismsHelp": "Pick a movement, then press play. Faint parts stay still.",
     "assemblyViewerPlay": "Play",
     "assemblyViewerPause": "Pause",
     "assemblyViewerGeared": "Geared {ratio} from its motor",

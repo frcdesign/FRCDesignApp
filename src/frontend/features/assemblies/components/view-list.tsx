@@ -1,4 +1,4 @@
-import { Accordion } from "@mantine/core";
+import { Accordion, Box } from "@mantine/core";
 import { GearSixIcon, type Icon, SpiralIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
@@ -6,6 +6,7 @@ import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import { m } from "../../../paraglide/messages";
 import type { Focus } from "../focus";
 import { CordList } from "./cord-list";
+import { DetailSwitch } from "./detail-switch";
 import { MovementList } from "./movement-list";
 
 /** One that draws only some of the robot. */
@@ -31,38 +32,45 @@ interface ViewListProps {
 export function ViewList(props: ViewListProps): ReactNode {
     const { scene, views, view, focus, onView, onMovement, onWheel } = props;
     return (
-        <Accordion
-            value={view ?? null}
-            onChange={(opened) => onView(views.find((each) => each === opened))}
-            styles={{ content: { padding: 0 } }}
-        >
-            {views.map((each) => {
-                const ViewIcon = ICONS[each];
-                return (
-                    <Accordion.Item key={each} value={each}>
-                        <Accordion.Control icon={<ViewIcon size={20} />}>
-                            {viewName(each)}
-                        </Accordion.Control>
-                        <Accordion.Panel>
-                            {each === "mechanisms" && focus?.moving && (
-                                <MovementList
-                                    scene={scene}
-                                    mechanisms={focus.moving.mechanisms}
-                                    movement={focus.moving.movement.id}
-                                    onPick={onMovement}
-                                />
-                            )}
-                            {each === "rigging" && focus?.rigging && (
-                                <CordList
-                                    cords={focus.rigging.cords}
-                                    onPick={onWheel}
-                                />
-                            )}
-                        </Accordion.Panel>
-                    </Accordion.Item>
-                );
-            })}
-        </Accordion>
+        <>
+            <Accordion
+                value={view ?? null}
+                onChange={(opened) =>
+                    onView(views.find((each) => each === opened))
+                }
+                styles={{ content: { padding: 0 } }}
+            >
+                {views.map((each) => {
+                    const ViewIcon = ICONS[each];
+                    return (
+                        <Accordion.Item key={each} value={each}>
+                            <Accordion.Control icon={<ViewIcon size={20} />}>
+                                {viewName(each)}
+                            </Accordion.Control>
+                            <Accordion.Panel>
+                                {each === "mechanisms" && focus?.moving && (
+                                    <MovementList
+                                        scene={scene}
+                                        mechanisms={focus.moving.mechanisms}
+                                        movement={focus.moving.movement.id}
+                                        onPick={onMovement}
+                                    />
+                                )}
+                                {each === "rigging" && focus?.rigging && (
+                                    <CordList
+                                        cords={focus.rigging.cords}
+                                        onPick={onWheel}
+                                    />
+                                )}
+                            </Accordion.Panel>
+                        </Accordion.Item>
+                    );
+                })}
+            </Accordion>
+            <Box p="md">
+                <DetailSwitch />
+            </Box>
+        </>
     );
 }
 
