@@ -709,14 +709,6 @@
       "step": "step/1678-22-P-0912.step",
       "color": "#adb3ba"
     },
-    "Hood Shaft Cap": {
-      "step": "step/1678-22-P-0845.step",
-      "color": "#666b75"
-    },
-    "Hood Shaft Cover": {
-      "step": "step/1678-22-P-0844.step",
-      "color": "#666b75"
-    },
     "Hood Stop": {
       "step": "step/1678-22-P-0840 2.step",
       "color": "#596066"
@@ -3234,6 +3226,33 @@
         0
       ]
     },
+    "Camera": {
+      "step": "step/USB Camera.step",
+      "color": "#2b2f33",
+      "at": [
+        6.57378,
+        -9.40952,
+        23.16585
+      ],
+      "zAxis": [
+        -0.16289,
+        -0.82406,
+        -0.54258
+      ],
+      "xAxis": [
+        0.98664,
+        -0.13605,
+        -0.08958
+      ]
+    },
+    "Camera Case": {
+      "step": "step/1678-22-P-0844.step",
+      "color": "#666b75"
+    },
+    "Camera Case Lid": {
+      "step": "step/1678-22-P-0845.step",
+      "color": "#666b75"
+    },
     "Color Sensor Case": {
       "step": "step/REV-31-1154-2 Color Sensor case top v1.step",
       "color": "#1c1c1c"
@@ -3507,7 +3526,12 @@
     },
     "Electronics Box": {
       "step": "step/Electronics Box.step",
-      "color": "#9faab3"
+      "color": "#9faab3",
+      "at": [
+        0.08,
+        0,
+        0
+      ]
     },
     "Lower Controller Standoff": {
       "step": "step/Controller Standoff.step",
@@ -3600,8 +3624,6 @@
       "Hood Motor",
       "Hood Pinion",
       "Hood Pinion Shaft",
-      "Hood Shaft Cap",
-      "Hood Shaft Cover",
       "Hood Stop",
       "Left Pinion Flange",
       "Lower Gear Shaft",
@@ -3768,6 +3790,9 @@
       "Beam Break Housing 4",
       "Beam Break Housing 5",
       "Beam Break Housing 6",
+      "Camera",
+      "Camera Case",
+      "Camera Case Lid",
       "Color Sensor Case",
       "Color Sensor Floor Mount",
       "Color Sensor Side Mount",

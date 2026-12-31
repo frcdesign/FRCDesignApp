@@ -243,6 +243,15 @@
         0
       ]
     },
+    "Left Fork Sleeve": {
+      "step": "step/Left Fork Sleeve.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        -9.2407,
+        -10
+      ]
+    },
     "Left Fork Tip": {
       "step": "step/1678-23-P-0328.step",
       "color": "#adb3ba",
@@ -363,6 +372,15 @@
         1,
         0,
         0
+      ]
+    },
+    "Right Fork Sleeve": {
+      "step": "step/Right Fork Sleeve.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        -9.2407,
+        -10
       ]
     },
     "Right Fork Tip": {
@@ -1808,6 +1826,7 @@
       "Left Fork Cap",
       "Left Fork Clamp",
       "Left Fork Gusset",
+      "Left Fork Sleeve",
       "Left Fork Tip",
       "Left Fork Tube Insert",
       "Right Climbing Fork",
@@ -1815,6 +1834,7 @@
       "Right Fork Cap",
       "Right Fork Clamp",
       "Right Fork Gusset",
+      "Right Fork Sleeve",
       "Right Fork Tip",
       "Right Fork Tube Insert"
     ],
