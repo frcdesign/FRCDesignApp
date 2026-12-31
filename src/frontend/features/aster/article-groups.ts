@@ -36,6 +36,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     gearbox: "power",
     "motor-mounting": "power",
     "bearing-retention": "power",
+    frames: "structure",
     organizing: "structure",
     plates: "structure",
     fits: "making",

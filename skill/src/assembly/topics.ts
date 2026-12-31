@@ -13,6 +13,7 @@ export const TOPIC_IDS = [
     "electronics",
     "elevator",
     "fits",
+    "frames",
     "gearbox",
     "indexer",
     "intake",

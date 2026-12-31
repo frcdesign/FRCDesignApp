@@ -6,6 +6,7 @@ import spectre from "../../../articles/2910-2025.json" with { type: "json" };
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
+import frames from "../../../articles/frames.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
@@ -24,8 +25,8 @@ export type ArticleId =
     | "citrus-2022"
     | "citrus-2023";
 
-/** Plates drawn for an article, to copy and to avoid. It's no robot, so no list has it. */
-export const LESSON_ID = "plate-lessons";
+/** Models drawn for an article, to copy and to avoid. They're no robots, so no list has them. */
+export const LESSON_IDS: readonly string[] = ["plate-lessons", "frame-lessons"];
 
 /** `articles/ID.json`, or one published in the app since. */
 export interface Article {
@@ -103,6 +104,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     elevator: elevator as Article,
     wheels,
     manufacturing,
+    frames: frames as Article,
     plates: plates as Article,
     prints,
     fits,
@@ -120,10 +122,13 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "arm-encoder": "arm-pivot#sensing",
     "bearing-fit": "fits#bearings",
     "chain-run": "arm-pivot#slack",
+    "crush-block": "frames#crushing",
+    "custom-tube": "frames#tube",
     "energy-chain": "servicing#wires",
     "hole-size": "fits#holes",
     lookalike: "servicing#wrong-way",
     "loose-part": "servicing#joining",
+    "loose-plug": "frames#joints",
     "motor-load": "arm-pivot#holding",
     "plate-dips": "plates#outline",
     "plate-flimsy": "plates#solid",
@@ -138,10 +143,13 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "shaft-strength": "arm-pivot#across",
     "sharp-corner": "manufacturing#plates",
     "small-pocket": "manufacturing#plates",
+    "strip-thread": "frames#threads",
     "tapped-plate": "servicing#joining",
     "tensioner-place": "arm-pivot#slack",
     "thin-jackshaft": "arm-pivot#across",
     "tool-access": "servicing#reach",
+    "tube-length": "frames#joints",
+    "tube-plug": "frames#joints",
     "uneven-pair": "manufacturing#repeat",
     "uneven-sides": "manufacturing#repeat",
     "wire-room": "servicing#wires",
