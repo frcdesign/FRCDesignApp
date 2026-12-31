@@ -791,6 +791,8 @@ it("tags an edge, a hole or a face, and finds each again once the part changes",
     // All of the top, and none of the side past its edge
     expect(face.triangles).toHaveLength(18);
     expect(findTagged(face.tag, after)?.triangles).toHaveLength(18);
+    // A detailed part's face takes too long to work out at every click
+    expect(tagged([0.05, 0.02, 0.003]).triangles).toBe(face.triangles);
     expect(findTagged(hole, { triangles: after.triangles, edges: [] })).toBe(
         undefined
     );

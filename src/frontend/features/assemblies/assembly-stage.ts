@@ -80,7 +80,12 @@ import {
 } from "./mouse-controls";
 import { amountsAt, eased, partOf, uneased } from "./playback";
 import { RUNNING_SPEED } from "./running";
-import { type Drawn, findTagged, geometryAt } from "./tagged-geometry";
+import {
+    type Drawn,
+    findTagged,
+    type FoundGeometry,
+    geometryAt
+} from "./tagged-geometry";
 import { threeColor } from "./three-color";
 import {
     CUBE_SIZE,
@@ -718,17 +723,17 @@ export class AssemblyStage {
     showTags(tags: readonly TaggedGeometry[]): void {
         this.tags = tags;
         this.clearTags();
-        for (const { part: id, ...tag } of tags) {
-            const on = this.parts.find(({ part }) => part.id === id);
+        for (const tag of tags) {
+            const on = this.parts.find(({ part }) => part.id === tag.part);
             const body = on?.bodies[0];
-            const found = body && findTagged(tag, drawnOf(body));
+            const found = body && foundOn(body, tag);
             if (!found) continue;
             const mark = found.lines
                 ? new LineSegments2(
                       new LineSegmentsGeometry().setPositions(found.lines),
                       this.tagEdge
                   )
-                : new Mesh(faceOf(found.triangles ?? []), this.tagFace);
+                : new Mesh(faceOf(found.triangles), this.tagFace);
             mark.userData.isTag = true;
             if (found.lines) mark.renderOrder = 2;
             this.tagMarks.push(mark);
@@ -1467,7 +1472,10 @@ export class AssemblyStage {
             const hit = this.hitAt(at.x, at.y);
             // One link of an energy chain is no part of its own
             const found = hit?.at && this.tagOn(hit);
-            if (found) this.actions.onTag?.({ part: hit.id, ...found.tag });
+            if (!found) return;
+            const tag = { part: hit.id, ...found.tag };
+            foundByTag.set(tag, { drawn: drawnOf(hit.body), found });
+            this.actions.onTag?.(tag);
             return;
         }
         const isSecond =
@@ -1572,8 +1580,8 @@ export class AssemblyStage {
     }
 }
 
-function faceOf(triangles: number[]): BufferGeometry {
-    const points = new BufferAttribute(new Float32Array(triangles), 3);
+function faceOf(triangles = new Float32Array()): BufferGeometry {
+    const points = new BufferAttribute(triangles, 3);
     return new BufferGeometry().setAttribute("position", points);
 }
 
@@ -1584,6 +1592,9 @@ function edgesOf(body: Object3D): ArrayLike<number> {
     return geometry?.getAttribute("position").array ?? [];
 }
 
+/** By their first face, since every copy of a part shares its faces. */
+const drawnByFace = new WeakMap<BufferGeometry, Drawn>();
+
 function drawnOf(body: Object3D): Drawn {
     const faces = body.children.filter(
         (child): child is Mesh<BufferGeometry> =>
@@ -1592,6 +1603,8 @@ function drawnOf(body: Object3D): Drawn {
             !child.userData.isDecal &&
             !child.userData.isTag
     );
+    const known = faces.length > 0 && drawnByFace.get(faces[0].geometry);
+    if (known) return known;
     const each = faces.map(
         ({ geometry }) =>
             (geometry.index ? geometry.toNonIndexed() : geometry).getAttribute(
@@ -1606,7 +1619,24 @@ function drawnOf(body: Object3D): Drawn {
         triangles.set(some, at);
         at += some.length;
     }
-    return { triangles, edges: edgesOf(body) };
+    const drawn = { triangles, edges: edgesOf(body) };
+    if (faces.length > 0) drawnByFace.set(faces[0].geometry, drawn);
+    return drawn;
+}
+
+/** What each tag was found as, until its part is drawn another way. */
+const foundByTag = new WeakMap<
+    TaggedGeometry,
+    { drawn: Drawn; found?: FoundGeometry }
+>();
+
+function foundOn(body: Object3D, tag: TaggedGeometry) {
+    const drawn = drawnOf(body);
+    const known = foundByTag.get(tag);
+    if (known?.drawn === drawn) return known.found;
+    const found = findTagged(tag, drawn);
+    foundByTag.set(tag, { drawn, found });
+    return found;
 }
 
 /** Which ways are right and up, seen from a direction. */
