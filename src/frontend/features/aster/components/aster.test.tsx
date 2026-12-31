@@ -1525,6 +1525,41 @@ describe("articles", () => {
         );
     });
 
+    it("keep a comment that isn't sent, and one started while another is", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const article = ARTICLES["arm-pivot"]!;
+        const page = <ArticlePage topic="arm-pivot" article={article} />;
+        const comment = (index: number) => {
+            const name = article.sections[index].title;
+            const heading = screen.getByRole("heading", { name });
+            fireEvent.click(within(heading.parentElement!).getByRole("button"));
+        };
+        const input = () =>
+            screen.getByPlaceholderText("What do you want to change or ask?");
+        const { unmount } = renderWithProviders(
+            page,
+            client(true, AccessLevel.ADMIN)
+        );
+        comment(0);
+        fireEvent.change(input(), { target: { value: "Too long" } });
+        unmount();
+
+        renderWithProviders(page, client(true, AccessLevel.ADMIN));
+        expect(input()).toHaveProperty("value", "Too long");
+        let answer: (value: unknown) => void = () => undefined;
+        mocks.apiPost.mockReturnValue(new Promise((done) => (answer = done)));
+        fireEvent.keyDown(input(), { key: "Enter" });
+        comment(1);
+        fireEvent.change(input(), { target: { value: "Why?" } });
+        await act(async () => {
+            answer({ comments: [] });
+            await Promise.resolve();
+        });
+        expect(input()).toHaveProperty("value", "Why?");
+        comment(0);
+        await waitFor(() => expect(input()).toHaveProperty("value", ""));
+    });
+
     it("have words an admin selects to ask for them to go", async () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         mocks.apiPost.mockResolvedValue({ comments: [] });

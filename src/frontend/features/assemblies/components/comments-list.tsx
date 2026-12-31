@@ -37,6 +37,7 @@ import { commentTypeName } from "../comment-type-name";
 import { useHover } from "../hovering";
 import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
+import { useCommentDraft } from "../use-comment-draft";
 import { CommentInput } from "./comment-input";
 import { ViewerMenu } from "./viewer-menu";
 
@@ -205,7 +206,7 @@ function whenSaid({ messages }: PlacedComment): string {
 /** A comment's picture and replies, and a box for another. */
 export function Thread(props: ThreadProps): ReactNode {
     const { store, parts, comment, onShowParts, versions, onClose } = props;
-    const [text, setText] = useState("");
+    const [text, setText] = useCommentDraft(comment.id, "");
     const [isSending, setIsSending] = useState(false);
     const inputRef = useRef<HTMLTextAreaElement>(null);
     const isOpen = comment.status === "open";

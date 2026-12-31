@@ -37,6 +37,7 @@ import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { useHasRoom } from "../../../lib/layout";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { useCommentDraft } from "../../assemblies/use-comment-draft";
 import { ArticleText } from "../../assemblies/components/article-text";
 import { robotOf } from "../article-groups";
 import { robotTeamLine, seasonLine } from "../record-values";
@@ -65,8 +66,8 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
     const { title, intro, sections, links } = article;
     const store = useArticleComments(topic);
     const articleRef = useRef<HTMLDivElement>(null);
-    const [areCommentsOpen, setAreCommentsOpen] = useState(false);
-    const [draft, setDraft] = useState<ArticleQuote>();
+    const [draft, setDraft] = useCommentDraft<ArticleQuote | null>(topic, null);
+    const [areCommentsOpen, setAreCommentsOpen] = useState(draft !== null);
     const comment = (on: ArticleQuote) => {
         setDraft(on);
         setAreCommentsOpen(true);
@@ -174,13 +175,20 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                 <ArticleComments
                     article={article}
                     store={store}
-                    draft={draft}
-                    onDraft={setDraft}
+                    draft={draft ?? undefined}
+                    onDraft={(on) => setDraft(on ?? null)}
+                    onSent={(sent) =>
+                        setDraft((on) => (isSameQuote(on, sent) ? null : on))
+                    }
                     onClose={() => setAreCommentsOpen(false)}
                 />
             )}
         </Group>
     );
+}
+
+function isSameQuote(one: ArticleQuote | null, other: ArticleQuote): boolean {
+    return one?.section === other.section && one.quote === other.quote;
 }
 
 interface AsideListProps {

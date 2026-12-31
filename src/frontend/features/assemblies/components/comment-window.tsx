@@ -36,6 +36,7 @@ import { useHover } from "../hovering";
 import { tagName } from "../tag-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
+import { useCommentDraft } from "../use-comment-draft";
 import { CommentInput } from "./comment-input";
 import styles from "./comment-window.module.css";
 import { DrawingEditor } from "./drawing-editor";
@@ -51,6 +52,8 @@ export type CommentDraft = Pick<
 };
 
 interface CommentWindowProps {
+    /** What keeps its words apart from another's. */
+    about: string;
     /** The parts it's about. */
     names: string[];
     onRemove: (name: string) => void;
@@ -69,11 +72,11 @@ interface CommentWindowProps {
 
 /** Writes a comment, in a window that can be moved off what it's about. */
 export function CommentWindow(props: CommentWindowProps): ReactNode {
-    const { names, onRemove, onCapture, mouse } = props;
+    const { about, names, onRemove, onCapture, mouse } = props;
     const { canPropose, onSave, onClose } = props;
     const { tagged, onUntag, isTagging, onTagging } = props;
     const hover = useHover();
-    const [text, setText] = useState("");
+    const [text, setText] = useCommentDraft(about, "");
     const [type, setType] = useState<CommentType>("auto");
     const [detail, setDetail] = useState<ProposalDetail>("blocks");
     const [screenshot, setScreenshot] = useState<Screenshot>();
@@ -103,6 +106,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                 pose: screenshot?.pose,
                 moved: screenshot?.moved
             });
+            setText("");
         } catch (error) {
             console.error(error);
             showErrorToast(m.assemblyViewerCommentFailed());

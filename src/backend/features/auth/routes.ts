@@ -1,3 +1,5 @@
+import { HttpStatus } from "http-status-ts";
+import { internalError } from "../../lib/api-error";
 import { getApp } from "../../lib/context";
 import { cacheMiddleware } from "../../lib/cache";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
@@ -23,6 +25,13 @@ accessRoutes.get(
     cacheMiddleware(),
     async (c) => {
         const signedIn = await isSignedIn(c);
+        // The app keeps the answer it has, where signed out would close what's open
+        if (c.get("isSignInUnknown")) {
+            throw internalError(
+                "Failed to refresh the session",
+                HttpStatus.SERVICE_UNAVAILABLE
+            );
+        }
         const account = await c.var.getAccount();
         return c.json({
             maxAccessLevel: await c.var.getAccessLevel(getLibraryParam(c)),

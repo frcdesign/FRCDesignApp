@@ -104,7 +104,7 @@ export function PlateComment(props: PlateCommentProps): ReactNode {
         if (key === "ArrowLeft" && !isFirst) previous();
         else if (key === "ArrowRight" && !isLast) next();
         else if (key === "Escape" || key === "Backspace") close();
-        else if (key === "Enter" && !isOnButton) submit();
+        else if (key === "Enter" && !isOnButton && !isTouchscreen) submit();
         else return;
         event.preventDefault();
     });

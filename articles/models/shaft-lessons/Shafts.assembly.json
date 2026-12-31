@@ -22,6 +22,22 @@
         "Missed Bearing": {
             "assembly": "Missed Bearing.assembly.json",
             "at": [0, 18, 0]
+        },
+        "Short Overhang": {
+            "assembly": "Short Overhang.assembly.json",
+            "at": [0, 22, 0]
+        },
+        "Long Overhang": {
+            "assembly": "Long Overhang.assembly.json",
+            "at": [0, 27, 0]
+        },
+        "Idler Held": {
+            "assembly": "Idler Held.assembly.json",
+            "at": [0, 32, 0]
+        },
+        "Idler Hung": {
+            "assembly": "Idler Hung.assembly.json",
+            "at": [0, 37, 0]
         }
     }
 }

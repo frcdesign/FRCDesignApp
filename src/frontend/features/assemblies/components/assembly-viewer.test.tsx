@@ -786,6 +786,44 @@ it("sends a comment on Enter, and closes it on Escape or a Backspace with nothin
     await waitFor(() => expect(screen.queryByText("New comment")).toBeNull());
 });
 
+it("keeps a comment that isn't sent, and starts a new line on a phone's Enter", async () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+        (query) =>
+            ({
+                matches: query === "(pointer: coarse)",
+                media: query,
+                addEventListener: () => undefined,
+                removeEventListener: () => undefined
+            }) as unknown as MediaQueryList
+    );
+    const add = vi.fn(() => Promise.resolve());
+    const store = {
+        comments: [],
+        add,
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    };
+    const prompt = "What do you want to change or ask?";
+    show([], store);
+    expand("Arm");
+    await choose("Screws", "Comment");
+    const input = screen.getByPlaceholderText(prompt);
+    fireEvent.change(input, { target: { value: "Use longer ones" } });
+    // Not prevented, so that the browser types it
+    expect(fireEvent.keyDown(input, { key: "Enter" })).toBe(true);
+    expect(add).not.toHaveBeenCalled();
+    cleanup();
+
+    show([], store);
+    expand("Arm");
+    await choose("Screws", "Comment");
+    expect(screen.getByPlaceholderText(prompt)).toHaveProperty(
+        "value",
+        "Use longer ones"
+    );
+});
+
 /** 100 by 100 pixels: a part on its left half, and another on its right. */
 const screenshot: Screenshot = {
     picture: document.createElement("canvas"),
