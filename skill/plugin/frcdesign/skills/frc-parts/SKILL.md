@@ -43,6 +43,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `get <part> [INPUT=OPTION...]`     | Builds the part: its facts, and its STEP, PNG and JSON files      |
 | `get <part number>`                | The same, for a vendor's part number                              |
 | `gearing <gears, belt or chain>`   | Pairs sold for a ratio, and how far apart they go                 |
+| `fit <width or screw>`             | How big to make the hole for a shaft, bearing or screw            |
 | `assembly check <file>`            | Problems in an assembly, and guidance on what lasts               |
 | `assembly fix <file>`              | Fixes the problems that have one clear answer, then checks again  |
 | `assembly plate <file> <plate>`    | Draws a plate around its holes, as you would in CAD               |

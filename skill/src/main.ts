@@ -62,6 +62,7 @@ import { copyCheck, listChecks } from "./assembly/copy-check.ts";
 import { exportStep } from "./assembly/export-step.ts";
 import type { Units } from "./assembly/file.ts";
 import { fix } from "./assembly/fix.ts";
+import { holeFits } from "./assembly/hole-fits.ts";
 import { hang } from "./assembly/hang.ts";
 import { importStep } from "./assembly/import-step.ts";
 import { arcFrom, drawPlate } from "./assembly/plate.ts";
@@ -95,6 +96,7 @@ const USAGE = `Usage:
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
   parts get <part number> [--out DIR] [--view iso]
   parts gearing <gears|belt|chain> [12:54] [--ratio 4.5] [--apart 5] [--size "20 DP"] [--units in]
+  parts fit <width or screw> [--units in]
   parts assembly check <file> [--on PART,PART] [--all]
   parts assembly fix <file> [--all]
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
@@ -313,6 +315,13 @@ export async function command(
                 rest[0],
                 rest[1],
                 { ...values, units: unitsNamed(values.units) }
+            );
+        case "fit":
+            await loadKernel();
+            return holeFits(
+                new Loader(library).operations,
+                rest.join(" "),
+                unitsNamed(values.units)
             );
         case "get": {
             const [target, ...choices] = rest;

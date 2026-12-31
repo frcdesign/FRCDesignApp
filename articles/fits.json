@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Making parts fit",
     "intro": "No part comes out exactly the size you drew. Most of the time it doesn't matter, and the skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
@@ -7,26 +7,29 @@
             "id": "room",
             "title": "How much is enough",
             "text": [
-                "Two parts of the same size don't go together. One has to be a little smaller, and how much depends on what they should do."
+                "Two parts of the same size don't go together. One has to be a little smaller, and how much depends on what they should do. These are three standard fits to start from, for a shaft or tube from 7/16 to 4 in across."
             ],
             "ways": [
                 {
-                    "title": "Loose: 0.005 to 0.015 in",
-                    "goodFor": "Screws, and anything that only has to go on",
-                    "costs": "It can shift a little until it's tight"
+                    "title": "Free: 1/32 in bigger",
+                    "goodFor": "What only has to go on, and holes in two parts that all have to line up",
+                    "costs": "It shifts and rattles until something clamps it"
                 },
                 {
-                    "title": "Close: 0.002 to 0.005 in",
-                    "goodFor": "What slides or turns, and what has to be in the right place",
-                    "costs": "It only works if both parts are made well"
+                    "title": "Close: 1/64 in bigger",
+                    "goodFor": "Spacers, hubs and prints on a shaft, and parts that have to be in the right place",
+                    "costs": "It still wobbles a little, and holes made by hand won't all line up"
                 },
                 {
-                    "title": "Press: the same size, or a hair under",
-                    "goodFor": "Bearings and pins that should stay",
-                    "costs": "Force to put in and take out. Too tight, and a bearing drags"
+                    "title": "None: the same size",
+                    "goodFor": "Bearings and pins that push in and should stay",
+                    "costs": "A few thousandths decide if it's loose, right or won't go in, so test it first"
                 }
             ],
             "points": [
+                "Smaller sizes need less. At 3/8 in, close is 0.011 in bigger and free is 0.022 in. At 1/4 in, they're 0.007 and 0.016 in.",
+                "They're the ANSI clearance holes for a screw that size. Fit in FRCDesign's Onshape features, such as Robot spacer and Robot gear, uses the same ones.",
+                "Something that turns or slides with no wobble needs less than close, about 0.002 to 0.005 in. It only works if both parts are made well, so buy a bearing or bushing where you can.",
                 "Know what your machines can do. A good router or mill is within about 0.005 in, a printer about 0.2 mm (0.008 in), and a hand drill about 1/32 in.",
                 "Measure instead of guessing: calipers are the most useful tool for this."
             ]
@@ -38,7 +41,7 @@
                 "A screw squeezes parts together, and it's that squeeze that holds them. So its hole can be a little big, and it should be, or the holes won't all line up."
             ],
             "points": [
-                "For a 10-32 screw, draw 0.196 in for a close fit. For a 1/4-20, 0.257 in.",
+                "For a 10-32 screw, draw 0.196 in for a close fit, or 0.201 in for a free one. For a 1/4-20, 0.257 or 0.266 in.",
                 "A hole to tap for 10-32 is 0.159 in, and for 1/4-20 it's 0.201 in. They look the same as clearance holes on the screen, so mark which is which.",
                 "The more screws in a row, the more room each needs. With two parts from different machines, go up a size.",
                 "Where parts have to line up exactly, use two pins or one close hole and one slot, and let the screws only clamp."

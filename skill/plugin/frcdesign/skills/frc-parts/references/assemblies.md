@@ -574,6 +574,12 @@ is how far it goes for each turn of its motor. `--amps 40` is the limit the robo
 Ask the person how long the move should take, show them the rows, and let them choose. Faster isn't always better: one that's harder
 to push back breaks when it's hit, and more gearing puts more on the last gears, which `check` looks at.
 
+### How big to make a hole
+
+`fit 1/2`, or `fit "#10-32"` or `fit M5` for a screw, gives the hole for each standard fit, with what it's `goodFor` and what it
+`costs`. Free and Close are what Fit means in FRCDesign's Onshape features, so a part comes out the same in either. Show the person
+the choices, and have them test one on their own machine before they cut or print many.
+
 ### Laying out gears, belts and chains
 
 Settle these with the person before drawing the plates, since they decide where every shaft goes. `gearing` needs no file:
