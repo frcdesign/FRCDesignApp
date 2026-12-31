@@ -173,6 +173,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   shows the numbers, so that students choose a ratio rather than being given one.
 - **A team's own part says what it `acts` as**, with its numbers, and every check that asks what a part does
   counts it (`acts.ts`). A motor or bearing known only by its library id would leave teams a reason to fork.
+- **Strength is a rough estimate that says so.** Gear teeth and shafts are checked against what their motors give at 80 A,
+  with one tooth taking it all, since neither a vendor nor the file says more. A finding names each number it assumed.
 - **What drives what is worked out from the parts**: gears that mesh, runs, and what
   turns on one axis. Only a gearbox has to say its `reduction`.
 - **Copies with one problem are one finding**, put together after `accept`, so a file
