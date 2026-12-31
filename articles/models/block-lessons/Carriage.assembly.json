@@ -6,215 +6,45 @@
     "parts": {
         "Bottom Rail": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 6.98,
             "at": [-3.49, 0, 2.579],
             "zAxis": [0, -1, 0],
-            "mockup": true
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum"
         },
         "Top Rail": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 6.98,
             "at": [-3.49, 0, 10.079],
             "zAxis": [0, -1, 0],
-            "mockup": true
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum"
         },
         "Left Upright": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 8.5,
             "at": [-3.99, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
-            "firstHole": 0.5,
-            "mockup": true
-        },
-        "Left Bottom Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [-4.995, 0, 2.904],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 0, 1],
-            "fixedTo": ["Left Upright"]
-        },
-        "Left Bottom Cable Cam": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.225]
-                }
-            },
-            "at": [-1.996, -1.0984, 2.579],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0],
-            "fixedTo": ["Left Upright"]
-        },
-        "Left Bottom Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            },
-            "at": [-2.996, -1.0984, 2.579],
-            "zAxis": [0, -1, 0],
-            "xAxis": [1, 0, 0],
             "mockup": true,
-            "fixedTo": ["Left Upright"]
-        },
-        "Left Top Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [-4.995, 0, 9.754],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Left Upright"]
-        },
-        "Left Top Cable Cam": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.225]
-                }
-            },
-            "at": [-1.996, -1.0984, 10.079],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Left Upright"]
-        },
-        "Left Top Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            },
-            "at": [-2.996, -1.0984, 10.079],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, -1],
-            "mockup": true,
-            "fixedTo": ["Left Upright"]
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum"
         },
         "Right Upright": {
             "shape": "tube",
-            "stock": "WCP-0895",
             "length": 8.5,
             "at": [3.99, 0, 2.079],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
-            "firstHole": 0.5,
-            "mockup": true
-        },
-        "Right Bottom Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [4.995, 0, 2.904],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 0, 1],
-            "fixedTo": ["Right Upright"]
-        },
-        "Right Bottom Cable Cam": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.225]
-                }
-            },
-            "at": [1.996, -1.0984, 2.579],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1],
-            "fixedTo": ["Right Upright"]
-        },
-        "Right Bottom Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            },
-            "at": [2.996, -1.0984, 2.579],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1],
             "mockup": true,
-            "fixedTo": ["Right Upright"]
-        },
-        "Right Top Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [4.995, 0, 9.754],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Right Upright"]
-        },
-        "Right Top Cable Cam": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "TENSIONING_CAM"
-            },
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.225]
-                }
-            },
-            "at": [1.996, -1.0984, 10.079],
-            "zAxis": [0, -1, 0],
-            "xAxis": [-1, 0, 0],
-            "fixedTo": ["Right Upright"]
-        },
-        "Right Top Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            },
-            "at": [2.996, -1.0984, 10.079],
-            "zAxis": [0, -1, 0],
-            "xAxis": [-1, 0, 0],
-            "mockup": true,
-            "fixedTo": ["Right Upright"]
+            "size": [1, 2],
+            "wall": 0.0625,
+            "material": "aluminum"
         },
         "Mount Plate": {
             "shape": "plate",

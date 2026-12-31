@@ -56,14 +56,7 @@
                                 "robot": "coral-robot",
                                 "pose": "Passing Through"
                             }
-                        }
-                    ]
-                },
-                {
-                    "title": "An elevator, with a wrist or arm on the carriage",
-                    "goodFor": "Scoring at many heights. The elevator only goes up and down, so the code is simple",
-                    "costs": "The robot is tall, and the weight goes up with the elevator. Braces, and room in the middle",
-                    "examples": [
+                        },
                         {
                             "title": "FRC 1678, 2022: straight through, and up",
                             "text": "Balls come in over the bumper, go up the middle and leave from the top. The intake folds and the hood turns, but the path between them never moves. [How the robot is laid out](/aster/articles/citrus-2022).",
@@ -75,9 +68,24 @@
                     ]
                 },
                 {
+                    "title": "An elevator, with a wrist or arm on the carriage",
+                    "goodFor": "Scoring at many heights. The elevator only goes up and down, so the code is simple",
+                    "costs": "The robot is tall, and the weight goes up with the elevator. You need braces, and room in the middle",
+                    "examples": [
+                        {
+                            "title": "Reefscape robot: an arm on an elevator",
+                            "text": "The elevator picks the height, and the arm on the carriage tips a coral onto each branch. A separate intake on the floor hands the coral off to the arm.",
+                            "model": {
+                                "robot": "reefscape",
+                                "pose": "Score L4"
+                            }
+                        }
+                    ]
+                },
+                {
                     "title": "One arm that does everything",
-                    "goodFor": "Picking up and scoring everywhere with one mechanism, and no handing over",
-                    "costs": "Everything waits on the arm, and everything stops if the arm breaks. A long arm is hard to build stiff, and moves the robot's balance",
+                    "goodFor": "Picking up and scoring everywhere with one mechanism, and no handoff if the arm picks up well",
+                    "costs": "The arm is complex to build: it has to turn, extend and stay stiff, with chains, strings and wires that follow it. Picking up is hard to get right on the end of a long arm, so you might need an intake and a handoff after all. The arm also moves the robot's balance, and everything stops if it breaks",
                     "examples": [
                         {
                             "title": "FRC 2910, 2025: one arm that does everything",
@@ -90,12 +98,12 @@
                     ]
                 },
                 {
-                    "title": "An intake that hands over",
+                    "title": "An intake that hands off",
                     "goodFor": "Two simpler mechanisms, each good at one job. The intake can stay low while the other one scores",
-                    "costs": "The two have to line up every time, and you carry the weight of both",
+                    "costs": "The two have to line up at every handoff, and you carry the weight of both",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: an intake that hands over",
+                            "title": "FRC 1778, 2025: an intake that hands off",
                             "text": "The intake lifts a coral to the middle of the robot. The arm hangs straight down from the elevator and takes it from there, so it never has to reach the floor. [How the robot is laid out](/aster/articles/chill-out-2025).",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -338,7 +346,7 @@
             "examples": [
                 {
                     "title": "The coral robot in blocks",
-                    "text": "Tubes, wheels and rough plates. Every height and angle was settled here.",
+                    "text": "Tubes, wheels, rough plates, block swerves and a box for the battery. That was enough to settle every height and angle.",
                     "model": {
                         "robot": "block-lessons",
                         "file": "Coral Robot.assembly.json",

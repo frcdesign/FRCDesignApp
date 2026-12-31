@@ -28,7 +28,7 @@
             "examples": [
                 {
                     "title": "FRC 1778, 2025: slapdown",
-                    "text": "Two arms on one shaft. It turns 127 degrees, from up inside the frame, where it hands a coral over, down to the floor.",
+                    "text": "Two arms on one shaft. It turns 127 degrees, from up inside the frame, where it hands a coral off, down to the floor.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Intake.assembly.json",
@@ -102,7 +102,7 @@
             "id": "on-arm",
             "title": "On the end of an arm",
             "text": [
-                "One mechanism picks game pieces up and scores them, with nothing to hand over.",
+                "One mechanism picks game pieces up and scores them, with no handoff.",
                 "The whole arm goes down to the floor for each one, though, and carries the intake's weight at its end."
             ],
             "examples": [

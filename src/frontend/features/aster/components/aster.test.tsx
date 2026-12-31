@@ -187,6 +187,27 @@ describe("the robots listed", () => {
         screen.getByText("Robot a");
     });
 
+    it("spin until each picture is there, or show an icon if it fails", () => {
+        const published = {
+            picture: "c".repeat(64),
+            parts: 3,
+            massGrams: 100,
+            isMassPartial: false,
+            units: "in"
+        } as const;
+        const shared = [robot("a", { published }), robot("b", { published })];
+        renderList({ mine: [], examples: [], library: [], shared }, []);
+        const spinners = () =>
+            document.querySelectorAll(".mantine-Loader-root").length;
+        expect(spinners()).toBe(2);
+        const [first, second] = document.querySelectorAll("img");
+        fireEvent.load(first);
+        expect(spinners()).toBe(1);
+        fireEvent.error(second);
+        expect(spinners()).toBe(0);
+        expect(document.querySelectorAll("img")).toHaveLength(1);
+    });
+
     it("says which of the team's are public", () => {
         renderList({
             mine: [robot("a", { isPublic: true }), robot("b")],

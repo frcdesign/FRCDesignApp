@@ -1,6 +1,6 @@
-import { Box, Center, Image } from "@mantine/core";
+import { Box, Center, Image, Loader } from "@mantine/core";
 import type { Icon } from "@phosphor-icons/react";
-import { type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import {
     IconSize,
     MUTED_MARK,
@@ -8,9 +8,9 @@ import {
 } from "../../../lib/style-constants";
 
 interface CardPictureProps {
-    /** Its icon stands in without. */
+    /** Its icon stands in without, or where it fails to load. */
     src: string | undefined;
-    /** Holds its room until it's known whether there's one. */
+    /** Whether it isn't known yet if there's one. */
     isPending?: boolean;
     height: number;
     icon: Icon;
@@ -18,14 +18,26 @@ interface CardPictureProps {
 
 /** The thumbnail of a robot or an article, for its card's `Card.Section`. */
 export function CardPicture(props: CardPictureProps): ReactNode {
-    const { src, isPending, height, icon: Icon } = props;
+    const { src, isPending = false, height, icon: Icon } = props;
+    const [loaded, setLoaded] = useState<string>();
+    const [failed, setFailed] = useState<string>();
+    const hasPicture = src !== undefined && src !== failed;
+    const isLoading = hasPicture ? src !== loaded : isPending;
     return (
-        <Box bg={RENDER_BACKGROUND}>
-            {src ? (
-                <Image src={src} h={height} fit="contain" loading="lazy" />
-            ) : (
-                <Center h={height} c={MUTED_MARK}>
-                    {!isPending && <Icon size={IconSize.PAGE} />}
+        <Box bg={RENDER_BACKGROUND} h={height} pos="relative">
+            {hasPicture && (
+                <Image
+                    src={src}
+                    h={height}
+                    fit="contain"
+                    loading="lazy"
+                    onLoad={() => setLoaded(src)}
+                    onError={() => setFailed(src)}
+                />
+            )}
+            {(isLoading || !hasPicture) && (
+                <Center pos="absolute" inset={0} c={MUTED_MARK}>
+                    {isLoading ? <Loader /> : <Icon size={IconSize.PAGE} />}
                 </Center>
             )}
         </Box>
