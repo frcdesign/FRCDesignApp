@@ -5,6 +5,7 @@ export const TOPIC_IDS = [
     "arm-pivot",
     "bearing-retention",
     "belt-tension",
+    "belts-and-chain",
     "bumpers",
     "chain-tension",
     "claw",

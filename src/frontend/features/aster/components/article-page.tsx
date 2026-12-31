@@ -21,7 +21,7 @@ import {
     type ArticleLink,
     articlePath,
     type ArticleRule,
-    LESSON_ID,
+    LESSON_IDS,
     type ArticleSection,
     VERDICTS
 } from "../../../../../skill/src/assembly/articles.ts";
@@ -282,8 +282,12 @@ function Section(props: SectionProps): ReactNode {
                                 <Table.Td fw={FontWeight.SEMI_BOLD}>
                                     {title}
                                 </Table.Td>
-                                <Table.Td>{goodFor}</Table.Td>
-                                <Table.Td>{costs}</Table.Td>
+                                <Table.Td>
+                                    <ArticleText>{goodFor}</ArticleText>
+                                </Table.Td>
+                                <Table.Td>
+                                    <ArticleText>{costs}</ArticleText>
+                                </Table.Td>
                             </Table.Tr>
                         ))}
                     </Table.Tbody>
@@ -405,7 +409,7 @@ function Example(props: ExampleProps): ReactNode {
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
-                {shown && shown.robot !== LESSON_ID && (
+                {shown && !LESSON_IDS.includes(shown.robot) && (
                     <Group wrap="wrap">
                         <Button
                             variant="default"

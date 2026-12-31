@@ -1,0 +1,31 @@
+{
+    "format": 1,
+    "name": "Drives to copy and to avoid",
+    "units": "in",
+    "parts": {
+        "Idler Outside": {
+            "assembly": "Idler Outside.assembly.json",
+            "at": [0, 0, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Idler Inside": {
+            "assembly": "Idler Inside.assembly.json",
+            "at": [12, 0, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Held Both Sides": {
+            "assembly": "Held Both Sides.assembly.json",
+            "at": [24, 0, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Hung Out": {
+            "assembly": "Hung Out.assembly.json",
+            "at": [36, 0, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        }
+    }
+}
