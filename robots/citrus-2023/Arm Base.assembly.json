@@ -196,52 +196,6 @@
         0.99793334
       ]
     },
-    "Left Motor Shaft": {
-      "step": "step/217-6515-201 Rev6 2.step",
-      "at": [
-        -8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        -0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        0.06425768,
-        0.99793334
-      ],
-      "buy": {
-        "name": "Falcon 500 Shaft",
-        "vendor": "VEXpro",
-        "partNumber": "217-6515-201"
-      }
-    },
-    "Left Motor Shaft Ring": {
-      "step": "step/217-6515-202 Rev7.step",
-      "at": [
-        -8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        -0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        0.06425768,
-        0.99793334
-      ],
-      "buy": {
-        "name": "Falcon 500 Shaft Ring",
-        "vendor": "VEXpro",
-        "partNumber": "217-6515-202"
-      }
-    },
     "Left Outer Gearbox Plate": {
       "step": "step/1678-23-P-203.step",
       "color": "#adb3ba"
@@ -880,52 +834,6 @@
         0.99793334
       ]
     },
-    "Right Motor Shaft": {
-      "step": "step/217-6515-201 Rev6 2.step",
-      "at": [
-        8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        -0.06425768,
-        0.99793334
-      ],
-      "buy": {
-        "name": "Falcon 500 Shaft",
-        "vendor": "VEXpro",
-        "partNumber": "217-6515-201"
-      }
-    },
-    "Right Motor Shaft Ring": {
-      "step": "step/217-6515-202 Rev7.step",
-      "at": [
-        8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        -0.06425768,
-        0.99793334
-      ],
-      "buy": {
-        "name": "Falcon 500 Shaft Ring",
-        "vendor": "VEXpro",
-        "partNumber": "217-6515-202"
-      }
-    },
     "Right Outer Gearbox Plate": {
       "step": "step/1678-23-P-203.step",
       "color": "#adb3ba",
@@ -1367,8 +1275,6 @@
       "Left MAXPlanetary Input Block",
       "Left MAXPlanetary Output Block",
       "Left Motor",
-      "Left Motor Shaft",
-      "Left Motor Shaft Ring",
       "Left Outer Gearbox Plate",
       "Left Output Screw",
       "Left Output Shaft",
@@ -1407,8 +1313,6 @@
       "Right MAXPlanetary Input Block",
       "Right MAXPlanetary Output Block",
       "Right Motor",
-      "Right Motor Shaft",
-      "Right Motor Shaft Ring",
       "Right Outer Gearbox Plate",
       "Right Output Screw",
       "Right Output Shaft",
