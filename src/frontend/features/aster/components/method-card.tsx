@@ -60,7 +60,7 @@ interface MethodCardProps {
 export function MethodCard(props: MethodCardProps): ReactNode {
     const { method, canApprove, link, isOnRobot = false, onEdit } = props;
     const { id, topic, title, works, change, url, file, picture } = method;
-    const { parts, robot, isApproved, at } = method;
+    const { parts, view, robot, isApproved, at } = method;
     const approve = useApproveMethodMutation(id);
     const remove = useDeleteMethodMutation(robot.id);
     const cadUrl = url ?? (isOnRobot ? undefined : robot.cadUrl);
@@ -166,7 +166,11 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                                     search={{
                                         link,
                                         assembly: file,
-                                        parts: parts?.join(",")
+                                        view,
+                                        // A view picks out its own
+                                        parts: view
+                                            ? undefined
+                                            : parts?.join(",")
                                     }}
                                     {...others}
                                 />

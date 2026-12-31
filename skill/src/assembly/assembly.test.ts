@@ -5595,6 +5595,14 @@ describe("parts the operations make", () => {
             );
         };
 
+        it("says what it goes around, in order", () => {
+            const { parts } = toScene(cascade(2), (path) => path);
+            expect(parts.find(({ id }) => id === "Rope")!.run).toEqual({
+                type: "cable",
+                around: ["Carriage", "Stage", "Base", "Stage", "Carriage"]
+            });
+        });
+
         it("keeps its length as the carriage goes twice as far, and is drawn where it goes", () => {
             const assembly = cascade(2);
             expect(

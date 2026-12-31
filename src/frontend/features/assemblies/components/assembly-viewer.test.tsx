@@ -8,7 +8,7 @@ import {
 } from "@testing-library/react";
 import { OrthographicCamera } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
 import type { PlacedComment } from "../../../../../skill/src/assembly/comment.ts";
 import type {
@@ -37,6 +37,7 @@ import {
 import { AssemblyViewer } from "./assembly-viewer";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import { type Drawn, findTagged, geometryAt } from "../tagged-geometry";
+import { playRigging } from "../views";
 import { DrawingEditor } from "./drawing-editor";
 import { MeasureWindow } from "./measure-window";
 
@@ -59,7 +60,10 @@ function show(
     findings: Finding[] | undefined,
     comments?: CommentStore,
     rest?: Partial<
-        Pick<AssemblyScene, "limits" | "poses" | "motion" | "startingPose">
+        Pick<
+            AssemblyScene,
+            "limits" | "poses" | "motion" | "startingPose" | "parts"
+        >
     >,
     team?: Pick<Report, "off" | "guides">
 ) {
@@ -1288,4 +1292,86 @@ it("turns with one finger after another's lifting was never reported", () => {
     forgetFingers(controls);
     press(3);
     expect(stateOf()).toBe(turning);
+});
+
+describe("the rigging view", () => {
+    const held = (joint: number | undefined, z: number) => ({
+        joint,
+        at: { x: [0, 1, 0], y: [0, 0, 1], z: [1, 0, 0], origin: [0, 0, z] }
+    });
+    const slide = { type: "slide", units: "in" } as const;
+    /** A cord from the plate over a pulley on a stage that slides on an arm that turns. */
+    const rigged = {
+        motion: {
+            movers: [
+                { id: "Pivot", type: "turn", units: "in", range: [0, 90] },
+                { id: "Lift/Stage", ...slide, range: [0, 10] }
+            ],
+            joints: [
+                { mover: 0, origin: [0, 0, 0], axis: [1, 0, 0] },
+                { mover: 1, parent: 0, origin: [0, 0, 0], axis: [0, 0, 1] }
+            ],
+            linkages: [],
+            poses: { start: {} }
+        },
+        parts: [
+            ["Plate", undefined],
+            ["Winch", held(0, 0)],
+            ["Pulley", held(1, 100)],
+            ["Loose", undefined]
+        ]
+            .map(([id, place]) => ({
+                id,
+                entry: id,
+                category: "cots",
+                model: 0,
+                placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] },
+                place
+            }))
+            .concat([
+                {
+                    id: "Cord",
+                    entry: "Cord",
+                    category: "cots",
+                    model: 1,
+                    placed: { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] },
+                    place: {
+                        rope: [held(0, 0), held(1, 100)],
+                        path: { wheels: [], diameter: 3 }
+                    },
+                    run: { type: "cable", around: ["Winch", "Pulley"] }
+                } as never
+            ])
+    } as unknown as Pick<AssemblyScene, "motion" | "parts">;
+
+    it("follows a cord through what it goes around, with the rest hidden", () => {
+        show([], undefined, rigged);
+        fireEvent.click(screen.getByText("Rigging"));
+        // Only the pivot and the stage carry it
+        const stage = screen.getByText("Stage");
+        expect(screen.getByText("Pivot")).toBeDefined();
+        const eye = (label: string) =>
+            within(row(label)).getAllByRole("button").at(-1)!;
+        expect(eye("Loose").dataset.hidden).toBe("true");
+        expect(eye("Pulley").dataset.hidden).toBeUndefined();
+
+        fireEvent.click(stage);
+        expect(isPicked("Pulley")).toBe(true);
+        fireEvent.click(screen.getByText("Everything"));
+        expect(eye("Loose").dataset.hidden).toBeUndefined();
+        expect(screen.queryByText("Stage")).toBeNull();
+    });
+
+    it("plays what moves the pulleys apart, and leaves the rest where it is", () => {
+        const played = playRigging(rigged as AssemblyScene, { Pivot: 45 });
+        expect(played?.stops).toEqual([
+            { Pivot: 45, "Lift/Stage": 0 },
+            { Pivot: 45, "Lift/Stage": 10 }
+        ]);
+    });
+
+    it("isn't offered where there's no cord", () => {
+        show([]);
+        expect(screen.queryByText("Rigging")).toBeNull();
+    });
 });

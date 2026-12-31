@@ -4,8 +4,9 @@ import { isBattery } from "./electronics.ts";
 import { categoryOf, modificationOf } from "./category.ts";
 import { frameOutline } from "./footprint.ts";
 import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
-import { type Assembly, drawnOf, movedIn } from "./load.ts";
+import { type Assembly, drawnOf, movedIn, type Part } from "./load.ts";
 import type { Place } from "./motion.ts";
+import type { RunPart } from "./runs.ts";
 import { eachFile } from "./names.ts";
 import type {
     AssemblyDocument,
@@ -106,7 +107,13 @@ export function toScene(
                         return [[pose, [...x, ...y, ...z, ...meters]]];
                     })
                 ),
-                place: isMoved(places[i]) ? places[i] : undefined
+                place: isMoved(places[i]) ? places[i] : undefined,
+                run: isRun(part)
+                    ? {
+                          type: part.run.type,
+                          around: part.around.map(({ part }) => part.id)
+                      }
+                    : undefined
             };
         }),
         folders: eachFile(assembly).flatMap(({ file: each, folder }) =>
@@ -123,6 +130,10 @@ export function toScene(
             file: fileOf(path)
         }))
     };
+}
+
+function isRun(part: Part): part is RunPart {
+    return "run" in part;
 }
 
 function isMoved(place: Place): boolean {

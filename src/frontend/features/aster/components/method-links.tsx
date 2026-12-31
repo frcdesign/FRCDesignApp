@@ -39,10 +39,10 @@ export function MethodLinks(props: MethodLinksProps): ReactNode {
         <Stack gap="xs" pb="sm">
             {methods
                 .slice(0, MAX_SHOWN)
-                .map(({ id, title, file, parts, robot }) => (
+                .map(({ id, title, robot, ...shows }) => (
                     <AppLink
                         key={id}
-                        href={modelPath(robot.id, { file, parts })}
+                        href={modelPath(robot.id, shows)}
                         size="sm"
                     >
                         {m.asterMethodBy({
