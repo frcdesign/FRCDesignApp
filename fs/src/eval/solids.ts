@@ -23,6 +23,8 @@ const MM = 1000;
 const SAME = 1e-7;
 /** How near a point is to a face it's on, in millimeters */
 const TOUCHING = 1e-5;
+/** Enough to be worth telling which cross. */
+const MANY_TOOLS = 40;
 /** How far, in radians, and how many times solids are turned to try a boolean again */
 const TURN = 0.5;
 const TURNS = 6;
@@ -318,11 +320,8 @@ export class Solids {
         return copy;
     }
 
-    /**
-     * Solids united in as few booleans as it takes: those apart from each other are first joined into one without any.
-     * (`fuseAll` alone unites in pairs, which leaves flat faces in pieces.)
-     */
-    private fused(solids: readonly number[]): number {
+    /** Solids in groups, with none in a group touching another. */
+    private apart(solids: readonly number[]): number[][] {
         const groups: { solids: number[]; boxes: Float64Array[] }[] = [];
         for (const solid of solids) {
             const box = this.kernel.boundingBox(solid);
@@ -334,7 +333,16 @@ export class Solids {
                 group.boxes.push(box);
             }
         }
-        const joined = groups.map((group) => (group.solids.length === 1 ? group.solids[0]! : this.kernel.fuseAll(group.solids)));
+        return groups.map((group) => group.solids);
+    }
+
+    /**
+     * Solids united in as few booleans as it takes: those apart from each other are first joined into one without any.
+     * (`fuseAll` alone unites in pairs, which leaves flat faces in pieces.)
+     */
+    private fused(solids: readonly number[]): number {
+        const groups = this.apart(solids);
+        const joined = groups.map((group) => (group.length === 1 ? group[0]! : this.kernel.fuseAll(group)));
         return this.exactly("union", () => joined.reduce((made, each) => this.kernel.fuseWithOptions(made, each, true)));
     }
 
@@ -554,16 +562,32 @@ export class Solids {
         return { solid, origins: this.origins(solid, solids) };
     }
 
-    /** A solid with every one of `tools` cut out of it at once, and what each of its faces came from, as `boolean`'s. */
+    /**
+     * A solid with every one of `tools` cut out of it, and what each of its faces came from, as `boolean`'s. Many that
+     * cross are cut in turn, as brepkit takes several times longer to cut them together, but for those that then can't
+     * be modeled exactly, as pieces of one slot can't.
+     */
     cutAll(solid: number, tools: readonly number[]): { solid: number; origins: Map<number, number> } {
-        const cut = this.exactly("subtraction", () => this.kernel.compoundCut(solid, [...tools]));
-        return { solid: cut, origins: this.origins(cut, [solid, ...tools]) };
+        const cut = (groups: readonly number[][]) =>
+            this.exactly("subtraction", () => groups.reduce((left, group) => this.kernel.compoundCut(left, group), solid));
+        const groups = tools.length < MANY_TOOLS ? [] : this.apart(tools);
+        let made: number | undefined;
+        if (groups.length > 1) {
+            try {
+                made = cut(groups);
+            } catch {
+                made = undefined;
+            }
+        }
+        made ??= cut([[...tools]]);
+        return { solid: made, origins: this.origins(made, [solid, ...tools]) };
     }
 
     /** The face of the solids `from` each of a solid's faces is (a piece of), where it's one of theirs. */
     origins(solid: number, from: readonly number[]): Map<number, number> {
         const inputs = from.flatMap((each) => [...this.kernel.getSolidFaces(each)]).map((face) => ({ face, surface: this.unsided(face) }));
         const middles = lazily((face) => [...this.kernel.getFaceEdges(face)].map((edge) => this.middle(edge)));
+        const ownPlaces = lazily((face) => new Set(middles(face).map(placeOf)));
         const origins = new Map<number, number>();
         for (const face of this.kernel.getSolidFaces(solid)) {
             const surface = this.unsided(face);
@@ -572,15 +596,21 @@ export class Solids {
                 if (same.length) origins.set(face, same[0]!.face);
                 continue;
             }
-            // Of faces on the same surface, the one its edges are on
+            // Of faces on the same surface, the one its edges are on. Most of its edges are still the face's own, which is
+            // far quicker to tell than how far each is from it, so those with the most of them go first.
             const points = middles(face);
+            const places = points.map(placeOf);
+            const likely = same
+                .map((input) => {
+                    const own = ownPlaces(input.face);
+                    return { input, own: places.map((place) => own.has(place)) };
+                })
+                .sort((a, b) => count(b.own) - count(a.own));
             let most = 0;
-            for (const input of same) {
-                // Most of its edges are still the face's own, which is far quicker to tell than how far each is from it
-                const own = new Set(middles(input.face).map(placeOf));
+            for (const { input, own } of likely) {
                 let hits = 0;
                 points.every((p, i) => {
-                    if (own.has(placeOf(p)) || this.distance("FACE", input.face, p) * MM < TOUCHING) hits++;
+                    if (own[i] || this.distance("FACE", input.face, p) * MM < TOUCHING) hits++;
                     return hits + points.length - 1 - i > most;
                 });
                 if (hits > most) {
@@ -1021,6 +1051,10 @@ function pairs(from: ArrayLike<number>, to: ArrayLike<number>): [number, number]
 export function isRigid({ linear: [x, y, z] }: Motion): boolean {
     const near = (a: number, b: number) => Math.abs(a - b) < SAME;
     return [x, y, z].every((row) => near(norm(row), 1)) && near(dot(cross(x, y), z), 1);
+}
+
+function count(which: readonly boolean[]): number {
+    return which.filter(Boolean).length;
 }
 
 /** The same for points within a rounding error of each other, nearly always. */

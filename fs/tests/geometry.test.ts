@@ -13,6 +13,8 @@ import { geometryType, type Body, type GeometryModel } from "../src/eval/geometr
 import { loadGeometryKernel } from "../src/eval/geometry-node.ts";
 import { toPlain } from "../src/eval/geometry-values.ts";
 import { Evaluator, FSError } from "../src/eval/index.ts";
+import type { Piece } from "../src/eval/regions.ts";
+import { Solids } from "../src/eval/solids.ts";
 import { nodeFiles } from "../src/util/node-files.ts";
 import { tempRepo, writeFile } from "./cli-helpers.ts";
 import { readStep, readStepParts } from "./step-reader.ts";
@@ -898,6 +900,56 @@ it.each([
     expect(volume * 1e9).toBeCloseTo((teeth * 5 + Math.PI * 144 * 2) - Math.PI * 4 * 7, 1);
     // The bore's alone are new: the rest keep what they were made by
     expect(featureStatus(evaluator, model, "cog")!.message).toBe("2 edges cut");
+});
+
+it("cuts many tools at once, whether they cross each other or are pieces of one slot", () => {
+    const solids = new Solids();
+    const mm = (value: number) => value / 1000;
+    const block = (from: readonly number[], to: readonly number[], along: 1 | 2): number => {
+        // On the plane across `along`, as X and then the other
+        const across = along === 2 ? 1 : 2;
+        const corner = (x: number, y: number): [number, number] => [mm(x), mm(y)];
+        const [x0, x1, y0, y1] = [from[0]!, to[0]!, from[across]!, to[across]!];
+        const corners = [corner(x0, y0), corner(x1, y0), corner(x1, y1), corner(x0, y1)];
+        return extruded(
+            corners.map((start, i) => ({ kind: "line", start, end: corners[(i + 1) % 4]! })),
+            along,
+            from[along]!,
+            to[along]!
+        );
+    };
+    const extruded = (outer: Piece[], along: 1 | 2, from: number, to: number): number => {
+        const up = along === 2;
+        const frame = up
+            ? { origin: [0, 0, 0], x: [1, 0, 0], y: [0, 1, 0], normal: [0, 0, 1] }
+            : { origin: [0, 0, 0], x: [1, 0, 0], y: [0, 0, 1], normal: [0, -1, 0] };
+        const face = solids.regionFace({ outer, holes: [], nested: false }, frame as Parameters<Solids["regionFace"]>[1]);
+        return solids.extrude([face], up ? [0, 0, 1] : [0, 1, 0], mm(-from), mm(to))[0]!;
+    };
+    const cylinder = (x: number, y: number, radius: number): number => {
+        const start: [number, number] = [mm(x + radius), mm(y)];
+        return extruded([{ kind: "arc", start, end: start, center: [mm(x), mm(y)], radius: mm(radius), sweep: 2 * Math.PI }], 2, -1, 11);
+    };
+    const cut = (tools: number[]) => {
+        const target = block([0, 0, 0], [250, 10, 10], 2);
+        const { solid, origins } = solids.cutAll(target, tools);
+        const { faces } = solids.shapeOf(solid);
+        expect(faces.every((face) => origins.has(face))).toBe(true);
+        return { volume: solids.volume(solid).volume * 1e9, faces: faces.length };
+    };
+    try {
+        const spots = Array.from({ length: 24 }, (_, i) => 10 + i * 10);
+        const crossing = spots.flatMap((x) => [block([x - 1, 4, -1], [x + 1, 6, 11], 2), block([x - 1, -1, 4], [x + 1, 11, 6], 1)]);
+        // Two pins of 2 by 2 by 10, but for the 2 by 2 by 2 they share. The sides they have in common are one wall each
+        const pins = cut(crossing);
+        expect(pins.volume).toBeCloseTo(25000 - 24 * (2 * 40 - 8), 3);
+        expect(pins.faces).toBe(6 + 24 * (2 + 4 + 4));
+        // Round ends that only just touch the sides between them
+        const slots = spots.flatMap((x) => [block([x - 2, 4, -1], [x + 2, 6, 11], 2), cylinder(x - 2, 5, 1), cylinder(x + 2, 5, 1)]);
+        expect(cut(slots).volume).toBeCloseTo(25000 - 24 * 10 * (8 + Math.PI), 1);
+    } finally {
+        solids.dispose();
+    }
 });
 
 it("rolls a failing feature's geometry back", () => {
