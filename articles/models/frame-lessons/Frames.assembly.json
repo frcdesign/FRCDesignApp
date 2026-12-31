@@ -1,0 +1,36 @@
+{
+    "format": 1,
+    "name": "Frames",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Filled Tube": {
+            "assembly": "Filled Tube.assembly.json",
+            "at": [0, 0, 0]
+        },
+        "Crushed Tube": {
+            "assembly": "Crushed Tube.assembly.json",
+            "at": [12, 0, 0]
+        },
+        "Strip Inside Tube": {
+            "assembly": "Strip Inside Tube.assembly.json",
+            "at": [24, 0, 0]
+        },
+        "Two Gussets": {
+            "assembly": "Two Gussets.assembly.json",
+            "at": [36, 0, 0]
+        },
+        "One Gusset": {
+            "assembly": "One Gusset.assembly.json",
+            "at": [48, 0, 0]
+        },
+        "Rivets Across": {
+            "assembly": "Rivets Across.assembly.json",
+            "at": [60, 0, 0]
+        },
+        "Rivets Pulled": {
+            "assembly": "Rivets Pulled.assembly.json",
+            "at": [72, 0, 0]
+        }
+    }
+}

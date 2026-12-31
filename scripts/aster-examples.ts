@@ -79,6 +79,12 @@ const LESSONS = [
         name: "Coral robot in blocks",
         file: "articles/models/block-lessons/Blocks.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "frame-lessons",
+        name: "Frames and their joints",
+        file: "articles/models/frame-lessons/Frames.assembly.json",
+        isLesson: true as const
     }
 ];
 

@@ -7,6 +7,7 @@ import architecture from "../../../articles/architecture.json" with { type: "jso
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
+import frames from "../../../articles/frames.json" with { type: "json" };
 import intake from "../../../articles/intake.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
@@ -31,7 +32,8 @@ export type ArticleId =
 export const LESSON_IDS: readonly string[] = [
     "plate-lessons",
     "shaft-lessons",
-    "block-lessons"
+    "block-lessons",
+    "frame-lessons"
 ];
 
 /** `articles/ID.json`, or one published in the app since. */
@@ -114,6 +116,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     intake: intake as Article,
     wheels: wheels as Article,
     manufacturing,
+    frames: frames as Article,
     plates: plates as Article,
     prints,
     fits,
@@ -133,10 +136,13 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "bearing-fit": "fits#bearings",
     "bearing-retention": "shafts#bearings",
     "chain-run": "arm-pivot#slack",
+    "crush-block": "frames#crushing",
+    "custom-tube": "frames#tube",
     "energy-chain": "servicing#wires",
     "hole-size": "fits#holes",
     lookalike: "servicing#wrong-way",
     "loose-part": "servicing#joining",
+    "loose-plug": "frames#joints",
     "motor-load": "arm-pivot#holding",
     "plate-dips": "plates#outline",
     "plate-flimsy": "plates#solid",
@@ -152,10 +158,13 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "shaft-strength": "arm-pivot#across",
     "sharp-corner": "manufacturing#plates",
     "small-pocket": "manufacturing#plates",
+    "strip-thread": "frames#threads",
     "tapped-plate": "servicing#joining",
     "tensioner-place": "arm-pivot#slack",
     "thin-jackshaft": "arm-pivot#across",
     "tool-access": "servicing#reach",
+    "tube-length": "frames#joints",
+    "tube-plug": "frames#joints",
     "uneven-pair": "manufacturing#repeat",
     "uneven-sides": "manufacturing#repeat",
     "wire-room": "servicing#wires",
