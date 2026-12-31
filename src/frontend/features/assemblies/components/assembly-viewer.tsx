@@ -92,7 +92,12 @@ import { usePlateReview } from "../use-plate-review";
 import { PlayBar, type PlayBarHandle } from "./play-bar";
 import { ViewList } from "./view-list";
 import { type RailLink, ViewerRail } from "./viewer-rail";
-import { type Section, sectionName, sectionOf } from "../section-name";
+import {
+    type Place,
+    type Section,
+    sectionName,
+    sectionOf
+} from "../section-name";
 import { ViewOptions, type ViewShown } from "./view-options";
 import { type LayoutHandle, ViewerLayout } from "./viewer-layout";
 import { ViewerMenu } from "./viewer-menu";
@@ -110,10 +115,10 @@ interface AssemblyViewerProps {
     file: string;
     /** Parts, or assemblies in it, to point out as it opens. */
     pointedOut?: string[];
-    /** The view it opens in, where it has that one. */
-    startingView?: ViewId;
-    /** Once someone picks another, or everything. */
-    onView?: (view: ViewId | undefined) => void;
+    /** Where it opens, as far as it has that. */
+    place?: Place;
+    /** Once someone goes elsewhere in it. */
+    onPlace?: (place: Place) => void;
     /** The one that's on its way instead. */
     opening?: string;
     /** The top assembly, then each inside it. */
@@ -139,6 +144,7 @@ export interface VersionsShown {
 }
 
 const NONE: ReadonlySet<string> = new Set();
+const NOWHERE: Place = {};
 const NOTHING: readonly Measured[] = [];
 const DEFAULT_VIEW: ViewShown = {
     hasOrigin: true,
@@ -177,7 +183,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { appUrl, isChecked = true, pointedOut } = props;
-    const { startingView, onView } = props;
+    const { place = NOWHERE, onPlace } = props;
     const { colors } = useMantineTheme();
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
@@ -197,7 +203,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const drawnViews = views.filter((view) => view !== "plates");
     const review = usePlateReview(scene);
     const plateRef = useRef<CanvasHandle>(null);
-    const [chosenView, setChosenView] = useState(startingView);
+    const [chosenView, setChosenView] = useState(place.view);
     // A saved file can lose what it shows
     const only = views.find((each) => each === chosenView);
     const [movement, setMovement] = useState<string>();
@@ -226,8 +232,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     });
     // A link to a view is to its list too
     const [tab, setChosenTab] = useState<string>(
-        startingView ? sectionOf(startingView) : keptTab
+        place.list ?? (place.view ? sectionOf(place.view) : keptTab)
     );
+    const [list, setList] = useState(place.list);
     const setTab = (next: string) => {
         setChosenTab(next);
         keepTab(next);
@@ -493,10 +500,11 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         const shown = pointOut(names);
         if (shown.size) setLook({ parts: shown });
     };
-    const showFindings = (findings: Finding[]) => {
+    const showFindings = (findings: Finding[], hasMore: boolean) => {
         const [{ pose: findingPose }] = findings;
         showPose(findingPose ?? scene.poses[0]);
         showParts([...new Set(findings.flatMap(({ parts }) => parts))]);
+        if (!hasMore) showDrawing();
     };
     const showCategory = (value: PartCategory | undefined) => {
         const ids = parts
@@ -518,19 +526,27 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     };
     const pins = useMemo(
         () =>
-            openOf(comments).flatMap((comment, i) => {
-                const on = comment.parts.find((name) => !isGone(parts, name));
-                if (!view.hasComments || !on) return [];
-                return [
-                    {
-                        key: comment.id,
-                        part: on,
-                        at: on === comment.parts[0] ? comment.pin : undefined,
-                        content: i + 1
-                    }
-                ];
-            }),
-        [comments, parts, view.hasComments]
+            // They'd be over what the view is about, and chase what's moving
+            (focus || isPlaying ? [] : openOf(comments)).flatMap(
+                (comment, i) => {
+                    const on = comment.parts.find(
+                        (name) => !isGone(parts, name)
+                    );
+                    if (!view.hasComments || !on) return [];
+                    return [
+                        {
+                            key: comment.id,
+                            part: on,
+                            at:
+                                on === comment.parts[0]
+                                    ? comment.pin
+                                    : undefined,
+                            content: i + 1
+                        }
+                    ];
+                }
+            ),
+        [comments, parts, view.hasComments, focus, isPlaying]
     );
     const showComment = (comment: PlacedComment | undefined) => {
         setActiveComment(comment?.id);
@@ -578,7 +594,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         }
         const comment = commentOf(id);
         if (!comment) return;
-        setTab("comments");
+        showSection("comments");
         setActiveComment(id);
         // It's already in view
         pointOut(comment.parts);
@@ -699,33 +715,59 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                 : lookAtFocus(scene, nextFocus, scene.motion?.poses[pose] ?? {})
         });
     };
+    const goTo = (next: Place) => {
+        setList(next.list);
+        if (next.view !== chosenView || next.list !== list) onPlace?.(next);
+    };
     const showView = (next: ViewId | undefined) => {
         openView(next);
-        onView?.(next);
+        // On a phone, a view opens on the drawing, and closing it leaves the rest to pick from
+        goTo({ view: next, list: next ? undefined : list });
     };
-    // A link to another view of what's already open
-    const [askedView, setAskedView] = useState(startingView);
-    if (startingView !== askedView) {
-        setAskedView(startingView);
-        if (startingView !== chosenView) {
-            openView(startingView);
-            setChosenTab(sectionOf(startingView));
+    // A link to somewhere else in what's already open, or back
+    const [asked, setAsked] = useState(place);
+    if (place.view !== asked.view || place.list !== asked.list) {
+        setAsked(place);
+        setList(place.list);
+        if (place.view !== chosenView) openView(place.view);
+        if (place.list) setChosenTab(place.list);
+        else if (place.view !== chosenView) {
+            setChosenTab(sectionOf(place.view));
         }
     }
+    /** Goes to a list, or on a phone to the drawing without one. The view that's drawn stays. */
+    const leaveFor = (nextList: Section | undefined) => {
+        // Plate review is over once it's left
+        const nextView = chosenView === "plates" ? undefined : chosenView;
+        setChosenView(nextView);
+        goTo({ view: nextView, list: isNarrow ? nextList : undefined });
+    };
     const showSection = (next: Section) => {
         if (next === section) return;
         setTab(next);
         // Every plate is there to be pointed out as they're gone through
         if (next === "plates") showView("plates");
-        else if (chosenView === "plates") {
-            setChosenView(undefined);
-            onView?.(undefined);
-        }
+        else leaveFor(next);
+    };
+    /** Shows a phone what was just picked from a list over it. */
+    const showDrawing = () => {
+        if (!isNarrow || !section) return;
+        review.close();
+        leaveFor(undefined);
+    };
+    /** Picks from the instance list, which on a phone is over what's picked. */
+    const pickRow = (ids: string[]) => {
+        toggle(ids);
+        if (!isNarrow || ids.every((id) => selected.has(id))) return;
+        setIsGhosted(true);
+        setLook({ parts: new Set(ids) });
+        showDrawing();
     };
     /** Points out a plate's copies where they are, with everything around them see-through. */
     const showOnRobot = (names: string[]) => {
         const ids = new Set(partsOf(parts, names).map(({ id }) => id));
-        showSection("instances");
+        setTab("instances");
+        leaveFor(undefined);
         setSelected(ids);
         setIsGhosted(true);
         setLook({ parts: ids });
@@ -774,6 +816,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             pause();
             setMeasuring(false);
             setIsCommenting(true);
+            showDrawing();
         });
     const partMenuProps = {
         parts,
@@ -781,8 +824,14 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         hidden,
         onSelect: select,
         onHide: hide,
-        onIsolate: isolate,
-        onZoom: zoom
+        onIsolate: (ids: string[]) => {
+            isolate(ids);
+            showDrawing();
+        },
+        onZoom: () => {
+            zoom();
+            showDrawing();
+        }
     };
     const isPickedHidden = picked.every(({ id }) => hidden.has(id));
     const { comment: menuComment } = menuTarget;
@@ -857,9 +906,12 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         ]
     ];
     // The one kept can be from another robot, which has more
-    const section: Section =
+    const kept =
         railGroups.flat().find((link) => link.section === tab)?.section ??
         "instances";
+    // A phone has one only while it's over the drawing
+    const isListOpen = !isNarrow || only === "plates" || list !== undefined;
+    const section = isListOpen ? kept : undefined;
     const plateIndex = section === "plates" ? review.index : undefined;
     const openPlate =
         plateIndex === undefined ? undefined : review.plates[plateIndex];
@@ -868,6 +920,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             groups={railGroups}
             section={section}
             onChange={showSection}
+            onDrawing={isNarrow ? showDrawing : undefined}
         />
     );
     const mass = formatMass(grams, units);
@@ -894,70 +947,80 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             isSelect
         />
     );
+    const heading = (
+        <>
+            <Group
+                className={styles.heading}
+                gap="xs"
+                p="sm"
+                data-narrow={isNarrow || undefined}
+            >
+                {documents.length > 1 ? (
+                    <Select
+                        value={opening ?? file}
+                        onChange={(value) => value && onOpen(value)}
+                        data={documents.map((each) => ({
+                            value: each.file,
+                            label: each.name
+                        }))}
+                        allowDeselect={false}
+                        renderOption={({ option }) => (
+                            <AssemblyOption
+                                label={option.label}
+                                ids={scene.assemblies
+                                    .filter(
+                                        (each) => each.file === option.value
+                                    )
+                                    .map(({ id }) => id)}
+                            />
+                        )}
+                    />
+                ) : (
+                    <Title order={4}>{scene.name}</Title>
+                )}
+                {isNarrow ? (
+                    hasPoses ? (
+                        posePicker
+                    ) : (
+                        amounts
+                    )
+                ) : (
+                    <Group wrap="nowrap">
+                        {hasPoses && posePicker}
+                        {amounts}
+                    </Group>
+                )}
+            </Group>
+            {notice && (
+                <Box px="sm" pb="sm">
+                    {notice}
+                </Box>
+            )}
+        </>
+    );
     const come = packs?.filter((pack) => pack !== undefined).length ?? 0;
     return (
         <ViewerLayout
             ref={layoutRef}
+            phoneList={openPlate ? "under" : section && "over"}
+            top={isNarrow && !section && heading}
+            bottom={isNarrow && !openPlate && rail}
             list={
                 <div className={styles.sidebar}>
                     {!isNarrow && rail}
                     <div className={styles.panel}>
-                        <Group
-                            className={styles.heading}
-                            gap="xs"
-                            p="sm"
-                            data-narrow={isNarrow || undefined}
-                        >
-                            {documents.length > 1 ? (
-                                <Select
-                                    value={opening ?? file}
-                                    onChange={(value) => value && onOpen(value)}
-                                    data={documents.map((each) => ({
-                                        value: each.file,
-                                        label: each.name
-                                    }))}
-                                    allowDeselect={false}
-                                    renderOption={({ option }) => (
-                                        <AssemblyOption
-                                            label={option.label}
-                                            ids={scene.assemblies
-                                                .filter(
-                                                    (each) =>
-                                                        each.file ===
-                                                        option.value
-                                                )
-                                                .map(({ id }) => id)}
-                                        />
-                                    )}
-                                />
-                            ) : (
-                                <Title order={4}>{scene.name}</Title>
-                            )}
-                            {isNarrow ? (
-                                hasPoses ? (
-                                    posePicker
-                                ) : (
-                                    amounts
-                                )
-                            ) : (
-                                <Group wrap="nowrap">
-                                    {hasPoses && posePicker}
-                                    {amounts}
-                                </Group>
-                            )}
-                        </Group>
-                        {notice && (
-                            <Box px="sm" pb="sm">
-                                {notice}
-                            </Box>
-                        )}
-                        {isNarrow && !openPlate && rail}
-                        {!isNarrow && rail && !openPlate && (
-                            <Title order={5} px="sm" pb={4}>
+                        {!isNarrow && heading}
+                        {rail && section && !openPlate && (
+                            <Title
+                                order={5}
+                                px="sm"
+                                pt={isNarrow ? "sm" : undefined}
+                                pb={4}
+                            >
                                 {sectionName(section)}
                             </Title>
                         )}
-                        <Tabs value={section} className={styles.tabs}>
+                        <Tabs value={kept} className={styles.tabs}>
                             <Tabs.Panel
                                 value="instances"
                                 className={styles.list}
@@ -977,7 +1040,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                     onQuery={setQuery}
                                     selected={selected}
                                     hidden={hidden}
-                                    onToggle={toggle}
+                                    onToggle={pickRow}
                                     onHide={hide}
                                     onMenu={openRowMenu}
                                     menuItems={menuItems}
@@ -995,10 +1058,14 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                         view={only}
                                         focus={focus}
                                         onView={showView}
-                                        onMovement={(id) =>
-                                            openView("mechanisms", id)
-                                        }
-                                        onWheel={pickWheel}
+                                        onMovement={(id) => {
+                                            openView("mechanisms", id);
+                                            showDrawing();
+                                        }}
+                                        onWheel={(part) => {
+                                            pickWheel(part);
+                                            showDrawing();
+                                        }}
                                     />
                                 </Tabs.Panel>
                             )}
@@ -1096,7 +1163,10 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                 []
                                         ).every(({ id }) => selected.has(id))}
                                         onShow={showComment}
-                                        onShowParts={showParts}
+                                        onShowParts={(names) => {
+                                            showParts(names);
+                                            showDrawing();
+                                        }}
                                         onMenu={openCommentMenu}
                                         menuItems={menuItems}
                                         versions={versions}

@@ -25,6 +25,8 @@ type AiState =
 
 export interface AiStatus {
     label: string;
+    /** More about it than a button has room for. */
+    detail?: string;
     /** Whether there's one at all, the person's own or a teammate's. */
     isConnected: boolean;
     /** Whether one hears of the open robot's comments, or is on one. */
@@ -53,7 +55,8 @@ export function useAiStatus(
     const { data } = commentsQuery;
     const state = stateOf(hasOwn, data);
     return {
-        label: labelOf(state, data?.agents),
+        label: labelOf(state),
+        detail: detailOf(state, data?.agents),
         isConnected: state !== "none",
         isHearing: state === "listening" || state === "working",
         isIdle: state === "idle" || state === "checked"
@@ -82,15 +85,33 @@ function stateOf(
     return hasOwn ? "connected" : "none";
 }
 
-function labelOf(
-    state: AiState,
-    { checkedAt = 0, nextCheckAt = 0 }: Partial<AgentPresence> = {}
-): string {
+function labelOf(state: AiState): string {
     switch (state) {
         case "none":
             return m.asterAiConnect();
         case "connected":
             return m.asterAiConnected();
+        case "idle":
+        case "checked":
+            return m.asterAiIdle();
+        case "scheduled":
+            return m.asterAiWaiting();
+        case "listening":
+            return m.asterAiListening();
+        case "working":
+            return m.asterAiWorking();
+    }
+}
+
+function detailOf(
+    state: AiState,
+    { checkedAt = 0, nextCheckAt = 0 }: Partial<AgentPresence> = {}
+): string | undefined {
+    switch (state) {
+        case "none":
+        case "connected":
+        case "working":
+            return undefined;
         case "idle":
             return m.asterAiNotListening();
         case "checked":
@@ -98,8 +119,6 @@ function labelOf(
         case "scheduled":
             return m.asterAiChecksNext({ time: formatTimeUntil(nextCheckAt) });
         case "listening":
-            return m.asterAiListening();
-        case "working":
-            return m.asterAiWorking();
+            return m.asterAiListeningTo();
     }
 }

@@ -22,12 +22,7 @@ import {
     type UploadKeyOut
 } from "./contract";
 import { deletePictures } from "./comments";
-import {
-    getExamples,
-    namedExample,
-    toExampleOut,
-    toExampleSummary
-} from "./examples";
+import { listExamples, namedExample, toExampleOut } from "./examples";
 import { deleteAllFiles, deleteStaleFiles, filesId } from "./files";
 import {
     requireManagedDesign,
@@ -57,7 +52,7 @@ const nameType = z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH);
 
 /** GET /api/designs — only the examples for somebody signed out. */
 asterRoutes.get("/designs", async (c) => {
-    const robotsInApp = (await getExamples(c)).map(toExampleSummary);
+    const robotsInApp = await listExamples(c);
     const robots = (await isIdentified(c))
         ? await listDesigns(getDb(c.env.DB), await c.var.getUserId())
         : { mine: [], shared: [] };

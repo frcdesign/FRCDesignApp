@@ -237,7 +237,7 @@ A worm gear motor from AndyMark, much like a window motor, with the numbers on i
 
 A made `gear`, `pulley`, `hub` or `shaft` already is what it is, and one that's bought can be drawn that way, with `buy`.
 
-`"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,
+`"lighten": { "pattern": "truss", "wall": 0.1875, "tab": 0.1875, "rib": 0.1875, "corner": 0.156 }` pockets a plate all the way through,
 with straight ribs from hole to hole. They only end along an edge where no hole is near, or on a long, narrow arm. They're where they hold the holes stiffest against each other, for a few pockets of about one size
 that a bit with the `corner` radius can cut. Say which holes they join, and why, when you show it. It keeps `wall` along its
 edges, and `tab` around its holes. It isn't a strength check, so say so. A big plate can have a pattern instead, with a `spacing`

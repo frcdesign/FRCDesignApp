@@ -1,6 +1,7 @@
 import { Divider, Indicator, Tooltip, UnstyledButton } from "@mantine/core";
 import {
     ChatCircleIcon,
+    CubeFocusIcon,
     CubeIcon,
     EyeIcon,
     type Icon,
@@ -10,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import { Fragment, type ReactNode } from "react";
 import { useIsNarrow } from "../../../lib/layout";
+import { m } from "../../../paraglide/messages";
 import { type Section, sectionName } from "../section-name";
 import styles from "./viewer-rail.module.css";
 
@@ -33,16 +35,28 @@ const ICONS: Record<Section, Icon> = {
 interface ViewerRailProps {
     /** With a line between each group. */
     groups: RailLink[][];
-    section: Section;
+    /** None while a phone shows the drawing. */
+    section: Section | undefined;
     onChange: (section: Section) => void;
+    /** Back to the drawing, on a phone, where a list is over it. */
+    onDrawing?: () => void;
 }
 
-/** Everything the sidebar can list, as icons beside it, or named above it where it's under the drawing. */
+/** Everything the sidebar can list, as icons beside it, or named along the bottom of a phone held upright. */
 export function ViewerRail(props: ViewerRailProps): ReactNode {
-    const { groups, section, onChange } = props;
+    const { groups, section, onChange, onDrawing } = props;
     const isNarrow = useIsNarrow();
     return (
         <nav className={styles.rail}>
+            {onDrawing && (
+                <RailButton
+                    icon={CubeFocusIcon}
+                    name={m.assemblyViewerModel()}
+                    isActive={section === undefined}
+                    isNamed={isNarrow}
+                    onClick={onDrawing}
+                />
+            )}
             {groups
                 .filter((links) => links.length > 0)
                 .map((links, i) => (
@@ -58,7 +72,9 @@ export function ViewerRail(props: ViewerRailProps): ReactNode {
                         {links.map((link) => (
                             <RailButton
                                 key={link.section}
-                                link={link}
+                                {...link}
+                                icon={ICONS[link.section]}
+                                name={sectionName(link.section)}
                                 isActive={link.section === section}
                                 isNamed={isNarrow}
                                 onClick={() => onChange(link.section)}
@@ -70,8 +86,9 @@ export function ViewerRail(props: ViewerRailProps): ReactNode {
     );
 }
 
-interface RailButtonProps {
-    link: RailLink;
+interface RailButtonProps extends Omit<RailLink, "section"> {
+    icon: Icon;
+    name: string;
     isActive: boolean;
     /** Whether its name is under its icon, rather than in a tooltip. */
     isNamed: boolean;
@@ -79,10 +96,8 @@ interface RailButtonProps {
 }
 
 function RailButton(props: RailButtonProps): ReactNode {
-    const { link, isActive, isNamed, onClick } = props;
-    const { section, count = 0, color, isBusy = false } = link;
-    const name = sectionName(section);
-    const Icon = ICONS[section];
+    const { icon: LinkIcon, name, isActive, isNamed, onClick } = props;
+    const { count = 0, color, isBusy = false } = props;
     return (
         <Tooltip label={name} position="right" disabled={isNamed}>
             <UnstyledButton
@@ -99,7 +114,7 @@ function RailButton(props: RailButtonProps): ReactNode {
                     size={isBusy ? 8 : 16}
                     offset={2}
                 >
-                    <Icon size={22} display="block" />
+                    <LinkIcon size={22} display="block" />
                 </Indicator>
                 {isNamed && name}
             </UnstyledButton>
