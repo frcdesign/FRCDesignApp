@@ -1,0 +1,16 @@
+{
+    "format": 1,
+    "name": "Colson Wheel",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "WCP",
+                "wheelType": "COLSON",
+                "bore": "ROUND_7_16"
+            }
+        }
+    }
+}
