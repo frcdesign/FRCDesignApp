@@ -8,6 +8,11 @@ import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Moved, Playing, Tint } from "./assembly-stage";
 import {
+    connectionsOf,
+    type ConnectionsView,
+    hasConnections
+} from "./connections";
+import {
     mechanismsOf,
     type Movement,
     type MovingMechanism,
@@ -33,6 +38,7 @@ export interface Focus {
     middle?: ReadonlySet<string>;
     tints?: ReadonlyMap<string, Tint>;
     rigging?: RiggingView;
+    connections?: ConnectionsView;
     moving?: {
         mechanisms: MovingMechanism[];
         mechanism: MovingMechanism;
@@ -46,15 +52,16 @@ export function viewsOf(scene: AssemblyScene): ViewId[] {
     if (mechanismsOf(scene).length > 0) views.push("mechanisms");
     if (hasRigging(scene)) views.push("rigging");
     if (platesOf(scene).length > 0) views.push("plates");
+    if (hasConnections(scene)) views.push("connections");
     return views;
 }
 
-/** What's in a view, by its id. `movement` is the one picked, or the first. */
+/** What's in a view, by its id. `picked` is the movement or network to show, or the first. */
 export function focusOn(
     scene: AssemblyScene,
     view: ViewId | undefined,
     colorOf: (name: string) => string,
-    movement?: string
+    picked?: string
 ): Focus | undefined {
     switch (view) {
         // Plates are gone through on the whole robot
@@ -66,7 +73,11 @@ export function focusOn(
             return rigging && { ...rigging, rigging };
         }
         case "mechanisms":
-            return focusOnMovement(scene, colorOf(STILL_COLOR), movement);
+            return focusOnMovement(scene, colorOf(STILL_COLOR), picked);
+        case "connections": {
+            const connections = connectionsOf(scene, picked);
+            return connections && { shown: connections.shown, connections };
+        }
     }
 }
 

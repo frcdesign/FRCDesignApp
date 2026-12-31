@@ -203,16 +203,17 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const [chosenView, setChosenView] = useState(startingView);
     // A saved file can lose what it shows
     const only = views.find((each) => each === chosenView);
-    const [movement, setMovement] = useState<string>();
+    /** Which movement or network of the view is shown, or its first. */
+    const [pickedInView, setPickedInView] = useState<string>();
     const focus = useMemo(
         () =>
             focusOn(
                 scene,
                 only,
                 (name) => colors[name][FILLED_SHADE],
-                movement
+                pickedInView
             ),
-        [scene, only, colors, movement]
+        [scene, only, colors, pickedInView]
     );
     const [hidden, setHidden] = useState<ReadonlySet<string>>(() =>
         focus ? hiddenBut(scene, focus.shown) : NONE
@@ -676,15 +677,15 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         setLook({ parts: new Set([id]) });
     };
     const zoom = () => setLook({ parts: selected });
-    const openView = (next: ViewId | undefined, nextMovement?: string) => {
+    const openView = (next: ViewId | undefined, nextPicked?: string) => {
         const nextFocus = focusOn(
             scene,
             next,
             (name) => colors[name][FILLED_SHADE],
-            nextMovement
+            nextPicked
         );
         setChosenView(next);
-        setMovement(nextMovement);
+        setPickedInView(nextPicked);
         setIsPlaying(nextFocus !== undefined);
         setTraveling(undefined);
         setDraggedTo(undefined);
@@ -1002,6 +1003,11 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                             openView("mechanisms", id)
                                         }
                                         onWheel={pickWheel}
+                                        selected={selected}
+                                        onNetwork={(network) =>
+                                            openView("connections", network)
+                                        }
+                                        onPick={select}
                                     />
                                 </Tabs.Panel>
                             )}

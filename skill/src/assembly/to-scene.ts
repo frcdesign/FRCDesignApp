@@ -18,6 +18,7 @@ import type {
 import { MM_IN } from "./shapes.ts";
 import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
+import { wiringOf } from "./wiring.ts";
 
 /** Names files by their path from the top assembly's folder. */
 export function fileNamer(top: string): (path: string) => string {
@@ -134,6 +135,7 @@ export function toScene(
             }))
         ),
         startingPose: assembly.file.startingPose,
+        wiring: wiringOf(assembly),
         limits: limitsOf(assembly),
         assemblies: assembly.assemblies.map(({ id, name, path }) => ({
             id,

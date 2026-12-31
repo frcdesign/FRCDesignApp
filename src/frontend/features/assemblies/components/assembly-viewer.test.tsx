@@ -56,6 +56,7 @@ import {
 import { DetailPicker } from "../detail";
 import { focusOn, playFocus } from "../focus";
 import { amountsAt, eased, partOf, uneased } from "../playback";
+import { connectionsOf } from "../connections";
 import { playRigging } from "../rigging";
 import { playRunning } from "../running";
 import { DrawingEditor } from "./drawing-editor";
@@ -83,7 +84,13 @@ function show(
     rest?: Partial<
         Pick<
             AssemblyScene,
-            "limits" | "poses" | "motion" | "startingPose" | "parts" | "trains"
+            | "limits"
+            | "poses"
+            | "motion"
+            | "startingPose"
+            | "parts"
+            | "trains"
+            | "wiring"
         >
     >,
     team?: Pick<Report, "off" | "guides">,
@@ -1662,11 +1669,140 @@ function rail(name: string): HTMLElement {
 
 /** Opens or closes a view, from the list of them. */
 function openView(name: string): void {
-    if (!screen.queryByRole("button", { name: /^Mechanisms|^Rigging/ })) {
+    if (
+        !screen.queryByRole("button", {
+            name: /^Mechanisms|^Rigging|^Connections/
+        })
+    ) {
         fireEvent.click(rail("Views"));
     }
     fireEvent.click(rail(name));
 }
+
+describe("connections", () => {
+    const link = (from: string, to: string | undefined, rest: object) => {
+        const [near, far] = [from, to].map((end) => {
+            const [part, terminal] = end?.split(".") ?? [];
+            return part ? { part, terminal } : undefined;
+        });
+        return { from: near, to: far, parts: [`${from} wire`], ...rest };
+    };
+    const lead = { wire: "battery", conductor: "positive" };
+    const wiring = {
+        links: [
+            // Back to front, as a file can have them
+            link("Hub.channel10", "Arm/Motor.power", {
+                wire: "power",
+                gauge: 12,
+                joint: "powerpole"
+            }),
+            link("Hub.channel2", "Module.steerPower", { wire: "power" }),
+            link("Hub.channel1", "Module.drivePower", { wire: "power" }),
+            link("Breaker.load", "Hub.positive", lead),
+            link("Plug 2.positive", "Breaker.line", lead),
+            link("Battery.positive", "Plug 1.positive", lead),
+            link("Battery.negative", "Plug 1.negative", {
+                ...lead,
+                conductor: "negative"
+            }),
+            link("Plug 2.negative", "Hub.negative", {
+                ...lead,
+                conductor: "negative"
+            }),
+            link("Hub", "Sensor", { parts: [] }),
+            link("Controller.can0", "Module.steerCan", { wire: "can" }),
+            link("Module.steerCan", "Module.driveCan", { wire: "can" }),
+            link("Module.driveCan", undefined, {
+                wire: "can",
+                joint: "molex-sl"
+            })
+        ],
+        mated: [["Plug 1", "Plug 2"]],
+        roles: {
+            Battery: "battery",
+            Breaker: "main-breaker",
+            Hub: "power-distribution",
+            Controller: "robot-controller"
+        }
+    } as unknown as AssemblyScene["wiring"];
+    const scene = { wiring } as AssemblyScene;
+
+    it("goes out from the battery, by the panel's channels", () => {
+        const { networks, diagram } = connectionsOf(scene)!;
+        expect(networks).toEqual(["power", "can"]);
+        expect(diagram.devices.map(({ name }) => name)).toEqual([
+            "Battery",
+            "Plug",
+            "Breaker",
+            "Hub",
+            "Module",
+            "Motor",
+            "Sensor"
+        ]);
+        const [battery, , , hub, module] = diagram.devices;
+        expect(hub.left).toBe(battery.left);
+        expect(module.left).toBeGreaterThan(hub.left);
+        // The way back to the battery, down the side
+        const beside = diagram.connections.filter(({ label }) => !label);
+        expect(beside.map(({ parts }) => parts)).toEqual([
+            ["Plug 2.negative wire"]
+        ]);
+        const planned = diagram.connections.filter(({ isRouted }) => !isRouted);
+        expect(planned.map(({ ends }) => ends[1])).toEqual(["Sensor"]);
+    });
+
+    it("starts a bus at its controller, and says where one isn't plugged in", () => {
+        const { diagram, shown } = connectionsOf(scene, "can")!;
+        expect(diagram.devices.map(({ name }) => name)).toEqual([
+            "Controller",
+            "Module",
+            ""
+        ]);
+        // Though it's inside a device
+        expect(shown).toContain("Module.steerCan wire");
+    });
+
+    it("draws a loop of devices without losing one", () => {
+        const can = { wire: "can" };
+        const looped = [
+            link("A", "B", can),
+            link("B", "C", can),
+            link("C", "A", can)
+        ];
+        const { diagram } = connectionsOf({
+            wiring: { links: looped, mated: [], roles: {} }
+        } as unknown as AssemblyScene)!;
+        expect(diagram.devices).toHaveLength(3);
+        expect(diagram.connections).toHaveLength(3);
+    });
+
+    it("picks what's clicked, with the rest hidden", () => {
+        const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
+        const ids = ["Hub", "Arm/Motor", "Controller", "Frame"];
+        const parts = ids.map((id) => ({
+            id,
+            entry: id,
+            category: "cots",
+            model: 0,
+            placed
+        }));
+        show([], undefined, { wiring, parts } as never);
+        openView("Connections");
+        expect(screen.getByText("Channel 1, 2")).toBeDefined();
+        expect(screen.getByText("12 AWG, Powerpole")).toBeDefined();
+        const eye = (label: string) =>
+            within(row(label)).getAllByRole("button", { hidden: true }).at(-1)!;
+        expect(eye("Frame").dataset.hidden).toBe("true");
+        fireEvent.click(screen.getByText("Motor"));
+        fireEvent.click(rail("Instances"));
+        expand("Arm");
+        expect(isPicked("Motor")).toBe(true);
+        fireEvent.click(rail("Views"));
+        fireEvent.click(screen.getByText("CAN"));
+        expect(screen.getByText("Not plugged in")).toBeDefined();
+        expect(eye("Controller").dataset.hidden).toBeUndefined();
+    });
+});
 
 describe("a view of some of it", () => {
     const held = (joint: number | undefined, z: number) => ({

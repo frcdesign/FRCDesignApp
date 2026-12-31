@@ -201,6 +201,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **A rope is many copies of one short piece**, each placed and stretched along X (`rope-path.ts`), so the viewer can draw it
   again as it moves with no geometry kernel. Its pieces share its id. Frames can therefore have an X that isn't a unit long. A
   STEP file can't stretch a part, so an export builds the rope whole.
+- **The connections diagram is worked out from the wires**, and never drawn or kept apart from them, so it can't disagree
+  with the robot. `wires` says what's planned and `cables` what's routed, so a wire is planned first and routed later in the
+  same file, and the diagram shows which is which. Two wires that meet in a joint are one there.
+- **Each network is drawn out from its source**, a device to a row, rather than as a web of everything at once. A swerve
+  module or a connector's two halves are one box. What would close a loop goes down the side.
 - **Energy chains are a list in the code** (`energy-chain-stock.ts`), not a part set. Nobody needs one in Onshape, and a
   link's shape follows from its sizes. An imported one is only named where its size is one that's sold, and is never
   swapped by itself, since what its ends are on isn't in a STEP file.

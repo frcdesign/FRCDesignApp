@@ -19,6 +19,7 @@ export function sectionOf(view: ViewId | undefined): Section {
             return "plates";
         case "mechanisms":
         case "rigging":
+        case "connections":
             return "views";
     }
 }

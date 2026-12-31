@@ -91,6 +91,7 @@ import {
     WORLD
 } from "./frames.ts";
 import { Fitter } from "./fit.ts";
+import { wiringOf } from "./wiring.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
@@ -5855,6 +5856,44 @@ describe("a robot's electronics", () => {
         ]);
     });
 
+    it("lists what's only planned, but not where a wire is routed", () => {
+        const { Battery, Radio } = core;
+        const at = (y: number, z: number) => ({
+            w: { at: [0, y, 0], zAxis: [0, z, 0] }
+        });
+        const assembly = load(
+            {
+                Battery: { ...Battery, connectors: at(0.6, 1) },
+                Radio: { ...Radio, at: [0, 9, 0], connectors: at(-0.6, -1) },
+                Motor: motor("KRAKEN_X60", 1)
+            },
+            {
+                wires: [["Radio", "Battery", "Motor"]],
+                cables: {
+                    Wire: { wire: "power", from: "Battery.w", to: "Radio.w" }
+                }
+            }
+        );
+        expect(wiringOf(assembly)).toMatchObject({
+            links: [
+                {
+                    wire: "power",
+                    from: { part: "Battery" },
+                    to: { part: "Radio" },
+                    parts: ["Wire"]
+                },
+                {
+                    from: { part: "Battery" },
+                    to: { part: "Motor" },
+                    parts: []
+                }
+            ],
+            mated: [],
+            roles: { Battery: "battery", Radio: "radio" }
+        });
+        expect(wiringOf(load({ Battery }))).toBeUndefined();
+    });
+
     it("has everything designed so far in a mechanism", () => {
         const Motor = motor("NEO", 0);
         const Block = { shape: "box", size: [1, 1, 1], at: [9, 0, 0] };
@@ -8854,6 +8893,9 @@ describe("a routed wire", () => {
             "wire-route Nothing plugs into Wire's Anderson Powerpole."
         );
         expect(findings(joined(undefined as never))).toEqual([]);
+        expect(wiringOf(joined(undefined as never))!.links).toMatchObject([
+            { from: { part: "Start", terminal: "w" }, to: undefined }
+        ]);
     });
 
     it("joins both of a battery's leads in one SB120", () => {
@@ -8919,6 +8961,23 @@ describe("a routed wire", () => {
             .map(({ id }) => id)
             .filter((id) => id.endsWith("SB120"));
         expect(halves).toEqual(["Wire SB120", "Rest SB120"]);
+        // Each pole is one wire, from one device to the other
+        expect(
+            wiringOf(assembly)!.links.map(({ from, to, conductor, parts }) => [
+                from.part,
+                to?.part,
+                conductor,
+                parts
+            ])
+        ).toEqual([
+            [
+                "Start",
+                "End",
+                "positive",
+                ["Wire", halves[0], "Rest", halves[1]]
+            ],
+            ["Beside", "Far", "negative", ["Return", "Back"]]
+        ]);
         expect(
             allOf(assembly).filter(
                 ({ check, parts }) =>

@@ -322,12 +322,12 @@ function liesFlat({ part, at }: World): boolean {
     return Math.abs([at.x, at.y, at.z][thinnest][2]) > 0.7;
 }
 
-function isLug({ model }: Part): boolean {
+export function isLug({ model }: Part): boolean {
     return /^electronics\/lbf?\d+$/.test(model.part ?? "");
 }
 
 /** The part a lug is `on`. */
-function boltedTo({ entry }: Part): string | undefined {
+export function boltedTo({ entry }: Part): string | undefined {
     const { on } = entry.entry as { on?: string | string[] };
     const mount = Array.isArray(on) ? on[0] : on;
     return mount && entry.folder + mount.replace(/[.#].*$/, "");

@@ -421,7 +421,8 @@ or its motors are strong enough, isn't checked.
   pulls harder as it stretches has `lbPerIn` or `nPerMm` instead, with its `restLength`. Without `pushes`, it pulls its ends
   together. Draw what it looks like in `parts`, or leave that out. For a gas spring that has to turn as it's pushed, add a
   `linkages` entry too.
-- `wires`: each list is parts wired one to the next.
+- `wires`: each list is parts wired one to the next, for wires that aren't routed yet. The viewer's **Connections** view draws
+  these dashed beside the routed `cables`, so go over who's wired to whom there with the person before routing any.
 - `cables`: each wire that's routed and drawn, by name: `{ "wire": "power", "gauge": 12, "from": "Hub.channel4",
 "to": "Motor.power", "through": ["Pan.ties#2", "Rail.wires.back#1", "Rail.wires#1"] }`. `wire` is `power`, `battery`, `can` or
   `ethernet`, and `gauge` its AWG where it has a choice. `"conductor": "positive"` or `"negative"` makes it one wire of a
