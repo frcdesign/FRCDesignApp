@@ -91,9 +91,8 @@ export const requireMcpAgentMiddleware: MiddlewareHandler<
 > = async (c, next) => {
     const db = getDb(c.env.DB);
     const token = bearerOf(c);
-    const agent =
-        token &&
-        ((await findAgent(db, token)) ?? (await findSignedInAgent(db, token)));
+    const withKey = token && (await findAgent(db, token));
+    const agent = withKey || (token && (await findSignedInAgent(db, token)));
     if (!agent) {
         const { body, status } = agentSignInError();
         const metadata = `resource_metadata="${c.env.APP_URL}${RESOURCE_METADATA_PATH}"`;
@@ -103,6 +102,7 @@ export const requireMcpAgentMiddleware: MiddlewareHandler<
             "WWW-Authenticate": `Bearer ${error}${metadata}`
         });
     }
+    c.set("isAgentSignedIn", !withKey);
     actAs(c, agent);
     await next();
 };

@@ -102,7 +102,7 @@ export const COMMENT_TOOLS = {
     }),
     wait_for_comments: mcpTool({
         description:
-            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code on your person's own computer, set minutes to 60: it moves to the background and wakes you. Leave minutes out in a cloud session, Claude Code's too, and in any other client, as they cut a call off after a minute.",
+            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code on your person's own computer, connected with a key, set minutes to 60: it moves to the background and wakes you. Anywhere else it answers within a minute, whatever you set, so leave minutes out.",
         input: z.object({
             robot,
             after: z.iso
@@ -116,7 +116,9 @@ export const COMMENT_TOOLS = {
                 .positive()
                 .max(MAX_WAIT_MINUTES)
                 .optional()
-                .describe("How long to wait. Under a minute without")
+                .describe(
+                    "How long to wait, for one connected with a key. Under a minute without"
+                )
         }),
         isReadOnly: true,
         canBeLong: ({ minutes = 0 }) => minutes * 60 > MAX_WAIT_SECONDS,
@@ -124,11 +126,13 @@ export const COMMENT_TOOLS = {
             const { id } = await requireCommentedDesign(c, robot);
             const from = new Date(after ?? 0);
             const seconds = (minutes ?? 1) * 60;
+            // One cut off would seem to be listening for the rest of it
+            const canHold = isLong && !c.var.isAgentSignedIn;
             const asked = await waitForAsked(c.env, id, {
                 after: from,
                 ms:
                     1000 *
-                    (isLong ? seconds : Math.min(seconds, MAX_WAIT_SECONDS)),
+                    (canHold ? seconds : Math.min(seconds, MAX_WAIT_SECONDS)),
                 signal,
                 allow: () => requireCommentedDesign(c, robot)
             });
