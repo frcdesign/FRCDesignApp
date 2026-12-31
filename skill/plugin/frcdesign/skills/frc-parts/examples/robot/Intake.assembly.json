@@ -390,18 +390,6 @@
             "parts": ["Corner Screws"],
             "why": "They thread into the swerve modules, in Robot",
             "alone": true
-        },
-        {
-            "check": "shaft-slide",
-            "parts": ["Left Pivot Spacer"],
-            "why": "The frame holds the plates it runs between, in Robot",
-            "alone": true
-        },
-        {
-            "check": "shaft-slide",
-            "parts": ["Right Pivot Spacer"],
-            "why": "The frame holds the plates it runs between, in Robot",
-            "alone": true
         }
     ]
 }

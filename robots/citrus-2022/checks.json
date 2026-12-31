@@ -1,8 +1,9 @@
 {
-    "loose-part": 284,
-    "overlap": 255,
+    "loose-part": 280,
+    "overlap": 251,
     "print-bore": 64,
-    "bearing-retention": 32,
+    "shaft-slide": 26,
+    "bearing-retention": 24,
     "hole-size": 21,
     "tool-access": 18,
     "bearing-fit": 11,
@@ -14,9 +15,9 @@
     "chain-run": 3,
     "screw-hold": 2,
     "gear-spacing": 2,
-    "single-screw": 2,
     "uneven-pair": 2,
     "arm-drive": 1,
     "electronics": 1,
-    "battery": 1
+    "battery": 1,
+    "thin-jackshaft": 1
 }

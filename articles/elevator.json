@@ -25,8 +25,8 @@
             ],
             "examples": [
                 {
-                    "title": "Our Thrifty Bot elevator: cascade, chain then rope",
-                    "text": "A chain on each side lifts the second stage. Rope goes over that stage's pulleys, from a clamp on the base to the carriage, so the carriage rises twice as fast.",
+                    "title": "Thriftybot Elevator: cascade, chain then rope",
+                    "text": "A chain on each side lifts the second stage. Rope goes over that stage's pulleys, from the base to the carriage, so the carriage rises twice as fast. A screw and washer clamp it to the base's tube.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "view": "rigging"
@@ -34,7 +34,7 @@
                     "moves": "all",
                     "links": [
                         {
-                            "title": "Thrifty Bot's elevator release",
+                            "title": "Thriftybot Elevator release",
                             "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
                         }
                     ]
@@ -134,18 +134,18 @@
                 "One shaft across turns both sides together. Make it wide enough that it doesn't wind up: see [Getting the load across](/aster/articles/arm-pivot#across).",
                 "A motor on each side works too, with their controllers set to follow each other.",
                 "Space each stage's bearings well apart, up and down. The further what it carries hangs out, the more that matters.",
-                "Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides."
+                "Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides. Keep the plates that join them small, since a long flat plate bends."
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: what they'd change",
-                    "text": "Theirs wobbled. They'd run its braces to the frame's corners, to hold it up at the sides as well.",
+                    "title": "FRC 1778, 2025: large plates that let it wobble",
+                    "text": "Theirs wobbled. We think it's these plates between the braces and the elevator: they're large, so they bend, and smaller ones would have been stiff enough. The team would run the braces to the frame's corners instead.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
                         "parts": [
-                            "Base/Left A Frame Tube",
-                            "Base/Right A Frame Tube"
+                            "Base/Left Upper A Frame Gusset",
+                            "Base/Right Upper A Frame Gusset"
                         ]
                     },
                     "around": ["Base"]
@@ -216,8 +216,8 @@
                     ]
                 },
                 {
-                    "title": "Our Thrifty Bot elevator: a cam at each end",
-                    "text": "Each rope ends in a cam on the carriage. Turning the cam takes up the slack.",
+                    "title": "Thriftybot Elevator: a cam at each end",
+                    "text": "Each end of a rope goes around a screw, which clamps it under a washer, and then onto a cam. Turning the cam takes up the slack.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "file": "Elevator.assembly.json",
@@ -231,7 +231,7 @@
                     "around": ["Carriage"],
                     "links": [
                         {
-                            "title": "Thrifty Bot's elevator release",
+                            "title": "Thriftybot Elevator release",
                             "url": "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
                         }
                     ]
