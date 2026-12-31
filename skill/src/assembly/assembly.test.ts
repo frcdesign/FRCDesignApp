@@ -379,7 +379,7 @@ it("has what each article points to, and an article for each check that names on
 
 it("has every small model in the one that's built for its folder", () => {
     for (const id of LESSON_IDS) {
-        const folder = OURS[id];
+        const folder = OURS[id]!;
         const files = readdirSync(folder).filter((file) =>
             file.endsWith(".assembly.json")
         );
