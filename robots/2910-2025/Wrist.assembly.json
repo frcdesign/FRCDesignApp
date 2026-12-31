@@ -418,7 +418,11 @@
         0,
         14.5005,
         -7.751
-      ]
+      ],
+      "buy": {
+        "name": "40L #25 Chain",
+        "vendor": "Any"
+      }
     },
     "First Stage Spacer 3": {
       "step": "step/53-08-20.step",
@@ -524,7 +528,11 @@
         0,
         14.5005,
         -7.751
-      ]
+      ],
+      "buy": {
+        "name": "66L #25 Chain",
+        "vendor": "Any"
+      }
     },
     "Right Side Plate": {
       "step": "step/53-01-26.step",
@@ -678,7 +686,12 @@
         0,
         14.5005,
         -7.751
-      ]
+      ],
+      "buy": {
+        "name": "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0063"
+      }
     },
     "Nut Strip 1": {
       "step": "step/Modified Nutstrip.step",
@@ -789,8 +802,8 @@
       ],
       "xAxis": [
         -1,
-        0.00000273,
-        0.0000039
+        2.73e-06,
+        3.9e-06
       ]
     },
     "Roller Wheel 11": {
@@ -810,7 +823,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Nut Strip 6": {
       "step": "step/Modified Nutstrip 2.step",
@@ -915,7 +933,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Shaft End Screw 2": {
       "step": "step/Part 2 2.step",
@@ -999,8 +1022,8 @@
       ],
       "xAxis": [
         -1,
-        0.00000273,
-        0.0000039
+        2.73e-06,
+        3.9e-06
       ]
     },
     "Nut Strip 3": {
@@ -1039,7 +1062,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Socket Head Screw 1": {
       "part": "fasteners/screw",
@@ -1165,8 +1193,13 @@
       ]
     },
     "40t Gear 4": {
-      "step": "step/40t 20dp Aluminum 3-8- Hex Bore Gear (217-2707).step",
-      "color": "#ffffc0",
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
       "at": [
         3.75,
         1.33533,
@@ -1174,13 +1207,13 @@
       ],
       "zAxis": [
         0,
-        0.57357644,
-        0.81915204
+        -0.819152041,
+        0.573576441
       ],
       "xAxis": [
-        1,
-        0,
-        0
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
       ]
     },
     "Socket Head Screw 20": {
@@ -1244,7 +1277,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Spacer 36": {
       "part": "shaftSpacers/spacer",
@@ -1286,7 +1324,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Spacer 19": {
       "part": "shaftSpacers/spacer",
@@ -1372,7 +1415,11 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "66L #25 Chain",
+        "vendor": "Any"
+      }
     },
     "Shaft Collar 2": {
       "step": "step/60695K2 Shortened.step",
@@ -1391,7 +1438,13 @@
         0,
         0.81915204,
         -0.57357644
-      ]
+      ],
+      "buy": {
+        "name": "Shaft Collar",
+        "vendor": "McMaster-Carr",
+        "partNumber": "60695K2",
+        "url": "https://www.mcmaster.com/60695K2"
+      }
     },
     "Back Right Compliant Wheel Hub": {
       "step": "step/2in Wheel Intergrated 0375 HEX Hub.step",
@@ -1429,7 +1482,11 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
     },
     "Bearing 5": {
       "part": "bearings/bearing",
@@ -1720,7 +1777,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Button Head Screw 18": {
       "part": "fasteners/screw",
@@ -2188,11 +2250,11 @@
       ],
       "zAxis": [
         -1,
-        1.2e-7,
-        1.7e-7
+        1.2e-07,
+        1.7e-07
       ],
       "xAxis": [
-        -2e-7,
+        -2e-07,
         -0.5735638,
         -0.81916089
       ]
@@ -2347,7 +2409,11 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
     },
     "12t Sprocket 5": {
       "part": "sprockets/sprocket",
@@ -2469,7 +2535,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Button Head Screw 17": {
       "part": "fasteners/screw",
@@ -2760,8 +2831,13 @@
       ]
     },
     "40t Gear 3": {
-      "step": "step/40t 20dp Aluminum 3-8- Hex Bore Gear (217-2707).step",
-      "color": "#ffffc0",
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
       "at": [
         -3.75,
         1.33533,
@@ -2769,13 +2845,13 @@
       ],
       "zAxis": [
         0,
-        0.57357644,
-        0.81915204
+        -0.819152041,
+        0.573576441
       ],
       "xAxis": [
-        1,
-        0,
-        0
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
       ]
     },
     "Button Head Screw 27": {
@@ -3007,7 +3083,13 @@
         0,
         0.81915204,
         -0.57357644
-      ]
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A201",
+        "url": "https://www.mcmaster.com/92510A201"
+      }
     },
     "Spacer 26": {
       "part": "shaftSpacers/spacer",
@@ -3134,7 +3216,13 @@
         0,
         0.81915204,
         -0.57357644
-      ]
+      ],
+      "buy": {
+        "name": "Shaft Collar",
+        "vendor": "McMaster-Carr",
+        "partNumber": "60695K2",
+        "url": "https://www.mcmaster.com/60695K2"
+      }
     },
     "Spacer 30": {
       "part": "shaftSpacers/spacer",
@@ -3622,7 +3710,11 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
     },
     "Shaft End Screw 13": {
       "step": "step/Part 2 2.step",
@@ -3746,7 +3838,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Spacer 42": {
       "part": "shaftSpacers/spacer",
@@ -3842,22 +3939,27 @@
       ]
     },
     "40t Gear 5": {
-      "step": "step/40t 20dp Aluminum 3-8- Hex Bore Gear (217-2707).step",
-      "color": "#ffffc0",
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
       "at": [
         2.872,
         3.43194,
         6.00115
       ],
       "zAxis": [
+        -1,
         0,
-        -0.81915204,
-        0.57357644
+        0
       ],
       "xAxis": [
         0,
-        -0.57357644,
-        -0.81915204
+        -0.573487506,
+        -0.819214307
       ]
     },
     "Button Head Screw 24": {
@@ -4108,7 +4210,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Spacer 16": {
       "part": "shaftSpacers/spacer",
@@ -4226,8 +4333,8 @@
       ],
       "xAxis": [
         1,
-        -0.00000273,
-        -0.0000039
+        -2.73e-06,
+        -3.9e-06
       ]
     },
     "Bearing 11": {
@@ -4290,7 +4397,11 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "4\" Compliant Wheel",
+        "vendor": "Any"
+      }
     },
     "Rear Roller Shaft": {
       "step": "step/53-01-29.step",
@@ -4330,8 +4441,8 @@
       ],
       "xAxis": [
         1,
-        -0.00000273,
-        -0.0000039
+        -2.73e-06,
+        -3.9e-06
       ]
     },
     "Button Head Screw 5": {
@@ -4525,7 +4636,11 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "66L #25 Chain",
+        "vendor": "Any"
+      }
     },
     "Motor Pinion 4": {
       "part": "gears/gear",
@@ -4710,7 +4825,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Roller Wheel 7": {
       "step": "step/WCP-1287-001 Rev1.step",
@@ -4729,7 +4849,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Roller Wheel 13": {
       "step": "step/WCP-1287-001 Rev1.step",
@@ -4748,7 +4873,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Button Head Screw 1": {
       "part": "fasteners/screw",
@@ -4946,11 +5076,11 @@
       ],
       "zAxis": [
         -1,
-        1.2e-7,
-        1.7e-7
+        1.2e-07,
+        1.7e-07
       ],
       "xAxis": [
-        -2e-7,
+        -2e-07,
         -0.5735638,
         -0.81916089
       ]
@@ -4972,7 +5102,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Button Head Screw 4": {
       "part": "fasteners/screw",
@@ -5108,7 +5243,13 @@
         0,
         0.81915204,
         -0.57357644
-      ]
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A201",
+        "url": "https://www.mcmaster.com/92510A201"
+      }
     },
     "Roller Wheel 16": {
       "step": "step/WCP-1287-001 Rev1.step",
@@ -5127,7 +5268,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "12t Sprocket 3": {
       "part": "sprockets/sprocket",
@@ -5193,7 +5339,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Bearing 4": {
       "part": "bearings/bearing",
@@ -5335,7 +5486,13 @@
         0,
         0.81915204,
         -0.57357644
-      ]
+      ],
+      "buy": {
+        "name": "Aluminum Unthreaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A201",
+        "url": "https://www.mcmaster.com/92510A201"
+      }
     },
     "Bearing 19": {
       "part": "bearings/bearing",
@@ -5363,8 +5520,13 @@
       ]
     },
     "40t Gear 2": {
-      "step": "step/40t 20dp Aluminum 3-8- Hex Bore Gear (217-2707).step",
-      "color": "#ffffc0",
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
       "at": [
         4.41474,
         1.09594,
@@ -5372,13 +5534,13 @@
       ],
       "zAxis": [
         0,
-        0.57357644,
-        0.81915204
+        -0.819152041,
+        0.573576441
       ],
       "xAxis": [
-        1,
-        0,
-        0
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
       ]
     },
     "Bearing 10": {
@@ -5762,7 +5924,13 @@
         0,
         0.81915204,
         -0.57357644
-      ]
+      ],
+      "buy": {
+        "name": "Shaft Collar",
+        "vendor": "McMaster-Carr",
+        "partNumber": "60695K2",
+        "url": "https://www.mcmaster.com/60695K2"
+      }
     },
     "Bearing 14": {
       "part": "bearings/bearing",
@@ -5856,8 +6024,13 @@
       ]
     },
     "40t Gear 1": {
-      "step": "step/40t 20dp Aluminum 3-8- Hex Bore Gear (217-2707).step",
-      "color": "#ffffc0",
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T40_ALUMINUM"
+      },
       "at": [
         -4.41474,
         1.09594,
@@ -5865,13 +6038,13 @@
       ],
       "zAxis": [
         0,
-        0.57357644,
-        0.81915204
+        -0.819152041,
+        0.573576441
       ],
       "xAxis": [
-        1,
-        0,
-        0
+        0.999999994,
+        -6.227e-05,
+        -8.8931e-05
       ]
     },
     "Nut Strip 4": {
@@ -6263,7 +6436,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Socket Head Screw 14": {
       "part": "fasteners/screw",
@@ -6524,7 +6702,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Button Head Screw 47": {
       "part": "fasteners/screw",
@@ -6568,7 +6751,12 @@
         0,
         -0.57357644,
         -0.81915204
-      ]
+      ],
+      "buy": {
+        "name": "2\" x 1/2\" Compliant Wheel",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1290"
+      }
     },
     "Roller Kraken X60": {
       "part": "motors/krakenX60",

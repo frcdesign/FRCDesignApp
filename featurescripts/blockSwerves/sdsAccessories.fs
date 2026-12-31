@@ -5,6 +5,7 @@ import(path : "core/robotProperties.fs", version : "");
 export import(path : "core/tappedHole.fs", version : "");
 import(path : "blockMotors/blockMotor.fs", version : "");
 import(path : "blockSwerves/sdsShapes.fs", version : "");
+import(path : "blockSwerves/turnWheel.fs", version : "");
 import(path : "blockSwerves/blockSwerveTables.gen.fs", version : "");
 
 /**
@@ -263,10 +264,11 @@ export function verticalHoles(origin is Vector, centers is array, bottom is Valu
 }
 
 /**
- * The wheel, turned along the module's diagonal, and the fork holding it.
+ * The wheel, and the fork holding it.
  * @param center {Vector} : The middle of the module, which the wheel steers about, from `origin`.
+ * @param angle {ValueWithUnits} : From X to the way it rolls.
  */
-export function buildSdsWheel(context is Context, id is Id, origin is Vector, center is Vector)
+export function buildSdsWheel(context is Context, id is Id, origin is Vector, center is Vector, angle is ValueWithUnits)
 {
     const axle = normalize(vector(-1, 1, 0));
     const middle = origin + vector(center[0], center[1], -SDS_STEP_DEPTH);
@@ -299,6 +301,7 @@ export function buildSdsWheel(context is Context, id is Id, origin is Vector, ce
         {
             skCircle(sketch, "tread", { "center" : hub, "radius" : WHEEL_RADIUS });
         });
+    turnWheel(context, id + "turn", solidsOf(id), middle, angle - 45 * degree);
 }
 
 function rotated(direction is Vector, angle is ValueWithUnits) returns Vector

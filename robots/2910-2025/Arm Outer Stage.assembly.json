@@ -2,29 +2,6 @@
   "format": 1,
   "name": "Arm Outer Stage",
   "units": "in",
-  "runs": {
-    "Left Extension Chain": {
-      "type": "chain",
-      "around": [
-        "Front Left 16t Sprocket",
-        "Back Left 16t Sprocket"
-      ]
-    },
-    "Right Extension Chain": {
-      "type": "chain",
-      "around": [
-        "Front Right 16t Sprocket",
-        "Back Right 16t Sprocket"
-      ]
-    },
-    "Climber Chain": {
-      "type": "chain",
-      "around": [
-        "Front 12t Sprocket",
-        "Rear 12t Sprocket"
-      ]
-    }
-  },
   "folders": {
     "Climber Motor": [
       "Motor Pinion",
@@ -117,7 +94,6 @@
     "Energy Chain": [
       "Chain Guide Spacer 2",
       "Chain Guide Spacer 1",
-      "Energy Chain Roller",
       "Energy Chain End",
       "Right Dowel Pin",
       "Left Dowel Pin"
@@ -129,14 +105,6 @@
       "Right String Tensioner",
       "Left String Tensioner",
       "Right String Eyebolt"
-    ],
-    "Chain Tensioners": [
-      "Chain Tensioner 3",
-      "Chain Tensioner 4",
-      "Chain Tensioner 5",
-      "Chain Tensioner 6",
-      "Chain Tensioner 1",
-      "Chain Tensioner 2"
     ],
     "Frame": [
       "Cross Standoff 1",
@@ -162,21 +130,16 @@
       "Bearing 10",
       "Bearing 7",
       "Bearing 8",
-      "Bearing 14",
       "Bearing 4",
-      "Bearing 1",
-      "Bearing 13"
+      "Bearing 1"
     ],
     "Fasteners": [
       "Button Head Screw 11",
-      "Locknut 1",
-      "Button Head Screw 1",
       "Shim 5",
       "Washer 3",
       "Socket Head Screw 3",
       "Button Head Screw 12",
       "Socket Head Screw 1",
-      "Socket Head Screw 14",
       "Socket Head Screw 20",
       "Shim 1",
       "Socket Head Screw 24",
@@ -188,10 +151,7 @@
       "Button Head Screw 8",
       "Socket Head Screw 10",
       "Socket Head Screw 33",
-      "Locknut 2",
-      "Socket Head Screw 15",
       "Socket Head Screw 19",
-      "Locknut 4",
       "Socket Head Screw 2",
       "Socket Head Screw 29",
       "Button Head Screw 4",
@@ -204,16 +164,12 @@
       "Button Head Screw 3",
       "Low Profile Screw 1",
       "Shim 3",
-      "Locknut 5",
       "Shim 4",
       "Socket Head Screw 18",
       "Washer 2",
-      "Socket Head Screw 16",
       "Button Head Screw 2",
-      "Socket Head Screw 17",
       "Socket Head Screw 4",
       "Socket Head Screw 25",
-      "Locknut 3",
       "Socket Head Screw 5",
       "Socket Head Screw 11",
       "Shim 7",
@@ -325,6 +281,39 @@
         -1,
         0,
         0
+      ],
+      "buy": {
+        "name": "62t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0141"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            2.0303,
+            14.125,
+            9.764
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 62,
+        "pitch": 20
+      },
+      "fixedTo": [
+        "Extension Drive Shaft"
       ]
     },
     "Right Side Plate": {
@@ -363,6 +352,39 @@
         -1,
         0,
         0
+      ],
+      "buy": {
+        "name": "66t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0142"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            1.9687,
+            10.34,
+            5.59
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 66,
+        "pitch": 20
+      },
+      "fixedTo": [
+        "Climber Gear Shaft"
       ]
     },
     "Pivot Sprocket": {
@@ -431,6 +453,9 @@
         0,
         -0.67081619,
         -0.74162365
+      ],
+      "fixedTo": [
+        "Climber Extension Kraken"
       ]
     },
     "Climber Idler Spacer 1": {
@@ -453,21 +478,26 @@
       ]
     },
     "Shaft Collar": {
-      "step": "step/Shaft Collar, .5Hex, 217-2737.step",
-      "color": "#4c4c4c",
+      "part": "shaftHardware/collar",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "outside": "OD_1",
+        "collarType": "SPLIT"
+      },
       "at": [
-        0,
-        10.26,
-        -12.77
+        1.2505,
+        1.469663,
+        -7.5825
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        1
+        0
       ],
       "xAxis": [
-        -1,
         0,
+        1,
         0
       ]
     },
@@ -703,6 +733,40 @@
         -1,
         0,
         0
+      ],
+      "buy": {
+        "name": "Gear, 20DP, 14T, .375 Hex",
+        "vendor": "VEXpro",
+        "partNumber": "217-2699"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.9072,
+            10.34,
+            5.59
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 14,
+        "pitch": 20
+      },
+      "fixedTo": [
+        "Climber Gear Shaft",
+        "66t Gear"
       ]
     },
     "36t Gear": {
@@ -722,7 +786,37 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "36t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0691"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            2.0307,
+            12.915,
+            11.9
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 36,
+        "pitch": 20
+      }
     },
     "Climber Drive Spacer 2": {
       "step": "step/61-01-35.step",
@@ -880,6 +974,39 @@
         -1,
         0,
         0
+      ],
+      "buy": {
+        "name": "50t Pocketed Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0119"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.939,
+            8.79,
+            5.19
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 50,
+        "pitch": 20
+      },
+      "fixedTo": [
+        "Climber Drive Shaft"
       ]
     },
     "Extension Idler Shaft": {
@@ -975,29 +1102,6 @@
         -1,
         0,
         0
-      ]
-    },
-    "Locknut 1": {
-      "part": "fasteners/nut",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_10_32",
-        "type": "THIN_NYLOCK"
-      },
-      "at": [
-        -1.0327,
-        18.52291,
-        -2.36448
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.20873813,
-        0.97797157
       ]
     },
     "Pivot Sprocket Standoff 1": {
@@ -1118,7 +1222,32 @@
         -1,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            2.0625,
+            10.26,
+            12.77
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "axis": "axis",
+        "teeth": 76,
+        "pitch": 20
+      }
     },
     "Spacer 3": {
       "part": "customSpacers/customSpacer",
@@ -1213,31 +1342,6 @@
         0
       ]
     },
-    "Button Head Screw 1": {
-      "part": "fasteners/screw",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "QUARTER_20",
-        "head": "BUTTON",
-        "finish": "BLACK",
-        "length": "IN_2_25"
-      },
-      "at": [
-        1.03226,
-        18.52258,
-        -2.36478
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.86636129,
-        0.49941777
-      ]
-    },
     "Cross Standoff 2": {
       "step": "step/61-01-16 {2} 2.step",
       "color": "#4d4a43",
@@ -1260,25 +1364,6 @@
     "Energy Chain Guide": {
       "step": "step/61-01-23.step",
       "color": "#4d4d4d",
-      "connectors": {
-        "chain": {
-          "at": [
-            0,
-            14.05,
-            9.415
-          ],
-          "zAxis": [
-            1,
-            0,
-            0
-          ],
-          "xAxis": [
-            0,
-            -1,
-            0
-          ]
-        }
-      },
       "at": [
         0,
         10.26,
@@ -1293,7 +1378,43 @@
         -1,
         0,
         0
-      ]
+      ],
+      "connectors": {
+        "top": {
+          "at": [
+            0.0,
+            14.12,
+            9.756
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "bottom": {
+          "at": [
+            0.0,
+            14.76,
+            8.427
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
     },
     "Tensioner Spacer 1": {
       "step": "step/61-01-09 [2].step",
@@ -1350,26 +1471,12 @@
         -1,
         0,
         0
-      ]
-    },
-    "Energy Chain Roller": {
-      "step": "step/61-01-04.step",
-      "color": "#4c4c4c",
-      "at": [
-        0,
-        10.26,
-        -12.77
       ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
+      "buy": {
+        "name": "3/8\" Hex to 1/2\" Hex Adapter (1/2\" WD)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0063"
+      }
     },
     "Energy Chain End": {
       "step": "step/1_001m_045_20_018_0___0450_20_12_A2_1.step",
@@ -1377,19 +1484,19 @@
       "connectors": {
         "chain": {
           "at": [
-            0,
-            12.45,
-            9.685
+            0.0,
+            12.806,
+            9.686
           ],
           "zAxis": [
-            0,
-            -1,
-            0
+            0.0,
+            -1.0,
+            0.0
           ],
           "xAxis": [
-            1,
-            0,
-            0
+            1.0,
+            0.0,
+            0.0
           ]
         }
       },
@@ -1563,7 +1670,13 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Bearing 19": {
       "step": "step/Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact 6656K12.step",
@@ -1582,25 +1695,37 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Bearing 2": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.07813,
-        21.385,
-        -3.395
+        -0.93763,
+        21.385244,
+        -3.395152
       ],
       "zAxis": [
-        0,
-        -0.02640924,
-        0.99965122
-      ],
-      "xAxis": [
-        -1,
+        1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        0.47696599,
+        0.878921751
       ]
     },
     "Socket Head Screw 8": {
@@ -1617,32 +1742,38 @@
       ],
       "zAxis": [
         -1,
-        -2e-8,
+        -2e-08,
         0
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         0.3563961,
         0.93433496
       ]
     },
     "Bearing 3": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        1.07813,
-        21.16625,
-        -6.52
+        0.93763,
+        21.166303,
+        -6.520282
       ],
       "zAxis": [
-        0,
-        -0.92288137,
-        0.38508436
-      ],
-      "xAxis": [
-        1,
+        -1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        -0.99177923,
+        -0.127960773
       ]
     },
     "Front Right 16t Sprocket": {
@@ -1670,22 +1801,28 @@
       ]
     },
     "Bearing 9": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.5625,
-        20.0725,
-        -3.91062
+        -1.562645,
+        20.072748,
+        -4.05112
       ],
       "zAxis": [
-        0.99861772,
-        -0.05256083,
-        0
+        0,
+        0,
+        -1
       ],
       "xAxis": [
-        0,
-        0,
-        1
+        0.891102819,
+        0.453801461,
+        0
       ]
     },
     "Bearing 25": {
@@ -1729,7 +1866,13 @@
         0,
         0.99781633,
         0.06604973
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Bearing 18": {
       "step": "step/Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact 6656K12.step",
@@ -1748,7 +1891,13 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Washer 3": {
       "step": "step/AS38-14-18.step",
@@ -1826,7 +1975,13 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, 2.5 ID, 3.0 OD, Thin Section X-Contact",
+        "vendor": "McMaster-Carr",
+        "partNumber": "6656K12",
+        "url": "https://www.mcmaster.com/6656K12"
+      }
     },
     "Front 12t Sprocket": {
       "part": "sprockets/sprocket",
@@ -1865,11 +2020,11 @@
       ],
       "zAxis": [
         1,
-        2e-8,
+        2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         -0.50002925,
         0.86600852
       ]
@@ -1889,10 +2044,10 @@
       "zAxis": [
         -1,
         0,
-        -2e-8
+        -2e-08
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         -0.91661705,
         0.39976642
       ]
@@ -1940,33 +2095,13 @@
         0,
         0,
         -1
-      ]
-    },
-    "Socket Head Screw 14": {
-      "part": "fasteners/screw",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "head": "SOCKET",
-        "finish": "BLACK",
-        "length": "IN_1_75",
-        "fullyThreaded": "false"
-      },
-      "at": [
-        0.87476,
-        18.99791,
-        -2.66381
       ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0.50005742,
-        0,
-        -0.86599225
-      ]
+      "buy": {
+        "name": "Undersized Dowel Pin",
+        "vendor": "McMaster-Carr",
+        "partNumber": "98105A220",
+        "url": "https://www.mcmaster.com/98105A220"
+      }
     },
     "Socket Head Screw 20": {
       "part": "fasteners/screw",
@@ -2008,10 +2143,10 @@
       "zAxis": [
         -1,
         0,
-        2e-8
+        2e-08
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         0.95325815,
         -0.30215708
       ]
@@ -2033,7 +2168,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "High-Strength Fully Threaded Rod End Bolt",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2440K55",
+        "url": "https://www.mcmaster.com/2440K55"
+      }
     },
     "Shim 1": {
       "step": "step/Shim, .25ID, .375 OD X 0.0625, 3088A464 2.step",
@@ -2052,7 +2193,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Bearing 23": {
       "part": "bearings/bearing",
@@ -2144,63 +2291,87 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
     },
     "Bearing 10": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.5625,
-        20.0725,
-        -6.00437
+        -1.562244,
+        20.072371,
+        -5.86387
       ],
       "zAxis": [
-        -0.11573377,
-        0.99328027,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
-      ]
-    },
-    "Bearing 7": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
-      "at": [
-        1.5625,
-        20.0725,
-        -3.91062
-      ],
-      "zAxis": [
-        -0.99861772,
-        -0.05256083,
-        0
-      ],
-      "xAxis": [
         0,
         0,
         1
+      ],
+      "xAxis": [
+        0.396423715,
+        0.918067665,
+        0
       ]
     },
-    "Bearing 11": {
-      "step": "step/Bearing, .25 ID, .5 OD, Flanged, FR188-ZZ.step",
-      "color": "#c6c1bc",
+    "Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        0.1875,
-        19.635,
-        -7.5825
+        1.56267,
+        20.072269,
+        -4.05112
       ],
       "zAxis": [
         0,
-        0.92422459,
-        0.38184932
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.838540802,
+        -0.544838805,
+        0
+      ]
+    },
+    "Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        0.16875,
+        19.634528,
+        -7.5835
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
       ],
       "xAxis": [
         0,
-        -0.38184932,
-        0.92422459
+        -0.015989406,
+        -0.999872161
       ]
     },
     "Socket Head Screw 26": {
@@ -2267,11 +2438,11 @@
       ],
       "zAxis": [
         1,
-        -2e-8,
+        -2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         0.60026606,
         -0.79980039
       ]
@@ -2293,7 +2464,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Button Head Screw 8": {
       "shape": "box",
@@ -2405,67 +2582,36 @@
         0,
         -1,
         0
-      ]
-    },
-    "Chain Tensioner 3": {
-      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.87476,
-        19.02291,
-        -2.36448
       ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
-      ]
-    },
-    "Locknut 2": {
-      "part": "fasteners/nut",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "type": "NYLOCK"
-      },
-      "at": [
-        0.875,
-        17.49709,
-        -2.06617
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        0.50000838,
-        0,
-        -0.86602056
-      ]
+      "buy": {
+        "name": "Chain Tensioner",
+        "vendor": "AndyMark",
+        "partNumber": "am-3914"
+      }
     },
     "Bearing 12": {
-      "step": "step/Bearing, .25 ID, .5 OD, Flanged, FR188-ZZ.step",
-      "color": "#c6c1bc",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
       "at": [
-        -0.1875,
-        19.635,
-        -7.5825
+        -0.16875,
+        19.63396,
+        -7.582125
       ],
       "zAxis": [
+        -1,
         0,
-        0.92422459,
-        0.38184932
+        0
       ],
       "xAxis": [
         0,
-        0.38184932,
-        -0.92422459
+        -0.717065444,
+        0.697005846
       ]
     },
     "Bearing 22": {
@@ -2528,33 +2674,12 @@
         0,
         -1,
         0
-      ]
-    },
-    "Socket Head Screw 15": {
-      "part": "fasteners/screw",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "head": "SOCKET",
-        "finish": "BLACK",
-        "length": "IN_1_75",
-        "fullyThreaded": "false"
-      },
-      "at": [
-        0.87476,
-        18.99791,
-        -2.06506
       ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0.50005742,
-        0,
-        -0.86599225
-      ]
+      "buy": {
+        "name": "Chain Tensioner",
+        "vendor": "AndyMark",
+        "partNumber": "am-3914"
+      }
     },
     "Socket Head Screw 19": {
       "part": "fasteners/screw",
@@ -2577,7 +2702,7 @@
       ],
       "xAxis": [
         0,
-        -0.00006092,
+        -6.092e-05,
         -1
       ]
     },
@@ -2602,29 +2727,6 @@
         0,
         -0.45589649,
         0.8900328
-      ]
-    },
-    "Locknut 4": {
-      "part": "fasteners/nut",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "type": "NYLOCK"
-      },
-      "at": [
-        -0.875,
-        17.49709,
-        -2.06617
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        0.50000838,
-        0,
-        -0.86602056
       ]
     },
     "Bearing 6": {
@@ -2701,6 +2803,10 @@
         0,
         0.99959835,
         0.02833959
+      ],
+      "fixedTo": [
+        "Extension Drive Shaft",
+        "62t Gear"
       ]
     },
     "Socket Head Screw 21": {
@@ -2717,11 +2823,11 @@
       ],
       "zAxis": [
         1,
-        -2e-8,
+        -2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         0.49353967,
         -0.86972329
       ]
@@ -2792,7 +2898,13 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "High-Strength Fully Threaded Rod End Bolt",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2440K55",
+        "url": "https://www.mcmaster.com/2440K55"
+      }
     },
     "Button Head Screw 4": {
       "shape": "box",
@@ -2831,11 +2943,11 @@
       ],
       "zAxis": [
         1,
-        2e-8,
+        2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         -0.34205188,
         0.93968107
       ]
@@ -2923,7 +3035,13 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Button Head Screw 13": {
       "part": "fasteners/screw",
@@ -2948,25 +3066,6 @@
         0,
         0.35643259,
         0.93432104
-      ]
-    },
-    "Chain Tensioner 4": {
-      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051.step",
-      "color": "#4c4c4c",
-      "at": [
-        -0.8752,
-        19.02291,
-        -2.36448
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
       ]
     },
     "Bearing 24": {
@@ -3102,7 +3201,13 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 4-40 X .1875, Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92220A313",
+        "url": "https://www.mcmaster.com/92220A313"
+      }
     },
     "Socket Head Screw 32": {
       "part": "hardware/shaftEndScrew",
@@ -3118,11 +3223,11 @@
       ],
       "zAxis": [
         -1,
-        1e-8,
-        2e-8
+        1e-08,
+        2e-08
       ],
       "xAxis": [
-        -1e-8,
+        -1e-08,
         0.50569499,
         -0.86271233
       ]
@@ -3141,11 +3246,11 @@
       ],
       "zAxis": [
         1,
-        2e-8,
+        2e-08,
         0
       ],
       "xAxis": [
-        1e-8,
+        1e-08,
         -0.63101217,
         0.77577293
       ]
@@ -3212,7 +3317,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Back Left 16t Sprocket": {
       "part": "sprockets/sprocket",
@@ -3236,48 +3347,10 @@
         0,
         0.99959735,
         0.02837502
-      ]
-    },
-    "Chain Tensioner 5": {
-      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 2.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.875,
-        19.02291,
-        -2.36554
       ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
-      ]
-    },
-    "Locknut 5": {
-      "part": "fasteners/nut",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "type": "NYLOCK"
-      },
-      "at": [
-        -0.875,
-        17.49709,
-        -2.66492
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        0.50000838,
-        0,
-        -0.86602056
+      "fixedTo": [
+        "Extension Drive Shaft",
+        "62t Gear"
       ]
     },
     "Shim 4": {
@@ -3297,7 +3370,13 @@
         0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Socket Head Screw 18": {
       "part": "fasteners/screw",
@@ -3368,51 +3447,6 @@
         0
       ]
     },
-    "Socket Head Screw 16": {
-      "part": "fasteners/screw",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "head": "SOCKET",
-        "finish": "BLACK",
-        "length": "IN_1_75",
-        "fullyThreaded": "false"
-      },
-      "at": [
-        -0.8752,
-        18.99791,
-        -2.06506
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0.50005742,
-        0,
-        -0.86599225
-      ]
-    },
-    "Chain Tensioner 6": {
-      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 2.step",
-      "color": "#4c4c4c",
-      "at": [
-        -0.875,
-        19.02291,
-        -2.36554
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
-      ]
-    },
     "Button Head Screw 2": {
       "part": "fasteners/screw",
       "choices": {
@@ -3436,32 +3470,6 @@
         0,
         0.1769352,
         0.9842225
-      ]
-    },
-    "Socket Head Screw 17": {
-      "part": "fasteners/screw",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "head": "SOCKET",
-        "finish": "BLACK",
-        "length": "IN_1_75",
-        "fullyThreaded": "false"
-      },
-      "at": [
-        -0.8752,
-        18.99791,
-        -2.66381
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0.50005742,
-        0,
-        -0.86599225
       ]
     },
     "Socket Head Screw 4": {
@@ -3514,29 +3522,6 @@
         -0.92859404
       ]
     },
-    "Locknut 3": {
-      "part": "fasteners/nut",
-      "choices": {
-        "vendor": "MCMASTER",
-        "size": "NO_8_32",
-        "type": "NYLOCK"
-      },
-      "at": [
-        0.875,
-        17.49709,
-        -2.66492
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        0.50000838,
-        0,
-        -0.86602056
-      ]
-    },
     "Socket Head Screw 5": {
       "part": "fasteners/screw",
       "choices": {
@@ -3583,25 +3568,10 @@
         0,
         -0.49996937,
         0.86604309
-      ]
-    },
-    "Chain Tensioner 1": {
-      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 3.step",
-      "color": "#4c4c4c",
-      "at": [
-        0.87476,
-        18.99791,
-        -2.36448
       ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
+      "fixedTo": [
+        "Climber Drive Shaft",
+        "50t Gear"
       ]
     },
     "Socket Head Screw 11": {
@@ -3646,25 +3616,37 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Bearing 8": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        1.5625,
-        20.0725,
-        -6.00437
+        1.56272,
+        20.072315,
+        -5.86387
       ],
       "zAxis": [
-        0.11573377,
-        0.99328027,
-        0
+        0,
+        0,
+        1
       ],
       "xAxis": [
-        0,
-        0,
-        -1
+        0.596878976,
+        0.802331283,
+        0
       ]
     },
     "Front Left 16t Sprocket": {
@@ -3807,44 +3789,6 @@
         0.97731834
       ]
     },
-    "Chain Tensioner 2": {
-      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 3.step",
-      "color": "#4c4c4c",
-      "at": [
-        -0.8752,
-        18.99791,
-        -2.36448
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        -1
-      ]
-    },
-    "Bearing 14": {
-      "step": "step/Bearing, 605ZZ.step",
-      "color": "#a59e95",
-      "at": [
-        -0.55179,
-        18.52291,
-        -2.36448
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
     "Socket Head Screw 30": {
       "part": "fasteners/screw",
       "choices": {
@@ -3888,7 +3832,13 @@
         -0.99541792,
         -0.09561985,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25ID, .375 OD X 0.0625",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A464",
+        "url": "https://www.mcmaster.com/3088A464"
+      }
     },
     "Socket Head Screw 9": {
       "part": "fasteners/screw",
@@ -3917,50 +3867,43 @@
       ]
     },
     "Bearing 4": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -1.07813,
-        21.16625,
-        -6.52
+        -0.93763,
+        21.166488,
+        -6.51984
       ],
       "zAxis": [
-        0,
-        -0.92288137,
-        0.38508436
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "Bearing 1": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z 3.step",
-      "color": "#a59e95",
-      "at": [
-        1.07813,
-        21.385,
-        -3.395
-      ],
-      "zAxis": [
-        0,
-        -0.02640924,
-        0.99965122
-      ],
-      "xAxis": [
         1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        -0.606686175,
+        0.794941435
       ]
     },
-    "Bearing 13": {
-      "step": "step/Bearing, 605ZZ.step",
-      "color": "#a59e95",
+    "Bearing 1": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        0.55136,
-        18.52291,
-        -2.36448
+        0.93763,
+        21.384765,
+        -3.395164
       ],
       "zAxis": [
         -1,
@@ -3969,8 +3912,8 @@
       ],
       "xAxis": [
         0,
-        0,
-        1
+        -0.522707791,
+        0.852511915
       ]
     },
     "Left Dowel Pin": {
@@ -3990,7 +3933,13 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Undersized Dowel Pin",
+        "vendor": "McMaster-Carr",
+        "partNumber": "98105A220",
+        "url": "https://www.mcmaster.com/98105A220"
+      }
     }
   }
 }

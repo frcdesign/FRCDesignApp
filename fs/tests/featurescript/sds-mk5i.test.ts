@@ -31,7 +31,7 @@ function measure(choices: Record<string, string>) {
 const BARE = { driveMotor: "NONE", steerMotor: "NONE", lPlate: "NONE" };
 
 it("asks its motors, then its L plate", () => {
-    expect(sdsMk5i.defaults()).toEqual({ driveMotor: "KRAKEN_X60", steerMotor: "KRAKEN_X60", lPlate: "BELOW_FRAME", lPlateSpacing: "2 in" });
+    expect(sdsMk5i.defaults()).toEqual({ driveMotor: "KRAKEN_X60", steerMotor: "KRAKEN_X60", lPlate: "BELOW_FRAME", lPlateSpacing: "2 in", wheelAngle: "45 deg" });
 });
 
 describe("the module", () => {

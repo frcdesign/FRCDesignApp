@@ -5,6 +5,7 @@ import(path : "core/boundary.fs", version : "");
 import(path : "blockMotors/blockMotor.fs", version : "");
 import(path : "blockSwerves/sdsAccessories.fs", version : "");
 import(path : "blockSwerves/sdsShapes.fs", version : "");
+import(path : "blockSwerves/turnWheel.fs", version : "");
 // Also exports the enums the modules' definitions are of
 export import(path : "blockSwerves/blockSwerveTables.gen.fs", version : "");
 
@@ -109,9 +110,12 @@ const FRAME_HEIGHT = 2 * inch;
  *      @field motors {array} : Each motor's `center` and `clearanceRadius`, the `direction` its connectors face, and its `motorType`
  *          (`undefined` for none) and `powerpoleBoard`.
  * }}
+ * @param definition {map} : The feature's `lPlate`, `lPlateSpacing` and `wheelAngle`, from X to the way the wheel rolls.
  */
-export function buildMk5(context is Context, id is Id, module is map, lPlate is SdsLPlate, lPlateSpacing is ValueWithUnits)
+export function buildMk5(context is Context, id is Id, module is map, definition is map)
 {
+    const lPlate = definition.lPlate;
+    const lPlateSpacing = definition.lPlateSpacing;
     const origin = module.origin;
     extrudePlate(context, id + "body" + "plate", module);
     extrudeHousing(context, id + "body" + "housing", module);
@@ -127,6 +131,7 @@ export function buildMk5(context is Context, id is Id, module is map, lPlate is 
     extrudeTurret(context, id + "turret", origin);
     extrudeWheel(context, id + "wheel", origin);
     extrudeFork(context, id + "fork", origin, module.forkDrop);
+    turnWheel(context, id + "turn", qUnion([solidsOf(id + "wheel"), solidsOf(id + "fork")]), axle(origin), definition.wheelAngle - 45 * degree);
     if (lPlate != SdsLPlate.NONE)
     {
         extrudeLPlate(context, id + "lPlate", module, lPlate, lPlateSpacing);

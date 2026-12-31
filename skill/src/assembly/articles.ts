@@ -95,7 +95,13 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         method: {
                             robot: "citrus-2023",
                             id: "arm-driven-at-both-sides-on"
-                        }
+                        },
+                        links: [
+                            {
+                                title: "1678's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
+                            }
+                        ]
                     },
                     {
                         title: "FRC 2910, 2025: motors low on the frame",
@@ -121,6 +127,10 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         title: "FRC 6328, 2023: one low gearbox, tube across",
                         text: "Two NEOs in the belly pan turn a MAXSpline tube that goes across the robot, with chain from it up to the arm. It ties both sides together and leaves the middle of the robot open.",
                         links: [
+                            {
+                                title: "6328's build thread",
+                                url: "https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2023-build-thread/420691"
+                            },
                             {
                                 title: "FRCDesign.org's writeup",
                                 url: "https://www.frcdesign.org/mechanism-examples/pivots/6328_2023_pivot/"
@@ -171,6 +181,10 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         title: "FRC 2910, 2023: one shaft between two gearboxes",
                         text: "The second stage's shaft runs across the robot and joins the two gearboxes, so that neither side can get ahead and twist the arm.",
                         links: [
+                            {
+                                title: "2910's 2023 CAD and tech binder",
+                                url: "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2023/436653"
+                            },
                             {
                                 title: "FRCDesign.org's writeup",
                                 url: "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
@@ -247,8 +261,9 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     },
                     {
                         title: "Add a spring or counterweight",
-                        goodFor: "Keeping its speed",
-                        costs: "More parts to mount, and it pulls just as hard where the arm needs no help"
+                        goodFor:
+                            "Keeping its speed, as it cancels most of the arm's weight",
+                        costs: "Room, which is often hard to find. A counterweight is also more for the arm to swing"
                     },
                     {
                         title: "Make its end lighter",
@@ -272,7 +287,13 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         method: {
                             robot: "citrus-2023",
                             id: "wrist-motor-at-the-far-end"
-                        }
+                        },
+                        links: [
+                            {
+                                title: "1678's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
+                            }
+                        ]
                     }
                 ]
             },
@@ -335,7 +356,13 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         method: {
                             robot: "citrus-2023",
                             id: "arm-chain-with-no-tensioner-spaced"
-                        }
+                        },
+                        links: [
+                            {
+                                title: "1678's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
+                            }
+                        ]
                     },
                     {
                         title: "FRC 1678, 2023: two bearings as an idler",
@@ -343,7 +370,13 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         method: {
                             robot: "citrus-2023",
                             id: "two-flanged-bearings-as-an-idler"
-                        }
+                        },
+                        links: [
+                            {
+                                title: "1678's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
+                            }
+                        ]
                     },
                     {
                         title: "FRC 2910, 2023 and 2025: a shaft that swings",
@@ -363,6 +396,14 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                             ]
                         },
                         links: [
+                            {
+                                title: "2910's 2023 CAD and tech binder",
+                                url: "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2023/436653"
+                            },
+                            {
+                                title: "2910's 2025 CAD and tech binder",
+                                url: "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
+                            },
                             {
                                 title: "FRCDesign.org's writeup",
                                 url: "https://www.frcdesign.org/mechanism-examples/pivots/2910_2023_pivot/"
@@ -469,21 +510,22 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                 id: "ways",
                 title: "Cascade or continuous",
                 text: [
-                    "In a cascade, each stage pulls up the next, so they all move at once. In a continuous one, a single line goes back and forth through every stage, and they can go up in any order.",
-                    "With two stages that move, a cascade's motor pulls the first one with twice the load, but only half as far. The work is the same either way, so what differs is the gearing and the parts."
+                    "In a cascade, each stage pulls up the next, so they all move at once. In a continuous one, a single line goes back and forth through every stage. The lightest goes first, so the carriage usually rises before the stages do.",
+                    "With two stages that move, a cascade's motor pulls the first one with twice the load, but only half as far. The work is the same either way, so what differs is the gearing and the parts.",
+                    "Both work well. An elevator has to be stiff enough all the way up whichever you pick, so a cascade's extra stiffness on the way counts for less, and continuous is generally preferred a bit more."
                 ],
                 ways: [
                     {
                         title: "Cascade",
                         goodFor:
-                            "Stages that always move the same way, so its height says where every stage is",
-                        costs: "A line for each stage, and the first one carries the most"
+                            "Stiffness partway up, as its stages overlap more. Its height also says where every stage is",
+                        costs: "Its stages go up with the carriage, which raises the center of gravity. It needs a line for each stage, and the first carries the most"
                     },
                     {
                         title: "Continuous",
                         goodFor:
-                            "One line for each side, which only ever carries the load once",
-                        costs: "A long line, more pulleys on it, and stages that move in whatever order friction leaves them"
+                            "A lower center of gravity until it's all the way up, if its stages stay down. It's usually easier to fit, and to pass a game piece through",
+                        costs: "A longer line around more pulleys. Friction can make a stage go up early"
                     }
                 ],
                 examples: [
@@ -494,7 +536,13 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                             robot: "thrifty-elevator",
                             view: "rigging",
                             picture: "thrifty-elevator-rigging.webp"
-                        }
+                        },
+                        links: [
+                            {
+                                title: "Thrifty Bot's elevator release",
+                                url: "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
+                            }
+                        ]
                     },
                     {
                         title: "FRC 1678, 2023: continuous, rope",
@@ -502,7 +550,13 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         method: {
                             robot: "citrus-2023",
                             id: "three-nested-stages-from-plain-2x1"
-                        }
+                        },
+                        links: [
+                            {
+                                title: "1678's CAD release",
+                                url: "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
+                            }
+                        ]
                     },
                     {
                         title: "FRC 1778, 2025: continuous, belt",
@@ -524,19 +578,19 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                 id: "line",
                 title: "Rope, belt or chain",
                 text: [
-                    "Any of them is strong enough if it's sized for the load. They differ in how much they stretch, how tightly they turn, and how they're held at the ends."
+                    "Any of them is strong enough if it's sized for the load. They differ in how tightly they turn, what pulls them, and how they're held at the ends."
                 ],
                 ways: [
                     {
                         title: "Rope, such as Dyneema",
                         goodFor:
                             "Small pulleys that can face any way, and very little weight",
-                        costs: "It stretches as it's used, so it has to be tightened again. It also needs a spool, or something else to pull it"
+                        costs: "A spool, or something else to pull it. It only pulls one way"
                     },
                     {
                         title: "Belt",
                         goodFor:
-                            "A continuous elevator that's driven up and down by one pulley, with little stretch",
+                            "A continuous elevator that's driven up and down by one pulley",
                         costs: "Bigger pulleys, all facing the same way, and a clamp that fits its teeth"
                     },
                     {
@@ -546,18 +600,21 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                         costs: "Weight, and a way to take up slack"
                     }
                 ],
+                points: [
+                    "Use rope that's made to carry a load, such as Dyneema or another UHMWPE. It hardly stretches, where nylon cord does."
+                ],
                 examples: [
                     {
                         title: "FRC 2910, 2025: chain, then rope",
-                        text: "Their arm extends as a cascade, with two #25 chains for the first stage and 3 mm rope for the second: one rope pulls it out and one pulls it in. New rope stretched about 3/4 in, so they tightened it often until it settled.",
+                        text: "Their arm extends as a cascade, with two #25 chains for the first stage and 3 mm rope for the second: one rope pulls it out and one pulls it in.",
                         model: {
                             robot: "2910-2025",
                             file: "Arm.assembly.json",
                             parts: [
                                 "Extend String",
                                 "Retract String",
-                                "Outer Stage/Left Extension Chain",
-                                "Outer Stage/Right Extension Chain"
+                                "Left Extension Chain",
+                                "Right Extension Chain"
                             ]
                         },
                         links: [
@@ -599,7 +656,7 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     "One shaft across turns both sides together. Make it wide enough that it doesn't wind up: see [Getting the load across](/aster/articles/arm-pivot#across).",
                     "A motor on each side works too, with their controllers set to follow each other.",
                     "Space each stage's bearings well apart, up and down. The further what it carries hangs out, the more that matters.",
-                    "Brace the uprights out to the corners of the frame, and not only straight back."
+                    "Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides."
                 ],
                 examples: [
                     {
@@ -637,14 +694,17 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "Add constant force springs",
                         goodFor:
-                            "Keeping its speed. They pull the same all the way up",
-                        costs: "The motor has to pull against them going down, so its line has to pull both ways"
+                            "Keeping its speed. They pull the same all the way up, so they cancel out its weight",
+                        costs: "Room, which is usually hard to find"
                     },
                     {
                         title: "Make what it carries lighter",
                         goodFor: "Speed and holding both",
                         costs: "Usually the most redesign"
                     }
+                ],
+                points: [
+                    "Springs that pull a little less than the elevator weighs still let it come down by itself."
                 ]
             },
             {
@@ -656,8 +716,7 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                 points: [
                     "Put a tensioner on every line, where a tool gets to it with the elevator down.",
                     "Tighten both sides the same, or one carries most of the load.",
-                    "Tie a rope off around something round, or in a clamp or cam. A tight bend or a knot is where it breaks.",
-                    "Leave room for the ends to be tied again, as a rope gets longer with use."
+                    "Tie a rope off around something round, or in a clamp or cam. A tight bend or a knot is where it breaks."
                 ],
                 examples: [
                     {
@@ -677,7 +736,13 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                     {
                         title: "Our Thrifty Bot elevator: a cam at each end",
                         text: "Each rope ends in a cam on the carriage. Turning the cam takes up the slack.",
-                        model: { robot: "thrifty-elevator", view: "rigging" }
+                        model: { robot: "thrifty-elevator", view: "rigging" },
+                        links: [
+                            {
+                                title: "Thrifty Bot's elevator release",
+                                url: "https://www.chiefdelphi.com/t/thrifty-elevator-release/417249"
+                            }
+                        ]
                     }
                 ]
             }

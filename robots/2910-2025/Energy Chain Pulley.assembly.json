@@ -1,0 +1,549 @@
+{
+  "format": 1,
+  "name": "Energy Chain Pulley",
+  "units": "in",
+  "kind": "mechanism",
+  "folders": {
+    "Tension Screws": [
+      "Tension Screw 1",
+      "Tension Locknut 1",
+      "Tension Screw 2",
+      "Tension Locknut 2",
+      "Tension Screw 3",
+      "Tension Locknut 3",
+      "Tension Screw 4",
+      "Tension Locknut 4"
+    ]
+  },
+  "parts": {
+    "Energy Chain Roller": {
+      "step": "step/61-01-04.step",
+      "color": "#4c4c4c",
+      "at": [
+        0,
+        10.26,
+        -12.77
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Left Chain Tab": {
+      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 3.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.87476,
+        18.99791,
+        -2.36448
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            -0.00048,
+            -0.00024,
+            0.12509
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
+    },
+    "Front Right Chain Tab": {
+      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 3.step",
+      "color": "#4c4c4c",
+      "at": [
+        -0.8752,
+        18.99791,
+        -2.36448
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            -0.00048,
+            -0.0002,
+            0.12509
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
+    },
+    "Left Pulley Mount": {
+      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.87476,
+        19.02291,
+        -2.36448
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
+    },
+    "Right Pulley Mount": {
+      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051.step",
+      "color": "#4c4c4c",
+      "at": [
+        -0.8752,
+        19.02291,
+        -2.36448
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      }
+    },
+    "Rear Left Chain Tab": {
+      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        0.875,
+        19.02291,
+        -2.36554
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0.00046,
+            0.0,
+            -1.65091
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
+    },
+    "Rear Right Chain Tab": {
+      "step": "step/25 Chain Spartan Tensioner Modified WCP-0051 2.step",
+      "color": "#4c4c4c",
+      "at": [
+        -0.875,
+        19.02291,
+        -2.36554
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ],
+      "buy": {
+        "name": "#25 Spartan Chain Tensioner",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0.00046,
+            0.0,
+            -1.65091
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
+    },
+    "Roller Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_25"
+      },
+      "at": [
+        1.03226,
+        18.52258,
+        -2.36478
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86636129,
+        0.49941777
+      ]
+    },
+    "Tension Screw 1": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        0.87476,
+        18.99791,
+        -2.66381
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.50005742,
+        0,
+        -0.86599225
+      ]
+    },
+    "Tension Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        0.87476,
+        18.99791,
+        -2.06506
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.50005742,
+        0,
+        -0.86599225
+      ]
+    },
+    "Tension Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -0.8752,
+        18.99791,
+        -2.06506
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.50005742,
+        0,
+        -0.86599225
+      ]
+    },
+    "Tension Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_75",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -0.8752,
+        18.99791,
+        -2.66381
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.50005742,
+        0,
+        -0.86599225
+      ]
+    },
+    "Roller Axle Locknut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -1.0327,
+        18.52291,
+        -2.36448
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.20873813,
+        0.97797157
+      ]
+    },
+    "Tension Locknut 1": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        0.875,
+        17.49709,
+        -2.06617
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.50000838,
+        0,
+        -0.86602056
+      ]
+    },
+    "Tension Locknut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        0.875,
+        17.49709,
+        -2.66492
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.50000838,
+        0,
+        -0.86602056
+      ]
+    },
+    "Tension Locknut 3": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -0.875,
+        17.49709,
+        -2.06617
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.50000838,
+        0,
+        -0.86602056
+      ]
+    },
+    "Tension Locknut 4": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -0.875,
+        17.49709,
+        -2.66492
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.50000838,
+        0,
+        -0.86602056
+      ]
+    },
+    "Left Bearing": {
+      "step": "step/Bearing, 605ZZ.step",
+      "color": "#a59e95",
+      "at": [
+        0.55136,
+        18.52291,
+        -2.36448
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "buy": {
+        "name": "Bearing, 605ZZ",
+        "vendor": "Any"
+      }
+    },
+    "Right Bearing": {
+      "step": "step/Bearing, 605ZZ.step",
+      "color": "#a59e95",
+      "at": [
+        -0.55179,
+        18.52291,
+        -2.36448
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "buy": {
+        "name": "Bearing, 605ZZ",
+        "vendor": "Any"
+      }
+    }
+  }
+}

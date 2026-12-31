@@ -288,6 +288,9 @@ export function spinsOf(
             );
             loop.joined = { part: id, from: joint.from, to: joint.to };
         }
+        if (run.breaks?.length) {
+            loop.breaks = run.breaks.map(({ from, to }) => ({ from, to }));
+        }
         const idler = idlerOf(run);
         if (!idler || Math.abs(dot(axisOf(idler).z, at.z)) < PARALLEL) {
             return loop;

@@ -3016,12 +3016,18 @@
       ]
     },
     "Rivet": {
-      "step": "step/3-16 Rivet.step",
-      "color": "#adb3ba",
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
       "at": [
-        6.01333,
-        12.18517,
-        2.28876
+        6.013494,
+        11.904952,
+        2.288989
       ],
       "zAxis": [
         0,
@@ -3029,18 +3035,24 @@
         0
       ],
       "xAxis": [
-        1,
+        -0.631415415,
         0,
-        0
+        -0.775444759
       ]
     },
     "Rivet 2": {
-      "step": "step/3-16 Rivet.step",
-      "color": "#adb3ba",
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
       "at": [
-        6.01333,
-        12.18517,
-        2.78876
+        6.013494,
+        11.904952,
+        2.788989
       ],
       "zAxis": [
         0,
@@ -3048,18 +3060,24 @@
         0
       ],
       "xAxis": [
-        1,
+        -0.631415415,
         0,
-        0
+        -0.775444759
       ]
     },
     "Rivet 3": {
-      "step": "step/3-16 Rivet.step",
-      "color": "#adb3ba",
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_3_16"
+      },
       "at": [
-        6.01333,
-        12.18517,
-        3.28876
+        6.013494,
+        11.904952,
+        3.288989
       ],
       "zAxis": [
         0,
@@ -3067,9 +3085,9 @@
         0
       ],
       "xAxis": [
-        1,
+        -0.631415415,
         0,
-        0
+        -0.775444759
       ]
     },
     "Round Cross Tube": {
@@ -3255,7 +3273,12 @@
     },
     "Color Sensor Case": {
       "step": "step/REV-31-1154-2 Color Sensor case top v1.step",
-      "color": "#1c1c1c"
+      "color": "#1c1c1c",
+      "buy": {
+        "name": "Color Sensor Case",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-31-1154"
+      }
     },
     "Color Sensor Floor Mount": {
       "step": "step/Color Sensor Mount.step",
@@ -3420,7 +3443,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Grommet",
+        "vendor": "Any"
+      }
     },
     "Controller Grommet 2": {
       "step": "step/Grommet.step",
@@ -3439,7 +3466,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Grommet",
+        "vendor": "Any"
+      }
     },
     "Controller Grommet 3": {
       "step": "step/Grommet.step",
@@ -3458,7 +3489,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Grommet",
+        "vendor": "Any"
+      }
     },
     "Controller Grommet 4": {
       "step": "step/Grommet.step",
@@ -3477,7 +3512,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Grommet",
+        "vendor": "Any"
+      }
     },
     "Controller Heat Sink": {
       "step": "step/Heat Sink.step",
@@ -3503,7 +3542,13 @@
         0.6100645,
         0,
         -0.79235176
-      ]
+      ],
+      "buy": {
+        "name": "Brass Insert",
+        "vendor": "McMaster-Carr",
+        "partNumber": "94459A230",
+        "url": "https://www.mcmaster.com/94459A230"
+      }
     },
     "Controller Insert 2": {
       "step": "step/Brass Insert_94459A230.step",
@@ -3522,7 +3567,13 @@
         0.86583848,
         0,
         0.50032362
-      ]
+      ],
+      "buy": {
+        "name": "Brass Insert",
+        "vendor": "McMaster-Carr",
+        "partNumber": "94459A230",
+        "url": "https://www.mcmaster.com/94459A230"
+      }
     },
     "Controller Screw": {
       "step": "step/Flat Head Screw_96640A258.step",
@@ -3541,7 +3592,13 @@
         0.38304901,
         0,
         -0.92372802
-      ]
+      ],
+      "buy": {
+        "name": "Flat Head Screw",
+        "vendor": "McMaster-Carr",
+        "partNumber": "96640A258",
+        "url": "https://www.mcmaster.com/96640A258"
+      }
     },
     "Controller Screw 2": {
       "step": "step/Flat Head Screw_96640A258.step",
@@ -3560,7 +3617,13 @@
         0.38304901,
         0,
         -0.92372802
-      ]
+      ],
+      "buy": {
+        "name": "Flat Head Screw",
+        "vendor": "McMaster-Carr",
+        "partNumber": "96640A258",
+        "url": "https://www.mcmaster.com/96640A258"
+      }
     },
     "Electronics Box": {
       "step": "step/Electronics Box.step",

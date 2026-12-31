@@ -89,7 +89,7 @@ export type Place =
     | Held
     | { run: [Held, Held] }
     | { strip: [Held, Held]; path: StripPath }
-    /** Its two ends, then any round it goes back over. */
+    /** Its two ends, then any rounds it goes back over. */
     | { chain: readonly Held[]; path: ChainPath }
     | { rope: Held[]; path: RopePath };
 
@@ -395,8 +395,8 @@ export function heldAt({ joint, at }: Held, { joints }: Position): Frame {
 export function framesOf(place: Place, position: Position): Frame[] {
     const whereIs = (held: Held) => heldAt(held, position);
     if ("chain" in place) {
-        const [from, to, over] = place.chain.map(whereIs);
-        return linksAlong(from, to, place.path, over);
+        const [from, to, ...rounds] = place.chain.map(whereIs);
+        return linksAlong(from, to, place.path, ...rounds);
     }
     if ("rope" in place) return ropeAlong(place.rope.map(whereIs), place.path);
     if ("strip" in place) {
@@ -448,21 +448,42 @@ export function lanesOf(from: Frame, to: Frame) {
 /**
  * How an energy chain lies when it goes back over a round, such as a stage's end, to get to its other end inside. It
  * leaves its first end, turns back, goes around the round the same way it turned, and comes to its other end from behind.
+ * Two rounds are the corners of a guide, which it goes straight across between.
  */
-export function lanesOver(from: Frame, to: Frame, over: Frame) {
+export function lanesOver(
+    from: Frame,
+    to: Frame,
+    over: Frame,
+    /** The second of two. */
+    last = over
+) {
     const toEnd = lanesOf(from, to);
-    const toRound = lanesOf(from, over);
-    const out = sub(toRound.side, toEnd.side);
-    const radius = norm(out);
-    const across = radius > 1e-6 ? unit(out) : from.x;
+    const [toFirst, toLast] = [over, last].map((each) => lanesOf(from, each));
+    const out = sub(toLast.side, toEnd.side);
+    const lastRadius = norm(out);
+    const across = lastRadius > 1e-6 ? unit(out) : from.x;
+    // Both corners reach as far back
+    const radius = lastRadius + toFirst.ahead - toLast.ahead;
+    const apart = dot(toFirst.side, across) + radius;
+    /** Straight, from one corner to the other. */
+    const between = dot(sub(toFirst.side, toLast.side), across);
     return {
         ahead: toEnd.ahead,
-        /** How far along the round's middle is. */
-        round: toRound.ahead,
+        /** How far along each round's middle is. */
+        round: toFirst.ahead,
+        lastRound: toLast.ahead,
         across,
         radius,
+        lastRadius,
+        between,
         /** From the lane it starts in to the one it comes back in. */
-        apart: dot(toRound.side, across) + radius
+        apart,
+        /** From where it starts around the first to its other end. */
+        beyond:
+            (Math.PI / 2) * (radius + lastRadius) +
+            between +
+            toEnd.ahead -
+            toLast.ahead
     };
 }
 
@@ -485,19 +506,20 @@ export function linksAlong(
     from: Frame,
     to: Frame,
     path: ChainPath,
-    over?: Frame
+    ...rounds: Frame[]
 ): Frame[] {
     const { links, link } = path;
     const past = pastPin(path);
     const lanes = lanesOf(from, to);
-    const last = over && lanesOver(from, to, over);
+    const [over, second] = rounds;
+    const last = over && lanesOver(from, to, over, second);
     const { apart } = last ?? lanes;
     const out = from.z;
     const across = last?.across ?? (apart > 1e-6 ? unit(lanes.side) : from.x);
     const radius = apart / 2;
     /** Where it's done with the lane it comes back in. */
     const ahead = last?.round ?? lanes.ahead;
-    const beyond = last ? Math.PI * last.radius + last.ahead - last.round : 0;
+    const beyond = last?.beyond ?? 0;
     const reach = Math.max((ahead + straightOf(path) - beyond) / 2, ahead, 0);
     const around = Math.PI * radius;
     const total = reach + around + (reach - ahead) + beyond;
@@ -513,12 +535,31 @@ export function linksAlong(
         const down = along - reach - around;
         const left = down - (reach - ahead);
         if (last && left > 0) {
-            const angle = Math.min(left / last.radius, Math.PI);
+            const quarter = Math.PI / 2;
+            const first = left / last.radius;
+            if (first < quarter) {
+                return pointFrom(lane, [
+                    apart - last.radius * (1 - Math.cos(first)),
+                    ahead - last.radius * Math.sin(first),
+                    0
+                ]);
+            }
+            const down = left - quarter * last.radius;
+            const { lastRadius, lastRound, between } = last;
+            const corner = apart - last.radius - between;
+            if (down < between) {
+                return pointFrom(lane, [
+                    apart - last.radius - down,
+                    ahead - last.radius,
+                    0
+                ]);
+            }
+            const second = Math.min((down - between) / lastRadius, quarter);
             return pointFrom(lane, [
-                apart - last.radius * (1 - Math.cos(angle)),
-                ahead -
-                    last.radius * Math.sin(angle) +
-                    (left - angle * last.radius),
+                corner - lastRadius * Math.sin(second),
+                lastRound -
+                    lastRadius * Math.cos(second) +
+                    (down - between - second * lastRadius),
                 0
             ]);
         }

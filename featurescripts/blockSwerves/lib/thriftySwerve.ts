@@ -1,5 +1,6 @@
 import { ConfiguredStudio, Input, Option } from "../../../fs/src/cli/configured-studios.ts";
 import { Enum } from "../../../fs/src/cli/tables.ts";
+import { WHEEL_ANGLE_INPUT } from "./wheelAngle.ts";
 
 /** Every motor either Thrifty Swerve drives or steers with. */
 export const ThriftySwerveMotor = new Enum(
@@ -36,7 +37,8 @@ export const thriftySwerve = new ConfiguredStudio({
         motorInput("driveMotor", "Drive motor", ["KRAKEN_X60", "NEO_VORTEX", "NEO_1_1", "NEO_1_0", "NEO_2_0"]),
         motorInput("steerMotor", "Steer motor", ThriftySwerveMotor.values),
         new Input({ id: "cornerBlock", name: "Corner block", parameter: "cornerBlock", kind: "boolean", default: "true" }),
-        new Input({ id: "bottomPlate", name: "Bottom plate", parameter: "bottomPlate", kind: "boolean", default: "true" })
+        new Input({ id: "bottomPlate", name: "Bottom plate", parameter: "bottomPlate", kind: "boolean", default: "true" }),
+        WHEEL_ANGLE_INPUT
     ],
     tab: "Thrifty Swerve",
     mateConnector: "mateConnector"
