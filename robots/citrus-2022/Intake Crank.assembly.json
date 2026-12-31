@@ -25,6 +25,11 @@
         "name": "32t Plate Sprocket (#25 Chain)",
         "vendor": "VEXpro",
         "partNumber": "217-2690"
+      },
+      "acts": {
+        "as": "sprocket",
+        "teeth": 32,
+        "chain": "#25"
       }
     },
     "Left Crank Plate": {
@@ -106,6 +111,11 @@
         "name": "32t Plate Sprocket (#25 Chain)",
         "vendor": "VEXpro",
         "partNumber": "217-2690"
+      },
+      "acts": {
+        "as": "sprocket",
+        "teeth": 32,
+        "chain": "#25"
       }
     },
     "Right Crank Plate": {

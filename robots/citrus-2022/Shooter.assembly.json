@@ -440,7 +440,13 @@
         -0.98306849,
         0.18323851
       ],
-      "color": "#1f1f1f"
+      "color": "#1f1f1f",
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543
+      }
     },
     "24t Pulley 3": {
       "step": "step/24t Pulley on 9t Pinion (217-3227).step",
@@ -459,7 +465,13 @@
         0.28547937,
         -0.95838485
       ],
-      "color": "#1f1f1f"
+      "color": "#1f1f1f",
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543
+      }
     },
     "Flywheel Belt": {
       "step": "step/1600t HTD 5mm.step",
