@@ -266,6 +266,25 @@
         "name": "#25 Spartan Chain Tensioner",
         "vendor": "West Coast Products",
         "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0.0,
+            5.893,
+            5.633
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
       }
     },
     "Left Side Plate": {
@@ -444,6 +463,25 @@
         "name": "#25 Spartan Chain Tensioner",
         "vendor": "West Coast Products",
         "partNumber": "WCP-0051"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0.0,
+            4.21,
+            5.633
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
       }
     },
     "Spacer 5": {

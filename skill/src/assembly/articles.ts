@@ -613,8 +613,8 @@ export const ARTICLES: Partial<Record<TopicId, Article>> = {
                             parts: [
                                 "Extend String",
                                 "Retract String",
-                                "Outer Stage/Left Extension Chain",
-                                "Outer Stage/Right Extension Chain"
+                                "Left Extension Chain",
+                                "Right Extension Chain"
                             ]
                         },
                         links: [
