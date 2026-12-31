@@ -34,6 +34,8 @@ a robot or a proposal for one a design.
 - **What we say of a library robot is what its CAD shows.** Each method and mechanism opens the
   model with the parts it's about picked out. A reason nobody gave is left out.
 - **No check runs on a library robot.** It was played with, and ours can't see how it was meant.
+- **What the app's page about Aster says a run took was recorded from that run** (`features/aster/journey/`): its model
+  and its minutes. A step nobody has run yet says it's coming.
 - A robot is seen by its team, by everyone while it's public, and by whoever has
   its link's token. Its files are asked for by the same rule as its page. One the
   caller can't see is answered as if it didn't exist.
@@ -140,6 +142,8 @@ a robot or a proposal for one a design.
 - **A block model isn't a kind of proposal.** Its blocks are the design's own mockups, so
   one is detailed in place. The badge comes from counting those a proposal adds, and so
   can't be wrong about it.
+- **A page about Aster in the panel, apart from Aster.** Aster needs a whole window, so `/app/aster` says what it is and
+  opens it in a tab of its own. It's read once, so no launch resumes into it.
 - **Examples are built, not committed or uploaded.** They always match the
   parts and checks they ship with, for a few minutes of a build that changes one. Each file has
   to stay under the 25 MiB Cloudflare allows a static asset.

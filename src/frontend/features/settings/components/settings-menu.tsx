@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { useIsDashboard } from "../../dashboard/dashboard-nav";
 import { ASTER_URL, useIsAster } from "../../aster/navigation";
+import { showAsterPopupAgain } from "../../aster/aster-popup-again";
 import { StatusColor } from "../../../lib/style-constants";
 import { ReactNode, useState } from "react";
 import {
@@ -274,6 +275,17 @@ function TestingSettings(props: TestingSettingsProps): ReactNode {
                     onClick={() => {
                         modal.close();
                         showSplashScreenAgain();
+                    }}
+                >
+                    {m.testingShowAgain()}
+                </Button>
+            </InputRow>
+            <InputRow label={m.testingAsterPopup()}>
+                <Button
+                    leftSection={<ArrowCounterClockwiseIcon />}
+                    onClick={() => {
+                        modal.close();
+                        showAsterPopupAgain();
                     }}
                 >
                     {m.testingShowAgain()}

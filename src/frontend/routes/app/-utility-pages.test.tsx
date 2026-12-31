@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { type ComponentType } from "react";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { renderWithProviders } from "../../../__test_utils__/render";
@@ -7,6 +8,7 @@ import { useOnshapeLaunch } from "../../lib/onshape-params";
 import { apiPost } from "../../lib/api-client";
 import { Route as FrcShaperRoute } from "./frcshaper";
 import { Hint } from "@backend/features/hints/contract";
+import { Route as AboutAsterRoute } from "./aster";
 import { Route as AutoAssemblyRoute } from "./auto-assembly";
 import { Route as MassAnalysisRoute } from "./mass-analysis";
 import { Route as VersionManagerRoute } from "./version-manager";
@@ -17,7 +19,9 @@ vi.mock("../../features/auth/access-level", () => ({
     useAccessData: () => ({ seenHints: [], signedIn: true, isPending: false })
 }));
 vi.mock("../../lib/api-client", () => ({
-    apiPost: vi.fn(() => Promise.resolve({}))
+    apiPost: vi.fn(() => Promise.resolve({})),
+    // Its robots' pictures stay on their way
+    apiGet: vi.fn(() => new Promise(() => undefined))
 }));
 
 const PAGES: [string, ComponentType][] = [
@@ -97,5 +101,39 @@ describe("FRCShaper", () => {
         expect(apiPost).toHaveBeenCalledWith("/seen-hints", {
             body: { hint: Hint.OPENED_FRCSHAPER }
         });
+    });
+});
+
+describe("Aster's page", () => {
+    it("clears its dot once opened, and opens Aster in a tab of its own", async () => {
+        vi.mocked(apiPost).mockClear();
+        const open = vi.spyOn(window, "open").mockReturnValue(null);
+        const Page = AboutAsterRoute.options.component as ComponentType;
+        renderWithProviders(<Page />);
+
+        expect(apiPost).toHaveBeenCalledWith("/seen-hints", {
+            body: { hint: Hint.OPENED_ASTER }
+        });
+        await userEvent.click(
+            screen.getAllByRole("button", { name: "Open Aster" })[0]
+        );
+        expect(open).toHaveBeenCalledWith("/aster", "_blank");
+        open.mockRestore();
+    });
+
+    it("totals the decision matrix by the weights the reader sets", async () => {
+        const Page = AboutAsterRoute.options.component as ComponentType;
+        renderWithProviders(<Page />);
+        const totals = () =>
+            within(screen.getByText("Total").closest("tr")!)
+                .getAllByRole("columnheader")
+                .slice(1)
+                .map((cell) => cell.textContent);
+        expect(totals()).toEqual(["54", "42", "45"]);
+
+        // Climbing matters most to this team
+        screen.getByRole("slider", { name: "Climbs" }).focus();
+        await userEvent.keyboard("{End}");
+        expect(totals()).toEqual(["56", "44", "55"]);
     });
 });

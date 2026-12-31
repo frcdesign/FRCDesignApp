@@ -9,6 +9,7 @@ import { UtilityTab } from "../lib/app-tab";
 import { getUiState, updateUiState } from "../lib/ui-state";
 import { SplashScreen } from "./splash-screen";
 import { showSplashScreenAgain } from "./splash-screen-again";
+import { AsterPopup } from "../features/aster/components/aster-popup";
 
 const { navigateToTab, access } = vi.hoisted(() => ({
     navigateToTab: vi.fn(),
@@ -26,7 +27,13 @@ vi.mock("../features/auth/access-level", () => ({
     useAccessData: () => access
 }));
 vi.mock("../lib/api-client", () => ({
-    apiPost: vi.fn(() => Promise.resolve({}))
+    apiPost: vi.fn(() => Promise.resolve({})),
+    // The popup's picture stays on its way
+    apiGet: vi.fn(() => new Promise(() => undefined))
+}));
+vi.mock("../features/aster/navigation", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../features/aster/navigation")>()),
+    useIsAboutAster: () => false
 }));
 
 beforeEach(() => {
@@ -64,6 +71,7 @@ describe("the splash screen", () => {
             "Version Manager",
             "Auto Assembly",
             "Mass Analysis",
+            "Aster",
             "FRCShaper"
         ].map((name) => names.findIndex((text) => text?.includes(name)));
         expect(order).not.toContain(-1);
@@ -129,4 +137,61 @@ describe("the splash screen", () => {
         await user.keyboard("{Escape}");
         await waitFor(() => expect(screen.queryByText(TITLE)).toBeNull());
     });
+});
+
+describe("the popup about Aster", () => {
+    const POPUP = "Meet Aster";
+    const renderBoth = () =>
+        renderWithProviders(
+            <>
+                <SplashScreen />
+                <AsterPopup />
+            </>
+        );
+
+    it("shows once to somebody past the splash screen, and opens Aster's page", async () => {
+        updateUiState({ tabId: LibraryId.CONFIG_LIB });
+        access.seenHints = [Hint.SAW_SPLASH_SCREEN];
+        renderBoth();
+        await userEvent.click(
+            screen.getByRole("button", { name: "Learn more" })
+        );
+
+        expect(navigateToTab).toHaveBeenCalledWith(UtilityTab.ASTER);
+        // The next launch is back in their library
+        expect(getUiState().tabId).toBe(LibraryId.CONFIG_LIB);
+        expect(apiPost).toHaveBeenCalledWith("/seen-hints", {
+            body: { hint: Hint.SAW_ASTER_POPUP }
+        });
+        await waitFor(() => expect(screen.queryByText(POPUP)).toBeNull());
+    });
+
+    it("doesn't follow the splash screen, which has a card for Aster", async () => {
+        renderBoth();
+        expect(screen.queryByText(POPUP)).toBeNull();
+        await userEvent.click(
+            screen.getByRole("button", { name: /ConfigLib/ })
+        );
+
+        await waitFor(() => expect(screen.queryByText(TITLE)).toBeNull());
+        expect(screen.queryByText(POPUP)).toBeNull();
+    });
+
+    it.each([Hint.SAW_ASTER_POPUP, Hint.OPENED_ASTER])(
+        "stays hidden after %s",
+        (hint) => {
+            updateUiState({ tabId: LibraryId.FRC_DESIGN_LIB });
+            access.seenHints = [Hint.SAW_SPLASH_SCREEN, hint];
+            renderBoth();
+            expect(screen.queryByText(POPUP)).toBeNull();
+        }
+    );
+});
+
+it("starts a newcomer who picks Aster in a library next time", async () => {
+    renderWithProviders(<SplashScreen />);
+    await userEvent.click(screen.getByRole("button", { name: /Aster/ }));
+
+    expect(navigateToTab).toHaveBeenCalledWith(UtilityTab.ASTER);
+    expect(getUiState().tabId).toBe(LibraryId.FRC_DESIGN_LIB);
 });

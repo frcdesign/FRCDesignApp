@@ -26,6 +26,7 @@ import { Route as AppVersionManagerRouteImport } from './routes/app/version-mana
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppFrcshaperRouteImport } from './routes/app/frcshaper'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
+import { Route as AppAsterRouteImport } from './routes/app/aster'
 import { Route as PagesVersionErrorRouteImport } from './routes/_pages/version-error'
 import { Route as PagesSolidworksRouteImport } from './routes/_pages/solidworks'
 import { Route as PagesSignInErrorRouteImport } from './routes/_pages/sign-in-error'
@@ -131,6 +132,11 @@ const AppFrcshaperRoute = AppFrcshaperRouteImport.update({
 const AppAutoAssemblyRoute = AppAutoAssemblyRouteImport.update({
   id: '/auto-assembly',
   path: '/auto-assembly',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppAsterRoute = AppAsterRouteImport.update({
+  id: '/aster',
+  path: '/aster',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const PagesVersionErrorRoute = PagesVersionErrorRouteImport.update({
@@ -264,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/solidworks': typeof PagesSolidworksRoute
   '/version-error': typeof PagesVersionErrorRoute
+  '/app/aster': typeof AppAsterRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
@@ -301,6 +308,7 @@ export interface FileRoutesByTo {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/solidworks': typeof PagesSolidworksRoute
   '/version-error': typeof PagesVersionErrorRoute
+  '/app/aster': typeof AppAsterRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
@@ -340,6 +348,7 @@ export interface FileRoutesById {
   '/_pages/sign-in-error': typeof PagesSignInErrorRoute
   '/_pages/solidworks': typeof PagesSolidworksRoute
   '/_pages/version-error': typeof PagesVersionErrorRoute
+  '/app/aster': typeof AppAsterRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
@@ -382,6 +391,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/solidworks'
     | '/version-error'
+    | '/app/aster'
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
@@ -419,6 +429,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/solidworks'
     | '/version-error'
+    | '/app/aster'
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
@@ -457,6 +468,7 @@ export interface FileRouteTypes {
     | '/_pages/sign-in-error'
     | '/_pages/solidworks'
     | '/_pages/version-error'
+    | '/app/aster'
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
@@ -618,6 +630,13 @@ declare module '@tanstack/react-router' {
       path: '/auto-assembly'
       fullPath: '/app/auto-assembly'
       preLoaderRoute: typeof AppAutoAssemblyRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/aster': {
+      id: '/app/aster'
+      path: '/aster'
+      fullPath: '/app/aster'
+      preLoaderRoute: typeof AppAsterRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_pages/version-error': {
@@ -803,6 +822,7 @@ const AppLibraryLibraryIdRouteRouteWithChildren =
 
 interface AppRouteRouteChildren {
   AppFeaturescriptsRouteRoute: typeof AppFeaturescriptsRouteRouteWithChildren
+  AppAsterRoute: typeof AppAsterRoute
   AppAutoAssemblyRoute: typeof AppAutoAssemblyRoute
   AppFrcshaperRoute: typeof AppFrcshaperRoute
   AppMassAnalysisRoute: typeof AppMassAnalysisRoute
@@ -812,6 +832,7 @@ interface AppRouteRouteChildren {
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppFeaturescriptsRouteRoute: AppFeaturescriptsRouteRouteWithChildren,
+  AppAsterRoute: AppAsterRoute,
   AppAutoAssemblyRoute: AppAutoAssemblyRoute,
   AppFrcshaperRoute: AppFrcshaperRoute,
   AppMassAnalysisRoute: AppMassAnalysisRoute,
