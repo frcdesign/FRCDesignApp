@@ -421,7 +421,7 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "CUSTOM",
-        "lPlateSpacing": "3.05 in",
+        "lPlateSpacing": "3 in",
         "wheelAngle": "45 deg"
       },
       "at": [
@@ -446,7 +446,7 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "CUSTOM",
-        "lPlateSpacing": "3.05 in",
+        "lPlateSpacing": "3 in",
         "wheelAngle": "45 deg"
       },
       "at": [
@@ -471,7 +471,7 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "CUSTOM",
-        "lPlateSpacing": "3.05 in",
+        "lPlateSpacing": "3 in",
         "wheelAngle": "45 deg"
       },
       "at": [
@@ -496,7 +496,7 @@
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
         "lPlate": "CUSTOM",
-        "lPlateSpacing": "3.05 in",
+        "lPlateSpacing": "3 in",
         "wheelAngle": "45 deg"
       },
       "at": [
