@@ -88,6 +88,8 @@ interface AppVariables {
     signedIn?: boolean;
     /** The connected agent that's asking; absent for a person. */
     agentId?: string;
+    /** Whether it signed in, so its calls come through its app, which doesn't say when the agent has gone. */
+    isAgentSignedIn?: boolean;
     /** Injected by {@link bindAuth}; see {@link RequestAuth}. */
     getOnshapeApi: () => Promise<OAuthApi>;
     getUserId: () => Promise<string>;
