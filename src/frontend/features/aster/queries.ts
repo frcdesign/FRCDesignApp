@@ -11,6 +11,10 @@ import {
 } from "@tanstack/react-query";
 import { HttpStatus } from "http-status-ts";
 import { useEffect, useId } from "react";
+import {
+    type DesignExample,
+    EXAMPLES_PATH
+} from "@backend/features/aster/contract";
 import type {
     ComparedVersionsOut,
     CreateDesignIn,
@@ -240,6 +244,27 @@ export function useSceneQuery(
     });
 }
 
+/** An example robot's assembly, or the whole robot without a file. Not counted as opening it, as `useDesignQuery` is. */
+export function useExampleDocumentQuery(robotId: string, file?: string) {
+    return useQuery({
+        queryKey: [DESIGNS_KEY, "examples"],
+        queryFn: async ({ signal }): Promise<DesignExample[]> => {
+            const found = await fetch(EXAMPLES_PATH, { signal });
+            if (!found.ok) throw new Error(`No examples: ${found.status}`);
+            return found.json() as Promise<DesignExample[]>;
+        },
+        staleTime: Infinity,
+        select: (examples) => {
+            const documents =
+                examples.find(({ id }) => id === robotId)?.manifest.documents ??
+                [];
+            return (
+                documents.find((each) => each.file === file) ?? documents.at(0)
+            );
+        }
+    });
+}
+
 /** So that the largest parts, which come first, aren't slowed by the rest. */
 const inTurn = takeTurns(6);
 
@@ -263,10 +288,18 @@ function nextBatch(): Promise<void> {
 export function usePackQueries(
     designId: string,
     link: string | undefined,
-    scene: AssemblyScene | undefined
+    scene: AssemblyScene | undefined,
+    /** The parts to read the packs of. All of them, without. */
+    only?: ReadonlySet<string>
 ) {
+    const needed = new Set(
+        scene?.parts.flatMap(({ id, model }) =>
+            !only || only.has(id) ? (scene.models[model].packed?.[0] ?? []) : []
+        )
+    );
     return useQueries({
-        queries: (scene?.packs ?? []).map((pack) => ({
+        queries: (scene?.packs ?? []).map((pack, i) => ({
+            enabled: needed.has(i),
             queryKey: [DESIGNS_KEY, designId, "pack", pack],
             queryFn: async ({ signal, client }: QueryFunctionContext) => {
                 const meshes = await inTurn(async () =>

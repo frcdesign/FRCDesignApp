@@ -10,7 +10,9 @@ import type { AppContext, AppContextEnv } from "../../lib/context";
 import { requireIdentified, requireIdentifiedMiddleware } from "../auth/guards";
 import { isIdentified } from "../auth/request-auth";
 import { getRequiredParam } from "../teams/guards";
+import { commentedArticles } from "./articles";
 import type { Commented } from "./comments";
+import { ARTICLES_ID } from "./contract";
 import { canCommentOnExamples, namedExample } from "./examples";
 import {
     getDesign,
@@ -86,11 +88,15 @@ export async function requireManagedDesign(c: AppContext): Promise<DesignRow> {
     return design;
 }
 
-/** The robot or example a route names, for whoever may read its comments and write them. */
+/** The robot, example or articles a route names, for whoever may read its comments and write them. */
 export async function requireCommentedDesign(
     c: AppContext,
     id = getRequiredParam(c, "designId")
 ): Promise<Commented> {
+    if (id === ARTICLES_ID) {
+        if (await canCommentOnExamples(c)) return commentedArticles();
+        throw forbiddenError("Only admins can comment on an article.");
+    }
     const example = await namedExample(c, id);
     if (example) {
         if (await canCommentOnExamples(c)) return example;

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/aster/articles/$topic")({
 function OneArticle(): ReactNode {
     const topic = Route.useParams().topic as TopicId;
     return (
-        <Container size="md" py="xl">
+        <Container size="lg" py="xl">
             <ArticlePage topic={topic} article={ARTICLES[topic]!} />
         </Container>
     );

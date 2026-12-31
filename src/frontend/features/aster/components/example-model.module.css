@@ -1,0 +1,7 @@
+.model {
+    height: 36rem;
+
+    @media (max-width: $mantine-breakpoint-sm) {
+        height: 26rem;
+    }
+}

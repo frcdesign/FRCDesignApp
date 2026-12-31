@@ -2,7 +2,6 @@ import {
     Anchor,
     Card,
     Group,
-    Image,
     List,
     SimpleGrid,
     Stack,
@@ -24,18 +23,13 @@ import {
 } from "../../../../../skill/src/assembly/read-article.ts";
 import type { TopicId } from "../../../../../skill/src/assembly/topics.ts";
 import { AppLink } from "../../../components/app-link";
-import {
-    FontWeight,
-    RENDER_BACKGROUND,
-    StatusColor
-} from "../../../lib/style-constants";
+import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { ArticleText } from "../../assemblies/components/article-text";
 import { useNeedsIdentity } from "../../auth/access-level";
-import { methodPictureUrl, useMethodsQuery } from "../queries";
+import { useMethodsQuery } from "../queries";
+import { ExampleModel } from "./example-model";
 import { MethodCard } from "./method-card";
-
-const PICTURE_HEIGHT = 200;
 
 interface ArticlePageProps {
     topic: TopicId;
@@ -117,11 +111,11 @@ function Section(props: SectionProps): ReactNode {
                 </List>
             )}
             {examples && (
-                <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                <Stack gap="lg">
                     {examples.map((example) => (
                         <Example key={example.title} example={example} />
                     ))}
-                </SimpleGrid>
+                </Stack>
             )}
         </Stack>
     );
@@ -135,27 +129,36 @@ interface ExampleProps {
 function Example(props: ExampleProps): ReactNode {
     const { title, text, model, links = [] } = props.example;
     const method = methodOf(props.example);
-    const opens = method
-        ? modelPath(method.robot.id, method)
-        : model && modelPath(model.robot, model);
+    const shown = method
+        ? {
+              robot: method.robot.id,
+              file: method.file,
+              parts: method.parts,
+              view: method.view
+          }
+        : model;
     const cad = cadOf(props.example);
-    const picture = method?.picture
-        ? methodPictureUrl(method.robot.id, method.picture, undefined)
-        : model?.picture && `/articles/${model.picture}`;
     const all: ArticleLink[] = [
-        ...(opens ? [{ title: m.asterMethodOpenModel(), url: opens }] : []),
+        ...(shown
+            ? [
+                  {
+                      title: m.asterMethodOpenModel(),
+                      url: modelPath(shown.robot, shown)
+                  }
+              ]
+            : []),
         ...(cad ? [{ title: m.asterMethodOpenCad(), url: cad }] : []),
         ...links
     ];
     return (
         <Card>
-            {picture && (
-                <Card.Section bg={RENDER_BACKGROUND}>
-                    <Image src={picture} h={PICTURE_HEIGHT} fit="contain" />
+            {shown && (
+                <Card.Section withBorder>
+                    <ExampleModel {...shown} />
                 </Card.Section>
             )}
-            <Stack gap="xs" mt={picture && "md"} flex={1}>
-                <Text fw={FontWeight.SEMI_BOLD}>{title}</Text>
+            <Stack gap="xs" mt={shown && "md"}>
+                <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
                 <Links links={all} />
             </Stack>
