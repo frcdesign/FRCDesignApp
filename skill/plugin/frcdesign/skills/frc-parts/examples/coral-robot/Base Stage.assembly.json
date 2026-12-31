@@ -7,10 +7,53 @@
         "Bottom Rail": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 27.0,
-            "at": [-13.5, 0, 0.5],
+            "length": 26,
+            "at": [-13.0, 0, 0.5],
             "zAxis": [0, -1, 0],
-            "mockup": true
+            "firstHole": 0.5,
+            "holes": {
+                "uprights": {
+                    "face": "-y",
+                    "at": [
+                        [6, -0.5],
+                        [6, 0.5],
+                        [20, -0.5],
+                        [20, 0.5]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            }
+        },
+        "Left Rail Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "on": "Bottom Rail.start",
+            "turn": 90
+        },
+        "Right Rail Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "on": "Bottom Rail.end",
+            "turn": 90
+        },
+        "Upright Plugs": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "on": ["Left Upright.start", "Right Upright.start"],
+            "turn": 90
         },
         "Crossbar": {
             "shape": "tube",
@@ -18,7 +61,7 @@
             "length": 15.0,
             "at": [-7.5, -2.875, 34.5],
             "zAxis": [0, 0, 1],
-            "mockup": true
+            "firstHole": 0.5
         },
         "Left Upright": {
             "shape": "tube",
@@ -28,7 +71,88 @@
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
             "firstHole": 0.5,
-            "mockup": true
+            "holes": {
+                "access": {
+                    "face": "-y",
+                    "at": [
+                        [19.5, -0.5],
+                        [19.5, 0.5]
+                    ],
+                    "diameter": 0.4
+                }
+            }
+        },
+        "Left Bottom Front Gusset": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [-7.0, -1.0984, 0.5],
+            "xAxis": [-1, 0, 0],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Bottom Front Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Bottom Front Gusset.holes.back#3",
+                "Left Bottom Front Gusset.holes.back#5",
+                "Left Bottom Front Gusset.holes.back#8",
+                "Left Bottom Front Gusset.holes.back#9"
+            ]
+        },
+        "Left Bottom Front Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Bottom Front Gusset.holes.back#7"
+        },
+        "Left Bottom Back Gusset": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [-7.0, 1, 0.5],
+            "xAxis": [-1, 0, 0],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Bottom Back Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Bottom Back Gusset.holes#3",
+                "Left Bottom Back Gusset.holes#5",
+                "Left Bottom Back Gusset.holes#8",
+                "Left Bottom Back Gusset.holes#9"
+            ]
+        },
+        "Left Bottom Back Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Bottom Back Gusset.holes#7"
         },
         "Left Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -38,8 +162,874 @@
             },
             "at": [-5.995, 0, 38.675],
             "zAxis": [-1, 0, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Left Upright"]
+            "xAxis": [0, 0, -1]
+        },
+        "Left Bearing Block Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": ["Left Bearing Block.holes#1", "Left Bearing Block.holes#3"]
+        },
+        "Left Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Upright.right1#76", "Left Upright.right3#76"]
+        },
+        "Left End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [6, -0.9325],
+                [6, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
+            ],
+            "drilled": {
+                "crossbar": {
+                    "at": [
+                        [4.5, 0.9325, 0.4325],
+                        [5.5, 0.9325, 0.4325]
+                    ],
+                    "zAxis": [0, 1, 0],
+                    "depth": 1.865,
+                    "diameter": 0.201
+                }
+            },
+            "holes": {
+                "block": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "plate": {
+                    "at": [
+                        [2, -0.5],
+                        [2, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-7.4325, 0, 39.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Left Top Bearing Plate": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "TOP_BEARING_PLATE"
+            },
+            "at": [-7.5, 0, 37],
+            "xAxis": [0, 1, 0],
+            "zAxis": [-1, 0, 0]
+        },
+        "Left Top Bearing Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Left Top Bearing Plate.holes#1",
+                "Left Top Bearing Plate.holes#3",
+                "Left Top Bearing Plate.holes#7",
+                "Left Top Bearing Plate.holes#9"
+            ]
+        },
+        "Left Top Bearing Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Left Upright.left1#71",
+                "Left Upright.left1#73",
+                "Left Upright.left3#71",
+                "Left Upright.left3#73"
+            ]
+        },
+        "Left Top Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "type": "FLANGED",
+                "bore": "HEX"
+            },
+            "on": "Left Top Bearing Plate.bearing"
+        },
+        "Left Bearing Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": "Left Top Bearing Plate.retention.back",
+            "at": [0, 0, 0.063]
+        },
+        "Left Planetary Plate": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "PLANETARY_PLATE"
+            },
+            "at": [-8, 0, 0],
+            "xAxis": [0, -1, 0],
+            "zAxis": [0, 0, -1]
+        },
+        "Left Planetary Plate Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Left Planetary Plate.holes#3",
+                "Left Planetary Plate.holes#5",
+                "Left Planetary Plate.holes#13",
+                "Left Planetary Plate.holes#15"
+            ]
+        },
+        "Left Planetary Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Bottom Rail.left1#10",
+                "Bottom Rail.left1#8",
+                "Bottom Rail.left3#10",
+                "Bottom Rail.left3#8"
+            ]
+        },
+        "Left Planetary Spacer": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "PLANETARY_SPACER"
+            },
+            "on": [
+                "Left Planetary Plate.gearbox.back#12",
+                "Left Planetary Plate.gearbox.back#15",
+                "Left Planetary Plate.gearbox.back#24",
+                "Left Planetary Plate.gearbox.back#27"
+            ]
+        },
+        "Left Planetary": {
+            "part": "blockPlanetaries/maxPlanetary",
+            "choices": {
+                "inputKit": "STANDARD",
+                "stages": "STAGES_2",
+                "output": "HEX_BORE",
+                "motor": "NONE"
+            },
+            "at": [-7, -2.7434, 1.3937],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "massKg": 0.549,
+            "reduction": 9
+        },
+        "Left Planetary Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": [
+                "Left Planetary Plate.gearbox#12",
+                "Left Planetary Plate.gearbox#15",
+                "Left Planetary Plate.gearbox#24",
+                "Left Planetary Plate.gearbox#27"
+            ]
+        },
+        "Left Motor": {
+            "part": "motors/krakenX60",
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
+            "on": "Left Planetary.inputMateConnector",
+            "flip": true,
+            "fixedTo": ["Left Planetary"]
+        },
+        "Left Crossbar Spacer": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "CROSSBAR_SPACER"
+            },
+            "on": ["Left Upright.bottom1#66", "Left Upright.bottom1#68"]
+        },
+        "Left Crossbar Strap": {
+            "shape": "plate",
+            "thickness": 0.1875,
+            "material": "aluminum",
+            "outline": [
+                [-0.375, -0.875],
+                [0.375, -0.875],
+                [0.375, 0.875],
+                [-0.375, 0.875]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0, -0.5],
+                        [0, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-7.0, 1, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Crossbar Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_5"
+            },
+            "on": "Left Crossbar Strap.bolts"
+        },
+        "Left Crossbar Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Crossbar.right1#1", "Crossbar.right3#1"]
+        },
+        "Left Crossbar End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [5, -0.9325],
+                [5, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "clamp": {
+                    "at": [
+                        [3, -0.5],
+                        [3, 0.5],
+                        [4.5, -0.5],
+                        [4.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [-7.5, -3.3075, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "cutouts": [
+                {
+                    "outline": [
+                        [1, -0.5],
+                        [2.5, -0.5],
+                        [2.5, 0.5],
+                        [1, 0.5]
+                    ],
+                    "corner": 0.2
+                },
+                {
+                    "outline": [
+                        [3.4, -0.5],
+                        [4.1, -0.5],
+                        [4.1, 0.5],
+                        [3.4, 0.5]
+                    ],
+                    "corner": 0.2
+                }
+            ]
+        },
+        "Left Clamp Base": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "CLAMP_BASE"
+            },
+            "at": [-3.75, -2.375, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "connectors": {
+                "rope": {
+                    "at": [0.25, 0, 0.2205]
+                }
+            }
+        },
+        "Left Clamp Top": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "CLAMP_TOP"
+            },
+            "on": "Left Clamp Base.top",
+            "at": [0, 0, 0.065]
+        },
+        "Left Clamp Mounting Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": [
+                "Crossbar.right1#6",
+                "Crossbar.right1#9",
+                "Crossbar.right3#6",
+                "Crossbar.right3#9"
+            ]
+        },
+        "Left Clamp Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Left Clamp Top.holes"
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 38.5,
+            "at": [7.0, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0],
+            "firstHole": 0.5,
+            "holes": {
+                "access": {
+                    "face": "-y",
+                    "at": [
+                        [19.5, -0.5],
+                        [19.5, 0.5]
+                    ],
+                    "diameter": 0.4
+                }
+            }
+        },
+        "Right Bottom Front Gusset": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [7.0, -1, 0.5],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Bottom Front Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Bottom Front Gusset.holes#3",
+                "Right Bottom Front Gusset.holes#5",
+                "Right Bottom Front Gusset.holes#8",
+                "Right Bottom Front Gusset.holes#9"
+            ]
+        },
+        "Right Bottom Front Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Bottom Front Gusset.holes#7"
+        },
+        "Right Bottom Back Gusset": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "THIN_GUSSET"
+            },
+            "at": [7.0, 1.0984, 0.5],
+            "xAxis": [1, 0, 0],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Bottom Back Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Bottom Back Gusset.holes.back#3",
+                "Right Bottom Back Gusset.holes.back#5",
+                "Right Bottom Back Gusset.holes.back#8",
+                "Right Bottom Back Gusset.holes.back#9"
+            ]
+        },
+        "Right Bottom Back Gusset Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Bottom Back Gusset.holes.back#7"
+        },
+        "Right Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [5.995, 0, 38.675],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Right Bearing Block Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": ["Right Bearing Block.holes#1", "Right Bearing Block.holes#3"]
+        },
+        "Right Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Right Upright.right1#76", "Right Upright.right3#76"]
+        },
+        "Right End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [6, -0.9325],
+                [6, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
+            ],
+            "drilled": {
+                "crossbar": {
+                    "at": [
+                        [4.5, 0.9325, 0.4325],
+                        [5.5, 0.9325, 0.4325]
+                    ],
+                    "zAxis": [0, 1, 0],
+                    "depth": 1.865,
+                    "diameter": 0.201
+                }
+            },
+            "holes": {
+                "block": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "plate": {
+                    "at": [
+                        [2, -0.5],
+                        [2, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [6.5675, 0, 39.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, -1]
+        },
+        "Right Top Bearing Plate": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "TOP_BEARING_PLATE"
+            },
+            "at": [7.5, 0, 37],
+            "xAxis": [0, 1, 0],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Top Bearing Plate Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Right Top Bearing Plate.holes#1",
+                "Right Top Bearing Plate.holes#3",
+                "Right Top Bearing Plate.holes#7",
+                "Right Top Bearing Plate.holes#9"
+            ]
+        },
+        "Right Top Bearing Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Right Upright.left1#71",
+                "Right Upright.left1#73",
+                "Right Upright.left3#71",
+                "Right Upright.left3#73"
+            ]
+        },
+        "Right Top Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "type": "FLANGED",
+                "bore": "HEX"
+            },
+            "on": "Right Top Bearing Plate.bearing"
+        },
+        "Right Bearing Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_8_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_3125"
+            },
+            "on": "Right Top Bearing Plate.retention.back",
+            "at": [0, 0, 0.063]
+        },
+        "Right Planetary Plate": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "PLANETARY_PLATE"
+            },
+            "at": [8, 0, -0.236],
+            "xAxis": [0, -1, 0],
+            "zAxis": [0, 0, 1]
+        },
+        "Right Planetary Plate Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Right Planetary Plate.holes.back#3",
+                "Right Planetary Plate.holes.back#5",
+                "Right Planetary Plate.holes.back#13",
+                "Right Planetary Plate.holes.back#15"
+            ]
+        },
+        "Right Planetary Plate Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Bottom Rail.left1#42",
+                "Bottom Rail.left1#44",
+                "Bottom Rail.left3#42",
+                "Bottom Rail.left3#44"
+            ]
+        },
+        "Right Planetary Spacer": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "PLANETARY_SPACER"
+            },
+            "on": [
+                "Right Planetary Plate.gearbox#12",
+                "Right Planetary Plate.gearbox#15",
+                "Right Planetary Plate.gearbox#24",
+                "Right Planetary Plate.gearbox#27"
+            ]
+        },
+        "Right Planetary": {
+            "part": "blockPlanetaries/maxPlanetary",
+            "choices": {
+                "inputKit": "STANDARD",
+                "stages": "STAGES_2",
+                "output": "HEX_BORE",
+                "motor": "NONE"
+            },
+            "at": [7, -2.7434, 1.3937],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "massKg": 0.549,
+            "reduction": 9
+        },
+        "Right Planetary Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "on": [
+                "Right Planetary Plate.gearbox.back#12",
+                "Right Planetary Plate.gearbox.back#15",
+                "Right Planetary Plate.gearbox.back#24",
+                "Right Planetary Plate.gearbox.back#27"
+            ]
+        },
+        "Right Motor": {
+            "part": "motors/krakenX60",
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
+            "on": "Right Planetary.inputMateConnector",
+            "flip": true,
+            "fixedTo": ["Right Planetary"]
+        },
+        "Right Crossbar Spacer": {
+            "part": "elevatorPlates/elevatorPlate",
+            "choices": {
+                "hardwareType": "CROSSBAR_SPACER"
+            },
+            "on": ["Right Upright.top1#66", "Right Upright.top1#68"]
+        },
+        "Right Crossbar Strap": {
+            "shape": "plate",
+            "thickness": 0.1875,
+            "material": "aluminum",
+            "outline": [
+                [-0.375, -0.875],
+                [0.375, -0.875],
+                [0.375, 0.875],
+                [-0.375, 0.875]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0, -0.5],
+                        [0, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [7.0, 1, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Crossbar Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_5"
+            },
+            "on": "Right Crossbar Strap.bolts"
+        },
+        "Right Crossbar Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Crossbar.right1#29", "Crossbar.right3#29"]
+        },
+        "Right Crossbar End Block": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.865,
+            "outline": [
+                [-0.125, -1.0],
+                [0, -1.0],
+                [0, -0.9325],
+                [5, -0.9325],
+                [5, 0.9325],
+                [0, 0.9325],
+                [0, 1.0],
+                [-0.125, 1.0]
+            ],
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "clamp": {
+                    "at": [
+                        [3, -0.5],
+                        [3, 0.5],
+                        [4.5, -0.5],
+                        [4.5, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [7.5, -3.3075, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0],
+            "cutouts": [
+                {
+                    "outline": [
+                        [1, -0.5],
+                        [2.5, -0.5],
+                        [2.5, 0.5],
+                        [1, 0.5]
+                    ],
+                    "corner": 0.2
+                },
+                {
+                    "outline": [
+                        [3.4, -0.5],
+                        [4.1, -0.5],
+                        [4.1, 0.5],
+                        [3.4, 0.5]
+                    ],
+                    "corner": 0.2
+                }
+            ]
+        },
+        "Right Clamp Base": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "CLAMP_BASE"
+            },
+            "at": [3.75, -2.375, 34.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "connectors": {
+                "rope": {
+                    "at": [-0.25, 0, 0.2205]
+                }
+            }
+        },
+        "Right Clamp Top": {
+            "part": "elevatorHardware/elevatorHardware",
+            "choices": {
+                "hardwareType": "CLAMP_TOP"
+            },
+            "on": "Right Clamp Base.top",
+            "at": [0, 0, 0.065]
+        },
+        "Right Clamp Mounting Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": [
+                "Crossbar.right1#21",
+                "Crossbar.right1#24",
+                "Crossbar.right3#21",
+                "Crossbar.right3#24"
+            ]
+        },
+        "Right Clamp Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Right Clamp Top.holes"
+        },
+        "Bottom Shaft": {
+            "shape": "shaft",
+            "stock": "TTB-0069",
+            "length": 15.29,
+            "at": [-7.645, -2.7434, 1.3937],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "fixedTo": ["Left Planetary", "Right Planetary"]
         },
         "Left Bottom Sprocket": {
             "part": "sprockets/sprocket",
@@ -54,86 +1044,57 @@
             "xAxis": [0, 1, 0],
             "fixedTo": ["Bottom Shaft"]
         },
-        "Left Top Sprocket": {
-            "part": "sprockets/sprocket",
-            "choices": {
-                "vendor": "TTB",
-                "chain": "ANSI_25",
-                "bore": "HEX_1_2",
-                "teeth": "T22_ALUMINUM"
-            },
-            "at": [-5.77, -2.75, 37],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "fixedTo": ["Top Shaft"]
-        },
-        "Left Planetary": {
-            "part": "blockPlanetaries/maxPlanetary",
-            "choices": {
-                "inputKit": "STANDARD",
-                "stages": "STAGES_2",
-                "output": "HEX_BORE",
-                "motor": "NONE"
-            },
-            "at": [-7.5, -2.7434, 1.3937],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "massKg": 0.549,
-            "fixedTo": ["Bottom Rail"]
-        },
-        "Left Clamp Base": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_BASE"
-            },
-            "at": [-3.75, -2.375, 34.5],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "connectors": {
-                "rope": {
-                    "at": [0.25, 0, 0.2205]
+        "Left Bottom Inner Collar": {
+            "shape": "hub",
+            "material": "aluminum",
+            "color": "#26282b",
+            "layers": [
+                {
+                    "across": 1.125,
+                    "length": 0.375
                 }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
             },
-            "fixedTo": ["Crossbar"]
-        },
-        "Left Clamp Top": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_TOP"
-            },
-            "on": "Left Clamp Base.top",
-            "at": [0, 0, 0.065],
-            "fixedTo": ["Crossbar"]
-        },
-        "Left Motor": {
-            "part": "motors/krakenX60",
-            "choices": {
-                "wiring": "RING_TERMINALS"
-            },
-            "on": "Left Planetary.inputMateConnector",
-            "flip": true,
-            "fixedTo": ["Left Planetary"]
-        },
-        "Right Upright": {
-            "shape": "tube",
-            "stock": "WCP-0895",
-            "length": 38.5,
-            "at": [7.0, 0, 1],
-            "xAxis": [0, 0, 1],
-            "zAxis": [0, -1, 0],
-            "firstHole": 0.5,
-            "mockup": true
-        },
-        "Right Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [5.995, 0, 38.675],
+            "massLb": 0.032,
+            "at": [-5.7095, -2.7434, 1.3937],
             "zAxis": [1, 0, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Right Upright"]
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Bottom Shaft"],
+            "buy": {
+                "name": "1/2\" Hex Clamping Shaft Collar (High Strength, Balanced)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0324",
+                "url": "https://wcproducts.com/products/wcp-0324"
+            }
+        },
+        "Left Bottom Outer Collar": {
+            "shape": "hub",
+            "material": "aluminum",
+            "color": "#26282b",
+            "layers": [
+                {
+                    "across": 1.125,
+                    "length": 0.375
+                }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
+            },
+            "massLb": 0.032,
+            "at": [-6.4563, -2.7434, 1.3937],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Bottom Shaft"],
+            "buy": {
+                "name": "1/2\" Hex Clamping Shaft Collar (High Strength, Balanced)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0324",
+                "url": "https://wcproducts.com/products/wcp-0324"
+            }
         },
         "Right Bottom Sprocket": {
             "part": "sprockets/sprocket",
@@ -148,6 +1109,120 @@
             "xAxis": [0, 1, 0],
             "fixedTo": ["Bottom Shaft"]
         },
+        "Right Bottom Inner Collar": {
+            "shape": "hub",
+            "material": "aluminum",
+            "color": "#26282b",
+            "layers": [
+                {
+                    "across": 1.125,
+                    "length": 0.375
+                }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
+            },
+            "massLb": 0.032,
+            "at": [5.3345, -2.7434, 1.3937],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Bottom Shaft"],
+            "buy": {
+                "name": "1/2\" Hex Clamping Shaft Collar (High Strength, Balanced)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0324",
+                "url": "https://wcproducts.com/products/wcp-0324"
+            }
+        },
+        "Right Bottom Outer Collar": {
+            "shape": "hub",
+            "material": "aluminum",
+            "color": "#26282b",
+            "layers": [
+                {
+                    "across": 1.125,
+                    "length": 0.375
+                }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
+            },
+            "massLb": 0.032,
+            "at": [6.0813, -2.7434, 1.3937],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Bottom Shaft"],
+            "buy": {
+                "name": "1/2\" Hex Clamping Shaft Collar (High Strength, Balanced)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0324",
+                "url": "https://wcproducts.com/products/wcp-0324"
+            }
+        },
+        "Top Shaft": {
+            "shape": "shaft",
+            "stock": "TTB-0069",
+            "length": 15.5,
+            "at": [-7.75, -2.75, 37],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32"
+        },
+        "Left Top Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "TTB",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T22_ALUMINUM"
+            },
+            "at": [-5.77, -2.75, 37],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Top Shaft"]
+        },
+        "Left Top Inner Collar": {
+            "shape": "hub",
+            "material": "aluminum",
+            "color": "#26282b",
+            "layers": [
+                {
+                    "across": 1.125,
+                    "length": 0.375
+                }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
+            },
+            "massLb": 0.032,
+            "at": [-5.7095, -2.75, 37],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Top Shaft"],
+            "buy": {
+                "name": "1/2\" Hex Clamping Shaft Collar (High Strength, Balanced)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0324",
+                "url": "https://wcproducts.com/products/wcp-0324"
+            }
+        },
+        "Left Top Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.35,
+            "material": "PLA",
+            "at": [-6.0783, -2.75, 37],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Top Shaft"]
+        },
         "Right Top Sprocket": {
             "part": "sprockets/sprocket",
             "choices": {
@@ -161,76 +1236,189 @@
             "xAxis": [0, 1, 0],
             "fixedTo": ["Top Shaft"]
         },
-        "Right Planetary": {
-            "part": "blockPlanetaries/maxPlanetary",
-            "choices": {
-                "inputKit": "STANDARD",
-                "stages": "STAGES_2",
-                "output": "HEX_BORE",
-                "motor": "NONE"
-            },
-            "at": [7.5, -2.7434, 1.3937],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "massKg": 0.549,
-            "fixedTo": ["Bottom Rail"]
-        },
-        "Right Clamp Base": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_BASE"
-            },
-            "at": [3.75, -2.375, 34.5],
-            "zAxis": [0, 1, 0],
-            "xAxis": [1, 0, 0],
-            "connectors": {
-                "rope": {
-                    "at": [-0.25, 0, 0.2205]
+        "Right Top Inner Collar": {
+            "shape": "hub",
+            "material": "aluminum",
+            "color": "#26282b",
+            "layers": [
+                {
+                    "across": 1.125,
+                    "length": 0.375
                 }
+            ],
+            "bore": {
+                "profile": "hex",
+                "across": 0.502
             },
-            "fixedTo": ["Crossbar"]
-        },
-        "Right Clamp Top": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "CLAMP_TOP"
-            },
-            "on": "Right Clamp Base.top",
-            "at": [0, 0, 0.065],
-            "fixedTo": ["Crossbar"]
-        },
-        "Right Motor": {
-            "part": "motors/krakenX60",
-            "choices": {
-                "wiring": "RING_TERMINALS"
-            },
-            "on": "Right Planetary.inputMateConnector",
-            "flip": true,
-            "fixedTo": ["Right Planetary"]
-        },
-        "Bottom Shaft": {
-            "shape": "shaft",
-            "stock": "TTB-0069",
-            "length": 16.29,
-            "at": [-8.145, -2.7434, 1.3937],
+            "massLb": 0.032,
+            "at": [5.3345, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
-            "bore": 0.159,
-            "boreDepth": 0.75,
-            "tap": "#10-32",
-            "fixedTo": ["Left Planetary", "Right Planetary"]
+            "fixedTo": ["Top Shaft"],
+            "buy": {
+                "name": "1/2\" Hex Clamping Shaft Collar (High Strength, Balanced)",
+                "vendor": "West Coast Products",
+                "partNumber": "WCP-0324",
+                "url": "https://wcproducts.com/products/wcp-0324"
+            }
         },
-        "Top Shaft": {
+        "Right Top Spacer": {
             "shape": "shaft",
-            "stock": "TTB-0069",
-            "length": 15.5,
-            "at": [-7.75, -2.75, 37],
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.64,
+            "length": 1.35,
+            "material": "PLA",
+            "at": [6.0783, -2.75, 37],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0],
-            "bore": 0.159,
-            "boreDepth": 0.75,
-            "tap": "#10-32",
-            "fixedTo": ["Left Upright", "Right Upright"]
+            "fixedTo": ["Top Shaft"]
+        },
+        "Left Top Shaft Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_3_4_X_0_062",
+                "finish": "BLACK"
+            },
+            "on": "Top Shaft.start"
+        },
+        "Left Top Shaft Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Top Shaft.start",
+            "at": [0, 0, 0.062]
+        },
+        "Right Top Shaft Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_3_4_X_0_062",
+                "finish": "BLACK"
+            },
+            "on": "Top Shaft.end"
+        },
+        "Right Top Shaft Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Top Shaft.end",
+            "at": [0, 0, 0.062]
+        },
+        "Left Upright Back Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [-7.0, -0.5, 0.9375],
+            "zAxis": [0, 0, -1]
+        },
+        "Left Upright Front Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [-7.0, 0.5, 0.9375],
+            "zAxis": [0, 0, -1]
+        },
+        "Right Upright Back Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [7.0, -0.5, 0.9375],
+            "zAxis": [0, 0, -1]
+        },
+        "Right Upright Front Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "at": [7.0, 0.5, 0.9375],
+            "zAxis": [0, 0, -1]
         }
-    }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Left Bottom Sprocket"],
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
+        },
+        {
+            "check": "chain-run",
+            "parts": ["Right Bottom Sprocket"],
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
+        },
+        {
+            "check": "chain-run",
+            "parts": ["Left Top Sprocket"],
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
+        },
+        {
+            "check": "chain-run",
+            "parts": ["Right Top Sprocket"],
+            "why": "Its chain pulls the second stage, so it's in Elevator",
+            "alone": true
+        },
+        {
+            "check": "loose-plug",
+            "parts": ["Left Rail Plug", "Bottom Rail"],
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
+        },
+        {
+            "check": "loose-plug",
+            "parts": ["Right Rail Plug", "Bottom Rail"],
+            "why": "Its screws go through the frame and belly pan, so they're in the robot",
+            "alone": true
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Left Bottom Front Gusset Screw", "Left Planetary"],
+            "why": "It goes in before the gearbox does"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Bottom Front Gusset Screw", "Right Planetary"],
+            "why": "It goes in before the gearbox does"
+        },
+        {
+            "check": "lookalike",
+            "parts": ["Bottom Shaft", "Top Shaft"],
+            "why": "The bottom one is cut to end inside both gearboxes, so mark it when it's cut",
+            "state": "7b16c09d"
+        }
+    ]
 }

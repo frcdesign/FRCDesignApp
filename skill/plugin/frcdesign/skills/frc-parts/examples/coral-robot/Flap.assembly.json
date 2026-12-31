@@ -1,0 +1,182 @@
+{
+    "format": 1,
+    "name": "Flap",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Panel": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "corner": 0.1,
+            "at": [0, 0, -0.475],
+            "outline": [
+                [-11, 0.02],
+                [11, 0.02],
+                [11, 0.5],
+                [12.5, 0.5],
+                [12.5, 4.596],
+                [-12.5, 4.596],
+                [-12.5, 0.5],
+                [-11, 0.5]
+            ],
+            "holes": {
+                "arms": {
+                    "at": [
+                        [-12.25, 0.85],
+                        [-12.25, 1.75],
+                        [12.25, 0.85],
+                        [12.25, 1.75]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Arm": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.5,
+            "corner": 0.03,
+            "at": [-12.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": [
+                [-0.2771, 0.16],
+                [-0.1985, 0.251],
+                [-0.0918, 0.3066],
+                [0.0279, 0.3188],
+                [0.1436, 0.286],
+                [0.239, 0.2127],
+                [0.3007, 0.1094],
+                [0.55, 0.05],
+                [2.05, 0.05],
+                [2.05, -0.35],
+                [0.48, -0.35],
+                [0.3, -0.5],
+                [-0.45, -0.95],
+                [-0.95, -0.95],
+                [-0.95, -0.45]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.266
+                },
+                "stop": {
+                    "at": [-0.68, -0.68],
+                    "diameter": 0.201
+                }
+            },
+            "drilled": {
+                "panel": {
+                    "at": [
+                        [0.85, -0.35, 0.25],
+                        [1.75, -0.35, 0.25]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.4,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Arm": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 0.5,
+            "corner": 0.03,
+            "at": [12, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "outline": [
+                [-0.2771, 0.16],
+                [-0.1985, 0.251],
+                [-0.0918, 0.3066],
+                [0.0279, 0.3188],
+                [0.1436, 0.286],
+                [0.239, 0.2127],
+                [0.3007, 0.1094],
+                [0.55, 0.05],
+                [2.05, 0.05],
+                [2.05, -0.35],
+                [0.48, -0.35],
+                [0.3, -0.5],
+                [-0.45, -0.95],
+                [-0.95, -0.95],
+                [-0.95, -0.45]
+            ],
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.266
+                },
+                "stop": {
+                    "at": [-0.68, -0.68],
+                    "diameter": 0.201
+                }
+            },
+            "drilled": {
+                "panel": {
+                    "at": [
+                        [0.85, -0.35, 0.25],
+                        [1.75, -0.35, 0.25]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.4,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Arm Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_875"
+            },
+            "on": "Panel.arms.back"
+        },
+        "Arm Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Arm.panel.back", "Right Arm.panel.back"]
+        },
+        "Stop Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": ["Left Arm.stop.back", "Right Arm.stop"]
+        },
+        "Stop Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Arm.stop", "Right Arm.stop.back"]
+        }
+    },
+    "accept": [
+        {
+            "check": "plate-size",
+            "parts": ["Panel"],
+            "why": "It catches a coral anywhere along the station's opening",
+            "state": "bec91896"
+        }
+    ]
+}

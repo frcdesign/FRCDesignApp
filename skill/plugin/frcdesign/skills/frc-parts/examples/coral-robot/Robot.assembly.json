@@ -21,10 +21,10 @@
     },
     "parts": {
         "Drivetrain": {
-            "assembly": "Drivetrain.assembly.json"
+            "assembly": "../robot/Drivetrain.assembly.json"
         },
         "Bumpers": {
-            "assembly": "Bumpers.assembly.json",
+            "assembly": "../robot/Bumpers.assembly.json",
             "at": [0, 0, 2]
         },
         "Elevator": {
@@ -32,19 +32,19 @@
         },
         "Outtake": {
             "assembly": "Outtake.assembly.json",
-            "on": "Elevator/Carriage/Mount Plate.zero"
+            "on": "Elevator/Stages/Carriage/Back Plate.zero"
         },
         "Funnel": {
             "assembly": "Funnel.assembly.json"
         },
         "Reef": {
             "assembly": "../robot/Reef.assembly.json",
-            "at": [6.5, -16.75, 0],
+            "at": [6.5, -17.625, 0],
             "xAxis": [0, -1, 0]
         },
         "Coral Station": {
             "assembly": "Coral Station.assembly.json",
-            "at": [0, 16.75, 0]
+            "at": [0, 17.625, 0]
         }
     },
     "poses": {
@@ -54,52 +54,141 @@
             "Outtake/Coral": false
         },
         "Loading": {
-            "Funnel/Flap": -60,
-            "Outtake/Coral": -21,
+            "Funnel/Flap": -65,
+            "Outtake/Coral": -21.5,
             "Reef": false
         },
         "Passing Through": {
-            "Funnel/Flap": -60,
-            "Outtake/Coral": -9,
+            "Funnel/Flap": -65,
+            "Outtake/Coral": -9.5,
             "Reef": false
         },
         "Loaded": {
-            "Funnel/Flap": -60,
+            "Funnel/Flap": -65,
             "Reef": false,
             "Coral Station": false
         },
         "Score L2": {
-            "Funnel/Flap": -60,
-            "Elevator/Second Stage": 5.975,
+            "Funnel/Flap": -65,
+            "Elevator/Stages/Second Stage": 6.393,
             "Coral Station": false
         },
         "Score L3": {
-            "Funnel/Flap": -60,
-            "Elevator/Second Stage": 13.85,
+            "Funnel/Flap": -65,
+            "Elevator/Stages/Second Stage": 14.268,
             "Coral Station": false
         },
         "Score L4": {
-            "Funnel/Flap": -60,
-            "Elevator/Second Stage": 26.786,
-            "Outtake/Coral": 4.614,
+            "Funnel/Flap": -65,
+            "Elevator/Stages/Second Stage": 26.953,
+            "Outtake/Coral": 5.044,
             "Coral Station": false
+        },
+        "Service": {
+            "Elevator/Stages/Second Stage": 18.97,
+            "Reef": false,
+            "Coral Station": false,
+            "Outtake/Coral": false
         }
     },
+    "energyChains": {
+        "Energy Chain": {
+            "from": "Elevator/Chain Mount.chain",
+            "to": "Outtake/Chain Block.chain",
+            "links": 49,
+            "partNumber": "E06-20-028-0"
+        }
+    },
+    "wires": [
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Elevator/Stages/Base Stage/Right Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Elevator/Stages/Base Stage/Left Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Outtake/Outtake Motor"
+        ],
+        [
+            "Drivetrain/Electronics/Power Distribution Hub",
+            "Outtake/Coral Sensor"
+        ],
+        [
+            "Drivetrain/Electronics/SystemCore",
+            "Elevator/Signal Light/Robot Signal Light"
+        ]
+    ],
     "accept": [
         {
             "check": "balance",
             "parts": [],
             "why": "It only goes up this far with its bumpers against the reef",
             "state": "4f53cda1"
+        },
+        {
+            "check": "no-mechanism",
+            "parts": ["Energy Chain#1"],
+            "why": "It joins the elevator and the outtake",
+            "state": "32d6d89b"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Elevator/Stages/Base Stage/Left Clamp Mounting Screw#1",
+                "Funnel/Right Wall"
+            ],
+            "why": "They go in before the funnel does",
+            "state": "76a1fbd3"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Elevator/Stages/Base Stage/Right Clamp Mounting Screw#2",
+                "Funnel/Left Wall"
+            ],
+            "why": "They go in before the funnel does",
+            "state": "9d4cadd6"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Elevator/Braces/Gusset Screws",
+                "Funnel/Left Leg",
+                "Funnel/Left Leg Foot Block"
+            ],
+            "why": "The braces are bolted together before the swerve modules and the funnel go on",
+            "state": "a79e40a8"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Elevator/Braces/Gusset Screws",
+                "Funnel/Right Leg",
+                "Funnel/Right Leg Foot Block"
+            ],
+            "why": "The braces are bolted together before the swerve modules and the funnel go on",
+            "state": "9af7c03f"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Elevator/Braces/Brace Bolts",
+                "Drivetrain/Back Left Module"
+            ],
+            "why": "The braces are bolted together before the swerve modules and the funnel go on",
+            "state": "a329a616"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Elevator/Braces/Brace Bolts",
+                "Drivetrain/Back Right Module"
+            ],
+            "why": "The braces are bolted together before the swerve modules and the funnel go on",
+            "state": "d46ca511"
         }
-    ],
-    "wires": [
-        ["Drivetrain/SystemCore", "Elevator/Robot Signal Light"],
-        ["Drivetrain/Power Distribution Hub", "Elevator/Base Stage/Left Motor"],
-        [
-            "Drivetrain/Power Distribution Hub",
-            "Elevator/Base Stage/Right Motor"
-        ],
-        ["Drivetrain/Power Distribution Hub", "Outtake/Outtake Motor"]
     ]
 }

@@ -10,7 +10,7 @@
             "length": 9.99,
             "at": [-4.995, 0, 1.53],
             "zAxis": [0, -1, 0],
-            "mockup": true
+            "firstHole": 0.245
         },
         "Top Rail": {
             "shape": "tube",
@@ -18,7 +18,7 @@
             "length": 9.99,
             "at": [-4.995, 0, 39.03],
             "zAxis": [0, -1, 0],
-            "mockup": true
+            "firstHole": 0.245
         },
         "Left Upright": {
             "shape": "tube",
@@ -28,25 +28,16 @@
             "xAxis": [0, 0, 1],
             "zAxis": [0, -1, 0],
             "firstHole": 0.5,
-            "mockup": true
-        },
-        "Left Bearing Block": {
-            "part": "elevatorBlocks/elevatorBlock",
-            "choices": {
-                "vendor": "THRIFTYBOT",
-                "version": "V2"
-            },
-            "at": [-6.5, 0, 1.855],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 0, 1],
-            "fixedTo": ["Left Upright"]
-        },
-        "Left Chain Attachment": {
-            "part": "chainAttachments/chainAttachment",
-            "at": [-5.495, -1, 4.53],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1],
-            "fixedTo": ["Left Upright"]
+            "holes": {
+                "access": {
+                    "face": "+y",
+                    "at": [
+                        [19, -0.5],
+                        [19, 0.5]
+                    ],
+                    "diameter": 0.4
+                }
+            }
         },
         "Right Upright": {
             "shape": "tube",
@@ -56,7 +47,46 @@
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
             "firstHole": 0.5,
-            "mockup": true
+            "holes": {
+                "access": {
+                    "face": "+y",
+                    "at": [
+                        [19, -0.5],
+                        [19, 0.5]
+                    ],
+                    "diameter": 0.4
+                }
+            }
+        },
+        "Left Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "THRIFTYBOT",
+                "version": "V2"
+            },
+            "at": [-6.5, 0, 1.855],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Bearing Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": ["Left Bearing Block.holes#1", "Left Bearing Block.holes#3"]
+        },
+        "Left Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Left Upright.right1#1", "Left Upright.right3#1"]
         },
         "Right Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -66,159 +96,150 @@
             },
             "at": [6.5, 0, 1.855],
             "zAxis": [-1, 0, 0],
-            "xAxis": [0, 0, 1],
-            "fixedTo": ["Right Upright"]
+            "xAxis": [0, 0, 1]
+        },
+        "Right Bearing Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": ["Right Bearing Block.holes#1", "Right Bearing Block.holes#3"]
+        },
+        "Right Bearing Block Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": ["Right Upright.right1#1", "Right Upright.right3#1"]
+        },
+        "Bottom Pulleys": {
+            "assembly": "Bottom Pulleys.assembly.json",
+            "at": [0, -1, 1.53]
+        },
+        "Top Pulleys": {
+            "assembly": "Top Pulleys.assembly.json",
+            "at": [0, -1, 39.03]
+        },
+        "Leg Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Bottom Pulleys/Plate.legs.back#3",
+                "Bottom Pulleys/Plate.legs.back#6",
+                "Bottom Pulleys/Front Plate.legs#3",
+                "Bottom Pulleys/Front Plate.legs#6",
+                "Top Pulleys/Plate.legs.back#2",
+                "Top Pulleys/Plate.legs.back#3",
+                "Top Pulleys/Plate.legs.back#5",
+                "Top Pulleys/Plate.legs.back#6",
+                "Top Pulleys/Front Plate.legs#2",
+                "Top Pulleys/Front Plate.legs#3",
+                "Top Pulleys/Front Plate.legs#5",
+                "Top Pulleys/Front Plate.legs#6"
+            ]
+        },
+        "Leg Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "on": [
+                "Bottom Pulleys/Front Plate.legs#1",
+                "Bottom Pulleys/Front Plate.legs#2",
+                "Bottom Pulleys/Front Plate.legs#4",
+                "Bottom Pulleys/Front Plate.legs#5",
+                "Top Pulleys/Front Plate.legs#1",
+                "Top Pulleys/Front Plate.legs#4"
+            ]
+        },
+        "Leg Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Bottom Pulleys/Plate.legs.back#1",
+                "Bottom Pulleys/Plate.legs.back#2",
+                "Bottom Pulleys/Plate.legs.back#4",
+                "Bottom Pulleys/Plate.legs.back#5",
+                "Top Pulleys/Plate.legs.back#1",
+                "Top Pulleys/Plate.legs.back#4"
+            ],
+            "turn": 30
+        },
+        "Left Chain Attachment": {
+            "part": "chainAttachments/chainAttachment",
+            "at": [-5.495, -1, 4.53],
+            "zAxis": [0, -1, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Chain Attachment Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": [
+                "Left Upright.bottom1#6",
+                "Left Upright.bottom1#7",
+                "Left Upright.bottom1#8"
+            ]
         },
         "Right Chain Attachment": {
             "part": "chainAttachments/chainAttachment",
             "at": [5.495, -1, 4.53],
             "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, -1],
-            "fixedTo": ["Right Upright"]
+            "xAxis": [0, 0, -1]
         },
-        "Bottom Back Pulley Plate": {
-            "shape": "plate",
-            "mockup": true,
-            "thickness": 0.125,
-            "material": "aluminum",
-            "corner": 0.1,
-            "at": [0, -1.125, 1.53],
-            "zAxis": [0, 1, 0],
-            "xAxis": [-1, 0, 0],
-            "outline": [
-                [-5.7, -0.35],
-                [5.7, -0.35],
-                [5.7, 2.2],
-                [5.25, 2.2],
-                [5.25, 0.35],
-                [-5.25, 0.35],
-                [-5.25, 2.2],
-                [-5.7, 2.2]
+        "Right Chain Attachment Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_25",
+                "fullyThreaded": "false"
+            },
+            "on": [
+                "Right Upright.top1#6",
+                "Right Upright.top1#7",
+                "Right Upright.top1#8"
             ]
-        },
-        "Bottom Front Pulley Plate": {
-            "shape": "plate",
-            "mockup": true,
-            "thickness": 0.125,
-            "material": "aluminum",
-            "corner": 0.1,
-            "at": [0, 1.0, 1.53],
-            "zAxis": [0, 1, 0],
-            "xAxis": [-1, 0, 0],
-            "outline": [
-                [-5.7, -0.35],
-                [5.7, -0.35],
-                [5.7, 2.2],
-                [5.25, 2.2],
-                [5.25, 0.35],
-                [-5.25, 0.35],
-                [-5.25, 2.2],
-                [-5.7, 2.2]
-            ]
-        },
-        "Bottom Left Pulley Bracket": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY_BRACKET"
-            },
-            "at": [-3.5, -1.125, 1.53],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1]
-        },
-        "Bottom Left Pulley": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY"
-            },
-            "on": "Bottom Left Pulley Bracket.axle"
-        },
-        "Bottom Right Pulley Bracket": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY_BRACKET"
-            },
-            "at": [3.5, -1.125, 1.53],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1]
-        },
-        "Bottom Right Pulley": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY"
-            },
-            "on": "Bottom Right Pulley Bracket.axle"
-        },
-        "Top Back Pulley Plate": {
-            "shape": "plate",
-            "mockup": true,
-            "thickness": 0.125,
-            "material": "aluminum",
-            "corner": 0.1,
-            "at": [0, -1.125, 39.03],
-            "zAxis": [0, 1, 0],
-            "xAxis": [-1, 0, 0],
-            "outline": [
-                [-5.7, 0.35],
-                [5.7, 0.35],
-                [5.7, -2.2],
-                [5.25, -2.2],
-                [5.25, -0.35],
-                [-5.25, -0.35],
-                [-5.25, -2.2],
-                [-5.7, -2.2]
-            ]
-        },
-        "Top Front Pulley Plate": {
-            "shape": "plate",
-            "mockup": true,
-            "thickness": 0.125,
-            "material": "aluminum",
-            "corner": 0.1,
-            "at": [0, 1.0, 39.03],
-            "zAxis": [0, 1, 0],
-            "xAxis": [-1, 0, 0],
-            "outline": [
-                [-5.7, 0.35],
-                [5.7, 0.35],
-                [5.7, -2.2],
-                [5.25, -2.2],
-                [5.25, -0.35],
-                [-5.25, -0.35],
-                [-5.25, -2.2],
-                [-5.7, -2.2]
-            ]
-        },
-        "Top Left Pulley Bracket": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY_BRACKET"
-            },
-            "at": [-3.5, -1.125, 39.03],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1]
-        },
-        "Top Left Pulley": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY"
-            },
-            "on": "Top Left Pulley Bracket.axle"
-        },
-        "Top Right Pulley Bracket": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY_BRACKET"
-            },
-            "at": [3.5, -1.125, 39.03],
-            "zAxis": [0, -1, 0],
-            "xAxis": [0, 0, 1]
-        },
-        "Top Right Pulley": {
-            "part": "elevatorHardware/elevatorHardware",
-            "choices": {
-                "hardwareType": "PULLEY"
-            },
-            "on": "Top Right Pulley Bracket.axle"
         }
-    }
+    },
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Left Bearing Block Nuts", "Bottom Rail"],
+            "why": "They go on before the rail"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Bearing Block Nuts", "Bottom Rail"],
+            "why": "They go on before the rail"
+        }
+    ]
 }
