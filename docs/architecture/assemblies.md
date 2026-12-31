@@ -237,6 +237,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **An idler slides because it's in a slot**, which the file doesn't say otherwise. The checks leave it where it's drawn.
 - **Detail is judged by how long frames take**, since a browser says little of its computer. One that was too slow isn't
   gone back to, so it doesn't flicker between two.
+- **Low detail draws a simpler shape of every part, worked out in the browser**, not its library's block model. Tubes with holes,
+  screws and pulleys are most of a robot's triangles, and swerves a tenth, so blocks for the few parts that have one would save
+  little. It works for imported and already published robots too. What's clicked, tagged and measured is still the part's exact shape.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks, and `check` does in block CAD, which has few parts and
   where it decides the layout.
