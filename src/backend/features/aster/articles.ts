@@ -4,10 +4,10 @@ import { HttpStatus } from "http-status-ts";
 import { articleSchema } from "../../../../skill/src/assembly/article-schema.ts";
 import {
     type Article,
+    type ArticleId,
     ARTICLES
 } from "../../../../skill/src/assembly/articles.ts";
 import type { Articles } from "../../../../skill/src/assembly/read-article.ts";
-import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import type { Db } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import type { ArticleChange, ArticleChangeOut } from "./articles-contract";
@@ -36,7 +36,7 @@ export async function getLiveArticle(
     db: Db,
     topic: string
 ): Promise<Article | undefined> {
-    return (await listLiveArticles(db))[topic as TopicId];
+    return (await listLiveArticles(db))[topic as ArticleId];
 }
 
 /** The articles as what comments are on: all as one robot is, with each section in place of an assembly. */
@@ -55,7 +55,7 @@ export async function commentedArticles(db: Db): Promise<Commented> {
 /** An article as it's read now, as long as it's still the version someone read. */
 export async function getUnchangedArticle(
     db: Db,
-    topic: TopicId,
+    topic: ArticleId,
     version: number
 ): Promise<Article> {
     const live = await getLiveArticle(db, topic);
@@ -78,7 +78,7 @@ interface NewArticle {
 /** Makes a changed article the one that's read, unless someone else changed it since. */
 export async function publishArticle(
     db: Db,
-    topic: TopicId,
+    topic: ArticleId,
     { base, content, note, commentId }: NewArticle,
     { by, userId }: Omit<Writer, "agentId">
 ): Promise<Article> {
@@ -154,7 +154,7 @@ function parsed(content: string, version: number): Article {
 /** What was changed in the app, the oldest first. */
 export async function listArticleChanges(
     db: Db,
-    topic: TopicId
+    topic: ArticleId
 ): Promise<ArticleChange[]> {
     const { number, by, note, commentId, createdAt } = articleVersions;
     const rows = await db
@@ -179,7 +179,7 @@ export async function listArticleChanges(
 
 export async function getArticleChange(
     db: Db,
-    topic: TopicId,
+    topic: ArticleId,
     number: number
 ): Promise<ArticleChangeOut> {
     const rows = await db

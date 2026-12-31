@@ -1,15 +1,23 @@
 /** What the frontend shares of articles: a leaf, as `contract.ts` is. */
-import type { Article } from "../../../../skill/src/assembly/articles.ts";
+import type {
+    Article,
+    ArticleId
+} from "../../../../skill/src/assembly/articles.ts";
+import type { ArticleHit } from "../../../../skill/src/assembly/read-article.ts";
 import type { Author } from "../../../../skill/src/assembly/comment.ts";
-import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 
 /** `GET /api/articles`. */
 export interface ArticlesOut {
     articles: (Pick<Article, "title" | "intro"> & {
-        topic: TopicId;
+        topic: ArticleId;
         /** The robots in its examples, and the section each is in. */
         shows: { robot: string; section: string; title: string }[];
     })[];
+}
+
+/** `GET /api/articles/search?q=`. */
+export interface ArticleHitsOut {
+    hits: ArticleHit[];
 }
 
 /** One change to an article, in `GET /api/articles/:topic/changes`, for admins. */
