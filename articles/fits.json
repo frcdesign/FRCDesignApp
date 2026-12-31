@@ -199,21 +199,32 @@
             "examples": [
                 {
                     "title": "FRC 1778, 2025: a cam for the chain",
-                    "text": "A 16 tooth idler sits on a cam, and turning it presses the idler against the arm's chain.",
+                    "text": "A 16 tooth idler sits on a cam, and turning it presses the idler against the arm's chain. In back, a screw through a NutStrip pushes the other end of its bolt.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator.assembly.json",
                         "parts": [
                             "Carriage/Chain Cam",
                             "Carriage/Chain Idler",
-                            "Arm Chain"
+                            "Carriage/Shoulder Screw",
+                            "Carriage/Nylock Nut",
+                            "Carriage/Nut Strip",
+                            "Carriage/Socket Screw",
+                            "Carriage/Nylock Nut 2"
                         ]
                     },
                     "around": [
+                        "Arm Chain",
                         "Carriage/12t Sprocket",
                         "Carriage/Pivot Sprocket Shaft",
-                        "Arm/54t Sprocket"
-                    ]
+                        "Arm/54t Sprocket",
+                        "Carriage/Left Side Tube",
+                        "Carriage/Button Screw 10",
+                        "Carriage/Button Screw 2",
+                        "Carriage/Button Screw 3",
+                        "Carriage/Round Spacer"
+                    ],
+                    "faint": ["Carriage/Front Plate", "Carriage/Back Plate"]
                 }
             ]
         }

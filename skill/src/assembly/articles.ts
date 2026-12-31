@@ -19,6 +19,7 @@ import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
 import shafts from "../../../articles/shafts.json" with { type: "json" };
 import wheels from "../../../articles/wheels.json" with { type: "json" };
+import type { Vec3 } from "./frames.ts";
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
@@ -101,10 +102,14 @@ export interface ArticleExample {
     };
     /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't, so none shows its parts alone. */
     around?: string[];
+    /** What's drawn with them see-through, such as a plate in front of them. */
+    faint?: string[];
     /** What its parts are for, such as a battery, which can be hidden to see them alone. */
     held?: { name: string; parts: string[] };
     /** The one movement it plays, by its id, or `all`. It holds still without, as most should. */
     moves?: string;
+    /** Which side it's seen from, in its assembly's axes: `[0, -1, 0]` is its front. Chosen for it without. */
+    from?: Vec3;
     links?: ArticleLink[];
 }
 
@@ -116,7 +121,7 @@ export interface ArticleLink {
 /** Those built in. An article takes the place of its topic's guide. */
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     architecture: architecture as Article,
-    "arm-pivot": armPivot,
+    "arm-pivot": armPivot as Article,
     elevator: elevator as Article,
     "belts-and-chain": beltsAndChain as Article,
     gearbox: gearbox as Article,
@@ -132,7 +137,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     shafts: shafts as Article,
     materials,
     "chill-out-2025": subZero as Article,
-    "2910-2025": spectre,
+    "2910-2025": spectre as Article,
     "citrus-2023": tumbler as Article,
     "citrus-2022": margie
 };

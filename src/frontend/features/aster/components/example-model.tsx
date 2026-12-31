@@ -13,6 +13,7 @@ import {
 import { CornersOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useInViewport } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import {
@@ -31,7 +32,11 @@ import {
     type PlayBarHandle
 } from "../../assemblies/components/play-bar";
 import { partsOf } from "../../assemblies/comments";
-import { focusOnExample } from "../../assemblies/example-focus";
+import {
+    focusOnExample,
+    type RestShown,
+    showRest
+} from "../../assemblies/example-focus";
 import type { GuidesShown } from "../../assemblies/guides";
 import { DEFAULT_MOUSE_CONTROLS } from "../../assemblies/mouse-controls";
 import {
@@ -54,6 +59,10 @@ interface ExampleModelProps {
     parts?: string[];
     /** What's drawn with its parts, in place of the whole assembly. */
     around?: string[];
+    /** What's drawn see-through. */
+    faint?: string[];
+    /** How the rest of the assembly is drawn. */
+    rest?: RestShown;
     /** What its parts are for, drawn too unless it's hidden. */
     held?: string[];
     isHeldHidden?: boolean;
@@ -62,6 +71,8 @@ interface ExampleModelProps {
     pose?: string;
     /** What it plays. It holds still without. */
     moves?: string;
+    /** Which side it's seen from. */
+    from?: Vec3;
 }
 
 /** What an article's example is about on the robot itself, to turn and to play. */
@@ -97,21 +108,39 @@ interface ModelProps extends ExampleModelProps {
 }
 
 function Model(props: ModelProps): ReactNode {
-    const { robot, parts, around: rest, view, pose, moves, scene } = props;
-    const { held, isHeldHidden } = props;
+    const { robot, parts, around: near, faint, view, pose, scene } = props;
+    const { held, isHeldHidden, rest = "hidden", from: side, moves } = props;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
     const [isPlaying, setIsPlaying] = useState(true);
-    const focus = useMemo(
-        () =>
-            focusOnExample(
-                scene,
-                { parts, around: rest, held, view, pose, moves },
-                (name) => colors[name][FILLED_SHADE]
-            ),
-        [scene, parts, rest, held, view, pose, moves, colors]
-    );
+    const focus = useMemo(() => {
+        const colorOf = (name: string) => colors[name][FILLED_SHADE];
+        const example = {
+            parts,
+            around: near,
+            faint,
+            held,
+            view,
+            pose,
+            moves,
+            from: side
+        };
+        const close = focusOnExample(scene, example, colorOf);
+        return showRest(scene, close, rest, colorOf);
+    }, [
+        scene,
+        parts,
+        near,
+        faint,
+        held,
+        view,
+        pose,
+        moves,
+        side,
+        rest,
+        colors
+    ]);
     const { around, from, legend } = focus;
     const shown = useMemo(() => {
         if (!held || !isHeldHidden) return focus.shown;

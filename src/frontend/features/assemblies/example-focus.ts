@@ -37,18 +37,75 @@ export interface ExampleParts {
     parts?: string[];
     /** What's drawn with them, in place of the whole assembly. */
     around?: string[];
+    /** What's drawn see-through, as it would hide them. */
+    faint?: string[];
     /** What they're for, which is drawn too, and fitted with them. */
     held?: string[];
     view?: ViewId;
     pose?: string;
     /** As in `ArticleExample`. */
     moves?: string;
+    from?: Vec3;
+}
+
+/** How the rest of the assembly is drawn: not at all, see-through, or everything as it is. */
+export type RestShown = "hidden" | "ghost" | "real";
+
+/** How it's drawn until someone picks another. */
+export function restAtFirst({
+    parts,
+    around,
+    faint,
+    held,
+    view
+}: ExampleParts): RestShown {
+    return parts?.length && !around && !faint && !held && !view
+        ? "ghost"
+        : "hidden";
+}
+
+export function showRest(
+    { parts }: AssemblyScene,
+    focus: ExampleFocus,
+    rest: RestShown,
+    colorOf: (name: string) => string
+): ExampleFocus {
+    const { shown } = focus;
+    if (rest === "real") {
+        return {
+            ...focus,
+            shown: { ...shown, hidden: new Set(), tints: undefined },
+            legend: []
+        };
+    }
+    if (rest === "hidden") return focus;
+    const color = colorOf(REST_COLOR);
+    const faint = parts.flatMap(({ id }): [string, Tint][] =>
+        shown.hidden.has(id) ? [[id, { color, isFaint: true }]] : []
+    );
+    return {
+        ...focus,
+        shown: {
+            ...shown,
+            hidden: new Set(),
+            tints: new Map([...(shown.tints ?? []), ...faint])
+        }
+    };
 }
 
 /** Every example is drawn by this, so that they all look alike. */
 export function focusOnExample(
     scene: AssemblyScene,
-    { parts = [], around, held, view, pose: asked, moves }: ExampleParts,
+    example: ExampleParts,
+    colorOf: (name: string) => string
+): ExampleFocus {
+    const focus = focusOnParts(scene, example, colorOf);
+    return { ...focus, from: example.from ?? focus.from };
+}
+
+function focusOnParts(
+    scene: AssemblyScene,
+    { parts = [], around, faint, held, view, pose: asked, moves }: ExampleParts,
     colorOf: (name: string) => string
 ): ExampleFocus {
     const starting = scene.startingPose ?? scene.poses[0];
@@ -110,12 +167,17 @@ export function focusOnExample(
         };
     }
     const isPicked = new Set(picked.map(({ id }) => id));
-    if (around || held) {
+    const isFaint = new Set(
+        partsOf(scene.parts, faint ?? []).map(({ id }) => id)
+    );
+    if (around || faint || held) {
         const fitted = [...parts, ...(held ?? [])];
         const kept = new Set(
-            partsOf(scene.parts, [...fitted, ...(around ?? [])]).map(
-                ({ id }) => id
-            )
+            partsOf(scene.parts, [
+                ...fitted,
+                ...(around ?? []),
+                ...(faint ?? [])
+            ]).map(({ id }) => id)
         );
         const color = colorOf(PICKED_COLOR);
         const drawn = scene.parts.filter(({ id }) => kept.has(id));
@@ -127,7 +189,12 @@ export function focusOnExample(
                     scene.parts.flatMap(({ id }) => (kept.has(id) ? [] : [id]))
                 ),
                 tints: new Map(
-                    [...isPicked].map((id) => [id, { color, isFaint: false }])
+                    [...isFaint, ...isPicked].map((id) => [
+                        id,
+                        isPicked.has(id)
+                            ? { color, isFaint: false }
+                            : { color: colorOf(REST_COLOR), isFaint: true }
+                    ])
                 ),
                 playing: playOnly(scene, moves, amounts)
             },
@@ -138,16 +205,18 @@ export function focusOnExample(
             legend: []
         };
     }
-    const tints = new Map<string, Tint>(
-        scene.parts.map(({ id }) => [
-            id,
-            isPicked.has(id)
-                ? { color: colorOf(PICKED_COLOR), isFaint: false }
-                : { color: colorOf(REST_COLOR), isFaint: true }
-        ])
-    );
+    const color = colorOf(PICKED_COLOR);
     return {
-        shown: { ...still, tints, playing: playOnly(scene, moves, amounts) },
+        shown: {
+            ...still,
+            hidden: new Set(
+                scene.parts.flatMap(({ id }) => (isPicked.has(id) ? [] : [id]))
+            ),
+            tints: new Map(
+                [...isPicked].map((id) => [id, { color, isFaint: false }])
+            ),
+            playing: playOnly(scene, moves, amounts)
+        },
         around: isPicked,
         from: facing(scene, picked, amounts),
         legend: []
