@@ -40,7 +40,12 @@ import {
     useApproveMethodMutation,
     useDeleteMethodMutation
 } from "../queries";
-import { changeLabel, robotTeamLabel, worksLabel } from "../record-values";
+import {
+    changeLabel,
+    robotTeamLine,
+    seasonLine,
+    worksLabel
+} from "../record-values";
 
 const PICTURE_HEIGHT = 220;
 
@@ -141,16 +146,13 @@ export function MethodCard(props: MethodCardProps): ReactNode {
                     )}
                 </Group>
                 {!isOnRobot && (
-                    <Text c={StatusColor.DIMMED}>
-                        {[
-                            robotTeamLabel(robot.team, robot),
-                            robot.name,
-                            m.asterSeasonOf({ season: String(robot.season) }),
-                            robot.results
-                        ]
-                            .filter(Boolean)
-                            .join(" · ")}
-                    </Text>
+                    <Stack gap={0}>
+                        <Text>{robot.name}</Text>
+                        <Text c={StatusColor.DIMMED}>
+                            {robotTeamLine(robot.team, robot)}
+                        </Text>
+                        <Text c={StatusColor.DIMMED}>{seasonLine(robot)}</Text>
+                    </Stack>
                 )}
                 <Said label={worksLabel(robot)}>{works}</Said>
                 <Said label={changeLabel(robot)}>{change}</Said>

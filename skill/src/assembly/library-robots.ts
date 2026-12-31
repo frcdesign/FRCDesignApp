@@ -12,6 +12,9 @@ export type LibraryRobot = Pick<ProvenMethod["robot"], "id" | "name"> & {
     file: string;
     record: Pick<ProvenMethod["robot"], "season" | "results" | "cadUrl"> & {
         builtBy: number;
+        builtByName: string;
+        /** Where its results are shown. */
+        resultsUrl: string;
     };
     /** Its mechanisms, to open for what they're about. */
     models: (Pick<ProvenMethod, "topic" | "parts"> & { file: string })[];
