@@ -40,6 +40,7 @@ export const CHECK_IDS = [
     "motor-spacer",
     "no-mechanism",
     "nut-side",
+    "on-the-way",
     "origin",
     "outside-frame",
     "overlap",
@@ -72,6 +73,7 @@ export const CHECK_IDS = [
     "single-screw",
     "size",
     "small-pocket",
+    "stage",
     "starting-configuration",
     "strip-thread",
     "tapped-plate",
@@ -153,6 +155,8 @@ export interface Report {
     accepted: (Finding & { why: string })[];
     /** Checks the team turned off, with its reason. Absent in reports from before they could be. */
     off?: { check: CheckId; why: string }[];
+    /** Where there's block CAD, whose detailed checks wait: all of it, or none, but for the `others`. */
+    blockCad?: { isWhole: boolean; others: string[] };
     /** The guides of a team's own checks that found something, by check. */
     guides?: Record<string, Guide>;
     joints: Joint[];

@@ -140,6 +140,9 @@ a robot or a proposal for one a design.
 - **Examples are built, not committed or uploaded.** They always match the
   parts and checks they ship with, for a few minutes of a build that changes one. Each file has
   to stay under the 25 MiB Cloudflare allows a static asset.
+- **Articles' thumbnails are drawn by the build**, from the same model and parts as an article's first example, so none
+  is a picture somebody has to redo. They're apart from the examples, since articles change far more often. A team's own article,
+  which no build sees, has its robot's picture.
 - **Published by a command.** What builds an assembly is the plugin that wrote it.
   An agent someone connected publishes as them. An upload key needs nobody signed
   in, so a team's CI can publish too.

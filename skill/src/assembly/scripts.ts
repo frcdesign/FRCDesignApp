@@ -34,7 +34,9 @@ const about = z.strictObject({
         ])
         .optional(),
     /** The check of ours it's in place of. */
-    replaces: z.string().optional()
+    replaces: z.string().optional(),
+    /** Whether it's looked for in block CAD too. */
+    inBlocks: z.boolean().optional()
 });
 type About = z.infer<typeof about>;
 
@@ -66,6 +68,8 @@ export interface Scripts {
     without: ReadonlySet<string>;
     /** What a team turned off, and why. */
     off: { check: CheckId; why: string }[];
+    /** A team's own that go for block CAD too. */
+    inBlocks: ReadonlySet<string>;
     /** A team's own checks' guides, which start with why the team has each. */
     guides: Map<string, Guide>;
     /** What's wrong with the scripts and settings themselves. */
@@ -131,7 +135,17 @@ export function scriptsFor({ settings, checks }: Assembly): Scripts {
                 isOurs: true
             };
         });
-    return { ready: [...ours, ...team], without, off, guides, findings };
+    const inBlocks = new Set(
+        team.filter(({ about }) => about.inBlocks).map(({ check }) => check)
+    );
+    return {
+        ready: [...ours, ...team],
+        without,
+        off,
+        inBlocks,
+        guides,
+        findings
+    };
 }
 
 /** What each script finds, and which don't work. */

@@ -8,7 +8,7 @@ const MOST = 60;
 
 /** What a check found, in what an agent can read at once. */
 export function briefReport(report: Report) {
-    const { findings, guidance, accepted, off } = report;
+    const { findings, guidance, accepted, off, blockCad } = report;
     const { parts, massGrams, massUnknown, mockups, sizeMm } = report;
     const shown = findings.slice(0, MOST);
     const advice = guidance.slice(0, MOST - shown.length);
@@ -20,6 +20,7 @@ export function briefReport(report: Report) {
         massUnknown,
         mockups,
         sizeMm,
+        blockCad,
         findings: shown.map(briefFinding),
         guidance: advice.map(briefFinding),
         notShown: left || undefined,
