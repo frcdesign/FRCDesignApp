@@ -22,6 +22,8 @@ import { playRunning } from "./running";
 const SQUARE = 0.9999;
 const PICKED_COLOR = "orange";
 const REST_COLOR = "gray";
+/** A whole robot can be in front of what an example is about. */
+const REST_OPACITY = 0.1;
 
 /** What an article's example shows: some of an assembly picked out of the rest. */
 export interface ExampleFocus {
@@ -51,45 +53,31 @@ export interface ExampleParts {
 /** How the rest of the assembly is drawn: not at all, see-through, or everything as it is. */
 export type RestShown = "hidden" | "ghost" | "real";
 
-/** How it's drawn until someone picks another. */
-export function restAtFirst({
-    parts,
-    around,
-    faint,
-    held,
-    view
-}: ExampleParts): RestShown {
-    return parts?.length && !around && !faint && !held && !view
-        ? "ghost"
-        : "hidden";
-}
-
 export function showRest(
     { parts }: AssemblyScene,
     focus: ExampleFocus,
     rest: RestShown,
+    isHighlighted: boolean,
     colorOf: (name: string) => string
 ): ExampleFocus {
-    const { shown } = focus;
-    if (rest === "real") {
-        return {
-            ...focus,
-            shown: { ...shown, hidden: new Set(), tints: undefined },
-            legend: []
-        };
-    }
-    if (rest === "hidden") return focus;
+    const { shown, legend } = focus;
     const color = colorOf(REST_COLOR);
+    const tints = [...(shown.tints ?? [])].filter(([, { isFaint }]) =>
+        isFaint ? rest !== "real" : isHighlighted
+    );
     const faint = parts.flatMap(({ id }): [string, Tint][] =>
-        shown.hidden.has(id) ? [[id, { color, isFaint: true }]] : []
+        rest === "ghost" && shown.hidden.has(id)
+            ? [[id, { color, isFaint: true, opacity: REST_OPACITY }]]
+            : []
     );
     return {
         ...focus,
         shown: {
             ...shown,
-            hidden: new Set(),
-            tints: new Map([...(shown.tints ?? []), ...faint])
-        }
+            hidden: rest === "hidden" ? shown.hidden : new Set(),
+            tints: new Map([...tints, ...faint])
+        },
+        legend: isHighlighted ? legend : []
     };
 }
 

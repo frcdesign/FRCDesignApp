@@ -1,0 +1,6 @@
+/* The app lets nothing be selected, but what people say is copied from */
+.words,
+.words * {
+    user-select: text;
+    -webkit-user-select: text;
+}

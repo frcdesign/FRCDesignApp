@@ -55,7 +55,7 @@ import {
     isSameGeometry
 } from "../tagged-geometry";
 import { DetailPicker } from "../detail";
-import { focusOnExample, restAtFirst, showRest } from "../example-focus";
+import { focusOnExample, type RestShown, showRest } from "../example-focus";
 import { focusOn, playFocus } from "../focus";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
@@ -1927,15 +1927,18 @@ describe("a view of some of it", () => {
         // What's behind them can be far larger
         expect([...around]).toEqual(["Pulley", "Cord"]);
         const alone = { parts: ["Pulley"] };
-        expect(restAtFirst(alone)).toBe("ghost");
         const close = focusOnExample(scene, alone, String);
-        const ghost = showRest(scene, close, "ghost", String).shown;
+        const drawn = (rest: RestShown, isHighlighted: boolean) =>
+            showRest(scene, close, rest, isHighlighted, String).shown;
+        const ghost = drawn("ghost", true);
         expect(ghost.hidden.size).toBe(0);
         expect(ghost.tints!.get("Pulley")!.isFaint).toBe(false);
         expect(ghost.tints!.get("Plate")!.isFaint).toBe(true);
-        const real = showRest(scene, close, "real", String).shown;
+        expect(drawn("ghost", false).tints!.has("Pulley")).toBe(false);
+        const real = drawn("real", true);
         expect(real.hidden.size).toBe(0);
-        expect(real.tints).toBeUndefined();
+        expect([...real.tints!.keys()]).toEqual(["Pulley"]);
+        expect(drawn("real", false).tints!.size).toBe(0);
     });
 
     it("is an article's plates from square on, with all of them in the picture", () => {

@@ -61,7 +61,6 @@ import {
     QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
-import { restAtFirst } from "../../assemblies/example-focus";
 import { ExampleModel } from "./example-model";
 import { VerdictFrame } from "./verdict-frame";
 import { RobotThumbnail } from "./robot-thumbnail";
@@ -511,10 +510,6 @@ function Example(props: ExampleProps): ReactNode {
               }
             : undefined;
     }, [props.example.held, heldName]);
-    const [rest, setRest] = useState(() =>
-        restAtFirst({ ...shown, around, faint, held: held?.parts })
-    );
-    const isPartOfIt = !!shown?.parts?.length || !!shown?.view;
     const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
     const all: ArticleLink[] = [
         ...(cad ? [{ title: m.asterOpenCad(), url: cad }] : []),
@@ -531,12 +526,19 @@ function Example(props: ExampleProps): ReactNode {
                         {...shown}
                         around={around}
                         faint={faint}
-                        rest={rest}
                         held={held?.parts}
                         moves={moves}
                         from={from}
                         heldHidden={held?.hidden}
-                    />
+                    >
+                        {choices.length > 0 && (
+                            <HeldPicker
+                                names={choices.map(({ name }) => name)}
+                                value={heldName}
+                                onChange={setHeldName}
+                            />
+                        )}
+                    </ExampleModel>
                 </Card.Section>
             )}
             <Stack gap="xs" mt={shown && "md"}>
@@ -547,80 +549,60 @@ function Example(props: ExampleProps): ReactNode {
                     )}
                 </Group>
                 <ArticleText>{text}</ArticleText>
-                {(robot || held) && (
-                    <Group wrap="wrap">
-                        {robot && (
-                            <Button
-                                variant="default"
-                                leftSection={<CubeIcon />}
-                                renderRoot={(others) => (
-                                    <a
-                                        href={modelPath(robot.robot, robot)}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        {...others}
-                                    />
-                                )}
-                            >
-                                {m.asterArticleViewOnRobot()}
-                            </Button>
-                        )}
-                        {robot && isPartOfIt && (
-                            <SegmentedControl
-                                value={rest}
-                                onChange={setRest}
-                                data={[
-                                    {
-                                        value: "hidden",
-                                        label: m.asterArticleCloseUp()
-                                    },
-                                    {
-                                        value: "ghost",
-                                        label: m.asterArticleGhost()
-                                    },
-                                    {
-                                        value: "real",
-                                        label: m.asterArticleRealCad()
-                                    }
-                                ]}
+                {robot && (
+                    <Button
+                        variant="default"
+                        maw="max-content"
+                        leftSection={<CubeIcon />}
+                        renderRoot={(others) => (
+                            <a
+                                href={modelPath(robot.robot, robot)}
+                                target="_blank"
+                                rel="noreferrer"
+                                {...others}
                             />
                         )}
-                        {choices.length === 1 && (
-                            <Checkbox
-                                label={m.asterArticleHide({
-                                    name: choices[0].name
-                                })}
-                                checked={!heldName}
-                                onChange={({ currentTarget }) =>
-                                    setHeldName(
-                                        currentTarget.checked
-                                            ? ""
-                                            : choices[0].name
-                                    )
-                                }
-                            />
-                        )}
-                        {choices.length > 1 && (
-                            <SegmentedControl
-                                value={heldName}
-                                onChange={setHeldName}
-                                data={[
-                                    ...choices.map(({ name }) => ({
-                                        value: name,
-                                        label: name
-                                    })),
-                                    {
-                                        value: "",
-                                        label: m.asterArticleHeldNone()
-                                    }
-                                ]}
-                            />
-                        )}
-                    </Group>
+                    >
+                        {m.asterArticleViewOnRobot()}
+                    </Button>
                 )}
                 <Links links={all} />
             </Stack>
         </VerdictFrame>
+    );
+}
+
+interface HeldPickerProps {
+    names: string[];
+    /** Empty for none. */
+    value: string;
+    onChange: (name: string) => void;
+}
+
+/** Hides what an example holds, or picks which of them to show. */
+function HeldPicker(props: HeldPickerProps): ReactNode {
+    const { names, value, onChange } = props;
+    const [name] = names;
+    if (names.length === 1) {
+        return (
+            <Checkbox
+                label={m.asterArticleHide({ name })}
+                checked={!value}
+                onChange={({ currentTarget }) =>
+                    onChange(currentTarget.checked ? "" : name)
+                }
+            />
+        );
+    }
+    return (
+        <SegmentedControl
+            value={value}
+            onChange={onChange}
+            data={[
+                ...names.map((each) => ({ value: each, label: each })),
+                { value: "", label: m.asterArticleHeldNone() }
+            ]}
+        />
     );
 }
 

@@ -39,6 +39,7 @@ import { type CommentReply, type CommentStore, isGone } from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
 import { useCommentDraft } from "../use-comment-draft";
 import { CommentInput } from "./comment-input";
+import styles from "./comments-list.module.css";
 import { ViewerMenu } from "./viewer-menu";
 
 interface CommentsListProps {
@@ -86,7 +87,12 @@ export function CommentsList(props: CommentsListProps): ReactNode {
             <NavLink
                 active={isActive}
                 label={
-                    <Text truncate={!isActive}>{comment.messages[0].text}</Text>
+                    <Text
+                        truncate={!isActive}
+                        className={isActive ? styles.words : undefined}
+                    >
+                        {comment.messages[0].text}
+                    </Text>
                 }
                 description={
                     // Its thread says it all
@@ -240,7 +246,7 @@ export function Thread(props: ThreadProps): ReactNode {
     };
 
     return (
-        <Stack gap="xs" p="sm">
+        <Stack gap="xs" p="sm" className={styles.words}>
             {comment.hasPicture && (
                 <Image radius="sm" src={store.pictureUrl(comment)} />
             )}
