@@ -4,6 +4,7 @@ import { eachFile, partsNamed } from "./names.ts";
 import { spanAt } from "./footprint.ts";
 import type { Vec3 } from "./frames.ts";
 import type { Mesh } from "./geometry.ts";
+import { OWN_MOTORS } from "./motors.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
 import { near, type World, worldsIn } from "./world.ts";
@@ -34,17 +35,6 @@ const CONTROLLERS: Record<string, string | undefined> = {
     NEO_550: "a SPARK MAX",
     NEO_VORTEX: "a SPARK Flex",
     THRIFTY_PULSAR: "a brushless motor controller"
-};
-
-/** The motors of parts that always have one, so it isn't a choice. */
-const OWN_MOTORS: Record<string, string | undefined> = {
-    "blockSwerves/revMaxSwerve": "NEO_550",
-    "motors/krakenX60": "KRAKEN_X60",
-    "motors/krakenX44": "KRAKEN_X44",
-    "motors/neoVortex": "NEO_VORTEX",
-    "motors/neo20": "NEO_2_0",
-    "motors/neo": "NEO",
-    "motors/neo550": "NEO_550"
 };
 
 /**

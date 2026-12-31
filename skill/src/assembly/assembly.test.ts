@@ -40,6 +40,7 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
+import { OWN_MOTORS } from "./motors.ts";
 import { fix } from "./fix.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
@@ -4289,6 +4290,18 @@ describe("what drives something", () => {
         expect(moves[0].secondsAtFreeSpeed).toBeCloseTo(100 / 7200, 2);
     });
 
+    it("knows a detailed motor's strength, as a block one's", () => {
+        const detailed = { part: "motors/neo550" };
+        const parts = geared("NEO_550");
+        expect(
+            loads({
+                ...parts,
+                Motor: { ...parts.Motor, ...detailed, choices: {} }
+            })
+        ).toEqual(loads(parts));
+        expect(loads(parts)).toHaveLength(1);
+    });
+
     it("says when its motors can't lift it, or only just", () => {
         expect(loads(geared("NEO_550"))).toMatchObject([
             {
@@ -4834,6 +4847,15 @@ describe("a robot's electronics", () => {
             }).filter((each) => each.startsWith("tool-access"));
         expect(over({})).not.toEqual([]);
         expect(over({ electrical: "battery" })).toEqual([]);
+    });
+
+    it("knows the motor of every detailed one", () => {
+        const detailed = Object.keys(library.parts).filter((id) =>
+            id.startsWith("motors/")
+        );
+        expect(Object.keys(OWN_MOTORS)).toEqual(
+            expect.arrayContaining(detailed)
+        );
     });
 
     it("has a controller for each motor without its own", () => {

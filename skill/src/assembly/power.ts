@@ -3,7 +3,7 @@ import { add, dot, norm, scale, sub, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import type { Assembly, Part } from "./load.ts";
 import { type Mover, sizeOfAmount } from "./motion.ts";
-import { isDrive, isMotor, SHAFT } from "./motors.ts";
+import { isDrive, isMotor, motorNamed, SHAFT } from "./motors.ts";
 import { gearOf, isWheel, partsNamed } from "./names.ts";
 import { labelOf } from "./report.ts";
 import { teethOf } from "./runs.ts";
@@ -152,7 +152,7 @@ export class Power {
         const reached = this.reachedFrom(rotor, without);
         return this.motors.flatMap((motor) => {
             const found = reached.get(this.groups.of(motor.part.id));
-            const name = motor.part.model.choices?.motor ?? "";
+            const name = motorNamed(motor.part) ?? "";
             return found ? [{ motor, spec: MOTORS[name], ...found }] : [];
         });
     }
@@ -631,7 +631,7 @@ export function powerReport(
             }),
             motors: drives.map(({ motor, spec, turns, steps }) => ({
                 part: motor.part.id,
-                motor: motor.part.model.choices?.motor,
+                motor: motorNamed(motor.part),
                 ...(isSlide
                     ? {
                           [units === "in" ? "inchesPerTurn" : "mmPerTurn"]:
@@ -654,10 +654,10 @@ export function powerReport(
     const rolls = worlds
         .filter((each) => isMotor(each.part) && !turnsMovers.has(each))
         .map((motor) => {
-            const spec = MOTORS[motor.part.model.choices?.motor ?? ""];
+            const spec = MOTORS[motorNamed(motor.part) ?? ""];
             return {
                 part: motor.part.id,
-                motor: motor.part.model.choices?.motor,
+                motor: motorNamed(motor.part),
                 turns: distinct(
                     power.endsOf(motor).map(({ parts, turns }) => {
                         const wheels = parts.filter(({ part }) =>

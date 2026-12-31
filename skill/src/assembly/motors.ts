@@ -37,8 +37,26 @@ const ALL_OF_IT = 0.98;
 /** This many spacers of their own between a motor and its plate could be one. */
 const MANY = 3;
 
+/** The motors of parts that always have one, so it isn't a choice. */
+export const OWN_MOTORS: Record<string, string | undefined> = {
+    "blockSwerves/revMaxSwerve": "NEO_550",
+    "motors/krakenX60": "KRAKEN_X60",
+    "motors/krakenX44": "KRAKEN_X44",
+    "motors/neoVortex": "NEO_VORTEX",
+    "motors/neo20": "NEO_2_0",
+    "motors/neo": "NEO",
+    "motors/neo550": "NEO_550",
+    "motors/falcon500V1V2": "FALCON_500_V1_V2",
+    "motors/falcon500V3": "FALCON_500_V3"
+};
+
 export function isMotor({ model }: World["part"]): boolean {
     return /^(blockMotors|motors)\//.test(model.part ?? "");
+}
+
+/** Which motor one is, as the library names it. */
+export function motorNamed({ model }: World["part"]): string | undefined {
+    return model.choices?.motor ?? OWN_MOTORS[model.part ?? ""];
 }
 
 /** Motors that don't come out of their plate with what's on their shaft, and those on a spacer for each screw. */
