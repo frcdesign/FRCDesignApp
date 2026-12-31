@@ -50,7 +50,11 @@
                 "wall": 0.25,
                 "tab": 0.2,
                 "rib": 0.25,
-                "corner": 0.1875
+                "corner": 0.1875,
+                "ribs": [
+                    ["posts#1", "posts#2"],
+                    ["posts#3", "posts#4"]
+                ]
             },
             "connectors": {
                 "zero": {
