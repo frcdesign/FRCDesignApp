@@ -256,6 +256,14 @@ it("has each library robot's assembly", () => {
     expect(missing).toEqual([]);
 });
 
+const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
+
+/** The robots of ours that articles show, by their id in the app. */
+const OURS: Partial<Record<string, string>> = {
+    reefscape: join(EXAMPLES, "robot"),
+    "thrifty-elevator": join(EXAMPLES, "elevator")
+};
+
 it("has what each article points to, and an article for each check that names one", () => {
     for (const [topic, article] of Object.entries(ARTICLES)) {
         const { sections } = article;
@@ -277,13 +285,7 @@ it("has what each article points to, and an article for each check that names on
             ];
         });
         const gone = shown.flatMap(({ robot: id, file, parts = [], view }) => {
-            const folder =
-                id === "thrifty-elevator"
-                    ? join(
-                          ROOT,
-                          "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
-                      )
-                    : join(ROBOTS, id);
+            const folder = OURS[id] ?? join(ROBOTS, id);
             // A robot's own article can show all of it. Any other picks something out
             if (!parts.length && !view && topic !== id) return [id];
             return parts.filter((part) => !partIn(folder, file!, part));
@@ -1857,8 +1859,6 @@ it("sorts parts by how they're got", () => {
     expect(parts(bill.mockups)).toEqual(["Gearbox"]);
     expect(() => load({ A: { ...box, modified: "Cut" } })).toThrow(/add buy/);
 });
-
-const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 
 it("counts what's in an assembly once for each", () => {
     const example = loader.load(
