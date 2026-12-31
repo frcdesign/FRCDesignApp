@@ -1,9 +1,28 @@
 .viewer {
+    display: flex;
+    flex-direction: column;
     height: 100%;
     background-color: var(--mantine-color-body);
 }
 
-/* The rail is beside the rest, or in it on a phone held upright. */
+.panes {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+/* A phone's list, which covers the drawing. Hidden rather than taken away, it stays scrolled to where it was. */
+.over {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-color: var(--mantine-color-body);
+
+    &:not([data-open]) {
+        visibility: hidden;
+    }
+}
+
 .sidebar {
     display: flex;
     height: 100%;
@@ -34,6 +53,8 @@
     position: absolute;
     top: 0;
     left: 0;
+    /* A pinch on it is the drawing's */
+    touch-action: none;
     border: 2px solid var(--mantine-color-body);
     border-bottom-left-radius: 0;
     box-shadow: var(--mantine-shadow-sm);
@@ -54,7 +75,7 @@
     &[data-narrow] {
         flex-direction: row;
         align-items: center;
-        padding-top: 0;
+        border-bottom: 1px solid var(--mantine-color-default-border);
 
         > :first-child {
             flex: 1;
@@ -67,11 +88,6 @@
     padding: 0.25rem;
     color: var(--mantine-color-text);
     cursor: pointer;
-
-    &[data-orientation="vertical"] {
-        width: 5rem;
-        height: 1.75rem;
-    }
 
     &[data-orientation="horizontal"] {
         left: 0;
@@ -86,9 +102,10 @@
     z-index: 1;
 }
 
-/* Over the drawing, which still turns between them. */
+/* Over the drawing, which still turns between them. A layer of its own keeps the playbar's thumb under an open plate. */
 .controls {
     position: absolute;
+    z-index: 0;
     inset: var(--mantine-spacing-sm);
     pointer-events: none;
 }

@@ -1,0 +1,203 @@
+{
+    "format": 1,
+    "name": "Elevator",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Stages": {
+            "assembly": "Stages.assembly.json",
+            "at": [0, 1, 1.75],
+            "xAxis": [-1, 0, 0]
+        },
+        "Pan Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": [
+                "Stages/Base Stage/Bottom Rail.right1#51",
+                "Stages/Base Stage/Bottom Rail.right3#51",
+                "Stages/Base Stage/Bottom Rail.right1#1",
+                "Stages/Base Stage/Bottom Rail.right3#1"
+            ],
+            "at": [0, 0, 0.09]
+        },
+        "Pan Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": [
+                "Stages/Base Stage/Bottom Rail.right1#46",
+                "Stages/Base Stage/Bottom Rail.right3#46",
+                "Stages/Base Stage/Bottom Rail.right1#6",
+                "Stages/Base Stage/Bottom Rail.right3#6"
+            ],
+            "at": [0, 0, 0.09]
+        },
+        "Pan Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": [
+                "Stages/Base Stage/Bottom Rail.left1#6",
+                "Stages/Base Stage/Bottom Rail.left3#6",
+                "Stages/Base Stage/Bottom Rail.left1#46",
+                "Stages/Base Stage/Bottom Rail.left3#46"
+            ]
+        },
+        "Pan Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_16"
+            },
+            "on": [
+                "Stages/Base Stage/Bottom Rail.right1#36",
+                "Stages/Base Stage/Bottom Rail.right3#36",
+                "Stages/Base Stage/Bottom Rail.right1#26",
+                "Stages/Base Stage/Bottom Rail.right3#26",
+                "Stages/Base Stage/Bottom Rail.right1#16",
+                "Stages/Base Stage/Bottom Rail.right3#16"
+            ],
+            "at": [0, 0, 0.09]
+        },
+        "Front Rail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": [
+                "Stages/Base Stage/Left Rail Plug",
+                "Stages/Base Stage/Right Rail Plug"
+            ],
+            "at": [-0.5, 0, 1]
+        },
+        "Back Rail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_375"
+            },
+            "on": [
+                "Stages/Base Stage/Left Rail Plug",
+                "Stages/Base Stage/Right Rail Plug"
+            ],
+            "at": [0.5, 0, 1]
+        },
+        "Braces": {
+            "assembly": "Braces.assembly.json"
+        },
+        "Signal Light": {
+            "assembly": "Signal Light.assembly.json"
+        },
+        "Chain Mount": {
+            "shape": "plate",
+            "category": "print",
+            "material": "PETG",
+            "color": "#4dd188",
+            "thickness": 1.7,
+            "corner": 0.06,
+            "at": [0, 0, 31.8],
+            "zAxis": [0, 0, 1],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [6.5, 0],
+                [6.5, -0.1875],
+                [7.58, -0.1875],
+                [7.6, -0.25],
+                [7.6, -2.4],
+                [7.85, -2.4],
+                [7.85, 0]
+            ],
+            "drilled": {
+                "upright": {
+                    "at": [
+                        [7, -0.1875, 0.45],
+                        [7, -0.1875, 1.45]
+                    ],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.1875,
+                    "diameter": 0.201
+                }
+            },
+            "connectors": {
+                "chain": {
+                    "at": [7.3048, -1.75, 0.85],
+                    "zAxis": [0, 0, -1],
+                    "xAxis": [0, 1, 0]
+                }
+            }
+        },
+        "Chain Mount Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": "Chain Mount.upright"
+        }
+    },
+    "folders": {
+        "Frame Mount": [
+            "Pan Screws",
+            "Pan Bolts",
+            "Pan Nuts",
+            "Pan Rivets",
+            "Front Rail Screws",
+            "Back Rail Screws"
+        ]
+    },
+    "poses": {
+        "Service": {
+            "Stages/Second Stage": 18.97
+        },
+        "Up": {
+            "Stages/Second Stage": 27.5
+        }
+    },
+    "accept": [
+        {
+            "check": "loose-plug",
+            "parts": [
+                "Stages/Base Stage/Left Rail Plug",
+                "Stages/Base Stage/Bottom Rail"
+            ],
+            "why": "Its screws go through the frame, in Robot",
+            "alone": true
+        },
+        {
+            "check": "loose-plug",
+            "parts": [
+                "Stages/Base Stage/Right Rail Plug",
+                "Stages/Base Stage/Bottom Rail"
+            ],
+            "why": "Its screws go through the frame, in Robot",
+            "alone": true
+        }
+    ]
+}

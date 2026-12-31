@@ -172,6 +172,8 @@ export interface DesignExample {
     record?: DesignRecord;
     /** Made for a game that never was. */
     isMadeUp?: true;
+    /** Drawn for an article, and in no list. */
+    isLesson?: true;
     manifest: DesignManifest;
 }
 

@@ -87,8 +87,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   so it's a request of its own, and runs in a thread of its own to leave the
   server free to open another assembly meanwhile.
 - **It looks and moves as CAD does.** It fills the window, with an instance tree
-  on the left, or under the drawing on a phone held upright, and its mouse controls
+  on the left, or over the drawing on a phone held upright, and its mouse controls
   are Onshape's unless someone picks another program's.
+- **A phone held upright shows the drawing or one list, never both**, as half a screen is too little for either. What's picked
+  from a list goes back to the drawing, unless there's more to read under it. Which list is open is in the url, so that going
+  back closes it.
 - **Views are one of the sidebar's lists.** One rail picks what's listed, so nothing about views is over the robot. The view
   open under Views is what's drawn, and stays drawn in the other lists until it's closed or everything is shown.
 - **Plate review is for fixing plates**, so it's a list of its own and not a view. It goes through pocketed plates first,
@@ -109,8 +112,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   along a narrow arm, and never in open plate, even where that would be stiffer.
 - **A plate is drawn as a person draws one**: its holes, a circle around each, then lines that touch them. Arcs in place of
   lines are an optional last step, so nothing adds them unless asked. `assembly plate` answers with each step, for a student to follow.
-- **A pocket's sides are straight, and touch the circles around holes**, unless that would take much of the pocket, as beside
-  a bearing. It's the plate's outline from the inside.
+- **Screws in a ring around a hole count as one round thing**, for the plate's edge and its pockets, with no ribs from screw to
+  screw. Pocket sides go around single screws, and aren't straightened: that filled in around groups of holes.
+- **Rib sizes and advice on plates come from teams' own plates**, in the library robots. Change them by measuring more of those.
 - **A plate that's the same on both sides gets pockets that are**, and a left plate gets its right one's. The search
   starts from one way around, so neither depends on which hand it is. Only a long arm's ribs, which go back and forth, don't match.
 - **A tight outline doesn't look at what's around the plate**, only at its holes, so the same plate is the same shape

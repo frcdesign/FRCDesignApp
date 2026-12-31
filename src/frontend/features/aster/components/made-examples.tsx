@@ -7,7 +7,11 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
-import { MADE_EXAMPLES, type MadeExample } from "../examples/examples";
+import {
+    type AiRun,
+    MADE_EXAMPLES,
+    type MadeExample
+} from "../examples/examples";
 
 const CARD_WIDTH = 220;
 const PICTURE_HEIGHT = 150;
@@ -23,6 +27,13 @@ export function MadeExamples(): ReactNode {
             </Group>
         </ScrollArea>
     );
+}
+
+function toRunLabel({ model, minutes }: AiRun): string {
+    if (minutes < 60) {
+        return m.asterMadeRun({ model, minutes: String(minutes) });
+    }
+    return m.asterMadeRunHours({ model, hours: String(minutes / 60) });
 }
 
 interface MadeCardProps {
@@ -52,10 +63,7 @@ function MadeCard(props: MadeCardProps): ReactNode {
                 {description()}
             </Text>
             <Badge tt="none" mt="auto">
-                {m.asterMadeRun({
-                    model: run.model,
-                    minutes: String(run.minutes)
-                })}
+                {toRunLabel(run)}
             </Badge>
         </Card>
     );

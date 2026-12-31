@@ -1,3 +1,4 @@
+import { dot, type Vec3 } from "../../../../skill/src/assembly/frames.ts";
 import { framesOf, Mechanism } from "../../../../skill/src/assembly/motion.ts";
 import {
     ALL_MOVES,
@@ -12,10 +13,13 @@ import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Playing, Shown, Tint } from "./assembly-stage";
 import { partsOf } from "./comments";
 import { focusOn, lookAtFocus, playFocus } from "./focus";
+import { lookAtPlate, turnIn } from "./plate-look";
 import { playMovement } from "./mechanisms";
 import { lookAlong } from "./rigging";
 import { playRunning } from "./running";
 
+/** The cosine of less than a degree. */
+const SQUARE = 0.9999;
 const PICKED_COLOR = "orange";
 const REST_COLOR = "gray";
 
@@ -112,6 +116,8 @@ export function focusOnExample(
             )
         );
         const color = colorOf(PICKED_COLOR);
+        const drawn = scene.parts.filter(({ id }) => kept.has(id));
+        const flat = lookAtFlat(scene, drawn, pose);
         return {
             shown: {
                 ...still,
@@ -123,8 +129,10 @@ export function focusOnExample(
                 ),
                 playing: playOnly(scene, moves, amounts)
             },
-            around: new Set(partsOf(scene.parts, fitted).map(({ id }) => id)),
-            from: facing(scene, picked, amounts),
+            around: flat
+                ? kept
+                : new Set(partsOf(scene.parts, fitted).map(({ id }) => id)),
+            from: flat ?? facing(scene, picked, amounts),
             legend: []
         };
     }
@@ -152,6 +160,22 @@ function playOnly(
 ): Playing | undefined {
     if (!motion?.movers.some(({ id }) => id === moves)) return undefined;
     return playMovement(motion, { id: moves! }, amounts);
+}
+
+/** Square on, where there's nothing but plates that face one way. */
+function lookAtFlat(
+    { models }: AssemblyScene,
+    drawn: ScenePart[],
+    pose: string
+): Vec3 | undefined {
+    const ways = drawn.map((part) => {
+        const { plate } = models[part.model];
+        return plate && lookAtPlate(plate.normal, turnIn(part, pose));
+    });
+    const [first] = ways;
+    return first && ways.every((way) => way && dot(way, first) > SQUARE)
+        ? first
+        : undefined;
 }
 
 /** Along what a chain or belt of theirs goes around, if there's one. */

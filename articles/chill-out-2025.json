@@ -32,7 +32,7 @@
                 "Each end is clamped at the carriage, between aluminum and a printed part with the belt's teeth. [Rigging an elevator](/aster/articles/elevator) compares this with the other ways."
             ],
             "points": [
-                "It wobbled. They'd run the braces behind it out to the frame's corners rather than straight back, for support at the sides.",
+                "It wobbled. They'd run the braces behind it out to the frame's corners rather than straight back, for support at the sides. We think the cause is the large plates between the braces and the elevator: smaller ones would have been stiff enough.",
                 "In the CAD, a cam sits at each upper clamp. That looks like how the belts are tightened.",
                 "The carriage is about 7 lb, or 13.5 lb with the arm on it."
             ],

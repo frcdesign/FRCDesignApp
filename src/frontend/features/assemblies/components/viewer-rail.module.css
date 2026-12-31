@@ -41,10 +41,10 @@
         justify-content: space-between;
         gap: 0;
         width: auto;
-        padding: 0 4px 4px;
+        padding: 4px;
         overflow-x: auto;
         border-right: none;
-        border-bottom: 1px solid var(--mantine-color-default-border);
+        border-top: 1px solid var(--mantine-color-default-border);
     }
 
     .link {
