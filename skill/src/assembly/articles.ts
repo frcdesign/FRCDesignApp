@@ -6,6 +6,7 @@ import spectre from "../../../articles/2910-2025.json" with { type: "json" };
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
+import intake from "../../../articles/intake.json" with { type: "json" };
 import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
 import materials from "../../../articles/materials.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
@@ -104,6 +105,7 @@ export interface ArticleLink {
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
+    intake: intake as Article,
     wheels,
     manufacturing,
     plates: plates as Article,
