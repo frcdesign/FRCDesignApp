@@ -19,6 +19,7 @@ import {
     type Object3D,
     type Scene,
     SRGBColorSpace,
+    type Texture,
     Vector3
 } from "three";
 import {
@@ -34,7 +35,7 @@ import {
 
 export const EDGE_COLOR = 0x14181d;
 
-type DrawnMesh = PageMesh | PackedMesh;
+export type DrawnMesh = PageMesh | PackedMesh;
 
 function insertAfterIncludes(
     source: string,
@@ -68,7 +69,9 @@ function addThread(material: Material, thread: CosmeticThread): void {
     };
 }
 
-function floatsOf(values: DrawnMesh["edges"]): Float32Array<ArrayBuffer> {
+export function floatsOf(
+    values: DrawnMesh["edges"]
+): Float32Array<ArrayBuffer> {
     return typeof values === "string"
         ? new Float32Array(fromBase64(values))
         : values;
@@ -82,7 +85,7 @@ function lineGeometry(edges: DrawnMesh["edges"]): BufferGeometry {
     return new BufferGeometry().setAttribute("position", vectors(edges));
 }
 
-function faceGeometry(primitive: DrawnMesh["primitives"][number]) {
+export function faceGeometry(primitive: DrawnMesh["primitives"][number]) {
     const { positions, normals, indices } = primitive;
     const geometry = lineGeometry(positions);
     geometry.setAttribute("normal", vectors(normals));
@@ -92,6 +95,35 @@ function faceGeometry(primitive: DrawnMesh["primitives"][number]) {
             : indices;
     geometry.setIndex(new BufferAttribute(corners, 1));
     return geometry;
+}
+
+/** Each decal's image, shared by every part with it, and how many are drawn with it. A robot's can be 100 MB otherwise. */
+const decalMaps = new Map<string, { map: DataTexture; uses: number }>();
+
+function takeDecalMap(image: string): DataTexture {
+    const known = decalMaps.get(image);
+    if (known) {
+        known.uses++;
+        return known.map;
+    }
+    const { width, height, rgba } = decodePng(pngOf(image));
+    const map = new DataTexture(rgba, width, height);
+    map.colorSpace = SRGBColorSpace;
+    map.generateMipmaps = true;
+    map.minFilter = LinearMipmapLinearFilter;
+    map.magFilter = LinearFilter;
+    map.anisotropy = 8;
+    map.needsUpdate = true;
+    map.name = image;
+    decalMaps.set(image, { map, uses: 1 });
+    return map;
+}
+
+function leaveDecalMap(map: Texture): void {
+    const known = decalMaps.get(map.name);
+    if (!known || --known.uses > 0) return;
+    decalMaps.delete(map.name);
+    map.dispose();
 }
 
 /** An image printed on a face. */
@@ -106,18 +138,10 @@ function decalMesh({
     // Its first row is the image's top
     const places = floatsOf(uvs).map((value, i) => (i % 2 ? 1 - value : value));
     geometry.setAttribute("uv", new BufferAttribute(places, 2));
-    const { width, height, rgba } = decodePng(pngOf(image));
-    const map = new DataTexture(rgba, width, height);
-    map.colorSpace = SRGBColorSpace;
-    map.generateMipmaps = true;
-    map.minFilter = LinearMipmapLinearFilter;
-    map.magFilter = LinearFilter;
-    map.anisotropy = 8;
-    map.needsUpdate = true;
     const decal = new Mesh(
         geometry,
         new MeshStandardMaterial({
-            map,
+            map: takeDecalMap(image),
             roughness: 0.42,
             transparent: true,
             depthWrite: false
@@ -241,7 +265,8 @@ export function dispose(object: Object3D): void {
             const drawn = child as Mesh<BufferGeometry, Material>;
             drawn.geometry.dispose();
             if (drawn.material instanceof MeshStandardMaterial) {
-                drawn.material.map?.dispose();
+                const { map } = drawn.material;
+                if (map) leaveDecalMap(map);
             }
             drawn.material.dispose();
         }
