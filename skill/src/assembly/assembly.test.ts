@@ -5,6 +5,7 @@ import {
     excerptOf,
     LESSON_IDS
 } from "./articles.ts";
+import { TOPIC_IDS } from "./topics.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
 import { readArticle } from "./read-article.ts";
@@ -292,7 +293,12 @@ const OURS: Partial<Record<string, string>> = {
 };
 
 it("has what each article points to, and an article for each check that names one", () => {
+    const known: string[] = [
+        ...TOPIC_IDS,
+        ...LIBRARY_ROBOTS.map(({ id }) => id)
+    ];
     for (const [topic, article] of Object.entries(ARTICLES)) {
+        expect(known).toContain(topic);
         const { sections } = article;
         const ids = sections.map(({ id }) => id);
         expect(new Set(ids).size).toBe(ids.length);

@@ -42,6 +42,7 @@ dist-ssr
 
 # Paraglide's compiled messages (`npm run messages`) and inlang's own files
 src/frontend/paraglide/
+skill/src/assembly/articles.gen.ts
 project.inlang/*
 !project.inlang/settings.json
 

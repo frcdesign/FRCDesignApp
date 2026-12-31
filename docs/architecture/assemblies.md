@@ -150,7 +150,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   consideration, worded "Consider", in a list of its own, so nobody has to find
   what's broken among it. The finding stays a sentence; what to weigh is in its
   guide (`guides.ts`), which can be longer.
-- **Articles hold the advice, and checks only measure.** An article (`articles.ts`)
+- **Articles hold the advice, and checks only measure.** An article (`articles/`, found by itself)
   talks through every way to do something, what each costs, and robots that did it,
   whether or not a check complains. A finding about it says what was measured,
   quotes it and links to its section, and lists no fixes of its own. A finding with

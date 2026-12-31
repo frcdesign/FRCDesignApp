@@ -1,24 +1,5 @@
 /** Ways to build parts of a robot, with real ones that did. A leaf: the app, the viewer and the command read it. */
-import margie from "../../../articles/citrus-2022.json" with { type: "json" };
-import tumbler from "../../../articles/citrus-2023.json" with { type: "json" };
-import subZero from "../../../articles/chill-out-2025.json" with { type: "json" };
-import spectre from "../../../articles/2910-2025.json" with { type: "json" };
-import architecture from "../../../articles/architecture.json" with { type: "json" };
-import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
-import beltsAndChain from "../../../articles/belts-and-chain.json" with { type: "json" };
-import elevator from "../../../articles/elevator.json" with { type: "json" };
-import fits from "../../../articles/fits.json" with { type: "json" };
-import frames from "../../../articles/frames.json" with { type: "json" };
-import gearbox from "../../../articles/gearbox.json" with { type: "json" };
-import intake from "../../../articles/intake.json" with { type: "json" };
-import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
-import materials from "../../../articles/materials.json" with { type: "json" };
-import pivotHubs from "../../../articles/pivot-hubs.json" with { type: "json" };
-import plates from "../../../articles/plates.json" with { type: "json" };
-import prints from "../../../articles/prints.json" with { type: "json" };
-import servicing from "../../../articles/servicing.json" with { type: "json" };
-import shafts from "../../../articles/shafts.json" with { type: "json" };
-import wheels from "../../../articles/wheels.json" with { type: "json" };
+import { ARTICLE_FILES } from "./articles.gen.ts";
 import type { Vec3 } from "./frames.ts";
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
@@ -119,28 +100,9 @@ export interface ArticleLink {
 }
 
 /** Those built in. An article takes the place of its topic's guide. */
-export const ARTICLES: Partial<Record<ArticleId, Article>> = {
-    architecture: architecture as Article,
-    "arm-pivot": armPivot as Article,
-    elevator: elevator as Article,
-    "belts-and-chain": beltsAndChain as Article,
-    gearbox: gearbox as Article,
-    intake: intake as Article,
-    "pivot-hubs": pivotHubs as Article,
-    wheels: wheels as Article,
-    manufacturing,
-    frames: frames as Article,
-    plates: plates as Article,
-    prints,
-    fits,
-    servicing,
-    shafts: shafts as Article,
-    materials,
-    "chill-out-2025": subZero as Article,
-    "2910-2025": spectre as Article,
-    "citrus-2023": tumbler as Article,
-    "citrus-2022": margie
-};
+export const ARTICLES = ARTICLE_FILES as unknown as Partial<
+    Record<ArticleId, Article>
+>;
 
 /** What each check of ours is about. */
 const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {

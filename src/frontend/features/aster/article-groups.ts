@@ -19,6 +19,7 @@ const GROUPS = [
 
 type ArticleGroup = (typeof GROUPS)[number];
 
+/** In the order they're listed. */
 const GROUP_OF: Record<TopicId, ArticleGroup> = {
     architecture: "planning",
     "arm-pivot": "mechanisms",
@@ -43,11 +44,11 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     frames: "structure",
     organizing: "structure",
     plates: "structure",
-    fits: "making",
     manufacturing: "making",
-    materials: "making",
     prints: "making",
+    fits: "making",
     servicing: "making",
+    materials: "making",
     "shaft-retention": "power",
     shafts: "power",
     "tube-joints": "structure",
@@ -55,6 +56,11 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     sensing: "electronics",
     wiring: "electronics"
 };
+
+const ORDER: string[] = [
+    ...Object.keys(GROUP_OF),
+    ...LIBRARY_ROBOTS.map(({ id }) => id)
+];
 
 export function robotOf(id: string): LibraryRobot | undefined {
     return LIBRARY_ROBOTS.find((robot) => robot.id === id);
@@ -66,9 +72,12 @@ export function groupArticles<T extends { topic: ArticleId }>(
 ): { group: ArticleGroup; articles: T[] }[] {
     const groupOf = ({ topic }: T): ArticleGroup =>
         topic in GROUP_OF ? GROUP_OF[topic as TopicId] : "robots";
+    const ordered = articles.toSorted(
+        (a, b) => ORDER.indexOf(a.topic) - ORDER.indexOf(b.topic)
+    );
     return GROUPS.map((group) => ({
         group,
-        articles: articles.filter((article) => groupOf(article) === group)
+        articles: ordered.filter((article) => groupOf(article) === group)
     })).filter(({ articles }) => articles.length > 0);
 }
 
