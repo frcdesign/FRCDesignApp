@@ -70,7 +70,7 @@
                 {
                     "title": "An elevator, with a wrist or arm on the carriage",
                     "goodFor": "Scoring at many heights. The elevator only goes up and down, so the code is simple",
-                    "costs": "The robot is tall, and the weight goes up with the elevator. Braces, and room in the middle",
+                    "costs": "The robot is tall, and the weight goes up with the elevator. You need braces, and room in the middle",
                     "examples": [
                         {
                             "title": "Reefscape robot: an arm on an elevator",
