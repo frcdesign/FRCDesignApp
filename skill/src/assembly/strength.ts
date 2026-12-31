@@ -188,8 +188,8 @@ function sectionOf(shaft: World): { bend: number; twist: number } | undefined {
     const { name, geometry } = shaft.part.model;
     const isHex =
         entry.profile === "hex" || (!entry.profile && /hex/i.test(name));
-    const isSolid = entry.profile !== undefined || isHex || /XS/.test(name);
-    if (!isSolid || /HXL/.test(name)) return undefined;
+    const isSolid = entry.profile !== undefined || isHex || name.includes("XS");
+    if (!isSolid || name.includes("HXL")) return undefined;
     const { bounds } = geometry;
     const across = Math.min(
         ...[0, 1].map((axis) => bounds[1][axis] - bounds[0][axis])
