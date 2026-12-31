@@ -313,7 +313,7 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Run a bushing on a spline or a sharp hex. Bushings need a smooth round shaft, or the rounded corners of a rounded hex."
+                    "text": "Slide a bushing on a spline or a hex. Bushings need a smooth round shaft. One with a hex hole turns with the shaft, and slides in the plate instead."
                 }
             ]
         },
