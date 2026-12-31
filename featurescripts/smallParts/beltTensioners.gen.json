@@ -8,17 +8,123 @@
       "location": null,
       "records": [
         {
-          "values": {},
+          "values": {
+            "partType": "BELT_TENSIONER"
+          },
           "name": "Continuous Belt Tensioner",
           "vendor": "Last Anvil Innovations",
           "partNumber": "240333",
           "material": "Aluminum - 6061",
           "url": "https://lastanvil.com/products/continuous-belt-tensioner"
+        },
+        {
+          "values": {
+            "partType": "OPEN_LOOP_TENSIONER_9"
+          },
+          "name": "Open Loop Belt Tensioner (9 mm Belt)",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240350",
+          "material": "Aluminum - 6061",
+          "mass": 0.0621,
+          "url": "https://lastanvil.com/products/reinforced-compact-open-loop-belt-tensioner"
+        },
+        {
+          "values": {
+            "partType": "OPEN_LOOP_TENSIONER_18"
+          },
+          "name": "Open Loop Belt Tensioner (18 mm Belt)",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240351",
+          "material": "Aluminum - 6061",
+          "mass": 0.07,
+          "url": "https://lastanvil.com/products/reinforced-compact-open-loop-belt-tensioner"
+        },
+        {
+          "values": {
+            "partType": "BELT_CLAMP_9"
+          },
+          "name": "Belt Clamping Block (9 mm Belt)",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "250155",
+          "material": "Aluminum - 6061",
+          "mass": 0.0581,
+          "url": "https://lastanvil.com/products/belt-clamping-blocks"
+        },
+        {
+          "values": {
+            "partType": "BELT_CLAMP_18"
+          },
+          "name": "Belt Clamping Block (18 mm Belt)",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "250156",
+          "material": "Aluminum - 6061",
+          "mass": 0.0641,
+          "url": "https://lastanvil.com/products/belt-clamping-blocks"
+        }
+      ]
+    },
+    "beltIdler": {
+      "name": "Belt idler",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "BELT_IDLER_SMOOTH"
+          },
+          "name": "Idler Pulley (Smooth)",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "250160",
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/idler-pulley"
+        },
+        {
+          "values": {
+            "partType": "BELT_IDLER_14T"
+          },
+          "name": "Idler Pulley (14t HTD 5 mm)",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "250162",
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/idler-pulley"
+        }
+      ]
+    },
+    "ropePulley": {
+      "name": "Rope pulley",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "ROPE_PULLEY_1625"
+          },
+          "name": "1.625\" Pulley (1/4\" Groove, Single)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0096",
+          "material": "Nylon 6/6",
+          "url": "https://wcproducts.com/products/wcp-0096"
+        },
+        {
+          "values": {
+            "partType": "ROPE_PULLEY_2"
+          },
+          "name": "2\" Pulley (1/4\" Groove, Single)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0358",
+          "material": "Nylon 6/6",
+          "url": "https://wcproducts.com/products/wcp-0358"
         }
       ]
     }
   },
   "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    },
     {
       "id": "LAI",
       "name": "LAI"

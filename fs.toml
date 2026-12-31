@@ -547,9 +547,9 @@ folder = "smallParts"
 definition = "servoTables.ts"
 frontend = "frcdesignlib-motors"
 
-# Last Anvil Innovations' belt tensioner, from the small parts' feature and table
+# Last Anvil Innovations' belt tensioners and idlers, and WCP's rope pulleys, from the small parts' feature and table
 [parts.beltTensioners]
-title = "Belt tensioners"
+title = "Belt tensioners, idlers and rope pulleys"
 folder = "smallParts"
 definition = "beltTensionerTables.ts"
 frontend = "frcdesignlib-pulleys"
@@ -568,9 +568,30 @@ folder = "smallParts"
 definition = "bumperHardwareTables.ts"
 frontend = "frcdesignlib-fasteners"
 
-# WCP's #25 chain attachment brackets, from the small parts' feature and table
+# WCP's #25 chain attachment brackets and LAI's chain idler, from the small parts' feature and table
 [parts.chainBrackets]
-title = "Chain brackets"
+title = "Chain brackets and idlers"
 folder = "smallParts"
 definition = "chainBracketTables.ts"
 frontend = "frcdesignlib-sprockets"
+
+# AndyMark's snap latch, from the small parts' feature and table
+[parts.latches]
+title = "Latches"
+folder = "smallParts"
+definition = "latchTables.ts"
+frontend = "frcdesignlib-bumper-mounting"
+
+# A printed shroud for a 120 A breaker, from the small parts' feature and table
+[parts.breakerShrouds]
+title = "Breaker shrouds"
+folder = "smallParts"
+definition = "breakerShroudTables.ts"
+frontend = "frcdesignlib-useful-3d-prints"
+
+# WCP's miniature linear servo actuators, from the small parts' feature and table
+[parts.actuators]
+title = "Linear servo actuators"
+folder = "smallParts"
+definition = "actuatorTables.ts"
+frontend = "frcdesignlib-linear-mechanism-components"

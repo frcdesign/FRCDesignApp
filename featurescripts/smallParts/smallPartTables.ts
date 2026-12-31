@@ -1,10 +1,10 @@
 /**
  * Parts too unlike the library's others to share a set's dimensions, generated for FRCDesignApp: servos and what goes on
- * them, a ratchet and pawl, chain brackets, a belt tensioner, a roller insert, and bumper hardware (see smallParts.md). Their shapes are in
- * smallParts.fs.
+ * them, a ratchet and pawl, idlers, belt tensioners and more (see smallParts.md). Their shapes are in smallParts.fs,
+ * beltParts.fs and deviceParts.fs.
  *
- * They're six part sets, since FRCDesignLib keeps them in six documents: this one's, and those of servoTables.ts,
- * chainBracketTables.ts, beltTensionerTables.ts, rollerInsertTables.ts and bumperHardwareTables.ts.
+ * They're nine part sets, since FRCDesignLib keeps them in nine documents: this one's, and one for each of the other
+ * tables beside it.
  */
 
 import { ConfiguredStudio, LookupTable, readLocations } from "../../fs/src/cli/configured-studios.ts";
@@ -34,6 +34,7 @@ const TYPES = {
     NANO: "Nano",
     SERVO_HORN: "Horn",
     DOUBLE_SERVO_ARM: "Double arm",
+    HEX_SHAFT: "1/2 in rounded hex shaft",
     HEX_ADAPTER_ALUMINUM: "5 mm hex adapter (aluminum)",
     HEX_ADAPTER_ACETAL: "5 mm hex adapter (acetal)",
     SERVO_GEAR: "15t gear (0.75 module)",
@@ -41,25 +42,48 @@ const TYPES = {
     PAWL: "Pawl",
     CHAIN_BRACKET_LEFT: "Left",
     CHAIN_BRACKET_RIGHT: "Right",
+    CHAIN_IDLER: "#25 chain idler (12t)",
     BELT_TENSIONER: "Continuous belt tensioner",
+    OPEN_LOOP_TENSIONER_9: "Open loop tensioner (9 mm belt)",
+    OPEN_LOOP_TENSIONER_18: "Open loop tensioner (18 mm belt)",
+    BELT_CLAMP_9: "Belt clamping block (9 mm belt)",
+    BELT_CLAMP_18: "Belt clamping block (18 mm belt)",
+    BELT_IDLER_SMOOTH: "Smooth",
+    BELT_IDLER_14T: "14t HTD 5 mm",
+    ROPE_PULLEY_1625: "1.625 in",
+    ROPE_PULLEY_2: "2 in",
     ROLLER_INSERT: "Tube roller insert (hex end)",
     BUMPER_STUD: "Bumper mounting stud",
     BUMPER_NUT: "Bumper mounting nut",
-    ZIP_TIE: "Zip tie"
+    ZIP_TIE: "Zip tie",
+    SNAP_LATCH: "Snap latch",
+    BREAKER_SHROUD: "Screwed on",
+    BREAKER_SHROUD_INSERTS_10: "#10 heat set inserts",
+    BREAKER_SHROUD_INSERTS_14: "1/4 in heat set inserts",
+    BREAKER_SHROUD_ZIP_TIE: "Zip tied on",
+    ACTUATOR_50_FAST: "50 mm stroke, 35:1",
+    ACTUATOR_100_FAST: "100 mm stroke, 35:1",
+    ACTUATOR_140_FAST: "140 mm stroke, 35:1",
+    ACTUATOR_50_MEDIUM: "50 mm stroke, 63:1",
+    ACTUATOR_100_MEDIUM: "100 mm stroke, 63:1",
+    ACTUATOR_140_MEDIUM: "140 mm stroke, 63:1",
+    ACTUATOR_50_STRONG: "50 mm stroke, 150:1",
+    ACTUATOR_100_STRONG: "100 mm stroke, 150:1",
+    ACTUATOR_140_STRONG: "140 mm stroke, 150:1"
 };
 export type Type = keyof typeof TYPES;
 export const SmallPartType = new Enum("SmallPartType", Object.keys(TYPES), TYPES);
 
-type Material = "ALUMINUM" | "STEEL" | "ACETAL" | "NYLON";
+type Material = "ALUMINUM" | "STEEL" | "ACETAL" | "NYLON" | "PLASTIC";
 /** `core/robotProperties.fs`'s names. */
-const MATERIAL_NAMES: Record<Material, string> = { ALUMINUM: "Aluminum - 6061", STEEL: "Steel", ACETAL: "Acetal", NYLON: "Nylon 6/6" };
+const MATERIAL_NAMES: Record<Material, string> = { ALUMINUM: "Aluminum - 6061", STEEL: "Steel", ACETAL: "Acetal", NYLON: "Nylon 6/6", PLASTIC: "Onyx" };
 
 export interface Part {
     vendor: (typeof VENDOR_IDS)[number] | typeof UNBRANDED;
     name: string;
     builder: string;
     material: Material;
-    color: "BLACK" | "REV_ORANGE" | "ZINC_COATED_STEEL";
+    color: "BLACK" | "PRINTED_GREEN" | "REV_ORANGE" | "ZINC_COATED_STEEL";
     /** Where its volume doesn't give it, in grams. */
     mass?: number;
     partNumber?: string;
@@ -94,6 +118,49 @@ const RATCHET = { vendor: "WCP", material: "STEEL", color: "BLACK", url: "https:
 const CHAIN_BRACKET = { vendor: "WCP", material: "ALUMINUM", color: "BLACK", url: "https://wcproducts.com/products/wcp-0583" } as const; // TODO: material assumed
 const ZINC_STEEL = { material: "STEEL", color: "ZINC_COATED_STEEL" } as const;
 
+/** A part of LAI's, black anodized but for its bearings and screws. */
+const laiPart = (partNumber: string, name: string, builder: string, page: string, mass?: number): Part => ({
+    vendor: "LAI",
+    name,
+    builder,
+    material: "ALUMINUM",
+    color: "BLACK",
+    mass,
+    partNumber,
+    url: `https://lastanvil.com/products/${page}`
+});
+
+const ropePulley = (partNumber: string, size: string, builder: string): Part => ({
+    vendor: "WCP",
+    name: `${size}" Pulley (1/4" Groove, Single)`,
+    builder,
+    material: "NYLON", // TODO: assumed
+    color: "BLACK",
+    partNumber,
+    url: `https://wcproducts.com/products/${partNumber.toLowerCase()}`
+});
+
+const breakerShroud = (title: string, builder: string): Part => ({
+    vendor: UNBRANDED,
+    name: `Breaker Shroud (${title})`,
+    builder,
+    material: "PLASTIC",
+    color: "PRINTED_GREEN"
+});
+
+/** The grams a distributor lists for each stroke. */
+const ACTUATOR_MASSES = { 50: 56, 100: 74, 140: 84 } as const;
+const actuator = (partNumber: string, stroke: keyof typeof ACTUATOR_MASSES, ratio: string): Part => ({
+    vendor: "WCP",
+    name: `Miniature Linear Servo Actuator (${stroke} mm Stroke, ${ratio})`,
+    builder: `buildLinearActuator${stroke}`,
+    material: "NYLON", // TODO: assumed
+    color: "BLACK",
+    mass: ACTUATOR_MASSES[stroke],
+    partNumber,
+    url: `https://wcproducts.com/products/${partNumber.toLowerCase()}`
+});
+
 export const PARTS: Record<Type, Part> = {
     HIGH_TORQUE_1_TURN_FEEDBACK: programmableServo("am-4954a", "High Torque, 1 Turn, Analog Feedback"),
     HIGH_TORQUE_5_TURN_FEEDBACK: programmableServo("am-5216a", "High Torque, 5 Turns, Analog Feedback"),
@@ -112,6 +179,7 @@ export const PARTS: Record<Type, Part> = {
     },
     SERVO_HORN: revPart("REV-41-1828", "Aluminum Servo Horn V2", "buildServoHorn", "ALUMINUM", "REV_ORANGE"),
     DOUBLE_SERVO_ARM: revPart("REV-41-1820", "Aluminum Double Servo Arm", "buildDoubleServoArm", "ALUMINUM", "REV_ORANGE"),
+    HEX_SHAFT: revPart("REV-21-2892", '1/2" Rounded Hex Servo Shaft', "buildRoundedHexServoShaft", "ALUMINUM", "BLACK", "ION-Servo-Accessories"),
     HEX_ADAPTER_ALUMINUM: revPart("REV-41-1558", "Aluminum Servo Shaft Adapter", "buildAluminumHexAdapter", "ALUMINUM", "REV_ORANGE"),
     HEX_ADAPTER_ACETAL: revPart("REV-41-1328", "Servo Shaft Adapter", "buildAcetalHexAdapter", "ACETAL", "BLACK", "rev-41-1328-pk4"),
     SERVO_GEAR: revPart("REV-41-1364", "Servo Gear Adapter", "buildServoGear", "ACETAL", "BLACK", "rev-41-1364-pk4"),
@@ -119,15 +187,16 @@ export const PARTS: Record<Type, Part> = {
     PAWL: { ...RATCHET, name: 'Pawl (0.375" ID)', builder: "buildPawl", partNumber: "WCP-0405-002" },
     CHAIN_BRACKET_LEFT: { ...CHAIN_BRACKET, name: "#25 Chain Attachment Bracket (Left)", builder: "buildLeftChainBracket", partNumber: "WCP-0583-025" },
     CHAIN_BRACKET_RIGHT: { ...CHAIN_BRACKET, name: "#25 Chain Attachment Bracket (Right)", builder: "buildRightChainBracket", partNumber: "WCP-0583-026" },
-    BELT_TENSIONER: {
-        vendor: "LAI",
-        name: "Continuous Belt Tensioner",
-        builder: "buildBeltTensioner",
-        material: "ALUMINUM",
-        color: "BLACK",
-        partNumber: "240333",
-        url: "https://lastanvil.com/products/continuous-belt-tensioner"
-    },
+    CHAIN_IDLER: laiPart("250161", "Idler Sprocket (#25, 12t)", "buildChainIdler", "idler-sprocket"),
+    BELT_TENSIONER: laiPart("240333", "Continuous Belt Tensioner", "buildBeltTensioner", "continuous-belt-tensioner"),
+    OPEN_LOOP_TENSIONER_9: laiPart("240350", "Open Loop Belt Tensioner (9 mm Belt)", "buildOpenLoopTensioner9", "reinforced-compact-open-loop-belt-tensioner", 2.19 * OUNCE),
+    OPEN_LOOP_TENSIONER_18: laiPart("240351", "Open Loop Belt Tensioner (18 mm Belt)", "buildOpenLoopTensioner18", "reinforced-compact-open-loop-belt-tensioner", 2.47 * OUNCE),
+    BELT_CLAMP_9: laiPart("250155", "Belt Clamping Block (9 mm Belt)", "buildBeltClampingBlock9", "belt-clamping-blocks", 2.05 * OUNCE),
+    BELT_CLAMP_18: laiPart("250156", "Belt Clamping Block (18 mm Belt)", "buildBeltClampingBlock18", "belt-clamping-blocks", 2.26 * OUNCE),
+    BELT_IDLER_SMOOTH: laiPart("250160", "Idler Pulley (Smooth)", "buildSmoothBeltIdler", "idler-pulley"),
+    BELT_IDLER_14T: laiPart("250162", "Idler Pulley (14t HTD 5 mm)", "buildToothedBeltIdler", "idler-pulley"),
+    ROPE_PULLEY_1625: ropePulley("WCP-0096", "1.625", "buildRopePulley1625"),
+    ROPE_PULLEY_2: ropePulley("WCP-0358", "2", "buildRopePulley2"),
     ROLLER_INSERT: {
         ...ZINC_STEEL,
         vendor: "ANDYMARK",
@@ -138,7 +207,28 @@ export const PARTS: Record<Type, Part> = {
     },
     BUMPER_STUD: { ...ZINC_STEEL, vendor: "MCMASTER", name: "Bumper Mounting Stud", builder: "buildBumperStud" },
     BUMPER_NUT: { ...ZINC_STEEL, vendor: "MCMASTER", name: "Bumper Mounting Nut", builder: "buildBumperNut" },
-    ZIP_TIE: { vendor: UNBRANDED, name: "Zip Tie", builder: "buildZipTie", material: "NYLON", color: "BLACK" }
+    ZIP_TIE: { vendor: UNBRANDED, name: "Zip Tie", builder: "buildZipTie", material: "NYLON", color: "BLACK" },
+    SNAP_LATCH: {
+        ...ZINC_STEEL, // TODO: assumed
+        vendor: "ANDYMARK",
+        name: "Snap Latch",
+        builder: "buildSnapLatch",
+        partNumber: "am-5286a",
+        url: "https://andymark.com/products/snap-latch-a"
+    },
+    BREAKER_SHROUD: breakerShroud("Screwed On", "buildBreakerShroud"),
+    BREAKER_SHROUD_INSERTS_10: breakerShroud("#10 Heat Set Inserts", "buildBreakerShroudInserts10"),
+    BREAKER_SHROUD_INSERTS_14: breakerShroud('1/4" Heat Set Inserts', "buildBreakerShroudInserts14"),
+    BREAKER_SHROUD_ZIP_TIE: breakerShroud("Zip Tied On", "buildBreakerShroudZipTie"),
+    ACTUATOR_50_FAST: actuator("WCP-0407", 50, "35:1"),
+    ACTUATOR_100_FAST: actuator("WCP-0408", 100, "35:1"),
+    ACTUATOR_140_FAST: actuator("WCP-0409", 140, "35:1"),
+    ACTUATOR_50_MEDIUM: actuator("WCP-0410", 50, "63:1"),
+    ACTUATOR_100_MEDIUM: actuator("WCP-0411", 100, "63:1"),
+    ACTUATOR_140_MEDIUM: actuator("WCP-0412", 140, "63:1"),
+    ACTUATOR_50_STRONG: actuator("WCP-0413", 50, "150:1"),
+    ACTUATOR_100_STRONG: actuator("WCP-0414", 100, "150:1"),
+    ACTUATOR_140_STRONG: actuator("WCP-0415", 140, "150:1")
 };
 
 /** (vendor, type) */
@@ -216,7 +306,7 @@ export function studiosOf(...specs: [name: string, tab: string, types: readonly 
 }
 
 export const { studios: STUDIOS, records: RECORDS } = studiosOf(
-    ["servoAttachment", "Servo attachment", ["SERVO_HORN", "DOUBLE_SERVO_ARM", "HEX_ADAPTER_ALUMINUM", "HEX_ADAPTER_ACETAL", "SERVO_GEAR"]],
+    ["servoAttachment", "Servo attachment", ["SERVO_HORN", "DOUBLE_SERVO_ARM", "HEX_SHAFT", "HEX_ADAPTER_ALUMINUM", "HEX_ADAPTER_ACETAL", "SERVO_GEAR"]],
     ["ratchet", "Ratchet and pawl", ["RATCHET_GEAR", "PAWL"]]
 );
 

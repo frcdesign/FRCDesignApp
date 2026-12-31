@@ -1,0 +1,47 @@
+{
+  "source": "featurescripts/smallParts/breakerShroudTables.ts",
+  "studios": {
+    "breakerShroud": {
+      "name": "Breaker shroud",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "BREAKER_SHROUD"
+          },
+          "name": "Breaker Shroud (Screwed On)",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "partType": "BREAKER_SHROUD_INSERTS_10"
+          },
+          "name": "Breaker Shroud (#10 Heat Set Inserts)",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "partType": "BREAKER_SHROUD_INSERTS_14"
+          },
+          "name": "Breaker Shroud (1/4\" Heat Set Inserts)",
+          "material": "Onyx"
+        },
+        {
+          "values": {
+            "partType": "BREAKER_SHROUD_ZIP_TIE"
+          },
+          "name": "Breaker Shroud (Zip Tied On)",
+          "material": "Onyx"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "UNBRANDED",
+      "name": "Any brand"
+    }
+  ]
+}
