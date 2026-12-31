@@ -99,7 +99,7 @@ number. Don't quote a size, mass or part number from memory for a part the libra
 
 To put parts together, write an assembly file, `NAME.assembly.json`, in the person's project, and `check` it after every
 change. Divide a robot into its mechanisms, such as a drivetrain, bumpers, intake, elevator and arm, with everything on it in one
-of them. Its checks also give design advice, so don't wait for a finished design to run them. A new design starts as block CAD: every wheel, roller and tube, rough plates, and real swerves and bumpers. It's then refined into the finished robot. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
+of them. A new design starts as block CAD: every wheel, roller and tube, rough plates, block swerves and bumpers, with no motors or gears. Mark it with `"stage": "block"`, and only its layout is checked until the team settles it. [references/block-cad.md](references/block-cad.md) says how to go round quickly: read it before you start a robot or a mechanism. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
 other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
 `comments` if `check` counts any as open. Always answer a question someone left there.
 
@@ -142,8 +142,8 @@ take fine details, such as small screw holes, from them. Planetaries and swerve 
 number: `find` one, then choose its motors with `options`. Use `electronics/` or `sensors/` for a device they
 have: only their parts have the terminals `check` reads.
 
-**Use the full-detail part where the library has one**, even for laying out, as it's what the team will buy, down to its
-connectors and labels: `motors/` for a Kraken, NEO or Falcon, `swerves/` for an MK5n or MK4i, and `planetaries/` for a MAXPlanetary. They sit
+In block CAD, use block swerves, and no motors. **After that, use the full-detail part where the library has one**, as it's what the team
+will buy, down to its connectors and labels: `motors/` for a Kraken, NEO or Falcon, `swerves/` for an MK5n or MK4i, and `planetaries/` for a MAXPlanetary. They sit
 where the block ones do, with the same mounting holes and connectors, but for the block motor's pinion, which is a part of
 its own. A Kraken's `wiring` is a Powerpole board or ring terminals: ask which the team uses. An MK5n takes about
 10 seconds to build, and an MK4i about 35.

@@ -17,6 +17,7 @@ import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
+import { getArticlePictures } from "./article-pictures";
 import {
     getArticleChange,
     getLiveArticle,
@@ -133,17 +134,25 @@ const topicOf = (c: AppContext) => getRequiredParam(c, "topic");
 
 asterArticleRoutes.get("/articles", async (c) => {
     const { own, mine } = await listReadableArticles(c);
+    const pictures = await getArticlePictures(c, own, mine);
     return c.json({
         articles: Object.entries(own).flatMap(([topic, article]) =>
             article
-                ? [{ topic: topic as ArticleId, ...summarizeArticle(article) }]
+                ? [
+                      {
+                          topic: topic as ArticleId,
+                          ...summarizeArticle(article),
+                          picture: pictures.get(topic)
+                      }
+                  ]
                 : []
         ),
         mine: mine?.map(({ id, team, canDelete, article }) => ({
             id,
             team,
             canDelete,
-            ...summarizeArticle(article)
+            ...summarizeArticle(article),
+            picture: pictures.get(id)
         }))
     } satisfies ArticlesOut);
 });
