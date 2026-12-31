@@ -241,7 +241,8 @@
             "id": "check",
             "title": "What to find out from it",
             "text": [
-                "Make a pose for each thing the robot does: starting, picking up, each place it scores, and climbing. Then go through these in every one."
+                "Make a pose for each thing the robot does: starting, picking up, each place it scores, and climbing. Then go through these in every one.",
+                "In Aster, a robot marked as block CAD is checked only for its layout. Each mechanism gets every check once you've settled where it goes."
             ],
             "points": [
                 "Does it reach? Put the field against the bumpers, as that's where the robot will be.",

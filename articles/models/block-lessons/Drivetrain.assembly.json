@@ -35,16 +35,16 @@
             "xAxis": [0, 1, 0]
         },
         "Front Left Module": {
-            "part": "swerves/mk5n",
+            "part": "blockSwerves/sdsMk5n",
             "choices": {
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in",
-                "wheelAngle": "45 deg"
+                "wheelAngle": "45 deg",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false"
             },
             "at": [-14.0, -13.0, 3.625],
             "turn": -90,
@@ -52,16 +52,16 @@
             "fixedTo": ["Front Rail", "Left Rail"]
         },
         "Front Right Module": {
-            "part": "swerves/mk5n",
+            "part": "blockSwerves/sdsMk5n",
             "choices": {
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in",
-                "wheelAngle": "45 deg"
+                "wheelAngle": "45 deg",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false"
             },
             "at": [14.0, -13.0, 3.625],
             "turn": 0,
@@ -69,16 +69,16 @@
             "fixedTo": ["Front Rail", "Right Rail"]
         },
         "Back Left Module": {
-            "part": "swerves/mk5n",
+            "part": "blockSwerves/sdsMk5n",
             "choices": {
                 "moduleType": "A",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in",
-                "wheelAngle": "45 deg"
+                "wheelAngle": "45 deg",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false"
             },
             "at": [-14.0, 13.0, 3.625],
             "turn": 180,
@@ -86,16 +86,16 @@
             "fixedTo": ["Back Rail", "Left Rail"]
         },
         "Back Right Module": {
-            "part": "swerves/mk5n",
+            "part": "blockSwerves/sdsMk5n",
             "choices": {
                 "moduleType": "B",
                 "driveMotor": "KRAKEN_X60",
                 "steerMotor": "KRAKEN_X44",
-                "driveWiring": "POWERPOLE_BOARD",
-                "steerWiring": "POWERPOLE_BOARD",
                 "lPlate": "BELOW_FRAME",
                 "lPlateSpacing": "2 in",
-                "wheelAngle": "45 deg"
+                "wheelAngle": "45 deg",
+                "drivePowerpoleBoard": "false",
+                "steerPowerpoleBoard": "false"
             },
             "at": [14.0, 13.0, 3.625],
             "turn": 90,
