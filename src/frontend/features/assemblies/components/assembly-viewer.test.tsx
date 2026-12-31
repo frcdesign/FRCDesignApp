@@ -1894,6 +1894,8 @@ describe("a view of some of it", () => {
         expect(from).toBeDefined();
         const solid = { ...scene, models: rigged.models };
         expect(focusOnExample(solid, example, String).from).toBeUndefined();
+        const seen = { ...example, from: [0, 1, 0] as Vec3 };
+        expect(focusOnExample(scene, seen, String).from).toEqual([0, 1, 0]);
     });
 
     it("is an example that holds still, or plays only what it names", () => {
