@@ -351,7 +351,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.155,
+            -6.252158,
+            25.753255
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866027629,
+            0.499996146
+          ]
+        }
+      }
     },
     "Shaft Bearing": {
       "part": "bearings/bearing",
@@ -1682,7 +1706,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.155,
+            -6.252158,
+            25.753255
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866027629,
+            0.499996146
+          ]
+        }
+      }
     },
     "Threadless Button Screw": {
       "part": "fasteners/screw",
@@ -1766,7 +1814,31 @@
         -0.0625,
         2.16,
         -8.75
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.155,
+            -6.252158,
+            25.753255
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866027629,
+            0.499996146
+          ]
+        }
+      }
     },
     "Roller Gear Shaft 4": {
       "step": "step/ManipulatorGearAxle.step",
@@ -1785,7 +1857,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.155,
+            -6.252158,
+            25.753255
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866027629,
+            0.499996146
+          ]
+        }
+      }
     },
     "Button Screw 4": {
       "part": "fasteners/screw",
@@ -2154,7 +2250,31 @@
         1.25,
         2.16,
         -8.75
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.6875,
+            -13.088033,
+            29.75
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.866027629,
+            0.499996146
+          ]
+        }
+      }
     },
     "Jam Nut 15": {
       "part": "fasteners/nut",
@@ -2256,7 +2376,31 @@
         1.25,
         9.335,
         -8.75
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.6875,
+            -13.088033,
+            29.75
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.866027629,
+            0.499996146
+          ]
+        }
+      }
     },
     "Jam Nut 17": {
       "part": "fasteners/nut",
@@ -2805,7 +2949,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.155,
+            -6.252158,
+            25.753255
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866027629,
+            0.499996146
+          ]
+        }
+      }
     },
     "54t Sprocket": {
       "step": "step/54t Aluminum Plate Sprocket.step",

@@ -38,7 +38,31 @@
         0,
         13,
         -6.75
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            -18.713191,
+            8.760159
+          ],
+          "zAxis": [
+            0,
+            -0.346464462,
+            0.938063099
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Pulley Plate": {
       "step": "step/PulleyPlate.step",
@@ -83,7 +107,31 @@
         0,
         13,
         -6.75
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            12.1575,
+            -20.611463,
+            12.510579
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.54718352,
+            -0.837012661
+          ]
+        }
+      }
     },
     "Right Side Plate Reinforcement": {
       "step": "step/Left Alu Reinforcement.step",
@@ -842,7 +890,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -12.343012,
+            -21.041871,
+            7.858065
+          ],
+          "zAxis": [
+            0,
+            0.732510212,
+            -0.680756042
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Right Centering Wheel Shaft": {
       "step": "step/OuterCenteringWheelsAxle.step",
@@ -861,7 +933,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -12.343012,
+            -21.041871,
+            7.858065
+          ],
+          "zAxis": [
+            0,
+            0.732510212,
+            -0.680756042
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Left 18t Roller Pulley": {
       "step": "step/18t HTD Pulley 9.53mm Wide.step",
@@ -924,7 +1020,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.7505,
+            -19.169182,
+            9.138647
+          ],
+          "zAxis": [
+            0,
+            0.732510183,
+            -0.680756074
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Spline Insert 2": {
       "part": "shaftHardware/printInsert",
@@ -989,7 +1109,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.905,
+            -24.842329,
+            5.25
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866023674,
+            -0.500002996
+          ]
+        }
+      }
     },
     "Left Upper Center Plate": {
       "step": "step/TopCenterPlate.step",
@@ -1027,7 +1171,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -12.343012,
+            -21.041871,
+            7.858065
+          ],
+          "zAxis": [
+            0,
+            0.732510212,
+            -0.680756042
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Left 2in Flex Wheel 5": {
       "part": "wheels/wheel",
@@ -2184,7 +2352,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -12.343012,
+            -21.041871,
+            7.858065
+          ],
+          "zAxis": [
+            0,
+            0.732510212,
+            -0.680756042
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Right 2in Flex Wheel 11": {
       "part": "wheels/wheel",
@@ -2805,7 +2997,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.905,
+            -24.842329,
+            5.25
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866023674,
+            -0.500002996
+          ]
+        }
+      }
     },
     "Left 20t Roller Pulley 5": {
       "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
@@ -4125,7 +4341,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.7505,
+            -19.169182,
+            9.138647
+          ],
+          "zAxis": [
+            0,
+            0.732510183,
+            -0.680756074
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Hex Spacer 17": {
       "part": "shaftSpacers/spacer",

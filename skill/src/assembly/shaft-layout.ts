@@ -15,7 +15,7 @@ import {
 } from "./frames.ts";
 import { type Assembly, type Loader, withoutPieces } from "./load.ts";
 import type { Change } from "./report.ts";
-import { isShaft } from "./shaft-slide.ts";
+import { isShaft, shaftSize } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     isBearing,
@@ -325,16 +325,8 @@ export function axleNamed(worlds: readonly World[], name: string): Axle {
 function axleOf(world: World): Axle[] {
     const { model } = world.part;
     if (isShaft(world)) {
-        const { triangles } = model.geometry.mesh;
-        let radius = 0;
-        for (let i = 0; i < triangles.length; i += 3) {
-            radius = Math.max(
-                radius,
-                Math.hypot(triangles[i], triangles[i + 1])
-            );
-        }
-        const long = model.geometry.bounds[1][2];
-        return [{ world, start: world.at.origin, z: world.at.z, radius, long }];
+        const { at, long, radius } = shaftSize(world);
+        return [{ world, start: at.origin, z: at.z, radius, long }];
     }
     if (model.fastener !== "screw" || !world.shanks.length) return [];
     const longOf = ({ start, end }: World["shanks"][number]) =>

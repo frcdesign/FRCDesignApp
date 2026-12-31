@@ -99,6 +99,8 @@ import { serveViewer } from "./serve.ts";
 import type { PublishIn } from "../../../src/backend/features/aster/contract.ts";
 import { spinsOf } from "./spins.ts";
 import { withSlides } from "./tensioner-slides.ts";
+import { categoryOf, isGuess } from "./category.ts";
+import { roleFields, roleOf } from "./roles.ts";
 import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -114,6 +116,7 @@ beforeAll(async () => {
     folder = mkdtempSync(join(tmpdir(), "assembly-"));
     [library] = await Promise.all([
         partLibrary(ROOT, "test", [
+            "hardware",
             "bearingHats",
             "bearings",
             "blockMotors",
@@ -150,6 +153,16 @@ function save(name: string, content: string): string {
     const path = join(folder, name);
     writeFileSync(path, content);
     return path;
+}
+
+/** One of our shapes, as another CAD program would give it. */
+function saveStep(name: string, shape: object): void {
+    const solids = new Solids();
+    save(
+        name,
+        solids.step(makeShape(solids, name, shape as never, "in").solid)
+    );
+    solids.dispose();
 }
 
 function load(parts: object, rest: object = {}) {
@@ -1100,15 +1113,7 @@ describe("placing", () => {
     });
 
     it("reads a part from a STEP file, with its holes", () => {
-        const solids = new Solids();
-        const made = makeShape(
-            solids,
-            "Plate",
-            { ...plate(), shape: "plate" } as never,
-            "in"
-        );
-        save("Plate.step", solids.step(made.solid));
-        solids.dispose();
+        saveStep("Plate.step", plate());
         const parts = {
             ...JOINT,
             Bottom: {
@@ -1125,6 +1130,37 @@ describe("placing", () => {
             Nuts: nut(["Bottom.a", "Bottom.b"])
         };
         expect(found(parts)).toEqual([]);
+    });
+
+    it("guesses how a STEP part is made only where its shape shows it", () => {
+        const categories = {
+            Sheet: plate(),
+            Tube: { shape: "tube", size: [1, 1], wall: 0.125, length: 6 },
+            Shaft: { shape: "shaft", profile: "hex", across: 0.5, length: 3 },
+            // Thicker than sheet, and it could be printed or milled
+            Block: plate({ thickness: 0.7 })
+        };
+        for (const [name, shape] of Object.entries(categories)) {
+            saveStep(`${name}.step`, shape);
+        }
+        const kinds = (more: object = {}) =>
+            load(
+                Object.fromEntries(
+                    Object.keys(categories).map((name) => [
+                        name,
+                        { step: `${name}.step`, ...more }
+                    ])
+                )
+            ).parts.map((part) => [categoryOf(part), isGuess(part)]);
+        expect(kinds()).toEqual([
+            ["plate", true],
+            ["stock", true],
+            ["stock", true],
+            ["other", false]
+        ]);
+        expect(kinds({ category: "print" })).toEqual(
+            Array.from({ length: 4 }, () => ["print", false])
+        );
     });
 
     it.each([
@@ -3581,6 +3617,41 @@ describe("considering how it's made and put together", () => {
             };
             // The screw at its end only stops it going toward its start
             expect(stuck(shaft(one))).toEqual(["toward its end"]);
+        });
+
+        it("counts as one from CAD, and with a screw made for its end", () => {
+            const { Shaft } = shaft({}) as { Shaft: object };
+            saveStep("Axle.step", Shaft);
+            const [role] = [
+                roleOf(
+                    ["Axle"],
+                    load({ A: { step: "Axle.step" } }).parts[0].model.geometry
+                )
+            ];
+            expect(role?.acts).toEqual({
+                as: "shaft",
+                axis: "axis",
+                profile: "hex"
+            });
+            const drawn = (more: object) =>
+                shaft(more, {
+                    ...Object.fromEntries(
+                        Object.keys(Shaft).map((key) => [key, undefined])
+                    ),
+                    step: "Axle.step",
+                    on: "Bearings#1.top",
+                    flip: true,
+                    ...roleFields(role!, "in")
+                });
+            expect(stuck(drawn({}))).toEqual(["either way"]);
+            const screws = {
+                Screws: {
+                    part: "hardware/shaftEndScrew",
+                    choices: { vendor: "REV", type: "V1" },
+                    on: ["Shaft.start", "Shaft.end"]
+                }
+            };
+            expect(stuck(shaft(screws))).toEqual([]);
         });
 
         it("can be stopped by what's fixed to it, or spacers", () => {

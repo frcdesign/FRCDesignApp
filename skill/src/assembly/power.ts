@@ -14,7 +14,7 @@ import {
     springsMoved
 } from "./springs.ts";
 import { teethOf } from "./runs.ts";
-import { isShaft, turnedBy } from "./shaft-slide.ts";
+import { isShaft, shaftSize, turnedBy } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     besideAxis,
@@ -167,12 +167,13 @@ export class Power {
 
     /** The motors and gearboxes straight on a shaft, and how far along it each is. */
     turningOn(shaft: World): { part: Part; at: number }[] {
+        const { origin, z } = axisOf(shaft);
         const own = this.groups.of(shaft.part.id);
         return [...this.gearboxes, ...this.motors]
             .filter(({ part }) => own.has(part.id))
             .map(({ part, at }) => ({
                 part,
-                at: dot(sub(at.origin, shaft.at.origin), shaft.at.z)
+                at: dot(sub(at.origin, origin), z)
             }));
     }
 
@@ -201,9 +202,9 @@ export class Power {
     encoderTurns({ id }: Mover, encoder: World): number | undefined {
         const shaft = this.worlds.find((each) => {
             if (!isShaft(each) || !isCoaxial(each, encoder)) return false;
-            const at = dot(sub(encoder.at.origin, each.at.origin), each.at.z);
-            const long = each.part.model.geometry.bounds[1][2];
-            return at > -AT_END && at < long + AT_END;
+            const { at, long } = shaftSize(each);
+            const along = dot(sub(encoder.at.origin, at.origin), at.z);
+            return along > -AT_END && along < long + AT_END;
         });
         return (
             shaft &&

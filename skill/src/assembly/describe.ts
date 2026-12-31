@@ -1,6 +1,11 @@
 import { meshBounds } from "./posed-mesh.ts";
 import type { Vec3 } from "./frames.ts";
-import { categoryOf, isSpringStrip, modificationOf } from "./category.ts";
+import {
+    categoryOf,
+    isGuess,
+    isSpringStrip,
+    modificationOf
+} from "./category.ts";
 import { CHAIN_STOCK } from "./energy-chain-stock.ts";
 import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
 import type { Units } from "./file.ts";
@@ -168,6 +173,7 @@ export function billOfMaterials(assembly: Assembly): Bill {
                 url: model.url,
                 material: model.material,
                 modified,
+                ...(isGuess(part) && { isGuess: true }),
                 length: isLong ? own.length : undefined,
                 massGramsEach: massOfOne(part),
                 parts: [entry.id]

@@ -233,6 +233,7 @@ A worm gear motor from AndyMark, much like a window motor, with the numbers on i
 - `gear`: `teeth` and `pitch`, its diametral pitch.
 - `sprocket`: `teeth` and `chain`, `#25` or `#35`.
 - `pulley`: `teeth`, `belt` (`5mm HTD`, `3mm GT2` and so on) and maybe `beltWidth`.
+- `shaft`: `profile`, `hex` or `round`. Its axis runs along it from its start.
 
 A made `gear`, `pulley`, `hub` or `shaft` already is what it is, and one that's bought can be drawn that way, with `buy`.
 
@@ -449,10 +450,12 @@ needs power. Each other motor needs a controller of its own.
 | `print`      | 3D printed: a shape in ABS, ASA, Onyx, PETG, PLA or TPU, and the library's printed pulleys and belts |
 | `billet`     | Milled from solid. Only if you say                                                                   |
 | `lathe`      | Turned: a shaft with `grooves`, or if you say                                                        |
-| `other`      | Made another way: a STEP file, unless you say                                                        |
+| `other`      | Made another way: a STEP file whose shape doesn't show it, unless you say                            |
 | `game-piece` | Held by the robot, and not part of it. Not in `bom`                                                  |
 | `mockup`     | A box or cylinder that doesn't say how it's got, or anything with `mockup`. Not designed yet         |
 
+- A STEP file that's plainly sheet, tube or bar counts as `plate` or `stock`, and says `isGuess`. A print and a milled block
+  look alike, so neither is guessed: ask the person, then give those a `category`. With one, it's no longer a guess.
 - `"category": "print"` says how a shape or STEP file is made, where that guess is wrong: a nylon plate that's printed, or
   a STEP file.
 - `"buy": { "name", "vendor", "partNumber", "url" }` makes a shape or STEP file a bought part the library doesn't have.

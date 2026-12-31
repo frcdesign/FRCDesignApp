@@ -88,13 +88,14 @@ Reading a field that isn't here is an error. What an assembly or part doesn't ha
 A part has:
 
 - `id`, `name` (as people read it) and `entry` (the entry it's a copy of).
-- `category`: how the team gets it, as `bom` sorts them: `cots`, `stock`, `plate`, `print` and so on.
+- `category`: how the team gets it, as `bom` sorts them: `cots`, `stock`, `plate`, `print` and so on. `isGuess` when that's only
+  from its shape.
 - `shape`: `plate`, `tube`, `shaft`, `box` and so on, for one drawn in the file.
 - `library`: its id in the library, such as `gears/gear`, with its `choices`.
 - `vendor`, `partNumber`, `material` (as the file or vendor spells it: `aluminum`, `Aluminum - 6061`), `massGrams`, and `electrical`, what it does in the electronics.
 - `fastener` (`screw`, `nut`, `washer`, `rivet` or `retainer`) and `thread`, such as `#10-32`. A screw or rivet has `holds`, the parts it goes
   through, and `nuts`.
-- `acts`: what it does for what moves: `motor`, `bearing`, `wheel`, `gear`, `sprocket` or `pulley`, the library's or the team's own.
+- `acts`: what it does for what moves: `motor`, `bearing`, `wheel`, `shaft`, `gear`, `sprocket` or `pulley`, the library's or the team's own.
 - `teeth`: how many a gear, sprocket or pulley has.
 - `sizeMm`: `[x, y, z]` along its own axes. A plate has `thicknessMm`, and a tube `wallMm`.
 - `at`: `originMm`, and its `x`, `y` and `z` axes. `boxMm` is its two far corners, and `middleMm` its middle by volume.

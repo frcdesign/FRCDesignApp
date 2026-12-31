@@ -215,7 +215,11 @@ function PartFacts(props: PartFactsProps): ReactNode {
     const { scene, part } = props;
     const model = scene.models[part.model];
     const facts = [
-        categoryName(part.category),
+        part.isGuess
+            ? m.assemblyViewerCategoryGuess({
+                  category: categoryName(part.category)
+              })
+            : categoryName(part.category),
         part.modified,
         model.vendor,
         model.material,

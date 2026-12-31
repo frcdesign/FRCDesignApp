@@ -105,7 +105,7 @@ export interface SwapReport {
     unknown: Listed[];
     /** Loose pieces of a motor or the like that the library's own already has in it. `--apply` takes them out. */
     inside: (Listed & { of: string })[];
-    /** Imported pulleys, sprockets, gears and wheels, and what each does. They stay as drawn, and `--apply` writes it. */
+    /** Imported pulleys, sprockets, gears, wheels and shafts, and what each does. They stay as drawn, and `--apply` writes it. */
     roles: { name: string; parts: string[]; acts: Acts }[];
     /** Belts and chains drawn around pulleys they fit, which `--apply` makes runs around them. */
     runs: { part: string; around: string[] }[];

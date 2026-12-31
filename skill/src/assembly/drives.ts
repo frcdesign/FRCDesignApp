@@ -7,7 +7,7 @@ import { aroundNamed, eachFile, partsNamed } from "./names.ts";
 import { type Driven, loadText, type Power, travelOf } from "./power.ts";
 import { type Finding, type Joint, labelOf, listed } from "./report.ts";
 import { pitchesIn } from "./runs.ts";
-import { isShaft, turnedBy } from "./shaft-slide.ts";
+import { isShaft, shaftSize, turnedBy } from "./shaft-slide.ts";
 import { length, type World } from "./world.ts";
 
 /** An arm that takes this much to hold level is a big one, in newton meters: about 45 in lb. */
@@ -98,7 +98,10 @@ export function checkArms(
     // What turns with a stiff shaft that's clamped to the arm's plates
     const stiff = new Set(
         worlds
-            .filter((shaft) => isShaft(shaft) && widthOf(shaft) >= STIFF_SHAFT)
+            .filter(
+                (shaft) =>
+                    isShaft(shaft) && shaftSize(shaft).across >= STIFF_SHAFT
+            )
             .map((shaft) =>
                 turnedBy(
                     shaft,
@@ -255,12 +258,6 @@ function isAbout(a: number, b: number): boolean {
     return Math.abs(a / b - 1) < 0.02;
 }
 
-/** How wide a shaft is, at its narrowest. */
-function widthOf({ part }: World): number {
-    const { bounds } = part.model.geometry;
-    return Math.min(...[0, 1].map((axis) => bounds[1][axis] - bounds[0][axis]));
-}
-
 /** Thin shafts that take a chain's pull a long way from what turns them. */
 export function checkJackshafts(
     assembly: Assembly,
@@ -280,7 +277,7 @@ export function checkJackshafts(
         )
     );
     for (const shaft of worlds.filter(isShaft)) {
-        if (widthOf(shaft) > THIN_SHAFT) continue;
+        if (shaftSize(shaft).across > THIN_SHAFT) continue;
         const { id } = shaft.part;
         const turned = turnedBy(shaft, worlds, /^(gears|pulleys|sprockets)\//);
         // What a gearbox or motor straight on its end turns
@@ -317,7 +314,7 @@ export function checkOverhang(
     findings: Finding[]
 ): void {
     for (const shaft of worlds.filter(isShaft)) {
-        const { origin, z } = shaft.at;
+        const { origin, z } = axisOf(shaft);
         const bearings = turning
             .filter(([, each]) => each === shaft)
             .map(([bearing]) => dot(sub(axisOf(bearing).origin, origin), z));

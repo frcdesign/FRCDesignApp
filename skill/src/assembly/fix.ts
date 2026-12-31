@@ -130,7 +130,7 @@ function told({ path, at, to, finding }: Edit): Fixed {
     };
 }
 
-/** A file's text with only these fields changed. */
+/** A file's text with only these fields changed, indented as it is. */
 export function changed(
     text: string,
     edits: readonly { at: JSONPath; to?: unknown }[]
@@ -139,12 +139,14 @@ export function changed(
     const inOrder = [...edits].sort(
         (a, b) => Number(b.at.at(-1)) - Number(a.at.at(-1)) || 0
     );
+    const [, indent] = /^\{\s*?\n( +)"/.exec(text) ?? [];
+    const tabSize = indent?.length ?? 4;
     return inOrder.reduce(
         (left, { at, to }) =>
             applyEdits(
                 left,
                 modify(left, at, to, {
-                    formattingOptions: { insertSpaces: true, tabSize: 4 }
+                    formattingOptions: { insertSpaces: true, tabSize }
                 })
             ),
         text
