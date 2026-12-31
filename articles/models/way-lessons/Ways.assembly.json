@@ -102,6 +102,10 @@
         "Drill Guide": {
             "assembly": "Drill Guide.assembly.json",
             "at": [48, 48, 0]
+        },
+        "Colson Wheel": {
+            "assembly": "Colson Wheel.assembly.json",
+            "at": [0, 60, 0]
         }
     }
 }
