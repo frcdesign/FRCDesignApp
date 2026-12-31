@@ -50,6 +50,8 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly ratio <file> [part]`     | How fast it moves at each ratio, and sold gears for a good one    |
 | `assembly sweep <file>`            | What hits on the way from one pose to another                     |
 | `assembly shafts <file>`           | What's on each shaft in order. `--stack` places it, end to end    |
+| `assembly near <file> <part>`      | What holds a part, and what it touches. Start here on a big robot |
+| `assembly query <file> <script>`   | What a line of JavaScript asks of its parts                       |
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it          |
 | `assembly energy-chains <file>`    | Imported solids that are energy chains, and how to make them move |
 | `assembly guide [name]`            | More on one kind of guidance, such as how to hold bearings in     |
@@ -96,6 +98,9 @@ gearboxes aren't in it yet. Offer a plain box or cylinder, call it a mockup, and
 number. Don't quote a size, mass or part number from memory for a part the library has: `get` it.
 
 ## Assemblies
+
+**To answer a question about a design, or change a part or two, read [references/looking.md](references/looking.md) and not the
+rest of this section's files.**
 
 To put parts together, write an assembly file, `NAME.assembly.json`, in the person's project, and `check` it after every
 change. Divide a robot into its mechanisms, such as a drivetrain, bumpers, intake, elevator and arm, with everything on it in one

@@ -282,6 +282,22 @@ export function answersFor({
                 (n) => near(now, all[n]) && overlaps(now.placed, all[n].placed)
             );
         },
+        touching: (i: number, pose: string, by: number) => {
+            const all = inPose(pose);
+            const ways = AXES.flatMap((axis) => [
+                scale(axis, by),
+                scale(axis, -by)
+            ]).map((way) => moved(all[i], way));
+            return all.flatMap((other, n) =>
+                n !== i &&
+                ways.some(
+                    (now) =>
+                        near(now, other) && overlaps(now.placed, other.placed)
+                )
+                    ? [n]
+                    : []
+            );
+        },
         canSlide: (i: number, pose: string, way: Vec3, stops: number[]) => {
             const all = inPose(pose);
             const size = norm(vector(way));
@@ -298,6 +314,12 @@ export function answersFor({
         listed: (some: number[]) => listed(some.map((i) => worlds[i].part.id))
     };
 }
+
+const AXES: Vec3[] = [
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1]
+];
 
 /** Without what converting inches adds, so that a 0.18 in plate isn't under 4.572. */
 function steady(mm: number): number {

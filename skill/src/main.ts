@@ -43,6 +43,7 @@ import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
+import { checkOn, nearPart, query } from "./assembly/query.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -95,7 +96,7 @@ const USAGE = `Usage:
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
   parts get <part number> [--out DIR] [--view iso]
   parts gearing <gears|belt|chain> [12:54] [--ratio 4.5] [--apart 5] [--size "20 DP"] [--units in]
-  parts assembly check <file>
+  parts assembly check <file> [--on PART,PART]
   parts assembly fix <file>
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
@@ -112,6 +113,8 @@ const USAGE = `Usage:
   parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
+  parts assembly query <file> <JavaScript, or a .js file>
+  parts assembly near <file> <part>
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
   parts assembly export <file> [--pose start] [--out DIR]
@@ -242,6 +245,8 @@ const MEASURING = [
     "gearing",
     "energy-chains",
     "bom",
+    "query",
+    "near",
     "export",
     "import",
     "comments",
@@ -624,6 +629,8 @@ export async function command(
             const assembly = loader.load(path);
             switch (action) {
                 case "check": {
+                    if (values.on)
+                        return checkOn(assembly, values.on.split(","));
                     const comments = commentsIn(assembly, resolve(path));
                     return {
                         ...check(assembly),
@@ -645,6 +652,12 @@ export async function command(
                     return shaftLayouts(assembly, only);
                 case "energy-chains":
                     return findEnergyChains(assembly, values.on);
+                case "query":
+                    if (!only) throw new PartsError(USAGE);
+                    return query(assembly, only);
+                case "near":
+                    if (!only) throw new PartsError(USAGE);
+                    return nearPart(assembly, only);
                 case "bom":
                     return billOfMaterials(assembly);
                 case "export":

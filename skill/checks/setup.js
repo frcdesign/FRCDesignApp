@@ -90,6 +90,8 @@ globalThis.start = (module, facts, retired) => {
                     strict("bearing", { part: all[bearing], alongMm })
                 )
             );
+            // So that an answer names a part, and doesn't hold all that it's joined to
+            Object.defineProperty(part, "toJSON", { value: () => part.id });
             const made = strict("part", part);
             known.set(made, { i, pose });
             all.push(made);
@@ -178,6 +180,11 @@ globalThis.start = (module, facts, retired) => {
                 const all = inPose(pose);
                 return ask("hits", i, pose, numbers, byMm).map((n) => all[n]);
             },
+            touching(part, byMm = 0.1) {
+                const { i, pose } = knownPart(part);
+                const all = inPose(pose);
+                return ask("touching", i, pose, byMm).map((n) => all[n]);
+            },
             canSlide(part, way, stops) {
                 const { i, pose } = knownPart(part);
                 const numbers = numbersOf(stops);
@@ -185,6 +192,7 @@ globalThis.start = (module, facts, retired) => {
             },
             length: (mm) => ask("length", mm),
             listed: (some) => ask("listed", numbersOf(some)),
+            answer: (value) => ask("answer", value ?? null),
             report(finding) {
                 const ids = numbersOf(finding.parts ?? []);
                 ask("report", { ...finding, parts: ids });
