@@ -47,7 +47,8 @@ export const MOTORS: Record<string, MotorSpec> = {
     NEO_VORTEX: { stallTorque: 3.6, stallAmps: 211, freeRpm: 6784 },
     THRIFTY_PULSAR: { stallTorque: 3.1, stallAmps: 189, freeRpm: 7500 },
     MINION: { stallTorque: 3.17, stallAmps: 212, freeRpm: 7704 },
-    RS_775: { stallTorque: 0.7, stallAmps: 130, freeRpm: 21020 }
+    RS_775: { stallTorque: 0.7, stallAmps: 130, freeRpm: 21020 },
+    CIM: { stallTorque: 2.42, stallAmps: 133, freeRpm: 5310 }
 };
 
 const GRAVITY = 9.81;
@@ -513,7 +514,7 @@ const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
 
 function isGearbox({ model, entry: { entry } }: Part): boolean {
     return (
-        (model.part ?? "").startsWith("blockPlanetaries/") ||
+        /^(blockPlanetaries|planetaries)\//.test(model.part ?? "") ||
         ("reduction" in entry && entry.reduction !== undefined)
     );
 }

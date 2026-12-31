@@ -17,6 +17,43 @@ export enum MaxCartridge
     RATIO_9
 }
 
+export enum SportRatio
+{
+    annotation { "Name" : "4:1" }
+    RATIO_4,
+    annotation { "Name" : "12:1" }
+    RATIO_12,
+    annotation { "Name" : "16:1" }
+    RATIO_16,
+    annotation { "Name" : "20:1" }
+    RATIO_20
+}
+
+export enum SportShaft
+{
+    annotation { "Name" : "1 in" }
+    IN_1,
+    annotation { "Name" : "2 in" }
+    IN_2,
+    annotation { "Name" : "3 in" }
+    IN_3
+}
+
+/** Each Sport Gearbox's ratio, stages and weight, without its motor. */
+export const SPORT_RATIOS = {
+    SportRatio.RATIO_4 : { "name" : "4:1", "code" : "004", "stages" : 1, "mass" : 0.2948 * kilogram },
+    SportRatio.RATIO_12 : { "name" : "12:1", "code" : "012", "stages" : 2, "mass" : 0.3992 * kilogram },
+    SportRatio.RATIO_16 : { "name" : "16:1", "code" : "016", "stages" : 2, "mass" : 0.3992 * kilogram },
+    SportRatio.RATIO_20 : { "name" : "20:1", "code" : "020", "stages" : 2, "mass" : 0.3992 * kilogram }
+};
+
+/** How far its shaft stands out, in inches. */
+export const SPORT_SHAFTS = { SportShaft.IN_1 : 1, SportShaft.IN_2 : 2, SportShaft.IN_3 : 3 };
+
+/** What each further inch of its shaft weighs. */
+export const SPORT_SHAFT_MASS = 0.0272 * kilogram;
+export const SPORT_PAGE = "https://andymark.com/products/sport-gearbox";
+
 /** Each cartridge's reduction, and its label's size and middle, from the middle of its side. */
 export const MAX_CARTRIDGES = {
     MaxCartridge.RATIO_2 : { "ratio" : 2, "label" : { "width" : 10.4 * millimeter, "height" : 7.7 * millimeter, "center" : vector(0, -0.34) * millimeter } },

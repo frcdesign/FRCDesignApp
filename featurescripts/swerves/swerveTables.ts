@@ -18,7 +18,8 @@ import { motorInputs, motorsOnCircle } from "../motors/lib/motorInputs.ts";
 import { LOGO } from "./lib/mk5nArt.ts";
 
 // The motors that bolt on: SDS's pinions for the MK4i fit a Falcon 500, Kraken X60 and NEO. For the MK5n, SDS supplies pinions for the Kraken X60, NEO Vortex and NEO on its drive, and the X44 on its steer
-const DRIVE_MOTORS = motorsOnCircle(2).filter((id) => id !== "NEO_1_0");
+// NEO V1.0s are no longer sold, and no module takes a CIM
+const DRIVE_MOTORS = motorsOnCircle(2).filter((id) => id !== "NEO_1_0" && id !== "CIM");
 const STEER_MOTORS = motorsOnCircle(1.375);
 
 export const STUDIOS = {

@@ -19,6 +19,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Drive powerpole board
     Steer motor:
         | Kraken X60
@@ -33,6 +34,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer powerpole board
     L plate:
         | Below frame
@@ -64,6 +66,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Drive powerpole board
     Steer motor:
         | Kraken X60
@@ -78,6 +81,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer powerpole board
     L plate:
         | Below frame
@@ -108,6 +112,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -121,6 +126,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     L plate:
         | Below frame
         | Below frame + TTB corner block
@@ -150,6 +156,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -163,6 +170,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
 
 Block MK5i
 ==========
@@ -268,6 +276,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -281,6 +290,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Encoder orientation: Straight | Diagonal
 
 Block Swerve X2S
@@ -303,6 +313,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -316,4 +327,5 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
     Mounting: Standard | Lower Support

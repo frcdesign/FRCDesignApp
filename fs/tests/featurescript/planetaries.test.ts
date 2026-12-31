@@ -52,3 +52,20 @@ it("is the MAX 90 Degree Gearbox, one part with its lettering, its output across
         [0, -254, 318]
     ]);
 }, 60_000);
+
+it.each([
+    ["RATIO_4", "NONE", "Sport Gearbox (4:1)", "am-3972_004_1_CN", 0.65, 58.3],
+    ["RATIO_16", "CIM", "Sport Gearbox (16:1)", "am-3972_016_1_CN", 0.88 + 2.8, 71],
+    ["RATIO_16", "KRAKEN_X60", "Sport Gearbox (16:1)", "am-3972_016_1_KX", 0.88 + 1.2 + 0.044, 71],
+    ["RATIO_16", "NEO", "Sport Gearbox (16:1)", "am-3972_016_1_CN", 0.88 + 0.425 / 0.45359, 71]
+])("is a Sport Gearbox %s with %s, as long as FRCDesignLib's", async (ratio, motor, name, partNumber, pounds, top) => {
+    const model = await make("planetaries", { ratio, shaftLength: "IN_1", motor, wiring: "POWERPOLE_BOARD" }, "sportGearbox");
+    const [part, ...others] = (metadata(model) as { parts: { name: string; partNumber: string; mass: number }[] }).parts;
+    expect(others).toEqual([]);
+    expect([part!.name, part!.partNumber]).toEqual([name, partNumber]);
+    expect(part!.mass / 0.45359237).toBeCloseTo(pounds, 1);
+    expect(model.solids.pieces(model.parts()[0]!.shape!.solid!)).toHaveLength(1);
+    expect(model.solids.bounds([model.parts()[0]!.shape!.solid!])[0][2] * 1000).toBeCloseTo(-35.19, 1);
+    const heights = model.mateConnectors().map(({ coordSystem }) => coordSystem![0][2] * 1000);
+    expect(heights.sort((a, b) => a - b).map((height) => Math.round(height))).toEqual([-35, -10, Math.round(top)]);
+}, 60_000);

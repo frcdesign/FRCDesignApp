@@ -4,6 +4,7 @@ import(path : "core/robotFeature.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "planetaries/maxPlanetary.fs", version : "");
 import(path : "planetaries/max90Gearbox.fs", version : "");
+export import(path : "planetaries/sportGearbox.fs", version : "");
 
 /**
  * FRCDesign's library planetaries, generated for FRCDesignApp: vendors' gearboxes in full detail, each in a Part Studio
@@ -60,4 +61,28 @@ export const max90Gearbox = defineFeature(function(context is Context, id is Id,
     }
     {
         buildMax90Gearbox(context, id);
+    });
+
+annotation { "Feature Type Name" : "Sport Gearbox",
+        "Feature Type Description" : "A Sport Gearbox in full detail." ~ CREDIT }
+export const sportGearbox = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Ratio", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.ratio is SportRatio;
+
+        annotation { "Name" : "Shaft length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.shaftLength is SportShaft;
+
+        annotation { "Name" : "Motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.motor is LibraryMotor;
+
+        if (definition.motor == LibraryMotor.KRAKEN_X60)
+        {
+            annotation { "Name" : "Wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.wiring is MotorWiring;
+        }
+    }
+    {
+        buildSportGearbox(context, id, definition);
     });

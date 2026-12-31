@@ -7,6 +7,12 @@
       "mateConnector": "mateConnector",
       "location": null
     },
+    "sportGearbox": {
+      "name": "Sportgearbox",
+      "feature": "sportGearbox",
+      "mateConnector": "mateConnector",
+      "location": null
+    },
     "max90Gearbox": {
       "name": "Max90gearbox",
       "feature": "max90Gearbox",

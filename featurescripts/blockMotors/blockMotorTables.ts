@@ -267,6 +267,23 @@ export const MOTORS: Record<string, Motor> = {
             // am-3775's drawing. The depth is assumed: its face's is thinner
             mountingHoles: [{ thread: "M4", circleDiameter: 29, angles: [0, 180], depth: 4 }]
         }
+    },
+    CIM: {
+        label: "CIM",
+        name: "CIM Motor",
+        vendor: ANDYMARK,
+        partNumber: "am-0255",
+        // AndyMark's
+        mass: 2.8 * POUND,
+        shape: {
+            frontDiameter: 64,
+            frontLength: 109.6,
+            back: { diameter: 30.08, length: 5 },
+            boss: { ...BOSS, height: 4 },
+            shaft: { diameter: 8, end: 35.6 },
+            // FRCDesignLib's CAD's
+            mountingHoles: [{ thread: "10_32", circleDiameter: 2 * INCH, angles: [0, 180], depth: 13.62 }]
+        }
     }
 };
 const IDS = Object.keys(MOTORS);

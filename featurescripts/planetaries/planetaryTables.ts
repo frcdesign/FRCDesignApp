@@ -27,6 +27,24 @@ const listOf = (enumeration: Enum) => enumeration.values.map((value) => new Opti
 /** What its input bolts to: any 2 in circle, the Kraken X44 through its own plate, and the NEO 550 by its two screws. */
 const MOTORS = ["NONE", ...motorsOnCircle(2), "KRAKEN_X44", "NEO_550"];
 
+const POUND = 0.45359237;
+/**
+ * The Sport Gearbox's ratios whose size is known, each with how AndyMark's part numbers write it. 16:1's weight is am-3754's,
+ * and 4:1's is less an add-on stage's.
+ */
+const SPORT = [
+    { id: "RATIO_4", name: "4:1", code: "004", stages: 1, mass: 0.65 * POUND },
+    { id: "RATIO_12", name: "12:1", code: "012", stages: 2, mass: 0.88 * POUND },
+    { id: "RATIO_16", name: "16:1", code: "016", stages: 2, mass: 0.88 * POUND },
+    { id: "RATIO_20", name: "20:1", code: "020", stages: 2, mass: 0.88 * POUND }
+];
+export const SportRatio = new Enum("SportRatio", SPORT.map(({ id }) => id), Object.fromEntries(SPORT.map(({ id, name }) => [id, name])));
+const SHAFTS = [1, 2, 3].map((length) => ({ id: `IN_${length}`, name: `${length} in`, length }));
+export const SportShaft = new Enum("SportShaft", SHAFTS.map(({ id }) => id), Object.fromEntries(SHAFTS.map(({ id, name }) => [id, name])));
+/** Those AndyMark's CIM, NEO and Kraken block takes that bolt on a 2 in circle. */
+const SPORT_MOTORS = ["NONE", "KRAKEN_X60", "NEO_2_0", "NEO", "CIM"];
+const SPORT_PAGE = "https://andymark.com/products/sport-gearbox";
+
 export const STUDIOS = {
     maxPlanetary: new ConfiguredStudio({
         name: "maxPlanetary",
@@ -50,6 +68,16 @@ export const STUDIOS = {
         tab: "MAXPlanetary",
         mateConnector: "mateConnector"
     }),
+    sportGearbox: new ConfiguredStudio({
+        name: "sportGearbox",
+        feature: "sportGearbox",
+        inputs: [
+            new Input({ id: "ratio", name: "Ratio", parameter: "ratio", enumName: SportRatio.name, options: listOf(SportRatio), default: "RATIO_16" }),
+            new Input({ id: "shaftLength", name: "Shaft length", parameter: "shaftLength", enumName: SportShaft.name, options: listOf(SportShaft), default: "IN_1" }),
+            ...motorInputs({ motor: ["motor", "Motor"], wiring: ["wiring", "Wiring"], options: SPORT_MOTORS })
+        ],
+        mateConnector: "mateConnector"
+    }),
     max90Gearbox: new ConfiguredStudio({ name: "max90Gearbox", feature: "max90Gearbox", inputs: [], mateConnector: "mateConnector" })
 };
 
@@ -60,6 +88,14 @@ const MAX_90_PAGE = "https://www.revrobotics.com/rev-21-2120/";
 
 export const CONTENTS = [
     MaxCartridge,
+    SportRatio,
+    SportShaft,
+    new Code(
+        "/** Each Sport Gearbox's ratio, stages and weight, without its motor. */\n" +
+            `export const SPORT_RATIOS = {\n${SPORT.map(({ id, name, code, stages, mass }) => `    ${SportRatio.get(id)} : { "name" : ${string(name)}, "code" : ${string(code)}, "stages" : ${stages}, "mass" : ${mass.toFixed(4)} * kilogram }`).join(",\n")}\n};`
+    ),
+    new Code(`/** How far its shaft stands out, in inches. */\nexport const SPORT_SHAFTS = { ${SHAFTS.map(({ id, length }) => `${SportShaft.get(id)} : ${length}`).join(", ")} };`),
+    new Code(`/** What each further inch of its shaft weighs. */\nexport const SPORT_SHAFT_MASS = 0.0272 * kilogram;\nexport const SPORT_PAGE = ${string(SPORT_PAGE)};`),
     new Code(
         "/** Each cartridge's reduction, and its label's size and middle, from the middle of its side. */\n" +
             `export const MAX_CARTRIDGES = {\n${LABELS.map(({ id, ratio, decal }) => `    ${MaxCartridge.get(id)} : { "ratio" : ${ratio}, "label" : ${decal.placement()} }`).join(",\n")}\n};`
