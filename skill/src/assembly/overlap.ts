@@ -12,7 +12,7 @@ import type { Mesh } from "./geometry.ts";
  * How far each part is shrunk before they're compared, in millimeters, so that parts which touch, press together or are
  * drawn as facets don't overlap.
  */
-const SHRINK = 0.1;
+export const SHRINK = 0.1;
 const SAME = 1e-6;
 /** Shorter than this, two triangles only graze each other. */
 const SHORTEST = 0.02;

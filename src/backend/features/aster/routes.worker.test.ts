@@ -1588,6 +1588,37 @@ describe("an AI agent", () => {
             expect(JSON.stringify(counted)).not.toContain("longer");
         });
 
+        it("has its person's tab look at a part of the newest version, for their team alone", async () => {
+            const { id, uploadKey } = await create();
+            await publish(uploadKey);
+            await connect("maker", "key");
+            await connect("outsider", "theirs");
+            const look = { robot: id, part: "Arm/Pivot Shaft" };
+            expect(await use("theirs", "look_at_part", look)).toMatchObject({
+                isError: true
+            });
+            expect(await db.select().from(designJobs)).toHaveLength(0);
+
+            const looking = use("key", "look_at_part", look);
+            const { request } = await work("maker", id, {
+                result: { touches: [] }
+            });
+            expect(request).toEqual({
+                kind: "near",
+                base: 1,
+                files: [],
+                part: "Arm/Pivot Shaft"
+            });
+            expect(JSON.parse((await looking).text)).toMatchObject({
+                result: { touches: [] }
+            });
+            const counted = loggedEvents().filter(
+                ({ type }) => type === EventType.ASTER_AGENT_PARTS
+            );
+            expect(counted).toMatchObject([{ userId: "maker", teamId: TEAM }]);
+            expect(JSON.stringify(counted)).not.toContain("Pivot");
+        });
+
         it("gives work to nobody's tab but its person's, and to one of theirs", async () => {
             const { id, uploadKey } = await create();
             await publish(uploadKey);

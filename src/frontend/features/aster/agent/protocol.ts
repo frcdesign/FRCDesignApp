@@ -20,7 +20,7 @@ export interface BaseVersion {
 export interface WorkRequest {
     robotId: string;
     request: JobRequest;
-    /** For a check or a publish. */
+    /** For what's done to a version's files. */
     base?: BaseVersion;
     libraryUrl: string;
     /** What its saved parts are good for: another build of the app makes them again. */

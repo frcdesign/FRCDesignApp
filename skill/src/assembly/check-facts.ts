@@ -126,7 +126,7 @@ export function factsOf(known: Known): object {
 }
 
 /** What a part does for what moves, whether it's the library's or its file says. */
-function roleIn(world: World): string | undefined {
+export function roleIn(world: World): string | undefined {
     const { part } = world;
     const acts = actsOf(part.entry)?.as;
     if (acts) return acts;
