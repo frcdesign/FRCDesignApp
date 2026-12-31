@@ -1,0 +1,190 @@
+{
+    "format": 1,
+    "name": "Stub Roller",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [-3.755, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "axle": {
+                    "at": [0, 0],
+                    "diameter": 0.201,
+                    "wall": 0.8
+                },
+                "bars": {
+                    "at": [
+                        [-1.1, -1.9],
+                        [1.1, -1.9]
+                    ],
+                    "diameter": 0.257,
+                    "wall": 0.35
+                }
+            },
+            "outline": {
+                "wall": 0.35
+            },
+            "corner": 0.25
+        },
+        "Right Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [3.505, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "axle": {
+                    "at": [0, 0],
+                    "diameter": 0.201,
+                    "wall": 0.8
+                },
+                "bars": {
+                    "at": [
+                        [-1.1, -1.9],
+                        [1.1, -1.9]
+                    ],
+                    "diameter": 0.257,
+                    "wall": 0.35
+                }
+            },
+            "outline": {
+                "wall": 0.35
+            },
+            "corner": 0.25
+        },
+        "Tube": {
+            "shape": "shaft",
+            "stock": "WCP-2094",
+            "length": 6,
+            "at": [-3.0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Left Hub", "Right Hub"]
+        },
+        "Left Hub": {
+            "partNumber": "WCP-2030",
+            "at": [-3.0, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Hub": {
+            "partNumber": "WCP-2030",
+            "at": [3.0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Stub Shaft": {
+            "partNumber": "WCP-1741",
+            "at": [-2.099, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Stub Shaft": {
+            "partNumber": "WCP-1741",
+            "at": [2.099, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2"
+            },
+            "at": [-3.755, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2"
+            },
+            "at": [3.755, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Crash Bars": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.201,
+            "boreDepth": 1,
+            "tap": "1/4-20",
+            "length": 7.01,
+            "material": "polycarbonate",
+            "on": "Left Plate.bars"
+        },
+        "Left Bar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Left Plate.bars.back"
+        },
+        "Right Bar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Plate.bars"
+        },
+        "Left Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Stub Shaft.bottom",
+            "flip": true,
+            "at": [0, 0, 0],
+            "fixedTo": ["Left Stub Shaft"]
+        },
+        "Right Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Stub Shaft.bottom",
+            "flip": true,
+            "at": [0, 0, 0],
+            "fixedTo": ["Right Stub Shaft"]
+        }
+    },
+    "accept": [
+        {
+            "check": "tool-access",
+            "parts": ["Left Nut", "Left Stub Shaft"],
+            "why": "The pocket in the stub shaft keeps the nut from turning"
+        },
+        {
+            "check": "tool-access",
+            "parts": ["Right Nut", "Right Stub Shaft"],
+            "why": "The pocket in the stub shaft keeps the nut from turning"
+        }
+    ]
+}

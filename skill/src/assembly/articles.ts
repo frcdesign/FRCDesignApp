@@ -11,6 +11,7 @@ import materials from "../../../articles/materials.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
+import shafts from "../../../articles/shafts.json" with { type: "json" };
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
@@ -23,8 +24,8 @@ export type ArticleId =
     | "citrus-2022"
     | "citrus-2023";
 
-/** Plates drawn for an article, to copy and to avoid. It's no robot, so no list has it. */
-export const LESSON_ID = "plate-lessons";
+/** Models drawn for an article, to copy and to avoid. They're no robots, so no list has them. */
+export const LESSON_IDS: readonly string[] = ["plate-lessons", "shaft-lessons"];
 
 /** `articles/ID.json`, or one published in the app since. */
 export interface Article {
@@ -91,6 +92,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     prints,
     fits,
     servicing,
+    shafts,
     materials,
     "chill-out-2025": subZero as Article,
     "2910-2025": spectre,
@@ -103,6 +105,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "arm-drive": "arm-pivot#ways",
     "arm-encoder": "arm-pivot#sensing",
     "bearing-fit": "fits#bearings",
+    "bearing-retention": "shafts#bearings",
     "chain-run": "arm-pivot#slack",
     "energy-chain": "servicing#wires",
     "hole-size": "fits#holes",
@@ -119,6 +122,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "print-gearbox": "prints#what",
     "print-teeth": "prints#shafts",
     "rope-length": "elevator#tension",
+    "shaft-slide": "shafts#ends",
     "shaft-strength": "arm-pivot#across",
     "sharp-corner": "manufacturing#plates",
     "small-pocket": "manufacturing#plates",

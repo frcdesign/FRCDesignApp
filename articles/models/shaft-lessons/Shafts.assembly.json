@@ -1,0 +1,27 @@
+{
+    "format": 1,
+    "name": "Shafts and bearings",
+    "units": "in",
+    "parts": {
+        "Clipped Shaft": {
+            "assembly": "Clipped Shaft.assembly.json",
+            "at": [0, 5, 0]
+        },
+        "Stub Roller": {
+            "assembly": "Stub Roller.assembly.json",
+            "at": [0, 0, 0]
+        },
+        "Held Bearing": {
+            "assembly": "Held Bearing.assembly.json",
+            "at": [0, 10, 0]
+        },
+        "Loose Bearing": {
+            "assembly": "Loose Bearing.assembly.json",
+            "at": [0, 14, 0]
+        },
+        "Missed Bearing": {
+            "assembly": "Missed Bearing.assembly.json",
+            "at": [0, 18, 0]
+        }
+    }
+}

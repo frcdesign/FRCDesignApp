@@ -1,0 +1,71 @@
+{
+    "format": 1,
+    "name": "Missed Bearing",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "screws": {
+                    "at": [
+                        [0.92, 0],
+                        [-0.92, 0]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "outline": [
+                [-1.25, -1.1],
+                [1.25, -1.1],
+                [1.25, 1.1],
+                [-1.25, 1.1]
+            ],
+            "corner": 0.3
+        },
+        "Bearing": {
+            "partNumber": "WCP-0783",
+            "at": [0.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "TTB-0068",
+            "length": 2,
+            "at": [-1.6, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Plate.screws",
+            "at": [0, 0, 0]
+        },
+        "Lock Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Plate.screws.back"
+        }
+    }
+}

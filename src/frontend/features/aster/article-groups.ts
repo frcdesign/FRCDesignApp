@@ -43,6 +43,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     prints: "making",
     servicing: "making",
     "shaft-retention": "structure",
+    shafts: "structure",
     "tube-joints": "structure",
     electronics: "electronics",
     sensing: "electronics",

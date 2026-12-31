@@ -1418,6 +1418,23 @@ describe("articles", () => {
         );
     });
 
+    it("can hide what's around a model drawn for one, which is on no robot", () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const { sections, ...rest } = ARTICLES.shafts!;
+        const rollers = sections.filter(({ id }) => id === "rollers");
+        const [{ examples }] = rollers;
+        const article = {
+            ...rest,
+            sections: [{ ...rollers[0], examples: examples!.slice(0, 1) }]
+        };
+        renderWithProviders(
+            <ArticlePage topic="shafts" article={article} />,
+            client()
+        );
+        screen.getByLabelText("Hide tube and hubs");
+        expect(screen.queryByText("View on robot")).toBeNull();
+    });
+
     it("are listed by what they're about, or by what's searched for", async () => {
         const hits = [
             {

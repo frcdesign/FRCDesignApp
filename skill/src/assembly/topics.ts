@@ -26,6 +26,7 @@ export const TOPIC_IDS = [
     "sensing",
     "servicing",
     "shaft-retention",
+    "shafts",
     "shooter",
     "tube-joints",
     "turret",

@@ -19,7 +19,7 @@ import {
     type ArticleExample,
     type ArticleLink,
     articlePath,
-    LESSON_ID,
+    LESSON_IDS,
     type ArticleSection
 } from "../../../../../skill/src/assembly/articles.ts";
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
@@ -327,6 +327,8 @@ function Example(props: ExampleProps): ReactNode {
         ...(thread ? [{ title: m.asterArticleThread(), url: thread }] : []),
         ...links
     ];
+    const robot =
+        shown && !LESSON_IDS.includes(shown.robot) ? shown : undefined;
     return (
         <Card>
             {shown && (
@@ -343,22 +345,24 @@ function Example(props: ExampleProps): ReactNode {
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
-                {shown && shown.robot !== LESSON_ID && (
+                {(robot || held) && (
                     <Group wrap="wrap">
-                        <Button
-                            variant="default"
-                            leftSection={<CubeIcon />}
-                            renderRoot={(others) => (
-                                <a
-                                    href={modelPath(shown.robot, shown)}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    {...others}
-                                />
-                            )}
-                        >
-                            {m.asterArticleViewOnRobot()}
-                        </Button>
+                        {robot && (
+                            <Button
+                                variant="default"
+                                leftSection={<CubeIcon />}
+                                renderRoot={(others) => (
+                                    <a
+                                        href={modelPath(robot.robot, robot)}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        {...others}
+                                    />
+                                )}
+                            >
+                                {m.asterArticleViewOnRobot()}
+                            </Button>
+                        )}
                         {held && (
                             <Checkbox
                                 label={m.asterArticleHide({ name: held.name })}

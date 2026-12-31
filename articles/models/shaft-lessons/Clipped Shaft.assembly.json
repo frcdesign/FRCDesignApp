@@ -1,0 +1,170 @@
+{
+    "format": 1,
+    "name": "Clipped Shaft",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [-1.0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [1.35, 0.9],
+                        [-1.35, 0.9],
+                        [0, -1.6]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "outline": {
+                "wall": 0.25
+            },
+            "corner": 0.25
+        },
+        "Right Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [0.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                },
+                "standoffs": {
+                    "at": [
+                        [1.35, 0.9],
+                        [-1.35, 0.9],
+                        [0, -1.6]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "outline": {
+                "wall": 0.25
+            },
+            "corner": 0.25
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "TTB-0068",
+            "length": 2.32,
+            "at": [-1.16, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "grooves": [
+                {
+                    "at": 0.104,
+                    "width": 0.046,
+                    "diameter": 0.396
+                },
+                {
+                    "at": 2.17,
+                    "width": 0.046,
+                    "diameter": 0.396
+                }
+            ]
+        },
+        "Left Bearing": {
+            "partNumber": "WCP-0783",
+            "at": [-0.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Bearing": {
+            "partNumber": "WCP-0783",
+            "at": [0.75, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Clip": {
+            "partNumber": "97431A340",
+            "at": [-1.0539999999999998, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Clip": {
+            "partNumber": "97431A340",
+            "at": [1.0539999999999998, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Gear": {
+            "partNumber": "WCP-0711",
+            "at": [0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Standoffs": {
+            "partNumber": "REV-21-2066",
+            "on": "Left Plate.standoffs"
+        },
+        "Left Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Plate.standoffs.back"
+        },
+        "Right Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Plate.standoffs"
+        },
+        "Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.58,
+            "length": 0.43,
+            "material": "PLA",
+            "color": "#4dd188",
+            "at": [-0.6799999999999999, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.58,
+            "length": 0.43,
+            "material": "PLA",
+            "color": "#4dd188",
+            "at": [0.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        }
+    },
+    "accept": [
+        {
+            "check": "shop",
+            "parts": ["Shaft"],
+            "why": "A clip's groove is cut on a lathe"
+        }
+    ]
+}
