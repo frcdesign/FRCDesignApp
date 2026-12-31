@@ -154,6 +154,23 @@
         }
       ]
     },
+    "vortexSoloAdapter": {
+      "name": "NEO Vortex Solo Adapter",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "NEO Vortex Solo Adapter",
+          "vendor": "REV",
+          "partNumber": "REV-11-2828",
+          "material": "ABS",
+          "mass": 0.095,
+          "url": "https://www.revrobotics.com/rev-11-2828/"
+        }
+      ]
+    },
     "talonFxs": {
       "name": "Talon FXS",
       "feature": "libraryElectronicDevice",
@@ -239,6 +256,57 @@
         }
       ]
     },
+    "powerDistributionPanel": {
+      "name": "Power Distribution Panel 2.0",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Power Distribution Panel 2.0 (PDP)",
+          "vendor": "CTRE",
+          "partNumber": "24-806880",
+          "material": "ABS",
+          "mass": 0.544310844,
+          "url": "https://store.ctr-electronics.com/products/pdp-2"
+        }
+      ]
+    },
+    "andyMarkPowerDistribution": {
+      "name": "AndyMark Power Distribution",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "AndyMark Power Distribution (AMPD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5754",
+          "material": "ABS",
+          "mass": 0.5669904625000001,
+          "url": "https://andymark.com/products/ampd-andymark-power-distribution"
+        }
+      ]
+    },
+    "candle": {
+      "name": "CANdle",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CANdle LED Driver",
+          "vendor": "CTRE",
+          "partNumber": "20-676876",
+          "material": "ABS",
+          "mass": 0.03,
+          "url": "https://store.ctr-electronics.com/products/candle"
+        }
+      ]
+    },
     "voltageRegulatorModule": {
       "name": "Voltage Regulator Module",
       "feature": "libraryElectronicDevice",
@@ -286,6 +354,22 @@
           "material": "FR-4",
           "mass": 0.046,
           "url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5.html"
+        }
+      ]
+    },
+    "orangePi5Case": {
+      "name": "Orange Pi 5 Case",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Orange Pi 5 in Redux's Case",
+          "vendor": "Redux",
+          "material": "ABS",
+          "mass": 0.12,
+          "url": "https://docs.reduxrobotics.com/zinc-v/"
         }
       ]
     },
@@ -797,6 +881,33 @@
       "beam": null
     },
     {
+      "device": "VORTEX_SOLO_ADAPTER",
+      "studio": "vortexSoloAdapter",
+      "vendor": "REV",
+      "partNumber": "REV-11-2828",
+      "role": null,
+      "terminals": [
+        {
+          "id": "motorA",
+          "name": "Motor phase A, red"
+        },
+        {
+          "id": "motorB",
+          "name": "Motor phase B, black"
+        },
+        {
+          "id": "motorC",
+          "name": "Motor phase C, white"
+        },
+        {
+          "id": "data",
+          "name": "Encoder cable"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
       "device": "TALON_FXS",
       "studio": "talonFxs",
       "vendor": "WCP",
@@ -972,6 +1083,168 @@
       "beam": null
     },
     {
+      "device": "POWER_DISTRIBUTION_PANEL_2",
+      "studio": "powerDistributionPanel",
+      "vendor": "CTRE",
+      "partNumber": "24-806880",
+      "role": "power-distribution",
+      "terminals": [
+        {
+          "id": "batteryPositive",
+          "name": "Battery +, from the main breaker"
+        },
+        {
+          "id": "batteryNegative",
+          "name": "Battery -, from the battery"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery +",
+          "from": [
+            -118,
+            -2.5,
+            19.3
+          ],
+          "to": [
+            -100.1,
+            17.5,
+            35.6
+          ]
+        },
+        {
+          "name": "battery -",
+          "from": [
+            -105,
+            50.7,
+            19.1
+          ],
+          "to": [
+            -87,
+            101.5,
+            35.6
+          ]
+        },
+        {
+          "name": "channels 12 to 23",
+          "from": [
+            -83.3,
+            53.4,
+            14
+          ],
+          "to": [
+            98.3,
+            91.5,
+            32
+          ]
+        },
+        {
+          "name": "channels 0 to 11",
+          "from": [
+            -83.3,
+            -91.5,
+            14
+          ],
+          "to": [
+            98.3,
+            -53.4,
+            32
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "ANDYMARK_POWER_DISTRIBUTION",
+      "studio": "andyMarkPowerDistribution",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-5754",
+      "role": "power-distribution",
+      "terminals": [
+        {
+          "id": "batteryPositive",
+          "name": "Battery +, from the main breaker"
+        },
+        {
+          "id": "batteryNegative",
+          "name": "Battery -, from the battery"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            -179.60000000000002,
+            -9.6,
+            12
+          ],
+          "to": [
+            -128.8,
+            12,
+            24
+          ]
+        },
+        {
+          "name": "outputs toward +Y",
+          "from": [
+            -88.9,
+            51.1,
+            13
+          ],
+          "to": [
+            91,
+            89.2,
+            26
+          ]
+        },
+        {
+          "name": "outputs toward -Y",
+          "from": [
+            -88.3,
+            -89.2,
+            13
+          ],
+          "to": [
+            91.6,
+            -51.1,
+            26
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "CANDLE",
+      "studio": "candle",
+      "vendor": "CTRE",
+      "partNumber": "20-676876",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +, red"
+        },
+        {
+          "id": "negative",
+          "name": "Power -, black"
+        },
+        {
+          "id": "canHigh",
+          "name": "CAN H, yellow"
+        },
+        {
+          "id": "canLow",
+          "name": "CAN L, green"
+        },
+        {
+          "id": "lights",
+          "name": "Wires to the lights"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
       "device": "VOLTAGE_REGULATOR_MODULE",
       "studio": "voltageRegulatorModule",
       "vendor": "CTRE",
@@ -1055,6 +1328,25 @@
       "device": "ORANGE_PI_5",
       "studio": "orangePi5",
       "vendor": "ORANGE_PI",
+      "partNumber": null,
+      "role": null,
+      "terminals": [
+        {
+          "id": "power",
+          "name": "USB-C power"
+        },
+        {
+          "id": "ethernet",
+          "name": "Ethernet"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "ORANGE_PI_5_CASE",
+      "studio": "orangePi5Case",
+      "vendor": "REDUX",
       "partNumber": null,
       "role": null,
       "terminals": [

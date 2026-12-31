@@ -44,16 +44,22 @@ export function cutNeoHoles(context is Context, id is Id, body is Query, centers
 /** Unites every piece under `id`, and marks the mounting holes at `centers`. */
 export function finishNeo(context is Context, id is Id, centers is array, thread is map, depth is number) returns Query
 {
+    return finishMotor(context, id, centers == [] ? [] : [{ "centers" : centers, "thread" : thread }], depth);
+}
+
+/** Unites every piece under `id`, and marks the mounting holes of each thread among `groups`. */
+export function finishMotor(context is Context, id is Id, groups is array, depth is number) returns Query
+{
     const body = qCreatedBy(id, EntityType.BODY)->qBodyType(BodyType.SOLID);
     opBoolean(context, id + "union", { "tools" : body, "operationType" : BooleanOperationType.UNION });
-    if (centers != [])
+    for (var i, group in groups)
     {
-        markHolesAt(context, id + "mountingHoles", body, mapArray(centers, center => {
+        markHolesAt(context, id + ("mountingHoles" ~ i), body, mapArray(group.centers, center => {
                             "start" : vector(center[0], center[1], 0) * millimeter,
                             "direction" : -Z_DIRECTION,
                             "length" : depth * millimeter,
                             "blind" : true
-                        }), thread);
+                        }), group.thread);
     }
     return body;
 }

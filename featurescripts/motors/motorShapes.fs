@@ -8,6 +8,7 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
 export const WIRE_YELLOW = color(0.95, 0.78, 0.1);
 export const WIRE_GREEN = color(0.1, 0.55, 0.25);
+export const WIRE_BLUE = color(0.1, 0.25, 0.8);
 
 /** Its wires along +X, each through its `center`, [y, z], `from` inside the motor `to` its cut end. */
 export function buildLeads(context is Context, id is Id, leads is array, from is number, to is number)

@@ -69,7 +69,14 @@ const TYPES = {
     ACTUATOR_140_MEDIUM: "140 mm stroke, 63:1",
     ACTUATOR_50_STRONG: "50 mm stroke, 150:1",
     ACTUATOR_100_STRONG: "100 mm stroke, 150:1",
-    ACTUATOR_140_STRONG: "140 mm stroke, 150:1"
+    ACTUATOR_140_STRONG: "140 mm stroke, 150:1",
+    AIR_CYLINDER_05: "1/2 in stroke",
+    AIR_CYLINDER_2: "2 in stroke",
+    AIR_CYLINDER_4: "4 in stroke",
+    AIR_CYLINDER_6: "6 in stroke",
+    AIR_CYLINDER_7: "7 in stroke",
+    AIR_TANK: "Air tank (574 mL)",
+    COMPRESSOR: "Viair 90C"
 };
 export type Type = keyof typeof TYPES;
 export const SmallPartType = new Enum("SmallPartType", Object.keys(TYPES), TYPES);
@@ -161,6 +168,16 @@ const actuator = (partNumber: string, stroke: keyof typeof ACTUATOR_MASSES, rati
     url: `https://wcproducts.com/products/${partNumber.toLowerCase()}`
 });
 
+const airCylinder = (suffix: string, stroke: string, inches: number): Part => ({
+    ...ZINC_STEEL,
+    vendor: "ANDYMARK",
+    name: `Double Acting Air Cylinder (3/4" Bore, ${stroke}" Stroke)`,
+    builder: `buildAirCylinder${suffix}`,
+    mass: 98 + 24 * inches, // TODO: weigh one: estimated from its volume
+    partNumber: `am-2034_${suffix}`,
+    url: "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths"
+});
+
 export const PARTS: Record<Type, Part> = {
     HIGH_TORQUE_1_TURN_FEEDBACK: programmableServo("am-4954a", "High Torque, 1 Turn, Analog Feedback"),
     HIGH_TORQUE_5_TURN_FEEDBACK: programmableServo("am-5216a", "High Torque, 5 Turns, Analog Feedback"),
@@ -228,7 +245,30 @@ export const PARTS: Record<Type, Part> = {
     ACTUATOR_140_MEDIUM: actuator("WCP-0412", 140, "63:1"),
     ACTUATOR_50_STRONG: actuator("WCP-0413", 50, "150:1"),
     ACTUATOR_100_STRONG: actuator("WCP-0414", 100, "150:1"),
-    ACTUATOR_140_STRONG: actuator("WCP-0415", 140, "150:1")
+    ACTUATOR_140_STRONG: actuator("WCP-0415", 140, "150:1"),
+    AIR_CYLINDER_05: airCylinder("05", "1/2", 0.5),
+    AIR_CYLINDER_2: airCylinder("2", "2", 2),
+    AIR_CYLINDER_4: airCylinder("4", "4", 4),
+    AIR_CYLINDER_6: airCylinder("6", "6", 6),
+    AIR_CYLINDER_7: airCylinder("7", "7", 7),
+    AIR_TANK: {
+        vendor: "ANDYMARK",
+        name: "574 mL Air Reservoir",
+        builder: "buildAirTank",
+        material: "NYLON", // TODO: assumed
+        color: "BLACK",
+        partNumber: "am-2649",
+        url: "https://andymark.com/products/574-ml-air-reservoir-with-push-connect-fittings"
+    },
+    COMPRESSOR: {
+        ...ZINC_STEEL,
+        vendor: "ANDYMARK",
+        name: "Viair 90C Air Compressor",
+        builder: "buildCompressor",
+        mass: 38.4 * OUNCE,
+        partNumber: "am-2005",
+        url: "https://andymark.com/products/viair-90c-air-compressor"
+    }
 };
 
 /** (vendor, type) */

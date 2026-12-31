@@ -17,6 +17,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
         | None
     Drive wiring: Powerpole board | Ring terminals
     Steer motor:
@@ -30,6 +32,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
         | None
     Steer wiring: Powerpole board | Ring terminals
     L plate:
@@ -60,6 +64,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
         | None
     Drive wiring: Powerpole board | Ring terminals
     Steer motor:
@@ -73,6 +79,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
         | None
     Steer wiring: Powerpole board | Ring terminals
     L plate:

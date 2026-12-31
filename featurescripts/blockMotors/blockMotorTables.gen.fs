@@ -25,7 +25,11 @@ export enum BlockMotorType
     annotation { "Name" : "NEO V1.0" }
     NEO_1_0,
     annotation { "Name" : "NEO 550" }
-    NEO_550
+    NEO_550,
+    annotation { "Name" : "Minion" }
+    MINION,
+    annotation { "Name" : "775 RedLine" }
+    RS_775
 }
 
 /** Each motor's properties and dimensions: its mounting face's center is the origin, its shaft up. */
@@ -201,6 +205,37 @@ export const BLOCK_MOTORS = {
         "shaftDiameter" : 3.2 * millimeter,
         "shaftEnd" : 11.5 * millimeter,
         "mountingHoles" : [{ "spec" : TAPPED_HOLE_M3, "radius" : 12.5 * millimeter, "angles" : [0 * degree, 90 * degree, 180 * degree, 270 * degree], "depth" : 4.75 * millimeter }]
+    },
+    BlockMotorType.MINION : {
+        "name" : "Minion Brushless Motor",
+        "vendor" : "CTR Electronics",
+        "partNumber" : "24-777378",
+        "url" : "https://store.ctr-electronics.com/products/minion-brushless-motor",
+        "mass" : 0.2948 * kilogram,
+        "frontDiameter" : 38 * millimeter,
+        "frontLength" : 49.5 * millimeter,
+        "bossDiameter" : 18.8 * millimeter,
+        "bossHeight" : 2 * millimeter,
+        "shaftDiameter" : 8 * millimeter,
+        "shaftEnd" : 23 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 12.7 * millimeter, "angles" : [60 * degree, 120 * degree, 180 * degree, 240 * degree, 300 * degree], "depth" : 5.5 * millimeter }, { "spec" : TAPPED_HOLE_M3, "radius" : 12.5 * millimeter, "angles" : [90 * degree, 270 * degree], "depth" : 5.5 * millimeter }, { "spec" : TAPPED_HOLE_M4, "radius" : 14.5 * millimeter, "angles" : [143.5 * degree, 323.5 * degree], "depth" : 5.5 * millimeter }]
+    },
+    BlockMotorType.RS_775 : {
+        "name" : "775 RedLine Motor",
+        "vendor" : "AndyMark",
+        "partNumber" : "am-3775a",
+        "url" : "https://andymark.com/products/andymark-775-redline-motor",
+        "mass" : 0.3656 * kilogram,
+        "frontDiameter" : 44.44 * millimeter,
+        "frontLength" : 65.5 * millimeter,
+        "backDiameter" : 17.5 * millimeter,
+        "backEndDiameter" : 17.5 * millimeter,
+        "backLength" : 4.58 * millimeter,
+        "bossDiameter" : 17.44 * millimeter,
+        "bossHeight" : 4.5 * millimeter,
+        "shaftDiameter" : 5 * millimeter,
+        "shaftEnd" : 12.8 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_M4, "radius" : 14.5 * millimeter, "angles" : [0 * degree, 180 * degree], "depth" : 4 * millimeter }]
     }
 };
 
