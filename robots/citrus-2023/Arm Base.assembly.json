@@ -29,6 +29,31 @@
         "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
         "vendor": "West Coast Products",
         "partNumber": "WCP-0973"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 12,
+        "chain": "#35"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
       }
     },
     "Left 30t Gear": {
@@ -78,10 +103,6 @@
         1,
         3.03e-06
       ]
-    },
-    "Left Arm Chain": {
-      "step": "step/Chain Mockup.step",
-      "color": "#8c9199"
     },
     "Left Hex Standoff": {
       "step": "step/1678-23-P-0228.step",
@@ -667,6 +688,31 @@
         "name": "12t Aluminum Double Hub Sprocket (#35 Chain, 1/2\" Hex Bore)",
         "vendor": "West Coast Products",
         "partNumber": "WCP-0973"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 12,
+        "chain": "#35"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
       }
     },
     "Right 30t Gear": {
@@ -715,15 +761,6 @@
         0,
         3.03e-06,
         -1
-      ]
-    },
-    "Right Arm Chain": {
-      "step": "step/Chain Mockup.step",
-      "color": "#8c9199",
-      "at": [
-        11.419,
-        0,
-        0
       ]
     },
     "Right Hex Standoff": {
@@ -1268,7 +1305,6 @@
       "Left 12t Sprocket",
       "Left 30t Gear",
       "Left 64t Gear",
-      "Left Arm Chain",
       "Left Hex Standoff",
       "Left Inner Gearbox Plate",
       "Left MAXPlanetary Coupler",
@@ -1306,7 +1342,6 @@
       "Right 12t Sprocket",
       "Right 30t Gear",
       "Right 64t Gear",
-      "Right Arm Chain",
       "Right Hex Standoff",
       "Right Inner Gearbox Plate",
       "Right MAXPlanetary Coupler",

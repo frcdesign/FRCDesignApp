@@ -1316,19 +1316,6 @@
         "vendor": "Any"
       }
     },
-    "Front Star Wheel Belt 2": {
-      "step": "step/120t HTD 5mm.step",
-      "color": "#212124",
-      "at": [
-        -0.64917,
-        0.00017,
-        0.02031
-      ],
-      "buy": {
-        "name": "120T 5mm HTD Belt, 15 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Front Star Wheel Shaft": {
       "step": "step/1678-22-P-0803.step",
       "color": "#adb3ba"
@@ -3704,7 +3691,8 @@
       "Thunderhex Bearing 7",
       "Thunderhex Bearing 8",
       "Thunderhex Bearing 9",
-      "Thunderhex Bearing 10"
+      "Thunderhex Bearing 10",
+      "Upper Flywheel Belt"
     ],
     "Flywheel Drive": [
       "9t Pinion",
@@ -3931,5 +3919,33 @@
       "Radio Panel",
       "Upper Controller Standoff"
     ]
+  },
+  "runs": {
+    "Upper Flywheel Belt": {
+      "type": "belt",
+      "around": [
+        "Hood/18t Pulley",
+        "18t Pulley 2"
+      ],
+      "buy": {
+        "name": "130T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 130
+    },
+    "Front Star Wheel Belt 2": {
+      "type": "belt",
+      "around": [
+        "18t Pulley 3",
+        "18t Pulley 4"
+      ],
+      "buy": {
+        "name": "120T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.5906,
+      "teeth": 120
+    }
   }
 }

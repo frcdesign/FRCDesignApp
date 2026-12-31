@@ -576,25 +576,6 @@
         -0.99026807
       ]
     },
-    "Wrist Chain": {
-      "step": "step/Wrist Chain.step",
-      "color": "#8c9199",
-      "at": [
-        -0.073,
-        -12.77354,
-        -14.18624
-      ],
-      "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
     "Left String Disc": {
       "step": "step/1678-23-P-0239.step",
       "color": "#adb3ba",
@@ -1667,8 +1648,7 @@
       "Idler Standoff",
       "Round Bearing",
       "Round Bearing 2",
-      "Thin Spacer",
-      "Wrist Chain"
+      "Thin Spacer"
     ],
     "String": [
       "Left String Disc",

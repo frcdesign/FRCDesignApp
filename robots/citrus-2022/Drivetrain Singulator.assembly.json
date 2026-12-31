@@ -287,6 +287,29 @@
         "name": "4 in Omni Wheel",
         "vendor": "VEXpro",
         "partNumber": "217-6194"
+      },
+      "acts": {
+        "as": "wheel",
+        "axis": "axis"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
       }
     },
     "Long Standoff": {
@@ -487,14 +510,6 @@
         0
       ]
     },
-    "Omni Chain": {
-      "step": "step/#25 Chain.step",
-      "color": "#8c9199",
-      "buy": {
-        "name": "#25 Chain",
-        "vendor": "Any"
-      }
-    },
     "Omni Motor Belt": {
       "step": "step/Belt.step",
       "color": "#212124",
@@ -607,6 +622,29 @@
         "name": "4 in Omni Wheel",
         "vendor": "VEXpro",
         "partNumber": "217-6194"
+      },
+      "acts": {
+        "as": "wheel",
+        "axis": "axis"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
       }
     },
     "Spacer": {
@@ -1144,5 +1182,18 @@
       "Upper Standoff 3",
       "Upper Standoff 4"
     ]
+  },
+  "runs": {
+    "Omni Chain": {
+      "type": "chain",
+      "around": [
+        "Left 16t Sprocket",
+        "Right 16t Sprocket"
+      ],
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
+    }
   }
 }

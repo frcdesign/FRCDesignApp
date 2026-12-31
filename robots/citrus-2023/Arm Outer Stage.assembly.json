@@ -450,6 +450,31 @@
         "name": "54t Bearing Bore Plate Sprocket (#35 Chain)",
         "vendor": "VEXpro",
         "partNumber": "217-2645"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 54,
+        "chain": "#35"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.7095,
+            9.239598,
+            10
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
       }
     },
     "Left Pivot Axle": {
@@ -540,6 +565,31 @@
         "name": "54t Bearing Bore Plate Sprocket (#35 Chain)",
         "vendor": "VEXpro",
         "partNumber": "217-2645"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 54,
+        "chain": "#35"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.7095,
+            9.239598,
+            10
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
       }
     },
     "Right Pivot Axle": {
