@@ -612,7 +612,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "48t Plate Sprocket (#25 Chain)",
+        "vendor": "VEXpro",
+        "partNumber": "217-2634"
+      }
     },
     "Left Wrist Plate": {
       "step": "step/1678-23-P-1009.step",
@@ -745,7 +750,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub Spacer, 1.125 in Bore, 1/2 in Wide",
+        "vendor": "VEXpro",
+        "partNumber": "217-2591"
+      }
     },
     "Upper Neck Gusset": {
       "step": "step/1678-23-P-1002.step",

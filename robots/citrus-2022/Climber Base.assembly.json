@@ -14,7 +14,13 @@
         7.125,
         -1.375,
         2.75
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Left Pivot Spacer": {
       "step": "step/1678-22-P-0630.step",
@@ -94,7 +100,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Right Pivot Spacer": {
       "step": "step/1678-22-P-0630.step",
@@ -171,6 +183,12 @@
             -3.7
           ]
         }
+      },
+      "buy": {
+        "name": "Gas Spring",
+        "vendor": "McMaster-Carr",
+        "partNumber": "4138T525",
+        "url": "https://www.mcmaster.com/4138T525"
       }
     },
     "Left Gas Spring Rod": {
@@ -242,6 +260,12 @@
             -3.7
           ]
         }
+      },
+      "buy": {
+        "name": "Gas Spring",
+        "vendor": "McMaster-Carr",
+        "partNumber": "4138T525",
+        "url": "https://www.mcmaster.com/4138T525"
       }
     },
     "Right Gas Spring Rod": {

@@ -8,6 +8,7 @@ import {
     sub,
     type Vec3
 } from "../../../../skill/src/assembly/frames.ts";
+import { join, type Joined } from "./joined-triangles";
 import { circleOf, edgeOf, nearestPiece } from "./measure";
 
 /** What a part is drawn with, in its own axes and meters. */
@@ -24,13 +25,11 @@ export interface FoundGeometry {
     /** Two points to a piece, for an edge. */
     lines?: number[];
     /** Three points to a triangle, for a face. */
-    triangles?: number[];
+    triangles?: Float32Array<ArrayBuffer>;
 }
 
 /** How far a change can move something for it still to be taken as the same, in meters. */
 const SAME_WITHIN = 0.015;
-/** Points this close are one, in meters. */
-const WELD = 1e-5;
 /** The least a face's next triangle can point the same way, as a cosine: a coarse curve's do. */
 const SMOOTH = Math.cos(Math.PI / 6);
 /** Measuring takes a hexagon as round, for its shaft's middle, but someone tagging one means a side. */
@@ -108,19 +107,15 @@ function fromCircle({
 
 function faceFrom(
     point: Vec3,
-    { triangles, edges }: Drawn,
+    drawn: Drawn,
     normal?: Vec3,
     reach = Infinity
 ): FoundGeometry | undefined {
-    const count = triangles.length / 9;
-    const corners = (i: number): [Vec3, Vec3, Vec3] => [
-        pointIn(triangles, i * 9),
-        pointIn(triangles, i * 9 + 3),
-        pointIn(triangles, i * 9 + 6)
-    ];
+    const { triangles } = drawn;
     let nearest: { i: number; away: number; at: Vec3 } | undefined;
-    for (let i = 0; i < count; i++) {
-        const triangle = corners(i);
+    for (let i = 0; i < triangles.length / 9; i++) {
+        if (isBeyond(triangles, i * 9, point, nearest?.away ?? reach)) continue;
+        const triangle = cornersOf(triangles, i);
         if (normal && dot(facing(triangle), normal) < SAME_WAY) continue;
         const at = closestOn(point, triangle);
         const away = apart(point, at);
@@ -128,68 +123,87 @@ function faceFrom(
         nearest = { i, away, at };
     }
     if (!nearest) return undefined;
-
-    // The part's drawn edges are where one face ends and the next begins
-    const weld = welder();
-    const sideOf = (a: number, b: number) =>
-        a < b ? `${a} ${b}` : `${b} ${a}`;
-    const ends = new Set<string>();
-    for (let i = 0; i + 5 < edges.length; i += 6) {
-        ends.add(sideOf(weld(pointIn(edges, i)), weld(pointIn(edges, i + 3))));
-    }
-    const sides = Array.from({ length: count }, (_, i) => {
-        const [a, b, c] = corners(i).map(weld);
-        return [sideOf(a, b), sideOf(b, c), sideOf(c, a)];
-    });
-    const beside = new Map<string, number[]>();
-    sides.forEach((three, i) => {
-        for (const side of three) {
-            if (ends.has(side)) continue;
-            const sharing = beside.get(side);
-            if (sharing) sharing.push(i);
-            else beside.set(side, [i]);
-        }
-    });
-    const face = new Set([nearest.i]);
-    for (const i of face) {
-        const way = facing(corners(i));
-        for (const side of sides[i]) {
-            for (const next of beside.get(side) ?? []) {
-                if (dot(facing(corners(next)), way) > SMOOTH) face.add(next);
-            }
-        }
-    }
     return {
         tag: {
             kind: "face",
             at: nearest.at,
-            normal: facing(corners(nearest.i))
+            normal: facing(cornersOf(triangles, nearest.i))
         },
-        triangles: [...face].flatMap((i) => corners(i).flat())
+        triangles: faceOf(nearest.i, drawn)
     };
 }
 
-/** Numbers points, the same for those that are as good as one. */
-function welder(): (point: Vec3) => number {
-    const cells = new Map<string, { point: Vec3; id: number }[]>();
-    let count = 0;
-    return (point) => {
-        const [x, y, z] = point.map((each) => Math.floor(each / WELD / 2));
-        for (const dx of [0, -1, 1]) {
-            for (const dy of [0, -1, 1]) {
-                for (const dz of [0, -1, 1]) {
-                    const same = cells
-                        .get(`${x + dx} ${y + dy} ${z + dz}`)
-                        ?.find((each) => apart(each.point, point) < WELD);
-                    if (same) return same.id;
-                }
+function cornersOf(triangles: Float32Array, i: number): [Vec3, Vec3, Vec3] {
+    return [
+        pointIn(triangles, i * 9),
+        pointIn(triangles, i * 9 + 3),
+        pointIn(triangles, i * 9 + 6)
+    ];
+}
+
+/** Whether a triangle is further than `reach` from a point along any axis. */
+function isBeyond(
+    triangles: Float32Array,
+    i: number,
+    point: Vec3,
+    reach: number
+): boolean {
+    for (let axis = 0; axis < 3; axis++) {
+        const a = triangles[i + axis] - point[axis];
+        const b = triangles[i + 3 + axis] - point[axis];
+        const c = triangles[i + 6 + axis] - point[axis];
+        if (a > reach && b > reach && c > reach) return true;
+        if (a < -reach && b < -reach && c < -reach) return true;
+    }
+    return false;
+}
+
+/** Kept with what it's of, since it's slow to work out for a detailed part. */
+const knownOf = new WeakMap<
+    Drawn,
+    { joined: Joined; faces: Map<number, Float32Array<ArrayBuffer>> }
+>();
+
+/** The face a triangle is part of. */
+function faceOf(first: number, drawn: Drawn): Float32Array<ArrayBuffer> {
+    let known = knownOf.get(drawn);
+    if (!known) {
+        const joined = join(drawn.triangles, drawn.edges);
+        known = { joined, faces: new Map() };
+        knownOf.set(drawn, known);
+    }
+    const already = known.faces.get(first);
+    if (already) return already;
+    const all = smoothWith(first, drawn.triangles, known.joined);
+    const face = new Float32Array(all.size * 9);
+    let at = 0;
+    for (const i of all) {
+        face.set(drawn.triangles.subarray(i * 9, i * 9 + 9), at);
+        at += 9;
+    }
+    for (const i of all) known.faces.set(i, face);
+    return face;
+}
+
+/** The triangles joined to one without a corner or a drawn edge between. */
+function smoothWith(
+    first: number,
+    triangles: Float32Array,
+    { beside, isEdge }: Joined
+): Set<number> {
+    const face = new Set([first]);
+    for (const i of face) {
+        const way = facing(cornersOf(triangles, i));
+        for (let side = 0; side < 3; side++) {
+            if (isEdge(i, side)) continue;
+            for (const next of beside(i, side)) {
+                if (face.has(next)) continue;
+                const nextWay = facing(cornersOf(triangles, next));
+                if (dot(nextWay, way) > SMOOTH) face.add(next);
             }
         }
-        const key = `${x} ${y} ${z}`;
-        const added = { point, id: count++ };
-        cells.set(key, [...(cells.get(key) ?? []), added]);
-        return added.id;
-    };
+    }
+    return face;
 }
 
 function facing([a, b, c]: [Vec3, Vec3, Vec3]): Vec3 {

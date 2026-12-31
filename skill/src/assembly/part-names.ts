@@ -82,9 +82,10 @@ export function boughtBy(name: string): Bought | undefined {
     const plain = name
         .replace(/(_\d{1,2}|-\d)$/, "")
         .replace(/(?<![a-z])Rev ?\d+(?![a-z0-9])/gi, "")
-        .replace(known?.partNumber ?? "", "")
-        .replace(known?.partNumber ?? "", "")
-        .replace(/\(\s*\)/g, "")
+        .replaceAll(known?.partNumber ?? "\0", "\0")
+        // With what's left of a longer number, or a copy's
+        .replace(/\0-\d{1,3}\b|\(\0\)(\s+\d+$)?|\0/g, " ")
+        .replace(/\s+/g, " ")
         .replace(/[\s,_-]+$|^[\s,_-]+/g, "")
         .trim();
     const named = /[a-z]{3}/i.test(plain) ? plain : name;

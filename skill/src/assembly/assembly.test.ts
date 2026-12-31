@@ -8413,7 +8413,7 @@ describe("a STEP file of a whole assembly", () => {
         const names = [
             "Socket button head cap screw #10-32 x 0.5",
             "Button Head Cap Screw, 10-32, Drivetrain",
-            "Gas Spring, 4138T525_1",
+            "Gas Spring (4138T525) 4",
             "Odd Thing",
             ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `25-01-0${n} Screw`)
         ];

@@ -113,42 +113,56 @@
       ]
     },
     "Latch Bushing": {
-      "step": "step/3-8 ID 1-2 OD 1-4 Long Bushing.step",
-      "color": "#a9824c",
-      "at": [
-        -2.8475,
-        -0.44,
-        33.23119
-      ],
-      "zAxis": [
-        0.29410406,
-        0,
-        0.9557734
-      ],
-      "xAxis": [
-        0.9557734,
-        0,
-        -0.29410406
-      ]
+        "part": "bushings/bushing",
+        "choices": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "BRONZE",
+            "dimensions": "OD_0_5_X_0_25"
+        },
+        "at": [
+            -2.847349,
+            -0.3775,
+            33.231433
+        ],
+        "zAxis": [
+            0,
+            -1,
+            0
+        ],
+        "xAxis": [
+            -0.879608365,
+            0,
+            0.475698564
+        ]
     },
     "Latch Bushing 2": {
-      "step": "step/3-8 ID 1-2 OD 1-4 Long Bushing.step",
-      "color": "#a9824c",
-      "at": [
-        -2.8475,
-        0.435,
-        33.23119
-      ],
-      "zAxis": [
-        -0.29410406,
-        0,
-        -0.9557734
-      ],
-      "xAxis": [
-        0.9557734,
-        0,
-        -0.29410406
-      ]
+        "part": "bushings/bushing",
+        "choices": {
+            "vendor": "GENERIC",
+            "type": "FLANGED",
+            "bore": "ROUND",
+            "size": "IN_3_8",
+            "material": "BRONZE",
+            "dimensions": "OD_0_5_X_0_25"
+        },
+        "at": [
+            -2.847512,
+            0.3725,
+            33.230904
+        ],
+        "zAxis": [
+            0,
+            1,
+            0
+        ],
+        "xAxis": [
+            -0.994875772,
+            0,
+            0.101104887
+        ]
     },
     "Latch Plate": {
       "step": "step/1678-22-P-0617.step",

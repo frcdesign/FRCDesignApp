@@ -320,7 +320,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Inner Roller Shaft": {
       "step": "step/1678-22-P-1003.step",
@@ -443,7 +448,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 2": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -462,7 +472,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 3": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -481,7 +496,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 4": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -500,7 +520,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 5": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -519,7 +544,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 6": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -538,7 +568,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 7": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -557,7 +592,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 8": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -576,7 +616,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 9": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -595,7 +640,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 10": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -614,7 +664,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 11": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -633,7 +688,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 12": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -652,7 +712,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 13": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -671,7 +736,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 14": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -690,7 +760,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 15": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -709,7 +784,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 16": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -728,7 +808,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 17": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -747,7 +832,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 18": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -766,7 +856,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 19": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -785,7 +880,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 20": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -804,7 +904,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 21": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -823,7 +928,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 22": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -842,7 +952,12 @@
         0,
         -0.72548333,
         -0.68823974
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Washer 5": {
       "step": "step/Washer.step",
@@ -1355,7 +1470,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Hex Insert 3": {
       "step": "step/217-8161-001 Rev2.step",
@@ -1374,7 +1494,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Middle Roller Shaft": {
       "step": "step/1678-22-P-1018.step",
@@ -1982,7 +2107,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Hex Insert 5": {
       "step": "step/217-8161-001 Rev2.step",
@@ -2001,7 +2131,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Hex Insert",
+        "vendor": "VEXpro",
+        "partNumber": "217-8161-001"
+      }
     },
     "Left Small Bearing": {
       "part": "bearings/bearing",
@@ -2107,7 +2242,11 @@
         0,
         16.94,
         -15.55
-      ]
+      ],
+      "buy": {
+        "name": "5mm HTD Belt",
+        "vendor": "Any"
+      }
     },
     "Left Outer Belt": {
       "step": "step/Outer Belt.step",
