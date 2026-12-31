@@ -12,7 +12,8 @@ const DOC_DIRS = [
     "docs",
     "docs/architecture",
     "docs/strings",
-    "docs/featurescripts"
+    "docs/featurescripts",
+    "skill/plugin/frcdesign/skills/frc-parts/references"
 ];
 const ROOT_FILES = ["AGENTS.md", "README.md", "fs/AGENTS.md", "fs/README.md"];
 const CHECKED_ROOTS = [

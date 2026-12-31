@@ -22,6 +22,12 @@ Dialog
         | CANnect V2 Direct
         | CANnect V2 Inject
         | Voltage Regulator Module (VRM)
+        | Pneumatic Hub (PH)
+        | Orange Pi 5
+        | Zinc-V Step-Down Regulator
+        | MitoCANdria
+        | Brainboxes SW-005 Network Switch
+        | TP-Link TL-SF1005D Network Switch
         | Limelight 4 Camera
         | Limelight 3G Camera
         | Limelight 3 Camera
@@ -47,3 +53,4 @@ Dialog
         | Encoder Magnet (6 mm OD x 2.5 mm)
         | Encoder Ring Magnet (1/2 in OD x 1/8 in ID)
         | OV9281 USB Camera (38 mm Square)
+        | ThriftyCam (80 Degree Lens)

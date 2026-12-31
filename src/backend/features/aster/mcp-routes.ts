@@ -3,6 +3,8 @@ import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import ASSEMBLIES from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/assemblies.md?raw";
 import CHECKS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/checks.md?raw";
+import COMMENTS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/comments.md?raw";
+import PUBLISHING from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/publishing.md?raw";
 import { type GuideId, GUIDES } from "../../../../skill/src/assembly/guides.ts";
 import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
@@ -58,9 +60,14 @@ const fileChange: z.ZodType<FileChange, FileChange> = z.object({
     isDeleted: z.boolean().optional()
 });
 
+const MANUAL = {
+    assemblies: ASSEMBLIES,
+    checks: CHECKS,
+    comments: COMMENTS,
+    publishing: PUBLISHING
+};
 const guideTopic = z.enum([
-    "assemblies",
-    "checks",
+    ...(Object.keys(MANUAL) as (keyof typeof MANUAL)[]),
     ...(Object.keys(GUIDES) as GuideId[])
 ]);
 
@@ -74,16 +81,14 @@ const TOOLS = {
     }),
     guide: mcpTool({
         description:
-            "How to write a robot's files (assemblies), a team's own checks (checks), or advice on one subject.",
+            "How to write a robot's files (assemblies) or a team's own checks (checks), answer comments (comments), make versions and proposals (publishing), or advice on one subject.",
         input: z.object({ topic: guideTopic }),
         isReadOnly: true,
         run: (_, { topic }) =>
             Promise.resolve(
-                topic === "assemblies"
-                    ? ASSEMBLIES
-                    : topic === "checks"
-                      ? CHECKS
-                      : GUIDES[topic]
+                topic in MANUAL
+                    ? MANUAL[topic as keyof typeof MANUAL]
+                    : GUIDES[topic as GuideId]
             )
     }),
     read_robot: mcpTool({

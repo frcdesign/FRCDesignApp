@@ -1,11 +1,18 @@
+import { actsAs, axisOf, boundsOnAxis } from "./acts.ts";
 import type { Units } from "./file.ts";
 import { add, dot, norm, scale, sub, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import type { Assembly, Part } from "./load.ts";
-import { type Mover, sizeOfAmount } from "./motion.ts";
+import { type Mover, type Position, sizeOfAmount } from "./motion.ts";
 import { isDrive, isMotor, motorNamed, SHAFT } from "./motors.ts";
 import { gearOf, isWheel, partsNamed } from "./names.ts";
 import { labelOf } from "./report.ts";
+import {
+    energyOf,
+    isForceKnown,
+    type Spring,
+    springsMoved
+} from "./springs.ts";
 import { teethOf } from "./runs.ts";
 import { isShaft, turnedBy } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
@@ -18,11 +25,13 @@ import {
     type World
 } from "./world.ts";
 
-interface MotorSpec {
-    /** At 12 V, in newton meters, amps and turns a minute. */
-    stallTorque: number;
-    stallAmps: number;
-    freeRpm: number;
+/** At 12 V, in newton meters, amps and turns a minute. A team's own can be missing any. */
+export interface MotorSpec {
+    stallTorque?: number;
+    stallAmps?: number;
+    freeRpm?: number;
+    /** Whether it stays where it is without power. */
+    holdsStill?: boolean;
 }
 
 /** By the library's names for them, from WPILib's DCMotor, REV's page for the NEO 2.0 and The Thrifty Bot's for the Pulsar. */
@@ -51,8 +60,25 @@ const NEARLY_MESHED = 1;
 /** How many places along its travel to weigh something that moves at. */
 const PLACES = 16;
 
+/** What a motor gives, from the library's name for it or what its file says. */
+export function specOf(part: Part): MotorSpec | undefined {
+    const acts = actsAs(part, "motor");
+    if (!acts) return MOTORS[motorNamed(part) ?? ""];
+    const { stallTorqueNm, stallTorqueInLb, stallAmps, peakWatts } = acts;
+    const torque =
+        stallTorqueNm ?? (stallTorqueInLb && stallTorqueInLb * IN_LB);
+    // It gives the most at half of both
+    const rest = peakWatts && (4 * peakWatts * 60) / (2 * Math.PI);
+    return {
+        stallTorque: torque ?? (rest && acts.freeRpm && rest / acts.freeRpm),
+        stallAmps,
+        freeRpm: acts.freeRpm ?? (rest && torque && rest / torque),
+        holdsStill: acts.holdsStill
+    };
+}
+
 /** Two rotors that drive each other. One turn of `from` is `ratio` turns of `to`, by size alone. */
-interface Link {
+export interface Link {
     from: string;
     to: string;
     ratio: number;
@@ -76,10 +102,16 @@ export interface Driven {
     /** All that goes along with it. */
     carried: Part[];
     drives: Drive[];
-    /** The most it takes to hold up, in newton meters for a turn and newtons for a slide. */
+    /**
+     * The most it takes to hold still, against its weight and the springs whose force is known, in newton meters for a turn
+     * and newtons for a slide.
+     */
     load: number;
-    /** Whether a spring helps hold it up, which nothing says the force of. */
-    isSprung: boolean;
+    /** The same, without those springs. */
+    weight: number;
+    springs: Spring[];
+    /** The springs that nothing says the force of. */
+    unknownSprings: Spring[];
     /** How much of its motors' stall torque holding it up takes. */
     share?: number;
     /** Gearboxes on the way whose reduction the file doesn't give. */
@@ -89,7 +121,8 @@ export interface Driven {
 /** How everything in an assembly that turns is joined, by meshing gears, belts, chains and gearboxes. */
 export class Power {
     private readonly groups = new Groups<string>();
-    private readonly links: Link[] = [];
+    /** Everything that meets. */
+    readonly links: Link[] = [];
     private readonly byId: Map<string, World>;
     private readonly motors: World[];
     private readonly gearboxes: World[];
@@ -152,8 +185,7 @@ export class Power {
         const reached = this.reachedFrom(rotor, without);
         return this.motors.flatMap((motor) => {
             const found = reached.get(this.groups.of(motor.part.id));
-            const name = motorNamed(motor.part) ?? "";
-            return found ? [{ motor, spec: MOTORS[name], ...found }] : [];
+            return found ? [{ motor, spec: specOf(motor.part), ...found }] : [];
         });
     }
 
@@ -241,8 +273,8 @@ export class Power {
             for (const drive of this.worlds) {
                 const { id } = drive.part;
                 if (!isDrive(drive.part) || onShaft.has(id)) continue;
-                const { origin, z } = motor.at;
-                const away = dot(sub(drive.at.origin, origin), z);
+                const { origin, z } = axisOf(motor);
+                const away = dot(sub(axisOf(drive).origin, origin), z);
                 if (away < 0 || away > SHAFT || !isCoaxial(motor, drive)) {
                     continue;
                 }
@@ -285,12 +317,13 @@ export class Power {
             for (const other of gears.slice(i + 1)) {
                 const [a, b] = [one.world, other.world];
                 if (one.pitch !== other.pitch || !near(a, b)) continue;
-                if (Math.abs(dot(a.at.z, b.at.z)) < PARALLEL) continue;
+                const [at, bAt] = [axisOf(a), axisOf(b)];
+                if (Math.abs(dot(at.z, bAt.z)) < PARALLEL) continue;
                 const [from, to] = spanAlong(a, a);
                 const [start, end] = spanAlong(b, a);
                 if (Math.min(to, end) - Math.max(from, start) < 0.5) continue;
-                const away = sub(b.at.origin, a.at.origin);
-                const apart = norm(sub(away, scale(a.at.z, dot(away, a.at.z))));
+                const away = sub(bAt.origin, at.origin);
+                const apart = norm(sub(away, scale(at.z, dot(away, at.z))));
                 const ideal =
                     ((one.spaced + other.spaced) / (2 * one.pitch)) * MM_IN.in;
                 if (Math.abs(apart - ideal) > NEARLY_MESHED) continue;
@@ -324,11 +357,13 @@ export class Power {
         const solved = new Set(motion.linkages.flatMap(({ solves }) => solves));
         return motion.movers.flatMap((mover, i): Driven[] => {
             if (mover.follows || solved.has(i)) return [];
-            const start = assembly.movedTo({});
-            const nudged = [1, -1]
-                .map((amount) => assembly.movedTo({ [mover.id]: amount }))
+            const still = assembly.moveTo({});
+            const moved = [1, -1]
+                .map((amount) => assembly.moveTo({ [mover.id]: amount }))
                 .find(Boolean);
-            if (!start || !nudged) return [];
+            if (!still || !moved) return [];
+            const start = assembly.framesAt(still);
+            const nudged = assembly.framesAt(moved);
             const carried = parts.filter(
                 (_, k) => !isSame(start[k], nudged[k])
             );
@@ -337,10 +372,15 @@ export class Power {
             if (mover.type === "turn") this.joinTurn(node, i, ids, welds);
             else this.linkSlide(node, ids);
             const drives = this.drivesOf(node);
-            const load = loadOf(assembly, mover, i);
+            const springs = springsMoved(assembly, still, moved);
+            const known = springs.filter(isForceKnown);
+            const weight = loadOf(assembly, mover, i);
+            const load = known.length
+                ? loadOf(assembly, mover, i, known)
+                : weight;
             const torque = drives.reduce(
                 (sum, { spec, turns }) =>
-                    spec ? sum + spec.stallTorque * turns : NaN,
+                    spec?.stallTorque ? sum + spec.stallTorque * turns : NaN,
                 0
             );
             // A slide's is per millimeter, and its load in newtons
@@ -352,10 +392,10 @@ export class Power {
                     carried,
                     drives,
                     load,
-                    isSprung: assembly.runs.some(
-                        ({ run, around }) =>
-                            run.type === "spring" &&
-                            around.some(({ part }) => ids.has(part.id))
+                    weight,
+                    springs: known,
+                    unknownSprings: springs.filter(
+                        (each) => !isForceKnown(each)
                     ),
                     share: most > 0 ? load / most : undefined,
                     unknown
@@ -487,7 +527,7 @@ function isTurner(world: World): boolean {
 }
 
 function isOnLine(world: World, origin: Vec3, axis: Vec3): boolean {
-    const { at } = world;
+    const at = axisOf(world);
     const beside = besideAxis(
         { radius: 0, start: at.origin, end: add(at.origin, at.z) },
         origin,
@@ -497,37 +537,48 @@ function isOnLine(world: World, origin: Vec3, axis: Vec3): boolean {
 }
 
 function isCoaxial(a: World, b: World): boolean {
-    return isOnLine(b, a.at.origin, a.at.z);
+    const { origin, z } = axisOf(a);
+    return isOnLine(b, origin, z);
 }
 
 /** Where a part starts and ends along another's axis. */
-function spanAlong({ part, at }: World, other: World): [number, number] {
-    const { z, origin } = other.at;
+function spanAlong(world: World, other: World): [number, number] {
+    const at = axisOf(world);
+    const { z, origin } = axisOf(other);
     const middle = dot(sub(at.origin, origin), z);
-    const [low, high] = part.model.geometry.bounds.map(
+    const [low, high] = boundsOnAxis(world.part).map(
         (corner) => middle + corner[2] * Math.sign(dot(at.z, z))
     );
     return low < high ? [low, high] : [high, low];
 }
 
 /**
- * The most it takes to hold a mover up anywhere it goes, by how fast its weight rises: newton meters for a turn, and
- * newtons for a slide. One that nothing says the travel of could go anywhere.
+ * The most it takes to hold a mover still anywhere it goes, by how fast its weight rises and its springs stretch: newton
+ * meters for a turn, and newtons for a slide. One that nothing says the travel of could go anywhere.
  */
-function loadOf(assembly: Assembly, mover: Mover, index: number): number {
+function loadOf(
+    assembly: Assembly,
+    mover: Mover,
+    index: number,
+    springs: readonly Spring[] = []
+): number {
     const travel = travelOf(assembly, index);
     const [from, to] = travel ?? (mover.type === "turn" ? [0, 360] : [0, 1]);
     const { parts } = assembly;
     const energyAt = (amount: number) => {
-        const frames = assembly.movedTo({ [mover.id]: amount });
-        return frames?.reduce((sum, at, i) => {
+        const position = assembly.moveTo({ [mover.id]: amount });
+        return position && weightAt(position) + pullAt(position);
+    };
+    const pullAt = (position: Position) =>
+        springs.reduce((sum, each) => sum + energyOf(each, position), 0);
+    const weightAt = (position: Position) =>
+        assembly.framesAt(position).reduce((sum, at, i) => {
             const { massGrams = 0, geometry } = parts[i].model;
             if (!massGrams) return sum;
             const [x, y, z] = middleOf(geometry.mesh);
             const up = at.origin[2] + at.x[2] * x + at.y[2] * y + at.z[2] * z;
             return sum + ((massGrams / 1000) * GRAVITY * up) / 1000;
         }, 0);
-    };
     const step = (to - from) / PLACES;
     // Millimeters or radians
     const size = step * sizeOfAmount(mover);
@@ -581,7 +632,8 @@ export function powerReport(
     const { units } = assembly.file;
     const turnsMovers = new Set<World>();
     const moves = power.driven.map((driven) => {
-        const { mover, drives, share, unknown, isSprung, carried } = driven;
+        const { mover, drives, share, unknown, carried } = driven;
+        const { springs, unknownSprings, weight } = driven;
         drives.forEach(({ motor }) => turnsMovers.add(motor));
         const index = assembly.motion.movers.indexOf(mover);
         const travel = travelOf(assembly, index);
@@ -590,9 +642,8 @@ export function powerReport(
             ({ model }) => model.massGrams === undefined
         );
         const [slowest] = drives
-            .filter(({ spec }) => spec)
-            .map(
-                ({ spec, turns }) => (spec!.freeRpm * 2 * Math.PI) / 60 / turns
+            .flatMap(({ spec, turns }) =>
+                spec?.freeRpm ? [(spec.freeRpm * 2 * Math.PI) / 60 / turns] : []
             )
             .sort((a, b) => a - b);
         const far = travel && (travel[1] - travel[0]) * sizeOfAmount(mover);
@@ -610,11 +661,23 @@ export function powerReport(
                       "Its axis is upright in this file, so nothing here says what holding it up takes. Look in the file of the whole robot"
                   ]
                 : []),
-            ...(isSprung
+            ...(unknownSprings.length
                 ? [
-                      "A spring holds up some of it, which isn't counted, so its motors need less"
+                      `Nothing says how hard ${unknownSprings.map(({ id }) => id).join(", ")} pulls, so it isn't counted. Give it a force`
                   ]
                 : []),
+            ...drives
+                .filter(({ spec }) => !spec?.stallTorque)
+                .map(
+                    ({ motor }) =>
+                        `Nothing says the stall torque of ${motor.part.id}, so whether it can move this isn't known`
+                ),
+            ...drives
+                .filter(({ spec }) => spec?.holdsStill)
+                .map(
+                    ({ motor }) =>
+                        `${motor.part.id} stays where it is without power, so holding still takes it no current`
+                ),
             ...(unweighed.length
                 ? [
                       `Its load leaves out ${unweighed.length} parts whose mass isn't known`
@@ -626,12 +689,16 @@ export function powerReport(
             moves: mover.type,
             ...(travel && { travel: { from: travel[0], to: travel[1] } }),
             holdingTakes: loadText(driven, units),
+            ...(springs.length && {
+                withoutSprings: loadText({ mover, load: weight }, units),
+                springs: springs.map(({ id }) => id)
+            }),
             ...(share !== undefined && {
                 shareOfStall: round(share, 3)
             }),
             motors: drives.map(({ motor, spec, turns, steps }) => ({
                 part: motor.part.id,
-                motor: motorNamed(motor.part),
+                motor: motorNamed(motor.part) ?? motor.part.model.name,
                 ...(isSlide
                     ? {
                           [units === "in" ? "inchesPerTurn" : "mmPerTurn"]:
@@ -639,7 +706,8 @@ export function powerReport(
                       }
                     : { reduction: round(turns) }),
                 steps: steps.map((each) => stepText(each)),
-                ...(spec &&
+                ...(spec?.stallAmps &&
+                    !spec.holdsStill &&
                     share !== undefined && {
                         ampsToHold: round(share * spec.stallAmps, 1)
                     })
@@ -654,20 +722,20 @@ export function powerReport(
     const rolls = worlds
         .filter((each) => isMotor(each.part) && !turnsMovers.has(each))
         .map((motor) => {
-            const spec = MOTORS[motorNamed(motor.part) ?? ""];
+            const spec = specOf(motor.part);
             return {
                 part: motor.part.id,
-                motor: motorNamed(motor.part),
+                motor: motorNamed(motor.part) ?? motor.part.model.name,
                 turns: distinct(
                     power.endsOf(motor).map(({ parts, turns }) => {
                         const wheels = parts.filter(({ part }) =>
                             isWheel(part)
                         );
-                        const rpm = spec && spec.freeRpm / turns;
+                        const rpm = spec?.freeRpm && spec.freeRpm / turns;
                         const radius = Math.max(
                             0,
                             ...wheels.map(
-                                ({ part }) => part.model.geometry.bounds[1][0]
+                                ({ part }) => boundsOnAxis(part)[1][0]
                             )
                         );
                         const speed = rpm && (rpm / 60) * 2 * Math.PI * radius;
@@ -695,7 +763,7 @@ export function powerReport(
     return {
         moves,
         rolls,
-        about: "Speeds are at 12 V with nothing slowing the motors, so real ones are lower: 80% is a usual guess. Loads are only the weight to hold up, with no friction or acceleration."
+        about: "Speeds are at 12 V with nothing slowing the motors, so real ones are lower: 80% is a usual guess. Loads are only what holding still takes, with no friction or acceleration."
     };
 }
 
