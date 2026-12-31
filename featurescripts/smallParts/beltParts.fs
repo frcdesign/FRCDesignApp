@@ -94,14 +94,6 @@ export const buildChainIdler = function(context is Context, id is Id, appearance
                     "endDepth" : 2 * HALF_THICKNESS * millimeter
                 });
         const teeth = qCreatedBy(id + "teeth", EntityType.BODY);
-        // Its teeth narrow toward their tips
-        const bevel = turned([0, 0, 0], Z_DIRECTION, [[10.5793, HALF_THICKNESS], [15, 0.2917], [15, 2], [10.5793, 2]]);
-        buildPiece(context, id + "bevels", appearance, [bothSides([bevel], Z_DIRECTION)], millimeter);
-        opBoolean(context, id + "bevel", {
-                    "tools" : qCreatedBy(id + "bevels", EntityType.BODY)->qBodyType(BodyType.SOLID),
-                    "targets" : teeth,
-                    "operationType" : BooleanOperationType.SUBTRACTION
-                });
         colorFaces(context, teeth, appearance);
         const hub = [[0, -HALF_WIDTH], [8.2312, -HALF_WIDTH], [8.7312, -5.85], [8.7312, 5.85], [8.2312, HALF_WIDTH], [0, HALF_WIDTH]];
         buildPiece(context, id + "hub", appearance, [[turned([0, 0, 0], Z_DIRECTION, hub)]], millimeter);

@@ -85,6 +85,7 @@ idler one on its end (`end`), and an actuator one at its rod's hole (`rod`).
   clamping blocks weigh what LAI's pages say, and the servo actuators what a distributor lists for the same Actuonix L16.
 - The open loop tensioner is drawn half closed, a servo actuator pulled in, and the snap latch hooked.
 - FRCDesignLib gives LAI's idlers older part numbers (250152 to 250154): its store's are followed here.
+- The idler sprocket's teeth are flat, without the bevel to their tips, which the offline modeler draws wrong.
 - The breaker shroud's slopes keep square edges, which FRCDesignLib's round.
 - **Left out:** AndyMark's idle end insert, am-4593, whose CAD isn't at hand; and CTRE's magnetic encoder housings, which its
   store no longer sells.
