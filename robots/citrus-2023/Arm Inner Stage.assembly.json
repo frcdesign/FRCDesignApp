@@ -20,7 +20,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Push-to-Connect Air Fitting",
+        "vendor": "McMaster-Carr",
+        "partNumber": "5779K286",
+        "url": "https://www.mcmaster.com/5779K286"
+      }
     },
     "10t Pinion": {
       "part": "gears/gear",
@@ -862,7 +868,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 2": {
       "step": "step/WCP-0498 Rev1.step",
@@ -881,7 +892,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 3": {
       "step": "step/WCP-0498 Rev1.step",
@@ -900,7 +916,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 4": {
       "step": "step/WCP-0498 Rev1 2.step",
@@ -919,7 +940,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Left Guide Block": {
       "step": "step/WCP-0897-001 Rev1.step",
@@ -938,7 +964,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Left Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -957,7 +988,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Left Slide Block": {
       "step": "step/1678-23-P-0244.step",
@@ -995,7 +1031,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Right Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -1014,7 +1055,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Right Slide Block": {
       "step": "step/1678-23-P-0244.step",
@@ -1408,22 +1454,29 @@
       ]
     },
     "Left Wrist Bushing": {
-      "step": "step/1- ID x 1.125- OD Round Bushing (WCP-0154).step",
-      "color": "#4c4c4c",
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1",
+        "material": "BRONZE",
+        "dimensions": "OD_1_125_X_0_313"
+      },
       "at": [
-        -1.186,
-        0.52284,
-        10.87462
+        -1.18625,
+        0.522736,
+        10.874882
       ],
       "zAxis": [
+        -1,
         0,
-        0.14797188,
-        0.98899157
+        0
       ],
       "xAxis": [
         0,
-        0.98899157,
-        -0.14797188
+        -0.697872071,
+        -0.716222432
       ]
     },
     "Left Wrist Plate": {
@@ -1446,22 +1499,29 @@
       ]
     },
     "Right Wrist Bushing": {
-      "step": "step/1- ID x 1.125- OD Round Bushing (WCP-0154).step",
-      "color": "#4c4c4c",
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1",
+        "material": "BRONZE",
+        "dimensions": "OD_1_125_X_0_313"
+      },
       "at": [
-        1.189,
-        0.52284,
-        10.87462
+        1.18925,
+        0.522664,
+        10.8744
       ],
       "zAxis": [
+        1,
         0,
-        -0.14797188,
-        -0.98899157
+        0
       ],
       "xAxis": [
         0,
-        0.98899157,
-        -0.14797188
+        -0.457683113,
+        0.889115385
       ]
     },
     "Right Wrist Plate": {
