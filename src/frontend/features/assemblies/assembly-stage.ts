@@ -71,7 +71,7 @@ import { type Handle, handleAt, Handles } from "./handles";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
 import { LoopLinks } from "./loop-links";
 import { forgetFingers } from "./lost-fingers";
-import { measuredAt } from "./measure";
+import { type Measured, measuredFrom } from "./measured";
 import { Outline, OUTLINED_LAYER } from "./outline";
 import {
     DEFAULT_MOUSE_CONTROLS,
@@ -118,8 +118,6 @@ const HANDLE_TOUCH_REACH = 22;
 const FLAT = 0.15;
 /** The furthest a drag goes at a try, in millimeters or radians. */
 const MOST_PULL = { slide: 100, turn: Math.PI / 12 };
-/** How close to a part's edge measures from it, in pixels. */
-const EDGE_REACH = 10;
 /** To tag one, which leaves room to tag the faces between. */
 const TAG_REACH = 6;
 /** How thick a tagged edge is drawn, in pixels. */
@@ -167,7 +165,7 @@ export interface Shown {
     isGhosted: boolean;
     /** Whether nothing can be dragged. */
     isFixed?: boolean;
-    /** Whether a click measures from there rather than picks what's under it. */
+    /** Whether a click measures what's under it rather than picks it. */
     isMeasuring?: boolean;
     /** Whether a click tags the edge or the face under it rather than picks its part. */
     isTagging?: boolean;
@@ -223,8 +221,8 @@ export interface StageActions {
     onHover?: (id: string | undefined) => void;
     /** Once a drag is done. */
     onMove: (moved: Moved) => void;
-    /** Where to measure from, in meters: the middle of a hole, a corner, or right there. */
-    onMeasure?: (at: Vec3) => void;
+    /** What to measure, or nothing for a click past everything. */
+    onMeasure?: (measured: Measured | undefined) => void;
     /** What of a part to tag. */
     onTag?: (tag: TaggedGeometry) => void;
     /** Each time anything is moved, with how far each driver then is, by its id. */
@@ -1589,8 +1587,9 @@ export class AssemblyStage {
         }
         const { width, height } = this.seenTarget;
         const id = partIn(this.seen, width, height, parts, ...pointer);
-        const isTagging = this.shown?.isTagging && !this.shown.isMeasuring;
-        const on = isTagging ? this.taggableAt(...pointer, id) : undefined;
+        const on = this.shown?.isTagging
+            ? this.taggableAt(...pointer, id)
+            : undefined;
         this.setUnder(on?.id ?? id);
         this.markHovered(on);
     };
@@ -1619,8 +1618,7 @@ export class AssemblyStage {
         }
         const at = new Vector2(event.offsetX, event.offsetY);
         if (this.shown?.isMeasuring) {
-            const hit = this.hitAt(at.x, at.y);
-            if (hit) this.actions.onMeasure?.(this.measuredOn(hit));
+            this.actions.onMeasure?.(this.measuredAt(at.x, at.y));
             return;
         }
         if (this.shown?.isTagging) {
@@ -1743,14 +1741,30 @@ export class AssemblyStage {
         return tag;
     }
 
-    /** Where to measure from, for a click on a part. */
-    private measuredOn({ body, point }: Hit): Vec3 {
-        const at = measuredAt(
-            body.worldToLocal(point.clone()).toArray(),
-            edgesOf(body),
-            this.edgeReach(EDGE_REACH)
+    private measuredAt(x: number, y: number): Measured | undefined {
+        if (this.shown?.isTagging) {
+            const on = this.taggableAt(x, y);
+            if (!on) return undefined;
+            const { triangles, lines = [], depth } = on.found;
+            const points = placedPoints(on.body, triangles ?? lines);
+            const tag = this.tagFor(on);
+            return measuredFrom(on.id, points, { tag, depth });
+        }
+        const id = this.hitAt(x, y)?.id;
+        const placed = this.parts.find(({ part }) => part.id === id);
+        if (!id || !placed) return undefined;
+        const each = placed.bodies.map((body) =>
+            placedPoints(body, drawnOf(body).triangles)
         );
-        return body.localToWorld(new Vector3(...at)).toArray();
+        const points = new Float64Array(
+            each.reduce((sum, { length }) => sum + length, 0)
+        );
+        let at = 0;
+        for (const some of each) {
+            points.set(some, at);
+            at += some.length;
+        }
+        return points.length > 0 ? measuredFrom(id, points) : undefined;
     }
 
     /** The part at a point of the canvas, and where on it in its own axes. */
@@ -1826,6 +1840,18 @@ function markOf(
     if (outline && mark !== outline) mark.add(outline);
     mark.userData.isTag = true;
     return mark;
+}
+
+/** Points of a body, where they are on the robot. */
+function placedPoints(body: Object3D, points: ArrayLike<number>) {
+    const placed = Float64Array.from(points);
+    const at = new Vector3();
+    for (let i = 0; i < placed.length; i += 3) {
+        at.fromArray(placed, i)
+            .applyMatrix4(body.matrixWorld)
+            .toArray(placed, i);
+    }
+    return placed;
 }
 
 function clear(mark: Mesh): void {
