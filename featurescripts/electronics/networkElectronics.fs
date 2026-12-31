@@ -76,7 +76,7 @@ export const buildZincV = function(context is Context, id is Id)
                     // Its USB-C port hangs over its edge
                     [prism(Z_DIRECTION, -1, 3, [rectangle([29, -3.6], [34, 3.6])])]], millimeter);
         buildPiece(context, id + "terminals", DARK, [[prism(Z_DIRECTION, 1.2, 9.4, [rectangle([-31, -7.35], [-22.1, 7.35])])]], millimeter);
-        buildPushTerminals(context, id + "input", portAt([-34.5, 0, 5.9], -Y_DIRECTION, -X_DIRECTION), 4, 3.5, 8.5, DARK);
+        buildPushTerminals(context, id + "input", portAt([-35.9, 0, 5.9], -Y_DIRECTION, -X_DIRECTION), 4, 3.5, 8.5, DARK);
         buildPiece(context, id + "legs", MEDIUM_GRAY, [[prism(Z_DIRECTION, -1.85, 1.4, mapArray(grid([-30.8, -23.8], spread(0, 4, 3.5)), at => circle(at, 0.8)))]], millimeter);
         buildUsbC(context, id + "output", portAt([33.3, 0, 3.2], Y_DIRECTION, X_DIRECTION));
     };
@@ -92,7 +92,7 @@ export const buildBrainboxesSwitch = function(context is Context, id is Id)
         const keyhole = y => [circle([2, y], 8), slot([-3.8, y], [2, y], 4)];
         buildPiece(context, id + "housing", BLACK, [[
                     prism(X_DIRECTION, -47.9, 48.2, [[[-38.7, 0], [38.7, 0], [38.7, 23.9], [35.7, TOP], [-35.7, TOP], [-38.7, 23.9]]]),
-                    prism(Z_DIRECTION, 0, 2.5, [roundedRectangle([-21.7, -49.7], [21.7, 49.7], 6.2)])
+                    prism(Z_DIRECTION, 0, 2.5, [roundedRectangle([-21.7, -50.5], [21.7, 50.5], 6.2)])
                 ], concatenateArrays([
                         [prism(Z_DIRECTION, TOP - 0.5, 30, [rectangle([-44.7, -33.25], [44.7, 33.25])])],
                         mapArray(concatenateArrays([keyhole(-44.5), keyhole(44.5)]), loop => prism(Z_DIRECTION, -1, 4, [loop])),
