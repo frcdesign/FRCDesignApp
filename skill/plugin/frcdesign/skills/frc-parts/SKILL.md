@@ -98,7 +98,7 @@ number. Don't quote a size, mass or part number from memory for a part the libra
 
 To put parts together, write an assembly file, `NAME.assembly.json`, in the person's project, and `check` it after every
 change. Divide a robot into its mechanisms, such as a drivetrain, bumpers, intake, elevator and arm, with everything on it in one
-of them. Its checks also give design advice, so don't wait for a finished design to run them. A new design starts as block CAD: every wheel, roller and tube, real swerves and bumpers, and no side plates. It's then refined into the finished robot. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
+of them. Its checks also give design advice, so don't wait for a finished design to run them. A new design starts as block CAD: every wheel, roller and tube, rough plates, and real swerves and bumpers. It's then refined into the finished robot. **Read [references/assemblies.md](references/assemblies.md) first**: it holds the format, how parts mount on each
 other, and what each check means. When the person gives you such a file, `check` and `show` it before you change it, and read its
 `comments` if `check` counts any as open. Always answer a question someone left there.
 

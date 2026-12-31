@@ -20,8 +20,8 @@ export interface MadeExample {
     run: AiRun;
 }
 
-/** One prompt made all three, and a round of comments redid them. */
-const BLOCKS_RUN: AiRun = { model: "Opus 5.6", minutes: 26 };
+/** One prompt made all three, and two rounds of comments redid them. */
+const BLOCKS_RUN: AiRun = { model: "Opus 5.6", minutes: 33 };
 
 export const MADE_EXAMPLES: readonly MadeExample[] = [
     {

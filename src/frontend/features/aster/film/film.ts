@@ -2,8 +2,10 @@
 import {
     Box3,
     BoxGeometry,
+    type BufferGeometry,
     CylinderGeometry,
     EdgesGeometry,
+    ExtrudeGeometry,
     Group,
     LineBasicMaterial,
     LineSegments,
@@ -14,6 +16,8 @@ import {
     type Object3D,
     PerspectiveCamera,
     Scene,
+    Shape,
+    Vector2,
     Vector3,
     WebGLRenderer
 } from "three";
@@ -46,12 +50,8 @@ const COMMENTS = 36.4;
 const ANSWERS = 46;
 /** When the ends are opened. */
 const OPENED = 52.4;
-const REST = 60.4;
-const FIELD = 65.4;
-/** From the robot to the field. */
-const CUT = 66.6;
-const END = 73.6;
-const LENGTH = 76;
+const END = 61.4;
+const LENGTH = 64;
 
 const STEPS: [number, string][] = [
     [BLOCKS, "Block CAD"],
@@ -59,9 +59,7 @@ const STEPS: [number, string][] = [
     [CHECKS, "Checks"],
     [FIXES, "AI fixes"],
     [COMMENTS, "Team review"],
-    [ANSWERS, "Redesign"],
-    [REST, "Whole robot"],
-    [FIELD, "On the field"]
+    [ANSWERS, "Redesign"]
 ];
 
 interface Said {
@@ -90,21 +88,21 @@ const SAID: Said[] = [
         from: 7,
         to: REAL,
         by: "AI",
-        text: "Every roller, wheel and tube is in. Is this the layout you want?",
+        text: "The rollers, tubes and rough plates are in. Is this the layout you want?",
         isAi: true
     },
     {
         from: REAL,
         to: CHECKS,
         by: "You",
-        text: "We like it. Make the intake real first.",
+        text: "We like it. Make the intake real.",
         typedBy: 11.4
     },
     {
         from: 12.6,
         to: CHECKS,
         by: "AI",
-        text: "Same rollers and tubes, now with plates, gears and motors.",
+        text: "Same layout, now with real plates, gears and motors.",
         isAi: true
     },
     { from: 37.6, to: ANSWERS, by: "1", text: CENTER, typedBy: 39.4 },
@@ -117,27 +115,13 @@ const SAID: Said[] = [
         text: "Swapped the belt for wheels that push it in from both sides.",
         isAi: true
     },
-    { from: OPENED, to: REST, by: "2", text: STICKS_OUT },
+    { from: OPENED, to: END + 0.6, by: "2", text: STICKS_OUT },
     {
         from: OPENED + 0.5,
-        to: REST,
+        to: END + 0.6,
         by: "AI",
         text: "Opened both ends, so it can stick out and still slide in.",
         isAi: true
-    },
-    {
-        from: REST,
-        to: FIELD,
-        by: "You",
-        text: "That’s the one. Build the rest.",
-        typedBy: 61.8
-    },
-    {
-        from: FIELD,
-        to: END,
-        by: "You",
-        text: "Show it scoring on the reef.",
-        typedBy: 66.8
     }
 ];
 
@@ -180,7 +164,6 @@ const SENSOR = /^Intake\/Roller Frame\/Centering\/(Left|Right) Coral Sensor$/;
 const BELT = /^Intake\/Roller Frame\/Centering\/Coral Belt/;
 const CENTER_WHEEL = /^Intake\/Roller Frame\/Centering\/(Flex Wheels|.* Hub$)/;
 const CORAL = "Intake/Roller Frame/Coral";
-const HELD_CORAL = "Arm/Claw/Coral";
 
 /** What a moment is about: the rest is see-through. */
 interface Focus {
@@ -259,11 +242,20 @@ const FOCUSES: Focus[] = [
 const FOCUS_COLORS = { found: 0xfa5252, changed: 0xff922b, added: 0x40c057 };
 
 /**
- * What's drawn as a block, and what for: each thing that touches a game piece, each tube, and what turns. The rest has
- * none, but for the swerves and bumpers, which are real from the start.
+ * What's drawn as a block, and what for: each thing that touches a game piece, each tube, what turns, and rough plates.
+ * The rest has none, but for the swerves and bumpers, which are real from the start.
  */
-const BLOCK_COLORS = { touches: 0x51cf66, tube: 0x74c0fc, turns: 0xffd43b };
-const BLOCK_PARTS: [keyof typeof BLOCK_COLORS, "box" | "cylinder", RegExp][] = [
+const BLOCK_COLORS = {
+    touches: 0x51cf66,
+    tube: 0x74c0fc,
+    turns: 0xffd43b,
+    plate: 0xced4da
+};
+const BLOCK_PARTS: [
+    keyof typeof BLOCK_COLORS,
+    "box" | "cylinder" | "plate",
+    RegExp
+][] = [
     ["tube", "box", /^Drivetrain\/(Front|Back|Left|Right) Rail$/],
     ["tube", "box", /^Elevator\/Stages\/Base Stage\/(Bottom Rail|Crossbar)$/],
     ["tube", "box", /^Elevator\/Stages\/.* Stage\/(Left|Right) Upright$/],
@@ -287,7 +279,12 @@ const BLOCK_PARTS: [keyof typeof BLOCK_COLORS, "box" | "cylinder", RegExp][] = [
         "touches",
         "cylinder",
         /^Intake\/Roller Frame\/Centering\/(Drive|Idler) Pulley$/
-    ]
+    ],
+    ["plate", "plate", /^Arm\/Claw\/(Left|Right) Plate$/],
+    ["plate", "plate", /^Arm\/(Back|Front) Plate$/],
+    ["plate", "plate", /^Elevator\/Stages\/Carriage\/(Left|Right) Side Plate$/],
+    ["plate", "plate", ARM],
+    ["plate", "plate", /^Intake\/(Left|Right) Pivot Plate$/]
 ];
 const REAL_FROM_THE_START = /^(Drivetrain\/.* Module$|Bumpers\/)/;
 
@@ -302,7 +299,6 @@ interface Given {
     /** The intake before its redesign, and before that, as it was first checked. */
     first: Built;
     draft: Built;
-    parts: number;
     flower: string;
 }
 
@@ -331,6 +327,46 @@ function placedAt(at: readonly number[]): Matrix4 {
     return new Matrix4()
         .makeBasis(axis(0), axis(3), axis(6))
         .setPosition(axis(9));
+}
+
+/** A plate's outside edge pulled tight, with no holes, around its own middle. */
+function roughPlate({ mesh, bounds, middle }: Drawn): BufferGeometry {
+    const size = bounds.getSize(new Vector3()).toArray();
+    const thin = size.indexOf(Math.min(...size));
+    const axes = [(thin + 1) % 3, (thin + 2) % 3, thin];
+    const center = middle.toArray();
+    const points = mesh.primitives
+        .flatMap(({ positions }) =>
+            Array.from({ length: positions.length / 3 }, (_, i) => {
+                const [u, v] = axes.map(
+                    (axis) => positions[3 * i + axis] - center[axis]
+                );
+                return new Vector2(u, v);
+            })
+        )
+        .sort((a, b) => a.x - b.x || a.y - b.y);
+    const half = (some: Vector2[]) => {
+        const edge: Vector2[] = [];
+        for (const point of some) {
+            while (edge.length > 1) {
+                const [a, b] = edge.slice(-2);
+                const turn = b.clone().sub(a).cross(point.clone().sub(b));
+                if (turn > 0) break;
+                edge.pop();
+            }
+            edge.push(point);
+        }
+        return edge.slice(0, -1);
+    };
+    const outline = [...half(points), ...half(points.toReversed())];
+    const depth = size[thin];
+    const [u, v, w] = axes.map((axis) => new Vector3().setComponent(axis, 1));
+    return new ExtrudeGeometry(new Shape(outline), {
+        depth,
+        bevelEnabled: false
+    })
+        .translate(0, 0, -depth / 2)
+        .applyMatrix4(new Matrix4().makeBasis(u, v, w));
 }
 
 interface Drawn {
@@ -378,12 +414,6 @@ function isSame(a: Drawn, b: Drawn): boolean {
 }
 
 const NUDGED = 0.005;
-const FIELD_POSE = "Score L4";
-/** The reef's middle: its half width behind the edge of the one side that's modeled. */
-const REEF_MIDDLE = [50.37 * INCH, 0.32 * INCH] as const;
-
-const BASE_WIDTH = 28 * INCH;
-const BASE_HEIGHT = 17.5 * INCH;
 
 type View = [number, number, number, [number, number, number], number];
 
@@ -395,8 +425,8 @@ const END_AT: [number, number, number] = [0.26, -0.5, 0.15];
 
 /** Where the camera is, as it goes from one to the next: degrees around and up, what it looks at, and how far off. */
 const CAMERA: View[] = [
-    [BLOCKS, -64, 24, WHOLE, 4.7],
-    [REAL, -40, 22, WHOLE, 4.5],
+    [BLOCKS, -64, 24, WHOLE, 4.9],
+    [REAL, -40, 22, WHOLE, 4.9],
     [11.6, -66, 20, INTAKE, 2.7],
     [CHECKS, -48, 20, INTAKE, 2.6],
     [ARMS.at, -52, 18, INTAKE, 2.7],
@@ -421,12 +451,7 @@ const CAMERA: View[] = [
     [OPENED + 1, -40, 26, END_AT, 2.2],
     [ENDS_OPEN + 1.4, -44, 28, END_AT, 2.3],
     [ENDS_OPEN + 3, -58, 34, DOWN, 2.6],
-    [REST, -54, 32, DOWN, 2.7],
-    [REST + 1.6, -52, 22, WHOLE, 4.9],
-    [CUT - 0.001, -36, 20, WHOLE, 4.7],
-    [CUT, -122, 14, [0, 0, 0.95], 7.6],
-    [CUT + 4.2, -104, 9, [0.32, 0, 1.16], 7],
-    [LENGTH, -98, 8, [0.32, 0, 1.16], 6.8]
+    [LENGTH, -52, 31, DOWN, 2.7]
 ];
 
 /** How far to one side a coral is, and how far in front of the rollers, at a moment. */
@@ -446,7 +471,7 @@ const GOES_IN: Coral[] = [
     [ENDS_OPEN + 2.2, 10, 0],
     [ENDS_OPEN + 2.5, 10, 0],
     [ENDS_OPEN + 4, 0, 0],
-    [REST + 0.3, 0, 0]
+    [LENGTH, 0, 0]
 ];
 /** From the coral it holds to what's in front of the rollers, in that coral's axes. */
 const AHEAD = [-0.65, -0.76, 0] as const;
@@ -455,7 +480,7 @@ const CORAL_RADIUS = 2.25 * INCH;
 const byId = (id: string) => document.getElementById(id)!;
 
 function open(given: Given) {
-    const { today, first, draft, parts } = given;
+    const { today, first, draft } = given;
     const renderer = new WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(2);
     renderer.setSize(SIZE, SIZE);
@@ -466,8 +491,7 @@ function open(given: Given) {
     scene.add(camera);
     addLights(scene, camera, 0.75);
     const robot = new Group();
-    const field = new Group();
-    scene.add(robot, field);
+    scene.add(robot);
 
     const gather = ({ scene, packs }: Built, inside = ""): Drawn[] => {
         const mechanism = new Mechanism(scene.motion!);
@@ -506,9 +530,9 @@ function open(given: Given) {
             };
         });
     };
-    const all = gather(today);
-    const reef = all.filter(({ id }) => id.startsWith("Reef/"));
-    const now = all.filter(({ id }) => !id.startsWith("Reef/"));
+    const now = gather(today).filter(
+        ({ part }) => part.place ?? part.placed.start
+    );
     const before = gather(first, "Intake/");
     const start = gather(draft, "Intake/");
     const coral = before.find(({ id }) => id === CORAL)!;
@@ -518,8 +542,7 @@ function open(given: Given) {
         position = mechanism.start
     ): Matrix4[] => {
         if (part.place) return framesOf(part.place, position).map(matrixOf);
-        const at = part.placed.start ?? part.placed[FIELD_POSE];
-        return at ? [placedAt(at)] : [];
+        return part.placed.start ? [placedAt(part.placed.start)] : [];
     };
     const isIntake = ({ id }: Drawn) => id.startsWith("Intake/");
     const fixedAt = ({ id }: Drawn) =>
@@ -553,7 +576,16 @@ function open(given: Given) {
         each.goes = fixedAt(each);
         arriving.push(each);
     }
-    const drawn = [...now.filter(({ id }) => id !== CORAL), ...old, ...oldest];
+    const early = now.filter(({ id }) => REAL_FROM_THE_START.test(id));
+    // Only the intake is made real
+    const rest = now.filter((each) => !isIntake(each) && !early.includes(each));
+    for (const each of rest) each.comes = Infinity;
+    const drawn = [
+        ...early,
+        ...now.filter((each) => isIntake(each) && each.id !== CORAL),
+        ...old,
+        ...oldest
+    ];
     for (const { object } of drawn) robot.add(object);
     robot.add(coral.object);
 
@@ -579,13 +611,7 @@ function open(given: Given) {
         WHEELS_COME,
         1.4
     );
-    const early = now.filter(({ id }) => REAL_FROM_THE_START.test(id));
     arrive(early, 4.2, 0.9);
-    arrive(
-        now.filter((each) => !isIntake(each) && !early.includes(each)),
-        REST + 1.4,
-        2.8
-    );
     // To fade while the intake is worked on
     const fading: { material: Material; opacity: number }[] = [];
     for (const each of early) {
@@ -597,14 +623,9 @@ function open(given: Given) {
     }
 
     const blocks = BLOCK_PARTS.flatMap(([kind, shape, pattern]) => {
-        const held = [...drawn]
-            .filter(({ id, comes }) => pattern.test(id) && comes < CHECKS)
-            .concat(
-                drawn.filter(
-                    ({ id }) => pattern.test(id) && !id.startsWith("Intake")
-                )
-            );
-        const each = [...new Set(held)];
+        const each = [...drawn, ...rest]
+            .filter(({ id }) => pattern.test(id))
+            .filter((other) => !isIntake(other) || other.comes < CHECKS);
         if (each.length === 0) throw new Error(`No part for ${pattern}`);
         return each.map((first) => ({ first, kind, shape }));
     }).map(({ first, kind, shape }, i, { length }) => {
@@ -624,11 +645,13 @@ function open(given: Given) {
         const object = new Group();
         const [x, y, z] = size.toArray();
         const geometry =
-            shape === "box"
-                ? new BoxGeometry(x, y, z)
-                : new CylinderGeometry(x / 2, x / 2, z, 28).rotateX(
-                      Math.PI / 2
-                  );
+            shape === "plate"
+                ? roughPlate(first)
+                : shape === "box"
+                  ? new BoxGeometry(x, y, z)
+                  : new CylinderGeometry(x / 2, x / 2, z, 28).rotateX(
+                        Math.PI / 2
+                    );
         object.add(
             new Mesh(geometry, face),
             new LineSegments(new EdgesGeometry(geometry, 30), edge)
@@ -643,30 +666,6 @@ function open(given: Given) {
             comes: 4.4 + (2 * i) / length
         };
     });
-
-    const side = new Group();
-    for (const each of reef) {
-        each.object.matrixAutoUpdate = false;
-        each.object.matrix.copy(placesOf(each)[0]);
-        side.add(each.object);
-    }
-    const [x, y] = REEF_MIDDLE;
-    for (let i = 0; i < 6; i++) {
-        const turned = side.clone();
-        turned.position.set(-x, -y, 0);
-        const around = new Group().add(turned);
-        around.position.set(x, y, 0);
-        around.rotation.z = (i * Math.PI) / 3;
-        field.add(around);
-    }
-    // Ours has only the branches and the trough, which would float
-    const base = new Mesh(
-        new CylinderGeometry(BASE_WIDTH, BASE_WIDTH, BASE_HEIGHT, 6),
-        new MeshStandardMaterial({ color: 0xcfc8dc, roughness: 0.8 })
-    );
-    base.rotation.x = Math.PI / 2;
-    base.position.set(x, y, BASE_HEIGHT / 2);
-    field.add(base);
 
     const ghostFace = new MeshStandardMaterial({
         color: 0x9c93a8,
@@ -700,29 +699,18 @@ function open(given: Given) {
         ((child as Mesh).material =
             child instanceof LineSegments ? edge : face);
 
-    const robotPoses = today.scene.motion!.poses;
     const PIVOT = "Pivot Gearbox/Pivot Shaft";
-    const DEPLOYED = robotPoses.Deployed[`Intake/${PIVOT}`];
-    const downAt = (t: number) =>
-        ease(during(t, COMMENTS, 1.1)) - ease(during(t, REST + 0.4, 1));
+    const DEPLOYED = today.scene.motion!.poses.Deployed[`Intake/${PIVOT}`];
+    const downAt = (t: number) => ease(during(t, COMMENTS, 1.1));
     /** Where each robot's joints are. */
     const positionsAt = (t: number) => {
-        const up = ease(during(t, CUT + 2.6, 1.9));
-        const swung = ease(during(t, CUT + 3.5, 1.5));
-        const amounts = Object.fromEntries(
-            Object.entries(robotPoses[FIELD_POSE]).map(([id, amount]) => [
-                id,
-                amount * (id.startsWith("Arm") ? swung : up)
-            ])
-        );
         const turned = DEPLOYED * downAt(t);
-        amounts[`Intake/${PIVOT}`] = turned;
         return new Map(
-            [all, before, start].map(([{ mechanism }]) => [
+            [now, before, start].map(([{ mechanism }]) => [
                 mechanism,
                 mechanism.moveTo(
-                    mechanism === all[0].mechanism
-                        ? amounts
+                    mechanism === now[0].mechanism
+                        ? { [`Intake/${PIVOT}`]: turned }
                         : { [PIVOT]: turned }
                 ).position
             ])
@@ -749,7 +737,6 @@ function open(given: Given) {
         return new Matrix4().makeTranslation(wanted.sub(middle)).multiply(held);
     };
 
-    const inches = (value: number) => value * INCH;
     const project = (at: Vector3) => {
         const { x, y } = at.clone().project(camera);
         return [((x + 1) / 2) * SIZE, ((1 - y) / 2) * SIZE];
@@ -757,11 +744,9 @@ function open(given: Given) {
 
     return (t: number): void => {
         const positions = positionsAt(t);
-        const isOnField = t >= CUT;
         const focus = FOCUSES.find(({ from, to }) => t >= from && t < to);
         /** How far the rest has faded, while the intake is worked on. */
-        const aside =
-            ease(during(t, 10.6, 1)) - ease(during(t, REST + 0.6, 0.8));
+        const aside = ease(during(t, 10.6, 1));
 
         /** Colors a part for what the moment is about, or says it isn't shown. */
         const paint = (each: Drawn): boolean => {
@@ -791,7 +776,7 @@ function open(given: Given) {
         };
 
         for (const { material, opacity } of fading) {
-            const left = isOnField ? 1 : 1 - 0.9 * aside;
+            const left = 1 - 0.9 * aside;
             const isClear = opacity < 1 || left < 1;
             material.needsUpdate ||= isClear !== material.transparent;
             material.transparent = isClear;
@@ -799,13 +784,10 @@ function open(given: Given) {
             material.depthWrite = left > 0.5;
         }
         for (const each of drawn) {
-            const { id, object, bodies, middle, comes, goes } = each;
-            const grown = isOnField
-                ? Number(goes === Infinity)
-                : pop(during(t, comes, 0.45)) *
-                  (1 - ease(during(t, goes, 0.3)));
-            object.visible =
-                (id === HELD_CORAL ? isOnField : grown > 0.01) && paint(each);
+            const { object, bodies, middle, comes, goes } = each;
+            const grown =
+                pop(during(t, comes, 0.45)) * (1 - ease(during(t, goes, 0.3)));
+            object.visible = grown > 0.01 && paint(each);
             if (!object.visible) continue;
             const places = placesOf(each, positions.get(each.mechanism));
             for (const [i, place] of places.entries()) {
@@ -839,8 +821,7 @@ function open(given: Given) {
             const left =
                 (1 - ease(during(t, first.comes + 0.1, 0.7))) *
                 (isAside ? 1 - 0.86 * aside : 1);
-            object.visible =
-                shown > 0.01 && left > 0 && !(isAside && focus) && !isOnField;
+            object.visible = shown > 0.01 && left > 0 && !(isAside && focus);
             if (!object.visible) continue;
             const drop = (1 - ease(during(t, comes, 0.45))) * 0.35;
             object.matrixAutoUpdate = false;
@@ -853,13 +834,6 @@ function open(given: Given) {
             face.depthWrite = left > 0.5;
             edge.opacity = left;
         }
-
-        const drive = ease(during(t, CUT + 0.8, 2.4));
-        const reach = ease(during(t, CUT + 4.6, 1));
-        robot.position.x = isOnField
-            ? mix(mix(-inches(70), -inches(9), drive), 0, reach)
-            : 0;
-        field.visible = isOnField;
 
         const next = CAMERA.findIndex(([at]) => at > t);
         const b = CAMERA[next === -1 ? CAMERA.length - 1 : Math.max(next, 1)];
@@ -894,17 +868,14 @@ function open(given: Given) {
                       .concat(STEPS[step][1]);
 
         const badge = byId("badge");
-        const isPassed = t > REST - 1.6 && t < REST;
+        const isPassed = t > END - 2.4 && t < END + 0.6;
         const made = drawn.filter(
-            ({ id, comes, goes }) => t >= comes && t < goes && id !== HELD_CORAL
+            ({ comes, goes }) => t >= comes && t < goes
         ).length;
-        const isCounted =
-            (t > 11.8 && t < CHECKS) || (t > REST + 1.4 && t < FIELD + 0.6);
+        const isCounted = t > 11.8 && t < CHECKS;
         badge.hidden = !isCounted && !isPassed;
         badge.className = isPassed ? "pass" : "";
-        badge.textContent = isPassed
-            ? "✓ All checks pass"
-            : `${Math.min(made, parts).toLocaleString("en-US")} parts`;
+        badge.textContent = isPassed ? "✓ All checks pass" : `${made} parts`;
 
         const checks = byId("checks");
         checks.hidden = t < CHECKS || t >= COMMENTS;
@@ -1023,7 +994,7 @@ async function built(hash: string): Promise<Built> {
 
 const { today, first, draft, ...rest } = (await (
     await fetch("given.json")
-).json()) as Pick<Given, "parts" | "flower"> &
+).json()) as Pick<Given, "flower"> &
     Record<"today" | "first" | "draft", string>;
 byId("title").innerHTML = `${rest.flower}<h1>Aster</h1>`;
 const drawAt = open({

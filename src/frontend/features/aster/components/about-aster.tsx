@@ -100,7 +100,7 @@ export function AboutAster(): ReactNode {
     );
 }
 
-/** From a prompt to a robot on the field; `scripts/aster-film.ts` draws it. */
+/** From a prompt to a redesigned intake; `scripts/aster-film.ts` draws it. */
 function Film(): ReactNode {
     return (
         <Stack gap={4} maw={FILM_WIDTH} w="100%" mx="auto">

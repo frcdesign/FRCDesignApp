@@ -56,11 +56,13 @@ leave the choices to them.
 Most robots start as block CAD. The finished robot is the same file, with its plates, gears and gearboxes
 worked out, so good block CAD already looks much like it:
 
-1. **Block it out.** Leave out side plates, gearboxes, bearings and screws. Put in:
+1. **Block it out.** Leave out gearboxes, bearings and screws. Put in:
     - **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width, and the
       game piece itself.
     - **Every tube and other structural part**: the frame, uprights, stages and arms, at their real size. Make each a `tube` with
       `"mockup": true`.
+    - **A rough plate** wherever plates will hold wheels, rollers or a pivot: a `plate` with `"mockup": true` and a simple
+      `outline` around what it holds. It has no pockets, and no holes but for what goes through it.
     - **Real swerve modules, and bumpers at their real size.** The example robot's `Drivetrain` and `Bumpers` are a place to start.
 
     A `box` does for anything else that takes up room, such as the battery. Give each `massLb` if you can guess it. `check` lists all but the
@@ -68,12 +70,12 @@ worked out, so good block CAD already looks much like it:
     and weight, which are what a mockup is for. Give a mockup `connectors` where other things mount.
 
 2. **Agree on it.** Show the person every pose. Settle where things pivot and how far they reach before any detail.
-3. **Refine it, one part at a time.** Never start over. Draw the plates around the wheels and tubes that are there, then add the
-   gears and gearboxes. Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
+3. **Refine it, one part at a time.** Never start over. Give the rough plates their holes and final edges, then add the gears and
+   gearboxes. Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
    name, so what's mounted on it stays put. A real part keeps the `connectors` you list on its entry. Run `check` after each.
 4. **Finish.** The design is done when `mockups` is empty.
 
-A plate or other shape can be a mockup too, with `"mockup": true`.
+Any other shape can be a mockup too, with `"mockup": true`.
 
 The checks cover geometry, fit, what's wired to what, and what usually makes a robot last. They don't cover strength, wire
 sizes, how fast a motor gets something moving, or whether the mechanism works. Say so rather than calling a design proven.

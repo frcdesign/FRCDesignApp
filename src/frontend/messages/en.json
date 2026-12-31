@@ -1836,7 +1836,7 @@
     "asterAboutExample": "See an example",
     "asterAboutVideoNote": "Acted out with one of Aster's example robots.",
     "asterMadeTitle": "Made with Aster",
-    "asterMadeDescription": "Three block CAD ideas for a made-up game, from one prompt and a round of comments.",
+    "asterMadeDescription": "Three block CAD ideas for a made-up game, from one prompt and two rounds of comments.",
     "asterMadeRun": "{model} · {minutes} min",
     "asterMadeTunnelRunner": "Tunnel Runner",
     "asterMadeTunnelRunnerDescription": "Low, with one swinging arm",

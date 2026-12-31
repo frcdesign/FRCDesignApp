@@ -36,8 +36,8 @@ import {
 const SIZE = 540;
 const FPS = 30;
 const TABS = 4;
-/** The whole robot, for before the video plays. */
-const POSTER_SECONDS = 64.8;
+/** The redesigned intake, for before the video plays. */
+const POSTER_SECONDS = 60;
 
 interface Page {
     goto: (url: string) => Promise<unknown>;
@@ -95,7 +95,6 @@ async function writeSite(): Promise<void> {
             today: scene,
             first: buildIntake("first", loader),
             draft: buildIntake("draft", loader),
-            parts: manifest.parts,
             flower: `<svg viewBox="0 0 512 512" fill="currentColor"><path d="${petals[1]}"/><path fill-rule="evenodd" d="${middle[1]}"/></svg>`
         })
     );
