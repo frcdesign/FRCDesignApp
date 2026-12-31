@@ -267,6 +267,7 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "uneven-pair": "symmetry",
     "uneven-sides": "symmetry",
     "upright-electronics": "electronics",
+    "signal-light": "electronics",
     "wire-room": "electronics",
     "wrong-way": "symmetry"
 };

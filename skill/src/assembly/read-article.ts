@@ -5,22 +5,37 @@ import {
 import {
     type Article,
     type ArticleExample,
+    type ArticleId,
     articlePath,
     type ArticleSection,
     ARTICLES
 } from "./articles.ts";
 import { LIBRARY_METHODS, LIBRARY_ROBOTS } from "./library-robots.ts";
-import type { TopicId } from "./topics.ts";
+import { TOPIC_IDS } from "./topics.ts";
 
-export type Articles = Partial<Record<TopicId, Article>>;
+/** By topic, or by id for a team's. */
+export type Articles = Record<string, Article | undefined>;
+
+export function isArticleId(id: string): id is ArticleId {
+    return (
+        (TOPIC_IDS as string[]).includes(id) ||
+        LIBRARY_ROBOTS.some((robot) => robot.id === id)
+    );
+}
+
+function entriesOf(articles: Articles): [string, Article][] {
+    return Object.entries(articles).flatMap(([topic, article]) =>
+        article ? [[topic, article] as [string, Article]] : []
+    );
+}
 
 /** The articles there are, for an agent to choose from. */
 export function listArticles(app: string, articles: Articles = ARTICLES) {
-    return Object.entries(articles).map(([topic, { title, intro }]) => ({
+    return entriesOf(articles).map(([topic, { title, intro }]) => ({
         article: topic,
         title,
         intro,
-        url: app + articlePath(topic as TopicId)
+        url: app + articlePath(topic)
     }));
 }
 
@@ -45,11 +60,55 @@ export function summarizeArticle({ title, intro, sections }: Article) {
     };
 }
 
+/** A section that search found. */
+export interface ArticleHit {
+    topic: string;
+    article: string;
+    section: string;
+    title: string;
+}
+
+const MAX_HITS = 20;
+
+/** The sections with every word of a search in them or their article's title, those with one in a title first. */
+export function searchArticles(articles: Articles, query: string) {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const hits = entriesOf(articles).flatMap(([topic, article]) =>
+        article.sections.flatMap((section): [ArticleHit, boolean][] => {
+            const titles = `${article.title} ${section.title}`.toLowerCase();
+            const all = `${titles} ${wordsOf(section)}`.toLowerCase();
+            if (!words.every((word) => all.includes(word))) return [];
+            const hit = {
+                topic,
+                article: article.title,
+                section: section.id,
+                title: section.title
+            };
+            return [[hit, words.some((word) => titles.includes(word))]];
+        })
+    );
+    return hits
+        .sort(([, a], [, b]) => Number(b) - Number(a))
+        .slice(0, MAX_HITS)
+        .map(([hit]) => hit);
+}
+
+function wordsOf(section: ArticleSection): string {
+    const { text, points = [], ways = [], examples = [] } = section;
+    return [
+        ...text,
+        ...points,
+        ...ways.flatMap((way) => [way.title, way.goodFor, way.costs]),
+        ...examples.flatMap((example) => [example.title, example.text])
+    ].join(" ");
+}
+
 /** An article for an agent, with every link whole. */
 export function readArticle(
-    topic: TopicId,
+    topic: string,
     app: string,
-    article: Article | undefined = ARTICLES[topic]
+    article: Article | undefined = (ARTICLES as Articles)[topic]
 ) {
     if (!article) return undefined;
     const { version, title, intro, sections, links } = article;
@@ -64,7 +123,7 @@ export function readArticle(
     };
 }
 
-function readSection(topic: TopicId, section: ArticleSection, app: string) {
+function readSection(topic: string, section: ArticleSection, app: string) {
     const { id, title, text, ways, points, examples } = section;
     const whole = (words: string) => words.replaceAll("](/", `](${app}/`);
     return {

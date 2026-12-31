@@ -13,8 +13,10 @@ import {
 import { options } from "../../../../../skill/src/options.ts";
 import { buildRobot } from "../../../../../skill/src/assembly/build-robot.ts";
 import { check } from "../../../../../skill/src/assembly/checks.ts";
+import { nearPart } from "../../../../../skill/src/assembly/near.ts";
 import { Loader } from "../../../../../skill/src/assembly/load.ts";
 import { findRenames } from "../../../../../skill/src/assembly/relink.ts";
+import { query } from "../../../../../skill/src/assembly/query.ts";
 import { loadSandbox } from "../../../../../skill/src/assembly/sandbox.ts";
 import { rememberVersion } from "../../../../../skill/src/app/working-copy.ts";
 import { loadKernel } from "../../generated-parts/load-kernel";
@@ -89,6 +91,8 @@ async function work(given: WorkRequest): Promise<WorkReply> {
             return {
                 result: options(findPart(parts, request.part), request.choices)
             };
+        case "near":
+        case "query":
         case "check": {
             const robot = writeRobot(robotId, base!, request);
             const { only = robot.top } = request;
@@ -101,7 +105,14 @@ async function work(given: WorkRequest): Promise<WorkReply> {
                 buildId
             ));
             try {
-                const report = check(loader.load(`${robot.folder}/${only}`));
+                const assembly = loader.load(`${robot.folder}/${only}`);
+                if (request.kind === "near") {
+                    return { result: nearPart(assembly, request.part) };
+                }
+                if (request.kind === "query") {
+                    return { result: query(assembly, request.script) };
+                }
+                const report = check(assembly);
                 return { result: { checked: only, ...briefReport(report) } };
             } finally {
                 await saved.save();

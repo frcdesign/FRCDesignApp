@@ -21,7 +21,32 @@
         0,
         -0.14797188,
         -0.98899157
-      ]
+      ],
+      "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 30,
+        "belt": "5mm HTD"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            -0.433071,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
     },
     "30t Roller Pulley 2": {
       "step": "step/30T HTD Pulley 22mm Wide.step",
@@ -40,7 +65,32 @@
         0,
         -0.14797188,
         -0.98899157
-      ]
+      ],
+      "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 30,
+        "belt": "5mm HTD"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            -0.433071,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
     },
     "Inner Roller": {
       "step": "step/1678-23-P-1006.step",
@@ -572,29 +622,6 @@
         0
       ]
     },
-    "Roller Belt": {
-      "step": "step/60T HTD Belt.step",
-      "color": "#212124",
-      "at": [
-        0,
-        -13.29967,
-        -25.05716
-      ],
-      "zAxis": [
-        0,
-        0.45596458,
-        0.88999792
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ],
-      "buy": {
-        "name": "60T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
-    },
     "48t Sprocket": {
       "step": "step/48t Plate 25 Chain Sprocket (217-2634).step",
       "color": "#404040",
@@ -617,6 +644,31 @@
         "name": "48t Plate Sprocket (#25 Chain)",
         "vendor": "VEXpro",
         "partNumber": "217-2634"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 48,
+        "chain": "#25"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.727393,
+            0.406885,
+            28.366785
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
       }
     },
     "Left Wrist Plate": {
@@ -1086,5 +1138,20 @@
       "Left Side Plate",
       "Right Side Plate"
     ]
+  },
+  "runs": {
+    "Roller Belt": {
+      "type": "belt",
+      "around": [
+        "30t Roller Pulley",
+        "30t Roller Pulley 2"
+      ],
+      "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 60
+    }
   }
 }

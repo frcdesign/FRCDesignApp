@@ -622,28 +622,43 @@
       ]
     },
     "10t Sprocket": {
-      "part": "sprockets/sprocket",
-      "choices": {
-        "vendor": "WCP",
-        "chain": "ANSI_25",
-        "bore": "SPLINE_XS",
-        "teeth": "T10_STEEL"
-      },
+      "step": "step/mod 3-8 hex 10T Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore) (WCP-10.step",
+      "color": "#a69e96",
       "at": [
-        5.18785,
-        3.43194,
-        6.00115
-      ],
-      "zAxis": [
-        -1,
         0,
-        0
+        14.5005,
+        -7.751
       ],
-      "xAxis": [
-        0,
-        0.59384215,
-        0.80458157
-      ]
+      "buy": {
+        "name": "10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-1019"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 10,
+        "chain": "#25"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            5.18785,
+            -11.068558,
+            13.752154
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      }
     },
     "15t Pulley": {
       "part": "pulleys/pulley",
@@ -2062,27 +2077,53 @@
       ]
     },
     "12t Sprocket 2": {
-      "part": "sprockets/sprocket",
-      "choices": {
-        "vendor": "WCP",
-        "chain": "ANSI_25",
-        "bore": "ROUNDED_HEX_1_2"
-      },
+      "step": "step/12t 1-2- Rounded Hex Bore Hub 25 Chain Sprocket (WCP-0576).step",
+      "color": "#a69e96",
       "at": [
         -2.25,
-        0.67635,
-        2.07619
+        0.676349,
+        2.076193
       ],
       "zAxis": [
-        -1,
         0,
-        0
+        0.819152044,
+        -0.573576436
       ],
       "xAxis": [
         0,
-        0.99937247,
-        -0.03542138
-      ]
+        -0.573576436,
+        -0.819152044
+      ],
+      "buy": {
+        "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0576"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 12,
+        "chain": "#25"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
     },
     "Socket Head Screw 18": {
       "part": "fasteners/screw",
@@ -2110,27 +2151,53 @@
       ]
     },
     "12t Sprocket 4": {
-      "part": "sprockets/sprocket",
-      "choices": {
-        "vendor": "WCP",
-        "chain": "ANSI_25",
-        "bore": "ROUNDED_HEX_1_2"
-      },
+      "step": "step/12t 1-2- Rounded Hex Bore Hub 25 Chain Sprocket (WCP-0576).step",
+      "color": "#a69e96",
       "at": [
         0.5,
-        0.67635,
-        2.07619
+        0.676349,
+        2.076193
       ],
       "zAxis": [
-        -1,
         0,
-        0
+        0.819152044,
+        -0.573576436
       ],
       "xAxis": [
         0,
-        0.99937247,
-        -0.03542138
-      ]
+        -0.573576436,
+        -0.819152044
+      ],
+      "buy": {
+        "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0576"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 12,
+        "chain": "#25"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
     },
     "Left Wheel Gear Shaft": {
       "step": "step/53-01-23.step",
@@ -5276,27 +5343,53 @@
       }
     },
     "12t Sprocket 3": {
-      "part": "sprockets/sprocket",
-      "choices": {
-        "vendor": "WCP",
-        "chain": "ANSI_25",
-        "bore": "ROUNDED_HEX_1_2"
-      },
+      "step": "step/12t 1-2- Rounded Hex Bore Hub 25 Chain Sprocket (WCP-0576).step",
+      "color": "#a69e96",
       "at": [
         -0.5,
-        0.67635,
-        2.07619
+        0.676349,
+        2.076193
       ],
       "zAxis": [
-        -1,
         0,
-        0
+        0.819152044,
+        -0.573576436
       ],
       "xAxis": [
         0,
-        0.99937247,
-        -0.03542138
-      ]
+        -0.573576436,
+        -0.819152044
+      ],
+      "buy": {
+        "name": "12t Steel Double Hub Sprocket (#25 Chain, 1/2\" Rounded Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0576"
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 12,
+        "chain": "#25"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
     },
     "Shoulder Screw 4": {
       "part": "fasteners/shoulderScrew",

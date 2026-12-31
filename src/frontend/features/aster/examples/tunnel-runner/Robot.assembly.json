@@ -1,0 +1,91 @@
+{
+    "format": 1,
+    "name": "Tunnel Runner",
+    "units": "in",
+    "kind": "robot",
+    "limits": {
+        "frame": [
+            "Drivetrain/Front Rail",
+            "Drivetrain/Back Rail",
+            "Drivetrain/Left Rail",
+            "Drivetrain/Right Rail",
+            "Drivetrain/Front Left Module",
+            "Drivetrain/Front Right Module",
+            "Drivetrain/Back Left Module",
+            "Drivetrain/Back Right Module"
+        ],
+        "perimeter": 110,
+        "startHeight": 42,
+        "reach": 18,
+        "height": 78,
+        "massLb": 115
+    },
+    "parts": {
+        "Drivetrain": {
+            "assembly": "Drivetrain.assembly.json"
+        },
+        "Bumpers": {
+            "assembly": "Bumpers.assembly.json"
+        },
+        "Tower": {
+            "assembly": "Tower.assembly.json"
+        },
+        "Arm": {
+            "assembly": "Arm.assembly.json",
+            "at": [0.0, -11.5, 21.5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0.0, 0.6894, -0.7244],
+            "moves": {
+                "type": "turn",
+                "range": [-258.33, 0]
+            }
+        },
+        "Tunnel": {
+            "shape": "box",
+            "size": [40.0, 40.0, 1.0],
+            "at": [0.0, 0.0, 28.0],
+            "gamePiece": true,
+            "material": "plywood",
+            "color": "#8a939c"
+        },
+        "Dock": {
+            "assembly": "Dock.assembly.json"
+        },
+        "Deck": {
+            "assembly": "Deck.assembly.json"
+        }
+    },
+    "poses": {
+        "start": {
+            "Tunnel": false,
+            "Dock": false,
+            "Deck": false
+        },
+        "Tunnel": {
+            "Dock": false,
+            "Deck": false
+        },
+        "Floor Pickup": {
+            "Arm": -258.33,
+            "Tunnel": false,
+            "Dock": false,
+            "Deck": false
+        },
+        "Mid Swing": {
+            "Arm": -205,
+            "Tunnel": false,
+            "Dock": false,
+            "Deck": false
+        },
+        "Score Dock": {
+            "Arm": -232,
+            "Tunnel": false,
+            "Deck": false
+        },
+        "Score Deck": {
+            "Arm": -151.67,
+            "Tunnel": false,
+            "Dock": false
+        }
+    }
+}

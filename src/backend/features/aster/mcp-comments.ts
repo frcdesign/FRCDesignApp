@@ -18,6 +18,8 @@ import type { AppContext } from "../../lib/context";
 import { McpPicture, mcpTool } from "../agents/mcp";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { MAX_NEXT_CHECK_MINUTES } from "../push/contract";
+import { noteCommentsChecked } from "../push/notify";
 import { answer, comment, startOn } from "./comment-routes";
 import {
     type Commented,
@@ -26,7 +28,6 @@ import {
     openPicture
 } from "./comments";
 import {
-    ARTICLES_ID,
     MAX_DESIGN_NAME_LENGTH,
     MAX_VERSION_NOTE_LENGTH,
     MAX_WAIT_SECONDS
@@ -42,7 +43,7 @@ const PUBLISHING =
     "Publish each change yourself once its check agrees, without asking, with publish_change and this comment's id. The comment then shows its team what changed, with a way to undo it. Then answer. Only a proposal's changes stay off the robot until a person merges them.";
 
 const PUBLISHING_ARTICLES =
-    "These are on Aster's articles, not a robot: file is the topic#section, and quote the words it's about. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
+    "These are on an article, not a robot: file is the topic#section, and quote the words it's about. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
 
 const commentId = z.string().describe("Its id, from read_comments");
 const text = z.string().trim().min(1).max(10_000);
@@ -56,11 +57,20 @@ export const COMMENT_TOOLS = {
             "A robot's open comments, which of them wait for you, and how to answer each kind.",
         input: z.object({
             robot,
-            all: z.boolean().default(false).describe("Resolved ones too")
+            all: z.boolean().default(false).describe("Resolved ones too"),
+            nextMinutes: z
+                .number()
+                .min(0)
+                .max(MAX_NEXT_CHECK_MINUTES)
+                .optional()
+                .describe(
+                    "Only if you look on a schedule: the minutes until you look again, which Aster shows the team. 0 once you stop"
+                )
         }),
         isReadOnly: true,
-        run: async (c, { robot, all }) => {
+        run: async (c, { robot, all, nextMinutes }) => {
             const design = await requireCommentedDesign(c, robot);
+            await noteCommentsChecked(c.env, design.id, nextMinutes);
             return readComments(
                 c,
                 design,
@@ -91,7 +101,7 @@ export const COMMENT_TOOLS = {
     }),
     wait_for_comments: mcpTool({
         description:
-            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code, set minutes to 60: it moves to the background and wakes you. Leave minutes out in any other client, as most cut a call off after a minute.",
+            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code on your person's own computer, connected with a key, set minutes to 60: it moves to the background and wakes you. Anywhere else it answers within a minute, whatever you set, so leave minutes out.",
         input: z.object({
             robot,
             after: z.iso
@@ -105,7 +115,9 @@ export const COMMENT_TOOLS = {
                 .positive()
                 .max(MAX_WAIT_MINUTES)
                 .optional()
-                .describe("How long to wait. Under a minute without")
+                .describe(
+                    "How long to wait, for one connected with a key. Under a minute without"
+                )
         }),
         isReadOnly: true,
         canBeLong: ({ minutes = 0 }) => minutes * 60 > MAX_WAIT_SECONDS,
@@ -113,11 +125,13 @@ export const COMMENT_TOOLS = {
             const { id } = await requireCommentedDesign(c, robot);
             const from = new Date(after ?? 0);
             const seconds = (minutes ?? 1) * 60;
+            // One cut off would seem to be listening for the rest of it
+            const canHold = isLong && !c.var.isAgentSignedIn;
             const asked = await waitForAsked(c.env, id, {
                 after: from,
                 ms:
                     1000 *
-                    (isLong ? seconds : Math.min(seconds, MAX_WAIT_SECONDS)),
+                    (canHold ? seconds : Math.min(seconds, MAX_WAIT_SECONDS)),
                 signal,
                 allow: () => requireCommentedDesign(c, robot)
             });
@@ -257,7 +271,7 @@ async function readComments(
         ...answered,
         publishing:
             answered.howToAnswer &&
-            (design.id === ARTICLES_ID ? PUBLISHING_ARTICLES : PUBLISHING),
+            (design.isArticle ? PUBLISHING_ARTICLES : PUBLISHING),
         comments: answered.comments.map((each) => ({
             ...each,
             // Where it was looked at from is for the page

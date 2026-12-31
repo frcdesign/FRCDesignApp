@@ -21,6 +21,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
 | `assembly hang <file> --pose NAME` | Hangs a robot from a field element in that pose, by a hook. See [Posing on the field](#posing-on-the-field) |
 | `assembly show <file> [part]`      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too                             |
+| `assembly near <file> <part>`      | What holds one part, and what it touches, meshes with and moves with                                        |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                                                                 |
 | `assembly view <file> [--port N]`  | A web page showing it in 3D on this computer, which follows each save                                       |
 
@@ -31,6 +32,7 @@ The rest is in files of its own. Read one when you get to it, not before:
 | Sending a design to other CAD, or bringing one in and cleaning it up                  | [cad-files.md](cad-files.md)   |
 | Publishing to Aster, versions, or modeling a big idea apart from the design first     | [publishing.md](publishing.md) |
 | `check` counts open comments, someone asks you to look at them, or you leave your own | [comments.md](comments.md)     |
+| A question about many parts of a robot too big to read                                | [querying.md](querying.md)     |
 | Writing, changing or turning off a check                                              | [checks.md](checks.md)         |
 
 ## Working on one
@@ -56,11 +58,13 @@ leave the choices to them.
 Most robots start as block CAD. The finished robot is the same file, with its plates, gears and gearboxes
 worked out, so good block CAD already looks much like it:
 
-1. **Block it out.** Leave out side plates, gearboxes, bearings and screws. Put in:
+1. **Block it out.** Leave out gearboxes, bearings and screws. Put in:
     - **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width, and the
       game piece itself.
     - **Every tube and other structural part**: the frame, uprights, stages and arms, at their real size. Make each a `tube` with
       `"mockup": true`.
+    - **A rough plate** wherever plates will hold wheels, rollers or a pivot: a `plate` with `"mockup": true` and a simple
+      `outline` around what it holds. It has no pockets, and no holes but for what goes through it.
     - **Real swerve modules, and bumpers at their real size.** The example robot's `Drivetrain` and `Bumpers` are a place to start.
       Leave the modules' `wheelAngle` at its default, which points the wheels round the robot's center.
 
@@ -69,12 +73,12 @@ worked out, so good block CAD already looks much like it:
     and weight, which are what a mockup is for. Give a mockup `connectors` where other things mount.
 
 2. **Agree on it.** Show the person every pose. Settle where things pivot and how far they reach before any detail.
-3. **Refine it, one part at a time.** Never start over. Draw the plates around the wheels and tubes that are there, then add the
-   gears and gearboxes. Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
+3. **Refine it, one part at a time.** Never start over. Give the rough plates their holes and final edges, then add the gears and
+   gearboxes. Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
    name, so what's mounted on it stays put. A real part keeps the `connectors` you list on its entry. Run `check` after each.
 4. **Finish.** The design is done when `mockups` is empty.
 
-A plate or other shape can be a mockup too, with `"mockup": true`.
+Any other shape can be a mockup too, with `"mockup": true`.
 
 The checks cover geometry, fit, what's wired to what, and what usually makes a robot last. They don't cover strength, wire
 sizes, how fast a motor gets something moving, or whether the mechanism works. Say so rather than calling a design proven.
@@ -493,6 +497,9 @@ One with a `guide` has more behind it, such as the ways to hold a bearing in, be
 `assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its
 `proven` names topics to look up with `proven <topic>`, for how other teams did it. A team's own check has its
 guide in the answer's `guides`, by its name, starting with why the team has it.
+
+A big robot can have hundreds. The answer holds some of each kind, and `notShown` counts the rest by `check`. `--on "Arm/Left Plate"`
+gives only what's about those parts, which is how to see if a change made a new problem, and `--all` gives everything.
 
 `off` lists the checks the team turned off, and why. A `check-script` finding is about a check itself: [checks.md](checks.md) says
 how to settle it, and how a team adds, changes or turns off checks.

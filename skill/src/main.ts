@@ -43,6 +43,9 @@ import type { ModelCache } from "./assembly/model-cache.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
+import { shortened } from "./assembly/shorten.ts";
+import { nearPart } from "./assembly/near.ts";
+import { query } from "./assembly/query.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -74,7 +77,7 @@ import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
 import { ARTICLES } from "./assembly/articles.ts";
 import { listArticles, readArticle } from "./assembly/read-article.ts";
-import { type TopicId, topicsOfGuide } from "./assembly/topics.ts";
+import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -95,8 +98,8 @@ const USAGE = `Usage:
   parts get <part> [INPUT=OPTION...] [--out DIR] [--view iso]
   parts get <part number> [--out DIR] [--view iso]
   parts gearing <gears|belt|chain> [12:54] [--ratio 4.5] [--apart 5] [--size "20 DP"] [--units in]
-  parts assembly check <file>
-  parts assembly fix <file>
+  parts assembly check <file> [--on PART,PART] [--all]
+  parts assembly fix <file> [--all]
   parts assembly plate <file> <part> [--wall 0.25] [--arc HOLE,HOLE[,DEPTH]]... [--lighten]
   parts assembly drives <file>
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
@@ -108,10 +111,12 @@ const USAGE = `Usage:
   parts assembly hang <file> --pose NAME --hook PART.HOOK --on PART.RUNG [--reach PART.HOOK --to PART.RUNG --by PART,PART] [--weight PART.PLACE]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
-  parts articles [topic]
+  parts articles [topic or robot]
   parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
+  parts assembly near <file> <part>
+  parts assembly query <file> <JavaScript>
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
   parts assembly export <file> [--pose start] [--out DIR]
@@ -140,7 +145,7 @@ const USAGE = `Usage:
   parts robot restore <robot> <version>
   parts robot rename <robot> <version> <name>
   parts robot delete-version <robot> <version>
-  parts robot comments <robot> [--all] [--out DIR]
+  parts robot comments <robot> [--all] [--next MINUTES] [--out DIR]
   parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts robot work-on <robot> <comment> [--again]
@@ -242,6 +247,8 @@ const MEASURING = [
     "gearing",
     "energy-chains",
     "bom",
+    "near",
+    "query",
     "export",
     "import",
     "comments",
@@ -399,7 +406,7 @@ export async function command(
             const [topic] = rest;
             const app = originOf(values.app);
             if (topic === undefined) return listArticles(app);
-            const article = readArticle(topic as TopicId, app);
+            const article = readArticle(topic, app);
             if (article) return article;
             throw new PartsError(
                 `There's no article on ${topic}. There are: ${Object.keys(ARTICLES).join(", ")}`
@@ -468,6 +475,7 @@ export async function command(
                 case "comments":
                     return robotComments(send, robot, {
                         out: values.out ?? PARTS_FOLDER,
+                        next: numberIfGiven(values.next),
                         isShown: ({ status }) => values.all || status === "open"
                     });
                 case "listen":
@@ -570,7 +578,11 @@ export async function command(
                     isForced: values.force
                 });
             }
-            if (action === "fix") return fix(loader, library, resolve(path));
+            if (action === "fix") {
+                return shortened(fix(loader, library, resolve(path)), {
+                    isAll: values.all
+                });
+            }
             if (action === "swaps") {
                 return swaps(loader, library, path, {
                     isApplied: values.apply
@@ -625,8 +637,13 @@ export async function command(
             switch (action) {
                 case "check": {
                     const comments = commentsIn(assembly, resolve(path));
+                    const on = values.on?.split(",");
+                    checkParts(assembly, on ?? []);
                     return {
-                        ...check(assembly),
+                        ...shortened(check(assembly), {
+                            on,
+                            isAll: values.all
+                        }),
                         openComments: comments.filter(
                             ({ status }) => status === "open"
                         ).length,
@@ -645,6 +662,12 @@ export async function command(
                     return shaftLayouts(assembly, only);
                 case "energy-chains":
                     return findEnergyChains(assembly, values.on);
+                case "query":
+                    if (!only) throw new PartsError(USAGE);
+                    return query(assembly, only);
+                case "near":
+                    if (!only) throw new PartsError(USAGE);
+                    return nearPart(assembly, only);
                 case "bom":
                     return billOfMaterials(assembly);
                 case "export":
@@ -846,6 +869,7 @@ function parse(argv: readonly string[]) {
                 after: { type: "string" },
                 wait: { type: "boolean", default: false },
                 minutes: { type: "string", default: "60" },
+                next: { type: "string" },
                 from: { type: "string" },
                 to: { type: "string" },
                 apply: { type: "boolean", default: false },

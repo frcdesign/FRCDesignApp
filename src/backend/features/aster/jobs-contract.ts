@@ -30,6 +30,22 @@ export interface CheckRequest extends ChangedFiles {
     only?: string;
 }
 
+export interface NearRequest extends ChangedFiles {
+    kind: "near";
+    /** What to look around, by its id or name. */
+    part: string;
+    /** As a check's. */
+    only?: string;
+}
+
+export interface QueryRequest extends ChangedFiles {
+    kind: "query";
+    /** JavaScript, which the tab runs in the sandbox that a team's checks run in. */
+    script: string;
+    /** As a check's. */
+    only?: string;
+}
+
 export interface PublishRequest extends ChangedFiles {
     kind: "publish";
     /** What changed and why. */
@@ -52,6 +68,8 @@ export interface OptionsRequest {
 
 export type JobRequest =
     | CheckRequest
+    | NearRequest
+    | QueryRequest
     | PublishRequest
     | FindRequest
     | OptionsRequest;

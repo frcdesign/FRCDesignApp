@@ -1,0 +1,101 @@
+{
+    "format": 1,
+    "name": "Elevator",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Upright": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "length": 36.14,
+            "material": "aluminum",
+            "at": [-9.5, 4.0, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Left Brace": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 19.7847,
+            "material": "aluminum",
+            "at": [-6.6, 12.6, 4.4],
+            "xAxis": [0.0, -0.2957, 0.9553],
+            "zAxis": [1.0, 0.0, 0.0]
+        },
+        "Left Lift Motor": {
+            "shape": "cylinder",
+            "diameter": 2.4,
+            "length": 4,
+            "at": [-7.0, 6.4, 6.5],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 1.0, 0.0],
+            "massLb": 1.2
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "length": 36.14,
+            "material": "aluminum",
+            "at": [9.5, 4.0, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Right Brace": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 19.7847,
+            "material": "aluminum",
+            "at": [6.6, 12.6, 4.4],
+            "xAxis": [0.0, -0.2957, 0.9553],
+            "zAxis": [1.0, 0.0, 0.0]
+        },
+        "Right Lift Motor": {
+            "shape": "cylinder",
+            "diameter": 2.4,
+            "length": 4,
+            "at": [3.0, 6.4, 6.5],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 1.0, 0.0],
+            "massLb": 1.2
+        },
+        "Middle Bar": {
+            "shape": "box",
+            "size": [20.0, 1.0, 1.0],
+            "at": [0.0, 5.55, 23.5],
+            "massLb": 0.8
+        },
+        "Top Bar": {
+            "shape": "box",
+            "size": [20.0, 1.0, 1.0],
+            "at": [0.0, 5.55, 38.9],
+            "massLb": 0.8
+        },
+        "Stage": {
+            "assembly": "Stage.assembly.json",
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "range": [0, 25]
+            }
+        },
+        "Carriage": {
+            "assembly": "Carriage.assembly.json",
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "follows": {
+                    "part": "Stage",
+                    "ratio": 2
+                }
+            }
+        }
+    }
+}

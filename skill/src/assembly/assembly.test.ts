@@ -1,7 +1,6 @@
-import { ARTICLES, articleFor, excerptOf } from "./articles.ts";
+import { type ArticleId, ARTICLES, articleFor, excerptOf } from "./articles.ts";
 import { articleSchema } from "./article-schema.ts";
 import { methodOf, readArticle } from "./read-article.ts";
-import type { TopicId } from "./topics.ts";
 import { Mechanism } from "./motion.ts";
 import {
     existsSync,
@@ -39,6 +38,7 @@ import { partLibrary } from "../../part-library.ts";
 import { check, drives, ratios, sweep } from "./checks.ts";
 import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
+import { snapped } from "./snap.ts";
 import { swapFor, swaps } from "./swaps.ts";
 import { buildRobot } from "./build-robot.ts";
 import { loadSandbox } from "./sandbox.ts";
@@ -52,6 +52,8 @@ import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
+import { query } from "./query.ts";
+import { nearPart } from "./near.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { stackShaft } from "./shaft-stack.ts";
@@ -219,11 +221,14 @@ const JOINT = {
 const ROBOTS = join(import.meta.dirname, "../../../robots");
 
 const partIn = (folder: string, file: string, name: string): boolean => {
-    const { parts, runs } = JSON.parse(
+    const { parts, runs, energyChains } = JSON.parse(
         readFileSync(join(folder, file), "utf8")
-    ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
+    ) as Record<
+        "parts" | "runs" | "energyChains",
+        Record<string, { assembly?: string }>
+    >;
     const [first, ...rest] = name.split("/");
-    const named = { ...parts, ...runs };
+    const named = { ...parts, ...runs, ...energyChains };
     const entry = Object.hasOwn(named, first) ? named[first] : undefined;
     if (!entry || !rest.length) return !!entry;
     return !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"));
@@ -272,12 +277,12 @@ it("has what each article points to, and an article for each check that names on
                           "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
                       )
                     : join(ROBOTS, id);
-            // Without either, nothing is picked out of the rest
-            if (!parts.length && !view) return [id];
+            // A robot's own article can show all of it. Any other picks something out
+            if (!parts.length && !view && topic !== id) return [id];
             return parts.filter((part) => !partIn(folder, file!, part));
         });
         expect(gone).toEqual([]);
-        const read = JSON.stringify(readArticle(topic as TopicId, "https://a"));
+        const read = JSON.stringify(readArticle(topic, "https://a"));
         const own = [
             ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
         ];
@@ -286,7 +291,7 @@ it("has what each article points to, and an article for each check that names on
             const isWhole = !part.includes("#");
             expect(
                 isWhole
-                    ? ARTICLES[part as TopicId]
+                    ? ARTICLES[part as ArticleId]
                     : excerptOf(part as ArticlePart)
             ).toBeDefined();
         }
@@ -296,6 +301,123 @@ it("has what each article points to, and an article for each check that names on
         "elevator#holding" as const
     ];
     for (const part of parts) expect(excerptOf(part)).toBeDefined();
+});
+
+describe("looking at one part", () => {
+    it("says what holds it and what it's against, however it's named", () => {
+        save(
+            "held.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Held",
+                units: "in",
+                parts: JOINT
+            })
+        );
+        const whole = load({
+            Joint: { assembly: "held.assembly.json" },
+            Beside: plate({ at: [4.04, 0, 0] }),
+            Away: plate({ at: [9, 0, 0] })
+        });
+        const near = nearPart(whole, "Joint/Bottom");
+        expect(near).toMatchObject({
+            part: "Joint/Bottom",
+            is: "plate",
+            size: ["4 in", "2 in", "0.25 in"],
+            fastened: [
+                {
+                    to: ["Joint/Top"],
+                    by: ["Joint/Screws#1", "Joint/Screws#2"],
+                    nuts: ["Joint/Nuts#1", "Joint/Nuts#2"]
+                }
+            ],
+            touches: [],
+            close: [{ part: "Beside", is: "plate" }]
+        });
+        expect(nearPart(whole, "bottom")).toEqual(near);
+        expect(nearPart(whole, "Joint/Screws")).toMatchObject({
+            copies: 2,
+            is: "screw",
+            holds: ["Joint/Bottom", "Joint/Top"],
+            nuts: ["Joint/Nuts#1"]
+        });
+        expect(nearPart(whole, "Botto")).toEqual({ called: ["Joint/Bottom"] });
+        expect(() => nearPart(whole, "Gone")).toThrow("no part named Gone");
+    });
+
+    it("lists the parts that share a name, rather than picking one", () => {
+        save(
+            "one.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "One",
+                units: "in",
+                parts: { Base: plate() }
+            })
+        );
+        const whole = load({
+            Left: { assembly: "one.assembly.json" },
+            Right: { assembly: "one.assembly.json", at: [0, 0, 5] }
+        });
+        expect(nearPart(whole, "Base")).toEqual({
+            called: ["Left/Base", "Right/Base"]
+        });
+    });
+});
+
+describe("asking with JavaScript", () => {
+    const ask = (script: string) => query(load(JOINT), script);
+
+    it("answers an expression or a body, with parts by their ids", () => {
+        expect(ask("shafts.length // none")).toEqual({ answer: 0 });
+        expect(
+            ask(
+                `const [top] = parts.filter((p) => p.id === "Top");
+                return { top, against: touching(top), third: 1 / 3 };`
+            )
+        ).toEqual({
+            answer: {
+                top: "Top",
+                against: ["Bottom", "Screws#1", "Screws#2"],
+                third: 0.333
+            }
+        });
+        expect(ask("parts.slice(0, 1).map((p) => { return p.id; })")).toEqual({
+            answer: ["Bottom"]
+        });
+        expect(ask("undefined")).toEqual({ answer: null });
+    });
+
+    it("says what's wrong with a script, and keeps an answer short", () => {
+        expect(() => ask("parts[0].weight")).toThrow("part has no weight");
+        expect(() => ask("parts.")).toThrow("SyntaxError");
+        const { answer, notShown } = ask(
+            `Array.from({ length: 9000 }, () => "part")`
+        );
+        const { length } = answer as string[];
+        expect(length).toBeLessThan(2000);
+        expect(length + notShown!).toBe(9000);
+        expect(() => ask(`"a".repeat(20000)`)).toThrow("Ask for less");
+    });
+
+    it("has nothing to reach but the assembly", () => {
+        const { answer } = ask(
+            `const outside = ["fetch", "XMLHttpRequest", "WebSocket", "importScripts", "indexedDB", "caches", "navigator", "location", "self", "window", "document", "postMessage", "process", "require", "setTimeout", "std", "os"];
+            const all = new Function("return this")();
+            return outside.filter((name) => name in all);`
+        );
+        expect(answer).toEqual([]);
+        for (const name of ["constructor", "toString", "report"]) {
+            expect(() =>
+                ask(
+                    `const said = JSON.parse(globalThis.askHost("${name}", "[]"));
+                    if (said.error) throw new Error(said.error);
+                    return said;`
+                )
+            ).toThrow(`There's no ${name}`);
+        }
+        expect(() => ask(`return import("fs")`)).toThrow();
+    });
 });
 
 describe("checking a joint", () => {
@@ -473,6 +595,9 @@ describe("checking what fits", () => {
         });
         expect(found(pair(1))).toEqual([]);
         expect(found(pair(0.98))).toEqual(["overlap A B"]);
+        expect(allOf(load(pair(0.98)))[0].message).toBe(
+            "A and B overlap by 0.02 in."
+        );
         // One wholly inside the other, whose surfaces never cross
         const inside = {
             ...pair(0),
@@ -572,6 +697,66 @@ describe("checking what fits", () => {
         expect(fits(holding(1.125))).toEqual([]);
         expect(fits(holding(1.1))).toEqual(["bearing-fit Bearing Plate"]);
         expect(fits(holding(1.15))).toEqual(["bearing-fit Bearing Plate"]);
+
+        const row = Array.from({ length: 6 }, (_, i) => [2 + 2 * i, 1]);
+        const many = {
+            Plate: plate({
+                outline: [
+                    [0, 0],
+                    [14, 0],
+                    [14, 2],
+                    [0, 2]
+                ],
+                holes: { b: { at: row, diameter: 1.1 } },
+                fixedTo: ["Plate"]
+            }),
+            Bearings: { partNumber: "WCP-0783", on: "Plate.b" }
+        };
+        const said = allOf(load(many)).filter(
+            ({ check }) => check === "bearing-fit"
+        );
+        expect(said).toMatchObject([
+            {
+                message: "6 bearings are too big for their holes.",
+                fix: "Make each hole 1.125 in. They're 1.1 in."
+            }
+        ]);
+    });
+
+    it("takes a shaft in a bearing, and what's round on it, as held", () => {
+        const disc = (radius: number, thickness: number, at: number[]) =>
+            plate({
+                at,
+                thickness,
+                corner: 0.001,
+                outline: Array.from({ length: 32 }, (_, i) => [
+                    radius * Math.cos((i * Math.PI) / 16),
+                    radius * Math.sin((i * Math.PI) / 16)
+                ]),
+                holes: {}
+            });
+        const loose = (x: number, others: object) =>
+            found({
+                Plate: plate({
+                    holes: { b: { at: [2, 1], diameter: 1.125 } },
+                    fixedTo: ["Plate"]
+                }),
+                Bearing: { partNumber: "WCP-0783", on: "Plate.b" },
+                Shaft: disc(0.25, 4, [x, 1, -1]),
+                ...others
+            }).filter((each) => each.startsWith("loose-part"));
+        expect(loose(2, {})).toEqual([]);
+        expect(loose(3, {})).toContain("loose-part Shaft");
+        const washer = (x: number, bore: number) => ({
+            Washer: {
+                ...disc(0.5, 0.25, [x, 1, 2]),
+                holes: { bore: { at: [0, 0], diameter: bore } }
+            }
+        });
+        expect(loose(2, washer(2, 0.505))).toEqual([]);
+        // Not touching it, or only beside it
+        expect(loose(2, washer(2, 0.8))).toEqual(["loose-part Washer"]);
+        expect(loose(2, washer(3.5, 0.505))).toEqual(["loose-part Washer"]);
     });
 
     it("lets a hex bearing's race turn to meet its shaft, but not grow", () => {
@@ -595,6 +780,24 @@ describe("checking what fits", () => {
         expect(fits(shaft(0.5, 0))).toEqual([]);
         expect(fits(shaft(0.5, 17))).toEqual([]);
         expect(fits(shaft(0.625, 17))).toEqual(["overlap Bearing Shaft"]);
+    });
+
+    it("lets a wheel on a hex shaft be turned any way, but not be off its axis", () => {
+        const wheel = (turn: number, x = 0) =>
+            found({
+                Shaft: {
+                    shape: "shaft",
+                    profile: "hex",
+                    across: 0.5,
+                    length: 3,
+                    material: "steel",
+                    at: [x, 0, -1.5],
+                    turn
+                },
+                Gear: { partNumber: "am-4331" }
+            }).filter((each) => each.startsWith("overlap"));
+        expect(wheel(17)).toEqual([]);
+        expect(wheel(17, 0.1)).toEqual(["overlap Shaft Gear"]);
     });
 
     it("threads a screw into a block's own holes", () => {
@@ -645,6 +848,8 @@ describe("checking what fits", () => {
         expect(found(pair(2.503))).toEqual([]);
         expect(found(pair(2.45))).toEqual(["gear-spacing A B"]);
         expect(found(pair(2.55))).toEqual(["gear-spacing A B"]);
+        // Only near each other, not meant to mesh
+        expect(found(pair(2.75)).join()).not.toContain("gear-spacing");
 
         const slanted = (helix?: number, x = 0) => ({
             shape: "gear",
@@ -5742,10 +5947,61 @@ it("finds what hangs down from a belly pan, but not button heads or what's on th
     expect(pan(...down, 12)).toEqual([]);
 });
 
+it("says how far a block nothing holds is from the holes it's meant for", () => {
+    const row = (from: number, count: number, step: number) =>
+        Array.from({ length: count }, (_, i) => [from + i * step, 0.5]);
+    const block = (holes: number[][], x: number) => {
+        const parts = {
+            Plate: plate({
+                outline: [
+                    [0, 0],
+                    [8, 0],
+                    [8, 2],
+                    [0, 2]
+                ],
+                holes: { m: { at: holes, diameter: 0.201 } }
+            }),
+            Block: plate({
+                at: [x, 0, 0.25],
+                outline: [
+                    [-2, 0],
+                    [2, 0],
+                    [2, 1],
+                    [-2, 1]
+                ],
+                holes: {
+                    m: {
+                        at: [
+                            [-1.5, 0.5],
+                            [0, 0.5],
+                            [1, 0.5]
+                        ],
+                        diameter: 0.201
+                    }
+                }
+            })
+        };
+        return allOf(load(parts))
+            .filter(({ parts }) => parts.join() === "Block")
+            .map(({ message }) => message);
+    };
+    const met = [
+        [2, 0.5],
+        [3.5, 0.5],
+        [4.5, 0.5]
+    ];
+    expect(block(met, 4.5)).toContain(
+        "Nothing holds Block. Its holes are 1 in off Plate's."
+    );
+    expect(block(met, 3.5)).toContain("Nothing holds Block.");
+    // It fits a grid of holes in many places
+    expect(block(row(0.5, 15, 0.5), 3.7)).toContain("Nothing holds Block.");
+});
+
 describe("how electronics are mounted", () => {
     const names = (parts: object, rest: object = {}) =>
         found(parts, { kind: "robot", ...rest }).filter((each) =>
-            /^(battery|upright|imu|wire-room)/.test(each)
+            /^(battery|upright|imu|signal-light|wire-room)/.test(each)
         );
     const upright = { zAxis: [0, -1, 0], xAxis: [1, 0, 0] };
     const sound = {
@@ -5779,6 +6035,14 @@ describe("how electronics are mounted", () => {
         expect(names({ ...sound, Hub: { ...Hub, ...upright } })).toEqual([
             "upright-electronics Hub"
         ]);
+        const light = (zAxis: number[]) =>
+            names({
+                ...sound,
+                Light: { partNumber: "am-3583", at: [0, 40, 6], zAxis }
+            });
+        expect(light([0, 0, 1])).toEqual([]);
+        expect(light([1, 0, 0])).toEqual([]);
+        expect(light([0, 0, -1])).toEqual(["signal-light Light"]);
         expect(
             names({ ...sound, Pigeon: { ...Pigeon, at: [6, 0, 1] } })
         ).toEqual([]);
@@ -6539,6 +6803,8 @@ describe("parts the operations make", () => {
                     }
                 },
                 {
+                    // The chain is drawn with its gap where the clamp starts
+                    poses: { Up: { Clamp: 4 } },
                     runs: {
                         Chain: {
                             type: "chain",
@@ -7205,6 +7471,48 @@ it("asks for a robot to be centered on its origin, on the ground", () => {
     expect(origin([-2, 0, 1])).toMatchObject([
         { inFile: "Move it all by 0, -1, -1" }
     ]);
+});
+
+it("answers a check of a big robot with some of each problem, and counts the rest", async () => {
+    const box = (at: number[]) => ({ shape: "box", size: [1, 1, 1], at });
+    const pairs = Array.from({ length: 50 }, (_, i) => [
+        [`Box ${i}`, box([3 * i, 0, 0])],
+        [`Lid ${i}`, box([3 * i, 0, 0.5])]
+    ]).flat() as [string, object][];
+    const file = save(
+        "many.assembly.json",
+        JSON.stringify({
+            format: 1,
+            name: "Many",
+            units: "in",
+            limits: { height: 1 },
+            parts: Object.fromEntries(pairs)
+        })
+    );
+    const run = async (...options: string[]) =>
+        (await command(["assembly", "check", file, ...options], {
+            library,
+            viewerPage: () => "",
+            loadKernel: () => undefined
+        })) as { findings: Finding[]; massUnknown: string[] };
+    const all = await run("--all");
+    const kinds = (findings: Finding[]) =>
+        new Set(findings.map(({ check }) => check));
+    const overlaps = ({ findings }: { findings: Finding[] }) =>
+        findings.filter(({ check }) => check === "overlap").length;
+    expect(all).not.toHaveProperty("notShown");
+    expect(overlaps(all)).toBe(50);
+
+    const short = await run();
+    expect(short.findings.length).toBeLessThan(20);
+    expect(kinds(short.findings)).toEqual(kinds(all.findings));
+    expect(short).toMatchObject({
+        notShown: { findings: { overlap: 50 - overlaps(short) } }
+    });
+
+    const about = await run("--on", "Lid 49");
+    expect(about.findings).toMatchObject([{ parts: ["Box 49", "Lid 49"] }]);
+    await expect(run("--on", "Lid 50")).rejects.toThrow("No part Lid 50");
 });
 
 describe("comments", () => {
@@ -8511,6 +8819,161 @@ describe("a STEP file of a whole assembly", () => {
         expect(
             swaps(loader, library, mounted, { isApplied: true }).left
         ).toEqual(["Bolt"]);
+    });
+
+    it("puts a roughly drawn motor where its bolt holes are", () => {
+        const motor = loader.modelOf({
+            part: "blockMotors/blockMotor",
+            choices: { motor: "KRAKEN_X60" }
+        })!.geometry;
+        const turn = (17 * Math.PI) / 180;
+        const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+        const { origin, x } = snapped(
+            motor,
+            motor,
+            {
+                origin: [1.2, -0.7, 0.38],
+                x: [cos, sin, 0],
+                y: [-sin, cos, 0],
+                z: [0, 0, 1]
+            },
+            3
+        )!;
+        [...origin, x[1]].forEach((each) => expect(each).toBeCloseTo(0));
+        expect(x[0]).toBeCloseTo(1);
+    });
+
+    it("makes an imported belt a run around its pulleys, and says what a gear does", () => {
+        const pulley = (teeth: number) => ({
+            shape: "pulley",
+            teeth,
+            belt: "5mm HTD",
+            beltWidth: 0.59,
+            bore: { profile: "hex", across: 0.5 }
+        });
+        const { file } = exported(
+            saveAs(
+                "Belted",
+                {
+                    "23t HTD Pulley": pulley(23),
+                    "37t HTD Pulley": { ...pulley(37), at: [6, 0, 0] },
+                    "40t Gear": {
+                        shape: "gear",
+                        teeth: 40,
+                        pitch: 20,
+                        thickness: 0.5,
+                        bore: { profile: "hex", across: 0.5 },
+                        at: [0, 5, 0]
+                    },
+                    ...Object.fromEntries(
+                        [1, 2, 3, 4].map((n) => [
+                            `Block ${n}`,
+                            { shape: "box", size: [1, 1, n], at: [n * 2, 9, 0] }
+                        ])
+                    )
+                },
+                {
+                    runs: {
+                        "Drive Belt": {
+                            type: "belt",
+                            around: ["23t HTD Pulley", "37t HTD Pulley"]
+                        }
+                    }
+                }
+            )
+        );
+        // Numbered as the team's own, so that nothing in the library is tried for them
+        const names = [
+            "23t HTD Pulley",
+            "37t HTD Pulley",
+            "40t Gear",
+            "Drive Belt",
+            ...[1, 2, 3, 4].map((n) => `Block ${n}`)
+        ];
+        writeFileSync(
+            file,
+            names.reduce(
+                (text, name, i) =>
+                    text.replaceAll(`'${name}'`, `'25-01-0${i + 1} ${name}'`),
+                readFileSync(file, "utf-8")
+            )
+        );
+        const { file: path } = imported(file, "belted");
+        const read = () =>
+            JSON.parse(readFileSync(path, "utf-8")) as {
+                parts: Record<string, object>;
+                folders?: object;
+            };
+        const [small, large, gear, belt] = names.map((_, i) =>
+            Object.keys(read().parts).find((name) =>
+                name.startsWith(`25 01 0${i + 1}`)
+            )
+        ) as string[];
+        expect(read().parts[gear]).toMatchObject({
+            acts: { as: "gear", axis: "axis", teeth: 40, pitch: 20 }
+        });
+        // Something else that names it would be left without it
+        const { parts, ...rest } = read();
+        writeFileSync(
+            path,
+            JSON.stringify({ ...rest, parts, folders: { Drive: [belt] } })
+        );
+        const report = swaps(loader, library, path, { isApplied: true });
+        expect(report.runs).toEqual([{ part: belt, around: [small, large] }]);
+        expect(read().parts).not.toHaveProperty([belt]);
+        expect(read().folders).toEqual({ Drive: [belt] });
+        const { runs } = loader.load(path);
+        expect(runs.map(({ id }) => id)).toEqual([belt]);
+    });
+
+    it("takes a pulley's bore into account, and buys one thing in two pieces once", () => {
+        const pulley = (across: number) => ({
+            shape: "pulley",
+            teeth: 24,
+            belt: "5mm HTD",
+            beltWidth: 0.45,
+            bore: { profile: "hex", across }
+        });
+        const parts = {
+            "Drive A": pulley(0.5),
+            "Drive B": pulley(0.375)
+        };
+        const { file } = exported(saveAs("Bored", parts));
+        const drawn = readFileSync(file, "utf-8");
+        writeFileSync(file, drawn.replace(/Drive [AB]/g, "$& (WCP-0564)"));
+        const path = imported(file, "bored").file;
+        const { parts: back } = JSON.parse(readFileSync(path, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(Object.values(back)).toEqual([
+            expect.objectContaining({ part: "pulleys/pulley" }),
+            expect.objectContaining({ step: expect.any(String) as string })
+        ]);
+
+        const [shape] = Object.values(back).flatMap((each) =>
+            "step" in each ? [each.step as string] : []
+        );
+        const text = readFileSync(join(path, "..", shape), "utf-8");
+        ["Body", "Rod"].forEach((name) =>
+            writeFileSync(
+                join(folder, `bored/${name}.step`),
+                text.replaceAll("Drive B (WCP-0564)", "Gas Spring (4138T525)")
+            )
+        );
+        const sprung = saveAs("bored/Sprung", {
+            Body: { step: "Body.step" },
+            Rod: { step: "Rod.step", at: [0, 0, 0.3] },
+            "Other Body": { step: "Body.step", at: [9, 0, 0] }
+        });
+        swaps(loader, library, sprung, { isApplied: true });
+        const now = JSON.parse(readFileSync(sprung, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(
+            Object.entries(now.parts)
+                .filter(([, each]) => "buy" in each)
+                .map(([name]) => name)
+        ).toEqual(["Body", "Other Body"]);
     });
 
     it("goes by a part's name first, and leaves the team's own alone", () => {

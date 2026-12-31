@@ -26,6 +26,7 @@ import { Route as AppVersionManagerRouteImport } from './routes/app/version-mana
 import { Route as AppMassAnalysisRouteImport } from './routes/app/mass-analysis'
 import { Route as AppFrcshaperRouteImport } from './routes/app/frcshaper'
 import { Route as AppAutoAssemblyRouteImport } from './routes/app/auto-assembly'
+import { Route as AppAsterRouteImport } from './routes/app/aster'
 import { Route as PagesVersionErrorRouteImport } from './routes/_pages/version-error'
 import { Route as PagesSolidworksRouteImport } from './routes/_pages/solidworks'
 import { Route as PagesSignInErrorRouteImport } from './routes/_pages/sign-in-error'
@@ -37,6 +38,7 @@ import { Route as PagesFusionRouteImport } from './routes/_pages/fusion'
 import { Route as PagesDocumentAccessRouteImport } from './routes/_pages/document-access'
 import { Route as PagesCookieErrorRouteImport } from './routes/_pages/cookie-error'
 import { Route as PagesBetaCompleteRouteImport } from './routes/_pages/beta-complete'
+import { Route as AsterArticlesRouteRouteImport } from './routes/aster/articles/route'
 import { Route as AppFeaturescriptsRouteRouteImport } from './routes/app/featurescripts/route'
 import { Route as AsterArticlesIndexRouteImport } from './routes/aster/articles/index'
 import { Route as AppFeaturescriptsIndexRouteImport } from './routes/app/featurescripts/index'
@@ -135,6 +137,11 @@ const AppAutoAssemblyRoute = AppAutoAssemblyRouteImport.update({
   path: '/auto-assembly',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppAsterRoute = AppAsterRouteImport.update({
+  id: '/aster',
+  path: '/aster',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const PagesVersionErrorRoute = PagesVersionErrorRouteImport.update({
   id: '/_pages/version-error',
   path: '/version-error',
@@ -190,15 +197,20 @@ const PagesBetaCompleteRoute = PagesBetaCompleteRouteImport.update({
   path: '/beta-complete',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AsterArticlesRouteRoute = AsterArticlesRouteRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => AsterRouteRoute,
+} as any)
 const AppFeaturescriptsRouteRoute = AppFeaturescriptsRouteRouteImport.update({
   id: '/featurescripts',
   path: '/featurescripts',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AsterArticlesIndexRoute = AsterArticlesIndexRouteImport.update({
-  id: '/articles/',
-  path: '/articles/',
-  getParentRoute: () => AsterRouteRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AsterArticlesRouteRoute,
 } as any)
 const AppFeaturescriptsIndexRoute = AppFeaturescriptsIndexRouteImport.update({
   id: '/',
@@ -216,9 +228,9 @@ const AsterJoinTokenRoute = AsterJoinTokenRouteImport.update({
   getParentRoute: () => AsterRouteRoute,
 } as any)
 const AsterArticlesTopicRoute = AsterArticlesTopicRouteImport.update({
-  id: '/articles/$topic',
-  path: '/articles/$topic',
-  getParentRoute: () => AsterRouteRoute,
+  id: '/$topic',
+  path: '/$topic',
+  getParentRoute: () => AsterArticlesRouteRoute,
 } as any)
 const DashboardLibraryLibraryIdRouteRoute =
   DashboardLibraryLibraryIdRouteRouteImport.update({
@@ -265,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
+  '/aster/articles': typeof AsterArticlesRouteRouteWithChildren
   '/beta-complete': typeof PagesBetaCompleteRoute
   '/cookie-error': typeof PagesCookieErrorRoute
   '/document-access': typeof PagesDocumentAccessRoute
@@ -276,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/solidworks': typeof PagesSolidworksRoute
   '/version-error': typeof PagesVersionErrorRoute
+  '/app/aster': typeof AppAsterRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
@@ -315,6 +329,7 @@ export interface FileRoutesByTo {
   '/sign-in-error': typeof PagesSignInErrorRoute
   '/solidworks': typeof PagesSolidworksRoute
   '/version-error': typeof PagesVersionErrorRoute
+  '/app/aster': typeof AppAsterRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
@@ -345,6 +360,7 @@ export interface FileRoutesById {
   '/feedback': typeof FeedbackRoute
   '/testbench': typeof TestbenchRoute
   '/app/featurescripts': typeof AppFeaturescriptsRouteRouteWithChildren
+  '/aster/articles': typeof AsterArticlesRouteRouteWithChildren
   '/_pages/beta-complete': typeof PagesBetaCompleteRoute
   '/_pages/cookie-error': typeof PagesCookieErrorRoute
   '/_pages/document-access': typeof PagesDocumentAccessRoute
@@ -356,6 +372,7 @@ export interface FileRoutesById {
   '/_pages/sign-in-error': typeof PagesSignInErrorRoute
   '/_pages/solidworks': typeof PagesSolidworksRoute
   '/_pages/version-error': typeof PagesVersionErrorRoute
+  '/app/aster': typeof AppAsterRoute
   '/app/auto-assembly': typeof AppAutoAssemblyRoute
   '/app/frcshaper': typeof AppFrcshaperRoute
   '/app/mass-analysis': typeof AppMassAnalysisRoute
@@ -389,6 +406,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
+    | '/aster/articles'
     | '/beta-complete'
     | '/cookie-error'
     | '/document-access'
@@ -400,6 +418,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/solidworks'
     | '/version-error'
+    | '/app/aster'
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
@@ -439,6 +458,7 @@ export interface FileRouteTypes {
     | '/sign-in-error'
     | '/solidworks'
     | '/version-error'
+    | '/app/aster'
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
@@ -468,6 +488,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/testbench'
     | '/app/featurescripts'
+    | '/aster/articles'
     | '/_pages/beta-complete'
     | '/_pages/cookie-error'
     | '/_pages/document-access'
@@ -479,6 +500,7 @@ export interface FileRouteTypes {
     | '/_pages/sign-in-error'
     | '/_pages/solidworks'
     | '/_pages/version-error'
+    | '/app/aster'
     | '/app/auto-assembly'
     | '/app/frcshaper'
     | '/app/mass-analysis'
@@ -644,6 +666,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAutoAssemblyRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/app/aster': {
+      id: '/app/aster'
+      path: '/aster'
+      fullPath: '/app/aster'
+      preLoaderRoute: typeof AppAsterRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_pages/version-error': {
       id: '/_pages/version-error'
       path: '/version-error'
@@ -721,6 +750,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesBetaCompleteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aster/articles': {
+      id: '/aster/articles'
+      path: '/articles'
+      fullPath: '/aster/articles'
+      preLoaderRoute: typeof AsterArticlesRouteRouteImport
+      parentRoute: typeof AsterRouteRoute
+    }
     '/app/featurescripts': {
       id: '/app/featurescripts'
       path: '/featurescripts'
@@ -730,10 +766,10 @@ declare module '@tanstack/react-router' {
     }
     '/aster/articles/': {
       id: '/aster/articles/'
-      path: '/articles'
+      path: '/'
       fullPath: '/aster/articles/'
       preLoaderRoute: typeof AsterArticlesIndexRouteImport
-      parentRoute: typeof AsterRouteRoute
+      parentRoute: typeof AsterArticlesRouteRoute
     }
     '/app/featurescripts/': {
       id: '/app/featurescripts/'
@@ -758,10 +794,10 @@ declare module '@tanstack/react-router' {
     }
     '/aster/articles/$topic': {
       id: '/aster/articles/$topic'
-      path: '/articles/$topic'
+      path: '/$topic'
       fullPath: '/aster/articles/$topic'
       preLoaderRoute: typeof AsterArticlesTopicRouteImport
-      parentRoute: typeof AsterRouteRoute
+      parentRoute: typeof AsterArticlesRouteRoute
     }
     '/dashboard/library/$libraryId': {
       id: '/dashboard/library/$libraryId'
@@ -841,6 +877,7 @@ const AppLibraryLibraryIdRouteRouteWithChildren =
 
 interface AppRouteRouteChildren {
   AppFeaturescriptsRouteRoute: typeof AppFeaturescriptsRouteRouteWithChildren
+  AppAsterRoute: typeof AppAsterRoute
   AppAutoAssemblyRoute: typeof AppAutoAssemblyRoute
   AppFrcshaperRoute: typeof AppFrcshaperRoute
   AppMassAnalysisRoute: typeof AppMassAnalysisRoute
@@ -850,6 +887,7 @@ interface AppRouteRouteChildren {
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppFeaturescriptsRouteRoute: AppFeaturescriptsRouteRouteWithChildren,
+  AppAsterRoute: AppAsterRoute,
   AppAutoAssemblyRoute: AppAutoAssemblyRoute,
   AppFrcshaperRoute: AppFrcshaperRoute,
   AppMassAnalysisRoute: AppMassAnalysisRoute,
@@ -861,26 +899,37 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
   AppRouteRouteChildren,
 )
 
+interface AsterArticlesRouteRouteChildren {
+  AsterArticlesTopicRoute: typeof AsterArticlesTopicRoute
+  AsterArticlesIndexRoute: typeof AsterArticlesIndexRoute
+}
+
+const AsterArticlesRouteRouteChildren: AsterArticlesRouteRouteChildren = {
+  AsterArticlesTopicRoute: AsterArticlesTopicRoute,
+  AsterArticlesIndexRoute: AsterArticlesIndexRoute,
+}
+
+const AsterArticlesRouteRouteWithChildren =
+  AsterArticlesRouteRoute._addFileChildren(AsterArticlesRouteRouteChildren)
+
 interface AsterRouteRouteChildren {
+  AsterArticlesRouteRoute: typeof AsterArticlesRouteRouteWithChildren
   AsterDesignIdRoute: typeof AsterDesignIdRoute
   AsterAllowRoute: typeof AsterAllowRoute
   AsterConnectRoute: typeof AsterConnectRoute
   AsterProvenRoute: typeof AsterProvenRoute
   AsterIndexRoute: typeof AsterIndexRoute
-  AsterArticlesTopicRoute: typeof AsterArticlesTopicRoute
   AsterJoinTokenRoute: typeof AsterJoinTokenRoute
-  AsterArticlesIndexRoute: typeof AsterArticlesIndexRoute
 }
 
 const AsterRouteRouteChildren: AsterRouteRouteChildren = {
+  AsterArticlesRouteRoute: AsterArticlesRouteRouteWithChildren,
   AsterDesignIdRoute: AsterDesignIdRoute,
   AsterAllowRoute: AsterAllowRoute,
   AsterConnectRoute: AsterConnectRoute,
   AsterProvenRoute: AsterProvenRoute,
   AsterIndexRoute: AsterIndexRoute,
-  AsterArticlesTopicRoute: AsterArticlesTopicRoute,
   AsterJoinTokenRoute: AsterJoinTokenRoute,
-  AsterArticlesIndexRoute: AsterArticlesIndexRoute,
 }
 
 const AsterRouteRouteWithChildren = AsterRouteRoute._addFileChildren(

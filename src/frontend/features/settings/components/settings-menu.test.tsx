@@ -220,7 +220,7 @@ describe("Testing", () => {
         const { result } = renderHook(() => useTargetElement());
 
         await user.click(screen.getByText("Testing"));
-        expect(await screen.findByText("Show again")).toBeTruthy();
+        expect(await screen.findByText("Splash screen")).toBeTruthy();
         expect(screen.queryByLabelText("Emulate Onshape")).toBeNull();
         expect(result.current?.elementType).toBe(ElementType.PART_STUDIO);
     });

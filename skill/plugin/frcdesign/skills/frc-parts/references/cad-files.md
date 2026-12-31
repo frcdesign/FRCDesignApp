@@ -31,11 +31,15 @@ does this and publishes: `robot pull` one, then start from step 2.
 number that a shape doesn't:
 
 1. `assembly swaps <file>` looks through it and every assembly inside. `fits` are the library's by name and shape. One with
-   `isOutline` was only a block of it, such as a simplified PDH, or another version, so its place is close, and not exact: look at each.
+   `isOutline` was only a block of it, such as a simplified PDH, or another version, so its place is close, and only exact where both have the same bolt holes: look at each.
 2. Show the person `fits`, then add `--apply`. Each part keeps its name and place. Any in `left` has others mounted on it: do that one by hand.
    With `isInPieces`, `parts` were loose pieces of one device, which takes their place. `belts` and `bought`, which the library doesn't have, stay as drawn, and
    `--apply` writes what to buy. Their `couldBe` are the nearest the library has. One drawn as
-   several solids, such as a gas spring's rod and body, gets a `buy` on each: keep only one. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
+   several solids that touch, such as a gas spring's rod and body, gets one `buy`, on the first. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
+   `inside` are loose pieces of a motor that the library's already has in it, and `--apply` takes them out. `roles` are pulleys,
+   sprockets, gears and wheels that stay as drawn, and what each does. `runs` are belts and chains drawn around pulleys they fit. `--apply` writes the
+   roles as `acts`, and makes each of those belts a run, so the checks and the viewer know what turns what. One that still says it's out of line was drawn that way.
+   A belt that bends around an idler, or whose pulleys nothing knows the teeth of, stays as drawn: give the pulleys `acts`, then add the run by hand.
 3. `maybe` are named like something in the library, but aren't its shape: an older version, another vendor's, or a part drawn
    wrong. Ask the person which it is. Then `assembly swap <file> "<part>" <part number>` swaps it and every copy. When
    it's in several pieces, name the rest with `--with "<part>"`, each on its own. When `isPlacedByShape` is false, it only knew where the middle was, so `show` it and turn it.

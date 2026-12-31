@@ -47,6 +47,9 @@ const CONTROLLERS: Record<string, string | undefined> = {
  */
 const MIDDLE = 203;
 
+/** How near straight down something points before it's upside down, as a cosine. */
+const UPSIDE_DOWN = 0.7;
+
 export function roleOf({ entry: { entry }, model }: Part): string | undefined {
     return (
         ("electrical" in entry ? entry.electrical : undefined) ??
@@ -246,6 +249,15 @@ function checkMounting(
                 "Consider laying it flat. If there's no room, put it on standoffs over something low."
             );
         }
+    }
+    for (const light of having("signal-light")) {
+        if (light.at.z[2] > -UPSIDE_DOWN) continue;
+        consider(
+            "signal-light",
+            light,
+            "is upside down.",
+            "Turn it over, with its dome up."
+        );
     }
     if (kind !== "robot") return;
     const imus = having("imu");

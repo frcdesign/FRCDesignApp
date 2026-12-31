@@ -1,0 +1,21 @@
+{
+    "loose-part": 284,
+    "overlap": 255,
+    "print-bore": 64,
+    "bearing-retention": 32,
+    "hole-size": 21,
+    "tool-access": 18,
+    "bearing-fit": 11,
+    "discontinued": 11,
+    "wire-room": 5,
+    "lookalike": 5,
+    "run-fit": 4,
+    "chain-run": 3,
+    "screw-hold": 2,
+    "gear-spacing": 2,
+    "single-screw": 2,
+    "uneven-pair": 2,
+    "arm-drive": 1,
+    "electronics": 1,
+    "battery": 1
+}

@@ -86,6 +86,7 @@ export const CHECK_IDS = [
     "uneven-pair",
     "uneven-sides",
     "upright-electronics",
+    "signal-light",
     "wire-room",
     "wiring",
     "wrong-way"

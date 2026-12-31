@@ -5,6 +5,7 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
+import type { AgentPresence } from "../push/contract";
 import type { FirstTeam } from "../teams/contract";
 import type { DesignRecord } from "./methods-contract";
 
@@ -169,6 +170,8 @@ export interface DesignExample {
     name: string;
     /** A library robot's: one a team built and played with. */
     record?: DesignRecord;
+    /** Made for a game that never was. */
+    isMadeUp?: true;
     manifest: DesignManifest;
 }
 
@@ -192,6 +195,8 @@ export interface DesignSummary {
     /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
     isExample?: true;
+    /** An example for a game that never was. */
+    isMadeUp?: true;
     isPublic: boolean;
     /** Absent for one that hasn't played. */
     record?: DesignRecord;
@@ -344,8 +349,8 @@ export interface NewDesignComment extends NewComment {
 /** Every comment on a robot, the oldest first; parts are named as in each one's own file. */
 export interface DesignCommentsOut {
     comments: PlacedComment[];
-    /** Whether an agent is waiting to be told of a new one. Only people are told. */
-    isHeard?: boolean;
+    /** What agents are doing about them. Only people are told. */
+    agents?: AgentPresence;
 }
 
 /** The longest one request waits for a comment, which is less than what sits between would cut it off at. */
@@ -367,6 +372,8 @@ export interface AgentRobotsOut {
     robots: AgentRobot[];
     /** Aster's own articles, for admins' agents: their comments are read and answered as a robot's are. */
     articles?: AgentProposal;
+    /** Each article of their teams' own, whose comments are read and answered the same way. */
+    teamArticles: AgentProposal[];
 }
 
 export interface AgentRobot extends AgentProposal {

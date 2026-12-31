@@ -65,6 +65,10 @@ import {
     useIsFrcShaper,
     useIsFrcShaperNew
 } from "../features/frcshaper/navigation";
+import {
+    useIsAboutAster,
+    useIsAboutAsterNew
+} from "../features/aster/navigation";
 import { FeatureScriptSearchBar } from "../features/featurescripts/components/featurescript-search-bar";
 import { type WorkspacePath } from "@backend/features/version-manager/contract";
 import {
@@ -78,6 +82,7 @@ import {
     getTabName,
     getUtilityColor,
     getUtilityIcon,
+    rememberTab,
     useNavigateToTab
 } from "../lib/tabs";
 import { useRefreshVersionManagerMutation } from "../features/version-manager/queries";
@@ -125,12 +130,14 @@ export function AppNavbar(): ReactNode {
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
     const isFrcShaper = useIsFrcShaper();
+    const isAboutAster = useIsAboutAster();
     const isLibrary =
         !isVersionManager &&
         !isAutoAssembly &&
         !isFeatureScripts &&
         !isMassAnalysis &&
-        !isFrcShaper;
+        !isFrcShaper &&
+        !isAboutAster;
     const workspace = useTargetWorkspace();
     const hasRefresh = isVersionManager && workspace !== undefined;
     const hasRoomForControls = useHasRoomForControls(hasRefresh);
@@ -198,6 +205,7 @@ interface AppPage {
 function useAppPages(): AppPage[] {
     const isAutoAssemblyNew = useIsAutoAssemblyNew();
     const isFrcShaperNew = useIsFrcShaperNew();
+    const isAboutAsterNew = useIsAboutAsterNew();
     const program = useUiState((state) => state.program);
     const cadHost = useCadHost();
 
@@ -234,6 +242,7 @@ function useAppPages(): AppPage[] {
         utility(UtilityTab.VERSION_MANAGER),
         utility(UtilityTab.AUTO_ASSEMBLY, isAutoAssemblyNew),
         utility(UtilityTab.MASS_ANALYSIS),
+        utility(UtilityTab.ASTER, isAboutAsterNew),
         utility(UtilityTab.FRCSHAPER, isFrcShaperNew)
     ];
 }
@@ -261,12 +270,14 @@ function useCurrentTab(): AppTab {
     const isFeatureScripts = useIsFeatureScripts();
     const isMassAnalysis = useIsMassAnalysis();
     const isFrcShaper = useIsFrcShaper();
+    const isAboutAster = useIsAboutAster();
 
     if (isVersionManager) return UtilityTab.VERSION_MANAGER;
     if (isAutoAssembly) return UtilityTab.AUTO_ASSEMBLY;
     if (isFeatureScripts) return UtilityTab.FEATURESCRIPTS;
     if (isMassAnalysis) return UtilityTab.MASS_ANALYSIS;
     if (isFrcShaper) return UtilityTab.FRCSHAPER;
+    if (isAboutAster) return UtilityTab.ASTER;
     return currentLibraryId;
 }
 
@@ -319,7 +330,7 @@ function PagePicker(): ReactNode {
     };
 
     const selectPage = (tab: AppTab) => {
-        updateUiState({ tabId: tab });
+        rememberTab(tab);
         navigateToTab(tab);
     };
 

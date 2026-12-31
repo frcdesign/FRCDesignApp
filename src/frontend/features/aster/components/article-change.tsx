@@ -1,7 +1,6 @@
 import { Button, Card, Group, Stack, Text } from "@mantine/core";
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
-import type { TopicId } from "../../../../../skill/src/assembly/topics.ts";
 import { PageError, PageLoading } from "../../../components/app-notice";
 import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -13,7 +12,7 @@ import {
 } from "../queries";
 
 interface ArticleChangePanelProps {
-    topic: TopicId;
+    topic: string;
     number: number;
     onClose: () => void;
 }

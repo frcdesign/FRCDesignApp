@@ -1,0 +1,128 @@
+{
+    "format": 1,
+    "name": "Bumpers",
+    "units": "in",
+    "kind": "bumpers",
+    "parts": {
+        "Front Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14.625, -2.5],
+                [14.625, -2.5],
+                [14.625, 2.5],
+                [-14.625, 2.5]
+            ],
+            "at": [0, -13.875, 2.5],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Front Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-16.75, -16.75],
+                [16.75, -16.75],
+                [14.625, -14.625],
+                [-14.625, -14.625]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Front Board", "Left Foam", "Right Foam"],
+            "color": "#c92a2a"
+        },
+        "Back Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-14.625, -2.5],
+                [14.625, -2.5],
+                [14.625, 2.5],
+                [-14.625, 2.5]
+            ],
+            "at": [0, 13.875, 2.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [-1, 0, 0]
+        },
+        "Back Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-14.625, 14.625],
+                [14.625, 14.625],
+                [16.75, 16.75],
+                [-16.75, 16.75]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Back Board", "Left Foam", "Right Foam"],
+            "color": "#c92a2a"
+        },
+        "Left Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-13.875, -2.5],
+                [13.875, -2.5],
+                [13.875, 2.5],
+                [-13.875, 2.5]
+            ],
+            "at": [-13.875, 0, 2.5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Left Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [-16.75, -16.75],
+                [-14.625, -14.625],
+                [-14.625, 14.625],
+                [-16.75, 16.75]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Left Board"],
+            "color": "#c92a2a"
+        },
+        "Right Board": {
+            "shape": "plate",
+            "thickness": 0.75,
+            "material": "plywood",
+            "corner": 0.125,
+            "outline": [
+                [-13.875, -2.5],
+                [13.875, -2.5],
+                [13.875, 2.5],
+                [-13.875, 2.5]
+            ],
+            "at": [13.875, 0, 2.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Foam": {
+            "shape": "plate",
+            "category": "stock",
+            "outline": [
+                [14.625, -14.625],
+                [16.75, -16.75],
+                [16.75, 16.75],
+                [14.625, 14.625]
+            ],
+            "thickness": 5,
+            "material": "foam",
+            "massLb": 1.6,
+            "fixedTo": ["Right Board"],
+            "color": "#c92a2a"
+        }
+    }
+}

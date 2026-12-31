@@ -57,6 +57,17 @@ export function formatTimeAgo(timestamp: number): string {
     }
 }
 
+/** "in 5 minutes", "in 2 hours", for a time still to come. */
+export function formatTimeUntil(timestamp: number): string {
+    const minutes = Math.max(
+        1,
+        Math.ceil((timestamp - Date.now()) / MINUTE_MS)
+    );
+    return minutes < 60
+        ? RELATIVE.format(minutes, "minute")
+        : RELATIVE.format(Math.round(minutes / 60), "hour");
+}
+
 /**
  * "Just now", "5m ago", "3h ago", "2d ago", then "Sep 23": for a label with
  * little room. Spelled here rather than by Intl's narrow style, which older

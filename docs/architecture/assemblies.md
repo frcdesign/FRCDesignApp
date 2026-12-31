@@ -32,7 +32,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - A team can add checks, copy and change ours that are scripts, and turn any off, but
   only with a reason, which is shown with what it finds or in the list of those off.
 - A check that's a script runs in a sandbox with nothing to reach but the assembly:
-  no files, network or Node. One that fails is a finding, and stops no other.
+  no files, network or Node. One that fails is a finding, and stops no other. A query an
+  agent writes (`query.ts`) runs in the same one, and so has no more to reach than a check.
 - What a script can read is public, as what it says of itself is. Add to it, but keep
   what's there working. To change something, put what to use instead in
   `skill/checks/retired.json`: scripts using it still work, and an agent is told how to
@@ -145,17 +146,24 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   quotes it and links to its section, and lists no fixes of its own. A finding with
   one right answer keeps its fix and has no article. What's true of any robot is kept
   apart from what one robot did. Articles are taking the place of guides.
-- **An article is JSON, and the newest version wins.** Each is `articles/<topic>.json`,
+- **An article is JSON, and the newest version wins.** Each is `articles/<id>.json`, whose id is a topic's or a library robot's,
   so the command has it offline. Admins and their agents publish newer versions in the
   app, which are read as long as their number is higher than the file's. Before editing
   a file, bring the published version into it (`read_article` with `isForEditing`) and
   raise its `version`, or the edit isn't shown, or hides theirs. The command only knows
   the file's.
 - **A topic's or section's id never goes away.** Checks, comments and links name them, so
-  publishing refuses to remove a section.
+  publishing refuses to remove a section of Aster's own.
 - **Articles are commented on as a robot is.** All of them are one thing, `articles`, whose
   files are `topic#section`, so an agent hears and answers their comments with the same
-  tools. Only the main library's admins can.
+  tools. Only the main library's admins can, but for a team's own.
+- **A robot's own article is about that robot only**: its layout, what stands out and what its
+  team said they learned. What's true of any robot goes in a topic's.
+- **A team's own article is read by its members alone.** They're kept beside Aster's own in
+  `article_versions`, by an id that is never a topic, so whatever lists Aster's own skips
+  every id that isn't one. Any member changes one, as a change can be undone; whoever added
+  it or a team admin deletes it. Its sections can go, since no check names them. Each is
+  commented on by itself, under its own id.
 - **An example is drawn live**, never from a picture, so every one looks the same.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
@@ -195,6 +203,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   and places it. The more of the name a part matches, the more its shape may differ: with its part number or a whole description,
   it can be an older version, and with only some of one, it has to be the same shape. A name alone would put a wrong part in,
   and shape alone would guess.
+- **A loosely fitting device goes where its holes are.** Its outline alone can be off by half a millimeter, or turned, which every
+  screw into it then shows. At least three holes have to agree (`snap.ts`).
+- **An imported belt becomes a run only where all of it lies along a loop** around pulleys whose teeth are known. One that
+  bends around an idler stays a shape, since a run's path would be a guess.
 - **A part a team numbered is one it makes.** Its numbers are found in each robot, as what many names start with alike, and are
   never matched to the library. Others that say they're bought keep a `buy`, though the library doesn't have them.
 - **A hex spacer is the one thing known by shape alone**, since nothing else is a plain round with a hex through it, and CAD

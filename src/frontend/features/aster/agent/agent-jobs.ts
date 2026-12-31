@@ -111,6 +111,8 @@ function whatFor(request: JobRequest): string | undefined {
             return m.asterAiChecking();
         case "publish":
             return m.asterAiPublishing();
+        case "near":
+        case "query":
         case "find":
         case "options":
             return undefined;
@@ -186,7 +188,7 @@ async function readBase(
         top: source?.top,
         files: Object.fromEntries(files),
         documents:
-            kind === "check"
+            kind !== "publish"
                 ? []
                 : await Promise.all(
                       documents.map(async ({ file, name, scene }) => ({

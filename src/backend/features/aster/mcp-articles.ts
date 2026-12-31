@@ -1,4 +1,4 @@
-/** What an agent reads and changes of Aster's own articles. */
+/** What an agent reads, adds and changes of articles. */
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { articlePath } from "../../../../skill/src/assembly/articles.ts";
@@ -6,15 +6,28 @@ import {
     listArticles,
     readArticle
 } from "../../../../skill/src/assembly/read-article.ts";
-import { TOPIC_IDS } from "../../../../skill/src/assembly/topics.ts";
 import { getDb } from "../../db/client";
 import { handledError } from "../../lib/api-error";
+import type { AppContext } from "../../lib/context";
 import { mcpTool } from "../agents/mcp";
-import { changeArticle, requireArticleAdmin } from "./article-routes";
-import { getUnchangedArticle, listLiveArticles } from "./articles";
+import { getMyTeams } from "../teams/store";
+import { teamLabel } from "../teams/contract";
+import {
+    addArticle,
+    changeArticle,
+    listReadableArticles
+} from "./article-routes";
+import { getUnchangedArticle } from "./articles";
+import { MAX_ARTICLE_LENGTH } from "./articles-contract";
 import { ARTICLES_ID, MAX_VERSION_NOTE_LENGTH } from "./contract";
+import { requireChangeableArticle } from "./guards";
 
-const topic = z.enum(TOPIC_IDS);
+const topic = z
+    .string()
+    .max(100)
+    .describe(
+        "A topic, a library robot's id, or the id of a team's own article"
+    );
 
 /** An article as its file would hold it, for edits to match. */
 const textOf = (article: object) => JSON.stringify(article, null, 4);
@@ -22,7 +35,7 @@ const textOf = (article: object) => JSON.stringify(article, null, 4);
 export const ARTICLE_TOOLS = {
     read_article: mcpTool({
         description:
-            "An article on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
+            "An article on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. Some are on one team's robot: how it's laid out, and what they learned. Your person's teams' own are here too. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
         input: z.object({
             topic: topic.optional(),
             isForEditing: z
@@ -33,7 +46,7 @@ export const ARTICLE_TOOLS = {
         isReadOnly: true,
         run: async (c, { topic, isForEditing }) => {
             const { origin } = new URL(c.req.url);
-            const articles = await listLiveArticles(getDb(c.env.DB));
+            const { all: articles } = await listReadableArticles(c);
             if (!topic) return listArticles(origin, articles);
             const article = articles[topic];
             if (!article) {
@@ -47,8 +60,29 @@ export const ARTICLE_TOOLS = {
                 : readArticle(topic, origin, article);
         }
     }),
+    add_article: mcpTool({
+        description:
+            "Adds an article that only one of your person's teams reads, such as how the team builds its intakes, or what it learned from a robot. Write one only when a person asks. Read any article with isForEditing first, for the form it takes. An example's model can name the team's own robot by its id.",
+        input: z.object({
+            team: z
+                .string()
+                .optional()
+                .describe(
+                    "The team's id. Without it, your person's only team, or them alone if they're on none"
+                ),
+            content: z
+                .string()
+                .max(MAX_ARTICLE_LENGTH)
+                .describe("All of its JSON, as read_article gives it")
+        }),
+        run: async (c, { team, content }) => {
+            const teamId = team ?? (await onlyTeamOf(c));
+            const { id } = await addArticle(c, { teamId, content }, "ai");
+            return { topic: id, url: c.env.APP_URL + articlePath(id) };
+        }
+    }),
     publish_article: mcpTool({
-        description: `Changes one of Aster's own articles for everyone, at once, for an admin's agent. An admin can undo it. Read it with isForEditing first. Say what's true of any robot in a section, and what one robot did in an example. Comments on articles are under the robot id "${ARTICLES_ID}", each with the topic#section and any words it quotes.`,
+        description: `Changes an article at once: one of Aster's own for everyone, for an admin's agent, or a team's own. They can undo it. Read it with isForEditing first. Say what's true of any robot in a section, and what one robot did in an example. Comments on Aster's own are under the robot id "${ARTICLES_ID}", and on a team's under the article's id, each with the topic#section and any words it quotes.`,
         input: z.object({
             topic,
             base: z.int().describe("The version you read"),
@@ -67,7 +101,7 @@ export const ARTICLE_TOOLS = {
                 .trim()
                 .min(1)
                 .max(MAX_VERSION_NOTE_LENGTH)
-                .describe("What changed and why, for the admins"),
+                .describe("What changed and why, for whoever reads it"),
             comment: z
                 .string()
                 .max(100)
@@ -75,7 +109,7 @@ export const ARTICLE_TOOLS = {
                 .describe("The id of the comment it answers")
         }),
         run: async (c, { topic, base, edits = [], content, note, comment }) => {
-            await requireArticleAdmin(c);
+            const access = await requireChangeableArticle(c, topic);
             const live = await getUnchangedArticle(
                 getDb(c.env.DB),
                 topic,
@@ -84,7 +118,7 @@ export const ARTICLE_TOOLS = {
             const changed = edits.reduce(edited, content ?? textOf(live));
             const { version } = await changeArticle(
                 c,
-                topic,
+                access,
                 { base, content: changed, note, commentId: comment },
                 "ai"
             );
@@ -93,6 +127,16 @@ export const ARTICLE_TOOLS = {
         }
     })
 };
+
+async function onlyTeamOf(c: AppContext): Promise<string | undefined> {
+    const teams = await getMyTeams(getDb(c.env.DB), await c.var.getUserId());
+    if (teams.length < 2) return teams.at(0)?.id;
+    const named = teams.map(({ id, first }) => `${teamLabel(first)} is ${id}`);
+    throw handledError(
+        `Say which team it's for: ${named.join(", ")}.`,
+        HttpStatus.BAD_REQUEST
+    );
+}
 
 function edited(text: string, edit: { old: string; new: string }): string {
     const count = text.split(edit.old).length - 1;

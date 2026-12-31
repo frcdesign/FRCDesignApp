@@ -6,6 +6,7 @@ import { Solids } from "../../../fs/src/eval/solids.ts";
 import { choiceArguments } from "../find.ts";
 import { type PartLibrary, PartsError, type Row } from "../library.ts";
 import {
+    type Acts,
     type AssemblyFile,
     type Bought,
     parseAssembly,
@@ -16,6 +17,7 @@ import {
     add,
     type Frame,
     frame,
+    inverse,
     scale,
     sub,
     type Vec3,
@@ -24,10 +26,19 @@ import {
 } from "./frames.ts";
 import { Fitter, OUTLINE, VERSION } from "./fit.ts";
 import { type Geometry, geometryOf, together } from "./geometry.ts";
-import { MOST_PIECES, placeOf, ROUGHLY, SUFFIX } from "./import-step.ts";
-import type { Loader } from "./load.ts";
+import { type DrawnRun, drawnRuns } from "./drawn-runs.ts";
+import { MOST_PIECES, ROUGHLY, SUFFIX, unused } from "./import-step.ts";
+import { placeOf } from "./placing.ts";
+import { AXIS, type Role, roleFields, roleOf } from "./roles.ts";
+import type { Assembly, Loader } from "./load.ts";
 import type { Named } from "./matching.ts";
-import { asOne, type Piece, type Whole, wholesIn } from "./device-pieces.ts";
+import {
+    asOne,
+    isTouching,
+    type Piece,
+    type Whole,
+    wholesIn
+} from "./device-pieces.ts";
 import { boughtBelt } from "./made-to-size.ts";
 import { type Recognized, Recognizer } from "./recognize.ts";
 import { MM_IN } from "./shapes.ts";
@@ -92,6 +103,12 @@ export interface SwapReport {
     maybe: (Listed & { couldBe: Offer[] })[];
     /** Those nothing in the library is called, to look for with `parts find` or leave. */
     unknown: Listed[];
+    /** Loose pieces of a motor or the like that the library's own already has in it. `--apply` takes them out. */
+    inside: (Listed & { of: string })[];
+    /** Imported pulleys, sprockets, gears and wheels, and what each does. They stay as drawn, and `--apply` writes it. */
+    roles: { name: string; parts: string[]; acts: Acts }[];
+    /** Belts and chains drawn around pulleys they fit, which `--apply` makes runs around them. */
+    runs: { part: string; around: string[] }[];
     /** Those that fit but were left, since other parts are placed from them. */
     left: string[];
     isApplied: boolean;
@@ -120,6 +137,9 @@ export function swaps(
         own: [],
         maybe: [],
         unknown: [],
+        inside: [],
+        roles: [],
+        runs: [],
         left: [],
         isApplied
     };
@@ -174,10 +194,33 @@ export function swaps(
             isInPieces: true
         });
     }
+    const spare = piecesInside(loader, others);
+    const roles = new Map<string, Role>();
     for (const { shape, geometry } of others) {
         const { name } = shape;
-        const uses = shape.uses.filter((use) => !inPieces.has(use));
+        const parts = shape.uses.filter((use) => !inPieces.has(use));
+        const uses = parts.filter((use) => !spare.has(use));
+        const of = parts.map((use) => spare.get(use)).find(Boolean);
+        if (of) {
+            report.inside.push({
+                name,
+                parts: parts
+                    .filter((use) => spare.has(use))
+                    .map((use) => told(use, path)),
+                of
+            });
+        }
         if (!uses.length) continue;
+        const role = geometry && roleOf([name, uses[0].name], geometry);
+        const silent = uses.filter(({ entry }) => !doesSay(entry));
+        if (role && silent.length) {
+            silent.forEach((use) => roles.set(idOf(use), role));
+            report.roles.push({
+                name,
+                parts: silent.map((use) => told(use, path)),
+                acts: role.acts
+            });
+        }
         const sized = {
             name,
             parts: uses.map((use) => told(use, path)),
@@ -221,10 +264,224 @@ export function swaps(
                 pieces
             }))
         );
-        writeBuys(buys);
+        writeBuys(onceEach(loader, buys, others));
+        writeRoles(shapes, roles);
+        report.left.push(...writeWithout([...spare.keys()], path));
+    }
+    const runs = runsIn(loader, resolve(path), roles);
+    report.runs = runs.map(({ part, around }) => ({
+        part: part.id,
+        around: around.map(({ id }) => id)
+    }));
+    if (isApplied) {
+        report.left.push(...writeRuns(loader.load(path), resolve(path), runs));
         loader.load(path);
     }
     return report;
+}
+
+const idOf = ({ path, name }: Pick<Use, "path" | "name">) => `${path}#${name}`;
+
+/** Whether it says what it does, or has a connector where that would go. */
+function doesSay(entry: PartEntry): boolean {
+    return (
+        !("step" in entry) ||
+        entry.acts !== undefined ||
+        entry.connectors?.[AXIS] !== undefined
+    );
+}
+
+/** How far out of a device a piece of it can be, in millimeters. */
+const PAST_DEVICE = 2;
+
+/** Loose pieces numbered as part of a library device that's in the same place, and what it's called. */
+function piecesInside(
+    loader: Loader,
+    shapes: readonly { shape: Shape; geometry?: Geometry }[]
+): Map<Use, string> {
+    const found = new Map<Use, string>();
+    const devices = new Map<
+        string,
+        {
+            name: string;
+            number: string;
+            back: Frame;
+            bounds: Geometry["bounds"];
+        }[]
+    >();
+    const devicesIn = (path: string) => {
+        const known = devices.get(path);
+        if (known) return known;
+        const { parts, placed } = loader.load(path);
+        const frames = placed("start");
+        const own = parts.flatMap(({ model, entry }, i) => {
+            const { partNumber: number, geometry } = model;
+            return number && model.part && !entry.folder
+                ? [
+                      {
+                          name: model.name,
+                          number: number.toLowerCase().split(" ")[0],
+                          back: inverse(frames[i]),
+                          bounds: geometry.bounds
+                      }
+                  ]
+                : [];
+        });
+        devices.set(path, own);
+        return own;
+    };
+    for (const { shape, geometry } of shapes) {
+        const numbers =
+            shape.name.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) ?? [];
+        if (!geometry || !numbers.length) continue;
+        for (const use of shape.uses) {
+            const device = devicesIn(use.path).find(
+                ({ number, back, bounds: [low, high] }) => {
+                    if (
+                        !numbers.some((each) => each.startsWith(`${number}-`))
+                    ) {
+                        return false;
+                    }
+                    const at = within(back, frameOf(loader, use));
+                    const [least, most] = together([{ geometry, at }]).bounds;
+                    return least.every(
+                        (each, i) =>
+                            each > low[i] - PAST_DEVICE &&
+                            most[i] < high[i] + PAST_DEVICE
+                    );
+                }
+            );
+            if (device) {
+                found.set(use, device.name);
+            }
+        }
+    }
+    return found;
+}
+
+function writeRoles(
+    shapes: readonly Shape[],
+    roles: ReadonlyMap<string, Role>
+): void {
+    const uses = shapes.flatMap((each) => each.uses);
+    for (const path of new Set(uses.map((use) => use.path))) {
+        const edits = uses.flatMap((use) => {
+            const role = use.path === path && roles.get(idOf(use));
+            if (!role) return [];
+            const { acts, connectors } = roleFields(role, use.file.units);
+            return [
+                { at: ["parts", use.name, "acts"], to: acts },
+                {
+                    at: ["parts", use.name, "connectors"],
+                    to: { ...use.entry.connectors, ...connectors }
+                }
+            ];
+        });
+        if (!edits.length) continue;
+        writeFileSync(path, changed(readFileSync(path, "utf8"), edits));
+    }
+}
+
+/** Takes parts out, but for those something else in their file names, which it says. */
+function writeWithout(uses: readonly Use[], top: string): string[] {
+    const left: string[] = [];
+    for (const use of uses) {
+        if (!takeOut(use.path, use.name)) left.push(told(use, top));
+    }
+    return left;
+}
+
+/** Takes a part out of its file and the folder it's in, unless something else there names it. */
+function takeOut(path: string, name: string, isKeptInFolder = false): boolean {
+    const text = readFileSync(path, "utf8");
+    const file = parseAssembly(text, path);
+    if (isNamedIn(file, name)) return false;
+    const edits = [
+        { at: ["parts", name] },
+        ...(isKeptInFolder ? [] : foldersWithout(file, new Set([name])))
+    ];
+    writeFileSync(path, changed(text, edits));
+    return true;
+}
+
+/** Whether anything but its own entry and its folder names it. */
+function isNamedIn(file: AssemblyFile, name: string): boolean {
+    const parts = { ...file.parts, [name]: undefined };
+    const text = JSON.stringify({ ...file, parts, folders: undefined });
+    const quoted = JSON.stringify(name).slice(0, -1);
+    return ['"', ".", "#"].some((end) => text.includes(quoted + end));
+}
+
+/** The changes to an assembly's folders once these aren't in it. */
+function foldersWithout(
+    { folders = {} }: AssemblyFile,
+    names: ReadonlySet<string>
+): { at: JSONPath; to?: unknown }[] {
+    return Object.entries(folders).flatMap(([folder, inside]) => {
+        const rest = inside.filter((each) => !names.has(each));
+        if (rest.length === inside.length) return [];
+        return [
+            {
+                at: ["folders", folder],
+                ...(rest.length && { to: rest })
+            }
+        ];
+    });
+}
+
+function runsIn(
+    loader: Loader,
+    top: string,
+    roles: ReadonlyMap<string, Role>
+): DrawnRun[] {
+    const assembly = loader.load(top);
+    const pathOf = pathsIn(assembly, top);
+    return drawnRuns(assembly, ({ id, entry }) =>
+        roles.get(
+            idOf({
+                path: pathOf(entry.folder),
+                name: id.slice(entry.folder.length)
+            })
+        )
+    );
+}
+
+function pathsIn({ assemblies }: Assembly, top: string) {
+    const paths = new Map(assemblies.map(({ id, path }) => [`${id}/`, path]));
+    return (folder: string) => resolve(paths.get(folder) ?? top);
+}
+
+/** Puts each run in place of the part that was drawn for it, and says which it couldn't. */
+function writeRuns(
+    assembly: Assembly,
+    top: string,
+    runs: readonly DrawnRun[]
+): string[] {
+    const pathOf = pathsIn(assembly, top);
+    const left: string[] = [];
+    const done = new Set<string>();
+    for (const { part, folder, run } of runs) {
+        const own = part.entry.folder;
+        const [from, to] = [pathOf(own), pathOf(folder)];
+        const name = part.id.slice(own.length);
+        if (done.has(`${from}#${name}`)) continue;
+        // One taken out of a file that's used twice would only be put back once
+        const isShared =
+            from !== to &&
+            assembly.assemblies.filter(({ path }) => resolve(path) === from)
+                .length > 1;
+        // The run keeps its name, so a folder there still lists it
+        if (isShared || !takeOut(from, name, from === to)) {
+            left.push(part.id);
+            continue;
+        }
+        done.add(`${from}#${name}`);
+        const target = readFileSync(to, "utf8");
+        const { parts, runs: known } = parseAssembly(target, to);
+        const free = unused({ ...parts, ...known }, name);
+        writeFileSync(to, changed(target, [{ at: ["runs", free], to: run }]));
+    }
+    return left;
 }
 
 /**
@@ -453,7 +710,18 @@ function sizeOf({ bounds: [low, high] }: Geometry): number[] {
 }
 
 /** What an imported part's entry says that a library part's can't. */
-const OWN_FIELDS = ["step", "assembly", "color", "material", "buy", "mockup"];
+const OWN_FIELDS = [
+    "step",
+    "assembly",
+    "color",
+    "material",
+    "buy",
+    "mockup",
+    "category",
+    "electrical",
+    "acts",
+    "connectors"
+];
 
 /** Writes each swap in the file it's in, and says which it couldn't. */
 function write(
@@ -470,6 +738,7 @@ function write(
     for (const path of new Set(all.map(({ use }) => use.path))) {
         const text = readFileSync(path, "utf8");
         const edits: { at: JSONPath; to?: unknown }[] = [];
+        const removed = new Set<string>();
         for (const { use, to, by, pieces } of all) {
             const { name, entry, file } = use;
             if (use.path !== path) continue;
@@ -479,7 +748,7 @@ function write(
                 // Its name is there once where nothing else says it
                 pieces.some(
                     (piece) =>
-                        text.split(JSON.stringify(piece.name)).length > 2 ||
+                        isNamedIn(file, piece.name) ||
                         isPlacedFrom(file, piece.name)
                 )
             ) {
@@ -499,6 +768,7 @@ function write(
             );
             for (const piece of pieces) {
                 edits.push({ at: ["parts", piece.name] });
+                removed.add(piece.name);
             }
             edits.push({
                 at: ["parts", name],
@@ -509,9 +779,54 @@ function write(
                 }
             });
         }
-        if (edits.length) writeFileSync(path, changed(text, edits));
+        if (!edits.length) continue;
+        edits.push(...foldersWithout(parseAssembly(text, path), removed));
+        writeFileSync(path, changed(text, edits));
     }
     return left;
+}
+
+/** Leaves out those that are only more of something bought beside them, such as a gas spring's rod by its body. */
+function onceEach(
+    loader: Loader,
+    buys: readonly { use: Use; buy: Bought }[],
+    shapes: readonly { shape: Shape; geometry?: Geometry }[]
+): { use: Use; buy: Bought }[] {
+    const known = new Map(
+        shapes.flatMap(({ shape, geometry }) =>
+            shape.uses.map((use) => [use, { shape, geometry }] as const)
+        )
+    );
+    const saysBuy = ({ entry }: Use) => "buy" in entry && !!entry.buy;
+    const kept: {
+        number: string;
+        path: string;
+        bounds: Geometry["bounds"];
+        /** The shapes that are one of it so far. */
+        pieces: Set<Shape>;
+    }[] = [];
+    return buys
+        .toSorted((a, b) => Number(saysBuy(b.use)) - Number(saysBuy(a.use)))
+        .filter(({ use, buy: { partNumber: number } }) => {
+            const { shape, geometry } = known.get(use) ?? {};
+            if (!number || !shape || !geometry) return true;
+            const at = frameOf(loader, use);
+            const { bounds } = together([{ geometry, at }]);
+            const whole = kept.find(
+                (each) =>
+                    each.number === number &&
+                    each.path === use.path &&
+                    !each.pieces.has(shape) &&
+                    isTouching(each.bounds, bounds)
+            );
+            if (whole) {
+                whole.pieces.add(shape);
+                return false;
+            }
+            const { path } = use;
+            kept.push({ number, path, bounds, pieces: new Set([shape]) });
+            return true;
+        });
 }
 
 /** Says what to buy for each, unless it says already. */
@@ -537,7 +852,8 @@ function writeBuys(all: readonly { use: Use; buy: Bought }[]): void {
 /** Whether it's only somewhere, with nothing that its axes changing would move. */
 function isPlain(entry: PartEntry): boolean {
     const { by, turn, flip, moves, connectors } = entry;
-    return !by && !turn && !flip && !moves && !connectors;
+    const isOwn = Object.keys(connectors ?? {}).every((each) => each === AXIS);
+    return !by && !turn && !flip && !moves && isOwn;
 }
 
 /** Whether another part in the file is mounted on it, and would move with its axes. */

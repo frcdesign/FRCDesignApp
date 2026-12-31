@@ -193,10 +193,16 @@ function InArticles(props: InArticlesProps): ReactNode {
     );
 }
 
-/** The sections of articles that show a robot. */
+/** A robot's own article, then the sections of others that show it. */
 function useSectionsOn(id: string): InArticlesProps["sections"] {
     const { data } = useArticlesQuery();
-    return (data?.articles ?? []).flatMap(({ topic, title, shows }) =>
+    const articles = [
+        ...(data?.articles ?? []),
+        ...(data?.mine ?? []).map((each) => ({ ...each, topic: each.id }))
+    ];
+    const own = articles.filter(({ topic }) => topic === id);
+    const others = articles.filter(({ topic }) => topic !== id);
+    const sections = others.flatMap(({ topic, title, shows }) =>
         shows
             .filter(({ robot }) => robot === id)
             .map(({ section, title: part }) => ({
@@ -204,4 +210,11 @@ function useSectionsOn(id: string): InArticlesProps["sections"] {
                 name: m.asterArticleSection({ article: title, section: part })
             }))
     );
+    return [
+        ...own.map(({ topic, title }) => ({
+            url: articlePath(topic),
+            name: title
+        })),
+        ...sections
+    ];
 }

@@ -103,7 +103,32 @@
         0.99966297,
         0,
         0.02596049
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 16,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0.345605,
+                -4.306997,
+                19.573678
+            ],
+            "zAxis": [
+                0.99966297,
+                0,
+                -0.025960491
+            ],
+            "xAxis": [
+                -0.025960491,
+                0,
+                -0.99966297
+            ]
+        }
+    }
     },
     "30t Roller Pulley": {
       "step": "step/30t HTD Pulley 9.53mm Wide.step",
@@ -122,7 +147,32 @@
         0.99966297,
         0,
         0.02596049
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 30,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0.477716,
+                -4.62207,
+                24.660913
+            ],
+            "zAxis": [
+                0.99966297,
+                0,
+                -0.025960491
+            ],
+            "xAxis": [
+                -0.025960491,
+                0,
+                -0.99966297
+            ]
+        }
+    }
     },
     "Sprocket Spacer": {
       "step": "step/SprocketSpacer.step",
@@ -162,29 +212,6 @@
         0.02596049
       ]
     },
-    "Upper 55t Belt": {
-      "step": "step/55T 5M 9mm Wide Belt.step",
-      "color": "#333333",
-      "at": [
-        0.22715,
-        2.16,
-        -8.74705
-      ],
-      "zAxis": [
-        -0.02596049,
-        0,
-        0.99966297
-      ],
-      "xAxis": [
-        0.99966297,
-        0,
-        0.02596049
-      ],
-      "buy": {
-        "name": "55T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Arm Tube": {
       "step": "step/Tube 2-x2-x16.062-.step",
       "color": "#e6e6e6",
@@ -203,29 +230,6 @@
         0,
         0.02596049
       ]
-    },
-    "Lower 55t Belt": {
-      "step": "step/55T 5M 9mm Wide Belt 2.step",
-      "color": "#333333",
-      "at": [
-        0.22715,
-        2.16,
-        -8.74705
-      ],
-      "zAxis": [
-        -0.02596049,
-        0,
-        0.99966297
-      ],
-      "xAxis": [
-        0.99966297,
-        0,
-        0.02596049
-      ],
-      "buy": {
-        "name": "55T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
     },
     "Front Pivot Plate": {
       "step": "step/FrontPlate.step",
@@ -283,29 +287,6 @@
         0,
         0.02596049
       ]
-    },
-    "75t Belt": {
-      "step": "step/75T 5M 9mm Wide Belt.step",
-      "color": "#333333",
-      "at": [
-        0.22715,
-        2.16,
-        -8.74705
-      ],
-      "zAxis": [
-        -0.02596049,
-        0,
-        0.99966297
-      ],
-      "xAxis": [
-        0.99966297,
-        0,
-        0.02596049
-      ],
-      "buy": {
-        "name": "75T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
     },
     "Jam Nut": {
       "part": "fasteners/nut",
@@ -695,7 +676,32 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Jam Nut 6": {
       "part": "fasteners/nut",
@@ -1045,7 +1051,32 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Hex Spacer 4": {
       "part": "shaftSpacers/spacer",
@@ -1086,7 +1117,32 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 28,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Socket Screw 2": {
       "part": "fasteners/screw",
@@ -1772,7 +1828,32 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 22,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Hex Spacer 6": {
       "part": "shaftSpacers/spacer",
@@ -1813,7 +1894,32 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 22,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Jam Nut 13": {
       "part": "fasteners/nut",
@@ -2143,19 +2249,6 @@
         -0.49992684
       ]
     },
-    "Upper 45t Belt": {
-      "step": "step/45T 5M 9mm Wide Belt.step",
-      "color": "#333333",
-      "buy": {
-        "name": "45T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      },
-      "at": [
-        -1.69783,
-        2.33346,
-        -6.70573
-      ]
-    },
     "Back Roller Shaft": {
       "step": "step/ManipultorRollerAxle.step",
       "color": "#232323",
@@ -2229,7 +2322,32 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 28,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Shaft End Screw 5": {
       "part": "hardware/shaftEndScrew",
@@ -2270,14 +2388,39 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 28,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Motor": {
       "part": "motors/krakenX60",
       "at": [
-        1.10995,
+        1.125,
         -2.147,
-        10.83128
+        10.829
       ],
       "zAxis": [
         -1,
@@ -2286,8 +2429,8 @@
       ],
       "xAxis": [
         0,
-        0,
-        -1
+        0.0671,
+        -0.9977
       ]
     },
     "Threadless Button Screw 6": {
@@ -2503,19 +2646,6 @@
         -0.86598942
       ]
     },
-    "Lower 45t Belt": {
-      "step": "step/45T 5M 9mm Wide Belt.step",
-      "color": "#333333",
-      "buy": {
-        "name": "45T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      },
-      "at": [
-        -1.13533,
-        2.16,
-        -8.75
-      ]
-    },
     "Shaft Bearing 13": {
       "part": "bearings/bearing",
       "choices": {
@@ -2558,7 +2688,32 @@
         0,
         1,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 28,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Shaft Bearing 14": {
       "part": "bearings/bearing",
@@ -2653,28 +2808,20 @@
       ]
     },
     "54t Sprocket": {
-      "part": "sprockets/sprocket",
-      "choices": {
+      "step": "step/54t Aluminum Plate Sprocket.step",
+      "color": "#c0c0c0",
+      "buy": {
+        "name": "54t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)",
         "vendor": "WCP",
-        "chain": "ANSI_25",
-        "bore": "SPLINE_XL",
-        "teeth": "T54_ALUMINUM"
+        "partNumber": "WCP-0969"
       },
-      "at": [
-        0,
-        1.41,
-        0
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+      "at": [0.22715, 2.16, -8.74705],
+      "zAxis": [-0.02596049, 0, 0.99966297],
+      "xAxis": [0.99966297, 0, 0.02596049],
+      "connectors": {
+        "axis": { "at": [0, -0.75, 8.75], "zAxis": [0, -1, 0] }
+      },
+      "acts": { "as": "sprocket", "axis": "axis", "teeth": 54, "chain": "#25" }
     }
   },
   "folders": {
@@ -2822,5 +2969,72 @@
       "Threadless Button Screw 5",
       "Threadless Button Screw 6"
     ]
-  }
+},
+"runs": {
+    "Upper 55t Belt": {
+        "type": "belt",
+        "around": [
+            "Front 20t Roller Pulley",
+            "28t Roller Pulley"
+        ],
+        "buy": {
+            "name": "55T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 55
+    },
+    "Lower 55t Belt": {
+        "type": "belt",
+        "around": [
+            "Front 22t Roller Pulley",
+            "28t Roller Pulley 3"
+        ],
+        "buy": {
+            "name": "55T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 55
+    },
+    "75t Belt": {
+        "type": "belt",
+        "around": [
+            "16t Roller Pulley",
+            "30t Roller Pulley"
+        ],
+        "buy": {
+            "name": "75T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 75
+    },
+    "Upper 45t Belt": {
+        "type": "belt",
+        "around": [
+            "Back 20t Roller Pulley",
+            "28t Roller Pulley 4"
+        ],
+        "buy": {
+            "name": "45T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 45
+    },
+    "Lower 45t Belt": {
+        "type": "belt",
+        "around": [
+            "Back 22t Roller Pulley",
+            "28t Roller Pulley 2"
+        ],
+        "buy": {
+            "name": "45T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 45
+    }
+}
 }

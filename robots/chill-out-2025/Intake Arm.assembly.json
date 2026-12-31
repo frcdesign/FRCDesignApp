@@ -13,19 +13,6 @@
         -6.75
       ]
     },
-    "75t Belt": {
-      "step": "step/75 Tooth x 9mm HTD5 Belt.step",
-      "color": "#232323",
-      "at": [
-        0,
-        13,
-        -6.75
-      ],
-      "buy": {
-        "name": "75T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Tape": {
       "step": "step/GorillaTape.step",
       "color": "#727272",
@@ -43,19 +30,6 @@
         13,
         -6.75
       ]
-    },
-    "61t Belt": {
-      "step": "step/61 Tooth x 9mm HTD5 Belt.step",
-      "color": "#232323",
-      "at": [
-        0,
-        13,
-        -6.75
-      ],
-      "buy": {
-        "name": "61T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
     },
     "Lower Center Wheel Shaft": {
       "step": "step/CenterCenteringWheelAxle.step",
@@ -83,19 +57,6 @@
         13,
         -6.75
       ]
-    },
-    "45t Belt": {
-      "step": "step/45 Tooth x 9mm HTD5 Belt.step",
-      "color": "#232323",
-      "at": [
-        0,
-        13,
-        -6.75
-      ],
-      "buy": {
-        "name": "45T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
     },
     "Right Side Plate": {
       "step": "step/LeftIntakePlate.step",
@@ -324,7 +285,32 @@
         0,
         0.89238094,
         -0.45128291
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Right 32t Sprocket": {
       "part": "sprockets/sprocket",
@@ -367,14 +353,39 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Right Motor": {
       "part": "motors/krakenX60",
       "at": [
-        12.64005,
-        -2.41077,
-        3.94255
+        12.625,
+        -2.4085,
+        3.9426
       ],
       "zAxis": [
         1,
@@ -383,8 +394,8 @@
       ],
       "xAxis": [
         0,
-        0.67559022,
-        0.73727733
+        0.9825,
+        0.1863
       ]
     },
     "Right 2in Flex Wheel 4": {
@@ -475,7 +486,32 @@
         0,
         0.89238094,
         -0.45128291
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Shaft Bearing 2": {
       "part": "bearings/bearing",
@@ -844,7 +880,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 18,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Right Center Gear Shaft": {
       "step": "step/CenterCenteringWheelGearsAxle.step",
@@ -1064,29 +1125,6 @@
         0.381447173
       ]
     },
-    "Right 80t Belt": {
-      "step": "step/80 Tooth x 9mm HTD5 Belt.step",
-      "color": "#232323",
-      "at": [
-        18.78051,
-        8.34605,
-        -11.32507
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ],
-      "buy": {
-        "name": "80T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Hex Spacer 2": {
       "part": "shaftSpacers/spacer",
       "choices": {
@@ -1266,7 +1304,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Right 2in Flex Wheel 7": {
       "part": "wheels/wheel",
@@ -1310,7 +1373,32 @@
         0,
         0.93806306,
         0.34646456
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Hex Insert 9": {
       "part": "shaftHardware/printInsert",
@@ -1384,19 +1472,19 @@
     "Left Motor": {
       "part": "motors/krakenX60",
       "at": [
-        -11.87505,
-        -3.85534,
-        4.27678
+        -11.875,
+        -3.8623,
+        4.2582
       ],
       "zAxis": [
         0,
-        -0.34646456,
-        0.93806306
+        -0.3465,
+        0.9381
       ],
       "xAxis": [
-        0,
-        0.93806306,
-        0.34646456
+        -0.3331,
+        0.8845,
+        0.3267
       ]
     },
     "Right Tape": {
@@ -1860,7 +1948,32 @@
         0,
         0.89238094,
         -0.45128291
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Upper Left Bronze Bushing": {
       "part": "bushings/bushing",
@@ -2161,7 +2274,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Right 30t Gear": {
       "part": "gears/gear",
@@ -2352,7 +2490,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Hex Insert 10": {
       "part": "shaftHardware/printInsert",
@@ -2419,29 +2582,6 @@
         0,
         0
       ]
-    },
-    "Left 82t Belt": {
-      "step": "step/82 Tooth x 9mm HTD5 Belt.step",
-      "color": "#232323",
-      "at": [
-        0,
-        8.51928,
-        -11.7941
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ],
-      "buy": {
-        "name": "82T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
     },
     "Hex Spacer 7": {
       "part": "shaftSpacers/spacer",
@@ -2575,7 +2715,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Hex Insert 11": {
       "part": "shaftHardware/printInsert",
@@ -2659,7 +2824,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Lower Break Beam Sensor": {
       "step": "step/Adafruit Beambreak.step",
@@ -2834,7 +3024,7 @@
         "direction": "RIGHT"
       },
       "at": [
-        -13.68805,
+        -13.625,
         -12.28117,
         5.09007
       ],
@@ -2848,29 +3038,6 @@
         -0.451282908,
         -0.892380937
       ]
-    },
-    "Left 80t Belt": {
-      "step": "step/80 Tooth x 9mm HTD5 Belt.step",
-      "color": "#232323",
-      "at": [
-        0,
-        8.34963,
-        -11.33476
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ],
-      "buy": {
-        "name": "80T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
     },
     "Shaft Bearing 18": {
       "part": "bearings/bearing",
@@ -2998,7 +3165,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Hex Insert 12": {
       "part": "shaftHardware/printInsert",
@@ -3202,29 +3394,6 @@
         0,
         0
       ]
-    },
-    "Right 82t Belt": {
-      "step": "step/82 Tooth x 9mm HTD5 Belt.step",
-      "color": "#232323",
-      "at": [
-        11.28617,
-        4.39969,
-        -13.31563
-      ],
-      "zAxis": [
-        0.49509618,
-        0.27056673,
-        0.82563516
-      ],
-      "xAxis": [
-        0.73700268,
-        -0.63402727,
-        -0.23417187
-      ],
-      "buy": {
-        "name": "82T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
     },
     "Right 2in Flex Wheel 18": {
       "part": "wheels/wheel",
@@ -3599,7 +3768,32 @@
         1,
         0,
         0
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 20,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "2in Flex Wheel 4": {
       "part": "wheels/wheel",
@@ -3667,7 +3861,32 @@
         0,
         -0.45128291,
         -0.89238094
-      ]
+    ],
+    "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 18,
+        "belt": "5mm HTD"
+    },
+    "connectors": {
+        "axis": {
+            "at": [
+                0,
+                -0.1875,
+                0
+            ],
+            "zAxis": [
+                0,
+                1,
+                0
+            ],
+            "xAxis": [
+                0,
+                0,
+                1
+            ]
+        }
+    }
     },
     "Hex Spacer 15": {
       "part": "customSpacers/customSpacer",
@@ -3726,7 +3945,7 @@
         "direction": "RIGHT"
       },
       "at": [
-        13.68805,
+        13.625,
         -12.28117,
         5.09007
       ],
@@ -6583,5 +6802,98 @@
       "Socket Screw 8",
       "Socket Screw 9"
     ]
-  }
+},
+"runs": {
+    "75t Belt": {
+        "type": "belt",
+        "around": [
+            "Right 20t Roller Pulley",
+            "Right 18t Roller Pulley"
+        ],
+        "buy": {
+            "name": "75T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 75
+    },
+    "61t Belt": {
+        "type": "belt",
+        "around": [
+            "Right 20t Roller Pulley 2",
+            "Right 20t Roller Pulley 4"
+        ],
+        "buy": {
+            "name": "61T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 61
+    },
+    "45t Belt": {
+        "type": "belt",
+        "around": [
+            "Left 18t Roller Pulley",
+            "Left 20t Roller Pulley 5"
+        ],
+        "buy": {
+            "name": "45T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 45
+    },
+    "Right 80t Belt": {
+        "type": "belt",
+        "around": [
+            "Right 20t Roller Pulley 5",
+            "Right 20t Roller Pulley 7"
+        ],
+        "buy": {
+            "name": "80T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 80
+    },
+    "Left 82t Belt": {
+        "type": "belt",
+        "around": [
+            "Left 20t Roller Pulley 2",
+            "Left 20t Roller Pulley 4"
+        ],
+        "buy": {
+            "name": "82T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 82
+    },
+    "Left 80t Belt": {
+        "type": "belt",
+        "around": [
+            "Left 20t Roller Pulley",
+            "Left 20t Roller Pulley 3"
+        ],
+        "buy": {
+            "name": "80T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 80
+    },
+    "Right 82t Belt": {
+        "type": "belt",
+        "around": [
+            "Right 20t Roller Pulley 3",
+            "Right 20t Roller Pulley 6"
+        ],
+        "buy": {
+            "name": "82T 5mm HTD Belt, 9 mm wide",
+            "vendor": "Any"
+        },
+        "width": 0.3543,
+        "teeth": 82
+    }
+}
 }

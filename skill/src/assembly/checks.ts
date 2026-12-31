@@ -25,9 +25,12 @@ import {
     type Point
 } from "./footprint.ts";
 import { longer, resized } from "./changes.ts";
+import { missedHoles } from "./missed-holes.ts";
+import { heldByShafts } from "./on-shaft.ts";
 import { clearanceFor, THREADED } from "./clearance.ts";
 import { actsOf, axisOf } from "./acts.ts";
 import { accept } from "./accept.ts";
+import type { Known } from "./check-facts.ts";
 import {
     checkArms,
     checkJackshafts,
@@ -92,6 +95,7 @@ import {
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
 import { checkFloating } from "./floating.ts";
+import { depthOf } from "./depth.ts";
 import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
@@ -104,6 +108,7 @@ import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkToolAccess } from "./tool-access.ts";
+import { isOnlyTurned } from "./turned.ts";
 import {
     besideAxis,
     isBearing,
@@ -173,7 +178,7 @@ export function check(whole: Assembly): Report {
         findings
     );
     const turning = shaftsInBearings(worlds);
-    checkHeld(assembly, joints, turning, findings);
+    checkHeld(assembly, worlds, joints, turning, findings);
     checkBearings(worlds, file.units, settled, findings);
     checkRollers(worlds, file.units, findings);
     checkShafts(worlds, fastened, fixed(assembly), findings);
@@ -270,6 +275,26 @@ export function check(whole: Assembly): Report {
         sizeMm: Object.fromEntries(
             poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
         )
+    };
+}
+
+/** What's worked out about an assembly before anything is looked for. */
+export function knownOf(whole: Assembly): Known {
+    const assembly = withoutPieces(whole);
+    const worlds = assembly.parts.map((part, i) =>
+        worldOf(part, assembly.placed("start")[i])
+    );
+    const { units } = assembly.file;
+    const { fastened } = checkFasteners(worlds, units, new Pairs(), []);
+    const welds = fixed(assembly);
+    return {
+        assembly,
+        worlds,
+        fastened,
+        turning: shaftsInBearings(worlds),
+        outside: checkOutside(assembly, worlds, fastened, []),
+        welds,
+        power: new Power(assembly, worlds, welds)
     };
 }
 
@@ -969,6 +994,7 @@ function checkMechanisms({ file, parts }: Assembly, findings: Finding[]): void {
 /** The team's own parts, held by nothing, or by one screw they can turn on. */
 function checkHeld(
     assembly: Assembly,
+    worlds: readonly World[],
     joints: readonly Joint[],
     turning: readonly [World, World][],
     findings: Finding[]
@@ -988,6 +1014,7 @@ function checkHeld(
             !isMockup(part)
         );
     };
+    const isOnShaft = heldByShafts(worlds);
     if (assembly.parts.length > 1) {
         for (const { id } of assembly.parts) {
             if (!isStructure(id)) continue;
@@ -995,11 +1022,14 @@ function checkHeld(
                 joints.some(({ between }) => between.includes(id)) ||
                 welds.some((pair) => pair.includes(id));
             if (isHeld) continue;
+            const world = worlds.find(({ part }) => part.id === id)!;
+            if (isOnShaft(world)) continue;
+            const off = missedHoles(world, worlds);
             findings.push({
                 check: "loose-part",
                 severity: "warning",
                 parts: [id],
-                message: `Nothing holds ${labelOf(id)}.`,
+                message: `Nothing holds ${labelOf(id)}.${off ? ` Its holes are ${length(off.by, assembly.file.units)} off ${labelOf(off.from.part.id)}'s.` : ""}`,
                 inFile: "Fasten it, or list what it's welded or glued to in fixedTo"
             });
         }
@@ -1045,6 +1075,7 @@ function checkBearings(
     settled: Pairs,
     findings: Finding[]
 ): void {
+    const fits: Finding[] = [];
     for (const bearing of worlds) {
         if (!isBearing(bearing.part)) continue;
         const { origin, z } = axisOf(bearing);
@@ -1077,14 +1108,14 @@ function checkBearings(
                 };
                 if (room < -BEARING_TIGHT) {
                     settled.add(bearing, world);
-                    findings.push({
+                    fits.push({
                         ...finding,
                         severity: "error",
                         message: `${labelOf(id)} is too big for ${holeIn}.`,
                         fix
                     });
                 } else if (room > BEARING_LOOSE) {
-                    findings.push({
+                    fits.push({
                         ...finding,
                         severity: "warning",
                         message: `${labelOf(id)} is loose in ${holeIn}.`,
@@ -1094,7 +1125,28 @@ function checkBearings(
             }
         }
     }
+    const byFit = Map.groupBy(fits, ({ severity, fix }) => severity + fix);
+    for (const same of byFit.values()) {
+        if (same.length < MANY_ALIKE) {
+            findings.push(...same);
+            continue;
+        }
+        const [first] = same;
+        const ids = [...new Set(same.map(({ parts: [id] }) => id))];
+        const isTight = first.severity === "error";
+        findings.push({
+            ...first,
+            parts: ids,
+            message: `${ids.length} bearings are ${isTight ? "too big for" : "loose in"} their holes.`,
+            fix: first
+                .fix!.replace("the hole", "each hole")
+                .replace("It's", "They're")
+        });
+    }
 }
+
+/** This many of one bearing in one size of hole is one thing to change. */
+const MANY_ALIKE = 5;
 
 /** What's wrong with a part wherever it is. */
 function checkParts(
@@ -1357,6 +1409,8 @@ function meshing(
         const ideal = ((one.spaced + other.spaced) / (2 * one.pitch)) * 25.4;
         const off = apart - ideal;
         if (Math.abs(off) <= GEAR_SPACING) return {};
+        // Twice as far as their teeth reach, they were never meant to
+        if (off > (4 / one.pitch) * 25.4) return {};
         return {
             finding: {
                 check: "gear-spacing",
@@ -1388,11 +1442,13 @@ function checkOverlaps(
     for (const pose of poses) {
         const frames = assembly.placed(pose);
         const worlds = worldsIn(assembly, start, pose);
+        const stale = chainsMovedAlong(assembly, frames);
         for (let i = 0; i < worlds.length; i++) {
             for (let k = i + 1; k < worlds.length; k++) {
                 const [a, b] = [worlds[i], worlds[k]];
                 if (!near(a, b) || settled.has(a, b)) continue;
                 if (isOneCable(a.part, b.part)) continue;
+                if (stale.has(a.part) || stale.has(b.part)) continue;
                 const key = pairKey(a, b);
                 if (welded.has(key) || reported.has(key)) continue;
                 if (pose !== "start") {
@@ -1416,6 +1472,7 @@ function checkOverlaps(
                 const at = overlap(a.placed, b.placed);
                 if (at === undefined) continue;
                 reported.add(key);
+                if (isOnlyTurned(a, b)) continue;
                 const names = [a, b].map(({ part }) =>
                     isLink(part) ? part.entry.id : part.id
                 );
@@ -1426,11 +1483,13 @@ function checkOverlaps(
                     reported.add(both);
                 }
                 const change = changeTo(a.part) ?? changeTo(b.part);
+                const depth = length(depthOf(a.placed, b.placed), file.units);
+                const by = depth.startsWith("0 ") ? "" : ` by ${depth}`;
                 findings.push({
                     check: "overlap",
                     severity: change ? "consideration" : "error",
                     parts: names,
-                    message: `${listed(names)} overlap${pose === "start" ? "" : ` in ${pose}`}.`,
+                    message: `${listed(names)} overlap${by}${pose === "start" ? "" : ` in ${pose}`}.`,
                     ...(change && {
                         fix: `Check that "${change}" makes the room.`
                     }),
@@ -1441,6 +1500,38 @@ function checkOverlaps(
         }
     }
 }
+
+/** Chains whose ends, at a clamp or tab, have moved along them: they're only drawn with their gaps where those start. */
+function chainsMovedAlong(
+    assembly: Assembly,
+    now: readonly Frame[]
+): Set<Part> {
+    const { parts, runs, placed } = assembly;
+    const start = placed("start");
+    const from = (frames: readonly Frame[], run: number, end: number) =>
+        pointFrom(inverse(frames[run]), frames[end].origin);
+    return new Set(
+        runs.filter((run) => {
+            const own = parts.indexOf(run);
+            const ends = (run.run.breaks ?? [])
+                .flat()
+                .flatMap((end) =>
+                    partsOf(assembly, run.entry.folder + end.split(".")[0])
+                )
+                .map((id) => parts.findIndex((part) => part.id === id));
+            return ends.some((end) => {
+                const [then, later] = [
+                    from(start, own, end),
+                    from(now, own, end)
+                ];
+                return norm(sub(then, later)) > SAME_PLACE;
+            });
+        })
+    );
+}
+
+/** How far an end is from where it was and still in the same place, in millimeters. */
+const SAME_PLACE = 0.1;
 
 /** What the team does to a bought part whose shape is as it's sold, before that. */
 function changeTo(part: Part): string | undefined {

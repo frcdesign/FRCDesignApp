@@ -4,13 +4,7 @@
   "units": "in",
   "parts": {
     "Left 32t Sprocket": {
-      "part": "sprockets/sprocket",
-      "choices": {
-        "vendor": "AM",
-        "chain": "ANSI_25",
-        "bore": "BEARING",
-        "teeth": "T32_ALUMINUM"
-      },
+      "step": "step/32t Plate 25 Chain Sprocket (217-2690).step",
       "at": [
         -12.5125,
         0,
@@ -25,7 +19,18 @@
         0,
         0.637813977,
         0.770190451
-      ]
+      ],
+      "color": "#404040",
+      "buy": {
+        "name": "32t Plate Sprocket (#25 Chain)",
+        "vendor": "VEXpro",
+        "partNumber": "217-2690"
+      },
+      "acts": {
+        "as": "sprocket",
+        "teeth": 32,
+        "chain": "#25"
+      }
     },
     "Left Crank Plate": {
       "step": "step/1678-22-P-1008.step",
@@ -85,28 +90,33 @@
       ]
     },
     "Right 32t Sprocket": {
-      "part": "sprockets/sprocket",
-      "choices": {
-        "vendor": "AM",
-        "chain": "ANSI_25",
-        "bore": "BEARING",
-        "teeth": "T32_ALUMINUM"
-      },
+      "step": "step/32t Plate 25 Chain Sprocket (217-2690).step",
       "at": [
         12.4625,
-        0,
-        0
+        0.0,
+        0.0
       ],
       "zAxis": [
-        -1,
-        0,
-        0
+        -1.0,
+        0.0,
+        0.0
       ],
       "xAxis": [
-        0,
-        0.959959395,
+        0.0,
+        0.95995939,
         0.28013918
-      ]
+      ],
+      "color": "#404040",
+      "buy": {
+        "name": "32t Plate Sprocket (#25 Chain)",
+        "vendor": "VEXpro",
+        "partNumber": "217-2690"
+      },
+      "acts": {
+        "as": "sprocket",
+        "teeth": 32,
+        "chain": "#25"
+      }
     },
     "Right Crank Plate": {
       "step": "step/1678-22-P-1008.step",

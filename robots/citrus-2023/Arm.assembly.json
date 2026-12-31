@@ -277,6 +277,27 @@
         0.805,
         0.325
       ]
+    },
+    "Left Arm Chain": {
+      "type": "chain",
+      "around": [
+        "Base/Left 12t Sprocket",
+        "Outer Stage/Left 54t Sprocket"
+      ]
+    },
+    "Right Arm Chain": {
+      "type": "chain",
+      "around": [
+        "Base/Right 12t Sprocket",
+        "Outer Stage/Right 54t Sprocket"
+      ]
+    },
+    "Wrist Chain": {
+      "type": "chain",
+      "around": [
+        "Inner Stage/24t Sprocket",
+        "Wrist/48t Sprocket"
+      ]
     }
   }
 }

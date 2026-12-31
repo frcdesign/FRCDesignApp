@@ -1,5 +1,10 @@
 import type { Article } from "../../../../skill/src/assembly/articles.ts";
-import type { ArticleChangesOut } from "./articles-contract";
+import type {
+    ArticleChangesOut,
+    ArticleHitsOut,
+    ArticlesOut,
+    NewArticleOut
+} from "./articles-contract";
 import { env as bindings } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -1076,9 +1081,10 @@ describe("an AI agent", () => {
             );
         expect((await wait("theirs", 1)).status).toBe(404);
 
+        const presence = async () => getClientRelay(env).presenceOf(id);
         const waiting = wait("key", 30);
         await vi.waitFor(async () => {
-            expect(await getClientRelay(env).isHeard(id)).toBe(true);
+            expect(await presence()).toMatchObject({ isListening: true });
         });
         await post("maker", path, { ...about, type: "note" });
         const told = Date.now();
@@ -1091,8 +1097,9 @@ describe("an AI agent", () => {
         expect(await (await wait("key", 0.2)).json()).toEqual({
             isAsked: false
         });
-        await vi.waitFor(async () => {
-            expect(await getClientRelay(env).isHeard(id)).toBe(false);
+        expect(await presence()).toEqual({
+            isListening: true,
+            checkedAt: expect.any(Number) as number
         });
     });
 
@@ -1124,13 +1131,14 @@ describe("an AI agent", () => {
             const [{ text: said }] = result.content;
             return { said, isError: result.isError, text };
         };
+        const presence = async () => getClientRelay(env).presenceOf(id);
         const waiting = call(
             "wait_for_comments",
             { minutes: 5 },
             { progressToken: 7 }
         );
         await vi.waitFor(async () => {
-            expect(await getClientRelay(env).isHeard(id)).toBe(true);
+            expect(await presence()).toMatchObject({ isListening: true });
         });
         const about = { file: "Robot.yaml", text: "Move it", parts: [] };
         await post("maker", `/designs/${id}/comments`, about);
@@ -1557,6 +1565,10 @@ describe("an AI agent", () => {
                 job: string;
             };
 
+            const workingUntil = async () =>
+                (await getClientRelay(env).presenceOf(id)).workingUntil;
+            expect(await workingUntil()).toBeGreaterThan(Date.now());
+
             const publishing = use("key", "publish_change", {
                 robot: id,
                 job,
@@ -1573,11 +1585,61 @@ describe("an AI agent", () => {
             expect(JSON.parse((await publishing).text)).toMatchObject({
                 result: { version: 2 }
             });
+            expect(await workingUntil()).toBe(0);
             const counted = loggedEvents().filter(
                 ({ type }) => type === EventType.ASTER_AGENT_CHECK
             );
             expect(counted).toMatchObject([{ userId: "maker", teamId: TEAM }]);
             expect(JSON.stringify(counted)).not.toContain("longer");
+        });
+
+        it("has its person's tab look at a part of the newest version, for their team alone", async () => {
+            const { id, uploadKey } = await create();
+            await publish(uploadKey);
+            await connect("maker", "key");
+            await connect("outsider", "theirs");
+            const look = { robot: id, part: "Arm/Pivot Shaft" };
+            expect(await use("theirs", "look_at_part", look)).toMatchObject({
+                isError: true
+            });
+            expect(await db.select().from(designJobs)).toHaveLength(0);
+
+            const looking = use("key", "look_at_part", look);
+            const { request } = await work("maker", id, {
+                result: { touches: [] }
+            });
+            expect(request).toEqual({
+                kind: "near",
+                base: 1,
+                files: [],
+                part: "Arm/Pivot Shaft"
+            });
+            expect(JSON.parse((await looking).text)).toMatchObject({
+                result: { touches: [] }
+            });
+
+            const ask = { robot: id, script: "parts.length", only: "Arm.json" };
+            expect(await use("theirs", "query_parts", ask)).toMatchObject({
+                isError: true
+            });
+            const asking = use("key", "query_parts", ask);
+            const asked = await work("maker", id, { result: { answer: 3 } });
+            expect(asked.request).toEqual({
+                kind: "query",
+                base: 1,
+                files: [],
+                script: "parts.length",
+                only: "Arm.json"
+            });
+            expect(JSON.parse((await asking).text)).toMatchObject({
+                result: { answer: 3 }
+            });
+            const counted = loggedEvents().filter(
+                ({ type }) => type === EventType.ASTER_AGENT_PARTS
+            );
+            const one = { userId: "maker", teamId: TEAM };
+            expect(counted).toMatchObject([one, one]);
+            expect(JSON.stringify(counted)).not.toMatch(/Pivot|length/);
         });
 
         it("gives work to nobody's tab but its person's, and to one of theirs", async () => {
@@ -2080,7 +2142,12 @@ describe("an example", () => {
 
     beforeEach(() => {
         assets[EXAMPLES_PATH] = Response.json([
-            { id: "reefscape", name: "Reefscape robot", manifest },
+            {
+                id: "reefscape",
+                name: "Reefscape robot",
+                isMadeUp: true,
+                manifest
+            },
             {
                 id: "played",
                 name: "Played robot",
@@ -2098,6 +2165,7 @@ describe("an example", () => {
             await get("/designs/reefscape")
         ).json();
         expect(design.documents).toEqual(manifest.documents);
+        expect(design.isMadeUp).toBe(true);
         expect(design.manage).toBeUndefined();
         const deleted = await as("admin").request(
             "/api/designs/reefscape",
@@ -2185,6 +2253,26 @@ describe("an example", () => {
             { id: "played", openComments: 0 }
         ]);
         expect((await robotsOf("outsider")).robots).toEqual([]);
+    });
+
+    it("has articles beside it, searched by any words in a section", async () => {
+        const search = async (q: string) => {
+            const response = await as("nobody").request(
+                `/api/articles/search?q=${encodeURIComponent(q)}`,
+                {},
+                env
+            );
+            return (await response.json<ArticleHitsOut>()).hits;
+        };
+        expect(await search("Brass practice")).toMatchObject([
+            { topic: "2910-2025", section: "weight" }
+        ]);
+        expect((await search("tightening"))[0]).toMatchObject({
+            topic: "elevator",
+            section: "tension"
+        });
+        expect(await search("brass zzz")).toEqual([]);
+        expect(await search(" ")).toEqual([]);
     });
 
     it("has articles beside it, whose comments an admin's agent answers by changing them", async () => {
@@ -2309,6 +2397,174 @@ describe("an example", () => {
         const { examples }: DesignsOut = await (await get("/designs")).json();
         expect(examples).toEqual([]);
         expect((await get("/designs/reefscape")).status).toBe(404);
+    });
+});
+
+describe("a team's own article", () => {
+    const content = (title: string, sections = ["layout"]) =>
+        JSON.stringify({
+            title,
+            intro: "What we do",
+            sections: sections.map((id) => ({
+                id,
+                title: "Layout",
+                text: ["Zebra wood"]
+            })),
+            links: []
+        });
+    const send = (userId: string, method: string, path: string, body = {}) =>
+        as(userId).request(`/api${path}`, jsonRequest(method, body), env);
+    const add = async (userId = "maker", teamId: string | undefined = TEAM) => {
+        const given = { teamId, content: content("Our intakes") };
+        const response = await send(userId, "POST", "/articles", given);
+        expect(response.status).toBe(200);
+        return (await response.json<NewArticleOut>()).id;
+    };
+    const list = async (userId: string) => {
+        const response = await as(userId).request("/api/articles", {}, env);
+        return response.json<ArticlesOut>();
+    };
+
+    it("is seen only by the team, wherever articles are read", async () => {
+        const id = await add();
+        const comment = {
+            file: `${id}#layout`,
+            text: "Why wood?",
+            parts: []
+        };
+        const comments = `/designs/${id}/comments`;
+        const statusFor = async (userId: string) => {
+            const get = (path: string) =>
+                as(userId).request(`/api${path}`, {}, env);
+            const found = await get("/articles/search?q=zebra");
+            return {
+                read: (await get(`/articles/${id}`)).status,
+                changes: (await get(`/articles/${id}/changes`)).status,
+                comments: (await get(comments)).status,
+                comment: (await send(userId, "POST", comments, comment)).status,
+                replace: (
+                    await send(userId, "PUT", `/articles/${id}`, {
+                        base: 1,
+                        content: content("Theirs")
+                    })
+                ).status,
+                hits: (await found.json<ArticleHitsOut>()).hits.length,
+                mine: (await list(userId)).mine?.length
+            };
+        };
+        expect(await statusFor("outsider")).toEqual({
+            read: 404,
+            changes: 404,
+            comments: 404,
+            comment: 404,
+            replace: 404,
+            hits: 0,
+            mine: 0
+        });
+        expect(await statusFor("member")).toEqual({
+            read: 200,
+            changes: 200,
+            comments: 200,
+            comment: 200,
+            replace: 200,
+            hits: 1,
+            mine: 1
+        });
+        const { articles } = await list("member");
+        expect(articles.map(({ topic }) => topic)).not.toContain(id);
+
+        const visitor = createTestApp({ signedIn: false, userId: "member" });
+        const read = await visitor.request(`/api/articles/${id}`, {}, env);
+        expect(read.status).toBe(401);
+        const seen = await visitor.request("/api/articles", {}, env);
+        expect(await seen.json()).not.toHaveProperty("mine");
+        expect(
+            (
+                await send("outsider", "POST", "/articles", {
+                    teamId: TEAM,
+                    content: content("Theirs")
+                })
+            ).status
+        ).toBe(403);
+    });
+
+    it("is changed by anyone on the team, which can be undone, and deleted by whoever added it", async () => {
+        const id = await add();
+        const path = `/articles/${id}`;
+        const replace = (base: number) =>
+            send("member", "PUT", path, {
+                base,
+                // Unlike Aster's own, a section can go
+                content: content("Our arms", ["pivot"])
+            });
+        expect((await replace(1)).status).toBe(200);
+        expect((await replace(1)).status).toBe(409);
+        const unsound = { base: 2, content: "{}" };
+        expect((await send("member", "PUT", path, unsound)).status).toBe(400);
+        const title = async () =>
+            (await list("maker")).mine?.map(({ title }) => title);
+        expect(await title()).toEqual(["Our arms"]);
+        const undo = { number: 2 };
+        const undone = await send("maker", "POST", `${path}/undo`, undo);
+        expect(await undone.json()).toMatchObject({ version: 3 });
+        expect(await title()).toEqual(["Our intakes"]);
+
+        expect((await send("member", "DELETE", path)).status).toBe(403);
+        expect((await send("maker", "DELETE", path)).status).toBe(204);
+        expect(await title()).toEqual([]);
+    });
+
+    it("is added and answered by a connected agent", async () => {
+        const use = async (name: string, given: object) => {
+            const response = await as("nobody").request(
+                "/api/agent/mcp",
+                {
+                    ...jsonRequest("POST", {
+                        jsonrpc: "2.0",
+                        id: 1,
+                        method: "tools/call",
+                        params: { name, arguments: given }
+                    }),
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: "Bearer member"
+                    }
+                },
+                env
+            );
+            const { result } = await response.json<{
+                result: { content: [{ text: string }] };
+            }>();
+            return result.content[0].text;
+        };
+        const keyHash = await hashOf(bytesOf("member"));
+        await send("member", "POST", "/agents", { keyHash, name: "Laptop" });
+        const { topic } = JSON.parse(
+            await use("add_article", { content: content("Our intakes") })
+        ) as { topic: string };
+        await send("maker", "POST", `/designs/${topic}/comments`, {
+            file: `${topic}#layout`,
+            text: "Say why",
+            parts: []
+        });
+        const robots = JSON.parse(
+            await use("list_robots", {})
+        ) as AgentRobotsOut;
+        expect(robots.teamArticles).toMatchObject([
+            { id: topic, name: "Our intakes", openComments: 1 }
+        ]);
+        const { comments } = JSON.parse(
+            await use("read_comments", { robot: topic })
+        ) as DesignCommentsOut;
+        const changed = await use("publish_article", {
+            topic,
+            base: 1,
+            edits: [{ old: "Zebra wood", new: "Zebra wood, as it's light" }],
+            note: "Says why",
+            comment: comments[0].id
+        });
+        expect(JSON.parse(changed)).toMatchObject({ version: 2 });
+        expect(await use("read_article", { topic })).toContain("it's light");
     });
 });
 

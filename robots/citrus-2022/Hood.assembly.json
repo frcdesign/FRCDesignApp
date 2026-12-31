@@ -1481,19 +1481,6 @@
         "vendor": "Any"
       }
     },
-    "Flywheel Belt": {
-      "step": "step/130 t belt.step",
-      "color": "#212124",
-      "at": [
-        0,
-        0,
-        -29.97
-      ],
-      "buy": {
-        "name": "130T 5mm HTD Belt, 9 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Top Roller Belt": {
       "step": "step/45 t belt.step",
       "color": "#212124",
@@ -1809,7 +1796,6 @@
     ],
     "Belts": [
       "Bottom Roller Belt",
-      "Flywheel Belt",
       "Top Roller Belt"
     ],
     "Rack": [
