@@ -8253,6 +8253,18 @@ describe("a STEP file of a whole assembly", () => {
         };
         expect(parts.Plate).toMatchObject({ shape: "box", size: [4, 2, 0.25] });
 
+        // As SolidWorks wrote FIRST's 2025 field
+        const edge = /#(\d+)\s*=\s*ORIENTED_EDGE\(/.exec(text)![1];
+        const astray = save(
+            "astray.step",
+            text.replace(/(=\s*EDGE_CURVE\('[^']*',)#\d+/, `$1#${edge}`)
+        );
+        const read = imported(astray, "astray");
+        expect(read).toMatchObject({ parts: 2, asBoxes: ["Plate"] });
+        expect(JSON.parse(readFileSync(read.file, "utf-8"))).toMatchObject({
+            parts: { Plate: { shape: "box", size: [4, 2, 0.25] } }
+        });
+
         const hollow = save(
             "hollow.step",
             text.replace("MANIFOLD_SOLID_BREP(", "SHELL_BASED_SURFACE_MODEL(")
