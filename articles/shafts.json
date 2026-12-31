@@ -312,7 +312,7 @@
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: bronze on the arm's pivot",
-                            "text": "The arm turns slowly and weighs a lot, which suits bronze. On each side, the axle turns in two oil-filled bushings, one from each side of a block. The screws aren't in 1678's CAD, so we added them to match the holes: two pull the block up to tighten the chain, and one keeps the axle in.",
+                            "text": "The arm turns slowly and weighs a lot, which suits bronze. On each side, the axle turns in two oil-filled bushings, one from each side of a block. The two long screws pull the block up to tighten the chain. 1678's CAD leaves out the screws, so the ones here are ours.",
                             "verdict": "do",
                             "model": {
                                 "robot": "citrus-2023",
@@ -331,7 +331,8 @@
                             "faint": [
                                 "Base/Left Pivot Block",
                                 "Outer Stage/Left Pivot Axle"
-                            ]
+                            ],
+                            "from": [-1, -0.6, 0.4]
                         },
                         {
                             "title": "FRC 1778, 2025: bronze in the middle of a roller",
@@ -434,12 +435,10 @@
                                 "Standoffs",
                                 "Left Screws",
                                 "Left Clip",
-                                "Right Clip"
+                                "Right Clip",
+                                "Right Screws"
                             ],
-                            "held": {
-                                "name": "front plate",
-                                "parts": ["Right Plate", "Right Screws"]
-                            }
+                            "faint": ["Right Plate"]
                         }
                     ]
                 },
@@ -634,18 +633,12 @@
                                 "Right Bearing",
                                 "Left Bearing Screws",
                                 "Left Bearing Nuts",
-                                "Left Plate",
-                                "Standoffs"
+                                "Standoffs",
+                                "Right Plate",
+                                "Standoff Screws"
                             ],
-                            "held": {
-                                "name": "right plate",
-                                "parts": [
-                                    "Right Plate",
-                                    "Standoff Screws",
-                                    "Right Bearing Screws",
-                                    "Right Bearing Nuts"
-                                ]
-                            }
+                            "faint": ["Left Plate"],
+                            "from": [-1, -1, 0.7]
                         }
                     ]
                 },
@@ -763,30 +756,18 @@
                         },
                         {
                             "title": "FRC 1678, 2023: a plug and one screw",
-                            "text": "Each roller is a 2 in tube with a plug or pulley in each end. A screw through the side plate takes the place of the stub: the plug turns around it on two small bearings, with a spacer between them and a lock nut inside. The screws, nuts, spacers and some of the bearings aren't in 1678's CAD, so we added them to match the holes.",
+                            "text": "Each roller is a 2 in tube with a plug or pulley in each end. A screw through the side plate takes the place of the stub. The plug turns around it on two small bearings, with a spacer between them and a lock nut inside. 1678's CAD leaves out most of this hardware, so what's here is ours.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Wrist.assembly.json",
                                 "parts": [
-                                    "Left Inner Roller Screw",
-                                    "Left Inner Roller Nut",
-                                    "Left Middle Roller Screw",
-                                    "Left Middle Roller Nut",
-                                    "Left Outer Roller Screw",
-                                    "Left Outer Roller Nut",
                                     "Right Inner Roller Screw",
                                     "Right Inner Roller Nut",
                                     "Right Middle Roller Screw",
                                     "Right Middle Roller Nut",
                                     "Right Outer Roller Screw",
                                     "Right Outer Roller Nut",
-                                    "Small Bearing",
-                                    "Small Bearing 2",
-                                    "Small Bearing 3",
-                                    "Small Bearing 4",
                                     "Small Bearing 5",
-                                    "Small Bearing 6",
-                                    "Small Bearing 7",
                                     "Small Bearing 8",
                                     "Small Bearing 9",
                                     "Small Bearing 10",
@@ -795,30 +776,18 @@
                                 ]
                             },
                             "around": [
-                                "Left Inner Bearing Spacer",
-                                "Left Middle Bearing Spacer",
-                                "Left Outer Bearing Spacer",
                                 "Right Inner Bearing Spacer",
                                 "Right Middle Bearing Spacer",
                                 "Right Outer Bearing Spacer"
                             ],
-                            "held": {
-                                "name": "tubes",
-                                "parts": [
-                                    "Inner Roller",
-                                    "Middle Roller",
-                                    "Outer Roller"
-                                ]
-                            },
                             "faint": [
-                                "Left Side Plate",
                                 "Right Side Plate",
-                                "Roller Plug",
-                                "Roller Plug 2",
-                                "Roller Plug 3",
                                 "Roller Plug 4",
                                 "30t Roller Pulley",
-                                "30t Roller Pulley 2"
+                                "30t Roller Pulley 2",
+                                "Inner Roller",
+                                "Middle Roller",
+                                "Outer Roller"
                             ]
                         }
                     ]
