@@ -1,18 +1,18 @@
 {
-    "loose-part": 296,
-    "overlap": 148,
+    "loose-part": 281,
+    "overlap": 135,
     "bearing-fit": 11,
     "bearing-retention": 10,
     "tool-access": 8,
     "discontinued": 6,
+    "chain-run": 3,
     "wire-room": 3,
     "screw-hold": 2,
+    "arm-drive": 2,
     "uneven-pair": 2,
     "energy-chain": 1,
     "gear-spacing": 1,
-    "chain-run": 1,
     "electronics": 1,
     "battery": 1,
-    "arm-encoder": 1,
-    "arm-drive": 1
+    "arm-encoder": 1
 }
