@@ -20,18 +20,18 @@ import { query } from "../../../../../skill/src/assembly/query.ts";
 import { loadSandbox } from "../../../../../skill/src/assembly/sandbox.ts";
 import { rememberVersion } from "../../../../../skill/src/app/working-copy.ts";
 import { loadKernel } from "../../generated-parts/load-kernel";
+import { SavedParts } from "../kept-parts";
 import { applyChanges } from "./apply-changes";
 import { briefReport } from "./brief-report";
 import type { BaseVersion, WorkReply, WorkRequest } from "./protocol";
-import { SavedModels } from "./saved-models";
 
 declare const self: DedicatedWorkerGlobalScope;
 
 const FOUND_LIMIT = 10;
 
 let library: Promise<PartLibrary> | undefined;
-let checking: Promise<{ loader: Loader; saved: SavedModels }> | undefined;
-let publishing: Loader | undefined;
+let checking: Promise<KeepingLoader> | undefined;
+let publishing: Promise<KeepingLoader> | undefined;
 
 async function readLibrary(url: string): Promise<PartLibrary> {
     const response = await fetch(url);
@@ -39,14 +39,21 @@ async function readLibrary(url: string): Promise<PartLibrary> {
     return (await response.json()) as PartLibrary;
 }
 
-/** Loads what only measures, which takes far less memory than what draws. */
-async function checkLoader(library: PartLibrary, buildId: string | undefined) {
-    const saved = await SavedModels.open(buildId);
-    const loader = new Loader(library, {
-        isDrawn: false,
-        cache: saved.cache
-    });
-    return { loader, saved };
+interface KeepingLoader {
+    loader: Loader;
+    saved: SavedParts;
+}
+
+/** One that only measures takes far less memory than one that draws. */
+async function keepingLoader(
+    library: PartLibrary,
+    isDrawn: boolean
+): Promise<KeepingLoader> {
+    const saved = await SavedParts.open();
+    return {
+        loader: new Loader(library, { isDrawn, cache: saved.cache }),
+        saved
+    };
 }
 
 /** Puts the changed robot where the plugin's code reads it, and answers with its whole assembly's path. */
@@ -75,7 +82,7 @@ function writeRobot(
 }
 
 async function work(given: WorkRequest): Promise<WorkReply> {
-    const { robotId, request, base, libraryUrl, buildId } = given;
+    const { robotId, request, base, libraryUrl } = given;
     library ??= readLibrary(libraryUrl);
     const parts = await library;
     switch (request.kind) {
@@ -100,10 +107,11 @@ async function work(given: WorkRequest): Promise<WorkReply> {
                 throw new PartsError(`The robot has no ${only}`);
             }
             await Promise.all([loadKernel(), loadSandbox()]);
-            const { loader, saved } = await (checking ??= checkLoader(
+            const { loader, saved } = await (checking ??= keepingLoader(
                 parts,
-                buildId
+                false
             ));
+            await saved.openRobot(`measured ${robotId}`);
             try {
                 const assembly = loader.load(`${robot.folder}/${only}`);
                 if (request.kind === "near") {
@@ -121,13 +129,23 @@ async function work(given: WorkRequest): Promise<WorkReply> {
         case "publish": {
             const { folder, top } = writeRobot(robotId, base!, request);
             await Promise.all([loadKernel(), loadSandbox()]);
-            publishing ??= new Loader(parts);
-            const { manifest, source, files, problems, documents } = buildRobot(
-                publishing,
-                `${folder}/${top}`
-            );
-            const renames = findRenames(base!.documents, documents);
-            return { built: { manifest, source, files }, renames, problems };
+            const { loader, saved } = await (publishing ??= keepingLoader(
+                parts,
+                true
+            ));
+            await saved.openRobot(`drawn ${robotId}`);
+            try {
+                const { documents, problems, manifest, source, files } =
+                    buildRobot(loader, `${folder}/${top}`);
+                const renames = findRenames(base!.documents, documents);
+                return {
+                    built: { manifest, source, files },
+                    renames,
+                    problems
+                };
+            } finally {
+                await saved.save();
+            }
         }
     }
 }

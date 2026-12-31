@@ -5,23 +5,36 @@
  *     npm run aster:examples
  */
 import { fork } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
+import type { PartLibrary } from "../skill/src/library.ts";
 import { LESSON_ID } from "../skill/src/assembly/articles.ts";
 import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
 import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/build-robot.ts";
+import { ModelCache } from "../skill/src/assembly/model-cache.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import { worldOf } from "../skill/src/assembly/world.ts";
+import {
+    commonParts,
+    filesOf,
+    keyOf,
+    type LibraryChoice,
+    whatMakesParts
+} from "./aster-parts.ts";
 import { countsOf, foundOn, overLimit } from "./robot-checks.ts";
 import {
     exampleFilePath,
     EXAMPLES_PATH,
     LIBRARY_PATH,
-    type DesignExample
+    partFilePath,
+    PARTS_PATH,
+    type DesignExample,
+    type PrebuiltParts
 } from "../src/backend/features/aster/contract.ts";
 
 const EXAMPLES = [
@@ -72,8 +85,12 @@ const LESSONS = [
 ];
 
 const root = resolve(import.meta.dirname, "..");
+/** Marks a process of its own, which is sent its {@link Task}. */
+const CHILD = "--child";
 const inPublic = (path: string) => join(root, "public", path);
-const folder = dirname(inPublic(exampleFilePath("")));
+const folders = [exampleFilePath(""), partFilePath("")].map((path) =>
+    dirname(inPublic(path))
+);
 
 const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
     ...EXAMPLES,
@@ -82,13 +99,26 @@ const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
     ...LIBRARY
 ];
 
-async function build(id: string): Promise<DesignExample> {
+interface Built {
+    example: DesignExample;
+    /** The library's parts in it. */
+    parts: LibraryChoice[];
+}
+
+/** Holds the parts built for one robot, for the others and for the next build. */
+const keptParts = (made: string) =>
+    ModelCache.in(join(root, ".aster-parts"), made);
+
+async function build(id: string, made: string): Promise<Built> {
     const { name, file, record, isMadeUp, isLesson } = all.find(
         (each) => each.id === id
     )!;
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
-    const loader = new Loader(await partLibrary(root, "examples"));
-    if (record) checkImport(id, loader.load(join(root, file)));
+    const loader = new Loader(await partLibrary(root, "examples"), {
+        cache: keptParts(made)
+    });
+    const robot = loader.load(join(root, file));
+    if (record) checkImport(id, robot);
     const { files, manifest, source } = buildRobot(loader, join(root, file), {
         isChecked: !record && !isLesson
     });
@@ -97,7 +127,12 @@ async function build(id: string): Promise<DesignExample> {
         if (sources.has(hash)) continue;
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
-    return { id, name, record, isMadeUp, isLesson, manifest };
+    return {
+        example: { id, name, record, isMadeUp, isLesson, manifest },
+        parts: robot.parts.flatMap(({ model: { part, choices } }) =>
+            part && choices ? [{ part, choices }] : []
+        )
+    };
 }
 
 /** Parts that touch nothing mean an import left out what's between, and more for the checks to find means something moved. Visitors see no checks on these, so it stops here. */
@@ -125,43 +160,130 @@ function checkImport(id: string, robot: Assembly): void {
     console.warn(message);
 }
 
-/** Each in a process of its own, since one alone takes minutes. */
-function buildApart(id: string): Promise<DesignExample> {
+async function buildParts(
+    choices: Record<string, LibraryChoice>,
+    made: string
+): Promise<PrebuiltParts["parts"]> {
+    await loadGeometryKernel();
+    const cache = keptParts(made);
+    const library = await partLibrary(root, "examples");
+    const parts: PrebuiltParts["parts"] = {};
+    const write = (bytes: Uint8Array) => {
+        const hash = createHash("sha256").update(bytes).digest("hex");
+        writeFileSync(inPublic(partFilePath(hash)), bytes);
+        return hash;
+    };
+    for (const [key, choice] of Object.entries(choices)) {
+        // Each has its own loader, so that none holds more than one's memory
+        const loader = new Loader(library, { cache });
+        const files = filesOf(loader, cache, choice, key);
+        if (!files) continue;
+        parts[key] = {
+            measured: write(files.measured),
+            drawn: write(files.drawn)
+        };
+    }
+    return parts;
+}
+
+type Task =
+    | { robot: string; made: string }
+    | { parts: Record<string, LibraryChoice>; made: string };
+
+/** Does it in a process of its own, since one robot alone takes minutes. */
+function apart<T>(task: Task): Promise<T> {
     return new Promise((done, fail) => {
-        const child = fork(import.meta.filename, [id]);
-        let built: DesignExample | undefined;
-        child.on("message", (message) => (built = message as DesignExample));
+        const child = fork(import.meta.filename, [CHILD]);
+        let built: T | undefined;
+        child.on("message", (message) => (built = message as T));
         child.on("error", fail);
         child.on("exit", () =>
-            built ? done(built) : fail(new Error(`Couldn't build ${id}`))
+            built
+                ? done(built)
+                : fail(
+                      new Error(
+                          `Couldn't build ${"robot" in task ? task.robot : "the library's parts"}`
+                      )
+                  )
         );
+        child.send(task);
     });
 }
 
 /** A robot takes over 3 GB, and CI's runners have 16. */
 const AT_ONCE = 3;
 
-async function buildAll(): Promise<DesignExample[]> {
-    const examples: DesignExample[] = [];
+async function buildAll(made: string): Promise<Built[]> {
+    const robots: Built[] = [];
     const left = all.entries();
     const work = async () => {
-        for (const [i, { id }] of left) examples[i] = await buildApart(id);
+        for (const [i, { id }] of left) {
+            robots[i] = await apart({ robot: id, made });
+        }
     };
     await Promise.all(Array.from({ length: AT_ONCE }, work));
-    return examples;
+    return robots;
 }
 
-const [only] = process.argv.slice(2);
-if (only) {
-    process.send!(await build(only), () => process.disconnect());
-} else {
-    rmSync(folder, { recursive: true, force: true });
-    mkdirSync(folder, { recursive: true });
-    const examples = await buildAll();
-    writeFileSync(inPublic(EXAMPLES_PATH), JSON.stringify(examples));
-    writeFileSync(
-        inPublic(LIBRARY_PATH),
-        JSON.stringify(await partLibrary(root, "examples"))
+/** Those the examples have, and those most robots do. */
+async function prebuild(
+    library: PartLibrary,
+    robots: Built[],
+    made: string
+): Promise<PrebuiltParts> {
+    const choices = new Map(
+        [...commonParts(library), ...robots.flatMap(({ parts }) => parts)].map(
+            (choice) => [keyOf(library, choice), choice]
+        )
     );
-    console.log(`Built ${examples.length} example robots`);
+    // Dealt out, as those of one kind take about as long
+    const shares = Array.from({ length: AT_ONCE }, (_, share) =>
+        Object.fromEntries([...choices].filter((_, i) => i % AT_ONCE === share))
+    );
+    const parts = await Promise.all(
+        shares.map((parts) => apart<PrebuiltParts["parts"]>({ parts, made }))
+    );
+    return {
+        made,
+        parts: Object.fromEntries(
+            parts.flatMap((share) => Object.entries(share))
+        )
+    };
+}
+
+if (process.argv[2] === CHILD) {
+    process.once("message", (task: Task) => {
+        const built =
+            "robot" in task
+                ? build(task.robot, task.made)
+                : buildParts(task.parts, task.made);
+        built.then(
+            (done) => process.send!(done, () => process.disconnect()),
+            (error: unknown) => {
+                console.error(error);
+                process.exit(1);
+            }
+        );
+    });
+} else {
+    for (const folder of folders) {
+        rmSync(folder, { recursive: true, force: true });
+        mkdirSync(folder, { recursive: true });
+    }
+    const library = await partLibrary(root, "examples");
+    const made = await whatMakesParts(root, library);
+    keptParts(made);
+    const robots = await buildAll(made);
+    const prebuilt = await prebuild(library, robots, made);
+    const writeJson = (path: string, value: unknown) =>
+        writeFileSync(inPublic(path), JSON.stringify(value));
+    writeJson(
+        EXAMPLES_PATH,
+        robots.map(({ example }) => example)
+    );
+    writeJson(LIBRARY_PATH, library);
+    writeJson(PARTS_PATH, prebuilt);
+    console.log(
+        `Built ${robots.length} example robots, and ${Object.keys(prebuilt.parts).length} of the library's parts`
+    );
 }

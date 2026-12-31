@@ -186,6 +186,22 @@ export const EXAMPLES_PATH = "/aster-examples.json";
 /** The generated parts' `PartLibrary`, among the app's static files, for a browser to build an imported robot with. */
 export const LIBRARY_PATH = "/aster-library.json";
 
+/** Lists the library's slow parts that the build made, `PrebuiltParts`, among the app's static files. */
+export const PARTS_PATH = "/aster-parts.json";
+
+/** What a browser downloads rather than builds. */
+export interface PrebuiltParts {
+    /** What made them. Code that makes parts any other way can't use them. */
+    made: string;
+    /** Each part's files (`partFilePath`), by its key: what a check needs of it, and that with how it looks. */
+    parts: Record<string, { measured: string; drawn: string }>;
+}
+
+/** Apart from the examples', as a deploy keeps none of the last one's. */
+export function partFilePath(hash: string): string {
+    return `/assets/aster-parts/${hash}.bin`;
+}
+
 export function exampleFilePath(hash: string): string {
     return `/assets/aster/${hash}.bin`;
 }

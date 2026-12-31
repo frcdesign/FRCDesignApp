@@ -66,7 +66,10 @@ jobs:
             # Cloudflare's advice for version skew: a tab open on the last
             # release still finds the chunks it lazy-loads.
             - name: Keep this release's assets apart
-              run: cp -R dist/client/assets .own-assets
+              # But for Aster's parts, which an older tab builds instead
+              run: |
+                  cp -R dist/client/assets .own-assets
+                  rm -rf .own-assets/aster-parts
 
             - name: Restore the previous release's assets
               uses: actions/cache/restore@v4

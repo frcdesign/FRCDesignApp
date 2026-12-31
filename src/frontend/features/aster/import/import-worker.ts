@@ -12,6 +12,7 @@ import { importStep } from "../../../../../skill/src/assembly/import-step.ts";
 import { Loader } from "../../../../../skill/src/assembly/load.ts";
 import { loadSandbox } from "../../../../../skill/src/assembly/sandbox.ts";
 import { loadKernel } from "../../generated-parts/load-kernel";
+import { readPrebuilt } from "../kept-parts";
 import type { ImportReply, ImportRequest } from "./protocol";
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -28,8 +29,9 @@ async function readLibrary(url: string): Promise<PartLibrary> {
 
 async function importRobot({ name, step, libraryUrl }: ImportRequest) {
     reply({ stage: "reading" });
-    const [library, text] = await Promise.all([
+    const [library, cache, text] = await Promise.all([
         readLibrary(libraryUrl),
+        readPrebuilt(),
         step.text(),
         loadKernel(),
         loadSandbox()
@@ -38,15 +40,17 @@ async function importRobot({ name, step, libraryUrl }: ImportRequest) {
     writeFileSync(path, text);
     reply({ stage: "matching" });
     const { file } = importStep(
-        new Loader(library, { isDrawn: false }),
+        new Loader(library, { isDrawn: false, cache }),
         library,
         path,
         { out: "/robot", units: "in", isForced: true }
     );
     reply({ stage: "building" });
-    const { manifest, source, files } = buildRobot(new Loader(library), file, {
-        isChecked: false
-    });
+    const { manifest, source, files } = buildRobot(
+        new Loader(library, { cache }),
+        file,
+        { isChecked: false }
+    );
     reply(
         { robot: { manifest, source, files } },
         [...files.values()].map(({ buffer }) => buffer)

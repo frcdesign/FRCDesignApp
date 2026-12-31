@@ -4,9 +4,14 @@ import react from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "url";
 import { featureScriptsBundle } from "./scripts/featurescripts-bundle";
 import { nodeInBrowser } from "./scripts/node-in-browser";
+import {
+    PARTS_PATH,
+    type PrebuiltParts
+} from "./src/backend/features/aster/contract";
 
 const srcPath = (dir: string) =>
     fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
@@ -17,8 +22,17 @@ export const alias = {
     "@frontend": srcPath("frontend")
 };
 
+/** What made the parts that `npm run aster:examples` left for browsers to download, if it ran. */
+function partsMade(): string | undefined {
+    const path = fileURLToPath(
+        new URL(`./public${PARTS_PATH}`, import.meta.url)
+    );
+    if (!existsSync(path)) return undefined;
+    return (JSON.parse(readFileSync(path, "utf8")) as PrebuiltParts).made;
+}
+
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, command }) => ({
     resolve: { alias },
     // The generated-parts renderer worker is a module, as `worker-client.ts`
     // starts it.
@@ -27,7 +41,9 @@ export default defineConfig(({ mode }) => ({
         // Actions sets it on every deploy; see `getUrl` in `api-client.ts`.
         "import.meta.env.VITE_BUILD_ID": JSON.stringify(
             process.env.GITHUB_SHA ?? "dev"
-        )
+        ),
+        "import.meta.env.VITE_PARTS_MADE":
+            (command === "build" && JSON.stringify(partsMade())) || "undefined"
     },
     build: {
         rolldownOptions: {

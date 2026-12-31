@@ -15,7 +15,7 @@ import {
 } from "../../../fs/src/cli/part-mesh.ts";
 import { stepFile } from "../../../fs/src/cli/part-step.ts";
 import { byPartNumber } from "../find.ts";
-import { buildPart, partEvaluator } from "../get.ts";
+import { buildPart, chosen, partEvaluator } from "../get.ts";
 import {
     type Electrical,
     findPart,
@@ -73,7 +73,6 @@ import {
     blankOf
 } from "./shapes.ts";
 import { readable } from "./step-file.ts";
-import type { ModelCache } from "./model-cache.ts";
 import { length } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
@@ -124,6 +123,39 @@ export interface Exact {
 interface Drawn {
     mesh: PartMesh;
     page: PageMesh;
+}
+
+/** A built part as it's kept for another program. Its page is soon made again from its mesh. */
+export interface KeptPart {
+    model: Omit<Model, "drawn">;
+    /** Only one that's drawn. */
+    mesh?: PartMesh;
+    tookMs: number;
+}
+
+/** Where a loader keeps what it builds. What it gives has to be what building it again would. */
+export interface KeptParts {
+    get: (key: string) => KeptPart | undefined;
+    set: (key: string, part: KeptPart) => void;
+}
+
+/** What a library part is kept under, whichever of its choices were left at their defaults. */
+export function libraryKey(
+    part: string,
+    combination: Readonly<Record<string, string>>
+): string {
+    return JSON.stringify([part, sortedEntries(combination)]);
+}
+
+/** What a part is kept under with how it looks, which is far more than what a check needs. */
+export function drawnKey(key: string): string {
+    return `drawn ${key}`;
+}
+
+function sortedEntries(
+    choices: Readonly<Record<string, string>>
+): [string, string][] {
+    return Object.entries(choices).sort(([a], [b]) => (a < b ? -1 : 1));
 }
 
 export function drawnOf({ key, drawn }: Pick<Model, "key" | "drawn">): Drawn {
@@ -271,19 +303,21 @@ interface LoaderOptions {
     isDrawn?: boolean;
     /** Whether it keeps each part's exact surfaces, which few need. */
     isExact?: boolean;
-    /** Parts built by earlier commands, without how they look. */
-    cache?: ModelCache;
+    /** Parts built before. */
+    cache?: KeptParts;
 }
 
 /** Loads assemblies, keeping each part built for the next time one is read. */
 export class Loader {
     private readonly models = new Map<string, Model>();
+    /** Library parts by the choices written, which their models say. */
+    private readonly asChosen = new Map<string, Model>();
     private readonly evaluator: Evaluator;
     readonly operations: Operations;
 
     private readonly isDrawn: boolean;
     private readonly isExact: boolean;
-    private readonly cache?: ModelCache;
+    private readonly cache?: KeptParts;
 
     constructor(
         private readonly library: PartLibrary,
@@ -291,8 +325,8 @@ export class Loader {
     ) {
         this.isDrawn = isDrawn;
         this.isExact = isExact;
-        // It keeps only what a check needs
-        this.cache = isDrawn || isExact ? undefined : cache;
+        // Exact surfaces aren't kept
+        this.cache = isExact ? undefined : cache;
         this.evaluator = partEvaluator(library);
         this.operations = new Operations(this.evaluator);
     }
@@ -567,16 +601,34 @@ export class Loader {
     }
 
     private kept(key: string, make: () => Model): Model {
-        let model = this.models.get(key);
-        if (model === undefined) {
-            model = this.cache?.get(key);
-            if (model === undefined) {
-                model = make();
-                this.cache?.set(key, model);
-            }
-            this.models.set(key, model);
+        const known = this.models.get(key) ?? this.fromCache(key);
+        if (known) {
+            this.models.set(key, known);
+            return known;
         }
+        const start = performance.now();
+        const model = make();
+        const tookMs = performance.now() - start;
+        this.models.set(key, model);
+        // Never holds exact surfaces, as a loader that makes them keeps nothing
+        const { drawn, ...rest } = model;
+        this.cache?.set(this.cacheKey(key), {
+            model: rest,
+            mesh: drawn?.mesh,
+            tookMs
+        });
         return model;
+    }
+
+    private fromCache(key: string): Model | undefined {
+        const kept = this.cache?.get(this.cacheKey(key));
+        if (!kept || (this.isDrawn && !kept.mesh)) return undefined;
+        const { model, mesh } = kept;
+        return this.isDrawn ? { ...model, drawn: drawnAs(mesh!) } : model;
+    }
+
+    private cacheKey(key: string): string {
+        return this.isDrawn ? drawnKey(key) : key;
     }
 
     private libraryPart(id: string, entry: LibraryEntry): Model {
@@ -587,10 +639,27 @@ export class Loader {
                 : explained(id, () => byPartNumber(library, entry.partNumber!));
         const part = entry.part ?? fromNumber!.part;
         const choices = { ...fromNumber?.choices, ...entry.choices };
-        const sorted = Object.entries(choices).sort(([a], [b]) =>
-            a < b ? -1 : 1
+        const key = JSON.stringify([part, sortedEntries(choices)]);
+        const known = this.asChosen.get(key);
+        if (known) return known;
+        const { combination, defaulted } = explained(id, () =>
+            chosen(findPart(library, part), choices)
         );
-        return this.kept(JSON.stringify([part, sorted]), () =>
+        const made = this.builtPart(id, part, choices, combination);
+        const model = { ...made, key, defaulted };
+        this.asChosen.set(key, model);
+        return model;
+    }
+
+    private builtPart(
+        id: string,
+        part: string,
+        choices: Record<string, string>,
+        combination: Readonly<Record<string, string>>
+    ): Model {
+        const { library } = this;
+        const key = libraryKey(part, combination);
+        return this.kept(key, () =>
             explained(id, () => {
                 const found = findPart(library, part);
                 const { info, model } = buildPart(
@@ -615,7 +684,7 @@ export class Loader {
                     }
                     const [thread] = (info.threads ?? []) as { size: string }[];
                     return {
-                        key: JSON.stringify([part, sorted]),
+                        key,
                         name: info.name,
                         part,
                         vendor: info.vendor,
