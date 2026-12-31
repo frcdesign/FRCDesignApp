@@ -22,8 +22,8 @@ import { trackDownload } from "../analytics/tracking";
 import { CLIENT_USE_SOURCES, UseSource } from "../analytics/usage";
 import { DEFAULT_CONFIGURATION_KEY } from "../configurations/contract";
 import {
+    appliedValues,
     normalizeSelection,
-    onshapeOverrides,
     toKey
 } from "../configurations/selection";
 import { exportKey } from "./keys";
@@ -122,10 +122,9 @@ downloadRoutes.post(
             toElementPath(row),
             row.elementType,
             {
+                // Defaults too: Onshape can export another option for a list left out.
                 configuration: selection
-                    ? encodeConfiguration(
-                          onshapeOverrides(selection, parameters)
-                      )
+                    ? encodeConfiguration(appliedValues(selection, parameters))
                     : "",
                 destinationName: row.name
             }

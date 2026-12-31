@@ -22,8 +22,9 @@ which anyone may download.
   background one, so Onshape's permissions on the document are the caller's.
 - A generated part's stored file comes from the release its manifest names, in
   the version the library loaded. It is served to anyone, signed in or not.
-- The export is of the version-pinned tab, at the whole selection's overrides,
-  as an insert would send them; never a configuration key.
+- The export is of the version-pinned tab, at every value of the selection that
+  applies, defaults included, since Onshape can export another option for a list
+  left out; never a configuration key.
 - The status and file routes answer only for a translation of a library
   document.
 - A hand-modeled part's file is never stored: a second download is a second

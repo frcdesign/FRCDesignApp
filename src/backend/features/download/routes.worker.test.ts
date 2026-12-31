@@ -65,7 +65,7 @@ describe("step export routes", () => {
 
     afterEach(() => vi.restoreAllMocks());
 
-    it("starts an export of the version-pinned tab, at the selection's overrides", async () => {
+    it("starts an export of the version-pinned tab, at the selection", async () => {
         await seedConfiguration(db);
         const start = vi
             .spyOn(TranslationEndpoints, "startStepExport")
@@ -241,7 +241,7 @@ describe("step export routes", () => {
         });
     });
 
-    it("exports the default without naming a configuration", async () => {
+    it("names the defaults, which Onshape can miss when they're left out", async () => {
         await seedConfiguration(db);
         const start = vi
             .spyOn(TranslationEndpoints, "startStepExport")
@@ -253,7 +253,7 @@ describe("step export routes", () => {
             env
         );
 
-        expect(start.mock.calls[0][3].configuration).toBe("");
+        expect(start.mock.calls[0][3].configuration).toBe("boolean=true");
     });
 
     it("refuses a signed-out caller before asking Onshape", async () => {
