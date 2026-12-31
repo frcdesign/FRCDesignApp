@@ -492,9 +492,12 @@ Lay out a shaft with the person in this order, since each step decides the next:
 
 1. What has a place already: its bearings, in their plates, and each gear, pulley or sprocket that lines up with one on another shaft.
 2. The order of the rest. What carries the most load goes beside a bearing, and the bearings go far apart.
-3. The spacers. Give each one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
+3. Where they go. Add each to the file with no place of its own, then `assembly shafts <file> <shaft> --stack "Bearing,Spacer,Gear,Spacer,Far Bearing"`
+   puts them on in that order from the shaft's start, each touching the last, so there's nothing to add up. Bearings, and what's `on` anything but the shaft, stay put. `tooLong` says by how much they
+   don't fit, and then the file is as it was. `spaces` is the room still to fill. Do each shaft this way, then check that its gears line up.
+4. The spacers. Give a printed one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
    after a gear, bearing or plate changes.
-4. The shaft's length, from `flushLength`, and what stops it at each end.
+5. The shaft's length, from `flushLength`, and what stops it at each end.
 
 `--fill` needs the shaft's bearings, so use the file of the assembly that has them. `notFilled` lists spacers it left alone, such
 as two that share a room: which one to change is a choice.
