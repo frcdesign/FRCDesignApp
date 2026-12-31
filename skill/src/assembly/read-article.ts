@@ -62,12 +62,12 @@ export type PicturedExample = Pick<ArticleExample, "around" | "held"> & {
     model: NonNullable<ArticleExample["model"]>;
 };
 
-/** The example an article's thumbnail is of: its first that's drawn. */
+/** The example an article's thumbnail is of: its first that's drawn, but for one of what not to do. */
 export function picturedIn({ sections }: Article): PicturedExample | undefined {
     return sections
         .flatMap(({ examples = [] }) => examples)
         .find((example): example is ArticleExample & PicturedExample =>
-            Boolean(example.model)
+            Boolean(example.model && example.verdict !== "dont")
         );
 }
 

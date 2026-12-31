@@ -223,6 +223,10 @@ beforeEach(async () => {
     });
 });
 
+afterEach(() => {
+    for (const path of Object.keys(assets)) delete assets[path];
+});
+
 describe("a robot", () => {
     it("is only made by someone on the team it's for", async () => {
         const response = await as("outsider").request(
@@ -2117,10 +2121,6 @@ describe("proposals", () => {
 });
 
 describe("an example", () => {
-    afterEach(() => {
-        for (const path of Object.keys(assets)) delete assets[path];
-    });
-
     const manifest: DesignManifest = {
         documents: [
             {
