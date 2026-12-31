@@ -399,9 +399,9 @@
             "lighten": {
                 "pattern": "truss",
                 "wall": 0.3,
-                "tab": 0.2,
-                "rib": 0.4,
-                "corner": 0.1875
+                "tab": 0.1875,
+                "rib": 0.3,
+                "corner": 0.156
             }
         },
         "Post Tie Rivets": {
