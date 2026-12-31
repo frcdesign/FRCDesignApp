@@ -334,7 +334,31 @@
         0,
         16.94,
         -15.55
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.3125,
+            -14.621759,
+            16.488859
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.284174368,
+            0.958772616
+          ]
+        }
+      }
     },
     "Input Pulley": {
       "step": "step/5mm HTD Pulley.step",
@@ -1533,7 +1557,31 @@
         0,
         16.94,
         -15.55
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.1705,
+            -20.27512,
+            14.190431
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.688242141,
+            0.725481051
+          ]
+        }
+      }
     },
     "Pulley Flange 3": {
       "step": "step/1678-22-P-1021.step",
@@ -2195,7 +2243,31 @@
         0,
         16.94,
         -15.55
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.1125,
+            -24.179366,
+            9.500513
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.688237607,
+            0.725485353
+          ]
+        }
+      }
     },
     "Right Small Bearing": {
       "part": "bearings/bearing",

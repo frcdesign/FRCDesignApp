@@ -5,7 +5,31 @@
   "parts": {
     "Cross Shaft": {
       "step": "step/1678-23-P-0207.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.6875,
+            4.6,
+            2.943072
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.499999976,
+            0.866025418
+          ]
+        }
+      }
     },
     "Left 12t Sprocket": {
       "step": "step/12t 1-2- Hex Bore 35 Chain Aluminum Hub Sprocket (217-2662).step",
@@ -248,7 +272,31 @@
     },
     "Left Output Shaft": {
       "step": "step/1678-23-P-0202.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.284,
+            4.275855,
+            5.273629
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            -9.2e-8,
+            -0.866025515,
+            -0.499999807
+          ]
+        }
+      }
     },
     "Left Wide Shaft Spacer": {
       "step": "step/Wide Shaft Spacer.step",
@@ -922,7 +970,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.284,
+            4.275855,
+            5.273629
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            -9.2e-8,
+            -0.866025515,
+            -0.499999807
+          ]
+        }
+      }
     },
     "Right Wide Shaft Spacer": {
       "step": "step/Wide Shaft Spacer.step",

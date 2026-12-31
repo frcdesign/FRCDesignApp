@@ -3619,6 +3619,15 @@ describe("considering how it's made and put together", () => {
             expect(stuck(shaft(one))).toEqual(["toward its end"]);
         });
 
+        it("holds its bearings in with the screws in its ends", () => {
+            const loose = (parts: object) =>
+                allOf(load(parts))
+                    .filter((each) => each.check === "bearing-retention")
+                    .flatMap(({ parts }) => parts);
+            expect(loose(shaft({}))).toHaveLength(2);
+            expect(loose(shaft(ends))).toEqual([]);
+        });
+
         it("counts as one from CAD, and with a screw made for its end", () => {
             const { Shaft } = shaft({}) as { Shaft: object };
             saveStep("Axle.step", Shaft);

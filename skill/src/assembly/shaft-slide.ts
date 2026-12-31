@@ -38,26 +38,7 @@ export function checkShafts(
     welds: readonly (readonly string[])[],
     findings: Finding[]
 ): void {
-    const groups = new Groups<World>();
-    const byId = new Map(worlds.map((world) => [world.part.id, world]));
-    const isJoined = new Set<World>();
-    for (const { screw, nuts, held } of fastened) {
-        groups.join([screw, ...nuts, ...held]);
-        if (held.length > 1) held.forEach((each) => isJoined.add(each));
-    }
-    for (const pair of welds) {
-        const both = pair.map((id) => byId.get(id)!);
-        groups.join(both);
-        both.forEach((each) => isJoined.add(each));
-    }
-
-    const endScrews = worlds.filter(
-        ({ part }) => part.model.part === "hardware/shaftEndScrew"
-    );
-    for (const shaft of worlds.filter(isShaft)) {
-        const inEnds = endScrews.filter((screw) => isInEnd(screw, shaft));
-        groups.join([shaft, ...inEnds]);
-    }
+    const { groups, isJoined } = joinedTo(worlds, fastened, welds);
 
     for (const shaft of worlds) {
         if (!isShaft(shaft)) continue;
@@ -102,7 +83,8 @@ export function checkShafts(
                 worlds,
                 riding,
                 scale(axisOf(shaft).z, way),
-                isGround
+                isGround,
+                (each) => groups.of(each)
             );
             return pushed ? [{ name, pushed }] : [];
         });
@@ -127,6 +109,35 @@ export function checkShafts(
             atMm: axisOf(shaft).origin
         });
     }
+}
+
+/** What goes along with each part, as screws and `fixedTo` hold it, shafts among them, and which are held to another. */
+export function joinedTo(
+    worlds: readonly World[],
+    fastened: readonly Fastened[],
+    welds: readonly (readonly string[])[]
+): { groups: Groups<World>; isJoined: Set<World> } {
+    const groups = new Groups<World>();
+    const byId = new Map(worlds.map((world) => [world.part.id, world]));
+    const isJoined = new Set<World>();
+    for (const { screw, nuts, held } of fastened) {
+        groups.join([screw, ...nuts, ...held]);
+        if (held.length > 1) held.forEach((each) => isJoined.add(each));
+    }
+    for (const pair of welds) {
+        const both = pair.map((id) => byId.get(id)!);
+        groups.join(both);
+        both.forEach((each) => isJoined.add(each));
+    }
+
+    const endScrews = worlds.filter(
+        ({ part }) => part.model.part === "hardware/shaftEndScrew"
+    );
+    for (const shaft of worlds.filter(isShaft)) {
+        const inEnds = endScrews.filter((screw) => isInEnd(screw, shaft));
+        groups.join([shaft, ...inEnds]);
+    }
+    return { groups, isJoined };
 }
 
 /** Whether a screw is on a shaft's axis, with the underside of its head by one of its ends. */
@@ -348,12 +359,13 @@ export function isIn(bearing: World, world: World): boolean {
     });
 }
 
-/** What parts sliding together push ahead of them, or undefined if they run into something that holds. */
+/** What parts sliding together push ahead of them, with what's joined to it, or undefined if they run into something that holds. */
 export function slid(
     worlds: readonly World[],
     own: ReadonlySet<World>,
     way: Vec3,
-    isGround: (each: World) => boolean
+    isGround: (each: World) => boolean,
+    joined: (each: World) => Iterable<World> = (each) => [each]
 ): World[] | undefined {
     const moving = new Set(own);
     let pushing = [...own];
@@ -368,8 +380,10 @@ export function slid(
                     if (!overlaps(now.placed, other.placed)) continue;
                     // Already in it, such as a shaft in a part drawn with a smaller bore
                     if (overlaps(each.placed, other.placed)) continue;
-                    if (isGround(other)) return undefined;
-                    pushed.add(other);
+                    for (const one of joined(other)) {
+                        if (isGround(one)) return undefined;
+                        if (!moving.has(one)) pushed.add(one);
+                    }
                 }
             }
         }

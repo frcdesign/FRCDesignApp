@@ -458,7 +458,31 @@
         0,
         0,
         -29.97
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.499429,
+            -8.830281,
+            36.099823
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.65892405,
+            -0.752209476
+          ]
+        }
+      }
     },
     "Double 26t Pulley": {
       "step": "step/Double 26t Pulley.step",
@@ -510,7 +534,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.8175,
+            -8.628704,
+            25.168085
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.866027259,
+            -0.499996787
+          ]
+        }
+      }
     },
     "Roller 4": {
       "step": "step/2477K22_Abrasion-Resistant Roller.step",
@@ -880,7 +928,31 @@
         1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.8175,
+            -8.628704,
+            25.168085
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.866027259,
+            -0.499996787
+          ]
+        }
+      }
     },
     "Hex Insert": {
       "step": "step/217-8161-001 Rev2.step",
@@ -1337,7 +1409,31 @@
         0,
         0,
         -29.97
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -7.499429,
+            -8.19264,
+            37.349552
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.980894562,
+            0.194540122
+          ]
+        }
+      }
     },
     "Spacer 16": {
       "part": "shaftSpacers/spacer",
