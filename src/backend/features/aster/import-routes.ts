@@ -1,10 +1,12 @@
-/** Has Onshape write an assembly as a STEP file, for the browser to make a robot of; see docs/architecture/aster.md. */
+/** Has Onshape write an assembly as a STEP file, for the browser or an admin's agent to make a robot of; see docs/architecture/aster.md. */
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { handledError } from "../../lib/api-error";
-import { getApp } from "../../lib/context";
+import type { MiddlewareHandler } from "hono";
+import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
 import { OnshapeApiError } from "../../lib/onshape/client";
 import { ElementType } from "../../lib/onshape/element-type";
+import { isOpenToAnyone } from "../../lib/onshape/endpoints/documents";
 import {
     downloadExternalData,
     getTranslation,
@@ -12,13 +14,12 @@ import {
     startStepExport
 } from "../../lib/onshape/endpoints/translations";
 import { validate } from "../../lib/validate";
+import { requireAgentOnshapeMiddleware } from "../agents/onshape-access";
 import { requireOnshapeSessionMiddleware } from "../auth/guards";
 import type { StepExportStatus } from "../download/contract";
 import { toExportState } from "../download/routes";
 import { getRequiredParam } from "../teams/guards";
 import type { ImportStarted, OnshapeImportIn } from "./contract";
-
-export const asterImportRoutes = getApp();
 
 const idType = z.string().regex(/^[0-9a-f]{24}$/i);
 
@@ -29,12 +30,29 @@ const importType: z.ZodType<OnshapeImportIn> = z.object({
     elementId: idType
 });
 
-asterImportRoutes.post(
-    "/aster-import",
-    requireOnshapeSessionMiddleware,
-    validate("json", importType),
-    async (c) => {
+type CheckDocument = (documentId: string) => Promise<void>;
+
+/** POST {base}, GET {base}/:translationId, and its /file. */
+function assemblyExportRoutes(
+    base: string,
+    guard: MiddlewareHandler<AppContextEnv>,
+    checkDocument: CheckDocument = () => Promise.resolve()
+) {
+    const routes = getApp();
+
+    // Onshape shows a translation only to whoever started it
+    const readTranslation = async (c: AppContext) => {
+        const translation = await getTranslation(
+            await c.var.getOnshapeApi(),
+            getRequiredParam(c, "translationId")
+        );
+        await checkDocument(translation.documentId);
+        return translation;
+    };
+
+    routes.post(base, guard, validate("json", importType), async (c) => {
         const path = c.req.valid("json");
+        await checkDocument(path.documentId);
         try {
             const { id } = await startStepExport(
                 await c.var.getOnshapeApi(),
@@ -55,31 +73,17 @@ asterImportRoutes.post(
                 HttpStatus.BAD_REQUEST
             );
         }
-    }
-);
+    });
 
-asterImportRoutes.get(
-    "/aster-import/:translationId",
-    requireOnshapeSessionMiddleware,
-    async (c) => {
-        const translation = await getTranslation(
-            await c.var.getOnshapeApi(),
-            getRequiredParam(c, "translationId")
-        );
-        return c.json({
-            state: toExportState(translation)
-        } satisfies StepExportStatus);
-    }
-);
+    routes.get(`${base}/:translationId`, guard, async (c) =>
+        c.json({
+            state: toExportState(await readTranslation(c))
+        } satisfies StepExportStatus)
+    );
 
-asterImportRoutes.get(
-    "/aster-import/:translationId/file",
-    requireOnshapeSessionMiddleware,
-    async (c) => {
-        const api = await c.var.getOnshapeApi();
-        // Onshape shows a translation only to whoever started it
+    routes.get(`${base}/:translationId/file`, guard, async (c) => {
         const { requestState, documentId, resultExternalDataIds } =
-            await getTranslation(api, getRequiredParam(c, "translationId"));
+            await readTranslation(c);
         const [file] = resultExternalDataIds ?? [];
         if (requestState !== OnshapeTranslationState.DONE || !file) {
             throw handledError(
@@ -87,12 +91,41 @@ asterImportRoutes.get(
                 HttpStatus.CONFLICT
             );
         }
-        const { body } = await downloadExternalData(api, documentId, file);
+        const { body } = await downloadExternalData(
+            await c.var.getOnshapeApi(),
+            documentId,
+            file
+        );
         return new Response(body, {
             headers: {
                 "Content-Type": "model/step",
                 "Cache-Control": "private, no-store"
             }
         });
+    });
+    return routes;
+}
+
+/** Keeps an agent from the private documents of whoever connected it. */
+const requireOpenToAnyone: CheckDocument = async (documentId) => {
+    if (!(await isOpenToAnyone({ documentId }))) {
+        throw handledError(
+            "An agent can only export a document that anyone can open.",
+            HttpStatus.FORBIDDEN
+        );
     }
+};
+
+export const asterImportRoutes = getApp();
+asterImportRoutes.route(
+    "/",
+    assemblyExportRoutes("/aster-import", requireOnshapeSessionMiddleware)
+);
+asterImportRoutes.route(
+    "/",
+    assemblyExportRoutes(
+        "/agent/assembly-export",
+        requireAgentOnshapeMiddleware,
+        requireOpenToAnyone
+    )
 );

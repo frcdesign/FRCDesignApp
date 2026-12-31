@@ -1,4 +1,4 @@
-import { OnshapeApi } from "../client";
+import { OnshapeApi, onshapeUrl } from "../client";
 import {
     DocumentPath,
     ElementPath,
@@ -39,6 +39,24 @@ export function getDocument(
     documentPath: DocumentPath
 ): Promise<OnshapeDocumentInfo> {
     return client.get(`/documents/${documentPath.documentId}`);
+}
+
+/**
+ * Whether anyone can open a document without signing in: a public one, or one
+ * shared by link, which is all an enterprise can do. Asked with no credentials.
+ */
+export async function isOpenToAnyone({
+    documentId
+}: DocumentPath): Promise<boolean> {
+    const response = await fetch(onshapeUrl(`/documents/${documentId}`), {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30_000)
+    });
+    await response.body?.cancel();
+    if (response.status === 429 || response.status >= 500) {
+        throw new Error(`Onshape answered ${response.status}`);
+    }
+    return response.ok;
 }
 
 export function getContents(

@@ -20,6 +20,7 @@ import { libraryMethodsOn } from "./assembly/library-robots.ts";
 import { relinkRobot, renamesFrom } from "./app/links.ts";
 import {
     downloadPart,
+    exportAssembly,
     findInLibrary,
     libraryOptions
 } from "./app/library-parts.ts";
@@ -121,6 +122,7 @@ const USAGE = `Usage:
   parts library find <words...> [--library frc|config|mkcad] [--limit 10]
   parts library options <part> [INPUT=OPTION...] [--library frc]
   parts library download <part> [INPUT=OPTION...] [--library frc] [--out DIR] [--force] [--wait]
+  parts library export <link to an Onshape assembly> [--out DIR] [--wait]
   parts login [--wait] [--minutes 60]
   parts logout
   parts robots
@@ -363,6 +365,13 @@ export async function command(
             }
             const [part, ...choices] = words;
             if (!part) throw new PartsError(USAGE);
+            if (action === "export") {
+                return exportAssembly(values.app, part, {
+                    out: values.out ?? PARTS_FOLDER,
+                    wait: values.wait,
+                    minutes: values.minutes
+                });
+            }
             const picked = parseChoices(choices);
             if (action === "options") return libraryOptions(from, part, picked);
             if (action === "download") {
