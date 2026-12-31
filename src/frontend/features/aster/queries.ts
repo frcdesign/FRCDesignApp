@@ -158,7 +158,7 @@ export function useDesignPushes(designId: string): void {
                     readAgain();
                 }
                 if (
-                    message.type === PushType.DESIGN_LISTENING &&
+                    message.type === PushType.DESIGN_AGENTS &&
                     message.designId === designId
                 ) {
                     void queryClient.invalidateQueries({

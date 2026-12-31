@@ -22,6 +22,9 @@ const DESIGN_ID = /^[\w-]{1,100}$/;
 /** An agent that waits under a minute at a time is still listening between two waits. */
 const LINGER_MS = 20_000;
 
+/** An agent thinks this long between one check of its change and the next, at the most. */
+const CHANGING_MS = 10 * 60_000;
+
 export class ClientRelay extends DurableObject<AppBindings> {
     lingerMs = LINGER_MS;
     /** The robots whose last listener has only just gone. */
@@ -46,7 +49,7 @@ export class ClientRelay extends DurableObject<AppBindings> {
             ...(designId && DESIGN_ID.test(designId) ? [designId] : []),
             ...listeningTo.map(listeningTag)
         ]);
-        newlyHeard.forEach((id) => this.tellListening(id));
+        newlyHeard.forEach((id) => this.tellAgents(id));
         return new Response(null, { status: 101, webSocket: client });
     }
 
@@ -76,20 +79,48 @@ export class ClientRelay extends DurableObject<AppBindings> {
         return this.stopListening(socket);
     }
 
-    /** What the agents of any of these do: a proposal's comments are heard by one listening to its robot. */
-    async presenceOf(designIds: string[]): Promise<AgentPresence> {
-        const checked = await this.ctx.storage.get<number>(
-            designIds.map(checkedKey)
-        );
+    /** What agents do about a robot. One listening to the robot a proposal is for hears the proposal's comments too. */
+    async presenceOf(
+        designId: string,
+        proposalFor?: string
+    ): Promise<AgentPresence> {
+        const designIds = proposalFor ? [designId, proposalFor] : [designId];
+        const checked = await this.latest(designIds.map(checkedKey));
+        const next = await this.latest(designIds.map(nextKey));
         return {
             isListening: designIds.some((id) => this.isListening(id)),
-            checkedAt: checked.size ? Math.max(...checked.values()) : undefined
+            checkedAt: checked,
+            nextCheckAt: next && next > Date.now() ? next : undefined,
+            workingUntil: await this.latest([workingKey(designId)])
         };
     }
 
-    async noteChecked(designId: string): Promise<void> {
-        await this.ctx.storage.put(checkedKey(designId), Date.now());
-        this.tellListening(designId);
+    /** Without `nextMinutes`, what an agent said before still holds, as it can look sooner. None at all is 0. */
+    async noteChecked(designId: string, nextMinutes?: number): Promise<void> {
+        const now = Date.now();
+        await this.ctx.storage.put(checkedKey(designId), now);
+        if (nextMinutes !== undefined) {
+            const next = now + nextMinutes * 60_000;
+            await this.ctx.storage.put(nextKey(designId), next);
+        }
+        this.tellAgents(designId);
+    }
+
+    /** That an agent is changing the design, or no longer is. */
+    async noteChanging(
+        designIds: string[],
+        isChanging: boolean
+    ): Promise<void> {
+        for (const id of designIds) {
+            const until = isChanging ? Date.now() + CHANGING_MS : 0;
+            await this.ctx.storage.put(workingKey(id), until);
+            this.tellAgents(id);
+        }
+    }
+
+    private async latest(keys: string[]): Promise<number | undefined> {
+        const found = await this.ctx.storage.get<number>(keys);
+        return found.size ? Math.max(...found.values()) : undefined;
     }
 
     private isListening(designId: string, except?: WebSocket): boolean {
@@ -111,15 +142,15 @@ export class ClientRelay extends DurableObject<AppBindings> {
                 id,
                 setTimeout(() => {
                     this.lingering.delete(id);
-                    if (!this.isListening(id)) this.tellListening(id);
+                    if (!this.isListening(id)) this.tellAgents(id);
                 }, this.lingerMs)
             );
             await this.ctx.storage.put(checkedKey(id), Date.now());
         }
     }
 
-    private tellListening(designId: string): void {
-        this.broadcast({ type: PushType.DESIGN_LISTENING, designId });
+    private tellAgents(designId: string): void {
+        this.broadcast({ type: PushType.DESIGN_AGENTS, designId });
     }
 }
 
@@ -139,6 +170,14 @@ function checkedKey(designId: string): string {
     return `checked:${designId}`;
 }
 
+function workingKey(designId: string): string {
+    return `working:${designId}`;
+}
+
+function nextKey(designId: string): string {
+    return `next-check:${designId}`;
+}
+
 /** Which sockets a message is for; undefined is every one of them. */
 function toTag(message: PushMessage): string | undefined {
     switch (message.type) {
@@ -150,7 +189,7 @@ function toTag(message: PushMessage): string | undefined {
             return message.workspaceKey;
         case PushType.DESIGN:
         case PushType.DESIGN_JOB:
-        case PushType.DESIGN_LISTENING:
+        case PushType.DESIGN_AGENTS:
             return message.designId;
         default:
             return message.libraryId;

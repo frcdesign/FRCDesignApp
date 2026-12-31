@@ -1074,7 +1074,7 @@ describe("an AI agent", () => {
             );
         expect((await wait("theirs", 1)).status).toBe(404);
 
-        const presence = async () => getClientRelay(env).presenceOf([id]);
+        const presence = async () => getClientRelay(env).presenceOf(id);
         const waiting = wait("key", 30);
         await vi.waitFor(async () => {
             expect(await presence()).toMatchObject({ isListening: true });
@@ -1124,7 +1124,7 @@ describe("an AI agent", () => {
             const [{ text: said }] = result.content;
             return { said, isError: result.isError, text };
         };
-        const presence = async () => getClientRelay(env).presenceOf([id]);
+        const presence = async () => getClientRelay(env).presenceOf(id);
         const waiting = call(
             "wait_for_comments",
             { minutes: 5 },
@@ -1558,6 +1558,10 @@ describe("an AI agent", () => {
                 job: string;
             };
 
+            const workingUntil = async () =>
+                (await getClientRelay(env).presenceOf(id)).workingUntil;
+            expect(await workingUntil()).toBeGreaterThan(Date.now());
+
             const publishing = use("key", "publish_change", {
                 robot: id,
                 job,
@@ -1574,6 +1578,7 @@ describe("an AI agent", () => {
             expect(JSON.parse((await publishing).text)).toMatchObject({
                 result: { version: 2 }
             });
+            expect(await workingUntil()).toBe(0);
             const counted = loggedEvents().filter(
                 ({ type }) => type === EventType.ASTER_AGENT_CHECK
             );

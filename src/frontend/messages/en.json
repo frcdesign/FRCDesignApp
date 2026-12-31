@@ -1931,6 +1931,7 @@
     "asterAiListening": "AI listening",
     "asterAiNotListening": "AI not listening",
     "asterAiChecked": "AI checked {time}",
+    "asterAiChecksNext": "AI checks {time}",
     "asterAiWorking": "AI working",
     "asterAiSetUp": "Set up your AI agent",
     "asterAiSetUpAnother": "Connect another agent",

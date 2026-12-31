@@ -1,7 +1,8 @@
 import { useInterval } from "@mantine/hooks";
 import { useReducer } from "react";
 import type { DesignCommentsOut } from "@backend/features/aster/contract";
-import { formatTimeAgo } from "../../lib/format-time";
+import type { AgentPresence } from "@backend/features/push/contract";
+import { formatTimeAgo, formatTimeUntil } from "../../lib/format-time";
 import { m } from "../../paraglide/messages";
 import { useCommentsQuery } from "../aster/queries";
 import { useIsIdentified } from "../auth/access-level";
@@ -17,6 +18,8 @@ type AiState =
     | "connected"
     | "idle"
     | "checked"
+    /** Not listening, but it said when it looks next. */
+    | "scheduled"
     | "listening"
     | "working";
 
@@ -50,7 +53,7 @@ export function useAiStatus(
     const { data } = commentsQuery;
     const state = stateOf(hasOwn, data);
     return {
-        label: labelOf(state, data?.agents?.checkedAt),
+        label: labelOf(state, data?.agents),
         isConnected: state !== "none",
         isHearing: state === "listening" || state === "working",
         isIdle: state === "idle" || state === "checked"
@@ -63,18 +66,26 @@ function stateOf(
 ): AiState {
     const agents = comments?.agents;
     if (agents) {
-        const { isListening, checkedAt = 0 } = agents;
-        if (comments.comments.some(({ isWorking }) => isWorking)) {
+        const { isListening, checkedAt = 0, nextCheckAt = 0 } = agents;
+        const { workingUntil = 0 } = agents;
+        if (
+            workingUntil > Date.now() ||
+            comments.comments.some(({ isWorking }) => isWorking)
+        ) {
             return "working";
         }
         if (isListening) return "listening";
+        if (nextCheckAt > Date.now()) return "scheduled";
         if (Date.now() - checkedAt < CHECKED_MS) return "checked";
         if (hasOwn) return "idle";
     }
     return hasOwn ? "connected" : "none";
 }
 
-function labelOf(state: AiState, checkedAt = 0): string {
+function labelOf(
+    state: AiState,
+    { checkedAt = 0, nextCheckAt = 0 }: Partial<AgentPresence> = {}
+): string {
     switch (state) {
         case "none":
             return m.asterAiConnect();
@@ -84,6 +95,8 @@ function labelOf(state: AiState, checkedAt = 0): string {
             return m.asterAiNotListening();
         case "checked":
             return m.asterAiChecked({ time: formatTimeAgo(checkedAt) });
+        case "scheduled":
+            return m.asterAiChecksNext({ time: formatTimeUntil(nextCheckAt) });
         case "listening":
             return m.asterAiListening();
         case "working":

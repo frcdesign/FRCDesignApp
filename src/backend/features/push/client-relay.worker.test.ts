@@ -81,8 +81,8 @@ describe("the push hub", () => {
             webSocket!.accept();
             return webSocket!;
         };
-        const push = { type: PushType.DESIGN_LISTENING, designId: "heard" };
-        const presence = () => relay.presenceOf(["heard"]);
+        const push = { type: PushType.DESIGN_AGENTS, designId: "heard" };
+        const presence = () => relay.presenceOf("heard");
         expect(await presence()).toEqual({ isListening: false });
 
         const first = await listen();
@@ -103,6 +103,29 @@ describe("the push hub", () => {
             checkedAt: expect.any(Number) as number
         });
         viewer.socket.close();
+    });
+
+    it("keeps when an agent looks next until it says otherwise", async () => {
+        const relay = getClientRelay(env);
+        const next = async () => (await relay.presenceOf("polled")).nextCheckAt;
+        await relay.noteChecked("polled", 30);
+        const said = await next();
+        expect(said).toBeGreaterThan(Date.now() + 29 * 60_000);
+        await relay.noteChecked("polled");
+        expect(await next()).toBe(said);
+        await relay.noteChecked("polled", 0);
+        expect(await next()).toBeUndefined();
+    });
+
+    it("says that an agent is changing a robot until it's done", async () => {
+        const relay = getClientRelay(env);
+        const until = async (id: string) =>
+            (await relay.presenceOf(id)).workingUntil;
+        await relay.noteChanging(["idea", "robot"], true);
+        expect(await until("idea")).toBeGreaterThan(Date.now());
+        expect(await until("robot")).toBeGreaterThan(Date.now());
+        await relay.noteChanging(["idea"], false);
+        expect(await until("idea")).toBe(0);
     });
 
     it("sends a message for no library to everyone", async () => {

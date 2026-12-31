@@ -18,6 +18,7 @@ import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { getClientRelay } from "../push/client-relay";
+import { MAX_NEXT_CHECK_MINUTES } from "../push/contract";
 import { noteCommentsChecked, pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
@@ -68,6 +69,11 @@ const workOnType: z.ZodType<WorkOnIn> = z.object({
 const askedQuery = z.object({
     after: z.iso.datetime(),
     seconds: z.coerce.number().min(0).max(MAX_WAIT_SECONDS)
+});
+
+const checkQuery = z.object({
+    /** The minutes until the agent looks again. */
+    next: z.coerce.number().min(0).max(MAX_NEXT_CHECK_MINUTES).optional()
 });
 
 const partName = z.string().min(1).max(300);
@@ -155,17 +161,24 @@ export function commentRoutes(
             agents:
                 by === "team"
                     ? await getClientRelay(c.env).presenceOf(
-                          [design.id, design.proposalFor ?? []].flat()
+                          design.id,
+                          design.proposalFor ?? undefined
                       )
                     : undefined
         } satisfies DesignCommentsOut);
 
-    routes.get(`${base}/comments`, guard, async (c) => {
-        const design = await requireCommentedDesign(c);
-        await rememberName(c);
-        if (by === "ai") await noteCommentsChecked(c.env, design.id);
-        return list(c, design);
-    });
+    routes.get(
+        `${base}/comments`,
+        guard,
+        validate("query", checkQuery),
+        async (c) => {
+            const design = await requireCommentedDesign(c);
+            const { next } = c.req.valid("query");
+            await rememberName(c);
+            if (by === "ai") await noteCommentsChecked(c.env, design.id, next);
+            return list(c, design);
+        }
+    );
 
     routes.post(
         `${base}/comments`,
