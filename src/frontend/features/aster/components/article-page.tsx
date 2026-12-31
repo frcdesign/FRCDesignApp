@@ -6,6 +6,7 @@ import {
     Checkbox,
     Group,
     List,
+    SimpleGrid,
     Stack,
     Table,
     Text,
@@ -19,8 +20,10 @@ import {
     type ArticleExample,
     type ArticleLink,
     articlePath,
+    type ArticleRule,
     LESSON_IDS,
-    type ArticleSection
+    type ArticleSection,
+    VERDICTS
 } from "../../../../../skill/src/assembly/articles.ts";
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
 import {
@@ -45,6 +48,7 @@ import {
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
 import { ExampleModel } from "./example-model";
+import { VerdictFrame } from "./verdict-frame";
 import styles from "./article-page.module.css";
 
 interface ArticlePageProps {
@@ -244,7 +248,7 @@ interface SectionProps {
 
 function Section(props: SectionProps): ReactNode {
     const { section, onComment } = props;
-    const { id, title, text, ways, points, examples } = section;
+    const { id, title, text, ways, points, rules, examples } = section;
     return (
         <Stack gap="md" id={id} component="section">
             <Group gap="xs">
@@ -294,14 +298,69 @@ function Section(props: SectionProps): ReactNode {
                     ))}
                 </List>
             )}
+            {rules && <Rules rules={rules} />}
             {examples && (
                 <Stack gap="lg">
-                    {examples.map((example) => (
-                        <Example key={example.title} example={example} />
+                    {inRows(examples).map((row) => (
+                        <SimpleGrid
+                            key={row[0].title}
+                            type="container"
+                            cols={{ base: 1, "36rem": row.length }}
+                        >
+                            {row.map((example) => (
+                                <Example
+                                    key={example.title}
+                                    example={example}
+                                />
+                            ))}
+                        </SimpleGrid>
                     ))}
                 </Stack>
             )}
         </Stack>
+    );
+}
+
+const MOST_IN_ROW = 2;
+
+/** Examples to copy, or not to, go beside those they're compared with. Any other has a row of its own. */
+function inRows(examples: ArticleExample[]): ArticleExample[][] {
+    const rows: ArticleExample[][] = [];
+    for (const example of examples) {
+        const row = rows.at(-1);
+        const isCompared = example.verdict && row?.[0].verdict;
+        if (row && isCompared && row.length < MOST_IN_ROW) row.push(example);
+        else rows.push([example]);
+    }
+    return rows;
+}
+
+interface RulesProps {
+    rules: ArticleRule[];
+}
+
+function Rules(props: RulesProps): ReactNode {
+    const framed = VERDICTS.map((verdict) => ({
+        verdict,
+        rules: props.rules.filter((rule) => rule.verdict === verdict)
+    })).filter(({ rules }) => rules.length > 0);
+    return (
+        <SimpleGrid
+            type="container"
+            cols={{ base: 1, "36rem": Math.min(framed.length, MOST_IN_ROW) }}
+        >
+            {framed.map(({ verdict, rules }) => (
+                <VerdictFrame key={verdict} verdict={verdict}>
+                    <List spacing="xs" mt="md">
+                        {rules.map(({ text }) => (
+                            <List.Item key={text}>
+                                <ArticleText>{text}</ArticleText>
+                            </List.Item>
+                        ))}
+                    </List>
+                </VerdictFrame>
+            ))}
+        </SimpleGrid>
     );
 }
 
@@ -314,6 +373,7 @@ function Example(props: ExampleProps): ReactNode {
     const {
         title,
         text,
+        verdict,
         model: shown,
         around,
         held,
@@ -328,7 +388,7 @@ function Example(props: ExampleProps): ReactNode {
         ...links
     ];
     return (
-        <Card>
+        <VerdictFrame verdict={verdict}>
             {shown && (
                 <Card.Section withBorder>
                     <ExampleModel
@@ -372,7 +432,7 @@ function Example(props: ExampleProps): ReactNode {
                 )}
                 <Links links={all} />
             </Stack>
-        </Card>
+        </VerdictFrame>
     );
 }
 

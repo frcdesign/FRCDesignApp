@@ -84,9 +84,25 @@
                 }
             ],
             "points": [
-                "Hold the shaft on both sides of the arm. From one side only, the arm bends its mount.",
-                "A hole for MAXSpline takes 1-1/2 in out of a 2 in tube. Use 1/8 in walls and bolt the collar or a plate over the hole, or put the shaft in a plate instead.",
                 "If the shaft turns, it goes in bearings in the frame, and the collars go just outside them."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Hold the shaft on both sides of the arm."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Use 1/8 in walls where a tube has a hole for MAXSpline, and bolt the collar or a plate over the hole. It takes 1-1/2 in out of a 2 in tube. Or put the shaft in a plate instead."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Hold it from one side only. The arm bends its mount."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Count on a block alone to stop the shaft sliding. Add a collar or a bolt."
+                }
             ],
             "examples": [
                 {
@@ -220,10 +236,29 @@
                 }
             ],
             "points": [
-                "Put a spacer between the two bearings and one out to the frame on each side. They should touch only the inner rings, or they'll rub.",
-                "Screw the last sprocket or gear to the arm itself, and cut its middle out so that it clears the shaft. Then the shaft carries none of the twist, and the joint has no play.",
-                "[A team on Chief Delphi](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) did that on MAXSpline. They liked how well it lined things up, and the parts sold for it.",
-                "Leave a few thousandths of an inch in the row of spacers. Squeezed too tight, the bearings drag."
+                "[A team on Chief Delphi](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) pivoted their arm on MAXSpline, and bolted it to a large sprocket so the spline carried no twist. They liked how well it lined things up, and the parts sold for it."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Put a spacer between the two bearings, and one out to the frame on each side. They should touch only the inner rings, or they'll rub."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Screw the last sprocket or gear to the arm itself, and cut its middle out so that it clears the shaft. Then the shaft carries none of the twist, and the joint has no play."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Leave a few thousandths of an inch in the row of spacers."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Squeeze the bearings tight between the spacers. They drag."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Run a bushing on a spline or a hex. It needs a smooth round shaft."
+                }
             ],
             "examples": [
                 {
@@ -282,12 +317,23 @@
                 "What costs you is play. A part that only slides onto the shaft has a little, and at the end of a long arm a little is a lot. A wide shaft has less than 1/2 in hex, as the same gap is further from its middle."
             ],
             "points": [
-                "Clamp what carries the most, and slide on only what has to come off.",
-                "Put the sprocket near a bearing, so the chain's pull doesn't bend the shaft much.",
                 "WCP says its HXL held 175 ft-lb with 1/16 in walls, and 355 ft-lb with 1/8 in. Your screws and hubs will most likely give out before that.",
-                "For a long, heavy arm, fix the sprocket to the arm instead, as in [Putting the arm on the shaft](/aster/articles/pivot-hubs#arm).",
                 "Plan for sideways loads too. [One team](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) wore out bearings and spacers from loads they hadn't expected.",
                 "Try the fits early. [Another team](https://www.chiefdelphi.com/t/maxspline-vs-splinexl/450149) needed a lot of force to put MAXSpline together."
+            ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Clamp what carries the most, and slide on only what has to come off."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Put the sprocket near a bearing, so the chain's pull doesn't bend the shaft much."
+                },
+                {
+                    "verdict": "maybe",
+                    "text": "Turn a long, heavy arm through its shaft. Fixing the sprocket to the arm, as in [Putting the arm on the shaft](/aster/articles/pivot-hubs#arm), leaves less play."
+                }
             ],
             "examples": [
                 {

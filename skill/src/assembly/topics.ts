@@ -30,6 +30,7 @@ export const TOPIC_IDS = [
     "shooter",
     "tube-joints",
     "turret",
+    "wheels",
     "wiring"
 ] as const;
 
