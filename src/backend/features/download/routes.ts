@@ -30,8 +30,8 @@ import {
     type Selection
 } from "../configurations/contract";
 import {
+    appliedValues,
     normalizeSelection,
-    onshapeOverrides,
     toKey
 } from "../configurations/selection";
 import { exportKey } from "./keys";
@@ -205,8 +205,9 @@ async function startExport(
         toElementPath(row),
         row.elementType,
         {
+            // Defaults too: Onshape can export another option for a list left out.
             configuration: selection
-                ? encodeConfiguration(onshapeOverrides(selection, parameters))
+                ? encodeConfiguration(appliedValues(selection, parameters))
                 : "",
             destinationName: row.name
         }

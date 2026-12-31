@@ -185,6 +185,11 @@ the app makes of them.
   — _unverified_.
 - **Inserting a part studio** with an empty configuration is refused; an
   assembly's is fine — _observed_.
+- **A list left out of a STEP export** isn't always exported at its default.
+  Two part studios whose default option's id isn't `Default`, while another
+  option's is, exported that other one, though the parts call named the true
+  default — _observed_ (2026-12-30). That naming the default exports it, and
+  that an insert leaving it out takes the true default, are _unverified_.
 - **Metadata** (`GET /metadata/...`) with computed properties is slow, which
   matters when it is asked once per configuration — _observed_.
 - **Units** are per document, and
