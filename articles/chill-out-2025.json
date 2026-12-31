@@ -1,0 +1,160 @@
+{
+    "version": 1,
+    "title": "SubZero, FRC 1778's 2025 robot",
+    "intro": "SubZero picks coral up off the floor with an intake on one side, hands it to an arm, and places it from an elevator. This is how Chill Out laid it out and what they'd change. The reasons are theirs, from their release thread.",
+    "sections": [
+        {
+            "id": "layout",
+            "title": "Hand it over in the middle",
+            "text": [
+                "The intake and the scoring arm are separate. The intake lifts a coral up to the middle of the robot, and the arm takes it from there, straight down. The arm can then turn either way."
+            ],
+            "points": [
+                "The handoff only works if the arm hangs straight down, so they need to know the arm's angle well.",
+                "It was at the weight limit. They left a climber off, for its weight and its room."
+            ],
+            "examples": [
+                {
+                    "title": "The whole robot",
+                    "text": "Play it to see the intake come up, and the arm and elevator move.",
+                    "model": {
+                        "robot": "chill-out-2025"
+                    },
+                    "moves": "all"
+                }
+            ]
+        },
+        {
+            "id": "elevator",
+            "title": "The elevator",
+            "text": [
+                "Two open-ended belts, 15 mm wide with a 5 mm pitch and about 13.5 ft long, run from the carriage around both stages and back to it. Two Krakens turn them through 9 to 36 tooth gears and 24 tooth pulleys.",
+                "Each end is clamped at the carriage, between aluminum and a printed part with the belt's teeth. [Rigging an elevator](/aster/articles/elevator) compares this with the other ways."
+            ],
+            "points": [
+                "It wobbled. They'd run the braces behind it out to the frame's corners rather than straight back, for support at the sides.",
+                "In the CAD, a cam sits at each upper clamp. That looks like how the belts are tightened.",
+                "The carriage is about 7 lb, or 13.5 lb with the arm on it."
+            ],
+            "examples": [
+                {
+                    "title": "Two belts, clamped at the carriage",
+                    "text": "Both ends of each belt are on the carriage, so the motors pull it down as well as up.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "view": "rigging"
+                    },
+                    "moves": "all"
+                }
+            ]
+        },
+        {
+            "id": "arm",
+            "title": "The arm",
+            "text": [
+                "The arm turns on a wide tube, sanded down to fit its bearings. They chose it wide because that's where a tube gets its strength for its weight.",
+                "It turns 290 degrees each way from hanging straight down. Only the software stops it there, and past that its power wires would break."
+            ],
+            "points": [
+                "Its encoder is geared 2.22:1, so one turn covers 800 degrees of the arm. The arm moves 580, so no two places read the same. They read it only at the start of a match.",
+                "Nothing senses the coral in the arm. The motor's current goes up when it has one."
+            ],
+            "examples": [
+                {
+                    "title": "A wide tube to turn on",
+                    "text": "The tube, its bearings and the arm's last sprocket.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Carriage/Pivot Tube",
+                            "Arm/Pivot Bearing",
+                            "Arm/Pivot Bearing 2",
+                            "Arm/54t Sprocket"
+                        ]
+                    },
+                    "around": ["Carriage"]
+                }
+            ]
+        },
+        {
+            "id": "gearboxes",
+            "title": "Smaller gearboxes",
+            "text": [
+                "Their gearboxes turn on 1/2 in hex shafts with the ends turned down round, to fit bearings 7/8 in across. Smaller bearings let the gears sit closer.",
+                "The step where the hex ends also holds the shaft in place, and keeps the two plates apart."
+            ],
+            "points": [
+                "It took a week of work on the lathe. Without one, a spacer on a plain hex shaft does the same with bigger bearings."
+            ],
+            "examples": [
+                {
+                    "title": "Shafts with a step at each end",
+                    "text": "Three of them are in the carriage.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator Carriage.assembly.json",
+                        "parts": [
+                            "Pivot Gear Shaft",
+                            "Encoder Gear Shaft",
+                            "Encoder Gear Shaft 2"
+                        ]
+                    },
+                    "around": ["Back Plate"]
+                }
+            ]
+        },
+        {
+            "id": "intake",
+            "title": "The intake",
+            "text": [
+                "Rollers take a coral in and wheels in the middle turn it straight. It took some fixing: the lowest roller first turned freely, and a coral only spun against it and wouldn't come out.",
+                "They fixed that roller in place. Gorilla tape held its axle all season."
+            ],
+            "points": [
+                "Tape under the middle wheel lifts the coral, which helps it out. New plates would have moved the wheel instead, but tape was quicker.",
+                "A line break sensor tells when a coral is in. Next time they'd use distance sensors (LaserCAN), as line breaks are hard to mount and need ports on the RoboRIO."
+            ],
+            "examples": [
+                {
+                    "title": "The roller that stopped turning",
+                    "text": "It's the lowest one, in front.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Intake.assembly.json",
+                        "parts": ["Arm/Lower Roller Shaft", "Arm/Tape"]
+                    },
+                    "around": [
+                        "Arm/Left Side Plate",
+                        "Arm/Right Side Plate",
+                        "Arm/Upper Roller Shaft"
+                    ]
+                },
+                {
+                    "title": "How it folds",
+                    "text": "It turns up to hand the coral over.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Intake.assembly.json",
+                        "parts": ["Arm"]
+                    },
+                    "moves": "Arm"
+                }
+            ]
+        },
+        {
+            "id": "weigh",
+            "title": "Before you copy it",
+            "text": [
+                "It won 53 matches and lost 12. These are what it asks of you."
+            ],
+            "points": [
+                "A handoff is one more thing that has to line up. A single arm that picks up and scores skips it, and has to reach the floor.",
+                "Can you brace the elevator at its sides as well as behind?",
+                "Is there weight left for a climber, if your game rewards one?"
+            ]
+        }
+    ],
+    "links": []
+}

@@ -18,7 +18,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as AsterIndexRouteImport } from './routes/aster/index'
 import { Route as DashboardAutoAssemblyRouteImport } from './routes/dashboard/auto-assembly'
-import { Route as AsterProvenRouteImport } from './routes/aster/proven'
 import { Route as AsterConnectRouteImport } from './routes/aster/connect'
 import { Route as AsterAllowRouteImport } from './routes/aster/allow'
 import { Route as AsterDesignIdRouteImport } from './routes/aster/$designId'
@@ -96,11 +95,6 @@ const DashboardAutoAssemblyRoute = DashboardAutoAssemblyRouteImport.update({
   id: '/auto-assembly',
   path: '/auto-assembly',
   getParentRoute: () => DashboardRouteRoute,
-} as any)
-const AsterProvenRoute = AsterProvenRouteImport.update({
-  id: '/proven',
-  path: '/proven',
-  getParentRoute: () => AsterRouteRoute,
 } as any)
 const AsterConnectRoute = AsterConnectRouteImport.update({
   id: '/connect',
@@ -297,7 +291,6 @@ export interface FileRoutesByFullPath {
   '/aster/$designId': typeof AsterDesignIdRoute
   '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
-  '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -337,7 +330,6 @@ export interface FileRoutesByTo {
   '/aster/$designId': typeof AsterDesignIdRoute
   '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
-  '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/aster': typeof AsterIndexRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -380,7 +372,6 @@ export interface FileRoutesById {
   '/aster/$designId': typeof AsterDesignIdRoute
   '/aster/allow': typeof AsterAllowRoute
   '/aster/connect': typeof AsterConnectRoute
-  '/aster/proven': typeof AsterProvenRoute
   '/dashboard/auto-assembly': typeof DashboardAutoAssemblyRoute
   '/aster/': typeof AsterIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -426,7 +417,6 @@ export interface FileRouteTypes {
     | '/aster/$designId'
     | '/aster/allow'
     | '/aster/connect'
-    | '/aster/proven'
     | '/dashboard/auto-assembly'
     | '/aster/'
     | '/dashboard/'
@@ -466,7 +456,6 @@ export interface FileRouteTypes {
     | '/aster/$designId'
     | '/aster/allow'
     | '/aster/connect'
-    | '/aster/proven'
     | '/dashboard/auto-assembly'
     | '/aster'
     | '/dashboard'
@@ -508,7 +497,6 @@ export interface FileRouteTypes {
     | '/aster/$designId'
     | '/aster/allow'
     | '/aster/connect'
-    | '/aster/proven'
     | '/dashboard/auto-assembly'
     | '/aster/'
     | '/dashboard/'
@@ -609,13 +597,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/auto-assembly'
       preLoaderRoute: typeof DashboardAutoAssemblyRouteImport
       parentRoute: typeof DashboardRouteRoute
-    }
-    '/aster/proven': {
-      id: '/aster/proven'
-      path: '/proven'
-      fullPath: '/aster/proven'
-      preLoaderRoute: typeof AsterProvenRouteImport
-      parentRoute: typeof AsterRouteRoute
     }
     '/aster/connect': {
       id: '/aster/connect'
@@ -917,7 +898,6 @@ interface AsterRouteRouteChildren {
   AsterDesignIdRoute: typeof AsterDesignIdRoute
   AsterAllowRoute: typeof AsterAllowRoute
   AsterConnectRoute: typeof AsterConnectRoute
-  AsterProvenRoute: typeof AsterProvenRoute
   AsterIndexRoute: typeof AsterIndexRoute
   AsterJoinTokenRoute: typeof AsterJoinTokenRoute
 }
@@ -927,7 +907,6 @@ const AsterRouteRouteChildren: AsterRouteRouteChildren = {
   AsterDesignIdRoute: AsterDesignIdRoute,
   AsterAllowRoute: AsterAllowRoute,
   AsterConnectRoute: AsterConnectRoute,
-  AsterProvenRoute: AsterProvenRoute,
   AsterIndexRoute: AsterIndexRoute,
   AsterJoinTokenRoute: AsterJoinTokenRoute,
 }

@@ -3,7 +3,7 @@ import {
     ArrowLeftIcon,
     ClockCounterClockwiseIcon,
     GitBranchIcon,
-    LightbulbIcon,
+    InfoIcon,
     ShareNetworkIcon,
     SignInIcon,
     SparkleIcon
@@ -33,7 +33,7 @@ import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
 import { robotTeamLine } from "../record-values";
 import {
-    openMethods,
+    openRobotAbout,
     openProposals,
     openShare,
     openVersions
@@ -157,12 +157,12 @@ function useRobotActions(designId: string): NavbarAction[] {
         design;
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
-    // One with nothing published has them on its page
+    // One with nothing published says it on its page
     if (published && !proposal && (record || canManage)) {
         actions.push({
-            label: m.asterMethods(),
-            icon: LightbulbIcon,
-            onClick: () => openMethods(designId, link)
+            label: m.asterRobotAbout(),
+            icon: InfoIcon,
+            onClick: () => openRobotAbout(designId, link)
         });
     }
     // For the robot's team, once there's something to change

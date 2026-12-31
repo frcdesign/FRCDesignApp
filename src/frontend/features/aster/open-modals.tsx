@@ -2,7 +2,7 @@
 import {
     ClockCounterClockwiseIcon,
     GitBranchIcon,
-    LightbulbIcon,
+    InfoIcon,
     PlusIcon,
     ShareNetworkIcon
 } from "@phosphor-icons/react";
@@ -11,16 +11,13 @@ import { AppTitle } from "../../components/app-title";
 import { openAppModal } from "../../components/open-app-modal";
 import { IconSize } from "../../lib/style-constants";
 import { m } from "../../paraglide/messages";
-import { MethodsPanel } from "./components/methods-panel";
+import { RobotAboutPanel } from "./components/robot-about-panel";
 import { NewArticleForm } from "./components/new-article-form";
 import { NewRobotForm } from "./components/new-robot-form";
 import { ProposalList } from "./components/proposal-list";
 import { SharePanel } from "./components/share-panel";
 import { VersionList } from "./components/version-list";
 import { MODAL_SIZE } from "./open-upload-key";
-
-/** Room for two methods beside each other. */
-const METHODS_SIZE = 860;
 
 export function openNewRobot(teams: MyTeam[]): void {
     openAppModal({
@@ -61,16 +58,19 @@ export function openShare(designId: string, link: string | undefined): void {
     });
 }
 
-export function openMethods(designId: string, link: string | undefined): void {
+export function openRobotAbout(
+    designId: string,
+    link: string | undefined
+): void {
     openAppModal({
         title: (
             <AppTitle
-                title={m.asterMethods()}
-                icon={<LightbulbIcon size={IconSize.MEDIUM} />}
+                title={m.asterRobotAbout()}
+                icon={<InfoIcon size={IconSize.MEDIUM} />}
             />
         ),
-        size: METHODS_SIZE,
-        children: <MethodsPanel designId={designId} link={link} />
+        size: MODAL_SIZE,
+        children: <RobotAboutPanel designId={designId} link={link} />
     });
 }
 

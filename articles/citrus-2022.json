@@ -1,0 +1,266 @@
+{
+    "version": 1,
+    "title": "Margie, FRC 1678's 2022 robot",
+    "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar. This is how Citrus Circuits laid it out. It's read from their CAD, so what to weigh is ours and not something they said.",
+    "sections": [
+        {
+            "id": "layout",
+            "title": "Five assemblies",
+            "text": [
+                "The whole robot is a drivetrain, an intake, a shooter, a hood and a climber, and each is one assembly. Everything on the robot is in one of them.",
+                "The hood sits on the shooter, but it moves on its own, so it's its own assembly. That's a good test for where to split a robot: what moves by itself, or comes off by itself, gets its own."
+            ],
+            "points": [
+                "Splitting it like this lets five people work at once, with little to agree on but where each one bolts on.",
+                "The shooter's assembly also holds the indexer that feeds it, about 370 parts in one place. Those could have been two."
+            ],
+            "examples": [
+                {
+                    "title": "The whole robot",
+                    "text": "Play it to see the intake come out, the hood turn and the hooks go up.",
+                    "model": {
+                        "robot": "citrus-2022"
+                    },
+                    "moves": "all"
+                }
+            ]
+        },
+        {
+            "id": "intake",
+            "title": "An intake that folds over the bumper",
+            "text": [
+                "The rollers swing out over the bumper on two pairs of 1/4 in plates, about 12.2 and 13.7 in between pivots, on supports 5.8 in apart. As the pairs differ in length, the rollers tip as they come out.",
+                "One Falcon 500 turns both sides through a shaft across the robot, geared 30:1: 8 to 40 teeth, 20 to 60, then a 16 to 32 tooth chain. A second one turns the rollers."
+            ],
+            "ways": [
+                {
+                    "title": "Four bars, as here",
+                    "goodFor": "Folding into a small space, or coming down at another angle than it's stored at",
+                    "costs": "Twice the pivots"
+                },
+                {
+                    "title": "An arm on one pivot",
+                    "goodFor": "The fewest parts",
+                    "costs": "The rollers swing in a circle, so it needs room above or in front"
+                }
+            ],
+            "points": [
+                "The last chain on each side is short, and has no tensioner. Its shafts are 4.96 in apart, which fits a 64 link loop of #25 exactly. Nothing takes up its wear, so this suits a chain that's easy to replace.",
+                "The rollers are linked by belts that aren't tensioned either. Each roller is 154.99 mm from the next, which fits a 90 tooth belt between 28 tooth pulleys, and an 80 tooth one between 18 tooth pulleys.",
+                "With belts like that, a roller can only go where a belt you can buy fits. Look up the lengths before you place the rollers."
+            ],
+            "examples": [
+                {
+                    "title": "Two pairs of plates",
+                    "text": "Each side has a front plate that the motor turns and a back one that follows.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Intake.assembly.json",
+                        "parts": ["Crank", "Rocker"]
+                    },
+                    "moves": "Crank"
+                },
+                {
+                    "title": "A chain with nothing to tighten it",
+                    "text": "16 teeth to 32, on both sides.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Left Chain",
+                            "Right Chain",
+                            "Frame/Right 16t Sprocket",
+                            "Frame/Left 16t Sprocket",
+                            "Crank/Left 32t Sprocket",
+                            "Crank/Right 32t Sprocket"
+                        ]
+                    },
+                    "around": ["Frame", "Crank"]
+                },
+                {
+                    "title": "Belts from roller to roller",
+                    "text": "One motor belt, then belts from each roller to the next.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Rollers/Left Outer Belt",
+                            "Rollers/Right Outer Belt",
+                            "Rollers/Inner Belt",
+                            "Rocker/Motor Belt",
+                            "Rollers/28t Pulley 2",
+                            "Rollers/28t Pulley",
+                            "Rollers/28t Pulley 3",
+                            "Rollers/28t Pulley 4",
+                            "Rollers/18t Pulley",
+                            "Rollers/18t Pulley 2"
+                        ]
+                    },
+                    "around": ["Rollers"]
+                }
+            ]
+        },
+        {
+            "id": "indexer",
+            "title": "From the intake to the shooter",
+            "text": [
+                "The intake is far wider than the path up to the shooter. Two 4 in omni wheels on upright shafts, one on each side just inside the frame, sweep balls to the middle. One motor drives both.",
+                "Flexible star wheels, 4.8 in across, then move them up between the side plates: one row low down, and one on each side of the path higher up, with three wheels to a row."
+            ],
+            "points": [
+                "Omni wheels only center what touches them, so their height and gap have to suit the game piece. An intake as narrow as the path doesn't need them.",
+                "Star wheels grip a range of sizes, but they don't place a ball exactly, and they wear. A belt along the path holds a ball better and takes more parts.",
+                "Two beam breaks look straight across the path, about 12 in and 20 in up from the floor, which is enough to tell one ball from two. Both sides need wires and have to line up. A distance sensor needs only one side.",
+                "The star wheels' motors are on the robot's base, with belts up the side, which keeps them low."
+            ],
+            "examples": [
+                {
+                    "title": "Omni wheels sweep to the middle",
+                    "text": "Just inside the frame, behind the intake.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": [
+                            "Singulator/Left Omni Wheel",
+                            "Singulator/Right Omni Wheel"
+                        ]
+                    },
+                    "around": [
+                        "Singulator",
+                        "Front Rail",
+                        "Left Rail",
+                        "Right Rail",
+                        "Front Belly Pan"
+                    ]
+                },
+                {
+                    "title": "Star wheels move them up",
+                    "text": "Three rows of three.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Star Wheel 6",
+                            "Star Wheel 3",
+                            "Star Wheel 9",
+                            "Star Wheel",
+                            "Star Wheel 8",
+                            "Star Wheel 2",
+                            "Star Wheel 7",
+                            "Star Wheel 4",
+                            "Star Wheel 5"
+                        ]
+                    }
+                },
+                {
+                    "title": "Two beam breaks",
+                    "text": "Each has a sender on one side plate and a receiver on the other.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Upper Right Beam Break",
+                            "Upper Left Beam Break",
+                            "Lower Right Beam Break",
+                            "Lower Left Beam Break"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shooter",
+            "title": "The flywheel",
+            "text": [
+                "Two Falcon 500s at the bottom of the robot drive the flywheel, 25 in above them, with one long belt, 24 teeth to 24.",
+                "The motors are 3 in apart, and an idler between them pushes the belt back up, so that it wraps about halfway around each pulley."
+            ],
+            "points": [
+                "Without that idler, the belt would touch only a few teeth of each motor's pulley and could skip.",
+                "The idler's screw is in a slot 1.6 in long, which also sets the tension.",
+                "If the one belt breaks, the shooter stops. Leave room to change it without taking the side plate off."
+            ],
+            "examples": [
+                {
+                    "title": "One belt, two motors",
+                    "text": "The two weighted wheels at the top keep the flywheel turning as a ball goes through.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Flywheel Belt",
+                            "Right Flywheel",
+                            "Left Flywheel"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "hood",
+            "title": "The hood",
+            "text": [
+                "The hood sets the angle of a shot by turning about the flywheel's own axis. A curved rack 6 in wide hangs from its middle, and a pinion as wide turns against it, with a flange on each end to keep it centered.",
+                "Its three rollers are driven by a belt from the flywheel's shaft. Since the hood turns about that same shaft, the belt stays the right length wherever the hood is."
+            ],
+            "points": [
+                "That's worth copying anywhere: when something that moves has to be driven, put its pivot on the shaft that drives it.",
+                "It needs a hard stop, and a way to find its zero."
+            ],
+            "examples": [
+                {
+                    "title": "A wide curved rack",
+                    "text": "The motor stays on the shooter, and only the hood moves.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Hood/Curved Rack",
+                            "Hood Pinion",
+                            "Left Pinion Flange",
+                            "Right Pinion Flange"
+                        ]
+                    },
+                    "moves": "Hood"
+                }
+            ]
+        },
+        {
+            "id": "climber",
+            "title": "The climber",
+            "text": [
+                "Two arms, side by side. In each, a 1-1/2 in square tube 36 in long slides in a 2 in one on bearing blocks, pulled down by a string on a spool 2.7 in across.",
+                "Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52. The arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each."
+            ],
+            "points": [
+                "A gas spring only pushes one way, so something else has to bring the arm back, and it can't stop partway.",
+                "Their CAD has each spool, and a roller under each tube, but no string. Its path here is our guess, and so is where it's tied. What pushes the tubes up isn't in the CAD."
+            ],
+            "examples": [
+                {
+                    "title": "Two arms, each with its own motor",
+                    "text": "The tubes slide out of the arms, and the arms lean.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Climber.assembly.json",
+                        "parts": ["Left Arm", "Right Arm"]
+                    },
+                    "moves": "Left Arm/Tube"
+                }
+            ]
+        },
+        {
+            "id": "weigh",
+            "title": "Before you copy it",
+            "text": [
+                "It was built for a game with balls and bars, so take the pieces and not the whole."
+            ],
+            "points": [
+                "Does your intake have to fold into a small space? If not, one pivot is simpler than four bars.",
+                "Is your game piece soft? Star wheels and omni wheels rely on it giving a little.",
+                "Can you change each belt and chain quickly? Several here can't be tightened, only replaced."
+            ]
+        }
+    ],
+    "links": []
+}

@@ -1,4 +1,7 @@
 /** Ways to build parts of a robot, with real ones that did. A leaf: the app, the viewer and the command read it. */
+import margie from "../../../articles/citrus-2022.json" with { type: "json" };
+import tumbler from "../../../articles/citrus-2023.json" with { type: "json" };
+import subZero from "../../../articles/chill-out-2025.json" with { type: "json" };
 import spectre from "../../../articles/2910-2025.json" with { type: "json" };
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
@@ -54,8 +57,6 @@ export interface ArticleWay {
 export interface ArticleExample {
     title: string;
     text: string;
-    /** A library robot's method, which has the parts to pick out. */
-    method?: { robot: string; id: string };
     /** An example or library robot to draw, with one assembly's parts picked out, or a view of it. */
     model?: {
         robot: string;
@@ -86,7 +87,10 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     fits,
     servicing,
     materials,
-    "2910-2025": spectre
+    "chill-out-2025": subZero as Article,
+    "2910-2025": spectre,
+    "citrus-2023": tumbler as Article,
+    "citrus-2022": margie
 };
 
 /** What each check of ours is about. */
@@ -94,6 +98,8 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "arm-drive": "arm-pivot#ways",
     "arm-encoder": "arm-pivot#sensing",
     "bearing-fit": "fits#bearings",
+    "chain-run": "arm-pivot#slack",
+    "energy-chain": "servicing#wires",
     "hole-size": "fits#holes",
     lookalike: "servicing#wrong-way",
     "loose-part": "servicing#joining",

@@ -56,13 +56,6 @@ export function agentSender(app: string): Send {
     return senderTo(origin, key);
 }
 
-/** {@link agentSender}, or nothing for whoever hasn't signed in. */
-export function agentSenderIfAny(app: string): Send | undefined {
-    const origin = originOf(app);
-    const key = readKeys()[origin];
-    return key ? senderTo(origin, key) : undefined;
-}
-
 export interface WaitOptions {
     /** Whether to end only once a person has allowed it, or the minutes are up. */
     wait: boolean;

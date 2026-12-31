@@ -52,10 +52,8 @@ export enum EventType {
     TEAM_CREATE = "team_create",
     /** Someone joining a team by its link. Not a use. */
     TEAM_JOIN = "team_join",
-    /** Proven methods looked up, by a person or their AI agent. Not a use. */
-    ASTER_LOOKUP = "aster_lookup",
-    /** A past robot's proven method added or changed. Not a use. */
-    ASTER_METHOD = "aster_method",
+    /** When a past robot played, added or changed. Not a use. */
+    ASTER_RECORD = "aster_record",
     /** One of Aster's own articles changed in the app, by an admin or their AI agent. Not a use. */
     ASTER_ARTICLE = "aster_article",
     /** A change checked in a person's tab for their AI agent, without what it was or what was found. Not a use. */

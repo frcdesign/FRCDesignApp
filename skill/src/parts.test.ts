@@ -232,26 +232,6 @@ describe("a hosted robot", () => {
     let connected: Set<string>;
     let asked: [string, string, unknown][];
 
-    const method = {
-        title: "Sliding idler",
-        works: "It can't tilt",
-        change: "Easier to reach",
-        robot: {
-            id: "old",
-            name: "Lockdown",
-            team: { number: 254, program: "FRC" },
-            season: 2024,
-            cadUrl: "https://a.com"
-        }
-    };
-    const readFromCad = {
-        title: "Fixed spacing",
-        works: "64 links",
-        change: "It can't be moved",
-        file: "Arm Drive.assembly.json",
-        robot: { ...method.robot, builtBy: 9999 }
-    };
-
     beforeEach(() => {
         config = mkdtempSync(join(tmpdir(), "frcdesign-"));
         vi.stubEnv("FRCDESIGN_CONFIG_DIR", config);
@@ -321,25 +301,23 @@ describe("a hosted robot", () => {
                                     }
                                 ]
                             })
-                          : path.includes("/methods")
-                            ? Response.json({ methods: [method, readFromCad] })
-                            : path.includes("/comments")
-                              ? Response.json({ comments })
-                              : Response.json({
-                                    robots: [
-                                        {
-                                            id: "bot",
-                                            askedAt: "2026-01-01",
-                                            proposals: []
-                                        }
-                                    ],
-                                    documents: [
-                                        {
-                                            file: "Robot.assembly.json",
-                                            scene: "abc"
-                                        }
-                                    ]
-                                })
+                          : path.includes("/comments")
+                            ? Response.json({ comments })
+                            : Response.json({
+                                  robots: [
+                                      {
+                                          id: "bot",
+                                          askedAt: "2026-01-01",
+                                          proposals: []
+                                      }
+                                  ],
+                                  documents: [
+                                      {
+                                          file: "Robot.assembly.json",
+                                          scene: "abc"
+                                      }
+                                  ]
+                              })
             );
         });
     });
@@ -389,69 +367,30 @@ describe("a hosted robot", () => {
         await expect(run("robots")).rejects.toThrow(/login/);
     });
 
-    it("gives what other teams did on a topic, and the topics without signing in", async () => {
-        const topics = (await run("proven")) as unknown as object[];
-        expect(topics).toContainEqual({
-            topic: "chain-tension",
-            title: "Tensioning chain"
-        });
-        expect(await run("assembly", "guide", "arm-drives")).toMatchObject({
-            proven: expect.arrayContaining(["chain-tension"]) as unknown
-        });
-        await expect(run("proven", "chains")).rejects.toThrow(/chain-tension/);
+    it("gives articles without signing in, on ways to build something and on one robot", async () => {
         expect(await run("articles")).toContainEqual(
-            expect.objectContaining({ article: "arm-pivot" })
+            expect.objectContaining({
+                article: "arm-pivot",
+                sections: expect.arrayContaining(["Taking up slack"]) as unknown
+            })
         );
         expect(await run("articles", "arm-pivot")).toMatchObject({
             url: `${APP}/aster/articles/arm-pivot`
         });
         await expect(run("articles", "chains")).rejects.toThrow(/arm-pivot/);
-        // The library robots' come with the plugin
-        const built = await run("proven", "chain-tension");
-        expect(built.teams).toMatch(/login/);
-        expect(built.methods).toContainEqual(
+        const { sections } = await run("articles", "citrus-2022");
+        expect(
+            (sections as { examples?: object[] }[]).flatMap(
+                ({ examples = [] }) => examples
+            )
+        ).toContainEqual(
             expect.objectContaining({
-                team: 1678,
-                readFromCadBy: "FRCDesignApp",
                 model: expect.stringContaining(
                     `${APP}/aster/citrus-2022?assembly=Intake.assembly.json&parts=Left+Chain`
                 ),
                 blueAlliance: "https://www.thebluealliance.com/team/1678/2022"
             })
         );
-
-        const { url } = await run("login");
-        connected.add(new URL(url as string).searchParams.get("key")!);
-        const { methods } = await run("proven", "chain-tension");
-        const ofLibrary = (built.methods as unknown[]).length;
-        expect((methods as unknown[]).slice(ofLibrary)).toEqual([
-            {
-                title: "Sliding idler",
-                works: "It can't tilt",
-                change: "Easier to reach",
-                team: 254,
-                robot: "Lockdown",
-                robotId: "old",
-                model: `${APP}/aster/old`,
-                season: 2024,
-                cad: "https://a.com",
-                blueAlliance: "https://www.thebluealliance.com/team/254/2024"
-            },
-            {
-                title: "Fixed spacing",
-                works: "64 links",
-                change: "It can't be moved",
-                team: 9999,
-                readFromCadBy: 254,
-                robot: "Lockdown",
-                robotId: "old",
-                assembly: "Arm Drive.assembly.json",
-                model: `${APP}/aster/old?assembly=Arm+Drive.assembly.json`,
-                season: 2024,
-                cad: "https://a.com",
-                blueAlliance: "https://www.thebluealliance.com/team/9999/2024"
-            }
-        ]);
     });
 
     it("gives its comments with their pictures, and takes answers", async () => {

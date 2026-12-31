@@ -41,8 +41,7 @@ import { deleteWithPrefix } from "./files";
 import {
     designCommenters,
     designCommentMessages,
-    designComments,
-    designMethods
+    designComments
 } from "./schema";
 import { newestNumber } from "./versions";
 
@@ -359,20 +358,6 @@ export async function relinkComments(
                     .where(eq(designCommentMessages.id, reply))
             );
         }
-    }
-    for (const { file, toFile } of renames) {
-        if (toFile === undefined) continue;
-        writes.push(
-            db
-                .update(designMethods)
-                .set({ file: toFile })
-                .where(
-                    and(
-                        eq(designMethods.designId, designId),
-                        eq(designMethods.file, file)
-                    )
-                )
-        );
     }
     const [first, ...rest] = writes;
     if (first) await db.batch([first, ...rest]);

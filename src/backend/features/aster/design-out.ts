@@ -1,7 +1,7 @@
 import type { Db } from "../../db/client";
 import { getTeamsById, shownTeam } from "../teams/store";
 import type { DesignOut } from "./contract";
-import { getRecords } from "./methods";
+import { getRecords } from "./records";
 import { openedProposal } from "./proposals";
 import { type DesignAccess, type DesignRow, toSummary } from "./store";
 import { findVersion } from "./versions";

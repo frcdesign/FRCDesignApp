@@ -28,7 +28,6 @@ import {
     RulerIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import type { TopicId } from "../../../../../skill/src/assembly/topics.ts";
 import type {
     CommentView,
     PlacedComment,
@@ -126,8 +125,6 @@ interface AssemblyViewerProps {
     versions?: VersionsShown;
     /** Whether it's held to the checks, which one that's played needn't be. @default true */
     isChecked?: boolean;
-    /** Links to how teams solved what a problem or guidance is about. */
-    renderMethods?: (topic: TopicId) => ReactNode;
     /** Where the app is, for links to its articles. @default this page's */
     appUrl?: string;
     /** Said above the assembly, such as that its file is broken. */
@@ -179,7 +176,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
 function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
-    const { renderMethods, appUrl, isChecked = true, pointedOut } = props;
+    const { appUrl, isChecked = true, pointedOut } = props;
     const { startingView, onView } = props;
     const { colors } = useMantineTheme();
     const isNarrow = useIsNarrow();
@@ -1048,7 +1045,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                         "consideration"
                                                 )}
                                                 guides={guides}
-                                                renderMethods={renderMethods}
                                                 appUrl={appUrl}
                                                 empty={m.assemblyViewerNoProblems()}
                                                 onShow={showFindings}
@@ -1073,7 +1069,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                 )}
                                                 off={off}
                                                 guides={guides}
-                                                renderMethods={renderMethods}
                                                 appUrl={appUrl}
                                                 empty={m.assemblyViewerNoGuidance()}
                                                 onShow={showFindings}

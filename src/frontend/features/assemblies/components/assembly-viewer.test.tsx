@@ -164,7 +164,6 @@ function show(
                 { file: "arm.assembly.json", name: "Arm" }
             ]}
             onOpen={onOpen}
-            renderMethods={(topic) => <p>Methods on {topic}</p>}
             comments={comments}
             isChecked={isChecked}
         />
@@ -224,7 +223,6 @@ it("lists what's a matter of judgment apart, with more about it", () => {
     fireEvent.click(rail("Guidance"));
     fireEvent.click(screen.getByText("Only a tight fit holds Plate in."));
     expect(screen.getByText("Holding bearings in")).toBeDefined();
-    screen.getByText("Methods on bearing-retention");
     expect(screen.getByText("0.25 in aluminum plate")).toBeDefined();
 });
 
@@ -248,8 +246,6 @@ it("quotes the article a finding is about, and links to the rest of it", () => {
             .closest("a")!
             .getAttribute("href")
     ).toBe("/aster/articles/arm-pivot#across");
-    // It takes their place
-    expect(screen.queryByText(/Methods on/)).toBeNull();
 });
 
 it("says why a team has a check of its own, and why it turned one of ours off", () => {

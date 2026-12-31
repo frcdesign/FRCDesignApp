@@ -6,7 +6,6 @@ import {
     Checkbox,
     Group,
     List,
-    SimpleGrid,
     Stack,
     Table,
     Text,
@@ -14,7 +13,7 @@ import {
 } from "@mantine/core";
 import { ChatCircleIcon, CubeIcon } from "@phosphor-icons/react";
 import { type ReactNode, useRef, useState } from "react";
-import { modelPath } from "@backend/features/aster/methods-contract";
+import { modelPath } from "@backend/features/aster/records-contract";
 import {
     type Article,
     type ArticleExample,
@@ -25,24 +24,18 @@ import {
 import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
 import {
     isArticleId,
-    methodOf,
     recordOf,
     summarizeArticle
 } from "../../../../../skill/src/assembly/read-article.ts";
-import {
-    TOPIC_IDS,
-    type TopicId
-} from "../../../../../skill/src/assembly/topics.ts";
 import { AppLink } from "../../../components/app-link";
 import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { useHasRoom } from "../../../lib/layout";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { ArticleText } from "../../assemblies/components/article-text";
-import { useNeedsIdentity } from "../../auth/access-level";
 import { robotOf } from "../article-groups";
 import { robotTeamLine, seasonLine } from "../record-values";
-import { useArticlesQuery, useMethodsQuery } from "../queries";
+import { useArticlesQuery } from "../queries";
 import { useArticleComments } from "../use-article-comments";
 import {
     ArticleComments,
@@ -51,7 +44,6 @@ import {
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
 import { ExampleModel } from "./example-model";
-import { MethodCard } from "./method-card";
 import styles from "./article-page.module.css";
 
 interface ArticlePageProps {
@@ -145,7 +137,6 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                     }
                 />
             ))}
-            {isTopic(topic) && <TeamMethods topic={topic} />}
             {links.length > 0 && (
                 <Stack gap="xs">
                     <Title order={3}>{m.asterArticleMore()}</Title>
@@ -244,10 +235,6 @@ function RobotLines(props: RobotLinesProps): ReactNode {
     );
 }
 
-function isTopic(id: string): id is TopicId {
-    return (TOPIC_IDS as string[]).includes(id);
-}
-
 interface SectionProps {
     section: ArticleSection;
     /** Only for whoever can. */
@@ -326,25 +313,16 @@ function Example(props: ExampleProps): ReactNode {
     const {
         title,
         text,
-        model,
+        model: shown,
         around,
         held,
         moves,
         links = []
     } = props.example;
     const [isHeldHidden, setIsHeldHidden] = useState(false);
-    const method = methodOf(props.example);
-    const shown = method
-        ? {
-              robot: method.robot.id,
-              file: method.file,
-              parts: method.parts,
-              view: method.view
-          }
-        : model;
     const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
     const all: ArticleLink[] = [
-        ...(cad ? [{ title: m.asterMethodOpenCad(), url: cad }] : []),
+        ...(cad ? [{ title: m.asterOpenCad(), url: cad }] : []),
         ...(thread ? [{ title: m.asterArticleThread(), url: thread }] : []),
         ...links
     ];
@@ -410,31 +388,6 @@ function Links(props: LinksProps): ReactNode {
                 </AppLink>
             ))}
         </Group>
-    );
-}
-
-interface TeamMethodsProps {
-    topic: TopicId;
-}
-
-/** What teams using Aster wrote about it, where there's any. */
-function TeamMethods(props: TeamMethodsProps): ReactNode {
-    const needsSignIn = useNeedsIdentity();
-    const { data } = useMethodsQuery(props.topic, !needsSignIn);
-    if (!data?.methods.length) return null;
-    return (
-        <Stack gap="md">
-            <Title order={3}>{m.asterArticleTeams()}</Title>
-            <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                {data.methods.map((method) => (
-                    <MethodCard
-                        key={method.id}
-                        method={method}
-                        canApprove={data.canApprove}
-                    />
-                ))}
-            </SimpleGrid>
-        </Stack>
     );
 }
 

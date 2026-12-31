@@ -7,7 +7,7 @@ import type {
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { AgentPresence } from "../push/contract";
 import type { FirstTeam } from "../teams/contract";
-import type { DesignRecord } from "./methods-contract";
+import type { DesignRecord } from "./records-contract";
 
 export const MAX_DESIGN_NAME_LENGTH = 80;
 export const MAX_TEAM_DESIGNS = 50;

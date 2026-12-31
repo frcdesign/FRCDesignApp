@@ -35,9 +35,19 @@
                 {
                     "title": "FRC 1678, 2023: a gearbox and chain on each side",
                     "text": "Each side has one Falcon 500, a planetary, a pair of gears and a #35 chain from 12 teeth to 54. A hex shaft ties the sides together.",
-                    "method": {
+                    "model": {
                         "robot": "citrus-2023",
-                        "id": "arm-driven-at-both-sides-on"
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Base/Right Motor",
+                            "Base/Left Motor",
+                            "Base/Right 30t Gear",
+                            "Base/Left 30t Gear",
+                            "Base/Left 64t Gear",
+                            "Base/Right 64t Gear",
+                            "Outer Stage/Left 54t Sprocket",
+                            "Outer Stage/Right 54t Sprocket"
+                        ]
                     },
                     "around": [
                         "Base/Cross Shaft",
@@ -205,9 +215,16 @@
                 {
                     "title": "FRC 1678, 2023: the wrist's motor, 19 in back",
                     "text": "The wrist's motor is at the bottom end of the arm's innermost tubes, with a chain out to the wrist.",
-                    "method": {
+                    "model": {
                         "robot": "citrus-2023",
-                        "id": "wrist-motor-at-the-far-end"
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Inner Stage/Wrist Motor",
+                            "Inner Stage/10t Pinion",
+                            "Inner Stage/72t Gear 2",
+                            "Inner Stage/24t Sprocket",
+                            "Wrist/48t Sprocket"
+                        ]
                     }
                 }
             ]
@@ -268,9 +285,17 @@
                 {
                     "title": "FRC 1678, 2023: spaced for 72 links",
                     "text": "The arm's last chain has no tensioner. Its shafts are 6.854 in apart, which fits 72 links exactly.",
-                    "method": {
+                    "model": {
                         "robot": "citrus-2023",
-                        "id": "arm-chain-with-no-tensioner-spaced"
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Left Arm Chain",
+                            "Right Arm Chain",
+                            "Base/Right 12t Sprocket",
+                            "Base/Left 12t Sprocket",
+                            "Outer Stage/Left 54t Sprocket",
+                            "Outer Stage/Right 54t Sprocket"
+                        ]
                     },
                     "around": [
                         "Base/Left Output Shaft",
@@ -280,9 +305,16 @@
                 {
                     "title": "FRC 1678, 2023: two bearings as an idler",
                     "text": "Two flanged bearings on one standoff press on the wrist's long chain, and slide along slots in both plates.",
-                    "method": {
+                    "model": {
                         "robot": "citrus-2023",
-                        "id": "two-flanged-bearings-as-an-idler"
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Inner Stage/Round Bearing",
+                            "Inner Stage/Round Bearing 2",
+                            "Inner Stage/Idler Standoff",
+                            "Inner Stage/Idler Spacer",
+                            "Wrist Chain"
+                        ]
                     }
                 },
                 {

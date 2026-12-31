@@ -108,7 +108,7 @@ Each holds all that's part of it:
 - **A long list goes in `folders`**, one for each shaft with all that's on it, then each drive, the frame, guards and electronics.
 
 Ask whether the team numbers its parts. If it does, follow that. If not, offer it: two digits for the mechanism and two for the part,
-so 0201 is the arm's first. `proven organizing` shows how a team that played on Einstein did both.
+so 0201 is the arm's first. `articles citrus-2023` shows how one team did both.
 
 Settle this with the person while the robot is still blocks. It's how the work gets shared out, too.
 
@@ -494,8 +494,7 @@ One with an `article`, such as `arm-pivot#across`, is only the measured part. Re
 and give the person the ways there with what each costs. It takes the place of the `guide`.
 
 One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
-`assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its
-`proven` names topics to look up with `proven <topic>`, for how other teams did it. A team's own check has its
+`assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. A team's own check has its
 guide in the answer's `guides`, by its name, starting with why the team has it.
 
 A big robot can have hundreds. The answer holds some of each kind, and `notShown` counts the rest by `check`. `--on "Arm/Left Plate"`
