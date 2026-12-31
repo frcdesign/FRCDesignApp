@@ -1200,7 +1200,8 @@
       "choices": {
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
-        "lPlate": "LOWERING_KIT"
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
       },
       "at": [
         -13,
@@ -1223,7 +1224,8 @@
       "choices": {
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
-        "lPlate": "LOWERING_KIT"
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
       },
       "at": [
         13,
@@ -1236,7 +1238,8 @@
       "choices": {
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
-        "lPlate": "LOWERING_KIT"
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
       },
       "at": [
         -13,
@@ -1259,7 +1262,8 @@
       "choices": {
         "driveMotor": "KRAKEN_X60",
         "steerMotor": "KRAKEN_X60",
-        "lPlate": "LOWERING_KIT"
+        "lPlate": "LOWERING_KIT",
+        "wheelAngle": "45 deg"
       },
       "at": [
         13,

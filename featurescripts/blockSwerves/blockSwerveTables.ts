@@ -19,6 +19,7 @@ import { ThriftySwerveMotor, thriftySwerve } from "./lib/thriftySwerve.ts";
 import { ThriftySwerveNarrowSide, thriftySwerveNarrow } from "./lib/thriftySwerveNarrow.ts";
 import { WcpX2Configuration, WcpX2EncoderOrientation, WcpX2Mount, wcpX2 } from "./lib/wcpX2.ts";
 import { WcpX2sMounting, WcpX2sStyle, wcpX2s } from "./lib/wcpX2s.ts";
+import { WHEEL_ANGLE_BOUNDS } from "./lib/wheelAngle.ts";
 
 export const STUDIOS = {
     sdsMk4i,
@@ -36,6 +37,7 @@ export const STUDIOS = {
 
 export const CONTENTS = [
     ...SDS_CONTENTS,
+    WHEEL_ANGLE_BOUNDS,
     SdsMk4nType,
     SdsMk5DriveMotor,
     SdsMk5iSteerMotor,

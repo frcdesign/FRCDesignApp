@@ -149,6 +149,10 @@ where the block ones do, with the same mounting holes and connectors, but for th
 its own. A Kraken's `wiring` is a Powerpole board or ring terminals: ask which the team uses. An MK5n takes about
 10 seconds to build, and an MK4i about 35.
 
+**Leave a swerve's `wheelAngle` at 45 deg.** With a module at each corner of the frame, its wheels then point round the robot's
+center, so it could turn in place. The angle is from the module's own X, so it needs no change for a turned module or its other side.
+Set it on a module, such as `"wheelAngle": "90 deg"`, only to show the robot driving another way. The detailed modules build at 0, 45 and 90, but not at every angle between: use the block one there.
+
 `blockElevatorBlocks/` has WCP's elevator blocks the same way, for laying out an elevator; `elevatorBlocks/` has them in
 full detail.
 

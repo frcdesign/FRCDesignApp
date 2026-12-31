@@ -47,6 +47,7 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
+    Wheel angle
 
 MK5n
 ====
@@ -96,3 +97,4 @@ Dialog
         | Below frame custom
         | None
     Custom L plate spacing
+    Wheel angle

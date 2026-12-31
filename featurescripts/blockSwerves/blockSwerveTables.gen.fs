@@ -25,6 +25,9 @@ export enum SdsLPlate
 /** From an SDS module's plate to its L plate: a 2 in. tube, by default. */
 export const SDS_L_PLATE_SPACING_BOUNDS = { (inch) : [0, 2, 100], (millimeter) : 50 } as LengthBoundSpec;
 
+/** From the module's X to the way its wheel rolls. At each of a robot's corners, the default is round its center. */
+export const WHEEL_ANGLE_BOUNDS = { (degree) : [-180, 45, 180] } as AngleBoundSpec;
+
 export enum SdsMk4nType
 {
     annotation { "Name" : "A" }

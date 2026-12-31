@@ -2,6 +2,7 @@ FeatureScript 2960;
 import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "blockSwerves/blockSwerveTables.gen.fs", version : "");
+import(path : "blockSwerves/turnWheel.fs", version : "");
 import(path : "blockSwerves/wcpShapes.fs", version : "");
 
 /**
@@ -120,7 +121,7 @@ const GUSSET_OUTLINE = [
     ];
 
 // The swerve under it: its wheel, in a fork turned with the module
-const AXLE_DIRECTION = vector(0.6973, -0.7168);
+const AXLE_DIRECTION = vector(1, -1) / sqrt(2);
 const AXLE_HEIGHT = -1.75 * inch;
 const WHEEL_DIAMETER = 4 * inch;
 const WHEEL_WIDTH = 2.125 * inch;
@@ -170,6 +171,7 @@ const X2_RIGHT_ENCODER_PLATE = [
  *      @field driveMotor {BlockMotorType}
  *      @field steerMotor {BlockMotorType}
  *      @field encoderOrientation {WcpX2EncoderOrientation} : The X2's is diagonal.
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildWcpX2(context is Context, id is Id, definition is map)
@@ -216,7 +218,7 @@ export function buildWcpX2(context is Context, id is Id, definition is map)
     }
 
     // 3. Its swerve and motors
-    buildSwerve(context, id + "swerve", frame);
+    buildSwerve(context, id + "swerve", frame, definition.wheelAngle);
     for (var name, motorType in { "drive" : definition.driveMotor, "steer" : definition.steerMotor })
     {
         addMotor(context, id + name, frame, mergeMaps(layout[name], {
@@ -550,7 +552,7 @@ function buildSupport(context is Context, id is Id, frame is map, offset is Valu
     return holesThrough(frame, screws, bottom + SUPPORT_HEAD_DEPTH, top);
 }
 
-function buildSwerve(context is Context, id is Id, frame is map)
+function buildSwerve(context is Context, id is Id, frame is map, angle is ValueWithUnits)
 {
     for (var i, side in [1, -1])
     {
@@ -574,6 +576,7 @@ function buildSwerve(context is Context, id is Id, frame is map)
         {
             skCircle(sketch, "wheel", { "center" : vector(0 * inch, AXLE_HEIGHT), "radius" : WHEEL_DIAMETER / 2 });
         });
+    turnWheel(context, id + "turn", solidsOf(id), axlePlane(frame, CENTER, AXLE_DIRECTION, 0 * inch).origin, angle - 45 * degree);
 }
 
 // An outline turned about the module's center

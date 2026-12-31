@@ -33,7 +33,6 @@ const STEER_MOUNT_TOP = 2.3774 * inch;
 const LEG_TOP = 1.0813 * inch;
 const WHEEL = {
         "center" : vector(-1.7677, 1.7324, -1.0813) * inch,
-        "axis" : vector(sqrt(0.5), sqrt(0.5)),
         "diameter" : 3 * inch,
         "width" : 1.25 * inch,
         "legInset" : 0.625 * inch,
@@ -87,6 +86,7 @@ const MOTORS = {
  *      @field driveMotor {RevMaxSwerveDriveMotor}
  *      @field assemblyDirection {RevMaxSwerveDirection}
  *      @field motorControllerBracket {boolean}
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildRevMaxSwerve(context is Context, id is Id, definition is map) returns Query
@@ -151,7 +151,7 @@ export function buildRevMaxSwerve(context is Context, id is Id, definition is ma
     placeMotor(context, id + "driveMotor", side, MOTORS[definition.driveMotor], DRIVE_CENTER, driveMount);
 
     // 4. The wheel
-    buildWheel(context, id + "wheel", side, WHEEL);
+    buildWheel(context, id + "wheel", side, mergeMaps(WHEEL, { "angle" : definition.wheelAngle }));
 
     var holeGroups = [{
             "holes" : concatenateArrays([holesThrough(side, armHoles, 0 * inch, BOTTOM_PLATE_TOP), holesThrough(side, armHoles, TOP_PLATE_BOTTOM, TOP_PLATE_TOP)]),

@@ -33,7 +33,10 @@ export function stepFile(model: GeometryModel): Uint8Array {
         // Every part is a file's worth of entities, numbered on from the last's
         const styled = [...entities, ...styles(model, body, entities)].map((entity) => named(entity, body));
         const base = data.length;
-        data.push(...(base ? styled.map((entity) => entity.replace(/'(?:[^']|'')*'|#(\d+)/g, (match, id?: string) => (id === undefined ? match : `#${Number(id) + base}`))) : styled));
+        // One at a time, as a detailed part has more than one call can take
+        for (const entity of styled) {
+            data.push(base ? entity.replace(/'(?:[^']|'')*'|#(\d+)/g, (match, id?: string) => (id === undefined ? match : `#${Number(id) + base}`)) : entity);
+        }
     }
     return new TextEncoder().encode(`${header}DATA;\n${data.join("\n")}\nENDSEC;\nEND-ISO-10303-21;\n`);
 }
