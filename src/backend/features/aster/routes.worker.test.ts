@@ -2144,7 +2144,6 @@ describe("an example", () => {
             {
                 id: "reefscape",
                 name: "Reefscape robot",
-                isMadeUp: true,
                 manifest
             },
             {
@@ -2166,7 +2165,6 @@ describe("an example", () => {
             await get("/designs/reefscape")
         ).json();
         expect(design.documents).toEqual(manifest.documents);
-        expect(design.isMadeUp).toBe(true);
         expect(design.manage).toBeUndefined();
         const deleted = await as("admin").request(
             "/api/designs/reefscape",
