@@ -1,10 +1,19 @@
 /** How far one part goes into another. */
 import type { Mesh } from "./geometry.ts";
-import { dot, inverse, norm, pointFrom, sub, type Vec3 } from "./frames.ts";
+import {
+    dot,
+    type Frame,
+    inverse,
+    norm,
+    sub,
+    type Vec3,
+    within,
+    WORLD
+} from "./frames.ts";
 import { holds, LEAF, type Placed, type Tree, treeOf } from "./overlap.ts";
 
 /** About how many of a part's points are tried, as this only has to be near. */
-const TRIED = 400;
+const TRIED = 200;
 /** Where they are on each triangle: its corners, its sides' middles and its own. */
 const SPOTS = [
     [1, 0, 0],
@@ -23,46 +32,62 @@ export function depthOf(a: Placed, b: Placed): number {
 
 function depthIn(a: Placed, b: Placed): number {
     const tree = treeOf(b.mesh);
-    const back = inverse(b.at);
-    const { triangles } = a.mesh;
-    const own = new Float64Array(triangles.length);
-    for (let i = 0; i < triangles.length; i += 3) {
-        const at = pointFrom(a.at, [
-            triangles[i],
-            triangles[i + 1],
-            triangles[i + 2]
-        ]);
-        own.set(pointFrom(back, at), i);
-    }
-    const spots: Vec3[] = [];
-    for (let i = 0; i < own.length; i += 9) {
-        for (const [one, two, three] of SPOTS) {
-            const spot = [0, 1, 2].map(
-                (k) =>
-                    own[i + k] * one +
-                    own[i + 3 + k] * two +
-                    own[i + 6 + k] * three
-            ) as Vec3;
-            if (away(tree.boxes, 0, spot) === 0) spots.push(spot);
-        }
-    }
-    let deepest = 0;
+    const at = within(inverse(b.at), a.at);
+    const spots = spotsIn(a.mesh, at, tree);
     const step = Math.max(1, spots.length / TRIED);
+    let deepest = 0;
     for (let i = 0; i < spots.length; i += step) {
         const spot = spots[Math.floor(i)];
-        const depth = toSurface(b.mesh, tree, spot);
-        if (depth <= deepest) continue;
-        if (holds(b, pointFrom(b.at, spot))) deepest = depth;
+        if (!holds({ mesh: b.mesh, at: WORLD }, spot)) continue;
+        deepest = Math.max(deepest, toSurface(b.mesh, tree, spot, deepest));
     }
     return deepest;
 }
 
-/** How far a point is from the nearest of a part's triangles, in its own axes. */
-function toSurface({ triangles }: Mesh, tree: Tree, point: Vec3): number {
-    const { order, boxes } = tree;
+/** Points on a part that are in the box around another, in the other's axes. */
+function spotsIn({ triangles: t }: Mesh, at: Frame, { boxes }: Tree): Vec3[] {
+    const { origin, x, y, z } = at;
+    const own = new Float64Array(9);
+    const spots: Vec3[] = [];
+    for (let i = 0; i < t.length; i += 9) {
+        for (let n = 0; n < 9; n++) {
+            const [corner, k] = [i + n - (n % 3), n % 3];
+            own[n] =
+                origin[k] +
+                t[corner] * x[k] +
+                t[corner + 1] * y[k] +
+                t[corner + 2] * z[k];
+        }
+        const isApart = [0, 1, 2].some((k) => {
+            const [one, two, three] = [own[k], own[k + 3], own[k + 6]];
+            return (
+                Math.min(one, two, three) > boxes[k] + boxes[k + 3] ||
+                Math.max(one, two, three) < boxes[k] - boxes[k + 3]
+            );
+        });
+        if (isApart) continue;
+        for (const [one, two, three] of SPOTS) {
+            const spot: Vec3 = [
+                own[0] * one + own[3] * two + own[6] * three,
+                own[1] * one + own[4] * two + own[7] * three,
+                own[2] * one + own[5] * two + own[8] * three
+            ];
+            if (away(boxes, 0, spot) === 0) spots.push(spot);
+        }
+    }
+    return spots;
+}
+
+/** How far a point is from the nearest of a part's triangles, in its own axes. Any answer up to `enough` only means no more than that. */
+function toSurface(
+    { triangles }: Mesh,
+    { order, boxes }: Tree,
+    point: Vec3,
+    enough: number
+): number {
     let least = Infinity;
     const visit = (box: number, from: number, to: number): void => {
-        if (away(boxes, box, point) >= least) return;
+        if (least <= enough || away(boxes, box, point) >= least) return;
         if (to - from <= LEAF) {
             for (let i = from; i < to; i++) {
                 const found = toTriangle(triangles, order[i] * 9, point);
@@ -86,13 +111,13 @@ function toSurface({ triangles }: Mesh, tree: Tree, point: Vec3): number {
 
 /** How far a point is from a box, and 0 inside it. */
 function away(boxes: Float64Array, box: number, point: Vec3): number {
-    const off = point.map((value, k) =>
-        Math.max(
-            0,
-            Math.abs(value - boxes[box * 6 + k]) - boxes[box * 6 + k + 3]
-        )
-    );
-    return Math.hypot(off[0], off[1], off[2]);
+    let sum = 0;
+    for (let k = 0; k < 3; k++) {
+        const at = box * 6 + k;
+        const off = Math.abs(point[k] - boxes[at]) - boxes[at + 3];
+        if (off > 0) sum += off * off;
+    }
+    return Math.sqrt(sum);
 }
 
 function toTriangle(t: Float64Array, at: number, point: Vec3): number {

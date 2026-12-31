@@ -16,13 +16,19 @@ const REACH = 7;
 /** Fewer than this line up with something by chance. */
 const FEWEST = 3;
 
+/** A part with more holes than this has a grid of them. */
+const MOST = 24;
+
 /** How far a part would have to move for its holes to meet another's, where most of them would and too few do now. */
 export function missedHoles(
     world: World,
     worlds: readonly World[]
 ): { from: World; by: number } | undefined {
     const own = acrossFrom(world);
-    if (own.length < FEWEST) return undefined;
+    if (own.length < FEWEST || own.length > MOST) return undefined;
+    const wanted = Math.max(FEWEST, Math.ceil(own.length * 0.75));
+    // Where enough of them meet, at least one of these does
+    const some = own.slice(0, own.length - wanted + 1);
     const [least, most] = world.box;
     const around = {
         box: [
@@ -41,20 +47,18 @@ export function missedHoles(
             own.filter((hole) =>
                 others.some((other) => isInLine(hole, other, shift))
             ).length;
-        const wanted = Math.max(FEWEST, own.length * 0.75);
         if (metBy([0, 0, 0]) >= wanted) continue;
         const shifts: Vec3[] = [];
-        for (const hole of own) {
-            for (const other of others) {
-                const shift = between(hole, other);
-                if (!shift) continue;
-                const by = norm(shift);
-                if (by > FARTHEST || by < NEAREST) continue;
-                if (shifts.some((known) => norm(sub(known, shift)) < IN_LINE)) {
-                    continue;
-                }
-                if (metBy(shift) >= wanted) shifts.push(shift);
+        for (const [hole, other] of pairsOf(some, others)) {
+            const shift = between(hole, other);
+            if (!shift) continue;
+            const by = norm(shift);
+            if (by > FARTHEST || by < NEAREST) continue;
+            if (shifts.some((known) => norm(sub(known, shift)) < IN_LINE)) {
+                continue;
             }
+            if (metBy(shift) >= wanted) shifts.push(shift);
+            if (shifts.length > 1) break;
         }
         // A tube's grid of holes fits in many places, so it doesn't say which
         if (shifts.length !== 1) continue;
@@ -64,8 +68,20 @@ export function missedHoles(
     return best;
 }
 
+function pairsOf<T>(some: readonly T[], others: readonly T[]): [T, T][] {
+    return some.flatMap((one) => others.map((other): [T, T] => [one, other]));
+}
+
+const across = new WeakMap<World, Round[]>();
+
 /** One hole for each axis, as a tube has two walls. */
-function acrossFrom({ holes }: World): Round[] {
+function acrossFrom(world: World): Round[] {
+    const known = across.get(world) ?? eachAxis(world);
+    across.set(world, known);
+    return known;
+}
+
+function eachAxis({ holes }: World): Round[] {
     const found: Round[] = [];
     for (const hole of holes) {
         if (hole.radius > MOST_RADIUS) continue;
