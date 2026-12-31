@@ -27,7 +27,8 @@ const VENDORS: Record<string, { name: string; vendor?: string }> = {
     GENERIC: { name: "Generic" },
     REV: { name: "REV", vendor: "REV Robotics" },
     WCP: { name: "WCP", vendor: "West Coast Products" },
-    THRIFTYBOT: { name: "ThriftyBot", vendor: "The Thrifty Bot" }
+    THRIFTYBOT: { name: "ThriftyBot", vendor: "The Thrifty Bot" },
+    MCMASTER: { name: "McMaster-Carr", vendor: "McMaster-Carr" }
 };
 
 const enumOf = (name: string, names: Record<string, string>): Enum => new Enum(name, Object.keys(names), names);
@@ -46,7 +47,9 @@ interface Thread {
 export const THREADS: Record<string, Thread> = {
     NO_10_32: { name: "#10-32", threadsPerInch: 32, major: 0.19, minor: 0.1528, tapDrill: 0.159 },
     QUARTER_20: { name: "1/4-20", threadsPerInch: 20, major: 0.25, minor: 0.1894, tapDrill: 0.201 },
-    QUARTER_28: { name: "1/4-28", threadsPerInch: 28, major: 0.25, minor: 0.2074, tapDrill: 0.213 }
+    QUARTER_28: { name: "1/4-28", threadsPerInch: 28, major: 0.25, minor: 0.2074, tapDrill: 0.213 },
+    NO_4_40: { name: "#4-40", threadsPerInch: 40, major: 0.112, minor: 0.0814, tapDrill: 0.089 },
+    NO_8_32: { name: "#8-32", threadsPerInch: 32, major: 0.164, minor: 0.1259, tapDrill: 0.136 }
 };
 export const HardwareThread = enumOf("HardwareThread", Object.fromEntries(Object.entries(THREADS).map(([id, { name }]) => [id, name])));
 export const ThreadDirection = enumOf("ThreadDirection", { RIGHT: "Right-hand", LEFT: "Left-hand" });
@@ -141,12 +144,13 @@ export interface Part {
 }
 
 const lengthId = (length: number): string => `IN_${pyFormatG(length).replaceAll(".", "_")}`;
-/** e.g. 1/2 in, or 1-1/4 in */
+/** e.g. 1/2 in, 1-1/4 in, or 0.31 in */
 function lengthName(length: number): string {
     const whole = Math.floor(length);
     const part = length - whole;
     if (part === 0) return `${whole} in`;
-    const denominator = [2, 4, 8].find((each) => Number.isInteger(part * each))!;
+    const denominator = [2, 4, 8].find((each) => Number.isInteger(part * each));
+    if (denominator === undefined) return `${length} in`;
     const fraction = `${part * denominator}/${denominator} in`;
     return whole ? `${whole}-${fraction}` : fraction;
 }
@@ -288,11 +292,46 @@ export const InsertType = enumOf("InsertType", {
     RIVET_NUT: "Rivet nut"
 });
 
+/** McMaster-Carr's straight heat set inserts, from FRCDesignLib's CAD of them: a lead-in below two knurled bands. */
+const mcmasterInserts = (thread: string, leadIn: number, knurl: number, sizes: [length: number, partNumber: string][]): Part[] =>
+    sizes.map(([length, partNumber]) => {
+        const { name, tapDrill } = THREADS[thread]!;
+        const neck = leadIn - length / 9;
+        const down = (ninths: number): number => (-ninths * length) / 9;
+        return {
+            key: ["MCMASTER", "HEAT_SET", thread, lengthId(length)],
+            name: `${name} x ${lengthName(length)} Heat Set Insert`,
+            partNumber,
+            thread,
+            shape: {
+                outlines: [
+                    [
+                        [tapDrill, 0],
+                        [knurl, 0],
+                        [knurl, down(3)],
+                        [neck, down(3)],
+                        [neck, down(4)],
+                        [knurl, down(4)],
+                        [knurl, down(7)],
+                        [neck, down(7)],
+                        [neck, down(8)],
+                        [leadIn, down(8)],
+                        [leadIn, -length],
+                        [tapDrill, -length]
+                    ]
+                ],
+                internalThread: { bottom: -length, length },
+                bottom: -length
+            },
+            finish: BRASS
+        };
+    });
+
 // Knurls are plain cylinders, their diameter over the knurl
 export const INSERT_PARTS: Part[] = [
     {
         // WCP-0297.step: two knurled bands and two barbs, flush with the part it's set in
-        key: ["WCP", "HEAT_SET", "NO_10_32"],
+        key: ["WCP", "HEAT_SET", "NO_10_32", "IN_0_375"],
         name: "#10-32 x 3/8 in Heat Set Insert",
         partNumber: "WCP-0297",
         thread: "NO_10_32",
@@ -327,7 +366,7 @@ export const INSERT_PARTS: Part[] = [
     },
     {
         // WCP-0470.step
-        key: ["WCP", "EXPAND_FRONT", "NO_10_32"],
+        key: ["WCP", "EXPAND_FRONT", "NO_10_32", "IN_0_375"],
         name: "#10-32 x 3/8 in Front Side Screw to Expand Insert",
         partNumber: "WCP-0470",
         thread: "NO_10_32",
@@ -355,7 +394,7 @@ export const INSERT_PARTS: Part[] = [
     },
     {
         // WCP-0469.step, whose slot stops short of both ends
-        key: ["WCP", "EXPAND_BACK", "NO_10_32"],
+        key: ["WCP", "EXPAND_BACK", "NO_10_32", "IN_0_375"],
         name: "#10-32 x 3/8 in Back Side Screw to Expand Insert",
         partNumber: "WCP-0469",
         thread: "NO_10_32",
@@ -385,7 +424,7 @@ export const INSERT_PARTS: Part[] = [
     },
     {
         // TTB-0074.step
-        key: ["THRIFTYBOT", "EXPAND_FRONT", "NO_10_32"],
+        key: ["THRIFTYBOT", "EXPAND_FRONT", "NO_10_32", "IN_0_375"],
         name: "#10-32 x 3/8 in Front Side Screw to Expand Insert",
         partNumber: "TTB-0074",
         thread: "NO_10_32",
@@ -417,7 +456,7 @@ export const INSERT_PARTS: Part[] = [
     },
     {
         // WCP-0305.step, as sold, before it's set
-        key: ["WCP", "RIVET_NUT", "NO_10_32"],
+        key: ["WCP", "RIVET_NUT", "NO_10_32", "IN_0_61"],
         name: "#10-32 Rivet Nut (0.020 to 0.165 in grip)",
         partNumber: "WCP-0305",
         thread: "NO_10_32",
@@ -444,7 +483,7 @@ export const INSERT_PARTS: Part[] = [
     },
     {
         // WCP-0306.step
-        key: ["WCP", "RIVET_NUT", "QUARTER_20"],
+        key: ["WCP", "RIVET_NUT", "QUARTER_20", "IN_0_61"],
         name: "1/4-20 Rivet Nut (0.020 to 0.165 in grip)",
         partNumber: "WCP-0306",
         thread: "QUARTER_20",
@@ -468,8 +507,14 @@ export const INSERT_PARTS: Part[] = [
             bottom: -0.58
         },
         finish: ZINC_STEEL
-    }
+    },
+    ...mcmasterInserts("NO_4_40", 0.154, 0.186, [[0.135, "94459A250"], [0.17, "94459A260"], [0.226, "94459A270"]]),
+    ...mcmasterInserts("NO_8_32", 0.218, 0.249, [[0.185, "94459A310"], [0.25, "94459A320"], [0.321, "94459A330"]]),
+    ...mcmasterInserts("NO_10_32", 0.249, 0.28, [[0.25, "94459A340"], [0.31, "94459A350"], [0.375, "94459A360"]]),
+    ...mcmasterInserts("QUARTER_20", 0.312, 0.342, [[0.312, "94459A370"], [0.375, "94459A380"], [0.5, "94459A390"]])
 ];
+const INSERT_LENGTHS = [...new Set(INSERT_PARTS.map(({ key }) => key[3]!))].map((id) => Number(id.slice(3).replace("_", "."))).sort((a, b) => a - b);
+export const InsertLength = enumOf("InsertLength", Object.fromEntries(INSERT_LENGTHS.map((length) => [lengthId(length), lengthName(length)])));
 
 // Tube nuts
 
@@ -804,7 +849,8 @@ export class Record_ {
     }
 
     get url(): string | undefined {
-        return productPage(this.part.key[0]!, this.part.partNumber);
+        const { key, partNumber } = this.part;
+        return key[0] === "MCMASTER" ? `https://www.mcmaster.com/${partNumber}/` : productPage(key[0]!, partNumber);
     }
 
     manifest(): Record<string, unknown> {
@@ -922,10 +968,10 @@ export const KINDS = {
         name: "insert",
         feature: "hardwareInsert",
         table: "INSERTS",
-        describes: "The threaded inserts, by vendor, type, and thread.",
+        describes: "The threaded inserts, by vendor, type, thread, and length.",
         tab: "Threaded Insert",
-        inputs: [VENDOR_INPUT, ["type", "Type", InsertType, "insertType"], THREAD_INPUT],
-        defaults: ["WCP", "HEAT_SET", "NO_10_32"],
+        inputs: [VENDOR_INPUT, ["type", "Type", InsertType, "insertType"], THREAD_INPUT, ["length", "Length", InsertLength]],
+        defaults: ["WCP", "HEAT_SET", "NO_10_32", "IN_0_375"],
         parts: INSERT_PARTS,
         connectors: { topMateConnector: "topMateConnector", bottomMateConnector: "bottomMateConnector" }
     }),
@@ -1033,6 +1079,7 @@ export const CONTENTS = [
     ShaftEndScrewType,
     ShaftEndScrewLength,
     InsertType,
+    InsertLength,
     TubeDiameter,
     new Code(
         "/** Each thread, as the fasteners' sizes give theirs. */\nexport const HARDWARE_THREADS = {\n" +

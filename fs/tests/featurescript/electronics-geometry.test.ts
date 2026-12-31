@@ -68,8 +68,8 @@ const MEASURED: Record<string, Measured> = {
     // Limelight-3.step and Limelight-3G.step, and their drawings
     limelight3: { low: [-40.3, -24.6, 0], high: [40.9, 24.5, 29.46], diameter: 5.105, holes: corners(36, 20) },
     limelight3G: { low: [-40.05, -24.15, 0], high: [40.65, 24.05, 29.46], diameter: 5.105, holes: corners(36, 20) },
-    // CTRE's guide gives its size. Its holes are scaled off its pictures.
-    voltageRegulatorModule: { low: [-28.194, -25.781, 0], high: [28.194, 25.781, 19.91], diameter: 4.4, holes: corners(22.86, 20.32), height: 10 },
+    // CTRE's guide gives its size. Its holes are FRCDesignLib's.
+    voltageRegulatorModule: { low: [-28.194, -25.781, 0], high: [28.194, 25.781, 19.91], diameter: 3.81, holes: corners(23.876, 21.463), height: 10 },
     // SYSTEMCORE_SIMPLIFIED_STEP.step
     systemCore: { low: [-67.75, -35.75, 0], high: [67.75, 35.75, 28.62], diameter: 4.5, holes: corners(64, 32) },
     // REV-11-1850.STEP. Its levers' edges are drawn straight, so they stop 0.4 mm short of its bowed ones.
@@ -83,6 +83,9 @@ const MEASURED: Record<string, Measured> = {
     // bussmann-series-180.pdf, its trip button above the 1.44 in it gives for its cover
     mainBreaker: { low: [-24.13, -36.71, 0], high: [24.13, 36.71, 41.5], diameter: 6.86, holes: [[-13.34, 28.32], [13.34, -28.32]] },
     // Citrus Circuits' CAD, with its levers
+    // SR-CAN-DIRECT-02.step and SR-CAN-INJECT-02.step, turned end for end
+    cannectDirect: { low: [-35.25, -16.25, 0], high: [35.25, 16.25, 18.9], diameter: 5.08, holes: corners(25.4, 12.7) },
+    cannectInject: { low: [-18.25, -16.25, 0], high: [18.25, 16.25, 18.9], diameter: 5.08, holes: [[0, -12.7], [0, 12.7]] },
     terminalBlock: { low: [-34, -18.55, -1.9], high: [34, 18.55, 18.87], diameter: 3.5, holes: corners(30.5, 14.5), height: 0.8 },
     // VH-109-DR.pdf, with its power connector
     radio: { low: [-57.57, -27, 0], high: [59.67, 27, 30] },
@@ -199,7 +202,13 @@ const MEASURED: Record<string, Measured> = {
     },
     // REV-31-1462.pdf
     magneticLimitSwitch: { low: [-20.75, -7.5, 0], high: [20.75, 7.5, 17.02], diameter: 3.4, holes: [[-16, 0], [16, 0]] },
-    limitSwitchMagnet: { low: [-11.3, -4.55, 0], high: [11.3, 4.55, 6.15], diameter: 3.4, holes: [[-8, 0], [8, 0]], height: 1 }
+    limitSwitchMagnet: { low: [-11.3, -4.55, 0], high: [11.3, 4.55, 6.15], diameter: 3.4, holes: [[-8, 0], [8, 0]], height: 1 },
+    // Their sizes in WCP's store
+    encoderMagnetLong: { low: [-3.175, -3.175, 0], high: [3.175, 3.175, 12.7] },
+    encoderMagnetFlat: { low: [-3, -3, 0], high: [3, 3, 2.5] },
+    encoderMagnetRing: { low: [-6.35, -6.35, 0], high: [6.35, 6.35, 5] },
+    // FRCDesignLib's CAD
+    usbCamera38: { low: [-19, -19, -4.5], high: [19, 19, 19.1], diameter: 2.8, holes: corners(14, 14), height: 0.8 }
 };
 
 it("measures every device", () => {

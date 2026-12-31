@@ -10,10 +10,11 @@ import { ConfiguredStudio, Input, Option, readLocations } from "../../fs/src/cli
 import { Decal } from "../../fs/src/cli/decal-art.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
-import { Enum } from "../../fs/src/cli/tables.ts";
+import { Enum, string } from "../../fs/src/cli/tables.ts";
 import { jsonDumps } from "../../fs/src/util/text.ts";
 import { MaxPlanetaryStages } from "../blockPlanetaries/blockPlanetaryTables.ts";
 import { motorInputs, motorsOnCircle } from "../motors/lib/motorInputs.ts";
+import { MAX_90 } from "./lib/max90Art.ts";
 import { CARTRIDGES } from "./lib/maxPlanetaryArt.ts";
 
 const RATIOS = Object.keys(CARTRIDGES).map((name) => ({ id: `RATIO_${name.split(":")[0]!}`, name, ratio: Number(name.split(":")[0]) }));
@@ -48,17 +49,22 @@ export const STUDIOS = {
         ],
         tab: "MAXPlanetary",
         mateConnector: "mateConnector"
-    })
+    }),
+    max90Gearbox: new ConfiguredStudio({ name: "max90Gearbox", feature: "max90Gearbox", inputs: [], mateConnector: "mateConnector" })
 };
 
 const LABELS = RATIOS.map(({ id, name, ratio }) => ({ id, ratio, image: `maxPlanetary${ratio}.png`, decal: new Decal(CARTRIDGES[name]!) }));
+
+const MAX_90_DECAL = new Decal(MAX_90);
+const MAX_90_PAGE = "https://www.revrobotics.com/rev-21-2120/";
 
 export const CONTENTS = [
     MaxCartridge,
     new Code(
         "/** Each cartridge's reduction, and its label's size and middle, from the middle of its side. */\n" +
             `export const MAX_CARTRIDGES = {\n${LABELS.map(({ id, ratio, decal }) => `    ${MaxCartridge.get(id)} : { "ratio" : ${ratio}, "label" : ${decal.placement()} }`).join(",\n")}\n};`
-    )
+    ),
+    new Code(`/** The MAX 90 Degree Gearbox's label, from the middle of its bottom. */\nexport const MAX_90_LABEL = ${MAX_90_DECAL.placement()};\nexport const MAX_90_PAGE = ${string(MAX_90_PAGE)};`)
 ];
 
 // Where each studio was last released: `fs release planetaries` records it beside this file
@@ -74,5 +80,6 @@ export function manifest(): Record<string, unknown> {
 
 export const EXPORTS = {
     "planetaries.gen.json": jsonDumps(manifest(), 2) + "\n",
-    ...Object.fromEntries(LABELS.map(({ image, decal }) => [image, decal.png]))
+    ...Object.fromEntries(LABELS.map(({ image, decal }) => [image, decal.png])),
+    "max90Gearbox.png": MAX_90_DECAL.png
 };

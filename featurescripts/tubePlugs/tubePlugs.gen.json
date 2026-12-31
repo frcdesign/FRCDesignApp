@@ -624,6 +624,110 @@
           "url": "https://wcproducts.com/products/wcp-0377"
         }
       ]
+    },
+    "support": {
+      "name": "Tube Internal Support",
+      "feature": "libraryTubeSupport",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "dimensions": "TUBE_1X1",
+            "wall": "MAXTUBE_CLASSIC"
+          },
+          "name": "Tube Internal Support (1 x 1 in, MAXTube Classic)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2717",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.005,
+          "url": "https://www.revrobotics.com/maxtube-internal-supports/"
+        },
+        {
+          "values": {
+            "dimensions": "TUBE_1X1",
+            "wall": "WALL_1_16"
+          },
+          "name": "Tube Internal Support (1 x 1 in, 1/16 in Wall)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3717",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.005,
+          "url": "https://www.revrobotics.com/ION-35-Sprockets/"
+        },
+        {
+          "values": {
+            "dimensions": "TUBE_1X1",
+            "wall": "WALL_1_8"
+          },
+          "name": "Tube Internal Support (1 x 1 in, 1/8 in Wall)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3618",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.004,
+          "url": "https://www.revrobotics.com/maxtube-internal-supports/"
+        },
+        {
+          "values": {
+            "dimensions": "TUBE_2X1",
+            "wall": "MAXTUBE_CLASSIC_LIGHT"
+          },
+          "name": "Tube Internal Support (2 x 1 in, MAXTube Classic Light)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2716",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.009,
+          "url": "https://www.revrobotics.com/maxtube-internal-supports/"
+        },
+        {
+          "values": {
+            "dimensions": "TUBE_2X1",
+            "wall": "MAXTUBE_CLASSIC"
+          },
+          "name": "Tube Internal Support (2 x 1 in, MAXTube Classic)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2715",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.009,
+          "url": "https://www.revrobotics.com/maxtube-internal-supports/"
+        },
+        {
+          "values": {
+            "dimensions": "TUBE_2X1",
+            "wall": "WALL_1_16"
+          },
+          "name": "Tube Internal Support (2 x 1 in, 1/16 in Wall)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3619",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.011,
+          "url": "https://www.revrobotics.com/maxtube-internal-supports/"
+        },
+        {
+          "values": {
+            "dimensions": "TUBE_2X1",
+            "wall": "WALL_1_8"
+          },
+          "name": "Tube Internal Support (2 x 1 in, 1/8 in Wall)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3620",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.008,
+          "url": "https://www.revrobotics.com/maxtube-internal-supports/"
+        },
+        {
+          "values": {
+            "dimensions": "TUBE_2X1",
+            "wall": "WALL_3_16"
+          },
+          "name": "Tube Internal Support (2 x 1 in, 3/16 in Wall)",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-3623",
+          "material": "Glass-Filled Nylon",
+          "mass": 0.007,
+          "url": "https://www.revrobotics.com/maxtube-internal-supports/"
+        }
+      ]
     }
   },
   "vendors": [

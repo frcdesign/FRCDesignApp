@@ -43,7 +43,7 @@ export const buildRadio = function(context is Context, id is Id)
                     ]));
         for (var i, at in jacks)
         {
-            buildRj45(context, id + ("jack" ~ i), at, 14.3, RJ45_HEIGHT, DARK, false);
+            buildRj45(context, id + ("jack" ~ i), at, 14.3, RJ45_HEIGHT, DARK, 1);
         }
         buildPushTerminals(context, id + "power", power, 2, 3.7, 7, DARK);
         buildLevers(context, id + "levers", power, 2, 3.7, 7, 2.2);

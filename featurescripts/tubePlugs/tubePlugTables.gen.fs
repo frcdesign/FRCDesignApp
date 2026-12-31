@@ -165,3 +165,21 @@ export const TUBE_PLUG_SLEEVES = {
         }
     }
 };
+
+/** The internal supports each vendor sells, by vendor, dimensions and wall, in inches. */
+export const TUBE_SUPPORTS = {
+    TubePlugVendor.REV : {
+        TubePlugDimensions.TUBE_1X1 : {
+            TubePlugWall.MAXTUBE_CLASSIC : { "outside" : [0.455, 0.455], "outline" : [[0.455, 0.1855], [0.389, 0.1855], [0.1855, 0.389, 0.3048, 0.3048], [0.1855, 0.455], [-0.1855, 0.455], [-0.1855, 0.389], [-0.389, 0.1855, -0.3048, 0.3048], [-0.455, 0.1855], [-0.455, -0.1855], [-0.389, -0.1855], [-0.1855, -0.389, -0.3048, -0.3048], [-0.1855, -0.455], [0.1855, -0.455], [0.1855, -0.389], [0.389, -0.1855, 0.3048, -0.3048], [0.455, -0.1855]], "across" : [0], "pockets" : [0.29, 0.209], "name" : "Tube Internal Support (1 x 1 in, MAXTube Classic)", "vendor" : "REV Robotics", "partNumber" : "REV-21-2717", "mass" : 0.005 * kilogram, "appearance" : "BLACK", "url" : "https://www.revrobotics.com/maxtube-internal-supports/" },
+            TubePlugWall.WALL_1_16 : { "outside" : [0.4325, 0.4325], "outline" : [], "across" : [0], "pockets" : [0.29, 0.209], "name" : "Tube Internal Support (1 x 1 in, 1/16 in Wall)", "vendor" : "REV Robotics", "partNumber" : "REV-21-3717", "mass" : 0.005 * kilogram, "appearance" : "BLACK", "url" : "https://www.revrobotics.com/ION-35-Sprockets/" },
+            TubePlugWall.WALL_1_8 : { "outside" : [0.37, 0.37], "outline" : [], "across" : [0], "pockets" : [0.246, 0.205], "name" : "Tube Internal Support (1 x 1 in, 1/8 in Wall)", "vendor" : "REV Robotics", "partNumber" : "REV-21-3618", "mass" : 0.004 * kilogram, "appearance" : "MEDIUM_GRAY", "url" : "https://www.revrobotics.com/maxtube-internal-supports/" }
+        },
+        TubePlugDimensions.TUBE_2X1 : {
+            TubePlugWall.MAXTUBE_CLASSIC_LIGHT : { "outside" : [0.955, 0.455], "outline" : [[0.955, 0.1875], [0.8897, 0.1875], [0.686, 0.3905, 0.8052, 0.3064], [0.686, 0.455], [-0.686, 0.455], [-0.686, 0.3905], [-0.8897, 0.1875, -0.8052, 0.3064], [-0.955, 0.1875], [-0.955, -0.1875], [-0.8897, -0.1875], [-0.686, -0.3905, -0.8052, -0.3064], [-0.686, -0.455], [0.686, -0.455], [0.686, -0.3905], [0.8897, -0.1875, 0.8052, -0.3064], [0.955, -0.1875]], "across" : [-0.5, 0, 0.5], "name" : "Tube Internal Support (2 x 1 in, MAXTube Classic Light)", "vendor" : "REV Robotics", "partNumber" : "REV-21-2716", "mass" : 0.009 * kilogram, "appearance" : "BLACK", "url" : "https://www.revrobotics.com/maxtube-internal-supports/" },
+            TubePlugWall.MAXTUBE_CLASSIC : { "outside" : [0.955, 0.37], "outline" : [[0.955, 0.1875], [0.8897, 0.1875], [0.724, 0.37, 0.8201, 0.2908], [-0.724, 0.37], [-0.8897, 0.1875, -0.8201, 0.2908], [-0.955, 0.1875], [-0.955, -0.1875], [-0.8897, -0.1875], [-0.724, -0.37, -0.8201, -0.2908], [0.724, -0.37], [0.8897, -0.1875, 0.8201, -0.2908], [0.955, -0.1875]], "across" : [-0.5, 0, 0.5], "name" : "Tube Internal Support (2 x 1 in, MAXTube Classic)", "vendor" : "REV Robotics", "partNumber" : "REV-21-2715", "mass" : 0.009 * kilogram, "appearance" : "BLACK", "url" : "https://www.revrobotics.com/maxtube-internal-supports/" },
+            TubePlugWall.WALL_1_16 : { "outside" : [0.9325, 0.4325], "outline" : [], "across" : [-0.5, 0, 0.5], "name" : "Tube Internal Support (2 x 1 in, 1/16 in Wall)", "vendor" : "REV Robotics", "partNumber" : "REV-21-3619", "mass" : 0.011 * kilogram, "appearance" : "BLACK", "url" : "https://www.revrobotics.com/maxtube-internal-supports/" },
+            TubePlugWall.WALL_1_8 : { "outside" : [0.87, 0.37], "outline" : [], "across" : [-0.5, 0, 0.5], "name" : "Tube Internal Support (2 x 1 in, 1/8 in Wall)", "vendor" : "REV Robotics", "partNumber" : "REV-21-3620", "mass" : 0.008 * kilogram, "appearance" : "MEDIUM_GRAY", "url" : "https://www.revrobotics.com/maxtube-internal-supports/" },
+            TubePlugWall.WALL_3_16 : { "outside" : [0.8075, 0.3075], "outline" : [], "across" : [-0.5, 0, 0.5], "name" : "Tube Internal Support (2 x 1 in, 3/16 in Wall)", "vendor" : "REV Robotics", "partNumber" : "REV-21-3623", "mass" : 0.007 * kilogram, "appearance" : "LIGHT_GRAY", "url" : "https://www.revrobotics.com/maxtube-internal-supports/" }
+        }
+    }
+};

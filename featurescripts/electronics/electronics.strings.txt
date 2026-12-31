@@ -19,6 +19,8 @@ Dialog
         | Talon FXS Motor Controller
         | Mini Power Module (MPM)
         | 2x12 Position Terminal Block (16A)
+        | CANnect V2 Direct
+        | CANnect V2 Inject
         | Voltage Regulator Module (VRM)
         | Limelight 4 Camera
         | Limelight 3G Camera
@@ -41,3 +43,7 @@ Dialog
         | 3mm IR Break Beam Emitter
         | 3mm IR Break Beam Receiver
         | Pigeon 2.0 IMU
+        | Encoder Magnet (1/4 in OD x 1/2 in)
+        | Encoder Magnet (6 mm OD x 2.5 mm)
+        | Encoder Ring Magnet (1/2 in OD x 1/8 in ID)
+        | OV9281 USB Camera (38 mm Square)

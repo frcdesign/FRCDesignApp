@@ -114,4 +114,5 @@ FeatureScript by Alex Kempen.
 
 Dialog
     Vendor: WCP | AndyMark | REV | Swyft | McMaster-Carr | ThriftyBot
-    Bolt circle: 2 in | 1.375 in (Kraken X44)
+    Bolt circle: 2 in (Kraken X60) | 1.375 in (Kraken X44) | 2 in and 1.375 in
+    Length: 1/4 in | 1/2 in | 5/8 in | 1 in | 1-1/8 in

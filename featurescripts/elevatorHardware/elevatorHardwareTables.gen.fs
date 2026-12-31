@@ -6,7 +6,9 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 export enum ElevatorHardwareVendor
 {
     annotation { "Name" : "ThriftyBot" }
-    THRIFTYBOT
+    THRIFTYBOT,
+    annotation { "Name" : "WCP" }
+    WCP
 }
 
 export enum ElevatorHardwareType
@@ -42,7 +44,9 @@ export enum ElevatorHardwareType
     annotation { "Name" : "Spring spool" }
     SPRING_SPOOL,
     annotation { "Name" : "Spring retainer" }
-    SPRING_RETAINER
+    SPRING_RETAINER,
+    annotation { "Name" : "Belt in tube hardstop" }
+    HARDSTOP
 }
 
 /** What each vendor sells, by vendor and type: what builds it (elevatorHardware.fs) and its properties. */
@@ -64,5 +68,8 @@ export const ELEVATOR_HARDWARE = {
         ElevatorHardwareType.SPRING_BRACKET : { "builder" : "buildSpringBracket", "material" : "ALUMINUM", "finish" : "BLACK", "url" : "https://www.thethriftybot.com/products/constant-force-spring-kit", "name" : "Constant Force Spring Holder", "vendor" : "The Thrifty Bot", "partNumber" : "ELEV-SPRING-001" },
         ElevatorHardwareType.SPRING_SPOOL : { "builder" : "buildSpringSpool", "material" : "PRINTED", "finish" : "BLACK", "url" : "https://www.thethriftybot.com/products/constant-force-spring-kit", "name" : "Constant Force Spring Spool", "vendor" : "The Thrifty Bot", "partNumber" : "ELEV-SPRING-003" },
         ElevatorHardwareType.SPRING_RETAINER : { "builder" : "buildSpringRetainer", "material" : "PRINTED", "finish" : "BLACK", "url" : "https://www.thethriftybot.com/products/constant-force-spring-kit", "name" : "Constant Force Spring Retainer", "vendor" : "The Thrifty Bot", "partNumber" : "ELEV-SPRING-004" }
+    },
+    ElevatorHardwareVendor.WCP : {
+        ElevatorHardwareType.HARDSTOP : { "builder" : "buildHardstop", "material" : "ALUMINUM", "finish" : "BLACK", "url" : "https://wcproducts.com/products/elevator-components", "name" : "Elevator Belt in Tube Block Hardstop", "vendor" : "West Coast Products", "partNumber" : "WCP-2169" }
     }
 };

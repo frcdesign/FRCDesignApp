@@ -61,6 +61,71 @@ export const libraryOutputShaft = defineFeature(function(context is Context, id 
         finishPart(context, id, body, shaft, shaft.length, ALUMINUM_7075, BLACK);
     });
 
+/** WCP's live axle inserts for its tube roller hubs, generated for FRCDesignApp: along Z, its flange up from the origin, with its nose below. */
+annotation { "Feature Type Name" : "Live axle insert",
+        "Feature Type Description" : "A 1/2 in hex axle that turns with a tube roller." ~ CREDIT }
+export const libraryLiveAxleInsert = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is LiveAxleVendor;
+
+        annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.length is LiveAxleLength;
+    }
+    {
+        const insert = chosenPart(LIVE_AXLE_INSERTS, definition, ["vendor", "length"]);
+        const top = insert.length / inch;
+        const at = points => mapArray(points, point => vector(point[0], point[1]) * inch);
+
+        const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : plane(vector(0, 0, -NOSE) * inch, Z_DIRECTION) });
+        const center = vector(0, 0) * inch;
+        skRegularPolygon(sketch, "hex", { "center" : center, "firstVertex" : vector(HEX / sqrt(3), 0 * inch), "sides" : 6 });
+        skCircle(sketch, "rounded", { "center" : center, "radius" : 0.27 * inch });
+        skSolve(sketch);
+        opExtrude(context, id + "extrude", {
+                    "entities" : qSketchRegion(id + "sketch")->qContainsPoint(vector(0, 0, -NOSE) * inch),
+                    "direction" : Z_DIRECTION,
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : insert.length + NOSE * inch
+                });
+        const body = qCreatedBy(id + "extrude", EntityType.BODY);
+        const flange = revolvePolygons(context, id + "flange", [at([[0, 0], [0.3025, 0], [0.3125, 0.01], [0.3125, 0.0525], [0.3025, 0.0625], [0, 0.0625]])]);
+        opBoolean(context, id + "union", { "tools" : qUnion([body, flange]), "operationType" : BooleanOperationType.UNION });
+
+        const tapped = insert.tapped == undefined ? undefined : insert.tapped / inch - NOSE;
+        var upper = [[0.1285, top - 0.0725], [0.1385, top - 0.0625], [0.188, top - 0.0625], [0.188, top - 0.01], [0.198, top], [0.198, top + OVERRUN]];
+        if (tapped == undefined)
+        {
+            // The short one's end is turned round, past a groove for a snap ring
+            const turned = top - 0.125;
+            subtract(context, id + "turn", body, revolvePolygons(context, id + "lathed", [at([
+                                [0.234, turned], [0.4, turned], [0.4, top + OVERRUN], [0.24 - OVERRUN, top + OVERRUN], [0.24, top], [0.2495, top - 0.0095], [0.2495, turned + 0.04], [0.234, turned + 0.04]
+                            ])]));
+        }
+        else
+        {
+            upper = [[0.1285, tapped], [0.0795, tapped + 0.0294], [0.0795, top + OVERRUN]];
+        }
+        const lower = [[0, -NOSE - OVERRUN], [0.1385, -NOSE - OVERRUN], [0.1385, -NOSE], [0.1285, -NOSE + 0.01]];
+        subtract(context, id + "drill", body, revolvePolygons(context, id + "bore", [at(concatenateArrays([lower, upper, [[0, top + OVERRUN]]]))]));
+        markHolesAt(context, id + "mark", body, [{
+                        "start" : vector(0, 0, -NOSE) * inch,
+                        "direction" : Z_DIRECTION,
+                        "length" : (tapped ?? top - 0.0625) * inch + NOSE * inch,
+                        "blind" : tapped != undefined
+                    }], TAPPED_HOLE_5_16_18);
+        finishPart(context, id, body, insert, insert.length, ALUMINUM_7075, BLACK);
+    });
+
+const TAPPED_HOLE_5_16_18 = {
+        "holeDiameter" : 0.257 * inch,
+        "size" : "5/16",
+        "thread" : { "size" : "5/16", "pitch" : "18 tpi", "majorDiameter" : 0.3125 * inch, "tapDrillDiameter" : 0.257 * inch }
+    };
+// How far a live axle insert reaches below its flange, in inches
+const NOSE = 0.4325;
+
 /** Bumper foam, generated for FRCDesignApp: from the origin up along Z, its thickness along X and its height along Y. */
 annotation { "Feature Type Name" : "Bumper foam",
         "Feature Type Description" : "Foam for a bumper, cut to length." ~ CREDIT }

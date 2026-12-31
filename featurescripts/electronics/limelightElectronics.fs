@@ -144,7 +144,7 @@ function buildLimelightPorts(context is Context, id is Id, housing is Query, x i
                         { "at" : usbC, "solid" : usbCPocket() },
                         { "at" : power, "solid" : portPocket(7.8, 8.7, 7) }
                     ], pockets]));
-    buildRj45(context, id + "ethernet", ethernet, RJ45_WIDTH, RJ45_HEIGHT, BLACK, true);
+    buildRj45(context, id + "ethernet", ethernet, RJ45_WIDTH, RJ45_HEIGHT, BLACK, 2);
     buildUsbC(context, id + "usbC", usbC);
     buildPushTerminals(context, id + "power", power, 2, 3.5, 8.7, STANDARD_COLORS[StandardColor.DARK_BLACK]);
 }

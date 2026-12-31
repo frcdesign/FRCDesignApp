@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "planetaries/maxPlanetary.fs", version : "");
+import(path : "planetaries/max90Gearbox.fs", version : "");
 
 /**
  * FRCDesign's library planetaries, generated for FRCDesignApp: vendors' gearboxes in full detail, each in a Part Studio
@@ -49,4 +50,14 @@ export const maxPlanetary = defineFeature(function(context is Context, id is Id,
     }
     {
         buildMaxPlanetary(context, id, definition);
+    });
+
+annotation { "Feature Type Name" : "MAX 90 Degree Gearbox",
+        "Feature Type Description" : "A MAX 90 Degree Gearbox in full detail." ~ CREDIT }
+export const max90Gearbox = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        buildMax90Gearbox(context, id);
     });

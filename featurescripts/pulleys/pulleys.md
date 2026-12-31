@@ -105,9 +105,9 @@ slice without. Every other pulley has its own entry in `SHAPES`.
 
 - FRCDesignLib also carries these, which aren't here: their vendors' sites have no STEP file of them.
   - The Thrifty Bot's 1/2 in hex (15T to 36T) and SplineXS (18T to 48T) pulleys: their pages have a drawing only.
-  - AndyMark's 24T plastic pulley with a nub bore (am-3401) and its extension (am-3404): its page doesn't give their bores.
-- AndyMark's 24T and 42T plastic pulleys (am-3402, am-3403, am-2234b and am-2813) are its pages' tooth count, flange, width, bore
-  and bolt circle. Their flanges' thickness, the 42T's bearing pockets' depth and all their windows are assumed from its photos.
+  - AndyMark's 24T plastic pulley with a nub bore (am-3401), whose page doesn't give its bore, and its extension (am-3404).
+- AndyMark's 24T and 42T plastic pulleys (am-3402, am-3403 and am-2234b) are its pages' sizes and FRCDesignLib's CAD of a half. The 42T's
+  extension (am-2813) is only its page's sizes, and its windows are assumed from its photos.
 - FRCDesignLib's Width options for AndyMark's plastic pulleys (single and double) aren't AndyMark's: here each is the
   kit AndyMark sells.
 - WCP sells its Falcon spline HTD 12T 15 mm wide (WCP-0319), not 9 mm as FRCDesignLib lists it.

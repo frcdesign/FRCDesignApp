@@ -13,7 +13,7 @@ files).
 They're two part sets (see docs/featurescripts/parts.md) sharing the Feature Studio and tables: `[parts.hardware]`,
 released into FRCDesignLib's fasteners document, and `[parts.camFollowers]`, into its bearings document. Neither is
 released. They replace FRCDesign's hand-made Shaft End Screw (REV and WCP), Heat Set Insert (WCP), Screw to Expand
-Insert (WCP and TTB), Rivet Nut (WCP), Tube Connecting Nut (REV and WCP), Ball Joint Rod End (REV) and Cam Follower.
+Insert (WCP and TTB), Heat Set Insert (MCM), Rivet Nut (WCP), Tube Connecting Nut (REV and WCP), Ball Joint Rod End (REV) and Cam Follower.
 
 ## Strings
 
@@ -74,5 +74,6 @@ WCP-0470, WCP-0297, WCP-0571, WCP-1740, WCP-2397 to WCP-2404 and TTB-0074, which
   the rim.
 - WCP's rod ends' eyes are plates, a little narrower at the neck than the models', which are turned with the body and cut
   flat.
-- McMaster-Carr's inserts (94459A, 92395A, 94615A), tube nuts (94290A) and wing nuts (90866A), and ThriftyBot's tube nuts
+- McMaster-Carr's heat set inserts (94459A) are from FRCDesignLib's CAD of them, not its own.
+- McMaster-Carr's other inserts (92395A, 94615A), tube nuts (94290A) and wing nuts (90866A), and ThriftyBot's tube nuts
   (TTB-0087, TTB-0105) aren't offered: McMaster-Carr's pages refuse automated reads, and ThriftyBot publishes no model.
