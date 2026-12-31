@@ -14,6 +14,7 @@ import { m } from "../../../paraglide/messages";
 import { DETAILS, type DetailSetting } from "../detail";
 import type { GuidesShown } from "../guides";
 import { useDetail } from "../use-detail";
+import { type Picks, PickSwitch } from "./pick-switch";
 
 export interface ViewShown extends GuidesShown {
     /** Whether open comments are marked on their parts. */
@@ -27,6 +28,9 @@ interface ViewOptionsProps {
     canShowLimits: boolean;
     /** Whether comments are kept here. */
     canShowComments: boolean;
+    /** What a click picks, where there's no room for its switch outside. */
+    picks?: Picks;
+    onPicks: (picks: Picks) => void;
 }
 
 function detailName(detail: DetailSetting): string {
@@ -45,6 +49,7 @@ function detailName(detail: DetailSetting): string {
 /** What's drawn of the assembly, and around it. */
 export function ViewOptions(props: ViewOptionsProps): ReactNode {
     const { view, onChange, canShowLimits, canShowComments } = props;
+    const { picks, onPicks } = props;
     const [detail, setDetail] = useDetail();
     const [isOpen, setIsOpen] = useState(false);
     const toggle = (key: keyof ViewShown, label: string) => (
@@ -70,6 +75,15 @@ export function ViewOptions(props: ViewOptionsProps): ReactNode {
             </Popover.Target>
             <Popover.Dropdown>
                 <Stack gap="sm">
+                    {picks && (
+                        <Input.Wrapper label={m.assemblyViewerSelect()}>
+                            <PickSwitch
+                                picks={picks}
+                                onChange={onPicks}
+                                fullWidth
+                            />
+                        </Input.Wrapper>
+                    )}
                     <Input.Wrapper label={m.assemblyViewerDetail()}>
                         <SegmentedControl
                             fullWidth

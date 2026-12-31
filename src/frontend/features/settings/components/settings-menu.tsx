@@ -2,7 +2,6 @@ import { Button, Divider, Stack } from "@mantine/core";
 import {
     ArrowCounterClockwiseIcon,
     ArrowLeftIcon,
-    ChatCircleTextIcon,
     FolderSimpleIcon,
     LinkIcon,
     SignOutIcon
@@ -54,7 +53,6 @@ import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { SETUP_URL } from "../../../lib/url";
 import { useAppModal } from "../../../components/open-app-modal";
-import { openFeedbackForm } from "../../feedback/open-feedback";
 import { m } from "../../../paraglide/messages";
 import {
     getLibraryName,
@@ -103,21 +101,9 @@ function UserSettings(): ReactNode {
     const isConnected = useIsConnectedToOnshape();
     const isDashboard = useIsDashboard();
     const isAster = useIsAster();
-    const modal = useAppModal();
 
     return (
         <Stack gap="sm">
-            <InputRow label={m.settingsFeedback()}>
-                <Button
-                    leftSection={<ChatCircleTextIcon />}
-                    onClick={() => {
-                        modal.close();
-                        openFeedbackForm();
-                    }}
-                >
-                    {m.settingsLeaveFeedback()}
-                </Button>
-            </InputRow>
             {/* Only worth offering from inside Onshape's panel, which is what
                 the standalone app is roomier than. */}
             {isConnected && (

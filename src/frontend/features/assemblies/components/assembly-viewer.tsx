@@ -64,10 +64,12 @@ import { type CommentStore, isGone, namesOf, partsOf } from "../comments";
 import { findingStatus } from "../finding-status";
 import { focusOn, lookAtFocus, playFocus, viewsOf } from "../focus";
 import { formatMass } from "../format-mass";
+import { HoverContext, Hovering, useHover } from "../hovering";
 import {
     folderValue,
     type Instance,
     instanceTree,
+    pathsTo,
     rowsWithin
 } from "../instance-tree";
 import { useMouseControls } from "../use-mouse-controls";
@@ -82,6 +84,7 @@ import { PartMenuItems, SpaceMenuItems, StatusMenuItem } from "./menu-items";
 import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
+import { DEFAULT_PICKS, type Picks, PickSwitch } from "./pick-switch";
 import { PosePicker } from "./pose-picker";
 import { canRun, playRunning, playTravel } from "../running";
 import { MechanismsWindow } from "./mechanisms-window";
@@ -89,7 +92,7 @@ import { PlayBar, type PlayBarHandle } from "./play-bar";
 import { RiggingWindow } from "./rigging-window";
 import { ViewPicker } from "./view-picker";
 import { ViewOptions, type ViewShown } from "./view-options";
-import { ViewerLayout } from "./viewer-layout";
+import { type LayoutHandle, ViewerLayout } from "./viewer-layout";
 import { ViewerMenu } from "./viewer-menu";
 
 interface AssemblyViewerProps {
@@ -146,6 +149,8 @@ const DEFAULT_VIEW: ViewShown = {
 /** What the menu is open for: some parts, a comment and any parts of its, or nothing. */
 interface MenuTarget {
     isOnPart: boolean;
+    /** Whether it's open on the instance list, where there's nothing to reveal. */
+    isInList?: boolean;
     /** Those around it, the closest first. */
     assemblies: SceneAssembly[];
     comment?: PlacedComment;
@@ -158,6 +163,17 @@ type Look =
 
 /** An assembly in 3D, with its instances and what the checks found. */
 export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
+    const { parts } = props.scene;
+    const [hovering] = useState(() => new Hovering());
+    const context = useMemo(() => ({ hovering, parts }), [hovering, parts]);
+    return (
+        <HoverContext value={context}>
+            <Viewer {...props} />
+        </HoverContext>
+    );
+}
+
+function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { renderMethods, appUrl, isChecked = true, pointedOut } = props;
@@ -168,6 +184,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const isTouchscreen = useIsTouchscreen();
     const canvasRef = useRef<CanvasHandle>(null);
     const dockRef = useRef<HTMLDivElement>(null);
+    const layoutRef = useRef<LayoutHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
     const firstPose = scene.startingPose ?? scene.poses[0];
     const [chosenPose, setChosenPose] = useState(firstPose);
@@ -209,6 +226,14 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [touched, setTouched] = useState<Pin>();
     const [isCommenting, setIsCommenting] = useState(false);
     const [isTagging, setIsTagging] = useState(false);
+    const [picks, setPicks] = useLocalStorage<Picks>({
+        key: "assembly-viewer-picks",
+        defaultValue: DEFAULT_PICKS,
+        getInitialValueInEffect: false
+    });
+    /** Whether a click picks an edge or a face, for a comment or for good. */
+    const isPickingGeometry = isTagging || picks === "geometry";
+    /** Each of a part that's picked, as they're about that. */
     const [tagged, setTagged] = useState<TaggedGeometry[]>([]);
     const [isMeasuring, setIsMeasuring] = useState(false);
     /** Its ends, for as long as nothing they're on has moved. */
@@ -235,6 +260,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
               ? { parts: selected }
               : undefined
     );
+    const [query, setQuery] = useState("");
+    /** The parts to show in the instance list. */
+    const [revealed, setRevealed] = useState<ReadonlySet<string>>();
     const [chosenCategory, setChosenCategory] = useState<PartCategory>();
     const [mouse, setMouse] = useMouseControls();
     const [savedView, setView] = useLocalStorage<Partial<ViewShown>>({
@@ -279,6 +307,22 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         selectedState: rowsWithin(instances, selected)
     });
 
+    // Once its list is there, with nothing filtered out
+    useEffect(() => {
+        if (!revealed) return;
+        const paths = pathsTo(instances, revealed);
+        const first = paths[0]?.at(-1);
+        if (!first) return;
+        const around = paths.flatMap((path) => path.slice(0, -1));
+        tree.setExpandedState({
+            ...tree.expandedState,
+            ...Object.fromEntries(around.map((value) => [value, true]))
+        });
+        tree.scrollTo(first);
+        // Only when it's asked for
+        // eslint-disable-next-line react-x/exhaustive-deps, react-hooks/exhaustive-deps
+    }, [revealed]);
+
     // A saved file can lose the pose being shown
     const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const moved = scene.motion && draggedTo;
@@ -295,10 +339,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const activeTags = comments?.comments.find(
         ({ id }) => id === activeComment
     )?.tagged;
-    // Only while its part is still picked, as the comment is about that
-    const draftTags = useMemo(
-        () => tagged.filter(({ part }) => selected.has(part)),
-        [tagged, selected]
+    const taggedOn = useMemo(
+        () => new Set(tagged.map(({ part }) => part)),
+        [tagged]
     );
     const shown = useMemo(
         () => ({
@@ -309,7 +352,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             isGhosted,
             isFixed: isMeasuring,
             isMeasuring,
-            isTagging,
+            isTagging: isPickingGeometry,
+            taggedOn,
             tints: focus?.tints,
             centeredOn: focus?.middle,
             isRunning,
@@ -322,7 +366,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             hidden,
             isGhosted,
             isMeasuring,
-            isTagging,
+            isPickingGeometry,
+            taggedOn,
             focus,
             isRunning,
             playing
@@ -351,6 +396,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const select = (ids: Iterable<string>) => {
         const next = new Set(ids);
         setSelected(next);
+        setTagged((tags) =>
+            tags.every(({ part }) => next.has(part))
+                ? tags
+                : tags.filter(({ part }) => next.has(part))
+        );
         setIsGhosted(false);
         if (!traveling || next.has(traveling)) return;
         setTraveling(undefined);
@@ -363,16 +413,20 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     };
     const pick = (id: string | undefined, at: Pin["at"]) => {
         if (!id) {
-            select([]);
+            // A miss would lose all that a comment has so far
+            if (!(isCommenting && isPickingGeometry)) select([]);
             return;
         }
         if (!selected.has(id)) setTouched({ part: id, at });
         toggle([id]);
-        tree.scrollTo(id);
     };
     /** Gets the menu ready for some parts, which it's then for along with any picked with them. */
-    const openMenu = (ids: string[], assemblies: SceneAssembly[]) => {
-        setMenuTarget({ isOnPart: ids.length > 0, assemblies });
+    const openMenu = (
+        ids: string[],
+        assemblies: SceneAssembly[],
+        isInList = false
+    ) => {
+        setMenuTarget({ isOnPart: ids.length > 0, isInList, assemblies });
         if (!ids.every((id) => selected.has(id))) select(ids);
     };
     const openPartMenu = (id: string | undefined) =>
@@ -387,7 +441,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                       ...(row.assembly ? [row.assembly] : []),
                       ...assembliesAround(scene.assemblies, [row.value])
                   ]
-                : []
+                : [],
+            true
         );
     useWindowEvent("keydown", (event) => {
         if (event.key !== " " || hasOwnSpace(event.target)) return;
@@ -486,10 +541,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             ),
         [focus]
     );
-    const pickWheel = (part: string) => {
-        select([part]);
-        tree.scrollTo(part);
-    };
+    const pickWheel = (part: string) => select([part]);
     const openPin = (id: string) => {
         const wheel = wheelPins?.find(({ key }) => key === id);
         if (wheel) {
@@ -527,9 +579,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         }
     };
     const tag = (next: TaggedGeometry) => {
-        const others = draftTags.filter((each) => !isSameTag(each, next));
-        const isAlready = others.length < draftTags.length;
+        const others = tagged.filter((each) => !isSameTag(each, next));
+        const isAlready = others.length < tagged.length;
         setTagged(isAlready ? others : [...others, next]);
+        const isLast = !others.some(({ part }) => part === next.part);
+        if (isAlready && isLast && !isCommenting) toggle([next.part]);
         if (selected.has(next.part)) return;
         setTouched({ part: next.part, at: next.at });
         select([...selected, next.part]);
@@ -552,7 +606,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                   ]
                 : names,
             pin: isPinned ? touched.at : undefined,
-            tagged: draftTags.length ? draftTags : undefined,
+            tagged: tagged.length ? tagged : undefined,
             pose: draft.pose ?? pose,
             moved: draft.pose ? draft.moved : moved,
             view: draft.view ?? canvasRef.current?.view()
@@ -570,6 +624,14 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         setHidden(new Set(others.map(({ id }) => id)));
         setIsGhosted(false);
         setLook({ parts: kept });
+    };
+
+    const reveal = (ids: string[]) => {
+        layoutRef.current?.openList();
+        setTab("instances");
+        setQuery("");
+        setChosenCategory(undefined);
+        setRevealed(new Set(ids));
     };
 
     const fit = () => canvasRef.current?.fit();
@@ -686,6 +748,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                     <PartMenuItems
                         {...partMenuProps}
                         assemblies={menuTarget.assemblies}
+                        onReveal={menuTarget.isInList ? undefined : reveal}
                         onComment={menuComment ? undefined : comment}
                     />
                 )}
@@ -706,6 +769,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const come = packs?.filter((pack) => pack !== undefined).length ?? 0;
     return (
         <ViewerLayout
+            ref={layoutRef}
             list={
                 <div className={styles.panel}>
                     <Group
@@ -723,6 +787,17 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     label: each.name
                                 }))}
                                 allowDeselect={false}
+                                renderOption={({ option }) => (
+                                    <AssemblyOption
+                                        label={option.label}
+                                        ids={scene.assemblies
+                                            .filter(
+                                                (each) =>
+                                                    each.file === option.value
+                                            )
+                                            .map(({ id }) => id)}
+                                    />
+                                )}
                             />
                         ) : (
                             <Title order={4}>{scene.name}</Title>
@@ -734,7 +809,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             {(isChecked || !isPartial) && (
                                 <Text c={StatusColor.DIMMED}>
                                     {isPartial
-                                        ? m.assemblyViewerMassAtLeast({ mass })
+                                        ? m.assemblyViewerMassAtLeast({
+                                              mass
+                                          })
                                         : mass}
                                 </Text>
                             )}
@@ -842,6 +919,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                 category={category}
                                 onCategory={showCategory}
                                 store={tree}
+                                query={query}
+                                onQuery={setQuery}
+                                selected={selected}
                                 hidden={hidden}
                                 onToggle={toggle}
                                 onHide={hide}
@@ -958,7 +1038,11 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             onMeasure={measure}
                             ruler={ends}
                             onTag={tag}
-                            tags={isCommenting ? draftTags : activeTags}
+                            tags={
+                                isCommenting || tagged.length
+                                    ? tagged
+                                    : activeTags
+                            }
                             pins={wheelPins ?? pins}
                             onPin={openPin}
                             onPinMenu={(id) => openCommentMenu(commentOf(id))}
@@ -996,6 +1080,12 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                 )
                                             }
                                             onSlid={slid}
+                                        />
+                                    )}
+                                    {!isNarrow && (
+                                        <PickSwitch
+                                            picks={picks}
+                                            onChange={setPicks}
                                         />
                                     )}
                                     {hidden.size > 0 && !only && (
@@ -1066,6 +1156,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     <ViewOptions
                                         view={view}
                                         onChange={setView}
+                                        picks={isNarrow ? picks : undefined}
+                                        onPicks={setPicks}
                                         canShowLimits={
                                             scene.limits !== undefined
                                         }
@@ -1107,14 +1199,18 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     canPropose={comments?.canPropose ?? false}
                                     onSave={saveComment}
                                     onClose={stopCommenting}
-                                    tagged={draftTags}
+                                    tagged={tagged}
                                     onUntag={tag}
-                                    isTagging={isTagging}
-                                    onTagging={setIsTagging}
+                                    isTagging={isPickingGeometry}
+                                    onTagging={(isOn) => {
+                                        setIsTagging(isOn);
+                                        if (!isOn) setPicks("part");
+                                    }}
                                 />
                             )}
                             {focus?.moving && !(isPhone && isCommenting) && (
                                 <MechanismsWindow
+                                    scene={scene}
                                     mechanisms={focus.moving.mechanisms}
                                     movement={focus.moving.movement.id}
                                     onPick={(id) => openView("mechanisms", id)}
@@ -1141,6 +1237,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                     <PartDetails
                                         scene={scene}
                                         picked={picked}
+                                        tagged={tagged}
                                         onPickAssembly={(assembly) =>
                                             select(partsInside(parts, assembly))
                                         }
@@ -1170,6 +1267,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                     scene.assemblies,
                                                     picked.map(({ id }) => id)
                                                 )}
+                                                onReveal={reveal}
                                                 onComment={comment}
                                             />
                                         }
@@ -1181,6 +1279,23 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                 </div>
             }
         />
+    );
+}
+
+interface AssemblyOptionProps {
+    label: string;
+    /** Its ids, wherever it's in what's drawn. */
+    ids: string[];
+}
+
+/** An assembly to open, highlighted while the pointer is on it. */
+function AssemblyOption(props: AssemblyOptionProps): ReactNode {
+    const { label, ids } = props;
+    const hover = useHover();
+    return (
+        <Box flex={1} {...hover(ids)}>
+            {label}
+        </Box>
     );
 }
 

@@ -149,6 +149,26 @@ describe("FeedbackForm", () => {
         expect(screen.getByRole("option", { name: "Kudos" })).toBeTruthy();
     });
 
+    it("is always about Aster from its pages, and points robot comments elsewhere", async () => {
+        const user = userEvent.setup();
+        renderWithProviders(
+            <FeedbackForm
+                initialTopic={FeedbackTopic.ASTER}
+                source={FeedbackSource.GENERAL}
+            />
+        );
+        expect(screen.queryByRole("combobox", { name: "About" })).toBeNull();
+        expect(screen.getByText(/use the robot's Comment button/)).toBeTruthy();
+
+        await user.type(screen.getByRole("textbox", { name: /Title/ }), "Idea");
+        await user.type(
+            screen.getByRole("textbox", { name: /Description/ }),
+            "Sort robots."
+        );
+        await user.click(screen.getByRole("button", { name: "Send" }));
+        expect(sent()).toMatchObject({ topic: FeedbackTopic.ASTER });
+    });
+
     it("sends what was typed, about the chosen topic", async () => {
         const user = userEvent.setup();
         renderWithProviders(

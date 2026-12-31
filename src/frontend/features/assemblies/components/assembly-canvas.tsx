@@ -9,6 +9,7 @@ import {
 import {
     type ReactNode,
     type Ref,
+    use,
     useEffect,
     useImperativeHandle,
     useRef,
@@ -34,6 +35,7 @@ import {
 } from "../assembly-stage";
 import type { Screenshot } from "../drawing";
 import type { GuidesShown } from "../guides";
+import { HoverContext, useHover } from "../hovering";
 import { useDetail } from "../use-detail";
 import styles from "./assembly-viewer.module.css";
 
@@ -54,7 +56,7 @@ export interface CanvasHandle {
     slideTo: (moved: Moved | undefined) => void;
 }
 
-interface AssemblyCanvasProps extends StageActions {
+interface AssemblyCanvasProps extends Omit<StageActions, "onHover"> {
     scene: AssemblyScene;
     /** Its packs, if its meshes come apart from it. */
     packs?: Packs;
@@ -98,6 +100,10 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const readoutRef = useRef<HTMLDivElement>(null);
     const pinsRef = useRef(new Map<string, HTMLElement>());
     const [isDrawable] = useState(hasWebGL);
+    const hovering = use(HoverContext)?.hovering;
+    const hover = useHover();
+    /** What the stage last found under the pointer. */
+    const underRef = useRef<ReadonlySet<string>>(new Set());
 
     useEffect(() => {
         actionsRef.current = {
@@ -132,6 +138,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 hover: colors.blue[5],
                 selected: colors.blue[5],
                 handle: colors.yellow[6],
+                hovered: colors.orange[5],
                 x: colors.red[6],
                 y: colors.green[6],
                 z: colors.blue[6],
@@ -144,6 +151,13 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                 onMove: (moved) => actionsRef.current.onMove(moved),
                 onMeasure: (at) => actionsRef.current.onMeasure?.(at),
                 onTag: (tag) => actionsRef.current.onTag?.(tag),
+                onHover: (id) => {
+                    // React has said what was entered before this says it was left
+                    hovering?.leave(underRef.current);
+                    if (!id) return;
+                    underRef.current = new Set([id]);
+                    hovering?.enter(underRef.current);
+                },
                 onPlaced: (moved) => actionsRef.current.onPlaced?.(moved)
             },
             isInPage
@@ -154,7 +168,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
             stageRef.current = undefined;
             stage.dispose();
         };
-    }, [colors, isDark, isDrawable, isInPage]);
+    }, [colors, isDark, isDrawable, isInPage, hovering]);
 
     // First, so that nothing is built twice
     useEffect(
@@ -170,6 +184,12 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         () => stageRef.current?.show(shown),
         [shown, scene, colors, isDark]
     );
+    useEffect(() => {
+        if (!hovering) return;
+        const highlight = () => stageRef.current?.highlight(hovering.get());
+        highlight();
+        return hovering.subscribe(highlight);
+    }, [hovering, scene, colors, isDark]);
     useEffect(() => stageRef.current?.setMouse(mouse), [mouse, colors, isDark]);
     useEffect(
         () => stageRef.current?.showGuides(guides),
@@ -211,7 +231,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     </Text>
                 </Center>
             )}
-            {pins.map(({ key, content, color }) => (
+            {pins.map(({ key, content, color, part }) => (
                 <ActionIcon
                     key={key}
                     ref={(element) => {
@@ -225,6 +245,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     className={styles.pin}
                     onClick={() => onPin?.(key)}
                     onContextMenu={() => onPinMenu?.(key)}
+                    {...hover([part])}
                 >
                     {content}
                 </ActionIcon>

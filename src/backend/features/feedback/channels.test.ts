@@ -61,7 +61,8 @@ describe("reportTagIds", () => {
             FeedbackTopic.APP,
             FeedbackTopic.VERSION_MANAGER,
             FeedbackTopic.AUTO_ASSEMBLY,
-            FeedbackTopic.MASS_ANALYSIS
+            FeedbackTopic.MASS_ANALYSIS,
+            FeedbackTopic.ASTER
         ]) {
             expect(
                 reportTagIds(topic, FeedbackCategory.BUG, FeedbackSource.ERROR)

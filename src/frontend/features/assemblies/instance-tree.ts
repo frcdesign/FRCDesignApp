@@ -88,6 +88,19 @@ function above(value: string): string {
     return id.slice(0, Math.max(0, id.lastIndexOf("/")));
 }
 
+/** The fewest rows for some parts, each with the rows it's in, the outermost first. */
+export function pathsTo(
+    instances: Instance[],
+    parts: ReadonlySet<string>
+): string[][] {
+    return instances.flatMap(({ value, parts: inside, children = [] }) =>
+        // A group of one is no answer to where its part is
+        children.length !== 1 && inside.every((id) => parts.has(id))
+            ? [[value]]
+            : pathsTo(children, parts).map((path) => [value, ...path])
+    );
+}
+
 /** The ids of the rows whose every part is one of these. */
 export function rowsWithin(
     instances: Instance[],
