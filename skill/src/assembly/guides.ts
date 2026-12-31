@@ -250,6 +250,8 @@ const GUIDE_FOR: Partial<Record<CheckId, GuideId>> = {
     "tensioner-place": "arm-drives",
     "motor-bore": "motors",
     "motor-load": "ratios",
+    "gear-strength": "ratios",
+    "shaft-strength": "arm-drives",
     "motor-spacer": "prints",
     "print-bore": "prints",
     "print-flange": "prints",

@@ -701,11 +701,17 @@ One finding stands for all of an entry's copies with the same problem, and names
 - `moves`: each arm or lift, with its `reduction` and the `steps` that make it, the most that `holdingTakes`, the
   `ampsToHold` it for each motor, and `secondsAtFreeSpeed` for its whole travel.
 - `rolls`: each other motor, with the wheels it turns, their `freeRpm` and their `surfaceSpeed`.
+- `strength`: how close each gear's `teeth` and each of the `shafts` between a motor and what it moves is to its limit, the
+  closest first. `assumed` is what its vendor doesn't say, such as the alloy. Printed gears and large tube shafts aren't in it.
 - `notes`: what it couldn't tell.
 
 `check` uses the same numbers for `motor-load`. Go through them with the person as they choose a gear ratio, since more gearing
 holds more and moves slower: that's the trade-off to decide. A real mechanism is slower than at free speed, and needs more than
 it takes to hold still. Masses nobody knows are left out, so the load is at least this much.
+
+`gear-strength` and `shaft-strength` come from `strength`. They're rough: every motor pushes at 80 A against something that won't
+move. If the robot's code sets a lower limit, the share goes down with it, so say so in the `why` of an `accept`. Show the person what
+a stronger metal, a wider gear or a later reduction would do, since that's their choice.
 
 `assembly sweep <file>` looks for what hits on the way from the start to each pose, with everything moving at once. `check`
 only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
