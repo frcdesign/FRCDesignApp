@@ -1,0 +1,115 @@
+{
+    "format": 1,
+    "name": "Truss Corner",
+    "units": "in",
+    "parts": {
+        "Edge 1": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, -5.2, -5.2],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Edge 2": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, -5.2, -5.2],
+            "zAxis": [0.0, 1.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 3": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, -5.2, -5.2],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 4": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, -5.2, 5.2],
+            "zAxis": [0.0, 1.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 5": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, -5.2, 5.2],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 6": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, 5.2, -5.2],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Edge 7": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, 5.2, -5.2],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 8": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [-5.2, 5.2, 5.2],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 9": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [5.2, -5.2, -5.2],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        },
+        "Edge 10": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [5.2, -5.2, -5.2],
+            "zAxis": [0.0, 1.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 11": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [5.2, -5.2, 5.2],
+            "zAxis": [0.0, 1.0, 0.0],
+            "gamePiece": true
+        },
+        "Edge 12": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 10.4,
+            "color": "#c3c8cf",
+            "at": [5.2, 5.2, -5.2],
+            "zAxis": [0.0, 0.0, 1.0],
+            "gamePiece": true
+        }
+    }
+}

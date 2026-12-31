@@ -43,6 +43,7 @@ import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
 import { OWN_MOTORS } from "./motors.ts";
 import { fix } from "./fix.ts";
+import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
@@ -7291,6 +7292,114 @@ describe("moving", () => {
         expect(() => load(bars([5, 0, 0], [0, 3, 0]), { linkages })).toThrow(
             "Bar's connectors are 1 in apart at the start"
         );
+    });
+
+    describe("hanging a robot", () => {
+        const piece = { shape: "box", size: [1, 1, 1], gamePiece: true };
+        const slide = (axis: string) => ({ type: "slide", axis });
+        const rung = (at: number[]) => ({
+            ...piece,
+            at,
+            connectors: { middle: { at: [0, 0, 0], zAxis: [0, 1, 0] } }
+        });
+        const parts = {
+            Low: rung([0, 0, 50]),
+            High: rung([-10, 0, 60]),
+            Across: { ...piece, moves: slide("x") },
+            Up: { ...piece, on: "Across", moves: slide("z") },
+            Robot: {
+                ...box,
+                on: "Up",
+                moves: { type: "turn", axis: "y" },
+                connectors: { weight: { at: [0, 0, 0] } }
+            },
+            Hook: {
+                ...box,
+                on: "Robot",
+                at: [3, 0, 4],
+                connectors: { tip: { at: [0, 0, 0] } }
+            },
+            Arm: {
+                ...box,
+                on: "Robot",
+                at: [0, 3, 0],
+                moves: { type: "turn", axis: "y" }
+            },
+            Tube: {
+                ...box,
+                on: "Arm",
+                moves: { ...slide("z"), range: [0, 20] },
+                connectors: { tip: { at: [0, 0, 5] } }
+            }
+        };
+        const options = {
+            pose: "Hung",
+            hook: "Hook.tip",
+            on: "Low.middle",
+            weight: "Robot.weight"
+        };
+        const reach = {
+            ...options,
+            reach: "Tube.tip",
+            to: "High.middle",
+            by: "Arm,Tube"
+        };
+        const saved = (rest: object = {}) =>
+            save(
+                "hang.assembly.json",
+                JSON.stringify({
+                    format: 1,
+                    name: "Hang",
+                    units: "in",
+                    parts: { ...parts, ...rest }
+                })
+            );
+
+        it("puts its hook on the rung, and its weight under that", () => {
+            const path = saved();
+            const { moved } = hang(loader, path, options);
+            // A 3, 4, 5 triangle, turned until its long side is upright
+            expect(moved.Robot).toBeCloseTo(-36.87, 2);
+            expect(moved.Across).toBeCloseTo(0, 2);
+            expect(moved.Up).toBeCloseTo(45, 2);
+            expect(JSON.parse(readFileSync(path, "utf8"))).toMatchObject({
+                poses: { Hung: moved }
+            });
+        });
+
+        it("reaches the next rung, or says what falls short", () => {
+            const path = saved();
+            const { moved } = hang(loader, path, reach);
+            // From its weight at [0, 45] to [-10, 60], less the tip's own 5
+            expect(moved.Tube).toBeCloseTo(Math.hypot(10, 15) - 5, 2);
+            const short = saved({
+                Tube: { ...parts.Tube, moves: { ...slide("z"), range: [0, 9] } }
+            });
+            const before = readFileSync(short, "utf8");
+            expect(hang(loader, short, reach)).toMatchObject({
+                saved: false,
+                problems: [
+                    "Tube would be at 13.028 in, and only goes from 0 to 9"
+                ]
+            });
+            expect(readFileSync(short, "utf8")).toBe(before);
+        });
+
+        it("never counts a field element as the robot's", () => {
+            const hangar = loader.load(
+                join(ROOT, "fields/2022/Hangar.assembly.json")
+            );
+            expect(billOfMaterials(hangar)).toEqual(
+                billOfMaterials({ ...hangar, parts: [], runs: [] })
+            );
+        });
+
+        it("refuses a robot that can't go everywhere across the rung", () => {
+            const path = saved({ Up: { ...piece, on: "Across" } });
+            expect(() => hang(loader, path, options)).toThrow(
+                "The robot has to be on parts that slide it across and up"
+            );
+        });
     });
 
     describe("an energy chain", () => {

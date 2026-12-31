@@ -12,16 +12,17 @@ elevator, with a box tube carriage and its chains, ropes and spring.
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 ```
 
-| Command                           | Gives                                                                               |
-| --------------------------------- | ----------------------------------------------------------------------------------- |
-| `assembly check <file>`           | The problems found, screws between each pair of parts, mass, and size in each pose  |
-| `assembly fix <file>`             | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check   |
-| `assembly plate <file> <plate>`   | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too |
-| `assembly gearing <file>`         | Each pair of gears, belt and chain, its ratio, and the spacings that suit it        |
-| `assembly joints <file> [holes]`  | What a screw there goes through, and the ways to hold it. `--hold` puts it in       |
-| `assembly show <file> [part]`     | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too     |
-| `assembly bom <file>`             | What to order, cut, print and make, counted                                         |
-| `assembly view <file> [--port N]` | A web page showing it in 3D on this computer, which follows each save               |
+| Command                            | Gives                                                                                                       |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `assembly check <file>`            | The problems found, screws between each pair of parts, mass, and size in each pose                          |
+| `assembly fix <file>`              | What it changed in the file (`fixed`), what it undid (`putBack`), and a new check                           |
+| `assembly plate <file> <plate>`    | Draws a plate around its holes, and says how. `--wall`, `--arc` and `--lighten` too                         |
+| `assembly gearing <file>`          | Each pair of gears, belt and chain, its ratio, and the spacings that suit it                                |
+| `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
+| `assembly hang <file> --pose NAME` | Hangs a robot from a field element in that pose, by a hook. See [Posing on the field](#posing-on-the-field) |
+| `assembly show <file> [part]`      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too                             |
+| `assembly bom <file>`              | What to order, cut, print and make, counted                                                                 |
+| `assembly view <file> [--port N]`  | A web page showing it in 3D on this computer, which follows each save                                       |
 
 The rest is in files of its own. Read one when you get to it, not before:
 
@@ -305,6 +306,30 @@ sprocket is keyed to, since that's also how `check` follows a motor to what it m
 
 `reduction` on a gearbox, such as a planetary, is how many times its motor turns for each turn of its output: `"reduction": 12`.
 The library's don't say, since it depends on the stages in it. Without one, nothing past the gearbox can be worked out.
+
+### Posing on the field
+
+To see a robot climb or score, make a file of its own with both in it. Draw what it hangs from in boxes and cylinders, from the
+sizes in the season's field drawings, each a `gamePiece`. Give a rung a connector in its middle, with `zAxis` along it, and each
+hook on the robot one where the rung sits in it. The robot goes on two small `gamePiece` parts that slide, so that it can be anywhere:
+
+```json
+"Rung": { "shape": "cylinder", "diameter": 1.66, "length": 100, "gamePiece": true, "at": [0, -50, 60], "zAxis": [0, 1, 0],
+          "connectors": { "middle": { "at": [0, 0, 50] } } },
+"Floor Mark": { "shape": "cylinder", "diameter": 4, "length": 0.05, "gamePiece": true, "moves": { "type": "slide", "axis": "x" } },
+"Height Mark": { "shape": "cylinder", "diameter": 0.5, "length": 0.05, "gamePiece": true, "on": "Floor Mark", "moves": { "type": "slide" } },
+"Robot": { "assembly": "Robot.assembly.json", "on": "Height Mark", "moves": { "type": "turn", "axis": "y" } }
+```
+
+1. Write a pose with how far out the robot's own arms are.
+2. `assembly hang climb.assembly.json --pose "On Rung" --hook "Robot/Climber/Arm.hook" --on Rung.middle` works out where that puts
+   the robot, with its weight under the rung, and saves it in the pose. `hits` is what the field touches.
+3. To reach the next rung too, add `--reach` with the other hook, `--to` with that rung, and `--by` with the two parts that move to
+   get there. If they can't go that far, `problems` says which falls short, and nothing is saved.
+
+How it tilts depends on its weight. `massGuessed` is how many parts' masses are only from their size, so tell the person how sure
+that is. If they know where its weight is, put a connector there and name it with `--weight`. It hangs still in each pose: whether it swings,
+or its motors are strong enough, isn't checked.
 
 ## Chains, encoders and wiring
 
