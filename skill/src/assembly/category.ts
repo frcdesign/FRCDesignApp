@@ -1,3 +1,4 @@
+import { guessedCategory } from "./guessed.ts";
 import { isGamePiece, type Part } from "./load.ts";
 import type { PartCategory } from "./scene.ts";
 
@@ -46,8 +47,19 @@ export function categoryOf(part: Part): PartCategory {
         case "cylinder":
             return "mockup";
         case undefined:
-            return "other";
+            return guessedCategory(part) ?? "other";
     }
+}
+
+/** Whether its category is a guess from its shape, as its file doesn't say how it's made. */
+export function isGuess(part: Part): boolean {
+    const { entry } = part.entry;
+    return (
+        "step" in entry &&
+        !entry.buy &&
+        !entry.category &&
+        ["stock", "plate", "print"].includes(categoryOf(part))
+    );
 }
 
 export function modificationOf({ entry: { entry } }: Part): string | undefined {

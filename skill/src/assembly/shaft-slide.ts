@@ -1,8 +1,17 @@
-import { actsOf, axisOf, boundsOnAxis } from "./acts.ts";
+import { actsAs, actsOf, axisOf, boundsOnAxis, ownAxisOf } from "./acts.ts";
 import type { Part } from "./load.ts";
 import type { RunPart } from "./runs.ts";
 import type { Fastened } from "./fastened.ts";
-import { add, dot, scale, sub, type Vec3 } from "./frames.ts";
+import {
+    add,
+    dot,
+    type Frame,
+    inverse,
+    pointFrom,
+    scale,
+    sub,
+    type Vec3
+} from "./frames.ts";
 import { Groups } from "./groups.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf, listed } from "./report.ts";
@@ -19,6 +28,8 @@ import {
 const PLAY = [1, 2, 3.2];
 /** How far off a shaft's axis what it goes through can be, in millimeters. */
 const ON_SHAFT = 1;
+/** How far from a shaft's end the head of a screw in it can be, in millimeters: 1/4 in, for a spacer that sticks out past it. */
+const PAST_END = 6.4;
 
 /** Shafts that can slide out of what they go through, found by sliding each and seeing what it runs into. */
 export function checkShafts(
@@ -38,6 +49,14 @@ export function checkShafts(
         const both = pair.map((id) => byId.get(id)!);
         groups.join(both);
         both.forEach((each) => isJoined.add(each));
+    }
+
+    const endScrews = worlds.filter(
+        ({ part }) => part.model.part === "hardware/shaftEndScrew"
+    );
+    for (const shaft of worlds.filter(isShaft)) {
+        const inEnds = endScrews.filter((screw) => isInEnd(screw, shaft));
+        groups.join([shaft, ...inEnds]);
     }
 
     for (const shaft of worlds) {
@@ -82,7 +101,7 @@ export function checkShafts(
             const pushed = slid(
                 worlds,
                 riding,
-                scale(shaft.at.z, way),
+                scale(axisOf(shaft).z, way),
                 isGround
             );
             return pushed ? [{ name, pushed }] : [];
@@ -105,9 +124,21 @@ export function checkShafts(
             message: `${labelOf(id)} can slide out${loose.length > 1 ? " either way" : ""}.`,
             fix,
             inFile: `It slides ${where}`,
-            atMm: shaft.at.origin
+            atMm: axisOf(shaft).origin
         });
     }
+}
+
+/** Whether a screw is on a shaft's axis, with the underside of its head by one of its ends. */
+function isInEnd(screw: World, shaft: World): boolean {
+    const { at, long } = shaftSize(shaft);
+    const away = sub(screw.at.origin, at.origin);
+    const along = dot(away, at.z);
+    return (
+        Math.hypot(...sub(away, scale(at.z, along))) < ON_SHAFT &&
+        Math.abs(dot(screw.at.z, at.z)) > PARALLEL &&
+        Math.min(Math.abs(along), Math.abs(along - long)) < PAST_END
+    );
 }
 
 /** All that goes along with a shaft that's joined to more than itself: the bearings in it, and what turns in those. */
@@ -163,7 +194,57 @@ export function shaftsInBearings(worlds: readonly World[]): [World, World][] {
 
 export function isShaft({ part }: World): boolean {
     const { entry } = part.entry;
-    return "shape" in entry && entry.shape === "shaft";
+    return (
+        ("shape" in entry && entry.shape === "shaft") ||
+        actsAs(part, "shaft") !== undefined
+    );
+}
+
+export interface ShaftSize {
+    /** Along its Z, from its start. */
+    at: Frame;
+    /** In millimeters, as the rest are. */
+    long: number;
+    /** How wide it is at its narrowest. */
+    across: number;
+    /** How far out its corners are. */
+    radius: number;
+}
+
+const measured = new WeakMap<Part, Omit<ShaftSize, "at">>();
+
+/** Where a shaft goes and its size, whichever way it was drawn. */
+export function shaftSize({ part, at }: World): ShaftSize {
+    let size = measured.get(part);
+    if (!size) {
+        size = sizeAlong(part);
+        measured.set(part, size);
+    }
+    return { ...size, at: axisOf({ part, at }) };
+}
+
+function sizeAlong(part: Part): Omit<ShaftSize, "at"> {
+    const { triangles } = part.model.geometry.mesh;
+    const own = ownAxisOf(part);
+    const back = own && inverse(own);
+    const low = [Infinity, Infinity];
+    const high = [-Infinity, -Infinity];
+    let [long, radius] = [0, 0];
+    for (let i = 0; i < triangles.length; i += 3) {
+        const [a, b, c] = triangles.subarray(i, i + 3);
+        const [x, y, z] = back ? pointFrom(back, [a, b, c]) : [a, b, c];
+        [x, y].forEach((value, k) => {
+            low[k] = Math.min(low[k], value);
+            high[k] = Math.max(high[k], value);
+        });
+        long = Math.max(long, z);
+        radius = Math.max(radius, Math.hypot(x, y));
+    }
+    return {
+        long,
+        radius,
+        across: Math.min(high[0] - low[0], high[1] - low[1])
+    };
 }
 
 /** The parts of some sets that turn with a shaft, and how far along it each is. */
@@ -172,8 +253,10 @@ export function turnedBy(
     worlds: readonly World[],
     sets: RegExp
 ): { part: Part; at: number }[] {
-    const { origin, z } = shaft.at;
-    const long = shaft.part.model.geometry.bounds[1][2];
+    const {
+        at: { origin, z },
+        long
+    } = shaftSize(shaft);
     return worlds.flatMap((world) => {
         const {
             model,
@@ -206,8 +289,12 @@ export function turnedBy(
 /** Whether a shaft goes through a part: a bearing's bore can be hex, so its own axis tells. */
 function isAround(world: World, shaft: World): boolean {
     const { part, holes } = world;
-    const { origin, z } = shaft.at;
-    const [, [radius, , end]] = shaft.part.model.geometry.bounds;
+    const {
+        at: { origin, z },
+        long: end,
+        across
+    } = shaftSize(shaft);
+    const radius = across / 2;
     const isWithin = (from: number, to: number) =>
         Math.min(to, end) - Math.max(from, 0) > 0.1;
     if (isBearing(part)) {

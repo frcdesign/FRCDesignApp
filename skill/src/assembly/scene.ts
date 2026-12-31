@@ -58,6 +58,8 @@ export interface ScenePart {
     /** What the file calls it, which every copy shares. */
     entry: string;
     category: PartCategory;
+    /** Whether that's only a guess from its shape, as its file doesn't say. */
+    isGuess?: boolean;
     /** A robot is weighed without it. */
     isBattery?: boolean;
     /** What's done to it once bought. */

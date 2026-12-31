@@ -1,4 +1,4 @@
-import { axisOf, boundsOnAxis, ownAxisOf } from "./acts.ts";
+import { actsAs, axisOf, boundsOnAxis, ownAxisOf } from "./acts.ts";
 import type { Units } from "./file.ts";
 import {
     add,
@@ -15,7 +15,7 @@ import type { Assembly, Part } from "./load.ts";
 import { gearOf, isWheel } from "./names.ts";
 import type { Drive, Power } from "./power.ts";
 import { type Finding, labelOf } from "./report.ts";
-import { isShaft, turnedBy } from "./shaft-slide.ts";
+import { isShaft, shaftSize, turnedBy } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { besideAxis, type World } from "./world.ts";
 
@@ -79,7 +79,11 @@ interface Meet {
     run?: Assembly["runs"][number];
 }
 
-function strengthOf({ model }: Part): Strength | undefined {
+function strengthOf(part: Part): Strength | undefined {
+    const { model } = part;
+    if (!model.material && actsAs(part, "shaft")) {
+        return { mpa: YIELD.al7075, assumed: "a 7075 aluminum shaft" };
+    }
     const material = model.material?.toLowerCase() ?? "";
     const name = `${model.name} ${material}`;
     const isGear = model.part === "gears/gear";
@@ -210,17 +214,18 @@ function sectionOf(
     shaft: World
 ): { bend: number; twist: number; stiff: number } | undefined {
     const { entry } = shaft.part.entry;
-    if (!("shape" in entry) || entry.shape !== "shaft") return undefined;
-    const { name, geometry } = shaft.part.model;
-    const isHex =
-        entry.profile === "hex" || (!entry.profile && /hex/i.test(name));
-    const isSolid = entry.profile !== undefined || isHex || name.includes("XS");
+    const profile =
+        "shape" in entry && entry.shape === "shaft"
+            ? entry.profile
+            : actsAs(shaft.part, "shaft")?.profile;
+    const { name } = shaft.part.model;
+    const isHex = profile === "hex" || (!profile && /hex/i.test(name));
+    const isSolid = profile !== undefined || isHex || name.includes("XS");
     if (!isSolid || name.includes("HXL")) return undefined;
-    const { bounds } = geometry;
-    const across = Math.min(
-        ...[0, 1].map((axis) => bounds[1][axis] - bounds[0][axis])
-    );
-    const { origin, z } = shaft.at;
+    const {
+        at: { origin, z },
+        across
+    } = shaftSize(shaft);
     const bore = Math.max(
         0,
         ...shaft.holes
@@ -249,7 +254,8 @@ function alongShaft(world: World, shaft: World): number {
     const [low, high] = boundsOnAxis(world.part);
     const at = axisOf(world);
     const middle = add(at.origin, scale(at.z, (low[2] + high[2]) / 2));
-    return dot(sub(middle, shaft.at.origin), shaft.at.z);
+    const on = axisOf(shaft);
+    return dot(sub(middle, on.origin), on.z);
 }
 
 /** What pushes on a shaft at one place, in newtons: with how it turns, and whichever way it does. */
@@ -270,7 +276,7 @@ function shaftsTaken(
         const section = sectionOf(shaft);
         const strength = strengthOf(shaft.part);
         if (!section || !strength) return [];
-        const { z } = shaft.at;
+        const { z } = axisOf(shaft);
         const on = new Set(
             turnedBy(shaft, worlds, LOADED).map(({ part }) => part)
         );
@@ -353,8 +359,7 @@ function endsOn(
     worlds: readonly World[],
     power: Power
 ): { inputs: number[]; outputs: number[] } {
-    const { at, part } = shaft;
-    const long = part.model.geometry.bounds[1][2];
+    const { at, long } = shaftSize(shaft);
     return {
         inputs: power.turningOn(shaft).map((each) => each.at),
         outputs: worlds

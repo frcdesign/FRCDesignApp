@@ -34,7 +34,31 @@
     },
     "Pivot Shaft": {
       "step": "step/IntakePivotAxle.step",
-      "color": "#4d4d4d"
+      "color": "#4d4d4d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -14.5,
+            -12.999999,
+            6.75002
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "46t Gear": {
       "part": "gears/gear",
@@ -94,7 +118,31 @@
     },
     "Drive Shaft": {
       "step": "step/IntakeDrivingAxle.step",
-      "color": "#4d4d4d"
+      "color": "#4d4d4d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -14.75,
+            -5.374492,
+            5.37551
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "Gearbox Spacer": {
       "step": "step/GearboxSpacer.step",
@@ -915,7 +963,31 @@
         0,
         -0.83093,
         1.36849
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            13.124999,
+            -2.796543,
+            4.875518
+          ],
+          "zAxis": [
+            1,
+            0.000004795,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "Right Hardstop": {
       "step": "step/IntakeHardstop.step",
@@ -1141,7 +1213,31 @@
     },
     "Lower Gearbox Shaft": {
       "step": "step/IntakeGearboxAxle.step",
-      "color": "#4d4d4d"
+      "color": "#4d4d4d",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            13.124999,
+            -2.796543,
+            4.875518
+          ],
+          "zAxis": [
+            1,
+            0.000004795,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "Button Screw": {
       "part": "fasteners/screw",

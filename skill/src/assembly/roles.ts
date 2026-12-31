@@ -1,4 +1,5 @@
-/** Says what an imported pulley, sprocket, gear or wheel does, where its name says it's one and its shape agrees. */
+/** Says what an imported pulley, sprocket, gear, wheel or shaft does, where its name says it's one and its shape agrees. */
+import { barOf } from "./bar.ts";
 import type { Acts, Units } from "./file.ts";
 import {
     add,
@@ -57,7 +58,8 @@ export function roleOf(
     geometry: Geometry
 ): Role | undefined {
     const kind = names.map(kindIn).find(Boolean);
-    const round = kind && roundIn(geometry);
+    if (!kind) return shaftIn(names, geometry);
+    const round = roundIn(geometry);
     if (!round) return undefined;
     const said = names.map(teethIn).find(Boolean);
     const all = names.join(" ");
@@ -98,6 +100,38 @@ export function roleOf(
               },
               axis
           }
+        : undefined;
+}
+
+/** Names of what else is a long hexagon or round, and of what a shaft is only for. */
+const NOT_SHAFT =
+    /\b(standoff|spacer|screw|bolt|nut|pin|bit|wrench|tube|tubing|roller|churro|tie|rail|handle|key|collar|coupler|cap|clip)s?\b/i;
+const SHAFT = /\b(shaft|axle)s?\b/i;
+/** The thinnest hexagon that's a shaft, in millimeters: a little under 3/8 in. */
+const LEAST_HEX = 9;
+/** How many times as long as it's wide one is at least. */
+const SHAFT_LENGTH = 3;
+
+/** One bar of hexagon, or a round one that's called a shaft. */
+function shaftIn(
+    names: readonly string[],
+    { mesh }: Geometry
+): Role | undefined {
+    const words = names.map((name) =>
+        name.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_,-]+/g, " ")
+    );
+    if (words.some((name) => !SHAFT.test(name) && NOT_SHAFT.test(name))) {
+        return undefined;
+    }
+    const isNamed = words.some((name) => SHAFT.test(name));
+    const bar = barOf(mesh);
+    if (!bar || bar.profile === "rectangle" || bar.isHollow) return undefined;
+    const { profile, at, long, across } = bar;
+    const isShaft =
+        long > SHAFT_LENGTH * across[0] &&
+        (isNamed || (profile === "hex" && across[0] > LEAST_HEX));
+    return isShaft
+        ? { acts: { as: "shaft", axis: AXIS, profile }, axis: at }
         : undefined;
 }
 

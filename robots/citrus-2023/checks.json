@@ -1,10 +1,12 @@
 {
     "loose-part": 252,
     "overlap": 135,
+    "wrong-way": 14,
     "bearing-retention": 10,
     "tool-access": 8,
     "bearing-fit": 7,
     "discontinued": 6,
+    "lookalike": 6,
     "chain-run": 3,
     "wire-room": 3,
     "screw-hold": 2,

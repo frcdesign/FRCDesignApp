@@ -230,6 +230,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   connect a service. `assembly ratio` answers with a range and its trade-offs, never with one ratio to use.
 - **A team's own part says what it `acts` as**, with its numbers, and every check that asks what a part does
   counts it (`acts.ts`). A motor or bearing known only by its library id would leave teams a reason to fork.
+- **What nobody said is guessed only from what a shape shows, and says it's a guess** (`guessed.ts`). Sheet, tube
+  and bar are plain to see. A print and a milled block aren't, so nothing guesses those. The file's own word always wins.
 - **Strength is a rough estimate that says so.** Gear teeth and shafts are checked against what their motors give at 80 A,
   with one tooth taking it all, since neither a vendor nor the file says more. A finding names each number it assumed.
 - **What drives what is worked out from the parts**: gears that mesh, runs, and what

@@ -37,7 +37,7 @@ number that a shape doesn't:
    `--apply` writes what to buy. Their `couldBe` are the nearest the library has. One drawn as
    several solids that touch, such as a gas spring's rod and body, gets one `buy`, on the first. A custom pulley or spacer is a guess at one to print: ask if it was bought or machined.
    `inside` are loose pieces of a motor that the library's already has in it, and `--apply` takes them out. `roles` are pulleys,
-   sprockets, gears and wheels that stay as drawn, and what each does. `runs` are belts and chains drawn around pulleys they fit. `--apply` writes the
+   sprockets, gears, wheels and shafts that stay as drawn, and what each does. `runs` are belts and chains drawn around pulleys they fit. `--apply` writes the
    roles as `acts`, and makes each of those belts a run, so the checks and the viewer know what turns what. One that still says it's out of line was drawn that way.
    A belt that bends around an idler, or whose pulleys nothing knows the teeth of, stays as drawn: give the pulleys `acts`, then add the run by hand.
 3. `maybe` are named like something in the library, but aren't its shape: an older version, another vendor's, or a part drawn

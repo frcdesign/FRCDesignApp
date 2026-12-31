@@ -1,3 +1,4 @@
+import { actsOf } from "./acts.ts";
 import { categoryOf } from "./category.ts";
 import type { Units } from "./file.ts";
 import { norm, scale, sub, type Vec3 } from "./frames.ts";
@@ -84,7 +85,8 @@ function looksOf(assembly: Assembly): Look[] {
             "pocketed",
             "print",
             "billet",
-            "lathe"
+            "lathe",
+            "other"
         ];
         if (!isMade.includes(categoryOf(part))) return [];
         if (
@@ -92,6 +94,7 @@ function looksOf(assembly: Assembly): Look[] {
             // Teeth aren't compared, so it can't tell these apart
             ("shape" in entry.entry &&
                 ["gear", "pulley"].includes(entry.entry.shape)) ||
+            !["shaft", undefined].includes(actsOf(entry)?.as) ||
             bumpers.some((each) => entry.id.startsWith(each))
         ) {
             return [];

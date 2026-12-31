@@ -4022,7 +4022,31 @@
         0,
         0,
         1
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0.9005,
+            -0.90625,
+            1.787007
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Jam Nut 28": {
       "part": "fasteners/nut",
@@ -5532,7 +5556,31 @@
         0,
         0,
         1
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0.9005,
+            -0.90625,
+            1.787007
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Rivet 40": {
       "part": "fasteners/rivet",

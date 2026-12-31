@@ -55,7 +55,31 @@
     },
     "Encoder Pulley Shaft": {
       "step": "step/EncoderPulleyAxle.step",
-      "color": "#232323"
+      "color": "#232323",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -2.24713,
+            -0.25,
+            6.930748
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0.866025741,
+            0,
+            -0.499999416
+          ]
+        }
+      }
     },
     "Left Side Tube": {
       "step": "step/Tube 2-x1-x8-.step"
@@ -311,7 +335,31 @@
     },
     "Pivot Gear Shaft": {
       "step": "step/PivotGearboxAxle.step",
-      "color": "#cccccc"
+      "color": "#cccccc",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0.34184,
+            -0.1875,
+            12.0495
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            -1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Nut Strip": {
       "step": "step/Nut Strip (1-2- Square ,3-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
@@ -347,7 +395,31 @@
     },
     "Pivot Sprocket Shaft": {
       "step": "step/PivotSprocketAxle.step",
-      "color": "#232323"
+      "color": "#232323",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.65916,
+            -0.9375,
+            12.0495
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0.866025515,
+            0,
+            -0.499999807
+          ]
+        }
+      }
     },
     "Back Plate": {
       "step": "step/BackCarriagePlate.step",
@@ -2474,7 +2546,31 @@
         -1.351,
         0.0625,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.1957,
+            -0.28,
+            5.7755
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Upper 18t Gear": {
       "part": "gears/gear",
@@ -2555,7 +2651,31 @@
         0,
         0.0625,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.1957,
+            -0.28,
+            5.7755
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
     "Upper Left Bearing Block": {
       "part": "elevatorBlocks/elevatorBlock",

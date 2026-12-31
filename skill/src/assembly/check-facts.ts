@@ -1,6 +1,6 @@
 import { actsOf } from "./acts.ts";
 import { closeTo } from "./close.ts";
-import { categoryOf } from "./category.ts";
+import { categoryOf, isGuess } from "./category.ts";
 import { roleOf } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
 import { frameOutline } from "./footprint.ts";
@@ -15,7 +15,7 @@ import { teethOf } from "./runs.ts";
 import { forceOf } from "./springs.ts";
 import { sizeOfAmount } from "./motion.ts";
 import { labelOf, listed } from "./report.ts";
-import { isIn, isShaft, slid } from "./shaft-slide.ts";
+import { isIn, isShaft, shaftSize, slid } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     isBearing,
@@ -84,6 +84,7 @@ export function factsOf(known: Known): object {
             name: labelOf(part.id),
             entry: entry.id,
             category: categoryOf(part),
+            isGuess: isGuess(part),
             shape: shape ?? null,
             library: model.part ?? null,
             choices: model.choices ?? null,
@@ -101,7 +102,7 @@ export function factsOf(known: Known): object {
                 ? steady(plate.thickness * MM_IN[entry.units])
                 : null,
             wallMm: model.wallMm === undefined ? null : steady(model.wallMm),
-            diameterMm: isShaft(world) ? steady(2 * most[1]) : null,
+            diameterMm: isShaft(world) ? steady(shaftSize(world).across) : null,
             longestSpanMm: spans.length ? Math.max(...spans) : null,
             isOutsideFrame: outside.has(part.id),
             seat: seat ? placeOf.get(seat)! : null,

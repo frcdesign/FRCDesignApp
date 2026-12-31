@@ -164,6 +164,12 @@ const acts = z
             ),
         z.strictObject({ as: z.literal("bearing"), axis }),
         z.strictObject({ as: z.literal("wheel"), axis }),
+        /** Its axis goes along it from its start. */
+        z.strictObject({
+            as: z.literal("shaft"),
+            axis,
+            profile: z.enum(["hex", "round"])
+        }),
         z.strictObject({
             as: z.literal("gear"),
             axis,

@@ -1618,6 +1618,7 @@
     "assemblyViewerCategoryOther": "Other",
     "assemblyViewerCategoryMockup": "Mockup",
     "assemblyViewerCategoryGamePiece": "Game piece",
+    "assemblyViewerCategoryGuess": "{category} (guess)",
     "assemblyViewerPoseStart": "Start",
     "assemblyViewerPoseStarting": "{pose} (start)",
     "assemblyViewerPoseDrawn": "As drawn",
