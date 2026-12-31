@@ -48,7 +48,7 @@ export function MadeExamples(): ReactNode {
     return (
         <Stack>
             <Title order={3}>{m.asterMadeTitle()}</Title>
-            <SimpleGrid cols={2}>
+            <SimpleGrid cols={{ base: 1, sm: 2 }}>
                 {made.map(({ robot, description, run }) => (
                     <AboutCard
                         key={robot.id}
