@@ -31,6 +31,7 @@
                         "robot": "thrifty-elevator",
                         "view": "rigging"
                     },
+                    "moves": "all",
                     "links": [
                         {
                             "title": "Thrifty Bot's elevator release",
@@ -44,7 +45,8 @@
                     "method": {
                         "robot": "citrus-2023",
                         "id": "three-nested-stages-from-plain-2x1"
-                    }
+                    },
+                    "moves": "all"
                 },
                 {
                     "title": "FRC 1778, 2025: continuous, belt",
@@ -52,7 +54,8 @@
                     "method": {
                         "robot": "chill-out-2025",
                         "id": "two-belts-clamped-at-the-carriage"
-                    }
+                    },
+                    "moves": "all"
                 }
             ]
         },
@@ -95,7 +98,8 @@
                             "Left Extension Chain",
                             "Right Extension Chain"
                         ]
-                    }
+                    },
+                    "moves": "Middle Stage"
                 }
             ]
         },
@@ -141,7 +145,8 @@
                             "Base/Left A Frame Tube",
                             "Base/Right A Frame Tube"
                         ]
-                    }
+                    },
+                    "around": ["Base"]
                 }
             ]
         },
@@ -196,7 +201,17 @@
                             "Carriage/Left Belt Cam Slider",
                             "Carriage/Right Belt Cam Slider"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Carriage/Left Side Tube",
+                        "Carriage/Right Side Tube",
+                        "Carriage/Left Upper Belt Clamp",
+                        "Carriage/Right Upper Belt Clamp",
+                        "Carriage/Left Upper Toothed Belt Clamp",
+                        "Carriage/Right Upper Toothed Belt Clamp",
+                        "Left Belt",
+                        "Right Belt"
+                    ]
                 },
                 {
                     "title": "Our Thrifty Bot elevator: a cam at each end",
@@ -211,6 +226,7 @@
                             "Carriage/Right Bottom Cable Cam"
                         ]
                     },
+                    "around": ["Carriage"],
                     "links": [
                         {
                             "title": "Thrifty Bot's elevator release",

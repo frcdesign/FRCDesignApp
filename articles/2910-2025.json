@@ -21,7 +21,8 @@
                     "text": "At the start of a match, with the arm partly up. Play it to see the arm go down, reach out and climb.",
                     "model": {
                         "robot": "2910-2025"
-                    }
+                    },
+                    "moves": "all"
                 }
             ]
         },
@@ -64,7 +65,18 @@
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
                         "parts": ["Brass Front Rail"]
-                    }
+                    },
+                    "around": [
+                        "Left Side Rail",
+                        "Right Side Rail",
+                        "Back Rail",
+                        "Left Inner Rail",
+                        "Right Inner Rail",
+                        "Left Front Gusset",
+                        "Right Front Gusset",
+                        "Left Back Gusset",
+                        "Right Back Gusset"
+                    ]
                 }
             ]
         },
@@ -96,7 +108,8 @@
                             "Extend String",
                             "Retract String"
                         ]
-                    }
+                    },
+                    "moves": "Middle Stage"
                 },
                 {
                     "title": "Wires that follow it",
@@ -109,7 +122,8 @@
                             "Outer Stage/Energy Chain Guide",
                             "Energy Chain Pulley/Energy Chain Roller"
                         ]
-                    }
+                    },
+                    "moves": "Middle Stage"
                 }
             ]
         },
@@ -151,7 +165,8 @@
                             "Brake Switch 1",
                             "Brake Switch 2"
                         ]
-                    }
+                    },
+                    "around": ["Button Mount"]
                 }
             ]
         },
@@ -225,7 +240,8 @@
                             "Climber Chain",
                             "Outer Stage/Climber Extension Kraken"
                         ]
-                    }
+                    },
+                    "moves": "Climber"
                 }
             ]
         },
@@ -265,16 +281,17 @@
                     "text": "The motor rides on the intake. The last two sprockets are bolted to the arm, so the intake turns around them.",
                     "model": {
                         "robot": "2910-2025",
-                        "file": "Wrist.assembly.json",
+                        "file": "Arm.assembly.json",
                         "parts": [
-                            "Wrist Kraken X44",
-                            "First Stage Sprocket",
-                            "Second Stage Shaft",
-                            "Wrist Chain 1",
-                            "Wrist Chain 2",
-                            "Wrist Chain 3"
+                            "Wrist/Wrist Kraken X44",
+                            "Wrist/First Stage Sprocket",
+                            "Wrist/Second Stage Shaft",
+                            "Wrist/Wrist Chain 1",
+                            "Wrist/Wrist Chain 2",
+                            "Wrist/Wrist Chain 3"
                         ]
-                    }
+                    },
+                    "moves": "Wrist"
                 }
             ]
         },

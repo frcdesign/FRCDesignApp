@@ -26,6 +26,7 @@ import {
     PlayBar,
     type PlayBarHandle
 } from "../../assemblies/components/play-bar";
+import { partsOf } from "../../assemblies/comments";
 import { focusOnExample } from "../../assemblies/example-focus";
 import type { GuidesShown } from "../../assemblies/guides";
 import { DEFAULT_MOUSE_CONTROLS } from "../../assemblies/mouse-controls";
@@ -46,7 +47,14 @@ interface ExampleModelProps {
     /** The assembly in it. The whole robot without. */
     file?: string;
     parts?: string[];
+    /** What's drawn with its parts, in place of the whole assembly. */
+    around?: string[];
+    /** What its parts are for, drawn too unless it's hidden. */
+    held?: string[];
+    isHeldHidden?: boolean;
     view?: ViewId;
+    /** What it plays. It holds still without. */
+    moves?: string;
 }
 
 /** What an article's example is about on the robot itself, to turn and to play. */
@@ -82,7 +90,8 @@ interface ModelProps extends ExampleModelProps {
 }
 
 function Model(props: ModelProps): ReactNode {
-    const { robot, parts, view, scene } = props;
+    const { robot, parts, around: rest, view, moves, scene } = props;
+    const { held, isHeldHidden } = props;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
@@ -91,12 +100,20 @@ function Model(props: ModelProps): ReactNode {
         () =>
             focusOnExample(
                 scene,
-                { parts, view },
+                { parts, around: rest, held, view, moves },
                 (name) => colors[name][FILLED_SHADE]
             ),
-        [scene, parts, view, colors]
+        [scene, parts, rest, held, view, moves, colors]
     );
-    const { shown, around, from, legend } = focus;
+    const { around, from, legend } = focus;
+    const shown = useMemo(() => {
+        if (!held || !isHeldHidden) return focus.shown;
+        const left = partsOf(scene.parts, held).map(({ id }) => id);
+        return {
+            ...focus.shown,
+            hidden: new Set([...focus.shown.hidden, ...left])
+        };
+    }, [scene, focus, held, isHeldHidden]);
     const drawn = useMemo(() => {
         const { hidden } = shown;
         return new Set(

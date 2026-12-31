@@ -165,6 +165,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   it or a team admin deletes it. Its sections can go, since no check names them. Each is
   commented on by itself, under its own id.
 - **An example is drawn live**, never from a picture, so every one looks the same.
+  It shows what it's about, what that holds (`held`, which can be hidden) and what's
+  behind it (`around`), and the camera fits only the first two. It holds still unless a movement is
+  the point, and then plays only that one (`moves`).
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.
