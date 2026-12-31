@@ -3,6 +3,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 
 import(path : "color/colorTables.gen.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "electronics/ports.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
 /** Distance sensors, beam breaks and the Pigeon, in millimeters, without their mounting holes, which electronicTables.ts gives. */
@@ -252,4 +253,35 @@ export const buildUsbCamera38 = function(context is Context, id is Id)
                     prism(Z_DIRECTION, 14.9, 19.1, [circle([0, 0], 14.02)])
                 ], [prism(Z_DIRECTION, 18.3, 20, [circle([0, 0], 10)])]], millimeter);
         buildPiece(context, id + "lens", LENS, [[prism(Z_DIRECTION, 18, 18.6, [circle([0, 0], 9.9)])]], millimeter);
+    };
+
+/** The ThriftyCam, from FRCDesignLib's CAD of it, with its 80° lens up: its ears along X, and its ports on its back. */
+export const buildThriftyCam = function(context is Context, id is Id)
+    {
+        const TOP = 15.37;
+        const ear = 25.4;
+        const EAR_Y = -2.63;
+        const screws = grid([-14.54, 14.54], [-14.54, 14.54]);
+        buildPiece(context, id + "housing", STANDARD_COLORS[StandardColor.LIGHTER_BLACK], [[
+                    prism(Z_DIRECTION, 0, TOP, [roundedRectangle([-21.18, -21.185], [21.18, 21.185], 2.54)]),
+                    // Its ears narrow away from it
+                    prism(Z_DIRECTION, 0, TOP, [
+                                [[-21, -13], [21, -13], [21.4, -10.4], [ear, EAR_Y - 5.08], [ear, EAR_Y + 5.08, ear + 5.08, EAR_Y], [21.4, 5.2], [21, 7.8], [-21, 7.8],
+                                    [-21.4, 5.2], [-ear, EAR_Y + 5.08], [-ear, EAR_Y - 5.08, -ear - 5.08, EAR_Y], [-21.4, -10.4]]
+                            ])
+                ], [
+                    prism(Z_DIRECTION, 12, 17, mapArray(screws, at => circle(at, 4.6))),
+                    prism(Z_DIRECTION, 12, 17, [circle([0, 0], 13)]),
+                    prism(Z_DIRECTION, -1, 0.8, [slot([-3.22, 14.8], [2.98, 14.8], 4)]),
+                    prism(Z_DIRECTION, -1, 4.8, [slot([16.07, 1.6], [16.07, 8.6], 4.4), circle([-7.62, 14.8], 1.6), circle([7.38, 14.8], 1.6)])
+                ]], millimeter);
+        const usb = portAt([-0.12, 14.8, 0.8], X_DIRECTION, -Z_DIRECTION);
+        cutPorts(context, id + "pocket", qCreatedBy(id + "housing", EntityType.BODY)->qBodyType(BodyType.SOLID), [{ "at" : usb, "solid" : usbCPocket() }]);
+        buildUsbC(context, id + "usbC", usb);
+        buildPiece(context, id + "screws", MEDIUM_GRAY, [[prism(Z_DIRECTION, 11.5, 15.88, mapArray(screws, at => circle(at, 4.3)))],
+                    [prism(Z_DIRECTION, 14.8, 17, mapArray(screws, at => rectangle([at[0] - 0.4, at[1] - 3], [at[0] + 0.4, at[1] + 3])))]], millimeter);
+        buildPiece(context, id + "lensBarrel", BLACK, [[turned([0, 0, 11], Z_DIRECTION, [
+                                [0, 0], [6.86, 0], [6.86, 10.98], [5.97, 11], [5.97, 15.17], [7.05, 15.17], [7.05, 20.76], [6.54, 20.76], [5, 19.4], [0, 19.4]
+                            ])]], millimeter);
+        buildPiece(context, id + "lens", LENS, [[prism(Z_DIRECTION, 29.5, 30.9, [circle([0, 0], 9.9)])]], millimeter);
     };

@@ -32,13 +32,13 @@ import { LIMELIGHT_3_NAME, LIMELIGHT_3_POLARITY, LIMELIGHT_4_NAME, LIMELIGHT_4_P
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
 import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
 import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
-import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
+import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, PH_LABELS, PH_PORTS, PH_VOLTAGES, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
 import { SIGNAL_LIGHT_BAND } from "./lib/signalLightArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 import { CANNECT_DIRECT, CANNECT_INJECT } from "./lib/swyftArt.ts";
 import { TERMINAL_BLOCK_LABELS } from "./lib/terminalBlockArt.ts";
 
-export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT", "ARDUCAM"]);
+export const ElectronicVendor = vendorEnum("ElectronicVendor", ["REV", "ANDYMARK", "WCP", "MK", "ADAFRUIT", "GRAPPLE", "PWF", "CZH_LABS", "CTRE", "LIMELIGHT", "SWYFT", "ARDUCAM", "THRIFTYBOT", "REDUX", "ORANGE_PI", "BRAINBOXES", "TP_LINK"]);
 
 /** Each material, as robotProperties.fs names it, and as Onshape shows it. */
 const MATERIALS = { ALUMINUM: "Aluminum - 6061", ABS: "ABS", POLYCARBONATE: "Polycarbonate", NYLON: "Nylon 6/6", CIRCUIT_BOARD: "FR-4", NEODYMIUM: "Neodymium magnet" };
@@ -587,6 +587,125 @@ export const CONTROL_DEVICES: Device[] = [
         // FRCDesignLib's, as CTRE's guide gives only its size
         holes: { spec: clearance(3.81, "#6"), at: [[-23.876, -21.463], [23.876, -21.463], [-23.876, 21.463], [23.876, 21.463]], from: 0, length: 10 },
         decals: { label: { art: VRM_LABEL, on: 18.6 } }
+    },
+    {
+        id: "PNEUMATIC_HUB",
+        studio: "pneumaticHub",
+        tab: "Pneumatic Hub",
+        name: "Pneumatic Hub (PH)",
+        vendor: "REV",
+        partNumber: "REV-11-1852",
+        url: "https://www.revrobotics.com/rev-11-1852/",
+        builder: "buildPneumaticHub",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // REV's page
+        mass: 0.074,
+        // Its labels name them
+        terminals: [
+            { id: "positive", name: "Input +", at: [-47, -5.7, 16], out: [-1, 0, 0] },
+            { id: "negative", name: "Input -", at: [-47, -9.2, 16], out: [-1, 0, 0] },
+            { id: "can", name: "CAN H and CAN L", at: [-47, 3, 16], out: [-1, 0, 0] },
+            { id: "solenoids0", name: "Solenoids 0 to 7", at: [-3.4, -17.6, 16], out: [0, -1, 0] },
+            { id: "solenoids8", name: "Solenoids 8 to 15", at: [-3.4, 17.6, 16], out: [0, 1, 0] },
+            { id: "compressor", name: "Compressor", at: [38, 17.6, 16], out: [0, 1, 0] },
+            { id: "pressureSwitch", name: "Digital pressure sensor", at: [40.4, -17.6, 16], out: [0, -1, 0] }
+        ],
+        decals: {
+            labels: { art: PH_LABELS, on: 17, touching: [0, 0] },
+            ports: { art: PH_PORTS, on: 12, touching: [-33, 5] },
+            voltages: { art: PH_VOLTAGES, on: 12, touching: [23, 9.6] }
+        }
+    },
+    {
+        id: "ORANGE_PI_5",
+        studio: "orangePi5",
+        tab: "Orange Pi 5",
+        name: "Orange Pi 5",
+        vendor: "ORANGE_PI",
+        url: "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5.html",
+        builder: "buildOrangePi5",
+        material: "CIRCUIT_BOARD",
+        color: "BLACK",
+        mass: 0.046,
+        terminals: [
+            { id: "power", name: "USB-C power", at: [-38.5, -32, 2.75], out: [0, -1, 0] },
+            { id: "ethernet", name: "Ethernet", at: [52, 16.1, 8.9], out: [1, 0, 0] }
+        ],
+        holes: { spec: clearance(3, "M2.5"), at: [[-47, -27.9], [47, -27.9], [-47, 27.9], [47, 27.9]], from: 0, length: 1.2 }
+    },
+    {
+        id: "ZINC_V",
+        studio: "zincV",
+        tab: "Zinc-V",
+        name: "Zinc-V Step-Down Regulator",
+        vendor: "REDUX",
+        url: "https://docs.reduxrobotics.com/zinc-v/",
+        builder: "buildZincV",
+        material: "CIRCUIT_BOARD",
+        color: "BLACK",
+        // TODO: weigh one: estimated from its volume
+        mass: 0.012,
+        terminals: [
+            { id: "input", name: "Input", at: [-35.1, 0, 4], out: [-1, 0, 0] },
+            { id: "output", name: "USB-C, 5 V", at: [33.3, 0, 3.4], out: [1, 0, 0] }
+        ],
+        // Redux's documentation
+        holes: { spec: clearance(3.2, "#4"), at: [[-19.05, 0], [19.05, 0]], from: 0, length: 1.66 }
+    },
+    {
+        id: "MITOCANDRIA",
+        studio: "mitoCandria",
+        tab: "MitoCANdria",
+        name: "MitoCANdria",
+        vendor: "THRIFTYBOT",
+        partNumber: "TTB-0237",
+        url: "https://www.thethriftybot.com/products/mitocandria",
+        builder: "buildMitoCandria",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: weigh one: assumed
+        mass: 0.12,
+        terminals: [
+            { id: "input", name: "Power input", at: [-64.75, 5.8, 13.5], out: [-1, 0, 0] },
+            { id: "output2", name: "Two terminals", at: [62.5, 6.65, 11], out: [1, 0, 0] },
+            { id: "output4", name: "Four terminals", at: [62.5, -7.22, 11], out: [1, 0, 0] }
+        ],
+        holes: { spec: "TAPPED_HOLE_10_32", at: [[-33.98, -8.22], [42.22, -8.22], [-33.98, 17.18], [42.22, 17.18]], from: 0, length: 5 }
+    },
+    {
+        id: "BRAINBOXES_SW_005",
+        studio: "brainboxesSwitch",
+        tab: "Network Switch (Brainboxes)",
+        name: "Brainboxes SW-005 Network Switch",
+        vendor: "BRAINBOXES",
+        partNumber: "SW-005",
+        url: "https://www.brainboxes.com/product/industrial-ethernet-switches/fast-ethernet/sw-005",
+        builder: "buildBrainboxesSwitch",
+        // Its data sheet
+        material: "NYLON",
+        color: "BLACK",
+        mass: 0.134,
+        terminals: [{ id: "power", name: "Power", at: [-58.8, 26.38, 12], out: [-1, 0, 0] }],
+        holes: { spec: clearance(4), at: [[-14.7, -44.5], [14.7, -44.5], [-14.7, 44.5], [14.7, 44.5]], from: 0, length: 2.5 }
+    },
+    {
+        id: "TP_LINK_SF1005D",
+        studio: "tpLinkSwitch",
+        tab: "Network Switch (TP-Link)",
+        name: "TP-Link TL-SF1005D Network Switch",
+        vendor: "TP_LINK",
+        partNumber: "TL-SF1005D",
+        url: "https://www.tp-link.com/au/business-networking/unmanaged-switch/tl-sf1005d/v15/",
+        builder: "buildTpLinkSwitch",
+        // TODO: assumed
+        material: "ABS",
+        color: "WHITE",
+        // TODO: weigh one: assumed
+        mass: 0.08,
+        terminals: [{ id: "power", name: "Power", at: [51.4, 3.85, 11.25], out: [1, 0, 0] }]
     }
 ];
 
@@ -947,6 +1066,22 @@ export const SENSORS: Device[] = [
         mass: 0.02,
         terminals: [{ id: "plug", name: "USB", at: [-7.15, -13.7, -4.5], out: [0, 0, -1] }],
         holes: { spec: clearance(2.8, "M2.5"), at: [[-14, -14], [14, -14], [-14, 14], [14, 14]], from: 0, length: 1.6 }
+    },
+    {
+        id: "THRIFTY_CAM",
+        studio: "thriftyCam",
+        tab: "ThriftyCam",
+        name: "ThriftyCam (80 Degree Lens)",
+        vendor: "THRIFTYBOT",
+        partNumber: "TTB-0241",
+        url: "https://www.thethriftybot.com/products/thriftycam",
+        builder: "buildThriftyCam",
+        // Its page: it's machined, and weighs 0.128 lb with its case and lens cap
+        material: "ALUMINUM",
+        color: "BLACK",
+        mass: 0.128 * POUND,
+        terminals: [{ id: "usb", name: "USB-C", at: [-0.12, 14.8, 0.8], out: [0, 0, -1] }],
+        holes: { spec: "TAPPED_HOLE_10_32", at: [[-25.4, -2.63], [25.4, -2.63]], from: 0, length: 15.37 }
     }
 ];
 
