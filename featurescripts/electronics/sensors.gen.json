@@ -423,6 +423,23 @@
           "url": "https://www.arducam.com/product/arducam-100fps-global-shutter-usb-camera-board-1mp-720p-ov9281-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi/"
         }
       ]
+    },
+    "thriftyCam": {
+      "name": "ThriftyCam",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "ThriftyCam (80 Degree Lens)",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0241",
+          "material": "Aluminum - 6061",
+          "mass": 0.058059823360000005,
+          "url": "https://www.thethriftybot.com/products/thriftycam"
+        }
+      ]
     }
   },
   "vendors": [
@@ -473,6 +490,26 @@
     {
       "id": "ARDUCAM",
       "name": "Arducam"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    },
+    {
+      "id": "REDUX",
+      "name": "Redux"
+    },
+    {
+      "id": "ORANGE_PI",
+      "name": "Orange Pi"
+    },
+    {
+      "id": "BRAINBOXES",
+      "name": "Brainboxes"
+    },
+    {
+      "id": "TP_LINK",
+      "name": "TP-Link"
     }
   ],
   "electronics": [
@@ -1081,6 +1118,21 @@
         {
           "id": "plug",
           "name": "USB"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "THRIFTY_CAM",
+      "studio": "thriftyCam",
+      "vendor": "THRIFTYBOT",
+      "partNumber": "TTB-0241",
+      "role": null,
+      "terminals": [
+        {
+          "id": "usb",
+          "name": "USB-C"
         }
       ],
       "wireRoom": null,

@@ -1,3 +1,4 @@
+import { actsOf } from "./acts.ts";
 import { categoryOf } from "./category.ts";
 import { roleOf } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
@@ -6,6 +7,12 @@ import { dot, norm, pointFrom, scale, sub, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import type { Assembly } from "./load.ts";
 import { overlaps } from "./overlap.ts";
+import { isMotor } from "./motors.ts";
+import { type Around, gearOf, isWheel, partsNamed } from "./names.ts";
+import { type Power, specOf } from "./power.ts";
+import { teethOf } from "./runs.ts";
+import { forceOf } from "./springs.ts";
+import { sizeOfAmount } from "./motion.ts";
 import { labelOf, listed } from "./report.ts";
 import { isIn, isShaft, slid } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
@@ -30,6 +37,7 @@ export interface Known {
     /** The ids of parts ever past the frame. */
     outside: ReadonlySet<string>;
     welds: readonly (readonly string[])[];
+    power: Power;
 }
 
 /** What a check is told to start with. Parts are named by their place in the list. */
@@ -85,6 +93,8 @@ export function factsOf(known: Known): object {
             fastener: model.fastener ?? null,
             thread: model.thread ?? null,
             electrical: roleOf(part) ?? null,
+            acts: roleIn(world) ?? null,
+            teeth: gearOf(part)?.teeth ?? teethOf({ part }) ?? null,
             sizeMm: most.map((value, axis) => steady(value - least[axis])),
             thicknessMm: plate
                 ? steady(plate.thickness * MM_IN[entry.units])
@@ -110,7 +120,120 @@ export function factsOf(known: Known): object {
         groups: joined.map(places),
         shafts: places(worlds.filter(isShaft)),
         bearings: places(worlds.filter(({ part }) => isBearing(part))),
-        fasteners: places(worlds.filter(({ part }) => part.model.fastener))
+        fasteners: places(worlds.filter(({ part }) => part.model.fastener)),
+        ...movementOf(known)
+    };
+}
+
+/** What a part does for what moves, whether it's the library's or its file says. */
+function roleIn(world: World): string | undefined {
+    const { part } = world;
+    const acts = actsOf(part.entry)?.as;
+    if (acts) return acts;
+    if (isMotor(part)) return "motor";
+    if (isBearing(part)) return "bearing";
+    if (isWheel(part)) return "wheel";
+    if (gearOf(part)) return "gear";
+    const { part: library = "" } = part.model;
+    if (library === "sprockets/sprocket") return "sprocket";
+    const shape = "shape" in part.entry.entry && part.entry.entry.shape;
+    return shape === "pulley" || /^(p|customP)ulleys\//.test(library)
+        ? "pulley"
+        : undefined;
+}
+
+/** Its runs, springs and joints, and what drives what. */
+function movementOf({ assembly, worlds, power }: Known): object {
+    const { motion, poses, positionIn } = assembly;
+    const placeOf = new Map(worlds.map(({ part }, i) => [part.id, i]));
+    const places = (ids: Iterable<string>) => [
+        ...new Set([...ids].flatMap((id) => placeOf.get(id) ?? []))
+    ];
+    const named = (folder: string, names: readonly string[] = []) =>
+        places(
+            names.flatMap((name) =>
+                partsNamed(assembly, folder + name).map(({ id }) => id)
+            )
+        );
+    const solved = new Set(motion.linkages.flatMap(({ solves }) => solves));
+    const driven = new Map(power.driven.map((each) => [each.mover, each]));
+    const inPoses = <T>(valueIn: (pose: string) => T) =>
+        Object.fromEntries(poses.map((pose) => [pose, valueIn(pose)]));
+    return {
+        runs: assembly.runs.map(({ id, entry, run, around, length }) => ({
+            id,
+            name: labelOf(id),
+            type: run.type,
+            around: around.map(({ part }) => placeOf.get(part.id)!),
+            teeth: around.map((each: Around) => teethOf(each) ?? null),
+            lengthMm: steady(length),
+            tensioner: named(
+                entry.folder,
+                run.tensioner ? [run.tensioner] : []
+            ),
+            fixedTo: named(entry.folder, run.fixedTo)
+        })),
+        springs: assembly.springs.map((spring) => ({
+            id: spring.id,
+            name: labelOf(spring.id),
+            on: places(spring.on.map((each) => each.replace(/\.[^./]+$/, ""))),
+            pushes: spring.pushes,
+            isForceKnown:
+                spring.force !== undefined || spring.rate !== undefined,
+            restMm: spring.rest ?? null,
+            lengthMm: inPoses((pose) =>
+                steady(spring.lengthAt(positionIn(pose)))
+            ),
+            forceN:
+                spring.force === undefined && spring.rate === undefined
+                    ? null
+                    : inPoses((pose) =>
+                          steady(
+                              forceOf(spring, spring.lengthAt(positionIn(pose)))
+                          )
+                      )
+        })),
+        joints: motion.movers.map((mover, i) => {
+            const found = driven.get(mover);
+            const isSlide = mover.type === "slide";
+            const size = isSlide ? sizeOfAmount(mover) : 1;
+            const range = mover.range?.map((value) => steady(value * size));
+            return {
+                id: mover.id,
+                name: labelOf(mover.id),
+                type: mover.type,
+                range: range ?? null,
+                amounts: inPoses((pose) =>
+                    steady(positionIn(pose).amounts[i] * size)
+                ),
+                follows: mover.follows
+                    ? motion.movers[mover.follows.mover].id
+                    : null,
+                isInLinkage: solved.has(i),
+                carries: found
+                    ? places(found.carried.map(({ id }) => id))
+                    : null,
+                holdNm: found && !isSlide ? steady(found.load) : null,
+                holdN: found && isSlide ? steady(found.load) : null,
+                motors: (found?.drives ?? []).map(({ motor, turns }) => {
+                    const spec = specOf(motor.part);
+                    return {
+                        part: placeOf.get(motor.part.id)!,
+                        reduction: isSlide ? null : steady(turns),
+                        mmPerTurn: isSlide
+                            ? steady((2 * Math.PI) / turns)
+                            : null,
+                        stallTorqueNm: spec?.stallTorque ?? null,
+                        stallAmps: spec?.stallAmps ?? null,
+                        freeRpm: spec?.freeRpm ?? null,
+                        holdsStill: spec?.holdsStill ?? false
+                    };
+                })
+            };
+        }),
+        meshes: power.links.flatMap(({ parts, teeth }) =>
+            teeth ? [{ parts: places(parts), teeth }] : []
+        )
     };
 }
 

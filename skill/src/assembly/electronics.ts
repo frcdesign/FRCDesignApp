@@ -1,3 +1,4 @@
+import { actsAs } from "./acts.ts";
 import type { AssemblyFile } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
 import { eachFile, partsNamed } from "./names.ts";
@@ -136,7 +137,7 @@ export function checkElectronics(
             role === "radio" ||
             role === "motor-controller" ||
             // Its controller is checked by itself
-            motorsOf.get(part)?.some((motor) => !CONTROLLERS[motor]);
+            motorsOf.get(part)?.some((controller) => !controller);
         return isPart && !isPowered.has(part);
     });
     if (power.length && dark.length) {
@@ -151,7 +152,7 @@ export function checkElectronics(
     }
 
     for (const [part, motors] of motorsOf) {
-        const needed = motors.flatMap((motor) => CONTROLLERS[motor] ?? []);
+        const needed = motors.flatMap((controller) => controller ?? []);
         const own = [...wired.get(part)!].filter(
             (each) => roleOf(each) === "motor-controller"
         );
@@ -166,8 +167,10 @@ export function checkElectronics(
         });
     }
     for (const controller of having("motor-controller")) {
-        const run = [...wired.get(controller)!].filter((each) =>
-            motorsOf.get(each)?.some((motor) => CONTROLLERS[motor])
+        // A team's own can be brushed, and two of those can share one
+        const run = [...wired.get(controller)!].filter(
+            (each) =>
+                !actsAs(each, "motor") && motorsOf.get(each)?.some(Boolean)
         );
         if (run.length < 2) continue;
         findings.push({
@@ -365,15 +368,18 @@ function boxMesh(from: Vec3, to: Vec3): Mesh {
     };
 }
 
-/** The motors in a part, as its choices name them. */
-function motorsIn({ model }: Part): string[] {
+/** What each motor in a part needs to run it: nothing for one with its own controller. */
+function motorsIn(part: Part): (string | undefined)[] {
+    const acts = actsAs(part, "motor");
+    if (acts) return [acts.ownController ? undefined : "a motor controller"];
+    const { model } = part;
     const chosen = Object.entries(model.choices ?? {})
         .filter(
             ([input, value]) => /motor$/i.test(input) && value in CONTROLLERS
         )
         .map(([, value]) => value);
     const own = OWN_MOTORS[model.part ?? ""];
-    return own ? [...chosen, own] : chosen;
+    return (own ? [...chosen, own] : chosen).map((motor) => CONTROLLERS[motor]);
 }
 
 function reachedFrom(

@@ -26,6 +26,9 @@ part modeled by hand needs Onshape to export it, so it isn't there: for an admin
   hold its part ids, input and option ids, and JSON fields. Add to them, but
   never rename or remove one. Assembly files, and what a team's checks can read, are
   public too ([assemblies.md](./assemblies.md)).
+- The manual is split by when it's read, since an agent pays for all of a file it
+  opens: `references/assemblies.md` is only what building a design needs, and
+  names the rest.
 - Lengths it answers are in millimeters, in the STEP file's own axes, and a
   field's name says its unit.
 - A choice is honored or refused, never ignored, and every input left at its

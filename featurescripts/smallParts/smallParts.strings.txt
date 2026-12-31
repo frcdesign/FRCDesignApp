@@ -1,0 +1,31 @@
+Generated from smallParts.fs by `fs gen` -- DO NOT EDIT
+
+Small part
+==========
+A servo, servo attachment, ratchet or other small part.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: AndyMark | Swyft | REV | WCP | LAI | McMaster-Carr | Any brand
+    Type:
+        | High torque, 1 turn, analog feedback
+        | High torque, 5 turns, analog feedback
+        | High torque, 5 turns
+        | High speed, 1 turn, analog feedback
+        | High speed, 5 turns, analog feedback
+        | High speed, 5 turns
+        | Nano
+        | Horn
+        | Double arm
+        | 5 mm hex adapter (aluminum)
+        | 5 mm hex adapter (acetal)
+        | 15t gear (0.75 module)
+        | Ratchet gear (1/2 in hex)
+        | Pawl
+        | Left
+        | Right
+        | Continuous belt tensioner
+        | Tube roller insert (hex end)
+        | Bumper mounting stud
+        | Bumper mounting nut
+        | Zip tie

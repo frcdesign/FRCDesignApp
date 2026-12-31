@@ -25,6 +25,7 @@ import {
 } from "./footprint.ts";
 import { longer, resized } from "./changes.ts";
 import { clearanceFor, THREADED } from "./clearance.ts";
+import { actsOf, axisOf } from "./acts.ts";
 import { accept } from "./accept.ts";
 import {
     checkArms,
@@ -92,6 +93,7 @@ import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
 import { checkLookalikes } from "./lookalikes.ts";
+import { checkStrength, strengthReport } from "./strength.ts";
 import { checkSymmetry } from "./symmetry.ts";
 import { Power, powerReport } from "./power.ts";
 import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
@@ -189,6 +191,7 @@ export function check(whole: Assembly): Report {
     checkArms(assembly, worlds, joints, power, findings);
     checkJackshafts(assembly, worlds, power, findings);
     checkOverhang(worlds, turning, file.units, findings);
+    checkStrength(assembly, worlds, power, turning, findings);
     checkElectronics(assembly, worlds, joints, findings);
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
@@ -222,7 +225,8 @@ export function check(whole: Assembly): Report {
         fastened,
         turning,
         outside,
-        welds: fixed(assembly)
+        welds: fixed(assembly),
+        power
     });
     const answered = accept(whole, [
         ...findings,
@@ -323,7 +327,12 @@ function settleOthers(
     settleLinks(worlds, settled);
     // Its race turns to meet a hex shaft's flats, so only its size matters
     for (const [bearing, shaft] of turning) {
-        const { origin, z } = bearing.at;
+        const { origin, z } = axisOf(bearing);
+        // Only one on its own Z can be turned to match
+        if (axisOf(bearing) !== bearing.at) {
+            settled.add(bearing, shaft);
+            continue;
+        }
         const turned = worldOf(bearing.part, frame(origin, z, shaft.at.x));
         if (overlap(turned.placed, shaft.placed) === undefined) {
             settled.add(bearing, shaft);
@@ -433,11 +442,16 @@ export function drives(whole: Assembly) {
     const worlds = assembly.parts.map((part, i) =>
         worldOf(part, assembly.placed("start")[i])
     );
-    return powerReport(
-        assembly,
-        worlds,
-        new Power(assembly, worlds, fixed(assembly))
-    );
+    const power = new Power(assembly, worlds, fixed(assembly));
+    return {
+        ...powerReport(assembly, worlds, power),
+        strength: strengthReport(
+            assembly,
+            worlds,
+            power,
+            shaftsInBearings(worlds)
+        )
+    };
 }
 
 /** A list that never takes what these checks find, so the checks that go by what's in it don't see it either. */
@@ -941,7 +955,13 @@ function checkHeld(
         const { entry: made } = part.entry;
         const isShaft = "shape" in made && made.shape === "shaft";
         const isRun = "around" in made || "links" in made;
-        return !part.model.part && !isShaft && !isRun && !isMockup(part);
+        return (
+            !part.model.part &&
+            !actsOf(part.entry) &&
+            !isShaft &&
+            !isRun &&
+            !isMockup(part)
+        );
     };
     if (assembly.parts.length > 1) {
         for (const { id } of assembly.parts) {
@@ -1002,7 +1022,7 @@ function checkBearings(
 ): void {
     for (const bearing of worlds) {
         if (!isBearing(bearing.part)) continue;
-        const { origin, z } = bearing.at;
+        const { origin, z } = axisOf(bearing);
         const { id } = bearing.part;
         for (const world of worlds) {
             const { part } = world;

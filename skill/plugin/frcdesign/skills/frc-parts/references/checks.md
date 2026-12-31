@@ -73,6 +73,10 @@ Reading a field that isn't here is an error. What an assembly or part doesn't ha
 - `frameMm`: the frame's outline from above, as `[x, y]` points counterclockwise, where `limits` names a `frame`.
 - `parts`: every part, but for game pieces. One entry on three connectors is three parts.
 - `shafts`, `bearings` and `fasteners`: those of `parts`.
+- `runs`: each belt, chain, cable, spring strip and elastic.
+- `springs`: everything that's a spring, those in `runs` included.
+- `joints`: everything that turns or slides, with what drives it.
+- `meshes`: each two gears that mesh, as their `parts` and `teeth`, in the same order.
 - `inPose(pose)`: the same parts in the same order, where they are in that pose.
 - `centerOfMass(pose)`: `atMm` and `massGrams` of everything with a known mass, at the start if you don't say. `undefined` if none has.
 - `hits(part, others, byMm)`: which of `others` a part overlaps once it's moved by `[x, y, z]`, or where it is.
@@ -90,6 +94,8 @@ A part has:
 - `vendor`, `partNumber`, `material` (as the file or vendor spells it: `aluminum`, `Aluminum - 6061`), `massGrams`, and `electrical`, what it does in the electronics.
 - `fastener` (`screw`, `nut`, `washer`, `rivet` or `retainer`) and `thread`, such as `#10-32`. A screw or rivet has `holds`, the parts it goes
   through, and `nuts`.
+- `acts`: what it does for what moves: `motor`, `bearing`, `wheel`, `gear`, `sprocket` or `pulley`, the library's or the team's own.
+- `teeth`: how many a gear, sprocket or pulley has.
 - `sizeMm`: `[x, y, z]` along its own axes. A plate has `thicknessMm`, and a tube `wallMm`.
 - `at`: `originMm`, and its `x`, `y` and `z` axes. `boxMm` is its two far corners, and `middleMm` its middle by volume.
 - `holes`: the round ones, each with `diameterMm`, `startMm` and `endMm`.
@@ -98,6 +104,42 @@ A part has:
 - A shaft has `diameterMm`, `longestSpanMm` (the most between two bearings), and `bearings` in order, each with its `part` and
   `alongMm`.
 - A bearing has `seat`, the part it's pressed into.
+
+A run has its `id`, `name`, `type` (`chain`, `belt`, `cable`, `spring` or `elastic`) and `lengthMm`, and:
+
+- `around`: its pulleys or sprockets in order, and `teeth`, how many each of those has.
+- `tensioner`: the part that takes up its slack. `fixedTo`: those it's clamped or tied to.
+
+A spring has its `id` and `name`, and:
+
+- `on`: the parts it's between. `pushes`: whether it pushes them apart.
+- `isForceKnown`, and `forceN` in each pose, such as `spring.forceN.start`. `forceN` is `undefined` where nothing says it.
+- `lengthMm` in each pose, and `restMm`, how long it is with nothing on it.
+
+A joint has its `id` (its entry in the file), `name` and `type` (`turn` or `slide`), and:
+
+- `amounts`: how far it is in each pose, in degrees or millimeters. `range`: the least and most, where the file says.
+- `follows`: the `id` of the joint it's geared to. `isInLinkage`: whether a linkage moves it. Neither of these has the rest.
+- `carries`: every part that goes with it.
+- `holdNm` for a turn, or `holdN` for a slide: the most it takes to hold still, springs included. A mass nobody knows isn't in it.
+- `motors`: each that drives it, with its `part`, its `reduction` for a turn or `mmPerTurn` for a slide, and what's known of
+  `stallTorqueNm`, `stallAmps` and `freeRpm`, at 12 V. `holdsStill` is whether it stays put without power.
+
+For example, a team that doesn't want an arm to take more than a fifth of what its motors can give:
+
+```js
+for (const { name, holdNm, motors } of joints) {
+    const mostNm = motors.reduce(
+        (sum, motor) => sum + motor.stallTorqueNm * motor.reduction,
+        0
+    );
+    if (!motors.length || !(holdNm > mostNm / 5)) continue;
+    report({
+        parts: motors.map(({ part }) => part),
+        message: `${name} takes over a fifth of its motors' torque to hold.`
+    });
+}
+```
 
 ### What it reports
 

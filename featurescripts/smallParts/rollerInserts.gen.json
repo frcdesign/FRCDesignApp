@@ -1,0 +1,27 @@
+{
+  "source": "featurescripts/smallParts/rollerInsertTables.ts",
+  "studios": {
+    "rollerInsert": {
+      "name": "Tube roller insert",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Tube Roller Insert (Hex End)",
+          "vendor": "AndyMark",
+          "partNumber": "am-4594",
+          "material": "Steel",
+          "url": "https://andymark.com/products/tube-roller-inserts"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "ANDYMARK",
+      "name": "AndyMark"
+    }
+  ]
+}

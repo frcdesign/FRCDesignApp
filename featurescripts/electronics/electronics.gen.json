@@ -255,6 +255,106 @@
           "url": "https://store.ctr-electronics.com/products/voltage-regulator-module"
         }
       ]
+    },
+    "pneumaticHub": {
+      "name": "Pneumatic Hub",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Pneumatic Hub (PH)",
+          "vendor": "REV",
+          "partNumber": "REV-11-1852",
+          "material": "ABS",
+          "mass": 0.074,
+          "url": "https://www.revrobotics.com/rev-11-1852/"
+        }
+      ]
+    },
+    "orangePi5": {
+      "name": "Orange Pi 5",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Orange Pi 5",
+          "vendor": "Orange Pi",
+          "material": "FR-4",
+          "mass": 0.046,
+          "url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5.html"
+        }
+      ]
+    },
+    "zincV": {
+      "name": "Zinc-V",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Zinc-V Step-Down Regulator",
+          "vendor": "Redux",
+          "material": "FR-4",
+          "mass": 0.012,
+          "url": "https://docs.reduxrobotics.com/zinc-v/"
+        }
+      ]
+    },
+    "mitoCandria": {
+      "name": "MitoCANdria",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "MitoCANdria",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0237",
+          "material": "ABS",
+          "mass": 0.12,
+          "url": "https://www.thethriftybot.com/products/mitocandria"
+        }
+      ]
+    },
+    "brainboxesSwitch": {
+      "name": "Network Switch (Brainboxes)",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Brainboxes SW-005 Network Switch",
+          "vendor": "Brainboxes",
+          "partNumber": "SW-005",
+          "material": "Nylon 6/6",
+          "mass": 0.134,
+          "url": "https://www.brainboxes.com/product/industrial-ethernet-switches/fast-ethernet/sw-005"
+        }
+      ]
+    },
+    "tpLinkSwitch": {
+      "name": "Network Switch (TP-Link)",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "TP-Link TL-SF1005D Network Switch",
+          "vendor": "TP-Link",
+          "partNumber": "TL-SF1005D",
+          "material": "ABS",
+          "mass": 0.08,
+          "url": "https://www.tp-link.com/au/business-networking/unmanaged-switch/tl-sf1005d/v15/"
+        }
+      ]
     }
   },
   "vendors": [
@@ -305,6 +405,26 @@
     {
       "id": "ARDUCAM",
       "name": "Arducam"
+    },
+    {
+      "id": "THRIFTYBOT",
+      "name": "ThriftyBot"
+    },
+    {
+      "id": "REDUX",
+      "name": "Redux"
+    },
+    {
+      "id": "ORANGE_PI",
+      "name": "Orange Pi"
+    },
+    {
+      "id": "BRAINBOXES",
+      "name": "Brainboxes"
+    },
+    {
+      "id": "TP_LINK",
+      "name": "TP-Link"
     }
   ],
   "electronics": [
@@ -890,6 +1010,136 @@
           ]
         }
       ],
+      "beam": null
+    },
+    {
+      "device": "PNEUMATIC_HUB",
+      "studio": "pneumaticHub",
+      "vendor": "REV",
+      "partNumber": "REV-11-1852",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Input +"
+        },
+        {
+          "id": "negative",
+          "name": "Input -"
+        },
+        {
+          "id": "can",
+          "name": "CAN H and CAN L"
+        },
+        {
+          "id": "solenoids0",
+          "name": "Solenoids 0 to 7"
+        },
+        {
+          "id": "solenoids8",
+          "name": "Solenoids 8 to 15"
+        },
+        {
+          "id": "compressor",
+          "name": "Compressor"
+        },
+        {
+          "id": "pressureSwitch",
+          "name": "Digital pressure sensor"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "ORANGE_PI_5",
+      "studio": "orangePi5",
+      "vendor": "ORANGE_PI",
+      "partNumber": null,
+      "role": null,
+      "terminals": [
+        {
+          "id": "power",
+          "name": "USB-C power"
+        },
+        {
+          "id": "ethernet",
+          "name": "Ethernet"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "ZINC_V",
+      "studio": "zincV",
+      "vendor": "REDUX",
+      "partNumber": null,
+      "role": null,
+      "terminals": [
+        {
+          "id": "input",
+          "name": "Input"
+        },
+        {
+          "id": "output",
+          "name": "USB-C, 5 V"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "MITOCANDRIA",
+      "studio": "mitoCandria",
+      "vendor": "THRIFTYBOT",
+      "partNumber": "TTB-0237",
+      "role": null,
+      "terminals": [
+        {
+          "id": "input",
+          "name": "Power input"
+        },
+        {
+          "id": "output2",
+          "name": "Two terminals"
+        },
+        {
+          "id": "output4",
+          "name": "Four terminals"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "BRAINBOXES_SW_005",
+      "studio": "brainboxesSwitch",
+      "vendor": "BRAINBOXES",
+      "partNumber": "SW-005",
+      "role": null,
+      "terminals": [
+        {
+          "id": "power",
+          "name": "Power"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "TP_LINK_SF1005D",
+      "studio": "tpLinkSwitch",
+      "vendor": "TP_LINK",
+      "partNumber": "TL-SF1005D",
+      "role": null,
+      "terminals": [
+        {
+          "id": "power",
+          "name": "Power"
+        }
+      ],
+      "wireRoom": null,
       "beam": null
     }
   ]

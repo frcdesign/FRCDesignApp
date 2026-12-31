@@ -1,0 +1,27 @@
+{
+  "source": "featurescripts/smallParts/beltTensionerTables.ts",
+  "studios": {
+    "beltTensioner": {
+      "name": "Belt tensioner",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Continuous Belt Tensioner",
+          "vendor": "Last Anvil Innovations",
+          "partNumber": "240333",
+          "material": "Aluminum - 6061",
+          "url": "https://lastanvil.com/products/continuous-belt-tensioner"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "LAI",
+      "name": "LAI"
+    }
+  ]
+}
