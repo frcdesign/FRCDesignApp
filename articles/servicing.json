@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Putting it together and fixing it",
     "intro": "Everything on a robot gets put together once, and much of it is taken apart again, sometimes with a match in ten minutes. Both are decided while you're still in CAD.",
     "sections": [
@@ -26,6 +26,19 @@
                             "Left Extension Chain",
                             "Right Extension Chain"
                         ]
+                    },
+                    "around": [
+                        "Outer Stage/Front Left 16t Sprocket",
+                        "Outer Stage/Back Left 16t Sprocket",
+                        "Outer Stage/Front Right 16t Sprocket",
+                        "Outer Stage/Back Right 16t Sprocket",
+                        "Middle Stage/Left Chain Clamp Block",
+                        "Middle Stage/Right Chain Clamp Block",
+                        "Middle Stage/Rear Bearing Block"
+                    ],
+                    "held": {
+                        "name": "middle tube",
+                        "parts": ["Middle Stage/Middle Tube"]
                     }
                 }
             ]
@@ -108,7 +121,12 @@
                             "Outer Stage/Pivot Sprocket Standoff 3",
                             "Outer Stage/Pivot Sprocket Standoff 4"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Outer Stage/Left Side Plate",
+                        "Outer Stage/Right Side Plate",
+                        "Outer Stage/Pivot Axle"
+                    ]
                 }
             ]
         },
@@ -180,7 +198,17 @@
                             "Left Pivot Axle Plug",
                             "Right Pivot Axle Plug"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Left Inner Tower Plate",
+                        "Right Inner Tower Plate",
+                        "Left Outer Tower Plate",
+                        "Right Outer Tower Plate",
+                        "Left Rear Tower Tube",
+                        "Left Front Tower Tube",
+                        "Right Rear Tower Tube",
+                        "Right Front Tower Tube"
+                    ]
                 }
             ]
         },
@@ -213,7 +241,15 @@
                             "Base/Small Wiring Hole Insert 3",
                             "Base/Small Wiring Hole Insert 4"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Base/Left Base Tube",
+                        "Base/Right Base Tube",
+                        "Base/Front Left Base Gusset",
+                        "Base/Front Right Base Gusset",
+                        "Base/Back Left Base Gusset",
+                        "Base/Back Right Base Gusset"
+                    ]
                 }
             ]
         }

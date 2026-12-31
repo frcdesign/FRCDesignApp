@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 4,
     "title": "3D printing parts",
     "intro": "A 3D printer makes shapes nothing else on the team can, overnight, for very little. The part it makes is softer than metal and splits along its layers, so the design has to work with both.",
     "sections": [
@@ -39,6 +39,11 @@
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
                         "parts": ["RoboRIO Cover"]
+                    },
+                    "around": ["Belly Pan"],
+                    "held": {
+                        "name": "roboRIO",
+                        "parts": ["RoboRIO"]
                     }
                 },
                 {
@@ -53,7 +58,15 @@
                             "Right Lower Toothed Belt Clamp",
                             "Right Upper Toothed Belt Clamp"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Left Side Tube",
+                        "Right Side Tube",
+                        "Left Upper Belt Clamp",
+                        "Left Lower Belt Clamp",
+                        "Right Upper Belt Clamp",
+                        "Right Lower Belt Clamp"
+                    ]
                 }
             ]
         },
@@ -155,9 +168,9 @@
                     "costs": "Both ends have to be in reach"
                 },
                 {
-                    "title": "A nut in a pocket",
-                    "goodFor": "A place no wrench reaches. The nut can go in from the side, or part way through the print",
-                    "costs": "The pocket has to fit, or the nut spins"
+                    "title": "A square nut in a pocket",
+                    "goodFor": "A place no wrench reaches. It slides in from the side, or goes in part way through the print",
+                    "costs": "The pocket has to fit it closely. Don't use a hex nut: its corners are blunter, so it breaks loose and spins"
                 },
                 {
                     "title": "A heat-set insert",
@@ -218,7 +231,13 @@
                             "Left Pulley Hex Insert",
                             "Right Pulley Hex Insert"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Left Gearbox Shaft",
+                        "Right Gearbox Shaft",
+                        "Left 36t Gear",
+                        "Right 36t Gear"
+                    ]
                 },
                 {
                     "title": "FRC 2910, 2025: wheels that slipped",
@@ -277,6 +296,11 @@
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
                         "parts": ["RoboRIO Cover", "Battery Box"]
+                    },
+                    "around": ["Belly Pan"],
+                    "held": {
+                        "name": "battery and roboRIO",
+                        "parts": ["Battery", "RoboRIO"]
                     }
                 }
             ]

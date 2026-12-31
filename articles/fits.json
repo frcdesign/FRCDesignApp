@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Making parts fit",
     "intro": "No part comes out exactly the size you drew. Most of the time it doesn't matter, and the skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
@@ -81,6 +81,17 @@
                             "Arm/Pivot Bearing",
                             "Arm/Pivot Bearing 2"
                         ]
+                    },
+                    "around": [
+                        "Carriage/Front Pivot Tube Plate",
+                        "Carriage/Back Pivot Tube Plate"
+                    ],
+                    "held": {
+                        "name": "arm's plates",
+                        "parts": [
+                            "Arm/Front Pivot Plate",
+                            "Arm/Back Pivot Plate"
+                        ]
                     }
                 }
             ]
@@ -129,7 +140,16 @@
                             "Shim 7",
                             "Shim 8"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Rear Bearing Block",
+                        "Bearing 3",
+                        "Bearing 4",
+                        "Bearing 5",
+                        "Bearing 6",
+                        "Bearing 7",
+                        "Bearing 8"
+                    ]
                 }
             ]
         },
@@ -188,7 +208,12 @@
                             "Carriage/Chain Idler",
                             "Arm Chain"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Carriage/12t Sprocket",
+                        "Carriage/Pivot Sprocket Shaft",
+                        "Arm/54t Sprocket"
+                    ]
                 }
             ]
         }
