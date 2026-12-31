@@ -10,6 +10,9 @@ export type PartEntry = AssemblyFile["parts"][string];
 export type Bought = NonNullable<z.infer<typeof buy>>;
 export type Limits = NonNullable<AssemblyFile["limits"]>;
 export type Units = AssemblyFile["units"];
+/** What a part that isn't the library's does. */
+export type Acts = NonNullable<z.infer<typeof acts>>;
+export type SpringEntry = NonNullable<AssemblyFile["springs"]>[string];
 export type Run = NonNullable<AssemblyFile["runs"]>[string];
 /** A run as a part of its own, which goes where its pulleys are. */
 export type RunEntry = Run & z.infer<z.ZodObject<typeof place>>;
@@ -125,6 +128,65 @@ const measures = z
     .strictObject({ part: z.string(), turns: positive.default(1) })
     .optional();
 
+/** The chains a sprocket can be for, and the belts a pulley can be. */
+const chainSize = z.enum(["#25", "#35"]);
+const beltSize = z.enum(["2mm GT2", "3mm GT2", "3mm HTD", "5mm HTD", "RT25"]);
+
+const axis = z.string().optional();
+
+/**
+ * What a part that isn't the library's does, so that the checks count it as they do the library's. It turns about its own
+ * Z, or that of the connector in `axis`, whose point is then the middle of what its belt, chain or gear meets. A motor's
+ * points out of its shaft, from its face.
+ */
+const acts = z
+    .discriminatedUnion("as", [
+        z
+            .strictObject({
+                as: z.literal("motor"),
+                axis,
+                /** At 12 V, after any gears inside it. Whatever isn't known is left out. */
+                stallTorqueNm: positive.optional(),
+                stallTorqueInLb: positive.optional(),
+                stallAmps: positive.optional(),
+                freeRpm: positive.optional(),
+                /** The most it gives, which says its torque from its speed, or its speed from its torque. */
+                peakWatts: positive.optional(),
+                /** Whether it stays where it is without power, as one with a worm gear in it does. */
+                holdsStill: z.boolean().optional(),
+                /** Whether its motor controller is in it. */
+                ownController: z.boolean().optional()
+            })
+            .refine(
+                ({ stallTorqueNm, stallTorqueInLb }) =>
+                    !stallTorqueNm || !stallTorqueInLb,
+                "give its stall torque once"
+            ),
+        z.strictObject({ as: z.literal("bearing"), axis }),
+        z.strictObject({ as: z.literal("wheel"), axis }),
+        z.strictObject({
+            as: z.literal("gear"),
+            axis,
+            teeth: z.int().min(6),
+            /** Its diametral pitch. */
+            pitch: positive
+        }),
+        z.strictObject({
+            as: z.literal("sprocket"),
+            axis,
+            teeth: z.int().min(6),
+            chain: chainSize
+        }),
+        z.strictObject({
+            as: z.literal("pulley"),
+            axis,
+            teeth: z.int().min(10),
+            belt: beltSize,
+            beltWidth: positive.optional()
+        })
+    ])
+    .optional();
+
 /** For a part that's bought, but isn't in the library. */
 const buy = z
     .strictObject({
@@ -138,6 +200,7 @@ const buy = z
 const made = {
     ...place,
     measures,
+    acts,
     /** Whether it only holds the place of a part still to be designed. A box or cylinder does unless it says how it's got. */
     mockup: z.boolean().optional(),
     /** Something the robot picks up, shown where it's held. It isn't part of the robot: only what it hits is checked. */
@@ -580,6 +643,17 @@ const entry = z.unknown().transform((value, context) => {
                     message: "has buy, so it can't have a category"
                 });
             }
+            const isDrawnAs =
+                "shape" in data &&
+                ["gear", "pulley", "hub", "shaft", "printAdapter"].includes(
+                    data.shape
+                );
+            if (data.acts && isDrawnAs) {
+                context.addIssue({
+                    code: "custom",
+                    message: `is a ${data.shape} already, so it can't have acts`
+                });
+            }
             if (change && !buy) {
                 context.addIssue({
                     code: "custom",
@@ -636,8 +710,22 @@ function kindOf(value: unknown): keyof typeof KINDS | undefined {
     return shapes.find((each) => each === shape);
 }
 
-const run = z.strictObject({
-    type: z.enum(["chain", "belt", "cable", "spring"]),
+/** How hard a spring pulls, wherever it is: a constant force one's. */
+const force = {
+    forceLb: positive.optional(),
+    forceN: positive.optional()
+};
+/** How much harder it pulls for each inch or millimeter it's stretched past its `restLength`. */
+const rate = {
+    lbPerIn: positive.optional(),
+    nPerMm: positive.optional(),
+    restLength: positive.optional()
+};
+
+const isOnce = (...values: unknown[]) => values.filter(Boolean).length === 1;
+
+const plainRun = z.strictObject({
+    type: z.enum(["chain", "belt", "cable", "spring", "elastic"]),
     /**
      * Its pulleys or sprockets: a part, or its middle at one of a hub's layers or its connectors, as `Hub.name`. For a
      * constant force spring, its coil, then what its end is on.
@@ -645,9 +733,13 @@ const run = z.strictObject({
     around: z.array(z.string()).min(2),
     /** The part that takes up its slack. */
     tensioner: z.string().optional(),
+    /** A constant force spring's. The library's say their own. */
+    ...force,
+    /** Surgical tubing's or a bungee's. */
+    ...rate,
     /** The parts it's clamped, tied or hooked to. */
     fixedTo: z.array(z.string()).optional(),
-    /** How wide a cable is. */
+    /** How wide a cable or elastic is. */
     diameter: positive.optional(),
     /**
      * From a cable's pulleys' axes to its middle, or a list with each one's: 0 for a point that its end starts at. Without,
@@ -667,23 +759,46 @@ const run = z.strictObject({
         .min(2)
         .optional(),
     /** What size it is, where its pulleys don't say. */
-    size: z
-        .enum([
-            "2mm GT2",
-            "3mm GT2",
-            "3mm HTD",
-            "5mm HTD",
-            "RT25",
-            "#25",
-            "#35"
-        ])
-        .optional(),
+    size: z.union([beltSize, chainSize]).optional(),
     /** A belt's. */
     width: positive.optional(),
     /** How many teeth or links it's bought with. */
     teeth: z.int().positive().optional(),
     buy
 });
+
+const run = plainRun
+    .refine(
+        ({ type, forceLb, forceN }) =>
+            type === "spring"
+                ? !(forceLb && forceN)
+                : forceLb === undefined && forceN === undefined,
+        "only a spring has a force, given once"
+    )
+    .refine(
+        ({ type, lbPerIn, nPerMm, restLength }) =>
+            type === "elastic"
+                ? restLength !== undefined && !(lbPerIn && nPerMm)
+                : !lbPerIn && !nPerMm && !restLength,
+        "an elastic needs a restLength, and maybe one of lbPerIn or nPerMm. Nothing else has them"
+    );
+
+/** A spring between two places, for its force alone: what it looks like is in `parts`, or left out. */
+const spring = z
+    .strictObject({
+        /** The connector each end is on, as `Part.connector`. */
+        between: z.tuple([z.string(), z.string()]),
+        /** Whether it pushes them apart, as a gas or compression spring does. It pulls them together without. */
+        pushes: z.literal(true).optional(),
+        ...force,
+        ...rate
+    })
+    .refine(
+        ({ forceLb, forceN, lbPerIn, nPerMm, restLength }) =>
+            isOnce(forceLb, forceN, lbPerIn, nPerMm) &&
+            Boolean(lbPerIn || nPerMm) === (restLength !== undefined),
+        "needs either a force, as forceLb or forceN, or a rate, as lbPerIn or nPerMm, with its restLength"
+    );
 
 const energyChain = z
     .strictObject({
@@ -764,6 +879,8 @@ const assemblyFile = z.strictObject({
     energyChains: z.record(name, energyChain).optional(),
     /** Each loop of parts, such as a four bar's. */
     linkages: z.record(name, linkage).optional(),
+    /** Each spring that's more than a strip or tubing, such as a gas spring. */
+    springs: z.record(name, spring).optional(),
     /** What's wired to what: each list is parts wired one to the next. */
     wires: z.array(z.array(z.string()).min(2)).optional(),
     /** Findings to leave out, each with why. */

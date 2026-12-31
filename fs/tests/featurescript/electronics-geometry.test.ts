@@ -208,6 +208,18 @@ const MEASURED: Record<string, Measured> = {
     encoderMagnetFlat: { low: [-3, -3, 0], high: [3, 3, 2.5] },
     encoderMagnetRing: { low: [-6.35, -6.35, 0], high: [6.35, 6.35, 5] },
     // FRCDesignLib's CAD
+    pneumaticHub: { low: [-55.56, -23.81, 0], high: [55.56, 23.81, 18.6] },
+    orangePi5: { low: [-50, -33.9, -3.2], high: [52.05, 30.9, 17], diameter: 3, holes: corners(47, 27.9), height: 0.6 },
+    zincV: { low: [-36.5, -9, -1.85], high: [33.35, 9, 10.15], diameter: 3.2, holes: [[-19.05, 0], [19.05, 0]], height: 0.8 },
+    mitoCandria: {
+        low: [-67.6, -29.9, 0],
+        high: [65.73, 29.9, 31],
+        diameter: 4.039,
+        holes: [[-33.98, -8.22], [42.22, -8.22], [-33.98, 17.18], [42.22, 17.18]]
+    },
+    brainboxesSwitch: { low: [-58.8, -50.5, 0], high: [48.35, 50.5, 26.9], diameter: 4, holes: corners(14.7, 44.5), height: 1 },
+    tpLinkSwitch: { low: [-51.75, -34.75, 0], high: [51.75, 34.75, 22] },
+    thriftyCam: { low: [-30.48, -21.18, 0], high: [30.48, 21.18, 31.76], diameter: 4.039, holes: [[-25.4, -2.63], [25.4, -2.63]] },
     usbCamera38: { low: [-19, -19, -4.5], high: [19, 19, 19.1], diameter: 2.8, holes: corners(14, 14), height: 0.8 }
 };
 
@@ -241,7 +253,10 @@ it.each(DEVICES.map((device) => [device.name, device] as const))("%s is one soli
         }
     }
 
-    const property = (key: string) => toPlain(parts[0]!.properties.get(key)!);
+    const property = (key: string) => {
+        const value = parts[0]!.properties.get(key);
+        return value === undefined ? undefined : toPlain(value);
+    };
     expect(property("NAME")).toBe(device.name);
     expect(property("PART_NUMBER")).toBe(device.partNumber);
     expect(property("MASS_OVERRIDE")).toBeCloseTo(device.mass, 6);

@@ -1,0 +1,39 @@
+{
+  "source": "featurescripts/smallParts/chainBracketTables.ts",
+  "studios": {
+    "chainBracket": {
+      "name": "Chain bracket",
+      "feature": "librarySmallPart",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {
+            "partType": "CHAIN_BRACKET_LEFT"
+          },
+          "name": "#25 Chain Attachment Bracket (Left)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0583-025",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-0583"
+        },
+        {
+          "values": {
+            "partType": "CHAIN_BRACKET_RIGHT"
+          },
+          "name": "#25 Chain Attachment Bracket (Right)",
+          "vendor": "West Coast Products",
+          "partNumber": "WCP-0583-026",
+          "material": "Aluminum - 6061",
+          "url": "https://wcproducts.com/products/wcp-0583"
+        }
+      ]
+    }
+  },
+  "vendors": [
+    {
+      "id": "WCP",
+      "name": "WCP"
+    }
+  ]
+}
