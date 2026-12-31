@@ -18,7 +18,9 @@ export interface StepProduct {
     id: number;
     name: string;
     solids: number[];
-    /** What its solids are measured in. */
+    /** What it's drawn as where it has no solids: faces that were never joined up. */
+    surfaces: number[];
+    /** What its solids or surfaces are measured in. */
     context?: number;
     /** `#rrggbb`, where its first solid has one. */
     color?: string;
@@ -41,8 +43,9 @@ const HAIR = 0.05;
 const STRING = /'(?:[^']|'')*'/;
 const NAMES = new RegExp(`${STRING.source}|#(\\d+)`, "g");
 const SOLIDS = ["MANIFOLD_SOLID_BREP", "BREP_WITH_VOIDS"];
+const SURFACES = "SHELL_BASED_SURFACE_MODEL";
 const NOT_SOLIDS = [
-    "SHELL_BASED_SURFACE_MODEL",
+    SURFACES,
     "GEOMETRIC_CURVE_SET",
     "GEOMETRIC_SET",
     "FACETED_BREP",
@@ -163,6 +166,11 @@ function doTouch(a: Box, b: Box): boolean {
             b[0][axis] < a[1][axis] + TOUCHING
     );
 }
+
+const around = (a: Box, b: Box): Box => [
+    a[0].map((each, axis) => Math.min(each, b[0][axis])) as Vec3,
+    a[1].map((each, axis) => Math.max(each, b[1][axis])) as Vec3
+];
 
 const reference = (argument: string) => Number(argument.slice(1));
 
@@ -327,24 +335,33 @@ export class StepFile {
                     id: item,
                     name: this.itemName(item),
                     solids: [item],
+                    surfaces: [],
                     context,
                     color: colors.get(item),
                     children: [],
                     hasOther: false
                 })),
-                ...others.map(({ item }) => ({
-                    id: item,
-                    name: this.itemName(item),
-                    solids: [],
-                    children: [],
-                    hasOther: true
-                }))
+                ...this.surfacesOf(others),
+                ...others
+                    .filter(({ type }) => type !== SURFACES)
+                    .map(({ item }) => ({
+                        id: item,
+                        name: this.itemName(item),
+                        solids: [],
+                        surfaces: [],
+                        children: [],
+                        hasOther: true
+                    }))
             ]);
+            const surfaces = solids.length
+                ? []
+                : others.filter(({ type }) => type === SURFACES);
             products.set(id, {
                 id,
                 name: named.get(id) || (usedAs.get(id) ?? ""),
                 solids,
-                context: made.at(0)?.context,
+                surfaces: surfaces.map(({ item }) => item),
+                context: [...made, ...surfaces].at(0)?.context,
                 color: solids
                     .map((solid) => colors.get(solid))
                     .find((color) => color !== undefined),
@@ -382,7 +399,11 @@ export class StepFile {
             children.unshift(
                 ...own.map((each) => ({ product: each, at: WORLD }))
             );
-            Object.assign(product, { solids: [], hasOther: false });
+            Object.assign(product, {
+                solids: [],
+                surfaces: [],
+                hasOther: false
+            });
         }
         for (const { children } of products.values()) {
             this.joinBodies(children);
@@ -392,6 +413,61 @@ export class StepFile {
                 !inside.has(id) &&
                 (solids.length > 0 || children.length > 0 || hasOther)
         );
+    }
+
+    /** Surfaces of one name are one part, which has thousands of them. */
+    private surfacesOf(
+        items: readonly { item: number; context: number; type: string }[]
+    ): StepProduct[] {
+        const parts = new Map<string, StepProduct>();
+        for (const { item, context, type } of items) {
+            if (type !== SURFACES) continue;
+            const name = this.itemName(item);
+            const part = parts.get(name);
+            if (part) {
+                part.surfaces.push(item);
+                continue;
+            }
+            parts.set(name, {
+                id: item,
+                name,
+                solids: [],
+                surfaces: [item],
+                context,
+                children: [],
+                hasOther: true
+            });
+        }
+        return [...parts.values()];
+    }
+
+    /** Surfaces in groups that are apart from each other, such as a robot's four modules drawn as one part. */
+    apart(surfaces: readonly number[], scale: number): number[][] {
+        let groups: { items: number[]; box: Box }[] = [];
+        for (const item of surfaces) {
+            let own = { items: [item], box: this.boxAround([item], scale) };
+            // Joining one makes it larger, so that it can reach another
+            for (let isLarger = true; isLarger; ) {
+                const touching = groups.filter(({ box }) =>
+                    doTouch(box, own.box)
+                );
+                isLarger = touching.length > 0;
+                groups = groups.filter((each) => !touching.includes(each));
+                own = [own, ...touching].reduce((a, b) => ({
+                    items: a.items.concat(b.items),
+                    box: around(a.box, b.box)
+                }));
+            }
+            groups.push(own);
+        }
+        return groups.map(({ items }) => items);
+    }
+
+    /** Every face of some surfaces. */
+    facesOf(surfaces: readonly number[]): number[] {
+        const listIn = (id: number) =>
+            referencesIn(this.argumentsAt(id)[1] ?? "");
+        return surfaces.flatMap(listIn).flatMap(listIn);
     }
 
     /** Makes one part of the solids that were one, which Onshape writes as parts of the same name in the same place. */

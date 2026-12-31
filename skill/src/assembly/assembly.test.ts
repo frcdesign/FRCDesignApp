@@ -41,8 +41,10 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
+import { StepFile } from "./step-file.ts";
 import { OWN_MOTORS } from "./motors.ts";
 import { fix } from "./fix.ts";
+import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
@@ -7301,6 +7303,114 @@ describe("moving", () => {
         );
     });
 
+    describe("hanging a robot", () => {
+        const piece = { shape: "box", size: [1, 1, 1], gamePiece: true };
+        const slide = (axis: string) => ({ type: "slide", axis });
+        const rung = (at: number[]) => ({
+            ...piece,
+            at,
+            connectors: { middle: { at: [0, 0, 0], zAxis: [0, 1, 0] } }
+        });
+        const parts = {
+            Low: rung([0, 0, 50]),
+            High: rung([-10, 0, 60]),
+            Across: { ...piece, moves: slide("x") },
+            Up: { ...piece, on: "Across", moves: slide("z") },
+            Robot: {
+                ...box,
+                on: "Up",
+                moves: { type: "turn", axis: "y" },
+                connectors: { weight: { at: [0, 0, 0] } }
+            },
+            Hook: {
+                ...box,
+                on: "Robot",
+                at: [3, 0, 4],
+                connectors: { tip: { at: [0, 0, 0] } }
+            },
+            Arm: {
+                ...box,
+                on: "Robot",
+                at: [0, 3, 0],
+                moves: { type: "turn", axis: "y" }
+            },
+            Tube: {
+                ...box,
+                on: "Arm",
+                moves: { ...slide("z"), range: [0, 20] },
+                connectors: { tip: { at: [0, 0, 5] } }
+            }
+        };
+        const options = {
+            pose: "Hung",
+            hook: "Hook.tip",
+            on: "Low.middle",
+            weight: "Robot.weight"
+        };
+        const reach = {
+            ...options,
+            reach: "Tube.tip",
+            to: "High.middle",
+            by: "Arm,Tube"
+        };
+        const saved = (rest: object = {}) =>
+            save(
+                "hang.assembly.json",
+                JSON.stringify({
+                    format: 1,
+                    name: "Hang",
+                    units: "in",
+                    parts: { ...parts, ...rest }
+                })
+            );
+
+        it("puts its hook on the rung, and its weight under that", () => {
+            const path = saved();
+            const { moved } = hang(loader, path, options);
+            // A 3, 4, 5 triangle, turned until its long side is upright
+            expect(moved.Robot).toBeCloseTo(-36.87, 2);
+            expect(moved.Across).toBeCloseTo(0, 2);
+            expect(moved.Up).toBeCloseTo(45, 2);
+            expect(JSON.parse(readFileSync(path, "utf8"))).toMatchObject({
+                poses: { Hung: moved }
+            });
+        });
+
+        it("reaches the next rung, or says what falls short", () => {
+            const path = saved();
+            const { moved } = hang(loader, path, reach);
+            // From its weight at [0, 45] to [-10, 60], less the tip's own 5
+            expect(moved.Tube).toBeCloseTo(Math.hypot(10, 15) - 5, 2);
+            const short = saved({
+                Tube: { ...parts.Tube, moves: { ...slide("z"), range: [0, 9] } }
+            });
+            const before = readFileSync(short, "utf8");
+            expect(hang(loader, short, reach)).toMatchObject({
+                saved: false,
+                problems: [
+                    "Tube would be at 13.028 in, and only goes from 0 to 9"
+                ]
+            });
+            expect(readFileSync(short, "utf8")).toBe(before);
+        });
+
+        it("never counts a field element as the robot's", () => {
+            const hangar = loader.load(
+                join(ROOT, "fields/2022/Hangar.assembly.json")
+            );
+            expect(billOfMaterials(hangar)).toEqual(
+                billOfMaterials({ ...hangar, parts: [], runs: [] })
+            );
+        });
+
+        it("refuses a robot that can't go everywhere across the rung", () => {
+            const path = saved({ Up: { ...piece, on: "Across" } });
+            expect(() => hang(loader, path, options)).toThrow(
+                "The robot has to be on parts that slide it across and up"
+            );
+        });
+    });
+
     describe("an energy chain", () => {
         const chained = (apart: number, travel: number) =>
             load(
@@ -8152,13 +8262,62 @@ describe("a STEP file of a whole assembly", () => {
         };
         expect(parts.Plate).toMatchObject({ shape: "box", size: [4, 2, 0.25] });
 
-        const hollow = save(
-            "hollow.step",
-            text.replace("MANIFOLD_SOLID_BREP(", "SHELL_BASED_SURFACE_MODEL(")
+        const drawing = save(
+            "drawing.step",
+            text.replace("MANIFOLD_SOLID_BREP(", "GEOMETRIC_SET(")
         );
-        expect(() => imported(hollow, "hollow")).toThrow("no solid parts");
+        expect(() => imported(drawing, "drawing")).toThrow("no solid parts");
         expect(() => imported(save("no.step", "Hello"), "no")).toThrow(
             "isn't a STEP file"
+        );
+    });
+
+    it("brings in a part drawn as surfaces, as one box for each that's apart", () => {
+        const { file } = exported(saveAs("Skins", { Plate }));
+        const text = readFileSync(file, "utf-8");
+        const step = new StepFile(text);
+        const [solid] = step.roots()[0].children[0].product.solids;
+        // Another of it, 20 in along
+        const copies = step.closure([solid]).map((id) => {
+            const entity = step
+                .entity(id)
+                .replace(/#(\d+)/g, (_, each) => `#${100_000 + Number(each)}`)
+                .replace(
+                    /^(CARTESIAN_POINT\([^(]*\()([^,]*)/,
+                    (_, start: string, x: string) =>
+                        `${start}${(Number(x) + 508).toFixed(6)}`
+                );
+            return `#${100_000 + id}=${entity};`;
+        });
+        const skins = save(
+            "skins.step",
+            text
+                .replace(/^#\d+=\w*SHAPE_REPRESENTATION\(.*$/gm, (line) =>
+                    line.replace(`#${solid})`, `#${solid},#${100_000 + solid})`)
+                )
+                .replace(/ENDSEC;\s*END-ISO/, `${copies.join("\n")}\n$&`)
+                .replaceAll(
+                    "MANIFOLD_SOLID_BREP(",
+                    "SHELL_BASED_SURFACE_MODEL("
+                )
+        );
+        const back = imported(skins, "skins");
+        expect(back).toMatchObject({
+            parts: 2,
+            asBoxes: ["Plate"],
+            leftOut: []
+        });
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, { size: number[]; at?: number[] }>;
+        };
+        const [one, other] = [parts.Plate, parts["Plate 2"]];
+        expect([one.size, other.size]).toEqual([
+            [4, 2, 0.25],
+            [4, 2, 0.25]
+        ]);
+        expect(Math.abs((other.at?.[0] ?? 0) - (one.at?.[0] ?? 0))).toBeCloseTo(
+            20,
+            3
         );
     });
 
