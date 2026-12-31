@@ -7282,6 +7282,48 @@ it("asks for a robot to be centered on its origin, on the ground", () => {
     ]);
 });
 
+it("answers a check of a big robot with some of each problem, and counts the rest", async () => {
+    const box = (at: number[]) => ({ shape: "box", size: [1, 1, 1], at });
+    const pairs = Array.from({ length: 50 }, (_, i) => [
+        [`Box ${i}`, box([3 * i, 0, 0])],
+        [`Lid ${i}`, box([3 * i, 0, 0.5])]
+    ]).flat() as [string, object][];
+    const file = save(
+        "many.assembly.json",
+        JSON.stringify({
+            format: 1,
+            name: "Many",
+            units: "in",
+            limits: { height: 1 },
+            parts: Object.fromEntries(pairs)
+        })
+    );
+    const run = async (...options: string[]) =>
+        (await command(["assembly", "check", file, ...options], {
+            library,
+            viewerPage: () => "",
+            loadKernel: () => undefined
+        })) as { findings: Finding[]; massUnknown: string[] };
+    const all = await run("--all");
+    const kinds = (findings: Finding[]) =>
+        new Set(findings.map(({ check }) => check));
+    const overlaps = ({ findings }: { findings: Finding[] }) =>
+        findings.filter(({ check }) => check === "overlap").length;
+    expect(all).not.toHaveProperty("notShown");
+    expect(overlaps(all)).toBe(50);
+
+    const short = await run();
+    expect(short.findings.length).toBeLessThan(20);
+    expect(kinds(short.findings)).toEqual(kinds(all.findings));
+    expect(short).toMatchObject({
+        notShown: { findings: { overlap: 50 - overlaps(short) } }
+    });
+
+    const about = await run("--on", "Lid 49");
+    expect(about.findings).toMatchObject([{ parts: ["Box 49", "Lid 49"] }]);
+    await expect(run("--on", "Lid 50")).rejects.toThrow("No part Lid 50");
+});
+
 describe("comments", () => {
     const PNG = Buffer.from("89504e470d0a1a0a", "hex").toString("base64");
     const write = (name: string, parts: object) =>

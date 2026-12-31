@@ -496,6 +496,9 @@ One with a `guide` has more behind it, such as the ways to hold a bearing in, be
 `proven` names topics to look up with `proven <topic>`, for how other teams did it. A team's own check has its
 guide in the answer's `guides`, by its name, starting with why the team has it.
 
+A big robot can have hundreds. The answer holds some of each kind, and `notShown` counts the rest by `check`. `--on "Arm/Left Plate"`
+gives only what's about those parts, which is how to see if a change made a new problem, and `--all` gives everything.
+
 `off` lists the checks the team turned off, and why. A `check-script` finding is about a check itself: [checks.md](checks.md) says
 how to settle it, and how a team adds, changes or turns off checks.
 
