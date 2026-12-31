@@ -6,6 +6,7 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
+import { ASTER_URL } from "../navigation";
 import { MADE_EXAMPLES, type MadeExample } from "../examples/examples";
 
 const CARD_WIDTH = 220;
@@ -29,9 +30,18 @@ interface MadeCardProps {
 }
 
 function MadeCard(props: MadeCardProps): ReactNode {
-    const { name, description, picture, run } = props.example;
+    const { id, name, description, picture, run } = props.example;
     return (
-        <Card padding="sm" w={CARD_WIDTH} flex="none">
+        <Card
+            component="a"
+            href={`${ASTER_URL}/${id}`}
+            target="_blank"
+            c="inherit"
+            td="none"
+            padding="sm"
+            w={CARD_WIDTH}
+            flex="none"
+        >
             <Card.Section bg={RENDER_BACKGROUND}>
                 <Image src={picture} h={PICTURE_HEIGHT} fit="contain" />
             </Card.Section>

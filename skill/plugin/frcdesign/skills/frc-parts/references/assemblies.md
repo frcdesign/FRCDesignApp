@@ -32,6 +32,7 @@ The rest is in files of its own. Read one when you get to it, not before:
 | Sending a design to other CAD, or bringing one in and cleaning it up                  | [cad-files.md](cad-files.md)   |
 | Publishing to Aster, versions, or modeling a big idea apart from the design first     | [publishing.md](publishing.md) |
 | `check` counts open comments, someone asks you to look at them, or you leave your own | [comments.md](comments.md)     |
+| A question about many parts of a robot too big to read                                | [querying.md](querying.md)     |
 | Writing, changing or turning off a check                                              | [checks.md](checks.md)         |
 
 ## Working on one

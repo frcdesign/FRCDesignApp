@@ -1,0 +1,24 @@
+{
+    "format": 1,
+    "name": "Deck",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Wall": {
+            "shape": "box",
+            "size": [40.0, 1.0, 29.0],
+            "at": [0.0, -17.3, 0.0],
+            "gamePiece": true,
+            "material": "plywood",
+            "color": "#8a939c"
+        },
+        "Shelf": {
+            "shape": "box",
+            "size": [40.0, 14.0, 1.0],
+            "at": [0.0, -23.8, 29.0],
+            "gamePiece": true,
+            "material": "plywood",
+            "color": "#8a939c"
+        }
+    }
+}

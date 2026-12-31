@@ -112,6 +112,7 @@ function whatFor(request: JobRequest): string | undefined {
         case "publish":
             return m.asterAiPublishing();
         case "near":
+        case "query":
         case "find":
         case "options":
             return undefined;

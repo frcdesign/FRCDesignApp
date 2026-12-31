@@ -1,4 +1,5 @@
 import { actsOf } from "./acts.ts";
+import { closeTo } from "./close.ts";
 import { categoryOf } from "./category.ts";
 import { roleOf } from "./electronics.ts";
 import type { Fastened } from "./fastened.ts";
@@ -281,6 +282,11 @@ export function answersFor({
             return others.filter(
                 (n) => near(now, all[n]) && overlaps(now.placed, all[n].placed)
             );
+        },
+        touching: (i: number, pose: string, byMm: number) => {
+            const all = inPose(pose);
+            const close = new Set(closeTo(all[i], all, byMm));
+            return all.flatMap((each, n) => (close.has(each) ? [n] : []));
         },
         canSlide: (i: number, pose: string, way: Vec3, stops: number[]) => {
             const all = inPose(pose);

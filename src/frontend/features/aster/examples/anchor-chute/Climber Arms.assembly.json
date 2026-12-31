@@ -1,0 +1,58 @@
+{
+    "format": 1,
+    "name": "Climber Arms",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Inner Tube": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1.5, 1.5],
+            "wall": 0.125,
+            "length": 37.5,
+            "material": "aluminum",
+            "at": [-10.0, 0.0, 4.0],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Left Hook": {
+            "shape": "box",
+            "size": [1.5, 2.74, 0.75],
+            "at": [-10.0, 2.13, 40.745],
+            "massLb": 0.5,
+            "color": "#c65d1e"
+        },
+        "Left Hook Tip": {
+            "shape": "box",
+            "size": [1.5, 0.5, 1.48],
+            "at": [-10.0, 3.25, 39.26],
+            "massLb": 0.1,
+            "color": "#c65d1e"
+        },
+        "Right Inner Tube": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1.5, 1.5],
+            "wall": 0.125,
+            "length": 37.5,
+            "material": "aluminum",
+            "at": [10.0, 0.0, 4.0],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Right Hook": {
+            "shape": "box",
+            "size": [1.5, 2.74, 0.75],
+            "at": [10.0, 2.13, 40.745],
+            "massLb": 0.5,
+            "color": "#c65d1e"
+        },
+        "Right Hook Tip": {
+            "shape": "box",
+            "size": [1.5, 0.5, 1.48],
+            "at": [10.0, 3.25, 39.26],
+            "massLb": 0.1,
+            "color": "#c65d1e"
+        }
+    }
+}

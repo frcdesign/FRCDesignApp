@@ -32,7 +32,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - A team can add checks, copy and change ours that are scripts, and turn any off, but
   only with a reason, which is shown with what it finds or in the list of those off.
 - A check that's a script runs in a sandbox with nothing to reach but the assembly:
-  no files, network or Node. One that fails is a finding, and stops no other.
+  no files, network or Node. One that fails is a finding, and stops no other. A query an
+  agent writes (`query.ts`) runs in the same one, and so has no more to reach than a check.
 - What a script can read is public, as what it says of itself is. Add to it, but keep
   what's there working. To change something, put what to use instead in
   `skill/checks/retired.json`: scripts using it still work, and an agent is told how to
