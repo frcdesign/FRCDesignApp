@@ -34,8 +34,6 @@ export function PosePicker(props: PosePickerProps): ReactNode {
     }));
     return isPhone ? (
         <Select
-            top={0}
-            left={0}
             w="9rem"
             value={pose ?? null}
             placeholder={m.assemblyViewerMoved()}
@@ -44,12 +42,6 @@ export function PosePicker(props: PosePickerProps): ReactNode {
             allowDeselect={false}
         />
     ) : (
-        <SegmentedControl
-            top={0}
-            left={0}
-            value={pose ?? ""}
-            onChange={onChange}
-            data={data}
-        />
+        <SegmentedControl value={pose ?? ""} onChange={onChange} data={data} />
     );
 }

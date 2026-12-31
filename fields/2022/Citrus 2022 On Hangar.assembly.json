@@ -1,0 +1,127 @@
+{
+    "format": 1,
+    "name": "Citrus 2022 On Hangar",
+    "units": "in",
+    "poses": {
+        "Under Mid Rung": {
+            "Floor Mark": 0,
+            "Height Mark": 0,
+            "Robot": 0,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -5.210000000000001,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -3.2,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Lifted Off Floor": {
+            "Floor Mark": 11.185,
+            "Height Mark": 17.756,
+            "Robot": -15.476,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -24,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -21.995,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Reaching High Rung": {
+            "Floor Mark": 13.195,
+            "Height Mark": 17.396,
+            "Robot": -31.35,
+            "Robot/Climber/Left Arm": 14.606,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -0.012,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "On High Rung": {
+            "Floor Mark": -13.577,
+            "Height Mark": 32.861,
+            "Robot": -9.784,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -22,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Trading Hooks": {
+            "Floor Mark": -11.596,
+            "Height Mark": 31.444,
+            "Robot": -24.892,
+            "Robot/Climber/Left Arm": 9.138,
+            "Robot/Climber/Left Arm/Tube": -23.221,
+            "Robot/Climber/Right Arm": 14,
+            "Robot/Climber/Right Arm/Tube": -22,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Reaching Traversal Rung": {
+            "Floor Mark": -10.806,
+            "Height Mark": 32.736,
+            "Robot": -31.345,
+            "Robot/Climber/Left Arm": 14.601,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -0.003,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "On Traversal Rung": {
+            "Floor Mark": -37.577,
+            "Height Mark": 48.211,
+            "Robot": -9.784,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -22,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        }
+    },
+    "parts": {
+        "Hangar": {
+            "assembly": "Hangar.assembly.json"
+        },
+        "Floor Mark": {
+            "shape": "cylinder",
+            "diameter": 4,
+            "length": 0.05,
+            "color": "#f2b71f",
+            "at": [11.337, 0, 0.37],
+            "moves": {
+                "type": "slide",
+                "axis": "x"
+            },
+            "gamePiece": true
+        },
+        "Height Mark": {
+            "shape": "cylinder",
+            "diameter": 0.5,
+            "length": 0.05,
+            "color": "#f2b71f",
+            "on": "Floor Mark",
+            "at": [0, 0, 0],
+            "moves": {
+                "type": "slide",
+                "axis": "z"
+            },
+            "gamePiece": true
+        },
+        "Robot": {
+            "assembly": "../../robots/citrus-2022/Citrus 2022.assembly.json",
+            "on": "Height Mark",
+            "moves": {
+                "type": "turn",
+                "axis": "y"
+            },
+            "connectors": {
+                "weight": {
+                    "at": [0.3, -0.9, 7.8]
+                }
+            }
+        }
+    }
+}

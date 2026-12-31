@@ -1,0 +1,307 @@
+{
+    "format": 1,
+    "name": "Hangar",
+    "units": "in",
+    "folders": {
+        "Rungs": ["Low Rung", "Mid Rung", "High Rung", "Traversal Rung"]
+    },
+    "parts": {
+        "Post 1": {
+            "assembly": "Truss 5 Ft.assembly.json",
+            "at": [54.4, 48.13, 1.55],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Corner 1": {
+            "assembly": "Truss Corner.assembly.json",
+            "at": [54.4, 48.13, 67.75]
+        },
+        "Base 1": {
+            "shape": "box",
+            "size": [24, 24, 0.1],
+            "color": "#22252a",
+            "at": [54.4, 48.13, 0],
+            "gamePiece": true
+        },
+        "Post 2": {
+            "assembly": "Truss 5 Ft.assembly.json",
+            "at": [54.4, -48.13, 1.55],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Corner 2": {
+            "assembly": "Truss Corner.assembly.json",
+            "at": [54.4, -48.13, 67.75]
+        },
+        "Base 2": {
+            "shape": "box",
+            "size": [24, 24, 0.1],
+            "color": "#22252a",
+            "at": [54.4, -48.13, 0],
+            "gamePiece": true
+        },
+        "Post 3": {
+            "assembly": "Truss 5 Ft.assembly.json",
+            "at": [-54.4, 48.13, 1.55],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Corner 3": {
+            "assembly": "Truss Corner.assembly.json",
+            "at": [-54.4, 48.13, 67.75]
+        },
+        "Base 3": {
+            "shape": "box",
+            "size": [24, 24, 0.1],
+            "color": "#22252a",
+            "at": [-54.4, 48.13, 0],
+            "gamePiece": true
+        },
+        "Post 4": {
+            "assembly": "Truss 5 Ft.assembly.json",
+            "at": [-54.4, -48.13, 1.55],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Corner 4": {
+            "assembly": "Truss Corner.assembly.json",
+            "at": [-54.4, -48.13, 67.75]
+        },
+        "Base 4": {
+            "shape": "box",
+            "size": [24, 24, 0.1],
+            "color": "#22252a",
+            "at": [-54.4, -48.13, 0],
+            "gamePiece": true
+        },
+        "Beam 1": {
+            "assembly": "Truss 4 Ft.assembly.json",
+            "at": [-48, 48.13, 67.93]
+        },
+        "Beam 2": {
+            "assembly": "Truss 4 Ft.assembly.json",
+            "at": [0, 48.13, 67.93]
+        },
+        "Beam 3": {
+            "assembly": "Truss 4 Ft.assembly.json",
+            "at": [-48, -48.13, 67.93]
+        },
+        "Beam 4": {
+            "assembly": "Truss 4 Ft.assembly.json",
+            "at": [0, -48.13, 67.93]
+        },
+        "Low Rung": {
+            "shape": "cylinder",
+            "diameter": 1.66,
+            "length": 108.5,
+            "color": "#1f4fae",
+            "at": [62.72, -54.25, 47.89],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 54.25],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Mid Rung": {
+            "shape": "cylinder",
+            "diameter": 1.66,
+            "length": 108.5,
+            "color": "#1f4fae",
+            "at": [20.73, -54.25, 59.8],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 54.25],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "High Rung": {
+            "shape": "cylinder",
+            "diameter": 1.66,
+            "length": 108.5,
+            "color": "#1f4fae",
+            "at": [-3.27, -54.25, 75.14],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 54.25],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Traversal Rung": {
+            "shape": "cylinder",
+            "diameter": 1.66,
+            "length": 108.5,
+            "color": "#1f4fae",
+            "at": [-27.27, -54.25, 90.49],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [0, 0, 54.25],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Traversal Bracket 1": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "outline": [
+                [-9.85, 0],
+                [9.85, 0],
+                [1.6, 17.7],
+                [0.9, 18.5],
+                [-0.9, 18.5],
+                [-1.6, 17.7]
+            ],
+            "color": "#c3c8cf",
+            "at": [-27.27, 54.25000000000001, 73.7],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true
+        },
+        "Low Bracket 1": {
+            "shape": "box",
+            "size": [4.4, 0.375, 5],
+            "color": "#c3c8cf",
+            "at": [62.2, 44.32, 43.5],
+            "gamePiece": true
+        },
+        "Traversal Bracket 2": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "outline": [
+                [-9.85, 0],
+                [9.85, 0],
+                [1.6, 17.7],
+                [0.9, 18.5],
+                [-0.9, 18.5],
+                [-1.6, 17.7]
+            ],
+            "color": "#c3c8cf",
+            "at": [-27.27, 42.13, 73.7],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true
+        },
+        "Low Bracket 2": {
+            "shape": "box",
+            "size": [4.4, 0.375, 5],
+            "color": "#c3c8cf",
+            "at": [62.2, 51.940000000000005, 43.5],
+            "gamePiece": true
+        },
+        "Traversal Base 1": {
+            "shape": "box",
+            "size": [20, 11.8, 0.125],
+            "color": "#c3c8cf",
+            "at": [-27.27, 48.13, 73.94],
+            "gamePiece": true
+        },
+        "High Bracket 1": {
+            "shape": "box",
+            "size": [32, 12, 0.35],
+            "color": "#c3c8cf",
+            "at": [-0.27, 48.13, 73.94],
+            "gamePiece": true
+        },
+        "Mid Bracket 1": {
+            "shape": "box",
+            "size": [16, 12, 0.125],
+            "color": "#5b616b",
+            "at": [18.2, 48.13, 61.25],
+            "gamePiece": true
+        },
+        "Traversal Bracket 3": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "outline": [
+                [-9.85, 0],
+                [9.85, 0],
+                [1.6, 17.7],
+                [0.9, 18.5],
+                [-0.9, 18.5],
+                [-1.6, 17.7]
+            ],
+            "color": "#c3c8cf",
+            "at": [-27.27, -42.01, 73.7],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true
+        },
+        "Low Bracket 3": {
+            "shape": "box",
+            "size": [4.4, 0.375, 5],
+            "color": "#c3c8cf",
+            "at": [62.2, -51.940000000000005, 43.5],
+            "gamePiece": true
+        },
+        "Traversal Bracket 4": {
+            "shape": "plate",
+            "thickness": 0.125,
+            "outline": [
+                [-9.85, 0],
+                [9.85, 0],
+                [1.6, 17.7],
+                [0.9, 18.5],
+                [-0.9, 18.5],
+                [-1.6, 17.7]
+            ],
+            "color": "#c3c8cf",
+            "at": [-27.27, -54.13, 73.7],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true
+        },
+        "Low Bracket 4": {
+            "shape": "box",
+            "size": [4.4, 0.375, 5],
+            "color": "#c3c8cf",
+            "at": [62.2, -44.32, 43.5],
+            "gamePiece": true
+        },
+        "Traversal Base 2": {
+            "shape": "box",
+            "size": [20, 11.8, 0.125],
+            "color": "#c3c8cf",
+            "at": [-27.27, -48.13, 73.94],
+            "gamePiece": true
+        },
+        "High Bracket 2": {
+            "shape": "box",
+            "size": [32, 12, 0.35],
+            "color": "#c3c8cf",
+            "at": [-0.27, -48.13, 73.94],
+            "gamePiece": true
+        },
+        "Mid Bracket 2": {
+            "shape": "box",
+            "size": [16, 12, 0.125],
+            "color": "#5b616b",
+            "at": [18.2, -48.13, 61.25],
+            "gamePiece": true
+        },
+        "Floor Protection": {
+            "shape": "box",
+            "size": [120, 84.6, 0.37],
+            "color": "#6e7278",
+            "at": [0, 0, 0],
+            "gamePiece": true
+        }
+    }
+}

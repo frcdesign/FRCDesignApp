@@ -26,6 +26,7 @@ import { hasWebGL } from "../../generated-parts/part-object";
 import type { MouseControls } from "../mouse-controls";
 import {
     AssemblyStage,
+    type Moved,
     type Packs,
     type Pin,
     type Shown,
@@ -46,6 +47,8 @@ export interface CanvasHandle {
     /** `covered` is how many pixels at the bottom are under something. */
     lookFrom: (view: CommentView, covered?: number) => void;
     capture: () => Screenshot | undefined;
+    /** How far each driver is right now, by its id. */
+    moved: () => Moved | undefined;
 }
 
 interface AssemblyCanvasProps extends StageActions {
@@ -60,7 +63,7 @@ interface AssemblyCanvasProps extends StageActions {
     /** What to mark of its parts. */
     tags?: readonly TaggedGeometry[];
     /** What to keep over parts, by a key. */
-    pins: (Pin & { key: string; content: ReactNode })[];
+    pins: (Pin & { key: string; content: ReactNode; color?: string })[];
     onPin?: (key: string) => void;
     /** Before the menu opens for one. */
     onPinMenu?: (key: string) => void;
@@ -178,7 +181,8 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         view: () => stageRef.current?.view(),
         lookFrom: (view, covered) => stageRef.current?.lookFrom(view, covered),
         capture: () =>
-            stageRef.current?.capture(isDark ? colors.dark[7] : "white")
+            stageRef.current?.capture(isDark ? colors.dark[7] : "white"),
+        moved: () => stageRef.current?.moved()
     }));
 
     return (
@@ -190,17 +194,17 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
                     </Text>
                 </Center>
             )}
-            {pins.map(({ key, content }) => (
+            {pins.map(({ key, content, color }) => (
                 <ActionIcon
                     key={key}
                     ref={(element) => {
                         if (element) pinsRef.current.set(key, element);
                         else pinsRef.current.delete(key);
                     }}
-                    size="md"
+                    size={color ? "sm" : "md"}
                     radius="xl"
                     variant="filled"
-                    color={StatusColor.INFO}
+                    color={color ?? StatusColor.INFO}
                     className={styles.pin}
                     onClick={() => onPin?.(key)}
                     onContextMenu={() => onPinMenu?.(key)}
