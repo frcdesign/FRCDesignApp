@@ -101,7 +101,7 @@ export interface ArticleLink {
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
-    wheels,
+    wheels: wheels as Article,
     manufacturing,
     plates: plates as Article,
     prints,
