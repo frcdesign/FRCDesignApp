@@ -1,7 +1,6 @@
-import { ARTICLES, articleFor, excerptOf } from "./articles.ts";
+import { type ArticleId, ARTICLES, articleFor, excerptOf } from "./articles.ts";
 import { articleSchema } from "./article-schema.ts";
 import { methodOf, readArticle } from "./read-article.ts";
-import type { TopicId } from "./topics.ts";
 import { Mechanism } from "./motion.ts";
 import {
     existsSync,
@@ -219,11 +218,14 @@ const JOINT = {
 const ROBOTS = join(import.meta.dirname, "../../../robots");
 
 const partIn = (folder: string, file: string, name: string): boolean => {
-    const { parts, runs } = JSON.parse(
+    const { parts, runs, energyChains } = JSON.parse(
         readFileSync(join(folder, file), "utf8")
-    ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
+    ) as Record<
+        "parts" | "runs" | "energyChains",
+        Record<string, { assembly?: string }>
+    >;
     const [first, ...rest] = name.split("/");
-    const named = { ...parts, ...runs };
+    const named = { ...parts, ...runs, ...energyChains };
     const entry = Object.hasOwn(named, first) ? named[first] : undefined;
     if (!entry || !rest.length) return !!entry;
     return !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"));
@@ -272,12 +274,14 @@ it("has what each article points to, and an article for each check that names on
                           "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
                       )
                     : join(ROBOTS, id);
-            // Without either, nothing is picked out of the rest
-            if (!parts.length && !view) return [id];
+            // A robot's own article can show all of it. Any other picks something out
+            if (!parts.length && !view && topic !== id) return [id];
             return parts.filter((part) => !partIn(folder, file!, part));
         });
         expect(gone).toEqual([]);
-        const read = JSON.stringify(readArticle(topic as TopicId, "https://a"));
+        const read = JSON.stringify(
+            readArticle(topic as ArticleId, "https://a")
+        );
         const own = [
             ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
         ];
@@ -286,7 +290,7 @@ it("has what each article points to, and an article for each check that names on
             const isWhole = !part.includes("#");
             expect(
                 isWhole
-                    ? ARTICLES[part as TopicId]
+                    ? ARTICLES[part as ArticleId]
                     : excerptOf(part as ArticlePart)
             ).toBeDefined();
         }

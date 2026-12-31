@@ -5,7 +5,8 @@ Version Manager, Auto Assembly and Mass Analysis. Each is one value of
 `UtilityTab` in `src/frontend/lib/app-tab.ts`, and each is wired into the same
 places. This guide walks through them in order. FRCShaper is a
 `UtilityTab` too, but a link out filed under Partners: it skips the zero
-states and feedback topic ([frcshaper.md](./architecture/frcshaper.md)). Copy Mass Analysis where in
+states and feedback topic ([frcshaper.md](./architecture/frcshaper.md)). Aster's tab
+only tells people about Aster, which is at `/aster`, so it has no zero states and isn't resumed into. Copy Mass Analysis where in
 doubt: it is the newest and the smallest.
 
 `tsc` finds most of the places for you. Every list of utilities is an

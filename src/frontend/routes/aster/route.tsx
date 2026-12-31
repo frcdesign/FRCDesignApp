@@ -2,8 +2,10 @@ import { Box, Stack } from "@mantine/core";
 import { useDocumentTitle, useFavicon } from "@mantine/hooks";
 import { useModals } from "@mantine/modals";
 import { createFileRoute, Outlet, useBlocker } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
+import { Hint } from "@backend/features/hints/contract";
 import { AsterNavbar } from "../../features/aster/components/aster-navbar";
+import { useMarkHintSeen } from "../../features/hints/queries";
 import { m } from "../../paraglide/messages";
 
 import asterIcon from "/aster-icon.svg";
@@ -17,6 +19,8 @@ function AsterLayout(): ReactNode {
     const { modals, closeModal } = useModals();
     useDocumentTitle(m.asterTitle());
     useFavicon(asterIcon);
+    const markOpened = useMarkHintSeen(Hint.OPENED_ASTER);
+    useEffect(markOpened, [markOpened]);
     // Going back closes what's over the page before it leaves the page
     useBlocker({
         shouldBlockFn: ({ action }) => {

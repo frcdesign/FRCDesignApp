@@ -10,5 +10,9 @@ export enum Hint {
     /** Seen once an insert has fastened to picked circular edges, rather than on opening. */
     FASTENED_TO_CIRCULAR_EDGES = "fastened-to-circular-edges",
     /** Seen once the splash screen is answered or closed. */
-    SAW_SPLASH_SCREEN = "saw-splash-screen"
+    SAW_SPLASH_SCREEN = "saw-splash-screen",
+    /** Aster's page in the app, or Aster itself. */
+    OPENED_ASTER = "opened-aster",
+    /** Seen once the popup about Aster is answered or closed. */
+    SAW_ASTER_POPUP = "saw-aster-popup"
 }

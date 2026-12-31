@@ -7,11 +7,14 @@ import {
     ScalesIcon,
     ScrewdriverIcon
 } from "@phosphor-icons/react";
+import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
 import { type AppTab, getTabPath, isLibraryTab, UtilityTab } from "./app-tab";
 import { getLibraryName } from "./library";
 import { AppColor } from "../theme";
 import { FrcShaperLogo } from "../features/frcshaper/components/frcshaper-logo";
+import { AsterIcon } from "../features/aster/components/aster-icon";
 import { m } from "../paraglide/messages";
+import { getUiState, updateUiState } from "./ui-state";
 
 export function useNavigateToTab(): (tabId: AppTab) => void {
     const navigate = useNavigate();
@@ -26,6 +29,16 @@ export function useNavigateToTab(): (tabId: AppTab) => void {
         }
         void navigate({ href: getTabPath(tabId) });
     };
+}
+
+/** Where the next launch resumes. Never Aster's page, which is read once, so it keeps the tab before it. */
+export function rememberTab(tabId: AppTab): void {
+    updateUiState({
+        tabId:
+            tabId === UtilityTab.ASTER
+                ? (getUiState().tabId ?? DEFAULT_LIBRARY)
+                : tabId
+    });
 }
 
 export function getTabName(tabId: AppTab): string {
@@ -44,6 +57,8 @@ export function getUtilityName(tabId: UtilityTab): string {
             return m.massAnalysisTabName();
         case UtilityTab.FRCSHAPER:
             return m.frcShaperTabName();
+        case UtilityTab.ASTER:
+            return m.asterTitle();
     }
 }
 
@@ -59,6 +74,8 @@ export function getUtilityIcon(tabId: UtilityTab): Icon {
             return ScalesIcon;
         case UtilityTab.FRCSHAPER:
             return FrcShaperLogo;
+        case UtilityTab.ASTER:
+            return AsterIcon;
     }
 }
 
@@ -75,5 +92,7 @@ export function getUtilityColor(tabId: UtilityTab): string {
             return AppColor.MASS_ANALYSIS;
         case UtilityTab.FRCSHAPER:
             return AppColor.FRCSHAPER;
+        case UtilityTab.ASTER:
+            return AppColor.ASTER;
     }
 }

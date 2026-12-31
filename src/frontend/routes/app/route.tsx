@@ -23,6 +23,7 @@ import {
 import { parseSearch } from "../../lib/search-params";
 import { AppNavbar } from "../../components/app-navbar";
 import { SplashScreen } from "../../components/splash-screen";
+import { AsterPopup } from "../../features/aster/components/aster-popup";
 import { SectionLoading } from "../../components/app-notice";
 import { useMessageListener } from "../../lib/messages";
 import { usePushSync } from "../../lib/push-sync";
@@ -97,6 +98,7 @@ function App() {
             </AppShell.Main>
             {/* Over whichever library the app opened in, until it is answered. */}
             <SplashScreen />
+            <AsterPopup />
         </AppShell>
     );
 }

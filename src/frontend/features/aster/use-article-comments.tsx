@@ -6,7 +6,7 @@ import {
 } from "@backend/features/auth/access-level";
 import { ARTICLES_ID } from "@backend/features/aster/contract";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
-import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
+import type { ArticleId } from "../../../../skill/src/assembly/articles.ts";
 import { AppModalBody } from "../../components/app-modal";
 import { AppTitle } from "../../components/app-title";
 import { openAppModal } from "../../components/open-app-modal";
@@ -34,7 +34,7 @@ export type ArticleCommentStore = Omit<CommentStore, "add"> & {
 
 /** An article's comments, for admins; undefined for everyone else. */
 export function useArticleComments(
-    topic: TopicId
+    topic: ArticleId
 ): ArticleCommentStore | undefined {
     const access = useEveryLibraryAccess()[DEFAULT_LIBRARY];
     // Whatever it's viewed as, as on an example robot
@@ -77,7 +77,7 @@ export function useArticleComments(
     }, [changes, comments, isAdmin, isHeard, mutateAsync, topic]);
 }
 
-function openChange(topic: TopicId, number: number): void {
+function openChange(topic: ArticleId, number: number): void {
     const close = openAppModal({
         title: (
             <AppTitle
