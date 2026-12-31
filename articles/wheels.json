@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Choosing wheels for game pieces",
     "intro": "The wheels in an intake, indexer or shooter are what hold the game piece. Pick them by what the game piece is made of, then set how far they press in. This isn't about the wheels a robot drives on.",
     "sections": [
@@ -9,7 +9,7 @@
             "text": [
                 "Most are silicone or rubber, and differ in how far they give. A wheel with spokes gives a lot, a solid one gives little, and a roller gives only as much as the cover.",
                 "They mix well. Many robots use one kind to catch a game piece and another to move it.",
-                "The way a roller faces matters as much as what's on the roller: see [Intakes](/aster/articles/intake#rollers)."
+                "The way a roller faces matters as much as what's on the roller, as [Intakes](/aster/articles/intake#rollers) shows."
             ],
             "ways": [
                 {
@@ -62,11 +62,11 @@
                 {
                     "title": "Covered rollers, such as silicone over a tube",
                     "goodFor": "The same grip all the way across, with little weight. Also cheap",
-                    "costs": "The tube doesn't bend, so something else has to: the game piece, foam under the cover, or the arms that hold the roller",
+                    "costs": "The tube doesn't bend, so the game piece, foam under the cover or the arms that hold the roller have to",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: rollers, not wheels",
-                            "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere.",
+                            "text": "Three 2 in tubes covered in silicone tubing reach all the way across, so a cone or cube can come in anywhere.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Wrist.assembly.json",
@@ -86,23 +86,36 @@
                     "costs": "They hardly give, so the spacing has to be right",
                     "examples": [
                         {
-                            "title": "A 4 in Stealth wheel",
-                            "text": "A thin tread on a hard plastic middle.",
+                            "title": "Stealth wheel",
+                            "text": "A solid wheel sold by AndyMark, with a thin tread on a hard plastic middle.",
                             "model": {
                                 "robot": "way-lessons",
                                 "file": "Solid Wheel.assembly.json"
+                            }
+                        },
+                        {
+                            "title": "Colson wheel",
+                            "text": "A solid wheel sold by WCP, with a rounded rubber tread. The middle is a round hole, so a hub has to hold the wheel on a hex shaft.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Colson Wheel.assembly.json"
                             }
                         }
                     ]
                 },
                 {
-                    "title": "Mecanum or omni wheels",
-                    "goodFor": "Moving a game piece sideways, or letting one slide to the middle",
-                    "costs": "Hard, small rollers with less grip",
+                    "title": "Mecanum wheels",
+                    "goodFor": "Pushing a game piece toward the middle while pulling it in. The small rollers around the rim sit at an angle, so the wheel pushes sideways too",
+                    "costs": "They center poorly, and the hard rollers have little grip. The left and right wheels are mirrored, so each has to go on its own side"
+                },
+                {
+                    "title": "Omni wheels",
+                    "goodFor": "Letting a game piece move side to side while pulling it in. The small rollers around the rim point straight ahead and turn freely",
+                    "costs": "They don't center a game piece, only let it move. The hard rollers have little grip",
                     "examples": [
                         {
                             "title": "FRC 1678, 2022: omni wheels inside the frame",
-                            "text": "Two on upright shafts sweep balls to the middle.",
+                            "text": "These lie flat on upright shafts, so turning them sweeps balls to the middle.",
                             "model": {
                                 "robot": "citrus-2022",
                                 "file": "Drivetrain Singulator.assembly.json",
@@ -131,7 +144,7 @@
                 "Hard plastic, such as 2025's coral, won't give at all. Use compliant wheels, or a cover with foam under it, and a light squeeze.",
                 "A ball full of air, such as 2022's cargo or 2025's algae, gives plenty, so nearly any grippy wheel works. Leave room for a ball that's more or less full.",
                 "Foam, such as 2024's notes or 2026's fuel, grips well but tears. Smooth, wide wheels are kinder to foam, and sharp plate edges aren't.",
-                "Odd shapes, such as 2023's cones: rollers all the way across, or stars, as you can't tell which part comes in first."
+                "Odd shapes, such as 2023's cones, need rollers all the way across or star wheels, as you can't tell which part comes in first."
             ],
             "ways": [
                 {
@@ -229,13 +242,13 @@
                 "The squeeze, or compression, is how much smaller the gap is than the game piece. Squeeze is what makes a wheel grip, and matters as much as which wheel you pick.",
                 "Too little and the wheel spins against the game piece. Too much and the motor stalls, the plates spread apart, or the game piece gets damaged.",
                 "For something hard, start near 1/8 to 1/4 in for each wheel that touches. For a soft ball, start near 1/2 in and go up. These are places to start, not answers.",
-                "Make the gap easy to change: slots, a few rows of holes, or plates you can cut again quickly. If the game piece slips, try a grippier wheel first. More squeeze costs motor power, and bends plates."
+                "Make the gap easy to change, with slots, a few rows of holes, or plates you can cut again quickly. If the game piece slips, try a grippier wheel first. More squeeze costs motor power, and bends plates."
             ],
             "alerts": [
                 {
                     "severity": "warning",
-                    "title": "The gap in CAD isn't the real one",
-                    "text": "Plates bend and robots sink into the carpet, so measure on the real robot."
+                    "title": "Compression in CAD is always idealized",
+                    "text": "A real intake shakes and flexes as it works, and the robot sinks into the carpet, so the gap keeps changing. CAD that stays still is never accurate. Use the CAD number to start from, then measure and tune the gap on the real robot."
                 }
             ],
             "examples": [
@@ -386,7 +399,7 @@
             "examples": [
                 {
                     "title": "FRC 1678, 2022: three sizes, one rpm",
-                    "text": "The belts turn all three rollers at the same rpm. From front to back their wheels are 2-1/4, 2 and 3 in, so the last one's edge moves half again as fast as the middle one's.",
+                    "text": "The belts turn all three rollers at the same rpm. From front to back their wheels are 2-1/4, 2 and 3 in, so the back wheels are 33% faster than the front ones.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Intake.assembly.json",
@@ -576,7 +589,7 @@
             "title": "Try the wheels before you decide",
             "text": [
                 "Nobody can tell you the right wheel for a new game piece. Two boards, a few shafts and a drill will, in an afternoon.",
-                "Try the bad cases: off to one side, at an angle, against a wall, and two at once. Change one thing at a time: the wheel, the squeeze or the speed. Write down what failed as well."
+                "Try game pieces off to one side, at an angle, against a wall, and two at once. Change only the wheel, the squeeze or the speed each time. Write down what failed as well."
             ]
         }
     ],
