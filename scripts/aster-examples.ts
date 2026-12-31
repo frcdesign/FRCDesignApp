@@ -9,6 +9,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
+import { LESSON_ID } from "../skill/src/assembly/articles.ts";
 import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
 import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
@@ -55,6 +56,16 @@ const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
     record
 }));
 
+/** Plates that an article compares. */
+const LESSONS = [
+    {
+        id: LESSON_ID,
+        name: "Plates to copy and to avoid",
+        file: "articles/models/plate-lessons/Plates.assembly.json",
+        isLesson: true as const
+    }
+];
+
 const root = resolve(import.meta.dirname, "..");
 const inPublic = (path: string) => join(root, "public", path);
 const folder = dirname(inPublic(exampleFilePath("")));
@@ -62,25 +73,26 @@ const folder = dirname(inPublic(exampleFilePath("")));
 const all: (Omit<DesignExample, "manifest"> & { file: string })[] = [
     ...EXAMPLES,
     ...MADE_UP,
+    ...LESSONS,
     ...LIBRARY
 ];
 
 async function build(id: string): Promise<DesignExample> {
-    const { name, file, record, isMadeUp } = all.find(
+    const { name, file, record, isMadeUp, isLesson } = all.find(
         (each) => each.id === id
     )!;
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
     const loader = new Loader(await partLibrary(root, "examples"));
     if (record) checkImport(id, loader.load(join(root, file)));
     const { files, manifest, source } = buildRobot(loader, join(root, file), {
-        isChecked: !record
+        isChecked: !record && !isLesson
     });
     const sources = new Set(Object.values(source.files));
     for (const [hash, bytes] of files) {
         if (sources.has(hash)) continue;
         writeFileSync(inPublic(exampleFilePath(hash)), bytes);
     }
-    return { id, name, record, isMadeUp, manifest };
+    return { id, name, record, isMadeUp, isLesson, manifest };
 }
 
 /** Parts that touch nothing mean an import left out what's between, and more for the checks to find means something moved. Visitors see no checks on these, so it stops here. */

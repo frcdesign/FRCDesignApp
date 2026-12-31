@@ -1712,8 +1712,9 @@ describe("a view of some of it", () => {
                     },
                     run: { type: "cable", around: ["Winch", "Pulley"] }
                 } as never
-            ])
-    } as unknown as Pick<AssemblyScene, "motion" | "parts">;
+            ]),
+        models: [{ name: "Part" }, { name: "Cord" }]
+    } as unknown as Pick<AssemblyScene, "motion" | "models" | "parts">;
 
     it("follows a cord through what it goes around, with the rest hidden", () => {
         show([], undefined, rigged);
@@ -1807,6 +1808,23 @@ describe("a view of some of it", () => {
         expect(whole.shown.hidden.size).toBe(0);
     });
 
+    it("is an article's plates from square on, with all of them in the picture", () => {
+        const [plate] = rigged.parts;
+        const shape = { thickness: 6, normal: [0, 0, 1], area: 1, cutAway: 0 };
+        const scene = {
+            ...rigged,
+            poses: ["start"],
+            models: rigged.models.map((each) => ({ ...each, plate: shape })),
+            parts: [plate, { ...plate, id: "Other" }]
+        } as AssemblyScene;
+        const example = { parts: ["Plate"], around: ["Other"] };
+        const { around, from } = focusOnExample(scene, example, String);
+        expect([...around]).toEqual(["Plate", "Other"]);
+        expect(from).toBeDefined();
+        const solid = { ...scene, models: rigged.models };
+        expect(focusOnExample(solid, example, String).from).toBeUndefined();
+    });
+
     it("is an example that holds still, or plays only what it names", () => {
         const scene = { ...rigged, poses: ["start"] } as AssemblyScene;
         const playing = (moves?: string) =>
@@ -1877,7 +1895,6 @@ describe("a view of some of it", () => {
                         name: "Robot",
                         units: "in",
                         poses: ["start"],
-                        models: [{ name: "Part" }, { name: "Cord" }],
                         assemblies: [],
                         folders: [],
                         ...rigged

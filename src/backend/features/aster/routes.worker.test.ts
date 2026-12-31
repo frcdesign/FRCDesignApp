@@ -2152,7 +2152,8 @@ describe("an example", () => {
                 name: "Played robot",
                 record: { season: 2022, builtBy: 9999 },
                 manifest
-            }
+            },
+            { id: "drawn", name: "Plates", isLesson: true, manifest }
         ]);
         assets[exampleFilePath(manifest.picture)] = new Response(PICTURE);
     });
@@ -2160,6 +2161,7 @@ describe("an example", () => {
     it("is listed and opened by anyone, and changed by nobody", async () => {
         const { examples }: DesignsOut = await (await get("/designs")).json();
         expect(examples.map(({ id }) => id)).toEqual(["reefscape"]);
+        expect((await get("/designs/drawn")).status).toBe(200);
         const design: DesignOut = await (
             await get("/designs/reefscape")
         ).json();
