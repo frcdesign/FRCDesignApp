@@ -1,0 +1,64 @@
+{
+    "format": 1,
+    "name": "Idler Hung",
+    "units": "in",
+    "parts": {
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [0, 0, 0],
+            "outline": [
+                [-0.9, -1.5],
+                [0.9, -1.5],
+                [0.9, 0.7],
+                [-0.9, 0.7]
+            ],
+            "corner": 0.3,
+            "holes": {
+                "axle": {
+                    "at": [0, 0],
+                    "diameter": 0.266
+                }
+            }
+        },
+        "Back Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.266,
+            "length": 1.35,
+            "material": "aluminum",
+            "at": [0, 0, 0.25]
+        },
+        "Idler": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.266,
+            "length": 0.5,
+            "material": "acetal",
+            "at": [0, 0, 1.62]
+        },
+        "Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_5"
+            },
+            "at": [0, 0, 2.14]
+        },
+        "Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Back Plate.axle.back"
+        }
+    }
+}

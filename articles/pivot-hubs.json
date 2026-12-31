@@ -248,24 +248,7 @@
                                 "Arm"
                             ],
                             "moves": "Arm"
-                        }
-                    ]
-                },
-                {
-                    "title": "Bushings",
-                    "goodFor": "Slow, heavy arms, and little room",
-                    "costs": "More drag than a ball bearing. They need a smooth round shaft, not a spline or a hex"
-                },
-                {
-                    "title": "A hub made for a tube",
-                    "goodFor": "A shaft that turns. WCP's has an HXL hole, and goes into the end of a 2x1 tube",
-                    "costs": "The arm has to use that tube, with 1/8 in walls"
-                },
-                {
-                    "title": "A clamp collar, screwed to the arm's plate",
-                    "goodFor": "A shaft that turns, with no play",
-                    "costs": "A split part with more screws to check",
-                    "examples": [
+                        },
                         {
                             "title": "The same arm on HXL",
                             "text": "The motion blocks keep the shaft still. The arm is the same one, on 1-1/4 in bearings that sit on the hex's rounded corners. Their outside is the same 47 mm, so the plates don't change. The bearing is drawn from what WCP has announced, so check the size before you cut anything. The spacers are left out here too.",
@@ -291,6 +274,21 @@
                             "moves": "Arm"
                         }
                     ]
+                },
+                {
+                    "title": "Bushings",
+                    "goodFor": "Slow, heavy arms, and little room",
+                    "costs": "More drag than a ball bearing. They need a smooth round shaft, not a spline or a hex"
+                },
+                {
+                    "title": "A hub made for a tube",
+                    "goodFor": "A shaft that turns. WCP's has an HXL hole, and goes into the end of a 2x1 tube",
+                    "costs": "The arm has to use that tube, with 1/8 in walls"
+                },
+                {
+                    "title": "A clamp collar, screwed to the arm's plate",
+                    "goodFor": "A shaft that turns, with no play",
+                    "costs": "A split part with more screws to check"
                 }
             ],
             "points": [
@@ -315,7 +313,7 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Run a bushing on a spline or a hex. Needs a smooth round shaft."
+                    "text": "Run a bushing on a spline or a sharp hex. Bushings need a smooth round shaft, or the rounded corners of a rounded hex."
                 }
             ]
         },
