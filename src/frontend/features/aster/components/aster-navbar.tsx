@@ -98,7 +98,9 @@ function RobotName(props: RobotProps): ReactNode {
                     {" "}
                     {design.isExample
                         ? (robotTeamLine(design.team, design.record) ??
-                          m.asterExample())
+                          (design.isMadeUp
+                              ? m.asterMadeUpGame()
+                              : m.asterExample()))
                         : design.team && teamLabel(design.team)}
                 </Text>
             )}

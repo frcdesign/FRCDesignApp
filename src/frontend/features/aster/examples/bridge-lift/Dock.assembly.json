@@ -1,0 +1,24 @@
+{
+    "format": 1,
+    "name": "Dock",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tray": {
+            "shape": "box",
+            "size": [40.0, 14.0, 0.5],
+            "at": [0.0, -23.8, 0.0],
+            "gamePiece": true,
+            "material": "plywood",
+            "color": "#8a939c"
+        },
+        "Lip": {
+            "shape": "box",
+            "size": [40.0, 0.5, 3.5],
+            "at": [0.0, -17.05, 0.5],
+            "gamePiece": true,
+            "material": "plywood",
+            "color": "#8a939c"
+        }
+    }
+}

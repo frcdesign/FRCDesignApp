@@ -1,0 +1,96 @@
+{
+    "format": 1,
+    "name": "Tower",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Tower": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.125,
+            "length": 16.48,
+            "material": "aluminum",
+            "at": [-4.75, -12.5, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Right Tower": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.125,
+            "length": 16.48,
+            "material": "aluminum",
+            "at": [4.75, -12.5, 3.76],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0.0, 1.0, 0.0]
+        },
+        "Pivot Gearbox": {
+            "part": "blockPlanetaries/maxPlanetary",
+            "choices": {
+                "inputKit": "STANDARD",
+                "stages": "STAGES_3",
+                "output": "HEX_BORE",
+                "motor": "KRAKEN_X60",
+                "wiring": "POWERPOLE_BOARD"
+            },
+            "at": [-2.0, -12.0, 14.0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "massLb": 3
+        },
+        "Tower Crossbar": {
+            "shape": "box",
+            "size": [8.5, 1.0, 1.0],
+            "at": [0.0, -12.5, 9.5],
+            "massLb": 0.4
+        },
+        "Left Pivot Plate": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.9,
+            "outline": [
+                [-13.5, 14.5],
+                [-11, 14.5],
+                [-10, 19.5],
+                [-10, 23],
+                [-13, 23]
+            ],
+            "at": [-5.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "pivot": {
+                    "diameter": 1.52,
+                    "at": [[-11.5, 21.5]]
+                }
+            }
+        },
+        "Right Pivot Plate": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.25,
+            "material": "aluminum",
+            "corner": 0.9,
+            "outline": [
+                [-13.5, 14.5],
+                [-11, 14.5],
+                [-10, 19.5],
+                [-10, 23],
+                [-13, 23]
+            ],
+            "at": [5.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "pivot": {
+                    "diameter": 1.52,
+                    "at": [[-11.5, 21.5]]
+                }
+            }
+        }
+    }
+}
