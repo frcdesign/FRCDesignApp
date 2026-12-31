@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "sections": [
@@ -14,7 +14,34 @@
                 {
                     "title": "Box tube",
                     "goodFor": "Frames, uprights, arms, and anything longer than about a foot. Prepunched, tube needs only a saw",
-                    "costs": "Parts have to line up with the holes, and thin walls crush or tear if all the load is on one screw"
+                    "costs": "Parts have to line up with the holes, and thin walls crush or tear if all the load is on one screw",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: a drivetrain of 2x1",
+                            "text": "Four tubes between the swerve modules, and one across the middle.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Drivetrain.assembly.json",
+                                "parts": [
+                                    "Front Rail",
+                                    "Back Rail",
+                                    "Left Rail",
+                                    "Right Rail",
+                                    "Cross Tube"
+                                ]
+                            },
+                            "around": [
+                                "Front Left Swerve",
+                                "Front Right Swerve",
+                                "Back Left Swerve",
+                                "Back Right Swerve",
+                                "Upper Left Cross Tube Gusset",
+                                "Upper Right Cross Tube Gusset",
+                                "Lower Left Cross Tube Gusset",
+                                "Lower Right Cross Tube Gusset"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Two plates, held apart",
@@ -87,22 +114,78 @@
                 {
                     "title": "2x1, 1/16 in wall",
                     "goodFor": "Uprights, stages, crossbars and arms",
-                    "costs": "Crushes if a bolt through the tube is tightened hard."
+                    "costs": "Crushes if a bolt through the tube is tightened hard.",
+                    "examples": [
+                        {
+                            "title": "Thin 2x1, beside the others",
+                            "text": "The walls are only as thick as a coin.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Tube Sizes.assembly.json",
+                                "parts": ["Thin Tube"]
+                            },
+                            "around": [
+                                "Thick Tube",
+                                "Small Tube",
+                                "Round Tube"
+                            ],
+                            "from": [1, -0.45, 0.45]
+                        }
+                    ]
                 },
                 {
                     "title": "2x1, 1/8 in wall",
                     "goodFor": "Drivetrain rails, and tubes that take direct hits",
-                    "costs": "Nearly twice the weight"
+                    "costs": "Nearly twice the weight",
+                    "examples": [
+                        {
+                            "title": "Thick 2x1, beside the others",
+                            "text": "The same outside, so the same gussets fit. Tube plugs come in a size for each wall.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Tube Sizes.assembly.json",
+                                "parts": ["Thick Tube"]
+                            },
+                            "around": ["Thin Tube", "Small Tube", "Round Tube"],
+                            "from": [1, -0.45, 0.45]
+                        }
+                    ]
                 },
                 {
                     "title": "1x1, 1/16 in wall",
                     "goodFor": "Braces, bumper mounts and light supports",
-                    "costs": "Only 1 in to fit screws in, and much less stiff"
+                    "costs": "Only 1 in to fit screws in, and much less stiff",
+                    "examples": [
+                        {
+                            "title": "1x1, beside the others",
+                            "text": "Half as tall as 2x1, and about a fifth as stiff.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Tube Sizes.assembly.json",
+                                "parts": ["Small Tube"]
+                            },
+                            "around": ["Thin Tube", "Thick Tube", "Round Tube"],
+                            "from": [1, -0.45, 0.45]
+                        }
+                    ]
                 },
                 {
                     "title": "Round tube",
                     "goodFor": "Rollers, axles and spacers between plates",
-                    "costs": "Nothing bolts flat to a round tube"
+                    "costs": "Nothing bolts flat to a round tube",
+                    "examples": [
+                        {
+                            "title": "Round tube, beside the others",
+                            "text": "The same all the way around, so it bends the same any way it's pushed.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Tube Sizes.assembly.json",
+                                "parts": ["Round Tube"]
+                            },
+                            "around": ["Thin Tube", "Thick Tube", "Small Tube"],
+                            "from": [1, -0.45, 0.45]
+                        }
+                    ]
                 }
             ]
         },
@@ -228,7 +311,20 @@
                 {
                     "title": "A gusset or plate on each side",
                     "goodFor": "Joints, as you often have them anyway. They spread the load over more of the wall",
-                    "costs": "The wall can still give if you tighten hard"
+                    "costs": "The wall can still give if you tighten hard",
+                    "examples": [
+                        {
+                            "title": "A plate on each side",
+                            "text": "The heads and nuts press on the plates, and not on the thin walls.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Bolted Between Plates.assembly.json",
+                                "parts": ["Gusset", "Back Gusset"]
+                            },
+                            "around": ["Screws", "Nuts"],
+                            "faint": ["Tube"]
+                        }
+                    ]
                 },
                 {
                     "title": "A printed crush block",
@@ -240,21 +336,22 @@
                             "text": "The whole elevator bolts to the middle of two frame rails. Each rail has a printed block inside, right where those bolts go through. Hide the side rails to see them.",
                             "model": {
                                 "robot": "chill-out-2025",
-                                "file": "Drivetrain.assembly.json",
+                                "file": "SubZero.assembly.json",
                                 "parts": [
-                                    "Left Frame Tube Block",
-                                    "Right Frame Tube Block"
+                                    "Drivetrain/Left Frame Tube Block",
+                                    "Drivetrain/Right Frame Tube Block"
                                 ]
                             },
                             "around": [
-                                "Front 2x1 Frame Tube",
-                                "Back 2x1 Frame Tube"
+                                "Drivetrain/Front 2x1 Frame Tube",
+                                "Drivetrain/Back 2x1 Frame Tube",
+                                "Elevator"
                             ],
                             "held": {
                                 "name": "side rails",
                                 "parts": [
-                                    "Left 2x1 Frame Tube",
-                                    "Right 2x1 Frame Tube"
+                                    "Drivetrain/Left 2x1 Frame Tube",
+                                    "Drivetrain/Right 2x1 Frame Tube"
                                 ]
                             }
                         }
@@ -263,12 +360,37 @@
                 {
                     "title": "Clamp one wall only",
                     "goodFor": "Anywhere along the tube. Open up the hole in the near wall, so that the head goes inside",
-                    "costs": "The big hole weakens that wall, and the tool has to reach inside"
+                    "costs": "The big hole weakens that wall, and the tool has to reach inside",
+                    "examples": [
+                        {
+                            "title": "Heads inside the tube",
+                            "text": "The near holes are big enough for the heads. The screws clamp the plate to the bottom wall alone.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Clamped On One Wall.assembly.json",
+                                "parts": ["Screws", "Nuts"]
+                            },
+                            "around": ["Plate"],
+                            "faint": ["Tube"]
+                        }
+                    ]
                 },
                 {
                     "title": "Tube plug",
                     "goodFor": "A tube's end that also needs threads",
-                    "costs": "The most expensive and heaviest of these"
+                    "costs": "The most expensive and heaviest of these",
+                    "examples": [
+                        {
+                            "title": "A solid plug in the end",
+                            "text": "The plug fills the tube, so a bolt through it has nothing to crush.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Plugged Tube.assembly.json",
+                                "parts": ["Tube Plug"]
+                            },
+                            "faint": ["Tube"]
+                        }
+                    ]
                 }
             ],
             "examples": [
@@ -371,12 +493,37 @@
                 {
                     "title": "Tube plug",
                     "goodFor": "The end of a box tube",
-                    "costs": "Heaviest, costs the most, and only fits at the end"
+                    "costs": "Heaviest, costs the most, and only fits at the end",
+                    "examples": [
+                        {
+                            "title": "Threads in every side",
+                            "text": "Screws can go in through the tube's walls, or straight into the end.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Plugged Tube.assembly.json",
+                                "parts": ["Tube Plug"]
+                            },
+                            "faint": ["Tube"]
+                        }
+                    ]
                 },
                 {
                     "title": "Rivet nut",
                     "goodFor": "One thread in a thin wall, anywhere along the tube",
-                    "costs": "A special tool, and the nut can spin in the hole. Drill exactly the size the maker asks for"
+                    "costs": "A special tool, and the nut can spin in the hole. Drill exactly the size the maker asks for",
+                    "examples": [
+                        {
+                            "title": "Rivet nuts in the near wall",
+                            "text": "The flange sits on the outside of the tube, so the bracket sits slightly off the wall.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Rivet Nut Joint.assembly.json",
+                                "parts": ["Rivet Nuts"]
+                            },
+                            "around": ["Screws"],
+                            "faint": ["Tube", "Bracket"]
+                        }
+                    ]
                 }
             ],
             "alerts": [
@@ -404,7 +551,20 @@
                 {
                     "title": "Aluminum rivet, steel mandrel",
                     "goodFor": "Gussets on tube. The usual pick: about 465 lb each, sideways",
-                    "costs": "Some of the steel pin can stay inside. Punch the steel out before you drill"
+                    "costs": "Some of the steel pin can stay inside. Punch the steel out before you drill",
+                    "examples": [
+                        {
+                            "title": "Rivets through a gusset",
+                            "text": "Each goes through the gusset and only the near wall. The far end swells up inside the tube.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Riveted Joint.assembly.json",
+                                "parts": ["Rivets"]
+                            },
+                            "around": [],
+                            "faint": ["Tube", "Gusset"]
+                        }
+                    ]
                 },
                 {
                     "title": "All-aluminum rivet",
@@ -419,7 +579,20 @@
                 {
                     "title": "#10-32 screw and lock nut",
                     "goodFor": "Anything that comes off, gets pulled on, or takes hard hits. A few times as strong as any of these rivets",
-                    "costs": "Both sides have to be reached, and bolts are heavier"
+                    "costs": "Both sides have to be reached, and bolts are heavier",
+                    "examples": [
+                        {
+                            "title": "The same gusset, bolted",
+                            "text": "The screws go all the way through, with a lock nut on the far side.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Bolted Joint.assembly.json",
+                                "parts": ["Screws", "Nuts"]
+                            },
+                            "around": ["Gusset"],
+                            "faint": ["Tube"]
+                        }
+                    ]
                 }
             ],
             "examples": [
@@ -432,6 +605,16 @@
                         "file": "Rivets Across.assembly.json",
                         "parts": ["Plate", "Rivets"]
                     },
+                    "labels": [
+                        {
+                            "name": "Plate",
+                            "parts": ["Plate"]
+                        },
+                        {
+                            "name": "Rivets",
+                            "parts": ["Rivets"]
+                        }
+                    ],
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
@@ -443,6 +626,16 @@
                         "file": "Rivets Pulled.assembly.json",
                         "parts": ["Bracket", "Rivets"]
                     },
+                    "labels": [
+                        {
+                            "name": "Bracket",
+                            "parts": ["Bracket"]
+                        },
+                        {
+                            "name": "Rivets",
+                            "parts": ["Rivets"]
+                        }
+                    ],
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
@@ -504,6 +697,16 @@
                         "file": "Drivetrain.assembly.json",
                         "parts": ["Belly Pan", "Cross Tube"]
                     },
+                    "labels": [
+                        {
+                            "name": "Belly pan",
+                            "parts": ["Belly Pan"]
+                        },
+                        {
+                            "name": "Crossbar",
+                            "parts": ["Cross Tube"]
+                        }
+                    ],
                     "around": [
                         "Front Rail",
                         "Back Rail",

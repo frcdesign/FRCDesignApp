@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Intakes",
     "intro": "An intake picks game pieces up off the floor and hands them to the rest of the robot. The main choices are how the intake gets out to the floor, how wide to make it, which way its rollers face, and how to drive them.",
     "sections": [
@@ -33,6 +33,19 @@
                             "Base/Pivot Shaft"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Arms",
+                            "parts": [
+                                "Arm/Left Side Plate",
+                                "Arm/Right Side Plate"
+                            ]
+                        },
+                        {
+                            "name": "Pivot shaft",
+                            "parts": ["Base/Pivot Shaft"]
+                        }
+                    ],
                     "around": ["Arm", "Base"],
                     "moves": "Arm"
                 },
@@ -48,6 +61,19 @@
                             "Pivot Gearbox/Pivot Shaft"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Arms",
+                            "parts": [
+                                "Roller Frame/Left Arm",
+                                "Roller Frame/Right Arm"
+                            ]
+                        },
+                        {
+                            "name": "Pivot shaft",
+                            "parts": ["Pivot Gearbox/Pivot Shaft"]
+                        }
+                    ],
                     "around": [
                         "Roller Frame",
                         "Pivot Gearbox",
@@ -89,6 +115,22 @@
                             "Rocker/Right Rocker Plate"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Driven bars",
+                            "parts": [
+                                "Crank/Left Crank Plate",
+                                "Crank/Right Crank Plate"
+                            ]
+                        },
+                        {
+                            "name": "Bars that follow",
+                            "parts": [
+                                "Rocker/Left Rocker Plate",
+                                "Rocker/Right Rocker Plate"
+                            ]
+                        }
+                    ],
                     "around": ["Frame", "Crank", "Rocker", "Rollers"],
                     "moves": "Crank"
                 }
@@ -116,6 +158,23 @@
                             "Arm/Base/Right Pivot Block"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Rollers",
+                            "parts": [
+                                "Arm/Wrist/Inner Roller",
+                                "Arm/Wrist/Middle Roller",
+                                "Arm/Wrist/Outer Roller"
+                            ]
+                        },
+                        {
+                            "name": "Arm's pivot",
+                            "parts": [
+                                "Arm/Base/Left Pivot Block",
+                                "Arm/Base/Right Pivot Block"
+                            ]
+                        }
+                    ],
                     "around": ["Arm"],
                     "held": {
                         "name": "cube",
@@ -240,6 +299,25 @@
                             "Arm/Right 32t Sprocket"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Chains",
+                            "parts": ["Left Chain", "Right Chain"]
+                        },
+                        {
+                            "name": "Sprockets",
+                            "parts": [
+                                "Base/Left 12t Sprocket",
+                                "Base/Right 12t Sprocket",
+                                "Arm/Left 32t Sprocket",
+                                "Arm/Right 32t Sprocket"
+                            ]
+                        },
+                        {
+                            "name": "Shaft across",
+                            "parts": ["Base/Drive Shaft"]
+                        }
+                    ],
                     "around": [
                         "Base",
                         "Arm/Left Side Plate",
@@ -263,6 +341,25 @@
                             "Crank/Right 32t Sprocket"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Chains",
+                            "parts": ["Left Chain", "Right Chain"]
+                        },
+                        {
+                            "name": "Sprockets",
+                            "parts": [
+                                "Frame/Left 16t Sprocket",
+                                "Frame/Right 16t Sprocket",
+                                "Crank/Left 32t Sprocket",
+                                "Crank/Right 32t Sprocket"
+                            ]
+                        },
+                        {
+                            "name": "Shaft across",
+                            "parts": ["Frame/Cross Shaft"]
+                        }
+                    ],
                     "around": ["Frame", "Crank"]
                 }
             ]
@@ -290,6 +387,23 @@
                             "Right Arm Collar"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "HXL",
+                            "parts": ["Pivot Gearbox/Pivot Shaft"]
+                        },
+                        {
+                            "name": "Sprocket and chain",
+                            "parts": [
+                                "Pivot Gearbox/Pivot Sprocket",
+                                "Pivot Gearbox/Pivot Chain"
+                            ]
+                        },
+                        {
+                            "name": "Collars",
+                            "parts": ["Left Arm Collar", "Right Arm Collar"]
+                        }
+                    ],
                     "around": [
                         "Pivot Gearbox",
                         "Left Pivot Plate",
@@ -329,6 +443,28 @@
                             "Roller Pulley"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Roller Kraken X60"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": ["40t Gear 5", "24t Gear", "28t Gear"]
+                        },
+                        {
+                            "name": "Sprockets and chain",
+                            "parts": [
+                                "10t Sprocket",
+                                "16t Sprocket",
+                                "Roller Chain"
+                            ]
+                        },
+                        {
+                            "name": "Belt and pulleys",
+                            "parts": ["15t Pulley", "Belt", "Roller Pulley"]
+                        }
+                    ],
                     "around": [
                         "Left Side Plate",
                         "Right Side Plate",
@@ -405,6 +541,28 @@
                             "Rollers/Right Cover Plate"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Rocker/Motor"]
+                        },
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Rocker/Motor Belt",
+                                "Rollers/Inner Belt",
+                                "Rollers/Left Outer Belt",
+                                "Rollers/Right Outer Belt"
+                            ]
+                        },
+                        {
+                            "name": "Cover plates",
+                            "parts": [
+                                "Rollers/Left Cover Plate",
+                                "Rollers/Right Cover Plate"
+                            ]
+                        }
+                    ],
                     "around": ["Rollers", "Rocker"]
                 }
             ]
@@ -426,6 +584,16 @@
                         "file": "Roller Frame.assembly.json",
                         "parts": ["Crash Bar", "Left Arm", "Right Arm"]
                     },
+                    "labels": [
+                        {
+                            "name": "Bar",
+                            "parts": ["Crash Bar"]
+                        },
+                        {
+                            "name": "Arms",
+                            "parts": ["Left Arm", "Right Arm"]
+                        }
+                    ],
                     "around": ["Top Roller", "Bottom Roller"]
                 },
                 {
@@ -502,6 +670,19 @@
                             "Intake/Rollers/Outer Roller Shaft"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Omni wheels",
+                            "parts": [
+                                "Drivetrain/Singulator/Left Omni Wheel",
+                                "Drivetrain/Singulator/Right Omni Wheel"
+                            ]
+                        },
+                        {
+                            "name": "Intake",
+                            "parts": ["Intake/Rollers/Outer Roller Shaft"]
+                        }
+                    ],
                     "around": [
                         "Drivetrain/Singulator",
                         "Drivetrain/Front Rail",

@@ -1,0 +1,37 @@
+{
+    "format": 1,
+    "name": "Tube With A Bearing",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Plain Tube": {
+            "shape": "tube",
+            "size": [1, 2],
+            "wall": 0.125,
+            "length": 6,
+            "material": "aluminum",
+            "at": [0, 0, 0],
+            "holes": {
+                "bearing": {
+                    "face": "+y",
+                    "at": [2, 0],
+                    "diameter": 1.125
+                },
+                "mount": {
+                    "face": "+y",
+                    "at": [
+                        [4, 0.6],
+                        [5.2, 0.6],
+                        [4, -0.6],
+                        [5.2, -0.6]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Bearing": {
+            "partNumber": "WCP-0783",
+            "on": "Plain Tube.bearing"
+        }
+    }
+}

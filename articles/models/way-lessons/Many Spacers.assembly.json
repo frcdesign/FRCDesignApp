@@ -1,0 +1,97 @@
+{
+    "format": 1,
+    "name": "Many Spacers",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Shaft": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 4.4,
+            "at": [0, 0, -0.7]
+        },
+        "Bottom Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, -0.3125],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                }
+            }
+        },
+        "Top Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, 3.0625],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                }
+            }
+        },
+        "Spacer 1": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 0.49,
+            "at": [0, 0, 0]
+        },
+        "Spacer 2": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 0.24,
+            "at": [0, 0, 0.5]
+        },
+        "Spacer 3": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 0.24,
+            "at": [0, 0, 0.75]
+        },
+        "Spacer 4": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 0.99,
+            "at": [0, 0, 1.0]
+        },
+        "Spacer 5": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 0.49,
+            "at": [0, 0, 2.0]
+        },
+        "Spacer 6": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 0.49,
+            "at": [0, 0, 2.5]
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Bottom Plate.bearing", "Top Plate.bearing.back"]
+        }
+    }
+}

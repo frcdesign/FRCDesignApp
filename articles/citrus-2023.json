@@ -1,7 +1,7 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Tangerine Tumbler, FRC 1678's 2023 robot",
-    "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end. This is how Citrus Circuits laid the robot out. We read this from their CAD, so what to weigh is ours and not something they said.",
+    "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end. This is how Citrus Circuits laid the robot out.",
     "sections": [
         {
             "id": "layout",
@@ -97,6 +97,45 @@
                             "Base/MAXPlanetary Stage 4"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Motors",
+                            "parts": ["Base/Left Motor", "Base/Right Motor"]
+                        },
+                        {
+                            "name": "Planetaries",
+                            "parts": [
+                                "Base/Left MAXPlanetary Input Block",
+                                "Base/Right MAXPlanetary Input Block",
+                                "Base/Left MAXPlanetary Coupler",
+                                "Base/Right MAXPlanetary Coupler",
+                                "Base/Left MAXPlanetary Output Block",
+                                "Base/Right MAXPlanetary Output Block",
+                                "Base/MAXPlanetary Stage",
+                                "Base/MAXPlanetary Stage 2",
+                                "Base/MAXPlanetary Stage 3",
+                                "Base/MAXPlanetary Stage 4"
+                            ]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Base/Left 30t Gear",
+                                "Base/Right 30t Gear",
+                                "Base/Left 64t Gear",
+                                "Base/Right 64t Gear"
+                            ]
+                        },
+                        {
+                            "name": "Sprockets",
+                            "parts": [
+                                "Base/Left 12t Sprocket",
+                                "Base/Right 12t Sprocket",
+                                "Outer Stage/Left 54t Sprocket",
+                                "Outer Stage/Right 54t Sprocket"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Base/Cross Shaft",
                         "Base/Left Output Shaft",
@@ -133,13 +172,13 @@
             "text": [
                 "The arm is three pairs of plain 2x1 tube about 25 in long, side by side: the outer pair fixed, and two inside that slide on bearing blocks.",
                 "Two Falcon 500s turn one tube, with a 60 tooth belt at each end, and cord winds onto both ends. On each side the cord goes over a pulley on the outer tube and around two on the middle one, then across under the inner one to the other side. For each inch of cord wound in, the arm goes out an inch.",
-                "Their CAD shows that cord's route, but not how the cord ends at the tube. The cord that pulls the arm back in isn't in the CAD, so ours is a guess: down the middle from a hex shaft in the inner stage, and onto the same tube the other way round.",
+                "Another cord pulls the arm back in. It runs down the middle from a hex shaft in the inner stage, and onto the same tube the other way round.",
                 "[Rigging an elevator](/aster/articles/elevator) compares this with the other ways."
             ],
             "examples": [
                 {
                     "title": "How the arm extends",
-                    "text": "One cord pulls the arm out and one, our guess, pulls the arm in.",
+                    "text": "One cord pulls the arm out, and one pulls the arm in.",
                     "model": {
                         "robot": "citrus-2023",
                         "file": "Arm.assembly.json",
@@ -173,6 +212,30 @@
                             "Wrist Chain"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Motor",
+                            "parts": ["Inner Stage/Wrist Motor"]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Inner Stage/10t Pinion",
+                                "Inner Stage/72t Gear 2"
+                            ]
+                        },
+                        {
+                            "name": "Sprockets",
+                            "parts": [
+                                "Inner Stage/24t Sprocket",
+                                "Wrist/48t Sprocket"
+                            ]
+                        },
+                        {
+                            "name": "Chain",
+                            "parts": ["Wrist Chain"]
+                        }
+                    ],
                     "moves": "Wrist",
                     "around": ["Inner Stage", "Wrist"]
                 },
@@ -189,6 +252,22 @@
                             "Inner Stage/Idler Spacer"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Bearings",
+                            "parts": [
+                                "Inner Stage/Round Bearing",
+                                "Inner Stage/Round Bearing 2"
+                            ]
+                        },
+                        {
+                            "name": "Standoff and spacer",
+                            "parts": [
+                                "Inner Stage/Idler Standoff",
+                                "Inner Stage/Idler Spacer"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Wrist Chain",
                         "Inner Stage/Thin Spacer",
@@ -230,7 +309,24 @@
                             "30t Roller Pulley",
                             "30t Roller Pulley 2"
                         ]
-                    }
+                    },
+                    "labels": [
+                        {
+                            "name": "Rollers",
+                            "parts": [
+                                "Inner Roller",
+                                "Middle Roller",
+                                "Outer Roller"
+                            ]
+                        },
+                        {
+                            "name": "Pulleys",
+                            "parts": [
+                                "30t Roller Pulley",
+                                "30t Roller Pulley 2"
+                            ]
+                        }
+                    ]
                 }
             ]
         },

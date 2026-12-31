@@ -1,0 +1,109 @@
+{
+    "format": 1,
+    "name": "Slotted Mount",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, 0],
+            "outline": [
+                [-2, -1],
+                [2, -1],
+                [2, 1],
+                [-2, 1]
+            ],
+            "corner": 0.125,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-1.5, -0.6],
+                        [-1.3, -0.6],
+                        [-1.3, 0.6],
+                        [-1.5, 0.6]
+                    ],
+                    "corner": 0.099
+                },
+                {
+                    "outline": [
+                        [1.3, -0.6],
+                        [1.5, -0.6],
+                        [1.5, 0.6],
+                        [1.3, 0.6]
+                    ],
+                    "corner": 0.099
+                }
+            ],
+            "connectors": {
+                "under": {
+                    "at": [
+                        [-1.4, 0.1, 0],
+                        [1.4, 0.1, 0]
+                    ],
+                    "zAxis": [0, 0, -1]
+                },
+                "nuts": {
+                    "at": [
+                        [-1.4, 0.1, -0.03],
+                        [1.4, 0.1, -0.03]
+                    ],
+                    "zAxis": [0, 0, -1]
+                }
+            }
+        },
+        "Hard Stop": {
+            "shape": "plate",
+            "material": "polycarbonate",
+            "thickness": 0.5,
+            "at": [0, 0.1, 0.25],
+            "outline": [
+                [-1.8, -0.3],
+                [1.8, -0.3],
+                [1.8, 0.3],
+                [-1.8, 0.3]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [-1.4, 0],
+                        [1.4, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Hard Stop.bolts"
+        },
+        "Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_7_16_X_0_03",
+                "finish": "STAINLESS"
+            },
+            "on": "Plate.under"
+        },
+        "Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Plate.nuts"
+        }
+    }
+}

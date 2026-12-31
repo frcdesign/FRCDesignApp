@@ -122,6 +122,12 @@ const LESSONS = [
         name: "Components articles name",
         file: "articles/models/component-lessons/Components.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "way-lessons",
+        name: "Ways to join, mount and cut parts",
+        file: "articles/models/way-lessons/Ways.assembly.json",
+        isLesson: true as const
     }
 ];
 

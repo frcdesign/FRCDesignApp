@@ -183,6 +183,7 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   What holds a part, its screws and what it's mounted on are around it. Each can also be seen on
   the rest of its robot, see-through or as it's drawn. It holds still unless a movement is the
   point, and then plays only that one (`moves`).
+  Where it picks out parts of several sorts, `labels` gives each sort a color, named above it.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.

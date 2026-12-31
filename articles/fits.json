@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Making parts fit",
     "intro": "No part comes out exactly the size you drew. Most of the time the exact size doesn't matter. The skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
@@ -67,6 +67,19 @@
                             "Arm/Pivot Bearing 2"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Tube",
+                            "parts": ["Carriage/Pivot Tube"]
+                        },
+                        {
+                            "name": "Bearings",
+                            "parts": [
+                                "Arm/Pivot Bearing",
+                                "Arm/Pivot Bearing 2"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Carriage/Front Pivot Tube Plate",
                         "Carriage/Back Pivot Tube Plate"
@@ -131,7 +144,40 @@
                 {
                     "title": "Use fewer, longer spacers",
                     "goodFor": "Anything. Fewer parts have fewer errors",
-                    "costs": "Longer ones to make"
+                    "costs": "Longer ones to make",
+                    "examples": [
+                        {
+                            "title": "One long spacer",
+                            "text": "One part between the bearings, so only one length can be off.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "One Long Spacer.assembly.json",
+                                "parts": ["Long Spacer"]
+                            },
+                            "around": ["Shaft", "Bearings"],
+                            "faint": ["Bottom Plate", "Top Plate"],
+                            "verdict": "do"
+                        },
+                        {
+                            "title": "Six short spacers",
+                            "text": "Each one is a little off, and they add up.",
+                            "verdict": "dont",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Many Spacers.assembly.json",
+                                "parts": [
+                                    "Spacer 1",
+                                    "Spacer 2",
+                                    "Spacer 3",
+                                    "Spacer 4",
+                                    "Spacer 5",
+                                    "Spacer 6"
+                                ]
+                            },
+                            "around": ["Shaft", "Bearings"],
+                            "faint": ["Bottom Plate", "Top Plate"]
+                        }
+                    ]
                 }
             ]
         },
@@ -153,12 +199,36 @@
                 {
                     "title": "Slots",
                     "goodFor": "Sliding a motor, a sensor or a hard stop",
-                    "costs": "Only friction holds a slot, so a hit can make it slip"
+                    "costs": "Only friction holds a slot, so a hit can make it slip",
+                    "examples": [
+                        {
+                            "title": "A hard stop in two slots",
+                            "text": "Loosen two nuts, slide the stop to where it should be, and tighten.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Slotted Mount.assembly.json",
+                                "parts": ["Hard Stop"]
+                            },
+                            "around": ["Plate", "Screws", "Washers", "Nuts"]
+                        }
+                    ]
                 },
                 {
                     "title": "A row of holes",
                     "goodFor": "Positions that have to stay put",
-                    "costs": "Only fixed steps"
+                    "costs": "Only fixed steps",
+                    "examples": [
+                        {
+                            "title": "The same stop in a row of holes",
+                            "text": "The stop moves half an inch at a time, and can't slip.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Row Of Holes.assembly.json",
+                                "parts": ["Hard Stop"]
+                            },
+                            "around": ["Plate", "Screws", "Nuts"]
+                        }
+                    ]
                 },
                 {
                     "title": "A cam",
@@ -181,6 +251,26 @@
                                     "Carriage/Nylock Nut 2"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Cam",
+                                    "parts": ["Carriage/Chain Cam"]
+                                },
+                                {
+                                    "name": "Idler",
+                                    "parts": ["Carriage/Chain Idler"]
+                                },
+                                {
+                                    "name": "Screws and nuts",
+                                    "parts": [
+                                        "Carriage/Shoulder Screw",
+                                        "Carriage/Nylock Nut",
+                                        "Carriage/Nut Strip",
+                                        "Carriage/Socket Screw",
+                                        "Carriage/Nylock Nut 2"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Arm Chain",
                                 "Carriage/12t Sprocket",

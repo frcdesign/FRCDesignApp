@@ -1,0 +1,13 @@
+{
+    "format": 1,
+    "name": "Prepunched Tube",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "stock": "am-5179",
+            "length": 6
+        }
+    }
+}

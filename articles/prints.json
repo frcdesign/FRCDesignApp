@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "3D printing parts",
     "intro": "A 3D printer makes shapes nothing else on the team can, overnight, for very little. The part that comes out is softer than metal and splits along the layers, so design for both.",
     "sections": [
@@ -158,22 +158,78 @@
                 {
                     "title": "A screw right through, with a lock nut",
                     "goodFor": "Nearly everything. Squeezes the print, so the layers can't split",
-                    "costs": "Both ends have to be in reach"
+                    "costs": "Both ends have to be in reach",
+                    "examples": [
+                        {
+                            "title": "Through the print and the plate",
+                            "text": "The nut pulls everything together, and squeezes the print.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Screws In Prints.assembly.json",
+                                "parts": ["Through Screw", "Through Nut"]
+                            },
+                            "around": ["Base"],
+                            "faint": ["Through Print"],
+                            "from": [0.5, -1, 0.3]
+                        }
+                    ]
                 },
                 {
                     "title": "A square nut in a pocket",
                     "goodFor": "A place no wrench reaches. Slides in from the side, or goes in part way through the print",
-                    "costs": "The pocket has to fit the nut closely. Don't use a hex nut: the corners are blunter, so a hex nut breaks loose and spins"
+                    "costs": "The pocket has to fit the nut closely. Don't use a hex nut: the corners are blunter, so a hex nut breaks loose and spins",
+                    "examples": [
+                        {
+                            "title": "A square nut slid in from the side",
+                            "text": "The slot goes in from the side of the print, and stops the nut from turning.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Screws In Prints.assembly.json",
+                                "parts": ["Pocket Nut", "Pocket Screw"]
+                            },
+                            "around": ["Base"],
+                            "faint": ["Pocket Print"],
+                            "from": [0.5, -1, 0.3]
+                        }
+                    ]
                 },
                 {
                     "title": "A heat-set insert",
                     "goodFor": "Light parts that come off often, such as a cover or a sensor's mount",
-                    "costs": "Can pull out, and takes a soldering iron and thick plastic all around"
+                    "costs": "Can pull out, and takes a soldering iron and thick plastic all around",
+                    "examples": [
+                        {
+                            "title": "An insert in the bottom",
+                            "text": "The insert goes in from the side that touches the plate, so the screw pulls the insert against the plate and not out of the print.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Screws In Prints.assembly.json",
+                                "parts": ["Insert", "Insert Screw"]
+                            },
+                            "around": ["Base"],
+                            "faint": ["Insert Print"],
+                            "from": [0.5, -1, 0.3]
+                        }
+                    ]
                 },
                 {
                     "title": "A screw straight into the plastic",
                     "goodFor": "Something light that you'll put in once",
-                    "costs": "Strips after a few times"
+                    "costs": "Strips after a few times",
+                    "examples": [
+                        {
+                            "title": "Threads cut by the screw",
+                            "text": "The hole is smaller than the screw, which cuts threads in the plastic as it goes in.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Screws In Prints.assembly.json",
+                                "parts": ["Direct Screw"]
+                            },
+                            "around": ["Base"],
+                            "faint": ["Direct Print"],
+                            "from": [0.5, -1, 0.3]
+                        }
+                    ]
                 }
             ]
         },
@@ -203,6 +259,22 @@
                                     "Right Pulley Hex Insert"
                                 ]
                             },
+                            "labels": [
+                                {
+                                    "name": "Pulleys",
+                                    "parts": [
+                                        "Left 24t Belt Pulley",
+                                        "Right 24t Belt Pulley"
+                                    ]
+                                },
+                                {
+                                    "name": "Hex inserts",
+                                    "parts": [
+                                        "Left Pulley Hex Insert",
+                                        "Right Pulley Hex Insert"
+                                    ]
+                                }
+                            ],
                             "around": [
                                 "Left Gearbox Shaft",
                                 "Right Gearbox Shaft",
@@ -215,12 +287,38 @@
                 {
                     "title": "Screws from the print into a metal hub, gear or sprocket",
                     "goodFor": "More load, on a part that's wide enough",
-                    "costs": "More parts, and room for the screws"
+                    "costs": "More parts, and room for the screws",
+                    "examples": [
+                        {
+                            "title": "A print on a metal hub",
+                            "text": "The hub takes the shaft's hex. Six screws spread the load out in the print.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Print On A Hub.assembly.json",
+                                "parts": ["Hub"]
+                            },
+                            "around": ["Screws"],
+                            "faint": ["Print"]
+                        }
+                    ]
                 },
                 {
                     "title": "The print turning on bearings",
                     "goodFor": "Idlers and rollers, which don't have to turn their shaft",
-                    "costs": "Bearings, and something to hold them in"
+                    "costs": "Bearings, and something to hold them in",
+                    "examples": [
+                        {
+                            "title": "A printed idler",
+                            "text": "A bearing in each end, so the pulley turns and the shaft doesn't.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Print On Bearings.assembly.json",
+                                "parts": ["Bearings"]
+                            },
+                            "around": ["Shaft"],
+                            "faint": ["Idler Pulley"]
+                        }
+                    ]
                 }
             ],
             "examples": [
@@ -286,6 +384,16 @@
                         "file": "Drivetrain.assembly.json",
                         "parts": ["RoboRIO Cover", "Battery Box"]
                     },
+                    "labels": [
+                        {
+                            "name": "roboRIO cover",
+                            "parts": ["RoboRIO Cover"]
+                        },
+                        {
+                            "name": "Battery box",
+                            "parts": ["Battery Box"]
+                        }
+                    ],
                     "around": ["Belly Pan"],
                     "held": {
                         "name": "battery and roboRIO",

@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Choosing wheels for game pieces",
     "intro": "The wheels in an intake, indexer or shooter are what hold the game piece. Pick them by what the game piece is made of, then set how far they press in. This isn't about the wheels a robot drives on.",
     "sections": [
@@ -15,7 +15,17 @@
                 {
                     "title": "Compliant (flex) wheels",
                     "goodFor": "Most intakes. Their spokes bend, so they still grip when a game piece comes in a little off",
-                    "costs": "They wear, and only touch where there's a wheel. Something small or soft can get stuck between them"
+                    "costs": "They wear, and only touch where there's a wheel. Something small or soft can get stuck between them",
+                    "examples": [
+                        {
+                            "title": "A 4 in compliant wheel",
+                            "text": "The gaps between the spokes are what let the wheel squash.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Soft Wheel.assembly.json"
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Star wheels",
@@ -56,7 +66,7 @@
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: rollers, not wheels",
-                            "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere. Their CAD doesn't show what covered them.",
+                            "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Wrist.assembly.json",
@@ -73,12 +83,42 @@
                 {
                     "title": "Solid wheels, such as Stealth or Colson",
                     "goodFor": "Shooters and feeders, where each game piece should be squeezed the same",
-                    "costs": "They hardly give, so the spacing has to be right"
+                    "costs": "They hardly give, so the spacing has to be right",
+                    "examples": [
+                        {
+                            "title": "A 4 in Stealth wheel",
+                            "text": "A thin tread on a hard plastic middle.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Solid Wheel.assembly.json"
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Mecanum or omni wheels",
                     "goodFor": "Moving a game piece sideways, or letting one slide to the middle",
-                    "costs": "Hard, small rollers with less grip"
+                    "costs": "Hard, small rollers with less grip",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: omni wheels inside the frame",
+                            "text": "Two on upright shafts sweep balls to the middle.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Drivetrain Singulator.assembly.json",
+                                "parts": ["Left Omni Wheel", "Right Omni Wheel"]
+                            },
+                            "around": [
+                                "Left Omni Shaft",
+                                "Right Omni Shaft",
+                                "Top Plate",
+                                "Middle Plate",
+                                "Omni Pulley",
+                                "Omni Motor Belt",
+                                "Motor"
+                            ]
+                        }
+                    ]
                 }
             ]
         },
@@ -97,7 +137,17 @@
                 {
                     "title": "Soft, 30A to 35A",
                     "goodFor": "Hard or smooth game pieces, and the first wheels to touch one",
-                    "costs": "They wear and tear the soonest, and give way under a heavy load"
+                    "costs": "They wear and tear the soonest, and give way under a heavy load",
+                    "examples": [
+                        {
+                            "title": "35A is green",
+                            "text": "AndyMark's color for this hardness. Other vendors have their own.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Soft Wheel.assembly.json"
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Medium, 40A to 50A",
@@ -129,7 +179,17 @@
                 {
                     "title": "Firm, 60A",
                     "goodFor": "Shooters, soft game pieces, and pulling hard on something",
-                    "costs": "Less grip on anything smooth, and more force on what holds the wheels"
+                    "costs": "Less grip on anything smooth, and more force on what holds the wheels",
+                    "examples": [
+                        {
+                            "title": "60A is black",
+                            "text": "The same shape as the green one, but much harder to squash.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Firm Wheel.assembly.json"
+                            }
+                        }
+                    ]
                 }
             ],
             "examples": [
@@ -224,6 +284,31 @@
                             "Hood/Roller 9"
                         ]
                     },
+                    "labels": [
+                        {
+                            "name": "Flywheel",
+                            "parts": [
+                                "Stealth Wheel 5",
+                                "Stealth Wheel 6",
+                                "Stealth Wheel 7",
+                                "Stealth Wheel 8"
+                            ]
+                        },
+                        {
+                            "name": "Hood's rollers",
+                            "parts": [
+                                "Hood/Roller",
+                                "Hood/Roller 2",
+                                "Hood/Roller 3",
+                                "Hood/Roller 4",
+                                "Hood/Roller 5",
+                                "Hood/Roller 6",
+                                "Hood/Roller 7",
+                                "Hood/Roller 8",
+                                "Hood/Roller 9"
+                            ]
+                        }
+                    ],
                     "around": [
                         "Flywheel Shaft",
                         "Hood/Right Side Plate",
@@ -270,12 +355,32 @@
                 {
                     "title": "Small, 2 in or so",
                     "goodFor": "Tight spaces, light arms, and more push from the same gearing",
-                    "costs": "Less to bend, so the gap has to be closer to right. The shaft is also nearer to the game piece"
+                    "costs": "Less to bend, so the gap has to be closer to right. The shaft is also nearer to the game piece",
+                    "examples": [
+                        {
+                            "title": "A 2 in compliant wheel",
+                            "text": "The spokes are short, so the wheel gives only a little.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Small Wheel.assembly.json"
+                            }
+                        }
+                    ]
                 },
                 {
                     "title": "Large, 3 to 4 in",
                     "goodFor": "Reaching past plates and bumpers, more give, and shooting",
-                    "costs": "Room and weight"
+                    "costs": "Room and weight",
+                    "examples": [
+                        {
+                            "title": "A 4 in compliant wheel",
+                            "text": "Longer spokes give more, and the shaft stays further from the game piece.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "Soft Wheel.assembly.json"
+                            }
+                        }
+                    ]
                 }
             ],
             "examples": [
@@ -418,7 +523,17 @@
                 {
                     "title": "A MAXSpline bore",
                     "goodFor": "Wide rollers that carry a lot of load",
-                    "costs": "Fewer wheels to choose from"
+                    "costs": "Fewer wheels to choose from",
+                    "examples": [
+                        {
+                            "title": "A 4 in wheel for MAXSpline",
+                            "text": "The whole middle is the shaft's shape, so there's no hub to buy.",
+                            "model": {
+                                "robot": "way-lessons",
+                                "file": "MAXSpline Wheel.assembly.json"
+                            }
+                        }
+                    ]
                 }
             ]
         },
