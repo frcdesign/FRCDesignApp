@@ -8,6 +8,9 @@ import(path : "core/robotProperties.fs", version : "");
 import(path : "core/tappedHole.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
+import(path : "smallParts/beltParts.fs", version : "");
+import(path : "smallParts/deviceParts.fs", version : "");
+import(path : "smallParts/smallPartShapes.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "smallParts/smallPartTables.gen.fs", version : "");
 
@@ -37,6 +40,7 @@ export const librarySmallPart = defineFeature(function(context is Context, id is
         const part = choices.made;
         const appearance = switch (part.color) {
                     "BLACK" : BLACK,
+                    "PRINTED_GREEN" : PRINTED_GREEN,
                     "REV_ORANGE" : REV_ORANGE,
                     "ZINC_COATED_STEEL" : ZINC_COATED_STEEL
                 };
@@ -79,7 +83,8 @@ function setSmallPartProperties(context is Context, body is Query, part is map, 
                 "ALUMINUM" : ALUMINUM,
                 "STEEL" : STEEL,
                 "ACETAL" : ACETAL,
-                "NYLON" : NYLON
+                "NYLON" : NYLON,
+                "PLASTIC" : PLASTIC
             };
     setDescription(context, body, part);
     const properties = {
@@ -116,52 +121,26 @@ const BUILDERS = {
         "buildRollerInsert" : buildRollerInsert,
         "buildBumperStud" : buildBumperStud,
         "buildBumperNut" : buildBumperNut,
-        "buildZipTie" : buildZipTie
+        "buildZipTie" : buildZipTie,
+        "buildRoundedHexServoShaft" : buildRoundedHexServoShaft,
+        "buildSmoothBeltIdler" : buildSmoothBeltIdler,
+        "buildToothedBeltIdler" : buildToothedBeltIdler,
+        "buildChainIdler" : buildChainIdler,
+        "buildBeltClampingBlock9" : buildBeltClampingBlock9,
+        "buildBeltClampingBlock18" : buildBeltClampingBlock18,
+        "buildOpenLoopTensioner9" : buildOpenLoopTensioner9,
+        "buildOpenLoopTensioner18" : buildOpenLoopTensioner18,
+        "buildRopePulley1625" : buildRopePulley1625,
+        "buildRopePulley2" : buildRopePulley2,
+        "buildSnapLatch" : buildSnapLatch,
+        "buildBreakerShroud" : buildBreakerShroud,
+        "buildBreakerShroudInserts10" : buildBreakerShroudInserts10,
+        "buildBreakerShroudInserts14" : buildBreakerShroudInserts14,
+        "buildBreakerShroudZipTie" : buildBreakerShroudZipTie,
+        "buildLinearActuator50" : buildLinearActuator50,
+        "buildLinearActuator100" : buildLinearActuator100,
+        "buildLinearActuator140" : buildLinearActuator140
     };
-
-const CLEARANCE_M3 = { "holeDiameter" : 3.2 * millimeter, "size" : "M3" };
-const TAPPED_M3 = {
-        "holeDiameter" : 2.5 * millimeter,
-        "size" : "M3",
-        "thread" : { "size" : "M3", "pitch" : "0.5 mm", "majorDiameter" : 3 * millimeter, "tapDrillDiameter" : 2.5 * millimeter }
-    };
-const POST_THREAD = {
-        "holeDiameter" : 0.1495 * inch,
-        "size" : "#10",
-        "thread" : { "size" : "#10", "pitch" : "32 tpi", "majorDiameter" : 0.19 * inch, "tapDrillDiameter" : 0.1495 * inch }
-    };
-const TAPPED_5_16_18 = {
-        "holeDiameter" : 0.257 * inch,
-        "size" : "5/16",
-        "thread" : { "size" : "5/16", "pitch" : "18 tpi", "majorDiameter" : 0.3125 * inch, "tapDrillDiameter" : 0.257 * inch }
-    };
-
-function circles(points is array, diameter is number) returns array
-{
-    return mapArray(points, point => circle(point, diameter));
-}
-
-/** `points` across Z, all at one height. */
-function at(points is array, height is number) returns array
-{
-    return mapArray(points, point => [point[0], point[1], height]);
-}
-
-/** Points `radius` out from Z, `count` of them evenly round from `first` degrees. */
-function around(radius is number, count is number, first is number) returns array
-{
-    return mapArray(range(0, count - 1), function(i is number) returns array
-        {
-            const angle = (first + i * 360 / count) * degree;
-            return [radius * cos(angle), radius * sin(angle)];
-        });
-}
-
-/** `hexagon`, its flats across X. */
-function uprightHexagon(across is number) returns array
-{
-    return around(across / sqrt(3), 6, 30);
-}
 
 /** Its output's base at the origin, the output up along Z, its case toward +Y. */
 const buildProgrammableServo = function(context is Context, id is Id, appearance is Color) returns map

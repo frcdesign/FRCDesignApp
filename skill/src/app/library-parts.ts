@@ -1,6 +1,13 @@
 /** The library's parts modeled in Onshape, whose STEP files Onshape exports for an admin who connected the agent. */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import {
+    existsSync,
+    mkdirSync,
+    renameSync,
+    statSync,
+    writeFileSync
+} from "node:fs";
+import { writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
     type ConfigurationParameter,
@@ -28,7 +35,7 @@ import type {
 } from "../../../src/backend/features/library/contract.ts";
 import { LibraryId } from "../../../src/backend/features/library/library-id.ts";
 import { PartsError, type Row } from "../library.ts";
-import { ask, originOf, type Send, senderTo } from "./client.ts";
+import { ask, originOf, passing, type Send, senderTo } from "./client.ts";
 import { ifAllowed, waitHelp, type WaitOptions } from "./session.ts";
 
 const LIBRARIES: Record<string, LibraryId> = {
@@ -40,7 +47,9 @@ const LIBRARIES: Record<string, LibraryId> = {
 /** Each look is one of the person's Onshape API calls. */
 const FIRST_LOOK_MS = 3000;
 const LAST_LOOK_MS = 30_000;
+const MOST_FAILED_LOOKS = 5;
 const EXPORT_TIMEOUT_MS = 10 * 60 * 1000;
+const ASSEMBLY_TIMEOUT_MS = 45 * 60 * 1000;
 
 const ALLOW = `Only an admin of FRCDesignLib can allow this. Have them open the url, check that it shows this code, turn on Let it download parts from Onshape, and choose Connect. ${waitHelp("this again with --wait")} It can take a minute to hear.`;
 
@@ -354,36 +363,102 @@ async function exported(
     part: InsertableOut,
     selection: Selection
 ): Promise<{ step: Uint8Array; onshapeCalls: number }> {
+    const { file, onshapeCalls } = await exportFrom(
+        send,
+        "agent/step-export",
+        `/insertable/${encodeURIComponent(part.id)}`,
+        { selection },
+        `${part.name} with those choices`
+    );
+    return { step: new Uint8Array(await file.arrayBuffer()), onshapeCalls };
+}
+
+async function exportFrom(
+    send: Send,
+    base: string,
+    start: string,
+    body: object,
+    what: string,
+    timeoutMs = EXPORT_TIMEOUT_MS
+): Promise<{ file: Response; onshapeCalls: number }> {
     const { translationId } = await ask<{ translationId: string }>(
         send,
         "POST",
-        `agent/step-export/insertable/${encodeURIComponent(part.id)}`,
-        { selection }
+        base + start,
+        body
     );
-    const path = `agent/step-export/${encodeURIComponent(translationId)}`;
-    const deadline = Date.now() + EXPORT_TIMEOUT_MS;
+    const path = `${base}/${encodeURIComponent(translationId)}`;
+    const deadline = Date.now() + timeoutMs;
     let onshapeCalls = 1;
+    let failures = 0;
+    // One failed look mustn't throw away an export that's under way
+    const again = (error: unknown) => {
+        if (++failures > MOST_FAILED_LOOKS) throw error;
+        return passing(error);
+    };
     for (
         let wait = FIRST_LOOK_MS;
         Date.now() < deadline;
         wait = Math.min(wait * 1.6, LAST_LOOK_MS)
     ) {
         await new Promise((done) => setTimeout(done, wait));
-        const { state } = await ask<StepExportStatus>(send, "GET", path);
+        const status = await ask<StepExportStatus>(send, "GET", path).catch(
+            again
+        );
         onshapeCalls++;
-        if (state === StepExportState.FAILED) {
-            throw new PartsError(
-                `Onshape couldn't export ${part.name} with those choices`
-            );
+        if (status?.state === StepExportState.FAILED) {
+            throw new PartsError(`Onshape couldn't export ${what}`);
         }
-        if (state === StepExportState.DONE) {
-            const file = await send("GET", `${path}/file`);
-            return {
-                step: new Uint8Array(await file.arrayBuffer()),
-                // The file's own look, and the file
-                onshapeCalls: onshapeCalls + 2
-            };
+        if (status?.state === StepExportState.DONE) {
+            const file = await send("GET", `${path}/file`).catch(again);
+            // The file's own look, and the file
+            onshapeCalls += 2;
+            if (file) return { file, onshapeCalls };
         }
     }
-    throw new PartsError(`Onshape is still exporting ${part.name}. Try later`);
+    throw new PartsError(`Onshape is still exporting ${what}. Try later`);
+}
+
+const ASSEMBLY_LINK =
+    /\/documents\/([0-9a-f]{24})\/([wv])\/([0-9a-f]{24})\/e\/([0-9a-f]{24})/i;
+
+/** The assembly at a link to an Onshape document anyone can open. */
+export async function exportAssembly(
+    app: string,
+    link: string,
+    { out, ...waiting }: { out: string } & WaitOptions
+): Promise<unknown> {
+    const found = ASSEMBLY_LINK.exec(link);
+    if (!found) {
+        throw new PartsError(
+            "Give the link to an assembly's tab in Onshape, from the address bar, in a workspace or version"
+        );
+    }
+    const [, documentId, instanceType, instanceId, elementId] = found;
+    return ifAllowed(
+        app,
+        async (send) => {
+            const { file, onshapeCalls } = await exportFrom(
+                send,
+                "agent/assembly-export",
+                "",
+                { documentId, instanceType, instanceId, elementId },
+                "that assembly",
+                ASSEMBLY_TIMEOUT_MS
+            );
+            const path = join(resolve(out), `assembly-${elementId}.step`);
+            mkdirSync(resolve(out), { recursive: true });
+            // A whole robot is over 100 MB. Renamed once whole, so one cut short isn't taken for it
+            const partial = `${path}.partial`;
+            await writeFile(partial, file.body!);
+            renameSync(partial, path);
+            return {
+                files: { step: path },
+                bytes: statSync(path).size,
+                onshapeCalls
+            };
+        },
+        ALLOW,
+        waiting
+    );
 }

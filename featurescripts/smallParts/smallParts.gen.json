@@ -29,6 +29,16 @@
         },
         {
           "values": {
+            "partType": "HEX_SHAFT"
+          },
+          "name": "1/2\" Rounded Hex Servo Shaft",
+          "vendor": "REV Robotics",
+          "partNumber": "REV-21-2892",
+          "material": "Aluminum - 6061",
+          "url": "https://www.revrobotics.com/ion-servo-accessories/"
+        },
+        {
+          "values": {
             "partType": "HEX_ADAPTER_ALUMINUM"
           },
           "name": "Aluminum Servo Shaft Adapter",

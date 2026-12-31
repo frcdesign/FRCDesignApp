@@ -160,7 +160,11 @@ export async function ifAllowed<T extends object>(
             return response;
         } catch (error) {
             // Refused halfway, trying again would spend Onshape calls each time
-            if (isStarted && error instanceof AppRefusal) {
+            if (
+                isStarted &&
+                error instanceof AppRefusal &&
+                error.status === 401
+            ) {
                 throw new PartsError(error.message);
             }
             throw error;
