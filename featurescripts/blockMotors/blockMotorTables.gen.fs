@@ -29,7 +29,9 @@ export enum BlockMotorType
     annotation { "Name" : "Minion" }
     MINION,
     annotation { "Name" : "775 RedLine" }
-    RS_775
+    RS_775,
+    annotation { "Name" : "CIM" }
+    CIM
 }
 
 /** Each motor's properties and dimensions: its mounting face's center is the origin, its shaft up. */
@@ -236,6 +238,23 @@ export const BLOCK_MOTORS = {
         "shaftDiameter" : 5 * millimeter,
         "shaftEnd" : 12.8 * millimeter,
         "mountingHoles" : [{ "spec" : TAPPED_HOLE_M4, "radius" : 14.5 * millimeter, "angles" : [0 * degree, 180 * degree], "depth" : 4 * millimeter }]
+    },
+    BlockMotorType.CIM : {
+        "name" : "CIM Motor",
+        "vendor" : "AndyMark",
+        "partNumber" : "am-0255",
+        "url" : "https://andymark.com/products/2-5-in-cim-motor",
+        "mass" : 1.2701 * kilogram,
+        "frontDiameter" : 64 * millimeter,
+        "frontLength" : 109.6 * millimeter,
+        "backDiameter" : 30.08 * millimeter,
+        "backEndDiameter" : 30.08 * millimeter,
+        "backLength" : 5 * millimeter,
+        "bossDiameter" : 19.05 * millimeter,
+        "bossHeight" : 4 * millimeter,
+        "shaftDiameter" : 8 * millimeter,
+        "shaftEnd" : 35.6 * millimeter,
+        "mountingHoles" : [{ "spec" : TAPPED_HOLE_10_32, "radius" : 25.4 * millimeter, "angles" : [0 * degree, 180 * degree], "depth" : 13.62 * millimeter }]
     }
 };
 
