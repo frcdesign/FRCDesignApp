@@ -1660,7 +1660,7 @@
     "plateReviewPrevious": "Previous plate",
     "plateReviewNext": "Next plate",
     "plateReviewShow": "Show on robot",
-    "plateReviewTagHint": "Click a hole, edge or face to tag it",
+    "plateReviewTagHint": "Click an edge or face to tag it",
     "plateReviewKeys": "Enter sends, or opens the next plate if it's empty",
     "assemblyViewerMeasure": "Measure",
     "assemblyViewerMeasureHint": "Click two points. A hole's edge measures from its center.",

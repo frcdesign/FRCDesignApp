@@ -50,6 +50,7 @@ const NONE: ReadonlySet<string> = new Set();
 const NO_GUIDES = { hasOrigin: false, hasLimits: false };
 /** Mantine's gray 6. */
 const PLATE_COLOR = "#868e96";
+const ignore = () => undefined;
 const NO_PINS: never[] = [];
 
 interface PlatePageProps {
@@ -183,7 +184,11 @@ export function PlatePage(props: PlatePageProps): ReactNode {
 
     return (
         <div className={styles.page}>
-            <div className={styles.canvas}>
+            <div
+                className={styles.canvas}
+                // Turning the plate leaves the comment ready to be typed in
+                onMouseDown={(event) => event.preventDefault()}
+            >
                 <AssemblyCanvas
                     ref={canvasRef}
                     scene={alone}
@@ -194,10 +199,10 @@ export function PlatePage(props: PlatePageProps): ReactNode {
                     pins={NO_PINS}
                     tags={tagged}
                     onTag={tag}
-                    onPick={focus}
-                    onDoubleTap={focus}
-                    onMenu={focus}
-                    onMove={focus}
+                    onPick={ignore}
+                    onDoubleTap={ignore}
+                    onMenu={ignore}
+                    onMove={ignore}
                 />
             </div>
             <div className={styles.side}>
