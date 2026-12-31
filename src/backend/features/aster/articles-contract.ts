@@ -15,6 +15,8 @@ export const MAX_ARTICLE_LENGTH = 300_000;
 export interface ArticleSummary extends Pick<Article, "title" | "intro"> {
     /** The robots in its examples, and the section each is in. */
     shows: { robot: string; section: string; title: string }[];
+    /** Its thumbnail's url. Absent for one that shows no robot. */
+    picture?: string;
 }
 
 /** One that only a team's members read. */

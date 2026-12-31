@@ -57,6 +57,26 @@ export function summarizeArticle({ title, intro, sections }: Article) {
     };
 }
 
+/** An example that's drawn. */
+export type PicturedExample = Pick<ArticleExample, "around" | "held"> & {
+    model: NonNullable<ArticleExample["model"]>;
+};
+
+/** The example an article's thumbnail is of: its first that's drawn, but for one of what not to do. */
+export function picturedIn({ sections }: Article): PicturedExample | undefined {
+    return sections
+        .flatMap(({ examples = [] }) => examples)
+        .find((example): example is ArticleExample & PicturedExample =>
+            Boolean(example.model && example.verdict !== "dont")
+        );
+}
+
+/** The same for examples that look the same. */
+export function pictureKey({ model, around, held }: PicturedExample): string {
+    const { robot, file, parts, view } = model;
+    return JSON.stringify([robot, file, parts, view, around, held?.parts]);
+}
+
 /** A section that search found. */
 export interface ArticleHit {
     topic: string;
