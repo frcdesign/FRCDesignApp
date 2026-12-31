@@ -14,6 +14,7 @@ import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Packs } from "../assembly-stage";
 import { type CommentStore, openOnPlate } from "../comments";
+import { useHover } from "../hovering";
 import { plateSummary } from "../plate-summary";
 import type { PlateReviewState } from "../use-plate-review";
 import { PlatePicture } from "./plate-picture";
@@ -33,6 +34,7 @@ export function PlateList(props: PlateListProps): ReactNode {
     const { plates, lastIndex, open } = review;
     const { canFilter, isPocketedOnly, setIsPocketedOnly } = review;
     const startRef = useRef<HTMLButtonElement>(null);
+    const hover = useHover();
     useEffect(() => startRef.current?.focus(), []);
     return (
         <Stack gap="sm" p="sm">
@@ -60,6 +62,7 @@ export function PlateList(props: PlateListProps): ReactNode {
                             ta="start"
                             className={styles.card}
                             onClick={() => open(i)}
+                            {...hover(plate.parts)}
                         >
                             <PlatePicture
                                 plate={plate}

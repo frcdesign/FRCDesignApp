@@ -20,7 +20,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 2": {
       "step": "step/WCP-0498 Rev1.step",
@@ -39,7 +44,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 3": {
       "step": "step/WCP-0498 Rev1.step",
@@ -58,7 +68,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 4": {
       "step": "step/WCP-0498 Rev1 2.step",
@@ -77,7 +92,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 5": {
       "step": "step/WCP-0498 Rev1 2.step",
@@ -96,7 +116,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 6": {
       "step": "step/WCP-0498 Rev1.step",
@@ -115,7 +140,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 7": {
       "step": "step/WCP-0498 Rev1.step",
@@ -134,7 +164,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 8": {
       "step": "step/WCP-0498 Rev1 2.step",
@@ -153,7 +188,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Lower Left Guide Block": {
       "step": "step/WCP-0897-001 Rev1.step",
@@ -172,7 +212,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Lower Left Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -191,7 +236,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Lower Left Slide Block": {
       "step": "step/1678-23-P-0265.step",
@@ -229,7 +279,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Lower Right Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -248,7 +303,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Lower Right Slide Block": {
       "step": "step/1678-23-P-0265.step",
@@ -662,7 +722,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Upper Left Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -681,7 +746,12 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Upper Left Slide Block": {
       "step": "step/1678-23-P-0244.step",
@@ -719,7 +789,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Upper Right Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -738,7 +813,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Upper Right Slide Block": {
       "step": "step/1678-23-P-0244.step",

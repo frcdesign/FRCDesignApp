@@ -72,7 +72,7 @@ interface ErrorProps extends Omit<NoticeProps, "description" | "icon"> {
     icon?: ReactNode;
     /** What failed, which the report carries. */
     error?: unknown;
-    /** What the report is about. @default FeedbackTopic.APP */
+    /** What the report is about. @default Aster on its pages, else the app */
     topic?: FeedbackTopic;
 }
 

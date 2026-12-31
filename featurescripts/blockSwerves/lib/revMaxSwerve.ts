@@ -1,5 +1,6 @@
 import { ConfiguredStudio, Input, Option } from "../../../fs/src/cli/configured-studios.ts";
 import { Enum } from "../../../fs/src/cli/tables.ts";
+import { WHEEL_ANGLE_INPUT } from "./wheelAngle.ts";
 
 export const RevMaxSwerveDriveMotor = new Enum("RevMaxSwerveDriveMotor", ["NEO_VORTEX", "NEO", "KRAKEN_X60", "FALCON_500_V1_V2"], {
     NEO_VORTEX: "NEO Vortex",
@@ -36,7 +37,8 @@ export const revMaxSwerve = new ConfiguredStudio({
             parameter: "motorControllerBracket",
             kind: "boolean",
             default: "false"
-        })
+        }),
+        WHEEL_ANGLE_INPUT
     ],
     tab: "REV MAXSwerve",
     mateConnector: "mateConnector"

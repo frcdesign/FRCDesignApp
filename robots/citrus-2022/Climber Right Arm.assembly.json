@@ -102,7 +102,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Climber Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0419-004"
+      }
     },
     "Guide Block 2": {
       "step": "step/WCP-0419-004 Rev1.step",
@@ -121,7 +126,12 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Climber Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0419-004"
+      }
     },
     "Guide Pin": {
       "step": "step/WCP-0419-005 Rev1.step",
@@ -130,7 +140,12 @@
         0.605,
         -1.0045,
         33.46125
-      ]
+      ],
+      "buy": {
+        "name": "Climber Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0419-005"
+      }
     },
     "Guide Pin 2": {
       "step": "step/WCP-0419-005 Rev1.step",
@@ -139,7 +154,12 @@
         0.605,
         0.9995,
         33.46125
-      ]
+      ],
+      "buy": {
+        "name": "Climber Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0419-005"
+      }
     },
     "Nut": {
       "part": "fasteners/nut",
@@ -234,22 +254,28 @@
       ]
     },
     "Screw 2": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        1.76066,
-        -1.10833,
-        25.57952
+        1.76016,
+        -1.108347,
+        25.579239
       ],
       "zAxis": [
-        0,
         1,
+        0,
         0
       ],
       "xAxis": [
         0,
-        0,
-        1
+        -0.001389308,
+        0.999999035
       ]
     },
     "Screw 3": {
@@ -278,22 +304,28 @@
       ]
     },
     "Screw 4": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        1.76066,
-        1.08267,
-        25.57952
+        1.76016,
+        1.082653,
+        25.579239
       ],
       "zAxis": [
-        0,
         1,
+        0,
         0
       ],
       "xAxis": [
         0,
-        0,
-        1
+        -0.001389308,
+        0.999999035
       ]
     },
     "Screw 5": {
@@ -322,22 +354,28 @@
       ]
     },
     "Screw 6": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        1.76066,
-        -1.10833,
-        26.97952
+        1.76016,
+        -1.108347,
+        26.979239
       ],
       "zAxis": [
-        0,
         1,
+        0,
         0
       ],
       "xAxis": [
         0,
-        0,
-        1
+        -0.001389308,
+        0.999999035
       ]
     },
     "Screw 7": {
@@ -366,22 +404,28 @@
       ]
     },
     "Screw 8": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        1.76066,
-        1.08267,
-        26.97952
+        1.76016,
+        1.082653,
+        26.979239
       ],
       "zAxis": [
-        0,
         1,
+        0,
         0
       ],
       "xAxis": [
         0,
-        0,
-        1
+        -0.001389308,
+        0.999999035
       ]
     },
     "Screw 9": {
@@ -410,39 +454,103 @@
       ]
     },
     "Screw 10": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        -0.56,
-        1.18909,
-        32.52375
+        -0.560281,
+        1.18859,
+        32.523733
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.999999035,
+        0,
+        -0.001389308
       ]
     },
     "Screw 11": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        1.82,
-        1.18909,
-        32.52375
+        1.819719,
+        1.18859,
+        32.523733
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.999999035,
+        0,
+        -0.001389308
       ]
     },
     "Screw 12": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        -0.56,
-        1.18909,
-        33.64875
+        -0.560281,
+        1.18859,
+        33.648733
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.999999035,
+        0,
+        -0.001389308
       ]
     },
     "Screw 13": {
-      "step": "step/10-32 BHCS - No Thread_2.500.step",
-      "color": "#a69e96",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2_5"
+      },
       "at": [
-        1.82,
-        1.18909,
-        33.64875
+        1.819719,
+        1.18859,
+        33.648733
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.999999035,
+        0,
+        -0.001389308
       ]
     },
     "Small Bearing 3": {
@@ -859,7 +967,13 @@
         0.005,
         -1.3775,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Pivot Bushing 2": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
@@ -878,7 +992,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Oil-Embedded Bronze Sleeve Bearing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2938T25",
+        "url": "https://www.mcmaster.com/2938T25"
+      }
     },
     "Gas Spring Mount": {
       "step": "step/1678-22-P-0627.step",

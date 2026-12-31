@@ -64,6 +64,7 @@ const MOTORS = {
  *      @field steerMotor {ThriftySwerveMotor}
  *      @field cornerBlock {boolean} : The billet block between the plates, in place of the spacers a bottom plate has.
  *      @field bottomPlate {boolean}
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildThriftySwerve(context is Context, id is Id, definition is map) returns Query
@@ -100,7 +101,7 @@ export function buildThriftySwerve(context is Context, id is Id, definition is m
     hangThriftyMotor(context, id + "driveMotor", undefined, definition.driveMotor, DRIVE_CENTER, vector(-1, 0), TOP_PLATE_BOTTOM);
     hangThriftyMotor(context, id + "steerMotor", undefined, definition.steerMotor, STEER_CENTER, vector(1, 0), TOP_PLATE_BOTTOM);
     buildWheel(context, id + "wheel", undefined,
-        thriftyWheel(vector(WHEEL_CENTER[0], WHEEL_CENTER[1], 0.485 * inch), vector(sqrt(0.5), -sqrt(0.5)), FRAME_PLATE_BOTTOM));
+        thriftyWheel(vector(WHEEL_CENTER[0], WHEEL_CENTER[1], 0.485 * inch), definition.wheelAngle, FRAME_PLATE_BOTTOM));
 
     const module = finishModule(context, id, {
                 "name" : "Thrifty Swerve Module",
@@ -117,7 +118,7 @@ export function buildThriftySwerve(context is Context, id is Id, definition is m
 }
 
 /** The Thrifty Swerves' 4 in wheel and its forks, which hang from `top`. */
-export function thriftyWheel(center is Vector, axis is Vector, top is ValueWithUnits) returns map
+export function thriftyWheel(center is Vector, angle is ValueWithUnits, top is ValueWithUnits) returns map
 {
     const axleRadius = 0.375 * inch;
     const tangent = axleRadius * sqrt(0.5);
@@ -127,7 +128,7 @@ export function thriftyWheel(center is Vector, axis is Vector, top is ValueWithU
     const taperStart = legHalfWidth - 2 * tangent;
     return {
             "center" : center,
-            "axis" : axis,
+            "angle" : angle,
             "diameter" : 4 * inch,
             "width" : 1.725 * inch,
             "legInset" : 0.8625 * inch,

@@ -38,6 +38,9 @@ export const mk4iSwerve = defineFeature(function(context is Context, id is Id, d
 
         annotation { "Name" : "Custom L plate spacing", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.lPlateSpacing, SDS_L_PLATE_SPACING_BOUNDS);
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildMk4i(context, id, definition);
@@ -74,6 +77,9 @@ export const mk5nSwerve = defineFeature(function(context is Context, id is Id, d
 
         annotation { "Name" : "Custom L plate spacing", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         isLength(definition.lPlateSpacing, SDS_L_PLATE_SPACING_BOUNDS);
+
+        annotation { "Name" : "Wheel angle", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        isAngle(definition.wheelAngle, WHEEL_ANGLE_BOUNDS);
     }
     {
         buildMk5n(context, id, definition);

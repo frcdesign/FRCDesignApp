@@ -33,6 +33,7 @@ import type {
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { categoryName, PART_CATEGORIES } from "../category-name";
+import { useHover, useIsHovered } from "../hovering";
 import type { Instance } from "../instance-tree";
 import styles from "./instance-list.module.css";
 import { SubAssemblyIcon } from "./sub-assembly-icon";
@@ -47,6 +48,10 @@ interface InstanceListProps {
     onCategory: (category: PartCategory | undefined) => void;
     /** Its selection is each row that's wholly picked. */
     store: TreeStore;
+    /** What's searched for. */
+    query: string;
+    onQuery: (query: string) => void;
+    selected: ReadonlySet<string>;
     hidden: ReadonlySet<string>;
     /** Picks these too, or no longer. */
     onToggle: (parts: string[]) => void;
@@ -61,8 +66,7 @@ interface InstanceListProps {
 export function InstanceList(props: InstanceListProps): ReactNode {
     const { instances, parts, category, onCategory } = props;
     const { store, hidden, onToggle, onHide, onMenu, onIsolate } = props;
-    const { menuItems } = props;
-    const [query, setQuery] = useState("");
+    const { menuItems, query, onQuery, selected } = props;
     const [menuRow, setMenuRow] = useState<Instance>();
     const shown = useMemo(() => filter(instances, query), [instances, query]);
 
@@ -76,7 +80,7 @@ export function InstanceList(props: InstanceListProps): ReactNode {
     });
 
     const search = (value: string) => {
-        setQuery(value);
+        onQuery(value);
         store.setExpandedState(
             value.trim()
                 ? getTreeExpandedState(filter(instances, value), "*")
@@ -134,6 +138,7 @@ export function InstanceList(props: InstanceListProps): ReactNode {
                     renderNode={(node) => (
                         <InstanceRow
                             {...node}
+                            picked={selected}
                             hidden={hidden}
                             onToggle={onToggle}
                             onHide={onHide}
@@ -223,13 +228,17 @@ type InstanceRowProps = RenderTreeNodePayload &
     Pick<
         InstanceListProps,
         "hidden" | "onToggle" | "onHide" | "onMenu" | "onIsolate"
-    >;
+    > & { picked: ReadonlySet<string> };
 
 function InstanceRow(props: InstanceRowProps): ReactNode {
     const { node, expanded, hasChildren, elementProps, store } = props;
-    const { hidden, onToggle, onHide, onMenu, onIsolate } = props;
+    const { picked, hidden, onToggle, onHide, onMenu, onIsolate } = props;
+    const hover = useHover();
     const instance = node as Instance;
     const { value, label, detail, parts, assembly, isFolder } = instance;
+    const isClosed = hasChildren && !expanded;
+    const isHovered = useIsHovered(parts, isClosed);
+    const isPartlyPicked = isClosed && parts.some((id) => picked.has(id));
     const isHidden = parts.every((id) => hidden.has(id));
     const Icon = isFolder
         ? FolderSimpleIcon
@@ -249,6 +258,9 @@ function InstanceRow(props: InstanceRowProps): ReactNode {
         <div
             {...elementProps}
             className={`${elementProps.className} ${styles.row}`}
+            data-hovered={isHovered || undefined}
+            data-picked-inside={isPartlyPicked || undefined}
+            {...hover(parts)}
             onClick={() => onToggle(parts)}
             onContextMenu={() => onMenu(instance)}
             onDoubleClick={() => assembly && onIsolate(parts)}

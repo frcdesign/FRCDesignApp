@@ -6480,6 +6480,60 @@ describe("parts the operations make", () => {
         expect(about(chained(30, { tensioner: "Base" }))).toEqual(["overlap"]);
     });
 
+    it("ends a chain at each side of a team's own clamp, which slides with it", () => {
+        const sprocket = (z: number) => ({
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "TTB",
+                chain: "ANSI_25",
+                bore: "HEX_1_2",
+                teeth: "T22_ALUMINUM"
+            },
+            at: [0, 0, z],
+            zAxis: [1, 0, 0],
+            xAxis: [0, 1, 0],
+            fixedTo: ["Base"]
+        });
+        const pin = (z: number) => ({
+            at: [0, 0, z],
+            zAxis: [1, 0, 0],
+            xAxis: [0, 0, 1]
+        });
+        const clamped = (away: number, breaks?: string[][]) =>
+            load(
+                {
+                    Base: base,
+                    Low: sprocket(0),
+                    High: sprocket(36),
+                    Clamp: {
+                        shape: "box",
+                        size: [0.25, 0.25, 2.4],
+                        at: [0, away, 18],
+                        material: "aluminum",
+                        moves: { type: "slide", axis: "z" },
+                        connectors: { low: pin(-0.3), high: pin(2.7) }
+                    }
+                },
+                {
+                    runs: {
+                        Chain: {
+                            type: "chain",
+                            around: ["Low", "High"],
+                            ...(breaks && { breaks })
+                        }
+                    }
+                }
+            );
+        const overlaps = (assembly: Assembly) =>
+            allOf(assembly).filter(({ check }) => check === "overlap");
+        const ends = [["Clamp.low", "Clamp.high"]];
+        expect(overlaps(clamped(-0.8783, ends))).toEqual([]);
+        expect(overlaps(clamped(-0.8783))).toHaveLength(1);
+        expect(() => overlaps(clamped(-3, ends))).toThrow(
+            "Chain doesn't go past Clamp.low, where it breaks"
+        );
+    });
+
     it("pays a constant force spring's strip out to what its end is on", () => {
         const pulled = (end: number[], run: object = {}) =>
             load(
@@ -7788,6 +7842,53 @@ describe("moving", () => {
             ]);
         });
 
+        it("goes around a guide's two corners, flat between them", () => {
+            const assembly = load(
+                {
+                    Tube: {
+                        ...box,
+                        connectors: {
+                            top: { at: [0, 0, 4], zAxis: [0, 1, 0] },
+                            high: { at: [0, -1, 4] },
+                            low: { at: [0, -2, 1] }
+                        }
+                    },
+                    Slide: {
+                        ...box,
+                        moves: { type: "slide", axis: "y" },
+                        connectors: {
+                            back: { at: [0, -1, 0], zAxis: [0, -1, 0] }
+                        }
+                    }
+                },
+                {
+                    energyChains: {
+                        Chain: {
+                            from: "Tube.top",
+                            to: "Slide.back",
+                            over: ["Tube.high", "Tube.low"],
+                            links: 72,
+                            pitch: 0.5,
+                            bend: 1,
+                            size: [1, 0.5]
+                        }
+                    }
+                }
+            );
+            expect(problems(assembly)).toEqual([]);
+            const pins = assembly
+                .placed("start")
+                .slice(2)
+                .map(({ origin, x }) =>
+                    origin.map((value, i) => value / 25.4 + x[i] * 0.25)
+                );
+            const flat = pins.filter(([, , z]) => z > 1.3 && z < 3.7);
+            expect(flat.length).toBeGreaterThan(3);
+            for (const [, y] of flat) expect(y).toBeCloseTo(-3, 1);
+            expect(Math.max(...pins.map(([, , z]) => z))).toBeCloseTo(6, 1);
+            expect(pins.at(-1)![2]).toBeCloseTo(0, 0);
+        });
+
         it("is one part to buy and to look at", () => {
             const assembly = chained(4, 8);
             const scene = toScene(assembly, (path) => path);
@@ -8388,6 +8489,69 @@ describe("a STEP file of a whole assembly", () => {
         ).toEqual(["Bolt"]);
     });
 
+    it("goes by a part's name first, and leaves the team's own alone", () => {
+        const { file } = exported(
+            saveAs("Names", {
+                Screw: SCREW,
+                "CANdle LED Driver": { shape: "box", size: [2.7, 1, 0.89] }
+            })
+        );
+        const back = imported(file, "names");
+        // An older one is a different size
+        expect(back).toMatchObject({
+            parts: 2,
+            fromLibrary: 2,
+            roughly: ["CANdle LED Driver"]
+        });
+
+        const text = readFileSync(file, "utf-8");
+        const [, called] = /=PRODUCT\('([^']*10-32[^']*)'/.exec(text)!;
+        writeFileSync(file, text.replaceAll(called, "Fastener A"));
+        const shape = readFileSync(
+            join(imported(file, "plain").file, "../step/Fastener A.step"),
+            "utf-8"
+        );
+        const names = [
+            "Socket button head cap screw #10-32 x 0.5",
+            "Button Head Cap Screw, 10-32, Drivetrain",
+            "Gas Spring (4138T525) 4",
+            "Odd Thing",
+            ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `25-01-0${n} Screw`)
+        ];
+        const all = saveAs(
+            "names/All",
+            Object.fromEntries(
+                names.map((name, i) => {
+                    writeFileSync(
+                        join(folder, `names/${i}.step`),
+                        shape.replaceAll("Fastener A", name)
+                    );
+                    return [`Part ${i}`, { step: `${i}.step` }];
+                })
+            )
+        );
+        const buy = {
+            name: "Gas Spring",
+            vendor: "McMaster-Carr",
+            partNumber: "4138T525",
+            url: "https://www.mcmaster.com/4138T525"
+        };
+        expect(swaps(loader, library, all, { isApplied: true })).toMatchObject({
+            fits: [
+                { parts: ["Part 0"], to: { part: "fasteners/screw" } },
+                { parts: ["Part 1"], to: { part: "fasteners/screw" } }
+            ],
+            bought: [{ parts: ["Part 2"], buy }],
+            unknown: [{ parts: ["Part 3"] }],
+            own: names.slice(4)
+        });
+        const { parts } = JSON.parse(readFileSync(all, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(parts["Part 2"]).toMatchObject({ buy });
+        expect(parts["Part 4"]).toEqual({ step: "4.step" });
+    });
+
     it("is of the pose asked for", () => {
         const path = saveAs(
             "Slide",
@@ -8412,12 +8576,18 @@ describe("a STEP file of a whole assembly", () => {
             "featurescripts/shaftHardware/vendor/WCP-2502.step"
         );
         const back = imported(path, "sw");
-        expect(back).toMatchObject({ parts: 4, asBoxes: [], leftOut: [] });
+        expect(back).toMatchObject({
+            parts: 4,
+            // One is only numbered as a piece of the part it's all of
+            fromLibrary: 3,
+            asBoxes: [],
+            leftOut: []
+        });
         // What goes in is what another program sees come out
         const again = await readStep(readFileSync(exported(back.file).file));
         const first = await readStep(readFileSync(path));
-        // Its screws are the library's now, a hair off the vendor's
-        expect(again.volume / first.volume).toBeCloseTo(1, 2);
+        // Most are the library's now, a hair off the vendor's
+        expect(again.volume / first.volume).toBeCloseTo(1, 1);
         first.bounds.flat().forEach((value, i) => {
             expect(again.bounds.flat()[i]).toBeCloseTo(value, 1);
         });

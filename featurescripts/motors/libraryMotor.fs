@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "blockMotors/blockMotor.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
+import(path : "motors/cim.fs", version : "");
 import(path : "motors/falcon500.fs", version : "");
 import(path : "motors/krakenX44.fs", version : "");
 import(path : "motors/krakenX60.fs", version : "");
@@ -32,7 +33,8 @@ const DETAILED_MOTORS = {
         LibraryMotor.FALCON_500_V1_V2 : { "build" : buildFalcon500V1V2, "print" : printFalcon500V1V2 },
         LibraryMotor.MINION : { "build" : buildMinion, "print" : printMinion },
         LibraryMotor.THRIFTY_PULSAR : { "build" : buildThriftyPulsar },
-        LibraryMotor.RS_775 : { "build" : build775RedLine }
+        LibraryMotor.RS_775 : { "build" : build775RedLine },
+        LibraryMotor.CIM : { "build" : buildCim }
     };
 
 /**

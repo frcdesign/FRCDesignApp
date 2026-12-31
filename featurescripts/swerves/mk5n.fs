@@ -4,6 +4,7 @@ import(path : "onshape/std/common.fs", version : "2960.0");
 import(path : "blockSwerves/sdsAccessories.fs", version : "");
 export import(path : "blockSwerves/sdsMk5.fs", version : "");
 import(path : "blockSwerves/sdsShapes.fs", version : "");
+import(path : "blockSwerves/turnWheel.fs", version : "");
 import(path : "color/colorTables.gen.fs", version : "");
 import(path : "core/decals.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
@@ -60,6 +61,9 @@ export function buildMk5n(context is Context, id is Id, definition is map)
     buildSteerFork(context, id + "steerFork");
     buildFarFork(context, id + "farFork");
     buildWheel(context, id + "wheel");
+    // Built rolling along Y
+    const turning = qUnion(mapArray(["turret", "steerFork", "farFork", "wheel"], name => solidsOf(id + name)));
+    turnWheel(context, id + "turn", turning, vector(CENTER) * millimeter, definition.wheelAngle - 90 * degree);
     const lPlate = { "origin" : zeroVector(3) * meter, "cornerHole" : true };
     if (definition.lPlate != SdsLPlate.NONE)
     {

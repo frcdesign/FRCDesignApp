@@ -39,6 +39,7 @@ const BEARING_TOP = 0.9407 * inch;
  * @param definition {{
  *      @field driveMotor {BlockMotorType}
  *      @field steerMotor {BlockMotorType}
+ *      @field wheelAngle {ValueWithUnits} : From X to the way the wheel rolls.
  * }}
  */
 export function buildSdsMk4(context is Context, id is Id, definition is map)
@@ -85,7 +86,7 @@ export function buildSdsMk4(context is Context, id is Id, definition is map)
                 "upright" : true,
                 "bump" : vector(-1, 0)
             });
-    buildSdsWheel(context, id + "wheel", ORIGIN, CENTER);
+    buildSdsWheel(context, id + "wheel", ORIGIN, CENTER, definition.wheelAngle);
     finishSdsModule(context, id, ORIGIN, { "name" : "MK4 Swerve Module", "url" : "https://www.swervedrivespecialties.com/products/mk4-swerve-module" }, [{
                     "holes" : verticalHoles(ORIGIN, frameHoles, 0 * meter, SDS_PLATE_THICKNESS),
                     "spec" : mergeMaps(CLEARANCE_HOLE_10, { "holeDiameter" : 2 * HOLE_RADIUS })

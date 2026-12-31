@@ -1,12 +1,15 @@
 import { Stack, Text, UnstyledButton } from "@mantine/core";
 import type { ReactNode } from "react";
+import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { formatAmount } from "../format-amount";
-import type { MovingMechanism } from "../mechanisms";
+import { useHover } from "../hovering";
+import { type MovingMechanism, partsMovedBy } from "../mechanisms";
 import styles from "./focus-list.module.css";
 
 interface MovementListProps {
+    scene: AssemblyScene;
     mechanisms: MovingMechanism[];
     /** The one shown, by its driver's id. */
     movement: string;
@@ -15,29 +18,37 @@ interface MovementListProps {
 
 /** What moves on a robot, by mechanism, and how far. */
 export function MovementList(props: MovementListProps): ReactNode {
-    const { mechanisms, movement, onPick } = props;
+    const { scene, mechanisms, movement, onPick } = props;
+    const hover = useHover();
     return (
         <Stack gap="sm" px="sm" py="xs">
             <Text fz="sm" c={StatusColor.DIMMED}>
                 {m.assemblyViewerMechanismsHelp()}
             </Text>
-            {mechanisms.map(({ id, name, movements }) => (
-                <Stack key={id ?? ""} gap={2}>
-                    <Text fz="sm" fw={FontWeight.SEMI_BOLD}>
-                        {name}
+            {mechanisms.map((mechanism) => (
+                <Stack key={mechanism.id ?? ""} gap={2}>
+                    <Text
+                        fz="sm"
+                        fw={FontWeight.SEMI_BOLD}
+                        {...hover(mechanism.id ? [mechanism.id] : [])}
+                    >
+                        {mechanism.name}
                     </Text>
-                    {movements.map(({ id, name, driver, travel }) => (
+                    {mechanism.movements.map((each) => (
                         <UnstyledButton
-                            key={id}
+                            key={each.id}
                             className={styles.row}
-                            data-active={id === movement || undefined}
-                            onClick={() => onPick(id)}
+                            data-active={each.id === movement || undefined}
+                            onClick={() => onPick(each.id)}
+                            {...hover(() => [
+                                ...partsMovedBy(scene, mechanism, each).moving
+                            ])}
                         >
                             <Text fz="sm" truncate flex={1}>
-                                {name}
+                                {each.name}
                             </Text>
                             <Text fz="sm" c={StatusColor.DIMMED}>
-                                {formatAmount(travel, driver)}
+                                {formatAmount(each.travel, each.driver)}
                             </Text>
                         </UnstyledButton>
                     ))}

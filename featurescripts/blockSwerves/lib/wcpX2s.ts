@@ -3,6 +3,7 @@
 import { ConfiguredStudio } from "../../../fs/src/cli/configured-studios.ts";
 import { Enum } from "../../../fs/src/cli/tables.ts";
 import { wcpListInput, wcpMotorInput } from "./wcpX2.ts";
+import { WHEEL_ANGLE_INPUT } from "./wheelAngle.ts";
 
 export const WcpX2sStyle = new Enum("WcpX2sStyle", ["X2S_LEFT", "X2S_RIGHT", "X2ST_LEFT", "X2ST_RIGHT"], {
     X2S_LEFT: "X2S (Left)",
@@ -28,7 +29,8 @@ export const wcpX2s = new ConfiguredStudio({
             { name: "NEO", motor: "NEO" }
         ]),
         wcpMotorInput("steerMotor", "Steer Motor", [{ name: "Kraken X44", motor: "KRAKEN_X44" }]),
-        wcpListInput("mounting", "Mounting", WcpX2sMounting)
+        wcpListInput("mounting", "Mounting", WcpX2sMounting),
+        WHEEL_ANGLE_INPUT
     ],
     tab: "Block Swerve X2S",
     mateConnector: "mateConnector"

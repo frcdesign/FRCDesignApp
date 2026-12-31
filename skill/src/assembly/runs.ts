@@ -82,6 +82,9 @@ interface Strand {
     grams?: (needed: number) => number;
 }
 
+/** How big a chain's pins are and how thick a tab fits on one, as shares of its pitch. */
+const PIN = 0.18;
+const TAB = 0.5;
 /** What a cable's rope weighs in grams per cubic millimeter: Dyneema, its strands filling about 3/4 of it. */
 const ROPE_DENSITY = 0.00073;
 /** Latex tubing's, with a hole half as wide as it is. */
@@ -104,6 +107,8 @@ export interface RunPart extends Part {
     pulleys?: Pulley[];
     /** Only a chain's with an inline tensioner. */
     joint?: ChainJoint;
+    /** The rest of where a chain stops and starts again. */
+    breaks?: ChainJoint[];
     /** Of its pitch line, in millimeters. */
     length: number;
     /** Only a constant force spring's. */
@@ -283,18 +288,25 @@ export function runParts(
                       frameOf
                   )
                 : undefined;
+            const breaks = breaksOf(
+                assembly,
+                { id, folder, run },
+                { at, pulleys, band },
+                frameOf
+            );
+            const joints = [...(joint ? [joint] : []), ...breaks];
             const key = JSON.stringify([
                 size,
                 width,
                 steady(pulleys),
-                ...(joint ? [steadyJoint(joint)] : [])
+                ...joints.map(steadyJoint)
             ]);
             const made = build(
                 key,
                 isChain
                     ? { color: "#8c9199" }
                     : { material: "rubber", color: "#212124" },
-                () => operations.belt(pulleys, band, width, joint)
+                () => operations.belt(pulleys, band, width, joints)
             );
             const needed = operations.beltLength(pulleys);
             const count = run.teeth ?? Math.round(needed / band.pitch);
@@ -331,6 +343,7 @@ export function runParts(
                     band,
                     pulleys,
                     joint,
+                    breaks,
                     length: needed
                 }
             ];
@@ -389,6 +402,32 @@ function jointOf(
     const on = pins.map(({ center }) => onStrand(pulleys, center, half));
     const [from, to] = on;
     return from && to && { from, to, pin: radius, tab };
+}
+
+/** Where a chain stops at each pair of connectors its file names. */
+function breaksOf(
+    assembly: Pick<Assembly, "parts">,
+    { id, folder, run }: { id: string; folder: string; run: Run },
+    { at, pulleys, band }: { at: Frame; pulleys: Pulley[]; band: Band },
+    frameOf: (part: Part) => Frame
+): ChainJoint[] {
+    return (run.breaks ?? []).map((pair) => {
+        const [from, to] = pair.map((name) => {
+            const [each] = aroundNamed(assembly, folder + name);
+            const { origin } = middleOfPulley(each, frameOf(each.part));
+            const away = sub(origin, at.origin);
+            const on = onStrand(
+                pulleys,
+                [dot(away, at.x), dot(away, at.y)],
+                2 * band.inside
+            );
+            if (on) return on;
+            throw new PartsError(
+                `${id} doesn't go past ${folder}${name}, where it breaks`
+            );
+        });
+        return { from, to, pin: PIN * band.pitch, tab: TAB * band.pitch };
+    });
 }
 
 /** The nearest point on a chain's pitch line between two sprockets, if one is within `most`. */

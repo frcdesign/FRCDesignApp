@@ -37,7 +37,8 @@ const CONTROLLERS: Record<string, string | undefined> = {
     NEO_VORTEX: "a SPARK Flex",
     THRIFTY_PULSAR: "a brushless motor controller",
     MINION: "a Talon FXS",
-    RS_775: "a brushed motor controller"
+    RS_775: "a brushed motor controller",
+    CIM: "a brushed motor controller"
 };
 
 /**

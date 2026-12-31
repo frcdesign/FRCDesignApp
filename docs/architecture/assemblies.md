@@ -49,8 +49,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   it's kept. Whoever asked decides if they understand, or what to do.
 - One module, `motion.ts`, says where everything goes as it moves. The checks and the
   viewer both use it, so a part is dragged to where its pose would be checked.
-- An import never guesses: a part is the library's only if its name, size, place and volume are, a
-  shape that can't be read is a box that's named in the answer, and one left out is named too.
+- An import says what it isn't sure of. A library part that only roughly fits is named in the answer, and so is a shape that
+  can't be read, which is a box, and one left out.
 - A part or assembly that's in a STEP file many times is in it once, and is one file when it's imported.
   Importing the same export again gives the same file names, since other things refer to an assembly by its own.
 - A view of some of a robot, such as its rigging, is worked out from what its file says, and never set up for one robot. One
@@ -90,6 +90,10 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   are Onshape's unless someone picks another program's.
 - **A view is picked with its own list.** One rail picks what's drawn and what's listed, so nothing about views is over the
   robot. Problems, guidance and comments are lists only, and leave what's drawn as it is.
+- **A click picks a part, where CAD picks a face.** People look at parts and comment on them here, and build elsewhere.
+  Edges and faces are a switch away. Picking opens nothing in the instance list, which someone may have arranged.
+- **A hole's or pocket's wall is one face**, all the way around, since CAD splits it into a face for each side and corner. A
+  click where a part is looked through means the hole there. `tagged-geometry.ts` finds both from the part's triangles.
 - **A sub-assembly is isolated in place**, so it's seen where it is on the robot.
   Only the list of files opens one by itself, for its own origin, poses, limits
   and checks.
@@ -171,9 +175,12 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   indexed and read a part at a time, since a robot's is too large to take apart whole.
 - **Vendors' STEP is tidied before brepkit reads it** (`readable`). It takes a `#` in a name for a reference, and refuses a
   number with a space after it, as SolidWorks writes every one. It takes angles for radians, so Onshape's degrees are converted.
-- **An imported part is the library's when its name or part number is, and its shape fits.** Other CAD draws the same part in its
-  own axes and detail, so the shape is fitted, not compared: a name alone would put a wrong part in, and shape alone would
-  guess. One that doesn't fit stays as it was drawn.
+- **An imported part is what its name says, and its shape confirms it.** The name finds the candidates, and the shape picks the size
+  and places it. The more of the name a part matches, the more its shape may differ: with its part number or a whole description,
+  it can be an older version, and with only some of one, it has to be the same shape. A name alone would put a wrong part in,
+  and shape alone would guess.
+- **A part a team numbered is one it makes.** Its numbers are found in each robot, as what many names start with alike, and are
+  never matched to the library. Others that say they're bought keep a `buy`, though the library doesn't have them.
 - **A hex spacer is the one thing known by shape alone**, since nothing else is a plain round with a hex through it, and CAD
   names them by their length or not at all.
 - **What plays goes through amounts, as a pose does** (`Playing` in `assembly-stage.ts`), so anything that moves, from an

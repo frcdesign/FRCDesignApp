@@ -1,8 +1,7 @@
 import { Box, Center, Group, Text, ThemeIcon } from "@mantine/core";
 import { type ReactNode } from "react";
-import { useNeedsSignIn } from "../features/auth/access-level";
-import { useHasRoom } from "../lib/layout";
 import { FontWeight, IconSize, maskedImage } from "../lib/style-constants";
+import { useHasRoomForWordmark } from "./navbar-room";
 
 import frcDesignBook from "/frc-design-book.svg";
 
@@ -47,24 +46,9 @@ export function AppBrandMark(props: AppBrandMarkProps): ReactNode {
     return <BrandTile mark={frcDesignBook} scale={BOOK_SCALE} {...props} />;
 }
 
-/**
- * Where the name stops fitting beside the rest of the row, measured: under it
- * the tile stands in, and the name is never shown part-way.
- */
-const WORDMARK_MIN_WIDTH = 440;
-
-/**
- * What the sign-in button takes out of the row while it is showing. The only
- * thing in the bar whose width comes and goes, and never there in the panel.
- */
-const SIGN_IN_WIDTH = 100;
-
 /** The book and the app's name, in every navbar, linking out to FRCDesign.org. */
 export function AppBrand(): ReactNode {
-    const needsSignIn = useNeedsSignIn();
-    const hasRoomForWordmark = useHasRoom(
-        needsSignIn ? WORDMARK_MIN_WIDTH + SIGN_IN_WIDTH : WORDMARK_MIN_WIDTH
-    );
+    const hasRoomForWordmark = useHasRoomForWordmark();
 
     return (
         <Group gap="xs" h="100%">

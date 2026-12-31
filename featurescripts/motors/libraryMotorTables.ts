@@ -68,7 +68,8 @@ const DETAILED: [id: string, studio: string, store: string][] = [
     ["FALCON_500_V1_V2", "falcon500V1V2", "WCP"],
     ["MINION", "minion", "CTRE"],
     ["THRIFTY_PULSAR", "thriftyPulsar", "TTB"],
-    ["RS_775", "redLine775", "ANDYMARK"]
+    ["RS_775", "redLine775", "ANDYMARK"],
+    ["CIM", "cim", "ANDYMARK"]
 ];
 export const LIBRARY_MOTORS = DETAILED.map(([id, studio, store]) => {
     const { label: tab, name, vendor, partNumber } = MOTORS[id]!;

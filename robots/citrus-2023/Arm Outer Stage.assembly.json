@@ -272,21 +272,25 @@
       ]
     },
     "Left Fork Tube Insert": {
-      "step": "step/REV-21-2382.step",
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
       "at": [
-        -4.8955,
+        -5.21305,
         4.819,
         7.00237
       ],
       "zAxis": [
-        1,
+        -1,
         0,
         0
       ],
       "xAxis": [
         0,
-        0.45596458,
-        -0.88999792
+        -0.762359504,
+        0.647153758
       ]
     },
     "Right Climbing Fork": {
@@ -403,21 +407,25 @@
       ]
     },
     "Right Fork Tube Insert": {
-      "step": "step/REV-21-2382.step",
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
       "at": [
-        4.8955,
+        5.21305,
         4.819,
         7.00237
       ],
       "zAxis": [
-        -1,
+        1,
         0,
         0
       ],
       "xAxis": [
         0,
-        -0.45596458,
-        0.88999792
+        0.079874953,
+        -0.996804892
       ]
     },
     "Left 54t Sprocket": {
@@ -437,7 +445,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "54t Bearing Bore Plate Sprocket (#35 Chain)",
+        "vendor": "VEXpro",
+        "partNumber": "217-2645"
+      }
     },
     "Left Pivot Axle": {
       "step": "step/1678-23-P-0206.step",
@@ -522,7 +535,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "54t Bearing Bore Plate Sprocket (#35 Chain)",
+        "vendor": "VEXpro",
+        "partNumber": "217-2645"
+      }
     },
     "Right Pivot Axle": {
       "step": "step/1678-23-P-0206.step",
@@ -667,7 +685,11 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
     },
     "Left Thunderhex Bearing": {
       "part": "bearings/bearing",
@@ -771,7 +793,11 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
     },
     "Right Thunderhex Bearing": {
       "part": "bearings/bearing",
@@ -815,7 +841,12 @@
         0,
         0.88999792,
         0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 2": {
       "step": "step/WCP-0498 Rev1 2.step",
@@ -834,7 +865,12 @@
         0,
         -0.88999792,
         -0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 3": {
       "step": "step/WCP-0498 Rev1 2.step",
@@ -853,7 +889,12 @@
         0,
         0.88999792,
         0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Guide Bearing 4": {
       "step": "step/WCP-0498 Rev1.step",
@@ -872,7 +913,12 @@
         0,
         -0.88999792,
         -0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "6 mm Bearing, 12 mm OD",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0498"
+      }
     },
     "Left Guide Block": {
       "step": "step/WCP-0897-001 Rev1.step",
@@ -891,7 +937,12 @@
         0,
         0.88999792,
         0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Left Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -910,7 +961,12 @@
         0,
         0.88999792,
         0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Left Slide Block": {
       "step": "step/1678-23-P-0264.step",
@@ -948,7 +1004,12 @@
         0,
         -0.88999792,
         -0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Block",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-001"
+      }
     },
     "Right Guide Pin": {
       "step": "step/WCP-0897-002 Rev1.step",
@@ -967,7 +1028,12 @@
         0,
         -0.88999792,
         -0.45596458
-      ]
+      ],
+      "buy": {
+        "name": "Elevator Guide Pin",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0897-002"
+      }
     },
     "Right Slide Block": {
       "step": "step/1678-23-P-0264.step",
