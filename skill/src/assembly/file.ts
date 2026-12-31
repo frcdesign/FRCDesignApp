@@ -742,18 +742,18 @@ const plainRun = z.strictObject({
     /** How wide a cable or elastic is. */
     diameter: positive.optional(),
     /**
-     * From a cable's pulleys' axes to its middle, or a list with each one's: 0 for a point that its end starts at. Without,
-     * they're cylinders it lies on.
+     * From the axes of what a cable or a belt with ends goes around to its middle, or a list with each one's: 0 for a point
+     * that its end starts at. Without, a cable's are cylinders it lies on.
      */
     radius: z
         .union([positive, z.array(z.number().nonnegative()).min(2)])
         .optional(),
     /**
-     * A cable that goes from the first of what it's around to the last, winding once around each of those two, rather than
-     * in a loop.
+     * A cable or belt that goes from the first of what it's around to the last, winding once around each of those two,
+     * rather than in a loop.
      */
     ends: z.literal(true).optional(),
-    /** Which way a cable with ends goes around each, seen from its Z. */
+    /** Which way one with ends goes around each, seen from its Z. */
     ways: z
         .array(z.enum(["shortest", "clockwise", "counterclockwise"]))
         .min(2)
