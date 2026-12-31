@@ -100,6 +100,20 @@ globalThis.start = (module, facts, retired) => {
     const parts = inPose("start");
     const sortedOut = (kind) => parts.filter((_, i) => facts[kind].includes(i));
 
+    /** Without its nulls, which are what it doesn't have. */
+    const given = (kind, fields) =>
+        strict(
+            kind,
+            Object.fromEntries(
+                Object.entries(fields).map(([key, value]) => [
+                    key,
+                    value ?? undefined
+                ])
+            )
+        );
+    const partsAt = (numbers) => numbers.map((i) => parts[i]);
+    const inEachPose = (values) => values && strict("a pose's value", values);
+
     const ending = module.default.check(
         strict("check's input", {
             name: facts.name,
@@ -111,6 +125,36 @@ globalThis.start = (module, facts, retired) => {
             shafts: sortedOut("shafts"),
             bearings: sortedOut("bearings"),
             fasteners: sortedOut("fasteners"),
+            runs: facts.runs.map((run) =>
+                given("run", {
+                    ...run,
+                    around: partsAt(run.around),
+                    teeth: run.teeth.map((teeth) => teeth ?? undefined),
+                    tensioner: partsAt(run.tensioner)[0],
+                    fixedTo: partsAt(run.fixedTo)
+                })
+            ),
+            springs: facts.springs.map((spring) =>
+                given("spring", {
+                    ...spring,
+                    on: partsAt(spring.on),
+                    lengthMm: inEachPose(spring.lengthMm),
+                    forceN: inEachPose(spring.forceN)
+                })
+            ),
+            joints: facts.joints.map((joint) =>
+                given("joint", {
+                    ...joint,
+                    amounts: inEachPose(joint.amounts),
+                    carries: joint.carries && partsAt(joint.carries),
+                    motors: joint.motors.map((motor) =>
+                        given("motor", { ...motor, part: parts[motor.part] })
+                    )
+                })
+            ),
+            meshes: facts.meshes.map((mesh) =>
+                strict("mesh", { ...mesh, parts: partsAt(mesh.parts) })
+            ),
             inPose,
             centerOfMass(pose = "start") {
                 let massGrams = 0;

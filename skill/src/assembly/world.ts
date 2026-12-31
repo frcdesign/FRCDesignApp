@@ -1,3 +1,4 @@
+import { actsAs } from "./acts.ts";
 import type { Units } from "./file.ts";
 import { spanAt } from "./footprint.ts";
 import {
@@ -101,8 +102,11 @@ export function moved({ part, at }: World, by: Vec3): World {
     return worldOf(part, { ...at, origin: add(at.origin, by) });
 }
 
-export function isBearing({ model }: Part): boolean {
-    return /^(ftcB|b)(earings|ushings)\//.test(model.part ?? "");
+export function isBearing(part: Part): boolean {
+    return (
+        /^(ftcB|b)(earings|ushings)\//.test(part.model.part ?? "") ||
+        actsAs(part, "bearing") !== undefined
+    );
 }
 
 /** A length as people read it, in the file's units. */

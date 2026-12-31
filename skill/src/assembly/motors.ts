@@ -1,3 +1,4 @@
+import { actsAs, actsOf, axisOf } from "./acts.ts";
 import { changeTo, resized } from "./changes.ts";
 import type { Point } from "./footprint.ts";
 import { screwsOf } from "./mounts.ts";
@@ -50,8 +51,11 @@ export const OWN_MOTORS: Record<string, string | undefined> = {
     "motors/falcon500V3": "FALCON_500_V3"
 };
 
-export function isMotor({ model }: World["part"]): boolean {
-    return /^(blockMotors|motors)\//.test(model.part ?? "");
+export function isMotor(part: World["part"]): boolean {
+    return (
+        /^(blockMotors|motors)\//.test(part.model.part ?? "") ||
+        actsAs(part, "motor") !== undefined
+    );
 }
 
 /** Which motor one is, as the library names it. */
@@ -68,7 +72,7 @@ export function checkMotors(
     const { units } = assembly.file;
     const plates = worlds.filter(({ part }) => shapeOf(part) === "plate");
     for (const motor of worlds.filter(({ part }) => isMotor(part))) {
-        const { origin, z } = motor.at;
+        const { origin, z } = axisOf(motor);
         const holes = mountsOf(motor);
         const reach = holes.length
             ? Math.min(...holes) - BESIDE_SCREW
@@ -180,7 +184,8 @@ export function motorScrewsIn(
 }
 
 /** Whether a plate is against a motor's face, or a spacer away. */
-function isOnMotor(plate: World, { at }: World): boolean {
+function isOnMotor(plate: World, motor: World): boolean {
+    const at = axisOf(motor);
     if (!isAcross(plate, at.z)) return false;
     const [from, to] = spanAlong(plate, at.origin, at.z);
     return to >= 0 && from <= ON_MOTOR;
@@ -190,7 +195,8 @@ function isOnMotor(plate: World, { at }: World): boolean {
 function aroundMotor(motor: World, plate: World): Finding[] {
     const { entry, units } = plate.part.entry;
     if (!("shape" in entry) || entry.shape !== "plate") return [];
-    if (!isOnMotor(plate, motor)) return [];
+    // One that isn't the library's can stick out anywhere
+    if (!isOnMotor(plate, motor) || actsOf(motor.part.entry)) return [];
     const mm = MM_IN[units];
     const { origin } = within(inverse(plate.at), motor.at);
     const center: Point = [origin[0] / mm, origin[1] / mm];
@@ -258,9 +264,12 @@ function shapeOf({ entry: { entry } }: World["part"]): string | undefined {
     return "shape" in entry ? entry.shape : undefined;
 }
 
-export function isDrive({ entry: { entry }, model }: World["part"]): boolean {
-    const shape = "shape" in entry ? entry.shape : "";
+export function isDrive({ entry, model }: World["part"]): boolean {
+    const { entry: made } = entry;
+    const role = actsOf(entry)?.as ?? "";
+    const shape = "shape" in made ? made.shape : "";
     return (
+        ["gear", "pulley", "sprocket"].includes(role) ||
         ["gear", "pulley", "hub"].includes(shape) ||
         /^(gears|pulleys|sprockets|customPulleys)\//.test(model.part ?? "")
     );
@@ -271,13 +280,14 @@ function isAcross({ at }: World, z: Vec3): boolean {
 }
 
 function isOnAxis(world: World, origin: Vec3, z: Vec3): boolean {
-    const away = norm(cross(sub(world.at.origin, origin), z));
-    return isAcross(world, z) && away < ON_AXIS;
+    const own = axisOf(world);
+    const away = norm(cross(sub(own.origin, origin), z));
+    return Math.abs(dot(own.z, z)) >= PARALLEL && away < ON_AXIS;
 }
 
 /** How far a motor's mounting holes are from its shaft. */
 function mountsOf(motor: World): number[] {
-    const { origin, z } = motor.at;
+    const { origin, z } = axisOf(motor);
     return motor.holes
         .map(({ start }) => norm(cross(sub(start, origin), z)))
         .filter((away) => away > ON_AXIS);
@@ -289,13 +299,13 @@ function isBesideMotor(
     motor: World,
     mounts: readonly number[]
 ): boolean {
-    const { z } = motor.at;
+    const { origin, z } = axisOf(motor);
     const { holes: own } = world;
-    const from = sub(world.at.origin, motor.at.origin);
+    const from = sub(world.at.origin, origin);
     const away = norm(cross(from, z));
     if (!own.length || !mounts.some((m) => Math.abs(m - away) < 1))
         return false;
-    const [nearest] = spanAlong(world, motor.at.origin, z);
+    const [nearest] = spanAlong(world, origin, z);
     return Math.abs(nearest) < 1;
 }
 

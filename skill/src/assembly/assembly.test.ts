@@ -4529,6 +4529,374 @@ describe("what drives something", () => {
         expect(wrap(3)).toEqual(["run-wrap Lift Small"]);
         expect(wrap(8)).toEqual([]);
     });
+
+    describe("a team's own parts", () => {
+        /** A motor whose shaft comes out of its side, as it might in a vendor's file. */
+        const own = (numbers: object) => ({
+            shape: "box",
+            size: [2, 2, 3],
+            buy: { name: "Snow Blower Motor", vendor: "AndyMark" },
+            massLb: 1,
+            connectors: { shaft: { at: [1, 0, 1], zAxis: [1, 0, 0] } },
+            at: [-1, 1.8, -1],
+            acts: { as: "motor", axis: "shaft", ...numbers }
+        });
+        const using = (numbers: object, changes: object = {}) => {
+            const { Pinion } = geared("NEO");
+            return geared("NEO", {
+                Motor: own(numbers),
+                Pinion: { ...Pinion, on: "Motor.shaft" },
+                ...changes
+            });
+        };
+
+        it("drive things by what's known of them", () => {
+            const known = { stallTorqueNm: 7.91, stallAmps: 24, freeRpm: 100 };
+            const motorIn = (numbers: object) =>
+                drives(load(using(numbers), { poses })).moves[0];
+            const { motors, shareOfStall, secondsAtFreeSpeed } = motorIn(known);
+            expect(motors).toMatchObject([
+                { part: "Motor", motor: "Snow Blower Motor", reduction: 5 }
+            ]);
+            // About 11.5 N m, over 5 * 7.91
+            expect(shareOfStall).toBeCloseTo(0.29, 1);
+            expect(motors[0].ampsToHold).toBeCloseTo(24 * shareOfStall!, 0);
+            // 20 rpm is 120 degrees a second
+            expect(secondsAtFreeSpeed).toBeCloseTo(100 / 120, 2);
+
+            // Torque times speed is 4 times what it gives at its best
+            const { shareOfStall: byPower } = motorIn({
+                freeRpm: 100,
+                peakWatts: 20.7
+            });
+            expect(byPower).toBeCloseTo(shareOfStall!, 2);
+
+            const unknown = motorIn({ freeRpm: 100 });
+            expect(unknown.shareOfStall).toBeUndefined();
+            expect(unknown.notes?.join()).toMatch(/stall torque of Motor/);
+        });
+
+        it("are too weak, or hold still without power, as they say", () => {
+            expect(loads(using({ stallTorqueNm: 1 }))).toMatchObject([
+                { severity: "error", message: "Motor can't lift Big." }
+            ]);
+            expect(loads(using({ freeRpm: 100 }))).toEqual([]);
+            const hot = { stallTorqueInLb: 40, stallAmps: 100 };
+            expect(loads(using(hot))).toMatchObject([
+                { severity: "consideration" }
+            ]);
+            expect(loads(using({ ...hot, holdsStill: true }))).toEqual([]);
+        });
+
+        it("mesh, and take a chain, by their teeth", () => {
+            const Pinion = {
+                shape: "cylinder",
+                diameter: 0.7,
+                length: 0.5,
+                buy: { name: "Pinion", vendor: "Someone" },
+                massLb: 0.1,
+                on: "Motor.shaft",
+                at: [0, 0, 1],
+                fixedTo: ["Motor"],
+                acts: { as: "gear", teeth: 12, pitch: 20 }
+            };
+            const [{ motors }] = drives(
+                load(using({}, { Pinion }), { poses })
+            ).moves;
+            expect(motors).toMatchObject([{ reduction: 5 }]);
+
+            const sprocket = (teeth: number, x: number) => ({
+                shape: "cylinder",
+                diameter: 2,
+                length: 0.25,
+                buy: { name: "Sprocket", vendor: "Someone" },
+                massLb: 0.1,
+                at: [x, 0, 0],
+                acts: { as: "sprocket", teeth, chain: "#25" }
+            });
+            const { runs } = load(
+                { A: sprocket(16, 0), B: sprocket(32, 10) },
+                { runs: { Chain: { type: "chain", around: ["A", "B"] } } }
+            );
+            // 20 in of it straight, and 24 links of 1/4 in around
+            expect(runs[0].length / 25.4).toBeCloseTo(26, 0);
+        });
+
+        it("are bearings a shaft can slide in", () => {
+            const bearing = (acts?: object) => ({
+                shape: "plate",
+                outline: { wall: 0.3 },
+                holes: { bore: { at: [0, 0], diameter: 0.5 } },
+                thickness: 0.3,
+                material: "steel",
+                buy: { name: "Bearing", vendor: "Someone" },
+                acts
+            });
+            const slides = (acts?: object) =>
+                found({
+                    Shaft: {
+                        shape: "shaft",
+                        profile: "round",
+                        across: 0.5,
+                        material: "steel",
+                        length: 4
+                    },
+                    First: bearing(acts),
+                    Last: { ...bearing(acts), at: [0, 0, 3] }
+                });
+            expect(slides({ as: "bearing" })).toContain("shaft-slide Shaft");
+            expect(slides({ as: "bearing" }).join()).not.toMatch(/loose-part/);
+            expect(slides()).not.toContain("shaft-slide Shaft");
+        });
+
+        it("say what they are in a way that's understood", () => {
+            expect(() => load(using({ axis: "side" }), { poses })).toThrow(
+                /turns about side/
+            );
+            expect(() =>
+                load({ Gear: { ...gear(20), acts: { as: "bearing" } } })
+            ).toThrow(/is a gear already/);
+            expect(() => load(using({ torque: 3 }), { poses })).toThrow(
+                /torque/
+            );
+        });
+    });
+
+    describe("a spring", () => {
+        /** 10 lb that goes 5 in up, with a place to push and one to pull. */
+        const lift = (springs: object, more: object = {}, parts = {}) =>
+            load(
+                {
+                    Carriage: {
+                        shape: "box",
+                        size: [2, 2, 2],
+                        massLb: 10,
+                        moves: { type: "slide", range: [0, 5] },
+                        connectors: { pin: { at: [0, 0, 0] } }
+                    },
+                    Base: {
+                        shape: "box",
+                        size: [2, 2, 1],
+                        at: [0, 0, -10],
+                        connectors: { pin: { at: [0, 0, 0] } }
+                    },
+                    Top: {
+                        shape: "box",
+                        size: [2, 2, 1],
+                        at: [0, 0, 10],
+                        connectors: { pin: { at: [0, 0, 0] } }
+                    },
+                    ...parts
+                },
+                { springs, poses: { Up: { Carriage: 5 } }, ...more }
+            );
+        const holding = (...args: Parameters<typeof lift>) =>
+            drives(lift(...args)).moves[0];
+        const gas = { between: ["Base.pin", "Carriage.pin"], pushes: true };
+        const pull = { between: ["Top.pin", "Carriage.pin"] };
+
+        it("takes some of the weight, or more than all of it", () => {
+            expect(holding({})).toMatchObject({ holdingTakes: "10 lb" });
+            expect(holding({ Gas: { ...gas, forceLb: 6 } })).toMatchObject({
+                holdingTakes: "4 lb",
+                withoutSprings: "10 lb",
+                springs: ["Gas"]
+            });
+            // Its motor has to pull it down
+            expect(holding({ Gas: { ...gas, forceLb: 25 } }).holdingTakes).toBe(
+                "15 lb"
+            );
+            expect(
+                holding({ Pull: { ...pull, forceN: 44.4822 } }).holdingTakes
+            ).toBe("0 lb");
+        });
+
+        it("pulls harder the further it's stretched", () => {
+            // 10 lb at the start, and 5 lb once it's 5 in up
+            const Pull = { ...pull, lbPerIn: 1, restLength: 0.001 };
+            expect(holding({ Pull }).holdingTakes).toBe("5 lb");
+            // Slack from the start
+            const Slack = { ...Pull, restLength: 12 };
+            expect(holding({ Slack }).holdingTakes).toBe("10 lb");
+        });
+
+        it("is a run, by its own force, its library name's, or not at all", () => {
+            const Coil = {
+                part: "elevatorHardware/elevatorHardware",
+                choices: { hardwareType: "SPRING" },
+                at: [0, 0, 8],
+                zAxis: [1, 0, 0],
+                xAxis: [0, 1, 0]
+            };
+            const strip = (run: object, coil: object = Coil) =>
+                holding(
+                    {},
+                    {
+                        runs: {
+                            Strip: {
+                                type: "spring",
+                                around: ["Coil", "Carriage"],
+                                ...run
+                            }
+                        }
+                    },
+                    { Coil: coil }
+                );
+            // 16.5 lb, less 10
+            expect(strip({}).holdingTakes).toBe("7 lb");
+            const { holdingTakes } = strip({ forceLb: 4 });
+            expect(holdingTakes).toBe("6 lb");
+            const plain = {
+                shape: "cylinder",
+                diameter: 1.5,
+                length: 1,
+                at: [0, 0, 8],
+                zAxis: [1, 0, 0]
+            };
+            const unknown = strip({}, plain);
+            expect(unknown.holdingTakes).toBe("10 lb");
+            expect(unknown.notes?.join()).toMatch(/how hard Strip pulls/);
+        });
+
+        it("can be surgical tubing around a roller", () => {
+            const tubing = (run: object = {}) => ({
+                runs: {
+                    Tubing: {
+                        type: "elastic",
+                        around: ["Top.pin", "Carriage.pin"],
+                        diameter: 0.375,
+                        restLength: 5,
+                        lbPerIn: 1,
+                        ...run
+                    }
+                }
+            });
+            // 10 in long pulls 5 lb, and 5 in long pulls none
+            expect(holding({}, tubing()).holdingTakes).toBe("10 lb");
+            expect(
+                holding({}, tubing({ restLength: 0.001 })).holdingTakes
+            ).toBe("5 lb");
+            const [run] = lift({}, tubing()).runs;
+            expect(run.length / 25.4).toBeCloseTo(10, 3);
+            const { cots } = billOfMaterials(lift({}, tubing()));
+            expect(cots.map(({ name }) => name)).toEqual([
+                "Elastic, 0.375 in across, 5 in long at rest"
+            ]);
+            // It stretches, so it isn't a rope that can't
+            const { findings } = check(lift({}, tubing()));
+            expect(findings.map((each) => each.check)).not.toContain(
+                "rope-length"
+            );
+            const Roller = {
+                shape: "cylinder",
+                diameter: 1,
+                length: 1,
+                at: [3, 0, 5],
+                zAxis: [0, 1, 0]
+            };
+            const [bent] = lift(
+                {},
+                tubing({ around: ["Top.pin", "Roller", "Carriage.pin"] }),
+                { Roller }
+            ).runs;
+            expect(bent.length / 25.4).toBeGreaterThan(11);
+        });
+
+        it("has to say how hard it pulls once, and where", () => {
+            const bad: [object, RegExp][] = [
+                [{ ...gas }, /needs either a force/],
+                [{ ...gas, lbPerIn: 1 }, /restLength/],
+                [{ ...gas, forceLb: 1, forceN: 1 }, /needs either a force/],
+                [{ between: ["Base.pin", "Gone"], forceLb: 1 }, /no part Gone/]
+            ];
+            for (const [Bad, message] of bad) {
+                expect(() => lift({ Bad })).toThrow(message);
+            }
+            expect(() =>
+                lift(
+                    {},
+                    {
+                        runs: {
+                            Rope: {
+                                type: "cable",
+                                around: ["Base", "Top"],
+                                diameter: 0.1,
+                                forceLb: 3
+                            }
+                        }
+                    }
+                )
+            ).toThrow(/only a spring has a force/);
+        });
+    });
+
+    it("lets a team's check read what drives what, and its springs", () => {
+        const checks = join(folder, "checks");
+        save("frcdesign.json", JSON.stringify({ format: 1 }));
+        mkdirSync(checks, { recursive: true });
+        writeFileSync(
+            join(checks, "reads.js"),
+            `export default { api: 1, why: "To see", check(robot) {
+                const [joint] = robot.joints;
+                const [motor] = joint.motors;
+                const spring = robot.springs.find((each) => each.id === "Bungee");
+                const [mesh] = robot.meshes;
+                robot.report({ parts: [motor.part], message: JSON.stringify({
+                    joint: [joint.name, joint.type, joint.range, joint.amounts.Up],
+                    carries: joint.carries.map((each) => each.name),
+                    motor: [motor.part.acts, motor.reduction, motor.stallAmps],
+                    isHeld: joint.holdNm > 5 && joint.holdN === undefined,
+                    spring: [spring.name, spring.on.map((each) => each.name), spring.forceN.start],
+                    mesh: [mesh.parts.map((each) => each.name), mesh.teeth],
+                    runs: robot.runs.map(({ type, around }) => [type, around.length])
+                }) });
+            } };`
+        );
+        try {
+            const { Arm } = geared("KRAKEN_X60");
+            const parts = geared("KRAKEN_X60", {
+                Arm: { ...Arm, connectors: { pin: { at: [0, 0, 0] } } },
+                Post: { shape: "box", size: [1, 1, 1], at: [4, 0, 20] }
+            });
+            const all = allOf(
+                load(parts, {
+                    poses,
+                    springs: {
+                        Bungee: { between: ["Post", "Arm.pin"], forceN: 20 }
+                    },
+                    runs: {
+                        Tubing: {
+                            type: "elastic",
+                            around: ["Post", "Arm.pin"],
+                            diameter: 0.25,
+                            restLength: 5
+                        }
+                    }
+                })
+            );
+            expect(all.filter(({ check }) => check === "check-script")).toEqual(
+                []
+            );
+            const { message } = all.find(
+                ({ check }) => check === "team/reads"
+            )!;
+            expect(JSON.parse(message)).toMatchObject({
+                joint: ["Big", "turn", [0, 100], 100],
+                carries: ["Big", "Arm", "Tubing"],
+                motor: ["motor", 5, 366],
+                isHeld: true,
+                spring: ["Bungee", ["Post", "Arm"], 20],
+                mesh: [
+                    ["Pinion", "Big"],
+                    [12, 60]
+                ],
+                runs: [["elastic", 2]]
+            });
+        } finally {
+            rmSync(checks, { recursive: true, force: true });
+            rmSync(join(folder, "frcdesign.json"), { force: true });
+        }
+    });
 });
 
 describe("what's hit on the way to a pose", () => {
