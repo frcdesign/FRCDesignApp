@@ -1617,11 +1617,29 @@ describe("an AI agent", () => {
             expect(JSON.parse((await looking).text)).toMatchObject({
                 result: { touches: [] }
             });
+
+            const ask = { robot: id, script: "parts.length", only: "Arm.json" };
+            expect(await use("theirs", "query_parts", ask)).toMatchObject({
+                isError: true
+            });
+            const asking = use("key", "query_parts", ask);
+            const asked = await work("maker", id, { result: { answer: 3 } });
+            expect(asked.request).toEqual({
+                kind: "query",
+                base: 1,
+                files: [],
+                script: "parts.length",
+                only: "Arm.json"
+            });
+            expect(JSON.parse((await asking).text)).toMatchObject({
+                result: { answer: 3 }
+            });
             const counted = loggedEvents().filter(
                 ({ type }) => type === EventType.ASTER_AGENT_PARTS
             );
-            expect(counted).toMatchObject([{ userId: "maker", teamId: TEAM }]);
-            expect(JSON.stringify(counted)).not.toContain("Pivot");
+            const one = { userId: "maker", teamId: TEAM };
+            expect(counted).toMatchObject([one, one]);
+            expect(JSON.stringify(counted)).not.toMatch(/Pivot|length/);
         });
 
         it("gives work to nobody's tab but its person's, and to one of theirs", async () => {

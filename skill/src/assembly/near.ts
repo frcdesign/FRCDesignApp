@@ -138,7 +138,7 @@ export function nearPart(whole: Assembly, name: string): Nearby | Called {
         vendor: model.vendor,
         partNumber: model.partNumber,
         material: model.material,
-        massGrams: model.massGrams,
+        massGrams: model.massGrams && Number(model.massGrams.toFixed(1)),
         size: lengths(most.map((value, i) => value - least[i]) as Vec3),
         middle: lengths(pointFrom(at, middleOf(model.geometry.mesh))),
         fastened: first("fastened", [...by.values()]),
