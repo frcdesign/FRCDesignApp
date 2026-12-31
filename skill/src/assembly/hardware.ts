@@ -23,14 +23,17 @@ const NUT_HEIGHT = 1.25;
 /** How far short of the far side of a nut strip a screw can stop, in millimeters: 1/16 in. */
 const NEARLY_THROUGH = 1.7;
 
+/** Whether it clamps onto a shaft. */
+export function isCollar({ part }: World): boolean {
+    return part.model.part?.startsWith("shaftHardware/collar") ?? false;
+}
+
 /** Clamping collars side by side on a shaft, where one and a spacer would do. */
 export function checkCollars(
     worlds: readonly World[],
     findings: Finding[]
 ): void {
-    const collars = worlds.filter(({ part }) =>
-        part.model.part?.startsWith("shaftHardware/collar")
-    );
+    const collars = worlds.filter(isCollar);
     collars.forEach((one, i) => {
         const [from, to] = one.part.model.geometry.bounds.map(([, , z]) => z);
         for (const other of collars.slice(i + 1)) {

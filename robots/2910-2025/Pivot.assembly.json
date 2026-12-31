@@ -27,9 +27,7 @@
       "Swing Shaft Spacer",
       "Spacer 4",
       "Shaft End Screw 1",
-      "Thread Patch 1",
       "Shaft End Screw 3",
-      "Thread Patch 3",
       "60t Gear 1",
       "Spacer 6",
       "Bearing 13",
@@ -51,11 +49,9 @@
       "9t Sprocket",
       "Pivot Output Shaft",
       "Shaft End Screw 5",
-      "Thread Patch 5",
       "Spacer 10",
       "Bearing 17",
       "Shaft End Screw 6",
-      "Thread Patch 6",
       "60t Gear 2",
       "Bearing 16",
       "Spacer 11"
@@ -68,7 +64,6 @@
       "Spacer 12",
       "Bearing 18",
       "Shaft End Screw 7",
-      "Thread Patch 7",
       "Spacer 13"
     ],
     "Pivot First Gear Shaft": [
@@ -88,9 +83,7 @@
       "32t Gear 2",
       "26t Gear",
       "Shaft End Screw 2",
-      "Thread Patch 2",
       "Shaft End Screw 4",
-      "Thread Patch 4",
       "Bearing 14",
       "Bearing 12",
       "Spacer 3"
@@ -354,7 +347,31 @@
     },
     "Pivot Output Shaft": {
       "step": "step/31-01-37.step",
-      "color": "#4d4a43"
+      "color": "#4d4a43",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.68805,
+            -2.044761,
+            5.365301
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.500001765,
+            -0.866024385
+          ]
+        }
+      }
     },
     "Right Front Limelight Mount": {
       "step": "step/31-01-53.step",
@@ -379,7 +396,31 @@
     },
     "Swing Shaft": {
       "step": "step/31-01-21.step",
-      "color": "#4d4a43"
+      "color": "#4d4a43",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.813,
+            -2.315844,
+            3.480638
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.499999593,
+            0.866025638
+          ]
+        }
+      }
     },
     "Left 36t Gear": {
       "part": "gears/gear",
@@ -459,7 +500,31 @@
     },
     "Front Cross Shaft": {
       "step": "step/31-01-22.step",
-      "color": "#4d4a43"
+      "color": "#4d4a43",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -3.75,
+            -4.613252,
+            3.815184
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.346118016,
+            0.938190982
+          ]
+        }
+      }
     },
     "40t Gear": {
       "part": "gears/gear",
@@ -487,7 +552,31 @@
     },
     "Extension Gear Shaft": {
       "step": "step/31-01-23.step",
-      "color": "#4d4a43"
+      "color": "#4d4a43",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            3.15675,
+            -2.307259,
+            1.930645
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866025638,
+            -0.499999593
+          ]
+        }
+      }
     },
     "Pivot Axle Screw": {
       "part": "fasteners/screw",
@@ -584,7 +673,31 @@
     },
     "Extension Output Shaft": {
       "step": "step/31-01-19.step",
-      "color": "#4d4a43"
+      "color": "#4d4a43",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            2.0933,
+            -2.042061,
+            5.360821
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.499999907,
+            0.866025458
+          ]
+        }
+      }
     },
     "Kickstand Spring Mount": {
       "step": "step/31-01-42.step",
@@ -848,36 +961,21 @@
       ]
     },
     "Shaft End Screw 5": {
-      "step": "step/Part 2 2.step",
-      "color": "#4d4d4d",
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
       "at": [
         -3.68805,
-        -1.94976,
+        -2.04476,
         5.36531
       ],
       "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
         -1,
+        0,
         0
-      ]
-    },
-    "Thread Patch 5": {
-      "step": "step/Part 1.step",
-      "color": "#cbd2ef",
-      "at": [
-        -3.68805,
-        -1.94976,
-        5.36531
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
       ],
       "xAxis": [
         0,
@@ -991,36 +1089,21 @@
       ]
     },
     "Shaft End Screw 1": {
-      "step": "step/Part 2 2.step",
-      "color": "#4d4d4d",
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
       "at": [
         -5.813,
-        -2.22084,
+        -2.31584,
         3.48065
       ],
       "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
         -1,
+        0,
         0
-      ]
-    },
-    "Thread Patch 1": {
-      "step": "step/Part 1.step",
-      "color": "#cbd2ef",
-      "at": [
-        -5.813,
-        -2.22084,
-        3.48065
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
       ],
       "xAxis": [
         0,
@@ -1145,36 +1228,21 @@
       ]
     },
     "Shaft End Screw 3": {
-      "step": "step/Part 2 2.step",
-      "color": "#4d4d4d",
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
       "at": [
         4.062,
-        -2.22084,
+        -2.31584,
         3.48065
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
         0
-      ]
-    },
-    "Thread Patch 3": {
-      "step": "step/Part 1.step",
-      "color": "#cbd2ef",
-      "at": [
-        4.062,
-        -2.22084,
-        3.48065
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
       ],
       "xAxis": [
         0,
@@ -1285,36 +1353,21 @@
       "color": "#eaeaea"
     },
     "Shaft End Screw 2": {
-      "step": "step/Part 2 2.step",
-      "color": "#4d4d4d",
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
       "at": [
         3.15675,
-        -2.22084,
+        -2.31584,
         1.93064
       ],
       "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
         -1,
+        0,
         0
-      ]
-    },
-    "Thread Patch 2": {
-      "step": "step/Part 1.step",
-      "color": "#cbd2ef",
-      "at": [
-        3.15675,
-        -2.22084,
-        1.93064
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
       ],
       "xAxis": [
         0,
@@ -1671,36 +1724,21 @@
       }
     },
     "Shaft End Screw 4": {
-      "step": "step/Part 2 2.step",
-      "color": "#4d4d4d",
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
       "at": [
         5.78175,
-        -2.21225,
+        -2.30725,
         1.93064
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
         0
-      ]
-    },
-    "Thread Patch 4": {
-      "step": "step/Part 1.step",
-      "color": "#cbd2ef",
-      "at": [
-        5.78175,
-        -2.21225,
-        1.93064
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
       ],
       "xAxis": [
         0,
@@ -2862,36 +2900,21 @@
       ]
     },
     "Shaft End Screw 6": {
-      "step": "step/Part 2 2.step",
-      "color": "#4d4d4d",
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
       "at": [
         -2.06305,
-        -1.94976,
+        -2.04476,
         5.36531
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
         0
-      ]
-    },
-    "Thread Patch 6": {
-      "step": "step/Part 1.step",
-      "color": "#cbd2ef",
-      "at": [
-        -2.06305,
-        -1.94976,
-        5.36531
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
       ],
       "xAxis": [
         0,
@@ -4286,36 +4309,21 @@
       ]
     },
     "Shaft End Screw 7": {
-      "step": "step/Part 2 2.step",
-      "color": "#4d4d4d",
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
       "at": [
         3.6558,
-        -1.94706,
+        -2.04206,
         5.36082
       ],
       "zAxis": [
+        1,
         0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
         0
-      ]
-    },
-    "Thread Patch 7": {
-      "step": "step/Part 1.step",
-      "color": "#cbd2ef",
-      "at": [
-        3.6558,
-        -1.94706,
-        5.36082
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
       ],
       "xAxis": [
         0,

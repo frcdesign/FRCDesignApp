@@ -873,12 +873,6 @@ export class AssemblyStage {
         };
     }
 
-    /** Zooms on the middle of what's in view. */
-    zoomBy(times: number): void {
-        const zoom = this.camera.zoom * times;
-        this.look(this.direction(), this.controls.target.clone(), zoom, true);
-    }
-
     lookFrom({ direction, target, height }: CommentView, covered = 0): void {
         const from = new Vector3(...direction);
         this.look(
