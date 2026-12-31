@@ -229,7 +229,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Left Bottom Front Gusset.holes#5",
+            "on": "Left Bottom Front Gusset.holes#3",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -241,7 +241,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Left Top Front Gusset.holes#9",
+            "on": "Left Top Front Gusset.holes#7",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -253,7 +253,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Right Bottom Front Gusset.holes#9",
+            "on": "Right Bottom Front Gusset.holes#7",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -265,7 +265,7 @@
             "choices": {
                 "hardwareType": "TENSIONING_CAM"
             },
-            "on": "Right Top Front Gusset.holes#5",
+            "on": "Right Top Front Gusset.holes#3",
             "connectors": {
                 "rope": {
                     "at": [0, 0, 0.225]
@@ -283,100 +283,93 @@
                 "fullyThreaded": "false"
             },
             "on": [
-                "Left Bottom Back Gusset.holes#9",
-                "Left Top Back Gusset.holes#5",
-                "Right Bottom Back Gusset.holes#5",
-                "Right Top Back Gusset.holes#9"
+                "Left Bottom Back Gusset.holes#7",
+                "Left Top Back Gusset.holes#3",
+                "Right Bottom Back Gusset.holes#3",
+                "Right Top Back Gusset.holes#7"
             ]
         },
-        "Left Bottom Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "on": "Left Bottom Front Gusset.holes#3",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            }
-        },
-        "Left Top Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "on": "Left Top Front Gusset.holes#7",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            }
-        },
-        "Right Bottom Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "on": "Right Bottom Front Gusset.holes#7",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            }
-        },
-        "Right Top Cable Spacer": {
-            "shape": "shaft",
-            "profile": "round",
-            "across": 0.75,
-            "bore": 0.201,
-            "length": 0.5,
-            "material": "aluminum",
-            "on": "Right Top Front Gusset.holes#3",
-            "connectors": {
-                "rope": {
-                    "at": [0, 0, 0.338]
-                }
-            }
-        },
-        "Cable Spacer Washers": {
+        "Cable Washers": {
             "part": "fasteners/washer",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
-                "type": "OD_1_X_0_062",
+                "type": "OD_1_2_X_0_049",
                 "finish": "BLACK"
             },
             "on": [
-                "Left Bottom Cable Spacer.end",
-                "Left Top Cable Spacer.end",
-                "Right Bottom Cable Spacer.end",
-                "Right Top Cable Spacer.end"
-            ]
+                "Left Bottom Front Gusset.holes#5",
+                "Left Top Front Gusset.holes#9",
+                "Right Bottom Front Gusset.holes#9",
+                "Right Top Front Gusset.holes#5"
+            ],
+            "at": [0, 0, 0.1575]
         },
-        "Cable Spacer Screws": {
+        "Left Bottom Cable Screw": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_3"
+                "length": "IN_2_75"
             },
-            "on": [
-                "Cable Spacer Washers#1.top",
-                "Cable Spacer Washers#2.top",
-                "Cable Spacer Washers#3.top",
-                "Cable Spacer Washers#4.top"
-            ]
+            "on": "Cable Washers#1.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
         },
-        "Cable Spacer Nuts": {
+        "Left Top Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_75"
+            },
+            "on": "Cable Washers#2.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
+        },
+        "Right Bottom Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_75"
+            },
+            "on": "Cable Washers#3.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
+        },
+        "Right Top Cable Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_75"
+            },
+            "on": "Cable Washers#4.top",
+            "connectors": {
+                "rope": {
+                    "at": [0, 0, -0.1278]
+                }
+            }
+        },
+        "Cable Screw Nuts": {
             "part": "fasteners/nut",
             "choices": {
                 "vendor": "GENERIC",
@@ -384,10 +377,10 @@
                 "type": "NYLOCK"
             },
             "on": [
-                "Left Bottom Back Gusset.holes#7",
-                "Left Top Back Gusset.holes#3",
-                "Right Bottom Back Gusset.holes#3",
-                "Right Top Back Gusset.holes#7"
+                "Left Bottom Back Gusset.holes#9",
+                "Left Top Back Gusset.holes#5",
+                "Right Bottom Back Gusset.holes#5",
+                "Right Top Back Gusset.holes#9"
             ]
         },
         "Spring Spacer": {
@@ -475,13 +468,12 @@
             "Right Bottom Cable Cam",
             "Right Top Cable Cam",
             "Cable Cam Screws",
-            "Left Bottom Cable Spacer",
-            "Left Top Cable Spacer",
-            "Right Bottom Cable Spacer",
-            "Right Top Cable Spacer",
-            "Cable Spacer Washers",
-            "Cable Spacer Screws",
-            "Cable Spacer Nuts"
+            "Cable Washers",
+            "Left Bottom Cable Screw",
+            "Left Top Cable Screw",
+            "Right Bottom Cable Screw",
+            "Right Top Cable Screw",
+            "Cable Screw Nuts"
         ],
         "Spring End": ["Spring Spacer", "Spring Screw", "Spring Nut"]
     }
