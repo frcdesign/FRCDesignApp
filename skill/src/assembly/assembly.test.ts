@@ -89,6 +89,8 @@ import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
 import { serveViewer } from "./serve.ts";
 import type { PublishIn } from "../../../src/backend/features/aster/contract.ts";
+import { spinsOf } from "./spins.ts";
+import { withSlides } from "./tensioner-slides.ts";
 import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -4413,6 +4415,103 @@ describe("what drives something", () => {
         expect(Number(inLb)).toBeLessThan(110);
         // 6000 / 5 rpm is 7200 degrees a second
         expect(moves[0].secondsAtFreeSpeed).toBeCloseTo(100 / 7200, 2);
+    });
+
+    it("turns each gear at its own speed and way, and leaves what they move to its pose", () => {
+        /** How fast some parts turn about X, for each turn of the fastest. */
+        const spinsIn = (parts: object, rest?: object) => {
+            const assembly = load(parts, rest);
+            const at = assembly.placed("start");
+            const { trains, spins } = spinsOf(assembly);
+            const turns = (name: string) => {
+                const i = assembly.parts.findIndex(({ id }) => id === name);
+                const spin = spins.get(assembly.parts[i]);
+                return spin && directionFrom(at[i], spin.axis)[0] * spin.turns;
+            };
+            return { trains, turns };
+        };
+        const moved = geared("KRAKEN_X60");
+        const { trains, turns } = spinsIn(moved, { poses });
+        expect(trains).toMatchObject([{ motor: "Motor", motorTurns: 1 }]);
+        // Five turns of the motor for each of the arm's, whose amount is in degrees
+        expect(Math.abs(trains[0].mover!.turns)).toBeCloseTo(
+            (5 * Math.PI) / 180
+        );
+        expect(Math.abs(turns("Pinion")!)).toBeCloseTo(1);
+        expect(turns("Big")).toBeUndefined();
+
+        const free = spinsIn({
+            ...moved,
+            Big: { ...moved.Big, moves: undefined }
+        });
+        expect(free.turns("Big")! / free.turns("Pinion")!).toBeCloseTo(-0.2);
+    });
+
+    it("slides an idler as far as its slot goes, with its chain bent around it", () => {
+        const sprocket = (y: number) => ({
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "WCP",
+                chain: "ANSI_25",
+                bore: "HEX_1_2",
+                teeth: "T22_ALUMINUM"
+            },
+            at: [0, y, 1]
+        });
+        const slot = [
+            [0.4, 2.4],
+            [1.6, 2.4],
+            [1.6, 2.6],
+            [0.4, 2.6]
+        ];
+        const plated = (outline: number[][]) =>
+            load(
+                {
+                    Plate: {
+                        ...plate({
+                            outline: [
+                                [-2, -1],
+                                [2, -1],
+                                [2, 6],
+                                [-2, 6]
+                            ],
+                            holes: {},
+                            cutouts: [{ outline }]
+                        })
+                    },
+                    Small: sprocket(0),
+                    Big: sprocket(5),
+                    Idler: {
+                        shape: "cylinder",
+                        diameter: 0.75,
+                        length: 0.3,
+                        material: "acetal",
+                        at: [1.25, 2.5, 1]
+                    }
+                },
+                {
+                    runs: {
+                        Chain: {
+                            type: "chain",
+                            around: ["Small", "Big"],
+                            tensioner: "Idler"
+                        }
+                    }
+                }
+            );
+        const { motion, slides } = withSlides(plated(slot));
+        // The slot is an inch longer than it's wide, and the idler is 3/4 in along that
+        const [{ id, range }] = motion.movers;
+        expect(id).toBe("Idler");
+        const [from, to] = range!.map(Math.abs).sort((a, b) => a - b);
+        expect(from).toBeCloseTo(0.25);
+        expect(to).toBeCloseTo(0.75);
+        const [loop] = spinsOf(plated(slot), slides).loops.values();
+        expect(loop.wheels).toHaveLength(3);
+        expect(loop.wheels[2].isOutside).toBe(true);
+        // A round hole holds it where it is
+        const hole = slot.map(([x, y]) => [x > 1 ? 1.35 : 1.15, y]);
+        expect(withSlides(plated(hole)).motion.movers).toEqual([]);
     });
 
     it("knows a detailed motor's strength, as a block one's", () => {

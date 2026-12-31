@@ -83,6 +83,7 @@ import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
+import { canRun, playRunning, playTravel } from "../running";
 import { MechanismsWindow } from "./mechanisms-window";
 import { PlayBar, type PlayBarHandle } from "./play-bar";
 import { RiggingWindow } from "./rigging-window";
@@ -191,7 +192,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const [hidden, setHidden] = useState<ReadonlySet<string>>(() =>
         focus ? hiddenBut(scene, focus.shown) : NONE
     );
-    const [isPlaying, setIsPlaying] = useState(true);
+    const [isPlaying, setIsPlaying] = useState(focus !== undefined);
+    /** The one picked part that's played by itself, until it's let go of. */
+    const [traveling, setTraveling] = useState<string>();
     const [isGhosted, setIsGhosted] = useState(selected.size > 0);
     // Kept from one assembly to the next
     const [tab, setTab] = useSessionStorage<string | null>({
@@ -277,14 +280,16 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     // A saved file can lose the pose being shown
     const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const moved = scene.motion && draggedTo;
+    const running = useMemo(() => playRunning(scene), [scene]);
     /** What there is to play, whether or not it is. */
-    const playback = useMemo(
-        () =>
-            focus &&
-            playFocus(scene, focus, moved ?? scene.motion?.poses[pose] ?? {}),
-        [focus, scene, moved, pose]
-    );
+    const playback = useMemo(() => {
+        const amounts = moved ?? scene.motion?.poses[pose] ?? {};
+        if (traveling) return playTravel(scene, traveling, amounts);
+        return focus ? playFocus(scene, focus, amounts) : running;
+    }, [traveling, focus, running, scene, moved, pose]);
     const playing = isPlaying ? playback : undefined;
+    /** Whether its motors do, rather than one part or what a view shows. */
+    const isRunning = isPlaying && !traveling && !focus;
     const activeTags = comments?.comments.find(
         ({ id }) => id === activeComment
     )?.tagged;
@@ -305,6 +310,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             isTagging,
             tints: focus?.tints,
             centeredOn: focus?.middle,
+            isRunning,
             playing
         }),
         [
@@ -316,6 +322,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             isMeasuring,
             isTagging,
             focus,
+            isRunning,
             playing
         ]
     );
@@ -337,10 +344,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const showPose = (value: string) => {
         setChosenPose(value);
         setDraggedTo(undefined);
+        if (!focus) setIsPlaying(false);
     };
     const select = (ids: Iterable<string>) => {
-        setSelected(new Set(ids));
+        const next = new Set(ids);
+        setSelected(next);
         setIsGhosted(false);
+        if (!traveling || next.has(traveling)) return;
+        setTraveling(undefined);
+        setIsPlaying(false);
     };
     const toggle = (ids: string[]) => {
         const others = [...selected].filter((id) => !ids.includes(id));
@@ -447,6 +459,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         if (isHere && comment.pose && scene.poses.includes(comment.pose)) {
             setChosenPose(comment.pose);
             setDraggedTo(comment.moved);
+            if (!focus) setIsPlaying(false);
         }
         const view = isHere ? comment.view : undefined;
         // What's drawn on a picture is only where it was from there
@@ -577,7 +590,8 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         );
         setChosenView(next);
         setMovement(nextMovement);
-        setIsPlaying(true);
+        setIsPlaying(nextFocus !== undefined);
+        setTraveling(undefined);
         setDraggedTo(undefined);
         select([]);
         setHidden(nextFocus ? hiddenBut(scene, nextFocus.shown) : NONE);
@@ -605,9 +619,17 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     }
     /** Stops it where it is. */
     const pause = () => {
-        if (!playing) return;
-        setDraggedTo(canvasRef.current?.moved());
         setIsPlaying(false);
+        if (playing) setDraggedTo(canvasRef.current?.moved());
+    };
+    const play = () => {
+        setMeasuring(false);
+        setIsPlaying(true);
+    };
+    const travel = (part: string) => {
+        pause();
+        setTraveling(part);
+        play();
     };
     /** Goes on from there, if it was playing. */
     const slid = (moved: Moved) => {
@@ -956,15 +978,13 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             {/* A phone has no room for both */}
                             {!(isPhone && isCommenting) && (
                                 <Group gap="xs" className={styles.bar}>
-                                    {playback && (
+                                    {(playback || (!only && canRun(scene))) && (
                                         <PlayBar
                                             ref={playBarRef}
-                                            stops={playback.stops}
+                                            stops={playback?.stops}
                                             isPlaying={isPlaying}
                                             onPlay={(isOn) =>
-                                                isOn
-                                                    ? setIsPlaying(true)
-                                                    : pause()
+                                                isOn ? play() : pause()
                                             }
                                             onSlide={(moved) =>
                                                 canvasRef.current?.slideTo(
@@ -1131,6 +1151,14 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                             isolate(picked.map(({ id }) => id))
                                         }
                                         onComment={comment}
+                                        isTraveling={
+                                            isPlaying && traveling !== undefined
+                                        }
+                                        onTravel={(isTraveling) =>
+                                            isTraveling
+                                                ? travel(picked[0].id)
+                                                : pause()
+                                        }
                                         menuItems={
                                             <PartMenuItems
                                                 {...partMenuProps}

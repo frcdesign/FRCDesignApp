@@ -89,6 +89,8 @@ export interface RunPart extends Part {
     band: Band;
     /** Only a belt's or chain's: each of `around`, in the run's own plane. */
     pulleys?: Pulley[];
+    /** Only a chain's with an inline tensioner. */
+    joint?: ChainJoint;
     /** Of its pitch line, in millimeters. */
     length: number;
     /** Only a constant force spring's. */
@@ -304,6 +306,7 @@ export function runParts(
                     around,
                     band,
                     pulleys,
+                    joint,
                     length: needed
                 }
             ];

@@ -13,7 +13,8 @@ export interface PlayBarHandle {
 }
 
 interface PlayBarProps {
-    stops: readonly Moved[];
+    /** None where it only turns, with nowhere to slide to. */
+    stops?: readonly Moved[];
     isPlaying: boolean;
     onPlay: (isPlaying: boolean) => void;
     onSlide: (moved: Moved) => void;
@@ -28,16 +29,20 @@ export function PlayBar(props: PlayBarProps): ReactNode {
     const [part, setPart] = useState(0);
     useImperativeHandle(
         ref,
-        () => ({ follow: (moved) => setPart(partOf(stops, moved)) }),
+        () => ({
+            follow: (moved) => {
+                if (stops) setPart(partOf(stops, moved));
+            }
+        }),
         [stops]
     );
     const Icon = isPlaying ? PauseIcon : PlayIcon;
-    const slide = (value: number) => {
-        setPart(value);
-        onSlide(amountsAt(stops, value));
-    };
     return (
-        <Paper withBorder radius="md" className={styles.bar}>
+        <Paper
+            withBorder
+            radius="md"
+            className={stops ? styles.bar : undefined}
+        >
             <Tooltip
                 label={
                     isPlaying ? m.assemblyViewerPause() : m.assemblyViewerPlay()
@@ -51,17 +56,22 @@ export function PlayBar(props: PlayBarProps): ReactNode {
                     <Icon size={IconSize.MEDIUM} />
                 </ActionIcon>
             </Tooltip>
-            <Slider
-                className={styles.slider}
-                size="sm"
-                min={0}
-                max={1}
-                step={0.001}
-                label={null}
-                value={part}
-                onChange={slide}
-                onChangeEnd={(value) => onSlid(amountsAt(stops, value))}
-            />
+            {stops && (
+                <Slider
+                    className={styles.slider}
+                    size="sm"
+                    min={0}
+                    max={1}
+                    step={0.001}
+                    label={null}
+                    value={part}
+                    onChange={(value) => {
+                        setPart(value);
+                        onSlide(amountsAt(stops, value));
+                    }}
+                    onChangeEnd={(value) => onSlid(amountsAt(stops, value))}
+                />
+            )}
         </Paper>
     );
 }
