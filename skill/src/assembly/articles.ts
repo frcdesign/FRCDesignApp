@@ -87,11 +87,26 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
 const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "arm-drive": "arm-pivot#ways",
     "arm-encoder": "arm-pivot#sensing",
+    "bearing-fit": "fits#bearings",
+    "hole-size": "fits#holes",
+    lookalike: "servicing#wrong-way",
+    "loose-part": "servicing#joining",
     "motor-load": "arm-pivot#holding",
+    "print-bore": "prints#shafts",
+    "print-gearbox": "prints#what",
+    "print-teeth": "prints#shafts",
     "rope-length": "elevator#tension",
     "shaft-strength": "arm-pivot#across",
+    "sharp-corner": "manufacturing#plates",
+    "small-pocket": "manufacturing#plates",
+    "tapped-plate": "servicing#joining",
     "tensioner-place": "arm-pivot#slack",
-    "thin-jackshaft": "arm-pivot#across"
+    "thin-jackshaft": "arm-pivot#across",
+    "tool-access": "servicing#reach",
+    "uneven-pair": "manufacturing#repeat",
+    "uneven-sides": "manufacturing#repeat",
+    "wire-room": "servicing#wires",
+    "wrong-way": "servicing#wrong-way"
 };
 
 export interface Excerpt {
