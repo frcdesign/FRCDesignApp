@@ -16,6 +16,9 @@ import type {
     ArticleChangesOut,
     ArticleHitsOut,
     ArticlesOut,
+    NewArticleIn,
+    NewArticleOut,
+    ReplaceArticleIn,
     UndoArticleIn
 } from "@backend/features/aster/articles-contract";
 import {
@@ -51,7 +54,10 @@ import {
     type ArticleId,
     ARTICLES
 } from "../../../../skill/src/assembly/articles.ts";
-import { summarizeArticle } from "../../../../skill/src/assembly/read-article.ts";
+import {
+    isArticleId,
+    summarizeArticle
+} from "../../../../skill/src/assembly/read-article.ts";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { needsReply } from "../../../../skill/src/assembly/comment.ts";
 import {
@@ -269,33 +275,49 @@ export function useSceneQuery(
 
 /** An example robot's assembly, or the whole robot without a file. Not counted as opening it, as `useDesignQuery` is. */
 export function useExampleDocumentQuery(robotId: string, file?: string) {
-    return useQuery({
+    const choose = (documents: DesignDocument[] = []) =>
+        documents.find((each) => each.file === file) ?? documents.at(0);
+    const examples = useQuery({
         queryKey: [DESIGNS_KEY, "examples"],
         queryFn: async ({ signal }): Promise<DesignExample[]> => {
             const found = await fetch(EXAMPLES_PATH, { signal });
             if (!found.ok) throw new Error(`No examples: ${found.status}`);
             return found.json() as Promise<DesignExample[]>;
         },
-        staleTime: Infinity,
-        select: (examples) => {
-            const documents =
-                examples.find(({ id }) => id === robotId)?.manifest.documents ??
-                [];
-            return (
-                documents.find((each) => each.file === file) ?? documents.at(0)
-            );
-        }
+        staleTime: Infinity
     });
+    const example = examples.data?.find(({ id }) => id === robotId);
+    // A team's article can show the team's own robot
+    const hosted = useQuery({
+        queryKey: [DESIGNS_KEY, robotId, "shown"],
+        queryFn: () =>
+            // Reading an article isn't opening its robots
+            apiGet<DesignOut>(toDesignPath(robotId), { query: { again: "" } }),
+        enabled: examples.isSuccess && !example
+    });
+    return {
+        data: choose(example?.manifest.documents ?? hosted.data?.documents),
+        isError: examples.isError || hosted.isError
+    };
 }
 
-/** Under the id comments on them are, for a push to have them all read again. */
+/** Under the id comments on Aster's own are, for a push to have them all read again. */
 const ARTICLES_KEY = [DESIGNS_KEY, ARTICLES_ID];
+const ARTICLES_PATH = "/articles";
+
+/** What comments on an article are under: all of Aster's own are as one, and each of a team's is by itself. */
+export function commentedIdOf(topic: string): string {
+    return isArticleId(topic) ? ARTICLES_ID : topic;
+}
 
 /** The built-in ones until the rest have come. */
 export function useArticlesQuery() {
+    const { isPending } = useAccessData();
     return useQuery({
         queryKey: [...ARTICLES_KEY, "list"],
-        queryFn: () => apiGet<ArticlesOut>("/articles"),
+        queryFn: () => apiGet<ArticlesOut>(ARTICLES_PATH),
+        // Whose teams' it lists isn't known before
+        enabled: !isPending,
         placeholderData: {
             articles: Object.entries(ARTICLES).map(([topic, article]) => ({
                 topic: topic as ArticleId,
@@ -309,49 +331,110 @@ export function useArticleSearch(query: string) {
     return useQuery({
         queryKey: [...ARTICLES_KEY, "search", query],
         queryFn: () =>
-            apiGet<ArticleHitsOut>("/articles/search", { query: { q: query } }),
+            apiGet<ArticleHitsOut>(`${ARTICLES_PATH}/search`, {
+                query: { q: query }
+            }),
         enabled: query !== "",
         placeholderData: keepPreviousData
     });
 }
 
+function toArticlePath(topic: string): string {
+    return `${ARTICLES_PATH}/${encodeURIComponent(topic)}`;
+}
+
 /** The built-in one until it has come, which is nearly always the same. */
-export function useArticleQuery(topic: ArticleId) {
+export function useArticleQuery(topic: string) {
     return useQuery({
         queryKey: articleQueryKey(topic),
-        queryFn: () => apiGet<Article>(`/articles/${topic}`),
-        placeholderData: ARTICLES[topic]
+        queryFn: () => apiGet<Article>(toArticlePath(topic)),
+        placeholderData: isArticleId(topic) ? ARTICLES[topic] : undefined
     });
 }
 
-export function articleQueryKey(topic: ArticleId) {
-    return [...ARTICLES_KEY, "article", topic];
+export function articleQueryKey(topic: string) {
+    return [DESIGNS_KEY, commentedIdOf(topic), "article", topic];
 }
 
-export function useArticleChangesQuery(topic: ArticleId, isEnabled: boolean) {
+export function useArticleChangesQuery(topic: string, isEnabled: boolean) {
     return useQuery({
-        queryKey: [...ARTICLES_KEY, "changes", topic],
-        queryFn: () => apiGet<ArticleChangesOut>(`/articles/${topic}/changes`),
+        queryKey: [DESIGNS_KEY, commentedIdOf(topic), "changes", topic],
+        queryFn: () =>
+            apiGet<ArticleChangesOut>(`${toArticlePath(topic)}/changes`),
         enabled: isEnabled
     });
 }
 
-export function useArticleChangeQuery(topic: ArticleId, number: number) {
+export function useArticleChangeQuery(topic: string, number: number) {
     return useQuery({
-        queryKey: [...ARTICLES_KEY, "change", topic, number],
+        queryKey: [DESIGNS_KEY, commentedIdOf(topic), "change", topic, number],
         queryFn: () =>
-            apiGet<ArticleChangeOut>(`/articles/${topic}/changes/${number}`)
+            apiGet<ArticleChangeOut>(
+                `${toArticlePath(topic)}/changes/${number}`
+            )
     });
 }
 
-/** Puts back what a change to an article replaced. */
-export function useUndoArticleMutation(topic: ArticleId) {
+/** Has an article read again, and the lists its title is in. */
+function useReadArticlesAgain(topic: string) {
     const queryClient = useQueryClient();
+    return () =>
+        Promise.all(
+            [ARTICLES_KEY, [DESIGNS_KEY, commentedIdOf(topic)]].map(
+                (queryKey) => queryClient.invalidateQueries({ queryKey })
+            )
+        );
+}
+
+/** Puts back what a change to an article replaced. */
+export function useUndoArticleMutation(topic: string) {
+    const readAgain = useReadArticlesAgain(topic);
     return useMutation({
         mutationFn: (body: UndoArticleIn) =>
-            apiPost<Article>(`/articles/${topic}/undo`, { body }),
+            apiPost<Article>(`${toArticlePath(topic)}/undo`, { body }),
         onError: (error) =>
             showReportableErrorToast(m.asterArticleUndoFailed(), error),
+        onSettled: readAgain
+    });
+}
+
+interface AddArticleIn {
+    teamId?: string;
+    file: File;
+}
+
+/** Adds a team's own from its JSON file. The server says what's wrong with one. */
+export function useAddArticleMutation() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: async ({ teamId, file }: AddArticleIn) => {
+            const body: NewArticleIn = { teamId, content: await file.text() };
+            return apiPost<NewArticleOut>(ARTICLES_PATH, { body });
+        },
+        onError: (error) => handleAppError(error, m.asterArticleAddFailed()),
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: ARTICLES_KEY })
+    });
+}
+
+export function useReplaceArticleMutation(topic: string, base: number) {
+    const readAgain = useReadArticlesAgain(topic);
+    return useMutation({
+        mutationFn: async (file: File) => {
+            const body: ReplaceArticleIn = { base, content: await file.text() };
+            return apiPut<Article>(toArticlePath(topic), { body });
+        },
+        onSuccess: () => showSuccessToast(m.asterArticleUpdated()),
+        onError: (error) => handleAppError(error, m.asterArticleUpdateFailed()),
+        onSettled: readAgain
+    });
+}
+
+export function useDeleteArticleMutation(topic: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: () => apiDelete(toArticlePath(topic)),
+        onError: (error) => handleAppError(error, m.asterArticleDeleteFailed()),
         onSettled: () =>
             queryClient.invalidateQueries({ queryKey: ARTICLES_KEY })
     });

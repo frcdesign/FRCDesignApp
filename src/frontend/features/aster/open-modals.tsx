@@ -12,6 +12,7 @@ import { openAppModal } from "../../components/open-app-modal";
 import { IconSize } from "../../lib/style-constants";
 import { m } from "../../paraglide/messages";
 import { MethodsPanel } from "./components/methods-panel";
+import { NewArticleForm } from "./components/new-article-form";
 import { NewRobotForm } from "./components/new-robot-form";
 import { ProposalList } from "./components/proposal-list";
 import { SharePanel } from "./components/share-panel";
@@ -31,6 +32,19 @@ export function openNewRobot(teams: MyTeam[]): void {
         ),
         size: MODAL_SIZE,
         children: <NewRobotForm teams={teams} />
+    });
+}
+
+export function openNewArticle(teams: MyTeam[]): void {
+    openAppModal({
+        title: (
+            <AppTitle
+                title={m.asterArticleAdd()}
+                icon={<PlusIcon size={IconSize.MEDIUM} />}
+            />
+        ),
+        size: MODAL_SIZE,
+        children: <NewArticleForm teams={teams} />
     });
 }
 

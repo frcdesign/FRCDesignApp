@@ -74,7 +74,7 @@ import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
-import { type ArticleId, ARTICLES } from "./assembly/articles.ts";
+import { ARTICLES } from "./assembly/articles.ts";
 import { listArticles, readArticle } from "./assembly/read-article.ts";
 import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
@@ -403,7 +403,7 @@ export async function command(
             const [topic] = rest;
             const app = originOf(values.app);
             if (topic === undefined) return listArticles(app);
-            const article = readArticle(topic as ArticleId, app);
+            const article = readArticle(topic, app);
             if (article) return article;
             throw new PartsError(
                 `There's no article on ${topic}. There are: ${Object.keys(ARTICLES).join(", ")}`

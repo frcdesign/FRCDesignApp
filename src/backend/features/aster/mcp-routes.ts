@@ -75,7 +75,7 @@ const guideTopic = z.enum([
 const TOOLS = {
     list_robots: mcpTool({
         description:
-            "The robots of your person's teams, and proposals for them, with each one's id and url. An admin's also has Aster's articles, whose comments are read and answered as a robot's are.",
+            "The robots of your person's teams, and proposals for them, with each one's id and url. Their teams' own articles too, and for an admin Aster's, whose comments are read and answered as a robot's are.",
         input: z.object({}),
         isReadOnly: true,
         run: (c) => getRobotSummaries(c)

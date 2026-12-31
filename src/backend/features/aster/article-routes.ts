@@ -1,9 +1,9 @@
-/** Aster's own articles, which anyone reads, and the main library's admins and their agents change. */
-import type { MiddlewareHandler } from "hono";
+/** Articles: Aster's own, which anyone reads and the main library's admins and their agents change, and each team's, which are its members' alone. */
+import { bodyLimit } from "hono/body-limit";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import {
-    isArticleId,
+    type Articles,
     searchArticles,
     summarizeArticle
 } from "../../../../skill/src/assembly/read-article.ts";
@@ -11,7 +11,7 @@ import type { ArticleId } from "../../../../skill/src/assembly/articles.ts";
 import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
 import { runInBackground } from "../../lib/background";
-import { type AppContext, type AppContextEnv, getApp } from "../../lib/context";
+import { type AppContext, getApp } from "../../lib/context";
 import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
@@ -24,38 +24,60 @@ import {
     listLiveArticles,
     publishArticle
 } from "./articles";
-import type {
-    ArticleChangesOut,
-    ArticleHitsOut,
-    ArticlesOut,
-    UndoArticleIn
+import {
+    type ArticleChangesOut,
+    type ArticleHitsOut,
+    type ArticlesOut,
+    MAX_ARTICLE_LENGTH,
+    type NewArticleIn,
+    type NewArticleOut,
+    type ReplaceArticleIn,
+    type UndoArticleIn
 } from "./articles-contract";
-import type { Writer } from "./comments";
-import { ARTICLES_ID } from "./contract";
-import { canCommentOnExamples } from "./examples";
-import { requireViewerMiddleware } from "./guards";
+import { deletePictures, type Writer } from "./comments";
+import {
+    type ArticleAccess,
+    getReaderId,
+    noArticleError,
+    requireArticle,
+    requireChangeableArticle,
+    requireOwnTeam,
+    requireViewerMiddleware
+} from "./guards";
+import {
+    addTeamArticle,
+    deleteTeamArticle,
+    listTeamArticles
+} from "./team-articles";
 
 const undoIn: z.ZodType<UndoArticleIn> = z.object({ number: z.int().min(2) });
 
+const newArticleIn: z.ZodType<NewArticleIn> = z.object({
+    teamId: z.string().optional(),
+    content: z.string()
+});
+
+const replaceArticleIn: z.ZodType<ReplaceArticleIn> = z.object({
+    base: z.int().min(1),
+    content: z.string()
+});
+
+const articleLimit = bodyLimit({
+    maxSize: 2 * MAX_ARTICLE_LENGTH,
+    onError: () => {
+        throw handledError(
+            "The article is too large.",
+            HttpStatus.PAYLOAD_TOO_LARGE
+        );
+    }
+});
+
 export const asterArticleRoutes = getApp();
-
-export async function requireArticleAdmin(c: AppContext): Promise<void> {
-    if (await canCommentOnExamples(c)) return;
-    throw forbiddenError("Only admins can change an article.");
-}
-
-const requireAdminMiddleware: MiddlewareHandler<AppContextEnv> = async (
-    c,
-    next
-) => {
-    await requireArticleAdmin(c);
-    await next();
-};
 
 /** Publishes an article for whoever asks, and tells those reading it. */
 export async function changeArticle(
     c: AppContext,
-    topic: ArticleId,
+    { topic, commentedId, teamId }: ArticleAccess,
     change: Parameters<typeof publishArticle>[2],
     by: Writer["by"]
 ) {
@@ -65,89 +87,180 @@ export async function changeArticle(
         userId
     });
     await runInBackground(c, "tell of a changed article", async () => {
-        await pushDesignChanged(c.env, ARTICLES_ID);
-        await trackAster(c, EventType.ASTER_ARTICLE, userId, undefined);
+        await pushDesignChanged(c.env, commentedId);
+        await trackAster(c, EventType.ASTER_ARTICLE, userId, teamId);
     });
     return article;
 }
 
-function topicOf(c: AppContext): ArticleId {
-    const topic = getRequiredParam(c, "topic");
-    if (isArticleId(topic)) return topic;
-    throw noArticleError();
+/** Adds an article to a team, or to whoever asks alone. */
+export async function addArticle(
+    c: AppContext,
+    { teamId: given, content }: NewArticleIn,
+    by: Writer["by"]
+) {
+    const teamId = await requireOwnTeam(
+        c,
+        given,
+        "You must be on the team to add its article."
+    );
+    const userId = await c.var.getUserId();
+    const db = getDb(c.env.DB);
+    const added = await addTeamArticle(db, teamId, content, { by, userId });
+    await trackAster(c, EventType.ASTER_ARTICLE, userId, teamId);
+    return added;
 }
 
-function noArticleError() {
-    return handledError("There's no such article.", HttpStatus.NOT_FOUND);
+/** Every article the caller can read: Aster's own, and their teams'. */
+export async function listReadableArticles(c: AppContext) {
+    const db = getDb(c.env.DB);
+    const readerId = await getReaderId(c);
+    const own = await listLiveArticles(db);
+    const mine =
+        readerId === undefined
+            ? undefined
+            : await listTeamArticles(db, readerId);
+    const all: Articles = {
+        ...own,
+        ...Object.fromEntries(
+            (mine ?? []).map((each) => [each.id, each.article])
+        )
+    };
+    return { own, mine, all };
 }
+
+const topicOf = (c: AppContext) => getRequiredParam(c, "topic");
 
 asterArticleRoutes.get("/articles", async (c) => {
-    const articles = await listLiveArticles(getDb(c.env.DB));
+    const { own, mine } = await listReadableArticles(c);
     return c.json({
-        articles: Object.entries(articles).map(([topic, article]) => ({
-            topic: topic as ArticleId,
+        articles: Object.entries(own).flatMap(([topic, article]) =>
+            article
+                ? [{ topic: topic as ArticleId, ...summarizeArticle(article) }]
+                : []
+        ),
+        mine: mine?.map(({ id, team, canDelete, article }) => ({
+            id,
+            team,
+            canDelete,
             ...summarizeArticle(article)
         }))
     } satisfies ArticlesOut);
 });
 
+asterArticleRoutes.post(
+    "/articles",
+    requireViewerMiddleware,
+    articleLimit,
+    validate("json", newArticleIn),
+    async (c) => {
+        const { id } = await addArticle(c, c.req.valid("json"), "team");
+        return c.json({ id } satisfies NewArticleOut);
+    }
+);
+
 asterArticleRoutes.get(
     "/articles/search",
     validate("query", z.object({ q: z.string().max(200) })),
     async (c) => {
-        const articles = await listLiveArticles(getDb(c.env.DB));
+        const { all } = await listReadableArticles(c);
         const { q } = c.req.valid("query");
         return c.json({
-            hits: searchArticles(articles, q)
+            hits: searchArticles(all, q)
         } satisfies ArticleHitsOut);
     }
 );
 
 asterArticleRoutes.get("/articles/:topic", async (c) => {
-    const article = await getLiveArticle(getDb(c.env.DB), topicOf(c));
+    const { topic } = await requireArticle(c, topicOf(c));
+    const article = await getLiveArticle(getDb(c.env.DB), topic);
     if (!article) throw noArticleError();
     return c.json(article);
 });
 
+/** One of a team's own. Aster's own change by a comment or a file in the repository. */
+async function requireTeamArticle(c: AppContext): Promise<ArticleAccess> {
+    const access = await requireArticle(c, topicOf(c));
+    if (access.teamId === undefined) {
+        throw forbiddenError("Only a team's own article can be changed here.");
+    }
+    return access;
+}
+
+asterArticleRoutes.put(
+    "/articles/:topic",
+    requireViewerMiddleware,
+    articleLimit,
+    validate("json", replaceArticleIn),
+    async (c) => {
+        const access = await requireTeamArticle(c);
+        return c.json(
+            await changeArticle(
+                c,
+                access,
+                { ...c.req.valid("json"), note: "Updated from a file" },
+                "team"
+            )
+        );
+    }
+);
+
+asterArticleRoutes.delete(
+    "/articles/:topic",
+    requireViewerMiddleware,
+    async (c) => {
+        const { topic, canDelete } = await requireTeamArticle(c);
+        if (!canDelete) {
+            throw forbiddenError(
+                "Only whoever added it and your team's admins can delete this article."
+            );
+        }
+        await deleteTeamArticle(getDb(c.env.DB), topic);
+        await runInBackground(c, "clean up a deleted article", async () => {
+            await pushDesignChanged(c.env, topic);
+            await deletePictures(c.env.BLOB, topic);
+        });
+        return c.body(null, HttpStatus.NO_CONTENT);
+    }
+);
+
 asterArticleRoutes.get(
     "/articles/:topic/changes",
     requireViewerMiddleware,
-    requireAdminMiddleware,
-    async (c) =>
-        c.json({
-            changes: await listArticleChanges(getDb(c.env.DB), topicOf(c))
-        } satisfies ArticleChangesOut)
+    async (c) => {
+        const { topic } = await requireChangeableArticle(c, topicOf(c));
+        return c.json({
+            changes: await listArticleChanges(getDb(c.env.DB), topic)
+        } satisfies ArticleChangesOut);
+    }
 );
 
 asterArticleRoutes.get(
     "/articles/:topic/changes/:number",
     requireViewerMiddleware,
-    requireAdminMiddleware,
     async (c) => {
+        const { topic } = await requireChangeableArticle(c, topicOf(c));
         const number = Number(getRequiredParam(c, "number"));
-        return c.json(
-            await getArticleChange(getDb(c.env.DB), topicOf(c), number)
-        );
+        return c.json(await getArticleChange(getDb(c.env.DB), topic, number));
     }
 );
 
 asterArticleRoutes.post(
     "/articles/:topic/undo",
     requireViewerMiddleware,
-    requireAdminMiddleware,
     validate("json", undoIn),
     async (c) => {
-        const topic = topicOf(c);
+        const access = await requireChangeableArticle(c, topicOf(c));
         const { number } = c.req.valid("json");
         const { before } = await getArticleChange(
             getDb(c.env.DB),
-            topic,
+            access.topic,
             number
         );
         return c.json(
             await changeArticle(
                 c,
-                topic,
+                access,
                 {
                     // Only the newest can be undone, or it'd undo those after it too
                     base: number,

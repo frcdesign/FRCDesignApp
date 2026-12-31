@@ -196,7 +196,10 @@ function InArticles(props: InArticlesProps): ReactNode {
 /** A robot's own article, then the sections of others that show it. */
 function useSectionsOn(id: string): InArticlesProps["sections"] {
     const { data } = useArticlesQuery();
-    const articles = data?.articles ?? [];
+    const articles = [
+        ...(data?.articles ?? []),
+        ...(data?.mine ?? []).map((each) => ({ ...each, topic: each.id }))
+    ];
     const own = articles.filter(({ topic }) => topic === id);
     const others = articles.filter(({ topic }) => topic !== id);
     const sections = others.flatMap(({ topic, title, shows }) =>

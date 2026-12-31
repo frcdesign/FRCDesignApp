@@ -11,14 +11,18 @@ import {
     toExampleSummary
 } from "./examples";
 import { listOpenProposals } from "./proposals";
+import { articlePath } from "../../../../skill/src/assembly/articles.ts";
 import { getOpenComments, listDesigns } from "./store";
+import { listTeamArticles } from "./team-articles";
 
 /** The robots an agent can work with, and what waits for it on each. */
 export async function getRobotSummaries(
     c: AppContext
 ): Promise<AgentRobotsOut> {
     const db = getDb(c.env.DB);
-    const { mine } = await listDesigns(db, await c.var.getUserId());
+    const userId = await c.var.getUserId();
+    const { mine } = await listDesigns(db, userId);
+    const teamArticles = await listTeamArticles(db, userId);
     const isAdmin = await canCommentOnExamples(c);
     const robots = isAdmin
         ? [...mine, ...(await getExamples(c)).map(toExampleSummary)]
@@ -28,7 +32,7 @@ export async function getRobotSummaries(
         robots.map(({ id }) => id)
     );
     const open = await getOpenComments(db, [
-        ...[...robots, ...proposals].map(({ id }) => id),
+        ...[...robots, ...proposals, ...teamArticles].map(({ id }) => id),
         ARTICLES_ID
     ]);
     const commented = (id: string, name: string): AgentProposal => ({
@@ -42,6 +46,10 @@ export async function getRobotSummaries(
         articles: isAdmin
             ? commented(ARTICLES_ID, "Aster's articles")
             : undefined,
+        teamArticles: teamArticles.map(({ id, article }) => ({
+            ...commented(id, article.title),
+            url: c.env.APP_URL + articlePath(id)
+        })),
         robots: robots.map(({ id, name, team, published }) => ({
             ...commented(id, name),
             team,

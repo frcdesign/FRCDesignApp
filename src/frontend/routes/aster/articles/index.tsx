@@ -7,17 +7,16 @@ import {
     Stack,
     Title
 } from "@mantine/core";
-import { LightbulbIcon } from "@phosphor-icons/react";
+import { LightbulbIcon, PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { ArticleSummary } from "../../../features/aster/components/article-page";
 import { ArticleSearch } from "../../../features/aster/components/article-nav";
-import {
-    groupArticles,
-    groupName
-} from "../../../features/aster/article-groups";
+import { openNewArticle } from "../../../features/aster/open-modals";
 import { PROVEN_URL } from "../../../features/aster/navigation";
-import { useArticlesQuery } from "../../../features/aster/queries";
+import { useArticleGroups } from "../../../features/aster/use-article-groups";
+import { useNeedsIdentity } from "../../../features/auth/access-level";
+import { useTeamContextQuery } from "../../../features/teams/queries";
 import { useHasRoom } from "../../../lib/layout";
 import { m } from "../../../paraglide/messages";
 
@@ -26,46 +25,57 @@ export const Route = createFileRoute("/aster/articles/")({
 });
 
 function ArticleList(): ReactNode {
-    const { data } = useArticlesQuery();
+    const needsSignIn = useNeedsIdentity();
+    const teamsQuery = useTeamContextQuery();
     // Beside it, otherwise
     const hasRoom = useHasRoom(1000);
-    const groups = groupArticles(data?.articles ?? []).map(
-        ({ group, articles }) => (
-            <Stack key={group} gap="sm">
-                <Title order={3}>{groupName(group)}</Title>
-                <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                    {articles.map(({ topic, ...article }) => (
-                        <Card
-                            key={topic}
-                            renderRoot={(others) => (
-                                <Link
-                                    to="/aster/articles/$topic"
-                                    params={{ topic }}
-                                    {...others}
-                                />
-                            )}
-                        >
-                            <ArticleSummary topic={topic} article={article} />
-                        </Card>
-                    ))}
-                </SimpleGrid>
-            </Stack>
-        )
-    );
+    const groups = useArticleGroups().map(({ name, articles }) => (
+        <Stack key={name} gap="sm">
+            <Title order={3}>{name}</Title>
+            <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                {articles.map(({ topic, ...article }) => (
+                    <Card
+                        key={topic}
+                        renderRoot={(others) => (
+                            <Link
+                                to="/aster/articles/$topic"
+                                params={{ topic }}
+                                {...others}
+                            />
+                        )}
+                    >
+                        <ArticleSummary topic={topic} article={article} />
+                    </Card>
+                ))}
+            </SimpleGrid>
+        </Stack>
+    ));
     return (
         <Container size="md" py="xl">
             <Stack gap="xl">
-                <Group justify="space-between">
+                <Group justify="space-between" wrap="wrap">
                     <Title order={2}>{m.asterArticles()}</Title>
-                    <Button
-                        variant="default"
-                        leftSection={<LightbulbIcon />}
-                        renderRoot={(others) => (
-                            <Link to={PROVEN_URL} {...others} />
+                    <Group gap="xs">
+                        {!needsSignIn && (
+                            <Button
+                                leftSection={<PlusIcon />}
+                                onClick={() =>
+                                    openNewArticle(teamsQuery.data?.teams ?? [])
+                                }
+                            >
+                                {m.asterArticleAdd()}
+                            </Button>
                         )}
-                    >
-                        {m.asterMethods()}
-                    </Button>
+                        <Button
+                            variant="default"
+                            leftSection={<LightbulbIcon />}
+                            renderRoot={(others) => (
+                                <Link to={PROVEN_URL} {...others} />
+                            )}
+                        >
+                            {m.asterMethods()}
+                        </Button>
+                    </Group>
                 </Group>
                 {hasRoom ? (
                     groups
