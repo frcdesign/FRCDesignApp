@@ -105,6 +105,8 @@
                         "Base/Right Hex Standoff",
                         "Outer Stage/Left Outer Tube",
                         "Outer Stage/Right Outer Tube",
+                        "Outer Stage/Left Side Plate",
+                        "Outer Stage/Right Side Plate",
                         "Outer Stage/Left Pivot Tube Plate",
                         "Outer Stage/Right Pivot Tube Plate",
                         "Outer Stage/Left Pivot Tube Plug",
@@ -189,6 +191,7 @@
                     },
                     "around": [
                         "Wrist Chain",
+                        "Inner Stage/Thin Spacer",
                         "Inner Stage/24t Sprocket",
                         "Inner Stage/Gear Shaft",
                         "Inner Stage/Gear Shaft 2",
