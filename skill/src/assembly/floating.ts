@@ -1,3 +1,4 @@
+import { isMockup } from "./category.ts";
 import type { Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import type { Assembly } from "./load.ts";
@@ -85,7 +86,11 @@ export function checkFloating(
     const isIn = (id: string, each: string) =>
         id === each || id.startsWith(`${each}/`);
     for (const group of floatingIn(worlds, runs)) {
-        const ids = group.map(({ part }) => part.id);
+        // A mockup still counts as what holds a real part
+        const ids = group
+            .filter(({ part }) => !isMockup(part))
+            .map(({ part }) => part.id);
+        if (!ids.length) continue;
         if (ids.some((id) => told.some((each) => isIn(id, each)))) continue;
         const [first, ...others] = ids;
         findings.push({

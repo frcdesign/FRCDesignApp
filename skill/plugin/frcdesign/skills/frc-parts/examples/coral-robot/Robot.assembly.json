@@ -1,0 +1,105 @@
+{
+    "format": 1,
+    "name": "Robot",
+    "units": "in",
+    "kind": "robot",
+    "limits": {
+        "frame": [
+            "Drivetrain/Front Rail",
+            "Drivetrain/Back Rail",
+            "Drivetrain/Left Rail",
+            "Drivetrain/Right Rail",
+            "Drivetrain/Front Left Module",
+            "Drivetrain/Front Right Module",
+            "Drivetrain/Back Left Module",
+            "Drivetrain/Back Right Module"
+        ],
+        "perimeter": 120,
+        "startHeight": 42,
+        "reach": 18,
+        "massLb": 115
+    },
+    "parts": {
+        "Drivetrain": {
+            "assembly": "Drivetrain.assembly.json"
+        },
+        "Bumpers": {
+            "assembly": "Bumpers.assembly.json",
+            "at": [0, 0, 2]
+        },
+        "Elevator": {
+            "assembly": "Elevator.assembly.json"
+        },
+        "Outtake": {
+            "assembly": "Outtake.assembly.json",
+            "on": "Elevator/Carriage/Mount Plate.zero"
+        },
+        "Funnel": {
+            "assembly": "Funnel.assembly.json"
+        },
+        "Reef": {
+            "assembly": "../robot/Reef.assembly.json",
+            "at": [6.5, -16.75, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Coral Station": {
+            "assembly": "Coral Station.assembly.json",
+            "at": [0, 16.75, 0]
+        }
+    },
+    "poses": {
+        "start": {
+            "Reef": false,
+            "Coral Station": false,
+            "Outtake/Coral": false
+        },
+        "Loading": {
+            "Funnel/Flap": -60,
+            "Outtake/Coral": -21,
+            "Reef": false
+        },
+        "Passing Through": {
+            "Funnel/Flap": -60,
+            "Outtake/Coral": -9,
+            "Reef": false
+        },
+        "Loaded": {
+            "Funnel/Flap": -60,
+            "Reef": false,
+            "Coral Station": false
+        },
+        "Score L2": {
+            "Funnel/Flap": -60,
+            "Elevator/Second Stage": 5.975,
+            "Coral Station": false
+        },
+        "Score L3": {
+            "Funnel/Flap": -60,
+            "Elevator/Second Stage": 13.85,
+            "Coral Station": false
+        },
+        "Score L4": {
+            "Funnel/Flap": -60,
+            "Elevator/Second Stage": 26.786,
+            "Outtake/Coral": 4.614,
+            "Coral Station": false
+        }
+    },
+    "accept": [
+        {
+            "check": "balance",
+            "parts": [],
+            "why": "It only goes up this far with its bumpers against the reef",
+            "state": "4f53cda1"
+        }
+    ],
+    "wires": [
+        ["Drivetrain/SystemCore", "Elevator/Robot Signal Light"],
+        ["Drivetrain/Power Distribution Hub", "Elevator/Base Stage/Left Motor"],
+        [
+            "Drivetrain/Power Distribution Hub",
+            "Elevator/Base Stage/Right Motor"
+        ],
+        ["Drivetrain/Power Distribution Hub", "Outtake/Outtake Motor"]
+    ]
+}

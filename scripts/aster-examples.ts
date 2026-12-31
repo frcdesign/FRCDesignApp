@@ -35,6 +35,11 @@ const EXAMPLES = [
         id: "thrifty-elevator",
         name: "Thrifty Bot elevator",
         file: "skill/plugin/frcdesign/skills/frc-parts/examples/elevator/Elevator.assembly.json"
+    },
+    {
+        id: "coral-robot",
+        name: "Simple coral robot",
+        file: "skill/plugin/frcdesign/skills/frc-parts/examples/coral-robot/Robot.assembly.json"
     }
 ];
 

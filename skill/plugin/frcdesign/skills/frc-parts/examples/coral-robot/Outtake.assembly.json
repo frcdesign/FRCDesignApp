@@ -1,0 +1,317 @@
+{
+    "format": 1,
+    "name": "Outtake",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Left Post": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "length": 25.65,
+            "material": "aluminum",
+            "at": [-3.5, -4.375, 3.85],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Post": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 2],
+            "wall": 0.0625,
+            "length": 25.65,
+            "material": "aluminum",
+            "at": [3.5, -4.375, 3.85],
+            "xAxis": [0.0, 0.0, 1.0],
+            "zAxis": [0, 1, 0]
+        },
+        "Post Crossbar": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 6.0,
+            "material": "aluminum",
+            "at": [-3, -4.375, 17.5],
+            "xAxis": [1.0, 0.0, 0.0],
+            "zAxis": [0, 0, 1]
+        },
+        "Left Side Plate": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [-3.0, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "upperback": {
+                    "at": [[-8.1059, 29.0739]],
+                    "diameter": 0.6
+                },
+                "upperfront": {
+                    "at": [[-12.4361, 26.5739]],
+                    "diameter": 0.6
+                },
+                "lowerback": {
+                    "at": [[-5.832, 23.1352]],
+                    "diameter": 0.6
+                },
+                "lowerfront": {
+                    "at": [[-10.5951, 20.3852]],
+                    "diameter": 0.6
+                },
+                "posts": {
+                    "at": [
+                        [-4.0, 29],
+                        [-4.0, 20],
+                        [-4.875, 20]
+                    ],
+                    "diameter": 0.201
+                },
+                "motor": {
+                    "at": [[-7.2634, 19.8146]],
+                    "diameter": 0.75
+                }
+            },
+            "outline": {
+                "wall": 0.6
+            }
+        },
+        "Right Side Plate": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "at": [2.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "holes": {
+                "upperback": {
+                    "at": [[-8.1059, 29.0739]],
+                    "diameter": 0.6
+                },
+                "upperfront": {
+                    "at": [[-12.4361, 26.5739]],
+                    "diameter": 0.6
+                },
+                "lowerback": {
+                    "at": [[-5.832, 23.1352]],
+                    "diameter": 0.6
+                },
+                "lowerfront": {
+                    "at": [[-10.5951, 20.3852]],
+                    "diameter": 0.6
+                },
+                "posts": {
+                    "at": [
+                        [-4.0, 29],
+                        [-4.0, 20],
+                        [-4.875, 20]
+                    ],
+                    "diameter": 0.201
+                },
+                "motor": {
+                    "at": [[-7.2634, 19.8146]],
+                    "diameter": 0.75
+                }
+            },
+            "outline": {
+                "wall": 0.6
+            }
+        },
+        "Upper Back Shaft": {
+            "shape": "cylinder",
+            "diameter": 0.5,
+            "length": 6.0,
+            "material": "aluminum",
+            "massLb": 0.12,
+            "at": [-3, -8.1059, 29.0739],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Upper Back Left Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Upper Back Shaft"],
+            "on": "Upper Back Shaft.start",
+            "at": [0, 0, -2.275]
+        },
+        "Upper Back Right Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Upper Back Shaft"],
+            "on": "Upper Back Shaft.start",
+            "at": [0, 0, -4.475]
+        },
+        "Upper Front Shaft": {
+            "shape": "cylinder",
+            "diameter": 0.5,
+            "length": 6.0,
+            "material": "aluminum",
+            "massLb": 0.12,
+            "at": [-3, -12.4361, 26.5739],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Upper Front Left Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Upper Front Shaft"],
+            "on": "Upper Front Shaft.start",
+            "at": [0, 0, -2.275]
+        },
+        "Upper Front Right Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Upper Front Shaft"],
+            "on": "Upper Front Shaft.start",
+            "at": [0, 0, -4.475]
+        },
+        "Lower Back Shaft": {
+            "shape": "cylinder",
+            "diameter": 0.5,
+            "length": 6.0,
+            "material": "aluminum",
+            "massLb": 0.12,
+            "at": [-3, -5.832, 23.1352],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Lower Back Left Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Lower Back Shaft"],
+            "on": "Lower Back Shaft.start",
+            "at": [0, 0, -2.275]
+        },
+        "Lower Back Right Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Lower Back Shaft"],
+            "on": "Lower Back Shaft.start",
+            "at": [0, 0, -4.475]
+        },
+        "Lower Front Shaft": {
+            "shape": "cylinder",
+            "diameter": 0.5,
+            "length": 6.0,
+            "material": "aluminum",
+            "massLb": 0.12,
+            "at": [-3, -10.5951, 20.3852],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Lower Front Left Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Lower Front Shaft"],
+            "on": "Lower Front Shaft.start",
+            "at": [0, 0, -2.275]
+        },
+        "Lower Front Right Wheel": {
+            "shape": "shaft",
+            "mockup": true,
+            "profile": "round",
+            "across": 2,
+            "bore": 0.51,
+            "length": 0.75,
+            "material": "rubber",
+            "color": "#3d7a4a",
+            "fixedTo": ["Lower Front Shaft"],
+            "on": "Lower Front Shaft.start",
+            "at": [0, 0, -4.475]
+        },
+        "Outtake Motor": {
+            "part": "blockMotors/blockMotor",
+            "fixedTo": ["Left Side Plate"],
+            "choices": {
+                "motor": "KRAKEN_X44",
+                "powerpoleBoard": "true",
+                "spacer": "false",
+                "hasPinion": "true",
+                "pinionOffset": "0 in",
+                "pinionTeeth": "12",
+                "pinionLength": "0.75 in"
+            },
+            "at": [-2.75, -7.2634, 19.8146],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Lead In": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.125,
+            "material": "polycarbonate",
+            "at": [0, -5.4375, 24.2463],
+            "zAxis": [0, -0.5, 0.866],
+            "xAxis": [1, 0, 0],
+            "outline": [
+                [-2.75, 0],
+                [2.75, 0],
+                [2.75, 2.367],
+                [-2.75, 2.367]
+            ]
+        },
+        "Coral": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "gamePiece": true,
+            "at": [0, -4.425, 27.5733],
+            "zAxis": [0, -0.866, -0.5],
+            "xAxis": [1, 0, 0],
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "range": [-25, 8]
+            }
+        }
+    }
+}

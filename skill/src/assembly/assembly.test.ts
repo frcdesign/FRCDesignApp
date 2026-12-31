@@ -1466,6 +1466,17 @@ it("finds parts that touch nothing else, though they're fixed to something", () 
     expect(
         touching({ Post: post([0, 0, 3]), Cap: post([0, 0, 3.25]) })
     ).toEqual(["Cap and 1 more touch nothing else."]);
+    // A mockup can hold a part, and isn't told of itself
+    const block = { ...post([0, 0, 2]), mockup: true };
+    expect(touching({ Post: post([0, 0, 3]), Block: block })).toEqual([
+        "Post touches nothing."
+    ]);
+    expect(
+        touching({
+            Top: { ...JOINT.Top, mockup: true },
+            Post: post([0, 0, 0.5])
+        })
+    ).toEqual([]);
 });
 
 it("finds an assembly that nothing holds, unless it's fixed to something", () => {
