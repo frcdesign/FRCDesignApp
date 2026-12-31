@@ -1,0 +1,107 @@
+{
+    "format": 1,
+    "name": "Ways to do it",
+    "units": "in",
+    "parts": {
+        "Riveted Joint": {
+            "assembly": "Riveted Joint.assembly.json",
+            "at": [0, 0, 0]
+        },
+        "Bolted Joint": {
+            "assembly": "Bolted Joint.assembly.json",
+            "at": [12, 0, 0]
+        },
+        "Bolted Between Plates": {
+            "assembly": "Bolted Between Plates.assembly.json",
+            "at": [24, 0, 0]
+        },
+        "Rivet Nut Joint": {
+            "assembly": "Rivet Nut Joint.assembly.json",
+            "at": [36, 0, 0]
+        },
+        "Tapped Joint": {
+            "assembly": "Tapped Joint.assembly.json",
+            "at": [48, 0, 0]
+        },
+        "Clamped On One Wall": {
+            "assembly": "Clamped On One Wall.assembly.json",
+            "at": [0, 12, 0]
+        },
+        "Plugged Tube": {
+            "assembly": "Plugged Tube.assembly.json",
+            "at": [12, 12, 0]
+        },
+        "Tube Sizes": {
+            "assembly": "Tube Sizes.assembly.json",
+            "at": [24, 12, 0]
+        },
+        "Screws In Prints": {
+            "assembly": "Screws In Prints.assembly.json",
+            "at": [36, 12, 0]
+        },
+        "Print On Bearings": {
+            "assembly": "Print On Bearings.assembly.json",
+            "at": [48, 12, 0]
+        },
+        "Slotted Mount": {
+            "assembly": "Slotted Mount.assembly.json",
+            "at": [0, 24, 0]
+        },
+        "Row Of Holes": {
+            "assembly": "Row Of Holes.assembly.json",
+            "at": [12, 24, 0]
+        },
+        "Many Spacers": {
+            "assembly": "Many Spacers.assembly.json",
+            "at": [24, 24, 0]
+        },
+        "One Long Spacer": {
+            "assembly": "One Long Spacer.assembly.json",
+            "at": [36, 24, 0]
+        },
+        "Same Both Ways": {
+            "assembly": "Same Both Ways.assembly.json",
+            "at": [48, 24, 0]
+        },
+        "Fits One Way": {
+            "assembly": "Fits One Way.assembly.json",
+            "at": [0, 36, 0]
+        },
+        "Print On A Hub": {
+            "assembly": "Print On A Hub.assembly.json",
+            "at": [12, 36, 0]
+        },
+        "Soft Wheel": {
+            "assembly": "Soft Wheel.assembly.json",
+            "at": [24, 36, 0]
+        },
+        "Firm Wheel": {
+            "assembly": "Firm Wheel.assembly.json",
+            "at": [36, 36, 0]
+        },
+        "Small Wheel": {
+            "assembly": "Small Wheel.assembly.json",
+            "at": [48, 36, 0]
+        },
+        "Solid Wheel": {
+            "assembly": "Solid Wheel.assembly.json",
+            "at": [0, 48, 0]
+        },
+        "MAXSpline Wheel": {
+            "assembly": "MAXSpline Wheel.assembly.json",
+            "at": [12, 48, 0]
+        },
+        "Prepunched Tube": {
+            "assembly": "Prepunched Tube.assembly.json",
+            "at": [24, 48, 0]
+        },
+        "Tube With A Bearing": {
+            "assembly": "Tube With A Bearing.assembly.json",
+            "at": [36, 48, 0]
+        },
+        "Drill Guide": {
+            "assembly": "Drill Guide.assembly.json",
+            "at": [48, 48, 0]
+        }
+    }
+}

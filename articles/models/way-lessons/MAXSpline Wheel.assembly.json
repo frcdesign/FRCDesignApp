@@ -1,0 +1,18 @@
+{
+    "format": 1,
+    "name": "MAXSpline Wheel",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "REV",
+                "wheelType": "FLEX",
+                "bore": "MAX_SPLINE",
+                "size": "D4_W1",
+                "durometer": "A40"
+            }
+        }
+    }
+}

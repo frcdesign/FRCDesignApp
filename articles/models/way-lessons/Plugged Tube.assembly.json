@@ -1,0 +1,21 @@
+{
+    "format": 1,
+    "name": "Plugged Tube",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "size": [2, 1],
+            "wall": 0.125,
+            "length": 4,
+            "material": "aluminum"
+        },
+        "Tube Plug": {
+            "partNumber": "WCP-2067",
+            "at": [4, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        }
+    }
+}

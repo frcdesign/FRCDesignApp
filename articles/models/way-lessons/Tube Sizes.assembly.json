@@ -1,0 +1,42 @@
+{
+    "format": 1,
+    "name": "Tube Sizes",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Thin Tube": {
+            "shape": "tube",
+            "size": [1, 2],
+            "wall": 0.0625,
+            "length": 4,
+            "material": "aluminum",
+            "at": [0, 0, 1.0]
+        },
+        "Thick Tube": {
+            "shape": "tube",
+            "size": [1, 2],
+            "wall": 0.125,
+            "length": 4,
+            "material": "aluminum",
+            "at": [0, 2, 1.0]
+        },
+        "Small Tube": {
+            "shape": "tube",
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 4,
+            "material": "aluminum",
+            "at": [0, 4, 0.5]
+        },
+        "Round Tube": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1,
+            "bore": 0.875,
+            "length": 4,
+            "at": [0, 6, 0.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        }
+    }
+}

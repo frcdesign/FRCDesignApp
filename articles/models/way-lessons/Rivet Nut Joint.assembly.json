@@ -1,0 +1,67 @@
+{
+    "format": 1,
+    "name": "Rivet Nut Joint",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Tube": {
+            "shape": "tube",
+            "size": [2, 1],
+            "wall": 0.0625,
+            "length": 4,
+            "material": "aluminum",
+            "holes": {
+                "joint": {
+                    "face": "+z",
+                    "at": [
+                        [1, -0.5],
+                        [1, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.296,
+                    "through": false
+                }
+            }
+        },
+        "Rivet Nuts": {
+            "partNumber": "WCP-0305",
+            "on": "Tube.joint"
+        },
+        "Bracket": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "at": [0, 0, 0.53],
+            "outline": [
+                [0, -1],
+                [4, -1],
+                [4, 1],
+                [0, 1]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [1, -0.5],
+                        [1, 0.5],
+                        [3, -0.5],
+                        [3, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Bracket.bolts"
+        }
+    }
+}

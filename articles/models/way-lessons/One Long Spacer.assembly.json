@@ -1,0 +1,57 @@
+{
+    "format": 1,
+    "name": "One Long Spacer",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Shaft": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 4.4,
+            "at": [0, 0, -0.7]
+        },
+        "Bottom Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, -0.3125],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                }
+            }
+        },
+        "Top Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, 3.0625],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                }
+            }
+        },
+        "Long Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 2.99,
+            "at": [0, 0, 0]
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Bottom Plate.bearing", "Top Plate.bearing.back"]
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "format": 1,
+    "name": "Small Wheel",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Wheel": {
+            "part": "wheels/wheel",
+            "choices": {
+                "vendor": "AM",
+                "wheelType": "FLEX",
+                "bore": "HEX_1_2",
+                "size": "D2_W0_5",
+                "durometer": "A35"
+            }
+        }
+    }
+}

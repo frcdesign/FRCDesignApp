@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Pivot hubs",
     "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs, blocks and collars that hold them.",
     "sections": [
@@ -42,12 +42,53 @@
                 {
                     "title": "MAXSpline",
                     "goodFor": "Buying nearly everything. REV sells bearings, clamps, blocks, spacers, sprockets and gears for the shape, and MAXSpline runs in common 35 mm bearings",
-                    "costs": "The shape is hard to cut into your own parts, and fits can be tight to put together"
+                    "costs": "The shape is hard to cut into your own parts, and fits can be tight to put together",
+                    "examples": [
+                        {
+                            "title": "An arm on MAXSpline",
+                            "text": "Clamps hold the shaft still, and the arm turns on bearings.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "MAXSpline Pivot.assembly.json",
+                                "parts": ["Shaft"]
+                            },
+                            "around": [
+                                "Left Clamp",
+                                "Right Clamp",
+                                "Left Bearing",
+                                "Right Bearing",
+                                "Left Upright",
+                                "Right Upright",
+                                "Arm"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "HXL",
                     "goodFor": "A shaft that turns the arm. A plain hex, 1-1/8 in across, so your own plates can have the hole, and WCP sells gears, sprockets, hubs and collars",
-                    "costs": "Newer, so there are fewer parts, and fewer teams to ask. Needs a 1-1/4 in bearing, and WCP's own was still listed as coming soon in December 2026"
+                    "costs": "Newer, so there are fewer parts, and fewer teams to ask. Needs a 1-1/4 in bearing, and WCP's own was still listed as coming soon in December 2026",
+                    "examples": [
+                        {
+                            "title": "HXL that turns an arm",
+                            "text": "The sprocket and both hubs have the shaft's hex cut right into them.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven HXL Arm.assembly.json",
+                                "parts": ["Shaft"]
+                            },
+                            "around": [
+                                "Left Arm Hub",
+                                "Right Arm Hub",
+                                "Sprocket Clamp",
+                                "Arm Sprocket",
+                                "Sprocket Screws",
+                                "Left Collar",
+                                "Right Collar"
+                            ],
+                            "faint": ["Left Arm Tube", "Right Arm Tube"]
+                        }
+                    ]
                 }
             ]
         },
@@ -261,17 +302,77 @@
                 {
                     "title": "Bushings",
                     "goodFor": "Slow, heavy arms, and little room",
-                    "costs": "More drag than a ball bearing. They need a smooth round shaft, not a spline or a hex"
+                    "costs": "More drag than a ball bearing. They need a smooth round shaft, not a spline or a hex",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: bronze on the arm's pivot",
+                            "text": "A short, smooth axle on each side turns in bronze bushings.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Base/Pivot Bushing",
+                                    "Base/Pivot Bushing 2",
+                                    "Base/Pivot Bushing 3",
+                                    "Base/Pivot Bushing 4"
+                                ]
+                            },
+                            "around": [
+                                "Outer Stage/Left Pivot Axle",
+                                "Outer Stage/Right Pivot Axle",
+                                "Base/Left Pivot Block",
+                                "Base/Right Pivot Block",
+                                "Outer Stage/Left 54t Sprocket",
+                                "Outer Stage/Right 54t Sprocket"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A hub made for a tube",
                     "goodFor": "A shaft that turns. WCP's has an HXL hole, and goes into the end of a 2x1 tube",
-                    "costs": "The arm has to use that tube, with 1/8 in walls"
+                    "costs": "The arm has to use that tube, with 1/8 in walls",
+                    "examples": [
+                        {
+                            "title": "A hub in the end of each tube",
+                            "text": "Screws through the tube's walls hold the hub in.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven HXL Arm.assembly.json",
+                                "parts": ["Left Arm Hub", "Right Arm Hub"]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Left Hub Outer Screws",
+                                "Left Hub Inner Screws",
+                                "Right Hub Outer Screws",
+                                "Right Hub Inner Screws"
+                            ],
+                            "faint": ["Left Arm Tube", "Right Arm Tube"]
+                        }
+                    ]
                 },
                 {
                     "title": "A clamp collar, screwed to the arm's plate",
                     "goodFor": "A shaft that turns, with no play",
-                    "costs": "A split part with more screws to check"
+                    "costs": "A split part with more screws to check",
+                    "examples": [
+                        {
+                            "title": "A clamp that turns with the shaft",
+                            "text": "Here the clamp holds a sprocket. An arm's plate bolts on the same way.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven HXL Arm.assembly.json",
+                                "parts": ["Sprocket Clamp"]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Arm Sprocket",
+                                "Sprocket Screws"
+                            ],
+                            "from": [-1, -1, 0.6]
+                        }
+                    ]
                 }
             ],
             "alerts": [

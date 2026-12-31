@@ -342,8 +342,12 @@ it("has what each article points to, and an article for each check that names on
         const gone = shown.flatMap(
             ({ robot: id, file, parts = [], view, pose }) => {
                 const folder = OURS[id] ?? join(ROBOTS, id);
-                // A robot's own article can show all of it. Any other picks something out, or a pose
-                if (!parts.length && !view && !pose && topic !== id)
+                const isSmall =
+                    LESSON_IDS.includes(id) &&
+                    !!file &&
+                    existsSync(join(folder, file));
+                // A robot's own article can show all of it, and a small model has only what it's about. Any other picks something out, or a pose
+                if (!parts.length && !view && !pose && topic !== id && !isSmall)
                     return [id];
                 if (pose && !hasPose(folder, file ?? wholeOf(id), pose)) {
                     return [`${id} ${pose}`];

@@ -1,0 +1,41 @@
+{
+    "format": 1,
+    "name": "Print On Bearings",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Shaft": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 3,
+            "at": [0, 0, -1]
+        },
+        "Idler Pulley": {
+            "shape": "hub",
+            "material": "PETG",
+            "color": "#4dd188",
+            "layers": [
+                {
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.59,
+                    "teeth": 30,
+                    "flanges": "small"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.7
+            },
+            "seats": {
+                "across": 1.128,
+                "depth": 0.25
+            }
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Idler Pulley.start", "Idler Pulley.end"],
+            "flip": true
+        }
+    }
+}

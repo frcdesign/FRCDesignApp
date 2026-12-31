@@ -1,0 +1,196 @@
+{
+    "format": 1,
+    "name": "Screws In Prints",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Base": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "at": [0, 0, -0.125],
+            "outline": [
+                [-1, -0.9],
+                [7, -0.9],
+                [7, 0.9],
+                [-1, 0.9]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0, 0],
+                        [2, 0],
+                        [4, 0],
+                        [6, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Through Print": {
+            "shape": "plate",
+            "material": "PETG",
+            "thickness": 0.75,
+            "at": [0, 0, 0],
+            "outline": [
+                [-0.6, -0.5],
+                [0.6, -0.5],
+                [0.6, 0.5],
+                [-0.6, 0.5]
+            ],
+            "corner": 0.125,
+            "category": "print",
+            "color": "#4dd188",
+            "holes": {
+                "bolt": {
+                    "at": [0, 0],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Through Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_25"
+            },
+            "on": "Through Print.bolt"
+        },
+        "Through Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Base.bolts#1.back"
+        },
+        "Pocket Print": {
+            "shape": "plate",
+            "material": "PETG",
+            "thickness": 1,
+            "at": [2, 0.5, 0],
+            "outline": [
+                [-0.6, 0],
+                [0.6, 0],
+                [0.6, 0.75],
+                [-0.6, 0.75]
+            ],
+            "corner": 0.125,
+            "category": "print",
+            "color": "#4dd188",
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.195, 0.25],
+                        [0.195, 0.25],
+                        [0.195, 0.39],
+                        [-0.195, 0.39]
+                    ]
+                }
+            ],
+            "drilled": {
+                "bolt": {
+                    "at": [0, 0, 0.5],
+                    "zAxis": [0, -1, 0],
+                    "depth": 0.6,
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Pocket Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "SQUARE"
+            },
+            "at": [2, 0, 0.26]
+        },
+        "Pocket Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": "Base.bolts#2.back"
+        },
+        "Insert Print": {
+            "shape": "plate",
+            "material": "PETG",
+            "thickness": 0.75,
+            "at": [4, 0, 0],
+            "outline": [
+                [-0.6, -0.5],
+                [0.6, -0.5],
+                [0.6, 0.5],
+                [-0.6, 0.5]
+            ],
+            "corner": 0.125,
+            "category": "print",
+            "color": "#4dd188",
+            "holes": {
+                "insert": {
+                    "at": [0, 0],
+                    "diameter": 0.297
+                }
+            }
+        },
+        "Insert": {
+            "partNumber": "WCP-0297",
+            "on": "Insert Print.insert.back"
+        },
+        "Insert Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Base.bolts#3.back"
+        },
+        "Direct Print": {
+            "shape": "plate",
+            "material": "PETG",
+            "thickness": 0.75,
+            "at": [6, 0, 0],
+            "outline": [
+                [-0.6, -0.5],
+                [0.6, -0.5],
+                [0.6, 0.5],
+                [-0.6, 0.5]
+            ],
+            "corner": 0.125,
+            "category": "print",
+            "color": "#4dd188",
+            "holes": {
+                "screw": {
+                    "at": [0, 0],
+                    "diameter": 0.159
+                }
+            }
+        },
+        "Direct Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Base.bolts#4.back"
+        }
+    }
+}

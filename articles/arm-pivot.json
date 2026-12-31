@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Driving an arm",
     "intro": "An arm is a long lever, so a small force at the end is a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without anything bending, slipping or winding up.",
     "sections": [
@@ -133,7 +133,25 @@
                 {
                     "title": "HXL or another large tube",
                     "goodFor": "A long way across. HXL with 1/16 in walls is about 9 times as hard to twist as 1/2 in hex",
-                    "costs": "Bigger bearings and hubs, and bigger holes in the plates"
+                    "costs": "Bigger bearings and hubs, and bigger holes in the plates",
+                    "examples": [
+                        {
+                            "title": "One HXL shaft between two arms",
+                            "text": "The sprocket turns the shaft, and the shaft turns both arms.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven HXL Pivot.assembly.json",
+                                "parts": ["Turning Arm/Shaft"]
+                            },
+                            "around": [
+                                "Turning Arm",
+                                "Left Bearing",
+                                "Right Bearing",
+                                "Left Bearing Plate",
+                                "Right Bearing Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "A shorter way",
@@ -234,7 +252,30 @@
                 {
                     "title": "Add a spring or counterweight",
                     "goodFor": "Keeping the arm's speed, as the spring cancels most of the weight",
-                    "costs": "Room, which is often hard to find. A counterweight is also more for the arm to swing"
+                    "costs": "Room, which is often hard to find. A counterweight is also more for the arm to swing",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: gas springs on the climber",
+                            "text": "A gas spring on each of the climber's arms pushes the arm around its pivot.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Climber.assembly.json",
+                                "parts": [
+                                    "Base/Left Gas Spring Body",
+                                    "Base/Left Gas Spring Rod",
+                                    "Base/Right Gas Spring Body",
+                                    "Base/Right Gas Spring Rod"
+                                ]
+                            },
+                            "around": [
+                                "Base",
+                                "Left Arm/Gas Spring Mount",
+                                "Right Arm/Gas Spring Mount",
+                                "Left Arm/Outer Tube",
+                                "Right Arm/Outer Tube"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Make the arm's end lighter",
