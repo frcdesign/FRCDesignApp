@@ -2,9 +2,12 @@ import {
     ActionIcon,
     Box,
     Center,
+    Checkbox,
     ColorSwatch,
     Group,
     Loader,
+    type MantineTheme,
+    SegmentedControl,
     Stack,
     Text,
     Tooltip,
@@ -14,6 +17,7 @@ import { CornersOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useInViewport } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
+import { LESSON_IDS } from "../../../../../skill/src/assembly/articles.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import {
@@ -61,8 +65,6 @@ interface ExampleModelProps {
     around?: string[];
     /** What's drawn see-through. */
     faint?: string[];
-    /** How the rest of the assembly is drawn. */
-    rest?: RestShown;
     /** What its parts are for, drawn too unless it's hidden. */
     held?: string[];
     /** What of `held` isn't drawn. */
@@ -74,20 +76,78 @@ interface ExampleModelProps {
     moves?: string;
     /** Which side it's seen from. */
     from?: Vec3;
+    /** Picks what's held, beside how the rest is drawn. */
+    children?: ReactNode;
+}
+
+/** How an example is drawn, for whoever looks at it to change. */
+interface Look {
+    rest: RestShown;
+    isHighlighted: boolean;
 }
 
 /** What an article's example is about on the robot itself, to turn and to play. */
 export function ExampleModel(props: ExampleModelProps): ReactNode {
+    const { robot, parts, view, children } = props;
     const { ref, inViewport } = useInViewport<HTMLDivElement>();
-    // A browser draws only a few models at once
+    const isLesson = LESSON_IDS.includes(robot);
+    const [look, setLook] = useState<Look>({
+        rest: isLesson ? "hidden" : "ghost",
+        isHighlighted: true
+    });
+    const isPartOfIt = !!parts?.length || !!view;
     return (
-        <Box ref={ref} className={styles.model} bg={RENDER_BACKGROUND}>
-            {inViewport && <LoadedModel {...props} />}
+        <Box bg={RENDER_BACKGROUND}>
+            {/* A browser draws only a few models at once */}
+            <Box ref={ref} className={styles.model}>
+                {inViewport && <LoadedModel {...props} look={look} />}
+            </Box>
+            {(isPartOfIt || children) && (
+                <Group p="sm" wrap="wrap">
+                    {isPartOfIt && !isLesson && (
+                        <SegmentedControl
+                            value={look.rest}
+                            onChange={(rest) => setLook({ ...look, rest })}
+                            data={[
+                                {
+                                    value: "hidden",
+                                    label: m.asterArticleCloseUp()
+                                },
+                                {
+                                    value: "ghost",
+                                    label: m.asterArticleGhost()
+                                },
+                                {
+                                    value: "real",
+                                    label: m.asterArticleRealCad()
+                                }
+                            ]}
+                        />
+                    )}
+                    {isPartOfIt && (
+                        <Checkbox
+                            label={m.asterArticleHighlight()}
+                            checked={look.isHighlighted}
+                            onChange={({ currentTarget }) =>
+                                setLook({
+                                    ...look,
+                                    isHighlighted: currentTarget.checked
+                                })
+                            }
+                        />
+                    )}
+                    {children}
+                </Group>
+            )}
         </Box>
     );
 }
 
-function LoadedModel(props: ExampleModelProps): ReactNode {
+interface LoadedModelProps extends ExampleModelProps {
+    look: Look;
+}
+
+function LoadedModel(props: LoadedModelProps): ReactNode {
     const { robot, file } = props;
     const { data: document, isError } = useExampleDocumentQuery(robot, file);
     const sceneQuery = useSceneQuery(robot, undefined, document);
@@ -104,19 +164,19 @@ function LoadedModel(props: ExampleModelProps): ReactNode {
     );
 }
 
-interface ModelProps extends ExampleModelProps {
+interface ModelProps extends LoadedModelProps {
     scene: AssemblyScene;
 }
 
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, around: near, faint, view, pose, scene } = props;
-    const { held, heldHidden, rest = "hidden", from: side, moves } = props;
+    const { held, heldHidden, from: side, moves, look } = props;
+    const { rest, isHighlighted } = look;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
     const [isPlaying, setIsPlaying] = useState(true);
-    const focus = useMemo(() => {
-        const colorOf = (name: string) => colors[name][FILLED_SHADE];
+    const close = useMemo(() => {
         const example = {
             parts,
             around: near,
@@ -127,21 +187,12 @@ function Model(props: ModelProps): ReactNode {
             moves,
             from: side
         };
-        const close = focusOnExample(scene, example, colorOf);
-        return showRest(scene, close, rest, colorOf);
-    }, [
-        scene,
-        parts,
-        near,
-        faint,
-        held,
-        view,
-        pose,
-        moves,
-        side,
-        rest,
-        colors
-    ]);
+        return focusOnExample(scene, example, colorFrom(colors));
+    }, [scene, parts, near, faint, held, view, pose, moves, side, colors]);
+    const focus = useMemo(
+        () => showRest(scene, close, rest, isHighlighted, colorFrom(colors)),
+        [scene, close, rest, isHighlighted, colors]
+    );
     const { around, from, legend } = focus;
     const shown = useMemo(() => {
         if (!heldHidden?.length) return focus.shown;
@@ -216,6 +267,10 @@ function Model(props: ModelProps): ReactNode {
             )}
         </Stack>
     );
+}
+
+function colorFrom(colors: MantineTheme["colors"]): (name: string) => string {
+    return (name) => colors[name][FILLED_SHADE];
 }
 
 interface ZoomButtonsProps {

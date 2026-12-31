@@ -134,6 +134,8 @@ export function ArticleComments(props: ArticleCommentsProps): ReactNode {
             title={m.assemblyViewerComments()}
             // A tap that only puts the keyboard away would close it
             closeOnClickOutside={!draft}
+            // Dragging over words to select them would close it too
+            withSwipe={false}
             onClose={onClose}
         >
             {list}
@@ -180,7 +182,7 @@ function NewComment(props: NewCommentProps): ReactNode {
         }
     };
     return (
-        <Stack gap="sm" p="sm">
+        <Stack gap="sm" p="sm" className={styles.words}>
             <Text fw={FontWeight.SEMI_BOLD}>
                 {title
                     ? m.asterArticleAbout({ section: title })

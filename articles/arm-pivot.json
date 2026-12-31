@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Driving an arm",
     "intro": "An arm is a long lever, so a small force at the end is a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without anything bending, slipping or winding up.",
     "sections": [
@@ -187,30 +187,28 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: an arm that comes off with one bolt",
-                    "text": "The axle stays still, with a plug in each end, and one bolt holds it. They brought a complete spare arm, and could swap it in under 10 minutes.",
+                    "text": "The axle is a wide pipe that stays still. A plug goes in each end, and one bolt runs through it all. They brought a complete spare arm, and could swap it in under 10 minutes.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "2910 2025.assembly.json",
                         "parts": [
-                            "Pivot/Pivot Axle Screw",
+                            "Arm/Outer Stage/Pivot Axle",
                             "Pivot/Left Pivot Axle Plug",
                             "Pivot/Right Pivot Axle Plug",
+                            "Pivot/Pivot Axle Screw",
                             "Pivot/Pivot Axle Washer 1",
                             "Pivot/Pivot Axle Washer 2",
                             "Pivot/Locknut 9"
                         ]
                     },
-                    "around": [
-                        "Pivot/Left Inner Tower Plate",
-                        "Pivot/Right Inner Tower Plate",
-                        "Arm/Outer Stage/Pivot Sprocket"
-                    ],
+                    "around": ["Pivot/Left Inner Tower Plate"],
                     "faint": [
-                        "Arm/Outer Stage/Pivot Axle",
+                        "Pivot/Right Inner Tower Plate",
                         "Arm/Outer Stage/Outer Tube",
                         "Pivot/Left Outer Tower Plate",
                         "Pivot/Right Outer Tower Plate"
-                    ]
+                    ],
+                    "from": [1, -0.35, 0.3]
                 },
                 {
                     "title": "FRC 1778, 2025: a large tube to turn on",
@@ -422,31 +420,9 @@
                     ]
                 },
                 {
-                    "title": "A hard stop to start from",
-                    "goodFor": "Fewer parts",
-                    "costs": "Somebody has to set the arm before every match",
-                    "examples": [
-                        {
-                            "title": "FRC 2910, 2025: zeroed against hard stops",
-                            "text": "An encoder would have been hard to fit beside the still axle, and without encoders a spare arm needs nothing new in the code. Every joint is held against a stop before each match, and a button on the frame sets them all.",
-                            "model": {
-                                "robot": "2910-2025",
-                                "file": "2910 2025.assembly.json",
-                                "parts": [
-                                    "Drivetrain/Homing Button",
-                                    "Drivetrain/Button Mount",
-                                    "Drivetrain/Brake Switch 1",
-                                    "Drivetrain/Brake Switch 2"
-                                ]
-                            },
-                            "around": ["Drivetrain", "Pivot"],
-                            "held": {
-                                "name": "arm",
-                                "parts": ["Arm"]
-                            },
-                            "from": [-0.5, -1, 0.9]
-                        }
-                    ]
+                    "title": "Setting zero before each match",
+                    "goodFor": "Fewer parts, if the arm starts every match in the same place",
+                    "costs": "Somebody has to put the arm there and set zero every time, and if the chain or belt skips, the arm no longer knows where it is"
                 }
             ],
             "points": [

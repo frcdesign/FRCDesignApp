@@ -1,3 +1,10 @@
+/* The app lets nothing be selected, which a phone can take to hold for what's written here too */
+.words,
+.words * {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
 .panel {
     position: sticky;
     top: var(--mantine-spacing-md);

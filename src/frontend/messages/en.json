@@ -2160,6 +2160,7 @@
     "asterArticleThread": "Release thread",
     "asterArticleComments": "Comments ({count})",
     "asterArticleCommentHint": "Select some of the article to comment on it.",
+    "asterArticleHighlight": "Highlight",
     "asterArticleHoldHint": "Hold a sentence to comment on it.",
     "asterArticleRemove": "Delete",
     "asterArticleRemoveComment": "Delete this.",

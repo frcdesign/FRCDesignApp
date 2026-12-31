@@ -146,6 +146,8 @@ export interface Tint {
     color: string;
     /** Whether it's see-through, for what's in its place now to show. */
     isFaint: boolean;
+    /** How see-through it is, where many of them are in front of each other. */
+    opacity?: number;
     /** Whether it's a cord to follow: drawn thicker than it is, and through what's in front of it. */
     isTraced?: boolean;
 }
@@ -685,8 +687,10 @@ export class AssemblyStage {
         this.queue();
     }
 
-    private tintedAs({ color, isFaint, isTraced = false }: Tint) {
-        const key = `${color} ${isFaint} ${isTraced}`;
+    private tintedAs(tint: Tint) {
+        const { color, isFaint, isTraced = false } = tint;
+        const { opacity = isFaint ? 0.3 : 1 } = tint;
+        const key = `${color} ${isFaint} ${isTraced} ${opacity}`;
         const found = this.tinted.get(key);
         if (found) return found;
         const look = {
@@ -699,13 +703,16 @@ export class AssemblyStage {
         const made: [MeshStandardMaterial, LineBasicMaterial] = [
             new MeshStandardMaterial({
                 ...look,
-                opacity: isFaint ? 0.3 : 1,
+                opacity,
                 roughness: 0.5,
                 polygonOffset: true,
                 polygonOffsetFactor: 1,
                 polygonOffsetUnits: 1
             }),
-            new LineBasicMaterial({ ...look, opacity: isFaint ? 0.6 : 1 })
+            new LineBasicMaterial({
+                ...look,
+                opacity: Math.min(1, 2 * opacity)
+            })
         ];
         made[1].color.multiplyScalar(0.5);
         this.tinted.set(key, made);
