@@ -1,5 +1,6 @@
 /** What the frontend and the command share of past robots and their proven methods: a leaf, as `contract.ts` is. */
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
+import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import { type FirstTeam, Program } from "../teams/contract";
 
 /** FIRST's first. */
@@ -41,11 +42,13 @@ export function blueAllianceUrl(
 /** Where the app shows a robot, one of its assemblies, or some parts in it. */
 export function modelPath(
     robotId: string,
-    { file, parts }: Pick<ProvenMethod, "file" | "parts"> = {}
+    { file, parts, view }: Pick<ProvenMethod, "file" | "parts" | "view"> = {}
 ): string {
     const search = new URLSearchParams();
     if (file) search.set("assembly", file);
-    if (parts) search.set("parts", parts.join(","));
+    if (view) search.set("view", view);
+    // A view picks out its own
+    else if (parts) search.set("parts", parts.join(","));
     return `/aster/${robotId}${search.size ? `?${search.toString()}` : ""}`;
 }
 
@@ -79,6 +82,8 @@ export interface ProvenMethod extends Omit<MethodIn, "picture"> {
     picture?: string;
     /** What to point out in `file`: parts, or assemblies in it. */
     parts?: string[];
+    /** The view of `file` that shows it best, in place of `parts`. */
+    view?: ViewId;
     robot: {
         id: string;
         name: string;

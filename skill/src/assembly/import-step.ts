@@ -41,9 +41,9 @@ interface Imported {
     parts: number;
     /** How many of those are the library's own now. */
     fromLibrary: number;
-    /** Parts whose shape can't be read, which are boxes of their size. */
+    /** Parts whose shape can't be read, or isn't a solid, which are boxes of their size. */
     asBoxes: string[];
-    /** Parts with no solid in the file, which aren't there. */
+    /** Parts with neither a solid nor a surface in the file, which aren't there. */
     leftOut: string[];
 }
 
@@ -116,13 +116,14 @@ function readFile(path: string): { file: StepFile; roots: StepProduct[] } {
 /** The one assembly everything is in. A file of loose parts, or of only one, is given one. */
 function topOf(name: string, roots: readonly StepProduct[]): StepProduct {
     if (!roots.length) throw new PartsError(`${name} has no parts in it`);
-    if (roots.length === 1 && !roots[0].solids.length) {
+    if (roots.length === 1 && !hasShape(roots[0])) {
         return { ...roots[0], name: roots[0].name || name };
     }
     return {
         id: 0,
         name,
         solids: [],
+        surfaces: [],
         hasOther: false,
         children: roots.map((product) => ({ product, at: WORLD }))
     };
@@ -140,7 +141,8 @@ class Import {
         number,
         { path: string; parts: number; fromLibrary: number }
     >();
-    private readonly made = new Map<number, Made | undefined>();
+    private readonly made = new Map<number, Made[]>();
+    private readonly devices = new Map<number, Made | undefined>();
     private readonly taken = new Set<string>();
     private readonly recognizer: Recognizer;
 
@@ -190,11 +192,11 @@ class Import {
                 if (inner.parts) add(child.name, { assembly: file }, at);
                 continue;
             }
-            const made = this.part(child);
-            if (!made) continue;
-            counted.parts++;
-            if (made.isLibrary) counted.fromLibrary++;
-            add(child.name, made.entry, within(at, made.by));
+            for (const made of this.part(child)) {
+                counted.parts++;
+                if (made.isLibrary) counted.fromLibrary++;
+                add(child.name, made.entry, within(at, made.by));
+            }
         }
         const file: Omit<AssemblyFile, "parts"> & { parts: object } = {
             format: 1,
@@ -210,18 +212,34 @@ class Import {
         return counted;
     }
 
-    private part(product: StepProduct): Made | undefined {
-        const { id } = product;
-        if (!this.made.has(id)) this.made.set(id, this.makePart(product));
-        return this.made.get(id);
+    /** A part as it's written, which is several only where it's drawn as surfaces that are apart. */
+    private part(product: StepProduct): Made[] {
+        const known = this.made.get(product.id);
+        if (known) return known;
+        const made = this.makeParts(product);
+        this.made.set(product.id, made);
+        return made;
     }
 
-    private makePart(product: StepProduct): Made | undefined {
-        const { name, context, color } = product;
-        if (!product.solids.length) {
+    private makeParts(product: StepProduct): Made[] {
+        const { name, context, surfaces } = product;
+        if (!hasShape(product)) {
             if (!this.leftOut.includes(name)) this.leftOut.push(name);
-            return undefined;
+            return [];
         }
+        const whole = this.makePart(product);
+        if (whole.isLibrary || !surfaces.length) return [whole];
+        const mm = this.step.millimeters(context!);
+        const groups = this.step.apart(surfaces, mm);
+        return groups.length > 1 && groups.length <= MOST_PIECES
+            ? groups.map((each) =>
+                  this.makePart({ ...product, surfaces: each })
+              )
+            : [whole];
+    }
+
+    private makePart(product: StepProduct): Made {
+        const { name, context, color } = product;
         const text = this.fileOf(product);
         const solids = new Solids();
         let buy: Bought | undefined;
@@ -235,11 +253,13 @@ class Import {
                 (known ??= geometryOf(solids, handles, ROUGHLY));
             const own = this.recognizer.part(name, color, shape);
             if (own) return { ...own, isLibrary: true };
+            if (product.surfaces.length) throw new Error(`${name} isn't solid`);
             buy = boughtBelt(name, shape());
         } catch {
-            this.asBoxes.push(name);
+            if (!this.asBoxes.includes(name)) this.asBoxes.push(name);
             const mm = this.step.millimeters(context!);
-            return this.box(this.step.boxAround(product.solids, mm));
+            const drawn = [...product.solids, ...product.surfaces];
+            return this.box(this.step.boxAround(drawn, mm));
         } finally {
             solids.dispose();
         }
@@ -252,13 +272,13 @@ class Import {
     /** An assembly that's one thing to buy, such as a motor with everything in it. */
     private device(product: StepProduct): Made | undefined {
         const { id, name } = product;
-        if (!this.made.has(id)) {
+        if (!this.devices.has(id)) {
             const own = this.recognizer.device(name, () =>
                 this.shapeOf(product)
             );
-            this.made.set(id, own && { ...own, isLibrary: true });
+            this.devices.set(id, own && { ...own, isLibrary: true });
         }
-        return this.made.get(id);
+        return this.devices.get(id);
     }
 
     /** Everything in an assembly, roughly, unless it's too much to be one thing. */
@@ -284,14 +304,18 @@ class Import {
     }
 
     /** The part by itself, as a file any CAD program can open. */
-    private fileOf({ name, solids, context }: StepProduct): string {
+    private fileOf({ name, solids, surfaces, context }: StepProduct): string {
         const writer = new StepWriter(name);
-        const now = writer.copy(this.step, [...solids, context!]);
-        writer.product(
-            name,
-            solids.map((solid) => now.get(solid)!),
-            { context: now.get(context!) }
-        );
+        const faces = this.step.facesOf(surfaces);
+        const now = writer.copy(this.step, [...solids, ...faces, context!]);
+        const made = solids.map((solid) => now.get(solid)!);
+        if (faces.length) {
+            // Not closed, but brepkit only reads solids, and its triangles are enough to recognize it by
+            const all = faces.map((face) => `#${now.get(face)}`).join(",");
+            const shell = writer.add(`CLOSED_SHELL('',(${all}))`);
+            made.push(writer.add(`MANIFOLD_SOLID_BREP('',#${shell})`));
+        }
+        writer.product(name, made, { context: now.get(context!) });
         return writer.toString();
     }
 
@@ -327,6 +351,9 @@ class Import {
     }
 }
 
+const hasShape = ({ solids, surfaces }: StepProduct) =>
+    solids.length > 0 || surfaces.length > 0;
+
 /** Whether brepkit can draw a solid, found roughly since a robot has hundreds. */
 function isDrawable(solids: Solids, handle: number): boolean {
     const faces = [...solids.mesh(handle, 1e-3, 1).values()];
@@ -339,7 +366,7 @@ function leavesOf(product: StepProduct, at = WORLD): StepPlacement[] {
         const inner = within(at, child.at);
         return child.product.children.length
             ? leavesOf(child.product, inner)
-            : child.product.solids.length
+            : hasShape(child.product)
               ? [{ product: child.product, at: inner }]
               : [];
     });

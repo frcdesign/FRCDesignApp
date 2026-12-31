@@ -1,0 +1,355 @@
+{
+    "format": 1,
+    "name": "Reef Side",
+    "units": "in",
+    "folders": {
+        "Left Branch": [
+            "Left Post",
+            "Left Foot",
+            "Left Lower Bend",
+            "Left L4 Slope",
+            "Left Upper Bend",
+            "Left L4 Pipe",
+            "Left L2 Pipe",
+            "Left L3 Pipe"
+        ],
+        "Right Branch": [
+            "Right Post",
+            "Right Foot",
+            "Right Lower Bend",
+            "Right L4 Slope",
+            "Right Upper Bend",
+            "Right L4 Pipe",
+            "Right L2 Pipe",
+            "Right L3 Pipe"
+        ]
+    },
+    "parts": {
+        "Wall": {
+            "shape": "box",
+            "size": [0.49, 37.233, 17.87],
+            "color": "#55595f",
+            "at": [32.49, 0, 0.12],
+            "gamePiece": true
+        },
+        "Trough": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "outline": [
+                [23.02, -13.241],
+                [32.225, -18.555],
+                [32.225, 18.555],
+                [23.02, 13.241]
+            ],
+            "color": "#55595f",
+            "at": [0, 0, 16.0],
+            "gamePiece": true,
+            "connectors": {
+                "middle": {
+                    "at": [27.6, 0, 0.25],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Trough Back": {
+            "shape": "box",
+            "size": [0.25, 26.258, 4.3],
+            "color": "#55595f",
+            "at": [22.87, 0, 16.0],
+            "gamePiece": true
+        },
+        "Shelf": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "outline": [
+                [18.7, -10.746],
+                [22.73, -13.073],
+                [22.73, 13.073],
+                [18.7, 10.746]
+            ],
+            "color": "#55595f",
+            "at": [0, 0, 20.05],
+            "gamePiece": true
+        },
+        "Cover": {
+            "shape": "plate",
+            "thickness": 0.2,
+            "outline": [
+                [0.8, -0.282],
+                [21.287, -10.541],
+                [21.287, 10.541],
+                [0.8, 0.282]
+            ],
+            "color": "#c8483f",
+            "at": [0, 0, 31.05],
+            "xAxis": [0.869842, 0, -0.49333],
+            "zAxis": [0.49333, 0, 0.869842],
+            "gamePiece": true
+        },
+        "April Tag": {
+            "shape": "box",
+            "size": [0.006, 10.5, 10.5],
+            "color": "#f2f2f2",
+            "at": [32.738, 0, 6.87],
+            "gamePiece": true
+        },
+        "April Tag Square": {
+            "shape": "box",
+            "size": [0.004, 6.5, 6.5],
+            "color": "#17191c",
+            "at": [32.743, 0, 8.87],
+            "gamePiece": true
+        },
+        "Left Post": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 32.77,
+            "color": "#8f7fc4",
+            "at": [20.725, -6.47, 21.143],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Left Foot": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 15.2,
+            "color": "#8f7fc4",
+            "at": [20.725, -6.47, 0.743],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Left Lower Bend": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 3.395,
+            "color": "#8f7fc4",
+            "at": [20.755, -6.47, 54.043],
+            "zAxis": [0.468294, 0.0, 0.883573],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Left L4 Slope": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 8.02,
+            "color": "#8f7fc4",
+            "at": [22.445, -6.47, 57.193],
+            "zAxis": [0.819173, 0.0, 0.573546],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Left Upper Bend": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 3.395,
+            "color": "#8f7fc4",
+            "at": [29.105, -6.47, 61.943],
+            "zAxis": [0.468294, 0.0, 0.883573],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Left L4 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 6.92,
+            "color": "#8f7fc4",
+            "at": [30.725, -6.47, 65.073],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true,
+            "connectors": {
+                "tip": {
+                    "at": [0, 0, 6.92],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left L2 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 11.08,
+            "color": "#8f7fc4",
+            "at": [21.561, -6.47, 24.847],
+            "zAxis": [0.819152, 0.0, 0.573576],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true,
+            "connectors": {
+                "tip": {
+                    "at": [0, 0, 11.08],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left L3 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 11.08,
+            "color": "#8f7fc4",
+            "at": [21.561, -6.47, 40.715],
+            "zAxis": [0.819152, 0.0, 0.573576],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true,
+            "connectors": {
+                "tip": {
+                    "at": [0, 0, 11.08],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Post": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 32.77,
+            "color": "#8f7fc4",
+            "at": [20.725, 6.47, 21.143],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Right Foot": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 15.2,
+            "color": "#8f7fc4",
+            "at": [20.725, 6.47, 0.743],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Right Lower Bend": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 3.395,
+            "color": "#8f7fc4",
+            "at": [20.755, 6.47, 54.043],
+            "zAxis": [0.468294, 0.0, 0.883573],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Right L4 Slope": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 8.02,
+            "color": "#8f7fc4",
+            "at": [22.445, 6.47, 57.193],
+            "zAxis": [0.819173, 0.0, 0.573546],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Right Upper Bend": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 3.395,
+            "color": "#8f7fc4",
+            "at": [29.105, 6.47, 61.943],
+            "zAxis": [0.468294, 0.0, 0.883573],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Right L4 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 6.92,
+            "color": "#8f7fc4",
+            "at": [30.725, 6.47, 65.073],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true,
+            "connectors": {
+                "tip": {
+                    "at": [0, 0, 6.92],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right L2 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 11.08,
+            "color": "#8f7fc4",
+            "at": [21.561, 6.47, 24.847],
+            "zAxis": [0.819152, 0.0, 0.573576],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true,
+            "connectors": {
+                "tip": {
+                    "at": [0, 0, 11.08],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right L3 Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.66,
+            "bore": 1.38,
+            "material": "steel",
+            "length": 11.08,
+            "color": "#8f7fc4",
+            "at": [21.561, 6.47, 40.715],
+            "zAxis": [0.819152, 0.0, 0.573576],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true,
+            "connectors": {
+                "tip": {
+                    "at": [0, 0, 11.08],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        }
+    }
+}

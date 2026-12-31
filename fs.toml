@@ -595,3 +595,10 @@ title = "Linear servo actuators"
 folder = "smallParts"
 definition = "actuatorTables.ts"
 frontend = "frcdesignlib-linear-mechanism-components"
+
+# AndyMark's air tank, compressor and cylinders, from the small parts' feature and table
+[parts.pneumatics]
+title = "Pneumatics"
+folder = "smallParts"
+definition = "pneumaticTables.ts"
+frontend = "frcdesignlib-pneumatics"

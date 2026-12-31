@@ -13,6 +13,10 @@ const LABEL = STANDARD_COLORS[StandardColor.DARK_BLACK];
 const RED = STANDARD_COLORS[StandardColor.RED];
 const YELLOW = STANDARD_COLORS[StandardColor.CAN_HIGH];
 const GREEN = STANDARD_COLORS[StandardColor.CAN_LOW];
+const BLUE = STANDARD_COLORS[StandardColor.BLUE_NITRILE];
+const ORANGE = STANDARD_COLORS[StandardColor.REV_ORANGE];
+const BREAKER_YELLOW = color(1, 0.76, 0.06);
+const SLATE = color(0.25, 0.25, 0.25);
 
 /** A clear housing `reach` from its middle to its sides, its edges rounded. */
 function buildHousing(context is Context, id is Id, reach is array, radius is number, height is number) returns Query
@@ -284,4 +288,139 @@ export const buildVoltageRegulatorModule = function(context is Context, id is Id
         }
         buildPiece(context, id + "lights", STANDARD_COLORS[StandardColor.LIGHTER_BLACK],
             [[prism(Z_DIRECTION, TOP - 1.5, TOP + 0.15, [circle([-6.9, -18.7], 5.2), circle([6.9, -18.7], 5.2)])]], millimeter);
+    };
+
+/** The Power Distribution Panel 2.0, from its STEP file: its label up, its battery terminals toward -X, its breakers in. */
+export const buildPowerDistributionPanel = function(context is Context, id is Id)
+    {
+        const TOP = 19.06;
+        const PITCH = 7.5;
+        // Where its two rows of twelve terminals start
+        const STARTS = [-83.3, 8.3];
+        // Its corners are lower, for its screws
+        const quarter = [[116.4, 37.84], [103.03, 37.84], [103.03, 51.9]];
+        const upper = concatenateArrays([
+                    quarter,
+                    reverse(mapArray(quarter, point => [-point[0], point[1]])),
+                    mapArray(quarter, point => [-point[0], -point[1]]),
+                    reverse(mapArray(quarter, point => [point[0], -point[1]]))
+                ]);
+        const mounts = [[-111.125, -45.97], [111.125, -45.97], [-111.125, 45.97], [111.125, 45.97]];
+        buildPiece(context, id + "housing", SLATE, [[
+                        prism(Z_DIRECTION, 0, 8.12, [roundedRectangle([-117.4, -52.3], [117.4, 52.3], 4.5)]),
+                        prism(Z_DIRECTION, 6, TOP, [roundedLoop(upper, concatenateArrays(makeArray(4, [1.5, 5, 1.5])))])
+                    ], concatenateArrays([
+                        mapArray(mounts, at => cylinder(Z_DIRECTION, at, 5.004, -1, 9)),
+                        [
+                            prism(Z_DIRECTION, 8.64, 20, [rectangle([-83.5, 23.6], [100, 60]), rectangle([-85, -60], [98.4, -23.6])])
+                        ]
+                    ])], millimeter);
+
+        const holes = concatenateArrays(mapArray(STARTS, start => mapArray(range(0, 11), i => start + (i + 0.5) * PITCH)));
+        // A terminal block's outline, grown by `past`, on the side of `side`
+        const block = (side, past) => {
+                const loop = [
+                        [24.12 - past, 8], [24.12 - past, 31.5 + past], [43.1 + 0.4 * past, 31.5 + past], [53.28 + past, 22.4 + 0.4 * past],
+                        [53.28 + past, 17.5 - 0.4 * past], [49.78 + past, 13.4 - 0.4 * past], [49.78 + past, 8]
+                    ];
+                return side > 0 ? loop : mirroredLoop(loop, 0);
+            };
+        // Each wire's hole, and the slot that lets it go
+        const openings = (side, each, past) => {
+                const along = side > 0 ? [42 - past, 56] : [-56, past - 42];
+                const slots = side > 0 ? [40.24 - past, 50] : [-50, past - 40.24];
+                return [
+                        prism(Y_DIRECTION, along[0], along[1], mapArray(each, x => circle([24.5, x], 5.4 + 2 * past))),
+                        prism(Z_DIRECTION, 29.3 - past, 33, mapArray(each, x => rectangle([x - 2.9 - past, slots[0]], [x + 2.9 + past, slots[1]])))
+                    ];
+            };
+        for (var side in [1, -1])
+        {
+            const isRed = i => (i % 2 == 0) == (side > 0);
+            const red = mapArray(filter(range(0, 23), isRed), i => holes[i]);
+            const black = mapArray(filter(range(0, 23), i => !isRed(i)), i => holes[i]);
+            const name = side > 0 ? "Far" : "Near";
+            buildPiece(context, id + ("negative" ~ name), LABEL, [
+                        mapArray(STARTS, start => prism(X_DIRECTION, start, start + 12 * PITCH, [block(side, 0)])),
+                        concatenateArrays([openings(side, black, 0), openings(side, red, 0.2)])
+                    ], millimeter);
+            buildPiece(context, id + ("positive" ~ name), RED, [
+                        mapArray(red, x => prism(X_DIRECTION, x - PITCH / 2, x + PITCH / 2, [block(side, 0.05)])),
+                        openings(side, red, 0)
+                    ], millimeter);
+            buildPiece(context, id + ("dividers" ~ name), LIGHT_GRAY, [
+                        mapArray(side > 0 ? [6.6, 98.2] : [-84.9, 6.6], x => prism(X_DIRECTION, x, x + 1.8, [block(side, 0.1)]))
+                    ], millimeter);
+        }
+
+        const breakers = concatenateArrays([
+                    mapArray([-84.38, -69.36, -54.36, -39.34, -24.34, -9.32, 7.24, 22.26, 37.26, 52.28, 67.28, 82.3], x => rectangle([x, 1.26], [x + 10.3, 22.6])),
+                    mapArray([-77.52, -62.5, -47.5, -32.48, -18.62, -2.46, 14.02, 29.04, 44.04, 59.06, 74.06, 89.08], x => rectangle([x, -22.6], [x + 10.3, -1.26]))
+                ]);
+        buildPiece(context, id + "breakers", BREAKER_YELLOW, [[prism(Z_DIRECTION, 20.4, 36.58, breakers)]], millimeter);
+        buildPiece(context, id + "blades", LABEL, [[prism(Z_DIRECTION, 18, 21, mapArray(breakers, loop => rectangle([loop[0][0] + 3.5, loop[0][1] + 3], [loop[0][0] + 6.8, loop[0][1] + 18.3])))]], millimeter);
+
+        // The covers over its battery's cables
+        const covers = { "positiveCover" : [[-118, -100.1], -35.6, -2.52], "negativeCover" : [[-104.92, -87.04], 17.58, 50.66] };
+        for (var name, cover in covers)
+        {
+            const middle = (cover[0][0] + cover[0][1]) / 2;
+            const open = cover[2];
+            buildPiece(context, id + name, SLATE, [
+                        [prism(Z_DIRECTION, 18.5, 35.64, [roundedLoop([[cover[0][0], cover[1]], [cover[0][1], cover[1]], [cover[0][1], open], [cover[0][0], open]], [8, 8, 0, 0])])]
+                    ], millimeter);
+            const body = qCreatedBy(id + name, EntityType.BODY)->qBodyType(BodyType.SOLID);
+            opFillet(context, id + (name ~ "Fillet"), {
+                        "entities" : qOwnedByBody(body, EntityType.FACE)->qCoincidesWithPlane(plane(vector(0, 0, 35.64) * millimeter, Z_DIRECTION))
+                            ->qAdjacent(AdjacencyType.EDGE, EntityType.EDGE)
+                            ->qSubtraction(qCreatedBy(id + name, EntityType.EDGE)->qCoincidesWithPlane(plane(vector(0, open, 0) * millimeter, Y_DIRECTION))),
+                        "radius" : 6.8 * millimeter
+                    });
+            cutPorts(context, id + (name ~ "Opening"), body, [{ "at" : WORLD_COORD_SYSTEM, "solid" : prism(Y_DIRECTION, open - 8, open + 1, [circle([26.5, middle], 13)]) }]);
+            colorFaces(context, body, SLATE);
+        }
+    };
+
+/** The CANdle on its two spacers, from its STEP file: its lights up, its wires down. */
+export const buildCandle = function(context is Context, id is Id)
+    {
+        const half = [
+                [34.29, 10.16], [31.75, 12.7, 33.55, 11.96], [-31.75, 12.7], [-34.29, 10.16, -33.55, 11.96], [-34.29, 3.18], [-33.66, 2.54, -34.1, 2.73], [-31.75, 2.54]
+            ];
+        const base = concatenateArrays([
+                    half,
+                    [
+                        [-31.75, -2.54, -29.21, 0], [-33.66, -2.54], [-34.29, -3.18, -34.1, -2.73], [-34.29, -10.16], [-31.75, -12.7, -33.55, -11.96],
+                        [31.75, -12.7], [34.29, -10.16, 33.55, -11.96], [34.29, -3.18], [33.66, -2.54, 34.1, -2.73], [31.75, -2.54],
+                        [31.75, 2.54, 29.21, 0], [33.66, 2.54], [34.29, 3.18, 34.1, 2.73]
+                    ]
+                ]);
+        buildPiece(context, id + "base", WHITE, [[prism(Z_DIRECTION, 0, 3.175, [base])]], millimeter);
+        buildPiece(context, id + "dome", WHITE, [[prism(Z_DIRECTION, 2, 11.56, [roundedRectangle([-27.18, -12.7], [27.18, 12.7], 2.54)])]], millimeter);
+        const dome = qCreatedBy(id + "dome", EntityType.BODY)->qBodyType(BodyType.SOLID);
+        opFillet(context, id + "domeFillet", {
+                    "entities" : qOwnedByBody(dome, EntityType.FACE)->qCoincidesWithPlane(plane(vector(0, 0, 11.56) * millimeter, Z_DIRECTION))
+                        ->qAdjacent(AdjacencyType.EDGE, EntityType.EDGE),
+                    "radius" : 2.5 * millimeter
+                });
+        buildPiece(context, id + "lights", CLEAR, [[prism(Z_DIRECTION, 11, 11.7, mapArray(grid(spread(0, 4, 7), [-3.5, 3.5]), at => circle(at, 5)))]], millimeter);
+        buildPiece(context, id + "spacers", LIGHT_GRAY, [
+                    [prism(Z_DIRECTION, -9.53, 0.2, [circle([-31.75, 0], 12.7), circle([31.75, 0], 12.7)])],
+                    [prism(Z_DIRECTION, -10, 1, [circle([-31.75, 0], 4.88), circle([31.75, 0], 4.88)])]
+                ], millimeter);
+        buildPiece(context, id + "grommets", WHITE, [[prism(Z_DIRECTION, -1.28, 1, mapArray(grid([-21.59, 21.59], [-5.72, 5.72]), at => slot([at[0], at[1] - 1.55], [at[0], at[1] + 1.55], 6.1)))]], millimeter);
+        const wires = {
+                "red" : [[-21.59, -7.62], RED],
+                "black" : [[-21.59, -3.81], LABEL],
+                "green" : [[-21.59, 3.81], GREEN],
+                "yellow" : [[-21.59, 7.62], YELLOW],
+                "blue" : [[21.59, -7.62], BLUE],
+                "orange" : [[21.59, -3.81], ORANGE],
+                "white" : [[21.59, 3.81], WHITE],
+                "gray" : [[21.59, 7.62], MEDIUM_GRAY]
+            };
+        for (var name, wire in wires)
+        {
+            buildPiece(context, id + name, wire[1], [[cylinder(Z_DIRECTION, wire[0], 2.64, -10.8, 0.5)]], millimeter);
+        }
     };

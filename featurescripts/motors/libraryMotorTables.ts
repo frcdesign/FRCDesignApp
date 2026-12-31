@@ -18,6 +18,7 @@ import { BlockMotorType, MOTORS } from "../blockMotors/blockMotorTables.ts";
 import { listedPartNumber, productPage } from "../core/lib/pages.ts";
 import { LibraryMotor, motorInputs, MotorWiring } from "./lib/motorInputs.ts";
 import * as falcon from "./lib/falcon500Art.ts";
+import * as minion from "./lib/minionArt.ts";
 import * as neo from "./lib/neoArt.ts";
 import * as x44 from "./lib/krakenX44Art.ts";
 import * as x60 from "./lib/krakenX60Art.ts";
@@ -49,6 +50,8 @@ const DECALS: Record<string, Record<string, Decal>> = {
     NEO_550: { side: new Decal(neo.NEO_550_SIDE, { place: ([x, y]) => [x - 17.5 * Math.PI, y] }) },
     NEO_2_0: { side: new Decal(neo.NEO_2_0_SIDE), plate: new Decal(neo.NEO_2_0_PLATE) },
     NEO_VORTEX: { side: new Decal(neo.NEO_VORTEX_SIDE, { place: ([x, y]) => [x + 7.5, y] }) },
+    // Its side's is read with its shaft down, from the middle of its first letters
+    MINION: { side: new Decal(minion.SIDE, { place: ([x, y]) => [-x - (91.6 * 19 * Math.PI) / 180, -y] }), back: fromBehind(minion.BACK) },
     // Both of its versions'
     FALCON_500: { talon: new Decal(falcon.TALON_FX), cover: new Decal(falcon.COVER) }
 };
@@ -62,7 +65,10 @@ const DETAILED: [id: string, studio: string, store: string][] = [
     ["NEO", "neo", "REV"],
     ["NEO_550", "neo550", "REV"],
     ["FALCON_500_V3", "falcon500V3", "WCP"],
-    ["FALCON_500_V1_V2", "falcon500V1V2", "WCP"]
+    ["FALCON_500_V1_V2", "falcon500V1V2", "WCP"],
+    ["MINION", "minion", "CTRE"],
+    ["THRIFTY_PULSAR", "thriftyPulsar", "TTB"],
+    ["RS_775", "redLine775", "ANDYMARK"]
 ];
 export const LIBRARY_MOTORS = DETAILED.map(([id, studio, store]) => {
     const { label: tab, name, vendor, partNumber } = MOTORS[id]!;

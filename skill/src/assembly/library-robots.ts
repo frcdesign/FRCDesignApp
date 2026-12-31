@@ -15,9 +15,16 @@ export type LibraryRobot = Pick<ProvenMethod["robot"], "id" | "name"> & {
     models: (Pick<ProvenMethod, "topic" | "parts"> & { file: string })[];
     methods: (Pick<
         ProvenMethod,
-        "id" | "topic" | "title" | "works" | "change" | "file" | "parts"
+        | "id"
+        | "topic"
+        | "title"
+        | "works"
+        | "change"
+        | "file"
+        | "parts"
+        | "view"
     > & {
-        /** A JPEG in the folder's `pictures`. */
+        /** In the folder's `pictures`: a JPEG, or a WebP of a view that plays. */
         picture: string;
     })[];
 };

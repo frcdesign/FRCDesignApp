@@ -90,6 +90,17 @@
     pointer-events: auto;
 }
 
+.controls > .pickers {
+    top: 0;
+    left: 0;
+    align-items: flex-start;
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+}
+
 /* Under each other, so that a phone's cards push the buttons up. */
 .controls > .dock {
     inset: auto 0 0;
