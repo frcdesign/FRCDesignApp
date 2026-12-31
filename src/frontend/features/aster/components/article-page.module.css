@@ -4,3 +4,10 @@
     user-select: text;
     -webkit-user-select: text;
 }
+
+.aside {
+    position: sticky;
+    top: var(--mantine-spacing-xl);
+    flex: none;
+    width: 13rem;
+}

@@ -2,10 +2,8 @@ import { Container } from "@mantine/core";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { ARTICLES_ID } from "@backend/features/aster/contract";
-import {
-    TOPIC_IDS,
-    type TopicId
-} from "../../../../../skill/src/assembly/topics.ts";
+import type { ArticleId } from "../../../../../skill/src/assembly/articles.ts";
+import { isArticleId } from "../../../../../skill/src/assembly/read-article.ts";
 import { PageError, PageLoading } from "../../../components/app-notice";
 import { ArticlePage } from "../../../features/aster/components/article-page";
 import { ARTICLES_URL } from "../../../features/aster/navigation";
@@ -19,14 +17,14 @@ import { m } from "../../../paraglide/messages";
 export const Route = createFileRoute("/aster/articles/$topic")({
     component: OneArticle,
     beforeLoad: ({ params }) => {
-        if (!TOPIC_IDS.includes(params.topic as TopicId)) {
+        if (!isArticleId(params.topic)) {
             throw redirect({ to: ARTICLES_URL });
         }
     }
 });
 
 function OneArticle(): ReactNode {
-    const topic = Route.useParams().topic as TopicId;
+    const topic = Route.useParams().topic as ArticleId;
     const { data: article, error } = useArticleQuery(topic);
     useDesignPushes(ARTICLES_ID);
     if (!article) {
