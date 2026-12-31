@@ -11,6 +11,7 @@ const GROUPS = [
     "drivetrain",
     "power",
     "structure",
+    "making",
     "electronics",
     "robots"
 ] as const;
@@ -36,7 +37,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     "bearing-retention": "structure",
     organizing: "structure",
     plates: "structure",
-    prints: "structure",
+    prints: "making",
     "shaft-retention": "structure",
     "tube-joints": "structure",
     electronics: "electronics",
@@ -70,6 +71,8 @@ export function groupName(group: ArticleGroup): string {
             return m.asterArticlePower();
         case "structure":
             return m.asterArticleStructure();
+        case "making":
+            return m.asterArticleMaking();
         case "electronics":
             return m.asterArticleElectronics();
         case "robots":
