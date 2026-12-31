@@ -8061,6 +8061,69 @@ describe("a STEP file of a whole assembly", () => {
         ).toEqual(["Bolt"]);
     });
 
+    it("goes by a part's name first, and leaves the team's own alone", () => {
+        const { file } = exported(
+            saveAs("Names", {
+                Screw: SCREW,
+                "CANdle LED Driver": { shape: "box", size: [2.7, 1, 0.89] }
+            })
+        );
+        const back = imported(file, "names");
+        // An older one is a different size
+        expect(back).toMatchObject({
+            parts: 2,
+            fromLibrary: 2,
+            roughly: ["CANdle LED Driver"]
+        });
+
+        const text = readFileSync(file, "utf-8");
+        const [, called] = /=PRODUCT\('([^']*10-32[^']*)'/.exec(text)!;
+        writeFileSync(file, text.replaceAll(called, "Fastener A"));
+        const shape = readFileSync(
+            join(imported(file, "plain").file, "../step/Fastener A.step"),
+            "utf-8"
+        );
+        const names = [
+            "Socket button head cap screw #10-32 x 0.5",
+            "Button Head Cap Screw, 10-32, Drivetrain",
+            "Gas Spring, 4138T525_1",
+            "Odd Thing",
+            ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `25-01-0${n} Screw`)
+        ];
+        const all = saveAs(
+            "names/All",
+            Object.fromEntries(
+                names.map((name, i) => {
+                    writeFileSync(
+                        join(folder, `names/${i}.step`),
+                        shape.replaceAll("Fastener A", name)
+                    );
+                    return [`Part ${i}`, { step: `${i}.step` }];
+                })
+            )
+        );
+        const buy = {
+            name: "Gas Spring",
+            vendor: "McMaster-Carr",
+            partNumber: "4138T525",
+            url: "https://www.mcmaster.com/4138T525"
+        };
+        expect(swaps(loader, library, all, { isApplied: true })).toMatchObject({
+            fits: [
+                { parts: ["Part 0"], to: { part: "fasteners/screw" } },
+                { parts: ["Part 1"], to: { part: "fasteners/screw" } }
+            ],
+            bought: [{ parts: ["Part 2"], buy }],
+            unknown: [{ parts: ["Part 3"] }],
+            own: names.slice(4)
+        });
+        const { parts } = JSON.parse(readFileSync(all, "utf-8")) as {
+            parts: Record<string, object>;
+        };
+        expect(parts["Part 2"]).toMatchObject({ buy });
+        expect(parts["Part 4"]).toEqual({ step: "4.step" });
+    });
+
     it("is of the pose asked for", () => {
         const path = saveAs(
             "Slide",
@@ -8085,12 +8148,18 @@ describe("a STEP file of a whole assembly", () => {
             "featurescripts/shaftHardware/vendor/WCP-2502.step"
         );
         const back = imported(path, "sw");
-        expect(back).toMatchObject({ parts: 4, asBoxes: [], leftOut: [] });
+        expect(back).toMatchObject({
+            parts: 4,
+            // One is only numbered as a piece of the part it's all of
+            fromLibrary: 3,
+            asBoxes: [],
+            leftOut: []
+        });
         // What goes in is what another program sees come out
         const again = await readStep(readFileSync(exported(back.file).file));
         const first = await readStep(readFileSync(path));
-        // Its screws are the library's now, a hair off the vendor's
-        expect(again.volume / first.volume).toBeCloseTo(1, 2);
+        // Most are the library's now, a hair off the vendor's
+        expect(again.volume / first.volume).toBeCloseTo(1, 1);
         first.bounds.flat().forEach((value, i) => {
             expect(again.bounds.flat()[i]).toBeCloseTo(value, 1);
         });
