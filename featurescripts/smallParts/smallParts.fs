@@ -10,6 +10,7 @@ import(path : "elevatorBlocks/blockShapes.fs", version : "");
 import(path : "released/gear/gearCommon.fs", version : "");
 import(path : "smallParts/beltParts.fs", version : "");
 import(path : "smallParts/deviceParts.fs", version : "");
+import(path : "smallParts/pneumaticParts.fs", version : "");
 import(path : "smallParts/smallPartShapes.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "smallParts/smallPartTables.gen.fs", version : "");
@@ -68,7 +69,7 @@ export const librarySmallPart = defineFeature(function(context is Context, id is
         for (var connector in built.connectors ?? {})
         {
             opMateConnector(context, id + connector.key, {
-                        "coordSystem" : coordSystem(vector(connector.value.at) * millimeter, X_DIRECTION, connector.value.zAxis),
+                        "coordSystem" : coordSystem(vector(connector.value.at) * millimeter, connector.value.xAxis ?? X_DIRECTION, connector.value.zAxis),
                         "owner" : body
                     });
         }
@@ -139,7 +140,14 @@ const BUILDERS = {
         "buildBreakerShroudZipTie" : buildBreakerShroudZipTie,
         "buildLinearActuator50" : buildLinearActuator50,
         "buildLinearActuator100" : buildLinearActuator100,
-        "buildLinearActuator140" : buildLinearActuator140
+        "buildLinearActuator140" : buildLinearActuator140,
+        "buildAirCylinder05" : buildAirCylinder05,
+        "buildAirCylinder2" : buildAirCylinder2,
+        "buildAirCylinder4" : buildAirCylinder4,
+        "buildAirCylinder6" : buildAirCylinder6,
+        "buildAirCylinder7" : buildAirCylinder7,
+        "buildAirTank" : buildAirTank,
+        "buildCompressor" : buildCompressor
     };
 
 /** Its output's base at the origin, the output up along Z, its case toward +Y. */

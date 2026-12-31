@@ -53,3 +53,10 @@ Dialog
         | 50 mm stroke, 150:1
         | 100 mm stroke, 150:1
         | 140 mm stroke, 150:1
+        | 1/2 in stroke
+        | 2 in stroke
+        | 4 in stroke
+        | 6 in stroke
+        | 7 in stroke
+        | Air tank (574 mL)
+        | Viair 90C

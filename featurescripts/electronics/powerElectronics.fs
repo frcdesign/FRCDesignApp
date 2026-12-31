@@ -6,9 +6,11 @@ import(path : "core/robotProperties.fs", version : "");
 import(path : "electronics/ports.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
-/** The battery, the main breaker and the terminal block, in millimeters, from their datasheets, CAD and pictures. */
+/** The battery, the main breaker, AndyMark's power distribution and the terminal block, in millimeters, from their datasheets, CAD and pictures. */
 
 const RED = STANDARD_COLORS[StandardColor.RED];
+const LABEL = STANDARD_COLORS[StandardColor.DARK_BLACK];
+const BREAKER_YELLOW = color(1, 0.76, 0.06);
 
 /** MK's ES17-12, from its datasheet. What it gives no number for is scaled off its drawing. Its terminals are toward -Y. */
 export const buildBattery = function(context is Context, id is Id)
@@ -129,4 +131,69 @@ export const buildTerminalBlock = function(context is Context, id is Id)
             buildPiece(context, row + "back", green, [[prism(Y_DIRECTION, min(side * 4.6, side * 11), max(side * 4.6, side * 11), [rectangle([top - 0.1, -21.4], [top - 0.1 + height, 21.4])])]], millimeter);
             buildPins(context, row + "pins", -1.9, 2, grid(spread(0, 12, 3.5), [side * 7.9]));
         }
+    };
+
+/** AndyMark's power distribution, from its STEP file, centered on its holes: its battery's wires toward -X. */
+export const buildAndyMarkPowerDistribution = function(context is Context, id is Id)
+    {
+        const TOP = 17.72;
+        const PITCH = 7.5;
+        const outline = [
+                [-122.06, -51.04], [108, -51.04], [110.7, -48.36], [110.7, 48.36], [108, 51.04], [-122.06, 51.04], [-124.76, 48.36], [-124.76, -48.36]
+            ];
+        const mounts = [[-101.6, -44.45], [101.6, -44.45], [-101.6, 44.45], [101.6, 44.45]];
+        buildPiece(context, id + "housing", STANDARD_COLORS[StandardColor.LIGHTER_BLACK], [[
+                        prism(Z_DIRECTION, 0, TOP, [outline]),
+                        prism(Z_DIRECTION, 16, 23.56, [rectangle([-105.4, -15.5], [-94.5, 18.8])])
+                    ], [
+                        prism(Z_DIRECTION, 7.7, 20, [rectangle([-89.7, -60], [93.4, -23]), rectangle([-90.7, 23.6], [92.4, 60])]),
+                        prism(Z_DIRECTION, 7.2, 25, [rectangle([-130, -10.3], [-95.9, 13.7])]),
+                        prism(Z_DIRECTION, 11.38, 20, mapArray(mounts, at =>
+                                    [[at[0] - 4.75, at[1] < 0 ? -60 : 60], [at[0] + 4.75, at[1] < 0 ? -60 : 60], [at[0] + 4.75, at[1] < 0 ? -41.7 : 41.7], [at[0], at[1] < 0 ? -38.95 : 38.95], [at[0] - 4.75, at[1] < 0 ? -41.7 : 41.7]]))
+                    ]], millimeter);
+
+        // An output's outline, its lever's, and its wire's opening, on the side of `side`
+        const across = (side, loop) => side > 0 ? loop : mirroredLoop(loop, 0);
+        const block = [[24.24, 7], [24.24, 25.7], [27.3, 28.4], [36.2, 32.4], [42, 30.7], [49.24, 20.55], [49.24, 7]];
+        const lever = [[35, 31], [37.1, 33.04], [43.5, 35.92], [43.9, 35.1], [41, 30]];
+        const opening = [[52, 25.9], [42.7, 20.94], [46.06, 13.06], [52, 15.8]];
+        for (var side in [1, -1])
+        {
+            const start = side > 0 ? -88.96 : -88.32;
+            const centers = isRed => mapArray(filter(range(0, 23), i => ((i % 2 == 0) == (side > 0)) == isRed), i => start + (i + 0.5) * PITCH);
+            const name = side > 0 ? "Far" : "Near";
+            const cap = side > 0 ? [-90.01, -88.5] : [91.2, 92.73];
+            buildPiece(context, id + ("negative" ~ name), LABEL, [
+                        concatenateArrays([
+                                [prism(X_DIRECTION, start, start + 24 * PITCH, [across(side, block)]), prism(X_DIRECTION, cap[0], cap[1], [across(side, block)])],
+                                mapArray(centers(false), x => prism(X_DIRECTION, x - 3.6, x + 3.6, [across(side, lever)]))
+                            ]),
+                        mapArray(concatenateArrays([centers(false), centers(true)]), x => prism(X_DIRECTION, x - 3.1, x + 3.1, [across(side, opening)]))
+                    ], millimeter);
+            buildPiece(context, id + ("positive" ~ name), RED, [
+                        concatenateArrays(mapArray(centers(true), x => [
+                                        prism(X_DIRECTION, x - PITCH / 2, x + PITCH / 2, [across(side, [[24.19, 7], [24.19, 25.72], [27.28, 28.45], [36.2, 32.46], [42.03, 30.75], [49.29, 20.57], [49.29, 7]])]),
+                                        prism(X_DIRECTION, x - 3.6, x + 3.6, [across(side, lever)])
+                                    ])),
+                        mapArray(centers(true), x => prism(X_DIRECTION, x - 3, x + 3, [across(side, opening)]))
+                    ], millimeter);
+        }
+
+        // Its battery's terminals: their outline and lever across Y, their wires' openings toward -X
+        const battery = { "negativeBattery" : [-9.62, 1.43, LABEL], "positiveBattery" : [1.4, 12, RED] };
+        for (var name, terminal in battery)
+        {
+            const middle = (terminal[0] + terminal[1]) / 2 - 0.2;
+            buildPiece(context, id + name, terminal[2], [[
+                            prism(Y_DIRECTION, terminal[0], terminal[1], [[[6.7, -96.7], [6.7, -124.5], [34.9, -124.5], [37, -121.6], [37, -100], [39.3, -99.2], [39.3, -96.7]]]),
+                            prism(Y_DIRECTION, middle - 4.4, middle + 4.4, [[[39.88, -100.2], [39.88, -128.3], [39.18, -128.7], [36.3, -126.44], [35.6, -125.2], [35.78, -124.02], [37.28, -121.72], [36.6, -120], [36.6, -100.2]]])
+                        ], [prism(X_DIRECTION, -126, -112, [roundedRectangle([middle - 4.2, 12.6], [middle + 4.2, 23.5], 2)])]], millimeter);
+        }
+
+        // A breaker in each of its slots
+        const breakers = concatenateArrays([
+                    mapArray(range(0, 11), i => rectangle([-91.42 + 15 * i, 1.18], [-81.12 + 15 * i, 22.52])),
+                    mapArray(range(0, 11), i => rectangle([-81.18 + 15 * i, -22.3], [-70.88 + 15 * i, -0.96]))
+                ]);
+        buildPiece(context, id + "breakers", BREAKER_YELLOW, [[prism(Z_DIRECTION, 17.5, 35.25, breakers)]], millimeter);
     };
