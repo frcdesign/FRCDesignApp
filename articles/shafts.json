@@ -180,7 +180,7 @@
                 {
                     "title": "Plastic bushing",
                     "goodFor": "Slow and light, such as a hinge. It needs no oil",
-                    "costs": "The first to melt. Common ones are only good for about 1,500 rpm on a 1/2 in shaft, even with almost no load"
+                    "costs": "The first to melt. Common ones are only good for about 1,500 rpm on a round 1/2 in shaft, even with almost no load"
                 }
             ],
             "rules": [
@@ -198,11 +198,12 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Use a bushing past the speed its maker gives. That's often about 1,200 ft/min at the shaft's surface for oiled bronze, and 200 for plastic."
+                    "text": "Use a bushing past the speed its maker gives. That's often about 1,200 ft/min where it slides for oiled bronze, and 200 for plastic."
                 }
             ],
             "points": [
-                "Surface speed in ft/min is 0.262 x the shaft's diameter in inches x its rpm. A 1/2 in shaft at 5,000 rpm goes 655 ft/min, over three times too fast for plastic.",
+                "Surface speed in ft/min is 0.262 x the diameter that slides, in inches, x its rpm. On a round 1/2 in shaft at 5,000 rpm that's 655 ft/min, over three times too fast for plastic.",
+                "A bushing with a hex hole turns with the shaft, and slides on its outside, in the plate. That's usually 3/4 in across for a 1/2 in hex shaft, so it goes half as fast again.",
                 "Load matters as much as speed. At 5,000 rpm, a bushing 1/2 in long can take about 19 lb in bronze, and under 5 lb in plastic. A tight belt can pull harder than that.",
                 "Bushings suit [an arm's pivot](/aster/articles/arm-pivot#pivot), as it never makes even one full turn."
             ],
@@ -221,6 +222,24 @@
                         "Base/Left Pivot Block",
                         "Base/Pivot Plate",
                         "Base/Pivot Plate 2"
+                    ]
+                },
+                {
+                    "title": "FRC 1778, 2025: bronze in the middle of a roller",
+                    "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. With nothing slowing the motor, the shaft turns at 5,400 rpm, so they slide at about 1,060 ft/min. That's close to what bronze can take. We don't know how they lasted.",
+                    "verdict": "maybe",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Intake Arm.assembly.json",
+                        "parts": [
+                            "Upper Left Bronze Bushing",
+                            "Upper Right Bronze Bushing"
+                        ]
+                    },
+                    "around": [
+                        "Upper Roller Shaft",
+                        "Left Upper Center Plate",
+                        "Right Upper Center Plate"
                     ]
                 }
             ]
