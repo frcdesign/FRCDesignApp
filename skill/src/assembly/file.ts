@@ -805,6 +805,8 @@ const energyChain = z
         /** The connector each end is on, as `Part.connector`. It leaves both along the connector's Z. */
         from: z.string(),
         to: z.string(),
+        /** A connector in the middle of a round it goes back over on its way to `to`, which it then comes to from behind. */
+        over: z.string().optional(),
         links: z.int().min(4),
         /** One that's sold, whose sizes, weight and page are known. */
         partNumber: z.string().optional(),
