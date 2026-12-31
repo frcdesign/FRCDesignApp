@@ -134,7 +134,7 @@ export async function answerMcp(
                 tool.canBeLong?.(parsed.data) &&
                 c.req.header("Accept")?.includes("text/event-stream")
             ) {
-                return keepOnLine(token, async (signal) => ({
+                return keepOnLine(c.req.raw.signal, token, async (signal) => ({
                     jsonrpc: "2.0",
                     id,
                     result: await runTool(c, tool, parsed.data, {
@@ -144,7 +144,10 @@ export async function answerMcp(
                 }));
             }
             return answer(
-                await runTool(c, tool, parsed.data, { isLong: false })
+                await runTool(c, tool, parsed.data, {
+                    signal: c.req.raw.signal,
+                    isLong: false
+                })
             );
         }
         default:
@@ -205,12 +208,18 @@ function progressToken(params: Record<string, unknown>) {
 
 /** Answers as a stream that says it's still going until there's an answer, for clients that give up on silence. */
 function keepOnLine(
+    client: AbortSignal,
     token: string | number,
     run: (signal: AbortSignal) => Promise<object>
 ): Response {
     const gone = new AbortController();
     const encoder = new TextEncoder();
     let timer: ReturnType<typeof setInterval>;
+    const leave = () => {
+        clearInterval(timer);
+        gone.abort();
+    };
+    client.addEventListener("abort", leave, { once: true });
     const stream = new ReadableStream<Uint8Array>({
         start: async (controller) => {
             const send = (message: object) => {
@@ -234,10 +243,7 @@ function keepOnLine(
             send(answer);
             controller.close();
         },
-        cancel: () => {
-            clearInterval(timer);
-            gone.abort();
-        }
+        cancel: leave
     });
     return new Response(stream, {
         headers: {

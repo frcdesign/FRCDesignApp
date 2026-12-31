@@ -173,6 +173,14 @@ export function useDesignPushes(designId: string): void {
                 ) {
                     readAgain();
                 }
+                if (
+                    message.type === PushType.DESIGN_AGENTS &&
+                    message.designId === designId
+                ) {
+                    void queryClient.invalidateQueries({
+                        queryKey: commentsQueryKey(designId)
+                    });
+                }
             }),
             // It could have changed before this was listening
             subscribePushConnection((isConnected) => {
@@ -441,7 +449,7 @@ const COMMENTS_REFRESH_MS = 60_000;
 /** The same, while an AI is on one or could soon be. */
 const WAITING_REFRESH_MS = 15_000;
 
-function commentsQueryKey(designId: string) {
+export function commentsQueryKey(designId: string) {
     return [DESIGNS_KEY, designId, "comments"];
 }
 
