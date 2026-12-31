@@ -6,6 +6,7 @@ import { RECORDS as BELT_TENSIONERS } from "../../../featurescripts/smallParts/b
 import { RECORDS as BREAKER_SHROUDS } from "../../../featurescripts/smallParts/breakerShroudTables.ts";
 import { RECORDS as BUMPER_HARDWARE } from "../../../featurescripts/smallParts/bumperHardwareTables.ts";
 import { RECORDS as LATCHES } from "../../../featurescripts/smallParts/latchTables.ts";
+import { RECORDS as PNEUMATICS } from "../../../featurescripts/smallParts/pneumaticTables.ts";
 import { RECORDS as ROLLER_INSERTS } from "../../../featurescripts/smallParts/rollerInsertTables.ts";
 import { RECORDS as SERVOS } from "../../../featurescripts/smallParts/servoTables.ts";
 import { RECORDS as CHAIN_BRACKETS } from "../../../featurescripts/smallParts/chainBracketTables.ts";
@@ -17,7 +18,7 @@ import { loadGeometryKernel } from "../../src/eval/geometry-node.ts";
 import { Evaluator } from "../../src/eval/index.ts";
 import { nodeFiles } from "../../src/util/node-files.ts";
 
-const SETS = ["smallParts", "servos", "chainBrackets", "beltTensioners", "rollerInserts", "bumperHardware", "latches", "breakerShrouds", "actuators"];
+const SETS = ["smallParts", "servos", "chainBrackets", "beltTensioners", "rollerInserts", "bumperHardware", "latches", "breakerShrouds", "actuators", "pneumatics"];
 
 interface Measured {
     /** In inches, from FRCDesignLib's CAD. */
@@ -32,6 +33,8 @@ const ACTUATOR_HOLES = { base: 1, rod: 1 };
 const ACTUATOR_50: Measured = { size: [0.787, 0.713, 4.976], holes: ACTUATOR_HOLES };
 const ACTUATOR_100: Measured = { size: [0.787, 0.713, 6.945], holes: ACTUATOR_HOLES };
 const ACTUATOR_140: Measured = { size: [0.787, 0.713, 8.52], holes: ACTUATOR_HOLES };
+/** Its nut is on its nose, and the CAD's loose rear nut is left out. */
+const airCylinder = (stroke: number): Measured => ({ size: [0.94, 1.086, 4.53 + stroke], holes: { base: 1 } });
 const CLAMP_HOLES = { tapped: 3, clamp: 4, side: 2 };
 const MEASURED: Record<Type, Measured> = {
     HIGH_TORQUE_1_TURN_FEEDBACK: PROGRAMMABLE,
@@ -79,10 +82,17 @@ const MEASURED: Record<Type, Measured> = {
     ACTUATOR_140_MEDIUM: ACTUATOR_140,
     ACTUATOR_50_STRONG: ACTUATOR_50,
     ACTUATOR_100_STRONG: ACTUATOR_100,
-    ACTUATOR_140_STRONG: ACTUATOR_140
+    ACTUATOR_140_STRONG: ACTUATOR_140,
+    AIR_CYLINDER_05: airCylinder(0.5),
+    AIR_CYLINDER_2: airCylinder(2),
+    AIR_CYLINDER_4: airCylinder(4),
+    AIR_CYLINDER_6: airCylinder(6),
+    AIR_CYLINDER_7: airCylinder(7),
+    AIR_TANK: { size: [2.78, 2.78, 12.214], volume: 16.2567, holes: {} },
+    COMPRESSOR: { size: [6, 2.233, 4.875], volume: 22.8957, holes: { holes: 4 } }
 };
 
-const records = Object.entries({ ...SMALL_PARTS, ...SERVOS, ...CHAIN_BRACKETS, ...BELT_TENSIONERS, ...ROLLER_INSERTS, ...BUMPER_HARDWARE, ...LATCHES, ...BREAKER_SHROUDS, ...ACTUATORS }).flatMap(([name, made]) =>
+const records = Object.entries({ ...SMALL_PARTS, ...SERVOS, ...CHAIN_BRACKETS, ...BELT_TENSIONERS, ...ROLLER_INSERTS, ...BUMPER_HARDWARE, ...LATCHES, ...BREAKER_SHROUDS, ...ACTUATORS, ...PNEUMATICS }).flatMap(([name, made]) =>
     made.values().map((record) => ({ name, record }))
 );
 let evaluator: Evaluator;

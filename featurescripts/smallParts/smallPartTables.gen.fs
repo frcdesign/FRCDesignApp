@@ -112,7 +112,21 @@ export enum SmallPartType
     annotation { "Name" : "100 mm stroke, 150:1" }
     ACTUATOR_100_STRONG,
     annotation { "Name" : "140 mm stroke, 150:1" }
-    ACTUATOR_140_STRONG
+    ACTUATOR_140_STRONG,
+    annotation { "Name" : "1/2 in stroke" }
+    AIR_CYLINDER_05,
+    annotation { "Name" : "2 in stroke" }
+    AIR_CYLINDER_2,
+    annotation { "Name" : "4 in stroke" }
+    AIR_CYLINDER_4,
+    annotation { "Name" : "6 in stroke" }
+    AIR_CYLINDER_6,
+    annotation { "Name" : "7 in stroke" }
+    AIR_CYLINDER_7,
+    annotation { "Name" : "Air tank (574 mL)" }
+    AIR_TANK,
+    annotation { "Name" : "Viair 90C" }
+    COMPRESSOR
 }
 
 /** What each vendor sells, by vendor and type: what builds it (smallParts.fs) and its properties. */
@@ -125,7 +139,14 @@ export const SMALL_PARTS = {
         SmallPartType.HIGH_SPEED_5_TURN_FEEDBACK : { "builder" : "buildProgrammableServo", "material" : "NYLON", "color" : "BLACK", "mass" : 68 * gram, "name" : "Programmable Servo (High Speed, 5 Turns, Analog Feedback)", "url" : "https://andymark.com/products/programmable-servos", "vendor" : "AndyMark", "partNumber" : "am-5217a" },
         SmallPartType.HIGH_SPEED_5_TURN : { "builder" : "buildProgrammableServo", "material" : "NYLON", "color" : "BLACK", "mass" : 68 * gram, "name" : "Programmable Servo (High Speed, 5 Turns)", "url" : "https://andymark.com/products/programmable-servos", "vendor" : "AndyMark", "partNumber" : "am-5217" },
         SmallPartType.ROLLER_INSERT : { "builder" : "buildRollerInsert", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "name" : "Tube Roller Insert (Hex End)", "url" : "https://andymark.com/products/tube-roller-inserts", "vendor" : "AndyMark", "partNumber" : "am-4594" },
-        SmallPartType.SNAP_LATCH : { "builder" : "buildSnapLatch", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "name" : "Snap Latch", "url" : "https://andymark.com/products/snap-latch-a", "vendor" : "AndyMark", "partNumber" : "am-5286a" }
+        SmallPartType.SNAP_LATCH : { "builder" : "buildSnapLatch", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "name" : "Snap Latch", "url" : "https://andymark.com/products/snap-latch-a", "vendor" : "AndyMark", "partNumber" : "am-5286a" },
+        SmallPartType.AIR_CYLINDER_05 : { "builder" : "buildAirCylinder05", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "mass" : 110 * gram, "name" : "Double Acting Air Cylinder (3/4\" Bore, 1/2\" Stroke)", "url" : "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths", "vendor" : "AndyMark", "partNumber" : "am-2034_05" },
+        SmallPartType.AIR_CYLINDER_2 : { "builder" : "buildAirCylinder2", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "mass" : 146 * gram, "name" : "Double Acting Air Cylinder (3/4\" Bore, 2\" Stroke)", "url" : "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths", "vendor" : "AndyMark", "partNumber" : "am-2034_2" },
+        SmallPartType.AIR_CYLINDER_4 : { "builder" : "buildAirCylinder4", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "mass" : 194 * gram, "name" : "Double Acting Air Cylinder (3/4\" Bore, 4\" Stroke)", "url" : "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths", "vendor" : "AndyMark", "partNumber" : "am-2034_4" },
+        SmallPartType.AIR_CYLINDER_6 : { "builder" : "buildAirCylinder6", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "mass" : 242 * gram, "name" : "Double Acting Air Cylinder (3/4\" Bore, 6\" Stroke)", "url" : "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths", "vendor" : "AndyMark", "partNumber" : "am-2034_6" },
+        SmallPartType.AIR_CYLINDER_7 : { "builder" : "buildAirCylinder7", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "mass" : 266 * gram, "name" : "Double Acting Air Cylinder (3/4\" Bore, 7\" Stroke)", "url" : "https://andymark.com/products/double-acting-3-4-in-bore-air-cylinders-different-lengths", "vendor" : "AndyMark", "partNumber" : "am-2034_7" },
+        SmallPartType.AIR_TANK : { "builder" : "buildAirTank", "material" : "NYLON", "color" : "BLACK", "name" : "574 mL Air Reservoir", "url" : "https://andymark.com/products/574-ml-air-reservoir-with-push-connect-fittings", "vendor" : "AndyMark", "partNumber" : "am-2649" },
+        SmallPartType.COMPRESSOR : { "builder" : "buildCompressor", "material" : "STEEL", "color" : "ZINC_COATED_STEEL", "mass" : 1088.6 * gram, "name" : "Viair 90C Air Compressor", "url" : "https://andymark.com/products/viair-90c-air-compressor", "vendor" : "AndyMark", "partNumber" : "am-2005" }
     },
     SmallPartVendor.SWYFT : {
         SmallPartType.NANO : { "builder" : "buildNanoServo", "material" : "ALUMINUM", "color" : "BLACK", "mass" : 20 * gram, "name" : "SWYFT Nano Servo", "url" : "https://swyftrobotics.com/products/swyft-mini-servos", "vendor" : "SWYFT Robotics" }

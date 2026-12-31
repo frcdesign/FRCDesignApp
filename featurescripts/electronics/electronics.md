@@ -35,6 +35,7 @@ messages of its own.
 | roboRIO 2.0 | roboRIO 2.0 | AndyMark | am-3000a | 330 g, the first roboRIO's | NI's STEP file |
 | SystemCore | SystemCore | AndyMark | am-6000 | 215 g | Limelight's STEP file |
 | Power Distribution Hub | Power Distribution Hub (PDH) | REV | REV-11-1850 | 517 g | REV's STEP file |
+| Power Distribution Panel 2.0 | Power Distribution Panel 2.0 (PDP) | CTRE | 24-806880 | 1.2 lb | FRCDesignLib's CAD |
 | Robot Battery | Robot Battery | MK Battery | ES17-12 | 5.86 kg | MK's data sheet |
 | 120A Main Breaker | 120A Main Breaker | AndyMark | am-0282a | 109 g | Bussmann's Series 185 sheet, and AndyMark's STEP file of the 185 |
 | CANnect Direct, CANnect Inject | CANnect V2 Direct, CANnect V2 Inject | SWYFT Robotics | SR-CAN-DIRECT-02, SR-CAN-INJECT-02 | 32 g, 16 g, assumed | Its STEP files, and [its page's](https://swyftrobotics.com/kits/swyft-cannect-v2) photographs |
@@ -45,8 +46,11 @@ messages of its own.
 | SPARK MAX | SPARK MAX Brushless Motor Controller | REV | REV-11-2158 | 113 g | REV's STEP file |
 | Mini Power Module | Mini Power Module (MPM) | REV | REV-11-1956 | 57 g, estimated | REV's STEP file |
 | Voltage Regulator Module | Voltage Regulator Module (VRM) | CTRE | 14-868277, discontinued | 51 g | [CTRE's guide](https://ctre.download/files/user-manual/VRM%20User%27s%20Guide.pdf) and pictures |
+| CANdle | CANdle LED Driver | CTRE | 20-676876 | 30 g, assumed | FRCDesignLib's CAD |
+| NEO Vortex Solo Adapter | NEO Vortex Solo Adapter | REV | REV-11-2828 | 95 g, with its wires | FRCDesignLib's CAD |
 | Pneumatic Hub | Pneumatic Hub (PH) | REV | REV-11-1852 | 74 g | FRCDesignLib's CAD |
 | Orange Pi 5 | Orange Pi 5 | Orange Pi | none | 46 g | FRCDesignLib's CAD |
+| Orange Pi 5 Case | Orange Pi 5 in Redux's Case | Redux Robotics | none | 120 g, assumed, with its board | FRCDesignLib's CAD |
 | Zinc-V | Zinc-V Step-Down Regulator | Redux Robotics | none | 12 g, assumed | FRCDesignLib's CAD |
 | MitoCANdria | MitoCANdria | The Thrifty Bot | TTB-0237 | 120 g, assumed | FRCDesignLib's CAD |
 | Network Switch (Brainboxes) | Brainboxes SW-005 Network Switch | Brainboxes | SW-005 | 134 g | FRCDesignLib's CAD |
@@ -169,5 +173,8 @@ number, so a robot's parts list counts it twice for a pair.
 - **The Terminal Block's labels, colors and terminals' insides are assumed.** Its size, holes and pins are from Citrus's CAD, which
   is only boxes, and its listing gives its terminals' kind and spacing. That its outputs alternate A and B is a guess.
 - The room wires need is assumed: 2 in. for the battery's 6 AWG, and 1.5 in. for the rest.
-- Left out: breakers and fuses in their slots, wires past their first few millimeters, and most of the battery's small print.
+- The Power Distribution Panel 2.0 has a breaker in each slot, as FRCDesignLib's has, which hide its slots. They're the taller kind.
+- The CANdle's wires to its lights share one mate connector, as which carries what wasn't found.
+- The Orange Pi 5 case is the one with its Zinc-V outside and no vents. It's printed, so it can still be made though Redux is closing.
+- Left out: breakers and fuses in the other devices' slots, wires past their first few millimeters, and most of the battery's small print.
   The SPARK MAX's data port is open, without its plug.

@@ -334,3 +334,45 @@ export const buildThroughBoreEncoder = function(context is Context, id is Id)
                 ]], millimeter);
         buildPiece(context, id + "plug", WHITE, [[prism(Y_DIRECTION, -36.15, -31, [[[6, -7], [11, -7], [11, 7], [6, 7]]])]], millimeter);
     };
+
+/** The NEO Vortex Solo Adapter, from REV-11-2828's CAD: the side the motor docks to up, its wires toward +X. */
+export const buildVortexSoloAdapter = function(context is Context, id is Id)
+    {
+        const outline = [
+                [12.76, -25.4], [20.16, -22.14, 16.9, -24.65], [27.4, -11.94], [27.4, 11.94, 30, 0], [20.16, 22.14], [12.76, 25.4, 16.9, 24.65],
+                [-12.76, 25.4], [-20.16, 22.14, -16.9, 24.65], [-27.4, 11.94], [-27.4, -11.94, -30, 0], [-20.16, -22.14], [-12.76, -25.4, -16.9, -24.65]
+            ];
+        const inner = mapArray(outline, point => mapArray(point, value => value * 0.945));
+        const posts = grid([-13.25, 13.25], [-22.3, 22.3]);
+        buildPiece(context, id + "housing", BLACK, [
+                    [prism(Z_DIRECTION, 0, 28.2, [outline])],
+                    [
+                        prism(Z_DIRECTION, 17.76, 29, [inner]),
+                        prism(Z_DIRECTION, -1, 29, [circle([0, 0], 16.51)]),
+                        prism(Z_DIRECTION, -1, 1.6, [circle([0, 0], 31.5)]),
+                        prism(Z_DIRECTION, -1, 2.2, mapArray(posts, at => circle(at, 5.5))),
+                        prism(Z_DIRECTION, 22.2, 29, [rectangle([-16, -26], [-10.4, 26]), rectangle([10.4, -26], [16, 26])]),
+                        prism(Z_DIRECTION, 17.3, 29, [rectangle([22, -12.5], [31, 12.5])])
+                    ]
+                ], millimeter);
+        // Its hub, and the rim round the motor's sensor
+        buildPiece(context, id + "rims", BLACK, [[
+                    prism(Z_DIRECTION, 17, 24.2, [circle([0, 0], 38.6), circle([0, 0], 36.2)]),
+                    prism(Z_DIRECTION, 17, 18.9, [circle([0, 0], 21), circle([0, 0], 17.2)]),
+                    prism(Z_DIRECTION, 17, 28.26, mapArray(posts, at => circle(at, 2.9)))
+                ]], millimeter);
+        buildPiece(context, id + "sockets", BRASS_YELLOW, [
+                    [prism(Z_DIRECTION, 14, 20.96, [circle([-23.5, 0], 5.5), circle([-19.67, -11.43], 5.5), circle([-19.67, 11.43], 5.5)])],
+                    [prism(Z_DIRECTION, 18, 22, [circle([-23.5, 0], 4.5), circle([-19.67, -11.43], 4.5), circle([-19.67, 11.43], 4.5)])]
+                ], millimeter);
+        buildPiece(context, id + "dataPort", WHITE, [
+                    [prism(X_DIRECTION, 24, 29.9, [rectangle([-7, 17], [7, 22.54])])],
+                    [prism(X_DIRECTION, 25.2, 31, [rectangle([-6.3, 18.44], [6.3, 21.8])])]
+                ], millimeter);
+        buildPiece(context, id + "pins", BRASS_YELLOW, [[prism(X_DIRECTION, 24.5, 29, mapArray(spread(0, 6, 2), y => rectangle([y - 0.25, 19.9], [y + 0.25, 20.4])))]], millimeter);
+        const wires = { "red" : [[6.5, 9.7], RED], "black" : [[0, 11.95], DARK_BLOCK], "white" : [[-6.5, 9.7], WHITE] };
+        for (var name, wire in wires)
+        {
+            buildPiece(context, id + name, wire[1], [[cylinder(X_DIRECTION, wire[0], 4.5, 26, 41.56)]], millimeter);
+        }
+    };

@@ -17,6 +17,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Drive powerpole board
     Steer motor:
         | Kraken X60
@@ -29,6 +31,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Steer powerpole board
     L plate:
         | Below frame
@@ -58,6 +62,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Drive powerpole board
     Steer motor:
         | Kraken X60
@@ -70,6 +76,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Steer powerpole board
     L plate:
         | Below frame
@@ -98,6 +106,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -109,6 +119,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     L plate:
         | Below frame
         | Below frame + TTB corner block
@@ -136,6 +148,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -147,6 +161,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
 
 Block MK5i
 ==========
@@ -250,6 +266,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -261,6 +279,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Encoder orientation: Straight | Diagonal
 
 Block Swerve X2S
@@ -281,6 +301,8 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Steer motor:
         | Kraken X60
         | Kraken X44
@@ -292,4 +314,6 @@ Dialog
         | NEO V1.1
         | NEO V1.0
         | NEO 550
+        | Minion
+        | 775 RedLine
     Mounting: Standard | Lower Support

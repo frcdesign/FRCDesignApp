@@ -16,14 +16,18 @@ Dialog
         | CANivore CAN FD Adapter
         | Robot Signal Light (RSL)
         | SPARK MAX Brushless Motor Controller
+        | NEO Vortex Solo Adapter
         | Talon FXS Motor Controller
         | Mini Power Module (MPM)
         | 2x12 Position Terminal Block (16A)
         | CANnect V2 Direct
         | CANnect V2 Inject
+        | Power Distribution Panel 2.0 (PDP)
+        | CANdle LED Driver
         | Voltage Regulator Module (VRM)
         | Pneumatic Hub (PH)
         | Orange Pi 5
+        | Orange Pi 5 in Redux's Case
         | Zinc-V Step-Down Regulator
         | MitoCANdria
         | Brainboxes SW-005 Network Switch

@@ -120,6 +120,51 @@
           "url": "https://wcproducts.com/products/brushless-motors"
         }
       ]
+    },
+    "minion": {
+      "name": "Minion",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Minion Brushless Motor",
+          "vendor": "CTR Electronics",
+          "partNumber": "24-777378",
+          "url": "https://store.ctr-electronics.com/products/minion-brushless-motor"
+        }
+      ]
+    },
+    "thriftyPulsar": {
+      "name": "Thrifty Pulsar",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Thrifty Pulsar 775 Brushless Motor",
+          "vendor": "The Thrifty Bot",
+          "partNumber": "TTB-0350",
+          "url": "https://www.thethriftybot.com/products/pulsar-775"
+        }
+      ]
+    },
+    "redLine775": {
+      "name": "775 RedLine",
+      "feature": "libraryMotor",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "775 RedLine Motor",
+          "vendor": "AndyMark",
+          "partNumber": "am-3775a",
+          "url": "https://andymark.com/products/andymark-775-redline-motor"
+        }
+      ]
     }
   }
 }
