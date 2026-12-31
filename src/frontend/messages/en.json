@@ -1634,11 +1634,11 @@
     "assemblyViewerMouseInventor": "Shift + middle-drag rotates and middle-drag pans.",
     "assemblyViewerReverseWheel": "Reverse scroll zoom",
     "assemblyViewerFit": "Zoom to fit",
-    "assemblyViewerEverything": "Everything",
     "assemblyViewerRigging": "Rigging",
     "assemblyViewerRiggingHelp": "Follow the cord from pulley to pulley. Parts in one color move together.",
     "assemblyViewerStill": "Fixed",
-    "assemblyViewerPlates": "Plates",
+    "assemblyViewerViews": "Views",
+    "assemblyViewerPlateReview": "Plate review",
     "assemblyViewerMechanisms": "Mechanisms",
     "assemblyViewerMechanismsHelp": "Pick a movement to play it. Faint parts stay still.",
     "assemblyViewerPlay": "Play",
@@ -1646,6 +1646,27 @@
     "assemblyViewerGeared": "Geared {ratio} from its motor",
     "assemblyViewerSlides": "Slides {distance}",
     "assemblyViewerTurns": "Turns {angle}",
+    "plateReviewCopies": [
+        {
+            "declarations": [
+                "input count",
+                "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+                "countPlural=one": "{count} copy",
+                "countPlural=other": "{count} copies"
+            }
+        }
+    ],
+    "plateReviewHideUnpocketed": "Hide unpocketed",
+    "plateReviewAll": "All plates",
+    "plateReviewPlace": "{number} of {total}",
+    "plateReviewPrevious": "Previous plate",
+    "plateReviewNext": "Next plate",
+    "plateReviewShow": "Show on robot",
+    "plateReviewTagHint": "Click an edge or face to tag it",
+    "plateReviewKeys": "Enter sends, or opens the next plate if it's empty",
     "assemblyViewerMeasure": "Measure",
     "assemblyViewerMeasureHint": "Click an edge or face.",
     "assemblyViewerMeasureAnother": "Click another to measure between them.",
