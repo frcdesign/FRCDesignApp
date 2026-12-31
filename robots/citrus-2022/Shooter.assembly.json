@@ -424,14 +424,7 @@
       ]
     },
     "24t Pulley 2": {
-      "part": "pulleys/pulley",
-      "choices": {
-        "vendor": "WCP",
-        "belt": "HTD_5MM",
-        "bore": "HEX_1_2",
-        "teeth": "T24_ALUMINUM",
-        "width": "MM_9"
-      },
+      "step": "step/24t Pulley on 9t Pinion (217-3227).step",
       "at": [
         5.96164,
         6.07547,
@@ -446,32 +439,39 @@
         0,
         -0.98306849,
         0.18323851
-      ]
+      ],
+      "color": "#1f1f1f",
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543
+      }
     },
     "24t Pulley 3": {
-      "part": "pulleys/pulley",
-      "choices": {
-        "vendor": "WCP",
-        "belt": "HTD_5MM",
-        "bore": "HEX_1_2",
-        "teeth": "T24_ALUMINUM",
-        "width": "MM_9"
-      },
+      "step": "step/24t Pulley on 9t Pinion (217-3227).step",
       "at": [
         5.96164,
         9.00017,
         5.14141
       ],
       "zAxis": [
-        1,
-        0,
-        0
+        1.0,
+        0.0,
+        0.0
       ],
       "xAxis": [
-        0,
+        0.0,
         0.28547937,
         -0.95838485
-      ]
+      ],
+      "color": "#1f1f1f",
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543
+      }
     },
     "Flywheel Belt": {
       "step": "step/1600t HTD 5mm.step",

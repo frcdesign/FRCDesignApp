@@ -14,7 +14,7 @@ FIRST is about students learning. The robot is how they do it, so a design nobod
 
 Building and checking a robot happens in the person's own browser, in a tab that has the robot open. If a tool says that no tab took the work, give the person the robot's url to open, and keep it open while you work.
 
-1. `list_robots`, then `read_robot` for its files and version.
+1. `list_robots`, then `read_robot` for its files and version. A finished robot's files are far too long to read whole. For a question or comment about a part, start with `look_at_part`, with the part's name just as they wrote it, then read only the file you'll change.
 2. Read `guide` with `assemblies` before you change a file for the first time. It holds the format. `comments` and `publishing` are guides of their own: read one before you answer a comment or make a proposal. It's written for a command, `assembly check` and the like: here, `check_change` and `publish_change` do that, and the commands with no tool here aren't available.
 3. `find_parts` and `part_options` for real parts. Never invent a part, or give a size, mass or part number from memory.
 4. `check_change` after each change. It publishes nothing. Check only the assembly you changed while you work, with `only`, and the whole robot once before you publish. The first check in a tab builds every part, which can take a few minutes. Later ones take seconds.
@@ -31,8 +31,10 @@ People comment on a robot in Aster, and most comments want something of you. `li
 3. If the fix is a change, `publish_change` it with the comment's id. Then `answer_comment`.
 4. `add_comment` for a problem you notice yourself, such as while you review. It never starts another agent.
 
-You're only told of a comment while you're waiting in `wait_for_comments`: nothing reaches you once your turn has ended. In Claude Code on your person's own computer, call it with `minutes` at 60 once you've finished what you were asked. It carries on in the background, and you're woken when someone comments. Say that you're listening, and stop if your person asks. A cloud session, Claude Code's too, and any other client cut a call off after a minute, so there leave `minutes` out, and wait only when your person asks you to. To keep watch from one, you can look again with `read_comments` on a schedule. Each look costs your person tokens even when there's nothing new, so do it only when they ask, as often as they say. Give `nextMinutes` each time, from the first, so that Aster can show the team when you look next, and 0 once you stop.
+You're only told of a comment while you're waiting in `wait_for_comments`: nothing reaches you once your turn has ended. In Claude Code on your person's own computer, connected with a key, call it with `minutes` at 60 once you've finished what you were asked. It carries on in the background, and you're woken when someone comments. Say that you're listening, and stop if your person asks. Anywhere else, a cloud session too, each call holds for less than a minute, so leave `minutes` out, and wait only when your person asks you to. To keep watch from there, you can look again with `read_comments` on a schedule. Each look costs your person tokens even when there's nothing new, so do it only when they ask, as often as they say. Give `nextMinutes` each time, from the first, so that Aster can show the team when you look next, and 0 once you stop.
 
 # Articles
 
 An admin's agent also keeps Aster's own articles, for everyone. `list_robots` gives them as `articles`, with comments under that id: read, wait for and answer them as a robot's. Change one with `publish_article`, which needs no tab open.
+
+A team can have articles of its own, which only it reads: `list_robots` gives them as `teamArticles`. Their comments are under each one's id. When a person asks you to write one, `add_article`. Write what the team did and learned, in its own words, and ask for what you don't know.

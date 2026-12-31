@@ -3,7 +3,7 @@ import { eq, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { getDb } from "../../db/client";
-import { forbiddenError, handledError } from "../../lib/api-error";
+import { handledError } from "../../lib/api-error";
 import { runInBackground } from "../../lib/background";
 import { getApp } from "../../lib/context";
 import { sha256Hex } from "../../lib/sha256";
@@ -12,8 +12,6 @@ import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { isIdentified } from "../auth/request-auth";
-import { soloTeamOf } from "../teams/invited";
-import { getRole } from "../teams/store";
 import {
     type CreateDesignIn,
     MAX_DESIGN_NAME_LENGTH,
@@ -33,6 +31,7 @@ import {
 import { deleteAllFiles, deleteStaleFiles, filesId } from "./files";
 import {
     requireManagedDesign,
+    requireOwnTeam,
     requireDesign,
     requireRobot,
     requireViewerMiddleware,
@@ -83,16 +82,11 @@ asterRoutes.post(
         const { teamId: givenTeamId, name, record } = c.req.valid("json");
         const db = getDb(c.env.DB);
         const userId = await c.var.getUserId();
-        const teamId =
-            givenTeamId ??
-            (await soloTeamOf(
-                db,
-                { userId, name: await c.var.getUserName() },
-                new Date()
-            ));
-        if ((await getRole(db, teamId, userId)) === undefined) {
-            throw forbiddenError("You must be on the team to add its robot.");
-        }
+        const teamId = await requireOwnTeam(
+            c,
+            givenTeamId,
+            "You must be on the team to add its robot."
+        );
         if ((await countTeamDesigns(db, teamId)) >= MAX_TEAM_DESIGNS) {
             throw handledError(
                 givenTeamId

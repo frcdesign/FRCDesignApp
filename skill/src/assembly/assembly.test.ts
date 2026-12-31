@@ -52,6 +52,7 @@ import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { type JointOptions, joints } from "./joints.ts";
 import { ModelCache } from "./model-cache.ts";
+import { nearPart } from "./near.ts";
 import { drawPlate } from "./plate.ts";
 import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { stackShaft } from "./shaft-stack.ts";
@@ -280,9 +281,7 @@ it("has what each article points to, and an article for each check that names on
             return parts.filter((part) => !partIn(folder, file!, part));
         });
         expect(gone).toEqual([]);
-        const read = JSON.stringify(
-            readArticle(topic as ArticleId, "https://a")
-        );
+        const read = JSON.stringify(readArticle(topic, "https://a"));
         const own = [
             ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
         ];
@@ -301,6 +300,68 @@ it("has what each article points to, and an article for each check that names on
         "elevator#holding" as const
     ];
     for (const part of parts) expect(excerptOf(part)).toBeDefined();
+});
+
+describe("looking at one part", () => {
+    it("says what holds it and what it's against, however it's named", () => {
+        save(
+            "held.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "Held",
+                units: "in",
+                parts: JOINT
+            })
+        );
+        const whole = load({
+            Joint: { assembly: "held.assembly.json" },
+            Beside: plate({ at: [4.04, 0, 0] }),
+            Away: plate({ at: [9, 0, 0] })
+        });
+        const near = nearPart(whole, "Joint/Bottom");
+        expect(near).toMatchObject({
+            part: "Joint/Bottom",
+            is: "plate",
+            size: ["4 in", "2 in", "0.25 in"],
+            fastened: [
+                {
+                    to: ["Joint/Top"],
+                    by: ["Joint/Screws#1", "Joint/Screws#2"],
+                    nuts: ["Joint/Nuts#1", "Joint/Nuts#2"]
+                }
+            ],
+            touches: [],
+            close: [{ part: "Beside", is: "plate" }]
+        });
+        expect(nearPart(whole, "bottom")).toEqual(near);
+        expect(nearPart(whole, "Joint/Screws")).toMatchObject({
+            copies: 2,
+            is: "screw",
+            holds: ["Joint/Bottom", "Joint/Top"],
+            nuts: ["Joint/Nuts#1"]
+        });
+        expect(nearPart(whole, "Botto")).toEqual({ called: ["Joint/Bottom"] });
+        expect(() => nearPart(whole, "Gone")).toThrow("no part named Gone");
+    });
+
+    it("lists the parts that share a name, rather than picking one", () => {
+        save(
+            "one.assembly.json",
+            JSON.stringify({
+                format: 1,
+                name: "One",
+                units: "in",
+                parts: { Base: plate() }
+            })
+        );
+        const whole = load({
+            Left: { assembly: "one.assembly.json" },
+            Right: { assembly: "one.assembly.json", at: [0, 0, 5] }
+        });
+        expect(nearPart(whole, "Base")).toEqual({
+            called: ["Left/Base", "Right/Base"]
+        });
+    });
 });
 
 describe("checking a joint", () => {

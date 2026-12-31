@@ -44,6 +44,7 @@ import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { shortened } from "./assembly/shorten.ts";
+import { nearPart } from "./assembly/near.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -73,7 +74,7 @@ import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
-import { type ArticleId, ARTICLES } from "./assembly/articles.ts";
+import { ARTICLES } from "./assembly/articles.ts";
 import { listArticles, readArticle } from "./assembly/read-article.ts";
 import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
@@ -113,6 +114,7 @@ const USAGE = `Usage:
   parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
+  parts assembly near <file> <part>
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
   parts assembly export <file> [--pose start] [--out DIR]
@@ -243,6 +245,7 @@ const MEASURING = [
     "gearing",
     "energy-chains",
     "bom",
+    "near",
     "export",
     "import",
     "comments",
@@ -400,7 +403,7 @@ export async function command(
             const [topic] = rest;
             const app = originOf(values.app);
             if (topic === undefined) return listArticles(app);
-            const article = readArticle(topic as ArticleId, app);
+            const article = readArticle(topic, app);
             if (article) return article;
             throw new PartsError(
                 `There's no article on ${topic}. There are: ${Object.keys(ARTICLES).join(", ")}`
@@ -656,6 +659,9 @@ export async function command(
                     return shaftLayouts(assembly, only);
                 case "energy-chains":
                     return findEnergyChains(assembly, values.on);
+                case "near":
+                    if (!only) throw new PartsError(USAGE);
+                    return nearPart(assembly, only);
                 case "bom":
                     return billOfMaterials(assembly);
                 case "export":

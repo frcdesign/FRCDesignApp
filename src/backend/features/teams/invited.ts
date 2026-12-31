@@ -10,7 +10,7 @@ import {
 } from "../../db/schema";
 import { type ApiError, handledError } from "../../lib/api-error";
 import { accounts } from "../accounts/schema";
-import { designs } from "../aster/schema";
+import { designs, teamArticles } from "../aster/schema";
 import { randomToken } from "../aster/store";
 import {
     type CreateTeamIn,
@@ -257,7 +257,7 @@ export async function removeInvited(
     await deleteInvited(db, teamId, userId);
 }
 
-/** The last one out deletes the team, unless it has robots or an organization. */
+/** The last one out deletes the team, unless it has robots, articles or an organization. */
 export async function leaveTeam(
     db: Db,
     teamId: string,
@@ -274,9 +274,15 @@ export async function leaveTeam(
         .where(eq(designs.teamId, teamId))
         .limit(1)
         .get();
-    if (robot) {
+    const article = await db
+        .select({ id: teamArticles.id })
+        .from(teamArticles)
+        .where(eq(teamArticles.teamId, teamId))
+        .limit(1)
+        .get();
+    if (robot || article) {
         throw handledError(
-            "Delete your robots first, since nobody else has them.",
+            "Delete your robots and articles first, since nobody else has them.",
             HttpStatus.CONFLICT
         );
     }

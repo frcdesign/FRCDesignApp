@@ -152,12 +152,17 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   raise its `version`, or the edit isn't shown, or hides theirs. The command only knows
   the file's.
 - **A topic's or section's id never goes away.** Checks, comments and links name them, so
-  publishing refuses to remove a section.
+  publishing refuses to remove a section of Aster's own.
 - **Articles are commented on as a robot is.** All of them are one thing, `articles`, whose
   files are `topic#section`, so an agent hears and answers their comments with the same
-  tools. Only the main library's admins can.
+  tools. Only the main library's admins can, but for a team's own.
 - **A robot's own article is about that robot only**: its layout, what stands out and what its
   team said they learned. What's true of any robot goes in a topic's.
+- **A team's own article is read by its members alone.** They're kept beside Aster's own in
+  `article_versions`, by an id that is never a topic, so whatever lists Aster's own skips
+  every id that isn't one. Any member changes one, as a change can be undone; whoever added
+  it or a team admin deletes it. Its sections can go, since no check names them. Each is
+  commented on by itself, under its own id.
 - **An example is drawn live**, never from a picture, so every one looks the same.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape

@@ -5,9 +5,10 @@ import { Link, useParams } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { groupArticles, groupName, robotOf } from "../article-groups";
-import { useArticleSearch, useArticlesQuery } from "../queries";
+import { robotOf } from "../article-groups";
+import { useArticleSearch } from "../queries";
 import { robotTeamLine } from "../record-values";
+import { useArticleGroups } from "../use-article-groups";
 import styles from "./article-nav.module.css";
 
 /** Every article by what it's about, beside the one that's open. */
@@ -23,11 +24,10 @@ export function ArticleNav(): ReactNode {
 
 function ArticleGroups(): ReactNode {
     const { topic: open } = useParams({ strict: false });
-    const { data } = useArticlesQuery();
-    return groupArticles(data?.articles ?? []).map(({ group, articles }) => (
-        <div key={group}>
+    return useArticleGroups().map(({ name, articles }) => (
+        <div key={name}>
             <Text size="xs" c={StatusColor.DIMMED} fw={FontWeight.SEMI_BOLD}>
-                {groupName(group)}
+                {name}
             </Text>
             {articles.map(({ topic, title }) => {
                 const robot = robotOf(topic);

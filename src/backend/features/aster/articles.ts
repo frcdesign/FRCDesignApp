@@ -1,13 +1,15 @@
-/** Aster's own articles. Each comes from its file, until a newer version is published in the app. */
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+/** Aster's own articles, each from its file until a newer version is published in the app, and what every article's versions share. */
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import { articleSchema } from "../../../../skill/src/assembly/article-schema.ts";
 import {
     type Article,
-    type ArticleId,
     ARTICLES
 } from "../../../../skill/src/assembly/articles.ts";
-import type { Articles } from "../../../../skill/src/assembly/read-article.ts";
+import {
+    type Articles,
+    isArticleId
+} from "../../../../skill/src/assembly/read-article.ts";
 import type { Db } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import type { ArticleChange, ArticleChangeOut } from "./articles-contract";
@@ -15,7 +17,7 @@ import type { Commented, Writer } from "./comments";
 import { ARTICLES_ID } from "./contract";
 import { articleVersions } from "./schema";
 
-/** Each as it's read now. */
+/** Aster's own, as each is read now. Never a team's, which only its members may see. */
 export async function listLiveArticles(db: Db): Promise<Articles> {
     const newest = await db
         .select({
@@ -27,26 +29,40 @@ export async function listLiveArticles(db: Db): Promise<Articles> {
         .groupBy(articleVersions.topic);
     const live: Articles = { ...ARTICLES };
     for (const { topic, article, number } of newest) {
-        if (number > (live[topic]?.version ?? 0)) live[topic] = article;
+        if (isArticleId(topic) && number > (live[topic]?.version ?? 0)) {
+            live[topic] = article;
+        }
     }
     return live;
 }
 
+/** Any article by its topic or id, for whoever {@link requireArticle} lets read it. */
 export async function getLiveArticle(
     db: Db,
     topic: string
 ): Promise<Article | undefined> {
-    return (await listLiveArticles(db))[topic as ArticleId];
+    if (isArticleId(topic)) return (await listLiveArticles(db))[topic];
+    const newest = await db
+        .select({ article: articleVersions.article })
+        .from(articleVersions)
+        .where(eq(articleVersions.topic, topic))
+        .orderBy(desc(articleVersions.number))
+        .limit(1)
+        .get();
+    return newest?.article;
 }
 
 /** The articles as what comments are on: all as one robot is, with each section in place of an assembly. */
 export async function commentedArticles(db: Db): Promise<Commented> {
     return {
         id: ARTICLES_ID,
+        isArticle: true,
         manifest: {
             documents: Object.entries(await listLiveArticles(db)).flatMap(
-                ([topic, { sections }]) =>
-                    sections.map(({ id }) => ({ file: `${topic}#${id}` }))
+                ([topic, article]) =>
+                    (article?.sections ?? []).map(({ id }) => ({
+                        file: `${topic}#${id}`
+                    }))
             )
         }
     };
@@ -55,7 +71,7 @@ export async function commentedArticles(db: Db): Promise<Commented> {
 /** An article as it's read now, as long as it's still the version someone read. */
 export async function getUnchangedArticle(
     db: Db,
-    topic: ArticleId,
+    topic: string,
     version: number
 ): Promise<Article> {
     const live = await getLiveArticle(db, topic);
@@ -78,13 +94,15 @@ interface NewArticle {
 /** Makes a changed article the one that's read, unless someone else changed it since. */
 export async function publishArticle(
     db: Db,
-    topic: ArticleId,
+    topic: string,
     { base, content, note, commentId }: NewArticle,
     { by, userId }: Omit<Writer, "agentId">
 ): Promise<Article> {
     const live = await getUnchangedArticle(db, topic, base);
-    const article = parsed(content, live.version + 1);
-    const lost = live.sections.filter(
+    const article = readContent(content, live.version + 1);
+    // Checks and links name only Aster's own
+    const kept = isArticleId(topic) ? live.sections : [];
+    const lost = kept.filter(
         ({ id }) => !article.sections.some((section) => section.id === id)
     );
     if (lost.length) {
@@ -132,7 +150,8 @@ function changedSince(version: number) {
     );
 }
 
-function parsed(content: string, version: number): Article {
+/** An article from the JSON it's kept as, or an error that says what's wrong with it. */
+export function readContent(content: string, version: number): Article {
     let value: unknown;
     try {
         value = JSON.parse(content);
@@ -154,7 +173,7 @@ function parsed(content: string, version: number): Article {
 /** What was changed in the app, the oldest first. */
 export async function listArticleChanges(
     db: Db,
-    topic: ArticleId
+    topic: string
 ): Promise<ArticleChange[]> {
     const { number, by, note, commentId, createdAt } = articleVersions;
     const rows = await db
@@ -179,7 +198,7 @@ export async function listArticleChanges(
 
 export async function getArticleChange(
     db: Db,
-    topic: ArticleId,
+    topic: string,
     number: number
 ): Promise<ArticleChangeOut> {
     const rows = await db
