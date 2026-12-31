@@ -7,7 +7,7 @@
  */
 
 import { ConfiguredStudio, Input, Option, readLocations } from "../../fs/src/cli/configured-studios.ts";
-import { Decal } from "../../fs/src/cli/decal-art.ts";
+import { Decal, placed } from "../../fs/src/cli/decal-art.ts";
 import { definitionFiles, modulePath } from "../../fs/src/cli/definitions.ts";
 import { Code } from "../../fs/src/cli/gen.ts";
 import { Enum, string } from "../../fs/src/cli/tables.ts";
@@ -45,6 +45,34 @@ export const SportShaft = new Enum("SportShaft", SHAFTS.map(({ id }) => id), Obj
 const SPORT_MOTORS = ["NONE", "KRAKEN_X60", "NEO_2_0", "NEO", "CIM"];
 const SPORT_PAGE = "https://andymark.com/products/sport-gearbox";
 
+/** REV publishes both their weights, without a motor. `center` is how far its motor is from its output, in millimeters. */
+const MAX_180 = [
+    { id: "RATIO_1", name: "1:1", center: 76.2, mass: 0.324 },
+    { id: "RATIO_2", name: "2:1", center: 68.78, mass: 0.292 }
+];
+export const Max180Ratio = new Enum("Max180Ratio", MAX_180.map(({ id }) => id), Object.fromEntries(MAX_180.map(({ id, name }) => [id, name])));
+/** By its bundles of gears: each motor's teeth, then its output's. */
+const THROUGH_BORE = [
+    { id: "RATIO_1", name: "1:1", motor: 36, output: 36 },
+    { id: "RATIO_2", name: "2:1", motor: 24, output: 48 },
+    { id: "RATIO_3", name: "3:1", motor: 18, output: 54 },
+    { id: "RATIO_5", name: "5:1", motor: 12, output: 60 },
+    { id: "RATIO_6", name: "6:1", motor: 10, output: 60 }
+];
+export const ThroughBoreRatio = new Enum("ThroughBoreRatio", THROUGH_BORE.map(({ id }) => id), Object.fromEntries(THROUGH_BORE.map(({ id, name }) => [id, name])));
+const PLATE_MOTORS = ["NONE", ...motorsOnCircle(2).filter((id) => id !== "NEO_1_0")];
+
+/** Its cartridges, by the ratio each is sold as, with what it really is. */
+const ULTRA = [
+    { id: "RATIO_3", name: "3:1", ratio: 3, actual: "84 / 29" },
+    { id: "RATIO_4", name: "4:1", ratio: 4, actual: "76 / 21" },
+    { id: "RATIO_5", name: "5:1", ratio: 5, actual: "68 / 13" }
+];
+export const UltraCartridge = new Enum("UltraCartridge", ULTRA.map(({ id }) => id), Object.fromEntries(ULTRA.map(({ id, name }) => [id, name])));
+export const UltraStages = new Enum("UltraStages", ["STAGES_1", "STAGES_2", "STAGES_3"], { STAGES_1: "1", STAGES_2: "2", STAGES_3: "3" });
+/** Its first is nearest its motor. */
+const ULTRA_RATIOS = ["RATIO_5", "RATIO_4", "RATIO_3"];
+
 export const STUDIOS = {
     maxPlanetary: new ConfiguredStudio({
         name: "maxPlanetary",
@@ -78,10 +106,63 @@ export const STUDIOS = {
         ],
         mateConnector: "mateConnector"
     }),
+    max180Gearbox: new ConfiguredStudio({
+        name: "max180Gearbox",
+        feature: "max180Gearbox",
+        inputs: [
+            new Input({ id: "ratio", name: "Ratio", parameter: "ratio", enumName: Max180Ratio.name, options: listOf(Max180Ratio), default: "RATIO_1" }),
+            ...motorInputs({ motor: ["motor", "Motor"], wiring: ["wiring", "Wiring"], options: PLATE_MOTORS })
+        ],
+        mateConnector: "mateConnector"
+    }),
+    throughBoreGearbox: new ConfiguredStudio({
+        name: "throughBoreGearbox",
+        feature: "throughBoreGearbox",
+        inputs: [
+            new Input({ id: "ratio", name: "Ratio", parameter: "ratio", enumName: ThroughBoreRatio.name, options: listOf(ThroughBoreRatio), default: "RATIO_1" }),
+            ...motorInputs({ motor: ["motor", "Motors"], wiring: ["wiring", "Wiring"], options: PLATE_MOTORS })
+        ],
+        mateConnector: "mateConnector"
+    }),
+    ultraPlanetary: new ConfiguredStudio({
+        name: "ultraPlanetary",
+        feature: "ultraPlanetary",
+        inputs: [
+            new Input({ id: "stages", name: "Stages", parameter: "stages", enumName: UltraStages.name, options: listOf(UltraStages), default: "STAGES_2" }),
+            ...ULTRA_RATIOS.map(
+                (ratio, i) =>
+                    new Input({
+                        id: `ratio${i + 1}`,
+                        name: `Stage ${i + 1} ratio`,
+                        parameter: `ratio${i + 1}`,
+                        enumName: UltraCartridge.name,
+                        options: listOf(UltraCartridge),
+                        default: ratio,
+                        shownWhen: i === 0 ? undefined : UltraStages.values.slice(i).map((stages) => ({ stages }))
+                    })
+            ),
+            ...motorInputs({ motor: ["motor", "Motor"], wiring: ["wiring", "Wiring"], options: ["NONE", "NEO_550"] })
+        ],
+        mateConnector: "mateConnector"
+    }),
     max90Gearbox: new ConfiguredStudio({ name: "max90Gearbox", feature: "max90Gearbox", inputs: [], mateConnector: "mateConnector" })
 };
 
 const LABELS = RATIOS.map(({ id, name, ratio }) => ({ id, ratio, image: `maxPlanetary${ratio}.png`, decal: new Decal(CARTRIDGES[name]!) }));
+
+/** The ratio alone from a MAXPlanetary cartridge's label, in the same lettering. */
+const ULTRA_LABELS = ULTRA.map(({ id, name, ratio, actual }) => ({
+    id,
+    ratio,
+    actual,
+    image: `ultraPlanetary${ratio}.png`,
+    decal: new Decal(
+        CARTRIDGES[name]!.map((layer) => ({
+            color: "#8C8C8C",
+            shapes: placed(layer.shapes.filter((shape) => shape.split(/[ |]/).every((point) => Number(point.split(",")[1]) > -200)), 0.8, 0, 0)
+        }))
+    )
+}));
 
 const MAX_90_DECAL = new Decal(MAX_90);
 const MAX_90_PAGE = "https://www.revrobotics.com/rev-21-2120/";
@@ -90,6 +171,20 @@ export const CONTENTS = [
     MaxCartridge,
     SportRatio,
     SportShaft,
+    Max180Ratio,
+    ThroughBoreRatio,
+    UltraStages,
+    UltraCartridge,
+    new Code(
+        "/** Each MAX 180 Degree Gearbox's motor, in millimeters from its output, and its weight without it. */\n" +
+            `export const MAX_180_RATIOS = {\n${MAX_180.map(({ id, name, center, mass }) => `    ${Max180Ratio.get(id)} : { "name" : ${string(name)}, "center" : ${center}, "mass" : ${mass} * kilogram }`).join(",\n")}\n};\n` +
+            'export const MAX_180_PAGE = "https://www.revrobotics.com/rev-25-2741/";'
+    ),
+    new Code(
+        "/** Each Through Bore Gearbox's teeth. */\n" +
+            `export const THROUGH_BORE_RATIOS = {\n${THROUGH_BORE.map(({ id, name, motor, output }) => `    ${ThroughBoreRatio.get(id)} : { "name" : ${string(name)}, "motor" : ${motor}, "output" : ${output} }`).join(",\n")}\n};\n` +
+            'export const THROUGH_BORE_MASS = 0.31 * kilogram;\nexport const THROUGH_BORE_PAGE = "https://www.revrobotics.com/rev-21-2099/";'
+    ),
     new Code(
         "/** Each Sport Gearbox's ratio, stages and weight, without its motor. */\n" +
             `export const SPORT_RATIOS = {\n${SPORT.map(({ id, name, code, stages, mass }) => `    ${SportRatio.get(id)} : { "name" : ${string(name)}, "code" : ${string(code)}, "stages" : ${stages}, "mass" : ${mass.toFixed(4)} * kilogram }`).join(",\n")}\n};`
@@ -99,6 +194,12 @@ export const CONTENTS = [
     new Code(
         "/** Each cartridge's reduction, and its label's size and middle, from the middle of its side. */\n" +
             `export const MAX_CARTRIDGES = {\n${LABELS.map(({ id, ratio, decal }) => `    ${MaxCartridge.get(id)} : { "ratio" : ${ratio}, "label" : ${decal.placement()} }`).join(",\n")}\n};`
+    ),
+    new Code(
+        "/** Each UltraPlanetary cartridge's ratio, as sold and as it is, and its label's size and middle. */\n" +
+            `export const ULTRA_CARTRIDGES = {\n${ULTRA_LABELS.map(({ id, ratio, actual, decal }) => `    ${UltraCartridge.get(id)} : { "ratio" : ${ratio}, "actual" : ${actual}, "label" : ${decal.placement()} }`).join(",\n")}\n};\n` +
+            "/** What each cartridge weighs, and what its output and motor plate do. */\nexport const ULTRA_CARTRIDGE_MASS = 0.0355 * kilogram;\nexport const ULTRA_MASS = 0.1 * kilogram;\n" +
+            'export const ULTRA_PAGE = "https://www.revrobotics.com/frc/motion/ultraplanetary/";'
     ),
     new Code(`/** The MAX 90 Degree Gearbox's label, from the middle of its bottom. */\nexport const MAX_90_LABEL = ${MAX_90_DECAL.placement()};\nexport const MAX_90_PAGE = ${string(MAX_90_PAGE)};`)
 ];
@@ -117,5 +218,6 @@ export function manifest(): Record<string, unknown> {
 export const EXPORTS = {
     "planetaries.gen.json": jsonDumps(manifest(), 2) + "\n",
     ...Object.fromEntries(LABELS.map(({ image, decal }) => [image, decal.png])),
+    ...Object.fromEntries(ULTRA_LABELS.map(({ image, decal }) => [image, decal.png])),
     "max90Gearbox.png": MAX_90_DECAL.png
 };
