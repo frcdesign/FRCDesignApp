@@ -28,7 +28,13 @@ import {
 } from "../drawing";
 import { outlineAround } from "../guides";
 import { forgetFingers } from "../lost-fingers";
-import { measuredAt } from "../measure";
+import {
+    distancesBetween,
+    lengthsOf,
+    type Measured,
+    measuredFrom,
+    sizesOf
+} from "../measured";
 import {
     DEFAULT_MOUSE_CONTROLS,
     dragAction,
@@ -49,6 +55,7 @@ import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
 import { playRunning } from "../running";
 import { DrawingEditor } from "./drawing-editor";
+import type { Span } from "../shape-distance";
 import { MeasureWindow } from "./measure-window";
 
 afterEach(() => {
@@ -415,46 +422,128 @@ it("isolates what's picked from its card, and shows all again", () => {
     expect(opacityOf("Arm")).toBe("1");
 });
 
-it("measures from a hole's center, a corner, an edge, or right there", () => {
-    // As finely as meshes are drawn: a #10 hole at 1, 1 in in a plate's corner
-    const round = (value: number) => Math.round(value * 1e6) / 1e6;
-    const inch = 0.0254;
-    const rim = Array.from({ length: 33 }, (_, i) => {
-        const angle = (i / 32) * 2 * Math.PI;
-        return [Math.cos(angle), Math.sin(angle)].map((along) =>
-            round(inch + 0.0025 * along)
-        );
+/** A round hole's edge or wall, about z. */
+const roundAt = (
+    middle: Vec3,
+    radius: number,
+    sides: number,
+    depth?: number
+) => {
+    const ring = Array.from({ length: sides }, (_, i): Vec3 => {
+        const angle = (i * 2 * Math.PI) / sides;
+        return [
+            middle[0] + radius * Math.cos(angle),
+            middle[1] + radius * Math.sin(angle),
+            middle[2]
+        ];
     });
-    const pieces = [
-        ...rim.slice(1).map((to, i) => [...rim[i], 0, ...to, 0]),
-        [0, 0, 0, round(4 * inch), 0, 0],
-        [0, 0, 0, 0, round(2 * inch), 0]
-    ];
-    const at = (x: number, y: number) =>
-        measuredAt([x * inch, y * inch, 0], pieces.flat(), 0.001).map(
-            (value) => Number((value / inch).toFixed(3)) || 0
-        );
-    expect(at(1.1, 1)).toEqual([1, 1, 0]);
-    expect(at(0.02, 0.01)).toEqual([0, 0, 0]);
-    expect(at(2, 0.02)).toEqual([2, 0, 0]);
-    expect(at(2, 1)).toEqual([2, 1, 0]);
+    const up = ([x, y, z]: Vec3): Vec3 => [x, y, z + (depth ?? 0)];
+    const points = ring.flatMap((a, i) => {
+        const b = ring[(i + 1) % sides];
+        return depth === undefined
+            ? [...a, ...b]
+            : [a, b, up(b), a, up(b), up(a)].flat();
+    });
+    const kind = depth === undefined ? "circle" : "face";
+    return measuredFrom("Plate", new Float64Array(points), {
+        tag: { part: "Plate", kind, at: middle, radius },
+        depth
+    });
+};
+
+it("measures between holes as they're made, not as they're drawn", () => {
+    const wall = roundAt([0, 0, 0], 0.01, 12, 0.006);
+    const rim = roundAt([0.06, 0.08, 0.05], 0.02, 32);
+    const { centers, least, most } = distancesBetween(wall, rim);
+    // Across, as they go the same way
+    expect(lengthsOf(centers!).straight).toBeCloseTo(0.1, 6);
+    expect(lengthsOf(centers!).z).toBeCloseTo(0, 9);
+    expect(lengthsOf(least).straight).toBeCloseTo(
+        Math.hypot(0.1 - 0.03, 0.05 - 0.006),
+        6
+    );
+    expect(lengthsOf(most).straight).toBeCloseTo(Math.hypot(0.13, 0.05), 6);
+    const { diameter, depth, area } = sizesOf(wall);
+    expect(diameter).toBeCloseTo(0.02, 6);
+    expect(depth).toBe(0.006);
+    expect(area).toBeCloseTo(2 * Math.PI * 0.01 * 0.006, 7);
 });
 
-it("says how far apart what's measured is, along each axis too", () => {
-    renderWithProviders(
+it("finds the nearest and furthest of a detailed part as checking every triangle does", () => {
+    let seed = 7;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const cloud = (x: number): Measured => {
+        const points = Array.from({ length: 150 }, () => {
+            const at = [x + random(), random(), random()];
+            return [0, 1, 2].flatMap(() =>
+                at.map((each) => each + random() * 0.1)
+            );
+        });
+        return measuredFrom("Part", new Float64Array(points.flat()));
+    };
+    const [a, b] = [cloud(0), cloud(1.6)];
+    const { least, most } = distancesBetween(a, b);
+    const each = ({ shape: { points } }: Measured) =>
+        Array.from(
+            { length: points.length / 9 },
+            (_, i): Measured => ({
+                part: "Part",
+                shape: { points: points.slice(i * 9, i * 9 + 9), corners: 3 }
+            })
+        );
+    const pairs = each(a).flatMap((one) =>
+        each(b).map((other) => distancesBetween(one, other))
+    );
+    const straight = (span: Span) => lengthsOf(span).straight;
+    expect(straight(least)).toBeCloseTo(
+        Math.min(...pairs.map(({ least }) => straight(least))),
+        7
+    );
+    expect(straight(most)).toBeCloseTo(
+        Math.max(...pairs.map(({ most }) => straight(most))),
+        7
+    );
+    expect(straight(distancesBetween(a, a).least)).toBe(0);
+});
+
+it("says how big what's measured is, and how far apart two are along each axis", () => {
+    const edge = (at: Vec3, to: Vec3) =>
+        measuredFrom("Tube", new Float64Array([...at, ...to]), {
+            tag: { part: "Tube", kind: "edge", at }
+        });
+    const things = [
+        edge([0, 0, 0], [0, 0, 0.0254]),
+        edge([0.0762, 0.1016, 0], [0.0762, 0.1016, 0.0254])
+    ];
+    const onSpan = vi.fn();
+    const windowOf = (count: number) => (
         <MeasureWindow
-            ends={[
-                [0.0254, 0, 0],
-                [-0.0508, 0.1016, 0]
-            ]}
+            things={things.slice(0, count)}
             units="in"
+            onSpan={onSpan}
             onClose={() => undefined}
         />
     );
-    expect(screen.getByText("5.000 in")).toBeTruthy();
+    const { rerender } = renderWithProviders(windowOf(1));
+    expect(screen.getByText("Length 1.000 in")).toBeTruthy();
     expect(
-        screen.getByText("X 3.000 in · Y 4.000 in · Z 0.000 in")
+        screen.getByText("X 0.000 in · Y 0.000 in · Z 1.000 in")
     ).toBeTruthy();
+    rerender(windowOf(2));
+    const cells = (label: string) =>
+        within(screen.getByText(label).closest("tr")!)
+            .getAllByRole("cell")
+            .map(({ textContent }) => textContent);
+    expect(cells("Minimum").slice(1)).toEqual([
+        "5.000 in",
+        "3.000",
+        "4.000",
+        "0.000"
+    ]);
+    expect(cells("Maximum")[1]).toBe("5.099 in");
+    fireEvent.click(screen.getByText("Maximum"));
+    const [span] = onSpan.mock.lastCall as [Span];
+    expect(lengthsOf(span).z).toBeCloseTo(0.0254);
 });
 
 it("hides everything in a folder from its menu", async () => {
