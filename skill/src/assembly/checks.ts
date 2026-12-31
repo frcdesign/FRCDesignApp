@@ -43,7 +43,7 @@ import {
     isLink,
     type LinkPart
 } from "./energy-chains.ts";
-import { type CablePart, checkCables, isCable } from "./cables.ts";
+import { alongLine, type CablePart, checkCables, isCable } from "./cables.ts";
 import { checkElectronics, checkWireRoom, isBattery } from "./electronics.ts";
 import { isMockup, isSpringStrip, modificationOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
@@ -577,26 +577,6 @@ function settleCables(
             });
         }
     }
-}
-
-/** Points along a line no more than a millimeter apart, so that it can't step over a thin plate. */
-function alongLine(line: readonly Vec3[]): Vec3[] {
-    return line.flatMap((point, i) => {
-        if (!i) return [point];
-        const from = line[i - 1];
-        const steps = Math.max(
-            1,
-            Math.ceil(Math.hypot(...point.map((each, k) => each - from[k])))
-        );
-        return Array.from(
-            { length: steps },
-            (_, step) =>
-                point.map(
-                    (each, k) =>
-                        from[k] + ((each - from[k]) * (step + 1)) / steps
-                ) as Vec3
-        );
-    });
 }
 
 function rounded(value: number): number {

@@ -186,7 +186,11 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   straight, between ends that slide past each other. One that twists or goes to
   an arm isn't drawn.
 - **A wire is routed by its own FeatureScript router** (`featurescripts/wiring/wireRoute.fs`),
-  which bends it no tighter than its gauge allows. A wire may bend over the edge of what it's tied to, but never passes through it.
+  which says where it has no room to bend. A wire may bend over the edge of what it's tied to, but never passes through it.
+- **A wire runs square where it can**: straight along the robot's axes or its ends', with rounded corners
+  (`skill/src/assembly/square-route.ts`), the way a team lays one out. That is here rather than in the router, since it
+  depends on the parts in the way and on every wire in the bundle. A corner with no room bends 0.7 as wide as the gauge
+  allows, and a stretch with no square way keeps the router's.
 - **A wire is cut where it goes from one moving part to another.** Each stretch is
   routed once, at the start, and moves with what it's tied to. Between two it's a
   loop of one length, the longest it needs in any pose or at any limit, drawn as a

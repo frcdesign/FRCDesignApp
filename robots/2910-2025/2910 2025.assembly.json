@@ -935,14 +935,6 @@
     {
       "check": "overlap",
       "parts": [
-        "Wrist Power#2",
-        "Arm/Inner Stage/Right Wrist Tube Plug"
-      ],
-      "why": "It goes through the plug's own wire channel, and bends tighter there than it's drawn"
-    },
-    {
-      "check": "overlap",
-      "parts": [
         "Roller Power#2",
         "Arm/Inner Stage/Socket Head Screw 7"
       ],
