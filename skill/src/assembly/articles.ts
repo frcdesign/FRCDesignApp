@@ -1,6 +1,11 @@
 /** Ways to build parts of a robot, with real ones that did. A leaf: the app, the viewer and the command read it. */
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
+import fits from "../../../articles/fits.json" with { type: "json" };
+import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
+import materials from "../../../articles/materials.json" with { type: "json" };
+import prints from "../../../articles/prints.json" with { type: "json" };
+import servicing from "../../../articles/servicing.json" with { type: "json" };
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
@@ -60,7 +65,12 @@ export interface ArticleLink {
 /** Those built in. An article takes the place of its topic's guide. */
 export const ARTICLES: Partial<Record<TopicId, Article>> = {
     "arm-pivot": armPivot,
-    elevator: elevator as Article
+    elevator: elevator as Article,
+    fits,
+    manufacturing,
+    materials,
+    prints,
+    servicing
 };
 
 /** What each check of ours is about. */

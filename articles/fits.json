@@ -1,0 +1,207 @@
+{
+    "version": 1,
+    "title": "Making parts fit",
+    "intro": "No part comes out exactly the size you drew. Most of the time it doesn't matter, and the skill is knowing the few places where it does, and leaving room everywhere else.",
+    "sections": [
+        {
+            "id": "room",
+            "title": "How much is enough",
+            "text": [
+                "Two parts of the same size don't go together. One has to be a little smaller, and how much depends on what they should do."
+            ],
+            "ways": [
+                {
+                    "title": "Loose: 0.005 to 0.015 in",
+                    "goodFor": "Screws, and anything that only has to go on",
+                    "costs": "It can shift a little until it's tight"
+                },
+                {
+                    "title": "Close: 0.002 to 0.005 in",
+                    "goodFor": "What slides or turns, and what has to be in the right place",
+                    "costs": "It only works if both parts are made well"
+                },
+                {
+                    "title": "Press: the same size, or a hair under",
+                    "goodFor": "Bearings and pins that should stay",
+                    "costs": "Force to put in and take out. Too tight, and a bearing drags"
+                }
+            ],
+            "points": [
+                "Know what your machines can do. A good router or mill is within about 0.005 in, a printer about 0.2 mm (0.008 in), and a hand drill about 1/32 in.",
+                "Measure instead of guessing: calipers are the most useful tool for this."
+            ]
+        },
+        {
+            "id": "holes",
+            "title": "Holes for screws",
+            "text": [
+                "A screw squeezes parts together, and it's that squeeze that holds them. So its hole can be a little big, and it should be, or the holes won't all line up."
+            ],
+            "points": [
+                "For a 10-32 screw, draw 0.196 in for a close fit. For a 1/4-20, 0.257 in.",
+                "A hole to tap for 10-32 is 0.159 in, and for 1/4-20 it's 0.201 in. They look the same as clearance holes on the screen, so mark which is which.",
+                "The more screws in a row, the more room each needs. With two parts from different machines, go up a size.",
+                "Where parts have to line up exactly, use two pins or one close hole and one slot, and let the screws only clamp."
+            ]
+        },
+        {
+            "id": "bearings",
+            "title": "Holes for bearings",
+            "text": [
+                "A bearing should push in by hand or with a light tap. Too loose and it wobbles and wears the hole, and too tight squeezes it so that it drags."
+            ],
+            "points": [
+                "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time.",
+                "Have the machine go around the hole a second time. It takes off what was left when the cutter bent.",
+                "Don't rely on the fit to hold a bearing in. Something has to overlap its edge as well.",
+                "In a print, make the hole a little small and ream it, or print a few sizes and keep the best."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2485: a thousandth over, on purpose",
+                    "text": "Their guide has the machine treat a 1/4 in cutter as 0.249 in. Bearing holes then come out slightly big, and each gets two finishing passes.",
+                    "links": [
+                        {
+                            "title": "2485's CAM standards",
+                            "url": "https://www.chiefdelphi.com/uploads/short-url/mmcLK2J9cJKjAQKPJp6MQleA3A7.pdf"
+                        }
+                    ]
+                },
+                {
+                    "title": "FRC 1778, 2025: sanding a tube to fit",
+                    "text": "The arm's pivot is a large tube bought as it was, and sanded down until its bearings went on. It's slow, but it needs no machine.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Carriage/Pivot Tube",
+                            "Arm/Pivot Bearing",
+                            "Arm/Pivot Bearing 2"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "stack",
+            "title": "Small errors add up",
+            "text": [
+                "Ten parts on a shaft that are each 0.005 in too long are 0.050 in too long together. Then the last screw doesn't reach, or the bearings are squeezed and drag."
+            ],
+            "ways": [
+                {
+                    "title": "Leave a gap, and fill it with thin shims",
+                    "goodFor": "Shafts with several parts on them",
+                    "costs": "Somebody has to measure, and shims are easy to lose"
+                },
+                {
+                    "title": "Make one spacer last, to measure",
+                    "goodFor": "A printed spacer. Measure what's left, then print it",
+                    "costs": "It fits only that robot"
+                },
+                {
+                    "title": "Use fewer, longer spacers",
+                    "goodFor": "Anything. Fewer parts have fewer errors",
+                    "costs": "Longer ones to make"
+                }
+            ],
+            "points": [
+                "Leave about 1/32 in of play along a shaft. It has to turn, and plates are never exactly as far apart as you drew.",
+                "Measure every hole from the same edge or hole, not each from the last."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: shims beside the rollers",
+                    "text": "In their CAD, bought shims of 1/32 and 3/32 in sit beside the bearings that guide the arm's inner stage.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Inner Stage/Shim 1",
+                            "Inner Stage/Shim 2",
+                            "Inner Stage/Shim 3",
+                            "Inner Stage/Shim 4",
+                            "Inner Stage/Shim 5",
+                            "Inner Stage/Shim 6",
+                            "Inner Stage/Shim 7",
+                            "Inner Stage/Shim 8"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "stock",
+            "title": "Stock isn't the size it says",
+            "text": [
+                "Plate and tube are sold by a name that's only close. Measure what's on your shelf, and draw that."
+            ],
+            "points": [
+                "Polycarbonate is often metric: 1/8 in can be 0.118 in, and 1/4 in can be 6 mm, or 0.236 in.",
+                "It matters where the edge of one plate goes into a slot in another, and in a stack of several plates.",
+                "The inside corners of tube are often rounded, so round the corners of a block that goes in it."
+            ]
+        },
+        {
+            "id": "adjust",
+            "title": "Let it move",
+            "text": [
+                "Where you can't be sure of a size, make it one you can change. That's quicker than being right the first time."
+            ],
+            "ways": [
+                {
+                    "title": "Slots",
+                    "goodFor": "Sliding a motor, a sensor or a hard stop",
+                    "costs": "Only friction holds it, so it can slip when it's hit"
+                },
+                {
+                    "title": "A row of holes",
+                    "goodFor": "Positions that have to stay put",
+                    "costs": "Only fixed steps"
+                },
+                {
+                    "title": "A cam",
+                    "goodFor": "Small, exact changes, such as a chain's tension",
+                    "costs": "One more part, and it has to be locked"
+                },
+                {
+                    "title": "A printed part, made again",
+                    "goodFor": "Angles and compression that you find by trying",
+                    "costs": "Hours for each try"
+                }
+            ],
+            "points": [
+                "Once you know the right place, put a plain hole there on the next version."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1778, 2025: a cam for the chain",
+                    "text": "A 16 tooth idler sits on a cam, and turning it presses the idler against the arm's chain.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Carriage/Chain Cam",
+                            "Carriage/Chain Idler",
+                            "Arm Chain"
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "FRCDesign.org: Fasteners, with drill sizes",
+            "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/"
+        },
+        {
+            "title": "SendCutSend: Tolerances and cut features",
+            "url": "https://sendcutsend.com/blog/basic-tolerances-and-cut-feature-relationships/"
+        },
+        {
+            "title": "NASA's Robotics Design Guide: Tolerancing",
+            "url": "https://robotics.nasa.gov/downloads/nasarap-rdc-v101.pdf"
+        }
+    ]
+}
