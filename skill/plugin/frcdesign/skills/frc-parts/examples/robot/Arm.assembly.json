@@ -484,7 +484,7 @@
         {
             "check": "arm-encoder",
             "parts": ["Arm Gearbox/Arm Encoder", "Arm Gearbox/Pivot Pipe"],
-            "why": "The arm starts straight up, which says which of the two it is"
+            "why": "The arm starts straight up, which says which turn it's on"
         },
         {
             "check": "screw-hold",
