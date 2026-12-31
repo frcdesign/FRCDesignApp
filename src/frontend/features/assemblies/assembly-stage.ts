@@ -1587,8 +1587,11 @@ function faceOf(triangles = new Float32Array()): BufferGeometry {
 
 /** A part's edges, two points to a piece. */
 function edgesOf(body: Object3D): ArrayLike<number> {
-    const lines = body.children.find((child) => child instanceof LineSegments);
-    const geometry = lines?.geometry as BufferGeometry | undefined;
+    const lines = body.children.find(
+        (child): child is LineSegments =>
+            child instanceof LineSegments && !child.userData.isInstanced
+    );
+    const geometry = lines?.geometry;
     return geometry?.getAttribute("position").array ?? [];
 }
 
