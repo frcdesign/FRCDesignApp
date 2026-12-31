@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ComponentType } from "react";
 import { ElementType } from "@backend/lib/onshape/element-type";
@@ -119,21 +119,5 @@ describe("Aster's page", () => {
         );
         expect(open).toHaveBeenCalledWith("/aster", "_blank");
         open.mockRestore();
-    });
-
-    it("totals the decision matrix by the weights the reader sets", async () => {
-        const Page = AboutAsterRoute.options.component as ComponentType;
-        renderWithProviders(<Page />);
-        const totals = () =>
-            within(screen.getByText("Total").closest("tr")!)
-                .getAllByRole("columnheader")
-                .slice(1)
-                .map((cell) => cell.textContent);
-        expect(totals()).toEqual(["54", "42", "45"]);
-
-        // Climbing matters most to this team
-        screen.getByRole("slider", { name: "Climbs" }).focus();
-        await userEvent.keyboard("{End}");
-        expect(totals()).toEqual(["56", "44", "55"]);
     });
 });

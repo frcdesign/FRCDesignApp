@@ -8,6 +8,8 @@ export interface MouseControls {
     program: MouseProgram;
     /** Whether the wheel zooms the other way than that program's does. */
     isWheelReversed: boolean;
+    /** Whether the left button turns the view, where nothing can be picked. */
+    isLeftTurning?: boolean;
 }
 
 export const DEFAULT_MOUSE_CONTROLS: MouseControls = {
@@ -17,15 +19,17 @@ export const DEFAULT_MOUSE_CONTROLS: MouseControls = {
 
 type Press = Pick<MouseEvent, "button" | "ctrlKey" | "metaKey" | "shiftKey">;
 
+const LEFT = 0;
 const MIDDLE = 1;
 const RIGHT = 2;
 
-/** What dragging does in a program. The left button picks parts and moves them. */
+/** What dragging does in a program. The left button picks parts and moves them, unless it turns the view. */
 export function dragAction(
-    program: MouseProgram,
+    { program, isLeftTurning }: MouseControls,
     press: Press
 ): MouseAction | undefined {
     const { button, shiftKey } = press;
+    if (isLeftTurning && button === LEFT) return "rotate";
     const isCtrl = press.ctrlKey || press.metaKey;
     switch (program) {
         case "onshape":

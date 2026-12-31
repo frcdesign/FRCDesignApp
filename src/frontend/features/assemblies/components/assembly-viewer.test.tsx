@@ -32,6 +32,7 @@ import { measuredAt } from "../measure";
 import {
     DEFAULT_MOUSE_CONTROLS,
     dragAction,
+    type MouseProgram,
     wheelZoomsInToward
 } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
@@ -498,8 +499,10 @@ it("moves the view as each program does", () => {
     const ctrl = { ...plain, ctrlKey: true };
     const right = { ...plain, button: 2 };
     const presses = [plain, shift, ctrl, right, { ...ctrl, button: 2 }];
-    const actions = (program: Parameters<typeof dragAction>[0]) =>
-        presses.map((each) => dragAction(program, each));
+    const actions = (program: MouseProgram) =>
+        presses.map((each) =>
+            dragAction({ program, isWheelReversed: false }, each)
+        );
     expect(actions("onshape")).toEqual(["pan", "pan", "pan", "rotate", "pan"]);
     expect(actions("solidworks").slice(0, 3)).toEqual([
         "rotate",
@@ -509,6 +512,10 @@ it("moves the view as each program does", () => {
     expect(actions("inventor").slice(0, 2)).toEqual(["pan", "rotate"]);
 
     const isWheelReversed = true;
+    const left = { ...plain, button: 0 };
+    const mouse = { program: "onshape", isWheelReversed } as const;
+    expect(dragAction(mouse, left)).toBeUndefined();
+    expect(dragAction({ ...mouse, isLeftTurning: true }, left)).toBe("rotate");
     expect(wheelZoomsInToward({ program: "onshape", isWheelReversed })).toBe(
         true
     );

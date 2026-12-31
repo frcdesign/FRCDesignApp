@@ -996,7 +996,7 @@ export class AssemblyStage {
         }
         controls.zoomSpeed = 1;
         controls.enabled = !this.takeHandle(event);
-        const action = dragAction(mouse.program, event);
+        const action = dragAction(mouse, event);
         // The controls swap rotating and panning while one of these is held
         const isSwapped = event.ctrlKey || event.metaKey || event.shiftKey;
         const button =

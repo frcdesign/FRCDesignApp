@@ -1,4 +1,5 @@
 import {
+    Box,
     Button,
     Card,
     Container,
@@ -31,10 +32,13 @@ import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
 import { pictureUrl, useDesignsQuery } from "../queries";
-import { Journey } from "./journey";
-import { ExamplePicture, SHOWN_EXAMPLE } from "./example-picture";
+import asterFilm from "../film/aster-film.mp4";
+import asterFilmStart from "../film/aster-film.webp";
+import { ExampleRobot } from "./example-robot";
+import { SHOWN_EXAMPLE } from "./example-picture";
 
-const HERO_HEIGHT = 260;
+/** Wider than this and it takes the whole window. */
+const FILM_WIDTH = 540;
 const PAST_PICTURE_HEIGHT = 140;
 
 /** What Aster is, for somebody who hasn't met it. Aster needs a whole window, so everything opens in a new tab. */
@@ -43,13 +47,13 @@ export function AboutAster(): ReactNode {
         <Container size="md" w="100%" px="md" py="lg">
             <Stack gap="xl">
                 <Stack>
-                    <ExamplePicture height={HERO_HEIGHT} />
-                    <Stack gap="xs">
+                    <Stack gap={4}>
                         <Title order={2}>{m.asterAboutTitle()}</Title>
                         <Text size="md" c={StatusColor.DIMMED}>
                             {m.asterAboutDescription()}
                         </Text>
                     </Stack>
+                    <Film />
                     <Group gap="xs" wrap="wrap">
                         <OpenAsterButton />
                         <Button
@@ -62,11 +66,7 @@ export function AboutAster(): ReactNode {
                         </Button>
                     </Group>
                 </Stack>
-                <SectionHeading
-                    title={m.asterJourneyTitle()}
-                    description={m.asterJourneyDescription()}
-                />
-                <Journey />
+                <ExampleRobot />
                 <SimpleGrid cols={{ base: 1, sm: 3 }}>
                     <Point
                         icon={NutIcon}
@@ -96,6 +96,30 @@ export function AboutAster(): ReactNode {
                 </Stack>
             </Stack>
         </Container>
+    );
+}
+
+/** From a prompt to a robot on the field; `scripts/aster-film.ts` draws it. */
+function Film(): ReactNode {
+    return (
+        <Stack gap={4} maw={FILM_WIDTH} w="100%" mx="auto">
+            <Box
+                component="video"
+                src={asterFilm}
+                poster={asterFilmStart}
+                controls
+                autoPlay
+                muted
+                playsInline
+                display="block"
+                w="100%"
+                bdrs="md"
+                style={{ aspectRatio: 1 }}
+            />
+            <Text size="xs" c={StatusColor.DIMMED}>
+                {m.asterAboutVideoNote()}
+            </Text>
+        </Stack>
     );
 }
 

@@ -140,7 +140,7 @@ describe("the splash screen", () => {
 });
 
 describe("the popup about Aster", () => {
-    const POPUP = "Meet Aster";
+    const POPUP = "Introducing Aster";
     const renderBoth = () =>
         renderWithProviders(
             <>
