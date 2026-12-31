@@ -50,12 +50,28 @@ export function nearestPiece(
 ): { at: Vec3; piece: number } | undefined {
     let nearest: { at: Vec3; piece: number; away: number } | undefined;
     for (let piece = 0; piece * 6 < edges.length; piece++) {
+        if (isBeyond(edges, piece * 6, point, nearest?.away ?? reach)) continue;
         const at = closest(point, start(edges, piece), end(edges, piece));
         const away = apart(point, at);
         if (away > reach || (nearest && away >= nearest.away)) continue;
         nearest = { at, piece, away };
     }
     return nearest;
+}
+
+/** Whether a piece is further than `reach` from a point along any axis. */
+function isBeyond(
+    edges: ArrayLike<number>,
+    i: number,
+    point: Vec3,
+    reach: number
+): boolean {
+    for (let axis = 0; axis < 3; axis++) {
+        const a = edges[i + axis] - point[axis];
+        const b = edges[i + 3 + axis] - point[axis];
+        if ((a > reach && b > reach) || (a < -reach && b < -reach)) return true;
+    }
+    return false;
 }
 
 export interface Circle {
