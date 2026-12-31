@@ -197,21 +197,26 @@
       ]
     },
     "Left 16t Sprocket": {
-      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
-      "color": "#404040",
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "HEX_1_2",
+        "teeth": "T16_ALUMINUM"
+      },
       "at": [
         -6.53293,
         -6.53293,
-        1.34625
+        1.416875
       ],
       "zAxis": [
         0,
-        -1,
-        0
+        0,
+        -1
       ],
       "xAxis": [
         1,
-        0,
+        -2.7513e-05,
         0
       ]
     },
@@ -277,7 +282,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "4 in Omni Wheel",
+        "vendor": "VEXpro",
+        "partNumber": "217-6194"
+      }
     },
     "Long Standoff": {
       "step": "step/1678-22-P-0710.step",
@@ -479,36 +489,54 @@
     },
     "Omni Chain": {
       "step": "step/#25 Chain.step",
-      "color": "#8c9199"
+      "color": "#8c9199",
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
     },
     "Omni Motor Belt": {
       "step": "step/Belt.step",
-      "color": "#212124"
+      "color": "#212124",
+      "buy": {
+        "name": "5mm HTD Belt",
+        "vendor": "Any"
+      }
     },
     "Omni Pulley": {
       "step": "step/217-5876-001 Rev3.step",
-      "color": "#4c4c4c"
+      "color": "#4c4c4c",
+      "buy": {
+        "name": "Pulley",
+        "vendor": "VEXpro",
+        "partNumber": "217-5876-001"
+      }
     },
     "Reversing Shaft": {
       "step": "step/1678-22-P-0714.step",
       "color": "#adb3ba"
     },
     "Right 16t Sprocket": {
-      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
-      "color": "#404040",
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "HEX_1_2",
+        "teeth": "T16_ALUMINUM"
+      },
       "at": [
         5.4566,
         -5.79854,
-        1.34625
+        1.416875
       ],
       "zAxis": [
         0,
-        -1,
-        0
+        0,
+        -1
       ],
       "xAxis": [
         1,
-        0,
+        -2.7513e-05,
         0
       ]
     },
@@ -574,7 +602,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "4 in Omni Wheel",
+        "vendor": "VEXpro",
+        "partNumber": "217-6194"
+      }
     },
     "Spacer": {
       "part": "customSpacers/customSpacer",
@@ -956,7 +989,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 2": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -975,7 +1013,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 3": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -994,7 +1037,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     },
     "Versahub 4": {
       "step": "step/1-2- Hex Bore Plastic Versahub (217-4009).step",
@@ -1013,7 +1061,12 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "VersaHub, 1/2 in Hex, Plastic",
+        "vendor": "VEXpro",
+        "partNumber": "217-4009"
+      }
     }
   },
   "folders": {

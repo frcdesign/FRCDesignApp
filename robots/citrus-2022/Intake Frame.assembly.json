@@ -10,7 +10,11 @@
         0.3175,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
     },
     "Left Support Plate": {
       "step": "step/1678-22-P-1006.step",
@@ -23,7 +27,11 @@
         25.2925,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
     },
     "Right Support Plate": {
       "step": "step/1678-22-P-1005.step",
@@ -255,41 +263,51 @@
       "color": "#adb3ba"
     },
     "Left 16t Sprocket": {
-      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
-      "color": "#404040",
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "HEX_1_2",
+        "teeth": "T16_ALUMINUM"
+      },
       "at": [
-        -12.5675,
+        -12.638125,
         -4.56146,
         5.4
       ],
       "zAxis": [
+        1,
         0,
-        -1,
         0
       ],
       "xAxis": [
         0,
-        0,
+        -2.7513e-05,
         1
       ]
     },
     "Right 16t Sprocket": {
-      "step": "step/16t 1-2- Hex Bore Hub 25 Chain Sprocket (217-2642).step",
-      "color": "#404040",
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "HEX_1_2",
+        "teeth": "T16_ALUMINUM"
+      },
       "at": [
-        12.5175,
+        12.588125,
         -4.56146,
         5.4
       ],
       "zAxis": [
+        -1,
         0,
-        0,
-        1
+        0
       ],
       "xAxis": [
         0,
         -1,
-        0
+        2.7513e-05
       ]
     },
     "Thunderhex Bearing": {
