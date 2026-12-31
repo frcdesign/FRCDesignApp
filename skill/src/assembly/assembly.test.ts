@@ -4515,7 +4515,7 @@ describe("what drives something", () => {
 
     it("knows when a motor can twist a shaft", () => {
         const { Motor, Pinion } = geared("KRAKEN_X60");
-        const rolling = (across: number) =>
+        const rolling = (across: number, length = 6) =>
             load({
                 Motor,
                 Pinion,
@@ -4523,7 +4523,7 @@ describe("what drives something", () => {
                     shape: "shaft",
                     profile: "hex",
                     across,
-                    length: 6,
+                    length,
                     material: "aluminum",
                     zAxis: [1, 0, 0]
                 },
@@ -4543,18 +4543,22 @@ describe("what drives something", () => {
                         durometer: "A45"
                     },
                     on: "Shaft",
-                    at: [0, 0, 4],
+                    at: [0, 0, length - 2],
                     fixedTo: ["Shaft"]
                 }
             });
-        const weak = (across: number) =>
-            allOf(rolling(across)).filter(
+        const weak = (across: number, length?: number) =>
+            allOf(rolling(across, length)).filter(
                 ({ check }) => check === "shaft-strength"
             );
         expect(weak(0.2)).toMatchObject([
             { severity: "warning", message: "Shaft could twist." }
         ]);
         expect(weak(0.5)).toEqual([]);
+        // Holds, but winds up over a long way
+        expect(weak(0.375, 40)).toMatchObject([
+            { severity: "consideration", message: "Shaft could twist." }
+        ]);
         // 5 times the motor's 13.7 in lb
         expect(drives(rolling(0.5)).strength.shafts).toMatchObject([
             { part: "Shaft", twistedBy: "69 in lb" }
