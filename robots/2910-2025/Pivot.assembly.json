@@ -304,7 +304,12 @@
   "parts": {
     "20t Sprocket": {
       "step": "step/Modified WCP-0580 20T Sprocket.step",
-      "color": "#4c4c4c"
+      "color": "#4c4c4c",
+      "buy": {
+        "name": "20t Aluminum Double Hub Sprocket (#25 Chain, 1/2\" Hex Bore)",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0580"
+      }
     },
     "9t Sprocket": {
       "part": "sprockets/sprocket",
@@ -331,7 +336,13 @@
     },
     "Extension Spring": {
       "step": "step/3114T56_Extension Springs with Hook Ends.step",
-      "color": "#3c3c3c"
+      "color": "#3c3c3c",
+      "buy": {
+        "name": "Extension Springs with Hook Ends",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3114T56",
+        "url": "https://www.mcmaster.com/3114T56"
+      }
     },
     "Right Arm Cradle": {
       "step": "step/31-01-48.step",
@@ -351,11 +362,20 @@
     },
     "Right 36t Gear": {
       "step": "step/36T 20DP Steel MAXSpline Gear (REV-21-3012).step",
-      "color": "#202020"
+      "color": "#202020",
+      "buy": {
+        "name": "36T 20DP Steel MAXSpline Gear",
+        "vendor": "REV Robotics",
+        "partNumber": "REV-21-3012"
+      }
     },
     "Pivot Chain": {
       "step": "step/#35 Chain.step",
-      "color": "#f0dfad"
+      "color": "#f0dfad",
+      "buy": {
+        "name": "#35 Chain",
+        "vendor": "Any"
+      }
     },
     "Swing Shaft": {
       "step": "step/31-01-21.step",
@@ -391,7 +411,11 @@
     },
     "Extension Transfer Chain": {
       "step": "step/#25 Chain.step",
-      "color": "#f0dfad"
+      "color": "#f0dfad",
+      "buy": {
+        "name": "#25 Chain",
+        "vendor": "Any"
+      }
     },
     "Left Rear Limelight Mount": {
       "step": "step/31-01-51.step",
@@ -453,7 +477,7 @@
       "xAxis": [
         0,
         -1,
-        -0.00000997
+        -9.97e-06
       ]
     },
     "Extension Gear Shaft": {
@@ -509,7 +533,7 @@
       ],
       "xAxis": [
         0,
-        0.00000103,
+        1.03e-06,
         1
       ]
     },
@@ -534,7 +558,7 @@
       "xAxis": [
         0,
         1,
-        0.00002898
+        2.898e-05
       ]
     },
     "Kickstand Stop": {
@@ -585,7 +609,7 @@
       ],
       "xAxis": [
         0,
-        -0.0000339,
+        -3.39e-05,
         1
       ]
     },
@@ -659,7 +683,11 @@
         0,
         0.5,
         0.8660254
-      ]
+      ],
+      "buy": {
+        "name": "Modified 12T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
     },
     "Right Front Tower Tube": {
       "step": "step/31-01-01.step",
@@ -769,7 +797,7 @@
       "xAxis": [
         0,
         -1,
-        0.000003
+        3e-06
       ]
     },
     "Locknut 9": {
@@ -894,7 +922,11 @@
         0,
         -0.5,
         0.8660254
-      ]
+      ],
+      "buy": {
+        "name": "Modified 16T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
     },
     "Shoulder Screw 1": {
       "step": "step/22059 1-4- OD x 1-4- L x 10-32 Shoulder Screw.step",
@@ -913,7 +945,11 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "1/4\" OD x 1/4\" L x 10-32 Shoulder Screw",
+        "vendor": "Any"
+      }
     },
     "Button Head Screw 39": {
       "part": "fasteners/screw",
@@ -1182,7 +1218,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2705T79",
+        "url": "https://www.mcmaster.com/2705T79"
+      }
     },
     "Bearing 3": {
       "part": "bearings/bearing",
@@ -1417,8 +1459,8 @@
       ],
       "xAxis": [
         1,
-        8e-8,
-        1.7e-7
+        8e-08,
+        1.7e-07
       ]
     },
     "Button Head Screw 7": {
@@ -1481,8 +1523,12 @@
       ]
     },
     "Locknut 10": {
-      "step": "step/10-32 Nylon-Insert Locknut.step",
-      "color": "#c0c0c0",
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
       "at": [
         -3.875,
         10.86029,
@@ -1495,8 +1541,8 @@
       ],
       "xAxis": [
         0,
-        0,
-        -1
+        0.499930767,
+        -0.866065372
       ]
     },
     "Left Inner Tower Plate": {
@@ -1611,7 +1657,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bushing",
+        "vendor": "McMaster-Carr",
+        "partNumber": "2705T79",
+        "url": "https://www.mcmaster.com/2705T79"
+      }
     },
     "Shaft End Screw 4": {
       "step": "step/Part 2 2.step",
@@ -1697,7 +1749,11 @@
         0,
         -0.8660254,
         0.5
-      ]
+      ],
+      "buy": {
+        "name": "Modified 16T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
     },
     "Button Head Screw 36": {
       "part": "fasteners/screw",
@@ -1743,7 +1799,7 @@
       ],
       "xAxis": [
         0,
-        -0.000003,
+        -3e-06,
         1
       ]
     },
@@ -1839,7 +1895,11 @@
         0,
         -0.8660254,
         -0.5
-      ]
+      ],
+      "buy": {
+        "name": "Modified 12T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
     },
     "Spacer 16": {
       "step": "step/92510A569.step",
@@ -1848,7 +1908,13 @@
         -9,
         -1.22057,
         -2.74047
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Bearing 19": {
       "part": "bearings/bearing",
@@ -2052,7 +2118,7 @@
       "xAxis": [
         0,
         -1,
-        0.000003
+        3e-06
       ]
     },
     "Button Head Screw 75": {
@@ -2106,8 +2172,12 @@
       ]
     },
     "Locknut 12": {
-      "step": "step/10-32 Nylon-Insert Locknut.step",
-      "color": "#c0c0c0",
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
       "at": [
         -3.875,
         11.62024,
@@ -2120,8 +2190,8 @@
       ],
       "xAxis": [
         0,
-        0,
-        -1
+        0.499930767,
+        -0.866065372
       ]
     },
     "Button Head Screw 46": {
@@ -2262,7 +2332,7 @@
       "xAxis": [
         0,
         -1,
-        0.000003
+        3e-06
       ]
     },
     "Locknut 5": {
@@ -2311,7 +2381,13 @@
     },
     "Threaded Spacer 2": {
       "step": "step/93013A340.step",
-      "color": "#4d4a43"
+      "color": "#4d4a43",
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "93013A340",
+        "url": "https://www.mcmaster.com/93013A340"
+      }
     },
     "Shoulder Screw 2": {
       "step": "step/22059 1-4- OD x 1-4- L x 10-32 Shoulder Screw.step",
@@ -2330,7 +2406,11 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "1/4\" OD x 1/4\" L x 10-32 Shoulder Screw",
+        "vendor": "Any"
+      }
     },
     "Button Head Screw 3": {
       "part": "fasteners/screw",
@@ -2618,7 +2698,7 @@
       "xAxis": [
         0,
         -1,
-        0.000003
+        3e-06
       ]
     },
     "Locknut 2": {
@@ -2674,7 +2754,11 @@
         0,
         0.5,
         0.8660254
-      ]
+      ],
+      "buy": {
+        "name": "Modified 12T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
     },
     "Socket Head Screw 4": {
       "part": "fasteners/screw",
@@ -2811,8 +2895,12 @@
       ]
     },
     "Locknut 7": {
-      "step": "step/10-32 Nylon-Insert Locknut.step",
-      "color": "#c0c0c0",
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
       "at": [
         -3.875,
         9.63971,
@@ -2825,8 +2913,8 @@
       ],
       "xAxis": [
         0,
-        0,
-        -1
+        0.499930767,
+        -0.866065372
       ]
     },
     "Bearing 4": {
@@ -2885,7 +2973,13 @@
         -9,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Threaded Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "93013A340",
+        "url": "https://www.mcmaster.com/93013A340"
+      }
     },
     "Right Outer Gearbox Plate": {
       "step": "step/31-01-05.step",
@@ -2923,7 +3017,13 @@
         0,
         -1.22057,
         -2.74047
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Button Head Screw 33": {
       "part": "fasteners/screw",
@@ -2986,7 +3086,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Back Left Limelight": {
       "part": "sensors/limelight4",
@@ -3003,8 +3109,8 @@
       ],
       "xAxis": [
         -1,
-        -8e-8,
-        1.7e-7
+        -8e-08,
+        1.7e-07
       ]
     },
     "Motor Plate Spacer 5": {
@@ -3043,7 +3149,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Button Head Screw 12": {
       "part": "fasteners/screw",
@@ -3162,7 +3274,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+      }
     },
     "Button Head Screw 72": {
       "part": "fasteners/screw",
@@ -3203,8 +3320,12 @@
       "color": "#7f7f7f"
     },
     "Locknut 8": {
-      "step": "step/10-32 Nylon-Insert Locknut.step",
-      "color": "#c0c0c0",
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
       "at": [
         3.875,
         9.63971,
@@ -3217,8 +3338,8 @@
       ],
       "xAxis": [
         0,
-        0,
-        1
+        0.499930767,
+        0.866065372
       ]
     },
     "Button Head Screw 77": {
@@ -3395,7 +3516,7 @@
       ],
       "xAxis": [
         0,
-        -0.000003,
+        -3e-06,
         1
       ]
     },
@@ -3416,7 +3537,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Pivot Axle Washer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90377A159",
+        "url": "https://www.mcmaster.com/90377A159"
+      }
     },
     "Button Head Screw 68": {
       "part": "fasteners/screw",
@@ -3463,7 +3590,13 @@
         0,
         0.75995,
         -1.98052
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Bearing 5": {
       "part": "bearings/bearing",
@@ -3506,7 +3639,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Button Head Screw 29": {
       "part": "fasteners/screw",
@@ -3653,7 +3792,12 @@
         0,
         0,
         -1
-      ]
+      ],
+      "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+      }
     },
     "Button Head Screw 16": {
       "part": "fasteners/screw",
@@ -4041,7 +4185,13 @@
         0,
         -1.98052,
         -0.75995
-      ]
+      ],
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Left Chain Tension Block": {
       "step": "step/31-01-12.step",
@@ -4067,8 +4217,8 @@
       ],
       "xAxis": [
         1,
-        8e-8,
-        1.7e-7
+        8e-08,
+        1.7e-07
       ]
     },
     "Button Head Screw 52": {
@@ -4223,8 +4373,12 @@
       ]
     },
     "Locknut 13": {
-      "step": "step/10-32 Nylon-Insert Locknut.step",
-      "color": "#c0c0c0",
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
       "at": [
         3.875,
         11.62024,
@@ -4237,8 +4391,8 @@
       ],
       "xAxis": [
         0,
-        0,
-        1
+        0.499930767,
+        0.866065372
       ]
     },
     "Button Head Screw 17": {
@@ -4267,8 +4421,12 @@
       ]
     },
     "Locknut 11": {
-      "step": "step/10-32 Nylon-Insert Locknut.step",
-      "color": "#c0c0c0",
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
       "at": [
         3.875,
         10.86029,
@@ -4281,13 +4439,19 @@
       ],
       "xAxis": [
         0,
-        0,
-        1
+        0.499930767,
+        0.866065372
       ]
     },
     "Spacer 19": {
       "step": "step/92510A569.step",
-      "color": "#eaeaea"
+      "color": "#eaeaea",
+      "buy": {
+        "name": "Spacer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "92510A569",
+        "url": "https://www.mcmaster.com/92510A569"
+      }
     },
     "Locknut 1": {
       "part": "fasteners/nut",
@@ -4357,7 +4521,7 @@
       "xAxis": [
         0,
         -1,
-        0.000003
+        3e-06
       ]
     },
     "Socket Head Screw 3": {
@@ -4434,8 +4598,8 @@
       ],
       "xAxis": [
         -1,
-        -8e-8,
-        1.7e-7
+        -8e-08,
+        1.7e-07
       ]
     },
     "Pivot Axle Washer 2": {
@@ -4455,7 +4619,13 @@
         0,
         0,
         1
-      ]
+      ],
+      "buy": {
+        "name": "Pivot Axle Washer",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90377A159",
+        "url": "https://www.mcmaster.com/90377A159"
+      }
     },
     "Button Head Screw 20": {
       "part": "fasteners/screw",
@@ -4567,12 +4737,19 @@
       ]
     },
     "Socket Head Screw 1": {
-      "step": "step/Socket head cap screw 1-4-20 x 2 x 1.step",
-      "color": "#9aa5af",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
       "at": [
         -5.25,
-        -4.61325,
-        3.81518
+        -4.613531,
+        3.815163
       ],
       "zAxis": [
         -1,
@@ -4581,8 +4758,8 @@
       ],
       "xAxis": [
         0,
-        1,
-        0
+        0.000699626,
+        0.999999755
       ]
     },
     "Motor Pinion 3": {
@@ -4602,7 +4779,11 @@
         0,
         0.5,
         0.8660254
-      ]
+      ],
+      "buy": {
+        "name": "Modified 16T Kraken Spline Gear - 0.5\" Wide",
+        "vendor": "Any"
+      }
     },
     "Left Inner Swing Plate": {
       "step": "step/31-01-10.step",
@@ -4762,16 +4943,23 @@
       "xAxis": [
         0,
         -1,
-        0.000003
+        3e-06
       ]
     },
     "Socket Head Screw 2": {
-      "step": "step/Socket head cap screw 1-4-20 x 2 x 1.step",
-      "color": "#9aa5af",
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
       "at": [
         5.25,
-        -4.61325,
-        3.81518
+        -4.613531,
+        3.815197
       ],
       "zAxis": [
         1,
@@ -4780,8 +4968,8 @@
       ],
       "xAxis": [
         0,
-        1,
-        0
+        0.000699626,
+        -0.999999755
       ]
     },
     "Socket Head Screw 5": {
@@ -4998,7 +5186,7 @@
       "xAxis": [
         0,
         -1,
-        0.000003
+        3e-06
       ]
     },
     "Flat Head Screw 3": {
@@ -5115,7 +5303,7 @@
       "xAxis": [
         0,
         -1,
-        -0.000003
+        -3e-06
       ]
     },
     "Extension Kraken 2": {

@@ -165,7 +165,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Set Screw, .25-20 X .625, Flat",
+        "vendor": "McMaster-Carr",
+        "partNumber": "94105A538",
+        "url": "https://www.mcmaster.com/94105A538"
+      }
     },
     "Energy Chain End": {
       "step": "step/1_001m_045_20_018_0___0450_20_12_A2_2.step",
@@ -350,7 +356,13 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X .875, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A140",
+        "url": "https://www.mcmaster.com/90357A140"
+      }
     },
     "Bearing 1": {
       "step": "step/Bearing, .5 Thunderhex, 217-4270.step",
@@ -369,7 +381,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, .5 Thunderhex",
+        "vendor": "VEXpro",
+        "partNumber": "217-4270"
+      }
     },
     "Shim 1": {
       "step": "step/Shim, .25 ID, .375 OD, X .093 L, 3088A509.step",
@@ -388,7 +405,13 @@
         0,
         0.9719079,
         -0.2353615
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD, X .093 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A509",
+        "url": "https://www.mcmaster.com/3088A509"
+      }
     },
     "Left Wrist Sprocket": {
       "step": "step/63-01-07.step",
@@ -442,7 +465,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
     },
     "Shim 5": {
       "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512.step",
@@ -461,7 +490,13 @@
         -1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
     },
     "Socket Head Screw 3": {
       "part": "fasteners/screw",
@@ -516,22 +551,28 @@
       ]
     },
     "Bearing 5": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        -0.79688,
-        -13.1245,
-        0.6835
+        -0.65638,
+        -13.124247,
+        0.683364
       ],
       "zAxis": [
-        0,
-        -0.08819999,
-        0.99610279
-      ],
-      "xAxis": [
-        -1,
+        1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        0.421679779,
+        0.906744817
       ]
     },
     "Shim 6": {
@@ -551,25 +592,37 @@
         0,
         0.9719079,
         -0.2353615
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD, X .093 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A509",
+        "url": "https://www.mcmaster.com/3088A509"
+      }
     },
     "Bearing 4": {
-      "step": "step/Bearing, .25 ID, .75 OD, R4A-2Z.step",
-      "color": "#a59e95",
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_75_X_0_281"
+      },
       "at": [
-        0.79688,
-        -13.1245,
-        0.6835
+        0.65638,
+        -13.124725,
+        0.683322
       ],
       "zAxis": [
-        0,
-        -0.08819999,
-        0.99610279
-      ],
-      "xAxis": [
-        1,
+        -1,
         0,
         0
+      ],
+      "xAxis": [
+        0,
+        -0.574445493,
+        0.818542837
       ]
     },
     "Socket Head Screw 2": {
@@ -640,7 +693,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
     },
     "Shim 3": {
       "step": "step/Shim, .25 ID, .375 OD X 0.03125 L, 90482A512.step",
@@ -659,7 +718,13 @@
         1,
         0,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD X 0.03125 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90482A512",
+        "url": "https://www.mcmaster.com/90482A512"
+      }
     },
     "Low Profile Screw 6": {
       "step": "step/Screw, .25-20 X .875, Ultra Low Profile, 90357A140.step",
@@ -678,7 +743,13 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X .875, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A140",
+        "url": "https://www.mcmaster.com/90357A140"
+      }
     },
     "Low Profile Screw 7": {
       "step": "step/Screw, .25-20 X .875, Ultra Low Profile, 90357A140.step",
@@ -697,7 +768,13 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X .875, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A140",
+        "url": "https://www.mcmaster.com/90357A140"
+      }
     },
     "Socket Head Screw 6": {
       "part": "fasteners/screw",
@@ -741,7 +818,13 @@
         0,
         -1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Screw, .25-20 X .875, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A140",
+        "url": "https://www.mcmaster.com/90357A140"
+      }
     },
     "Shim 7": {
       "step": "step/Shim, .25 ID, .375 OD, X .093 L, 3088A509.step",
@@ -760,7 +843,13 @@
         0,
         0.92229654,
         -0.38648297
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD, X .093 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A509",
+        "url": "https://www.mcmaster.com/3088A509"
+      }
     },
     "Low Profile Screw 1": {
       "step": "step/Screw, 10-32 X .5, Ultra Low Profile, 90357A008.step",
@@ -779,7 +868,13 @@
         0,
         -0.98735051,
         -0.15855275
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
     },
     "Bearing 2": {
       "step": "step/Bearing, .5 Thunderhex, 217-4270.step",
@@ -798,7 +893,12 @@
         0,
         1,
         0
-      ]
+      ],
+      "buy": {
+        "name": "Bearing, .5 Thunderhex",
+        "vendor": "VEXpro",
+        "partNumber": "217-4270"
+      }
     },
     "Right Wrist Sprocket": {
       "step": "step/63-01-07.step",
@@ -852,7 +952,13 @@
         0,
         0.92229654,
         -0.38648297
-      ]
+      ],
+      "buy": {
+        "name": "Shim, .25 ID, .375 OD, X .093 L",
+        "vendor": "McMaster-Carr",
+        "partNumber": "3088A509",
+        "url": "https://www.mcmaster.com/3088A509"
+      }
     },
     "Socket Head Screw 5": {
       "part": "fasteners/screw",
@@ -897,7 +1003,13 @@
         0,
         -0.98735051,
         -0.15855275
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
     },
     "Low Profile Screw 4": {
       "step": "step/Screw, 10-32 X .5, Ultra Low Profile, 90357A008.step",
@@ -916,7 +1028,13 @@
         0,
         -0.94972205,
         -0.31309428
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
     },
     "Low Profile Screw 2": {
       "step": "step/Screw, 10-32 X .5, Ultra Low Profile, 90357A008.step",
@@ -935,7 +1053,13 @@
         0,
         -0.94972205,
         -0.31309428
-      ]
+      ],
+      "buy": {
+        "name": "Screw, 10-32 X .5, Ultra Low Profile",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90357A008",
+        "url": "https://www.mcmaster.com/90357A008"
+      }
     },
     "Bearing 7": {
       "part": "bearings/bearing",
