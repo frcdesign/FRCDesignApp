@@ -32,27 +32,27 @@
       "color": "#adb3ba"
     },
     "1 16 LG 1 2 Hex Acetal Spacer": {
-        "part": "shaftSpacers/spacer",
-        "choices": {
-            "vendor": "WCP",
-            "bore": "HEX_1_2",
-            "width": "IN_1_16"
-        },
-        "at": [
-            5.21875,
-            4.59976,
-            2.942905
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.866026912,
-            0.499997388
-        ]
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        5.21875,
+        4.59976,
+        2.942905
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866026912,
+        0.499997388
+      ]
     },
     "1678 23 P 0201": {
       "step": "step/1678-23-P-0201.step",
@@ -68,27 +68,27 @@
       "color": "#adb3ba"
     },
     "1 4 LG 1 2 Hex Acetal Spacer": {
-        "part": "shaftSpacers/spacer",
-        "choices": {
-            "vendor": "WCP",
-            "bore": "HEX_1_2",
-            "width": "IN_1_4"
-        },
-        "at": [
-            -5.125,
-            4.599983,
-            2.943347
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.000003,
-            -1
-        ]
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -5.125,
+        4.599983,
+        2.943347
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        3e-06,
+        -1
+      ]
     },
     "1678 23 P 0235": {
       "step": "step/1678-23-P-0235.step",
@@ -307,27 +307,27 @@
       ]
     },
     "1 4 LG 1 2 Hex Acetal Spacer 2": {
-        "part": "shaftSpacers/spacer",
-        "choices": {
-            "vendor": "WCP",
-            "bore": "HEX_1_2",
-            "width": "IN_1_4"
-        },
-        "at": [
-            5.0625,
-            4.599983,
-            2.943347
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.000003,
-            -1
-        ]
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        5.0625,
+        4.599983,
+        2.943347
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        3e-06,
+        -1
+      ]
     },
     "1678 23 P 0205 3": {
       "step": "step/1678-23-P-0205.step",
@@ -468,7 +468,7 @@
       "xAxis": [
         0,
         1,
-        0.00000303
+        3.03e-06
       ]
     },
     "1678 23 P 0228 2": {
@@ -665,7 +665,7 @@
       ],
       "xAxis": [
         0,
-        0.00000303,
+        3.03e-06,
         -1
       ]
     },
@@ -820,56 +820,56 @@
       ]
     },
     "Socket Head Screw 10 32 X1 1 2in REV 29 2926": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "SOCKET",
-            "finish": "BLACK",
-            "length": "IN_1_5",
-            "fullyThreaded": "false"
-        },
-        "at": [
-            7.125,
-            5.66285,
-            2.09931
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.11906394,
-            0.992886589
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        7.125,
+        5.66285,
+        2.09931
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.11906394,
+        0.992886589
+      ]
     },
     "Socket Head Screw 10 32 X1 1 2in REV 29 2926 2": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "SOCKET",
-            "finish": "BLACK",
-            "length": "IN_1_5",
-            "fullyThreaded": "false"
-        },
-        "at": [
-            7.125,
-            3.5375,
-            3.78681
-        ],
-        "zAxis": [
-            1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            0.11906394,
-            0.992886589
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        7.125,
+        3.5375,
+        3.78681
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.11906394,
+        0.992886589
+      ]
     },
     "Button Head Hex Drive Screw 10 32 X 1 2in REV 29 2943": {
       "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
@@ -910,12 +910,7 @@
       ]
     },
     "Falcon 1": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         7.75,
         4.59998,
@@ -1028,56 +1023,56 @@
       ]
     },
     "Socket Head Screw 10 32 X1 1 2in REV 29 2": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "SOCKET",
-            "finish": "BLACK",
-            "length": "IN_1_5",
-            "fullyThreaded": "false"
-        },
-        "at": [
-            -7.125,
-            3.53715,
-            2.09931
-        ],
-        "zAxis": [
-            -1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            -0.11906394,
-            0.992886589
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -7.125,
+        3.53715,
+        2.09931
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.11906394,
+        0.992886589
+      ]
     },
     "Socket Head Screw 10 32 X1 1 2in REV 29 2926 3": {
-        "part": "fasteners/screw",
-        "choices": {
-            "vendor": "GENERIC",
-            "size": "NO_10_32",
-            "head": "SOCKET",
-            "finish": "BLACK",
-            "length": "IN_1_5",
-            "fullyThreaded": "false"
-        },
-        "at": [
-            -7.125,
-            5.6625,
-            3.78681
-        ],
-        "zAxis": [
-            -1,
-            0,
-            0
-        ],
-        "xAxis": [
-            0,
-            -0.11906394,
-            0.992886589
-        ]
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -7.125,
+        5.6625,
+        3.78681
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.11906394,
+        0.992886589
+      ]
     },
     "Button Head Hex Drive Screw 10 32 X 1 2in REV 29 2": {
       "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
@@ -1173,12 +1168,7 @@
       ]
     },
     "Falcon 2": {
-      "part": "blockMotors/blockMotor",
-      "choices": {
-        "motor": "FALCON_500_V1_V2",
-        "spacer": "false",
-        "hasPinion": "false"
-      },
+      "part": "motors/falcon500V1V2",
       "at": [
         -7.75,
         4.60002,
@@ -1202,6 +1192,19 @@
     "Part 2": {
       "step": "step/Part 7.step",
       "color": "#c0c0c0"
+    },
+    "1678 23 P 0209 2": {
+      "step": "step/1678-23-P-0209.step",
+      "color": "#adb3ba",
+      "at": [
+        13.588,
+        0,
+        0
+      ]
+    },
+    "1678 23 P 0237 2": {
+      "step": "step/1678-23-P-0237 2.step",
+      "color": "#adb3ba"
     }
   }
 }
