@@ -40,6 +40,7 @@ export interface ExampleParts {
     /** What they're for, which is drawn too, and fitted with them. */
     held?: string[];
     view?: ViewId;
+    pose?: string;
     /** As in `ArticleExample`. */
     moves?: string;
 }
@@ -47,10 +48,11 @@ export interface ExampleParts {
 /** Every example is drawn by this, so that they all look alike. */
 export function focusOnExample(
     scene: AssemblyScene,
-    { parts = [], around, held, view, moves }: ExampleParts,
+    { parts = [], around, held, view, pose: asked, moves }: ExampleParts,
     colorOf: (name: string) => string
 ): ExampleFocus {
-    const pose = scene.startingPose ?? scene.poses[0];
+    const starting = scene.startingPose ?? scene.poses[0];
+    const pose = asked && scene.poses.includes(asked) ? asked : starting;
     const amounts = scene.motion?.poses[pose] ?? {};
     const still: Shown = {
         pose,

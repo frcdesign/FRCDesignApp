@@ -1,0 +1,170 @@
+{
+    "format": 1,
+    "name": "Drivetrain",
+    "units": "in",
+    "kind": "drivetrain",
+    "parts": {
+        "Front Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "stock": "WCP-1025",
+            "length": 20.375,
+            "at": [-10.1875, -13.0, 2.75]
+        },
+        "Back Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "stock": "WCP-1025",
+            "length": 20.375,
+            "at": [-10.1875, 13.0, 2.75]
+        },
+        "Left Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "stock": "WCP-1025",
+            "length": 18.375,
+            "at": [-14.0, -9.1875, 2.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Rail": {
+            "shape": "tube",
+            "mockup": true,
+            "stock": "WCP-1025",
+            "length": 18.375,
+            "at": [14.0, -9.1875, 2.75],
+            "xAxis": [0, 1, 0]
+        },
+        "Front Left Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "B",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in",
+                "wheelAngle": "45 deg"
+            },
+            "at": [-14.0, -13.0, 3.625],
+            "turn": -90,
+            "massLb": 8,
+            "fixedTo": ["Front Rail", "Left Rail"]
+        },
+        "Front Right Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "A",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in",
+                "wheelAngle": "45 deg"
+            },
+            "at": [14.0, -13.0, 3.625],
+            "turn": 0,
+            "massLb": 8,
+            "fixedTo": ["Front Rail", "Right Rail"]
+        },
+        "Back Left Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "A",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in",
+                "wheelAngle": "45 deg"
+            },
+            "at": [-14.0, 13.0, 3.625],
+            "turn": 180,
+            "massLb": 8,
+            "fixedTo": ["Back Rail", "Left Rail"]
+        },
+        "Back Right Module": {
+            "part": "swerves/mk5n",
+            "choices": {
+                "moduleType": "B",
+                "driveMotor": "KRAKEN_X60",
+                "steerMotor": "KRAKEN_X44",
+                "driveWiring": "POWERPOLE_BOARD",
+                "steerWiring": "POWERPOLE_BOARD",
+                "lPlate": "BELOW_FRAME",
+                "lPlateSpacing": "2 in",
+                "wheelAngle": "45 deg"
+            },
+            "at": [14.0, 13.0, 3.625],
+            "turn": 90,
+            "massLb": 8,
+            "fixedTo": ["Back Rail", "Right Rail"]
+        },
+        "Belly Pan": {
+            "shape": "plate",
+            "mockup": true,
+            "thickness": 0.09,
+            "material": "aluminum",
+            "outline": [
+                [-5.8, -13.4],
+                [5.8, -13.4],
+                [5.8, -4.7],
+                [13.4, -4.7],
+                [13.4, 4.7],
+                [5.8, 4.7],
+                [5.8, 13.4],
+                [-5.8, 13.4],
+                [-5.8, 4.7],
+                [-13.4, 4.7],
+                [-13.4, -4.7],
+                [-5.8, -4.7]
+            ],
+            "at": [0, 0, 1.66]
+        },
+        "Battery": {
+            "partNumber": "ES17-12",
+            "at": [0, 12.1, 3.3],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Belly Pan"]
+        },
+        "Battery Strap": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [6.8, 3.2],
+            "wall": 0.05,
+            "length": 1.5,
+            "material": "nylon",
+            "at": [-0.75, 8.75, 3.3],
+            "fixedTo": ["Belly Pan", "Battery"]
+        },
+        "Power Distribution Hub": {
+            "partNumber": "REV-11-1850",
+            "at": [0, -10.1, 1.75],
+            "fixedTo": ["Belly Pan"],
+            "turn": 90
+        },
+        "SystemCore": {
+            "partNumber": "am-6000",
+            "at": [-3.2, -5.9, 1.75],
+            "fixedTo": ["Belly Pan"]
+        },
+        "Main Breaker": {
+            "partNumber": "am-0282a",
+            "at": [-3.4, 3.3, 1.75],
+            "fixedTo": ["Belly Pan"]
+        },
+        "Robot Radio": {
+            "partNumber": "WCP-1538",
+            "at": [3.2, -5.9, 1.75],
+            "fixedTo": ["Belly Pan"]
+        },
+        "Pigeon": {
+            "partNumber": "WCP-1521",
+            "at": [0, 3.4, 1.75],
+            "fixedTo": ["Belly Pan"]
+        }
+    }
+}

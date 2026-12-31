@@ -60,7 +60,7 @@ const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
     record
 }));
 
-/** Models that articles compare. */
+/** What articles draw: each of `LESSON_IDS`. */
 const LESSONS = [
     {
         id: "plate-lessons",
@@ -72,6 +72,12 @@ const LESSONS = [
         id: "shaft-lessons",
         name: "Shafts and bearings",
         file: "articles/models/shaft-lessons/Shafts.assembly.json",
+        isLesson: true as const
+    },
+    {
+        id: "block-lessons",
+        name: "Coral robot in blocks",
+        file: "articles/models/block-lessons/Blocks.assembly.json",
         isLesson: true as const
     }
 ];

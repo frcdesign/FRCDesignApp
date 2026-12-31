@@ -1,0 +1,186 @@
+{
+    "format": 1,
+    "name": "Elevator",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Base Stage": {
+            "assembly": "Base Stage.assembly.json",
+            "at": [0, -2.0, 1.75],
+            "xAxis": [-1, 0, 0]
+        },
+        "Second Stage": {
+            "assembly": "Second Stage.assembly.json",
+            "at": [0, -2.0, 1.75],
+            "xAxis": [-1, 0, 0],
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "range": [0, 27.5]
+            }
+        },
+        "Carriage": {
+            "assembly": "Carriage.assembly.json",
+            "at": [0, -2.0, 1.75],
+            "xAxis": [-1, 0, 0],
+            "moves": {
+                "type": "slide",
+                "axis": "z",
+                "follows": {
+                    "part": "Second Stage",
+                    "ratio": 2
+                }
+            }
+        },
+        "Left Brace": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 31.507,
+            "material": "aluminum",
+            "at": [-7.0, 12.55, 4.3],
+            "xAxis": [0.0, -0.4126, 0.9109],
+            "zAxis": [1, 0, 0]
+        },
+        "Right Brace": {
+            "shape": "tube",
+            "mockup": true,
+            "size": [1, 1],
+            "wall": 0.0625,
+            "length": 31.507,
+            "material": "aluminum",
+            "at": [7.0, 12.55, 4.3],
+            "xAxis": [0.0, -0.4126, 0.9109],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Chain Tensioner": {
+            "part": "tensioners/tensioner",
+            "choices": {
+                "vendor": "THRIFTYBOT"
+            },
+            "at": [5.77, 1.6282999999999999, 33.75],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Chain Tensioner": {
+            "part": "tensioners/tensioner",
+            "choices": {
+                "vendor": "THRIFTYBOT"
+            },
+            "at": [-5.77, 1.6282999999999999, 33.75],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Signal Light Mount": {
+            "shape": "box",
+            "size": [2.8, 2, 0.25],
+            "at": [8.9, -2.0, 35.75],
+            "massLb": 0.1,
+            "color": "#4dd188"
+        },
+        "Robot Signal Light": {
+            "partNumber": "am-3583",
+            "at": [8.95, -2.0, 36.0],
+            "fixedTo": ["Signal Light Mount"]
+        }
+    },
+    "poses": {
+        "Halfway": {
+            "Second Stage": 13.75
+        },
+        "Up": {
+            "Second Stage": 27.5
+        }
+    },
+    "runs": {
+        "Left Chain": {
+            "type": "chain",
+            "around": [
+                "Base Stage/Left Bottom Sprocket",
+                "Base Stage/Left Top Sprocket"
+            ],
+            "tensioner": "Left Chain Tensioner",
+            "fixedTo": ["Second Stage/Left Chain Attachment"]
+        },
+        "Right Chain": {
+            "type": "chain",
+            "around": [
+                "Base Stage/Right Bottom Sprocket",
+                "Base Stage/Right Top Sprocket"
+            ],
+            "tensioner": "Right Chain Tensioner",
+            "fixedTo": ["Second Stage/Right Chain Attachment"]
+        },
+        "Left Cable": {
+            "type": "cable",
+            "around": [
+                "Carriage/Left Top Cable Cam.rope",
+                "Carriage/Left Top Cable Spacer.rope",
+                "Second Stage/Top Left Pulley",
+                "Base Stage/Left Clamp Base.rope",
+                "Second Stage/Bottom Left Pulley",
+                "Carriage/Left Bottom Cable Spacer.rope",
+                "Carriage/Left Bottom Cable Cam.rope"
+            ],
+            "ends": true,
+            "ways": [
+                "shortest",
+                "clockwise",
+                "shortest",
+                "shortest",
+                "shortest",
+                "clockwise",
+                "shortest"
+            ],
+            "diameter": 0.1575,
+            "radius": [0.524, 0.454, 0.4766, 0, 0.4766, 0.454, 0.524],
+            "tensioner": "Carriage/Left Top Cable Cam",
+            "fixedTo": [
+                "Base Stage/Left Clamp Base",
+                "Base Stage/Left Clamp Top"
+            ],
+            "buy": {
+                "name": "25 FT Dyneema Cable 4mm Diameter",
+                "vendor": "The Thrifty Bot",
+                "partNumber": "TTB-0056",
+                "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+            }
+        },
+        "Right Cable": {
+            "type": "cable",
+            "around": [
+                "Carriage/Right Top Cable Cam.rope",
+                "Carriage/Right Top Cable Spacer.rope",
+                "Second Stage/Top Right Pulley",
+                "Base Stage/Right Clamp Base.rope",
+                "Second Stage/Bottom Right Pulley",
+                "Carriage/Right Bottom Cable Spacer.rope",
+                "Carriage/Right Bottom Cable Cam.rope"
+            ],
+            "ends": true,
+            "ways": [
+                "shortest",
+                "counterclockwise",
+                "shortest",
+                "shortest",
+                "shortest",
+                "counterclockwise",
+                "shortest"
+            ],
+            "diameter": 0.1575,
+            "radius": [0.524, 0.454, 0.4766, 0, 0.4766, 0.454, 0.524],
+            "tensioner": "Carriage/Right Top Cable Cam",
+            "fixedTo": [
+                "Base Stage/Right Clamp Base",
+                "Base Stage/Right Clamp Top"
+            ],
+            "buy": {
+                "name": "25 FT Dyneema Cable 4mm Diameter",
+                "vendor": "The Thrifty Bot",
+                "partNumber": "TTB-0056",
+                "url": "https://www.thethriftybot.com/products/elevator-dyneema-pulley-kit"
+            }
+        }
+    }
+}

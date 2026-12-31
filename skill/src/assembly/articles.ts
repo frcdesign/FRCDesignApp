@@ -3,6 +3,7 @@ import margie from "../../../articles/citrus-2022.json" with { type: "json" };
 import tumbler from "../../../articles/citrus-2023.json" with { type: "json" };
 import subZero from "../../../articles/chill-out-2025.json" with { type: "json" };
 import spectre from "../../../articles/2910-2025.json" with { type: "json" };
+import architecture from "../../../articles/architecture.json" with { type: "json" };
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
 import fits from "../../../articles/fits.json" with { type: "json" };
@@ -26,8 +27,12 @@ export type ArticleId =
     | "citrus-2022"
     | "citrus-2023";
 
-/** Models drawn for an article, to copy and to avoid. They're no robots, so no list has them. */
-export const LESSON_IDS: readonly string[] = ["plate-lessons", "shaft-lessons"];
+/** Models drawn for an article, in `articles/models/`. They're no robots, so no list has them. */
+export const LESSON_IDS: readonly string[] = [
+    "plate-lessons",
+    "shaft-lessons",
+    "block-lessons"
+];
 
 /** `articles/ID.json`, or one published in the app since. */
 export interface Article {
@@ -84,6 +89,8 @@ export interface ArticleExample {
         file?: string;
         parts?: string[];
         view?: ViewId;
+        /** The pose it's drawn in, by its name. Its first one without. */
+        pose?: string;
     };
     /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't, so none shows its parts alone. */
     around?: string[];
@@ -101,6 +108,7 @@ export interface ArticleLink {
 
 /** Those built in. An article takes the place of its topic's guide. */
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
+    architecture: architecture as Article,
     "arm-pivot": armPivot,
     elevator: elevator as Article,
     intake: intake as Article,
