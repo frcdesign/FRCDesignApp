@@ -6,7 +6,7 @@ import {
     waitFor,
     within
 } from "@testing-library/react";
-import { OrthographicCamera } from "three";
+import { OrthographicCamera, Vector3 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../../../__test_utils__/render";
@@ -27,6 +27,7 @@ import {
     zoomAt
 } from "../drawing";
 import { outlineAround } from "../guides";
+import { type Handle, Handles } from "../handles";
 import { forgetFingers } from "../lost-fingers";
 import {
     distancesBetween,
@@ -41,7 +42,7 @@ import {
     wheelZoomsInToward
 } from "../mouse-controls";
 import { AssemblyViewer } from "./assembly-viewer";
-import type { Vec3 } from "../../../../../skill/src/assembly/frames.ts";
+import type { Frame, Vec3 } from "../../../../../skill/src/assembly/frames.ts";
 import {
     type Drawn,
     findTagged,
@@ -1337,6 +1338,50 @@ it("shows where a comment's parts were dragged, until a pose is picked", () => {
     expect(isShown("Start")).toBe(false);
     fireEvent.click(screen.getByRole("radio", { name: "Start" }));
     expect(isShown("Start")).toBe(true);
+});
+
+it("keeps an elevator's arrows clear of the ring that turns the arm on it", () => {
+    const home = { x: [0, 1, 0], y: [0, 0, 1], z: [1, 0, 0] } as const;
+    const up = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] } as const;
+    const origin = [0, 0, 0] as const;
+    // jsdom has no canvas to read the color with
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+        fillRect: () => undefined,
+        getImageData: () => ({ data: [0, 0, 0, 255] })
+    } as never);
+    const handles = new Handles("orange");
+    handles.show([
+        {
+            driver: { mover: 0, joint: 0 },
+            type: "turn",
+            home: { ...home, origin }
+        },
+        {
+            driver: { mover: 1, joint: 0 },
+            type: "slide",
+            home: { ...up, origin }
+        }
+    ] as unknown as Handle[]);
+    const still = {
+        x: [1, 0, 0],
+        y: [0, 1, 0],
+        z: [0, 0, 1],
+        origin
+    } as unknown as Frame;
+    // A millimeter to each pixel, seen along the arm's axis
+    handles.place([still], 1e-3, new Vector3(1, 0, 0));
+    const found = (y: number, z: number) =>
+        handles.near([y, z], (at) => [at.y * 1000, at.z * 1000], 6)?.handle
+            .type;
+    expect(found(46, 0)).toBe("turn");
+    expect(found(0, 46)).toBe("turn");
+    expect(found(0, 90)).toBe("slide");
+    expect(found(0, -90)).toBe("slide");
+    expect(found(0, 20)).toBeUndefined();
+    // Looked straight along, an arrow has no length to take hold of
+    handles.place([still], 1e-3, new Vector3(0, 0, 1));
+    expect(found(0, 90)).toBeUndefined();
+    handles.dispose();
 });
 
 it("drags a part as near the pointer as it goes", () => {
