@@ -7,7 +7,9 @@ export enum UtilityTab {
     AUTO_ASSEMBLY = "auto-assembly",
     FEATURESCRIPTS = "featurescripts",
     MASS_ANALYSIS = "mass-analysis",
-    FRCSHAPER = "frcshaper"
+    FRCSHAPER = "frcshaper",
+    /** What Aster is, for somebody in the panel; Aster itself is `/aster`. */
+    ASTER = "aster"
 }
 
 export type AppTab = LibraryId | UtilityTab;

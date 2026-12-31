@@ -11,6 +11,7 @@ import { partsOf } from "./comments";
 import { focusOn, lookAtFocus, playFocus } from "./focus";
 import { extentOf, playMovement } from "./mechanisms";
 import { lookAlong } from "./rigging";
+import { playRunning } from "./running";
 
 const PICKED_COLOR = "orange";
 const REST_COLOR = "gray";
@@ -73,7 +74,11 @@ export function focusOnExample(
     const picked = partsOf(scene.parts, parts);
     if (!picked.length) {
         const all = new Set(scene.parts.map(({ id }) => id));
-        return { shown: still, around: all, legend: [] };
+        return {
+            shown: { ...still, playing: playRunning(scene) },
+            around: all,
+            legend: []
+        };
     }
     const isPicked = new Set(picked.map(({ id }) => id));
     const tints = new Map<string, Tint>(

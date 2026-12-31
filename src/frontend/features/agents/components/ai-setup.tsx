@@ -60,13 +60,25 @@ function installSteps(kind: PluginAgent, origin: string): string[] {
     }
 }
 
+interface AiSetupProps {
+    /** The robot that's open. */
+    designId?: string;
+}
+
 /** The agents that are connected, and how to connect one. */
-export function AiSetup(): ReactNode {
-    const status = useAiStatus();
+export function AiSetup(props: AiSetupProps): ReactNode {
+    const { designId } = props;
+    const status = useAiStatus(designId);
     const [kind, setKind] = useState<AgentKind>("claude");
     return (
         <AppModalBody gap="lg">
             <AgentList isEmptyShown={false} isTitled={false} />
+            {status?.isIdle && (
+                <Step
+                    text={m.asterAiListen()}
+                    copied={[m.asterAiListenPrompt()]}
+                />
+            )}
             <Stack>
                 <Title order={3}>
                     {status?.isConnected

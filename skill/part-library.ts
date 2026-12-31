@@ -73,5 +73,7 @@ function electricalOf(
 ): Pick<LibraryPart, "electrical"> {
     if (!device) return {};
     const { role, terminals, wireRoom, beam } = device;
-    return { electrical: { role, terminals, wireRoom, beam } };
+    const electrical = { role, terminals, wireRoom, beam };
+    // The catalog's floats aren't plain numbers, and a kept model needs them to be
+    return { electrical: JSON.parse(JSON.stringify(electrical)) as Electrical };
 }

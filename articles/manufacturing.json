@@ -1,0 +1,253 @@
+{
+    "version": 1,
+    "title": "Designing parts you can make",
+    "intro": "A part isn't finished when it looks right in CAD. Someone has to make it, often late and in a hurry, so the best design is one your team can make well with the tools it has.",
+    "sections": [
+        {
+            "id": "tools",
+            "title": "Start from your tools",
+            "text": [
+                "Before you draw a part, know how it'll be made. Ask whoever will make it, and look at what they can do quickly rather than what they can do at all."
+            ],
+            "ways": [
+                {
+                    "title": "Buy it",
+                    "goodFor": "Gears, hubs, bearings, plugs and brackets that somebody already sells",
+                    "costs": "Money, shipping, and only their sizes"
+                },
+                {
+                    "title": "Saw and drill it",
+                    "goodFor": "Tube, standoffs and simple brackets. Any team can do it",
+                    "costs": "It's only as accurate as your marking. Prepunched tube and printed drill guides help a lot"
+                },
+                {
+                    "title": "Cut it on a router",
+                    "goodFor": "Flat plates, and holes in tube, on the day you need them",
+                    "costs": "Somebody who can run it, and a queue when everyone needs it"
+                },
+                {
+                    "title": "3D print it",
+                    "goodFor": "Odd shapes with light loads. There's an article on it",
+                    "costs": "Hours for each, and it's weaker"
+                },
+                {
+                    "title": "Mill or turn it",
+                    "goodFor": "Thick parts, shafts and bearing blocks",
+                    "costs": "The most skill and time of any of these"
+                },
+                {
+                    "title": "Send it out",
+                    "goodFor": "Flat or bent plates without a machine of your own",
+                    "costs": "Days in the mail, each time you change it"
+                }
+            ],
+            "points": [
+                "Leave the slowest machine for the parts that need it.",
+                "Keep to a few thicknesses and sizes of stock, so that what you need is on the shelf."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: what a router can't do",
+                    "text": "They say the arm's tubes, bearing blocks, axle and plugs were the hardest parts to machine. They'd expect a router to be fine for nearly everything else.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Middle Stage/Rear Bearing Block",
+                            "Inner Stage/Rear Bearing Block",
+                            "Outer Stage/Pivot Axle"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "plates",
+            "title": "Flat plates",
+            "text": [
+                "A flat plate is the quickest accurate part there is. All of it is cut from one side, in one go, so its holes line up with each other."
+            ],
+            "points": [
+                "A round cutter leaves round inside corners. A 1/4 in one leaves at least a 1/8 in radius, so draw a little more than that and it won't have to stop in the corner.",
+                "Where something square has to fit into a corner, cut a small round notch past it, called a dog ear.",
+                "Make no slot or hole smaller than the cutter. Smaller ones have to be drilled.",
+                "Do it all from one side. A countersink or pocket on the back means turning the plate over and lining it up again.",
+                "Keep holes at least their own width from an edge, and further where they're pulled toward it.",
+                "Very small plates come loose as they're cut. Leave them on tabs, or make them part of something bigger."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: a tower made of plates",
+                    "text": "The arm's pivot stands on flat plates and tubes. Its two gearboxes do different jobs, but use the same plates.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Left Inner Tower Plate",
+                            "Right Inner Tower Plate",
+                            "Left Outer Tower Plate",
+                            "Right Outer Tower Plate",
+                            "Left Inner Gearbox Plate",
+                            "Right Inner Gearbox Plate",
+                            "Left Outer Gearbox Plate",
+                            "Right Outer Gearbox Plate"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "tubes",
+            "title": "Tubes",
+            "text": [
+                "Tube is light, stiff and mostly made already. What takes the time is cutting it square and putting holes where they belong."
+            ],
+            "ways": [
+                {
+                    "title": "Prepunched tube",
+                    "goodFor": "Most of a robot. Cut it to length, and every hole is there",
+                    "costs": "Its holes are only where the pattern puts them, and it's a little weaker"
+                },
+                {
+                    "title": "Plain tube, cut on a router or mill",
+                    "goodFor": "Holes anywhere, such as for a bearing",
+                    "costs": "A fixture, and turning it for each side"
+                },
+                {
+                    "title": "Plain tube, drilled through a guide",
+                    "goodFor": "A few holes, without a machine",
+                    "costs": "A guide to print or make, and care"
+                }
+            ],
+            "points": [
+                "Cut to whole or half inches, so that the pattern lines up at both ends.",
+                "Cut tubes that have to match together, in one setup against one stop.",
+                "Don't draw a hole through both walls unless something goes through both."
+            ]
+        },
+        {
+            "id": "setups",
+            "title": "Milled and turned parts",
+            "text": [
+                "Each time a part is taken out and clamped another way is a setup. It takes time, and adds a small error between what was cut before and after. So count them: one or two is easy, and four is a lot of work."
+            ],
+            "points": [
+                "Put everything that has to line up on the same side, such as both bearings' bores.",
+                "Leave two flat, parallel faces to clamp it by.",
+                "Keep pockets no deeper than about four times their width. A longer cutter bends, and leaves a rough wall.",
+                "Ask for a tight size only where something fits. Every other face can be a little off, and it's quicker.",
+                "On a shaft, turn everything from one end if you can. Snap ring grooves and tapped ends are quick, and flats and keyways aren't."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: many setups, but plain ones",
+                    "text": "The arm's rear bearing blocks were the hardest parts on the robot, because of how many setups they took. Even so, any 3-axis mill and a plain vise can make them.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm Inner Stage.assembly.json",
+                        "parts": ["Rear Bearing Block"]
+                    }
+                },
+                {
+                    "title": "FRC 1778, 2025: a week on the lathe",
+                    "text": "They turned down hex shafts to take smaller bearings. That made the gearbox smaller, and the shoulders hold the shafts in place. It also took a week.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator Carriage.assembly.json",
+                        "parts": [
+                            "Pivot Gear Shaft",
+                            "Encoder Gear Shaft",
+                            "Encoder Gear Shaft 2"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "repeat",
+            "title": "Make fewer different parts",
+            "text": [
+                "The second of a part is far quicker than the first: the drawing, the program and the setup are done. So use one part in more places, even if some of its holes go unused."
+            ],
+            "points": [
+                "Make the left and right the same part, turned over, rather than mirrored.",
+                "Don't change a part that works to save a little weight. That's a new part to make, and a new spare.",
+                "One spare then covers every place it's used."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1678, 2023: one gusset, four places",
+                    "text": "The tube across the drivetrain is held at each end by a plate above and one below. All four are the same part.",
+                    "model": {
+                        "robot": "citrus-2023",
+                        "file": "Drivetrain.assembly.json",
+                        "parts": [
+                            "Upper Left Cross Tube Gusset",
+                            "Upper Right Cross Tube Gusset",
+                            "Lower Left Cross Tube Gusset",
+                            "Lower Right Cross Tube Gusset"
+                        ]
+                    }
+                },
+                {
+                    "title": "FRC 2910, 2025: the same foot on both sides",
+                    "text": "Four identical plates hold the feet of the tower's rear tubes, two on each side.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Left Rear Foot Plate 1",
+                            "Left Rear Foot Plate 2",
+                            "Right Rear Foot Plate 1",
+                            "Right Rear Foot Plate 2"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "ready",
+            "title": "Before you make it",
+            "text": [
+                "The cheapest mistake is one that's found on the screen. Have somebody who didn't draw the part look at it with whoever will make it."
+            ],
+            "points": [
+                "Check what it touches: every hole lines up with a hole, and everything that moves has room.",
+                "Write its number, material, thickness and how many, on the drawing and on the part.",
+                "Cut a doubtful one from wood or cardboard first, and try it on the robot.",
+                "Start with parts that take longest or hold up the most others, not with the easiest.",
+                "Round the edges, or file them. Sharp ones cut hands and wires, and catch on game pieces."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: rounding by hand",
+                    "text": "Game pieces caught on an edge of the first intake's plates, so they rounded it with a file. Later plates were rounded on the machine, and they say that by hand is just as good.",
+                    "links": [
+                        {
+                            "title": "2910's answers in their release thread",
+                            "url": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "FRCDesign.org: Materials",
+            "url": "https://www.frcdesign.org/design-handbook/structure/materials/"
+        },
+        {
+            "title": "NASA's Robotics Design Guide: Manufacturing methods",
+            "url": "https://robotics.nasa.gov/downloads/nasarap-rdc-v101.pdf"
+        },
+        {
+            "title": "Hubs: How to design parts for CNC machining",
+            "url": "https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/"
+        },
+        {
+            "title": "SendCutSend: Tolerances and cut features",
+            "url": "https://sendcutsend.com/blog/basic-tolerances-and-cut-feature-relationships/"
+        }
+    ]
+}

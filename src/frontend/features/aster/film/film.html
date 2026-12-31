@@ -1,0 +1,207 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+    }
+    body {
+        position: relative;
+        width: 540px;
+        height: 540px;
+        overflow: hidden;
+        color: #1f1d2b;
+        font:
+            500 19px/1.35 Inter,
+            "Liberation Sans",
+            Arial,
+            sans-serif;
+        background: radial-gradient(circle at 50% 38%, #fff, #e9e4f1);
+    }
+    #stage,
+    #stage canvas {
+        position: absolute;
+        inset: 0;
+    }
+    #steps {
+        position: absolute;
+        top: 16px;
+        left: 20px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 17px;
+        font-weight: 700;
+        color: #862e9c;
+    }
+    #steps i {
+        width: 8px;
+        height: 8px;
+        background: #cfc6da;
+        border-radius: 8px;
+    }
+    #steps i.on {
+        width: 24px;
+        background: #ae3ec9;
+    }
+    #badge {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        padding: 4px 12px;
+        font-size: 17px;
+        font-weight: 700;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 2px 10px #3b255022;
+    }
+    #talk {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 11px 14px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 3px 16px #3b255026;
+    }
+    .say.ai {
+        color: #fff;
+        background: #862e9c;
+    }
+    .who {
+        flex: none;
+        min-width: 28px;
+        height: 26px;
+        padding: 0 8px;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 26px;
+        text-align: center;
+        color: #862e9c;
+        background: #f3d9fa;
+        border-radius: 13px;
+    }
+    .ai .who {
+        background: #fff;
+    }
+    #badge.pass {
+        color: #fff;
+        background: #2b8a3e;
+    }
+    #checks {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        padding: 12px 14px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 3px 16px #3b255026;
+    }
+    #checks b {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 6px;
+        color: #862e9c;
+    }
+    #checks svg {
+        width: 22px;
+    }
+    #checks.pass b {
+        color: #2b8a3e;
+    }
+    #checks p {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 5px 8px;
+        margin: 0 -8px;
+        border-radius: 9px;
+    }
+    #checks p.now {
+        background: #fff0f0;
+    }
+    #checks p.fixed.now {
+        background: #ebfbee;
+    }
+    #checks i {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 22px;
+        text-align: center;
+        color: #fff;
+        background: #fa5252;
+        border-radius: 11px;
+    }
+    #checks .fixed i {
+        background: #2f9e44;
+    }
+    [hidden] {
+        display: none !important;
+    }
+    .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 20px;
+        margin-left: 2px;
+        vertical-align: -4px;
+        background: #ae3ec9;
+    }
+    .pin {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        margin: -30px 0 0;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 26px;
+        text-align: center;
+        color: #fff;
+        background: #ae3ec9;
+        border: 2px solid #fff;
+        border-radius: 15px 15px 15px 0;
+        box-shadow: 0 2px 8px #0004;
+    }
+    #title {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: radial-gradient(circle at 50% 38%, #fff, #e9e4f1);
+    }
+    #title svg {
+        width: 104px;
+        color: #ae3ec9;
+    }
+    #title h1 {
+        margin-top: 22px;
+        font-size: 44px;
+        line-height: 1.15;
+        letter-spacing: -1px;
+    }
+</style>
+<div id="stage"></div>
+<div id="steps"></div>
+<div id="badge"></div>
+<div id="pins"></div>
+<div id="talk"></div>
+<div id="checks"></div>
+<div id="title"></div>
+<script type="module" src="film.js"></script>

@@ -6,7 +6,8 @@ import { IconSize } from "../../lib/style-constants";
 import { m } from "../../paraglide/messages";
 import { AiSetup } from "./components/ai-setup";
 
-export function openAiSetup(): void {
+/** With the robot that's open, how to have an agent listen to it too. */
+export function openAiSetup(designId?: string): void {
     openAppModal({
         title: (
             <AppTitle
@@ -15,6 +16,6 @@ export function openAiSetup(): void {
             />
         ),
         size: 520,
-        children: <AiSetup />
+        children: <AiSetup designId={designId} />
     });
 }

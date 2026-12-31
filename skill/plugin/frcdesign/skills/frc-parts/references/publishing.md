@@ -94,7 +94,7 @@ For an assembly on this computer alone, copy its folder to `proposals/<title>/`,
 A big idea is worth seeing in an hour, not in a week, and most are dropped or changed once seen. Unless they ask for detail (a
 comment's `detail` is then `full`), model it in blocks first:
 
-- **Every wheel and every tube**, and no side plates, holes, screws or bearings.
+- **Every wheel and every tube, with rough plates**, and no pockets, screws or bearings.
   [From a mockup to the real thing](assemblies.md#from-a-mockup-to-the-real-thing) says what goes in. The robot's own swerves and
   bumpers are there already.
 - **The right size, place and weight.** That's what a block model is for: does it fit, does it reach, what does it weigh and

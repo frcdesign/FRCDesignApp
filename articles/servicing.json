@@ -1,0 +1,235 @@
+{
+    "version": 1,
+    "title": "Putting it together and fixing it",
+    "intro": "Everything on a robot gets put together once, and much of it is taken apart again, sometimes with a match in ten minutes. Both are decided while you're still in CAD.",
+    "sections": [
+        {
+            "id": "order",
+            "title": "Build it in your head",
+            "text": [
+                "Before you make anything, go through how it goes together, one part at a time. If a part can't get to its place because another is in the way, it's better to know now."
+            ],
+            "points": [
+                "In CAD, hide everything and show the parts again in the order you'd add them.",
+                "Split it into units that are built on a bench by themselves, such as a gearbox or a roller, and then bolted on whole. Two people can then work at once.",
+                "Ask what holds each part until its screws are in. A lip, a slot or a plate it hooks over saves a third hand.",
+                "Try not to trap parts inside. Close a chain, belt or cover on the outside, where you can get at it."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: a chain that's closed last",
+                    "text": "Each chain that extends the arm is in two pieces, with a tensioner on top. The arm goes together with one piece already on, and the loop is closed from outside. In 2023, the last joint was a plate inside the arm, and they say this one was a lot easier.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Left Extension Chain",
+                            "Right Extension Chain"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "reach",
+            "title": "Room for tools",
+            "text": [
+                "Every screw needs a tool on its head and usually another on its nut, and a hand on each. A screw that you can see isn't always one that you can turn."
+            ],
+            "points": [
+                "Leave the driver a straight way in, as long as the tool. A key bent around a corner takes ten times as long.",
+                "Put heads outside and nuts inside. A driver fits where a wrench doesn't.",
+                "Where something is in front of a screw, put a hole for the driver through it. If it moves, find a position where they line up.",
+                "Make the hole in a motor's plate bigger than its pinion, so that the motor comes off with it on.",
+                "For a robot in Aster, the checks find screws that no tool can reach."
+            ]
+        },
+        {
+            "id": "joining",
+            "title": "Ways to join parts",
+            "text": [
+                "Pick by how often it comes apart, and by whether you can get to both sides."
+            ],
+            "ways": [
+                {
+                    "title": "Screw and lock nut",
+                    "goodFor": "Nearly everything. It doesn't shake loose, and a stripped one is simply replaced",
+                    "costs": "A tool on both sides"
+                },
+                {
+                    "title": "Screw into a tapped hole",
+                    "goodFor": "Where no nut fits. Aim for five threads: about 5/32 in of aluminum for a 10-32",
+                    "costs": "Stripping it ruins the part, and it needs threadlocker or a patch to stay tight"
+                },
+                {
+                    "title": "Rivet",
+                    "goodFor": "Gussets on tube that stays together, and places with only one side. It's quick and light",
+                    "costs": "It has to be drilled out, and it can work loose over a season. Put at least one screw beside them"
+                },
+                {
+                    "title": "Rivet nut",
+                    "goodFor": "Threads in a thin plate or tube",
+                    "costs": "A special tool, and it can spin in its hole"
+                },
+                {
+                    "title": "Weld",
+                    "goodFor": "A light, stiff frame that never changes",
+                    "costs": "It warps, takes skill, and can't be undone"
+                }
+            ],
+            "points": [
+                "Two or three screws at each end of a tube are enough for most joints.",
+                "Don't let threadlocker near polycarbonate, which it cracks. Use lock nuts there, or Vibra-Tite VC-3."
+            ]
+        },
+        {
+            "id": "fewer",
+            "title": "Fewer screws, fewer sizes",
+            "text": [
+                "Every size of screw is another tool to find and another bin to fill. Most robots can be nearly all 10-32, with 1/4-20 where the load is high."
+            ],
+            "points": [
+                "Use one kind of head, so that one driver does most of the robot.",
+                "Keep to a few lengths. A little too long is fine where nothing is behind it.",
+                "Run one long screw through a whole stack, rather than a short one from each side into a standoff.",
+                "Take a screw out of the design and ask what would move. If nothing would, leave it out."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: four screws in place of nine",
+                    "text": "Four 1/4-20 screws go through the arm's big sprocket and both of its plates. In 2023, nine 10-32 screws held it to one plate, and one of them sheared.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm.assembly.json",
+                        "parts": [
+                            "Outer Stage/Pivot Sprocket",
+                            "Outer Stage/Pivot Sprocket Standoff 1",
+                            "Outer Stage/Pivot Sprocket Standoff 2",
+                            "Outer Stage/Pivot Sprocket Standoff 3",
+                            "Outer Stage/Pivot Sprocket Standoff 4"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "wrong-way",
+            "title": "Only one way in",
+            "text": [
+                "If a part can go on backwards, someone will put it on backwards. It happens most at the end of a long day."
+            ],
+            "ways": [
+                {
+                    "title": "Make it the same both ways",
+                    "goodFor": "Plates, blocks and spacers. There's no wrong way left",
+                    "costs": "Sometimes a few extra holes"
+                },
+                {
+                    "title": "Make it fit only one way",
+                    "goodFor": "A part that has to be different at each end",
+                    "costs": "One hole or edge moved far enough to notice"
+                },
+                {
+                    "title": "Mark it",
+                    "goodFor": "A part that's already made",
+                    "costs": "Somebody has to read it"
+                }
+            ],
+            "points": [
+                "The worst part is one that's nearly the same both ways: it goes on, and then nothing lines up.",
+                "Do the same for spacers. Two that differ by 1/16 in get mixed up, so use one length or make them clearly different."
+            ]
+        },
+        {
+            "id": "repair",
+            "title": "Fixing it at an event",
+            "text": [
+                "Think about what will break, and how long it takes to change. What's outside the frame comes first, then anything that moves."
+            ],
+            "ways": [
+                {
+                    "title": "Swap the whole thing",
+                    "goodFor": "A mechanism that gets hit, or takes long to repair. You fix the broken one after the match",
+                    "costs": "A complete spare, with its motors"
+                },
+                {
+                    "title": "Swap a part of it",
+                    "goodFor": "Rollers, belts, wheels and plates",
+                    "costs": "It has to come out without taking everything else apart"
+                },
+                {
+                    "title": "Repair it in place",
+                    "goodFor": "What hardly ever breaks",
+                    "costs": "Time you may not have"
+                }
+            ],
+            "points": [
+                "Count the screws between you and the part. Four that you can reach is quick.",
+                "Give each mechanism one connector for power and one for signals, so that it unplugs.",
+                "Practice it at home with a timer. That shows you the screw nobody can reach."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 2910, 2025: an arm that comes off with one bolt",
+                    "text": "The arm turns on a fixed axle, with a plug in each end and one bolt through it. They kept a complete spare, as some repairs take long, and could swap arms in under 10 minutes. They'd set out to be able to replace anything past the bumpers in 8.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Pivot.assembly.json",
+                        "parts": [
+                            "Pivot Axle Screw",
+                            "Left Pivot Axle Plug",
+                            "Right Pivot Axle Plug"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "wires",
+            "title": "Leave room for wires",
+            "text": [
+                "Wires go in last and need more room than you'd think, so they end up wherever is left. Plan where they go along with the parts."
+            ],
+            "points": [
+                "Draw the way for the thick ones, from the battery, the breaker and each motor.",
+                "Tie them down on both sides of every joint that moves, with enough slack for all of its travel.",
+                "Leave a hand's room around connectors. They get unplugged more than anything else.",
+                "Put a grommet or a printed insert in a hole that wires pass through. A cut edge wears through them."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 1778, 2025: inserts for wires",
+                    "text": "In their CAD, each hole that wires go through on the elevator's base has an insert that lines it.",
+                    "model": {
+                        "robot": "chill-out-2025",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Base/Large Wiring Hole Insert",
+                            "Base/Large Wiring Hole Insert 2",
+                            "Base/Large Wiring Hole Insert 3",
+                            "Base/Large Wiring Hole Insert 4",
+                            "Base/Small Wiring Hole Insert",
+                            "Base/Small Wiring Hole Insert 2",
+                            "Base/Small Wiring Hole Insert 3",
+                            "Base/Small Wiring Hole Insert 4"
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "FRCDesign.org: Fasteners",
+            "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/"
+        },
+        {
+            "title": "FRCDesign.org: Structure",
+            "url": "https://www.frcdesign.org/design-handbook/structure/structure/"
+        },
+        {
+            "title": "NASA's Robotics Design Guide: Fasteners",
+            "url": "https://robotics.nasa.gov/downloads/nasarap-rdc-v101.pdf"
+        }
+    ]
+}
