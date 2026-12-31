@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Intakes",
     "intro": "An intake picks game pieces up off the floor and hands them to the rest of the robot. The main choices are how the intake gets out to the floor, how wide to make it, which way its rollers face, and how to drive them.",
     "sections": [
@@ -9,13 +9,8 @@
             "text": [
                 "Most intakes reach over the bumper. A match starts with everything inside the frame, so they start folded, then come out and down to the floor. A slapdown, a four bar and an intake on an arm are three ways to do that.",
                 "Our examples lean toward games with elevators, such as 2023 and 2025, so look at robots from other years too.",
-                "Draw the intake folded and out in one sketch before anything else, with the bumper, the floor and the game piece."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Check the middle of its travel as well as the ends. The rollers have to clear the bumper all the way."
-                }
+                "Draw the intake folded and out in one sketch before anything else, with the bumper, the floor and the game piece.",
+                "Check the middle of the travel as well as the ends. The rollers have to clear the bumper all the way."
             ]
         },
         {
@@ -73,10 +68,11 @@
                 "Turn one link, and the other two have only one way to move. With opposite links the same length, the rollers stay at one angle all the way. Change a length, and they tilt as they move, so you choose how they sit when folded and on the floor.",
                 "That lets a wide intake fold lower or flatter than a slapdown, under whatever is above. The cost is twice the pivots, each with some slop, and a harder layout."
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "dont",
-                    "text": "Let the driven link line up with the roller assembly. Near a straight line, the four bar jams or folds the wrong way."
+                    "severity": "warning",
+                    "title": "Four bars jam in a straight line",
+                    "text": "Keep the driven link from lining up with the roller assembly. Near there, the four bar jams or folds the wrong way."
                 }
             ],
             "examples": [
@@ -156,11 +152,8 @@
             "text": [
                 "A horizontal roller, or beater bar, always pulls in, wherever along its length a game piece touches. That makes it the usual choice at the front. Set its height by the game piece: too low, and a tall one stops against it.",
                 "Upright rollers work in pairs, and grip a game piece by its sides. Only the inner side of each one pulls in. The outer side is moving out, so a game piece that touches there, or right at the front, can be pushed away.",
-                "Some intakes have both: horizontal in front to pull in from anywhere, then upright behind to grip or turn the game piece. The second set needs its own motor, or gears that turn the corner."
-            ],
-            "points": [
-                "Which wheels to put on them, and how far to squeeze the game piece, are in [Choosing wheels](/aster/articles/wheels).",
-                "Test it with a real game piece, coming in at every angle and against a wall, before the plates are final."
+                "Some intakes have both: horizontal in front to pull in from anywhere, then upright behind to grip or turn the game piece. The second set needs its own motor, or gears that turn the corner.",
+                "Which wheels to put on them, and how far to squeeze the game piece, are in [Choosing wheels](/aster/articles/wheels)."
             ],
             "examples": [
                 {
@@ -226,17 +219,9 @@
             "title": "Turning it up and down",
             "text": [
                 "A wide intake driven on one side twists: the other side lags, and drops when something hits it. So drive both sides, from one motor.",
-                "The most common way is a shaft across the gearbox, with a chain up to each arm. The last, big reduction is at the arms, so the shaft carries less and can be 1/2 in hex. The cost is two chains to keep equally tight."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Give the intake a solid stop at each end. The code can also find its position there when the robot is turned on."
-                }
-            ],
-            "points": [
+                "The most common way is a shaft across the gearbox, with a chain up to each arm. The last, big reduction is at the arms, so the shaft carries less and can be 1/2 in hex. The cost is two chains to keep equally tight.",
                 "These intakes are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio).",
-                "For keeping its chains tight, see [Taking up a chain's slack](/aster/articles/belts-and-chain#slack)."
+                "Give the intake a solid stop at each end. The code can also find its position there when the robot is turned on."
             ],
             "examples": [
                 {
@@ -287,11 +272,8 @@
             "title": "Turning both arms with one tube",
             "text": [
                 "The other common way is to clamp both arms to one MAXSpline or HXL that turns with them. One chain or gear drives it, anywhere along its length, and the tube also keeps the two arms square.",
-                "The tube carries the whole load, so its hubs matter, and the frame needs big bearings."
-            ],
-            "points": [
-                "How to clamp an arm to the tube, and the tube to the frame, is in [Turning the arm through the shaft](/aster/articles/pivot-hubs#torque).",
-                "For what each shape costs and gains, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing)."
+                "The tube carries the whole load, so its hubs matter, and the frame needs big bearings.",
+                "How to clamp an arm to the tube, and the tube to the frame, is in [Turning the arm through the shaft](/aster/articles/pivot-hubs#torque)."
             ],
             "examples": [
                 {
@@ -323,13 +305,9 @@
             "id": "spinning",
             "title": "Turning the rollers",
             "text": [
-                "One motor usually turns every roller, by belts or chain from one to the next along a side plate. Keep the motor close to the pivot, where its weight counts least."
-            ],
-            "points": [
+                "One motor usually turns every roller, by belts or chain from one to the next along a side plate. Keep the motor close to the pivot, where its weight counts least.",
                 "The rollers' surface has to move faster than the robot drives, or it pushes the game piece ahead of it: see [Size and speed](/aster/articles/wheels#size).",
-                "Belts are light and quiet, but one that turns a small pulley or isn't tight skips when the rollers stall.",
-                "Rollers that need to turn opposite ways need gears between them, or a belt with teeth on both sides.",
-                "For how each roller is held in, see [Rollers and stub shafts](/aster/articles/shafts#rollers)."
+                "Rollers that need to turn opposite ways need gears between them, or a belt with teeth on both sides."
             ],
             "examples": [
                 {
@@ -436,17 +414,8 @@
             "title": "Taking a hit",
             "text": [
                 "An intake sticks out furthest, so walls and other robots hit it all season. Either let it bend and come back, or make it strong enough that something else gives. Bring a spare of whatever breaks.",
-                "Polycarbonate side plates bend and spring back, and are common over the bumper. They flex in use, too, so the rollers' spacing and the belts' tension move with them. Aluminum plates hold rollers and gears exactly in place, such as on an arm that also scores, but stay bent once they bend."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Put a bar across the front, out past the rollers, to hit first and tie the two sides together."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Gear the intake so far down that a hit can't push it back up. Then something breaks instead of the motor turning."
-                }
+                "Polycarbonate side plates bend and spring back, and are common over the bumper. They flex in use, too, so the rollers' spacing and the belts' tension move with them. Aluminum plates hold rollers and gears exactly in place, such as on an arm that also scores, but stay bent once they bend.",
+                "Put a bar across the front, out past the rollers, to hit first and tie the two sides together. Gear the intake so that a hit can still push it back up. Too far down, and something breaks instead of the motor turning."
             ],
             "examples": [
                 {

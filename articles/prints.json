@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "3D printing parts",
     "intro": "A 3D printer makes shapes nothing else on the team can, overnight, for very little. The part that comes out is softer than metal and splits along the layers, so design for both.",
     "sections": [
@@ -7,13 +7,54 @@
             "id": "what",
             "title": "What to print",
             "text": [
-                "Print a part when the shape is the hard bit, and the load isn't. Cut or buy a part that carries a lot, gets hot or has to stay exactly in line."
+                "Print a part when the shape is the hard bit, and the load isn't. Cut or buy a part that carries a lot, gets hot or has to stay exactly in line.",
+                "Look for several parts that could be one. A print can be a mount, its spacers and a wire guide at once. Print an early version even of a part you'll machine. Finding out that a print doesn't fit costs an hour instead of a week."
             ],
             "ways": [
                 {
                     "title": "Print the part",
                     "goodFor": "Spacers, pulleys, tube blocks, covers, and mounts for sensors and cameras. Odd shapes cost nothing extra",
-                    "costs": "Hours for each one, and prints bend, wear and split sooner than metal"
+                    "costs": "Hours for each one, and prints bend, wear and split sooner than metal",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: a rubbery cover",
+                            "text": "The roboRIO sits in a stretchy cover printed from flexible TPU. The cover keeps metal chips out and softens hits. They think the cover was printed with 25% infill.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Drivetrain.assembly.json",
+                                "parts": ["RoboRIO Cover"]
+                            },
+                            "around": ["Belly Pan"],
+                            "held": {
+                                "name": "roboRIO",
+                                "parts": ["RoboRIO"]
+                            }
+                        },
+                        {
+                            "title": "FRC 1778, 2025: teeth that grip a belt",
+                            "text": "The elevator's belts end in clamps on the carriage. One side of each is aluminum, and the other is printed with the belt's own tooth shape.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator Carriage.assembly.json",
+                                "parts": [
+                                    "Left Lower Toothed Belt Clamp",
+                                    "Left Upper Toothed Belt Clamp",
+                                    "Right Lower Toothed Belt Clamp",
+                                    "Right Upper Toothed Belt Clamp"
+                                ]
+                            },
+                            "around": [
+                                "Left Side Tube",
+                                "Right Side Tube",
+                                "Left Belt Cam Slider",
+                                "Right Belt Cam Slider",
+                                "Left Upper Belt Clamp",
+                                "Left Lower Belt Clamp",
+                                "Right Upper Belt Clamp",
+                                "Right Lower Belt Clamp"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Cut the part from plate",
@@ -26,49 +67,11 @@
                     "costs": "Only the sizes that are sold"
                 }
             ],
-            "points": [
-                "Don't print a gearbox's plates. They bend under load, and then the gears move apart and skip.",
-                "Look for several parts that could be one. A print can be a mount, its spacers and a wire guide at once.",
-                "Print an early version even of a part you'll machine. Finding out that a print doesn't fit costs an hour instead of a week."
-            ],
-            "examples": [
+            "alerts": [
                 {
-                    "title": "FRC 2910, 2025: a rubbery cover",
-                    "text": "The roboRIO sits in a stretchy cover printed from flexible TPU. The cover keeps metal chips out and softens hits. They think the cover was printed with 25% infill.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Drivetrain.assembly.json",
-                        "parts": ["RoboRIO Cover"]
-                    },
-                    "around": ["Belly Pan"],
-                    "held": {
-                        "name": "roboRIO",
-                        "parts": ["RoboRIO"]
-                    }
-                },
-                {
-                    "title": "FRC 1778, 2025: teeth that grip a belt",
-                    "text": "The elevator's belts end in clamps on the carriage. One side of each is aluminum, and the other is printed with the belt's own tooth shape.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator Carriage.assembly.json",
-                        "parts": [
-                            "Left Lower Toothed Belt Clamp",
-                            "Left Upper Toothed Belt Clamp",
-                            "Right Lower Toothed Belt Clamp",
-                            "Right Upper Toothed Belt Clamp"
-                        ]
-                    },
-                    "around": [
-                        "Left Side Tube",
-                        "Right Side Tube",
-                        "Left Belt Cam Slider",
-                        "Right Belt Cam Slider",
-                        "Left Upper Belt Clamp",
-                        "Left Lower Belt Clamp",
-                        "Right Upper Belt Clamp",
-                        "Right Lower Belt Clamp"
-                    ]
+                    "severity": "warning",
+                    "title": "Printed gearbox plates let gears skip",
+                    "text": "They bend under load, and the gears move apart."
                 }
             ]
         },
@@ -77,12 +80,9 @@
             "title": "Which way up",
             "text": [
                 "A print is a stack of layers, and weakest where they meet. Choose which way up a part prints before you draw the details, as everything else depends on that.",
-                "In one test, the same hook held about half as much printed standing up as lying down: 55% as much in PLA, 46% in PETG and 29% in ASA."
-            ],
-            "points": [
+                "In one test, the same hook held about half as much printed standing up as lying down: 55% as much in PLA, 46% in PETG and 29% in ASA.",
                 "Picture the load, then lay the part down so that the load runs along the layers. A hook or bracket usually prints best on one side.",
-                "Where a load has to pull layers apart, run a long screw through all of them. The bolt squeezes the stack together, and carries the pull.",
-                "Where no way up suits both the load and the shape, split the part in two and screw the halves together."
+                "Where a load has to pull layers apart, run a long screw through all of them. The bolt squeezes the stack together, and carries the pull."
             ],
             "examples": [
                 {
@@ -101,16 +101,9 @@
             "id": "shape",
             "title": "Shapes that print well",
             "text": [
-                "A printer can't print on air. Each layer can reach out a little past the one below, up to a slope of about 45 degrees. Anything flatter needs supports. They take time, waste plastic, and leave a rough face."
-            ],
-            "points": [
-                "Give the part one flat face to sit on, as big as you can.",
-                "Turn a steep overhang into a 45 degree slope. Under a shelf, a slope is stronger as well.",
-                "A short flat gap between two walls is fine, as the printer can bridge the gap.",
-                "Give a sideways hole a point at the top, like a teardrop. A round one sags, and supports are hard to get out.",
-                "On edges against the bed, use chamfers. A fillet there starts out almost flat, so prints badly. Upright corners can have any fillet.",
-                "Round inside corners. A sharp one is where a crack starts.",
-                "Make walls a whole number of lines thick. With a common 0.4 mm nozzle a line is about 0.45 mm, so 4 lines are 1.8 mm."
+                "A printer can't print on air. Each layer can reach out a little past the one below, up to a slope of about 45 degrees. Anything flatter needs supports. They take time, waste plastic, and leave a rough face.",
+                "Turn a steep overhang into a 45 degree slope. Under a shelf, a slope is stronger as well. Give a sideways hole a point at the top, like a teardrop. A round one sags, and supports are hard to get out.",
+                "On edges against the bed, use chamfers. A fillet there starts out almost flat, so prints badly. Upright corners can have any fillet."
             ]
         },
         {
@@ -123,7 +116,19 @@
                 {
                     "title": "More walls",
                     "goodFor": "Bending, and around screws. Four to six is common for robot parts",
-                    "costs": "A little more time and weight"
+                    "costs": "A little more time and weight",
+                    "examples": [
+                        {
+                            "title": "Walls against infill",
+                            "text": "HackSpace magazine broke bars with more of each. Two more walls added about as much strength as 10% more infill, for less than half the plastic.",
+                            "links": [
+                                {
+                                    "title": "HackSpace: Experiments with strong 3D prints",
+                                    "url": "https://hackspace.raspberrypi.com/articles/experiments-with-strong-3d-prints"
+                                }
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "More infill",
@@ -140,28 +145,14 @@
                     "goodFor": "A shape that can't get any bigger",
                     "costs": "Money, and harder to print well"
                 }
-            ],
-            "points": [
-                "Look at the slicer's preview around each hole. Walls that merge into solid plastic there are what you want."
-            ],
-            "examples": [
-                {
-                    "title": "Walls against infill",
-                    "text": "HackSpace magazine broke bars with more of each. Two more walls added about as much strength as 10% more infill, for less than half the plastic.",
-                    "links": [
-                        {
-                            "title": "HackSpace: Experiments with strong 3D prints",
-                            "url": "https://hackspace.raspberrypi.com/articles/experiments-with-strong-3d-prints"
-                        }
-                    ]
-                }
             ]
         },
         {
             "id": "screws",
             "title": "Screws in a print",
             "text": [
-                "Plastic slowly gives way under a tight screw, and then the screw is loose. Spread the load out, or let metal take the load."
+                "Plastic slowly gives way under a tight screw, and then the screw is loose. Spread the load out, or let metal take the load.",
+                "Where a joint has to stay tight, put a metal spacer in the hole, as long as the print is thick. The screw then clamps metal."
             ],
             "ways": [
                 {
@@ -184,19 +175,14 @@
                     "goodFor": "Something light that you'll put in once",
                     "costs": "Strips after a few times"
                 }
-            ],
-            "points": [
-                "Put a washer under both the head and the nut.",
-                "Where a joint has to stay tight, put a metal spacer in the hole, as long as the print is thick. The screw then clamps metal.",
-                "Size an insert's hole from the maker's drawing, and leave at least 1/8 in of plastic all around.",
-                "Put an insert in from the far side where you can, so that the screw pulls the insert into the part and not out."
             ]
         },
         {
             "id": "shafts",
             "title": "Shafts, pulleys and gears",
             "text": [
-                "A hex shaft turning in a plastic hole slowly rounds the hole out, and then the shaft just spins. Put metal between them."
+                "A hex shaft turning in a plastic hole slowly rounds the hole out, and then the shaft just spins. Put metal between them.",
+                "Give a printed pulley a flange on each side, or the belt walks off. Give printed gears big teeth, such as 10 DP, and make them wider than metal ones. Leave a gearbox that carries a lot to metal."
             ],
             "ways": [
                 {
@@ -237,11 +223,6 @@
                     "costs": "Bearings, and something to hold them in"
                 }
             ],
-            "points": [
-                "Give a printed pulley a flange on each side, or the belt walks off.",
-                "Give printed gears big teeth, such as 10 DP, and make them wider than metal ones. Leave a gearbox that carries a lot to metal.",
-                "Buy the metal one where a pulley is too small for an insert, such as on a motor."
-            ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: wheels that slipped",
@@ -259,7 +240,8 @@
             "id": "plastic",
             "title": "Choosing a plastic",
             "text": [
-                "Use what your printer already prints well, and change only when a part breaks, bends or melts. A good print in PLA beats a bad one in nylon."
+                "Use what your printer already prints well, and change only when a part breaks, bends or melts. A good print in PLA beats a bad one in nylon.",
+                "Dry filament that has been left out. Damp filament prints weak and stringy."
             ],
             "ways": [
                 {
@@ -288,9 +270,12 @@
                     "costs": "Slow to print, and no use where something has to stay in place"
                 }
             ],
-            "points": [
-                "Dry filament that has been left out. Damp filament prints weak and stringy.",
-                "Don't sand or drill plastic with carbon fiber in it without a mask and gloves. The dust is bad to breathe."
+            "alerts": [
+                {
+                    "severity": "error",
+                    "title": "Carbon fiber dust is bad to breathe",
+                    "text": "Wear a mask and gloves to sand or drill plastic with carbon fiber in it."
+                }
             ],
             "examples": [
                 {
@@ -313,26 +298,15 @@
             "id": "fit",
             "title": "Making a print fit",
             "text": [
-                "Holes come out smaller than you drew them, by an amount that depends on the printer, the plastic and which way up the part is. Measure yours once, and write the number down."
-            ],
-            "points": [
-                "Start with 0.1 to 0.2 mm of extra room (0.004 to 0.008 in) for parts that push together, and 0.3 to 0.5 mm (0.012 to 0.020 in) for parts that slide or turn.",
-                "A close fit on a 1/2 in shaft is 1/64 in, or 0.4 mm, so try that first on a print that slides on.",
-                "Print only the hole first, as a thin slice with a few sizes. A slice takes minutes, and a whole part takes hours.",
-                "The first layer spreads out a little. Chamfer any hole or edge on the bed that has to fit something.",
-                "Drill or ream a hole that has to be exact, and draw the hole a little small so that there's plastic to cut.",
-                "There's more in [Making parts fit](/aster/articles/fits)."
+                "Holes come out smaller than you drew them, by an amount that depends on the printer, the plastic and which way up the part is. Measure yours once, and write the number down.",
+                "Start with 0.1 to 0.2 mm of extra room (0.004 to 0.008 in) for parts that push together, and 0.3 to 0.5 mm (0.012 to 0.020 in) for parts that slide or turn. Print only the hole first, as a thin slice with a few sizes. A slice takes minutes, and a whole part takes hours."
             ]
         },
         {
             "id": "spares",
             "title": "Printing spares",
             "text": [
-                "A print is the easiest part to have a spare of, but not at an event. Print one of each before you go."
-            ],
-            "points": [
-                "Take two of anything that gets hit, or that has broken before.",
-                "Keep the file and the settings together: which way up, walls, infill and plastic. The next one should come out the same.",
+                "A print is the easiest part to have a spare of, but not at an event. Print one of each before you go.",
                 "If one breaks twice, don't print a third. Change the shape, turn the part another way, or use metal."
             ]
         }

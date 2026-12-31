@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Designing a gearbox",
     "intro": "A gearbox trades a motor's speed for strength. The gears are easy to choose. To make a gearbox last, hold the gears the right distance apart, on shafts that don't bend.",
     "sections": [
@@ -8,7 +8,8 @@
             "title": "Splitting up the ratio",
             "text": [
                 "Each pair of gears is a stage, and stages multiply: 12 teeth driving 60 is 5:1, and two of those are 25:1. To choose the ratio itself, start from [how fast it should move](/aster/articles/arm-pivot#ratio).",
-                "Keep a stage under about 7:1. Past that the big gear gets huge, and few of the small one's teeth do all the work."
+                "Keep a stage under about 7:1. Past that the big gear gets huge, and few of the small one's teeth do all the work.",
+                "Put the biggest reduction last. Everything before that stage then turns faster and carries less. Each stage adds slop, friction and parts, so three is plenty."
             ],
             "ways": [
                 {
@@ -74,20 +75,6 @@
                     "goodFor": "Keeping the motors low, and the biggest reduction at the end",
                     "costs": "Room, and slack to take up. See [Belts and chain](/aster/articles/belts-and-chain)"
                 }
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Put the biggest reduction last. Everything before that stage then turns faster and carries less."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Use as few stages as you can. Each adds slop, friction and parts, so three is plenty."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Forget the direction. Each pair of gears turns the direction around, and belts and chain don't."
-                }
             ]
         },
         {
@@ -95,28 +82,14 @@
             "title": "Spacing the gears",
             "text": [
                 "Add both gears' teeth and divide by twice their pitch. Nearly all FRC gears are 20 DP, so 12 and 60 teeth go 72 / 40 = 1.8 in apart.",
-                "Then decide on a little extra. A gap keeps gears from binding when a plate is cut slightly off. Too much makes slop, and puts the load on the tips of the teeth. WCP suggests 0.0015 to 0.003 in, or none if you cut accurately."
+                "Then decide on a little extra. A gap keeps gears from binding when a plate is cut slightly off. Too much makes slop, and puts the load on the tips of the teeth. WCP suggests 0.0015 to 0.003 in, or none if you cut accurately.",
+                "Locate a motor by the round boss on the motor's face. The screw holes have too much play to set the spacing."
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Draw the distance from the tooth counts, such as (12 + 60) / 40, so that anyone can read the gears off the sketch."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Bore bearing holes to fit. A loose bearing changes the spacing as much as a wrong hole does. See [Holes for bearings](/aster/articles/fits#bearings)."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Locate a motor by the round boss on the motor's face. The screw holes have too much play to set the spacing."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Keep two pairs with the same total in mind. 24 and 60 teeth, and 12 and 72, both add up to 84, so 2.5:1 and 6:1 fit the same plates. That's a cheap way to change your mind later."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Trust a small pinion's tooth count. Some are cut to sit where a bigger one would, such as 8 teeth at a 10 tooth gear's spacing. The vendor's page says which."
+                    "severity": "warning",
+                    "title": "Some small pinions sit further out",
+                    "text": "Some are cut to sit where a bigger one would, such as 8 teeth at a 10 tooth gear's spacing. The vendor's page says which."
                 }
             ],
             "examples": [
@@ -166,40 +139,8 @@
             "id": "holding",
             "title": "Holding the gears",
             "text": [
-                "Gears push each other apart when they work. If a shaft or plate gives, they move out of mesh and skip, or wear only one edge of their teeth."
-            ],
-            "points": [
-                "For keeping bearings in their plates and shafts from sliding, see [Shafts and bearings](/aster/articles/shafts#bearings)."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Put a bearing on each side of every gear, in two plates."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put standoffs close to the bearings, and at least three of them, so the plates can't lean or twist."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put the most loaded gear and the sprocket next to a bearing, not in the middle of the shaft."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Fill the shaft with spacers, so that no gear can slide out of line."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Stack gears of different stages behind each other. It's what keeps a gearbox thin."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Take one plate off in your head before you build it. Can you change a gear with the motor and the other shafts still in?"
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Cut pockets until the bearings are tied together. They're what the plates are for."
-                }
+                "Gears push each other apart when they work. If a shaft or plate gives, they move out of mesh and skip, or wear only one edge of their teeth.",
+                "Put at least three standoffs close to the bearings, so the plates can't lean or twist. Put the most loaded gear and the sprocket next to a bearing, not in the middle of the shaft."
             ],
             "examples": [
                 {
@@ -279,13 +220,36 @@
             "id": "gears",
             "title": "Choosing the gears",
             "text": [
-                "Every tooth of a small gear works more often than a big one's, and the last stage pushes the hardest. Put the strong material in those two places."
+                "Every tooth of a small gear works more often than a big one's, and the last stage pushes the hardest. Put the strong material in those two places.",
+                "Grease them, and wipe off the metal dust from the first hour. If more keeps coming, check the spacing and that the gears line up."
             ],
             "ways": [
                 {
                     "title": "Steel",
                     "goodFor": "Pinions, and the last stages of arms and climbers",
-                    "costs": "About three times the weight of aluminum. Pocketed ones win some back"
+                    "costs": "About three times the weight of aluminum. Pocketed ones win some back",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: steel where it counts",
+                            "text": "Three motors meet in this gearbox, so the pinions and both 60 tooth gears are steel. The big ones have pockets to save weight. The gear that only passes one motor's power along is aluminum.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Pivot.assembly.json",
+                                "parts": [
+                                    "60t Gear 1",
+                                    "60t Gear 2",
+                                    "16t Gear",
+                                    "Motor Pinion 2",
+                                    "Motor Pinion 4",
+                                    "Motor Pinion 5"
+                                ]
+                            },
+                            "around": [
+                                "Left 36t Gear",
+                                "Left Inner Gearbox Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Aluminum",
@@ -297,63 +261,25 @@
                     "goodFor": "Encoders, and light work while you try things",
                     "costs": "The teeth break under a real load. See [Shafts, pulleys and gears](/aster/articles/prints#shafts)"
                 }
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Use 12 teeth or more where there's room. A smaller pinion is weaker and wears sooner."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Grease them, and wipe off the metal dust from the first hour. Some is normal, but if more keeps coming, check the spacing and that the gears line up."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Keep other parts clear of the teeth, and wires most of all."
-                }
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2025: steel where it counts",
-                    "text": "Three motors meet in this gearbox, so the pinions and both 60 tooth gears are steel. The big ones have pockets to save weight. The gear that only passes one motor's power along is aluminum.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Pivot.assembly.json",
-                        "parts": [
-                            "60t Gear 1",
-                            "60t Gear 2",
-                            "16t Gear",
-                            "Motor Pinion 2",
-                            "Motor Pinion 4",
-                            "Motor Pinion 5"
-                        ]
-                    },
-                    "around": ["Left 36t Gear", "Left Inner Gearbox Plate"]
-                }
             ]
         },
         {
             "id": "motors",
             "title": "More than one motor",
             "text": [
-                "Two motors can turn the same gear, as long as each has the same ratio to that gear. They share the load, so each stays cooler, and the mechanism moves faster or lifts more."
+                "Two motors can turn the same gear, as long as each has the same ratio to that gear. They share the load, so each stays cooler, and the mechanism moves faster or lifts more.",
+                "Leave a place for one more. Taking a motor off late in the season is easy, and adding one isn't. An idler gear reaches a motor that won't fit around the first gear. The idler turns the direction around, and doesn't change the ratio."
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Leave a place for one more. Taking a motor off late in the season is easy, and adding one isn't."
+                    "severity": "error",
+                    "title": "Motors that fight break teeth",
+                    "text": "Work out which way each motor has to turn before you wire them up."
                 },
                 {
-                    "verdict": "do",
-                    "text": "Use an idler gear to reach a motor that won't fit around the first gear. An idler's size doesn't change the ratio, but the direction turns around."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Mix kinds of motor on one gearbox. They share the load unevenly, and at speed the faster one drags the slower."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Wire them up until you know which way each has to turn. Two that fight each other can break teeth."
+                    "severity": "warning",
+                    "title": "Use one kind of motor",
+                    "text": "Different kinds share the load unevenly, and at speed the faster one drags the slower."
                 }
             ],
             "examples": [
@@ -382,13 +308,9 @@
             "id": "testing",
             "title": "Before the gearbox goes on the robot",
             "text": [
-                "Put the gearbox together without the motors and turn it by hand. The gears should spin freely and keep going a little. A gearbox that's tight now is still tight on the robot, only harder to reach."
-            ],
-            "points": [
-                "Tight in one place each turn: a bent shaft, or a damaged tooth.",
-                "Tight everywhere: gears too close, or spacers squeezing the bearings. Loosen the standoffs, and if the gears free up, a spacer is too long.",
-                "Loose and noisy: gears too far apart, or a bearing that moves in the plate.",
-                "Then run the gearbox for a few minutes with no load, and feel the motors and bearings for heat."
+                "Put the gearbox together without the motors and turn it by hand. The gears should spin freely and keep going a little. A gearbox that's tight now is still tight on the robot, only harder to reach.",
+                "Tight in one place each turn: a bent shaft, or a damaged tooth. Tight everywhere: gears too close, or spacers squeezing the bearings. Loosen the standoffs, and if the gears free up, a spacer is too long.",
+                "Loose and noisy: gears too far apart, or a bearing that moves in the plate. Then run the gearbox for a few minutes with no load, and feel the motors and bearings for heat."
             ]
         }
     ],

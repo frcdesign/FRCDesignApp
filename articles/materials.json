@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "Choosing a material",
     "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether the part has to be stiff, survive hits or be light, and one part can rarely be all three.",
     "sections": [
@@ -46,13 +46,8 @@
             "id": "thickness",
             "title": "Shape matters more than material",
             "text": [
-                "How far a plate bends depends most on its thickness: twice as thick bends an eighth as much. So a better shape is often lighter than a better material."
-            ],
-            "points": [
-                "Use tube rather than plate for anything long. A tube has most of the material on the outside, where material does the most.",
-                "Two thin plates held well apart by standoffs are harder to tip and twist than one thick one.",
-                "1/8 in aluminum weighs about the same as 1/4 in polycarbonate, and bends less than a third as much. The polycarbonate survives the hits.",
-                "Make the span shorter before you make the part thicker."
+                "How far a plate bends depends most on its thickness: twice as thick bends an eighth as much. So a better shape is often lighter than a better material.",
+                "Use tube rather than plate for anything long. A tube has most of the material on the outside, where material does the most."
             ],
             "examples": [
                 {
@@ -90,8 +85,12 @@
                     "costs": "Twice the weight of 1/8 in, until you cut pockets"
                 }
             ],
-            "points": [
-                "Don't bend 6061-T6 or 7075. They crack, so use 5052 for bent parts."
+            "alerts": [
+                {
+                    "severity": "warning",
+                    "title": "6061 and 7075 crack when bent",
+                    "text": "Use 5052 for bent parts."
+                }
             ],
             "examples": [
                 {
@@ -119,27 +118,29 @@
             "id": "plastic",
             "title": "Polycarbonate and SRPP",
             "text": [
-                "Past the bumpers, bending is what saves a part. These take a hit and spring back."
-            ],
-            "points": [
+                "Past the bumpers, bending is what saves a part. These take a hit and spring back.",
                 "1/4 in is usual for an intake's plates, and 1/16 to 1/8 in for covers and floors.",
-                "Keep threadlocker away from polycarbonate. Threadlocker cracks polycarbonate. Vibra-Tite VC-3 is safe, and so are lock nuts.",
-                "Don't use acrylic. Acrylic looks the same and shatters into sharp pieces.",
-                "Put a wide washer under each screw's head, and don't put holes close to an edge.",
-                "Leave plastic plates whole. Pockets save little, and make them bend far more.",
-                "Add a small aluminum plate only where the plate has to stay in line, such as around a bearing."
+                "Put a wide washer under each screw's head, and don't put holes close to an edge. Leave plastic plates whole. Pockets save little, and make them bend far more."
+            ],
+            "alerts": [
+                {
+                    "severity": "error",
+                    "title": "Threadlocker cracks polycarbonate",
+                    "text": "Use lock nuts, or Vibra-Tite VC-3, which is safe."
+                },
+                {
+                    "severity": "error",
+                    "title": "Acrylic shatters",
+                    "text": "It looks like polycarbonate, and breaks into sharp pieces."
+                }
             ]
         },
         {
             "id": "weight",
             "title": "Where weight belongs",
             "text": [
-                "Weight costs the most far out and high up, and the least down in the frame. Spend weight low, and save it at the end of an arm."
-            ],
-            "points": [
-                "Lighten what moves first. That gets lifted and stopped hundreds of times a match.",
-                "Before cutting pockets, ask whether the part could be smaller. That saves more, and cuts faster.",
-                "If there's weight left over, put it low, and where it balances the robot."
+                "Weight costs the most far out and high up, and the least down in the frame. Spend weight low, and save it at the end of an arm.",
+                "Lighten what moves first. That gets lifted and stopped hundreds of times a match. Before cutting pockets, ask whether the part could be smaller. That saves more, and cuts faster."
             ],
             "examples": [
                 {

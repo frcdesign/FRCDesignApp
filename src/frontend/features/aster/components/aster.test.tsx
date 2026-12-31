@@ -1685,7 +1685,7 @@ describe("articles", () => {
             <ArticlePage topic="arm-pivot" article={article} />,
             client(true, AccessLevel.ADMIN)
         );
-        expect(screen.queryByRole("table")).toBeNull();
+        screen.getByText("Pros");
         screen.getByText("Speed.");
         expect(screen.getByLabelText("Cone")).toHaveProperty("checked", true);
         await userEvent.click(screen.getByText("None"));
@@ -1713,7 +1713,37 @@ describe("articles", () => {
         await sent({ file: "arm-pivot#intro", quote: undefined });
     });
 
-    it("say what not to do in an alert, and frame an example of it", () => {
+    it("show what a component is where a section first names it, but not in a link", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        const [section] = ARTICLES["arm-pivot"]!.sections;
+        const article = articleSchema.parse({
+            ...ARTICLES["arm-pivot"]!,
+            intro: "An arm.",
+            links: [],
+            sections: [
+                {
+                    id: section.id,
+                    title: "Threads",
+                    text: [
+                        "See [rivet nuts](/aster/articles/frames). Rivet nuts hold well.",
+                        "A rivet nut spins once stripped."
+                    ]
+                }
+            ]
+        });
+        renderWithProviders(
+            <ArticlePage topic="arm-pivot" article={article} />,
+            client(true, AccessLevel.USER)
+        );
+        screen.getByRole("link", { name: "rivet nuts" });
+        expect(screen.getByText(/spins once stripped/).textContent).toBe(
+            "A rivet nut spins once stripped."
+        );
+        await userEvent.hover(screen.getByText("Rivet nuts"));
+        await screen.findByText(/to give it a strong thread/);
+    });
+
+    it("warn in an alert with a title, and frame an example to copy or avoid", () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const [section] = ARTICLES["arm-pivot"]!.sections;
         const example = { title: "Round", text: "One arc.", verdict: "maybe" };
@@ -1722,9 +1752,8 @@ describe("articles", () => {
             sections: [
                 {
                     ...section,
-                    rules: [
-                        { verdict: "dont", text: "Add dips." },
-                        { verdict: "do", text: "Trim it." }
+                    alerts: [
+                        { severity: "error", title: "Dips", text: "They bend." }
                     ],
                     examples: [example]
                 }
@@ -1734,12 +1763,8 @@ describe("articles", () => {
             <ArticlePage topic="arm-pivot" article={article} />,
             client()
         );
-        const said = screen.getAllByText(/^(Do|Don't|Maybe)$/);
-        expect(said.map(({ textContent }) => textContent)).toEqual([
-            "Don't",
-            "Maybe"
-        ]);
-        expect(screen.getAllByRole("alert")).toHaveLength(2);
+        within(screen.getByRole("alert")).getByText("Dips");
+        screen.getByText("Maybe");
     });
 
     it("are listed on each robot they show", async () => {

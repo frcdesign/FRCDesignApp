@@ -40,6 +40,8 @@ export function CommentInput(props: CommentInputProps): ReactNode {
             autosize
             maxRows={6}
             enterKeyHint={isTouchscreen ? "enter" : "send"}
+            // Or a drawer puts the focus on its first button, and a phone's keyboard away
+            data-autofocus={rest.autoFocus || undefined}
             {...rest}
             value={value}
             onChange={(event) => onChange(event.currentTarget.value)}

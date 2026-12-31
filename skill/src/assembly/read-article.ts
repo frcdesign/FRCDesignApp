@@ -130,12 +130,12 @@ export function searchArticles(articles: Articles, query: string) {
 }
 
 function wordsOf(section: ArticleSection): string {
-    const { text, points = [], rules = [] } = section;
+    const { text, points = [], alerts = [] } = section;
     const { ways = [] } = section;
     return [
         ...text,
         ...points,
-        ...rules.map((rule) => rule.text),
+        ...alerts.flatMap(({ title, text }) => [title, text]),
         ...ways.flatMap((way) => [way.title, way.goodFor, way.costs]),
         ...examplesOf(section).flatMap((example) => [
             example.title,
@@ -164,7 +164,7 @@ export function readArticle(
 }
 
 function readSection(topic: string, section: ArticleSection, app: string) {
-    const { id, title, text, ways, points, rules, examples } = section;
+    const { id, title, text, ways, points, alerts, examples } = section;
     const whole = (words: string) => words.replaceAll("](/", `](${app}/`);
     return {
         id,
@@ -176,7 +176,10 @@ function readSection(topic: string, section: ArticleSection, app: string) {
             examples: examples?.map((example) => readExample(example, app))
         })),
         points: points?.map(whole),
-        rules: rules?.map((rule) => ({ ...rule, text: whole(rule.text) })),
+        alerts: alerts?.map((alert) => ({
+            ...alert,
+            text: whole(alert.text)
+        })),
         examples: examples?.map((example) => readExample(example, app))
     };
 }
