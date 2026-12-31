@@ -55,6 +55,7 @@ import {
     type Position,
     runFrame
 } from "./motion.ts";
+import { namedSprings, type Spring, springRuns } from "./springs.ts";
 import { piecesOf } from "./rope-path.ts";
 import { readSettings, type Settings } from "./settings.ts";
 import { aroundNamed, eachFile } from "./names.ts";
@@ -188,6 +189,11 @@ export interface Assembly {
     placedAt: (amounts: Record<string, number>) => Frame[];
     /** The same, taking along what follows them and their linkages. None where a linkage can't go. */
     movedTo: (amounts: Record<string, number>) => Frame[] | undefined;
+    /** Where that moves everything to, before any part is placed. */
+    moveTo: (amounts: Record<string, number>) => Position | undefined;
+    framesAt: (position: Position) => Frame[];
+    /** Its own and those of the assemblies in it. */
+    springs: Spring[];
     motion: Motion;
     /** What puts each of `parts` where it is, wherever the assembly has moved to. */
     places: Place[];
@@ -198,7 +204,7 @@ export interface Assembly {
 
 /** An assembly as it's built, without the game pieces shown in it. */
 export function withoutPieces(assembly: Assembly): Assembly {
-    const { parts, places, placed, placedAt, movedTo } = assembly;
+    const { parts, places, placed, placedAt, movedTo, framesAt } = assembly;
     const isKept = parts.map((part) => !isGamePiece(part));
     if (isKept.every(Boolean)) return assembly;
     const kept = <T>(list: readonly T[]) => list.filter((_, i) => isKept[i]);
@@ -208,6 +214,7 @@ export function withoutPieces(assembly: Assembly): Assembly {
         places: kept(places),
         placed: (pose) => kept(placed(pose)),
         placedAt: (amounts) => kept(placedAt(amounts)),
+        framesAt: (position) => kept(framesAt(position)),
         movedTo: (amounts) => {
             const frames = movedTo(amounts);
             return frames && kept(frames);
@@ -380,6 +387,10 @@ export class Loader {
                 return isPiece(part) ? frames[part.index] : frames[0];
             });
         };
+        const moveTo = (amounts: Record<string, number>) => {
+            const { position, isThere } = mechanism.moveTo(amounts);
+            return isThere ? position : undefined;
+        };
         const positions = new Map([["start", mechanism.start]]);
         const positionIn = (pose: string): Position => {
             const known = positions.get(pose);
@@ -422,9 +433,15 @@ export class Loader {
                     )
                 ),
             movedTo: (amounts) => {
-                const { position, isThere } = mechanism.moveTo(amounts);
-                return isThere ? framesAt(position) : undefined;
+                const position = moveTo(amounts);
+                return position && framesAt(position);
             },
+            moveTo,
+            framesAt,
+            springs: [
+                ...springRuns(runs, placeOf),
+                ...namedSprings({ file, assemblies }, heldBy)
+            ],
             motion,
             places,
             positionIn,
@@ -470,6 +487,12 @@ export class Loader {
                       )
                     : written;
             const own = ownConnectors(entry, units);
+            const axis = "acts" in entry ? entry.acts?.axis : undefined;
+            if (axis !== undefined && !own.has(axis)) {
+                throw new PartsError(
+                    `${id} turns about ${axis}, which isn't one of its connectors`
+                );
+            }
             const made: Entry = { id, folder, entry, units, connectors: own };
             entries.set(id, made);
             if ("assembly" in entry) {
@@ -884,6 +907,7 @@ const NOWHERE = {
     moves: undefined,
     fixedTo: undefined,
     measures: undefined,
+    acts: undefined,
     electrical: undefined,
     mockup: undefined,
     gamePiece: undefined,

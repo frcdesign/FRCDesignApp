@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { beforeAll, expect, it } from "vitest";
 import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../../part-library.ts";
-import { check } from "./checks.ts";
+import { check, drives } from "./checks.ts";
 import { loadSandbox } from "./sandbox.ts";
 import { Loader } from "./load.ts";
 
@@ -39,3 +39,13 @@ it.each(
     },
     240_000
 );
+
+it("knows how hard the example arm's motor works", () => {
+    const { moves } = drives(
+        loader.load(join(EXAMPLES, "robot", "Robot.assembly.json"))
+    );
+    const arm = moves.find(({ part }) => part.startsWith("Arm/"))!;
+    expect(arm.motors.length).toBeGreaterThan(0);
+    expect(arm.shareOfStall).toBeGreaterThan(0);
+    expect(arm.shareOfStall).toBeLessThan(0.2);
+}, 240_000);
