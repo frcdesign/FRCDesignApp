@@ -21,6 +21,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
 | `assembly hang <file> --pose NAME` | Hangs a robot from a field element in that pose, by a hook. See [Posing on the field](#posing-on-the-field) |
 | `assembly show <file> [part]`      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too                             |
+| `assembly near <file> <part>`      | What holds one part, and what it touches, meshes with and moves with                                        |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                                                                 |
 | `assembly view <file> [--port N]`  | A web page showing it in 3D on this computer, which follows each save                                       |
 

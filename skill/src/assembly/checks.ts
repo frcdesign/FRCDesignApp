@@ -29,6 +29,7 @@ import { missedHoles } from "./missed-holes.ts";
 import { clearanceFor, THREADED } from "./clearance.ts";
 import { actsOf, axisOf } from "./acts.ts";
 import { accept } from "./accept.ts";
+import type { Known } from "./check-facts.ts";
 import {
     checkArms,
     checkJackshafts,
@@ -277,6 +278,26 @@ export function check(whole: Assembly): Report {
         sizeMm: Object.fromEntries(
             poses.map((pose, i) => [pose, sizeMm[i].map(rounded) as Vec3])
         )
+    };
+}
+
+/** What's worked out about an assembly before anything is looked for. */
+export function knownOf(whole: Assembly): Known {
+    const assembly = withoutPieces(whole);
+    const worlds = assembly.parts.map((part, i) =>
+        worldOf(part, assembly.placed("start")[i])
+    );
+    const { units } = assembly.file;
+    const { fastened } = checkFasteners(worlds, units, new Pairs(), []);
+    const welds = fixed(assembly);
+    return {
+        assembly,
+        worlds,
+        fastened,
+        turning: shaftsInBearings(worlds),
+        outside: checkOutside(assembly, worlds, fastened, []),
+        welds,
+        power: new Power(assembly, worlds, welds)
     };
 }
 

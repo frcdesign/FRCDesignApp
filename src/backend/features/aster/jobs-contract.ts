@@ -30,6 +30,14 @@ export interface CheckRequest extends ChangedFiles {
     only?: string;
 }
 
+export interface NearRequest extends ChangedFiles {
+    kind: "near";
+    /** What to look around, by its id or name. */
+    part: string;
+    /** As a check's. */
+    only?: string;
+}
+
 export interface PublishRequest extends ChangedFiles {
     kind: "publish";
     /** What changed and why. */
@@ -52,6 +60,7 @@ export interface OptionsRequest {
 
 export type JobRequest =
     | CheckRequest
+    | NearRequest
     | PublishRequest
     | FindRequest
     | OptionsRequest;

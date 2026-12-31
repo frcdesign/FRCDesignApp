@@ -133,6 +133,35 @@ const TOOLS = {
                 ...options
             })
     }),
+    look_at_part: mcpTool({
+        description:
+            "What one part of a robot is, the screws that hold it and to what, and what it touches, meshes with and moves with. Far shorter than reading its file, and worked out from the real shapes. A name that several parts have, or only part of a name, answers with those parts. Needs the robot's tab open.",
+        input: z.object({
+            robot,
+            part: z
+                .string()
+                .min(1)
+                .max(300)
+                .describe(
+                    "As the person or a comment names it, such as 'Arm/Pivot Shaft'"
+                ),
+            after: z
+                .string()
+                .optional()
+                .describe(
+                    "A check's job, to look at the robot with its changes. The newest version without"
+                ),
+            only: z
+                .string()
+                .optional()
+                .describe(
+                    "The path of the assembly it's in, to look at that by itself, which is much quicker"
+                )
+        }),
+        isReadOnly: true,
+        canBeLong: () => true,
+        run: lookAtPart
+    }),
     check_change: mcpTool({
         description:
             "Builds the robot with your changes in the person's tab and says what the checks find. Publishes nothing. Its `job` is what publish_change takes, and what a later check adds to with `after`.",
@@ -277,6 +306,35 @@ async function readText(c: AppContext, key: string): Promise<string> {
     return new Response(
         stored.body.pipeThrough(new DecompressionStream("gzip"))
     ).text();
+}
+
+async function lookAtPart(
+    c: AppContext,
+    {
+        robot,
+        after,
+        ...look
+    }: { robot: string; part: string; after?: string; only?: string },
+    call: McpCall
+) {
+    const opened = await requireRobot(c, robot);
+    const { base, files } =
+        after === undefined
+            ? await newestOf(c, opened)
+            : await changesOf(c, opened, after);
+    return ask(c, opened, { kind: "near", base, files, ...look }, call);
+}
+
+/** A robot as it is, with nothing changed. */
+async function newestOf(c: AppContext, { design }: OpenedRobot) {
+    const version = await findVersion(getDb(c.env.DB), design.id);
+    if (!version) {
+        throw handledError(
+            "The robot has nothing in it yet.",
+            HttpStatus.NOT_FOUND
+        );
+    }
+    return { base: version.number, files: [] };
 }
 
 interface CheckIn {
