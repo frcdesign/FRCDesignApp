@@ -72,9 +72,9 @@ import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
-import { ARTICLES } from "./assembly/articles.ts";
+import { type ArticleId, ARTICLES } from "./assembly/articles.ts";
 import { listArticles, readArticle } from "./assembly/read-article.ts";
-import { type TopicId, topicsOfGuide } from "./assembly/topics.ts";
+import { topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -108,7 +108,7 @@ const USAGE = `Usage:
   parts assembly hang <file> --pose NAME --hook PART.HOOK --on PART.RUNG [--reach PART.HOOK --to PART.RUNG --by PART,PART] [--weight PART.PLACE]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
-  parts articles [topic]
+  parts articles [topic or robot]
   parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
@@ -140,7 +140,7 @@ const USAGE = `Usage:
   parts robot restore <robot> <version>
   parts robot rename <robot> <version> <name>
   parts robot delete-version <robot> <version>
-  parts robot comments <robot> [--all] [--out DIR]
+  parts robot comments <robot> [--all] [--next MINUTES] [--out DIR]
   parts robot comment <robot> <text> [--type question] [--detail blocks] [--file FILE] [--on PART,PART]
   parts robot reply <robot> <comment> <text> [--on PART,PART] [--option TEXT]... [--resolve]
   parts robot work-on <robot> <comment> [--again]
@@ -399,7 +399,7 @@ export async function command(
             const [topic] = rest;
             const app = originOf(values.app);
             if (topic === undefined) return listArticles(app);
-            const article = readArticle(topic as TopicId, app);
+            const article = readArticle(topic as ArticleId, app);
             if (article) return article;
             throw new PartsError(
                 `There's no article on ${topic}. There are: ${Object.keys(ARTICLES).join(", ")}`
@@ -468,6 +468,7 @@ export async function command(
                 case "comments":
                     return robotComments(send, robot, {
                         out: values.out ?? PARTS_FOLDER,
+                        next: numberIfGiven(values.next),
                         isShown: ({ status }) => values.all || status === "open"
                     });
                 case "listen":
@@ -846,6 +847,7 @@ function parse(argv: readonly string[]) {
                 after: { type: "string" },
                 wait: { type: "boolean", default: false },
                 minutes: { type: "string", default: "60" },
+                next: { type: "string" },
                 from: { type: "string" },
                 to: { type: "string" },
                 apply: { type: "boolean", default: false },

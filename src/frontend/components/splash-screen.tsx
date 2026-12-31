@@ -14,12 +14,17 @@ import {
     getUtilityColor,
     getUtilityIcon,
     getUtilityName,
+    rememberTab,
     useNavigateToTab
 } from "../lib/tabs";
 import { getLibraryShade, toShade } from "../theme";
-import { updateUiState, useUiState } from "../lib/ui-state";
+import { useUiState } from "../lib/ui-state";
 import { Hint } from "@backend/features/hints/contract";
-import { useHasSeenScreen, useMarkHintSeen } from "../features/hints/queries";
+import {
+    markHintSeen,
+    useHasSeenScreen,
+    useMarkHintSeen
+} from "../features/hints/queries";
 import { m } from "../paraglide/messages";
 import { useCadHost } from "../lib/cad-host";
 import { useShownAgain } from "./splash-screen-again";
@@ -48,6 +53,7 @@ const UTILITIES: UtilityTab[] = [
     UtilityTab.VERSION_MANAGER,
     UtilityTab.AUTO_ASSEMBLY,
     UtilityTab.MASS_ANALYSIS,
+    UtilityTab.ASTER,
     UtilityTab.FRCSHAPER
 ];
 
@@ -66,6 +72,8 @@ function describeUtility(tab: UtilityTab): string {
             return m.splashScreenMassAnalysisDescription();
         case UtilityTab.FRCSHAPER:
             return m.splashScreenFrcShaperDescription();
+        case UtilityTab.ASTER:
+            return m.splashScreenAsterDescription();
     }
 }
 
@@ -163,12 +171,14 @@ export function SplashScreen(): ReactNode {
 
     const close = () => {
         markSeen();
+        // It has a card for Aster, so nobody gets both in a row
+        markHintSeen(Hint.SAW_ASTER_POPUP);
         useShownAgain.setState({ shown: false });
     };
 
     const selectTab = (tabId: AppTab) => {
         close();
-        updateUiState({ tabId });
+        rememberTab(tabId);
         navigateToTab(tabId);
     };
 

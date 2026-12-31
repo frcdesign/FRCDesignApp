@@ -1,11 +1,25 @@
 /** Ways to build parts of a robot, with real ones that did. A leaf: the app, the viewer and the command read it. */
+import spectre from "../../../articles/2910-2025.json" with { type: "json" };
 import armPivot from "../../../articles/arm-pivot.json" with { type: "json" };
 import elevator from "../../../articles/elevator.json" with { type: "json" };
+import fits from "../../../articles/fits.json" with { type: "json" };
+import manufacturing from "../../../articles/manufacturing.json" with { type: "json" };
+import materials from "../../../articles/materials.json" with { type: "json" };
+import prints from "../../../articles/prints.json" with { type: "json" };
+import servicing from "../../../articles/servicing.json" with { type: "json" };
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
 
-/** `articles/TOPIC.json`, or one published in the app since. */
+/** A topic, or a library robot. */
+export type ArticleId =
+    | TopicId
+    | "2910-2025"
+    | "chill-out-2025"
+    | "citrus-2022"
+    | "citrus-2023";
+
+/** `articles/ID.json`, or one published in the app since. */
 export interface Article {
     /** One published in the app is shown in place of the file's once its number is higher. */
     version: number;
@@ -58,9 +72,15 @@ export interface ArticleLink {
 }
 
 /** Those built in. An article takes the place of its topic's guide. */
-export const ARTICLES: Partial<Record<TopicId, Article>> = {
+export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
-    elevator: elevator as Article
+    elevator: elevator as Article,
+    manufacturing,
+    prints,
+    fits,
+    servicing,
+    materials,
+    "2910-2025": spectre
 };
 
 /** What each check of ours is about. */
@@ -75,7 +95,7 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
 };
 
 export interface Excerpt {
-    topic: TopicId;
+    topic: ArticleId;
     article: Article;
     section: ArticleSection;
 }
@@ -86,12 +106,12 @@ export function articleFor(check: CheckId): ArticlePart | undefined {
 
 /** None for a part that an older report names and we no longer have. */
 export function excerptOf(part: ArticlePart): Excerpt | undefined {
-    const [topic, id] = part.split("#") as [TopicId, string];
+    const [topic, id] = part.split("#") as [ArticleId, string];
     const article = ARTICLES[topic];
     const section = article?.sections.find((each) => each.id === id);
     return article && section && { topic, article, section };
 }
 
-export function articlePath(topic: TopicId, section?: string): string {
+export function articlePath(topic: ArticleId, section?: string): string {
     return `/aster/articles/${topic}${section ? `#${section}` : ""}`;
 }

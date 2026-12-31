@@ -17,20 +17,30 @@ import { modelPath } from "@backend/features/aster/methods-contract";
 import {
     type Article,
     type ArticleExample,
+    type ArticleId,
     type ArticleLink,
+    articlePath,
     type ArticleSection
 } from "../../../../../skill/src/assembly/articles.ts";
+import type { LibraryRobot } from "../../../../../skill/src/assembly/library-robots.ts";
 import {
     methodOf,
-    recordOf
+    recordOf,
+    summarizeArticle
 } from "../../../../../skill/src/assembly/read-article.ts";
-import type { TopicId } from "../../../../../skill/src/assembly/topics.ts";
+import {
+    TOPIC_IDS,
+    type TopicId
+} from "../../../../../skill/src/assembly/topics.ts";
 import { AppLink } from "../../../components/app-link";
+import { useHasRoom } from "../../../lib/layout";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { ArticleText } from "../../assemblies/components/article-text";
 import { useNeedsIdentity } from "../../auth/access-level";
-import { useMethodsQuery } from "../queries";
+import { robotOf } from "../article-groups";
+import { robotTeamLine, seasonLine } from "../record-values";
+import { useArticlesQuery, useMethodsQuery } from "../queries";
 import { useArticleComments } from "../use-article-comments";
 import {
     ArticleComments,
@@ -42,7 +52,7 @@ import { MethodCard } from "./method-card";
 import styles from "./article-page.module.css";
 
 interface ArticlePageProps {
-    topic: TopicId;
+    topic: ArticleId;
     article: Article;
 }
 
@@ -60,6 +70,19 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
     };
     const open =
         store?.comments.filter(({ status }) => status === "open") ?? [];
+    // The comments take its place
+    const hasAside = useHasRoom(1400) && !areCommentsOpen;
+    const anchors = sections.map(({ id, title }) => (
+        <Anchor key={id} href={`#${id}`}>
+            {title}
+        </Anchor>
+    ));
+    const aside = hasAside && (
+        <Stack className={styles.aside}>
+            <AsideList title={m.asterArticleOnPage()}>{anchors}</AsideList>
+            <RobotsShown topic={topic} article={article} />
+        </Stack>
+    );
     const words = (
         <Stack
             gap="xl"
@@ -83,13 +106,11 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                     )}
                 </Group>
                 <ArticleText>{intro}</ArticleText>
-                <Group gap="md" wrap="wrap">
-                    {sections.map(({ id, title }) => (
-                        <Anchor key={id} href={`#${id}`}>
-                            {title}
-                        </Anchor>
-                    ))}
-                </Group>
+                {!hasAside && (
+                    <Group gap="md" wrap="wrap">
+                        {anchors}
+                    </Group>
+                )}
             </Stack>
             {sections.map((section) => (
                 <Section
@@ -100,7 +121,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                     }
                 />
             ))}
-            <TeamMethods topic={topic} />
+            {isTopic(topic) && <TeamMethods topic={topic} />}
             {links.length > 0 && (
                 <Stack gap="xs">
                     <Title order={3}>{m.asterArticleMore()}</Title>
@@ -109,10 +130,18 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             )}
         </Stack>
     );
-    if (!store) return words;
+    if (!store) {
+        return (
+            <Group align="start" gap="xl" wrap="nowrap">
+                {words}
+                {aside}
+            </Group>
+        );
+    }
     return (
         <Group align="start" gap="xl" wrap="nowrap">
             {words}
+            {aside}
             <SelectionButton articleRef={articleRef} onComment={comment} />
             {areCommentsOpen && (
                 <ArticleComments
@@ -125,6 +154,70 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             )}
         </Group>
     );
+}
+
+interface AsideListProps {
+    title: string;
+    children: ReactNode;
+}
+
+function AsideList(props: AsideListProps): ReactNode {
+    return (
+        <Stack gap="xs">
+            <Text size="xs" c={StatusColor.DIMMED} fw={FontWeight.SEMI_BOLD}>
+                {props.title}
+            </Text>
+            {props.children}
+        </Stack>
+    );
+}
+
+/** To each robot's own article, or to its model where it has none. */
+function RobotsShown(props: ArticlePageProps): ReactNode {
+    const { topic, article } = props;
+    const { data } = useArticlesQuery();
+    const ids = new Set(
+        summarizeArticle(article).shows.map(({ robot }) => robot)
+    );
+    const robots = [...ids].flatMap((id) => robotOf(id) ?? []);
+    if (!robots.length || robotOf(topic)) return null;
+    return (
+        <AsideList title={m.asterArticleRobotsShown()}>
+            {robots.map(({ id, name, record }) => {
+                const own = data?.articles.find(({ topic }) => topic === id);
+                return (
+                    <Stack key={id} gap={0}>
+                        <AppLink
+                            href={own ? articlePath(own.topic) : modelPath(id)}
+                        >
+                            {name}
+                        </AppLink>
+                        <RobotLines record={record} />
+                    </Stack>
+                );
+            })}
+        </AsideList>
+    );
+}
+
+interface RobotLinesProps {
+    record: LibraryRobot["record"];
+}
+
+function RobotLines(props: RobotLinesProps): ReactNode {
+    const { record } = props;
+    return (
+        <>
+            <Text c={StatusColor.DIMMED}>
+                {robotTeamLine(undefined, record)}
+            </Text>
+            <Text c={StatusColor.DIMMED}>{seasonLine(record)}</Text>
+        </>
+    );
+}
+
+function isTopic(id: ArticleId): id is TopicId {
+    return (TOPIC_IDS as string[]).includes(id);
 }
 
 interface SectionProps {
@@ -284,15 +377,22 @@ function TeamMethods(props: TeamMethodsProps): ReactNode {
 }
 
 interface ArticleSummaryProps {
+    topic: ArticleId;
     article: Pick<Article, "title" | "intro">;
 }
 
 /** What an article is about, for a list of them. */
 export function ArticleSummary(props: ArticleSummaryProps): ReactNode {
     const { title, intro } = props.article;
+    const robot = robotOf(props.topic);
     return (
         <Stack gap="xs">
-            <Text fw={FontWeight.SEMI_BOLD}>{title}</Text>
+            <Text fw={FontWeight.SEMI_BOLD}>{robot?.name ?? title}</Text>
+            {robot && (
+                <Stack gap={0}>
+                    <RobotLines record={robot.record} />
+                </Stack>
+            )}
             <Text c={StatusColor.DIMMED}>{intro}</Text>
         </Stack>
     );

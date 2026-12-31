@@ -1,7 +1,6 @@
-import { ARTICLES, articleFor, excerptOf } from "./articles.ts";
+import { type ArticleId, ARTICLES, articleFor, excerptOf } from "./articles.ts";
 import { articleSchema } from "./article-schema.ts";
 import { methodOf, readArticle } from "./read-article.ts";
-import type { TopicId } from "./topics.ts";
 import { Mechanism } from "./motion.ts";
 import {
     existsSync,
@@ -219,11 +218,14 @@ const JOINT = {
 const ROBOTS = join(import.meta.dirname, "../../../robots");
 
 const partIn = (folder: string, file: string, name: string): boolean => {
-    const { parts, runs } = JSON.parse(
+    const { parts, runs, energyChains } = JSON.parse(
         readFileSync(join(folder, file), "utf8")
-    ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
+    ) as Record<
+        "parts" | "runs" | "energyChains",
+        Record<string, { assembly?: string }>
+    >;
     const [first, ...rest] = name.split("/");
-    const named = { ...parts, ...runs };
+    const named = { ...parts, ...runs, ...energyChains };
     const entry = Object.hasOwn(named, first) ? named[first] : undefined;
     if (!entry || !rest.length) return !!entry;
     return !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"));
@@ -272,12 +274,14 @@ it("has what each article points to, and an article for each check that names on
                           "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
                       )
                     : join(ROBOTS, id);
-            // Without either, nothing is picked out of the rest
-            if (!parts.length && !view) return [id];
+            // A robot's own article can show all of it. Any other picks something out
+            if (!parts.length && !view && topic !== id) return [id];
             return parts.filter((part) => !partIn(folder, file!, part));
         });
         expect(gone).toEqual([]);
-        const read = JSON.stringify(readArticle(topic as TopicId, "https://a"));
+        const read = JSON.stringify(
+            readArticle(topic as ArticleId, "https://a")
+        );
         const own = [
             ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
         ];
@@ -286,7 +290,7 @@ it("has what each article points to, and an article for each check that names on
             const isWhole = !part.includes("#");
             expect(
                 isWhole
-                    ? ARTICLES[part as TopicId]
+                    ? ARTICLES[part as ArticleId]
                     : excerptOf(part as ArticlePart)
             ).toBeDefined();
         }
@@ -473,6 +477,9 @@ describe("checking what fits", () => {
         });
         expect(found(pair(1))).toEqual([]);
         expect(found(pair(0.98))).toEqual(["overlap A B"]);
+        expect(allOf(load(pair(0.98)))[0].message).toBe(
+            "A and B overlap by 0.02 in."
+        );
         // One wholly inside the other, whose surfaces never cross
         const inside = {
             ...pair(0),
@@ -595,6 +602,24 @@ describe("checking what fits", () => {
         expect(fits(shaft(0.5, 0))).toEqual([]);
         expect(fits(shaft(0.5, 17))).toEqual([]);
         expect(fits(shaft(0.625, 17))).toEqual(["overlap Bearing Shaft"]);
+    });
+
+    it("lets a wheel on a hex shaft be turned any way, but not be off its axis", () => {
+        const wheel = (turn: number, x = 0) =>
+            found({
+                Shaft: {
+                    shape: "shaft",
+                    profile: "hex",
+                    across: 0.5,
+                    length: 3,
+                    material: "steel",
+                    at: [x, 0, -1.5],
+                    turn
+                },
+                Gear: { partNumber: "am-4331" }
+            }).filter((each) => each.startsWith("overlap"));
+        expect(wheel(17)).toEqual([]);
+        expect(wheel(17, 0.1)).toEqual(["overlap Shaft Gear"]);
     });
 
     it("threads a screw into a block's own holes", () => {
@@ -5731,10 +5756,61 @@ it("finds what hangs down from a belly pan, but not button heads or what's on th
     expect(pan(...down, 12)).toEqual([]);
 });
 
+it("says how far a block nothing holds is from the holes it's meant for", () => {
+    const row = (from: number, count: number, step: number) =>
+        Array.from({ length: count }, (_, i) => [from + i * step, 0.5]);
+    const block = (holes: number[][], x: number) => {
+        const parts = {
+            Plate: plate({
+                outline: [
+                    [0, 0],
+                    [8, 0],
+                    [8, 2],
+                    [0, 2]
+                ],
+                holes: { m: { at: holes, diameter: 0.201 } }
+            }),
+            Block: plate({
+                at: [x, 0, 0.25],
+                outline: [
+                    [-2, 0],
+                    [2, 0],
+                    [2, 1],
+                    [-2, 1]
+                ],
+                holes: {
+                    m: {
+                        at: [
+                            [-1.5, 0.5],
+                            [0, 0.5],
+                            [1, 0.5]
+                        ],
+                        diameter: 0.201
+                    }
+                }
+            })
+        };
+        return allOf(load(parts))
+            .filter(({ parts }) => parts.join() === "Block")
+            .map(({ message }) => message);
+    };
+    const met = [
+        [2, 0.5],
+        [3.5, 0.5],
+        [4.5, 0.5]
+    ];
+    expect(block(met, 4.5)).toContain(
+        "Nothing holds Block. Its holes are 1 in off Plate's."
+    );
+    expect(block(met, 3.5)).toContain("Nothing holds Block.");
+    // It fits a grid of holes in many places
+    expect(block(row(0.5, 15, 0.5), 3.7)).toContain("Nothing holds Block.");
+});
+
 describe("how electronics are mounted", () => {
     const names = (parts: object, rest: object = {}) =>
         found(parts, { kind: "robot", ...rest }).filter((each) =>
-            /^(battery|upright|imu|wire-room)/.test(each)
+            /^(battery|upright|imu|signal-light|wire-room)/.test(each)
         );
     const upright = { zAxis: [0, -1, 0], xAxis: [1, 0, 0] };
     const sound = {
@@ -5768,6 +5844,14 @@ describe("how electronics are mounted", () => {
         expect(names({ ...sound, Hub: { ...Hub, ...upright } })).toEqual([
             "upright-electronics Hub"
         ]);
+        const light = (zAxis: number[]) =>
+            names({
+                ...sound,
+                Light: { partNumber: "am-3583", at: [0, 40, 6], zAxis }
+            });
+        expect(light([0, 0, 1])).toEqual([]);
+        expect(light([1, 0, 0])).toEqual([]);
+        expect(light([0, 0, -1])).toEqual(["signal-light Light"]);
         expect(
             names({ ...sound, Pigeon: { ...Pigeon, at: [6, 0, 1] } })
         ).toEqual([]);
@@ -6528,6 +6612,8 @@ describe("parts the operations make", () => {
                     }
                 },
                 {
+                    // The chain is drawn with its gap where the clamp starts
+                    poses: { Up: { Clamp: 4 } },
                     runs: {
                         Chain: {
                             type: "chain",

@@ -3,6 +3,7 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { ScenePart } from "../../../../skill/src/assembly/scene.ts";
+import type { Plate } from "./plates";
 
 /** An assembly's comments, wherever they're kept. */
 export interface CommentStore {
@@ -14,12 +15,19 @@ export interface CommentStore {
     pictureUrl: (comment: PlacedComment) => string;
     /** Whether a comment can ask for a proposal. */
     canPropose: boolean;
-    /** Whether an AI agent is told of new ones at once; absent where that isn't known. */
-    isHeard?: boolean;
+    /** Why no AI is about to answer; absent where one is, or that isn't known. */
+    notHeard?: NotHeard;
     /** What was modeled for a comment; absent where proposals aren't kept. */
     proposalsFor?: (comment: PlacedComment) => CommentProposal[];
     /** The versions made for a comment, the oldest first; absent where there are none to look at. */
     changesFor?: (comment: PlacedComment) => CommentChange[];
+}
+
+export interface NotHeard {
+    /** The AI status, as the page's navbar has it. */
+    label: string;
+    /** Shows how to have one listen. */
+    onOpen: () => void;
 }
 
 export interface CommentChange {
@@ -78,4 +86,18 @@ export function namesOf(
                 .map(({ id, entry }) => (isWhole(entry) ? entry : id))
         )
     ];
+}
+
+/** The open comments that name a plate, rather than an assembly it's in. */
+export function openOnPlate(
+    store: CommentStore | undefined,
+    { parts }: Pick<Plate, "parts">,
+    { entry }: ScenePart
+): PlacedComment[] {
+    const names = new Set([...parts, entry]);
+    return (store?.comments ?? []).filter(
+        (comment) =>
+            comment.status === "open" &&
+            comment.parts.some((name) => names.has(name))
+    );
 }
