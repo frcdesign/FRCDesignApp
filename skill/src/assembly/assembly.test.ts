@@ -8593,56 +8593,6 @@ describe("a routed wire", () => {
         );
     });
 
-    /** How far each piece of a wire over 5 mm long is from running along the robot's X or Y, from above. */
-    const slants = (assembly: Assembly) =>
-        assembly.parts.filter(isCable).flatMap(({ cable: { line } }) =>
-            line.slice(1).flatMap((point, i) => {
-                const run = [0, 1].map((k) => point[k] - line[i][k]);
-                const size = Math.hypot(...run);
-                const along = Math.max(...run.map(Math.abs)) / size;
-                return size > 5 ? [1 - along] : [];
-            })
-        );
-
-    it("runs along the robot's axes and turns square corners", () => {
-        const across = wired({ at: [[10, 5, 0]] });
-        expect(slants(across).length).toBeGreaterThan(3);
-        expect(Math.max(...slants(across))).toBeLessThan(0.002);
-    });
-
-    it("goes around what's in the way of a square route", () => {
-        const between = (more: object) =>
-            load(
-                {
-                    Start: end(0.5, 1),
-                    End: { ...end(18.5, -1), at: [18.5, 4.5, 0.09] },
-                    Pan: pan({ at: [[17, 5, 0]] }),
-                    ...more
-                },
-                {
-                    cables: {
-                        Wire: {
-                            wire: "power",
-                            gauge: 12,
-                            from: "Start.w",
-                            to: "End.w",
-                            through: ["Pan.t"]
-                        }
-                    }
-                }
-            );
-        const open = between({}).parts.find(isCable)!.cable.line;
-        const turn = open.find(([, y]) => y > 4 * 25.4)!;
-        const post = {
-            shape: "box",
-            size: [1, 1, 2],
-            at: [turn[0] / 25.4, 4, 0.09]
-        };
-        const blocked = between({ Post: post });
-        expect(about(blocked)).toEqual([]);
-        expect(Math.max(...slants(blocked))).toBeLessThan(0.002);
-    });
-
     it("mustn't pass through what it's tied to", () => {
         expect(about(wired({ at: [[10, 3, 0]], under: true }))).toContain(
             "overlap Wire Pan Wire runs through Pan."

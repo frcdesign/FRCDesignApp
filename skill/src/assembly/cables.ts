@@ -34,16 +34,9 @@ import {
 } from "./motion.ts";
 import { eachFile } from "./names.ts";
 import type { Operations, Wire, WireRoute } from "./operations.ts";
-import { holds, overlaps } from "./overlap.ts";
 import { type Finding, labelOf } from "./report.ts";
 import { MM_IN } from "./shapes.ts";
-import {
-    type Heading,
-    type SquareRoute,
-    squareRoutes
-} from "./square-route.ts";
-import { length, near, type World } from "./world.ts";
-import { spanAt } from "./footprint.ts";
+import { length } from "./world.ts";
 
 /** A zip tie's width, and how far its band stands off the wire, in millimeters. */
 const TIE_WIDTH = 2.5;
@@ -63,19 +56,7 @@ const HALVES = [
 /** How far out from a pair of terminals its wires come together, for how far apart they are. */
 const FAN = 0.6;
 const LEAST_FAN = 6;
-/** How much tighter a conductor bends to its own terminal, so that it doesn't bow out into what's beside it. */
-const FAN_BEND = 0.7;
-/** How far along its way each corner of a conductor is, and how many pieces it's drawn as. */
-const ELBOW = 0.3;
-const BENT_PIECES = 16;
-/** How much longer a bent conductor may be than what it stands in for. */
-const MOST_LONGER = 1.15;
-/** How far a pair turns between two ties before its conductors are routed apart, in radians. */
-const STRAIGHT_ENOUGH = 0.02;
-/** How far it can turn before its conductors would run into each other. */
-const CROSSES = (2 * Math.PI) / 3;
-/** How many more square ways to look through for one that touches nothing. */
-const MOST_TRIED = 60;
+const FAN_STEPS = 12;
 const NYLON: Color = [0.12, 0.12, 0.13, 1];
 
 /** How many straight pieces a loop is drawn as, and how much each laps the next, for how long it is. */
@@ -234,8 +215,6 @@ export function cableParts(
     positions: readonly Position[],
     carriers: readonly Carrier[],
     operations: Operations,
-    /** What a wire mustn't run into, where the robot starts. */
-    solids: () => readonly World[],
     modelOf: (key: string, make: () => Model) => Model,
     isDrawn: boolean
 ): { part: CablePart | LoopPart; place: Place }[] {
@@ -527,8 +506,6 @@ export function cableParts(
     const chained = chainedIn(resolved, keys);
     const trunk = trunksOf(resolved, keys, chained.nodes);
     const strays = resolved.map(() => 0);
-    const clear = clearOf(solids);
-    const bundled: Bundled = new Map();
 
     // Wires through one zip tie or hole lie side by side in it, each on the side it comes from and goes to
     const bundles = new Map<string, { at: number; tie: number }[]>();
@@ -795,18 +772,21 @@ export function cableParts(
                             joint: movers[leg + k],
                             at: each
                         }));
-                        const shape = { pieces: LOOP_PIECES, bend: wire.bend };
                         const far = positions.map((position) => {
                             const [first, last] = held.map(
                                 (each) => framesOf(each, position)[0]
                             );
                             const apart = norm(sub(last.origin, first.origin));
                             const reach = Math.max(
-                                apart * 0.3,
+                                apart * 0.4,
                                 1.5 * wire.bend
                             );
-                            const line = loopLine(first, last, reach, shape);
-                            return { apart, length: lengthOfLine(line) };
+                            return {
+                                apart,
+                                length: lengthOfLine(
+                                    loopLine(first, last, reach, LOOP_PIECES)
+                                )
+                            };
                         });
                         const aparts = far.map(({ apart }) => apart);
                         strays[at] = Math.max(
@@ -814,7 +794,7 @@ export function cableParts(
                             Math.max(...aparts) - Math.min(...aparts)
                         );
                         const path = {
-                            ...shape,
+                            pieces: LOOP_PIECES,
                             length: Math.max(...far.map(({ length }) => length))
                         };
                         loops.push({ leg, ends, path });
@@ -831,14 +811,10 @@ export function cableParts(
                 { at: from.origin, along: from.z },
                 mounts,
                 { at: to.origin, along: scale(to.z, -1) },
-                given,
-                clear,
-                bundled
+                given
             );
             const strands = alongside(
                 route.legs,
-                route.ways,
-                route.squares,
                 from,
                 ties,
                 holes.map(Boolean),
@@ -846,22 +822,17 @@ export function cableParts(
                 wire
             );
             const [startFan, endFan] = fans.map((fan, end) =>
-                strands.map(({ legs }, k) => {
-                    if (!fan) return [];
-                    const [at, along] = end
-                        ? [legs.at(-1)!.at(-1)!, to.z]
-                        : [legs[0][0], from.z];
-                    const line = fanned(fan[k], at, along, wire);
-                    return end ? line.toReversed() : line;
-                })
+                strands.map(({ line }, k) =>
+                    !fan
+                        ? []
+                        : end
+                          ? fanned(fan[k], line.at(-1)!, to.z).toReversed()
+                          : fanned(fan[k], line[0], from.z)
+                )
             );
             const total = Math.max(
-                ...strands.map(({ legs }, k) =>
-                    lengthOfLine([
-                        ...startFan[k],
-                        ...joined(legs),
-                        ...endFan[k]
-                    ])
+                ...strands.map(({ line }, k) =>
+                    lengthOfLine([...startFan[k], ...line, ...endFan[k]])
                 )
             );
             // Where each place it goes is along its line
@@ -889,7 +860,9 @@ export function cableParts(
             });
             const partOf = (reference: string) =>
                 folder + reference.replace(/[.#].*$/, "");
-            const middle = joined(route.legs);
+            const middle = route.legs.flatMap((leg, i) =>
+                i ? leg.slice(1) : leg
+            );
             const place: CablePlace = {
                 id,
                 from: partOf(cable.from),
@@ -934,11 +907,11 @@ export function cableParts(
                     );
             const parts = stretches.map(({ first, last }, stretch) => {
                 const isLast = last > ties.length;
-                const lines = strands.map(({ legs, color }, k) => ({
+                const lines = strands.map(({ line, color }, k) => ({
                     color,
                     line: [
                         ...(first === 0 ? startFan[k] : []),
-                        ...joined(legs.slice(first, last)),
+                        ...line.slice(points[first], points[last] + 1),
                         ...(isLast ? endFan[k] : [])
                     ]
                 }));
@@ -1059,6 +1032,10 @@ interface Mount {
 
 /** Across and up from the middle of an energy chain's links. */
 type Slot = [number, number];
+interface Heading {
+    at: Vec3;
+    along: Vec3;
+}
 type Given = (from: Heading, to: Heading) => Vec3[];
 
 const roundOf = ({ path: { link, pitch } }: Carrier) => (link - pitch) / 2;
@@ -1237,20 +1214,10 @@ interface TrunkNode {
     outward?: 1 | -1;
 }
 
-/** A wire between two nodes: its slot in each, and half its width. */
-interface EdgeWire {
-    a: string;
-    b: string;
-    radius: number;
-}
-
 interface Trunks {
     nodes: Map<string, TrunkNode>;
     /** Between two nodes that two or more wires run between, by `edgeOf`. */
-    edges: Map<
-        string,
-        { a: string; b: string; bend: number; wires: EdgeWire[] }
-    >;
+    edges: Map<string, { a: string; b: string; bend: number }>;
 }
 
 const edgeOf = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
@@ -1277,12 +1244,7 @@ function trunksOf(
     for (const [edge, { a, b, at }] of counts) {
         if (at.size < 2) continue;
         const bend = Math.max(...[...at].map((k) => laid[k].wire.bend));
-        const wires = [...at].map((k) => ({
-            a: `${k}:${keys[k].indexOf(a)}`,
-            b: `${k}:${keys[k].indexOf(b)}`,
-            radius: widthOf(laid[k].wire) / 2
-        }));
-        edges.set(edge, { a, b, bend, wires });
+        edges.set(edge, { a, b, bend });
     }
     const isKept = (a: string, b: string) => edges.has(edgeOf(a, b));
     const members = new Map<string, [number, number][]>();
@@ -1414,64 +1376,6 @@ function trunksOf(
     return { nodes, edges };
 }
 
-/** Whether a wire runs into nothing along a line, or nothing that it wouldn't have along another. */
-type Clear = (
-    line: Vec3[],
-    radius: number,
-    instead: readonly Vec3[]
-) => "clear" | "no worse" | "blocked";
-
-/** The square way each trunk goes, which all its wires share, or none. */
-type Bundled = Map<string, SquareRoute[]>;
-
-const back = ({ at, along }: Heading): Heading => ({
-    at,
-    along: scale(along, -1)
-});
-
-function clearOf(solids: () => readonly World[]): Clear {
-    let all: readonly World[] | undefined;
-    const hitBy = (line: Vec3[], radius: number) => {
-        all ??= solids().filter(({ part }) => !part.model.fastener);
-        const mesh = geometryOfTubes([tube(line, radius, NYLON)]).mesh;
-        const body = { mesh, at: WORLD };
-        const box = spanAt(mesh, WORLD);
-        return all.filter(
-            (each) => near({ box }, each) && overlaps(body, each.placed)
-        );
-    };
-    const known = new WeakMap<readonly Vec3[], World[]>();
-    return (line, radius, instead) => {
-        const hit = hitBy(line, radius);
-        if (!hit.length) return "clear";
-        const before = known.get(instead) ?? hitBy([...instead], radius);
-        known.set(instead, before);
-        const isWorse = hit.some(
-            (each) =>
-                !before.includes(each) ||
-                insideOf(line, each) > insideOf(instead, each)
-        );
-        return isWorse ? "blocked" : "no worse";
-    };
-}
-
-/** How many of the millimeters of a line are in a part. */
-function insideOf(line: readonly Vec3[], { placed }: World): number {
-    return alongLine(line).filter((point) => holds(placed, point)).length;
-}
-
-/** Points along a line no more than a millimeter apart, so that it can't step over a thin plate. */
-export function alongLine(line: readonly Vec3[]): Vec3[] {
-    return line.flatMap((point, i) => {
-        if (!i) return [point];
-        const from = line[i - 1];
-        const steps = Math.max(1, Math.ceil(norm(sub(point, from))));
-        return Array.from({ length: steps }, (_, step) =>
-            add(from, scale(sub(point, from), (step + 1) / steps))
-        );
-    });
-}
-
 const routes = new Map<string, WireRoute>();
 
 function routeOnce(
@@ -1502,20 +1406,16 @@ function routeOf(
     start: { at: Vec3; along: Vec3 },
     mounts: { at: Vec3; run: Vec3; halfWidth: number; outward?: undefined }[],
     end: { at: Vec3; along: Vec3 },
-    given: ReadonlyMap<number, Given>,
-    clear: Clear,
-    bundled: Bundled
-): WireRoute & { ways: Vec3[]; squares: (SquareRoute | undefined)[] } {
+    given: ReadonlyMap<number, Given>
+): WireRoute {
     const n = mounts.length;
     const points = [start.at, ...mounts.map(({ at }) => at), end.at];
     const nodeAt = (i: number) => trunk.nodes.get(keys[i]);
     const slotAt = (i: number): Vec3 => {
-        return nodeAt(i) ? slotIn(keys[i], `${at}:${i}`) : mounts[i].at;
-    };
-    const slotIn = (key: string, id: string): Vec3 => {
-        const { center, side, up, slots } = trunk.nodes.get(key)!;
-        const [u, v] = slots.get(id)!;
-        return add(add(center, scale(side, u)), scale(up, v));
+        const node = nodeAt(i);
+        if (!node) return mounts[i].at;
+        const [u, v] = node.slots.get(`${at}:${i}`)!;
+        return add(add(node.center, scale(node.side, u)), scale(node.up, v));
     };
     const travelAt = (i: number): Vec3 => {
         const { run, outward } = nodeAt(i) ?? mounts[i];
@@ -1587,9 +1487,7 @@ function routeOf(
                 const v = va * (1 - t) + vb * t;
                 return add(add(point, scale(side, u)), scale(lifted, v));
             });
-            const guide = isForward ? placed : placed.reverse();
-            const arrives = { at: slotAt(s), along: travelAt(s) };
-            legs[s] = bentAlong(guide, leaves, arrives, edge.bend);
+            legs[s] = isForward ? placed : placed.reverse();
             if (route.problems.length) {
                 problems.push({ leg: s, reason: route.problems[0].reason });
             }
@@ -1614,88 +1512,8 @@ function routeOf(
         );
         s = e + 1;
     }
-    const ways = [
-        start.along,
-        ...mounts.map(({ run }, i) => {
-            const own = nodeAt(i) ? travelAt(i) : run;
-            const leg = legs[i];
-            const last = sub(leg.at(-1)!, leg.at(-2) ?? leg[0]);
-            return nodeAt(i) || dot(last, own) >= 0 ? own : scale(own, -1);
-        }),
-        end.along
-    ];
-    const squares = legs.map((leg, i) => {
-        if (given.has(i) || leg.length < 2) return undefined;
-        const from = { at: leg[0], along: ways[i] };
-        const to = { at: leg.at(-1)!, along: ways[i + 1] };
-        const isShared = isTrunk(i);
-        const key = isShared && edgeOf(keys[i - 1], keys[i]);
-        const isForward = isShared && keys[i - 1] < keys[i];
-        const turned = (route: SquareRoute): SquareRoute =>
-            isForward || !isShared
-                ? route
-                : (a, b) => route(back(b), back(a))?.toReversed();
-        const known = key ? bundled.get(key) : undefined;
-        const [first, last] =
-            isForward || !isShared ? [from, to] : [back(to), back(from)];
-        const bend = key ? trunk.edges.get(key)!.bend : wire.bend;
-        const found =
-            known ?? squareRoutes(first, last, bend, lengthOfLine(leg));
-        // A bundle goes one way, which every wire in it has room for
-        const edge = key ? trunk.edges.get(key) : undefined;
-        const lanes = edge
-            ? edge.wires.map(({ a, b, radius }) => {
-                  const start = { ...first, at: slotIn(edge.a, a) };
-                  const end = { ...last, at: slotIn(edge.b, b) };
-                  const ends = [sub(start.at, first.at), sub(end.at, last.at)];
-                  const way = isForward ? leg : leg.toReversed();
-                  const instead = way.map((point, j) => {
-                      const t = j / (way.length - 1);
-                      return add(
-                          point,
-                          add(scale(ends[0], 1 - t), scale(ends[1], t))
-                      );
-                  });
-                  return { from: start, to: end, radius, instead };
-              })
-            : [
-                  {
-                      from: first,
-                      to: last,
-                      radius: widthOf(wire) / 2,
-                      instead: leg
-                  }
-              ];
-        let square: SquareRoute | undefined;
-        let tried = 0;
-        for (const route of found) {
-            if (known) {
-                square = route;
-                break;
-            }
-            if (square && ++tried > MOST_TRIED) break;
-            let isClear = true;
-            const isOpen = lanes.every((lane) => {
-                const line = route(lane.from, lane.to);
-                if (!line) return false;
-                const way = clear(line, lane.radius, lane.instead);
-                isClear &&= way === "clear";
-                return way !== "blocked" && (isClear || !square);
-            });
-            if (!isOpen) continue;
-            square = route;
-            if (isClear) break;
-        }
-        if (key && !known) bundled.set(key, square ? [square] : []);
-        if (!square) return undefined;
-        const route = turned(square);
-        const line = route(from, to);
-        if (!line) return undefined;
-        legs[i] = line;
-        return route;
-    });
     const length = legs.reduce((sum, leg) => sum + lengthOfLine(leg), 0);
-    return { length, legs, problems, ways, squares };
+    return { length, legs, problems };
 }
 
 function hashOf(text: string): string {
@@ -1752,44 +1570,26 @@ function halvesOf(
     return undefined;
 }
 
-/** Up to where a conductor joins the other at `end`, from its own terminal, the way it leaves that. */
-function fanned(
-    terminal: Frame,
-    end: Vec3,
-    along: Vec3,
-    { bend }: Wire
-): Vec3[] {
-    const from = { at: terminal.origin, along: terminal.z };
-    return bent(from, { at: end, along }, bend * FAN_BEND).slice(0, -1);
-}
-
-function joined(legs: readonly Vec3[][]): Vec3[] {
-    return legs.flatMap((leg, i) => (i ? leg.slice(1) : leg));
-}
-
-/**
- * Straight, with a rounded corner near each end. It bends as wide as fits, up to `bend`, since conductors that part or
- * cross over in a bundle have less room than their wire does.
- */
-function bent(from: Heading, to: Heading, bend: number): Vec3[] {
-    const reach = Math.min(bend, norm(sub(to.at, from.at)) * ELBOW);
-    const [first, last] = [from, to].map(({ at, along }) =>
-        frame(at, along, perpendicularTo(along))
-    );
-    return loopLine(first, last, reach, { pieces: BENT_PIECES, bend });
-}
-
-/** `bent`, where that goes about as near as `guide` does. */
-function bentAlong(
-    guide: Vec3[],
-    from: Heading,
-    to: Heading,
-    bend: number
-): Vec3[] {
-    const line = bent(from, to, bend);
-    return lengthOfLine(line) <= lengthOfLine(guide) * MOST_LONGER
-        ? line
-        : guide;
+/** From a conductor's own terminal to where it joins the other at `end`, the way it leaves the terminal. */
+function fanned(terminal: Frame, end: Vec3, along: Vec3): Vec3[] {
+    const start = terminal.origin;
+    const reach = norm(sub(end, start)) * 0.33;
+    const [a, b] = [
+        add(start, scale(terminal.z, reach)),
+        sub(end, scale(along, reach))
+    ];
+    return Array.from({ length: FAN_STEPS }, (_, i) => {
+        const t = i / FAN_STEPS;
+        const weights = [
+            (1 - t) ** 3,
+            3 * t * (1 - t) ** 2,
+            3 * t * t * (1 - t),
+            t ** 3
+        ];
+        return [start, a, b, end]
+            .map((point, k) => scale(point, weights[k]))
+            .reduce(add);
+    });
 }
 
 /** A joint's sleeve from its wire's end through the far half, resting on what its wire is tied to. */
@@ -1836,30 +1636,30 @@ interface Tube {
     normals: Vec3[][];
 }
 
-/** Each conductor's centerline, leg by leg: side by side, flat in each zip tie. */
+/** Each conductor's centerline: side by side across `side`, carried along the wire without twisting. */
 function alongside(
     legs: Vec3[][],
-    /** Which way it goes at its start, at each place it goes through, and at its end. */
-    ways: Vec3[],
-    /** The square way each leg goes, if it does. */
-    squares: (SquareRoute | undefined)[],
     from: Frame,
     ties: Frame[],
     isHole: boolean[],
     to: Frame,
     wire: Wire
-): { legs: Vec3[][]; color: Color }[] {
+): { line: Vec3[]; color: Color }[] {
+    // A pair lies flat in each zip tie, and turns smoothly between them
     const anchors = [
         from.x,
         ...ties.map(({ x, z }, i) => (isHole[i] ? x : cross(z, x))),
         to.x
     ];
-    const sides = legs.map((leg, i) => {
-        const tangents = leg.map((_, j) => {
-            if (j === 0) return ways[i];
-            if (j === leg.length - 1) return ways[i + 1];
-            return unit(sub(leg[j + 1], leg[j - 1]));
-        });
+    const sides = legs.flatMap((leg, i) => {
+        const tangents = leg.map((_, j) =>
+            unit(
+                sub(
+                    leg[Math.min(j + 1, leg.length - 1)],
+                    leg[Math.max(j - 1, 0)]
+                )
+            )
+        );
         let across = flat(anchors[i], tangents[0]);
         const moved = tangents.map((tangent, j) => {
             if (j) across = transported(across, tangents[j - 1], tangent);
@@ -1883,25 +1683,12 @@ function alongside(
             return turnedAbout(side, tangents[j], (twist * run) / total);
         });
         if (isTie) anchors[i + 1] = target;
-        return { turned, tangents, twist: Math.abs(twist) };
+        return i ? turned.slice(1) : turned;
     });
+    const points = legs.flatMap((leg, i) => (i ? leg.slice(1) : leg));
     return sideBySide(wire).map(({ off, color }) => ({
-        color,
-        legs: legs.map((leg, i) => {
-            const { turned, tangents, twist } = sides[i];
-            const guide = leg.map((point, j) =>
-                add(point, scale(turned[j], off))
-            );
-            if (!off) return guide;
-            const [from, to] = [0, leg.length - 1].map((j) => ({
-                at: guide[j],
-                along: tangents[j]
-            }));
-            const square = squares[i]?.(from, to);
-            if (square) return square;
-            if (twist < STRAIGHT_ENOUGH || twist > CROSSES) return guide;
-            return bentAlong(guide, from, to, wire.bend);
-        })
+        line: points.map((point, i) => add(point, scale(sides[i], off))),
+        color
     }));
 }
 

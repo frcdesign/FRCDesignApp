@@ -81,7 +81,7 @@ import {
 } from "./shapes.ts";
 import { readable } from "./step-file.ts";
 import type { ModelCache } from "./model-cache.ts";
-import { length, worldOf } from "./world.ts";
+import { length } from "./world.ts";
 
 export type FastenerKind = "screw" | "nut" | "washer" | "rivet" | "retainer";
 
@@ -413,10 +413,6 @@ export class Loader {
                 link: links.find((link) => link.chain === chain)!.model
             })),
             this.operations,
-            () =>
-                made.map((part, i) =>
-                    worldOf(part, framesOf(ownPlaces[i], mechanism.start)[0])
-                ),
             (key, make) => this.kept(key, make),
             this.isDrawn
         );
