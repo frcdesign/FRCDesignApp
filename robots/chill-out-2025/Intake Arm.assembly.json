@@ -523,7 +523,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         -14.0831,
@@ -547,7 +547,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         -14.0831,
@@ -1190,7 +1190,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         -14.0831,
@@ -1214,7 +1214,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         -14.0831,
@@ -1912,7 +1912,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         14.0831,
@@ -1936,7 +1936,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         14.0831,
@@ -4138,7 +4138,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         14.0831,
@@ -4162,7 +4162,7 @@
         "vendor": "GENERIC",
         "size": "NO_10_32",
         "head": "BUTTON",
-        "length": "IN_0_625"
+        "length": "IN_0_75"
       },
       "at": [
         14.0831,
