@@ -9,22 +9,46 @@
             "text": [
                 "Place every hole first. Draw a larger circle around each, then join the outermost circles with straight lines that just touch them. That's right for about nine plates in ten."
             ],
-            "points": [
-                "Do go around a bearing, a motor or a ring of screws in one arc.",
-                "Do trim what's outside the holes before you cut pockets inside them. It's the easiest weight to lose.",
-                "Don't run straight lines between the small screws of a ring. It leaves flats where there should be a curve.",
-                "Don't add dips to the edge. If you want a long side to curve in, use one long arc, last."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Go around a bearing, a motor or a ring of screws in one arc."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Trim what's outside the holes before you cut pockets inside them. It's the easiest weight to lose."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Run straight lines between the small screws of a ring. It leaves flats where there should be a curve."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Add dips to the edge. If you want a long side to curve in, use one long arc, last."
+                }
             ],
             "examples": [
                 {
-                    "title": "Do and don't: a ring of screws",
-                    "text": "Orange goes around the whole ring in one arc, then runs straight to the pivot. Gray has the same holes, but its edge runs from screw to screw.",
+                    "title": "A ring of screws, in one arc",
+                    "text": "The edge goes around the whole ring in one arc, then runs straight to the pivot.",
+                    "verdict": "do",
                     "model": {
                         "robot": "plate-lessons",
                         "file": "Plates.assembly.json",
                         "parts": ["Round Group"]
                     },
-                    "around": ["Cut Straight Group"]
+                    "around": []
+                },
+                {
+                    "title": "A ring of screws, cut straight",
+                    "text": "The holes are the same, but the edge runs from screw to screw.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Cut Straight Group"]
+                    },
+                    "around": []
                 },
                 {
                     "title": "FRC 2910, 2025: around a large axle",
@@ -54,45 +78,102 @@
             "text": [
                 "A rib is what's left between two pockets. Each should join two things that need holding, so run it from hole to hole."
             ],
-            "points": [
-                "Do aim each rib at the middle of the holes it joins.",
-                "Do make a plate symmetric when what it holds is.",
-                "Do start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more.",
-                "Do use one width of rib and one size of corner in a plate. Make the corner a little bigger than the cutter's radius.",
-                "Don't make up a point for ribs to meet at, unless there's no hole anywhere near.",
-                "Don't leave a bearing on a single rib. Give it at least two, from different sides.",
-                "Don't cut pockets hardly bigger than the cutter. They take time and save almost nothing."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Aim each rib at the middle of the holes it joins."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Make a plate symmetric when what it holds is."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Start with ribs about 3/16 in wide in aluminum up to 1/4 in thick. Where a plate gets hit or pulls hard, use 1/4 in or more."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Use one width of rib and one size of corner in a plate. Make the corner a little bigger than the cutter's radius."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Make up a point for ribs to meet at, unless there's no hole anywhere near."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Leave a bearing on a single rib. Give it at least two, from different sides."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Cut pockets hardly bigger than the cutter. They take time and save almost nothing."
+                }
             ],
             "examples": [
                 {
-                    "title": "Do and don't: where ribs go",
-                    "text": "Orange has four ribs, each from the bearing to a corner screw. Gray has more, but they meet in open plate, and one corner has no rib at all.",
+                    "title": "Ribs from hole to hole",
+                    "text": "Four ribs, each from the bearing to a corner screw.",
+                    "verdict": "do",
                     "model": {
                         "robot": "plate-lessons",
                         "file": "Plates.assembly.json",
                         "parts": ["Hole To Hole"]
                     },
-                    "around": ["Made Up Points"]
+                    "around": []
                 },
                 {
-                    "title": "Do and don't: symmetry",
-                    "text": "The holes are the same on both sides, and so are orange's ribs. One of gray's ribs ends partway along an edge instead, so its two sides hold differently.",
+                    "title": "Ribs that meet at made up points",
+                    "text": "There are more ribs, but they meet in open plate, and one corner has none at all.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Made Up Points"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "The same on both sides",
+                    "text": "The holes match from side to side, and so do the ribs.",
+                    "verdict": "do",
                     "model": {
                         "robot": "plate-lessons",
                         "file": "Plates.assembly.json",
                         "parts": ["Symmetric"]
                     },
-                    "around": ["Lopsided"]
+                    "around": []
                 },
                 {
-                    "title": "Do and don't: how many pockets",
-                    "text": "Orange has four pockets. Gray has far more to cut, and its ribs miss the holes.",
+                    "title": "One rib out of place",
+                    "text": "The holes are the same, but one rib ends partway along an edge, so the two sides hold differently.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Lopsided"]
+                    },
+                    "around": []
+                },
+                {
+                    "title": "A few large pockets",
+                    "text": "Four pockets, with ribs that run to the holes.",
+                    "verdict": "do",
                     "model": {
                         "robot": "plate-lessons",
                         "file": "Plates.assembly.json",
                         "parts": ["Few Pockets"]
                     },
-                    "around": ["Many Pockets"]
+                    "around": []
+                },
+                {
+                    "title": "Many small pockets",
+                    "text": "There's far more to cut, and the ribs miss the holes.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "plate-lessons",
+                        "file": "Plates.assembly.json",
+                        "parts": ["Many Pockets"]
+                    },
+                    "around": []
                 }
             ]
         },

@@ -25,12 +25,8 @@ export type ArticleId =
     | "citrus-2022"
     | "citrus-2023";
 
-/** Drawn for articles, to copy and to avoid. They're no robots, so no list has them. */
-export const LESSON_IDS = ["plate-lessons", "drive-lessons"] as const;
-
-export function isLesson(robot: string): boolean {
-    return LESSON_IDS.some((id) => id === robot);
-}
+/** Models drawn for an article, in `articles/models/`. They're no robots, so no list has them. */
+export const LESSON_IDS: readonly string[] = ["plate-lessons", "drive-lessons"];
 
 /** `articles/ID.json`, or one published in the app since. */
 export interface Article {
@@ -54,7 +50,19 @@ export interface ArticleSection {
     /** What there is to choose from. */
     ways?: ArticleWay[];
     points?: string[];
+    /** Shown in a frame for each verdict. */
+    rules?: ArticleRule[];
     examples?: ArticleExample[];
+}
+
+export const VERDICTS = ["do", "dont", "maybe"] as const;
+
+export type Verdict = (typeof VERDICTS)[number];
+
+/** Its frame says "Do" or "Don't", so its text doesn't. */
+export interface ArticleRule {
+    verdict: Verdict;
+    text: string;
 }
 
 export interface ArticleWay {
@@ -67,6 +75,8 @@ export interface ArticleWay {
 export interface ArticleExample {
     title: string;
     text: string;
+    /** Whether to copy it. Those with one that come after each other are side by side. */
+    verdict?: Verdict;
     /** An example or library robot to draw, with one assembly's parts picked out, or a view of it. */
     model?: {
         robot: string;
@@ -92,10 +102,10 @@ export interface ArticleLink {
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
-    "belts-and-chain": beltsAndChain,
-    gearbox,
+    "belts-and-chain": beltsAndChain as Article,
+    gearbox: gearbox as Article,
     manufacturing,
-    plates,
+    plates: plates as Article,
     prints,
     fits,
     servicing,

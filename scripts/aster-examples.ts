@@ -9,7 +9,6 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
-import type { LESSON_IDS } from "../skill/src/assembly/articles.ts";
 import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
 import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
@@ -61,24 +60,19 @@ const LIBRARY = LIBRARY_ROBOTS.map(({ id, name, file, record }) => ({
     record
 }));
 
-/** Parts that an article compares. */
-const LESSONS: {
-    id: (typeof LESSON_IDS)[number];
-    name: string;
-    file: string;
-    isLesson: true;
-}[] = [
+/** What articles draw: each of `LESSON_IDS`. */
+const LESSONS = [
     {
         id: "plate-lessons",
         name: "Plates to copy and to avoid",
         file: "articles/models/plate-lessons/Plates.assembly.json",
-        isLesson: true
+        isLesson: true as const
     },
     {
         id: "drive-lessons",
         name: "Drives to copy and to avoid",
         file: "articles/models/drive-lessons/Drives.assembly.json",
-        isLesson: true
+        isLesson: true as const
     }
 ];
 

@@ -82,12 +82,29 @@
                 "Pick the belt or the number of links first. That, with the two pulleys or sprockets, sets how far apart the shafts go. Work it out with a calculator, and never by dragging a shaft until it looks tight.",
                 "Both only come in steps. Between two pulleys of the same size, the next belt tooth moves a shaft 2.5 mm. Two more links move one 1/4 in with #25 chain, and 3/8 in with #35."
             ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Look up which belts are sold before you place the shafts."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Use an even number of links. An odd one needs a half link, which is weaker."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Keep at least 6 of the small pulley's teeth in the belt, and chain at least a third of the way around its small sprocket. With less, they skip."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Try the spacing on scrap plate if it'll have no tensioner. Teams often space chain 0.01 to 0.02 in farther than the math says, as new chain is a little loose, but they don't agree on how much."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Make a belt tighter than the math says. For rollers, WCP suggests shafts 0.015 to 0.020 in closer."
+                }
+            ],
             "points": [
-                "Do look up which belts are sold before you place the shafts.",
-                "Do use an even number of links. An odd one needs a half link, which is weaker.",
-                "Do keep at least 6 of the small pulley's teeth in the belt, and chain at least a third of the way around its small sprocket. With less, they skip.",
-                "Do try the spacing on scrap plate if it'll have no tensioner. Teams often space chain 0.01 to 0.02 in farther than the math says, as new chain is a little loose, but they don't agree on how much.",
-                "Don't make a belt tighter than the math says. For rollers, WCP suggests shafts 0.015 to 0.020 in closer.",
                 "For anything modeled in Aster, your AI agent can list the spacing for each belt or chain with `assembly gearing`."
             ],
             "examples": [
@@ -164,19 +181,41 @@
                     "costs": "What drives that shaft has to move with it. Swing it around the shaft before it, or a gear's spacing changes too"
                 }
             ],
-            "points": [
-                "Do press on the chain from outside the loop, near the small sprocket. It then goes further around both sprockets. From inside, it touches fewer teeth.",
-                "Do push the idler with a screw, then clamp it. Pulling it by hand while someone tightens a bolt never gets it tight.",
-                "Do push both ends of its shaft the same, or it tilts and the chain climbs off.",
-                "Do leave enough travel to take up two links. When the tensioner runs out, you can then take two out and start again.",
-                "Do put it where a tool reaches with the robot together. You'll use it between matches.",
-                "Don't count on a spring for a joint that pulls both ways, such as an arm. When it turns back, the tight side becomes the loose one, and the spring gives.",
-                "Don't hold an idler on one end only, unless its bolt is thick and short."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Press on the chain from outside the loop, near the small sprocket. It then goes further around both sprockets. From inside, it touches fewer teeth."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Push the idler with a screw, then clamp it. Pulling it by hand while someone tightens a bolt never gets it tight."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Push both ends of its shaft the same, or it tilts and the chain climbs off."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Leave enough travel to take up two links. When the tensioner runs out, you can then take two out and start again."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Put it where a tool reaches with the robot together. You'll use it between matches."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Count on a spring for a joint that pulls both ways, such as an arm. When it turns back, the tight side becomes the loose one, and the spring gives."
+                },
+                {
+                    "verdict": "dont",
+                    "text": "Hold an idler on one end only, unless its bolt is thick and short."
+                }
             ],
             "examples": [
                 {
-                    "title": "Do: press from outside",
+                    "title": "Press from outside",
                     "text": "The idler pushes in on the chain, so it goes further around the small sprocket. More teeth share the pull.",
+                    "verdict": "do",
                     "model": {
                         "robot": "drive-lessons",
                         "file": "Idler Outside.assembly.json",
@@ -192,8 +231,9 @@
                     ]
                 },
                 {
-                    "title": "Maybe: push from inside",
+                    "title": "Push from inside",
                     "text": "It gets just as tight, but the chain leaves the small sprocket sooner. That's fine where there's no room outside and the load is light. Count the teeth it still touches.",
+                    "verdict": "maybe",
                     "model": {
                         "robot": "drive-lessons",
                         "file": "Idler Inside.assembly.json",
@@ -339,10 +379,21 @@
                 "Hold one sprocket still and push the middle of a straight stretch from side to side. Chain makers want it to move 4 to 6% of the stretch's length in all, but only about 2% for a chain that pulls both ways, as an arm's does. That's 1/4 in for a 12 in stretch.",
                 "Tighter isn't better. A chain as tight as a string bends shafts, wears its bearings and wastes power."
             ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Turn it through its whole travel, and set it where it's tightest. Sprockets are never perfectly round or centered."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Check it after the first few hours, then before each event. New chain loosens the most."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Measure worn chain. 48 links of #25, or 32 of #35, are 12 in when new. Change it by 12-3/16 in where nothing adjusts, and before 12-3/8 in anywhere."
+                }
+            ],
             "points": [
-                "Do turn it through its whole travel, and set it where it's tightest. Sprockets are never perfectly round or centered.",
-                "Do check it after the first few hours, then before each event. New chain loosens the most.",
-                "Do measure worn chain. 48 links of #25, or 32 of #35, are 12 in when new. Change it by 12-3/16 in where nothing adjusts, and before 12-3/8 in anywhere.",
                 "Clicking, or jumping under load, means it's too loose. Hard to turn by hand, or humming, means it's too tight."
             ]
         },
@@ -352,10 +403,21 @@
             "text": [
                 "A belt on the right spacing usually needs nothing. Its cords hardly get longer, and it grips with its teeth, so it only has to be snug. Too tight wears it and its bearings out sooner."
             ],
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Add an idler when the belt is long, goes around more than two pulleys, or touches too few teeth of one."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Put a smooth idler on the belt's back. Inside the loop, use one with teeth, or a large one."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Slide the motor in slots if it's the last thing to go on. It's the simplest tensioner there is."
+                }
+            ],
             "points": [
-                "Do add an idler when the belt is long, goes around more than two pulleys, or touches too few teeth of one.",
-                "Do put a smooth idler on the belt's back. Inside the loop, use one with teeth, or a large one.",
-                "Do slide the motor in slots if it's the last thing to go on. It's the simplest tensioner there is.",
                 "For belts with two ends, see [how elevators tighten them](/aster/articles/elevator#tension)."
             ],
             "examples": [
@@ -388,13 +450,31 @@
             "text": [
                 "A chain comes off when its sprockets don't line up, when it's loose, or when something bends. Look for those before you add a guard."
             ],
-            "points": [
-                "Do line sprockets up with a straightedge. Within 1/16 in over a 15 in stretch is close enough.",
-                "Do hold each shaft on both sides of its sprocket. One hung out past its bearings leans in when the chain pulls.",
-                "Do make an idler about twice as wide as the chain, or give it flanges.",
-                "Do join the chain with its own pin and a chain tool where it works hard. A master link comes apart fast for repairs, but its clip can come off.",
-                "Do point a clip's closed end the way the chain moves.",
-                "Do keep a spare of each chain, already cut to length, in the pit."
+            "rules": [
+                {
+                    "verdict": "do",
+                    "text": "Line sprockets up with a straightedge. Within 1/16 in over a 15 in stretch is close enough."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Hold each shaft on both sides of its sprocket. One hung out past its bearings leans in when the chain pulls."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Make an idler about twice as wide as the chain, or give it flanges."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Join the chain with its own pin and a chain tool where it works hard. A master link comes apart fast for repairs, but its clip can come off."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Point a clip's closed end the way the chain moves."
+                },
+                {
+                    "verdict": "do",
+                    "text": "Keep a spare of each chain, already cut to length, in the pit."
+                }
             ],
             "examples": [
                 {

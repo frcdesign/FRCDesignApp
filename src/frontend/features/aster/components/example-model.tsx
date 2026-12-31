@@ -195,12 +195,12 @@ function ZoomButtons(props: ZoomButtonsProps): ReactNode {
     const { onZoom, onFit } = props;
     const buttons = [
         {
-            label: m.assemblyViewerZoomIn(),
+            label: m.plateReviewZoomIn(),
             icon: PlusIcon,
             onClick: () => onZoom(ZOOM_STEP)
         },
         {
-            label: m.assemblyViewerZoomOut(),
+            label: m.plateReviewZoomOut(),
             icon: MinusIcon,
             onClick: () => onZoom(1 / ZOOM_STEP)
         },

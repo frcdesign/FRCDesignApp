@@ -3,7 +3,7 @@ import {
     ARTICLES,
     articleFor,
     excerptOf,
-    isLesson
+    LESSON_IDS
 } from "./articles.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
@@ -289,7 +289,7 @@ it("has what each article points to, and an article for each check that names on
                           ROOT,
                           "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
                       )
-                    : isLesson(id)
+                    : LESSON_IDS.includes(id)
                       ? join(ROOT, "articles/models", id)
                       : join(ROBOTS, id);
             // A robot's own article can show all of it. Any other picks something out
