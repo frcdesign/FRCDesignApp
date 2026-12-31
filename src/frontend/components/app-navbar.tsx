@@ -12,11 +12,8 @@ import {
 import {
     BooksIcon,
     CaretDownIcon,
-    GearIcon,
     type Icon,
-    MagnifyingGlassIcon,
-    MoonIcon,
-    SunIcon
+    MagnifyingGlassIcon
 } from "@phosphor-icons/react";
 import {
     IconSize,
@@ -41,10 +38,10 @@ import { NewBadge } from "./new-feature";
 import { DotIndicator } from "./dot-indicator";
 import { LibraryStatusBadge } from "./library-status-badge";
 import { MenuSection } from "./app-menu";
-import { openSettingsMenu } from "../features/settings/open-settings-menu";
-import { TeamButton } from "../features/teams/components/team-button";
+import { NavbarMenu } from "./navbar-menu";
+import { useHasRoomForControls } from "./navbar-room";
+import { useSettingsActions } from "./settings-actions";
 import { VendorMenu } from "../features/settings/components/vendor-filters";
-import { useThemeToggle } from "../lib/theme-toggle";
 import { getUiState, updateUiState, useUiState } from "../lib/ui-state";
 import { getLibraryName, useLibraryId } from "../lib/library";
 import { useNeedsSignIn } from "../features/auth/access-level";
@@ -135,12 +132,14 @@ export function AppNavbar(): ReactNode {
         !isMassAnalysis &&
         !isFrcShaper;
     const workspace = useTargetWorkspace();
+    const hasRefresh = isVersionManager && workspace !== undefined;
+    const hasRoomForControls = useHasRoomForControls(hasRefresh);
 
     return (
         <Stack gap={0}>
             <NavbarRow>
                 {/* The picker's own padding already sets it off from the select */}
-                <Group gap={4}>
+                <Group gap={4} miw={0}>
                     <ProgramSelect />
                     <PagePicker />
                 </Group>
@@ -150,7 +149,7 @@ export function AppNavbar(): ReactNode {
                     {isVersionManager && workspace && (
                         <VersionManagerRefreshButton workspace={workspace} />
                     )}
-                    <SettingsControls />
+                    <SettingsControls isFolded={!hasRoomForControls} />
                 </Group>
             </NavbarRow>
             {isLibrary && (
@@ -331,10 +330,20 @@ function PagePicker(): ReactNode {
             <DotIndicator
                 shown={pages.some((page) => page.isNew)}
                 my="auto"
-                className={styles.noShrink}
+                miw={0}
             >
                 <Menu.Target>
                     <Button
+                        maw="100%"
+                        styles={{
+                            label: {
+                                display: "block",
+                                // Trimmed, a "g" is cut off.
+                                textBoxTrim: "none",
+                                height: "auto",
+                                textOverflow: "ellipsis"
+                            }
+                        }}
                         variant="subtle"
                         color={StatusColor.NEUTRAL}
                         px="xs"
@@ -390,13 +399,32 @@ function PagePicker(): ReactNode {
     );
 }
 
-/** The theme toggle, the team and settings, flush: a row of icons, not separate controls. */
-export function SettingsControls(): ReactNode {
+interface SettingsControlsProps {
+    /** Off on the feedback page, which is the form itself. @default true */
+    hasFeedback?: boolean;
+    /** One menu in place of the icons, where they don't fit. @default false */
+    isFolded?: boolean;
+}
+
+/** The theme toggle, the team, feedback and settings, flush: a row of icons, not separate controls. */
+export function SettingsControls(props: SettingsControlsProps): ReactNode {
+    const { hasFeedback, isFolded = false } = props;
+    const actions = useSettingsActions(hasFeedback);
+    if (isFolded) return <NavbarMenu groups={[actions]} />;
     return (
         <Group gap={0}>
-            <ThemeToggle />
-            <TeamButton />
-            <SettingsButton />
+            {actions.map(({ label, icon: ControlIcon, onClick }) => (
+                <ActionIcon
+                    key={label}
+                    title={label}
+                    my="auto"
+                    // Matches the filter button.
+                    size="input-sm"
+                    onClick={onClick}
+                >
+                    <ControlIcon size={IconSize.CONTROL} />
+                </ActionIcon>
+            ))}
         </Group>
     );
 }
@@ -416,33 +444,6 @@ function VersionManagerRefreshButton(
             loading={refresh.isPending}
             onClick={() => refresh.mutate()}
         />
-    );
-}
-
-function ThemeToggle(): ReactNode {
-    const { isDark, label, onClick } = useThemeToggle();
-    return (
-        <ActionIcon title={label} my="auto" size="input-sm" onClick={onClick}>
-            {isDark ? (
-                <SunIcon size={IconSize.CONTROL} />
-            ) : (
-                <MoonIcon size={IconSize.CONTROL} />
-            )}
-        </ActionIcon>
-    );
-}
-
-function SettingsButton() {
-    return (
-        <ActionIcon
-            title={m.navbarSettings()}
-            my="auto"
-            // Matches the filter button.
-            size="input-sm"
-            onClick={() => openSettingsMenu()}
-        >
-            <GearIcon size={IconSize.CONTROL} />
-        </ActionIcon>
     );
 }
 

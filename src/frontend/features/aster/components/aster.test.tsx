@@ -234,6 +234,7 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
         "Share",
         expect.stringMatching(/^(Light|Dark) mode$/),
         "Team",
+        "Leave feedback",
         "Settings"
     ]);
     vi.mocked(window.matchMedia).mockRestore();
