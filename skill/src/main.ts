@@ -58,6 +58,7 @@ import { copyCheck, listChecks } from "./assembly/copy-check.ts";
 import { exportStep } from "./assembly/export-step.ts";
 import type { Units } from "./assembly/file.ts";
 import { fix } from "./assembly/fix.ts";
+import { hang } from "./assembly/hang.ts";
 import { importStep } from "./assembly/import-step.ts";
 import { arcFrom, drawPlate } from "./assembly/plate.ts";
 import { Loader } from "./assembly/load.ts";
@@ -98,6 +99,7 @@ const USAGE = `Usage:
   parts assembly shafts <file> [shaft] [--fill]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
   parts assembly energy-chains <file> [--on PART,PART]
+  parts assembly hang <file> --pose NAME --hook PART.HOOK --on PART.RUNG [--reach PART.HOOK --to PART.RUNG --by PART,PART] [--weight PART.PLACE]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
   parts proven [topic]
@@ -225,6 +227,7 @@ const MEASURING = [
     "plate",
     "drives",
     "sweep",
+    "hang",
     "shafts",
     "joints",
     "gearing",
@@ -571,6 +574,7 @@ export async function command(
             if (action === "shafts" && values.fill) {
                 return fillShaft(loader, resolve(path), only);
             }
+            if (action === "hang") return hang(loader, resolve(path), values);
             if (action === "listen") {
                 const look = lookAt(loader, resolve(path));
                 return listen(
@@ -784,6 +788,10 @@ function parse(argv: readonly string[]) {
                 hold: { type: "string" },
                 size: { type: "string" },
                 head: { type: "string" },
+                hook: { type: "string" },
+                reach: { type: "string" },
+                by: { type: "string" },
+                weight: { type: "string" },
                 fill: { type: "boolean", default: false },
                 type: { type: "string" },
                 detail: { type: "string" },

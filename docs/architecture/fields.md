@@ -21,3 +21,4 @@ Lets a robot be posed against what it scores on or climbs. `fields/<season>/` ho
    field drawings.
 3. `assembly show` that element's file. `boundsMm` is where each of its parts is.
 4. Draw it from boxes, cylinders and plates, with a connector on what a robot hangs from or scores on.
+5. Pose a robot on it with `assembly hang`, which works out where a hook and the robot's weight put it.

@@ -4,79 +4,79 @@
     "units": "in",
     "poses": {
         "Under Mid Rung": {
-            "Floor Mark": 0.0,
-            "Height Mark": 0.0,
+            "Floor Mark": 0,
+            "Height Mark": 0,
             "Robot": 0,
             "Robot/Climber/Left Arm": 0,
-            "Robot/Climber/Left Arm/Tube": -5.23,
+            "Robot/Climber/Left Arm/Tube": -5.210000000000001,
             "Robot/Climber/Right Arm": 0,
-            "Robot/Climber/Right Arm/Tube": -4.39,
+            "Robot/Climber/Right Arm/Tube": -3.2,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
         "Lifted Off Floor": {
-            "Floor Mark": 11.73,
-            "Height Mark": 18.25,
-            "Robot": -16.42,
+            "Floor Mark": 11.185,
+            "Height Mark": 17.756,
+            "Robot": -15.476,
             "Robot/Climber/Left Arm": 0,
-            "Robot/Climber/Left Arm/Tube": -24.5,
+            "Robot/Climber/Left Arm/Tube": -24,
             "Robot/Climber/Right Arm": 0,
-            "Robot/Climber/Right Arm/Tube": -23.66,
+            "Robot/Climber/Right Arm/Tube": -21.995,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
         "Reaching High Rung": {
-            "Floor Mark": 14.08,
-            "Height Mark": 17.52,
-            "Robot": -32.08,
-            "Robot/Climber/Left Arm": 14.06,
+            "Floor Mark": 13.195,
+            "Height Mark": 17.396,
+            "Robot": -31.35,
+            "Robot/Climber/Left Arm": 14.606,
             "Robot/Climber/Left Arm/Tube": -25,
             "Robot/Climber/Right Arm": 0,
-            "Robot/Climber/Right Arm/Tube": -0.92,
+            "Robot/Climber/Right Arm/Tube": -0.012,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
         "On High Rung": {
-            "Floor Mark": -13.21,
-            "Height Mark": 33.68,
-            "Robot": -10.49,
+            "Floor Mark": -13.577,
+            "Height Mark": 32.861,
+            "Robot": -9.784,
             "Robot/Climber/Left Arm": 0,
             "Robot/Climber/Left Arm/Tube": -25,
             "Robot/Climber/Right Arm": 0,
-            "Robot/Climber/Right Arm/Tube": -24,
+            "Robot/Climber/Right Arm/Tube": -22,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
         "Trading Hooks": {
-            "Floor Mark": -11.43,
-            "Height Mark": 32.67,
-            "Robot": -21.83,
-            "Robot/Climber/Left Arm": 5.03,
-            "Robot/Climber/Left Arm/Tube": -24.05,
-            "Robot/Climber/Right Arm": 10,
-            "Robot/Climber/Right Arm/Tube": -24,
+            "Floor Mark": -11.596,
+            "Height Mark": 31.444,
+            "Robot": -24.892,
+            "Robot/Climber/Left Arm": 9.138,
+            "Robot/Climber/Left Arm/Tube": -23.221,
+            "Robot/Climber/Right Arm": 14,
+            "Robot/Climber/Right Arm/Tube": -22,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
         "Reaching Traversal Rung": {
-            "Floor Mark": -9.92,
-            "Height Mark": 32.86,
-            "Robot": -32.08,
-            "Robot/Climber/Left Arm": 14.06,
+            "Floor Mark": -10.806,
+            "Height Mark": 32.736,
+            "Robot": -31.345,
+            "Robot/Climber/Left Arm": 14.601,
             "Robot/Climber/Left Arm/Tube": -25,
             "Robot/Climber/Right Arm": 0,
-            "Robot/Climber/Right Arm/Tube": -0.92,
+            "Robot/Climber/Right Arm/Tube": -0.003,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
         "On Traversal Rung": {
-            "Floor Mark": -37.21,
-            "Height Mark": 49.03,
-            "Robot": -10.49,
+            "Floor Mark": -37.577,
+            "Height Mark": 48.211,
+            "Robot": -9.784,
             "Robot/Climber/Left Arm": 0,
             "Robot/Climber/Left Arm/Tube": -25,
             "Robot/Climber/Right Arm": 0,
-            "Robot/Climber/Right Arm/Tube": -24,
+            "Robot/Climber/Right Arm/Tube": -22,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         }
@@ -116,6 +116,11 @@
             "moves": {
                 "type": "turn",
                 "axis": "y"
+            },
+            "connectors": {
+                "weight": {
+                    "at": [0.3, -0.9, 7.8]
+                }
             }
         }
     }

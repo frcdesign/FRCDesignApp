@@ -198,6 +198,8 @@ export interface Assembly {
     /** What puts each of `parts` where it is, wherever the assembly has moved to. */
     places: Place[];
     positionIn: (pose: string) => Position;
+    /** Each place a part's connector is, as `Part.connector`. */
+    connectorAt: (reference: string) => Held[];
     /** Where each of `assemblies` is in a pose. */
     placedAssemblies: (pose: string) => Frame[];
 }
@@ -445,6 +447,7 @@ export class Loader {
             motion,
             places,
             positionIn,
+            connectorAt: (reference) => heldBy("The robot", "", reference),
             placedAssemblies: (pose) =>
                 assemblies.map(
                     ({ id }) => framesOf(held.get(id)![0], positionIn(pose))[0]

@@ -177,9 +177,9 @@
         },
         "Low Bracket 1": {
             "shape": "box",
-            "size": [17, 0.375, 5],
+            "size": [4.4, 0.375, 5],
             "color": "#c3c8cf",
-            "at": [55.9, 44.32, 43.5],
+            "at": [62.2, 44.32, 43.5],
             "gamePiece": true
         },
         "Traversal Bracket 2": {
@@ -201,9 +201,9 @@
         },
         "Low Bracket 2": {
             "shape": "box",
-            "size": [17, 0.375, 5],
+            "size": [4.4, 0.375, 5],
             "color": "#c3c8cf",
-            "at": [55.9, 51.940000000000005, 43.5],
+            "at": [62.2, 51.940000000000005, 43.5],
             "gamePiece": true
         },
         "Traversal Base 1": {
@@ -246,9 +246,9 @@
         },
         "Low Bracket 3": {
             "shape": "box",
-            "size": [17, 0.375, 5],
+            "size": [4.4, 0.375, 5],
             "color": "#c3c8cf",
-            "at": [55.9, -51.940000000000005, 43.5],
+            "at": [62.2, -51.940000000000005, 43.5],
             "gamePiece": true
         },
         "Traversal Bracket 4": {
@@ -270,9 +270,9 @@
         },
         "Low Bracket 4": {
             "shape": "box",
-            "size": [17, 0.375, 5],
+            "size": [4.4, 0.375, 5],
             "color": "#c3c8cf",
-            "at": [55.9, -44.32, 43.5],
+            "at": [62.2, -44.32, 43.5],
             "gamePiece": true
         },
         "Traversal Base 2": {
