@@ -41,6 +41,7 @@ import { loadSandbox } from "./sandbox.ts";
 import { billOfMaterials, describe as describeAssembly } from "./describe.ts";
 import { findEnergyChains } from "./energy-chain-finder.ts";
 import { exportStep } from "./export-step.ts";
+import { StepFile } from "./step-file.ts";
 import { OWN_MOTORS } from "./motors.ts";
 import { fix } from "./fix.ts";
 import { gearing, gearingIn } from "./gearing.ts";
@@ -8144,13 +8145,62 @@ describe("a STEP file of a whole assembly", () => {
         };
         expect(parts.Plate).toMatchObject({ shape: "box", size: [4, 2, 0.25] });
 
-        const hollow = save(
-            "hollow.step",
-            text.replace("MANIFOLD_SOLID_BREP(", "SHELL_BASED_SURFACE_MODEL(")
+        const drawing = save(
+            "drawing.step",
+            text.replace("MANIFOLD_SOLID_BREP(", "GEOMETRIC_SET(")
         );
-        expect(() => imported(hollow, "hollow")).toThrow("no solid parts");
+        expect(() => imported(drawing, "drawing")).toThrow("no solid parts");
         expect(() => imported(save("no.step", "Hello"), "no")).toThrow(
             "isn't a STEP file"
+        );
+    });
+
+    it("brings in a part drawn as surfaces, as one box for each that's apart", () => {
+        const { file } = exported(saveAs("Skins", { Plate }));
+        const text = readFileSync(file, "utf-8");
+        const step = new StepFile(text);
+        const [solid] = step.roots()[0].children[0].product.solids;
+        // Another of it, 20 in along
+        const copies = step.closure([solid]).map((id) => {
+            const entity = step
+                .entity(id)
+                .replace(/#(\d+)/g, (_, each) => `#${100_000 + Number(each)}`)
+                .replace(
+                    /^(CARTESIAN_POINT\([^(]*\()([^,]*)/,
+                    (_, start: string, x: string) =>
+                        `${start}${(Number(x) + 508).toFixed(6)}`
+                );
+            return `#${100_000 + id}=${entity};`;
+        });
+        const skins = save(
+            "skins.step",
+            text
+                .replace(/^#\d+=\w*SHAPE_REPRESENTATION\(.*$/gm, (line) =>
+                    line.replace(`#${solid})`, `#${solid},#${100_000 + solid})`)
+                )
+                .replace(/ENDSEC;\s*END-ISO/, `${copies.join("\n")}\n$&`)
+                .replaceAll(
+                    "MANIFOLD_SOLID_BREP(",
+                    "SHELL_BASED_SURFACE_MODEL("
+                )
+        );
+        const back = imported(skins, "skins");
+        expect(back).toMatchObject({
+            parts: 2,
+            asBoxes: ["Plate"],
+            leftOut: []
+        });
+        const { parts } = JSON.parse(readFileSync(back.file, "utf-8")) as {
+            parts: Record<string, { size: number[]; at?: number[] }>;
+        };
+        const [one, other] = [parts.Plate, parts["Plate 2"]];
+        expect([one.size, other.size]).toEqual([
+            [4, 2, 0.25],
+            [4, 2, 0.25]
+        ]);
+        expect(Math.abs((other.at?.[0] ?? 0) - (one.at?.[0] ?? 0))).toBeCloseTo(
+            20,
+            3
         );
     });
 
