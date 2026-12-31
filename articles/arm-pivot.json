@@ -38,7 +38,14 @@
                     "method": {
                         "robot": "citrus-2023",
                         "id": "arm-driven-at-both-sides-on"
-                    }
+                    },
+                    "around": [
+                        "Base/Cross Shaft",
+                        "Base/Left Output Shaft",
+                        "Base/Right Output Shaft",
+                        "Left Arm Chain",
+                        "Right Arm Chain"
+                    ]
                 },
                 {
                     "title": "FRC 2910, 2025: motors low on the frame",
@@ -158,7 +165,8 @@
                             "Arm/Pivot Bearing 2",
                             "Arm/54t Sprocket"
                         ]
-                    }
+                    },
+                    "around": ["Carriage"]
                 }
             ]
         },
@@ -263,7 +271,11 @@
                     "method": {
                         "robot": "citrus-2023",
                         "id": "arm-chain-with-no-tensioner-spaced"
-                    }
+                    },
+                    "around": [
+                        "Base/Left Output Shaft",
+                        "Base/Right Output Shaft"
+                    ]
                 },
                 {
                     "title": "FRC 1678, 2023: two bearings as an idler",
@@ -312,7 +324,8 @@
                             "Carriage/Chain Cam",
                             "Carriage/Chain Idler"
                         ]
-                    }
+                    },
+                    "around": ["Carriage", "Arm/54t Sprocket"]
                 }
             ]
         },
@@ -345,7 +358,12 @@
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
                         "parts": ["Homing Button"]
-                    }
+                    },
+                    "around": [
+                        "Button Mount",
+                        "Brake Switch 1",
+                        "Brake Switch 2"
+                    ]
                 },
                 {
                     "title": "FRC 1778, 2025: an encoder geared down",
@@ -359,7 +377,13 @@
                             "Carriage/24t Encoder Pulley",
                             "Carriage/Encoder Belt"
                         ]
-                    }
+                    },
+                    "around": [
+                        "Carriage/Pivot Tube",
+                        "Carriage/Encoder Pulley Shaft",
+                        "Carriage/Encoder Gear Shaft",
+                        "Carriage/Encoder Gear Shaft 2"
+                    ]
                 }
             ]
         }

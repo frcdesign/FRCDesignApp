@@ -54,6 +54,7 @@ import {
     isSameGeometry
 } from "../tagged-geometry";
 import { DetailPicker } from "../detail";
+import { focusOnExample } from "../example-focus";
 import { focusOn, playFocus } from "../focus";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
@@ -1792,6 +1793,36 @@ describe("a view of some of it", () => {
         expect(screen.getByText("Lift")).toBeDefined();
         fireEvent.click(screen.getByText("Stage"));
         expect(screen.getByText("10.00 in")).toBeDefined();
+    });
+
+    it("is an article's example with only what its parts hold, and what's behind them", () => {
+        const scene = { ...rigged, poses: ["start"] } as AssemblyScene;
+        const example = { parts: ["Pulley"], held: ["Cord"] };
+        const { shown, around } = focusOnExample(
+            scene,
+            { ...example, around: ["Plate"] },
+            String
+        );
+        expect([...shown.hidden]).toEqual(["Winch", "Loose"]);
+        expect([...shown.tints!.keys()]).toEqual(["Pulley"]);
+        // What's behind them can be far larger
+        expect([...around]).toEqual(["Pulley", "Cord"]);
+        const whole = focusOnExample(scene, { parts: ["Pulley"] }, String);
+        expect(whole.shown.hidden.size).toBe(0);
+    });
+
+    it("is an example that holds still, or plays only what it names", () => {
+        const scene = { ...rigged, poses: ["start"] } as AssemblyScene;
+        const playing = (moves?: string) =>
+            focusOnExample(scene, { parts: ["Pulley"], moves }, String).shown
+                .playing;
+        expect(playing()).toBeUndefined();
+        const [{ id }] = scene.motion!.movers;
+        const amounts = playing(id)!.stops.map((stop) => Object.keys(stop));
+        expect(new Set(amounts.flat())).toEqual(new Set([id]));
+        const view = { view: "rigging" as const };
+        const rigging = focusOnExample(scene, view, String).shown;
+        expect(rigging.playing).toBeUndefined();
     });
 
     it("shows only the mechanism, with what stays still faint", () => {

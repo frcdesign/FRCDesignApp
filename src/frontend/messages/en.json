@@ -2144,6 +2144,8 @@
     "asterArticleRemove": "Delete",
     "asterArticleRemoveComment": "Delete this.",
     "asterArticleRemoveAsked": "Added a comment to delete it",
+    "asterArticleViewOnRobot": "View on robot",
+    "asterArticleHide": "Hide {name}",
     "asterArticleAbout": "On {section}",
     "asterArticleChangeFailed": "Failed to load the change",
     "asterArticleUndoFailed": "Failed to undo the change",
