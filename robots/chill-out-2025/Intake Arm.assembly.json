@@ -549,23 +549,27 @@
       ]
     },
     "Standoff": {
-      "step": "step/ROUND Spacer 1.25 in.step",
-      "color": "#3b61b4",
-      "at": [
-        0,
-        8.11761,
-        -13.14431
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            12.375,
+            -8.45728,
+            5.352341
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.758975727,
+            -0.651118918
+        ]
     },
     "Spline Insert": {
       "part": "shaftHardware/printInsert",
@@ -1156,23 +1160,27 @@
       ]
     },
     "Standoff 3": {
-      "step": "step/ROUND Spacer 1.25 in 2.step",
-      "color": "#3b61b4",
-      "at": [
-        11.89026,
-        -20.56498,
-        17.4912
-      ],
-      "zAxis": [
-        0,
-        -0.45128291,
-        -0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            9.390242,
+            -6.221898,
+            3.386668
+        ],
+        "zAxis": [
+            0,
+            0.346464556,
+            -0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            -0.001028582,
+            -0.000379897
+        ]
     },
     "Hex Spacer 3": {
       "part": "shaftSpacers/spacer",
@@ -1219,23 +1227,27 @@
       ]
     },
     "Standoff 4": {
-      "step": "step/ROUND Spacer 1.25 in.step",
-      "color": "#3b61b4",
-      "at": [
-        0,
-        9.84976,
-        -13.04564
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            12.375,
+            -6.72513,
+            5.451011
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.758975727,
+            -0.651118918
+        ]
     },
     "Left 20t Roller Pulley 2": {
       "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
@@ -2065,42 +2077,50 @@
       ]
     },
     "Standoff 5": {
-      "step": "step/ROUND Spacer 1.25 in 2.step",
-      "color": "#3b61b4",
-      "at": [
-        2.5,
-        9.84428,
-        -11.41399
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            -0.000018,
+            -4.498802,
+            2.690542
+        ],
+        "zAxis": [
+            0,
+            -0.346464556,
+            0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            0.001028582,
+            0.000379897
+        ]
     },
     "Standoff 6": {
-      "step": "step/ROUND Spacer 1.25 in.step",
-      "color": "#3b61b4",
-      "at": [
-        0,
-        8.55479,
-        -11.89025
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            12.375,
+            -8.0201,
+            6.606401
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.758975727,
+            -0.651118918
+        ]
     },
     "Right 20t Roller Pulley 5": {
       "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
@@ -2171,23 +2191,27 @@
       ]
     },
     "Standoff 7": {
-      "step": "step/ROUND Spacer 1.25 in 2.step",
-      "color": "#3b61b4",
-      "at": [
-        0,
-        8.55479,
-        -11.89025
-      ],
-      "zAxis": [
-        0,
-        0.45128291,
-        0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            -2.500018,
+            -5.788292,
+            2.214282
+        ],
+        "zAxis": [
+            0,
+            -0.346464556,
+            0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            0.001028582,
+            0.000379897
+        ]
     },
     "Shaft Bearing 16": {
       "part": "bearings/bearing",
@@ -3313,23 +3337,27 @@
       ]
     },
     "Standoff 10": {
-      "step": "step/ROUND Spacer 1.25 in 2.step",
-      "color": "#3b61b4",
-      "at": [
-        -6.89026,
-        -20.56498,
-        17.4912
-      ],
-      "zAxis": [
-        0,
-        -0.45128291,
-        -0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            -9.390278,
+            -6.221898,
+            3.386668
+        ],
+        "zAxis": [
+            0,
+            0.346464556,
+            -0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            -0.001028582,
+            -0.000379897
+        ]
     },
     "Lower Right Bearing Retainer": {
       "part": "bearingHats/bearingHat",
@@ -3676,23 +3704,27 @@
       ]
     },
     "Standoff 11": {
-      "step": "step/ROUND Spacer 1.25 in 2.step",
-      "color": "#3b61b4",
-      "at": [
-        5,
-        -20.56498,
-        17.4912
-      ],
-      "zAxis": [
-        0,
-        -0.45128291,
-        -0.89238094
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            2.499982,
+            -6.221898,
+            3.386668
+        ],
+        "zAxis": [
+            0,
+            0.346464556,
+            -0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            -0.001028582,
+            -0.000379897
+        ]
     },
     "Left 2in Flex Wheel 18": {
       "part": "wheels/wheel",
@@ -4217,7 +4249,12 @@
         0,
         0.93806306,
         0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Jam Nut 2": {
       "part": "fasteners/nut",
@@ -4745,7 +4782,11 @@
         0,
         0.84643511,
         0.53249188
-      ]
+    ],
+    "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+    }
     },
     "Socket Screw 24": {
       "part": "fasteners/screw",
@@ -5204,7 +5245,12 @@
         0,
         -0.93806306,
         -0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Socket Screw 38": {
       "part": "fasteners/screw",
@@ -5462,7 +5508,12 @@
         0,
         0.93806306,
         0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Socket Screw 44": {
       "part": "fasteners/screw",
@@ -5506,7 +5557,11 @@
         0,
         0.84643511,
         0.53249188
-      ]
+    ],
+    "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+    }
     },
     "Jam Nut 11": {
       "part": "fasteners/nut",
@@ -5639,7 +5694,12 @@
         0,
         0.93806306,
         0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Socket Screw 45": {
       "part": "fasteners/screw",
@@ -5683,7 +5743,12 @@
         0,
         0.93806306,
         0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Jam Nut 14": {
       "part": "fasteners/nut",
@@ -5822,7 +5887,12 @@
         0,
         -0.93806306,
         -0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Nut Strip 9": {
       "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
@@ -5841,7 +5911,12 @@
         0,
         0.93806306,
         0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Shaft End Screw 9": {
       "part": "hardware/shaftEndScrew",
@@ -5882,7 +5957,12 @@
         0,
         0.93806306,
         0.34646456
-      ]
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
     },
     "Button Screw 8": {
       "part": "fasteners/screw",
