@@ -587,6 +587,7 @@ describe("the library's parts in Onshape", () => {
     ];
     let folder: string;
     let isAllowed: boolean;
+    let failing: number;
     let sent: [string, unknown][];
 
     beforeEach(() => {
@@ -594,6 +595,7 @@ describe("the library's parts in Onshape", () => {
         vi.stubEnv("FRCDESIGN_CONFIG_DIR", join(folder, "config"));
         vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true });
         isAllowed = true;
+        failing = 0;
         sent = [];
         let looks = 0;
         const answer = (path: string): Response => {
@@ -619,9 +621,13 @@ describe("the library's parts in Onshape", () => {
             if (!isAllowed) {
                 return Response.json({ message: "No" }, { status: 401 });
             }
+            const isStart = !path.includes("/tr");
+            if (!isStart && failing-- > 0) {
+                return Response.json({ message: "Oops" }, { status: 500 });
+            }
             if (path.endsWith("/file")) return new Response("ISO-10303-21;");
             return Response.json(
-                path.includes("/insertable/")
+                isStart
                     ? { translationId: "tr" }
                     : { state: looks++ ? "done" : "active" }
             );
@@ -701,6 +707,28 @@ describe("the library's parts in Onshape", () => {
         expect(again).toMatchObject({ files: first.files, onshapeCalls: 0 });
         expect(sent).toHaveLength(4);
         await expect(run("download", "screw")).rejects.toThrow("find and get");
+    });
+
+    it("exports an assembly from its link, through a failed look", async () => {
+        const id = "0123456789abcdef01234567";
+        const link = `https://team.onshape.com/documents/${id}/w/${id}/e/${id}?renderMode=0`;
+        failing = 1;
+        const { files } = await run("export", link);
+        expect(readFileSync(files.step, "utf8")).toBe("ISO-10303-21;");
+        expect(sent[0]).toEqual([
+            "agent/assembly-export",
+            {
+                documentId: id,
+                instanceType: "w",
+                instanceId: id,
+                elementId: id
+            }
+        ]);
+        failing = 100;
+        await expect(run("export", link)).rejects.toThrow("Oops");
+        await expect(
+            run("export", `https://cad.onshape.com/documents/${id}`)
+        ).rejects.toThrow("Give the link to an assembly's tab");
     });
 
     it("says how a person allows it", async () => {
