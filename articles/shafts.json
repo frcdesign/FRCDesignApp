@@ -7,7 +7,7 @@
             "id": "choosing",
             "title": "Hex, HXL or MAXSpline",
             "text": [
-                "Start with 1/2 in hex. Nearly every gear, sprocket, pulley and wheel comes with that bore, and the bearings are small. Where a shaft is long, or bends or winds up, first see if the shaft can be shorter or the bearings closer to the load. Then go bigger.",
+                "Start with 1/2 in hex. Nearly every gear, sprocket, pulley and wheel comes with that bore, and the bearings are small. Where a shaft is long, or bends or twists, first see if the shaft can be shorter or the bearings closer to the load. Then go bigger.",
                 "How wide a shaft is matters far more than how much metal is in it. HXL is a hollow tube that weighs about the same as solid 1/2 in hex, and is about 9 times as stiff. Pick one large shape for the whole robot, so that hubs, bearings and spares fit everywhere."
             ],
             "ways": [
@@ -24,23 +24,37 @@
                                 "file": "Climber.assembly.json",
                                 "parts": [
                                     "Left Drive Shaft",
-                                    "Right Drive Shaft"
+                                    "Right Drive Shaft",
+                                    "Left 30t Gear",
+                                    "Right 30t Gear"
                                 ]
                             },
                             "around": [
-                                "Left 30t Gear",
-                                "Right 30t Gear",
                                 "Left Shaft Collar",
                                 "Right Shaft Collar"
                             ],
-                            "faint": ["Left Side Plate", "Right Side Plate"]
+                            "faint": ["Left Side Plate", "Right Side Plate"],
+                            "labels": [
+                                {
+                                    "name": "Drive shafts",
+                                    "names": ["shaft"],
+                                    "parts": [
+                                        "Left Drive Shaft",
+                                        "Right Drive Shaft"
+                                    ]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": ["Left 30t Gear", "Right 30t Gear"]
+                                }
+                            ]
                         }
                     ]
                 },
                 {
                     "title": "1/2 in hex",
                     "goodFor": "Gearboxes and short shafts, as the most parts fit",
-                    "costs": "Bends and winds up over a long span. Stays bent after a hard hit",
+                    "costs": "Bends and twists over a long span. Stays bent after a hard hit",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: 1/2 in hex between two gearboxes",
@@ -48,17 +62,33 @@
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",
-                                "parts": ["Base/Cross Shaft"]
+                                "parts": [
+                                    "Base/Cross Shaft",
+                                    "Base/Left 30t Gear",
+                                    "Base/Right 30t Gear"
+                                ]
                             },
                             "around": [
-                                "Base/Left 30t Gear",
-                                "Base/Right 30t Gear",
                                 "Base/Left 64t Gear",
                                 "Base/Right 64t Gear",
                                 "Base/Left Output Screw",
                                 "Base/Right Output Screw",
                                 "Base/Left Inner Gearbox Plate",
                                 "Base/Right Inner Gearbox Plate"
+                            ],
+                            "labels": [
+                                {
+                                    "name": "Cross shaft",
+                                    "names": ["shaft"],
+                                    "parts": ["Base/Cross Shaft"]
+                                },
+                                {
+                                    "name": "Gears",
+                                    "parts": [
+                                        "Base/Left 30t Gear",
+                                        "Base/Right 30t Gear"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -74,18 +104,35 @@
                             "model": {
                                 "robot": "pivot-lessons",
                                 "file": "HXL Pivot.assembly.json",
-                                "parts": ["Shaft"]
+                                "parts": [
+                                    "Shaft",
+                                    "Left Motion Block",
+                                    "Right Motion Block"
+                                ]
                             },
                             "around": [
                                 "Left Upright",
                                 "Right Upright",
                                 "Base Rail",
-                                "Left Motion Block",
-                                "Right Motion Block",
                                 "Left Collar",
                                 "Right Collar"
                             ],
-                            "faint": ["Arm"]
+                            "faint": ["Arm"],
+                            "labels": [
+                                {
+                                    "name": "HXL tube",
+                                    "names": ["tube"],
+                                    "parts": ["Shaft"]
+                                },
+                                {
+                                    "name": "Motion blocks",
+                                    "names": ["block"],
+                                    "parts": [
+                                        "Left Motion Block",
+                                        "Right Motion Block"
+                                    ]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -100,16 +147,25 @@
                             "model": {
                                 "robot": "pivot-lessons",
                                 "file": "MAXSpline Pivot.assembly.json",
-                                "parts": ["Shaft"]
+                                "parts": ["Shaft", "Left Clamp", "Right Clamp"]
                             },
                             "around": [
                                 "Left Upright",
                                 "Right Upright",
-                                "Base Rail",
-                                "Left Clamp",
-                                "Right Clamp"
+                                "Base Rail"
                             ],
-                            "faint": ["Arm"]
+                            "faint": ["Arm"],
+                            "labels": [
+                                {
+                                    "name": "MAXSpline tube",
+                                    "names": ["tube"],
+                                    "parts": ["Shaft"]
+                                },
+                                {
+                                    "name": "Clamps",
+                                    "parts": ["Left Clamp", "Right Clamp"]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -159,20 +215,41 @@
                             "model": {
                                 "robot": "citrus-2022",
                                 "file": "Shooter.assembly.json",
-                                "parts": ["Flywheel Shaft"]
+                                "parts": [
+                                    "Flywheel Shaft",
+                                    "Thunderhex Bearing 7",
+                                    "Thunderhex Bearing 8",
+                                    "Thunderhex Bearing 9",
+                                    "Thunderhex Bearing 10",
+                                    "24t Pulley"
+                                ]
                             },
                             "around": [
-                                "Thunderhex Bearing 7",
-                                "Thunderhex Bearing 8",
-                                "Thunderhex Bearing 9",
-                                "Thunderhex Bearing 10",
                                 "Left Flywheel",
                                 "Right Flywheel",
-                                "24t Pulley",
                                 "Hood/Left Side Plate",
                                 "Hood/Right Side Plate"
                             ],
-                            "faint": ["Left Side Plate", "Right Side Plate"]
+                            "faint": ["Left Side Plate", "Right Side Plate"],
+                            "labels": [
+                                {
+                                    "name": "Shaft",
+                                    "parts": ["Flywheel Shaft"]
+                                },
+                                {
+                                    "name": "Bearings",
+                                    "parts": [
+                                        "Thunderhex Bearing 7",
+                                        "Thunderhex Bearing 8",
+                                        "Thunderhex Bearing 9",
+                                        "Thunderhex Bearing 10"
+                                    ]
+                                },
+                                {
+                                    "name": "Pulley",
+                                    "parts": ["24t Pulley"]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -187,16 +264,29 @@
                             "model": {
                                 "robot": "shaft-lessons",
                                 "file": "Bushed Hinge.assembly.json",
-                                "parts": ["Shaft", "Pivot Screws"]
+                                "parts": ["Shaft", "Pivot Screws", "Bushings"]
                             },
                             "around": [
                                 "Back Plate",
                                 "Standoffs",
-                                "Bushings",
                                 "Arm Standoff",
                                 "Arm Screws"
                             ],
-                            "faint": ["Front Plate", "Front Arm", "Back Arm"]
+                            "faint": ["Front Plate", "Front Arm", "Back Arm"],
+                            "labels": [
+                                {
+                                    "name": "Shaft",
+                                    "parts": ["Shaft"]
+                                },
+                                {
+                                    "name": "Screws",
+                                    "parts": ["Pivot Screws"]
+                                },
+                                {
+                                    "name": "Bushings",
+                                    "parts": ["Bushings"]
+                                }
+                            ]
                         }
                     ]
                 }
@@ -218,7 +308,21 @@
                         "file": "Short Overhang.assembly.json",
                         "parts": ["Sprocket", "Shaft", "Bearings"]
                     },
-                    "around": ["Back Plate", "Front Plate", "Standoffs"]
+                    "around": ["Back Plate", "Front Plate", "Standoffs"],
+                    "labels": [
+                        {
+                            "name": "Sprocket",
+                            "parts": ["Sprocket"]
+                        },
+                        {
+                            "name": "Shaft",
+                            "parts": ["Shaft"]
+                        },
+                        {
+                            "name": "Bearings",
+                            "parts": ["Bearings"]
+                        }
+                    ]
                 },
                 {
                     "title": "Far past the bearings",
@@ -229,7 +333,21 @@
                         "file": "Long Overhang.assembly.json",
                         "parts": ["Sprocket", "Shaft", "Bearings"]
                     },
-                    "around": ["Back Plate", "Front Plate", "Standoffs"]
+                    "around": ["Back Plate", "Front Plate", "Standoffs"],
+                    "labels": [
+                        {
+                            "name": "Sprocket",
+                            "parts": ["Sprocket"]
+                        },
+                        {
+                            "name": "Shaft",
+                            "parts": ["Shaft"]
+                        },
+                        {
+                            "name": "Bearings",
+                            "parts": ["Bearings"]
+                        }
+                    ]
                 },
                 {
                     "title": "An idler held at both ends",
@@ -245,6 +363,16 @@
                         "Front Plate",
                         "Back Spacer",
                         "Front Spacer"
+                    ],
+                    "labels": [
+                        {
+                            "name": "Idler",
+                            "parts": ["Idler"]
+                        },
+                        {
+                            "name": "Screw",
+                            "parts": ["Screw", "Nut"]
+                        }
                     ]
                 },
                 {
@@ -256,7 +384,17 @@
                         "file": "Idler Hung.assembly.json",
                         "parts": ["Screw", "Nut", "Idler"]
                     },
-                    "around": ["Back Plate", "Back Spacer"]
+                    "around": ["Back Plate", "Back Spacer"],
+                    "labels": [
+                        {
+                            "name": "Idler",
+                            "parts": ["Idler"]
+                        },
+                        {
+                            "name": "Screw",
+                            "parts": ["Screw", "Nut"]
+                        }
+                    ]
                 }
             ]
         },
@@ -270,7 +408,7 @@
             "ways": [
                 {
                     "title": "Ball bearing",
-                    "goodFor": "Anything that keeps turning: gearboxes, rollers and flywheels",
+                    "goodFor": "Anything that keeps turning, such as gearboxes, rollers and flywheels",
                     "costs": "Bigger and heavier. Hits and dirt can ruin the bearing",
                     "examples": [
                         {
@@ -301,7 +439,25 @@
                                 "Hood/Left Side Plate",
                                 "Hood/Right Side Plate"
                             ],
-                            "faint": ["Left Side Plate", "Right Side Plate"]
+                            "faint": ["Left Side Plate", "Right Side Plate"],
+                            "labels": [
+                                {
+                                    "name": "Shooter's bearings",
+                                    "names": ["inner bearing"],
+                                    "parts": [
+                                        "Thunderhex Bearing 8",
+                                        "Thunderhex Bearing 9"
+                                    ]
+                                },
+                                {
+                                    "name": "Hood's bearings",
+                                    "names": ["outer one"],
+                                    "parts": [
+                                        "Thunderhex Bearing 7",
+                                        "Thunderhex Bearing 10"
+                                    ]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -319,12 +475,12 @@
                                 "file": "Arm.assembly.json",
                                 "parts": [
                                     "Base/Pivot Bushing",
-                                    "Base/Pivot Bushing 2"
+                                    "Base/Pivot Bushing 2",
+                                    "Base/Left Front Pivot Block Screw",
+                                    "Base/Left Back Pivot Block Screw"
                                 ]
                             },
                             "around": [
-                                "Base/Left Front Pivot Block Screw",
-                                "Base/Left Back Pivot Block Screw",
                                 "Base/Left Pivot Axle Screw",
                                 "Base/Left Pivot Washer"
                             ],
@@ -332,11 +488,28 @@
                                 "Base/Left Pivot Block",
                                 "Outer Stage/Left Pivot Axle"
                             ],
-                            "from": [-1, -0.6, 0.4]
+                            "from": [-1, -0.6, 0.4],
+                            "labels": [
+                                {
+                                    "name": "Bushings",
+                                    "parts": [
+                                        "Base/Pivot Bushing",
+                                        "Base/Pivot Bushing 2"
+                                    ]
+                                },
+                                {
+                                    "name": "Block screws",
+                                    "names": ["long screw"],
+                                    "parts": [
+                                        "Base/Left Front Pivot Block Screw",
+                                        "Base/Left Back Pivot Block Screw"
+                                    ]
+                                }
+                            ]
                         },
                         {
                             "title": "FRC 1778, 2025: bronze in the middle of a roller",
-                            "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. They worked, but this isn't recommended: the roller turns fast, and a sliding bushing heats up. Use ball bearings here.",
+                            "text": "The upper intake roller has ball bearings near its ends, and two bronze bushings that steady its middle. They worked, but this isn't recommended, because the roller turns fast and a sliding bushing heats up. Use ball bearings here.",
                             "verdict": "dont",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -361,7 +534,7 @@
                     "examples": [
                         {
                             "title": "A light hinge on nylon",
-                            "text": "The shaft stays still, with a screw in each end, and the arm turns around it on two nylon bushings. Their flanges keep the arm from rubbing on the plates. Hide the front plate to see one.",
+                            "text": "The shaft stays still, with a screw in each end, and the arm turns around it on two nylon bushings. Their flanges keep the arm from rubbing on the plates.",
                             "model": {
                                 "robot": "shaft-lessons",
                                 "file": "Bushed Hinge.assembly.json",
@@ -374,12 +547,10 @@
                                 "Arm Standoff",
                                 "Arm Screws",
                                 "Back Plate",
-                                "Standoffs"
+                                "Standoffs",
+                                "Pivot Screws"
                             ],
-                            "held": {
-                                "name": "front plate",
-                                "parts": ["Front Plate", "Pivot Screws"]
-                            }
+                            "faint": ["Front Plate"]
                         }
                     ]
                 }
@@ -395,7 +566,7 @@
                 {
                     "title": "A press fit",
                     "goodFor": "Stiff metal plates, where nothing pushes the bearing sideways. No extra parts",
-                    "costs": "The hole has to be accurate: see [Holes for bearings](/aster/articles/fits#bearings). Lets go if the plate bends or the hole wears",
+                    "costs": "The hole has to be accurate, as in [Holes for bearings](/aster/articles/fits#bearings). Lets go if the plate bends or the hole wears",
                     "examples": [
                         {
                             "title": "Only a tight hole",
@@ -438,7 +609,18 @@
                                 "Right Clip",
                                 "Right Screws"
                             ],
-                            "faint": ["Right Plate"]
+                            "faint": ["Right Plate"],
+                            "labels": [
+                                {
+                                    "name": "Bearings",
+                                    "names": ["flange"],
+                                    "parts": ["Left Bearing", "Right Bearing"]
+                                },
+                                {
+                                    "name": "Spacers",
+                                    "parts": ["Left Spacer", "Right Spacer"]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -456,7 +638,22 @@
                                 "file": "Held Bearing.assembly.json",
                                 "parts": ["Screws", "Lock Nuts", "Bearing"]
                             },
-                            "around": ["Plate", "Shaft"]
+                            "around": ["Plate", "Shaft"],
+                            "labels": [
+                                {
+                                    "name": "Bearing",
+                                    "parts": ["Bearing"]
+                                },
+                                {
+                                    "name": "Screws",
+                                    "names": ["head"],
+                                    "parts": ["Screws"]
+                                },
+                                {
+                                    "name": "Lock nuts",
+                                    "parts": ["Lock Nuts"]
+                                }
+                            ]
                         },
                         {
                             "title": "Screws too far away",
@@ -467,7 +664,22 @@
                                 "file": "Missed Bearing.assembly.json",
                                 "parts": ["Screws", "Lock Nuts", "Bearing"]
                             },
-                            "around": ["Plate", "Shaft"]
+                            "around": ["Plate", "Shaft"],
+                            "labels": [
+                                {
+                                    "name": "Bearing",
+                                    "parts": ["Bearing"]
+                                },
+                                {
+                                    "name": "Screws",
+                                    "names": ["head"],
+                                    "parts": ["Screws"]
+                                },
+                                {
+                                    "name": "Lock nuts",
+                                    "parts": ["Lock Nuts"]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -504,6 +716,37 @@
                                 "Lower Roller Shaft",
                                 "Shaft Bearing 18",
                                 "Shaft Bearing 8"
+                            ],
+                            "labels": [
+                                {
+                                    "name": "Retention plates",
+                                    "names": ["bought plate"],
+                                    "parts": [
+                                        "Upper Right Bearing Retainer",
+                                        "Lower Right Bearing Retainer"
+                                    ]
+                                },
+                                {
+                                    "name": "Plate screws",
+                                    "names": ["plates' own screw"],
+                                    "parts": [
+                                        "Upper Right Retainer Screw 1",
+                                        "Upper Right Retainer Screw 2",
+                                        "Upper Right Retainer Nut 1",
+                                        "Upper Right Retainer Nut 2",
+                                        "Lower Right Retainer Screw 1",
+                                        "Lower Right Retainer Screw 2",
+                                        "Lower Right Retainer Nut 1",
+                                        "Lower Right Retainer Nut 2"
+                                    ]
+                                },
+                                {
+                                    "name": "Shaft screws",
+                                    "parts": [
+                                        "Shaft End Screw 7",
+                                        "Shaft End Screw 10"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -555,6 +798,26 @@
                                 "Front Right 3in Compliant Wheel",
                                 "Back Left 3in Compliant Wheel",
                                 "Back Right 3in Compliant Wheel"
+                            ],
+                            "labels": [
+                                {
+                                    "name": "Shafts",
+                                    "names": ["hex shaft"],
+                                    "parts": [
+                                        "Front Roller Shaft",
+                                        "Back Roller Shaft"
+                                    ]
+                                },
+                                {
+                                    "name": "End screws",
+                                    "names": ["flanged screw"],
+                                    "parts": [
+                                        "Shaft End Screw",
+                                        "Shaft End Screw 3",
+                                        "Shaft End Screw 4",
+                                        "Shaft End Screw 5"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -585,12 +848,24 @@
                                 "Gear",
                                 "Left Plate",
                                 "Standoffs",
-                                "Left Screws"
+                                "Left Screws",
+                                "Right Screws"
                             ],
-                            "held": {
-                                "name": "front plate",
-                                "parts": ["Right Plate", "Right Screws"]
-                            }
+                            "labels": [
+                                {
+                                    "name": "Clips",
+                                    "parts": ["Left Clip", "Right Clip"]
+                                },
+                                {
+                                    "name": "Spacers",
+                                    "parts": ["Left Spacer", "Right Spacer"]
+                                },
+                                {
+                                    "name": "Shaft",
+                                    "parts": ["Shaft"]
+                                }
+                            ],
+                            "faint": ["Right Plate"]
                         }
                     ]
                 },
@@ -617,6 +892,22 @@
                                 "Right 30t Gear",
                                 "Left Side Plate",
                                 "Right Side Plate"
+                            ],
+                            "labels": [
+                                {
+                                    "name": "Collars",
+                                    "parts": [
+                                        "Left Shaft Collar",
+                                        "Right Shaft Collar"
+                                    ]
+                                },
+                                {
+                                    "name": "Drive shafts",
+                                    "parts": [
+                                        "Left Drive Shaft",
+                                        "Right Drive Shaft"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -632,13 +923,16 @@
                             "model": {
                                 "robot": "shaft-lessons",
                                 "file": "Clamped Plate.assembly.json",
-                                "parts": ["Inner Collar", "Outer Collar"]
+                                "parts": [
+                                    "Inner Collar",
+                                    "Outer Collar",
+                                    "Left Bearing",
+                                    "Inner Spacer",
+                                    "Outer Spacer"
+                                ]
                             },
                             "around": [
                                 "Shaft",
-                                "Inner Spacer",
-                                "Outer Spacer",
-                                "Left Bearing",
                                 "Right Bearing",
                                 "Left Bearing Screws",
                                 "Left Bearing Nuts",
@@ -647,7 +941,22 @@
                                 "Standoff Screws"
                             ],
                             "faint": ["Left Plate"],
-                            "from": [-1, -1, 0.7]
+                            "from": [-1, -1, 0.7],
+                            "labels": [
+                                {
+                                    "name": "Collars",
+                                    "parts": ["Inner Collar", "Outer Collar"]
+                                },
+                                {
+                                    "name": "Bearing",
+                                    "names": ["left bearing"],
+                                    "parts": ["Left Bearing"]
+                                },
+                                {
+                                    "name": "Spacers",
+                                    "parts": ["Inner Spacer", "Outer Spacer"]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -702,19 +1011,45 @@
                                 "file": "Intake Arm.assembly.json",
                                 "parts": [
                                     "Upper Roller Shaft",
-                                    "Lower Roller Shaft"
+                                    "Lower Roller Shaft",
+                                    "Shaft Bearing 18",
+                                    "Shaft Bearing 8",
+                                    "Shaft Bearing 20",
+                                    "Shaft Bearing 14",
+                                    "Shaft End Screw 7",
+                                    "Shaft End Screw 10"
                                 ]
                             },
                             "around": [
                                 "Right Side Plate",
                                 "Upper Right Bearing Retainer",
-                                "Lower Right Bearing Retainer",
-                                "Shaft End Screw 7",
-                                "Shaft End Screw 10",
-                                "Shaft Bearing 18",
-                                "Shaft Bearing 8",
-                                "Shaft Bearing 20",
-                                "Shaft Bearing 14"
+                                "Lower Right Bearing Retainer"
+                            ],
+                            "labels": [
+                                {
+                                    "name": "Hex shafts",
+                                    "parts": [
+                                        "Upper Roller Shaft",
+                                        "Lower Roller Shaft"
+                                    ]
+                                },
+                                {
+                                    "name": "Bearings",
+                                    "parts": [
+                                        "Shaft Bearing 18",
+                                        "Shaft Bearing 8",
+                                        "Shaft Bearing 20",
+                                        "Shaft Bearing 14"
+                                    ]
+                                },
+                                {
+                                    "name": "End screws",
+                                    "names": ["screw"],
+                                    "parts": [
+                                        "Shaft End Screw 7",
+                                        "Shaft End Screw 10"
+                                    ]
+                                }
                             ]
                         }
                     ]
@@ -731,7 +1066,7 @@
                     "examples": [
                         {
                             "title": "Everything trapped on a stub",
-                            "text": "WCP's stub shafts and hubs, in a polycarbonate HXL tube. Hide the tube and hubs to see a stub: a wide head with a nut inside, a ring by the plate, and one long screw through everything. The hub's two bearings are trapped between the head and the ring. Bars hold the plates together.",
+                            "text": "WCP's stub shafts and hubs, in a polycarbonate HXL tube. Hide the tube and hubs to see the stub shafts. Each has a wide head with a nut inside, a ring by the plate, and one long screw through everything. The hub's two bearings are trapped between the head and the ring. Bars hold the plates together.",
                             "verdict": "do",
                             "model": {
                                 "robot": "shaft-lessons",
@@ -761,6 +1096,26 @@
                                     "title": "WCP's stub roller system",
                                     "url": "https://docs.wcproducts.com/welcome/frc-build-system/wheels-and-hubs/roller-and-shooter-systems"
                                 }
+                            ],
+                            "labels": [
+                                {
+                                    "name": "Stub shafts",
+                                    "names": ["stub"],
+                                    "parts": [
+                                        "Left Stub Shaft",
+                                        "Right Stub Shaft"
+                                    ]
+                                },
+                                {
+                                    "name": "Screws",
+                                    "names": ["long screw"],
+                                    "parts": ["Left Screw", "Right Screw"]
+                                },
+                                {
+                                    "name": "Lock nuts",
+                                    "names": ["nut"],
+                                    "parts": ["Left Nut", "Right Nut"]
+                                }
                             ]
                         },
                         {
@@ -781,14 +1136,12 @@
                                     "Small Bearing 9",
                                     "Small Bearing 10",
                                     "Small Bearing 11",
-                                    "Small Bearing 12"
+                                    "Small Bearing 12",
+                                    "Right Inner Bearing Spacer",
+                                    "Right Middle Bearing Spacer",
+                                    "Right Outer Bearing Spacer"
                                 ]
                             },
-                            "around": [
-                                "Right Inner Bearing Spacer",
-                                "Right Middle Bearing Spacer",
-                                "Right Outer Bearing Spacer"
-                            ],
                             "faint": [
                                 "Right Side Plate",
                                 "Roller Plug 4",
@@ -797,6 +1150,43 @@
                                 "Inner Roller",
                                 "Middle Roller",
                                 "Outer Roller"
+                            ],
+                            "labels": [
+                                {
+                                    "name": "Screws",
+                                    "parts": [
+                                        "Right Inner Roller Screw",
+                                        "Right Middle Roller Screw",
+                                        "Right Outer Roller Screw"
+                                    ]
+                                },
+                                {
+                                    "name": "Bearings",
+                                    "parts": [
+                                        "Small Bearing 5",
+                                        "Small Bearing 8",
+                                        "Small Bearing 9",
+                                        "Small Bearing 10",
+                                        "Small Bearing 11",
+                                        "Small Bearing 12"
+                                    ]
+                                },
+                                {
+                                    "name": "Spacers",
+                                    "parts": [
+                                        "Right Inner Bearing Spacer",
+                                        "Right Middle Bearing Spacer",
+                                        "Right Outer Bearing Spacer"
+                                    ]
+                                },
+                                {
+                                    "name": "Lock nuts",
+                                    "parts": [
+                                        "Right Inner Roller Nut",
+                                        "Right Middle Roller Nut",
+                                        "Right Outer Roller Nut"
+                                    ]
+                                }
                             ]
                         }
                     ]
