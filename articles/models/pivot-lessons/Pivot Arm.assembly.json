@@ -1,0 +1,169 @@
+{
+    "format": 1,
+    "name": "Pivot Arm",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Right Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [1, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "outline": {
+                "wall": 0.3,
+                "links": [["bearing", "sprocket", [0, 0, 2.41], "tube"]]
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.85
+                },
+                "tube": {
+                    "at": [
+                        [0, 2.9],
+                        [0, 4.4]
+                    ],
+                    "diameter": 0.201
+                },
+                "sprocket": {
+                    "at": [
+                        [2, 0],
+                        [-2, 0],
+                        [-1, -1.7321],
+                        [1, -1.7321]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "at": [-1.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.1875
+            },
+            "outline": {
+                "wall": 0.3,
+                "links": [["bearing", "tube"]]
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.85
+                },
+                "tube": {
+                    "at": [
+                        [0, 2.9],
+                        [0, 4.4]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Arm Tube": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 13,
+            "at": [0, 0, 1.4],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0],
+            "holes": {
+                "plates": {
+                    "face": "+z",
+                    "at": [
+                        [1.5, 0],
+                        [3, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Tube Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_75"
+            },
+            "on": "Right Plate.tube"
+        },
+        "Tube Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Plate.tube.back"
+        },
+        "Arm Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T60_ALUMINUM"
+            },
+            "modified": "Bored to 1.75 in",
+            "at": [1.81, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Sprocket Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.201,
+            "length": 0.5,
+            "material": "aluminum",
+            "on": "Right Plate.sprocket"
+        },
+        "Sprocket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_125"
+            },
+            "on": "Right Plate.sprocket",
+            "at": [0, 0, 0.619]
+        },
+        "Sprocket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Plate.sprocket.back"
+        }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Arm Sprocket"],
+            "why": "The motors and chain are left out, to show the pivot"
+        }
+    ]
+}

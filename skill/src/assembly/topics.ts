@@ -21,6 +21,7 @@ export const TOPIC_IDS = [
     "motor-mounting",
     "organizing",
     "outside-frame",
+    "pivot-hubs",
     "plates",
     "prints",
     "sensing",
