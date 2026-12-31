@@ -1,38 +1,21 @@
-import {
-    ActionIcon,
-    Badge,
-    ScrollArea,
-    Stack,
-    Text,
-    Tooltip,
-    UnstyledButton
-} from "@mantine/core";
-import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { Badge, ScrollArea, Stack, Text, UnstyledButton } from "@mantine/core";
 import type { ReactNode } from "react";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
-import {
-    FontWeight,
-    IconSize,
-    StatusColor
-} from "../../../lib/style-constants";
+import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import type { Cord } from "../views";
-import styles from "./rigging-window.module.css";
+import type { Cord } from "../rigging";
+import styles from "./focus-window.module.css";
 import { ViewerWindow } from "./viewer-window";
 
 interface RiggingWindowProps {
     cords: Cord[];
-    isPlaying: boolean;
-    /** None where nothing moves the cords. */
-    onPlay?: (isPlaying: boolean) => void;
     onPick: (part: string) => void;
     onClose: () => void;
 }
 
 /** What each cord goes around, in order, and what carries it. */
 export function RiggingWindow(props: RiggingWindowProps): ReactNode {
-    const { cords, isPlaying, onPlay, onPick, onClose } = props;
-    const PlayingIcon = isPlaying ? PauseIcon : PlayIcon;
+    const { cords, onPick, onClose } = props;
     return (
         <ViewerWindow
             name="rigging"
@@ -44,28 +27,9 @@ export function RiggingWindow(props: RiggingWindowProps): ReactNode {
                     {m.assemblyViewerRigging()}
                 </Text>
             }
-            actions={
-                onPlay && (
-                    <Tooltip
-                        label={
-                            isPlaying
-                                ? m.assemblyViewerPause()
-                                : m.assemblyViewerPlay()
-                        }
-                    >
-                        <ActionIcon
-                            variant="subtle"
-                            color={StatusColor.NEUTRAL}
-                            onClick={() => onPlay(!isPlaying)}
-                        >
-                            <PlayingIcon size={IconSize.SMALL} />
-                        </ActionIcon>
-                    </Tooltip>
-                )
-            }
             onClose={onClose}
         >
-            <ScrollArea.Autosize className={styles.cords}>
+            <ScrollArea.Autosize className={styles.list}>
                 <Stack gap="sm" px="sm" pb="sm">
                     <Text fz="sm" c={StatusColor.DIMMED}>
                         {m.assemblyViewerRiggingHelp()}
@@ -78,7 +42,7 @@ export function RiggingWindow(props: RiggingWindowProps): ReactNode {
                             {wheels.map((wheel) => (
                                 <UnstyledButton
                                     key={wheel.number}
-                                    className={styles.wheel}
+                                    className={styles.row}
                                     onClick={() => onPick(wheel.part)}
                                 >
                                     <Badge

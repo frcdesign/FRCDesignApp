@@ -4,6 +4,9 @@ import(path : "core/robotFeature.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "planetaries/maxPlanetary.fs", version : "");
 import(path : "planetaries/max90Gearbox.fs", version : "");
+export import(path : "planetaries/sportGearbox.fs", version : "");
+export import(path : "planetaries/plateGearboxes.fs", version : "");
+export import(path : "planetaries/ultraPlanetary.fs", version : "");
 
 /**
  * FRCDesign's library planetaries, generated for FRCDesignApp: vendors' gearboxes in full detail, each in a Part Studio
@@ -60,4 +63,100 @@ export const max90Gearbox = defineFeature(function(context is Context, id is Id,
     }
     {
         buildMax90Gearbox(context, id);
+    });
+
+annotation { "Feature Type Name" : "Sport Gearbox",
+        "Feature Type Description" : "A Sport Gearbox in full detail." ~ CREDIT }
+export const sportGearbox = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Ratio", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.ratio is SportRatio;
+
+        annotation { "Name" : "Shaft length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.shaftLength is SportShaft;
+
+        annotation { "Name" : "Motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.motor is LibraryMotor;
+
+        if (definition.motor == LibraryMotor.KRAKEN_X60)
+        {
+            annotation { "Name" : "Wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.wiring is MotorWiring;
+        }
+    }
+    {
+        buildSportGearbox(context, id, definition);
+    });
+
+annotation { "Feature Type Name" : "MAX 180 Degree Gearbox",
+        "Feature Type Description" : "A MAX 180 Degree Gearbox in full detail." ~ CREDIT }
+export const max180Gearbox = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Ratio", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.ratio is Max180Ratio;
+
+        annotation { "Name" : "Motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.motor is LibraryMotor;
+
+        if (definition.motor == LibraryMotor.KRAKEN_X60)
+        {
+            annotation { "Name" : "Wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.wiring is MotorWiring;
+        }
+    }
+    {
+        buildMax180Gearbox(context, id, definition);
+    });
+
+annotation { "Feature Type Name" : "Through Bore Gearbox",
+        "Feature Type Description" : "REV's Through Bore Gearbox for two motors, in full detail." ~ CREDIT }
+export const throughBoreGearbox = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Ratio", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.ratio is ThroughBoreRatio;
+
+        annotation { "Name" : "Motors", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.motor is LibraryMotor;
+
+        if (definition.motor == LibraryMotor.KRAKEN_X60)
+        {
+            annotation { "Name" : "Wiring", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.wiring is MotorWiring;
+        }
+    }
+    {
+        buildThroughBoreGearbox(context, id, definition);
+    });
+
+annotation { "Feature Type Name" : "UltraPlanetary",
+        "Feature Type Description" : "An UltraPlanetary gearbox in full detail." ~ CREDIT }
+export const ultraPlanetary = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Stages", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.stages is UltraStages;
+
+        annotation { "Name" : "Stage 1 ratio", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.ratio1 is UltraCartridge;
+
+        if (definition.stages != UltraStages.STAGES_1)
+        {
+            annotation { "Name" : "Stage 2 ratio", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.ratio2 is UltraCartridge;
+        }
+
+        if (definition.stages == UltraStages.STAGES_3)
+        {
+            annotation { "Name" : "Stage 3 ratio", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+            definition.ratio3 is UltraCartridge;
+        }
+
+        annotation { "Name" : "Motor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.motor is LibraryMotor;
+    }
+    {
+        buildUltraPlanetary(context, id, definition);
     });

@@ -24,6 +24,7 @@ export interface RopeWheel {
 
 export interface RopePath {
     wheels: RopeWheel[];
+    /** A belt's thickness. */
     diameter: number;
 }
 
@@ -176,16 +177,30 @@ export function piecesOf({ wheels }: RopePath): number {
     return wheels.reduce((sum, { pieces }) => sum + pieces, wheels.length - 1);
 }
 
+/** Which way a belt lies as it goes `along`: its Z along the axis of the wheel it's coming off, as near as it can be. */
+export function across(along: Vec3, axis: Vec3): { y: Vec3; z: Vec3 } {
+    const z = sub(axis, scale(along, dot(axis, along)));
+    if (norm(z) < 1e-3) {
+        const { x, y } = frame([0, 0, 0], along);
+        return { y: x, z: y };
+    }
+    return { y: unit(cross(z, along)), z: unit(z) };
+}
+
 /** Where each straight piece of a rope starts. X is along it, and as long as the piece is, for a shape 1 mm long. */
 export function ropeAlong(frames: readonly Frame[], path: RopePath): Frame[] {
     const { wheels, diameter } = path;
     const { bends, strands } = layRope(frames, wheels);
-    const between = (from: Vec3, to: Vec3, past = 0): Frame => {
+    const between = (
+        { at: { z: axis } }: RopeBend,
+        [from, to]: [Vec3, Vec3],
+        past = 0
+    ): Frame => {
         const away = sub(to, from);
         const size = norm(away);
         if (size < 1e-6) return { ...frame(from, [1, 0, 0]), x: [0, 0, 0] };
         const along = unit(away);
-        const { x: y, y: z } = frame(from, along);
+        const { y, z } = across(along, axis);
         return {
             origin: sub(from, scale(along, past)),
             x: scale(along, size + 2 * past),
@@ -203,9 +218,13 @@ export function ropeAlong(frames: readonly Frame[], path: RopePath): Frame[] {
             (_, n) => bend.from + n * each
         );
         const bent = angles.map((angle) =>
-            between(onWheel(bend, angle), onWheel(bend, angle + each), past)
+            between(
+                bend,
+                [onWheel(bend, angle), onWheel(bend, angle + each)],
+                past
+            )
         );
-        return strands[i] ? [...bent, between(...strands[i])] : bent;
+        return strands[i] ? [...bent, between(bend, strands[i])] : bent;
     });
 }
 

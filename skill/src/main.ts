@@ -17,6 +17,7 @@ import {
     workOnRobotComment
 } from "./app/robots.ts";
 import { libraryMethodsOn } from "./assembly/library-robots.ts";
+import { originOf } from "./app/client.ts";
 import { relinkRobot, renamesFrom } from "./app/links.ts";
 import {
     downloadPart,
@@ -71,7 +72,9 @@ import { type GuideId, GUIDES } from "./assembly/guides.ts";
 import { loadSandbox } from "./assembly/sandbox.ts";
 import { readSettings } from "./assembly/settings.ts";
 import { checkNote, publish } from "./assembly/publish.ts";
-import { topicsOfGuide } from "./assembly/topics.ts";
+import { ARTICLES } from "./assembly/articles.ts";
+import { listArticles, readArticle } from "./assembly/read-article.ts";
+import { type TopicId, topicsOfGuide } from "./assembly/topics.ts";
 import { serveViewer } from "./assembly/serve.ts";
 import { checkView, getPart, pictureOf } from "./get.ts";
 import {
@@ -105,6 +108,7 @@ const USAGE = `Usage:
   parts assembly hang <file> --pose NAME --hook PART.HOOK --on PART.RUNG [--reach PART.HOOK --to PART.RUNG --by PART,PART] [--weight PART.PLACE]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
   parts assembly guide [name]
+  parts articles [topic]
   parts proven [topic]
   parts assembly checks
   parts assembly checks copy <check> --note WHY
@@ -391,6 +395,16 @@ export async function command(
             return login(values.app, values);
         case "logout":
             return logout(values.app);
+        case "articles": {
+            const [topic] = rest;
+            const app = originOf(values.app);
+            if (topic === undefined) return listArticles(app);
+            const article = readArticle(topic as TopicId, app);
+            if (article) return article;
+            throw new PartsError(
+                `There's no article on ${topic}. There are: ${Object.keys(ARTICLES).join(", ")}`
+            );
+        }
         case "proven": {
             const [topic] = rest;
             if (topic === undefined) return listTopics();

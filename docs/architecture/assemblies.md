@@ -49,12 +49,14 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   it's kept. Whoever asked decides if they understand, or what to do.
 - One module, `motion.ts`, says where everything goes as it moves. The checks and the
   viewer both use it, so a part is dragged to where its pose would be checked.
-- An import never guesses: a part is the library's only if its name, size, place and volume are, a
-  shape that can't be read is a box that's named in the answer, and one left out is named too.
+- An import says what it isn't sure of. A library part that only roughly fits is named in the answer, and so is a shape that
+  can't be read, which is a box, and one left out.
 - A part or assembly that's in a STEP file many times is in it once, and is one file when it's imported.
   Importing the same export again gives the same file names, since other things refer to an assembly by its own.
 - A view of some of a robot, such as its rigging, is worked out from what its file says, and never set up for one robot. One
   with nothing to show isn't offered.
+- What turns with a motor comes only from `power.ts`, which the checks use too, so what's seen turning is what they count.
+  A gear or an idler never moves a pose: what a pose moves turns its gears.
 - Dragging never changes the file. What was dragged goes only into comments.
 - The viewer takes an `AssemblyScene` and the assemblies that can be opened, and
   asks for nothing itself, so that the app can host it.
@@ -127,6 +129,12 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   consideration, worded "Consider", in a list of its own, so nobody has to find
   what's broken among it. The finding stays a sentence; what to weigh is in its
   guide (`guides.ts`), which can be longer.
+- **Articles hold the advice, and checks only measure.** An article (`articles.ts`)
+  talks through every way to do something, what each costs, and robots that did it,
+  whether or not a check complains. A finding about it says what was measured,
+  quotes it and links to its section, and lists no fixes of its own. A finding with
+  one right answer keeps its fix and has no article. What's true of any robot is kept
+  apart from what one robot did. Articles are taking the place of guides.
 - **Checks slide and reach, rather than look for known hardware.** A shaft is
   held if something stops it, and a fastener can be reached if a tool's shape
   fits, whatever is around them.
@@ -161,13 +169,22 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   indexed and read a part at a time, since a robot's is too large to take apart whole.
 - **Vendors' STEP is tidied before brepkit reads it** (`readable`). It takes a `#` in a name for a reference, and refuses a
   number with a space after it, as SolidWorks writes every one. It takes angles for radians, so Onshape's degrees are converted.
-- **An imported part is the library's when its name or part number is, and its shape fits.** Other CAD draws the same part in its
-  own axes and detail, so the shape is fitted, not compared: a name alone would put a wrong part in, and shape alone would
-  guess. One that doesn't fit stays as it was drawn.
+- **An imported part is what its name says, and its shape confirms it.** The name finds the candidates, and the shape picks the size
+  and places it. The more of the name a part matches, the more its shape may differ: with its part number or a whole description,
+  it can be an older version, and with only some of one, it has to be the same shape. A name alone would put a wrong part in,
+  and shape alone would guess.
+- **A part a team numbered is one it makes.** Its numbers are found in each robot, as what many names start with alike, and are
+  never matched to the library. Others that say they're bought keep a `buy`, though the library doesn't have them.
 - **A hex spacer is the one thing known by shape alone**, since nothing else is a plain round with a hex through it, and CAD
   names them by their length or not at all.
 - **What plays goes through amounts, as a pose does** (`Playing` in `assembly-stage.ts`), so anything that moves, from an
   elevator to a climb, is played by the same code, and there's no video to keep up with the model.
+- **Gears turn slowly, at their real ratios.** At a motor's own speed they'd be a blur. Each train's fastest part sets the pace.
+- **A belt's or chain's links are the viewer's own**, laid along its wheels, so they go around and bend with an idler with no
+  geometry kernel. The checks still use its plain band.
+- **An idler slides because it's in a slot**, which the file doesn't say otherwise. The checks leave it where it's drawn.
+- **Detail is judged by how long frames take**, since a browser says little of its computer. One that was too slow isn't
+  gone back to, so it doesn't flicker between two.
 - **Poses are checked where they end**, not on the way, which would take many
   times as long. `assembly sweep` looks on the way, when someone asks.
 - **A motor is checked by what it holds alone.** What holding something up takes is

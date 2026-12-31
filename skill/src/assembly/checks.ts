@@ -75,6 +75,7 @@ import {
     isNutStrip
 } from "./hardware.ts";
 import { checkOutside, checkStartingConfiguration } from "./outside.ts";
+import { articleFor } from "./articles.ts";
 import { guideFor } from "./guides.ts";
 import { isOurs, runScripts, scriptsFor } from "./scripts.ts";
 import { holesOf, outlineOf } from "./outline.ts";
@@ -90,6 +91,7 @@ import {
     type Report
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
+import { checkFloating } from "./floating.ts";
 import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
@@ -218,6 +220,11 @@ export function check(whole: Assembly): Report {
     checkStandoffs(fastened, turning, findings);
     settleOthers(assembly, worlds, turning, settled);
     checkOverlaps(assembly, worlds, settled, findings);
+    checkFloating(
+        assembly,
+        worlds.filter(({ part }) => !isMockup(part)),
+        findings
+    );
     checkPieces(whole, assembly, worlds, findings);
     const sizeMm = checkSizes(assembly, findings);
     const { massGrams, massUnknown } = checkMass(assembly, findings);
@@ -511,10 +518,14 @@ function rounded(value: number): number {
 function tidy<Each extends Finding>(finding: Each): Each {
     const { atMm } = finding;
     const guide = guideOf(finding);
+    const article =
+        finding.article ??
+        (isOurs(finding.check) ? articleFor(finding.check) : undefined);
     return {
         ...finding,
         ...(atMm && { atMm: atMm.map(rounded) }),
-        ...(guide && { guide })
+        ...(guide && { guide }),
+        ...(article && { article })
     };
 }
 
@@ -851,7 +862,7 @@ function checkFasteners(
 }
 
 /** The parts each is fixed to, as the file says. */
-function fixed(assembly: Assembly): [string, string][] {
+export function fixed(assembly: Assembly): [string, string][] {
     return assembly.parts.flatMap(({ id, entry }) =>
         (entry.entry.fixedTo ?? [])
             .flatMap((other) => partsOf(assembly, entry.folder + other))
@@ -1304,7 +1315,9 @@ function isOnBearings({ entry: { entry } }: Part): boolean {
 /** Whether one is the end of the other's cable, drawn apart from it. */
 function isOneCable(...pair: [Part, Part]): boolean {
     const runs = pair.map(({ entry: { entry } }) =>
-        "around" in entry && entry.type === "cable" ? entry : undefined
+        "around" in entry && (entry.type === "cable" || entry.ends)
+            ? entry
+            : undefined
     );
     return runs.every(Boolean) && runs.some((run) => run?.ends);
 }

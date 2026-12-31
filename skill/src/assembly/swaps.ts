@@ -22,7 +22,7 @@ import {
     within,
     WORLD
 } from "./frames.ts";
-import { Fitter } from "./fit.ts";
+import { Fitter, OUTLINE, VERSION } from "./fit.ts";
 import { type Geometry, geometryOf, together } from "./geometry.ts";
 import { MOST_PIECES, placeOf, ROUGHLY, SUFFIX } from "./import-step.ts";
 import type { Loader } from "./load.ts";
@@ -73,7 +73,7 @@ interface Listed {
 
 interface Swap extends Listed {
     to: Offer;
-    /** Whether the shape was only an outline of it, so that it's worth a look. */
+    /** Whether the shape was only an outline of it, or another version, so that it's worth a look. */
     isOutline: boolean;
     /** Whether `parts` are loose pieces of one, which go in its place. */
     isInPieces?: boolean;
@@ -84,6 +84,10 @@ export interface SwapReport {
     fits: Swap[];
     /** Belts, which stay as drawn but say what to buy, and `--apply` writes. */
     belts: (Listed & { buy: Bought })[];
+    /** Others that are bought, and that the library doesn't have. They stay as drawn too, and `--apply` writes what to buy. */
+    bought: (Listed & { buy: Bought; couldBe?: Offer[] })[];
+    /** Those the team numbered as its own, by their numbers, which it makes. */
+    own: string[];
     /** Those whose name could be one's, but whose shape isn't, for a person to choose. */
     maybe: (Listed & { couldBe: Offer[] })[];
     /** Those nothing in the library is called, to look for with `parts find` or leave. */
@@ -103,10 +107,17 @@ export function swaps(
     path: string,
     { isApplied }: { isApplied: boolean }
 ): SwapReport {
-    const recognizer = new Recognizer(loader, library);
+    const shapes = shapesIn(resolve(path));
+    const recognizer = new Recognizer(
+        loader,
+        library,
+        shapes.map(({ name }) => name)
+    );
     const report: SwapReport = {
         fits: [],
         belts: [],
+        bought: [],
+        own: [],
         maybe: [],
         unknown: [],
         left: [],
@@ -116,7 +127,7 @@ export function swaps(
     const bought: { shape: Shape; buy: Bought }[] = [];
     const others: { shape: Shape; geometry?: Geometry }[] = [];
     const inside = new Set<string>();
-    for (const shape of shapesIn(resolve(path))) {
+    for (const shape of shapes) {
         const { name, source, uses } = shape;
         if (inside.has(uses[0].path)) {
             if (source.endsWith(SUFFIX)) inside.add(source);
@@ -150,6 +161,9 @@ export function swaps(
     }
     const wholes = wholesAmong(loader, recognizer, others);
     const inPieces = new Set<Use>();
+    const buys = bought.flatMap(({ shape, buy }) =>
+        shape.uses.map((use) => ({ use, buy }))
+    );
     for (const { named, others: rest, own } of wholes) {
         const uses = [named, ...rest].map(({ use }) => use);
         uses.forEach((use) => inPieces.add(use));
@@ -169,8 +183,23 @@ export function swaps(
             parts: uses.map((use) => told(use, path)),
             sizeIn: geometry && sizeOf(geometry)
         };
+        if (recognizer.isOwn(name)) {
+            report.own.push(name);
+            continue;
+        }
+        const buy = geometry && recognizer.bought(name, () => geometry);
+        if (buy) uses.forEach((use) => buys.push({ use, buy }));
         const couldBe = offersFor(recognizer, name);
-        if (couldBe.length) report.maybe.push({ ...sized, couldBe });
+        // Its own number says it's another part, however alike
+        const isOther =
+            buy?.partNumber && !recognizer.matcher.named(name).length;
+        if (buy && (isOther || !couldBe.length)) {
+            report.bought.push({
+                ...sized,
+                buy,
+                ...(couldBe.length && { couldBe })
+            });
+        } else if (couldBe.length) report.maybe.push({ ...sized, couldBe });
         else report.unknown.push(sized);
     }
     if (isApplied) {
@@ -192,11 +221,7 @@ export function swaps(
                 pieces
             }))
         );
-        writeBuys(
-            bought.flatMap(({ shape, buy }) =>
-                shape.uses.map((use) => ({ use, buy }))
-            )
-        );
+        writeBuys(buys);
         loader.load(path);
     }
     return report;
@@ -245,7 +270,8 @@ export function swapFor(
     }
     const fit =
         new Fitter(target).fit(model.geometry) ??
-        new Fitter(target, true).fit(model.geometry);
+        new Fitter(target, OUTLINE).fit(model.geometry) ??
+        new Fitter(target, VERSION).fit(model.geometry);
     const at = fit?.at ?? {
         ...WORLD,
         origin: sub(middleOf(target), middleOf(model.geometry))

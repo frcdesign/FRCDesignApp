@@ -399,6 +399,13 @@ describe("a hosted robot", () => {
             proven: expect.arrayContaining(["chain-tension"]) as unknown
         });
         await expect(run("proven", "chains")).rejects.toThrow(/chain-tension/);
+        expect(await run("articles")).toContainEqual(
+            expect.objectContaining({ article: "arm-pivot" })
+        );
+        expect(await run("articles", "arm-pivot")).toMatchObject({
+            url: `${APP}/aster/articles/arm-pivot`
+        });
+        await expect(run("articles", "chains")).rejects.toThrow(/arm-pivot/);
         // The library robots' come with the plugin
         const built = await run("proven", "chain-tension");
         expect(built.teams).toMatch(/login/);
@@ -407,7 +414,7 @@ describe("a hosted robot", () => {
                 team: 1678,
                 readFromCadBy: "FRCDesignApp",
                 model: expect.stringContaining(
-                    `${APP}/aster/citrus-2022?assembly=Intake.assembly.json&parts=Frame%2FChain`
+                    `${APP}/aster/citrus-2022?assembly=Intake.assembly.json&parts=Frame%2FLeft+Chain`
                 ),
                 blueAlliance: "https://www.thebluealliance.com/team/1678/2022"
             })

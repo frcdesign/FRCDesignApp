@@ -3,82 +3,26 @@
   "name": "Intake Rocker",
   "units": "in",
   "parts": {
-    "Part 26": {
-      "step": "step/Part 26.step",
-      "color": "#adb3ba",
+    "Left Pivot Bushing": {
+      "step": "step/Pivot Bushing.step",
+      "color": "#9e6933",
       "at": [
+        -13.125,
         0,
-        4,
-        -7.75
-      ]
-    },
-    "Belt": {
-      "step": "step/belt 2.step",
-      "color": "#212124",
-      "at": [
-        0,
-        4,
-        -7.75
-      ]
-    },
-    "1678 22 P 1009": {
-      "step": "step/1678-22-P-1009.step",
-      "material": "polycarbonate",
-      "at": [
-        -0.125,
-        7.09002,
-        -5.07879
+        0
       ],
       "zAxis": [
         0,
-        -0.45531664,
-        0.89032958
+        0.89032958,
+        0.45531664
       ],
       "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 1012": {
-      "step": "step/1678-22-P-1012.step",
-      "color": "#adb3ba",
-      "at": [
-        -24.85,
-        7.09002,
-        -5.07879
-      ],
-      "zAxis": [
         0,
         -0.45531664,
         0.89032958
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
       ]
     },
-    "1678 22 P 1012 2": {
-      "step": "step/1678-22-P-1012.step",
-      "color": "#adb3ba",
-      "at": [
-        -24.85,
-        7.69815,
-        -6.70057
-      ],
-      "zAxis": [
-        0,
-        -0.45531664,
-        0.89032958
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "1678 22 P 1009 2": {
+    "Left Rocker Plate": {
       "step": "step/1678-22-P-1009.step",
       "material": "polycarbonate",
       "at": [
@@ -97,13 +41,56 @@
         0
       ]
     },
-    "1678 22 P 1012 3": {
-      "step": "step/1678-22-P-1012.step",
-      "color": "#adb3ba",
+    "Left Round Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
       "at": [
-        -24.85,
-        8.79859,
-        -5.36303
+        -12.75025,
+        -10.62175,
+        8.73886
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.32076032,
+        0.9471604
+      ]
+    },
+    "Right Pivot Bushing": {
+      "step": "step/Pivot Bushing.step",
+      "color": "#9e6933",
+      "at": [
+        13,
+        0,
+        0
+      ],
+      "zAxis": [
+        0,
+        0.89032958,
+        0.45531664
+      ],
+      "xAxis": [
+        0,
+        0.45531664,
+        -0.89032958
+      ]
+    },
+    "Right Rocker Plate": {
+      "step": "step/1678-22-P-1009.step",
+      "material": "polycarbonate",
+      "at": [
+        -0.125,
+        7.09002,
+        -5.07879
       ],
       "zAxis": [
         0,
@@ -116,12 +103,18 @@
         0
       ]
     },
-    "Falcon 1": {
-      "part": "motors/falcon500V1V2",
+    "Right Round Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_2"
+      },
       "at": [
-        -11.85,
-        -2.04378,
-        1.6815
+        12.62525,
+        -10.62175,
+        8.73886
       ],
       "zAxis": [
         -1,
@@ -130,11 +123,11 @@
       ],
       "xAxis": [
         0,
-        0.45531664,
-        -0.89032958
+        0.58015871,
+        -0.81450345
       ]
     },
-    "18t 9mm Wide 1 2 Hex Bore Double Flange 5mm HTD Aluminum Pulley 217 3225 2": {
+    "18t Pulley": {
       "part": "pulleys/pulley",
       "choices": {
         "vendor": "WCP",
@@ -159,80 +152,12 @@
         0.98997003
       ]
     },
-    "5 Round ID 1 125 OD Flanged Bearing 217 2731 5": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "ROUND",
-        "size": "IN_1_2"
-      },
+    "Motor": {
+      "part": "motors/falcon500V1V2",
       "at": [
-        -12.75025,
-        -10.62175,
-        8.73886
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.32076032,
-        0.9471604
-      ]
-    },
-    "Part 1 5": {
-      "step": "step/Part 1 4.step",
-      "color": "#9e6933",
-      "at": [
-        13,
-        0,
-        0
-      ],
-      "zAxis": [
-        0,
-        0.89032958,
-        0.45531664
-      ],
-      "xAxis": [
-        0,
-        0.45531664,
-        -0.89032958
-      ]
-    },
-    "Part 1 6": {
-      "step": "step/Part 1 4.step",
-      "color": "#9e6933",
-      "at": [
-        -13.125,
-        0,
-        0
-      ],
-      "zAxis": [
-        0,
-        0.89032958,
-        0.45531664
-      ],
-      "xAxis": [
-        0,
-        -0.45531664,
-        0.89032958
-      ]
-    },
-    "5 Round ID 1 125 OD Flanged Bearing 217 2731 10": {
-      "part": "bearings/bearing",
-      "choices": {
-        "vendor": "WCP",
-        "type": "FLANGED",
-        "bore": "ROUND",
-        "size": "IN_1_2"
-      },
-      "at": [
-        12.62525,
-        -10.62175,
-        8.73886
+        -11.85,
+        -2.04378,
+        1.6815
       ],
       "zAxis": [
         -1,
@@ -241,9 +166,95 @@
       ],
       "xAxis": [
         0,
-        0.58015871,
-        -0.81450345
+        0.45531664,
+        -0.89032958
+      ]
+    },
+    "Motor Belt": {
+      "step": "step/Motor Belt.step",
+      "color": "#212124",
+      "at": [
+        0,
+        4,
+        -7.75
+      ]
+    },
+    "Motor Spacer": {
+      "step": "step/Motor Spacer.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        4,
+        -7.75
+      ]
+    },
+    "Motor Standoff": {
+      "step": "step/1678-22-P-1012.step",
+      "color": "#adb3ba",
+      "at": [
+        -24.85,
+        7.69815,
+        -6.70057
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Motor Standoff 2": {
+      "step": "step/1678-22-P-1012.step",
+      "color": "#adb3ba",
+      "at": [
+        -24.85,
+        8.79859,
+        -5.36303
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Motor Standoff 3": {
+      "step": "step/1678-22-P-1012.step",
+      "color": "#adb3ba",
+      "at": [
+        -24.85,
+        7.09002,
+        -5.07879
+      ],
+      "zAxis": [
+        0,
+        -0.45531664,
+        0.89032958
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
       ]
     }
+  },
+  "folders": {
+    "Motor": [
+      "18t Pulley",
+      "Motor",
+      "Motor Belt",
+      "Motor Spacer",
+      "Motor Standoff",
+      "Motor Standoff 2",
+      "Motor Standoff 3"
+    ]
   }
 }

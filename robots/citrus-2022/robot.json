@@ -17,10 +17,10 @@
             "topic": "electronics",
             "file": "Drivetrain.assembly.json",
             "parts": [
-                "Simplified Roborio",
-                "Simplified PDH",
-                "Simplified Battery",
-                "Simplified 16 Amp AC DC 2x12 Position Terminal Block Distribution Module"
+                "RoboRIO",
+                "Power Distribution Hub",
+                "Battery",
+                "Power Terminal Block"
             ]
         },
         {
@@ -53,12 +53,12 @@
             "change": "Nothing takes up slack as the chain wears, and the spacing can't change once the plates are cut. It suits a short chain that's easy to replace.",
             "file": "Intake.assembly.json",
             "parts": [
-                "Frame/Chain",
-                "Frame/Chain 2",
-                "Frame/16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642",
-                "Frame/16t 1 2 Hex Bore Hub 25 Chain Sprocket 217 2642 2",
-                "Crank/32t Plate 25 Chain Sprocket 217 2690",
-                "Crank/32t Plate 25 Chain Sprocket 217 2690 2"
+                "Frame/Left Chain",
+                "Frame/Right Chain",
+                "Frame/Right 16t Sprocket",
+                "Frame/Left 16t Sprocket",
+                "Crank/Left 32t Sprocket",
+                "Crank/Right 32t Sprocket"
             ],
             "picture": "short-chain-with-no-tensioner-spaced.jpg"
         },
@@ -80,12 +80,16 @@
             "change": "A roller can only go where a belt you can buy fits, and a loose one can't be tightened.",
             "file": "Intake.assembly.json",
             "parts": [
-                "Rollers/Belt 2",
-                "Rocker/Belt",
-                "Rollers/28t 9mm HTD5",
-                "Rollers/28t 9mm HTD5 2",
-                "Rollers/28t 9mm HTD5 3",
-                "Rollers/28t 9mm HTD5 4"
+                "Rollers/Left Outer Belt",
+                "Rollers/Right Outer Belt",
+                "Rollers/Inner Belt",
+                "Rocker/Motor Belt",
+                "Rollers/28t Pulley 2",
+                "Rollers/28t Pulley",
+                "Rollers/28t Pulley 3",
+                "Rollers/28t Pulley 4",
+                "Rollers/18t Pulley",
+                "Rollers/18t Pulley 2"
             ],
             "picture": "roller-belts-cut-to-length-with.jpg"
         },
@@ -96,11 +100,7 @@
             "works": "Two Falcon 500s at the bottom of the robot drive the flywheel, 25 in above, with one long belt, 24 teeth to 24. The motors are 3 in apart, and an idler between them pushes the belt back up so that it wraps about halfway around each pulley.\n\nThe idler's screw is in a slot 1.6 in long, which sets the tension.",
             "change": "If the one belt breaks, the shooter stops. Leave room to change it without taking the side plate off.",
             "file": "Shooter.assembly.json",
-            "parts": [
-                "1600t HTD 5mm",
-                "SDS 4in Flywheel",
-                "SDS 4in Flywheel 2"
-            ],
+            "parts": ["Flywheel Belt", "Right Flywheel", "Left Flywheel"],
             "picture": "two-motors-on-one-belt-with.jpg"
         },
         {
@@ -116,7 +116,7 @@
             "id": "telescoping-hooks-each-with-its-own",
             "topic": "climber",
             "title": "Telescoping hooks, each with its own geared motor",
-            "works": "Two arms, side by side. In each, a 1-1/2 in square tube 36 in long slides in a 2 in one on bearing blocks, pulled by a spool 2.7 in across. Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52.\n\nThe arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each (red).",
+            "works": "Two arms, side by side. In each, a 1-1/2 in square tube 36 in long slides in a 2 in one on bearing blocks, pulled down by a string on a spool 2.7 in across. Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52.\n\nThe arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each (red).\n\nCitrus's CAD has each spool, and a roller under each tube, but no string. Its path here is our guess, and so is where it's tied. What pushes the tubes up isn't in the CAD.",
             "change": "A gas spring only pushes one way, so something else has to bring the arm back, and it can't stop partway.",
             "file": "Climber.assembly.json",
             "parts": ["Left Arm", "Right Arm"],
@@ -130,8 +130,8 @@
             "change": "They only center what touches them, so their height and gap have to suit the game piece. An intake as narrow as the path doesn't need them.",
             "file": "Drivetrain.assembly.json",
             "parts": [
-                "4 Vexpro Omni Wheel V2 217 6194",
-                "4 Vexpro Omni Wheel V2 217 6194 2"
+                "Singulator/Left Omni Wheel",
+                "Singulator/Right Omni Wheel"
             ],
             "picture": "omni-wheels-on-upright-shafts-pull.jpg"
         },
@@ -143,15 +143,15 @@
             "change": "The soft arms grip a range of sizes, but don't place a ball exactly, and they wear. A belt along the path holds a ball better, and takes more parts.",
             "file": "Shooter.assembly.json",
             "parts": [
-                "WCP 0338",
-                "WCP 0338 2",
-                "WCP 0338 3",
-                "WCP 0338 4",
-                "WCP 0338 5",
-                "WCP 0338 6",
-                "WCP 0338 7",
-                "WCP 0338 8",
-                "WCP 0338 9"
+                "Star Wheel 6",
+                "Star Wheel 3",
+                "Star Wheel 9",
+                "Star Wheel",
+                "Star Wheel 8",
+                "Star Wheel 2",
+                "Star Wheel 7",
+                "Star Wheel 4",
+                "Star Wheel 5"
             ],
             "picture": "star-wheels-feed-balls-up-to.jpg"
         },
@@ -163,10 +163,10 @@
             "change": "Both sides need wires, and have to line up. A distance sensor needs only one side.",
             "file": "Shooter.assembly.json",
             "parts": [
-                "IR Break Beam Sensors Adafruit 2167",
-                "IR Break Beam Sensors Adafruit 2167 2",
-                "IR Break Beam Sensors Adafruit 2167 3",
-                "IR Break Beam Sensors Adafruit 2167 4"
+                "Upper Right Beam Break",
+                "Upper Left Beam Break",
+                "Lower Right Beam Break",
+                "Lower Left Beam Break"
             ],
             "picture": "star-wheels-feed-balls-up-to.jpg"
         },
@@ -174,8 +174,8 @@
             "id": "one-assembly-for-each-mechanism",
             "topic": "organizing",
             "title": "One assembly for each mechanism",
-            "works": "The whole robot is five assemblies, colored here: drivetrain, climber, shooter, intake and hood. Everything on the robot is in one of them.\n\nThe hood sits on the shooter, but it moves on its own and is its own assembly.",
-            "change": "The shooter's also holds the indexer that feeds it, about 370 parts in one place.",
+            "works": "The whole robot is five assemblies, colored here: drivetrain, climber, shooter, intake and hood. Everything on the robot is in one of them.\n\nThe hood sits on the shooter, but it moves on its own and is its own assembly.\n\nHere we've named each part for what it is, and sorted each assembly's parts into folders. Citrus's part number is beside the name.",
+            "change": "In Citrus's CAD, the shooter's also holds the indexer that feeds it, about 370 parts in one place.",
             "file": "Citrus 2022.assembly.json",
             "picture": "one-assembly-for-each-mechanism.jpg"
         }

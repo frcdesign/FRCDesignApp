@@ -23,6 +23,10 @@ import { besideAxis, type World } from "./world.ts";
 export const USUAL_AMPS = 80;
 /** Past this much of what bends it for good, something that a hit or a hard stop adds to is close. Assumed. */
 const CLOSE = 0.6;
+/** Winding up this far, in degrees, an arm or roller is felt to give. Assumed. */
+const WOUND = 5;
+/** How stiff each is against twisting, in megapascals. */
+const SHEAR = { aluminum: 26_000, steel: 79_000 };
 const LB_FORCE = 4.44822;
 /** N m for each in lb. */
 const IN_LB = 0.112985;
@@ -61,6 +65,8 @@ export interface ShaftTaken extends Taken {
     /** In newton meters. */
     twist: number;
     bend: number;
+    /** How far one end turns past the other before it moves, in degrees. */
+    woundBy: number;
 }
 
 /** Two parts that meet, and the most their motors can turn the first by, in newton meters. */
@@ -199,8 +205,10 @@ function teethTaken(meets: readonly Meet[]): TeethTaken[] {
     return [...most.values()];
 }
 
-/** How much a hex or splined shaft stands, in cubic millimeters: being bent, and being twisted. */
-function sectionOf(shaft: World): { bend: number; twist: number } | undefined {
+/** How much a hex or splined shaft stands being bent and twisted, in cubic millimeters, and how stiff it is, in millimeters to the fourth. */
+function sectionOf(
+    shaft: World
+): { bend: number; twist: number; stiff: number } | undefined {
     const { entry } = shaft.part.entry;
     if (!("shape" in entry) || entry.shape !== "shaft") return undefined;
     const { name, geometry } = shaft.part.model;
@@ -224,8 +232,16 @@ function sectionOf(shaft: World): { bend: number; twist: number } | undefined {
     );
     const left = (1 - (bore / across) ** 4) * across ** 3;
     return isHex
-        ? { bend: 0.104 * left, twist: 0.188 * left }
-        : { bend: 0.098 * left, twist: 0.196 * left };
+        ? {
+              bend: 0.104 * left,
+              twist: 0.188 * left,
+              stiff: 0.115 * left * across
+          }
+        : {
+              bend: 0.098 * left,
+              twist: 0.196 * left,
+              stiff: 0.098 * left * across
+          };
 }
 
 /** Where a part's middle is along a shaft, in millimeters. */
@@ -295,7 +311,10 @@ function shaftsTaken(
             }
         }
         if (!pushes.length) return [];
-        const twist = twistOf(twists, endsOn(shaft, worlds, power));
+        const { most: twist, along } = twistOf(
+            twists,
+            endsOn(shaft, worlds, power)
+        );
         const bearings = turning
             .filter(([, each]) => each === shaft)
             .map(([bearing]) => alongShaft(bearing, shaft))
@@ -308,7 +327,14 @@ function shaftsTaken(
         // As von Mises has it, for both at once
         const stress = Math.hypot(bending, Math.sqrt(3) * twisting);
         const { mpa, assumed } = strength;
-        return [{ shaft, twist, bend, share: stress / mpa, assumed }];
+        const isSteel = shaft.part.model.material
+            ?.toLowerCase()
+            .includes("steel");
+        const woundBy =
+            ((along * 1000) /
+                (section.stiff * (isSteel ? SHEAR.steel : SHEAR.aluminum))) *
+            (180 / Math.PI);
+        return [{ shaft, twist, bend, woundBy, share: stress / mpa, assumed }];
     });
 }
 
@@ -354,11 +380,11 @@ function endsOn(
     };
 }
 
-/** The most torque anywhere along a shaft, in newton meters, from where it goes in to where it comes out. */
+/** The most torque anywhere along a shaft, in newton meters, and what winds it up: how much over how many millimeters. */
 function twistOf(
     twists: readonly { at: number; torque: number }[],
     { inputs, outputs }: { inputs: number[]; outputs: number[] }
-): number {
+): { most: number; along: number } {
     const left = twists.reduce((sum, { torque }) => sum + torque, 0);
     const into = Math.max(
         twists.reduce((sum, { torque }) => sum + Math.max(0, torque), 0),
@@ -367,19 +393,22 @@ function twistOf(
     const rest = left < 0 ? inputs : outputs;
     const isThrough = twists.some(({ torque }) => torque * left < 0);
     // Something bolted to what it turns doesn't twist the shaft it's on
-    if (left && !rest.length && !isThrough) return 0;
+    if (left && !rest.length && !isThrough) return { most: 0, along: 0 };
     const all = [
         ...twists,
         ...rest.map((at) => ({ at, torque: -left / rest.length }))
     ].toSorted((a, b) => a.at - b.at);
+    // Two things that one motor turns can't both take all of it
+    const held = (torque: number) => Math.max(-into, Math.min(into, torque));
     let sum = 0;
     let most = 0;
-    for (const { torque } of all) {
+    const wound = [0];
+    all.forEach(({ at, torque }, i) => {
+        if (i) wound.push(wound[i - 1] + held(sum) * (at - all[i - 1].at));
         sum += torque;
-        most = Math.max(most, Math.abs(sum));
-    }
-    // Two things that one motor turns can't both take all of it
-    return Math.min(most, into);
+        most = Math.max(most, Math.abs(held(sum)));
+    });
+    return { most, along: Math.max(...wound) - Math.min(...wound) };
 }
 
 /** The most a shaft is bent anywhere along it, in newton meters, whichever way it turns. */
@@ -462,13 +491,16 @@ export function strengthReport(
             shareOfLimit: Number(share.toFixed(2)),
             ...(assumed && { assumed })
         })),
-        shafts: shafts.map(({ shaft, twist, bend, share, assumed }) => ({
-            part: shaft.part.id,
-            twistedBy: torqueText(twist, units),
-            bentBy: torqueText(bend, units),
-            shareOfLimit: Number(share.toFixed(2)),
-            ...(assumed && { assumed })
-        })),
+        shafts: shafts.map(
+            ({ shaft, twist, bend, woundBy, share, assumed }) => ({
+                part: shaft.part.id,
+                twistedBy: torqueText(twist, units),
+                bentBy: torqueText(bend, units),
+                windsUpDegrees: Number(woundBy.toFixed(1)),
+                shareOfLimit: Number(share.toFixed(2)),
+                ...(assumed && { assumed })
+            })
+        ),
         about: `Rough, with every motor pushing at ${USUAL_AMPS} A against something that won't move, and one tooth taking it all. A hit or a hard stop adds to it. At a share of 1, it bends for good.`
     };
 }
@@ -497,9 +529,25 @@ export function checkStrength(
             inFile: "assembly drives gives the numbers"
         });
     }
-    for (const { shaft, twist, bend, share, assumed } of shafts) {
-        if (share < CLOSE) continue;
+    const isToldThin = new Set(
+        findings
+            .filter(({ check }) => check === "thin-jackshaft")
+            .map(({ parts }) => parts[0])
+    );
+    for (const { shaft, twist, bend, woundBy, share, assumed } of shafts) {
         const { id } = shaft.part;
+        if (share < CLOSE) {
+            if (woundBy < WOUND || isToldThin.has(id)) continue;
+            findings.push({
+                check: "shaft-strength",
+                severity: "consideration",
+                parts: [id],
+                message: `${labelOf(id)} could twist.`,
+                fix: `One end turns up to ${Math.round(woundBy)}° past the other. ${assumes(undefined)}`,
+                inFile: "assembly drives gives the numbers"
+            });
+            continue;
+        }
         findings.push({
             check: "shaft-strength",
             severity: share < 1 ? "consideration" : "warning",
@@ -508,7 +556,7 @@ export function checkStrength(
                 share < 1
                     ? `${labelOf(id)} is close to what it can take.`
                     : `${labelOf(id)} could ${twist > bend ? "twist" : "bend"}.`,
-            fix: `${share < 1 ? "Consider" : "Use"} a larger shaft, a stronger metal, bearings closer to its load, or more of the gearing after it. It's twisted by up to ${torqueText(twist, units)} and bent by ${torqueText(bend, units)}, ${percent(share)} of what bends it for good. ${assumes(assumed)}`,
+            fix: `It's twisted by up to ${torqueText(twist, units)} and bent by ${torqueText(bend, units)}, ${percent(share)} of what bends it for good. ${assumes(assumed)}`,
             inFile: "assembly drives gives the numbers"
         });
     }
