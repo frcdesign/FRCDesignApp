@@ -94,11 +94,12 @@ For an assembly on this computer alone, copy its folder to `proposals/<title>/`,
 A big idea is worth seeing in an hour, not in a week, and most are dropped or changed once seen. Unless they ask for detail (a
 comment's `detail` is then `full`), model it in blocks first:
 
-- **Every wheel and every tube, with rough plates**, and no pockets, screws or bearings.
-  [From a mockup to the real thing](assemblies.md#from-a-mockup-to-the-real-thing) says what goes in. The robot's own swerves and
-  bumpers are there already.
+- **Every wheel and every tube, with rough plates**, and no motors, pockets, screws or bearings. [block-cad.md](block-cad.md) says what
+  goes in. The robot's own swerves and bumpers are there already.
+- **Mark it.** Put `"stage": "block"` in the idea's own file, and only its layout is checked, while the robot around it still gets
+  every check.
 - **The right size, place and weight.** That's what a block model is for: does it fit, does it reach, what does it weigh and
-  what's in its way? Take sizes from `get` for a wheel or motor, and guess the rest with a `massLb`. Say which are guesses.
+  what's in its way? Take sizes from `get` for a wheel, and guess the rest with a `massLb`. Say which are guesses.
 - **Make it move.** Give what pivots or slides a joint, and a pose for each thing it does, such as `Stowed`, `Reaching` and
   `Hanging`. Overlaps, reach and height are checked in each.
 - **Keep it together.** Put the idea in an assembly file of its own, so that it reads as one thing in the list and in the changes.
