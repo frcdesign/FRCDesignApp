@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "name": "SubZero",
+  "units": "in",
+  "kind": "robot",
+  "poses": {
+    "Intaking": {
+      "Intake/Arm": 127,
+      "Elevator/First Stage": 8,
+      "Elevator/Carriage": 26,
+      "Elevator/Arm": -180
+    },
+    "Handoff": {
+      "Elevator/First Stage": 6,
+      "Elevator/Carriage": 26,
+      "Elevator/Arm": -180
+    },
+    "Reaching High": {
+      "Elevator/First Stage": 29,
+      "Elevator/Carriage": 26,
+      "Elevator/Arm": 45
+    }
+  },
+  "parts": {
+    "Drivetrain": {
+      "assembly": "Drivetrain.assembly.json"
+    },
+    "Bumpers": {
+      "assembly": "Bumpers.assembly.json"
+    },
+    "Elevator": {
+      "assembly": "Elevator.assembly.json"
+    },
+    "Intake": {
+      "assembly": "Intake.assembly.json"
+    }
+  }
+}

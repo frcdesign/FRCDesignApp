@@ -1315,7 +1315,9 @@ function isOnBearings({ entry: { entry } }: Part): boolean {
 /** Whether one is the end of the other's cable, drawn apart from it. */
 function isOneCable(...pair: [Part, Part]): boolean {
     const runs = pair.map(({ entry: { entry } }) =>
-        "around" in entry && entry.type === "cable" ? entry : undefined
+        "around" in entry && (entry.type === "cable" || entry.ends)
+            ? entry
+            : undefined
     );
     return runs.every(Boolean) && runs.some((run) => run?.ends);
 }

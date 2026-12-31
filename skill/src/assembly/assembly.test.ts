@@ -6270,6 +6270,62 @@ describe("parts the operations make", () => {
         );
     });
 
+    it("cut a belt to length around pulleys, flat on each, when it has ends", () => {
+        const pitch = (24 * 5) / 25.4 / (2 * Math.PI);
+        const belt = load(
+            {
+                Base: {
+                    ...base,
+                    at: [0, 0, 0],
+                    connectors: {
+                        from: { at: [0, 5, 1] },
+                        to: { at: [5, 0, 1] }
+                    }
+                },
+                Pulley: {
+                    part: "pulleys/pulley",
+                    choices: {
+                        vendor: "WCP",
+                        belt: "HTD_5MM",
+                        bore: "HEX_1_2",
+                        teeth: "T24_ALUMINUM",
+                        width: "MM_15"
+                    },
+                    at: [pitch, 0, 1],
+                    fixedTo: ["Base"]
+                }
+            },
+            {
+                runs: {
+                    Belt: {
+                        type: "belt",
+                        size: "5mm HTD",
+                        width: 15 / 25.4,
+                        around: ["Base.from", "Pulley", "Base.to"],
+                        radius: [0, pitch, 0],
+                        ways: ["shortest", "counterclockwise", "shortest"],
+                        ends: true
+                    }
+                }
+            }
+        );
+        const away = 5 - pitch;
+        const bend = Math.PI - Math.acos(pitch / away);
+        expect(belt.runs[0].length / 25.4).toBeCloseTo(
+            5 + bend * pitch + Math.sqrt(away ** 2 - pitch ** 2),
+            2
+        );
+        const { parts } = describeAssembly(belt, "start", "Belt") as {
+            parts: { boundsMm: number[][] }[];
+        };
+        // As wide as the belt along the pulley's axis, in every bend
+        const [low, high] = parts[0].boundsMm;
+        expect(high[2] - low[2]).toBeCloseTo(15, 1);
+        expect(allOf(belt).filter(({ check }) => check === "run-fit")).toEqual(
+            []
+        );
+    });
+
     describe("a cascade elevator's rope", () => {
         /** From the carriage over the stage's pulley, down through a clamp that doesn't move, and back under to the carriage. */
         const cascade = (ratio: number) => {

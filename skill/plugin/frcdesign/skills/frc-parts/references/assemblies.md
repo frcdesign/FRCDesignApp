@@ -388,6 +388,8 @@ or its motors are strong enough, isn't checked.
   its +Z.
   [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
   the carriage over the second stage's top pulley, through a clamp on the base, and back under the bottom pulley to another cam.
+- A `belt` can have two ends too, such as one clamped to an elevator's carriage: `ends`, `radius`, `ways` and `fixedTo` work as they do for
+  a `cable`, with its `size` and `width`. It's drawn flat on each pulley, and listed by its length.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil. The library's coils know how hard
