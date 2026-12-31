@@ -21,7 +21,9 @@ export interface DesignRecord {
     season: number;
     /** The number of the team that built it, when it isn't the robot's own. Its methods are then read from its CAD. */
     builtBy?: number;
-    /** How it did. */
+    /** That team's name, which only a library robot says. */
+    builtByName?: string;
+    /** The best it did. */
     results?: string;
     /** Where its CAD is. */
     cadUrl?: string;

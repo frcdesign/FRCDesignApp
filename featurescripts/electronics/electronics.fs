@@ -94,6 +94,7 @@ const BUILDERS = {
         "buildVortexSoloAdapter" : buildVortexSoloAdapter,
         "buildTalonFxs" : buildTalonFxs,
         "buildBattery" : buildBattery,
+        "buildBatteryConnector" : buildBatteryConnector,
         "buildMainBreaker" : buildMainBreaker,
         "buildTerminalBlock" : buildTerminalBlock,
         "buildCannectDirect" : buildCannectDirect,

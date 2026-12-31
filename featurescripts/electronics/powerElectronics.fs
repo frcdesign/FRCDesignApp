@@ -6,7 +6,7 @@ import(path : "core/robotProperties.fs", version : "");
 import(path : "electronics/ports.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 
-/** The battery, the main breaker, AndyMark's power distribution and the terminal block, in millimeters, from their datasheets, CAD and pictures. */
+/** The battery and its connector, the main breaker, AndyMark's power distribution and the terminal block, in millimeters, from their datasheets, CAD and pictures. */
 
 const RED = STANDARD_COLORS[StandardColor.RED];
 const LABEL = STANDARD_COLORS[StandardColor.DARK_BLACK];
@@ -34,6 +34,45 @@ export const buildBattery = function(context is Context, id is Id)
                     prism(X_DIRECTION, -71, -69, [rectangle([-30.6, 151], [-18.6, 163.3])]),
                     prism(X_DIRECTION, 69, 71, [rectangle([-30.6, 151], [-18.6, 163.3])])
                 ], [cylinder(X_DIRECTION, [-24.6, 158.3], 5.5, -80, 80)]], millimeter);
+    };
+
+/**
+ * Anderson's SB50, from its datasheet, lying on its labeled side, its nose toward -Y. What it gives no number for is scaled
+ * off its drawing and picture. It plugs into one turned over about X.
+ */
+export const buildBatteryConnector = function(context is Context, id is Id)
+    {
+        const HALF = 7.95;
+        const NOSE = -24;
+        const SHOULDER = -9.3;
+        const wires = [-9.5, 9.5];
+        // Two barrels, flat below, joined by a web the holes go through. Loops across Y are [z, x].
+        const barrel = wide => roundedLoop([[0, 3], [2 * HALF, 3], [2 * HALF, 17.55 + wide], [0, 17.55 + wide]], [0, 3, 6.5, 1]);
+        const barrels = (from, to, wide) => bothSides([prism(Y_DIRECTION, from, to, [barrel(wide)])], X_DIRECTION);
+
+        buildPiece(context, id + "housing", RED, [
+                    concatenateArrays([
+                            barrels(SHOULDER, 24, 0),
+                            mapArray([0.96, 7.3, 13.7, 20], y => barrels(y - 0.7, y + 0.7, 0.85))->concatenateArrays(),
+                            [
+                                prism(Y_DIRECTION, SHOULDER, 24, [rectangle([0, -3.5], [11, 3.5])]),
+                                prism(Y_DIRECTION, NOSE, SHOULDER + 1, [roundedRectangle([HALF, -17.55], [2 * HALF, 17.55], 0.8)])
+                            ]
+                        ]),
+                    // Its nose is open below and in front, where the other's contacts slide in
+                    concatenateArrays([
+                            bothSides([prism(Y_DIRECTION, NOSE - 1, SHOULDER, [rectangle([HALF - 1, 3.2], [14.3, 16])])], X_DIRECTION),
+                            mapArray(wires, x => cylinder(Y_DIRECTION, [HALF, x], 11.4, 5, 25))
+                        ])
+                ], millimeter);
+        for (var x in wires)
+        {
+            buildPiece(context, id + (x < 0 ? "positiveContact" : "negativeContact"), LIGHT_GRAY, [[
+                            cylinder(Y_DIRECTION, [HALF, x], 7.2, -6, 11),
+                            prism(X_DIRECTION, x - 3.55, x + 3.55, [[[-5, 8.6], [-5, 11], [-20.5, 11], [-22, 9.6], [-22, HALF + 0.1], [-19.5, HALF + 0.1], [-17.5, 8.6]]])
+                        ]], millimeter);
+            buildPiece(context, id + (x < 0 ? "positiveWire" : "negativeWire"), x < 0 ? RED : BLACK, [[cylinder(Y_DIRECTION, [HALF, x], 8, 10, 28)]], millimeter);
+        }
     };
 
 /**

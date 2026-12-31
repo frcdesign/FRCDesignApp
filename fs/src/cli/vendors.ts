@@ -33,6 +33,7 @@ export const VENDORS = {
     ARDUCAM: { id: "ARDUCAM", name: "Arducam", company: "Arducam" },
     ORANGE_PI: { id: "ORANGE_PI", name: "Orange Pi", company: "Orange Pi" },
     BRAINBOXES: { id: "BRAINBOXES", name: "Brainboxes", company: "Brainboxes" },
+    ANDERSON: { id: "ANDERSON", name: "Anderson Power", company: "Anderson Power" },
     TP_LINK: { id: "TP_LINK", name: "TP-Link", company: "TP-Link" }
 } as const satisfies Record<string, Vendor>;
 
