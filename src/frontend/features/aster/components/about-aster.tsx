@@ -4,7 +4,6 @@ import {
     Card,
     Container,
     Group,
-    Image,
     List,
     SimpleGrid,
     Stack,
@@ -16,7 +15,8 @@ import {
     CheckCircleIcon,
     GitBranchIcon,
     type Icon,
-    NutIcon
+    NutIcon,
+    RobotIcon
 } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
 import {
@@ -28,7 +28,6 @@ import {
     FontWeight,
     IconSize,
     PrimaryColor,
-    RENDER_BACKGROUND,
     StatusColor
 } from "../../../lib/style-constants";
 import { openUrlInNewTab } from "../../../lib/url";
@@ -36,6 +35,7 @@ import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
 import { useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
+import { CardPicture } from "./card-picture";
 import asterFilm from "../film/aster-film.mp4";
 import asterFilmStart from "../film/aster-film.webp";
 import { ExampleRobot } from "./example-robot";
@@ -216,15 +216,13 @@ function PastRobot(props: PastRobotProps): ReactNode {
             td="none"
             padding="sm"
         >
-            {published && (
-                <Card.Section bg={RENDER_BACKGROUND}>
-                    <Image
-                        src={designPicturePath(id, published.picture)}
-                        h={PAST_PICTURE_HEIGHT}
-                        fit="contain"
-                    />
-                </Card.Section>
-            )}
+            <Card.Section>
+                <CardPicture
+                    src={published && designPicturePath(id, published.picture)}
+                    height={PAST_PICTURE_HEIGHT}
+                    icon={RobotIcon}
+                />
+            </Card.Section>
             <Text fw={FontWeight.SEMI_BOLD} mt="sm">
                 {name}
             </Text>
