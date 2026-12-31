@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Belts and chain",
     "intro": "Belts and chain carry a motor's turning to somewhere gears can't reach. Belts are light and need little care, but skip when they're overloaded. Chain takes far more, but gets longer as it wears, so plan how you'll tighten the chain before you cut a plate.",
     "sections": [
@@ -8,13 +8,26 @@
             "title": "Belt, chain or gears",
             "text": [
                 "Start from the hardest hit the drive takes, not the usual load. A roller turns against almost nothing. A wrist that stops suddenly with a game piece pulls many times harder than one holding still.",
-                "What pulls on a belt or chain is the turning force divided by the sprocket's radius. Twice as big a sprocket halves the pull, and has twice the teeth to share the load."
+                "What pulls on a belt or chain is the turning force divided by the sprocket's radius. Twice as big a sprocket halves the pull, and has twice the teeth to share the load.",
+                "A wider belt carries more. If a 9 mm one skips, try 15 mm or a bigger small pulley before you change to chain."
             ],
             "ways": [
                 {
                     "title": "Belt, 5 mm HTD",
                     "goodFor": "Rollers, flywheels and light joints. Quiet, light and fast, and hardly gets longer",
-                    "costs": "A belt skips when a hit is too hard, most of all on small pulleys. Comes in set lengths, and a closed loop only goes on over the end of a shaft"
+                    "costs": "A belt skips when a hit is too hard, most of all on small pulleys. Comes in set lengths, and a closed loop only goes on over the end of a shaft",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: the belt they kept",
+                            "text": "The roller that holds algae never skipped, as those pulleys had been sized for a belt from the start. That drive stayed a belt when the rest of the intake changed.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Wrist.assembly.json",
+                                "parts": ["Belt", "15t Pulley", "Roller Pulley"]
+                            },
+                            "around": []
+                        }
+                    ]
                 },
                 {
                     "title": "Belt, 3 mm GT2",
@@ -24,7 +37,30 @@
                 {
                     "title": "Chain, #25",
                     "goodFor": "Most arms, wrists and elevators. Can be any length, and opens anywhere",
-                    "costs": "Gets longer with wear and has some slop, so needs a way to be tightened"
+                    "costs": "Gets longer with wear and has some slop, so needs a way to be tightened",
+                    "examples": [
+                        {
+                            "title": "FRC 2910, 2025: a wrist that outgrew belts",
+                            "text": "The intake's first version had two 15 mm belts, which skipped often in practice when the wrist stopped with an algae in the intake. They changed to two #25 chains side by side. Those skipped a few times too, while the sprockets had cut-down teeth to fit where the belts had been. Full teeth fixed that.",
+                            "model": {
+                                "robot": "2910-2025",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Wrist/Wrist Chain 1",
+                                    "Wrist/Wrist Chain 2",
+                                    "Wrist/Wrist Chain 3",
+                                    "Wrist/First Stage Sprocket",
+                                    "Inner Stage/Left Wrist Sprocket",
+                                    "Inner Stage/Right Wrist Sprocket"
+                                ]
+                            },
+                            "around": [
+                                "Wrist/First Stage Shaft",
+                                "Wrist/Second Stage Shaft",
+                                "Wrist/Left Gearbox Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Chain, #35",
@@ -36,43 +72,6 @@
                     "goodFor": "Shafts close together, with little slop and nothing to tighten",
                     "costs": "They only reach as far as they're big, and their spacing has to be right. See [Designing a gearbox](/aster/articles/gearbox)"
                 }
-            ],
-            "points": [
-                "A wider belt carries more. If a 9 mm one skips, try 15 mm or a bigger small pulley before you change to chain.",
-                "Leave room for chain while you're still on belts. The sprockets, their guards and a tensioner all take up more room and weight."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 2910, 2025: a wrist that outgrew belts",
-                    "text": "The intake's first version had two 15 mm belts, which skipped often in practice when the wrist stopped with an algae in the intake. They changed to two #25 chains side by side. Those skipped a few times too, while the sprockets had cut-down teeth to fit where the belts had been. Full teeth fixed that.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Wrist/Wrist Chain 1",
-                            "Wrist/Wrist Chain 2",
-                            "Wrist/Wrist Chain 3",
-                            "Wrist/First Stage Sprocket",
-                            "Inner Stage/Left Wrist Sprocket",
-                            "Inner Stage/Right Wrist Sprocket"
-                        ]
-                    },
-                    "around": [
-                        "Wrist/First Stage Shaft",
-                        "Wrist/Second Stage Shaft",
-                        "Wrist/Left Gearbox Plate"
-                    ]
-                },
-                {
-                    "title": "FRC 2910, 2025: the belt they kept",
-                    "text": "The roller that holds algae never skipped, as those pulleys had been sized for a belt from the start. That drive stayed a belt when the rest of the intake changed.",
-                    "model": {
-                        "robot": "2910-2025",
-                        "file": "Wrist.assembly.json",
-                        "parts": ["Belt", "15t Pulley", "Roller Pulley"]
-                    },
-                    "around": []
-                }
             ]
         },
         {
@@ -80,32 +79,9 @@
             "title": "Spacing the shafts",
             "text": [
                 "Pick the belt or the number of links first. That, with the two pulleys or sprockets, sets how far apart the shafts go. Work the spacing out with a calculator, and never by dragging a shaft until the belt looks tight.",
-                "Both only come in steps. Between two pulleys of the same size, the next belt tooth moves a shaft 2.5 mm. Two more links move one 1/4 in with #25 chain, and 3/8 in with #35."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Look up which belts are sold before you place the shafts."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Use an even number of links. An odd one needs a half link, which is weaker."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Keep at least 6 of the small pulley's teeth in the belt, and chain at least a third of the way around its small sprocket. With less, they skip."
-                },
-                {
-                    "verdict": "do",
-                    "text": "With no tensioner, try the spacing on scrap plate first. Teams often space chain 0.01 to 0.02 in farther than the math says, as new chain is a little loose, but they don't agree on how much."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Make a belt tighter than the math says. For rollers, WCP suggests shafts 0.015 to 0.020 in closer."
-                }
-            ],
-            "points": [
-                "For anything modeled in Aster, your AI agent can list the spacing for each belt or chain with `assembly gearing`."
+                "Both only come in steps. Between two pulleys of the same size, the next belt tooth moves a shaft 2.5 mm. Two more links move one 1/4 in with #25 chain, and 3/8 in with #35.",
+                "Look up which belts are sold before you place the shafts, and use an even number of chain links. An odd one needs a half link, which is weaker. Keep at least 6 of the small pulley's teeth in the belt, and chain at least a third of the way around its small sprocket.",
+                "With no tensioner, try the spacing on scrap plate first. Teams often space chain 0.01 to 0.02 in farther than the math says, but they don't agree on how much. For belts on rollers, WCP suggests 0.015 to 0.020 in closer."
             ],
             "examples": [
                 {
@@ -132,7 +108,9 @@
             "title": "Taking up a chain's slack",
             "text": [
                 "Chain doesn't really stretch. A chain's pins and the bushings around them wear, so each link ends up a little longer. New chain settles in the first few hours, then wears slowly.",
-                "That adds up: when a loop of 72 #35 links is 1% longer, the sprockets have to be 0.14 in farther apart to be tight again. So decide how much each chain's slack matters. On a roller, slack hardly matters. On an arm, slack is how far the end flops: 1/16 in at a 6 in sprocket is over 1/2 in at the end of a 30 in arm."
+                "Decide how much each chain's slack matters. On a roller, slack hardly matters. On an arm, slack [makes the end flop](/aster/articles/arm-pivot#slack).",
+                "Press on the chain from outside the loop, near the small sprocket, so that the chain goes further around both. Push the idler or the shaft with a screw, then clamp it. Pulling by hand while someone tightens a bolt never gets the chain tight.",
+                "Leave enough travel to take up two links. When the tensioner runs out, take two out and start again."
             ],
             "ways": [
                 {
@@ -413,34 +391,11 @@
                     ]
                 }
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Press on the chain from outside the loop, near the small sprocket. The chain then goes further around both sprockets. An idler inside leaves fewer teeth touching."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Push the idler with a screw, then clamp it. Pulling an idler by hand while someone tightens a bolt never gets the chain tight."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Push both ends of the shaft the same, or the shaft tilts and the chain climbs off."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Leave enough travel to take up two links. When the tensioner runs out, you can then take two out and start again."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put the tensioner where a tool reaches with the robot together. You'll adjust between matches."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Count on a spring for a joint that pulls both ways, such as an arm. When the arm turns back, the tight side becomes the loose one, and the spring gives."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Hold an idler on one end only, unless its bolt is thick and short."
+                    "severity": "warning",
+                    "title": "Springs give on an arm",
+                    "text": "When the arm turns back, the chain's tight side becomes the loose one, and a sprung idler lets it go slack. Use an idler that locks in place."
                 }
             ]
         },
@@ -448,49 +403,19 @@
             "id": "tight",
             "title": "How tight is right",
             "text": [
-                "Hold one sprocket still and push the middle of a straight stretch from side to side. Chain makers want the middle to move 4 to 6% of the stretch's length in all, but only about 2% for a chain that pulls both ways, as an arm's does. That's 1/4 in for a 12 in stretch.",
-                "Tighter isn't better. A chain as tight as a string bends shafts, wears the bearings and wastes power."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Turn the arm through its whole travel, and set the chain where it's tightest. Sprockets are never perfectly round or centered."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Check the chain after the first few hours, then before each event. New chain loosens the most."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Measure worn chain. 48 links of #25, or 32 of #35, are 12 in when new. Change it by 12-3/16 in where nothing adjusts, and before 12-3/8 in anywhere."
-                }
-            ],
-            "points": [
-                "Clicking, or jumping under load, means the chain is too loose. Hard to turn by hand, or humming, means too tight."
+                "Hold one sprocket still and push the middle of a straight stretch from side to side. In a 12 in stretch, the middle should move 1/2 to 3/4 in in all, but only 1/4 in for a chain that pulls both ways, as an arm's does.",
+                "Tighter isn't better. A chain as tight as a string bends shafts, wears the bearings and wastes power.",
+                "Clicking, or jumping under load, means the chain is too loose. Hard to turn by hand, or humming, means too tight.",
+                "Set the chain where it's tightest in the arm's travel. Sprockets are never perfectly round or centered. Check the chain after the first few hours, then before each event.",
+                "48 links of #25, or 32 of #35, are 12 in when new. Change the chain by 12-3/16 in where nothing adjusts, and before 12-3/8 in anywhere."
             ]
         },
         {
             "id": "belts",
             "title": "Tightening a belt",
             "text": [
-                "A belt on the right spacing usually needs nothing. A belt's cords hardly get longer, and the teeth do the gripping, so a belt only has to be snug. Too tight wears the belt and bearings out sooner."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Add an idler when the belt is long, goes around more than two pulleys, or touches too few teeth of one."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put a smooth idler on the belt's back. Inside the loop, use one with teeth, or a large one."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Slide the motor in slots, if the motor goes on last. That's the simplest tensioner there is."
-                }
-            ],
-            "points": [
-                "For belts with two ends, see [how elevators tighten them](/aster/articles/elevator#tension)."
+                "A belt on the right spacing usually needs nothing. A belt's cords hardly get longer, and the teeth do the gripping, so a belt only has to be snug. Too tight wears the belt and bearings out sooner.",
+                "Slide the motor in slots, if the motor goes on last. That's the simplest tensioner there is. Add an idler when the belt is long, goes around more than two pulleys, or touches too few teeth of one. A smooth one goes on the belt's back, and one with teeth inside the loop."
             ],
             "examples": [
                 {
@@ -523,33 +448,9 @@
             "id": "staying-on",
             "title": "Keeping the chain on",
             "text": [
-                "A chain comes off when the sprockets don't line up, when the chain is loose, or when something bends. Look for those before you add a guard."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Line sprockets up with a straightedge. Within 1/16 in over a 15 in stretch is close enough."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Hold each shaft on both sides of the sprocket. A sprocket hung out past the bearings leans in when the chain pulls."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Make an idler about twice as wide as the chain, or give it flanges."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Join the chain with its own pin and a chain tool where the load is high. A master link comes apart fast for repairs, but the clip can come off."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Point a clip's closed end the way the chain moves."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Keep a spare of each chain, already cut to length, in the pit."
-                }
+                "A chain comes off when the sprockets don't line up, when the chain is loose, or when something bends. Look for those before you add a guard.",
+                "Line sprockets up with a straightedge. Within 1/16 in over a 15 in stretch is close enough. Make an idler about twice as wide as the chain, or give it flanges.",
+                "Join the chain with its own pin and a chain tool where the load is high. A master link's clip can come off, so point the closed end the way the chain moves."
             ],
             "examples": [
                 {

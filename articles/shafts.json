@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Shafts and bearings",
     "intro": "A shaft has two jobs: to turn something, and to stay where you put it. The second is the one that gets forgotten. Shafts that slide out and bearings that pop out are common ways for a mechanism to stop working in a match.",
     "sections": [
@@ -74,38 +74,11 @@
             "title": "Two points of support",
             "text": [
                 "Hold every shaft in two places, as far apart as there's room for. With only one, nothing but the play in that bearing stops the shaft from tilting, so the shaft wobbles, and the gears and chain stop lining up.",
-                "What hangs out past the last bearing works like a lever. Hung out as far as the bearings are apart, a load puts twice its own pull on the nearest one. A little of that is fine, and many good designs have some. A lot bends the shaft and wears out the bearing."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Put gears, sprockets, pulleys and wheels between the two bearings where you can."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put whatever pulls the hardest right next to a bearing."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Count a gearbox's own bearings. A shaft that starts in a gearbox often needs only one more, near the far end."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Let something hang out by up to half the distance between the bearings. It's fine for most loads."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Let a load hang out further than the bearings are apart. Add a bearing past the load, move the load closer, or spread the bearings."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Use a long screw held at one end as an axle, for anything that pulls. Hold the shaft's other end in a second plate."
-                }
+                "A load past the last bearing works like a lever, so a long overhang bends the shaft and wears out the bearing. A screw bends sooner than you'd think: with 50 lb of pull, about what a chain on a small arm can give, a #10 screw is close to its safe limit 1/2 in out from the plate, and a 1/4 in one at 7/8 in."
             ],
             "points": [
-                "A screw bends sooner than you'd think. With 50 lb of pull, about what a chain on a small arm can give, a #10 screw is close to its safe limit 1/2 in out from the plate, and a 1/4 in one at 7/8 in. Twice as far out bends it twice as hard.",
-                "If a screw has to hang out, keep it short and make it thicker. Put a wide spacer between the load and the plate, and tighten the screw, so that the spacer takes the bending.",
-                "A third bearing is hard to line up, and makes the shaft drag. Only a very long shaft needs one."
+                "A third bearing is hard to line up, and makes the shaft drag. Only a very long shaft needs one.",
+                "Count a gearbox's own bearings. A shaft that starts in a gearbox often needs only one more, near the far end."
             ],
             "examples": [
                 {
@@ -183,29 +156,18 @@
                     "costs": "The first to melt. Common ones are only good for about 1,500 rpm on a round 1/2 in shaft, even with almost no load"
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Work out how fast the shaft turns first: the motor's free speed, divided by the gearing up to that shaft."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Use a ball bearing on a motor's first stages, on rollers and on flywheels."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Use a bushing at over 1,000 rpm. Work out the load and speed first."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Use a bushing past the maker's speed limit. That's often about 1,200 ft/min where it slides for oiled bronze, and 200 for plastic."
-                }
-            ],
             "points": [
                 "Surface speed in ft/min is 0.262 x the diameter that slides, in inches, x the rpm. On a round 1/2 in shaft at 5,000 rpm that's 655 ft/min, over three times too fast for plastic.",
                 "A bushing with a hex hole turns with the shaft, and slides on its outside, in the plate. That's usually 3/4 in across for a 1/2 in hex shaft, so the sliding is half as fast again.",
                 "Load matters as much as speed. At 5,000 rpm, a bushing 1/2 in long can take about 19 lb in bronze, and under 5 lb in plastic. A tight belt can pull harder than that.",
                 "Bushings suit [an arm's pivot](/aster/articles/arm-pivot#pivot), as an arm never makes even one full turn."
+            ],
+            "alerts": [
+                {
+                    "severity": "warning",
+                    "title": "Check the speed limit",
+                    "text": "Makers often give about 1,200 ft/min where it slides for oiled bronze, and 200 for plastic. To find the shaft's speed, divide the motor's free speed by the gearing up to that shaft."
+                }
             ],
             "examples": [
                 {
@@ -268,27 +230,19 @@
                     "costs": "One more part, and more screw holes"
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Put the heads on the flange's side. The plate already stops the bearing from going the other way."
-                },
-                {
-                    "verdict": "do",
-                    "text": "In plastic plates, and anywhere outside the frame, hold each bearing to the plate around it. Those plates bend and spread when they're hit."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Let a spacer rub on the bearing's outer ring, as that drags. What's next to a bearing should touch only the inner ring."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Use threadlocker near polycarbonate, as the plastic can crack. Use lock nuts there."
-                }
-            ],
             "points": [
                 "For a 1-1/8 in flanged bearing, put #10 screws 0.72 in from the bearing's middle. They clear the flange, and their heads cover the edge.",
-                "For the size of the hole, see [Holes for bearings](/aster/articles/fits#bearings)."
+                "For the size of the hole, see [Holes for bearings](/aster/articles/fits#bearings).",
+                "Put the screw heads on the flange's side. The plate already stops the bearing from going the other way.",
+                "In plastic plates, and anywhere outside the frame, hold each bearing to the plate around it. Those plates bend and spread when they're hit.",
+                "What's next to a bearing should touch only the inner ring, or it drags."
+            ],
+            "alerts": [
+                {
+                    "severity": "error",
+                    "title": "Threadlocker cracks polycarbonate",
+                    "text": "Use lock nuts in polycarbonate plates."
+                }
             ],
             "examples": [
                 {
@@ -473,31 +427,19 @@
                     ]
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Fill the space along the shaft with spacers, so that the parts on the shaft can't slide either. Leave about 1/32 in of play."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Tighten an end screw against the end of the shaft."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Tighten an end screw against the spacers. That squeezes the bearings, and they drag."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Rely on a #10 button head alone. Only 0.36 in across, so goes right through a bearing for 1/2 in hex. Add a washer, or use a flanged screw wider than the shaft."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Use an e-clip. The groove leaves a 1/2 in shaft about 0.4 in across, and about half as strong. A groove is fine past the last bearing, where nothing twists the shaft."
-                }
-            ],
             "points": [
                 "On hex, use an e-clip and not a snap ring, which barely reaches past the corners.",
-                "Choose collars that clamp all the way around. A set screw digs into the shaft, and then the collar is hard to get off."
+                "Choose collars that clamp all the way around. A set screw digs into the shaft, and then the collar is hard to get off.",
+                "Fill the space along the shaft with spacers, so that the parts on the shaft can't slide either. Leave about 1/32 in of play.",
+                "Tighten an end screw against the end of the shaft. Against the spacers, the screw squeezes the bearings, and they drag.",
+                "An e-clip's groove leaves a 1/2 in shaft about half as strong, so put it past the last bearing, where nothing twists the shaft."
+            ],
+            "alerts": [
+                {
+                    "severity": "warning",
+                    "title": "A #10 button head goes through the bearing",
+                    "text": "The head is only 0.36 in across, and a bearing for 1/2 in hex has a bigger hole. Add a washer, or use a flanged screw wider than the shaft."
+                }
             ]
         },
         {
@@ -524,24 +466,19 @@
                     "costs": "Something else has to hold the plates together, and the roller takes more care to put together"
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Pull the stub tight against the plate with a screw all the way through, into a lock nut. The stub mustn't turn."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Join the plates with bars across, near the roller. Without them, the plates spread and the roller falls out."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Check a stub's screws after every match. Teams that use stubs say that's what comes loose."
-                }
-            ],
             "points": [
                 "Trap the bearings on the stub, between a wider head inside the tube and a snap ring at the plate.",
                 "Polycarbonate tube bends and comes back, so suits a roller that gets hit.",
-                "Fasten the tube to the hubs with several screws. One team's tube pulled off the hub once the screws had shaken out."
+                "Fasten the tube to the hubs with several screws. One team's tube pulled off the hub once the screws had shaken out.",
+                "Pull the stub tight against the plate with a screw all the way through, into a lock nut. The stub mustn't turn.",
+                "Join the plates with bars across, near the roller. Without them, the plates spread and the roller falls out."
+            ],
+            "alerts": [
+                {
+                    "severity": "warning",
+                    "title": "Stub screws come loose",
+                    "text": "Teams that use stubs check the screws after every match."
+                }
             ],
             "examples": [
                 {

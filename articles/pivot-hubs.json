@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Pivot hubs",
     "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs, blocks and collars that hold them.",
     "sections": [
@@ -8,13 +8,36 @@
             "title": "Pipe, MAXSpline or HXL",
             "text": [
                 "First decide what the shaft has to do. If the shaft stays still and only holds the arm up, any of these works, as nothing has to grip hard. If the shaft turns the arm, it needs flats or teeth to push on.",
-                "All of them are far stiffer than 1/2 in hex, because they're wide. Against bending, a 1.5 in pipe is about 19 times as stiff, MAXSpline 13 and HXL 9."
+                "All of them are far stiffer than 1/2 in hex, because they're wide. Of the three, a 1.5 in pipe is the stiffest, then MAXSpline, then HXL.",
+                "For shafts that aren't pivots, and when 1/2 in hex is enough, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing)."
             ],
             "ways": [
                 {
                     "title": "Round pipe",
                     "goodFor": "A shaft that stays still. Comes in many sizes, and a 1.5 in one with 1/16 in walls weighs about what MAXSpline does and is half as stiff again",
-                    "costs": "Few hubs to buy, so you make the plugs, clamps or plates. Only the squeeze of the clamp stops the pipe turning"
+                    "costs": "Few hubs to buy, so you make the plugs, clamps or plates. Only the squeeze of the clamp stops the pipe turning",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: a 2.5 in pipe",
+                            "text": "A wide pipe bought off the shelf, and sanded until the bearings went on. The arm's two bearings are about 2.7 in apart on the pipe.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Elevator.assembly.json",
+                                "parts": [
+                                    "Carriage/Pivot Tube",
+                                    "Arm/Pivot Bearing",
+                                    "Arm/Pivot Bearing 2"
+                                ]
+                            },
+                            "around": [
+                                "Carriage/Front Pivot Tube Plate",
+                                "Carriage/Back Pivot Tube Plate",
+                                "Arm/Front Pivot Plate",
+                                "Arm/Back Pivot Plate",
+                                "Arm/54t Sprocket"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "MAXSpline",
@@ -26,41 +49,15 @@
                     "goodFor": "A shaft that turns the arm. A plain hex, 1-1/8 in across, so your own plates can have the hole, and WCP sells gears, sprockets, hubs and collars",
                     "costs": "Newer, so there are fewer parts, and fewer teams to ask. Needs a 1-1/4 in bearing, and WCP's own was still listed as coming soon in December 2026"
                 }
-            ],
-            "points": [
-                "For each foot, the pipe weighs 0.33 lb, MAXSpline 0.32 lb and HXL with 1/16 in walls 0.26 lb.",
-                "SplineXL is WCP's own spline, close to MAXSpline. Some parts fit both, so check each one.",
-                "Pick by the parts you need, too. If you already have one kind's sprockets and collars, that's a good reason to stay with that kind.",
-                "For shafts that aren't pivots, and when 1/2 in hex is enough, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing)."
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1778, 2025: a 2.5 in pipe",
-                    "text": "A wide pipe bought off the shelf, and sanded until the bearings went on. The arm's two bearings are about 2.7 in apart on the pipe.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Elevator.assembly.json",
-                        "parts": [
-                            "Carriage/Pivot Tube",
-                            "Arm/Pivot Bearing",
-                            "Arm/Pivot Bearing 2"
-                        ]
-                    },
-                    "around": [
-                        "Carriage/Front Pivot Tube Plate",
-                        "Carriage/Back Pivot Tube Plate",
-                        "Arm/Front Pivot Plate",
-                        "Arm/Back Pivot Plate",
-                        "Arm/54t Sprocket"
-                    ]
-                }
             ]
         },
         {
             "id": "frame",
             "title": "Holding the shaft to the frame",
             "text": [
-                "A shaft that stays still has to be stopped from turning and from sliding. Some parts do both, and some only one, so check that you have each."
+                "A shaft that stays still has to be stopped from turning and from sliding. Some parts do both, and some only one, so check that you have each.",
+                "In a tube with a hole for MAXSpline, use 1/8 in walls and bolt the collar or a plate over the hole. That takes 1-1/2 in out of a 2 in tube.",
+                "For the ways to stop a shaft from sliding, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
             ],
             "ways": [
                 {
@@ -192,26 +189,11 @@
                     ]
                 }
             ],
-            "points": [
-                "If the shaft turns, put bearings in the frame, and the collars just outside them.",
-                "For the ways to stop a shaft from sliding, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
-            ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Hold the shaft on both sides of the arm."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Use 1/8 in walls where a tube has a hole for MAXSpline, and bolt the collar or a plate over the hole. That takes 1-1/2 in out of a 2 in tube. Or put the shaft in a plate instead."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Hold the shaft from one side only. The arm bends the mount."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Count on a block alone to stop the shaft sliding. Add a collar or a bolt."
+                    "severity": "warning",
+                    "title": "A block alone lets the shaft slide",
+                    "text": "Add a collar, or a bolt through the shaft."
                 }
             ]
         },
@@ -219,7 +201,8 @@
             "id": "arm",
             "title": "Putting the arm on the shaft",
             "text": [
-                "On a shaft that stays still, the arm needs two bearings, as far apart as there's room for. They stop it rocking from side to side, and nothing else does."
+                "On a shaft that stays still, the arm needs two bearings, as far apart as there's room for. They stop it rocking from side to side, and nothing else does.",
+                "Put a spacer between the two bearings, and one out to the frame on each side, touching only the inner rings. Leave a few thousandths of an inch in the row, so that the bearings don't drag. Screw the last sprocket or gear to the arm directly, and cut the sprocket's middle out to clear the shaft. Then the joint has no play."
             ],
             "ways": [
                 {
@@ -291,29 +274,11 @@
                     "costs": "A split part with more screws to check"
                 }
             ],
-            "points": [
-                "[A team on Chief Delphi](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) pivoted their arm on MAXSpline, and bolted the arm to a large sprocket so the spline carried no twist. They liked how well MAXSpline lined things up, and the parts sold for it."
-            ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Put a spacer between the two bearings, and one out to the frame on each side. They should touch only the inner rings, or they'll rub."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Screw the last sprocket or gear to the arm directly, and cut the sprocket's middle out to clear the shaft. Then the shaft carries none of the twist, and the joint has no play."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Leave a few thousandths of an inch in the row of spacers."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Squeeze the bearings tight between the spacers. They drag."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Slide a bushing on a spline or a hex. Bushings need a smooth round shaft. One with a hex hole turns with the shaft, and slides in the plate instead."
+                    "severity": "error",
+                    "title": "Bushings don't slide on a spline or a hex",
+                    "text": "Bushings need a smooth round shaft. One with a hex hole turns with the shaft, and slides in the plate instead."
                 }
             ]
         },
@@ -322,27 +287,8 @@
             "title": "Turning the arm through the shaft",
             "text": [
                 "Here the shaft turns in the frame, and the arm is fixed to it. This suits two sides driven from one place, as on many intakes, because the shaft keeps them together.",
-                "What costs you is play. A part that only slides onto the shaft has a little, and at the end of a long arm a little is a lot. A wide shaft has less play than 1/2 in hex, as the same gap is further from the middle."
-            ],
-            "points": [
-                "[Intakes](/aster/articles/intake#drive) compares this with a chain up to each side.",
-                "WCP says HXL held 175 ft-lb with 1/16 in walls, and 355 ft-lb with 1/8 in. Your screws and hubs will most likely give out before that.",
-                "Plan for sideways loads too. [One team](https://www.chiefdelphi.com/t/applications-of-large-spline-shafts/509263) wore out bearings and spacers from loads they hadn't expected.",
-                "Try the fits early. [Another team](https://www.chiefdelphi.com/t/maxspline-vs-splinexl/450149) needed a lot of force to put MAXSpline together."
-            ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Clamp what carries the most, and slide on only what has to come off."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put the sprocket near a bearing, so the chain's pull doesn't bend the shaft much."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Turn a long, heavy arm through its shaft. Fixing the sprocket to the arm, as in [Putting the arm on the shaft](/aster/articles/pivot-hubs#arm), leaves less play."
-                }
+                "What costs you is play. A part that only slides onto the shaft has a little, and at the end of a long arm a little is a lot. A wide shaft has less play than 1/2 in hex, as the same gap is further from the middle.",
+                "Clamp what carries the most, and slide on only what has to come off."
             ],
             "examples": [
                 {

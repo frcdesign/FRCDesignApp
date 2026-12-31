@@ -82,7 +82,7 @@ export const ARTICLE_TOOLS = {
         }
     }),
     publish_article: mcpTool({
-        description: `Changes an article at once: one of Aster's own for everyone, for an admin's agent, or a team's own. They can undo it. Read it with isForEditing first. Say what's true of any robot in a section, and what one robot did in an example. A section's rules, and an example to copy or avoid, have a verdict of do, dont or maybe, which frames them with that word: never tell good from bad by a part's color. Comments on Aster's own are under the robot id "${ARTICLES_ID}", and on a team's under the article's id, each with the topic#section and any words it quotes.`,
+        description: `Changes an article at once: one of Aster's own for everyone, for an admin's agent, or a team's own. They can undo it. Read it with isForEditing first. Say what's true of any robot in a section, and what one robot did in an example. An example to copy or avoid has a verdict of do, dont or maybe, which frames it with that word: never tell good from bad by a part's color. A section's alerts are for the rare thing few would guess, with a title that says it. Leave out what goes without saying. Comments on Aster's own are under the robot id "${ARTICLES_ID}", and on a team's under the article's id, each with the topic#section and any words it quotes.`,
         input: z.object({
             topic,
             base: z.int().describe("The version you read"),

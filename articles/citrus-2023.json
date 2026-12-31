@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Tangerine Tumbler, FRC 1678's 2023 robot",
     "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end. This is how Citrus Circuits laid the robot out. We read this from their CAD, so what to weigh is ours and not something they said.",
     "sections": [
@@ -8,12 +8,8 @@
             "title": "One arm on a square frame",
             "text": [
                 "The arm stands on the middle of the frame, turns on a fixed pivot and slides out in two stages. The rollers at the arm's end pick game pieces up and place them, and turn on a wrist.",
-                "FRC 2910 built much the same shape two years later: see [their 2025 robot](/aster/articles/2910-2025)."
-            ],
-            "points": [
-                "Each part they make is numbered with the team, the year and four digits, such as 1678-23-P-0201. The first two digits are the mechanism: 01 is the drivetrain, 02 the arm, 10 the rollers at the arm's end.",
-                "P marks a part and B an assembly, so B-0200 holds the parts from 0201 on. Bought parts keep the vendor's number.",
-                "Check the numbers before parts are cut. Even this CAD has one that starts with 1786, and one still called \"Part 2\"."
+                "FRC 2910 built much the same shape two years later: see [their 2025 robot](/aster/articles/2910-2025).",
+                "Each part they make is numbered with the team, the year and four digits, such as 1678-23-P-0201. The first two digits are the mechanism: 01 is the drivetrain, 02 the arm, 10 the rollers at the arm's end. P marks a part and B an assembly, so B-0200 holds the parts from 0201 on. Bought parts keep the vendor's number."
             ],
             "examples": [
                 {
@@ -31,12 +27,8 @@
             "title": "The frame",
             "text": [
                 "Four 2x1 tubes, each 17-1/2 in long, run between four bought swerve modules (SDS MK4i). The modules are the corners, so no tubes meet there.",
-                "A 2x2 tube 24 in long goes across the middle, held at each end by plates above and below, and the arm stands on it."
-            ],
-            "points": [
-                "The four tubes are the same, so one spare fits anywhere.",
-                "The modules' plates hold the frame square, so check their screws often.",
-                "[Their 2022 robot](/aster/articles/citrus-2022) has the same tubes and modules. A frame that works can be used again."
+                "A 2x2 tube 24 in long goes across the middle, held at each end by plates above and below, and the arm stands on it.",
+                "The modules' plates hold the frame square, so check their screws often."
             ],
             "examples": [
                 {
@@ -71,12 +63,9 @@
             "title": "Turning the arm",
             "text": [
                 "Each side of the arm has its own Falcon 500, a two-stage REV MAXPlanetary, a 30 to 64 tooth gear pair, and a #35 chain from 12 to 54. After the planetary that's 9.6:1. A hex shaft ties the two sides together.",
-                "The arm turns on large oil-filled bronze bushings, not ball bearings. [Driving an arm](/aster/articles/arm-pivot) has the other ways to drive one."
-            ],
-            "points": [
+                "The arm turns on large oil-filled bronze bushings, not ball bearings. [Driving an arm](/aster/articles/arm-pivot) has the other ways to drive one.",
                 "The cost is two of every part. One side is simpler if the arm is narrow, or if a large tube carries the turn across.",
-                "Moving the pivot itself tightens the last chain. On each side, the arm turns in a block that slides in a slot, with 5/16 in left to go.",
-                "Nothing takes up slack as that chain wears, and slack there moves the whole arm. The plates have to be cut accurately. Slots cost little if you have the room."
+                "Moving the pivot itself tightens the last chain. On each side, the arm turns in a block that slides in a slot, with 5/16 in left to go."
             ],
             "examples": [
                 {
@@ -141,10 +130,7 @@
             "title": "Three nested stages",
             "text": [
                 "The arm is three pairs of plain 2x1 tube about 25 in long, side by side: the outer pair fixed, and two inside that slide on bearing blocks.",
-                "Two Falcon 500s turn one tube, with a 60 tooth belt at each end, and cord winds onto both ends. On each side the cord goes over a pulley on the outer tube and around two on the middle one, then across under the inner one to the other side. For each inch of cord wound in, the arm goes out an inch."
-            ],
-            "points": [
-                "Each stage adds slop, and cord needs a way to be tightened.",
+                "Two Falcon 500s turn one tube, with a 60 tooth belt at each end, and cord winds onto both ends. On each side the cord goes over a pulley on the outer tube and around two on the middle one, then across under the inner one to the other side. For each inch of cord wound in, the arm goes out an inch.",
                 "Their CAD shows that cord's route, but not how the cord ends at the tube. The cord that pulls the arm back in isn't in the CAD, so ours is a guess: down the middle from a hex shaft in the inner stage, and onto the same tube the other way round.",
                 "[Rigging an elevator](/aster/articles/elevator) compares this with the other ways."
             ],
@@ -166,12 +152,8 @@
             "title": "The wrist",
             "text": [
                 "The wrist's Falcon 500 isn't at the wrist. The motor is at the bottom end of the innermost tubes, 19.3 in back, which keeps the weight near the arm's pivot. The wrist is geared 51.8:1: 10 to 72 teeth, 20 to 72, then a #25 chain from 24 to 48.",
-                "The motor rides on the same stage as the wrist, so the chain stays the same length as the arm extends."
-            ],
-            "points": [
-                "The chain is tightened by two 1-1/8 in flanged bearings, side by side on a 1/2 in standoff with their flanges outward. The standoff slides along matching slots 1.5 in long in both plates.",
-                "Only the screws' grip keeps the standoff from sliding back, so mark where it goes and check the mark. Loosen both screws together, or the standoff tilts.",
-                "Whatever extends the arm has to carry the motor, and the wires have to follow. A long chain also has more slop than gears at the joint."
+                "The motor rides on the same stage as the wrist, so the chain stays the same length as the arm extends.",
+                "The chain is tightened by two 1-1/8 in flanged bearings, side by side on a 1/2 in standoff with their flanges outward. The standoff slides along matching slots 1.5 in long in both plates. Only the screws' grip keeps the standoff from sliding back, so mark where it goes and check the mark. Loosen both screws together, or the standoff tilts."
             ],
             "examples": [
                 {
@@ -228,11 +210,7 @@
             "title": "The rollers",
             "text": [
                 "The rollers are 2 in tubes about 23 in long, with no shaft. A plug in each end holds a small bearing that turns on a screw through the side plate.",
-                "One motor drives the nearest two, by belts to a 30 tooth pulley on the end of each. The third isn't driven."
-            ],
-            "points": [
-                "With no shaft through them they're light, which counts most at the end of an arm.",
-                "The plugs can't be allowed to turn or slide in the tube, and the side plates have to hold the rollers' ends apart by themselves.",
+                "One motor drives the nearest two, by belts to a 30 tooth pulley on the end of each. The third isn't driven.",
                 "Don't copy the thin 1x1 and 2x1 aluminum tubes behind the rollers. Citrus is thought to have used carbon fiber instead on the robot they competed with."
             ],
             "examples": [
@@ -257,12 +235,8 @@
             "id": "weigh",
             "title": "Before you copy this robot",
             "text": [
-                "An arm like this scores everywhere from one mechanism, and everything then depends on that mechanism."
-            ],
-            "points": [
-                "Can you cut plates accurately? This arm's chains only fit if you can.",
-                "Is the arm wide enough to need driving at both sides?",
-                "How will you tighten each cord and chain, and who checks them between matches?"
+                "An arm like this scores everywhere from one mechanism, and everything then depends on that mechanism.",
+                "Can you cut plates accurately? This arm's chains only fit if you can. Is the arm wide enough to need driving at both sides? How will you tighten each cord and chain, and who checks them between matches?"
             ]
         }
     ],

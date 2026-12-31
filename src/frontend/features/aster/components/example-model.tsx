@@ -110,12 +110,12 @@ export function ExampleModel(props: ExampleModelProps): ReactNode {
                             onChange={(rest) => setLook({ ...look, rest })}
                             data={[
                                 {
-                                    value: "hidden",
-                                    label: m.asterArticleCloseUp()
-                                },
-                                {
                                     value: "ghost",
                                     label: m.asterArticleGhost()
+                                },
+                                {
+                                    value: "hidden",
+                                    label: m.asterArticleCloseUp()
                                 },
                                 {
                                     value: "real",

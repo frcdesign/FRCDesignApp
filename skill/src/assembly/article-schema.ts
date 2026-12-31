@@ -1,6 +1,6 @@
 /** What an article may hold, wherever it's kept. A leaf: the app's server reads it too. */
 import { z } from "zod";
-import { type Article, VERDICTS } from "./articles.ts";
+import { ALERT_SEVERITIES, type Article, VERDICTS } from "./articles.ts";
 import { VIEW_IDS } from "./view-ids.ts";
 
 const line = z.string().trim().min(1).max(200);
@@ -51,8 +51,12 @@ const section = z.strictObject({
         })
     ).optional(),
     points: some(words).optional(),
-    rules: some(
-        z.strictObject({ verdict: z.enum(VERDICTS), text: words })
+    alerts: some(
+        z.strictObject({
+            severity: z.enum(ALERT_SEVERITIES),
+            title: line,
+            text: words
+        })
     ).optional(),
     examples: some(example).optional()
 });

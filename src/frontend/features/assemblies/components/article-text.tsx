@@ -7,18 +7,20 @@ interface ArticleTextProps {
     children: string;
     /** Where the app is, for links to its own pages. @default this page's */
     appUrl?: string;
+    /** Draws the words between links, from where they start in the whole text. */
+    renderWords?: (start: number, words: string) => ReactNode;
 }
 
 const LINK_OR_CODE = /\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`/g;
 
 /** An article's own words, with their links. */
 export function ArticleText(props: ArticleTextProps): ReactNode {
-    const { children, appUrl = "" } = props;
+    const { children, appUrl = "", renderWords = (_, words) => words } = props;
     const pieces: ReactNode[] = [];
     let from = 0;
     for (const found of children.matchAll(LINK_OR_CODE)) {
         const [whole, words, url, code] = found;
-        pieces.push(children.slice(from, found.index));
+        pieces.push(renderWords(from, children.slice(from, found.index)));
         pieces.push(
             code ? (
                 <Code>{code}</Code>
@@ -33,7 +35,7 @@ export function ArticleText(props: ArticleTextProps): ReactNode {
         );
         from = found.index + whole.length;
     }
-    pieces.push(children.slice(from));
+    pieces.push(renderWords(from, children.slice(from)));
     return (
         <Text>
             {pieces.map((piece, i) => (
