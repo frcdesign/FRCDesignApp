@@ -16,7 +16,7 @@ export interface ReviewedPlate {
 }
 
 export interface PlateReviewState {
-    /** In the order they're gone through. */
+    /** In the order they're gone through, the pocketed ones first. */
     plates: ReviewedPlate[];
     /** Whether some are pocketed and some aren't. */
     canFilter: boolean;
@@ -59,7 +59,10 @@ export function usePlateReview(scene: AssemblyScene): PlateReviewState {
     const pocketed = all.filter(({ plate }) => isPocketed(plate));
     // A robot published before that was measured has none to tell apart
     const canFilter = pocketed.length > 0 && pocketed.length < all.length;
-    const plates = canFilter && isPocketedOnly ? pocketed : all;
+    const plates =
+        canFilter && isPocketedOnly
+            ? pocketed
+            : [...pocketed, ...all.filter(({ plate }) => !isPocketed(plate))];
     const indexOf = (id: string | undefined) =>
         plates.findIndex(({ part }) => part.id === id);
     const index = indexOf(openId);

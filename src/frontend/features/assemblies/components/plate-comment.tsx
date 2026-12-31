@@ -75,7 +75,7 @@ export function PlateComment(props: PlateCommentProps): ReactNode {
         try {
             await comments.add({
                 text: text.trim(),
-                type: "auto",
+                type: "change",
                 parts: names,
                 pin: isPinned ? tagged[0].at : undefined,
                 tagged: isPinned ? tagged : undefined,
@@ -196,7 +196,7 @@ export function PlateComment(props: PlateCommentProps): ReactNode {
                         data-autofocus
                         autoFocus={!isTouchscreen}
                         minRows={2}
-                        placeholder={commentPrompt("auto")}
+                        placeholder={commentPrompt("change")}
                         value={text}
                         onChange={(text) =>
                             onDraft(({ tagged }) => ({ text, tagged }))

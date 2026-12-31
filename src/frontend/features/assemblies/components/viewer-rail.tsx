@@ -2,10 +2,9 @@ import { Divider, Indicator, Tooltip, UnstyledButton } from "@mantine/core";
 import {
     ChatCircleIcon,
     CubeIcon,
-    GearSixIcon,
+    EyeIcon,
     type Icon,
     LightbulbIcon,
-    SpiralIcon,
     StackSimpleIcon,
     WarningIcon
 } from "@phosphor-icons/react";
@@ -24,8 +23,7 @@ export interface RailLink {
 
 const ICONS: Record<Section, Icon> = {
     instances: CubeIcon,
-    mechanisms: GearSixIcon,
-    rigging: SpiralIcon,
+    views: EyeIcon,
     plates: StackSimpleIcon,
     problems: WarningIcon,
     guidance: LightbulbIcon,

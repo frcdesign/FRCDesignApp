@@ -1524,6 +1524,14 @@ function rail(name: string): HTMLElement {
     return screen.getByRole("button", { name });
 }
 
+/** Opens or closes a view, from the list of them. */
+function openView(name: string): void {
+    if (!screen.queryByRole("button", { name: /^Mechanisms|^Rigging/ })) {
+        fireEvent.click(rail("Views"));
+    }
+    fireEvent.click(rail(name));
+}
+
 describe("a view of some of it", () => {
     const held = (joint: number | undefined, z: number) => ({
         joint,
@@ -1576,7 +1584,7 @@ describe("a view of some of it", () => {
 
     it("follows a cord through what it goes around, with the rest hidden", () => {
         show([], undefined, rigged);
-        fireEvent.click(rail("Rigging"));
+        openView("Rigging");
         // Only the pivot and the stage carry it
         const stage = screen.getByText("Stage");
         expect(screen.getByText("Pivot")).toBeDefined();
@@ -1587,14 +1595,18 @@ describe("a view of some of it", () => {
 
         fireEvent.click(stage);
         expect(isPicked("Pulley")).toBe(true);
+        // Another list leaves it drawn
         fireEvent.click(rail("Instances"));
+        expect(eye("Loose").dataset.hidden).toBe("true");
+        fireEvent.click(rail("Views"));
+        fireEvent.click(rail("Rigging"));
         expect(eye("Loose").dataset.hidden).toBeUndefined();
         expect(screen.queryByText("Stage")).toBeNull();
     });
 
-    it("reveals a part picked in a view with everything shown again", async () => {
+    it("reveals a part picked in a view", async () => {
         show([], undefined, rigged);
-        fireEvent.click(rail("Rigging"));
+        openView("Rigging");
         fireEvent.click(screen.getByText("Stage"));
         const card = document.querySelector<HTMLElement>(
             ".mantine-FloatingWindow-root"
@@ -1638,7 +1650,7 @@ describe("a view of some of it", () => {
 
     it("plays each way something moves, and how far, by mechanism", () => {
         show([], undefined, rigged);
-        fireEvent.click(rail("Mechanisms"));
+        openView("Mechanisms");
         // The whole of what's open is one, and what's in an assembly in it another
         expect(screen.getByText("90.0°")).toBeDefined();
         expect(screen.getByText("Lift")).toBeDefined();
@@ -1684,7 +1696,7 @@ describe("a view of some of it", () => {
     it("has a slider only for what plays", () => {
         show([], undefined, rigged);
         expect(screen.queryByRole("slider")).toBeNull();
-        fireEvent.click(rail("Mechanisms"));
+        openView("Mechanisms");
         const slider = screen.getByRole("slider");
         fireEvent.keyDown(slider, { key: "End" });
         expect(slider.getAttribute("aria-valuenow")).toBe("1");
@@ -1719,7 +1731,7 @@ describe("a view of some of it", () => {
 
     it("isn't offered where there's no cord", () => {
         show([]);
-        expect(screen.queryByRole("button", { name: "Rigging" })).toBeNull();
+        expect(screen.queryByRole("button", { name: "Views" })).toBeNull();
     });
 });
 
@@ -1847,7 +1859,7 @@ describe("the plate review", () => {
             />
         );
     }
-    const prompt = "What do you want to change or ask?";
+    const prompt = "What should change?";
 
     it("goes through each different plate from the keyboard, commenting on all its copies", () => {
         const add = vi.fn(() => Promise.resolve());
@@ -1862,7 +1874,7 @@ describe("the plate review", () => {
                 }}
             />
         );
-        fireEvent.click(rail("Plates"));
+        fireEvent.click(rail("Plate review"));
         const review = within(screen.getByRole("tabpanel"));
         expect(review.getByText("Arm · 0.250 in · 2 copies")).toBeDefined();
         fireEvent.click(review.getByText("Side"));
@@ -1874,7 +1886,11 @@ describe("the plate review", () => {
         expect(review.getByText("1 of 2")).toBeDefined();
         fireEvent.keyDown(input, { key: "Enter" });
         expect(add).toHaveBeenCalledExactlyOnceWith(
-            expect.objectContaining({ text: "Pocket it", parts: ["Arm/Side"] })
+            expect.objectContaining({
+                text: "Pocket it",
+                type: "change",
+                parts: ["Arm/Side"]
+            })
         );
         expect(input).toHaveProperty("value", "");
 
@@ -1888,7 +1904,7 @@ describe("the plate review", () => {
         expect(add).toHaveBeenCalledOnce();
     });
 
-    it("leaves out the plates that aren't pocketed, on the next visit too", () => {
+    it("puts pocketed plates first, and leaves out the rest on the next visit too", () => {
         const lightened = {
             ...scene,
             models: scene.models.map((model, i) => ({
@@ -1903,11 +1919,15 @@ describe("the plate review", () => {
         } as AssemblyScene;
         const open = () => {
             renderWithProviders(<Reviewed scene={lightened} />);
-            fireEvent.click(rail("Plates"));
+            fireEvent.click(rail("Plate review"));
             return within(screen.getByRole("tabpanel"));
         };
         const review = open();
-        expect(review.getByText("Gusset")).toBeDefined();
+        const names = review.getAllByText(/^(Side|Gusset)$/);
+        expect(names.map((name) => name.textContent)).toEqual([
+            "Side",
+            "Gusset"
+        ]);
         fireEvent.click(review.getByLabelText("Hide unpocketed"));
         expect(review.queryByText("Gusset")).toBeNull();
         cleanup();
@@ -1932,7 +1952,7 @@ describe("the plate review", () => {
                 }}
             />
         );
-        fireEvent.click(rail("Plates"));
+        fireEvent.click(rail("Plate review"));
         const review = within(screen.getByRole("tabpanel"));
         fireEvent.click(review.getByText("Side"));
         const write = () => review.getByPlaceholderText(prompt);

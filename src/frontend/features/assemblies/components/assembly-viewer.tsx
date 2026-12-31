@@ -89,11 +89,10 @@ import { DEFAULT_PICKS, type Picks, PickSwitch } from "./pick-switch";
 import { PosePicker } from "./pose-picker";
 import { canRun, playRunning, playTravel } from "../running";
 import { usePlateReview } from "../use-plate-review";
-import { MovementList } from "./movement-list";
 import { PlayBar, type PlayBarHandle } from "./play-bar";
-import { CordList } from "./cord-list";
+import { ViewList } from "./view-list";
 import { type RailLink, ViewerRail } from "./viewer-rail";
-import { isNote, type Section, sectionName } from "../section-name";
+import { type Section, sectionName, sectionOf } from "../section-name";
 import { ViewOptions, type ViewShown } from "./view-options";
 import { type LayoutHandle, ViewerLayout } from "./viewer-layout";
 import { ViewerMenu } from "./viewer-menu";
@@ -197,6 +196,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             new Set(partsOf(scene.parts, pointedOut ?? []).map(({ id }) => id))
     );
     const views = useMemo(() => viewsOf(scene), [scene]);
+    const drawnViews = views.filter((view) => view !== "plates");
     const review = usePlateReview(scene);
     const plateRef = useRef<CanvasHandle>(null);
     const [chosenView, setChosenView] = useState(startingView);
@@ -227,7 +227,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         getInitialValueInEffect: false
     });
     // A link to a view is to its list too
-    const [tab, setChosenTab] = useState(startingView ? "instances" : keptTab);
+    const [tab, setChosenTab] = useState<string>(
+        startingView ? sectionOf(startingView) : keptTab
+    );
     const setTab = (next: string) => {
         setChosenTab(next);
         keepTab(next);
@@ -641,8 +643,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const reveal = (ids: string[]) => {
         layoutRef.current?.openList();
         showSection("instances");
-        // Leaving a view lets go of what's picked
-        setSelected(new Set(ids));
         setQuery("");
         setChosenCategory(undefined);
         setRevealed(new Set(ids));
@@ -695,15 +695,18 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         setAskedView(startingView);
         if (startingView !== chosenView) {
             openView(startingView);
-            setChosenTab("instances");
+            setChosenTab(sectionOf(startingView));
         }
     }
     const showSection = (next: Section) => {
-        setTab(isNote(next) ? next : "instances");
-        if (isNote(next)) return;
-        const nextView = next === "instances" ? undefined : next;
-        // The view it's in already is kept as it was left
-        if (nextView !== only) showView(nextView);
+        if (next === section) return;
+        setTab(next);
+        // Every plate is there to be pointed out as they're gone through
+        if (next === "plates") showView("plates");
+        else if (chosenView === "plates") {
+            setChosenView(undefined);
+            onView?.(undefined);
+        }
     };
     /** Points out a plate's copies where they are, with everything around them see-through. */
     const showOnRobot = (names: string[]) => {
@@ -732,7 +735,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         if (!isPlaying) setDraggedTo(moved);
         canvasRef.current?.slideTo(undefined);
     };
-    const showAll = () => (only ? showView(undefined) : setHidden(NONE));
+    const showAll = () => (focus ? showView(undefined) : setHidden(NONE));
     const setMeasuring = (isOn: boolean) => {
         if (isOn) pause();
         setIsMeasuring(isOn);
@@ -794,15 +797,14 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             />
         );
 
-    // The one kept can be from another robot, which has more
-    const isTabThere = tab === "comments" ? comments !== undefined : isChecked;
-    const section: Section =
-        isNote(tab) && isTabThere ? tab : (only ?? "instances");
-    const plateIndex = section === "plates" ? review.index : undefined;
-    const openPlate =
-        plateIndex === undefined ? undefined : review.plates[plateIndex];
     const railGroups: RailLink[][] = [
-        [{ section: "instances" }, ...views.map((section) => ({ section }))],
+        [
+            { section: "instances" },
+            ...(drawnViews.length > 0 ? [{ section: "views" as const }] : []),
+            ...(views.includes("plates")
+                ? [{ section: "plates" as const }]
+                : [])
+        ],
         [
             ...(isChecked
                 ? [
@@ -834,6 +836,13 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                 : [])
         ]
     ];
+    // The one kept can be from another robot, which has more
+    const section: Section =
+        railGroups.flat().find((link) => link.section === tab)?.section ??
+        "instances";
+    const plateIndex = section === "plates" ? review.index : undefined;
+    const openPlate =
+        plateIndex === undefined ? undefined : review.plates[plateIndex];
     const rail = railGroups.flat().length > 1 && (
         <ViewerRail
             groups={railGroups}
@@ -955,29 +964,21 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                     onIsolate={isolate}
                                 />
                             </Tabs.Panel>
-                            {section === "mechanisms" && focus?.moving && (
+                            {section === "views" && (
                                 <Tabs.Panel
-                                    value="mechanisms"
+                                    value="views"
                                     className={styles.list}
                                 >
-                                    <MovementList
+                                    <ViewList
                                         scene={scene}
-                                        mechanisms={focus.moving.mechanisms}
-                                        movement={focus.moving.movement.id}
-                                        onPick={(id) =>
+                                        views={drawnViews}
+                                        view={only}
+                                        focus={focus}
+                                        onView={showView}
+                                        onMovement={(id) =>
                                             openView("mechanisms", id)
                                         }
-                                    />
-                                </Tabs.Panel>
-                            )}
-                            {section === "rigging" && focus?.rigging && (
-                                <Tabs.Panel
-                                    value="rigging"
-                                    className={styles.list}
-                                >
-                                    <CordList
-                                        cords={focus.rigging.cords}
-                                        onPick={pickWheel}
+                                        onWheel={pickWheel}
                                     />
                                 </Tabs.Panel>
                             )}
@@ -1135,8 +1136,13 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                         <div className={styles.dock} ref={dockRef}>
                             {/* A phone has no room for both */}
                             {!(isPhone && isCommenting) && (
-                                <Group gap="xs" className={styles.bar}>
-                                    {(playback || (!only && canRun(scene))) && (
+                                <Group
+                                    gap="xs"
+                                    wrap="wrap"
+                                    className={styles.bar}
+                                >
+                                    {(playback ||
+                                        (!focus && canRun(scene))) && (
                                         <PlayBar
                                             ref={playBarRef}
                                             stops={playback?.stops}
@@ -1158,11 +1164,12 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                             onChange={setPicks}
                                         />
                                     )}
-                                    {hidden.size > 0 && section !== only && (
+                                    {hidden.size > 0 && (
                                         <Button
                                             // As tall as the icons beside it
                                             size="compact-lg"
                                             fz="sm"
+                                            flex="none"
                                             onClick={showAll}
                                         >
                                             {m.assemblyViewerShowAll()}
