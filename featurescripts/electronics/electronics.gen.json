@@ -69,6 +69,23 @@
         }
       ]
     },
+    "batteryConnector": {
+      "name": "SB50 Battery Connector",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "SB50 Battery Connector",
+          "vendor": "Anderson Power",
+          "partNumber": "992G1",
+          "material": "Polycarbonate",
+          "mass": 0.028,
+          "url": "https://www.andersonpower.com/product/sb50-standard-housings-red-bk/"
+        }
+      ]
+    },
     "mainBreaker": {
       "name": "120A Main Breaker",
       "feature": "libraryElectronicDevice",
@@ -509,6 +526,10 @@
     {
       "id": "TP_LINK",
       "name": "TP-Link"
+    },
+    {
+      "id": "ANDERSON",
+      "name": "Anderson Power"
     }
   ],
   "electronics": [
@@ -688,6 +709,29 @@
           ]
         }
       ],
+      "beam": null
+    },
+    {
+      "device": "BATTERY_CONNECTOR",
+      "studio": "batteryConnector",
+      "vendor": "ANDERSON",
+      "partNumber": "992G1",
+      "role": null,
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "+"
+        },
+        {
+          "id": "negative",
+          "name": "-"
+        },
+        {
+          "id": "plug",
+          "name": "The other connector, turned over about X"
+        }
+      ],
+      "wireRoom": null,
       "beam": null
     },
     {

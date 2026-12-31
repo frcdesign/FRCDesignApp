@@ -4,7 +4,8 @@ import {
     Group,
     SimpleGrid,
     Stack,
-    Text
+    Text,
+    Title
 } from "@mantine/core";
 import {
     ArrowSquareOutIcon,
@@ -16,6 +17,9 @@ import {
 import type { ReactNode } from "react";
 import type { DesignOut } from "@backend/features/aster/contract";
 import { blueAllianceUrl } from "@backend/features/aster/methods-contract";
+import { articlePath } from "../../../../../skill/src/assembly/articles.ts";
+import { articleSectionsOn } from "../../../../../skill/src/assembly/read-article.ts";
+import { AppLink } from "../../../components/app-link";
 import {
     SectionError,
     SectionLoading,
@@ -137,10 +141,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                     error={methodsQuery.error}
                 />
             ) : methodsQuery.data.methods.length === 0 ? (
-                <SectionNotice
-                    icon={<LightbulbIcon size={IconSize.SECTION} />}
-                    title={m.asterMethodsNone()}
-                />
+                <RobotArticles designId={id} />
             ) : (
                 <SimpleGrid cols={{ base: 1, sm: 2 }}>
                     {methodsQuery.data.methods.map((method) => (
@@ -164,6 +165,39 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                     ))}
                 </SimpleGrid>
             )}
+        </Stack>
+    );
+}
+
+interface RobotArticlesProps {
+    designId: string;
+}
+
+/** What articles say of a robot with no methods of its own. */
+function RobotArticles(props: RobotArticlesProps): ReactNode {
+    const sections = articleSectionsOn(props.designId);
+    if (sections.length === 0) {
+        return (
+            <SectionNotice
+                icon={<LightbulbIcon size={IconSize.SECTION} />}
+                title={m.asterMethodsNone()}
+            />
+        );
+    }
+    return (
+        <Stack gap="xs">
+            <Title order={4}>{m.asterArticles()}</Title>
+            {sections.map(({ topic, article, section }) => (
+                <AppLink
+                    key={`${topic} ${section.id}`}
+                    href={articlePath(topic, section.id)}
+                >
+                    {m.asterArticleSection({
+                        article: article.title,
+                        section: section.title
+                    })}
+                </AppLink>
+            ))}
         </Stack>
     );
 }

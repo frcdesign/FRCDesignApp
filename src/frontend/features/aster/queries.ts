@@ -42,7 +42,10 @@ import {
     type PackedMesh,
     unpackMeshes
 } from "../../../../skill/src/assembly/mesh-pack.ts";
-import { LIBRARY_METHODS } from "../../../../skill/src/assembly/library-robots.ts";
+import {
+    LIBRARY_METHODS,
+    LIBRARY_ROBOTS
+} from "../../../../skill/src/assembly/library-robots.ts";
 import type { Report } from "../../../../skill/src/assembly/report.ts";
 import type { AssemblyScene } from "../../../../skill/src/assembly/scene.ts";
 import {
@@ -678,10 +681,12 @@ export function useRobotMethodsQuery(
     return useQuery({
         queryKey: robotMethodsQueryKey(designId, link),
         queryFn: async () => {
-            const built = LIBRARY_METHODS.filter(
-                ({ robot }) => robot.id === designId
-            );
-            if (built.length > 0) return { methods: built, canApprove: false };
+            if (LIBRARY_ROBOTS.some(({ id }) => id === designId)) {
+                const methods = LIBRARY_METHODS.filter(
+                    ({ robot }) => robot.id === designId
+                );
+                return { methods, canApprove: false };
+            }
             return apiGet<MethodsOut>(toMethodsPath(designId), {
                 query: linkQuery(link)
             });
