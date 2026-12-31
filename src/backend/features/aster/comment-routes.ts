@@ -224,6 +224,7 @@ export function commentRoutes(
                 const asked = await waitForAsked(c.env, design.id, {
                     after: new Date(after),
                     ms: seconds * 1000,
+                    signal: c.req.raw.signal,
                     allow: () => requireCommentedDesign(c)
                 });
                 return c.json({
