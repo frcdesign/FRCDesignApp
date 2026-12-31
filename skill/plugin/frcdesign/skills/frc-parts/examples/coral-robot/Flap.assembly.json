@@ -173,6 +173,16 @@
     },
     "accept": [
         {
+            "check": "screw-alone",
+            "parts": ["Stop Screws#1", "Left Arm"],
+            "why": "They stop the flap against the funnel's floor"
+        },
+        {
+            "check": "screw-alone",
+            "parts": ["Stop Screws#2", "Right Arm"],
+            "why": "They stop the flap against the funnel's floor"
+        },
+        {
             "check": "plate-size",
             "parts": ["Panel"],
             "why": "It catches a coral anywhere along the station's opening",

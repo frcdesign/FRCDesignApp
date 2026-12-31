@@ -124,6 +124,7 @@ beforeAll(async () => {
         partLibrary(ROOT, "test", [
             "hardware",
             "bearingHats",
+            "bushings",
             "bearings",
             "blockMotors",
             "blockPlanetaries",
@@ -189,10 +190,12 @@ function found(parts: object, rest: object = {}): string[] {
     );
 }
 
-/** The same, with nothing asked about what holds bearings in. */
+/** The same, with nothing asked about what holds bearings in, or about a screw alone in what's being tried. */
 function fits(parts: object, rest: object = {}): string[] {
     return found(parts, rest).filter(
-        (each) => !each.startsWith("bearing-retention")
+        (each) =>
+            !each.startsWith("bearing-retention") &&
+            !each.startsWith("screw-alone")
     );
 }
 
@@ -230,6 +233,14 @@ const nut = (on: string | string[], size = "NO_10_32") => ({
     choices: { vendor: "GENERIC", size, type: "NYLOCK" },
     on
 });
+
+/** 3 in across. */
+const SQUARE = [
+    [-1.5, -1.5],
+    [1.5, -1.5],
+    [1.5, 1.5],
+    [-1.5, 1.5]
+];
 
 /** Two plates face to face, held by two screws and their nuts. */
 const JOINT = {
@@ -859,7 +870,7 @@ describe("checking what fits", () => {
                 massLb: 5,
                 connectors: { rail: { at: [x, 0, 0.125], zAxis: [0, 0, -1] } }
             };
-            return found(
+            return fits(
                 { Module, Screw: screw(length, "Module.rail") },
                 { kind: "mechanism" }
             ).filter((each) => each.includes("Screw"));
@@ -1977,7 +1988,7 @@ describe("considering how it's made and put together", () => {
     };
 
     it("asks about a printed block that's long, or deep in a tube, and not about going without", () => {
-        expect(found(clamped(0.0625))).toEqual([]);
+        expect(fits(clamped(0.0625))).toEqual([]);
         const asked = ["crush-block Block Tube"];
         const messages = (parts: object) =>
             check(load(parts)).guidance.map(({ message }) => message);
@@ -2359,7 +2370,8 @@ describe("considering how it's made and put together", () => {
         expect(fields).toContainEqual(["parts.Base.holes.m.diameter", 0.201]);
         expect(fields).toContainEqual(["accept.0", undefined]);
         expect(putBack).toEqual([]);
-        expect(findings).toEqual([]);
+        // Nothing says what else its bolts should hold
+        expect(findings).toMatchObject([{ check: "screw-alone" }]);
         const [screws] = fields.filter(([field]) =>
             String(field).includes("length")
         );
@@ -5327,6 +5339,210 @@ describe("what drives something", () => {
         expect(hung(6)).toEqual(["shaft-overhang Shaft Gear"]);
     });
 
+    it("finds a loaded shaft that's only held at one place", () => {
+        const held = (parts: object) =>
+            found({
+                Shaft: {
+                    shape: "shaft",
+                    profile: "hex",
+                    across: 0.5,
+                    material: "steel",
+                    length: 4
+                },
+                Bearing: { partNumber: "WCP-0783", at: [0, 0, 1] },
+                Gear: {
+                    ...gear(40),
+                    at: [0, 0, 2],
+                    bore: { profile: "hex", across: 0.5 },
+                    fixedTo: ["Shaft"]
+                },
+                ...parts
+            }).filter((each) => each.startsWith("shaft-support"));
+        expect(held({})).toEqual(["shaft-support Shaft Bearing"]);
+        expect(
+            held({ Other: { partNumber: "WCP-0783", at: [0, 0, 3.5] } })
+        ).toEqual([]);
+        // The bearing in it isn't drawn
+        const plate = (hole: number) => ({
+            Plate: {
+                shape: "plate",
+                thickness: 0.25,
+                material: "aluminum",
+                outline: SQUARE,
+                holes: { shaft: { at: [0, 0], diameter: hole } },
+                at: [0, 0, 3.5]
+            }
+        });
+        expect(held(plate(1.125))).toEqual([]);
+        expect(held(plate(2))).toHaveLength(1);
+    });
+
+    it("asks about a screw that holds a roller far from what it's in", () => {
+        const plate = (z: number) => ({
+            shape: "plate",
+            thickness: 0.25,
+            material: "aluminum",
+            outline: SQUARE,
+            holes: { axle: { at: [0, 0.4], diameter: 0.266 } },
+            at: [0, -0.4, z]
+        });
+        const hung = (out: number, more: object = {}) =>
+            allOf(
+                load({
+                    Plate: plate(0),
+                    Spacer: {
+                        shape: "shaft",
+                        profile: "round",
+                        across: 0.5,
+                        bore: 0.266,
+                        length: out - 0.25,
+                        material: "aluminum",
+                        at: [0, 0, 0.25]
+                    },
+                    Roller: {
+                        shape: "shaft",
+                        profile: "round",
+                        across: 0.75,
+                        bore: 0.266,
+                        length: 0.5,
+                        material: "acetal",
+                        at: [0, 0, out]
+                    },
+                    Screw: {
+                        part: "fasteners/screw",
+                        choices: {
+                            vendor: "GENERIC",
+                            size: "QUARTER_20",
+                            head: "SOCKET",
+                            finish: "BLACK",
+                            length: "IN_2_5"
+                        },
+                        at: [0, 0, 2.15]
+                    },
+                    Nut: {
+                        part: "fasteners/nut",
+                        choices: {
+                            vendor: "GENERIC",
+                            size: "QUARTER_20",
+                            type: "NYLOCK"
+                        },
+                        on: "Plate.axle.back"
+                    },
+                    ...more
+                })
+            ).filter(({ check }) => check === "screw-overhang");
+        expect(hung(1.6)).toMatchObject([
+            {
+                parts: ["Screw", "Plate", "Roller"],
+                fix: expect.stringContaining(
+                    "1.6 in from Plate, and a screw this wide is good for about 0.86"
+                ) as string
+            }
+        ]);
+        expect(hung(0.6)).toEqual([]);
+        expect(hung(1.35, { Front: plate(1.87) })).toEqual([]);
+    });
+
+    it("asks about bushings on fast shafts", () => {
+        const { Motor, Pinion } = geared("KRAKEN_X60");
+        const running = (teeth: number, material: object) =>
+            allOf(
+                load({
+                    Motor,
+                    Pinion,
+                    Shaft: {
+                        shape: "shaft",
+                        profile: "hex",
+                        across: 0.5,
+                        length: 6,
+                        material: "aluminum",
+                        zAxis: [1, 0, 0],
+                        at: [0, 1.8 - (12 + teeth) / 40, 0]
+                    },
+                    Gear: {
+                        ...gear(teeth),
+                        on: "Shaft",
+                        at: [0, 0, 1],
+                        fixedTo: ["Shaft"]
+                    },
+                    Bushing: {
+                        part: "bushings/bushing",
+                        choices: {
+                            type: "FLANGED",
+                            bore: "ROUNDED_HEX",
+                            size: "IN_1_2",
+                            ...material
+                        },
+                        on: "Shaft",
+                        at: [0, 0, 3]
+                    }
+                })
+            ).filter(({ check }) => check === "bushing-speed");
+        const bronze = { vendor: "WCP", material: "BRONZE" };
+        const nylon = { vendor: "THRIFTYBOT", material: "NYLON" };
+        // 6000 rpm on a 3/4 in circle is 1178 ft a minute
+        expect(running(12, bronze)).toMatchObject([
+            { severity: "consideration", parts: ["Bushing", "Shaft"] }
+        ]);
+        expect(running(12, nylon)).toMatchObject([{ severity: "warning" }]);
+        expect(running(84, bronze)).toEqual([]);
+    });
+
+    it("finds a screw through only one part, unless its head holds another", () => {
+        const plate = (z: number, holes: object) => ({
+            shape: "plate",
+            thickness: 0.25,
+            material: "aluminum",
+            outline: SQUARE,
+            holes,
+            at: [0, 0, z]
+        });
+        const m = { at: [1, 1], diameter: 0.196 };
+        const lone = (parts: object, holes: object = {}, rest: object = {}) =>
+            found(
+                {
+                    Plate: plate(0, { m, ...holes }),
+                    Screw: screw("IN_0_75", "Plate.m"),
+                    Nut: nut("Plate.m.back"),
+                    ...parts
+                },
+                rest
+            ).filter((each) => each.startsWith("screw-alone"));
+        expect(lone({})).toEqual(["screw-alone Screw Plate"]);
+        const rivet = {
+            part: "fasteners/rivet",
+            choices: {
+                vendor: "GENERIC",
+                size: "IN_3_16",
+                head: "DOME",
+                material: "ALUMINUM",
+                grip: "GRIP_3_16"
+            },
+            on: "Plate.m"
+        };
+        const riveted = { Screw: undefined, Nut: undefined, Rivet: rivet };
+        const robot = { limits: { frame: ["Plate"] } };
+        expect(lone(riveted, {}, robot)).toEqual(["screw-alone Rivet Plate"]);
+        // Room for another part, which can be in the robot this goes in
+        const long = { Nut: { ...nut("Plate.m.back"), at: [0, 0, 0.25] } };
+        expect(lone(long)).toEqual([]);
+        expect(lone(long, {}, robot)).toEqual(["screw-alone Screw Plate"]);
+        expect(
+            lone({
+                Other: plate(-0.25, { m }),
+                Nut: nut("Other.m.back")
+            })
+        ).toEqual([]);
+        // Its head is over the bearing's flange
+        const hole = { at: [1, 0.27], diameter: 1.125 };
+        expect(
+            lone(
+                { Bearing: { partNumber: "WCP-0783", on: "Plate.b" } },
+                { b: hole }
+            )
+        ).toEqual([]);
+    });
+
     it("asks about a chain that hardly goes around its small sprocket", () => {
         const sprocket = (teeth: string, bore: string, x: number) => ({
             part: "sprockets/sprocket",
@@ -6482,7 +6698,7 @@ describe("cutting stock", () => {
             [0.5, 1]
         ]);
         expect(
-            found({ ...parts, Plate: plate({ fixedTo: ["Strip"] }) })
+            fits({ ...parts, Plate: plate({ fixedTo: ["Strip"] }) })
         ).toEqual([]);
         const drilled = { holes: ["top1#1"], diameter: 0.201 };
         const loose = { ...parts, Strip: { ...parts.Strip, drilled } };
@@ -6639,7 +6855,7 @@ describe("cutting stock", () => {
             Shaft: shaft,
             Screws: screw("IN_0_5", ["Shaft.start", "Shaft.end"], "QUARTER_20")
         };
-        expect(found(parts)).toEqual([]);
+        expect(fits(parts)).toEqual([]);
         const [made] = load(parts).parts;
         const { holes } = made.model.geometry;
         const bored = holes.filter(({ radius }) => radius > 2.5);

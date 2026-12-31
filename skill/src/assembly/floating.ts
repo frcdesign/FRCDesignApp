@@ -1,10 +1,10 @@
 import { isMockup } from "./category.ts";
-import type { Vec3 } from "./frames.ts";
+import { scale, type Vec3 } from "./frames.ts";
 import { Groups } from "./groups.ts";
 import type { Assembly } from "./load.ts";
 import { overlaps } from "./overlap.ts";
 import { type Finding, labelOf } from "./report.ts";
-import { near, type World } from "./world.ts";
+import { moved, near, type World } from "./world.ts";
 
 /** Parts this near each other touch, in millimeters: models leave out glue, tape and washers. */
 const TOUCH = 1;
@@ -21,6 +21,16 @@ const NUDGES: Vec3[] = [
         [1, -1].flatMap((y) => [1, -1].map((z): Vec3 => [x, y, z]))
     )
 ];
+
+/** Whether two parts touch, or are drawn almost touching. */
+export function touches(a: World, b: World): boolean {
+    return (
+        near(grown(a), b) &&
+        NUDGES.some((nudge) =>
+            overlaps(a.placed, moved(b, scale(nudge, TOUCH)).placed)
+        )
+    );
+}
 
 /** Parts that touch each other but none of the rest. */
 export function floatingIn(
@@ -49,11 +59,8 @@ export function floatingIn(
         pairs = pairs.filter(([a, b]) => groups.of(a) !== groups.of(b));
         for (const [a, b] of pairs) {
             if (groups.of(a) === groups.of(b)) continue;
-            const origin = b.at.origin.map(
-                (value, k) => value + nudge[k] * TOUCH
-            ) as Vec3;
-            const moved = { ...b.placed, at: { ...b.at, origin } };
-            if (overlaps(a.placed, moved)) groups.join([a, b]);
+            const nudged = moved(b, scale(nudge, TOUCH));
+            if (overlaps(a.placed, nudged.placed)) groups.join([a, b]);
         }
     }
     const [largest, ...others] = [

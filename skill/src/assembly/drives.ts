@@ -1,4 +1,5 @@
 import { actsAs, axisOf } from "./acts.ts";
+import { LOADED } from "./cantilever.ts";
 import { changeTo } from "./changes.ts";
 import type { Units } from "./file.ts";
 import type { Assembly, Part } from "./load.ts";
@@ -24,8 +25,6 @@ export const HOLDING_AMPS = 40;
 const WORKING_SHARE = 0.25;
 /** Closer to its bearing than this, in millimeters, a load is as near as it can be: 1 in. Assumed. */
 const LEAST_OVERHANG = 25.4;
-/** What puts a sideways load on its shaft. */
-const LOADED = /^(gears|pulleys|sprockets|customPulleys|wheels)\//;
 /** How far a chain can be from a whole, even number of links, in links, and still go on its sprockets snugly. Assumed. */
 const SNUG = 0.1;
 /** A chain up to this long, in millimeters, wears too little to need a tensioner: 30 in. Assumed. */
