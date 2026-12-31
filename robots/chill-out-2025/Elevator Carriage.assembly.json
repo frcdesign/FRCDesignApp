@@ -1,0 +1,2921 @@
+{
+  "format": 1,
+  "name": "Elevator Carriage",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Button Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_1"
+      },
+      "at": [
+        3.384111,
+        2.836114,
+        5.249875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865990939,
+        0,
+        0.500059689
+      ]
+    },
+    "Round Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.25 in",
+        "outside": "0.375 in",
+        "length": "2 in",
+        "color": "404040"
+      },
+      "at": [
+        -2.55016,
+        0,
+        10.40601
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.0009258,
+        0,
+        -0.99999957
+      ]
+    },
+    "Encoder Pulley Shaft": {
+      "step": "step/EncoderPulleyAxle.step",
+      "color": "#232323"
+    },
+    "Left Side Tube": {
+      "step": "step/Tube 2-x1-x8-.step"
+    },
+    "Pivot Tube": {
+      "step": "step/Arm Tube.step",
+      "color": "#e6e6e6"
+    },
+    "Pivot Tube Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "2.5157 in",
+        "outside": "2.625 in",
+        "length": "0.5034 in",
+        "color": "3b61b4"
+      },
+      "at": [
+        -0.0006,
+        -0.69092,
+        8.74904
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.81242058,
+        0,
+        0.58307186
+      ]
+    },
+    "Chain Cam": {
+      "part": "tensioners/tensioner",
+      "choices": {
+        "vendor": "WCP",
+        "tensioner": "CAM"
+      },
+      "at": [
+        -2.093698,
+        0,
+        10.381873
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.940202027,
+        0,
+        -0.340617304
+      ]
+    },
+    "Button Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_2_5"
+      },
+      "at": [
+        -3.999748,
+        -0.187,
+        9.750125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865984382,
+        0,
+        -0.500071044
+      ]
+    },
+    "Socket Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -4.25,
+        2.3125,
+        10.5
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86599445,
+        -0.50005361
+      ]
+    },
+    "Chain Idler": {
+      "step": "step/Chain Idler.step",
+      "color": "#c0c0c0",
+      "connectors": {
+        "axis": {
+          "at": [
+            -2.55,
+            -0.75,
+            10.405
+          ],
+          "zAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      },
+      "acts": {
+        "as": "sprocket",
+        "axis": "axis",
+        "teeth": 16,
+        "chain": "#25"
+      }
+    },
+    "Shoulder Screw": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "MCMASTER",
+        "diameter": "IN_1_4",
+        "head": "STANDARD",
+        "thread": "NO_10_24",
+        "length": "IN_3"
+      },
+      "at": [
+        -2.549944,
+        -0.85525,
+        10.405571
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.501124491,
+        0,
+        0.865375204
+      ]
+    },
+    "24t Encoder Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "GT2_3MM",
+        "bore": "HEX_1_2",
+        "teeth": "T24_ALUMINUM"
+      },
+      "at": [
+        -1.65916,
+        2.8125,
+        12.0495
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866025771,
+        0,
+        0.499999365
+      ]
+    },
+    "Round Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.3189 in",
+        "outside": "0.5 in",
+        "length": "0.5 in",
+        "color": "404040"
+      },
+      "at": [
+        1.67911,
+        -0.65846,
+        10.84313
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.2408191,
+        0,
+        0.97057002
+      ]
+    },
+    "Pivot Motor Spacer": {
+      "step": "step/PivotKrakenSpacer.step",
+      "color": "#3b61b4"
+    },
+    "Arm Encoder": {
+      "part": "sensors/wcpThroughBoreEncoder",
+      "choices": {},
+      "at": [
+        -0.19754,
+        0.06641,
+        5.78013
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.70710678,
+        0,
+        0.70710678
+      ]
+    },
+    "Right Side Tube": {
+      "step": "step/Tube 2-x1-x8- 2.step"
+    },
+    "20t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T20_ALUMINUM"
+      },
+      "at": [
+        0.34184,
+        1.6885,
+        12.0495
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        4.519e-05,
+        0,
+        1
+      ]
+    },
+    "Pivot Gear Shaft": {
+      "step": "step/PivotGearboxAxle.step",
+      "color": "#cccccc"
+    },
+    "Nut Strip": {
+      "step": "step/Nut Strip (1-2- Square ,3-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+    "color": "#373737",
+    "buy": {
+        "name": "Nut Strip (1/2\" Square ,3\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+    }
+    },
+    "Button Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_1"
+      },
+      "at": [
+        -3.999748,
+        2.562,
+        12.249875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865990939,
+        0,
+        0.500059689
+      ]
+    },
+    "Pivot Sprocket Shaft": {
+      "step": "step/PivotSprocketAxle.step",
+      "color": "#232323"
+    },
+    "Back Plate": {
+      "step": "step/BackCarriagePlate.step",
+      "color": "#e6e6e6"
+    },
+    "Encoder Belt": {
+      "step": "step/130t 3mm Belt.step",
+      "color": "#363636",
+      "buy": {
+        "name": "130T 3mm GT2 Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Round Spacer 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.25 in",
+        "outside": "0.375 in",
+        "length": "0.0675 in",
+        "color": "404040"
+      },
+      "at": [
+        -2.55041,
+        -0.1875,
+        10.40557
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.86564322,
+        0,
+        0.50066138
+      ]
+    },
+    "60t Encoder Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "GT2_3MM",
+        "bore": "HEX_1_2",
+        "teeth": "T60_ALUMINUM"
+      },
+      "at": [
+        -2.246739,
+        2.8125,
+        6.930749
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866024476,
+        0,
+        -0.500001607
+      ]
+    },
+    "Front Plate": {
+      "step": "step/FrontCarriagePlate.step",
+      "color": "#e6e6e6"
+    },
+    "Energy Chain Spacer": {
+      "step": "step/ROUND Spacer 0.562 in.step",
+      "color": "#3b61b4",
+      "connectors": {
+        "echain": {
+          "at": [
+            3.3839,
+            3.5374,
+            5.598
+          ],
+          "zAxis": [
+            0,
+            0,
+            -1
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "Lower Left 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -4,
+        1,
+        4.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Left Carriage Belt Idler": {
+      "step": "step/CarriageIdler.step",
+      "color": "#3b61b4",
+      "connectors": {
+        "belt": {
+          "at": [
+            -3.875,
+            1.005,
+            7.75
+          ],
+          "zAxis": [
+            0,
+            -1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -2.24713,
+        3.125,
+        6.93075
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.79944065,
+        0,
+        -0.60074507
+      ]
+    },
+    "12t Motor Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_STEEL"
+      },
+      "at": [
+        1.67911,
+        0.21654,
+        10.84313
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.44828084,
+        0,
+        -0.89389277
+      ]
+    },
+    "Hex Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_2"
+      },
+      "at": [
+        -1.65932,
+        0.3125,
+        12.04974
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.49999733,
+        0,
+        -0.86602694
+      ]
+    },
+    "Socket Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        2.88539,
+        0.1605,
+        8.75
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004305,
+        0.86600055
+      ]
+    },
+    "Left Upper Belt Clamp": {
+      "step": "step/UpperClampingPlate.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        2,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "connectors": {
+        "belt": {
+          "at": [
+            3.175,
+            0.995,
+            9.3
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            -1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Shaft Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -1.65896,
+        2.00025,
+        12.04984
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.49999395,
+        0,
+        -0.8660289
+      ]
+    },
+    "Left Belt Cam": {
+        "part": "tensioners/tensioner",
+        "choices": {
+            "vendor": "WCP",
+            "tensioner": "CAM"
+        },
+        "at": [
+            -3.5,
+            0.99954,
+            10.499854
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            0.999998886,
+            -0.001492455
+        ]
+    },
+    "Hex Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -1.65932,
+        1.1875,
+        12.04926
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999733,
+        0,
+        0.86602694
+      ]
+    },
+    "Shaft Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -1.54796,
+        0.003,
+        5.77611
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.21812927,
+        0,
+        0.97591988
+      ]
+    },
+    "Front Pivot Tube Plate": {
+      "step": "step/ArcReactorPlate.step",
+      "at": [
+        0,
+        -5.9375,
+        0
+      ]
+    },
+    "Hex Spacer 3": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        0.34182,
+        1.373,
+        12.04921
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        3e-06,
+        0,
+        1
+      ]
+    },
+    "Upper Left 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -4,
+        1,
+        12.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Socket Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        0.84056,
+        -0.1875,
+        10.2983
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86599607,
+        0,
+        0.50005081
+      ]
+    },
+    "Shaft Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -0.19696,
+        0.003,
+        5.77611
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.21812927,
+        0,
+        0.97591988
+      ]
+    },
+    "Socket Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.9997,
+        1.5,
+        4.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.50003746,
+        0.86600378,
+        0
+      ]
+    },
+    "Back 60t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T60_ALUMINUM_POCKETED"
+      },
+      "at": [
+        -1.65916,
+        1.6885,
+        12.0495
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        4.8e-07,
+        0,
+        1
+      ]
+    },
+    "Right Carriage Belt Idler": {
+      "step": "step/CarriageIdler.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        2,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "connectors": {
+        "belt": {
+          "at": [
+            -3.875,
+            0.995,
+            7.75
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            -1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Inside Spacer": {
+      "step": "step/InsideSpacer 2.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        -1.4375,
+        17.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Hex Spacer 4": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -0.19586,
+        1.8125,
+        5.77526
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999733,
+        0,
+        0.86602694
+      ]
+    },
+    "Lower 18t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM"
+      },
+      "at": [
+        -1.5467,
+        1.4365,
+        5.7755
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.50000001,
+        0,
+        -0.8660254
+      ]
+    },
+    "Nylock Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -2.55018,
+        2.1875,
+        10.40573
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866065372,
+        0,
+        -0.499930767
+      ]
+    },
+    "Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -1.65916,
+        3.125,
+        12.0495
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.79944065,
+        0,
+        0.60074507
+      ]
+    },
+    "Shaft End Screw 3": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -2.24713,
+        -0.25,
+        6.93075
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.79944065,
+        0,
+        -0.60074507
+      ]
+    },
+    "Socket Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4,
+        0.5,
+        12.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.50003746,
+        -0.86600378,
+        0
+      ]
+    },
+    "Lower Right 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        3.9997,
+        1,
+        4.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Hex Spacer 5": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_2"
+      },
+      "at": [
+        -1.65932,
+        0.8125,
+        12.04926
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999733,
+        0,
+        0.86602694
+      ]
+    },
+    "Hex Spacer 6": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "404040"
+      },
+      "at": [
+        -1.54654,
+        0.5625,
+        5.77526
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Hex Spacer 7": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.125 in",
+        "color": "404040"
+      },
+      "at": [
+        -1.54654,
+        0.6875,
+        5.77526
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -2.55016,
+        -0.81325,
+        10.40601
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.4999086,
+        0,
+        -0.86607817
+      ]
+    },
+    "Right Lower Belt Clamp": {
+      "step": "step/LowerClampingPlate.step",
+      "color": "#eaeaea",
+      "connectors": {
+        "belt": {
+          "at": [
+            3.31,
+            1.005,
+            6.6
+          ],
+          "zAxis": [
+            0,
+            -1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Front 60t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T60_ALUMINUM_POCKETED"
+      },
+      "at": [
+        0.34184,
+        0.3115,
+        12.0495
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        4.8e-07,
+        0,
+        -1
+      ]
+    },
+    "Socket Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -4,
+        1.5,
+        4.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.50003746,
+        -0.86600378,
+        0
+      ]
+    },
+    "Back Pivot Tube Plate": {
+      "step": "step/ArcReactorPlate.step"
+    },
+    "Hex Spacer 8": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -0.19565,
+        0.65305,
+        5.77578
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.10405166,
+        0,
+        -0.99457189
+      ]
+    },
+    "Button Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4.000252,
+        2.187,
+        5.249875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        0.500046919
+      ]
+    },
+    "Hex Spacer 9": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_8"
+      },
+      "at": [
+        -1.65918,
+        1.375,
+        12.04921
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        3e-06,
+        0,
+        1
+      ]
+    },
+    "Button Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4.000252,
+        2.187,
+        12.249875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        0.500046919
+      ]
+    },
+    "Button Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4.000252,
+        -0.187,
+        5.250125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Socket Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        2.51765,
+        -0.1875,
+        11.38796
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86599607,
+        0,
+        0.50005081
+      ]
+    },
+    "Socket Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -4,
+        0.5,
+        4.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.50003746,
+        -0.86600378,
+        0
+      ]
+    },
+    "Upper Right 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        4,
+        1,
+        12.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Hex Spacer 10": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_2"
+      },
+      "at": [
+        0.34168,
+        0.8105,
+        12.04926
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999733,
+        0,
+        0.86602694
+      ]
+    },
+    "Hex Spacer 11": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -1.65932,
+        -0.3125,
+        12.04974
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.49999737,
+        0,
+        -0.86602693
+      ]
+    },
+    "Hex Spacer 12": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.0625 in",
+        "color": "404040"
+      },
+      "at": [
+        -1.65932,
+        -0.25,
+        12.04974
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.49999737,
+        0,
+        -0.86602693
+      ]
+    },
+    "Socket Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_6_25"
+      },
+      "at": [
+        -1.04113,
+        2.3125,
+        8.75013
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.50006868,
+        0,
+        0.86598575
+      ]
+    },
+    "Right Upper Toothed Belt Clamp": {
+      "step": "step/UpperBeltInterface.step",
+      "color": "#3b61b4"
+    },
+    "Socket Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_6_25"
+      },
+      "at": [
+        1.04062,
+        2.3125,
+        8.75013
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.50006868,
+        0,
+        0.86598575
+      ]
+    },
+    "Shaft Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -2.24693,
+        -0.00025,
+        6.93041
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.49999395,
+        0,
+        0.8660289
+      ]
+    },
+    "Socket Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.9997,
+        0.5,
+        4.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.50003746,
+        0.86600378,
+        0
+      ]
+    },
+    "Nylock Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -3.75,
+        2.3125,
+        10.5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.499930767,
+        0.866065372
+      ]
+    },
+    "Shaft End Screw 4": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -1.65916,
+        -0.9375,
+        12.0495
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.79944065,
+        0,
+        0.60074507
+      ]
+    },
+    "Hex Spacer 13": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -1.54686,
+        1.6875,
+        5.77526
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Inside Spacer 2": {
+      "step": "step/InsideSpacer 2.step",
+      "color": "#3b61b4"
+    },
+    "Socket Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -4,
+        0.5,
+        12.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.50003746,
+        0.86600378,
+        0
+      ]
+    },
+    "Right Upper Belt Clamp": {
+      "step": "step/UpperClampingPlate.step",
+      "color": "#eaeaea",
+      "connectors": {
+        "belt": {
+          "at": [
+            3.175,
+            1.005,
+            9.3
+          ],
+          "zAxis": [
+            0,
+            -1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Shaft Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        0.34058,
+        1.997,
+        12.04889
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.21812927,
+        0,
+        -0.97591988
+      ]
+    },
+    "12t Sprocket": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "WCP",
+        "chain": "ANSI_25",
+        "bore": "ROUNDED_HEX_1_2"
+      },
+      "at": [
+        -1.65916,
+        -0.75,
+        12.0495
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -3.999748,
+        -0.187,
+        12.250125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -2.55019,
+        -0.29675,
+        10.40601
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.4999086,
+        0,
+        -0.86607817
+      ]
+    },
+    "Left Lower Toothed Belt Clamp": {
+      "step": "step/BeltInterface.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        2,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        -0.1957,
+        1.4385,
+        5.7755
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.8660252,
+        0,
+        -0.50000035
+      ]
+    },
+    "Hex Spacer 14": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -2.24729,
+        1.1875,
+        6.93051
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Hex Spacer 15": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "404040"
+      },
+      "at": [
+        -2.24729,
+        1.4375,
+        6.93051
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Right Belt Cam": {
+        "part": "tensioners/tensioner",
+        "choices": {
+            "vendor": "WCP",
+            "tensioner": "CAM"
+        },
+        "at": [
+            3.5,
+            1.00046,
+            10.499854
+        ],
+        "zAxis": [
+            -1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.999998886,
+            -0.001492455
+        ]
+    },
+    "Hex Spacer 16": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.125 in",
+        "color": "404040"
+      },
+      "at": [
+        -2.24697,
+        0.6875,
+        6.93051
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Hex Spacer 17": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "404040"
+      },
+      "at": [
+        -2.24697,
+        0.5625,
+        6.93051
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Shaft Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        0.34058,
+        0.003,
+        12.05011
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.21812927,
+        0,
+        0.97591988
+      ]
+    },
+    "Upper Right Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "LONG"
+      },
+      "at": [
+        4.75,
+        1.000381,
+        13.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -4.067e-06,
+        1
+      ]
+    },
+    "Button Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4.000252,
+        -0.187,
+        12.250125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Left Lower Belt Clamp": {
+      "step": "step/LowerClampingPlate.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        2,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ],
+      "connectors": {
+        "belt": {
+          "at": [
+            3.31,
+            0.995,
+            6.6
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            -1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Shaft Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -1.65896,
+        -0.00025,
+        12.04916
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.49999395,
+        0,
+        0.8660289
+      ]
+    },
+    "Shaft Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -2.24693,
+        2.00025,
+        6.93109
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.49999395,
+        0,
+        -0.8660289
+      ]
+    },
+    "Hex Spacer 18": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -2.24729,
+        2.5,
+        6.93099
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.49999737,
+        0,
+        -0.86602693
+      ]
+    },
+    "Shaft End Screw 5": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        1.67911,
+        -0.65846,
+        10.84313
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99767231,
+        0,
+        -0.06819069
+      ]
+    },
+    "Motor": {
+      "part": "motors/krakenX60",
+      "at": [
+        1.67913,
+        0.79745,
+        10.75229
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Socket Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        2.88539,
+        0.5,
+        9.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50004305,
+        0.86600055
+      ]
+    },
+    "Button Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -3.999748,
+        -0.187,
+        5.250125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Left Belt Cam Slider": {
+      "step": "step/CamInterface.step",
+      "color": "#eaeaea",
+      "at": [
+        -6.75,
+        0,
+        0
+      ]
+    },
+    "Button Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -2.093068,
+        -0.187,
+        10.381705
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Shaft Bearing 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -0.19696,
+        1.997,
+        5.77489
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.21812927,
+        0,
+        -0.97591988
+      ]
+    },
+    "Button Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -3.999748,
+        2.187,
+        5.249875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        0.500046919
+      ]
+    },
+    "Socket Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        1.73167,
+        -0.1875,
+        9.84452
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86599607,
+        0,
+        0.50005081
+      ]
+    },
+    "Shaft Bearing 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -1.54796,
+        1.997,
+        5.77489
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.21812927,
+        0,
+        -0.97591988
+      ]
+    },
+    "Socket Screw 15": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
+      "at": [
+        2.57022,
+        -0.1875,
+        10.38935
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86599607,
+        0,
+        0.50005081
+      ]
+    },
+    "Socket Screw 16": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4,
+        1.5,
+        12.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.50003746,
+        -0.86600378,
+        0
+      ]
+    },
+    "Hex Spacer 19": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_4"
+      },
+      "at": [
+        0.34168,
+        1.1855,
+        12.04926
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999733,
+        0,
+        0.86602694
+      ]
+    },
+    "Encoder Gear Shaft": {
+      "step": "step/InsideEncoderGearAxle.step",
+      "color": "#cccccc",
+      "at": [
+        -1.351,
+        0.0625,
+        0
+      ]
+    },
+    "Upper 18t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM"
+      },
+      "at": [
+        -2.24713,
+        0.9385,
+        6.93075
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.50000001,
+        0,
+        -0.8660254
+      ]
+    },
+    "Lower Left Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "LONG"
+      },
+      "at": [
+        -4.75,
+        1.000381,
+        4.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -4.067e-06,
+        -1
+      ]
+    },
+    "Right Lower Toothed Belt Clamp": {
+      "step": "step/BeltInterface.step",
+      "color": "#3b61b4"
+    },
+    "Lower Right Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "LONG"
+      },
+      "at": [
+        4.7497,
+        0.999619,
+        4.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        4.067e-06,
+        -1
+      ]
+    },
+    "Encoder Gear Shaft 2": {
+      "step": "step/InsideEncoderGearAxle.step",
+      "color": "#cccccc",
+      "at": [
+        0,
+        0.0625,
+        0
+      ]
+    },
+    "Upper Left Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "LONG"
+      },
+      "at": [
+        -4.75,
+        0.999619,
+        13.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        4.067e-06,
+        1
+      ]
+    },
+    "Socket Screw 17": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -4,
+        1.5,
+        12.875
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.50003746,
+        0.86600378,
+        0
+      ]
+    },
+    "Front 36t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T36_ALUMINUM"
+      },
+      "at": [
+        -1.5467,
+        0.9385,
+        5.7755
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.8660252,
+        0,
+        -0.50000035
+      ]
+    },
+    "Right Belt Cam Slider": {
+      "step": "step/CamInterface.step",
+      "color": "#eaeaea"
+    },
+    "Hex Spacer 20": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -1.65932,
+        2.25,
+        12.04926
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.49999737,
+        0,
+        0.86602693
+      ]
+    },
+    "Hex Spacer 21": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.0625 in",
+        "color": "404040"
+      },
+      "at": [
+        -0.19557,
+        1.15305,
+        5.77524
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.40717452,
+        0,
+        0.91335037
+      ]
+    },
+    "Hex Spacer 22": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.125 in",
+        "color": "404040"
+      },
+      "at": [
+        -0.19557,
+        1.09055,
+        5.77524
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.40717452,
+        0,
+        0.91335037
+      ]
+    },
+    "Hex Spacer 23": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -0.19557,
+        0.96555,
+        5.77524
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.40717452,
+        0,
+        0.91335037
+      ]
+    },
+    "Left Upper Toothed Belt Clamp": {
+      "step": "step/UpperBeltInterface.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        2,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  "folders": {
+    "Pivot Tube": [
+      "Inside Spacer",
+      "Inside Spacer 2",
+      "Pivot Tube",
+      "Pivot Tube Spacer"
+    ],
+    "Pivot Gear Shaft": [
+      "20t Gear",
+      "Front 60t Gear",
+      "Hex Spacer 10",
+      "Hex Spacer 19",
+      "Hex Spacer 3",
+      "Pivot Gear Shaft",
+      "Shaft Bearing 5",
+      "Shaft Bearing 6"
+    ],
+    "Pivot Sprocket Shaft": [
+      "12t Sprocket",
+      "24t Encoder Pulley",
+      "Back 60t Gear",
+      "Hex Spacer",
+      "Hex Spacer 11",
+      "Hex Spacer 12",
+      "Hex Spacer 2",
+      "Hex Spacer 20",
+      "Hex Spacer 5",
+      "Hex Spacer 9",
+      "Pivot Sprocket Shaft",
+      "Shaft Bearing",
+      "Shaft Bearing 7",
+      "Shaft End Screw 2",
+      "Shaft End Screw 4"
+    ],
+    "Encoder Pulley Shaft": [
+      "60t Encoder Pulley",
+      "Encoder Pulley Shaft",
+      "Hex Spacer 14",
+      "Hex Spacer 15",
+      "Hex Spacer 16",
+      "Hex Spacer 17",
+      "Hex Spacer 18",
+      "Shaft Bearing 4",
+      "Shaft Bearing 8",
+      "Shaft End Screw",
+      "Shaft End Screw 3",
+      "Upper 18t Gear"
+    ],
+    "Encoder Gear Shaft": [
+      "Encoder Gear Shaft",
+      "Front 36t Gear",
+      "Hex Spacer 13",
+      "Hex Spacer 6",
+      "Hex Spacer 7",
+      "Lower 18t Gear",
+      "Shaft Bearing 10",
+      "Shaft Bearing 2"
+    ],
+    "Encoder Gear Shaft 2": [
+      "Back 36t Gear",
+      "Encoder Gear Shaft 2",
+      "Hex Spacer 21",
+      "Hex Spacer 22",
+      "Hex Spacer 23",
+      "Hex Spacer 4",
+      "Hex Spacer 8",
+      "Shaft Bearing 3",
+      "Shaft Bearing 9"
+    ],
+    "Chain Idler": [
+      "Chain Idler",
+      "Idler Bearing",
+      "Idler Bearing 2",
+      "Round Spacer 3",
+      "Shoulder Screw",
+      "Chain Cam",
+      "Energy Chain Spacer"
+    ],
+    "Left Belt Clamp": [
+      "Left Belt Cam",
+      "Left Belt Cam Slider",
+      "Left Carriage Belt Idler",
+      "Left Lower Belt Clamp",
+      "Left Lower Toothed Belt Clamp",
+      "Left Upper Belt Clamp",
+      "Left Upper Toothed Belt Clamp"
+    ],
+    "Right Belt Clamp": [
+      "Right Belt Cam",
+      "Right Belt Cam Slider",
+      "Right Carriage Belt Idler",
+      "Right Lower Belt Clamp",
+      "Right Lower Toothed Belt Clamp",
+      "Right Upper Belt Clamp",
+      "Right Upper Toothed Belt Clamp"
+    ],
+    "Arm Drive": [
+      "12t Motor Gear",
+      "Motor",
+      "Pivot Motor Spacer"
+    ],
+    "Arm Encoder": [
+      "Arm Encoder",
+      "Encoder Belt"
+    ],
+    "Frame": [
+      "Back Pivot Tube Plate",
+      "Back Plate",
+      "Front Pivot Tube Plate",
+      "Front Plate",
+      "Left Side Tube",
+      "Lower Left 2x1 Tube Plug",
+      "Lower Left Bearing Block",
+      "Lower Right 2x1 Tube Plug",
+      "Lower Right Bearing Block",
+      "Nut Strip",
+      "Right Side Tube",
+      "Round Spacer",
+      "Round Spacer 2",
+      "Upper Left 2x1 Tube Plug",
+      "Upper Left Bearing Block",
+      "Upper Right 2x1 Tube Plug",
+      "Upper Right Bearing Block"
+    ],
+    "Hardware": [
+      "Button Screw",
+      "Button Screw 10",
+      "Button Screw 11",
+      "Button Screw 2",
+      "Button Screw 3",
+      "Button Screw 4",
+      "Button Screw 5",
+      "Button Screw 6",
+      "Button Screw 7",
+      "Button Screw 8",
+      "Button Screw 9",
+      "Nylock Nut",
+      "Nylock Nut 2",
+      "Shaft End Screw 5",
+      "Socket Screw",
+      "Socket Screw 10",
+      "Socket Screw 11",
+      "Socket Screw 12",
+      "Socket Screw 13",
+      "Socket Screw 14",
+      "Socket Screw 15",
+      "Socket Screw 16",
+      "Socket Screw 17",
+      "Socket Screw 2",
+      "Socket Screw 3",
+      "Socket Screw 4",
+      "Socket Screw 5",
+      "Socket Screw 6",
+      "Socket Screw 7",
+      "Socket Screw 8",
+      "Socket Screw 9"
+    ]
+  }
+}

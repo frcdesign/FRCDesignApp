@@ -82,7 +82,7 @@ describe("block planetaries", () => {
         const motor = DEFINITION.STUDIOS.maxPlanetary.inputs.find(({ id }) => id === "motor")!;
         const offered = (inputKit: string) =>
             motor.options.filter(({ shownWhen }) => shownWhen === undefined || shownWhen.some((when) => when.inputKit === inputKit)).map(({ id }) => id);
-        expect(offered("STANDARD")).toEqual(["NONE", "KRAKEN_X60", "NEO_VORTEX", "NEO_2_0", "FALCON_500_V1_V2", "FALCON_500_V3", "NEO", "NEO_1_0"]);
+        expect(offered("STANDARD")).toEqual(["NONE", "KRAKEN_X60", "NEO_VORTEX", "NEO_2_0", "FALCON_500_V1_V2", "FALCON_500_V3", "NEO", "NEO_1_0", "CIM"]);
         expect(offered("X44_MINION")).toEqual(["NONE", "KRAKEN_X44"]);
     });
 

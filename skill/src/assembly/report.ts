@@ -1,6 +1,7 @@
 /** What's found wrong with an assembly, and what it adds up to. A leaf: the viewer reads it too. */
 
 import type { Guide, GuideId } from "./guides.ts";
+import type { TopicId } from "./topics.ts";
 
 /** Every check of ours. Files and scripts name them, so one is only ever retired, in `skill/checks/retired.json`. */
 export const CHECK_IDS = [
@@ -93,6 +94,9 @@ export type CheckId = (typeof CHECK_IDS)[number];
 /** One of ours, or a team's own by its file's name. */
 export type CheckName = CheckId | `team/${string}`;
 
+/** A section of an article, as `topic#section`. */
+export type ArticlePart = `${TopicId}#${string}`;
+
 /** What `assembly fix` changes in a file to settle a finding. */
 export interface Change {
     /** The assembly inside this one whose file it's in, as `Intake/`, or `""` for this one's own. */
@@ -119,6 +123,8 @@ export interface Finding {
     fix?: string;
     /** Where there's more about it. */
     guide?: GuideId | CheckName;
+    /** The part of an article that talks through what to do. */
+    article?: ArticlePart;
     /** What to change in the file, by its fields' names: for an agent, and never shown to a person. */
     inFile?: string;
     /** What settles it, where there's one clear answer. */

@@ -22,6 +22,7 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
         | None
     Wiring: Powerpole board | Ring terminals
 
@@ -46,5 +47,6 @@ Dialog
         | NEO 550
         | Minion
         | 775 RedLine
+        | CIM
         | None
     Wiring: Powerpole board | Ring terminals

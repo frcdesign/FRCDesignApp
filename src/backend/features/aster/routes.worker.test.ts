@@ -1654,6 +1654,10 @@ describe("an AI agent", () => {
                 canPublish: false,
                 files: ["Robot.yaml"]
             });
+            const about = { topic: "elevator" };
+            expect((await use("key", "read_article", about)).text).toContain(
+                "/aster/thrifty-elevator?view=rigging"
+            );
             expect((await use("theirs", "read_robot", read)).isError).toBe(
                 true
             );

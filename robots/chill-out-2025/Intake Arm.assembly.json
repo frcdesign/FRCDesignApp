@@ -1,0 +1,6495 @@
+{
+  "format": 1,
+  "name": "Intake Arm",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Breaker Bar": {
+      "step": "step/BreakerBar.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "75t Belt": {
+      "step": "step/75 Tooth x 9mm HTD5 Belt.step",
+      "color": "#232323",
+      "at": [
+        0,
+        13,
+        -6.75
+      ],
+      "buy": {
+        "name": "75T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Tape": {
+      "step": "step/GorillaTape.step",
+      "color": "#727272",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Upper Cross Plate": {
+      "step": "step/TopCenteringPlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "61t Belt": {
+      "step": "step/61 Tooth x 9mm HTD5 Belt.step",
+      "color": "#232323",
+      "at": [
+        0,
+        13,
+        -6.75
+      ],
+      "buy": {
+        "name": "61T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Lower Center Wheel Shaft": {
+      "step": "step/CenterCenteringWheelAxle.step",
+      "color": "#232323",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Pulley Plate": {
+      "step": "step/PulleyPlate.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Lower Cross Plate": {
+      "step": "step/BottomCenteringPlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "45t Belt": {
+      "step": "step/45 Tooth x 9mm HTD5 Belt.step",
+      "color": "#232323",
+      "at": [
+        0,
+        13,
+        -6.75
+      ],
+      "buy": {
+        "name": "45T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Right Side Plate": {
+      "step": "step/LeftIntakePlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Left Side Plate": {
+      "step": "step/RightIntakePlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Upper Center Wheel Shaft": {
+      "step": "step/CenterCenteringWheelAxle 2.step",
+      "color": "#232323",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Right Side Plate Reinforcement": {
+      "step": "step/Left Alu Reinforcement.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Left Side Plate Reinforcement": {
+      "step": "step/Right Alu Reinforcement.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        13,
+        -6.75
+      ]
+    },
+    "Right 2in Flex Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        4.6297,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Shaft Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        12.343402,
+        -5.788441,
+        2.213962
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        -0.07201089,
+        -0.026596529
+      ]
+    },
+    "Hex Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -6.43766,
+        -6.31885,
+        3.65068
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        -0.81238789,
+        -0.30004764
+      ]
+    },
+    "Sprocket Spacer": {
+      "step": "step/SprocketSpacer 2.step",
+      "color": "#3b61b4",
+      "at": [
+        0.09,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 2in Flex Wheel 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        3.08282,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -7.7453,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Right 2in Flex Wheel 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        3.09375,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Right 20t Roller Pulley": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        13.4375,
+        -7.61146,
+        5.76058
+      ],
+      "zAxis": [
+        0,
+        -0.45128291,
+        -0.89238094
+      ],
+      "xAxis": [
+        0,
+        0.89238094,
+        -0.45128291
+      ]
+    },
+    "Right 32t Sprocket": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "AM",
+        "chain": "ANSI_25",
+        "bore": "BEARING",
+        "teeth": "T32_ALUMINUM"
+      },
+      "at": [
+        14.25344,
+        0,
+        0
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.82672866,
+        -0.56260086
+      ]
+    },
+    "Left 20t Roller Pulley": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        -12.34301,
+        -6.52479,
+        4.20757
+      ],
+      "zAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Motor": {
+      "part": "motors/krakenX60",
+      "at": [
+        12.64005,
+        -2.41077,
+        3.94255
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.67559022,
+        0.73727733
+      ]
+    },
+    "Right 2in Flex Wheel 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        10.82813,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Hex Insert": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        6.4375,
+        -6.50672,
+        4.15863
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
+      ]
+    },
+    "Upper Left Bearing Retainer": {
+      "part": "bearingHats/bearingHat",
+      "choices": {
+        "vendor": "WCP",
+        "plateType": "RETENTION",
+        "size": "OD_0_875",
+        "centers": "IN_1_25"
+      },
+      "at": [
+        -14.0831,
+        -11.2429,
+        4.00553
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90046657,
+        -0.43492524
+      ]
+    },
+    "Right 20t Roller Pulley 2": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        12.9375,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        0,
+        -0.45128291,
+        -0.89238094
+      ],
+      "xAxis": [
+        0,
+        0.89238094,
+        -0.45128291
+      ]
+    },
+    "Shaft Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        13.62525,
+        -0.000204,
+        -0.000336
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.51845533,
+        0.855104713
+      ]
+    },
+    "Hex Insert 2": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -6.4375,
+        -6.3299,
+        3.67991
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
+      ]
+    },
+    "2in Flex Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        0,
+        -5.91469,
+        2.55571
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Standoff": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            12.375,
+            -8.45728,
+            5.352341
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.758975727,
+            -0.651118918
+        ]
+    },
+    "Spline Insert": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "SPLINE_XS"
+      },
+      "at": [
+        13.5,
+        -2.40848,
+        3.94258
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.45128291,
+        -0.89238094
+      ]
+    },
+    "Left 2in Flex Wheel 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -6.4375,
+        -5.91469,
+        2.55571
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Left 2in Flex Wheel 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -3.10468,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Shaft Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        6.437892,
+        -5.788441,
+        2.213962
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        -0.07201089,
+        -0.026596529
+      ]
+    },
+    "Shaft Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -12.342618,
+        -6.221749,
+        3.386988
+      ],
+      "zAxis": [
+        0,
+        0.346464561,
+        -0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        0.07201089,
+        0.026596529
+      ]
+    },
+    "Right 2in Flex Wheel 5": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        12.36407,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Shaft Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -14.31225,
+        -0.000204,
+        -0.000336
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.51845533,
+        0.855104713
+      ]
+    },
+    "Standoff 2": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "shape": "ROUND",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        12.625,
+        -2.73806,
+        2.99858
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99841363,
+        -0.05630472
+      ]
+    },
+    "Left 2in Flex Wheel 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -12.34301,
+        -6.08035,
+        3.00424
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Left Centering Wheel Shaft": {
+      "step": "step/OuterCenteringWheelsAxle.step",
+      "color": "#232323",
+      "at": [
+        0,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Centering Wheel Shaft": {
+      "step": "step/OuterCenteringWheelsAxle.step",
+      "color": "#232323",
+      "at": [
+        18.78051,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 18t Roller Pulley": {
+      "step": "step/18t HTD Pulley 9.53mm Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        -11.875,
+        -3.99222,
+        4.60994
+      ],
+      "zAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right Center Gear Shaft": {
+      "step": "step/CenterCenteringWheelGearsAxle.step",
+      "color": "#232323",
+      "at": [
+        1.501,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Spline Insert 2": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "SPLINE_XS"
+      },
+      "at": [
+        -11.875,
+        -3.97057,
+        4.55131
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Lower Left Bearing Retainer": {
+      "part": "bearingHats/bearingHat",
+      "choices": {
+        "vendor": "WCP",
+        "plateType": "RETENTION",
+        "size": "OD_0_875",
+        "centers": "IN_1_25"
+      },
+      "at": [
+        -14.0831,
+        -9.17313,
+        -1.52414
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.98649318,
+        -0.16380232
+      ]
+    },
+    "Upper Roller Shaft": {
+      "step": "step/IntakeRollerAxle.step",
+      "color": "#232323",
+      "at": [
+        -0.1225,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Upper Center Plate": {
+      "step": "step/TopCenterPlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -1.75,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Centering Wheel Shaft 2": {
+      "step": "step/OuterCenteringWheelsAxle.step",
+      "color": "#232323",
+      "at": [
+        5.90551,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 2in Flex Wheel 5": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -3.09375,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Hex Insert 3": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        13.5,
+        -7.61146,
+        5.76058
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.05535031,
+        0.998467
+      ]
+    },
+    "Right 2in Flex Wheel 6": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        12.34301,
+        -5.91469,
+        2.55571
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Shaft Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -13.62525,
+        0.000363,
+        -0.00015
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.924390639,
+        0.381447173
+      ]
+    },
+    "Right 80t Belt": {
+      "step": "step/80 Tooth x 9mm HTD5 Belt.step",
+      "color": "#232323",
+      "at": [
+        18.78051,
+        8.34605,
+        -11.32507
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "80T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Hex Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        12.46875,
+        -7.6115,
+        5.76087
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.05536493,
+        -0.99846619
+      ]
+    },
+    "Left 2in Flex Wheel 6": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -1.54688,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 7": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -6.19843,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Standoff 3": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            9.390242,
+            -6.221898,
+            3.386668
+        ],
+        "zAxis": [
+            0,
+            0.346464556,
+            -0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            -0.001028582,
+            -0.000379897
+        ]
+    },
+    "Hex Spacer 3": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -0.75066,
+        -4.24302,
+        4.41736
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        -0.81238789,
+        -0.30004764
+      ]
+    },
+    "Hex Insert 4": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        12.34301,
+        -6.50314,
+        4.14894
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
+      ]
+    },
+    "Standoff 4": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            12.375,
+            -6.72513,
+            5.451011
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.758975727,
+            -0.651118918
+        ]
+    },
+    "Left 20t Roller Pulley 2": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        -6.4375,
+        -6.35156,
+        3.73854
+      ],
+      "zAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 2in Flex Wheel 7": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        7.73438,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Right 20t Roller Pulley 3": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        0.7505,
+        -4.40566,
+        4.857
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ]
+    },
+    "Hex Spacer 4": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -12.34317,
+        -5.82081,
+        2.30221
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        -0.81238789,
+        -0.30004764
+      ]
+    },
+    "Shaft Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        0.001256,
+        -6.220026,
+        3.384157
+      ],
+      "zAxis": [
+        0,
+        0.346464561,
+        -0.938063062
+      ],
+      "xAxis": [
+        0.382372543,
+        0.866778004,
+        0.320136111
+      ]
+    },
+    "Left Motor": {
+      "part": "motors/krakenX60",
+      "at": [
+        -11.87505,
+        -3.85534,
+        4.27678
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ]
+    },
+    "Right Tape": {
+      "step": "step/GorillaTape 2.step",
+      "color": "#696767",
+      "at": [
+        -10.8,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 32t Sprocket": {
+      "part": "sprockets/sprocket",
+      "choices": {
+        "vendor": "AM",
+        "chain": "ANSI_25",
+        "bore": "BEARING",
+        "teeth": "T32_ALUMINUM"
+      },
+      "at": [
+        -14.25344,
+        0,
+        0
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.8838644,
+        0.46774322
+      ]
+    },
+    "Upper Right Bearing Retainer": {
+      "part": "bearingHats/bearingHat",
+      "choices": {
+        "vendor": "WCP",
+        "plateType": "RETENTION",
+        "size": "OD_0_875",
+        "centers": "IN_1_25"
+      },
+      "at": [
+        14.0831,
+        -11.24373,
+        4.00724
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.90046432,
+        -0.4349299
+      ]
+    },
+    "Shaft Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        13.968,
+        -9.174062,
+        -1.524578
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.075767161,
+        -0.997125537
+      ]
+    },
+    "Cross Standoff": {
+      "step": "step/IntakeStandoffAxle.step",
+      "color": "#232323",
+      "at": [
+        0,
+        0.51884,
+        21.01145
+      ],
+      "zAxis": [
+        0,
+        -0.89238094,
+        0.45128291
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Lower Right Bronze Bushing": {
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "material": "BRONZE"
+      },
+      "at": [
+        0.74975,
+        -9.17453,
+        -1.52336
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.05499672,
+        -0.99848654
+      ]
+    },
+    "Lower Left Bronze Bushing": {
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "material": "BRONZE"
+      },
+      "at": [
+        -0.74975,
+        -9.17478,
+        -1.52385
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8368094,
+        0.54749432
+      ]
+    },
+    "Shaft Bearing 9": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        12.378,
+        -7.610612,
+        5.759472
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.075767161,
+        -0.997125537
+      ]
+    },
+    "Right Tape 2": {
+      "step": "step/GorillaTape 2.step",
+      "color": "#696767",
+      "at": [
+        0,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 2in Flex Wheel 8": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -6.1875,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Right 2in Flex Wheel 8": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        7.72345,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Hex Insert 5": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -12.34301,
+        -6.50314,
+        4.14894
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
+      ]
+    },
+    "Shaft Bearing 10": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -0.750108,
+        -4.145919,
+        4.153678
+      ],
+      "zAxis": [
+        0,
+        0.346464561,
+        -0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        0.07201089,
+        0.026596529
+      ]
+    },
+    "Shaft Bearing 11": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        0.750892,
+        -3.712611,
+        2.980652
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        -0.07201089,
+        -0.026596529
+      ]
+    },
+    "Right 2in Flex Wheel 9": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        6.4375,
+        -5.91469,
+        2.55571
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Hex Spacer 5": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -12.34317,
+        -6.3193,
+        3.65051
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        0.81238789,
+        0.30004764
+      ]
+    },
+    "Hex Spacer 6": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        13.53125,
+        -7.61172,
+        5.76043
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.83701124,
+        0.54718569
+      ]
+    },
+    "2in Flex Wheel 2": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        0,
+        -6.08035,
+        3.00424
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Left 2in Flex Wheel 9": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -1.5578,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Right 20t Roller Pulley 4": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        12.9375,
+        -7.61146,
+        5.76058
+      ],
+      "zAxis": [
+        0,
+        -0.45128291,
+        -0.89238094
+      ],
+      "xAxis": [
+        0,
+        0.89238094,
+        -0.45128291
+      ]
+    },
+    "Upper Left Bronze Bushing": {
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "material": "BRONZE"
+      },
+      "at": [
+        -0.74975,
+        -11.24492,
+        4.00604
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.8368094,
+        -0.54749432
+      ]
+    },
+    "Shaft Bearing 12": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -0.750108,
+        -3.712611,
+        2.980652
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        -0.07201089,
+        -0.026596529
+      ]
+    },
+    "Hex Insert 6": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        13,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.05535031,
+        0.998467
+      ]
+    },
+    "Shaft Bearing 13": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        0.001256,
+        -5.790164,
+        2.216793
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.382372543,
+        -0.866778004,
+        -0.320136111
+      ]
+    },
+    "Shaft Bearing 14": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -13.968,
+        -9.173516,
+        -1.523496
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.758211097,
+        0.652009151
+      ]
+    },
+    "Shaft Bearing 15": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        14.31225,
+        0.000312,
+        0.00024
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.79253826,
+        -0.609822193
+      ]
+    },
+    "Right 2in Flex Wheel 10": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        1.53595,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Hex Insert 7": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -12.34301,
+        -6.3299,
+        3.67991
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.49998465,
+        -0.81239476,
+        -0.30005018
+      ]
+    },
+    "Right Centering Wheel Shaft 2": {
+      "step": "step/OuterCenteringWheelsAxle.step",
+      "color": "#232323",
+      "at": [
+        24.68602,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 2in Flex Wheel 11": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        6.1875,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Standoff 5": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            -0.000018,
+            -4.498802,
+            2.690542
+        ],
+        "zAxis": [
+            0,
+            -0.346464556,
+            0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            0.001028582,
+            0.000379897
+        ]
+    },
+    "Standoff 6": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            12.375,
+            -8.0201,
+            6.606401
+        ],
+        "zAxis": [
+            1,
+            0,
+            0
+        ],
+        "xAxis": [
+            0,
+            -0.758975727,
+            -0.651118918
+        ]
+    },
+    "Right 20t Roller Pulley 5": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        6.4375,
+        -6.52837,
+        4.21726
+      ],
+      "zAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 30t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        0.7505,
+        -3.82065,
+        3.27308
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999819,
+        -0.81238742,
+        -0.30004747
+      ]
+    },
+    "Right 2in Flex Wheel 12": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        1.54688,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Standoff 7": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            -2.500018,
+            -5.788292,
+            2.214282
+        ],
+        "zAxis": [
+            0,
+            -0.346464556,
+            0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            0.001028582,
+            0.000379897
+        ]
+    },
+    "Shaft Bearing 16": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        13.622,
+        -7.610066,
+        5.760554
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.758211097,
+        0.652009151
+      ]
+    },
+    "Left 2in Flex Wheel 10": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -4.64063,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 11": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -10.83905,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Right 2in Flex Wheel 13": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        6.17657,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Left 20t Roller Pulley 3": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        -6.4375,
+        -6.65471,
+        4.55934
+      ],
+      "zAxis": [
+        0,
+        -0.93806306,
+        -0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 2in Flex Wheel 14": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        9.27032,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Left Tape": {
+      "step": "step/GorillaTape 2.step",
+      "color": "#696767",
+      "at": [
+        -26.25,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 82t Belt": {
+      "step": "step/82 Tooth x 9mm HTD5 Belt.step",
+      "color": "#232323",
+      "at": [
+        0,
+        8.51928,
+        -11.7941
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "82T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Hex Spacer 7": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        6.43734,
+        -5.82081,
+        2.30221
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        -0.81238789,
+        -0.30004764
+      ]
+    },
+    "Standoff 8": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "shape": "ROUND",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        12.625,
+        -2.07835,
+        4.88664
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99841363,
+        -0.05630472
+      ]
+    },
+    "Left Tape 2": {
+      "step": "step/GorillaTape 2.step",
+      "color": "#696767",
+      "at": [
+        -15.45,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 2in Flex Wheel 15": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        9.28125,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 12": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -6.4375,
+        -6.08035,
+        3.00424
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Left 20t Roller Pulley 4": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        -0.7505,
+        -4.40566,
+        4.857
+      ],
+      "zAxis": [
+        0,
+        -0.93806306,
+        -0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shaft Bearing 17": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -6.437108,
+        -5.788441,
+        2.213962
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        -0.07201089,
+        -0.026596529
+      ]
+    },
+    "Lower Roller Shaft": {
+      "step": "step/IntakeRollerAxle.step",
+      "color": "#232323",
+      "at": [
+        -0.1225,
+        -28.9745,
+        14.37244
+      ],
+      "zAxis": [
+        0,
+        -0.45128291,
+        -0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left 20t Roller Pulley 5": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        -12.34301,
+        -6.35156,
+        3.73854
+      ],
+      "zAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Lower Break Beam Sensor": {
+      "step": "step/Adafruit Beambreak.step",
+      "color": "#4b4b4b",
+      "at": [
+        0.5,
+        -6.54944,
+        0.78561
+      ],
+      "zAxis": [
+        0,
+        0.53249188,
+        -0.84643511
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right 2in Flex Wheel 16": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        6.4375,
+        -6.08035,
+        3.00424
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Hex Insert 8": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        13,
+        -7.61146,
+        5.76058
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.05535031,
+        0.998467
+      ]
+    },
+    "Left 2in Flex Wheel 13": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -7.73438,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 14": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -9.29218,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 15": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -12.34301,
+        -5.91469,
+        2.55571
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Right 2in Flex Wheel 17": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        10.8172,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Tube Nut": {
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
+      "at": [
+        -13.68805,
+        -12.28117,
+        5.09007
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.451282908,
+        -0.892380937
+      ]
+    },
+    "Left 80t Belt": {
+      "step": "step/80 Tooth x 9mm HTD5 Belt.step",
+      "color": "#232323",
+      "at": [
+        0,
+        8.34963,
+        -11.33476
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "buy": {
+        "name": "80T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Shaft Bearing 18": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        13.968,
+        -11.243942,
+        4.004562
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.075767161,
+        -0.997125537
+      ]
+    },
+    "Hex Spacer 8": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        0.75034,
+        -4.24302,
+        4.41736
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        -0.81238789,
+        -0.30004764
+      ]
+    },
+    "Cross Standoff 2": {
+      "step": "step/IntakeStandoffAxle.step",
+      "color": "#232323",
+      "at": [
+        0,
+        2.70163,
+        15.12645
+      ],
+      "zAxis": [
+        0,
+        -0.89238094,
+        0.45128291
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Sprocket Spacer 2": {
+      "step": "step/SprocketSpacer 2.step",
+      "color": "#3b61b4",
+      "at": [
+        -0.09,
+        -14.64711,
+        -0.15689
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Shaft Bearing 19": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        6.437892,
+        -6.221749,
+        3.386988
+      ],
+      "zAxis": [
+        0,
+        0.346464561,
+        -0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        0.07201089,
+        0.026596529
+      ]
+    },
+    "Right 20t Roller Pulley 6": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        6.4375,
+        -6.48506,
+        4.10001
+      ],
+      "zAxis": [
+        0,
+        -0.93806306,
+        -0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Hex Spacer 9": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        6.43726,
+        -6.31923,
+        3.65054
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86602694,
+        0.46902903,
+        0.17323135
+      ]
+    },
+    "2in Flex Wheel 3": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        0,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 16": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -12.38593,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Standoff 9": {
+      "part": "spacers/standoff",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "shape": "ROUND",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        12.625,
+        -1.46417,
+        3.61275
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99841363,
+        -0.05630472
+      ]
+    },
+    "Shaft Bearing 20": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUND",
+        "size": "IN_3_8",
+        "dimensions": "OD_0_875_X_0_281"
+      },
+      "at": [
+        -13.968,
+        -11.243396,
+        4.005644
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.758211097,
+        0.652009151
+      ]
+    },
+    "Upper Break Beam Sensor": {
+      "step": "step/Adafruit Beambreak.step",
+      "color": "#4b4b4b",
+      "at": [
+        0.5,
+        -8.97334,
+        4.63843
+      ],
+      "zAxis": [
+        0,
+        -0.53249188,
+        0.84643511
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Hex Spacer 10": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        -6.43766,
+        -5.82081,
+        2.30221
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        -0.81238789,
+        -0.30004764
+      ]
+    },
+    "Left Lower Center Plate": {
+      "step": "step/BottomCenterPlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -1.75,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 82t Belt": {
+      "step": "step/82 Tooth x 9mm HTD5 Belt.step",
+      "color": "#232323",
+      "at": [
+        11.28617,
+        4.39969,
+        -13.31563
+      ],
+      "zAxis": [
+        0.49509618,
+        0.27056673,
+        0.82563516
+      ],
+      "xAxis": [
+        0.73700268,
+        -0.63402727,
+        -0.23417187
+      ],
+      "buy": {
+        "name": "82T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      }
+    },
+    "Right 2in Flex Wheel 18": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        12.375,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Shaft Bearing 21": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        12.343402,
+        -6.221749,
+        3.386988
+      ],
+      "zAxis": [
+        0,
+        0.346464561,
+        -0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        0.07201089,
+        0.026596529
+      ]
+    },
+    "Hex Spacer 11": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "404040"
+      },
+      "at": [
+        -0.75066,
+        -3.95001,
+        3.624
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999736,
+        -0.81238787,
+        -0.30004764
+      ]
+    },
+    "Hex Spacer 12": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.125 in",
+        "color": "404040"
+      },
+      "at": [
+        -0.75066,
+        -3.9067,
+        3.50674
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999736,
+        -0.81238787,
+        -0.30004764
+      ]
+    },
+    "Hex Spacer 13": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.125 in",
+        "color": "404040"
+      },
+      "at": [
+        0.75034,
+        -3.9067,
+        3.50674
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999736,
+        -0.81238787,
+        -0.30004764
+      ]
+    },
+    "Hex Spacer 14": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "404040"
+      },
+      "at": [
+        0.75034,
+        -3.95001,
+        3.624
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999736,
+        -0.81238787,
+        -0.30004764
+      ]
+    },
+    "Right 2in Flex Wheel 19": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        4.64063,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left 30t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        -0.7505,
+        -3.82065,
+        3.27308
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999819,
+        -0.81238742,
+        -0.30004747
+      ]
+    },
+    "Standoff 10": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            -9.390278,
+            -6.221898,
+            3.386668
+        ],
+        "zAxis": [
+            0,
+            0.346464556,
+            -0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            -0.001028582,
+            -0.000379897
+        ]
+    },
+    "Lower Right Bearing Retainer": {
+      "part": "bearingHats/bearingHat",
+      "choices": {
+        "vendor": "WCP",
+        "plateType": "RETENTION",
+        "size": "OD_0_875",
+        "centers": "IN_1_25"
+      },
+      "at": [
+        14.0831,
+        -9.17345,
+        -1.52227
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.98649234,
+        -0.16380742
+      ]
+    },
+    "Right Upper Center Plate": {
+      "step": "step/TopCenterPlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shaft Bearing 22": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        0.750892,
+        -4.145919,
+        4.153678
+      ],
+      "zAxis": [
+        0,
+        0.346464561,
+        -0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        0.07201089,
+        0.026596529
+      ]
+    },
+    "Right 2in Flex Wheel 20": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        12.34301,
+        -6.08035,
+        3.00424
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        0.500000288,
+        -0.812386286,
+        -0.300047053
+      ]
+    },
+    "Shaft Bearing 23": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -12.342618,
+        -5.788441,
+        2.213962
+      ],
+      "zAxis": [
+        0,
+        -0.346464561,
+        0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        -0.07201089,
+        -0.026596529
+      ]
+    },
+    "Right Lower Center Plate": {
+      "step": "step/BottomCenterPlate.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Right 20t Roller Pulley 7": {
+      "step": "step/20t HTD Pulley 9.53mm Wide 2.step",
+      "color": "#4b4b4b",
+      "at": [
+        12.34301,
+        -6.52479,
+        4.20757
+      ],
+      "zAxis": [
+        0,
+        0.93806306,
+        0.34646456
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "2in Flex Wheel 4": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -0.01093,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Shaft Bearing 24": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        -6.437108,
+        -6.221749,
+        3.386988
+      ],
+      "zAxis": [
+        0,
+        0.346464561,
+        -0.938063062
+      ],
+      "xAxis": [
+        -0.997049174,
+        0.07201089,
+        0.026596529
+      ]
+    },
+    "Right 18t Roller Pulley": {
+      "step": "step/18t HTD Pulley 9.53mm Wide.step",
+      "color": "#4b4b4b",
+      "at": [
+        13.4375,
+        -2.40848,
+        3.94258
+      ],
+      "zAxis": [
+        0,
+        -0.89238094,
+        0.45128291
+      ],
+      "xAxis": [
+        0,
+        -0.45128291,
+        -0.89238094
+      ]
+    },
+    "Hex Spacer 15": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.5 in",
+        "color": "404040"
+      },
+      "at": [
+        12.34285,
+        -6.32968,
+        3.67999
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999736,
+        -0.81238787,
+        -0.30004764
+      ]
+    },
+    "Hex Spacer 16": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.0625 in",
+        "color": "404040"
+      },
+      "at": [
+        12.34285,
+        -6.30803,
+        3.62136
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999736,
+        -0.81238787,
+        -0.30004764
+      ]
+    },
+    "Tube Nut 2": {
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
+      "at": [
+        13.68805,
+        -12.28117,
+        5.09007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.451282908,
+        -0.892380937
+      ]
+    },
+    "Upper Right Bronze Bushing": {
+      "part": "bushings/bushing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "material": "BRONZE"
+      },
+      "at": [
+        0.74975,
+        -11.24442,
+        4.00579
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.05499672,
+        -0.99848654
+      ]
+    },
+    "Left 2in Flex Wheel 17": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -10.82813,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Standoff 11": {
+        "part": "spacers/spacer",
+        "choices": {
+            "vendor": "WCP",
+            "outside": "IN_0_375",
+            "length": "IN_1_25"
+        },
+        "at": [
+            2.499982,
+            -6.221898,
+            3.386668
+        ],
+        "zAxis": [
+            0,
+            0.346464556,
+            -0.938063064
+        ],
+        "xAxis": [
+            -0.999999399,
+            -0.001028582,
+            -0.000379897
+        ]
+    },
+    "Left 2in Flex Wheel 18": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -4.65155,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.837013113,
+        -0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 19": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -9.28125,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left 2in Flex Wheel 20": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "WCP",
+        "wheelType": "FLEX",
+        "bore": "HEX_1_2",
+        "size": "D2_W0_5",
+        "durometer": "A45"
+      },
+      "at": [
+        -12.375,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.837013113,
+        0.547182829
+      ]
+    },
+    "Left Center Gear Shaft": {
+      "step": "step/CenterCenteringWheelGearsAxle.step",
+      "color": "#232323",
+      "at": [
+        0,
+        8.55479,
+        -11.89025
+      ],
+      "zAxis": [
+        0,
+        0.45128291,
+        0.89238094
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Hex Spacer 17": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_16"
+      },
+      "at": [
+        12.34285,
+        -5.82081,
+        2.30221
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.49999733,
+        -0.81238789,
+        -0.30004764
+      ]
+    },
+    "Socket Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -13.9625,
+        -6.8639,
+        3.68256
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Socket Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -1.25,
+        -6.45702,
+        3.30249
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        -0.46907406,
+        -0.17324799
+      ]
+    },
+    "Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        0.7505,
+        -4.42731,
+        4.91563
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.79944065,
+        -0.56353676,
+        -0.20813688
+      ]
+    },
+    "Button Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        14.312,
+        -0.42336,
+        -0.836643
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998469688,
+        0.055301737
+      ]
+    },
+    "Socket Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        13.965,
+        -2.73834,
+        2.99855
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99846259,
+        0.05542982
+      ]
+    },
+    "Button Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        14.312,
+        0.4228,
+        0.836577
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998469688,
+        0.055301737
+      ]
+    },
+    "Socket Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -0.7525,
+        -6.39487,
+        3.8558
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        12.34301,
+        -6.67637,
+        4.61797
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.79944065,
+        -0.56353676,
+        -0.20813688
+      ]
+    },
+    "Socket Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0.7525,
+        -6.08435,
+        1.57192
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Socket Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -0.7525,
+        -5.61532,
+        1.74515
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Socket Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -2.5,
+        -6.30825,
+        3.62128
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86599196,
+        0.46908586,
+        0.17325234
+      ]
+    },
+    "Socket Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.965,
+        -7.88014,
+        -1.30848
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713558,
+        0.837044
+      ]
+    },
+    "Socket Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -0.7525,
+        -6.8639,
+        3.68256
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Jam Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        9.39026,
+        -5.69917,
+        1.97217
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        0.49992684,
+        0.81242606,
+        0.30006174
+      ]
+    },
+    "Socket Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0.7525,
+        -6.39487,
+        3.8558
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Button Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -14.312,
+        -0.423362,
+        -0.836608
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998462338,
+        0.055434277
+      ]
+    },
+    "Nut Strip": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -1.25,
+        -3.50468,
+        2.5247
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Jam Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        2.5,
+        -5.69917,
+        1.97217
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        0.49992684,
+        0.81242606,
+        0.30006174
+      ]
+    },
+    "Socket Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -0.7525,
+        -5.92583,
+        4.02903
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Shaft End Screw 3": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -14.0275,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.98451158,
+        0.17531955
+      ]
+    },
+    "Jam Nut 3": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        12.242,
+        -8.45708,
+        5.35214
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8369667,
+        0.54725382
+      ]
+    },
+    "Socket Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0.7525,
+        -5.92583,
+        4.02903
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Socket Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        0,
+        -5.01876,
+        4.09754
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86599196,
+        0.46908586,
+        0.17325234
+      ]
+    },
+    "Socket Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        13.965,
+        -8.0199,
+        6.6062
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99846231,
+        0.05543478
+      ]
+    },
+    "Socket Screw 15": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        13.965,
+        -2.07862,
+        4.88661
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99846259,
+        0.05542982
+      ]
+    },
+    "Socket Screw 16": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -0.7525,
+        -6.08435,
+        1.57192
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Socket Screw 17": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -1.25,
+        -6.0222,
+        2.12522
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        0.46907406,
+        0.17324799
+      ]
+    },
+    "Socket Screw 18": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -1.25,
+        -5.98798,
+        3.47573
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        -0.46907406,
+        -0.17324799
+      ]
+    },
+    "Socket Screw 19": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -0.7525,
+        -5.14629,
+        1.91839
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Socket Screw 20": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -13.9625,
+        -6.39487,
+        3.8558
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Jam Nut 4": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.617,
+        -0.93606,
+        -0.05191
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8369667,
+        0.54725382
+      ]
+    },
+    "Button Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        14.312,
+        -0.93634,
+        -0.051943
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998469688,
+        0.055301737
+      ]
+    },
+    "Socket Screw 21": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        1.25,
+        -6.0222,
+        2.12522
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        0.46907406,
+        0.17324799
+      ]
+    },
+    "Shaft End Screw 4": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        6.4375,
+        -6.67637,
+        4.61797
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.79944065,
+        -0.56353676,
+        -0.20813688
+      ]
+    },
+    "Socket Screw 22": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -9.39026,
+        -6.30825,
+        3.62128
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86599196,
+        0.46908586,
+        0.17325234
+      ]
+    },
+    "Jam Nut 5": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.617,
+        -0.51298,
+        0.7847
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8369667,
+        0.54725382
+      ]
+    },
+    "Socket Screw 23": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -13.9625,
+        -5.61532,
+        1.74515
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Button Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        14.312,
+        -0.51326,
+        0.784667
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998469688,
+        0.055301737
+      ]
+    },
+    "Nut Strip 2": {
+      "step": "step/Nut Strip (1-2- Square ,1-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "at": [
+        0.5,
+        -6.41523,
+        0.20259
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.84643511,
+        0.53249188
+    ],
+    "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+    }
+    },
+    "Socket Screw 24": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        13.9625,
+        -5.14629,
+        1.91839
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Shaft End Screw 5": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -6.4375,
+        -6.67637,
+        4.61797
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.79944065,
+        -0.56353676,
+        -0.20813688
+      ]
+    },
+    "Socket Screw 25": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        9.39026,
+        -6.30825,
+        3.62128
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86599196,
+        0.46908586,
+        0.17325234
+      ]
+    },
+    "Socket Screw 26": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        13.9625,
+        -5.92583,
+        4.02903
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Socket Screw 27": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -13.9625,
+        -5.14629,
+        1.91839
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Socket Screw 28": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0.7525,
+        -5.14629,
+        1.91839
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Socket Screw 29": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        13.965,
+        -6.72493,
+        5.45081
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99846231,
+        0.05543478
+      ]
+    },
+    "Socket Screw 30": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        1.25,
+        -6.45702,
+        3.30249
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        -0.46907406,
+        -0.17324799
+      ]
+    },
+    "Shaft End Screw 6": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -14.0275,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.98451158,
+        -0.17531955
+      ]
+    },
+    "Socket Screw 31": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -13.965,
+        -10.06293,
+        4.57651
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846287,
+        -0.05542471
+      ]
+    },
+    "Jam Nut 6": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.617,
+        -0.42308,
+        -0.83661
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8369667,
+        0.54725382
+      ]
+    },
+    "Socket Screw 32": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -11.69206,
+        -3.02668,
+        4.8333
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86600378,
+        0.46906667,
+        0.17324526
+      ]
+    },
+    "Socket Screw 33": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -12.85812,
+        -3.7773,
+        4.55606
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86600378,
+        0.46906667,
+        0.17324526
+      ]
+    },
+    "Socket Screw 34": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -12.05794,
+        -4.87115,
+        4.15206
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86600378,
+        0.46906667,
+        0.17324526
+      ]
+    },
+    "Socket Screw 35": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        13.9625,
+        -5.61532,
+        1.74515
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Socket Screw 36": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        13.9625,
+        -6.8639,
+        3.68256
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Jam Nut 7": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -2.5,
+        -5.69917,
+        1.97217
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        0.49992684,
+        0.81242606,
+        0.30006174
+      ]
+    },
+    "Socket Screw 37": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -1.25,
+        -5.55317,
+        2.29846
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        0.46907406,
+        0.17324799
+      ]
+    },
+    "Nut Strip 3": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -13.375,
+        -8.50551,
+        3.07625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93806306,
+        -0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Socket Screw 38": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        1.25,
+        -5.55317,
+        2.29846
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        0.46907406,
+        0.17324799
+      ]
+    },
+    "Shaft End Screw 7": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        13.9725,
+        -11.24479,
+        4.00567
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.44229962,
+        -0.89686735
+      ]
+    },
+    "Jam Nut 8": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        12.242,
+        -8.0199,
+        6.6062
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8369667,
+        0.54725382
+      ]
+    },
+    "Socket Screw 39": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        13.9625,
+        -6.39487,
+        3.8558
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Socket Screw 40": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        13.9625,
+        -6.08435,
+        1.57192
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713929,
+        0.83704157
+      ]
+    },
+    "Socket Screw 41": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -13.9625,
+        -5.92583,
+        4.02903
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Jam Nut 9": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        13.617,
+        0.42308,
+        0.83661
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8369667,
+        0.54725382
+      ]
+    },
+    "Jam Nut 10": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.617,
+        -0.51298,
+        0.7847
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.05528366,
+        -0.99847069
+      ]
+    },
+    "Socket Screw 42": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        2.5,
+        -6.30825,
+        3.62128
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86599196,
+        0.46908586,
+        0.17325234
+      ]
+    },
+    "Socket Screw 43": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -13.965,
+        -12.28117,
+        5.09007
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846287,
+        -0.05542471
+      ]
+    },
+    "Nut Strip 4": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        13.375,
+        -3.50468,
+        2.5247
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Socket Screw 44": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -10.89188,
+        -4.12052,
+        4.4293
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.86600378,
+        0.46906667,
+        0.17324526
+      ]
+    },
+    "Nut Strip 5": {
+      "step": "step/Nut Strip (1-2- Square ,1-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "at": [
+        0.5,
+        -9.4408,
+        5.01181
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.84643511,
+        0.53249188
+    ],
+    "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\"  , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+    }
+    },
+    "Jam Nut 11": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        12.242,
+        -6.72493,
+        5.45081
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8369667,
+        0.54725382
+      ]
+    },
+    "Button Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -14.312,
+        -0.936342,
+        -0.051908
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998462338,
+        0.055434277
+      ]
+    },
+    "Jam Nut 12": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.617,
+        -0.42308,
+        -0.83661
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.05528366,
+        -0.99847069
+      ]
+    },
+    "Button Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -14.312,
+        0.422798,
+        0.836612
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998462338,
+        0.055434277
+      ]
+    },
+    "Jam Nut 13": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.617,
+        0.42308,
+        0.83661
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.05528366,
+        -0.99847069
+      ]
+    },
+    "Nut Strip 6": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -1.25,
+        -4.28422,
+        4.63534
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Socket Screw 45": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -13.965,
+        -7.88014,
+        -1.30848
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846287,
+        -0.05542471
+      ]
+    },
+    "Nut Strip 7": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        1.25,
+        -4.28422,
+        4.63534
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Jam Nut 14": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -9.39026,
+        -5.69917,
+        1.97217
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        0.49992684,
+        0.81242606,
+        0.30006174
+      ]
+    },
+    "Socket Screw 46": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0.7525,
+        -5.61532,
+        1.74515
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Socket Screw 47": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        13.965,
+        -1.46445,
+        3.61272
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99846259,
+        0.05542982
+      ]
+    },
+    "Shaft End Screw 8": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -0.7505,
+        -4.42731,
+        4.91563
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.79944065,
+        -0.56353676,
+        -0.20813688
+      ]
+    },
+    "Socket Screw 48": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -13.9625,
+        -6.08435,
+        1.57192
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Nut Strip 8": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        -13.375,
+        -7.72596,
+        0.96561
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.93806306,
+        -0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Nut Strip 9": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        13.375,
+        -4.28422,
+        4.63534
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Shaft End Screw 9": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        -12.34301,
+        -6.67637,
+        4.61797
+      ],
+      "zAxis": [
+        0,
+        -0.34646456,
+        0.93806306
+      ],
+      "xAxis": [
+        0.79944065,
+        -0.56353676,
+        -0.20813688
+      ]
+    },
+    "Nut Strip 10": {
+      "step": "step/Aluminum Nutstrip, #10-32, .500- Spacing (WCP-0336) 2.step",
+      "color": "#4d4d4d",
+      "at": [
+        1.25,
+        -3.50468,
+        2.5247
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.93806306,
+        0.34646456
+    ],
+    "buy": {
+        "name": "Aluminum Nutstrip, #10-32, .500\" Spacing",
+        "vendor": "West Coast Products",
+        "partNumber": "WCP-0336"
+    }
+    },
+    "Button Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_875"
+      },
+      "at": [
+        -14.312,
+        -0.513262,
+        0.784702
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.998462338,
+        0.055434277
+      ]
+    },
+    "Socket Screw 49": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        0.7525,
+        -6.8639,
+        3.68256
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.99846312,
+        -0.05542028
+      ]
+    },
+    "Socket Screw 50": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.965,
+        -10.06293,
+        4.57651
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713558,
+        0.837044
+      ]
+    },
+    "Socket Screw 51": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_875"
+      },
+      "at": [
+        1.25,
+        -5.98798,
+        3.47573
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        -0.86599923,
+        -0.46907406,
+        -0.17324799
+      ]
+    },
+    "Jam Nut 15": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -13.617,
+        -0.93606,
+        -0.05191
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.05528366,
+        -0.99847069
+      ]
+    },
+    "Jam Nut 16": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        0,
+        -4.40968,
+        2.44843
+      ],
+      "zAxis": [
+        0,
+        0.34646456,
+        -0.93806306
+      ],
+      "xAxis": [
+        0.49992684,
+        0.81242606,
+        0.30006174
+      ]
+    },
+    "Shaft End Screw 10": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V1"
+      },
+      "at": [
+        13.9725,
+        -9.17491,
+        -1.52347
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.44229962,
+        0.89686735
+      ]
+    },
+    "Socket Screw 52": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.965,
+        -12.28117,
+        5.09007
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.54713558,
+        0.837044
+      ]
+    },
+    "Socket Screw 53": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        13.965,
+        -8.45708,
+        5.35214
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.99846231,
+        0.05543478
+      ]
+    }
+  },
+  "folders": {
+    "Upper Roller Shaft": [
+      "2in Flex Wheel 4",
+      "Hex Insert 6",
+      "Left 2in Flex Wheel",
+      "Left 2in Flex Wheel 11",
+      "Left 2in Flex Wheel 14",
+      "Left 2in Flex Wheel 16",
+      "Left 2in Flex Wheel 18",
+      "Left 2in Flex Wheel 3",
+      "Left 2in Flex Wheel 7",
+      "Left 2in Flex Wheel 9",
+      "Right 20t Roller Pulley 2",
+      "Right 2in Flex Wheel",
+      "Right 2in Flex Wheel 10",
+      "Right 2in Flex Wheel 13",
+      "Right 2in Flex Wheel 14",
+      "Right 2in Flex Wheel 17",
+      "Right 2in Flex Wheel 2",
+      "Right 2in Flex Wheel 5",
+      "Right 2in Flex Wheel 8",
+      "Shaft Bearing 18",
+      "Shaft Bearing 20",
+      "Shaft End Screw 3",
+      "Shaft End Screw 7",
+      "Upper Left Bearing Retainer",
+      "Upper Left Bronze Bushing",
+      "Upper Right Bearing Retainer",
+      "Upper Right Bronze Bushing",
+      "Upper Roller Shaft"
+    ],
+    "Lower Roller Shaft": [
+      "2in Flex Wheel 3",
+      "Left 2in Flex Wheel 10",
+      "Left 2in Flex Wheel 13",
+      "Left 2in Flex Wheel 17",
+      "Left 2in Flex Wheel 19",
+      "Left 2in Flex Wheel 20",
+      "Left 2in Flex Wheel 5",
+      "Left 2in Flex Wheel 6",
+      "Left 2in Flex Wheel 8",
+      "Lower Left Bearing Retainer",
+      "Lower Left Bronze Bushing",
+      "Lower Right Bearing Retainer",
+      "Lower Right Bronze Bushing",
+      "Lower Roller Shaft",
+      "Right 2in Flex Wheel 11",
+      "Right 2in Flex Wheel 12",
+      "Right 2in Flex Wheel 15",
+      "Right 2in Flex Wheel 18",
+      "Right 2in Flex Wheel 19",
+      "Right 2in Flex Wheel 3",
+      "Right 2in Flex Wheel 4",
+      "Right 2in Flex Wheel 7",
+      "Shaft Bearing 14",
+      "Shaft Bearing 8",
+      "Shaft End Screw 10",
+      "Shaft End Screw 6"
+    ],
+    "Upper Center Wheel Shaft": [
+      "Hex Insert 3",
+      "Hex Insert 8",
+      "Hex Spacer 2",
+      "Hex Spacer 6",
+      "Right 20t Roller Pulley",
+      "Right 20t Roller Pulley 4",
+      "Shaft Bearing 16",
+      "Shaft Bearing 9",
+      "Upper Center Wheel Shaft"
+    ],
+    "Lower Center Wheel Shaft": [
+      "2in Flex Wheel",
+      "2in Flex Wheel 2",
+      "Lower Center Wheel Shaft",
+      "Shaft Bearing 13",
+      "Shaft Bearing 7",
+      "Tape"
+    ],
+    "Left Center Gear Shaft": [
+      "Hex Spacer 11",
+      "Hex Spacer 12",
+      "Hex Spacer 3",
+      "Left 20t Roller Pulley 4",
+      "Left 30t Gear",
+      "Left Center Gear Shaft",
+      "Shaft Bearing 10",
+      "Shaft Bearing 12",
+      "Shaft End Screw 8"
+    ],
+    "Right Center Gear Shaft": [
+      "Hex Spacer 13",
+      "Hex Spacer 14",
+      "Hex Spacer 8",
+      "Right 20t Roller Pulley 3",
+      "Right 30t Gear",
+      "Right Center Gear Shaft",
+      "Shaft Bearing 11",
+      "Shaft Bearing 22",
+      "Shaft End Screw"
+    ],
+    "Left Centering Wheel Shaft": [
+      "Hex Insert 5",
+      "Hex Insert 7",
+      "Hex Spacer 4",
+      "Hex Spacer 5",
+      "Left 20t Roller Pulley",
+      "Left 20t Roller Pulley 5",
+      "Left 2in Flex Wheel 15",
+      "Left 2in Flex Wheel 4",
+      "Left Centering Wheel Shaft",
+      "Shaft Bearing 23",
+      "Shaft Bearing 4",
+      "Shaft End Screw 9"
+    ],
+    "Left Centering Wheel Shaft 2": [
+      "Hex Insert 2",
+      "Hex Spacer",
+      "Hex Spacer 10",
+      "Left 20t Roller Pulley 2",
+      "Left 20t Roller Pulley 3",
+      "Left 2in Flex Wheel 12",
+      "Left 2in Flex Wheel 2",
+      "Left Centering Wheel Shaft 2",
+      "Shaft Bearing 17",
+      "Shaft Bearing 24",
+      "Shaft End Screw 5"
+    ],
+    "Right Centering Wheel Shaft": [
+      "Hex Insert",
+      "Hex Spacer 7",
+      "Hex Spacer 9",
+      "Right 20t Roller Pulley 5",
+      "Right 20t Roller Pulley 6",
+      "Right 2in Flex Wheel 16",
+      "Right 2in Flex Wheel 9",
+      "Right Centering Wheel Shaft",
+      "Shaft Bearing 19",
+      "Shaft Bearing 3",
+      "Shaft End Screw 4"
+    ],
+    "Right Centering Wheel Shaft 2": [
+      "Hex Insert 4",
+      "Hex Spacer 15",
+      "Hex Spacer 16",
+      "Hex Spacer 17",
+      "Right 20t Roller Pulley 7",
+      "Right 2in Flex Wheel 20",
+      "Right 2in Flex Wheel 6",
+      "Right Centering Wheel Shaft 2",
+      "Shaft Bearing",
+      "Shaft Bearing 21",
+      "Shaft End Screw 2"
+    ],
+    "Pivot": [
+      "Left 32t Sprocket",
+      "Right 32t Sprocket",
+      "Sprocket Spacer",
+      "Sprocket Spacer 2"
+    ],
+    "Roller Drive": [
+      "61t Belt",
+      "75t Belt",
+      "Left Motor",
+      "Pulley Plate",
+      "Spline Insert",
+      "Spline Insert 2"
+    ],
+    "Centering Drive": [
+      "45t Belt",
+      "Left 80t Belt",
+      "Left 82t Belt",
+      "Right 80t Belt",
+      "Right 82t Belt",
+      "Right Motor"
+    ],
+    "Sensor": [
+      "Lower Break Beam Sensor",
+      "Upper Break Beam Sensor"
+    ],
+    "Side Plates": [
+      "Left Side Plate",
+      "Left Side Plate Reinforcement",
+      "Right Side Plate",
+      "Right Side Plate Reinforcement"
+    ],
+    "Cross Plates": [
+      "Breaker Bar",
+      "Cross Standoff",
+      "Cross Standoff 2",
+      "Left Lower Center Plate",
+      "Left Upper Center Plate",
+      "Lower Cross Plate",
+      "Nut Strip",
+      "Nut Strip 10",
+      "Nut Strip 2",
+      "Nut Strip 3",
+      "Nut Strip 4",
+      "Nut Strip 5",
+      "Nut Strip 6",
+      "Nut Strip 7",
+      "Nut Strip 8",
+      "Nut Strip 9",
+      "Right Lower Center Plate",
+      "Right Upper Center Plate",
+      "Standoff",
+      "Standoff 10",
+      "Standoff 11",
+      "Standoff 2",
+      "Standoff 3",
+      "Standoff 4",
+      "Standoff 5",
+      "Standoff 6",
+      "Standoff 7",
+      "Standoff 8",
+      "Standoff 9",
+      "Tube Nut",
+      "Tube Nut 2",
+      "Upper Cross Plate"
+    ],
+    "Rollers": [
+      "Left Tape",
+      "Left Tape 2",
+      "Right Tape",
+      "Right Tape 2"
+    ],
+    "Hardware": [
+      "Button Screw",
+      "Button Screw 2",
+      "Button Screw 3",
+      "Button Screw 4",
+      "Button Screw 5",
+      "Button Screw 6",
+      "Button Screw 7",
+      "Button Screw 8",
+      "Jam Nut",
+      "Jam Nut 10",
+      "Jam Nut 11",
+      "Jam Nut 12",
+      "Jam Nut 13",
+      "Jam Nut 14",
+      "Jam Nut 15",
+      "Jam Nut 16",
+      "Jam Nut 2",
+      "Jam Nut 3",
+      "Jam Nut 4",
+      "Jam Nut 5",
+      "Jam Nut 6",
+      "Jam Nut 7",
+      "Jam Nut 8",
+      "Jam Nut 9",
+      "Left 18t Roller Pulley",
+      "Right 18t Roller Pulley",
+      "Shaft Bearing 15",
+      "Shaft Bearing 2",
+      "Shaft Bearing 5",
+      "Shaft Bearing 6",
+      "Socket Screw",
+      "Socket Screw 10",
+      "Socket Screw 11",
+      "Socket Screw 12",
+      "Socket Screw 13",
+      "Socket Screw 14",
+      "Socket Screw 15",
+      "Socket Screw 16",
+      "Socket Screw 17",
+      "Socket Screw 18",
+      "Socket Screw 19",
+      "Socket Screw 2",
+      "Socket Screw 20",
+      "Socket Screw 21",
+      "Socket Screw 22",
+      "Socket Screw 23",
+      "Socket Screw 24",
+      "Socket Screw 25",
+      "Socket Screw 26",
+      "Socket Screw 27",
+      "Socket Screw 28",
+      "Socket Screw 29",
+      "Socket Screw 3",
+      "Socket Screw 30",
+      "Socket Screw 31",
+      "Socket Screw 32",
+      "Socket Screw 33",
+      "Socket Screw 34",
+      "Socket Screw 35",
+      "Socket Screw 36",
+      "Socket Screw 37",
+      "Socket Screw 38",
+      "Socket Screw 39",
+      "Socket Screw 4",
+      "Socket Screw 40",
+      "Socket Screw 41",
+      "Socket Screw 42",
+      "Socket Screw 43",
+      "Socket Screw 44",
+      "Socket Screw 45",
+      "Socket Screw 46",
+      "Socket Screw 47",
+      "Socket Screw 48",
+      "Socket Screw 49",
+      "Socket Screw 5",
+      "Socket Screw 50",
+      "Socket Screw 51",
+      "Socket Screw 52",
+      "Socket Screw 53",
+      "Socket Screw 6",
+      "Socket Screw 7",
+      "Socket Screw 8",
+      "Socket Screw 9"
+    ]
+  }
+}

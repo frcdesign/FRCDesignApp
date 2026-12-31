@@ -20,12 +20,16 @@ const SAME_SIZE = 1;
 const SAME_SURFACE = 0.6;
 const SAME_VOLUME = 0.45;
 /** The same for a model that's only the part's outline, or one of a slightly older version. */
-const LOOSE_SIZE = 6;
-const LOOSE_SHARE = 0.14;
-const LOOSE_SURFACE = 3;
+export const OUTLINE: Loose = {
+    size: 6,
+    share: 0.14,
+    surface: 3,
+    // An outline leaves out much of what's between a device's parts
+    most: 0.4
+};
+/** The same for another version of a device, which only its name says is one. */
+export const VERSION: Loose = { size: 16, share: 0.32, surface: 6, most: 0.4 };
 const LOOSE_FAR = 8;
-/** An outline leaves out much of what's between a device's parts. */
-const LOOSE_MOST = 0.4;
 const FIELD_CELLS = 100;
 /** Near enough that no other way it could turn is worth trying. */
 const CLOSE = 0.15;
@@ -39,6 +43,15 @@ const DIRECTIONS = 40;
 const SIDES = 3;
 const TURNS = 12;
 const SAME_WAY = Math.cos((2 * Math.PI) / 180);
+
+export interface Loose {
+    /** How much longer one can be, at most, and of its length. */
+    size: number;
+    share: number;
+    /** How far a point on one can be from the other, and how many have to be. */
+    surface: number;
+    most: number;
+}
 
 export interface Fit {
     /** From the first's axes to the second's. */
@@ -57,17 +70,17 @@ export class Fitter {
 
     constructor(
         private readonly target: Geometry,
-        private readonly isLoose = false
+        private readonly loose?: Loose
     ) {
         this.ways = waysOf(target);
-        this.surface = isLoose ? new Field(target) : new Surface(target);
+        this.surface = loose ? new Field(target, loose) : new Surface(target);
         this.volume = volumeOf(target);
     }
 
     fit(model: Geometry): Fit | undefined {
         const own = volumeOf(model);
         const volume = Math.abs(own - this.volume) / Math.max(own, this.volume);
-        if (volume > SAME_VOLUME && !this.isLoose) return undefined;
+        if (volume > SAME_VOLUME && !this.loose) return undefined;
         const ways = waysOf(model);
         const [z] = ways;
         if (!z) return undefined;
@@ -112,7 +125,7 @@ export class Fitter {
 
     /** Which point of each goes together: their middles, or loosely the middles of any two sides. */
     private meetings(there: Extents, here: Extents): [Vec3, Vec3][] {
-        if (!this.isLoose) return [[middleOf(there), middleOf(here)]];
+        if (!this.loose) return [[middleOf(there), middleOf(here)]];
         let found: [number[], number[]][] = [[[], []]];
         for (const axis of [0, 1, 2]) {
             const [a, b] = [there[axis], here[axis]];
@@ -128,10 +141,10 @@ export class Fitter {
     }
 
     private isNear(a: number, b: number): boolean {
-        const limit = this.isLoose
+        const limit = this.loose
             ? Math.max(
                   SAME_SIZE,
-                  Math.min(LOOSE_SIZE, LOOSE_SHARE * Math.max(a, b))
+                  Math.min(this.loose.size, this.loose.share * Math.max(a, b))
               )
             : SAME_SIZE;
         return Math.abs(a - b) < limit;
@@ -387,7 +400,10 @@ class Field {
     private readonly size: Vec3;
     private readonly off: Float32Array;
 
-    constructor({ mesh: { triangles }, bounds: [low, high] }: Geometry) {
+    constructor(
+        { mesh: { triangles }, bounds: [low, high] }: Geometry,
+        private readonly loose: Loose
+    ) {
         const span = sub(high, low);
         this.cell = Math.max(0.5, Math.max(...span) / FIELD_CELLS);
         this.low = low.map((each) => each - LOOSE_FAR) as Vec3;
@@ -428,8 +444,8 @@ class Field {
                 const index = this.indexOf(pointFrom(at, point));
                 return index === undefined ? LOOSE_FAR : this.off[index];
             }),
-            LOOSE_SURFACE,
-            LOOSE_MOST
+            this.loose.surface,
+            this.loose.most
         );
     }
 

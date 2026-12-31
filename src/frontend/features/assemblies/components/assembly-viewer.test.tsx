@@ -202,6 +202,30 @@ it("lists what's a matter of judgment apart, with more about it", () => {
     expect(screen.getByText("0.25 in aluminum plate")).toBeDefined();
 });
 
+it("quotes the article a finding is about, and links to the rest of it", () => {
+    show([
+        {
+            check: "thin-jackshaft",
+            severity: "consideration",
+            parts: ["Plate"],
+            message: "Plate could twist.",
+            guide: "arm-drives",
+            article: "arm-pivot#across"
+        }
+    ]);
+    fireEvent.click(screen.getByText("Guidance"));
+    fireEvent.click(screen.getByText("Plate could twist."));
+    screen.getByText(/A shaft winds up like a spring/);
+    expect(
+        screen
+            .getByText("Driving an arm: Getting the load across")
+            .closest("a")!
+            .getAttribute("href")
+    ).toBe("/aster/articles/arm-pivot#across");
+    // It takes their place
+    expect(screen.queryByText(/Methods on/)).toBeNull();
+});
+
 it("says why a team has a check of its own, and why it turned one of ours off", () => {
     const check = "team/no-small-screws";
     const finding: Finding = {
@@ -767,6 +791,8 @@ it("tags an edge, a hole or a face, and finds each again once the part changes",
     // All of the top, and none of the side past its edge
     expect(face.triangles).toHaveLength(18);
     expect(findTagged(face.tag, after)?.triangles).toHaveLength(18);
+    // A detailed part's face takes too long to work out at every click
+    expect(tagged([0.05, 0.02, 0.003]).triangles).toBe(face.triangles);
     expect(findTagged(hole, { triangles: after.triangles, edges: [] })).toBe(
         undefined
     );

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "Bumpers",
+  "units": "in",
+  "kind": "bumpers",
+  "parts": {
+    "Bumper": {
+      "step": "step/BumperFoam.step",
+      "color": "#3b61b4"
+    }
+  }
+}

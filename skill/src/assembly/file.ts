@@ -739,21 +739,23 @@ const plainRun = z.strictObject({
     ...rate,
     /** The parts it's clamped, tied or hooked to. */
     fixedTo: z.array(z.string()).optional(),
+    /** Where a chain is pinned to each side of what's in line with it, such as a clamp a team made: pairs of connectors. */
+    breaks: z.array(z.tuple([z.string(), z.string()])).optional(),
     /** How wide a cable or elastic is. */
     diameter: positive.optional(),
     /**
-     * From a cable's pulleys' axes to its middle, or a list with each one's: 0 for a point that its end starts at. Without,
-     * they're cylinders it lies on.
+     * From the axes of what a cable or a belt with ends goes around to its middle, or a list with each one's: 0 for a point
+     * that its end starts at. Without, a cable's are cylinders it lies on.
      */
     radius: z
         .union([positive, z.array(z.number().nonnegative()).min(2)])
         .optional(),
     /**
-     * A cable that goes from the first of what it's around to the last, winding once around each of those two, rather than
-     * in a loop.
+     * A cable or belt that goes from the first of what it's around to the last, winding once around each of those two,
+     * rather than in a loop.
      */
     ends: z.literal(true).optional(),
-    /** Which way a cable with ends goes around each, seen from its Z. */
+    /** Which way one with ends goes around each, seen from its Z. */
     ways: z
         .array(z.enum(["shortest", "clockwise", "counterclockwise"]))
         .min(2)
@@ -805,8 +807,13 @@ const energyChain = z
         /** The connector each end is on, as `Part.connector`. It leaves both along the connector's Z. */
         from: z.string(),
         to: z.string(),
-        /** A connector in the middle of a round it goes back over on its way to `to`, which it then comes to from behind. */
-        over: z.string().optional(),
+        /**
+         * A connector in the middle of a round it goes back over on its way to `to`, which it then comes to from behind. Two
+         * for a guide with two round corners, which it goes straight between.
+         */
+        over: z
+            .union([z.string(), z.tuple([z.string(), z.string()])])
+            .optional(),
         links: z.int().min(4),
         /** One that's sold, whose sizes, weight and page are known. */
         partNumber: z.string().optional(),
