@@ -129,18 +129,14 @@
       "color": "#eaeaea"
     },
     "Signal Light": {
-      "part": "electronics/signalLight",
-      "choices": {},
+      "step": "step/Robot Signal Light.step",
+      "color": "#e8871e",
       "at": [
-        -8,
-        7.4259,
-        23.15
+        0,
+        0.0355,
+        -0.0935
       ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ]
+      "electrical": "signal-light"
     },
     "Right Front A Frame Gusset": {
       "step": "step/FrontLeftAGusset.step",
@@ -4369,7 +4365,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         -5.75,
@@ -4929,6 +4925,28 @@
         "beltWidth": 0.5906
       }
     },
+    "Right Pulley Hex Insert": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        0.9005,
+        1.37696,
+        1.787
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
     "Rivet 37": {
       "part": "fasteners/rivet",
       "choices": {
@@ -5128,6 +5146,28 @@
         "belt": "5mm HTD",
         "beltWidth": 0.5906
       }
+    },
+    "Left Pulley Hex Insert": {
+      "part": "shaftHardware/printInsert",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "bore": "HEX_1_2"
+      },
+      "at": [
+        -0.9005,
+        1.37696,
+        1.787
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
     },
     "Nylock Nut 3": {
       "part": "fasteners/nut",
@@ -5457,7 +5497,7 @@
       "part": "elevatorBlocks/elevatorBlock",
       "choices": {
         "vendor": "SDS",
-        "spacerLength": "LONG"
+        "spacerLength": "SHORT"
       },
       "at": [
         5.75,
@@ -5597,6 +5637,7 @@
   },
   "folders": {
     "Left Gearbox Shaft": [
+      "Left Pulley Hex Insert",
       "Hex Spacer 2",
       "Hex Spacer 3",
       "Left 24t Belt Pulley",
@@ -5606,6 +5647,7 @@
       "Shaft Bearing 4"
     ],
     "Right Gearbox Shaft": [
+      "Right Pulley Hex Insert",
       "Hex Spacer",
       "Hex Spacer 4",
       "Right 24t Belt Pulley",
