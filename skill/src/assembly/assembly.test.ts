@@ -1,4 +1,10 @@
-import { type ArticleId, ARTICLES, articleFor, excerptOf } from "./articles.ts";
+import {
+    type ArticleId,
+    ARTICLES,
+    articleFor,
+    excerptOf,
+    LESSON_ID
+} from "./articles.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
 import { readArticle } from "./read-article.ts";
@@ -283,7 +289,9 @@ it("has what each article points to, and an article for each check that names on
                           ROOT,
                           "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
                       )
-                    : join(ROBOTS, id);
+                    : id === LESSON_ID
+                      ? join(ROOT, "articles/models", id)
+                      : join(ROBOTS, id);
             // A robot's own article can show all of it. Any other picks something out
             if (!parts.length && !view && topic !== id) return [id];
             return parts.filter((part) => !partIn(folder, file!, part));

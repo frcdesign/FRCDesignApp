@@ -20,6 +20,12 @@ export async function getExamples(c: AppContext): Promise<DesignExample[]> {
     return (await readJsonAsset<DesignExample[]>(c, EXAMPLES_PATH)) ?? [];
 }
 
+export async function listExamples(c: AppContext): Promise<DesignSummary[]> {
+    return (await getExamples(c))
+        .filter(({ isLesson }) => !isLesson)
+        .map(toExampleSummary);
+}
+
 async function getExample(
     c: AppContext,
     id: string
