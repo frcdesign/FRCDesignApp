@@ -8,7 +8,7 @@ import {
 import { TOPIC_IDS } from "./topics.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
-import { readArticle } from "./read-article.ts";
+import { examplesOf, heldIn, readArticle } from "./read-article.ts";
 import { Mechanism } from "./motion.ts";
 import {
     existsSync,
@@ -322,17 +322,17 @@ it("has what each article points to, and an article for each check that names on
         const { sections } = article;
         const ids = sections.map(({ id }) => id);
         expect(new Set(ids).size).toBe(ids.length);
-        const examples = sections.flatMap(({ examples = [] }) => examples);
+        const examples = sections.flatMap(examplesOf);
         expect(articleSchema.safeParse(article).error).toBeUndefined();
         const shown = examples.flatMap((example) => {
             const drawn = example.model;
             if (!drawn) return [];
-            const { around = [], faint = [], held } = example;
+            const { around = [], faint = [] } = example;
             const { moves = ALL_MOVES } = example;
             const rest = [
                 ...around,
                 ...faint,
-                ...(held?.parts ?? []),
+                ...heldIn(example).flatMap(({ parts }) => parts),
                 ...(moves === ALL_MOVES ? [] : [moves])
             ];
             return [

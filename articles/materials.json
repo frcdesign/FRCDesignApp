@@ -1,7 +1,7 @@
 {
     "version": 2,
     "title": "Choosing a material",
-    "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether it has to be stiff, survive hits or be light, and it can rarely be all three.",
+    "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether the part has to be stiff, survive hits or be light, and one part can rarely be all three.",
     "sections": [
         {
             "id": "needs",
@@ -13,22 +13,22 @@
                 {
                     "title": "Aluminum plate",
                     "goodFor": "Anything that has to stay in line: gearboxes, pivots, gussets",
-                    "costs": "It stays bent when it's hit hard"
+                    "costs": "Stays bent after a hard hit"
                 },
                 {
                     "title": "Polycarbonate",
                     "goodFor": "What gets hit, and covers that you need to see through",
-                    "costs": "It bends about 30 times as easily as aluminum of the same thickness"
+                    "costs": "Bends about 30 times as easily as aluminum of the same thickness"
                 },
                 {
                     "title": "SRPP",
                     "goodFor": "What gets hit, but lighter and stiffer than polycarbonate",
-                    "costs": "About three times the price, and it's harder to cut cleanly"
+                    "costs": "About three times the price, and harder to cut cleanly"
                 },
                 {
                     "title": "3D printed plastic",
                     "goodFor": "Odd shapes with light loads",
-                    "costs": "It splits along its layers"
+                    "costs": "Splits along the layers"
                 },
                 {
                     "title": "Steel",
@@ -37,8 +37,8 @@
                 },
                 {
                     "title": "Wood",
-                    "goodFor": "Trying ideas out. It's cheap and quick",
-                    "costs": "It splits, so it hardly ever belongs on the finished robot"
+                    "goodFor": "Trying ideas out. Cheap and quick",
+                    "costs": "Splits, so hardly ever belongs on the finished robot"
                 }
             ]
         },
@@ -49,7 +49,7 @@
                 "How far a plate bends depends most on its thickness: twice as thick bends an eighth as much. So a better shape is often lighter than a better material."
             ],
             "points": [
-                "Use tube rather than plate for anything long. It has most of its material on the outside, where it does the most.",
+                "Use tube rather than plate for anything long. A tube has most of the material on the outside, where material does the most.",
                 "Two thin plates held well apart by standoffs are harder to tip and twist than one thick one.",
                 "1/8 in aluminum weighs about the same as 1/4 in polycarbonate, and bends less than a third as much. The polycarbonate survives the hits.",
                 "Make the span shorter before you make the part thicker."
@@ -57,7 +57,7 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: three rods to get it right",
-                    "text": "One rod across the front of their intake takes the hit when it runs into a wall. A 1/4 in bolt bent, then a 3/8 in steel rod did too. A 1/2 in one lasted. By our numbers, that's about three times as stiff as the 3/8 in.",
+                    "text": "One rod across the front of their intake takes the hit when the intake runs into a wall. A 1/4 in bolt bent, then a 3/8 in steel rod did too. A 1/2 in one lasted. By our numbers, that's about three times as stiff as the 3/8 in.",
                     "links": [
                         {
                             "title": "2910's answers in their release thread",
@@ -71,23 +71,23 @@
             "id": "aluminum",
             "title": "Aluminum",
             "text": [
-                "6061 is the usual choice: it's strong, cheap and easy to cut. 7075 is nearly twice as strong but no stiffer, so it helps a part that would stay bent, not one that flexes too much."
+                "6061 is the usual choice: strong, cheap and easy to cut. 7075 is nearly twice as strong but no stiffer, so 7075 helps a part that would stay bent, not one that flexes too much."
             ],
             "ways": [
                 {
                     "title": "1/16 to 3/32 in",
                     "goodFor": "Gussets, belly pans and covers",
-                    "costs": "It dents, and holds no thread"
+                    "costs": "Dents, and holds no thread"
                 },
                 {
                     "title": "1/8 in",
                     "goodFor": "Most plates, and the tubes of the drivetrain's frame",
-                    "costs": "It's thin for a gearbox that carries a lot"
+                    "costs": "Thin for a gearbox that carries a lot"
                 },
                 {
                     "title": "1/4 in",
                     "goodFor": "Gearboxes, pivots, and plates that hold bearings",
-                    "costs": "Twice the weight of 1/8 in, until you cut pockets in it"
+                    "costs": "Twice the weight of 1/8 in, until you cut pockets"
                 }
             ],
             "points": [
@@ -95,8 +95,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: 7075 where it gets hit",
-                    "text": "They used it for many parts, among them the climber's and intake's plates and the belly pan.",
+                    "title": "FRC 2910, 2025: 7075 for parts that get hit",
+                    "text": "They used 7075 for many parts, among them the climber's and intake's plates and the belly pan.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Climber.assembly.json",
@@ -123,28 +123,28 @@
             ],
             "points": [
                 "1/4 in is usual for an intake's plates, and 1/16 to 1/8 in for covers and floors.",
-                "Keep threadlocker away from polycarbonate. It cracks. Vibra-Tite VC-3 is safe, and so are lock nuts.",
-                "Don't use acrylic. It looks the same and shatters into sharp pieces.",
+                "Keep threadlocker away from polycarbonate. Threadlocker cracks polycarbonate. Vibra-Tite VC-3 is safe, and so are lock nuts.",
+                "Don't use acrylic. Acrylic looks the same and shatters into sharp pieces.",
                 "Put a wide washer under each screw's head, and don't put holes close to an edge.",
                 "Leave plastic plates whole. Pockets save little, and make them bend far more.",
-                "Add a small aluminum plate only where it has to stay in line, such as around a bearing."
+                "Add a small aluminum plate only where the plate has to stay in line, such as around a bearing."
             ]
         },
         {
             "id": "weight",
             "title": "Where weight belongs",
             "text": [
-                "Weight costs the most far out and high up, and the least down in the frame. Spend it low, and save it at the end of an arm."
+                "Weight costs the most far out and high up, and the least down in the frame. Spend weight low, and save it at the end of an arm."
             ],
             "points": [
-                "Lighten what moves first. It's lifted and stopped hundreds of times a match.",
+                "Lighten what moves first. That gets lifted and stopped hundreds of times a match.",
                 "Before cutting pockets, ask whether the part could be smaller. That saves more, and cuts faster.",
-                "If there's weight left at the end, put it low, and where it balances the robot."
+                "If there's weight left over, put it low, and where it balances the robot."
             ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: a rail made of brass",
-                    "text": "The front rail of the drivetrain is solid brass, about 10 lb, to balance the arm. It's far heavier than tube, and that's the point.",
+                    "text": "The front rail of the drivetrain is solid brass, about 10 lb, to balance the arm. The brass is far heavier than tube, and that's the point.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",

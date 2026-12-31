@@ -1,44 +1,44 @@
 {
     "version": 2,
     "title": "Designing parts you can make",
-    "intro": "A part isn't finished when it looks right in CAD. Someone has to make it, often late and in a hurry, so the best design is one your team can make well with the tools it has.",
+    "intro": "A part isn't finished when the CAD looks right. Someone has to make the part, often late and in a hurry, so the best design is one your team can make well with the tools you have.",
     "sections": [
         {
             "id": "tools",
             "title": "Start from your tools",
             "text": [
-                "Before you draw a part, know how it'll be made. Ask whoever will make it, and look at what they can do quickly rather than what they can do at all."
+                "Before you draw a part, know how you'll make it. Ask whoever will make the part, and look at what they can do quickly rather than what they can do at all."
             ],
             "ways": [
                 {
-                    "title": "Buy it",
+                    "title": "Buy the part",
                     "goodFor": "Gears, hubs, bearings, plugs and brackets that somebody already sells",
                     "costs": "Money, shipping, and only their sizes"
                 },
                 {
-                    "title": "Saw and drill it",
-                    "goodFor": "Tube, standoffs and simple brackets. Any team can do it",
-                    "costs": "It's only as accurate as your marking. Prepunched tube and printed drill guides help a lot"
+                    "title": "Saw and drill",
+                    "goodFor": "Tube, standoffs and simple brackets. Any team can do this",
+                    "costs": "Only as accurate as your marking. Prepunched tube and printed drill guides help a lot"
                 },
                 {
-                    "title": "Cut it on a router",
+                    "title": "Cut on a router",
                     "goodFor": "Flat plates, and holes in tube, on the day you need them",
-                    "costs": "Somebody who can run it, and a queue when everyone needs it"
+                    "costs": "Somebody who can run the router, and a queue when everyone needs it"
                 },
                 {
-                    "title": "3D print it",
-                    "goodFor": "Odd shapes with light loads. There's an article on it",
-                    "costs": "Hours for each, and it's weaker"
+                    "title": "3D print",
+                    "goodFor": "Odd shapes with light loads. There's an article on printing",
+                    "costs": "Hours for each, and weaker parts"
                 },
                 {
-                    "title": "Mill or turn it",
+                    "title": "Mill or turn",
                     "goodFor": "Thick parts, shafts and bearing blocks",
                     "costs": "The most skill and time of any of these"
                 },
                 {
-                    "title": "Send it out",
+                    "title": "Send the part out",
                     "goodFor": "Flat or bent plates without a machine of your own",
-                    "costs": "Days in the mail, each time you change it"
+                    "costs": "Days in the mail, each time you change the part"
                 }
             ],
             "points": [
@@ -70,20 +70,20 @@
             "id": "plates",
             "title": "Flat plates",
             "text": [
-                "A flat plate is the quickest accurate part there is. All of it is cut from one side, in one go, so its holes line up with each other."
+                "A flat plate is the quickest accurate part there is. The router cuts all of a plate from one side, in one go, so the holes line up with each other."
             ],
             "points": [
-                "A round cutter leaves round inside corners. A 1/4 in one leaves at least a 1/8 in radius, so draw a little more than that and it won't have to stop in the corner.",
-                "Where something square has to fit into a corner, cut a small round notch past it, called a dog ear.",
+                "A round cutter leaves round inside corners. A 1/4 in one leaves at least a 1/8 in radius, so draw a little more than that and the cutter won't have to stop in the corner.",
+                "Where something square has to fit into a corner, cut a small round notch past the corner, called a dog ear.",
                 "Make no slot or hole smaller than the cutter. Smaller ones have to be drilled.",
-                "Do it all from one side. A countersink or pocket on the back means turning the plate over and lining it up again.",
-                "Keep holes at least their own width from an edge, and further where they're pulled toward it.",
+                "Cut everything from one side. A countersink or pocket on the back means turning the plate over and lining it up again.",
+                "Keep holes at least their own width from an edge, and further where they're pulled toward the edge.",
                 "Very small plates come loose as they're cut. Leave them on tabs, or make them part of something bigger."
             ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: a tower made of plates",
-                    "text": "The arm's pivot stands on flat plates and tubes. Its two gearboxes do different jobs, but use the same plates.",
+                    "text": "The arm's pivot stands on flat plates and tubes. The two gearboxes do different jobs, but use the same plates.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Pivot.assembly.json",
@@ -123,18 +123,18 @@
             "id": "tubes",
             "title": "Tubes",
             "text": [
-                "Tube is light, stiff and mostly made already. What takes the time is cutting it square and putting holes where they belong."
+                "Tube is light, stiff and mostly made already. Cutting the tube square and putting holes where they belong takes the time."
             ],
             "ways": [
                 {
                     "title": "Prepunched tube",
-                    "goodFor": "Most of a robot. Cut it to length, and every hole is there",
-                    "costs": "Its holes are only where the pattern puts them, and it's a little weaker"
+                    "goodFor": "Most of a robot. Cut to length, and every hole is there",
+                    "costs": "Holes only where the pattern puts them, and a little weaker"
                 },
                 {
                     "title": "Plain tube, cut on a router or mill",
                     "goodFor": "Holes anywhere, such as for a bearing",
-                    "costs": "A fixture, and turning it for each side"
+                    "costs": "A fixture, and turning the tube for each side"
                 },
                 {
                     "title": "Plain tube, drilled through a guide",
@@ -153,13 +153,13 @@
             "id": "setups",
             "title": "Milled and turned parts",
             "text": [
-                "Each time a part is taken out and clamped another way is a setup. It takes time, and adds a small error between what was cut before and after. So count them: one or two is easy, and four is a lot of work."
+                "Each time a part is taken out and clamped another way is a setup. Each setup takes time, and adds a small error between what was cut before and after. So count them: one or two is easy, and four is a lot of work."
             ],
             "points": [
                 "Put everything that has to line up on the same side, such as both bearings' bores.",
-                "Leave two flat, parallel faces to clamp it by.",
+                "Leave two flat, parallel faces to clamp the part by.",
                 "Keep pockets no deeper than about four times their width. A longer cutter bends, and leaves a rough wall.",
-                "Ask for a tight size only where something fits. Every other face can be a little off, and it's quicker.",
+                "Ask for a tight size only where something fits. Every other face can be a little off, and the work goes quicker.",
                 "On a shaft, turn everything from one end if you can. Snap ring grooves and tapped ends are quick, and flats and keyways aren't."
             ],
             "examples": [
@@ -194,7 +194,7 @@
                 },
                 {
                     "title": "FRC 1778, 2025: a week on the lathe",
-                    "text": "They turned down hex shafts to take smaller bearings. That made the gearbox smaller, and the shoulders hold the shafts in place. It also took a week.",
+                    "text": "They turned down hex shafts to take smaller bearings. That made the gearbox smaller, and the shoulders hold the shafts in place. That also took a week.",
                     "model": {
                         "robot": "chill-out-2025",
                         "file": "Elevator Carriage.assembly.json",
@@ -225,12 +225,12 @@
             "id": "repeat",
             "title": "Make fewer different parts",
             "text": [
-                "The second of a part is far quicker than the first: the drawing, the program and the setup are done. So use one part in more places, even if some of its holes go unused."
+                "The second of a part is far quicker than the first: the drawing, the program and the setup are done. So use one part in more places, even if some of the holes go unused."
             ],
             "points": [
                 "Make the left and right the same part, turned over, rather than mirrored.",
                 "Don't change a part that works to save a little weight. That's a new part to make, and a new spare.",
-                "One spare then covers every place it's used."
+                "One spare then covers every place."
             ],
             "examples": [
                 {
@@ -267,14 +267,14 @@
         },
         {
             "id": "ready",
-            "title": "Before you make it",
+            "title": "Before you make a part",
             "text": [
-                "The cheapest mistake is one that's found on the screen. Have somebody who didn't draw the part look at it with whoever will make it."
+                "The cheapest mistake is one that's found on the screen. Have somebody who didn't draw the part look over the drawing with whoever will make it."
             ],
             "points": [
-                "Check what it touches: every hole lines up with a hole, and everything that moves has room.",
-                "Write its number, material, thickness and how many, on the drawing and on the part.",
-                "Cut a doubtful one from wood or cardboard first, and try it on the robot.",
+                "Check what the part touches: every hole lines up with a hole, and everything that moves has room.",
+                "Write the number, material, thickness and how many, on the drawing and on the part.",
+                "Cut a doubtful one from wood or cardboard first, and try that on the robot.",
                 "Start with parts that take longest or hold up the most others, not with the easiest.",
                 "Round the edges, or file them. Sharp ones cut hands and wires, and catch on game pieces."
             ],

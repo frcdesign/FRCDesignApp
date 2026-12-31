@@ -1,19 +1,19 @@
 {
     "version": 1,
     "title": "Spectre, FRC 2910's 2025 robot",
-    "intro": "Spectre does nearly everything with one arm that turns and telescopes, and one intake on the end of it. This is how it's laid out, why the team chose that, and what they said they learned. The reasons are theirs, from their tech binder and release thread.",
+    "intro": "Spectre does nearly everything with one arm that turns and telescopes, and one intake on the arm's end. This is how Jack in the Bot laid the robot out, why the team chose that, and what they said they learned. The reasons are theirs, from their tech binder and release thread.",
     "sections": [
         {
             "id": "layout",
             "title": "One arm for everything",
             "text": [
-                "The arm pivots behind the middle of the robot and telescopes about 40 in. The intake on its end picks up both game pieces and scores them, at every level, forwards or backwards. The same arm lifts the robot in the climb.",
+                "The arm pivots behind the middle of the robot and telescopes about 40 in. The intake picks up both game pieces and scores them, at every level, forwards or backwards. The same arm lifts the robot in the climb.",
                 "They aimed for every movement to take 0.25 to 0.5 s, and for a center of gravity under 7 in with the arm down. Two of their usual goals are that a robot is simple and light. They gave up both this year, after working out what the game needed."
             ],
             "points": [
-                "It's close to their 2023 robot. They put that robot's CAD on the 2025 field on kickoff evening, and it nearly fit, so they started from what they knew.",
+                "The layout is close to their 2023 robot. They put that robot's CAD on the 2025 field on kickoff evening. The robot nearly fit, so they started from what they knew.",
                 "Some repairs to the arm are slow, so they brought a whole spare one: see [Swapping the arm](/aster/articles/2910-2025#spare).",
-                "It uses 20 motors: 8 to drive, 3 to turn the arm, 3 to extend it, 1 for the wrist, 3 in the intake and 2 in the climber."
+                "The robot uses 20 motors: 8 to drive, 3 to turn the arm, 3 to extend it, 1 for the wrist, 3 in the intake and 2 in the climber."
             ],
             "examples": [
                 {
@@ -30,13 +30,13 @@
             "id": "weight",
             "title": "Weight, low and in front",
             "text": [
-                "An arm this long moves the robot's balance as it turns. Spectre answers that by keeping its motors on the frame, and by adding weight where it helps.",
-                "All six motors that turn and extend the arm are low on the frame. The drive for the extension goes through a sprocket that spins freely on the arm's own pivot, so its chain stays the same length as the arm turns."
+                "An arm this long moves the robot's balance as it turns. Spectre answers that by keeping the arm's motors on the frame, and by adding weight where weight helps.",
+                "All six motors that turn and extend the arm are low on the frame. The drive for the extension goes through a sprocket that spins freely on the arm's own pivot, so the chain stays the same length as the arm turns."
             ],
             "points": [
-                "The front tube of the frame is a solid brass bar of about 10 lb. It moves the center of gravity forward, against the arm. They already had it, from their 2023 practice robot.",
+                "The front tube of the frame is a solid brass bar of about 10 lb. The brass moves the center of gravity forward, against the arm. They already had the brass, from their 2023 practice robot.",
                 "Before the Championship they put about 5 lb more brass inside the rear tube, using weight they'd saved with new swerve modules.",
-                "The catch of driving the extension through the pivot: turning the arm also extends it a little. Their code corrects for that from the arm's angle.",
+                "The catch of driving the extension through the pivot: turning the arm also extends the arm a little. Their code corrects for that from the arm's angle.",
                 "Ballast is only for weight you have left. Moving a heavy part lower costs none."
             ],
             "examples": [
@@ -60,7 +60,7 @@
                 },
                 {
                     "title": "Brass in place of a tube",
-                    "text": "It's a 2x1 bar the shape of the tube it replaces. The frame's gussets are screwed into it, since a rivet can't go into a solid bar.",
+                    "text": "The brass is a 2x1 bar, the same shape as the tube it replaces. The frame's gussets are screwed on, since a rivet can't go into a solid bar.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
@@ -84,15 +84,15 @@
             "id": "arm",
             "title": "The telescoping arm",
             "text": [
-                "Two stages slide out of the outer tube, each about 20 in. Chain on both sides moves the first one, and string moves the second as the first goes, so they arrive together. One string pulls it out and another pulls it in.",
+                "Two stages slide out of the outer tube, each about 20 in. Chain on both sides moves the first one, and string moves the second as the first goes, so they arrive together. One string pulls the arm out and another pulls the arm in.",
                 "To fit the chain and string between the tubes, both moving tubes were machined thinner on the outside. They name those tubes and their bearing blocks among the hardest parts of the robot to make."
             ],
             "points": [
-                "Each chain is in two pieces, joined at a clamp inside and a tensioner on top. So the arm goes together with the chain on it, and the loop is closed from outside. They found it much easier to rig than their 2023 arm.",
-                "The energy chain broke twice in practice, both times when something hit it. It never broke at an event.",
-                "The tensioners also carry the pulley that the energy chain turns around, so it moves with the arm.",
-                "Tighten the strings often at first, as their knots pull tight. A slack string can come off its pulley and wear on an edge.",
-                "Round the edges of every hole a string goes through. They did it with strips of sandpaper.",
+                "Each chain is in two pieces, joined at a clamp inside and a tensioner on top. So the arm goes together with the chain on it, and the loop is closed from outside. They found this much easier to rig than their 2023 arm.",
+                "The energy chain broke twice in practice, both times when something hit it, and never at an event.",
+                "The tensioners also carry the pulley that the energy chain turns around, so the pulley moves with the arm.",
+                "Tighten the strings often at first, as their knots pull tight. A slack string can come off a pulley and wear on an edge.",
+                "Round the edges of every hole a string goes through. They used strips of sandpaper.",
                 "No mill? They suggest looking at FRC 6995's 2025 robot, which does much the same with elevator-style stages."
             ],
             "examples": [
@@ -112,8 +112,8 @@
                     "moves": "Middle Stage"
                 },
                 {
-                    "title": "Wires that follow it",
-                    "text": "The energy chain lies on the outer tube, turns around the back and goes into the inner one. Cut the wires in it to the right length: they must never pull it tight.",
+                    "title": "Wires that follow the arm",
+                    "text": "The energy chain lies on the outer tube, turns around the back and goes into the inner one. Cut the wires in an energy chain to the right length: they must never pull the chain tight.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm.assembly.json",
@@ -131,13 +131,13 @@
             "id": "spare",
             "title": "Swapping the arm",
             "text": [
-                "Some repairs to the arm take a long time, so they made the whole arm quick to change instead. It turns on a large fixed axle, held by a plug in each end and one bolt. They had a complete spare at events, and can swap it in under 10 minutes.",
+                "Some repairs to the arm take a long time, so they made the whole arm quick to change instead. The arm turns on a large fixed axle, held by a plug in each end and one bolt. They had a complete spare at events, and can swap arms in under 10 minutes.",
                 "The arm has no absolute encoders. They'd have been hard to fit, and a new arm would have needed new numbers in the code. Instead, before each match the arm rests against its hard stops and a button on the frame sets all four axes to zero."
             ],
             "points": [
-                "This only works if every axis can rest against a hard stop at the same time. Plan for it in the design.",
+                "This only works if every axis can rest against a hard stop at the same time. Plan for that in the design.",
                 "A switch beside the button lets the motors turn freely, so the arm can be moved by hand.",
-                "The lights on the robot show that it's been zeroed, so nobody leaves the field without doing it."
+                "The lights on the robot show that the arm has been zeroed, so nobody leaves the field without doing that."
             ],
             "examples": [
                 {
@@ -193,8 +193,8 @@
             "id": "kickstand",
             "title": "The kickstand",
             "text": [
-                "A match starts with the arm partly up and the motors off, so something has to hold it. Spectre's is a bar on two short arms, which hooks into a notch under the arm's plates.",
-                "A spring pulls it down. Once the arm lifts off it, it drops out of the way and stays there, so it needs no motor and nothing to set off."
+                "A match starts with the arm partly up and the motors off, so something has to hold the arm. Spectre's is a bar on two short arms, which hooks into a notch under the arm's plates.",
+                "A spring pulls the kickstand down. Once the arm lifts off, the kickstand drops out of the way and stays there, with no motor and nothing to set off."
             ],
             "examples": [
                 {
@@ -219,35 +219,35 @@
             "title": "The climber",
             "text": [
                 "The climber holds the cage, and the arm does the lifting: once the cage is held, the arm turns down and the robot goes up. That saved a whole separate lift.",
-                "Two powered wheels pull one bar of the cage in, and sprung latches close behind it. So the driver only has to touch one bar, not line up with the cage.",
-                "The climber is on a carriage with its own motor, which slides it along the arm. That puts the chain over the robot's center of gravity, so it hangs level."
+                "Two powered wheels pull one bar of the cage in, and sprung latches close behind the bar. So the driver only has to touch one bar, not line up with the cage.",
+                "The climber is on a carriage, and a motor slides the carriage along the arm. That puts the chain over the robot's center of gravity, so the robot hangs level."
             ],
             "ways": [
                 {
                     "title": "Fix the climber to the arm",
                     "goodFor": "The fewest parts, if the balance works out",
-                    "costs": "They worked out 0.5 to 1.5 in of clearance at best, and it depended on where the finished robot balanced"
+                    "costs": "They worked out 0.5 to 1.5 in of clearance at best, depending on where the finished robot balanced"
                 },
                 {
-                    "title": "Slide it with its own motor",
-                    "goodFor": "Choosing where it hangs after the robot is built, and changing the robot later",
+                    "title": "Slide the climber with a motor",
+                    "goodFor": "Choosing where the robot hangs after it's built, and changing the robot later",
                     "costs": "A motor, a chain and their weight"
                 },
                 {
-                    "title": "Link its slide to the arm's turning",
-                    "goodFor": "Sliding it with no motor",
-                    "costs": "It always moves the same way, so its path is set when you build it"
+                    "title": "Link the slide to the arm's turning",
+                    "goodFor": "Sliding the climber with no motor",
+                    "costs": "The path is always the same, so you set it when you build the robot"
                 }
             ],
             "points": [
                 "They chose the motor a little over a week after kickoff, since adding a carriage to a finished robot might not have been possible.",
-                "At the end the arm extends slightly and hooks the bumper frame, so the robot stays up with its power off.",
-                "Its weak spot: very rarely, the bar rolled out of one latch. It happened to them once on Einstein."
+                "At the end the arm extends slightly and hooks the bumper frame, so the robot stays up with the power off.",
+                "The weak spot: very rarely, the bar rolled out of one latch. That happened to them once on Einstein."
             ],
             "examples": [
                 {
                     "title": "Along the arm",
-                    "text": "A Kraken X60 slides the carriage with chain. The two wheels at the front of it pull the bar in.",
+                    "text": "A Kraken X60 slides the carriage with chain. The two wheels at the front pull the bar in.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm.assembly.json",
@@ -268,14 +268,14 @@
             "id": "intake",
             "title": "The intake and wrist",
             "text": [
-                "One intake holds both game pieces. Horizontal rollers and four upright wheels take in coral, and the rollers with one more above them grip algae. A coral passes right through, so it can come out of either side.",
+                "One intake holds both game pieces. Horizontal rollers and four upright wheels take in coral, and the rollers with one more above them grip algae. A coral passes right through, and can come out of either side.",
                 "They built three versions. Each fixed something that practice had shown: coral that stalled sideways, coral they couldn't reach against a wall, then sideways scoring."
             ],
             "points": [
                 "The first one was all belts, and they skipped under load. Nearly all became chain or gears. The wrist's last stage has two chains side by side.",
-                "Cut-down sprocket teeth skipped too. It stopped once the teeth were full size.",
+                "Cut-down sprocket teeth skipped too. The skipping stopped once the teeth were full size.",
                 "One rod takes the load when the intake hits a wall or comes down on a coral. A 1/4 in bolt bent, and so did a 3/8 in steel rod. A 1/2 in one held.",
-                "Its plates are 7075 aluminum. They think 6061 would have bent the first time it hit a wall.",
+                "The intake's plates are 7075 aluminum. They think 6061 would have bent the first time the intake hit a wall.",
                 "The upright wheels got a motor on each side in the last version, which is how they turn a coral sideways."
             ],
             "examples": [
@@ -316,22 +316,22 @@
         },
         {
             "id": "lessons",
-            "title": "What to take from it",
+            "title": "What to take from this robot",
             "text": [
-                "You don't need this robot to use what they learned. Most of it is about deciding early and leaving room to be wrong."
+                "You don't need this robot to use what they learned. Most of the lessons are about deciding early and leaving room to be wrong."
             ],
             "points": [
                 "Size motors for under 20 A each, and 0.25 to 0.5 s for each movement. Something used once a match, like a climber, can take 40 to 50 A.",
-                "It's easier to take a motor off late in the season than to add one. They say the arm would have worked with two motors instead of three.",
+                "Taking a motor off late in the season is easier than adding one. They say the arm would have worked with two motors instead of three.",
                 "When you can't show that the simple version will work, design in the one that will. That's how they chose the climber's carriage.",
                 "One of the rules they work by: a wrong choice early beats the right one too late. They plan to release their CAD at the end of week 4 and to be driving by week 7."
             ]
         },
         {
             "id": "weigh",
-            "title": "Before you copy it",
+            "title": "Before you copy this robot",
             "text": [
-                "It won, but it's a hard robot to build. Ask these first."
+                "Spectre won, but is a hard robot to build. Ask these first."
             ],
             "points": [
                 "Can you, or a sponsor, mill long tubes and bearing blocks? Their bearing blocks took six setups each.",

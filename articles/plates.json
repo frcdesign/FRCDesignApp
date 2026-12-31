@@ -1,7 +1,7 @@
 {
     "version": 1,
     "title": "Lightening plates",
-    "intro": "Pockets take weight out of a plate where it isn't doing much. Most of a good plate is decided before that, by its holes and its outline. Here's how, then plates from real robots by kind.",
+    "intro": "Pockets take weight out of a plate where the plate isn't doing much. Most of a good plate is decided before that, by the holes and the outline. Here's how, then plates from real robots by kind.",
     "sections": [
         {
             "id": "outline",
@@ -16,11 +16,11 @@
                 },
                 {
                     "verdict": "do",
-                    "text": "Trim what's outside the holes before you cut pockets inside them. It's the easiest weight to lose."
+                    "text": "Trim what's outside the holes before you cut pockets inside them. No weight is easier to lose."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Run straight lines between the small screws of a ring. It leaves flats where there should be a curve."
+                    "text": "Run straight lines between the small screws of a ring. That leaves flats where there should be a curve."
                 },
                 {
                     "verdict": "dont",
@@ -52,7 +52,7 @@
                 },
                 {
                     "title": "FRC 2910, 2025: around a large axle",
-                    "text": "The edge follows the axle's ring of screws in one arc. Straight lines run from it to the other corners.",
+                    "text": "The edge follows the axle's ring of screws in one arc. Straight lines run from there to the other corners.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Pivot.assembly.json",
@@ -81,11 +81,11 @@
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Aim each rib at the middle of the holes it joins."
+                    "text": "Aim each rib at the middle of the holes at both ends."
                 },
                 {
                     "verdict": "do",
-                    "text": "Make a plate symmetric when what it holds is."
+                    "text": "Make a plate symmetric when what the plate holds is."
                 },
                 {
                     "verdict": "do",
@@ -101,7 +101,7 @@
                 },
                 {
                     "verdict": "dont",
-                    "text": "Leave a bearing on a single rib. Give it at least two, from different sides."
+                    "text": "Leave a bearing on a single rib. Give each bearing at least two, from different sides."
                 },
                 {
                     "verdict": "dont",
@@ -181,7 +181,7 @@
             "id": "gearboxes",
             "title": "Gearbox plates",
             "text": [
-                "Bearings have to stay the same distance apart, or gears skip. Tie each bearing to its neighbors first, then out to the screws at the edge."
+                "Bearings have to stay the same distance apart, or gears skip. Tie each bearing to the neighbors first, then out to the screws at the edge."
             ],
             "examples": [
                 {
@@ -216,7 +216,7 @@
                 },
                 {
                     "title": "FRC 1678, 2023: solid under the motor",
-                    "text": "The plate stays whole around the motor's ring of screws, and has pockets past it.",
+                    "text": "The plate stays whole around the motor's ring of screws, with pockets past the ring.",
                     "model": {
                         "robot": "citrus-2023",
                         "file": "Arm Inner Stage.assembly.json",
@@ -230,12 +230,12 @@
             "id": "tubes",
             "title": "Plates on tubes",
             "text": [
-                "A pocket with three sides holds its own shape, and one with four can lean. Over a tube that doesn't matter, as the tube keeps the plate square. So run ribs straight across between the screws there, and use triangles past the end of the tube."
+                "A pocket with three sides holds a shape, and one with four can lean. Over a tube that doesn't matter, as the tube keeps the plate square. So run ribs straight across between the screws there, and use triangles past the end of the tube."
             ],
             "examples": [
                 {
                     "title": "FRC 2910, 2025: a foot plate",
-                    "text": "Four-sided pockets sit where it screws to a tube, and a triangle fills the corner between.",
+                    "text": "Four-sided pockets sit where the plate screws to a tube, and a triangle fills the corner between.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Pivot.assembly.json",
@@ -259,7 +259,7 @@
             "id": "arms",
             "title": "Long arms and brackets",
             "text": [
-                "A long, narrow arm has few holes, so ribs may have to end along its edges. Zigzag them from side to side."
+                "A long, narrow arm has few holes, so ribs may have to end along the edges. Zigzag them from side to side."
             ],
             "examples": [
                 {
@@ -274,7 +274,7 @@
                 },
                 {
                     "title": "FRC 1678, 2023: crossed ribs",
-                    "text": "With no holes along its middle, the ribs cross in open plate. It's a fair place to make up a point.",
+                    "text": "With no holes along the middle, the ribs cross in open plate. It's a fair place to make up a point.",
                     "model": {
                         "robot": "citrus-2023",
                         "file": "Arm Middle Stage.assembly.json",
@@ -284,7 +284,7 @@
                 },
                 {
                     "title": "FRC 2910, 2025: a climber's bracket",
-                    "text": "Both sides match. It stays wide and solid around the bearings, and thins out toward the ends.",
+                    "text": "Both sides match. The plate stays wide and solid around the bearings, and thins out toward the ends.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Climber.assembly.json",
@@ -303,7 +303,7 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: the belly pan",
-                    "text": "A wide grid in 1/8 in plate. About two thirds of it is cut away.",
+                    "text": "A wide grid in 1/8 in plate. About two thirds of the plate is cut away.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Drivetrain.assembly.json",
@@ -323,7 +323,7 @@
                 },
                 {
                     "title": "FRC 1678, 2022: the shooter's side",
-                    "text": "Here long ribs do it, from one shaft to the next, with long arcs across them.",
+                    "text": "Here long ribs do that, from one shaft to the next, with long arcs across them.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Shooter.assembly.json",
@@ -342,7 +342,7 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: the end of the arm",
-                    "text": "It's short, and most of it is screwed to the end of a tube. Its outline does the lightening.",
+                    "text": "This plate is short, and mostly screwed to the end of a tube. The outline does the lightening.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Arm Inner Stage.assembly.json",

@@ -48,6 +48,9 @@ import {
 import type { ArticleCommentStore } from "../use-article-comments";
 import styles from "./article-comments.module.css";
 
+/** What comes before an article's sections, which can be commented on as they are. */
+export const INTRO_ID = "intro";
+
 const HIGHLIGHT = "article-quote";
 /** How long to hold a sentence, and how far a finger may slip. */
 const HOLD_MS = 350;
@@ -78,7 +81,9 @@ export function ArticleComments(props: ArticleCommentsProps): ReactNode {
     const isTouchscreen = useIsTouchscreen();
     const [active, setActive] = useState<string>();
     const titleOf = (section: string) =>
-        article.sections.find(({ id }) => id === section)?.title;
+        section === INTRO_ID
+            ? m.asterArticleIntro()
+            : article.sections.find(({ id }) => id === section)?.title;
     const show = (comment: PlacedComment | undefined) => {
         setActive(comment?.id);
         if (comment) showQuote(sectionOf(comment), comment.quote);

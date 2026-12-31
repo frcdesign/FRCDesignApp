@@ -43,7 +43,7 @@ const PUBLISHING =
     "Publish each change yourself once its check agrees, without asking, with publish_change and this comment's id. The comment then shows its team what changed, with a way to undo it. Then answer. Only a proposal's changes stay off the robot until a person merges them.";
 
 const PUBLISHING_ARTICLES =
-    "These are on an article, not a robot: file is the topic#section, and quote the words it's about. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
+    "These are on an article, not a robot: file is the topic#section, or topic#intro for its introduction, and quote the words it's about, or the title of the example. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
 
 const commentId = z.string().describe("Its id, from read_comments");
 const text = z.string().trim().min(1).max(10_000);

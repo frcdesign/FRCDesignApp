@@ -46,7 +46,6 @@ export interface ArticleSection {
     /** What there is to choose from. */
     ways?: ArticleWay[];
     points?: string[];
-    /** Shown in a frame for each verdict. */
     rules?: ArticleRule[];
     examples?: ArticleExample[];
 }
@@ -55,7 +54,7 @@ export const VERDICTS = ["do", "dont", "maybe"] as const;
 
 export type Verdict = (typeof VERDICTS)[number];
 
-/** Its frame says "Do" or "Don't", so its text doesn't. */
+/** A point, in an alert that says "Don't" or "Maybe", so its text doesn't. What can be seen is a pair of examples. */
 export interface ArticleRule {
     verdict: Verdict;
     text: string;
@@ -65,6 +64,8 @@ export interface ArticleWay {
     title: string;
     goodFor: string;
     costs: string;
+    /** Robots built this way. Once one of a section's has some, each is shown as a section and not in a table. */
+    examples?: ArticleExample[];
 }
 
 /** What one robot did, apart from what's true of any. */
@@ -86,13 +87,18 @@ export interface ArticleExample {
     around?: string[];
     /** What's drawn with them see-through, such as a plate in front of them. */
     faint?: string[];
-    /** What its parts are for, such as a battery, which can be hidden to see them alone. */
-    held?: { name: string; parts: string[] };
+    /** What its parts are for, such as a battery, which can be hidden to see them alone. Several are drawn one at a time, such as game pieces. */
+    held?: ArticleHeld | ArticleHeld[];
     /** The one movement it plays, by its id, or `all`. It holds still without, as most should. */
     moves?: string;
     /** Which side it's seen from, in its assembly's axes: `[0, -1, 0]` is its front. Chosen for it without. */
     from?: Vec3;
     links?: ArticleLink[];
+}
+
+export interface ArticleHeld {
+    name: string;
+    parts: string[];
 }
 
 export interface ArticleLink {
