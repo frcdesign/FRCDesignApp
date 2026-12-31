@@ -423,7 +423,7 @@
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: a pivot that slides",
-                            "text": "The arm turns in a block inside each brace, and the block slides in a slot in the brace. Two holes in the cap at the brace's end line up with two in the block, for screws that pull the block up and tighten the #35 chain. The block has 5/16 in left to go.",
+                            "text": "The arm turns in a block inside each brace, and the block slides in a slot in the brace. Two holes in the cap at the brace's end line up with two in the block, for screws that pull the block up and tighten the #35 chain. The block has 5/16 in left to go. The screws aren't in their CAD, so we added them to match the holes.",
                             "model": {
                                 "robot": "citrus-2023",
                                 "file": "Arm.assembly.json",

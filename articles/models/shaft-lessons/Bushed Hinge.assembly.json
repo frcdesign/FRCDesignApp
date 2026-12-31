@@ -1,0 +1,150 @@
+{
+    "format": 1,
+    "name": "Bushed Hinge",
+    "units": "in",
+    "parts": {
+        "Back Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.201
+                },
+                "standoffs": {
+                    "at": [
+                        [1, -2],
+                        [-1, -2]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 0]
+        },
+        "Front Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.201
+                },
+                "standoffs": {
+                    "at": [
+                        [1, -2],
+                        [-1, -2]
+                    ],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 3]
+        },
+        "Standoffs": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.201,
+            "length": 2.75,
+            "material": "aluminum",
+            "on": "Back Plate.standoffs"
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.159,
+            "length": 2.75,
+            "material": "steel",
+            "at": [0, 0, 0.25]
+        },
+        "Back Arm": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.5
+                },
+                "standoff": {
+                    "at": [4, 0],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 0.375]
+        },
+        "Front Arm": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "polycarbonate",
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "pivot": {
+                    "at": [0, 0],
+                    "diameter": 0.5
+                },
+                "standoff": {
+                    "at": [4, 0],
+                    "diameter": 0.201
+                }
+            },
+            "at": [0, 0, 2.625]
+        },
+        "Bushings": {
+            "part": "bushings/bushing",
+            "choices": {
+                "vendor": "MCMASTER",
+                "type": "FLANGED",
+                "bore": "ROUND",
+                "size": "IN_3_8",
+                "material": "NYLON",
+                "dimensions": "OD_0_5_X_0_375"
+            },
+            "on": ["Back Arm.pivot.back", "Front Arm.pivot"]
+        },
+        "Arm Standoff": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.159,
+            "length": 2,
+            "material": "aluminum",
+            "on": "Back Arm.standoff"
+        },
+        "Pivot Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": ["Front Plate.pivot", "Back Plate.pivot.back"]
+        },
+        "Arm Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": ["Front Arm.standoff", "Back Arm.standoff.back"]
+        }
+    }
+}

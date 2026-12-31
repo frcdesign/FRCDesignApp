@@ -38,6 +38,14 @@
         "Idler Hung": {
             "assembly": "Idler Hung.assembly.json",
             "at": [0, 37, 0]
+        },
+        "Bushed Hinge": {
+            "assembly": "Bushed Hinge.assembly.json",
+            "at": [0, 42, 0]
+        },
+        "Clamped Plate": {
+            "assembly": "Clamped Plate.assembly.json",
+            "at": [0, 47, 0]
         }
     }
 }
