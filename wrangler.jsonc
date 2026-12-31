@@ -34,7 +34,7 @@
         "enabled": true
     },
     "upload_source_maps": true,
-    "compatibility_flags": ["nodejs_compat"],
+    "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
     /**
      * Smart Placement
      * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement

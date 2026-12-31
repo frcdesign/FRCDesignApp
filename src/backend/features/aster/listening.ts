@@ -40,7 +40,7 @@ export async function waitForAsked(
 ): Promise<string[]> {
     const end = Date.now() + ms;
     // Before the first look, so that nothing falls in between
-    const pushes = await listenTo(env, designId);
+    let pushes = await listenTo(env, designId);
     try {
         for (;;) {
             await allow();
@@ -48,6 +48,8 @@ export async function waitForAsked(
             const left = end - Date.now();
             if (asked.length || left <= 0 || signal?.aborted) return asked;
             await pushes.next(Math.min(left, LOOK_AGAIN_MS), signal);
+            // A deploy closes every socket
+            if (pushes.isClosed()) pushes = await listenTo(env, designId);
         }
     } finally {
         pushes.close();
@@ -73,7 +75,12 @@ async function listenTo(env: AppBindings, designId: string) {
         isTold = true;
         wake?.();
     };
+    let isClosed = false;
     socket.addEventListener("message", tell);
+    socket.addEventListener("close", () => {
+        isClosed = true;
+        tell();
+    });
     socket.accept();
     return {
         /** Until there's a push, or one came since the last time. */
@@ -91,6 +98,7 @@ async function listenTo(env: AppBindings, designId: string) {
             wake = undefined;
             isTold = false;
         },
+        isClosed: () => isClosed,
         close: () => socket.close()
     };
 }

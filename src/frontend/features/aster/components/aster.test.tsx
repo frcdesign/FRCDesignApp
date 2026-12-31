@@ -25,7 +25,9 @@ import {
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
 import { type AgentsOut, allowPath } from "@backend/features/agents/contract";
+import type { AgentPresence } from "@backend/features/push/contract";
 import type {
+    DesignCommentsOut,
     OpenedProposal,
     DesignOut,
     DesignsOut,
@@ -101,7 +103,7 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
 }));
 
 const { teamContextQueryKey } = await import("../../teams/queries");
-const { designQueryKey, designsQueryKey, methodsQueryKey } =
+const { commentsQueryKey, designQueryKey, designsQueryKey, methodsQueryKey } =
     await import("../queries");
 const { openMethodForm } = await import("../open-method-forms");
 const { MethodForm } = await import("./method-form");
@@ -113,6 +115,7 @@ const { MethodLinks } = await import("./method-links");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
+const { AiButton } = await import("../../agents/components/ai-button");
 const { AsterNavbar } = await import("./aster-navbar");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
@@ -320,6 +323,45 @@ describe("the navbar's AI button", () => {
         );
         await screen.findByText("Laptop");
         screen.getByText("Connect another agent");
+    });
+
+    it.each<[string, AgentPresence, boolean?]>([
+        ["AI not listening", { isListening: false }],
+        ["AI not listening", { isListening: false, checkedAt: 5 }],
+        [
+            "AI checked 5 minutes ago",
+            { isListening: false, checkedAt: Date.now() - 5.5 * 60_000 }
+        ],
+        [
+            "AI checks in 12 minutes",
+            {
+                isListening: false,
+                checkedAt: Date.now(),
+                nextCheckAt: Date.now() + 11.9 * 60_000
+            }
+        ],
+        [
+            "AI checked 5 minutes ago",
+            {
+                isListening: false,
+                checkedAt: Date.now() - 5.5 * 60_000,
+                nextCheckAt: Date.now() - 1000
+            }
+        ],
+        ["AI listening", { isListening: true }],
+        ["AI working", { isListening: false }, true],
+        ["AI working", { isListening: true, workingUntil: Date.now() + 60_000 }]
+    ])("says %s of the robot that's open", (label, agents, isWorking) => {
+        const queryClient = client();
+        queryClient.setQueryData<AgentsOut>(agentsQueryKey, {
+            agents: [{ id: "a", name: "Laptop", lastUsedAt: 0 }]
+        });
+        queryClient.setQueryData<DesignCommentsOut>(commentsQueryKey("one"), {
+            comments: [{ isWorking } as PlacedComment],
+            agents
+        });
+        renderWithProviders(<AiButton designId="one" />, queryClient);
+        screen.getByRole("button", { name: label });
     });
 
     it("isn't there for somebody signed out", () => {
