@@ -101,7 +101,10 @@
                         "Base/Left Output Shaft",
                         "Base/Right Output Shaft",
                         "Left Arm Chain",
-                        "Right Arm Chain"
+                        "Right Arm Chain",
+                        "Outer Stage/Left Outer Tube",
+                        "Outer Stage/Right Outer Tube",
+                        "Outer Stage/Top Cross Tube"
                     ]
                 }
             ]
@@ -177,7 +180,8 @@
                     "around": [
                         "Wrist Chain",
                         "Inner Stage/24t Sprocket",
-                        "Inner Stage/Left Gearbox Plate"
+                        "Inner Stage/Left Gearbox Plate",
+                        "Inner Stage/Left Inner Tube"
                     ]
                 }
             ]

@@ -54,7 +54,10 @@
                         "Base/Left Output Shaft",
                         "Base/Right Output Shaft",
                         "Left Arm Chain",
-                        "Right Arm Chain"
+                        "Right Arm Chain",
+                        "Outer Stage/Left Outer Tube",
+                        "Outer Stage/Right Outer Tube",
+                        "Outer Stage/Top Cross Tube"
                     ]
                 },
                 {
@@ -300,7 +303,10 @@
                     },
                     "around": [
                         "Base/Left Output Shaft",
-                        "Base/Right Output Shaft"
+                        "Base/Right Output Shaft",
+                        "Outer Stage/Left Outer Tube",
+                        "Outer Stage/Right Outer Tube",
+                        "Outer Stage/Top Cross Tube"
                     ]
                 },
                 {

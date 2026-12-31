@@ -412,7 +412,7 @@ export class AssemblyStage {
         labels: CubeLabels,
         colors: StageColors,
         private readonly actions: StageActions,
-        /** Whether it's a figure in a page: it only turns, and the page still scrolls over it. */
+        /** Whether it's a figure in a page, which still scrolls over it. */
         private readonly isInPage = false
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
@@ -470,8 +470,6 @@ export class AssemblyStage {
         this.controls = new OrbitControls(this.camera, canvas);
         this.controls.zoomToCursor = true;
         if (isInPage) {
-            this.controls.enableZoom = false;
-            this.controls.enablePan = false;
             canvas.style.touchAction = "pan-y";
         }
         this.controls.addEventListener("change", this.changed);
@@ -873,6 +871,12 @@ export class AssemblyStage {
             target: target.toArray(),
             height: this.span / this.camera.zoom
         };
+    }
+
+    /** Zooms on the middle of what's in view. */
+    zoomBy(times: number): void {
+        const zoom = this.camera.zoom * times;
+        this.look(this.direction(), this.controls.target.clone(), zoom, true);
     }
 
     lookFrom({ direction, target, height }: CommentView, covered = 0): void {
@@ -1403,7 +1407,8 @@ export class AssemblyStage {
         controls.zoomSpeed = 1;
         controls.enabled = !this.takeHandle(event);
         if (this.isInPage) {
-            controls.mouseButtons = { LEFT: MOUSE.ROTATE };
+            controls.enableZoom = true;
+            controls.mouseButtons = { LEFT: MOUSE.ROTATE, RIGHT: MOUSE.PAN };
             return;
         }
         const action = dragAction(mouse.program, event);
@@ -1426,6 +1431,10 @@ export class AssemblyStage {
         // A pinch on a trackpad is a wheel with Ctrl, and goes one way everywhere
         const isReversed = !event.ctrlKey && wheelZoomsInToward(this.mouse);
         this.controls.zoomSpeed = isReversed ? -1 : 1;
+        // Otherwise the wheel is the page's
+        if (this.isInPage) {
+            this.controls.enableZoom = event.ctrlKey || event.metaKey;
+        }
     };
 
     /** The view of the cube at a pointer, or undefined off it. */
