@@ -3,10 +3,10 @@ import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { articlePath } from "../../../../skill/src/assembly/articles.ts";
 import {
+    isArticleId,
     listArticles,
     readArticle
 } from "../../../../skill/src/assembly/read-article.ts";
-import { TOPIC_IDS } from "../../../../skill/src/assembly/topics.ts";
 import { getDb } from "../../db/client";
 import { handledError } from "../../lib/api-error";
 import { mcpTool } from "../agents/mcp";
@@ -14,7 +14,11 @@ import { changeArticle, requireArticleAdmin } from "./article-routes";
 import { getUnchangedArticle, listLiveArticles } from "./articles";
 import { ARTICLES_ID, MAX_VERSION_NOTE_LENGTH } from "./contract";
 
-const topic = z.enum(TOPIC_IDS);
+const topic = z
+    .string()
+    .max(100)
+    .refine(isArticleId, "There's no such article")
+    .describe("A topic, or a library robot's id");
 
 /** An article as its file would hold it, for edits to match. */
 const textOf = (article: object) => JSON.stringify(article, null, 4);
@@ -22,7 +26,7 @@ const textOf = (article: object) => JSON.stringify(article, null, 4);
 export const ARTICLE_TOOLS = {
     read_article: mcpTool({
         description:
-            "An article on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
+            "An article on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. Some are on one team's robot: how it's laid out, and what they learned. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
         input: z.object({
             topic: topic.optional(),
             isForEditing: z

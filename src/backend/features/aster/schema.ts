@@ -14,7 +14,10 @@ import type {
     NewComment,
     ReplyExtras
 } from "../../../../skill/src/assembly/comment.ts";
-import type { Article } from "../../../../skill/src/assembly/articles.ts";
+import type {
+    Article,
+    ArticleId
+} from "../../../../skill/src/assembly/articles.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
 import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { teams } from "../../db/schema";
@@ -160,7 +163,7 @@ export const designCommenters = sqliteTable("design_commenters", {
 export const articleVersions = sqliteTable(
     "article_versions",
     {
-        topic: text("topic").$type<TopicId>().notNull(),
+        topic: text("topic").$type<ArticleId>().notNull(),
         // The article's own `version`.
         number: integer("number").notNull(),
         article: text("article", { mode: "json" }).$type<Article>().notNull(),

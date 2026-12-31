@@ -1,0 +1,78 @@
+import type { ArticleId } from "../../../../skill/src/assembly/articles.ts";
+import {
+    LIBRARY_ROBOTS,
+    type LibraryRobot
+} from "../../../../skill/src/assembly/library-robots.ts";
+import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
+import { m } from "../../paraglide/messages";
+
+const GROUPS = [
+    "mechanisms",
+    "drivetrain",
+    "power",
+    "structure",
+    "electronics",
+    "robots"
+] as const;
+
+type ArticleGroup = (typeof GROUPS)[number];
+
+const GROUP_OF: Record<TopicId, ArticleGroup> = {
+    "arm-pivot": "mechanisms",
+    claw: "mechanisms",
+    climber: "mechanisms",
+    elevator: "mechanisms",
+    indexer: "mechanisms",
+    intake: "mechanisms",
+    shooter: "mechanisms",
+    turret: "mechanisms",
+    bumpers: "drivetrain",
+    drivetrain: "drivetrain",
+    "outside-frame": "drivetrain",
+    "belt-tension": "power",
+    "chain-tension": "power",
+    gearbox: "power",
+    "motor-mounting": "power",
+    "bearing-retention": "structure",
+    organizing: "structure",
+    plates: "structure",
+    prints: "structure",
+    "shaft-retention": "structure",
+    "tube-joints": "structure",
+    electronics: "electronics",
+    sensing: "electronics",
+    wiring: "electronics"
+};
+
+export function robotOf(id: string): LibraryRobot | undefined {
+    return LIBRARY_ROBOTS.find((robot) => robot.id === id);
+}
+
+/** Those with any articles, in order. */
+export function groupArticles<T extends { topic: ArticleId }>(
+    articles: T[]
+): { group: ArticleGroup; articles: T[] }[] {
+    const groupOf = ({ topic }: T): ArticleGroup =>
+        topic in GROUP_OF ? GROUP_OF[topic as TopicId] : "robots";
+    return GROUPS.map((group) => ({
+        group,
+        articles: articles.filter((article) => groupOf(article) === group)
+    })).filter(({ articles }) => articles.length > 0);
+}
+
+export function groupName(group: ArticleGroup): string {
+    switch (group) {
+        case "mechanisms":
+            return m.asterArticleMechanisms();
+        case "drivetrain":
+            return m.asterArticleDrivetrain();
+        case "power":
+            return m.asterArticlePower();
+        case "structure":
+            return m.asterArticleStructure();
+        case "electronics":
+            return m.asterArticleElectronics();
+        case "robots":
+            return m.asterArticleRobots();
+    }
+}

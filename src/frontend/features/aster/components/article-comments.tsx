@@ -53,7 +53,7 @@ interface ArticleCommentsProps {
 /** An article's comments beside it, or over it where there's no room. */
 export function ArticleComments(props: ArticleCommentsProps): ReactNode {
     const { article, store, draft, onDraft, onClose } = props;
-    const hasRoom = useHasRoom(1100);
+    const hasRoom = useHasRoom(1300);
     const [active, setActive] = useState<string>();
     const titleOf = (section: string) =>
         article.sections.find(({ id }) => id === section)?.title;
