@@ -80,6 +80,12 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   meant.
 - **A mockup is an ordinary entry that isn't designed yet.** It keeps its name and
   connectors when a real part takes over, so what's on it stays put.
+- **A person says what's block CAD** (`stage`), as it can't be told from the parts: a block robot has whole swerves in it, and
+  one that's nearly done still has a block or two. Each mechanism moves on by itself. An assembly that doesn't say is at the
+  stage of all that it's in, looked up in its folder, so its own page and `check` say what the robot's do.
+- **What waits in block CAD still runs, and is left out at the end**, so a part's own problem never shows up as another check's.
+  What's about a detailed part and a block waits for both. The report says what's block CAD, so nothing found is never taken
+  for nothing wrong.
 - **Gears, belts and lightening are plain functions** in
   `featurescripts/operations/`, which a file's fields call. The features people
   use have dialogs, queries and defaults an agent would have to guess at.
@@ -229,7 +235,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Detail is judged by how long frames take**, since a browser says little of its computer. One that was too slow isn't
   gone back to, so it doesn't flicker between two.
 - **Poses are checked where they end**, not on the way, which would take many
-  times as long. `assembly sweep` looks on the way, when someone asks.
+  times as long. `assembly sweep` looks on the way, when someone asks, and `check` does in block CAD, which has few parts and
+  where it decides the layout.
 - **A motor is checked by what it holds alone.** What holding something up takes is
   known from the file, but not friction or acceleration, so
   the check only speaks up where holding still is too much, and stays quiet where a
