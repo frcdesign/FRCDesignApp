@@ -1,4 +1,7 @@
-import type { Mover } from "../../../../skill/src/assembly/motion.ts";
+import {
+    type Mover,
+    sizeOfAmount
+} from "../../../../skill/src/assembly/motion.ts";
 import type {
     AssemblyScene,
     ScenePart
@@ -77,15 +80,35 @@ export function playTravel(
 
 /** How a part is geared from the motor that drives it, such as 50:1 where that turns 50 times for each of its. */
 export function gearingOf(
-    { trains = [] }: AssemblyScene,
-    { id, spin }: ScenePart
+    scene: AssemblyScene,
+    part: ScenePart
 ): string | undefined {
-    if (!spin?.turns) return undefined;
-    const train = trains[spin.train];
-    if (!train.motorTurns || train.motor === id) return undefined;
-    const slower = train.motorTurns / Math.abs(spin.turns);
+    const slower = slowerBy(scene, part);
+    if (!slower) return undefined;
     const rounded = (ratio: number) => Number(ratio.toFixed(2));
     return slower >= 1 ? `${rounded(slower)}:1` : `1:${rounded(1 / slower)}`;
+}
+
+/** How many times its motor turns for each of its turns. */
+function slowerBy(
+    { trains = [], motion }: AssemblyScene,
+    { id, spin }: ScenePart
+): number | undefined {
+    const index = motion?.movers.findIndex((mover) => mover.id === id) ?? -1;
+    const mover = motion?.movers[index];
+    if (mover) {
+        const train = trains.find((each) => each.mover?.index === index);
+        if (mover.type !== "turn" || !train?.mover || !train.motorTurns) {
+            return undefined;
+        }
+        const turns = train.mover.turns / sizeOfAmount(mover);
+        return Math.abs(turns) * train.motorTurns;
+    }
+    if (!spin?.turns) return undefined;
+    const { motor, motorTurns } = trains[spin.train];
+    return motorTurns && motor !== id
+        ? motorTurns / Math.abs(spin.turns)
+        : undefined;
 }
 
 function stopsOf({ trains = [], motion, parts }: AssemblyScene): Moved[] {

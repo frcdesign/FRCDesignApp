@@ -1406,15 +1406,29 @@ describe("what a motor turns", () => {
         slides: { mover: 0, by: [0, 25.4] }
     };
     const geared = {
-        trains: [{ motor: "Motor", motorTurns: 1 }],
+        trains: [
+            { motor: "Motor", motorTurns: 1 },
+            {
+                motor: "Motor",
+                motorTurns: 1,
+                mover: { index: 1, turns: (-60 * Math.PI) / 180 }
+            }
+        ],
         motion: {
-            movers: [{ id: "Idler", ...slide }],
-            joints: [{ mover: 0, origin: [0, 0, 0], axis: [0, 1, 0] }],
+            movers: [
+                { id: "Idler", ...slide },
+                { id: "Arm", type: "turn", units: "in" }
+            ],
+            joints: [
+                { mover: 0, origin: [0, 0, 0], axis: [0, 1, 0] },
+                { mover: 1, origin: [0, 0, 0], axis: [1, 0, 0] }
+            ],
             linkages: [],
             poses: { start: {} }
         },
         parts: [
             part("Motor"),
+            part("Arm"),
             part("Gear", { ...spin, turns: -0.02 }),
             part("Idler", { ...spin, turns: 0.5 }),
             { ...part("Chain"), run: { type: "chain", loop: chain } }
@@ -1428,11 +1442,18 @@ describe("what a motor turns", () => {
         fireEvent.click(row("Gear"));
         fireEvent.click(row("Idler"));
         expect(screen.getByText("Slides 0.60 in")).toBeDefined();
+        expect(screen.queryByText(/Geared/)).toBeNull();
+        fireEvent.click(row("Idler"));
+        fireEvent.click(row("Arm"));
+        expect(screen.getByText("Geared 60:1 from its motor")).toBeDefined();
     });
 
     it("leaves a tensioner where it is as the rest runs", () => {
-        const scene = geared as AssemblyScene;
-        expect(playRunning(scene)).toBeUndefined();
+        const stops = playRunning(geared as AssemblyScene)?.stops;
+        expect(stops?.map((stop) => Object.keys(stop))).toEqual([
+            ["Arm"],
+            ["Arm"]
+        ]);
     });
 
     it("draws less when it can't keep up, and doesn't go back to what was too much", () => {
