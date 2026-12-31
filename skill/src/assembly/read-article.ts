@@ -1,7 +1,7 @@
 import {
     blueAllianceUrl,
     modelPath
-} from "../../../src/backend/features/aster/methods-contract.ts";
+} from "../../../src/backend/features/aster/records-contract.ts";
 import {
     type Article,
     type ArticleExample,
@@ -10,7 +10,7 @@ import {
     type ArticleSection,
     ARTICLES
 } from "./articles.ts";
-import { LIBRARY_METHODS, LIBRARY_ROBOTS } from "./library-robots.ts";
+import { LIBRARY_ROBOTS } from "./library-robots.ts";
 import { TOPIC_IDS } from "./topics.ts";
 
 /** By topic, or by id for a team's. */
@@ -18,7 +18,7 @@ export type Articles = Record<string, Article | undefined>;
 
 export function isArticleId(id: string): id is ArticleId {
     return (
-        (TOPIC_IDS as string[]).includes(id) ||
+        (TOPIC_IDS as readonly string[]).includes(id) ||
         LIBRARY_ROBOTS.some((robot) => robot.id === id)
     );
 }
@@ -31,10 +31,11 @@ function entriesOf(articles: Articles): [string, Article][] {
 
 /** The articles there are, for an agent to choose from. */
 export function listArticles(app: string, articles: Articles = ARTICLES) {
-    return entriesOf(articles).map(([topic, { title, intro }]) => ({
+    return entriesOf(articles).map(([topic, { title, intro, sections }]) => ({
         article: topic,
         title,
         intro,
+        sections: sections.map((section) => section.title),
         url: app + articlePath(topic)
     }));
 }
@@ -46,11 +47,7 @@ export function summarizeArticle({ title, intro, sections }: Article) {
         intro,
         shows: sections.flatMap((section) =>
             [
-                ...new Set(
-                    section.examples?.map(
-                        ({ method, model }) => method?.robot ?? model?.robot
-                    )
-                )
+                ...new Set(section.examples?.map(({ model }) => model?.robot))
             ].flatMap((robot) =>
                 robot
                     ? [{ robot, section: section.id, title: section.title }]
@@ -142,41 +139,19 @@ function readSection(topic: string, section: ArticleSection, app: string) {
     };
 }
 
-/** The library robot's method an example is about. */
-export function methodOf({ method }: ArticleExample) {
-    return (
-        method &&
-        LIBRARY_METHODS.find(
-            ({ id, robot }) => id === method.id && robot.id === method.robot
-        )
-    );
-}
-
 /** What's known of an example's robot, when it's a team's. */
-export function recordOf({ method, model }: ArticleExample) {
-    const id = method?.robot ?? model?.robot;
-    return LIBRARY_ROBOTS.find((robot) => robot.id === id)?.record;
+export function recordOf({ model }: ArticleExample) {
+    return LIBRARY_ROBOTS.find((robot) => robot.id === model?.robot)?.record;
 }
 
 function shownBy(example: ArticleExample, app: string) {
-    const method = methodOf(example);
-    if (method) {
-        const { works, change, robot } = method;
-        return {
-            model: app + modelPath(robot.id, method),
-            // Read from their CAD, so these aren't their reasons
-            whatItIs: works,
-            whatToWeigh: change,
-            cad: recordOf(example)?.cadUrl,
-            releaseThread: recordOf(example)?.threadUrl,
-            blueAlliance: blueAllianceUrl(undefined, robot)
-        };
-    }
-    return example.model
-        ? {
-              model: app + modelPath(example.model.robot, example.model),
-              cad: recordOf(example)?.cadUrl,
-              releaseThread: recordOf(example)?.threadUrl
-          }
-        : {};
+    const { model } = example;
+    if (!model) return {};
+    const record = recordOf(example);
+    return {
+        model: app + modelPath(model.robot, model),
+        cad: record?.cadUrl,
+        releaseThread: record?.threadUrl,
+        blueAlliance: record && blueAllianceUrl(undefined, record)
+    };
 }

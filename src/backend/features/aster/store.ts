@@ -20,7 +20,7 @@ import {
     shownTeam
 } from "../teams/store";
 import type { DesignManifest, DesignsOut, DesignSummary } from "./contract";
-import { getRecords } from "./methods";
+import { getRecords } from "./records";
 import {
     designCommentMessages,
     designComments,

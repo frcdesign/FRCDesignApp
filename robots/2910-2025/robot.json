@@ -10,28 +10,5 @@
         "resultsUrl": "https://www.thebluealliance.com/event/2025cmptx",
         "cadUrl": "https://2910.onshape.com/documents/f33ab032b00dc4b711aa86a6/w/951c0955d38b370eab02b587/e/415a66cb7efdf4aba6199086",
         "threadUrl": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
-    },
-    "models": [
-        { "topic": "drivetrain", "file": "Drivetrain.assembly.json" },
-        {
-            "topic": "electronics",
-            "file": "Drivetrain.assembly.json",
-            "parts": [
-                "RoboRIO",
-                "Power Distribution Panel",
-                "Battery",
-                "Main Breaker",
-                "Radio",
-                "Ethernet Switch",
-                "CANdle",
-                "Pigeon"
-            ]
-        },
-        { "topic": "arm-pivot", "file": "Pivot.assembly.json" },
-        { "topic": "gearbox", "file": "Pivot.assembly.json" },
-        { "topic": "elevator", "file": "Arm.assembly.json" },
-        { "topic": "climber", "file": "Climber.assembly.json" },
-        { "topic": "intake", "file": "Wrist.assembly.json" }
-    ],
-    "methods": []
+    }
 }

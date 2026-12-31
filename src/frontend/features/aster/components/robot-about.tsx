@@ -1,28 +1,15 @@
-import {
-    Button,
-    FileButton,
-    Group,
-    SimpleGrid,
-    Stack,
-    Text
-} from "@mantine/core";
+import { Button, Group, Stack, Text } from "@mantine/core";
 import {
     ArrowSquareOutIcon,
-    FileArrowUpIcon,
-    LightbulbIcon,
-    PencilSimpleIcon,
-    PlusIcon
+    InfoIcon,
+    PencilSimpleIcon
 } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import type { DesignOut } from "@backend/features/aster/contract";
-import { blueAllianceUrl } from "@backend/features/aster/methods-contract";
+import { blueAllianceUrl } from "@backend/features/aster/records-contract";
 import { articlePath } from "../../../../../skill/src/assembly/articles.ts";
 import { AppLink } from "../../../components/app-link";
-import {
-    SectionError,
-    SectionLoading,
-    SectionNotice
-} from "../../../components/app-notice";
+import { SectionNotice } from "../../../components/app-notice";
 import {
     FontWeight,
     IconSize,
@@ -30,33 +17,26 @@ import {
 } from "../../../lib/style-constants";
 import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
-import { openMethodForm, openRecordForm } from "../open-method-forms";
-import {
-    useAddMethodsMutation,
-    useArticlesQuery,
-    useRobotMethodsQuery
-} from "../queries";
+import { openRecordForm } from "../open-record-form";
+import { useArticlesQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
-import { MethodCard } from "./method-card";
 
-interface RobotMethodsProps {
+interface RobotAboutProps {
     design: DesignOut;
     link: string | undefined;
 }
 
-/** When a robot played, and what worked on it. Whoever can change the robot changes them here. */
-export function RobotMethods(props: RobotMethodsProps): ReactNode {
+/** When a robot played, and the articles on it. Whoever can change the robot says when here. */
+export function RobotAbout(props: RobotAboutProps): ReactNode {
     const { design, link } = props;
-    const { id, team, record, documents, manage } = design;
-    const methodsQuery = useRobotMethodsQuery(id, link);
+    const { id, team, record, manage } = design;
     const sections = useSectionsOn(id);
-    const addFile = useAddMethodsMutation(id, documents);
     const cadUrl = record?.cadUrl;
     if (!record) {
         return (
             <SectionNotice
-                icon={<LightbulbIcon size={IconSize.SECTION} />}
-                title={m.asterMethodsNone()}
+                icon={<InfoIcon size={IconSize.SECTION} />}
+                title={m.asterRecordNone()}
                 description={m.asterPastRobotDescription()}
                 action={
                     manage && (
@@ -69,14 +49,6 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
         );
     }
     const blueAlliance = blueAllianceUrl(team, record);
-    const add = manage && (
-        <Button
-            leftSection={<PlusIcon />}
-            onClick={() => openMethodForm(id, record, documents)}
-        >
-            {m.asterMethodAdd()}
-        </Button>
-    );
     return (
         <Stack>
             <Group justify="space-between" wrap="wrap">
@@ -93,7 +65,7 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                             leftSection={<ArrowSquareOutIcon />}
                             onClick={() => openUrlInNewTab(cadUrl)}
                         >
-                            {m.asterMethodOpenCad()}
+                            {m.asterOpenCad()}
                         </Button>
                     )}
                     {blueAlliance && (
@@ -114,64 +86,9 @@ export function RobotMethods(props: RobotMethodsProps): ReactNode {
                             {m.asterRecordEdit()}
                         </Button>
                     )}
-                    {manage && (
-                        <FileButton
-                            accept="application/json"
-                            onChange={(file) => file && addFile.mutate(file)}
-                        >
-                            {(props) => (
-                                <Button
-                                    {...props}
-                                    variant="default"
-                                    leftSection={<FileArrowUpIcon />}
-                                    loading={addFile.isPending}
-                                >
-                                    {m.asterMethodsAddFile()}
-                                </Button>
-                            )}
-                        </FileButton>
-                    )}
-                    {add}
                 </Group>
             </Group>
             {sections.length > 0 && <InArticles sections={sections} />}
-            {methodsQuery.isPending ? (
-                <SectionLoading title={m.asterMethodsLoading()} />
-            ) : methodsQuery.isError ? (
-                <SectionError
-                    title={m.asterMethodsFailed()}
-                    error={methodsQuery.error}
-                />
-            ) : methodsQuery.data.methods.length === 0 ? (
-                sections.length === 0 && (
-                    <SectionNotice
-                        icon={<LightbulbIcon size={IconSize.SECTION} />}
-                        title={m.asterMethodsNone()}
-                    />
-                )
-            ) : (
-                <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                    {methodsQuery.data.methods.map((method) => (
-                        <MethodCard
-                            key={method.id}
-                            method={method}
-                            canApprove={methodsQuery.data.canApprove}
-                            link={link}
-                            isOnRobot
-                            onEdit={
-                                manage &&
-                                (() =>
-                                    openMethodForm(
-                                        id,
-                                        record,
-                                        documents,
-                                        method
-                                    ))
-                            }
-                        />
-                    ))}
-                </SimpleGrid>
-            )}
         </Stack>
     );
 }

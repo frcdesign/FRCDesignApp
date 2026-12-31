@@ -38,8 +38,8 @@ import {
     requireViewerOrExampleMiddleware,
     designRoute
 } from "./guards";
-import { designRecord } from "./method-routes";
-import { deleteMethodPictures, saveRecord } from "./methods";
+import { designRecord } from "./record-routes";
+import { saveRecord } from "./records";
 import { requireRobotManager } from "./proposals";
 import { designComments, designs } from "./schema";
 import { serveFile, serveJson } from "./serve-file";
@@ -240,7 +240,6 @@ asterRoutes.delete(designRoute(), requireViewerMiddleware, async (c) => {
         }
         for (const each of [{ id }, ...proposals]) {
             await deletePictures(c.env.BLOB, each.id);
-            await deleteMethodPictures(c.env.BLOB, each.id);
         }
     });
     return c.body(null, 204);

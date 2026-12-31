@@ -580,8 +580,7 @@ export function trackAster(
         | EventType.ASTER_COMPARE
         | EventType.ASTER_PROPOSAL
         | EventType.ASTER_MERGE
-        | EventType.ASTER_LOOKUP
-        | EventType.ASTER_METHOD
+        | EventType.ASTER_RECORD
         | EventType.ASTER_ARTICLE
         | EventType.ASTER_AGENT_CHECK
         | EventType.ASTER_AGENT_PARTS,

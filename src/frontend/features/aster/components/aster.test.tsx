@@ -8,7 +8,7 @@ import {
     vi
 } from "vitest";
 import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
-import { modals, ModalsProvider } from "@mantine/modals";
+import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import {
     act,
@@ -50,10 +50,6 @@ import {
     Mechanism
 } from "../../../../../skill/src/assembly/motion.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
-import type {
-    MethodsOut,
-    ProvenMethod
-} from "@backend/features/aster/methods-contract";
 import { compareScenes } from "../compare-scene";
 import { placeComments } from "../place-comments";
 import { withSafeLinks } from "../safe-links";
@@ -103,15 +99,11 @@ vi.mock("../../../lib/library", async (importOriginal) => ({
 }));
 
 const { teamContextQueryKey } = await import("../../teams/queries");
-const { commentsQueryKey, designQueryKey, designsQueryKey, methodsQueryKey } =
+const { commentsQueryKey, designQueryKey, designsQueryKey } =
     await import("../queries");
-const { openMethodForm } = await import("../open-method-forms");
-const { MethodForm } = await import("./method-form");
 const { ArticlePage } = await import("./article-page");
 const { ArticleNav } = await import("./article-nav");
-const { MethodLibrary } = await import("./method-library");
-const { RobotMethods } = await import("./robot-methods");
-const { MethodLinks } = await import("./method-links");
+const { RobotAbout } = await import("./robot-about");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
@@ -1408,60 +1400,14 @@ it("keeps only a published part's links to websites", () => {
     ]);
 });
 
-describe("proven methods", () => {
-    const method: ProvenMethod = {
-        id: "m",
-        topic: "chain-tension",
-        title: "Sliding idler",
-        works: "Slots in both plates",
-        change: "Easier to reach",
-        robot: {
-            id: "one",
-            name: "Lockdown",
-            team: FIRST,
-            isPublic: true,
-            season: 2024
-        },
-        isApproved: false,
-        at: "2026-01-01T00:00:00.000Z"
-    };
-    const renderLibrary = (canApprove: boolean, robot = method.robot) => {
-        // Read again after a change, which another test's answers would break
+describe("articles", () => {
+    it("have examples that open the model", () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
-        const queryClient = client();
-        queryClient.setQueryData<MethodsOut>(methodsQueryKey("turret"), {
-            methods: [{ ...method, robot }],
-            canApprove
-        });
-        renderWithProviders(
-            <MethodLibrary topic="turret" onTopic={vi.fn()} />,
-            queryClient
-        );
-    };
-
-    it("say why each worked and what its team would change", () => {
-        renderLibrary(false);
-        screen.getByText("Slots in both plates");
-        screen.getByText("Easier to reach");
-        screen.getByText("Lockdown");
-        screen.getByText("2024 season");
-        screen.getByText("In review");
-        expect(screen.queryByText("Approve")).toBeNull();
-    });
-
-    it("are under the article on their topic, whose examples open the model", () => {
-        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
-        const queryClient = client();
-        queryClient.setQueryData<MethodsOut>(methodsQueryKey("arm-pivot"), {
-            methods: [{ ...method, topic: "arm-pivot" }],
-            canApprove: false
-        });
         renderWithProviders(
             <ArticlePage topic="arm-pivot" article={ARTICLES["arm-pivot"]!} />,
-            queryClient
+            client()
         );
         screen.getByText("HXL or another large tube");
-        screen.getByText("Sliding idler");
         expect(
             screen
                 .getAllByText("View on robot")
@@ -1471,7 +1417,7 @@ describe("proven methods", () => {
         );
     });
 
-    it("are under articles listed by what they're about, or by what's searched for", async () => {
+    it("are listed by what they're about, or by what's searched for", async () => {
         const hits = [
             {
                 topic: "2910-2025",
@@ -1500,7 +1446,7 @@ describe("proven methods", () => {
         });
     });
 
-    it("are beside a team's own article, which its team can update and delete", async () => {
+    it("of a team are its own to update and delete", async () => {
         const mine = {
             id: "ours",
             team: { program: Program.FRC, number: 10553, name: "Robo" },
@@ -1532,7 +1478,7 @@ describe("proven methods", () => {
         );
     });
 
-    it("are under an article that admins comment on, a section at a time", async () => {
+    it("are commented on by admins, a section at a time", async () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         mocks.apiPost.mockResolvedValue({ comments: [] });
         const article = ARTICLES["arm-pivot"]!;
@@ -1560,7 +1506,7 @@ describe("proven methods", () => {
         );
     });
 
-    it("are under an article whose words an admin selects to ask for them to go", async () => {
+    it("have words an admin selects to ask for them to go", async () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         mocks.apiPost.mockResolvedValue({ comments: [] });
         // jsdom lays nothing out
@@ -1593,41 +1539,10 @@ describe("proven methods", () => {
         );
     });
 
-    it("aren't passed off as the words of a team whose CAD they're from", () => {
-        renderLibrary(false, { ...method.robot, builtBy: 9999 });
-        screen.getByText("Read from CAD");
-        screen.getByText(`${FIRST.program} 9999`);
-        screen.getByText("What it is");
-        screen.getByText("What to weigh");
-        expect(screen.queryByText("Why it worked")).toBeNull();
-    });
-
-    it("are linked to from guidance, each at the model that shows it", () => {
-        const queryClient = client();
-        const shown = { ...method, file: "Arm Drive.assembly.json" };
-        queryClient.setQueryData<MethodsOut>(methodsQueryKey(method.topic), {
-            methods: [shown],
-            canApprove: false
-        });
-        renderWithProviders(<MethodLinks topic="chain-tension" />, queryClient);
-        const linkOf = (text: RegExp) =>
-            screen.getByText(text).closest("a")!.getAttribute("href");
-        expect(linkOf(/Sliding idler .*2024/)).toBe(
-            "/aster/one?assembly=Arm+Drive.assembly.json"
-        );
-        // A library robot's opens with the parts it's about picked out
-        expect(linkOf(/72 links \(FRC 1678, 2023\)/)).toContain(
-            "/aster/citrus-2023?assembly=Arm.assembly.json&parts=Left+Arm+Chain"
-        );
-        expect(linkOf(/How teams did it/)).toBe(
-            "/aster/proven?topic=chain-tension"
-        );
-    });
-
-    it("are the articles that show a library robot with none", async () => {
+    it("are listed on each robot they show", async () => {
         mocks.apiGet.mockRejectedValue(new Error("Only hosted robots are"));
         renderWithProviders(
-            <RobotMethods
+            <RobotAbout
                 design={{
                     ...robot("2910-2025"),
                     record: { season: 2025, builtBy: 2910 },
@@ -1642,135 +1557,9 @@ describe("proven methods", () => {
         expect(link.closest("a")!.getAttribute("href")).toMatch(
             /^\/aster\/articles\/elevator#./
         );
-        expect(screen.queryByText("Failed to load methods.")).toBeNull();
     });
 
-    it("are added from a file, but for those already there", async () => {
-        mocks.apiGet.mockResolvedValue({
-            methods: [method],
-            canApprove: false
-        });
-        mocks.apiPost.mockResolvedValue({ methods: [], canApprove: false });
-        mocks.apiPut.mockResolvedValue({ methods: [], canApprove: false });
-        const { container } = renderWithProviders(
-            <RobotMethods
-                design={{
-                    ...robot("one"),
-                    record: { season: 2024 },
-                    documents: [
-                        {
-                            file: "Lift.yaml",
-                            name: "Lift",
-                            scene: "scene",
-                            report: "report"
-                        }
-                    ],
-                    canComment: true,
-                    manage: {}
-                }}
-                link={undefined}
-            />,
-            client()
-        );
-        const { topic, title, works, change } = method;
-        const written = { topic, title, works, change };
-        const added = { ...written, title: "Fixed spacing" };
-        const file = new File(
-            [
-                JSON.stringify({
-                    methods: [
-                        { ...written, works: "Reworded", file: "Lift.yaml" },
-                        { ...added, file: "Unpublished.yaml" }
-                    ]
-                })
-            ],
-            "methods.json",
-            { type: "application/json" }
-        );
-        await userEvent.upload(container.querySelector("input")!, file);
-        await waitFor(() => expect(mocks.apiPost).toHaveBeenCalledTimes(1));
-        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/methods", {
-            body: added
-        });
-        // Its words are kept, and only the assembly it had none of is added
-        expect(mocks.apiPut).toHaveBeenCalledTimes(1);
-        expect(mocks.apiPut).toHaveBeenCalledWith("/designs/one/methods/m", {
-            body: { ...written, file: "Lift.yaml" }
-        });
-    });
-
-    it("are shown of the library's robots to somebody signed out", () => {
-        const queryClient = client(false);
-        renderWithProviders(
-            <MethodLibrary topic="climber" onTopic={vi.fn()} />,
-            queryClient
-        );
-        screen.getByText("Margie");
-        screen.getByText("Citrus Circuits - 1678");
-        screen.getByText("2022 - Hopper Division winner");
-        screen.getByText("Open model");
-        screen.getByText("The Blue Alliance");
-        screen.getByText("Sign in to see other teams' methods");
-        expect(mocks.apiGet).not.toHaveBeenCalled();
-    });
-
-    it("are approved as they were read", async () => {
-        mocks.apiPost.mockResolvedValue(undefined);
-        renderLibrary(true);
-        await userEvent.click(screen.getByRole("button", { name: "Approve" }));
-        expect(mocks.apiPost).toHaveBeenCalledWith("/methods/m/approval", {
-            body: { isApproved: true, at: method.at }
-        });
-    });
-
-    it("aren't saved without what the team would change", async () => {
-        mocks.apiPut.mockResolvedValue({ methods: [], canApprove: false });
-        renderWithProviders(
-            <MethodForm
-                designId="one"
-                record={method.robot}
-                documents={[]}
-                method={{ ...method, change: "" }}
-            />,
-            client()
-        );
-        const save = screen.getByRole("button", { name: "Save" });
-        expect(save.hasAttribute("disabled")).toBe(true);
-        await userEvent.type(screen.getByLabelText("What we'd change"), "Tabs");
-        await userEvent.click(save);
-        expect(mocks.apiPut).toHaveBeenCalledWith(
-            "/designs/one/methods/m",
-            expect.objectContaining({
-                body: expect.objectContaining({ change: "Tabs" }) as unknown
-            })
-        );
-    });
-
-    it("start empty after another is saved", async () => {
-        mocks.apiPost.mockResolvedValue({ methods: [], canApprove: false });
-        const Open = () => (
-            <button onClick={() => openMethodForm("one", { season: 2024 }, [])}>
-                Open
-            </button>
-        );
-        renderWithProviders(
-            <ModalsProvider>
-                <Open />
-            </ModalsProvider>,
-            client()
-        );
-        await userEvent.click(screen.getByText("Open"));
-        await userEvent.type(await screen.findByLabelText("Title"), "First");
-        act(() => modals.closeAll());
-        fireEvent.click(screen.getByText("Open"));
-        await waitFor(() =>
-            expect(screen.getByLabelText<HTMLInputElement>("Title").value).toBe(
-                ""
-            )
-        );
-    });
-
-    it("come from a robot marked as a past one when it's made", async () => {
+    it("can be on a robot marked as a past one when it's made", async () => {
         mocks.apiPost.mockResolvedValue({ id: "new", uploadKey: "key" });
         renderWithProviders(<NewRobotForm teams={[TEAM]} />, client());
         await userEvent.type(screen.getByLabelText("Name"), "Lockdown");

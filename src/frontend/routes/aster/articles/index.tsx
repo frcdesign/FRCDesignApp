@@ -7,13 +7,12 @@ import {
     Stack,
     Title
 } from "@mantine/core";
-import { LightbulbIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { ArticleSummary } from "../../../features/aster/components/article-page";
 import { ArticleSearch } from "../../../features/aster/components/article-nav";
 import { openNewArticle } from "../../../features/aster/open-modals";
-import { PROVEN_URL } from "../../../features/aster/navigation";
 import { useArticleGroups } from "../../../features/aster/use-article-groups";
 import { useNeedsIdentity } from "../../../features/auth/access-level";
 import { useTeamContextQuery } from "../../../features/teams/queries";
@@ -66,15 +65,6 @@ function ArticleList(): ReactNode {
                                 {m.asterArticleAdd()}
                             </Button>
                         )}
-                        <Button
-                            variant="default"
-                            leftSection={<LightbulbIcon />}
-                            renderRoot={(others) => (
-                                <Link to={PROVEN_URL} {...others} />
-                            )}
-                        >
-                            {m.asterMethods()}
-                        </Button>
                     </Group>
                 </Group>
                 {hasRoom ? (

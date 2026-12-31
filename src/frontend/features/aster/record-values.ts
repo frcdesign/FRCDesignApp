@@ -2,7 +2,7 @@ import {
     type DesignRecord,
     FIRST_SEASON,
     MAX_TEAM_NUMBER
-} from "@backend/features/aster/methods-contract";
+} from "@backend/features/aster/records-contract";
 import {
     type FirstTeam,
     Program,
@@ -97,15 +97,4 @@ export function seasonLine({
 /** The team that built another's robot, which plays in the same program: FRC's, on no team. */
 function builtByLabel(team: FirstTeam | undefined, builtBy: number): string {
     return `${team?.program ?? Program.FRC} ${builtBy}`;
-}
-
-/** Only a robot's own team can say why something worked. */
-export function worksLabel({ builtBy }: Pick<DesignRecord, "builtBy">): string {
-    return builtBy === undefined ? m.asterMethodWorks() : m.asterMethodWhat();
-}
-
-export function changeLabel({
-    builtBy
-}: Pick<DesignRecord, "builtBy">): string {
-    return builtBy === undefined ? m.asterMethodChange() : m.asterMethodWeigh();
 }

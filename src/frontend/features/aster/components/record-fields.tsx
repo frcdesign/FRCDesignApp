@@ -5,7 +5,7 @@ import {
     MAX_RESULTS_LENGTH,
     MAX_TEAM_NUMBER,
     MAX_URL_LENGTH
-} from "@backend/features/aster/methods-contract";
+} from "@backend/features/aster/records-contract";
 import { m } from "../../../paraglide/messages";
 import { latestSeason, type RecordValues, urlProblem } from "../record-values";
 
@@ -46,7 +46,7 @@ export function RecordFields(props: RecordFieldsProps): ReactNode {
                 }
             />
             <TextInput
-                label={m.asterMethodUrl()}
+                label={m.asterRecordCad()}
                 value={values.cadUrl}
                 maxLength={MAX_URL_LENGTH}
                 error={urlProblem(values.cadUrl)}

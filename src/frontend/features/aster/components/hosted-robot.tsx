@@ -23,9 +23,8 @@ import type { Packs } from "../../assemblies/assembly-stage";
 import { ASTER_URL } from "../navigation";
 import { CleanupNotice } from "./cleanup-notice";
 import { CompareVersions, ProposalChanges } from "./compare-versions";
-import { MethodLinks } from "./method-links";
 import { ProposalNotice } from "./proposal-notice";
-import { RobotMethods } from "./robot-methods";
+import { RobotAbout } from "./robot-about";
 import { openShare } from "../open-modals";
 import {
     type ShownDocument,
@@ -146,7 +145,7 @@ export function HostedRobot(props: HostedRobotProps): ReactNode {
     if (design.record) {
         return (
             <Container size="xl" py="xl">
-                <RobotMethods design={design} link={link} />
+                <RobotAbout design={design} link={link} />
             </Container>
         );
     }
@@ -307,7 +306,6 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             opening={isFetching ? asked.file : undefined}
             onOpen={onOpen}
             isChecked={!(design.isExample && design.record)}
-            renderMethods={(topic) => <MethodLinks topic={topic} />}
             comments={comments}
             versions={
                 onCompare && version !== undefined && version > 1

@@ -16,7 +16,6 @@ import type {
 } from "../../../../skill/src/assembly/comment.ts";
 import type { Article } from "../../../../skill/src/assembly/articles.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
-import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { teams } from "../../db/schema";
 import type { ProposalStatus, DesignManifest, DesignSource } from "./contract";
 import type { JobAnswer, JobRequest } from "./jobs-contract";
@@ -194,7 +193,7 @@ export const articleVersions = sqliteTable(
     (t) => [primaryKey({ columns: [t.topic, t.number] })]
 );
 
-/** What a robot that was built and played did. Only one with this has methods. */
+/** What a robot that was built and played did. */
 export const designRecords = sqliteTable("design_records", {
     designId: text("design_id")
         .primaryKey()
@@ -205,36 +204,6 @@ export const designRecords = sqliteTable("design_records", {
     results: text("results"),
     cadUrl: text("cad_url")
 });
-
-/** One way a past robot's team solved something. Its picture is in R2; see `methods.ts`. */
-export const designMethods = sqliteTable(
-    "design_methods",
-    {
-        id: text("id")
-            .primaryKey()
-            .$defaultFn(() => crypto.randomUUID()),
-        designId: text("design_id")
-            .notNull()
-            .references(() => designs.id, { onDelete: "cascade" }),
-        topic: text("topic").$type<TopicId>().notNull(),
-        title: text("title").notNull(),
-        works: text("works").notNull(),
-        change: text("change").notNull(),
-        url: text("url"),
-        // The assembly that shows it, as the manifest names it.
-        file: text("file"),
-        // Its SHA-256.
-        picture: text("picture"),
-        writtenBy: text("written_by").notNull(),
-        writtenAt: integer("written_at", { mode: "timestamp_ms" }).notNull(),
-        // Null until an admin lets every team see it, and again once it's changed.
-        approvedBy: text("approved_by")
-    },
-    (t) => [
-        index("design_methods_design_idx").on(t.designId),
-        index("design_methods_topic_idx").on(t.topic)
-    ]
-);
 
 /** What an agent asked of its person's open tab, kept an hour; see `jobs.ts`. */
 export const designJobs = sqliteTable(

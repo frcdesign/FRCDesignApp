@@ -55,7 +55,7 @@ import { asterCommentRoutes } from "./features/aster/comment-routes";
 import { asterImportRoutes } from "./features/aster/import-routes";
 import { asterJobRoutes } from "./features/aster/job-routes";
 import { asterMcpRoutes } from "./features/aster/mcp-routes";
-import { asterMethodRoutes } from "./features/aster/method-routes";
+import { asterRecordRoutes } from "./features/aster/record-routes";
 import { asterRoutes } from "./features/aster/routes";
 import { asterUploadRoutes } from "./features/aster/upload-routes";
 import { asterProposalRoutes } from "./features/aster/proposal-routes";
@@ -118,7 +118,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["aster", asterCommentRoutes],
     ["aster", asterVersionRoutes],
     ["aster", asterProposalRoutes],
-    ["aster", asterMethodRoutes],
+    ["aster", asterRecordRoutes],
     ["aster", asterAgentRoutes],
     ["aster", asterJobRoutes],
     ["aster", asterMcpRoutes],

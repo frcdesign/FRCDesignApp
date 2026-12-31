@@ -42,18 +42,20 @@
                 {
                     "title": "FRC 1678, 2023: continuous, rope",
                     "text": "On each side, one cord goes over a pulley on the outer tube and around two on the middle one, then under the inner one. For each inch of cord wound in, the arm goes out an inch.",
-                    "method": {
+                    "model": {
                         "robot": "citrus-2023",
-                        "id": "three-nested-stages-from-plain-2x1"
+                        "file": "Arm.assembly.json",
+                        "view": "rigging"
                     },
                     "moves": "all"
                 },
                 {
                     "title": "FRC 1778, 2025: continuous, belt",
                     "text": "A 15 mm wide belt on each side, about 13.5 ft long, goes through both stages. Both of its ends are on the carriage, so the motors pull it down as well as up.",
-                    "method": {
+                    "model": {
                         "robot": "chill-out-2025",
-                        "id": "two-belts-clamped-at-the-carriage"
+                        "file": "Elevator.assembly.json",
+                        "view": "rigging"
                     },
                     "moves": "all"
                 }

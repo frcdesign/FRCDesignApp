@@ -1,6 +1,6 @@
 import { Button } from "@mantine/core";
 import { type ReactNode, type SubmitEvent, useState } from "react";
-import type { DesignRecord } from "@backend/features/aster/methods-contract";
+import type { DesignRecord } from "@backend/features/aster/records-contract";
 import { AppModalBody, AppModalFooter } from "../../../components/app-modal";
 import { useAppModal } from "../../../components/open-app-modal";
 import { m } from "../../../paraglide/messages";
@@ -39,7 +39,7 @@ export function RecordForm(props: RecordFormProps): ReactNode {
                     loading={save.isPending}
                     disabled={!entered}
                 >
-                    {m.asterMethodSave()}
+                    {m.asterRecordSave()}
                 </Button>
             </AppModalFooter>
         </form>

@@ -1,7 +1,7 @@
 import { type ArticleId, ARTICLES, articleFor, excerptOf } from "./articles.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
-import { methodOf, readArticle } from "./read-article.ts";
+import { readArticle } from "./read-article.ts";
 import { Mechanism } from "./motion.ts";
 import {
     existsSync,
@@ -235,24 +235,11 @@ const partIn = (folder: string, file: string, name: string): boolean => {
     return !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"));
 };
 
-it("has each library robot's assemblies, pictures and parts pointed out", () => {
-    for (const { id, file, methods, models } of LIBRARY_ROBOTS) {
-        const inRobot = (...path: string[]) => join(ROBOTS, id, ...path);
-        const files = methods.flatMap(({ file, picture }) => [
-            inRobot(file!),
-            inRobot("pictures", picture)
-        ]);
-        const missing = [inRobot(file), ...files].filter(
-            (path) => !existsSync(path)
-        );
-        expect(missing).toEqual([]);
-        const gone = [...methods, ...models].flatMap(({ file, parts = [] }) =>
-            parts.filter((part) => !partIn(inRobot(), file!, part))
-        );
-        expect(gone).toEqual([]);
-        const ids = methods.map(({ id }) => id);
-        expect(new Set(ids).size).toBe(ids.length);
-    }
+it("has each library robot's assembly", () => {
+    const missing = LIBRARY_ROBOTS.map(({ id, file }) =>
+        join(ROBOTS, id, file)
+    ).filter((path) => !existsSync(path));
+    expect(missing).toEqual([]);
 });
 
 it("has what each article points to, and an article for each check that names one", () => {
@@ -261,13 +248,9 @@ it("has what each article points to, and an article for each check that names on
         const ids = sections.map(({ id }) => id);
         expect(new Set(ids).size).toBe(ids.length);
         const examples = sections.flatMap(({ examples = [] }) => examples);
-        const missing = examples.filter(
-            (example) => example.method && !methodOf(example)
-        );
-        expect(missing).toEqual([]);
         expect(articleSchema.safeParse(article).error).toBeUndefined();
         const shown = examples.flatMap((example) => {
-            const drawn = methodOf(example) ?? example.model;
+            const drawn = example.model;
             if (!drawn) return [];
             const { around = [], held, moves = ALL_MOVES } = example;
             const rest = [
@@ -279,8 +262,7 @@ it("has what each article points to, and an article for each check that names on
                 { ...drawn, parts: drawn.parts && [...drawn.parts, ...rest] }
             ];
         });
-        const gone = shown.flatMap(({ robot, file, parts = [], view }) => {
-            const id = typeof robot === "string" ? robot : robot.id;
+        const gone = shown.flatMap(({ robot: id, file, parts = [], view }) => {
             const folder =
                 id === "thrifty-elevator"
                     ? join(

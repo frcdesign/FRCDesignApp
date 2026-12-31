@@ -5,14 +5,11 @@
  *     npm run aster:examples
  */
 import { fork } from "node:child_process";
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { loadGeometryKernel } from "../fs/src/eval/geometry-node.ts";
 import { partLibrary } from "../skill/part-library.ts";
-import {
-    LIBRARY_ROBOTS,
-    libraryPicturePath
-} from "../skill/src/assembly/library-robots.ts";
+import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
 import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/build-robot.ts";
@@ -144,13 +141,6 @@ if (only) {
     rmSync(folder, { recursive: true, force: true });
     mkdirSync(folder, { recursive: true });
     const examples = await buildAll();
-    for (const { id, methods } of LIBRARY_ROBOTS) {
-        for (const { picture } of methods) {
-            const served = inPublic(libraryPicturePath(id, picture));
-            mkdirSync(dirname(served), { recursive: true });
-            cpSync(join(root, "robots", id, "pictures", picture), served);
-        }
-    }
     writeFileSync(inPublic(EXAMPLES_PATH), JSON.stringify(examples));
     writeFileSync(
         inPublic(LIBRARY_PATH),

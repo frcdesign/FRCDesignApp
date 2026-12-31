@@ -1,5 +1,5 @@
 import { Divider, NavLink, Stack, Text } from "@mantine/core";
-import { Fragment, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import {
     articlePath,
     type Excerpt,
@@ -14,10 +14,6 @@ import {
     type Report,
     titleOf
 } from "../../../../../skill/src/assembly/report.ts";
-import {
-    type TopicId,
-    topicsFor
-} from "../../../../../skill/src/assembly/topics.ts";
 import { AppLink } from "../../../components/app-link";
 import { StatusIcon } from "../../../components/status-icon";
 import { Status } from "../../../lib/status";
@@ -36,8 +32,6 @@ interface FindingsListProps {
     off?: Report["off"];
     /** Those of the team's own checks, by check. */
     guides?: Report["guides"];
-    /** Links to how teams solved something. */
-    renderMethods?: (topic: TopicId) => ReactNode;
     /** Where the app is, for links to its articles. @default this page's */
     appUrl?: string;
     /** Said where there are none. */
@@ -50,7 +44,7 @@ interface FindingsListProps {
 export function FindingsList(props: FindingsListProps): ReactNode {
     const { findings, accepted, off = [], guides, empty, onShow } = props;
     const hover = useHover();
-    const { renderMethods, appUrl = "" } = props;
+    const { appUrl = "" } = props;
     const shownGuides: Record<string, Guide | undefined> = {
         ...GUIDES,
         ...guides
@@ -71,12 +65,10 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                 />
             )}
             {groupCopies(findings).map(({ message, fix, group }) => {
-                const [{ check, guide: name, article: part }] = group;
+                const [{ guide: name, article: part }] = group;
                 const excerpt = part && excerptOf(part);
-                // An article has what its guide and methods do, and more
+                // An article has what its guide does, and more
                 const guide = excerpt ? undefined : name && shownGuides[name];
-                const topics =
-                    renderMethods && !excerpt ? topicsFor(check, name) : [];
                 return (
                     <NavLink
                         key={`${message} ${fix}`}
@@ -91,7 +83,7 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                         onClick={() => onShow(group)}
                         {...hover(group.flatMap(({ parts }) => parts))}
                     >
-                        {(excerpt || guide || topics.length > 0) && (
+                        {(excerpt || guide) && (
                             <>
                                 {excerpt && (
                                     <ArticleExcerpt
@@ -100,11 +92,6 @@ export function FindingsList(props: FindingsListProps): ReactNode {
                                     />
                                 )}
                                 {guide && <GuideText guide={guide} />}
-                                {topics.map((topic) => (
-                                    <Fragment key={topic}>
-                                        {renderMethods?.(topic)}
-                                    </Fragment>
-                                ))}
                             </>
                         )}
                     </NavLink>
