@@ -90,7 +90,7 @@
             ],
             "examples": [
                 {
-                    "title": "Our example: MAXSpline in clamps",
+                    "title": "MAXSpline in clamps",
                     "text": "REV's wide clamp collar has holes 1/2 in apart, which match a 2x1 tube's. Four screws go through each upright into nuts, and the clamp does the rest.",
                     "model": {
                         "robot": "pivot-lessons",
@@ -113,7 +113,7 @@
                     ]
                 },
                 {
-                    "title": "Our example: HXL in motion blocks",
+                    "title": "HXL in motion blocks",
                     "text": "WCP's motion block fits over the side of a 2 in tube, and four screws come through the tube into it. That stops the shaft turning. The collar outside each block stops it sliding.",
                     "model": {
                         "robot": "pivot-lessons",
@@ -227,7 +227,7 @@
             ],
             "examples": [
                 {
-                    "title": "Our example: an arm spinning on MAXSpline",
+                    "title": "An arm that spins on MAXSpline",
                     "text": "The clamps on the frame keep the shaft still, and the arm spins on two bearings in its plates, about 2 in apart. The sprocket is on standoffs from the plate, bored out so that it doesn't touch the shaft. The spacers out to the frame are left out, so you can see the shaft.",
                     "model": {
                         "robot": "pivot-lessons",
@@ -249,7 +249,7 @@
                     "moves": "Arm"
                 },
                 {
-                    "title": "Our example: the same arm on HXL",
+                    "title": "The same arm on HXL",
                     "text": "The motion blocks keep the shaft still. The arm is the same one, on 1-1/4 in bearings that sit on the hex's rounded corners. Their outside is the same 47 mm, so the plates don't change. The bearing is drawn from what WCP has announced, so check its size before you cut anything. The spacers are left out here too.",
                     "model": {
                         "robot": "pivot-lessons",
@@ -291,7 +291,7 @@
             ],
             "examples": [
                 {
-                    "title": "Our example: HXL that turns two arms",
+                    "title": "HXL that turns two arms",
                     "text": "The sprocket is screwed to a clamp collar, so it has no play. Each arm is a 2x1 tube on WCP's hub, whose hole fits the hex. The shaft turns in a bearing at each end, with a collar outside each.",
                     "model": {
                         "robot": "pivot-lessons",
