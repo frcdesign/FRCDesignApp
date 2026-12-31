@@ -1,4 +1,7 @@
-import type { ArticleSection } from "../../../../skill/src/assembly/articles.ts";
+import type {
+    ArticleLabel,
+    ArticleSection
+} from "../../../../skill/src/assembly/articles.ts";
 
 /** A part that articles name, shown on a card where one does. */
 export interface ArticleComponent {
@@ -160,13 +163,17 @@ const BY_NAME = new Map(
     )
 );
 
-const NAMED = new RegExp(
-    `(?<![\\w-])(${[...BY_NAME.keys()]
+const NAMED = naming([...BY_NAME.keys()]);
+
+/** Finds any of some names, one or many of what they name. */
+function naming(names: string[]): RegExp {
+    const any = names
         // The longest first, since a rivet nut is no rivet
         .sort((a, b) => b.length - a.length)
-        .join("|")})s?(?![\\w-])`,
-    "gi"
-);
+        .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("|");
+    return new RegExp(`(?<![\\w-])(${any})(?:e?s)?(?![\\w-])`, "gi");
+}
 
 const LINK_OR_CODE = /\[[^\]]+\]\([^)]+\)|`[^`]+`/g;
 
@@ -174,6 +181,45 @@ export interface Mention {
     component: ArticleComponent;
     start: number;
     end: number;
+}
+
+/** Words for what an example's label picks out. */
+export interface LabelMention {
+    label: ArticleLabel;
+    start: number;
+    end: number;
+}
+
+/** Those that name an example's labels too, each time. They come before a component's card. */
+export function withLabels(
+    text: string,
+    mentions: Mention[],
+    labels: ArticleLabel[]
+): (Mention | LabelMention)[] {
+    const byName = new Map(
+        labels.flatMap((label) =>
+            [label.name.replace(/s$/, ""), ...(label.names ?? [])].map(
+                (name) => [name.toLowerCase(), label] as const
+            )
+        )
+    );
+    if (!byName.size) return mentions;
+    const plain = blankLinks(text);
+    const found = [...plain.matchAll(naming([...byName.keys()]))].map(
+        ({ 0: words, 1: name, index }): LabelMention => ({
+            label: byName.get(name.toLowerCase())!,
+            start: index,
+            end: index + words.length
+        })
+    );
+    const left = mentions.filter(({ start, end }) =>
+        found.every((each) => end <= each.start || start >= each.end)
+    );
+    return [...left, ...found].sort((a, b) => a.start - b.start);
+}
+
+function blankLinks(text: string): string {
+    return text.replace(LINK_OR_CODE, (link) => " ".repeat(link.length));
 }
 
 /** Where a section first names each component, by the text that does. A link stays only a link. */
@@ -187,11 +233,15 @@ export function mentionsIn(section: ArticleSection): Map<string, Mention[]> {
     } = section;
     const texts = [
         ...text,
-        ...ways.flatMap(({ goodFor, costs, examples = [] }) => [
-            goodFor,
-            costs,
-            ...examples.map(({ text }) => text)
-        ]),
+        ...ways.flatMap(
+            ({ title, text = "", goodFor = "", costs = "", examples = [] }) => [
+                title,
+                text,
+                goodFor,
+                costs,
+                ...examples.map(({ text }) => text)
+            ]
+        ),
         ...points,
         ...alerts.map(({ text }) => text),
         ...examples.map(({ text }) => text)
@@ -199,9 +249,7 @@ export function mentionsIn(section: ArticleSection): Map<string, Mention[]> {
     const seen = new Set<ArticleComponent>();
     const mentions = new Map<string, Mention[]>();
     for (const each of texts) {
-        const plain = each.replace(LINK_OR_CODE, (link) =>
-            " ".repeat(link.length)
-        );
+        const plain = blankLinks(each);
         const found: Mention[] = [];
         for (const { 0: words, 1: name, index } of plain.matchAll(NAMED)) {
             const component = BY_NAME.get(name.toLowerCase())!;

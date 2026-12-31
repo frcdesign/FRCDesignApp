@@ -136,7 +136,12 @@ function wordsOf(section: ArticleSection): string {
         ...text,
         ...points,
         ...alerts.flatMap(({ title, text }) => [title, text]),
-        ...ways.flatMap((way) => [way.title, way.goodFor, way.costs]),
+        ...ways.flatMap(({ title, text = "", goodFor = "", costs = "" }) => [
+            title,
+            text,
+            goodFor,
+            costs
+        ]),
         ...examplesOf(section).flatMap((example) => [
             example.title,
             example.text

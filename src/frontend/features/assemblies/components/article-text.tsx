@@ -3,6 +3,8 @@ import { Fragment, type ReactNode } from "react";
 import { AppLink } from "../../../components/app-link";
 
 interface ArticleTextProps {
+    /** Draws a link to one of the app's own pages. @default as any other */
+    renderOwnLink?: (url: string, words: string) => ReactNode;
     /** Can hold `[words](url)`, and code between backticks. */
     children: string;
     /** Where the app is, for links to its own pages. @default this page's */
@@ -15,7 +17,8 @@ const LINK_OR_CODE = /\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`/g;
 
 /** An article's own words, with their links. */
 export function ArticleText(props: ArticleTextProps): ReactNode {
-    const { children, appUrl = "", renderWords = (_, words) => words } = props;
+    const { children, appUrl = "", renderOwnLink } = props;
+    const { renderWords = (_, words) => words } = props;
     const pieces: ReactNode[] = [];
     let from = 0;
     for (const found of children.matchAll(LINK_OR_CODE)) {
@@ -24,6 +27,8 @@ export function ArticleText(props: ArticleTextProps): ReactNode {
         pieces.push(
             code ? (
                 <Code>{code}</Code>
+            ) : renderOwnLink && url.startsWith("/") ? (
+                renderOwnLink(url, words)
             ) : (
                 <AppLink
                     href={url.startsWith("/") ? appUrl + url : url}
