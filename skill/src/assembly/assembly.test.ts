@@ -1305,6 +1305,49 @@ describe("publishing", () => {
         });
     });
 
+    it("knows a plate by its shape, and how much of it is cut away", () => {
+        const at = (x: number) => ({ at: [x, 0, 5] });
+        const square = (size: number) => [
+            [0, 0],
+            [size, 0],
+            [size, size],
+            [0, size]
+        ];
+        const { parts, models } = toScene(
+            load({
+                Plate: plate({ corner: undefined }),
+                Rim: plate({
+                    ...at(10),
+                    corner: undefined,
+                    thickness: 0.5,
+                    outline: square(3),
+                    holes: { m: { at: [[1.5, 1.5]], diameter: 2.8 } }
+                }),
+                Tube: {
+                    shape: "tube",
+                    size: [2, 1],
+                    wall: 0.125,
+                    length: 6,
+                    ...at(20)
+                }
+            }),
+            (each) => each
+        );
+        const plates = Object.fromEntries(
+            parts.map(({ id, model }) => [id, models[model].plate])
+        );
+        expect(plates).toEqual({
+            Plate: expect.any(Object),
+            Rim: undefined,
+            Tube: undefined
+        });
+        const { thickness, normal, area, cutAway } = plates.Plate!;
+        expect(thickness).toBeCloseTo(0.25 * 25.4);
+        expect(normal[2]).toBeCloseTo(1);
+        expect(area / 25.4 ** 2).toBeCloseTo(8);
+        expect(cutAway).toBeCloseTo((2 * Math.PI * 0.1005 ** 2) / 8, 3);
+    });
+
     it("says all that a proposal changes in its robot, unless told", async () => {
         const scene = toScene(loader.load(robot()), (each) => each);
         const asked: string[] = [];
@@ -8265,6 +8308,18 @@ describe("a STEP file of a whole assembly", () => {
             parts: Record<string, { shape: string; size: number[] }>;
         };
         expect(parts.Plate).toMatchObject({ shape: "box", size: [4, 2, 0.25] });
+
+        // As SolidWorks wrote FIRST's 2025 field
+        const edge = /#(\d+)\s*=\s*ORIENTED_EDGE\(/.exec(text)![1];
+        const astray = save(
+            "astray.step",
+            text.replace(/(=\s*EDGE_CURVE\('[^']*',)#\d+/, `$1#${edge}`)
+        );
+        const read = imported(astray, "astray");
+        expect(read).toMatchObject({ parts: 2, asBoxes: ["Plate"] });
+        expect(JSON.parse(readFileSync(read.file, "utf-8"))).toMatchObject({
+            parts: { Plate: { shape: "box", size: [4, 2, 0.25] } }
+        });
 
         const drawing = save(
             "drawing.step",
