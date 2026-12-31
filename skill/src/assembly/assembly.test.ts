@@ -1,4 +1,5 @@
 import { type ArticleId, ARTICLES, articleFor, excerptOf } from "./articles.ts";
+import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
 import { methodOf, readArticle } from "./read-article.ts";
 import { Mechanism } from "./motion.ts";
@@ -279,9 +280,19 @@ it("has what each article points to, and an article for each check that names on
         );
         expect(missing).toEqual([]);
         expect(articleSchema.safeParse(article).error).toBeUndefined();
-        const shown = examples.flatMap(
-            (example) => methodOf(example) ?? example.model ?? []
-        );
+        const shown = examples.flatMap((example) => {
+            const drawn = methodOf(example) ?? example.model;
+            if (!drawn) return [];
+            const { around = [], held, moves = ALL_MOVES } = example;
+            const rest = [
+                ...around,
+                ...(held?.parts ?? []),
+                ...(moves === ALL_MOVES ? [] : [moves])
+            ];
+            return [
+                { ...drawn, parts: drawn.parts && [...drawn.parts, ...rest] }
+            ];
+        });
         const gone = shown.flatMap(({ robot, file, parts = [], view }) => {
             const id = typeof robot === "string" ? robot : robot.id;
             const folder =

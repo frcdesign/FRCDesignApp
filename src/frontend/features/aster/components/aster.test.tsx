@@ -1464,7 +1464,7 @@ describe("proven methods", () => {
         screen.getByText("Sliding idler");
         expect(
             screen
-                .getAllByText("Open model")
+                .getAllByText("View on robot")
                 .map((each) => each.closest("a")!.getAttribute("href"))
         ).toContainEqual(
             expect.stringMatching(/^\/aster\/citrus-2023\?assembly=Arm/)

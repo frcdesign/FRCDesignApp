@@ -3,6 +3,7 @@ import {
     Anchor,
     Button,
     Card,
+    Checkbox,
     Group,
     List,
     SimpleGrid,
@@ -11,7 +12,7 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { ChatCircleIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon, CubeIcon } from "@phosphor-icons/react";
 import { type ReactNode, useRef, useState } from "react";
 import { modelPath } from "@backend/features/aster/methods-contract";
 import {
@@ -322,7 +323,16 @@ interface ExampleProps {
 
 /** What one robot did, with its model where we have it. */
 function Example(props: ExampleProps): ReactNode {
-    const { title, text, model, links = [] } = props.example;
+    const {
+        title,
+        text,
+        model,
+        around,
+        held,
+        moves,
+        links = []
+    } = props.example;
+    const [isHeldHidden, setIsHeldHidden] = useState(false);
     const method = methodOf(props.example);
     const shown = method
         ? {
@@ -334,14 +344,6 @@ function Example(props: ExampleProps): ReactNode {
         : model;
     const { cadUrl: cad, threadUrl: thread } = recordOf(props.example) ?? {};
     const all: ArticleLink[] = [
-        ...(shown
-            ? [
-                  {
-                      title: m.asterMethodOpenModel(),
-                      url: modelPath(shown.robot, shown)
-                  }
-              ]
-            : []),
         ...(cad ? [{ title: m.asterMethodOpenCad(), url: cad }] : []),
         ...(thread ? [{ title: m.asterArticleThread(), url: thread }] : []),
         ...links
@@ -350,12 +352,45 @@ function Example(props: ExampleProps): ReactNode {
         <Card>
             {shown && (
                 <Card.Section withBorder>
-                    <ExampleModel {...shown} />
+                    <ExampleModel
+                        {...shown}
+                        around={around}
+                        held={held?.parts}
+                        moves={moves}
+                        isHeldHidden={isHeldHidden}
+                    />
                 </Card.Section>
             )}
             <Stack gap="xs" mt={shown && "md"}>
                 <Title order={4}>{title}</Title>
                 <ArticleText>{text}</ArticleText>
+                {shown && (
+                    <Group wrap="wrap">
+                        <Button
+                            variant="default"
+                            leftSection={<CubeIcon />}
+                            renderRoot={(others) => (
+                                <a
+                                    href={modelPath(shown.robot, shown)}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    {...others}
+                                />
+                            )}
+                        >
+                            {m.asterArticleViewOnRobot()}
+                        </Button>
+                        {held && (
+                            <Checkbox
+                                label={m.asterArticleHide({ name: held.name })}
+                                checked={isHeldHidden}
+                                onChange={({ currentTarget }) =>
+                                    setIsHeldHidden(currentTarget.checked)
+                                }
+                            />
+                        )}
+                    </Group>
+                )}
                 <Links links={all} />
             </Stack>
         </Card>

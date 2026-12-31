@@ -1,22 +1,25 @@
 import { framesOf, Mechanism } from "../../../../skill/src/assembly/motion.ts";
+import {
+    ALL_MOVES,
+    type ViewId
+} from "../../../../skill/src/assembly/view-ids.ts";
 import { labelOf } from "../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyScene,
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
-import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
-import type { Shown, Tint } from "./assembly-stage";
+import type { Playing, Shown, Tint } from "./assembly-stage";
 import { partsOf } from "./comments";
 import { focusOn, lookAtFocus, playFocus } from "./focus";
-import { extentOf, playMovement } from "./mechanisms";
+import { playMovement } from "./mechanisms";
 import { lookAlong } from "./rigging";
 import { playRunning } from "./running";
 
 const PICKED_COLOR = "orange";
 const REST_COLOR = "gray";
 
-/** What an article's example shows: some of an assembly picked out of the rest, moving if it does. */
+/** What an article's example shows: some of an assembly picked out of the rest. */
 export interface ExampleFocus {
     shown: Shown;
     /** What to fit. */
@@ -26,10 +29,21 @@ export interface ExampleFocus {
     legend: { name: string | undefined; color: string }[];
 }
 
+export interface ExampleParts {
+    parts?: string[];
+    /** What's drawn with them, in place of the whole assembly. */
+    around?: string[];
+    /** What they're for, which is drawn too, and fitted with them. */
+    held?: string[];
+    view?: ViewId;
+    /** As in `ArticleExample`. */
+    moves?: string;
+}
+
 /** Every example is drawn by this, so that they all look alike. */
 export function focusOnExample(
     scene: AssemblyScene,
-    { parts = [], view }: { parts?: string[]; view?: ViewId },
+    { parts = [], around, held, view, moves }: ExampleParts,
     colorOf: (name: string) => string
 ): ExampleFocus {
     const pose = scene.startingPose ?? scene.poses[0];
@@ -60,7 +74,10 @@ export function focusOnExample(
                 ),
                 tints,
                 centeredOn: middle,
-                playing: playFocus(scene, focus, amounts)
+                playing:
+                    moves === ALL_MOVES
+                        ? playFocus(scene, focus, amounts)
+                        : playOnly(scene, moves, amounts)
             },
             // What's on them can go much further, such as an arm's poles
             around: middle ?? shown,
@@ -75,12 +92,42 @@ export function focusOnExample(
     if (!picked.length) {
         const all = new Set(scene.parts.map(({ id }) => id));
         return {
-            shown: { ...still, playing: playRunning(scene) },
+            shown: {
+                ...still,
+                playing:
+                    moves === ALL_MOVES
+                        ? playRunning(scene)
+                        : playOnly(scene, moves, amounts)
+            },
             around: all,
             legend: []
         };
     }
     const isPicked = new Set(picked.map(({ id }) => id));
+    if (around || held) {
+        const fitted = [...parts, ...(held ?? [])];
+        const kept = new Set(
+            partsOf(scene.parts, [...fitted, ...(around ?? [])]).map(
+                ({ id }) => id
+            )
+        );
+        const color = colorOf(PICKED_COLOR);
+        return {
+            shown: {
+                ...still,
+                hidden: new Set(
+                    scene.parts.flatMap(({ id }) => (kept.has(id) ? [] : [id]))
+                ),
+                tints: new Map(
+                    [...isPicked].map((id) => [id, { color, isFaint: false }])
+                ),
+                playing: playOnly(scene, moves, amounts)
+            },
+            around: new Set(partsOf(scene.parts, fitted).map(({ id }) => id)),
+            from: facing(scene, picked, amounts),
+            legend: []
+        };
+    }
     const tints = new Map<string, Tint>(
         scene.parts.map(({ id }) => [
             id,
@@ -90,46 +137,21 @@ export function focusOnExample(
         ])
     );
     return {
-        shown: { ...still, tints, ...moving(scene, picked, amounts) },
+        shown: { ...still, tints, playing: playOnly(scene, moves, amounts) },
         around: isPicked,
         from: facing(scene, picked, amounts),
         legend: []
     };
 }
 
-/** What most of some parts move with, or turn. */
-function moving(
-    scene: AssemblyScene,
-    picked: ScenePart[],
+/** One movement, with everything else staying where it is. */
+function playOnly(
+    { motion }: AssemblyScene,
+    moves: string | undefined,
     amounts: Record<string, number>
-): Pick<Shown, "playing" | "isRunning"> {
-    const { motion, trains = [] } = scene;
-    if (!motion) return {};
-    const mechanism = new Mechanism(motion);
-    const { position } = mechanism.moveTo(amounts);
-    const trainsOf = picked.flatMap(
-        ({ spin, run }) => spin?.train ?? run?.loop?.train?.index ?? []
-    );
-    const votes = [
-        ...trainsOf.flatMap((train) => trains[train].mover?.index ?? []),
-        ...picked.flatMap(({ place }) =>
-            place ? mechanism.driversOf(place).map(({ mover }) => mover) : []
-        )
-    ].filter((mover) => {
-        const [from, to] = extentOf(motion, mechanism, mover, position);
-        return from !== to;
-    });
-    const counted = [...Map.groupBy(votes, (mover) => mover)].sort(
-        ([, a], [, b]) => b.length - a.length
-    );
-    const [most] = counted.at(0) ?? [];
-    return {
-        playing:
-            most === undefined
-                ? undefined
-                : playMovement(motion, { id: motion.movers[most].id }, amounts),
-        isRunning: trainsOf.some((train) => !trains[train].mover)
-    };
+): Playing | undefined {
+    if (!motion?.movers.some(({ id }) => id === moves)) return undefined;
+    return playMovement(motion, { id: moves! }, amounts);
 }
 
 /** Along what a chain or belt of theirs goes around, if there's one. */

@@ -33,12 +33,23 @@ const example = z
                 view: z.enum(VIEW_IDS).optional()
             })
             .optional(),
+        around: some(line).optional(),
+        held: z.strictObject({ name: line, parts: some(line) }).optional(),
+        moves: line.optional(),
         links: links.optional()
     })
     .refine(
         ({ method, model }) => !(method && model),
         "An example has a method or a model, not both"
-    );
+    )
+    .refine(({ method, model, around, held }) => {
+        if (!around && !held) return true;
+        const known = LIBRARY_METHODS.find(
+            ({ id, robot }) => id === method?.id && robot.id === method.robot
+        );
+        const { parts, view } = known ?? model ?? {};
+        return parts !== undefined && view === undefined;
+    }, "Only an example that picks out parts, and has no view, has something around them");
 
 const section = z.strictObject({
     id: z.string().regex(/^[a-z][a-z0-9-]{0,40}$/),

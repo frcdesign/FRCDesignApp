@@ -4,3 +4,6 @@
 export const VIEW_IDS = ["rigging", "plates", "mechanisms"] as const;
 
 export type ViewId = (typeof VIEW_IDS)[number];
+
+/** An example's `moves` for everything its view shows moving, or the whole robot's. */
+export const ALL_MOVES = "all";
