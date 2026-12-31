@@ -1,0 +1,191 @@
+{
+    "format": 1,
+    "name": "Components",
+    "units": "in",
+    "parts": {
+        "Bearing": {
+            "partNumber": "WCP-0783",
+            "at": [0, 0, 0]
+        },
+        "Bushing": {
+            "part": "bushings/bushing",
+            "choices": {
+                "vendor": "GENERIC",
+                "type": "FLANGED",
+                "bore": "ROUNDED_HEX",
+                "size": "IN_1_2",
+                "material": "BRONZE",
+                "dimensions": "OD_0_75_X_0_313"
+            },
+            "at": [10, 0, 0]
+        },
+        "E Clip": {
+            "partNumber": "97431A340",
+            "at": [20, 0, 0]
+        },
+        "Snap Ring": {
+            "part": "retainers/retainer",
+            "choices": {
+                "vendor": "GENERIC",
+                "type": "RETAINING_RING",
+                "size": "IN_1_2"
+            },
+            "at": [30, 0, 0]
+        },
+        "Shaft Collar": {
+            "partNumber": "WCP-0799",
+            "at": [40, 0, 0]
+        },
+        "Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_2"
+            },
+            "at": [50, 0, 0]
+        },
+        "Standoff": {
+            "partNumber": "REV-21-2068",
+            "at": [0, 10, 0]
+        },
+        "Bearing Hat": {
+            "partNumber": "WCP-0488",
+            "at": [10, 10, 0]
+        },
+        "Bearing Block": {
+            "partNumber": "WCP-1458",
+            "at": [20, 10, 0]
+        },
+        "Rivet": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "at": [30, 10, 0]
+        },
+        "Rivet Nut": {
+            "partNumber": "WCP-0305",
+            "at": [40, 10, 0]
+        },
+        "Heat Set Insert": {
+            "partNumber": "WCP-0297",
+            "at": [50, 10, 0]
+        },
+        "Lock Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "at": [0, 20, 0]
+        },
+        "Square Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "SQUARE"
+            },
+            "at": [10, 20, 0]
+        },
+        "Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "OD_7_16_X_0_03",
+                "finish": "STAINLESS"
+            },
+            "at": [20, 20, 0]
+        },
+        "Shoulder Screw": {
+            "partNumber": "91259A583",
+            "at": [30, 20, 0]
+        },
+        "Cam Follower": {
+            "partNumber": "WCP-2073",
+            "at": [40, 20, 0]
+        },
+        "Gusset": {
+            "partNumber": "WCP-1061",
+            "at": [50, 20, 0]
+        },
+        "Tube Plug": {
+            "partNumber": "WCP-2067",
+            "at": [0, 30, 0]
+        },
+        "Tube Nut": {
+            "partNumber": "WCP-1187",
+            "at": [10, 30, 0]
+        },
+        "Crush Block": {
+            "part": "crushBlocks/crushBlock",
+            "choices": {
+                "tube": "TUBE_2X1",
+                "material": "PLA"
+            },
+            "at": [20, 30, 0]
+        },
+        "Compliant Wheel": {
+            "partNumber": "am-3480_green",
+            "at": [30, 30, 0]
+        },
+        "Pulley": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "teeth": "T24_ALUMINUM",
+                "width": "MM_9"
+            },
+            "at": [40, 30, 0]
+        },
+        "Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T22_ALUMINUM"
+            },
+            "at": [50, 30, 0]
+        },
+        "Turnbuckle": {
+            "partNumber": "WCP-0247",
+            "at": [0, 40, 0]
+        },
+        "Hex Shaft": {
+            "shape": "shaft",
+            "stock": "TTB-0068",
+            "length": 3,
+            "at": [10, 40, 0]
+        },
+        "HXL": {
+            "shape": "shaft",
+            "stock": "WCP-2063",
+            "length": 3,
+            "at": [20, 40, 0]
+        },
+        "MAXSpline": {
+            "shape": "shaft",
+            "stock": "REV-21-2520",
+            "length": 3,
+            "at": [30, 40, 0]
+        },
+        "Constant Force Spring": {
+            "partNumber": "ELEV-SPRING-002",
+            "at": [40, 40, 0]
+        },
+        "Encoder": {
+            "partNumber": "REV-11-1271",
+            "at": [50, 40, 0]
+        }
+    }
+}

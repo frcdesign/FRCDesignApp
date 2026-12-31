@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 /**
- * Draws each article's thumbnail into `public/` from the example robots there, so it needs `npm run aster:examples` first.
+ * Draws each article's thumbnail, and the components articles name, into `public/` from the example robots there, so it needs `npm run aster:examples` first.
  * It's apart from that, which takes minutes, since articles change far more often.
  *
  *     npm run aster:pictures
@@ -40,10 +40,12 @@ import {
     ARTICLE_PICTURES_PATH,
     articlePicturePath,
     type ArticlePictures,
+    COMPONENT_PICTURES_PATH,
     type DesignExample,
     exampleFilePath,
     EXAMPLES_PATH
 } from "../src/backend/features/aster/contract.ts";
+import { ARTICLE_COMPONENTS } from "../src/frontend/features/aster/article-components.ts";
 import { focusOnExample } from "../src/frontend/features/assemblies/example-focus.ts";
 import { FILLED_SHADE } from "../src/frontend/lib/style-constants.ts";
 
@@ -68,7 +70,10 @@ function readScene(hash: string): AssemblyScene {
 /** An example as the page shows it before it's turned. */
 function draw(
     scene: AssemblyScene,
-    { model, around, held }: PicturedExample
+    { model, around, held }: PicturedExample,
+    width = WIDTH,
+    height = HEIGHT,
+    isHighlighted = true
 ): Uint8Array {
     const packs = new Map<string, PackedMesh[]>();
     const meshesIn = (hash: string) => {
@@ -102,7 +107,7 @@ function draw(
         const { packed } = scene.models[part.model];
         if (!packed) continue;
         const mesh = meshesIn(scene.packs![packed[0]])[packed[1]];
-        const tint = shown.tints?.get(part.id);
+        const tint = isHighlighted ? shown.tints?.get(part.id) : undefined;
         const color = tint && colorNamed(tint.color);
         const placed = placeMesh(mesh, frameOf(at), color);
         if (tint?.isFaint) {
@@ -119,7 +124,7 @@ function draw(
     const drawn = clear.primitives.length
         ? { ...whole, highlights: clear }
         : whole;
-    return png(render(drawn, from ?? "iso", WIDTH, HEIGHT, 2, 0, fit));
+    return png(render(drawn, from ?? "iso", width, height, 2, 0, fit));
 }
 
 /** One of Mantine's, which are in OKLCH, in sRGB. */
@@ -214,6 +219,12 @@ const examples = JSON.parse(
 const folder = dirname(inPublic(articlePicturePath("")));
 rmSync(folder, { recursive: true, force: true });
 mkdirSync(folder, { recursive: true });
+function write(drawn: Uint8Array): string {
+    const hash = createHash("sha256").update(drawn).digest("hex");
+    writeFileSync(inPublic(articlePicturePath(hash)), drawn);
+    return hash;
+}
+
 const pictures: ArticlePictures = {};
 for (const article of Object.values(ARTICLES)) {
     const example = picturedIn(article);
@@ -229,10 +240,29 @@ for (const article of Object.values(ARTICLES)) {
             `${article.title} shows ${file ?? "all"} of ${robot}, which isn't there`
         );
     }
-    const drawn = draw(readScene(document.scene), example);
-    const hash = createHash("sha256").update(drawn).digest("hex");
-    writeFileSync(inPublic(articlePicturePath(hash)), drawn);
-    pictures[pictureKey(example)] = hash;
+    pictures[pictureKey(example)] = write(
+        draw(readScene(document.scene), example)
+    );
 }
 writeFileSync(inPublic(ARTICLE_PICTURES_PATH), JSON.stringify(pictures));
+
+const COMPONENTS = "component-lessons";
+const [components] = examples.find(({ id }) => id === COMPONENTS)!.manifest
+    .documents;
+const scene = readScene(components.scene);
+const drawnOf = ({ id }: { id: string }) => {
+    if (!scene.parts.some((part) => part.id === id)) {
+        throw new Error(`${COMPONENTS} has no ${id}`);
+    }
+    const model = { robot: COMPONENTS, parts: [id] };
+    return write(draw(scene, { model, around: [] }, 480, 280, false));
+};
+writeFileSync(
+    inPublic(COMPONENT_PICTURES_PATH),
+    JSON.stringify(
+        Object.fromEntries(
+            ARTICLE_COMPONENTS.map((each) => [each.id, drawnOf(each)])
+        )
+    )
+);
 console.log(`Drew ${Object.keys(pictures).length} articles' thumbnails`);

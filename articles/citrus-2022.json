@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Margie, FRC 1678's 2022 robot",
     "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar. This is how Citrus Circuits laid the robot out. We read this from their CAD, so what to weigh is ours and not something they said.",
     "sections": [
@@ -8,11 +8,8 @@
             "title": "Five assemblies",
             "text": [
                 "The whole robot is a drivetrain, an intake, a shooter, a hood and a climber, and each is one assembly. Everything on the robot is in one of them.",
-                "The hood sits on the shooter but moves separately, so the hood is an assembly too. That's a good test for where to split a robot: anything that moves separately, or comes off in one piece, is an assembly."
-            ],
-            "points": [
-                "Splitting a robot like this lets five people work at once, with little to agree on but where each assembly bolts on.",
-                "The shooter's assembly also holds the indexer that feeds the shooter, about 370 parts in one place. Those could have been two."
+                "The hood sits on the shooter but moves separately, so the hood is an assembly too. That's a good test for where to split a robot: anything that moves separately, or comes off in one piece, is an assembly.",
+                "Splitting a robot like this lets five people work at once, with little to agree on but where each assembly bolts on."
             ],
             "examples": [
                 {
@@ -30,13 +27,27 @@
             "title": "An intake that folds over the bumper",
             "text": [
                 "The rollers swing out over the bumper on two pairs of 1/4 in plates, about 12.2 and 13.7 in between pivots, on supports 5.8 in apart. As the pairs differ in length, the rollers tip as they come out.",
-                "One Falcon 500 turns both sides through a shaft across the robot, geared 30:1: 8 to 40 teeth, 20 to 60, then a 16 to 32 tooth chain. A second one turns the rollers."
+                "One Falcon 500 turns both sides through a shaft across the robot, geared 30:1: 8 to 40 teeth, 20 to 60, then a 16 to 32 tooth chain. A second one turns the rollers.",
+                "The last chain on each side is short, and has no tensioner. The shafts are 4.96 in apart, which fits a 64 link loop of #25 exactly. Nothing makes up for wear, so this suits a chain that's easy to replace.",
+                "With belts like that, a roller can only go where a belt you can buy fits. Look up the lengths before you place the rollers."
             ],
             "ways": [
                 {
                     "title": "Four bars, as here",
                     "goodFor": "Folding into a small space, or coming down at another angle than the one the intake is stored at",
-                    "costs": "Twice the pivots"
+                    "costs": "Twice the pivots",
+                    "examples": [
+                        {
+                            "title": "Two pairs of plates",
+                            "text": "Each side has a front plate that the motor turns and a back one that follows.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Intake.assembly.json",
+                                "parts": ["Crank", "Rocker"]
+                            },
+                            "moves": "Crank"
+                        }
+                    ]
                 },
                 {
                     "title": "An arm on one pivot",
@@ -44,22 +55,7 @@
                     "costs": "Room above or in front, as the rollers swing in a circle"
                 }
             ],
-            "points": [
-                "The last chain on each side is short, and has no tensioner. The shafts are 4.96 in apart, which fits a 64 link loop of #25 exactly. Nothing makes up for wear, so this suits a chain that's easy to replace.",
-                "The rollers are linked by belts that aren't tensioned either. Each roller is 154.99 mm from the next, which fits a 90 tooth belt between 28 tooth pulleys, and an 80 tooth one between 18 tooth pulleys.",
-                "With belts like that, a roller can only go where a belt you can buy fits. Look up the lengths before you place the rollers."
-            ],
             "examples": [
-                {
-                    "title": "Two pairs of plates",
-                    "text": "Each side has a front plate that the motor turns and a back one that follows.",
-                    "model": {
-                        "robot": "citrus-2022",
-                        "file": "Intake.assembly.json",
-                        "parts": ["Crank", "Rocker"]
-                    },
-                    "moves": "Crank"
-                },
                 {
                     "title": "A chain with no tensioner",
                     "text": "16 teeth to 32, on both sides.",
@@ -105,13 +101,8 @@
             "title": "From the intake to the shooter",
             "text": [
                 "The intake is far wider than the path up to the shooter. Two 4 in omni wheels on upright shafts, one on each side just inside the frame, sweep balls to the middle. One motor drives both.",
-                "Flexible star wheels, 4.8 in across, then move them up between the side plates: one row low down, and one on each side of the path higher up, with three wheels to a row."
-            ],
-            "points": [
-                "Omni wheels only center what touches them, so their height and gap have to suit the game piece. An intake as narrow as the path doesn't need them.",
-                "Star wheels grip a range of sizes, but they don't place a ball exactly, and they wear. A belt along the path holds a ball better and takes more parts.",
-                "Two beam breaks look straight across the path, about 12 in and 20 in up from the floor, which is enough to tell one ball from two. Both sides need wires and have to line up. A distance sensor needs only one side.",
-                "The star wheels' motors are on the robot's base, with belts up the side, which keeps them low."
+                "Flexible star wheels, 4.8 in across, then move them up between the side plates: one row low down, and one on each side of the path higher up, with three wheels to a row.",
+                "Star wheels grip a range of sizes, but they don't place a ball exactly, and they wear. A belt along the path holds a ball better and takes more parts."
             ],
             "examples": [
                 {
@@ -173,12 +164,8 @@
             "title": "The flywheel",
             "text": [
                 "Two Falcon 500s at the bottom of the robot drive the flywheel, 25 in above them, with one long belt, 24 teeth to 24.",
-                "The motors are 3 in apart, and an idler between them pushes the belt back up, so that the belt wraps about halfway around each pulley."
-            ],
-            "points": [
-                "Without that idler, the belt would touch only a few teeth of each motor's pulley and could skip.",
-                "The idler's screw is in a slot 1.6 in long, which also sets the tension.",
-                "If the one belt breaks, the shooter stops. Leave room to change the belt without taking the side plate off."
+                "The motors are 3 in apart, and an idler between them pushes the belt back up, so that the belt wraps about halfway around each pulley.",
+                "The idler's screw is in a slot 1.6 in long, which also sets the tension. If the one belt breaks, the shooter stops. Leave room to change the belt without taking the side plate off."
             ],
             "examples": [
                 {
@@ -201,11 +188,8 @@
             "title": "The hood",
             "text": [
                 "The hood sets the angle of a shot by turning about the flywheel's own axis. A curved rack 6 in wide hangs from the hood's middle, and a pinion as wide turns against the rack, with a flange on each end to keep the rack centered.",
-                "A belt from the flywheel's shaft drives the hood's three rollers. Since the hood turns about that same shaft, the belt stays the right length wherever the hood is."
-            ],
-            "points": [
-                "That's worth copying anywhere: when something that moves has to be driven, put the pivot on the shaft that drives it.",
-                "The hood needs a hard stop, and a way to find zero."
+                "A belt from the flywheel's shaft drives the hood's three rollers. Since the hood turns about that same shaft, the belt stays the right length wherever the hood is.",
+                "That's worth copying anywhere: when something that moves has to be driven, put the pivot on the shaft that drives it."
             ],
             "examples": [
                 {
@@ -230,10 +214,7 @@
             "title": "The climber",
             "text": [
                 "Two arms, side by side. In each, a 1-1/2 in square tube 36 in long slides in a 2 in one on bearing blocks, pulled down by a string on a spool 2.7 in across.",
-                "Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52. The arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each."
-            ],
-            "points": [
-                "A gas spring only pushes one way, so something else has to bring the arm back, and the arm can't stop partway.",
+                "Each has its own Falcon 500, geared 31.2:1 through 8 to 40 teeth, 20 to 48 and 20 to 52. The arms pivot at the bottom on oil-filled bronze bushings, with a gas spring on each.",
                 "Their CAD has each spool, and a roller under each tube, but no string. The cord's path here is our guess, and so is where the cord is tied. What pushes the tubes up isn't in the CAD."
             ],
             "examples": [
@@ -253,12 +234,8 @@
             "id": "weigh",
             "title": "Before you copy this robot",
             "text": [
-                "This robot was built for a game with balls and bars, so take the pieces and not the whole."
-            ],
-            "points": [
-                "Does your intake have to fold into a small space? If not, one pivot is simpler than four bars.",
-                "Is your game piece soft? Star wheels and omni wheels rely on the game piece giving a little.",
-                "Can you change each belt and chain quickly? Several here can't be tightened, only replaced."
+                "This robot was built for a game with balls and bars, so take the pieces and not the whole.",
+                "Does your intake have to fold into a small space? If not, one pivot is simpler than four bars. Is your game piece soft? Star wheels and omni wheels rely on the game piece giving a little. Can you change each belt and chain quickly? Several here can't be tightened, only replaced."
             ]
         }
     ],

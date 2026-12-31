@@ -6,11 +6,9 @@ import {
     Card,
     Checkbox,
     Group,
-    List,
     SegmentedControl,
     SimpleGrid,
     Stack,
-    Table,
     Text,
     Title
 } from "@mantine/core";
@@ -46,7 +44,6 @@ import {
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { useCommentDraft } from "../../assemblies/use-comment-draft";
-import { ArticleText } from "../../assemblies/components/article-text";
 import { robotOf } from "../article-groups";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { useArticlesQuery } from "../queries";
@@ -58,6 +55,7 @@ import {
     QuoteButtons
 } from "./article-comments";
 import { ArticleMenu } from "./article-menu";
+import { ArticleWords, SectionMentions } from "./article-words";
 import { ExampleModel } from "./example-model";
 import { VerdictFrame } from "./verdict-frame";
 import { RobotThumbnail } from "./robot-thumbnail";
@@ -145,7 +143,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                         )}
                     </Group>
                 </Group>
-                <ArticleText>{intro}</ArticleText>
+                <ArticleWords>{intro}</ArticleWords>
                 {!hasAside && (
                     <Group gap="md" wrap="wrap">
                         {anchors}
@@ -153,14 +151,15 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                 )}
             </Stack>
             {sections.map((section) => (
-                <Section
-                    key={section.id}
-                    section={section}
-                    onComment={
-                        store &&
-                        ((quote) => comment({ section: section.id, quote }))
-                    }
-                />
+                <SectionMentions key={section.id} section={section}>
+                    <Section
+                        section={section}
+                        onComment={
+                            store &&
+                            ((quote) => comment({ section: section.id, quote }))
+                        }
+                    />
+                </SectionMentions>
             ))}
             {links.length > 0 && (
                 <Stack gap="xs">
@@ -282,26 +281,17 @@ interface SectionProps {
 
 function Section(props: SectionProps): ReactNode {
     const { section, onComment } = props;
-    const { id, title, text, ways, points, alerts, examples } = section;
+    const { id, title, text, ways, points = [], alerts, examples } = section;
     return (
         <Stack gap="md" id={id} component="section">
             <Group gap="xs">
                 <Title order={3}>{title}</Title>
                 {onComment && <CommentButton onComment={() => onComment()} />}
             </Group>
-            {text.map((each) => (
-                <ArticleText key={each}>{each}</ArticleText>
+            {[...text, ...points].map((each) => (
+                <ArticleWords key={each}>{each}</ArticleWords>
             ))}
             {ways && <Ways ways={ways} onComment={onComment} />}
-            {points && (
-                <List spacing="xs">
-                    {points.map((point) => (
-                        <List.Item key={point}>
-                            <ArticleText>{point}</ArticleText>
-                        </List.Item>
-                    ))}
-                </List>
-            )}
             {alerts?.map((alert) => (
                 <SectionAlert key={alert.title} alert={alert} />
             ))}
@@ -332,45 +322,17 @@ interface WaysProps {
     onComment?: OnComment;
 }
 
-/** In a table to compare them, or a section each where there are robots to see. */
+/** What there is to choose from, a section each. */
 function Ways(props: WaysProps): ReactNode {
     const { ways, onComment } = props;
-    if (ways.some(({ examples }) => examples)) {
-        return ways.map(({ title, goodFor, costs, examples }) => (
-            <Stack key={title} gap="sm">
-                <Title order={4}>{title}</Title>
-                <WayPoint name={m.asterArticleGoodFor()}>{goodFor}</WayPoint>
-                <WayPoint name={m.asterArticleCosts()}>{costs}</WayPoint>
-                {examples && (
-                    <Examples examples={examples} onComment={onComment} />
-                )}
-            </Stack>
-        ));
-    }
-    return (
-        <Table withTableBorder layout="fixed" verticalSpacing="xs">
-            <Table.Thead>
-                <Table.Tr>
-                    <Table.Th>{m.asterArticleWay()}</Table.Th>
-                    <Table.Th>{m.asterArticleGoodFor()}</Table.Th>
-                    <Table.Th>{m.asterArticleCosts()}</Table.Th>
-                </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-                {ways.map(({ title, goodFor, costs }) => (
-                    <Table.Tr key={title}>
-                        <Table.Td fw={FontWeight.SEMI_BOLD}>{title}</Table.Td>
-                        <Table.Td>
-                            <ArticleText>{goodFor}</ArticleText>
-                        </Table.Td>
-                        <Table.Td>
-                            <ArticleText>{costs}</ArticleText>
-                        </Table.Td>
-                    </Table.Tr>
-                ))}
-            </Table.Tbody>
-        </Table>
-    );
+    return ways.map(({ title, goodFor, costs, examples }) => (
+        <Stack key={title} gap="sm">
+            <Title order={4}>{title}</Title>
+            <WayPoint name={m.asterArticlePros()}>{goodFor}</WayPoint>
+            <WayPoint name={m.asterArticleCons()}>{costs}</WayPoint>
+            {examples && <Examples examples={examples} onComment={onComment} />}
+        </Stack>
+    ));
 }
 
 interface WayPointProps {
@@ -385,9 +347,9 @@ function WayPoint(props: WayPointProps): ReactNode {
             <Text size="sm" c={StatusColor.DIMMED} fw={FontWeight.SEMI_BOLD}>
                 {name}
             </Text>
-            <ArticleText>
+            <ArticleWords>
                 {/[.!?]$/.test(children) ? children : `${children}.`}
-            </ArticleText>
+            </ArticleWords>
         </Stack>
     );
 }
@@ -460,7 +422,7 @@ function SectionAlert(props: SectionAlertProps): ReactNode {
                 />
             }
         >
-            <ArticleText>{text}</ArticleText>
+            <ArticleWords>{text}</ArticleWords>
         </Alert>
     );
 }
@@ -535,7 +497,7 @@ function Example(props: ExampleProps): ReactNode {
                         <CommentButton onComment={() => onComment(title)} />
                     )}
                 </Group>
-                <ArticleText>{text}</ArticleText>
+                <ArticleWords>{text}</ArticleWords>
                 {robot && (
                     <Button
                         variant="default"

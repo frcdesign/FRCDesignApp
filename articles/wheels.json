@@ -8,9 +8,7 @@
             "title": "Kinds of wheels",
             "text": [
                 "Most are silicone or rubber, and differ in how far they give. A wheel with spokes gives a lot, a solid one gives little, and a roller gives only as much as the cover.",
-                "They mix well. Many robots use one kind to catch a game piece and another to move it."
-            ],
-            "points": [
+                "They mix well. Many robots use one kind to catch a game piece and another to move it.",
                 "The way a roller faces matters as much as what's on the roller: see [Intakes](/aster/articles/intake#rollers)."
             ],
             "ways": [
@@ -22,12 +20,55 @@
                 {
                     "title": "Star wheels",
                     "goodFor": "Reaching out for a game piece that comes in at any angle or size",
-                    "costs": "Only the tips touch, so they don't place a game piece exactly"
+                    "costs": "Only the tips touch, so they don't place a game piece exactly",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2022: stars carry the ball up",
+                            "text": "Nine star wheels, 45A, in three rows between the intake and the shooter.",
+                            "model": {
+                                "robot": "citrus-2022",
+                                "file": "Shooter.assembly.json",
+                                "parts": [
+                                    "Star Wheel",
+                                    "Star Wheel 2",
+                                    "Star Wheel 3",
+                                    "Star Wheel 4",
+                                    "Star Wheel 5",
+                                    "Star Wheel 6",
+                                    "Star Wheel 7",
+                                    "Star Wheel 8",
+                                    "Star Wheel 9"
+                                ]
+                            },
+                            "around": [
+                                "Front Star Wheel Shaft",
+                                "Back Star Wheel Shaft",
+                                "Bottom Star Wheel Shaft",
+                                "Right Side Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Covered rollers, such as silicone over a tube",
                     "goodFor": "The same grip all the way across, with little weight. Also cheap",
-                    "costs": "The tube doesn't bend, so something else has to: the game piece, foam under the cover, or the arms that hold the roller"
+                    "costs": "The tube doesn't bend, so something else has to: the game piece, foam under the cover, or the arms that hold the roller",
+                    "examples": [
+                        {
+                            "title": "FRC 1678, 2023: rollers, not wheels",
+                            "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere. Their CAD doesn't show what covered them.",
+                            "model": {
+                                "robot": "citrus-2023",
+                                "file": "Wrist.assembly.json",
+                                "parts": [
+                                    "Inner Roller",
+                                    "Middle Roller",
+                                    "Outer Roller"
+                                ]
+                            },
+                            "around": ["Left Side Plate", "Right Side Plate"]
+                        }
+                    ]
                 },
                 {
                     "title": "Solid wheels, such as Stealth or Colson",
@@ -39,47 +80,6 @@
                     "goodFor": "Moving a game piece sideways, or letting one slide to the middle",
                     "costs": "Hard, small rollers with less grip"
                 }
-            ],
-            "examples": [
-                {
-                    "title": "FRC 1678, 2022: stars carry the ball up",
-                    "text": "Nine star wheels, 45A, in three rows between the intake and the shooter.",
-                    "model": {
-                        "robot": "citrus-2022",
-                        "file": "Shooter.assembly.json",
-                        "parts": [
-                            "Star Wheel",
-                            "Star Wheel 2",
-                            "Star Wheel 3",
-                            "Star Wheel 4",
-                            "Star Wheel 5",
-                            "Star Wheel 6",
-                            "Star Wheel 7",
-                            "Star Wheel 8",
-                            "Star Wheel 9"
-                        ]
-                    },
-                    "around": [
-                        "Front Star Wheel Shaft",
-                        "Back Star Wheel Shaft",
-                        "Bottom Star Wheel Shaft",
-                        "Right Side Plate"
-                    ]
-                },
-                {
-                    "title": "FRC 1678, 2023: rollers, not wheels",
-                    "text": "Three 2 in tubes reach all the way across, so a cone or cube can come in anywhere. Their CAD doesn't show what covered them.",
-                    "model": {
-                        "robot": "citrus-2023",
-                        "file": "Wrist.assembly.json",
-                        "parts": [
-                            "Inner Roller",
-                            "Middle Roller",
-                            "Outer Roller"
-                        ]
-                    },
-                    "around": ["Left Side Plate", "Right Side Plate"]
-                }
             ]
         },
         {
@@ -87,7 +87,11 @@
             "title": "Start from the game piece",
             "text": [
                 "Something has to bend for a wheel to grip. If the game piece is hard, the wheel has to. If the game piece is soft, the wheel can be firmer.",
-                "A wheel's hardness is a number on the Shore A scale, such as 45A. Lower is softer. Softer wheels grip better and wear faster, and firmer ones can spin faster."
+                "A wheel's hardness is a number on the Shore A scale, such as 45A. Lower is softer. Softer wheels grip better and wear faster, and firmer ones can spin faster.",
+                "Hard plastic, such as 2025's coral, won't give at all. Use compliant wheels, or a cover with foam under it, and a light squeeze.",
+                "A ball full of air, such as 2022's cargo or 2025's algae, gives plenty, so nearly any grippy wheel works. Leave room for a ball that's more or less full.",
+                "Foam, such as 2024's notes or 2026's fuel, grips well but tears. Smooth, wide wheels are kinder to foam, and sharp plate edges aren't.",
+                "Odd shapes, such as 2023's cones: rollers all the way across, or stars, as you can't tell which part comes in first."
             ],
             "ways": [
                 {
@@ -98,21 +102,35 @@
                 {
                     "title": "Medium, 40A to 50A",
                     "goodFor": "A place to start when you don't know yet",
-                    "costs": "Not the best at either end"
+                    "costs": "Not the best at either end",
+                    "examples": [
+                        {
+                            "title": "FRC 1778, 2025: medium wheels on hard pipe",
+                            "text": "Four 3 in compliant wheels, 50A, hold a coral at the end of the arm. The coral can't bend, so the wheels do.",
+                            "model": {
+                                "robot": "chill-out-2025",
+                                "file": "Arm.assembly.json",
+                                "parts": [
+                                    "Front Left 3in Compliant Wheel",
+                                    "Front Right 3in Compliant Wheel",
+                                    "Back Left 3in Compliant Wheel",
+                                    "Back Right 3in Compliant Wheel"
+                                ]
+                            },
+                            "around": [
+                                "Front Roller Shaft",
+                                "Back Roller Shaft",
+                                "Left Side Plate",
+                                "Right Side Plate"
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Firm, 60A",
                     "goodFor": "Shooters, soft game pieces, and pulling hard on something",
                     "costs": "Less grip on anything smooth, and more force on what holds the wheels"
                 }
-            ],
-            "points": [
-                "Hard plastic, such as 2025's coral, won't give at all. Use compliant wheels, or a cover with foam under it, and a light squeeze.",
-                "A ball full of air, such as 2022's cargo or 2025's algae, gives plenty, so nearly any grippy wheel works. Leave room for a ball that's more or less full.",
-                "Foam, such as 2024's notes or 2026's fuel, grips well but tears. Smooth, wide wheels are kinder to foam, and sharp plate edges aren't.",
-                "Odd shapes, such as 2023's cones: rollers all the way across, or stars, as you can't tell which part comes in first.",
-                "More than one kind of game piece: pick for the harder one to hold, then check the other.",
-                "Colors aren't the same between vendors. Go by the number."
             ],
             "examples": [
                 {
@@ -141,26 +159,6 @@
                         ]
                     },
                     "around": ["Rollers"]
-                },
-                {
-                    "title": "FRC 1778, 2025: medium wheels on hard pipe",
-                    "text": "Four 3 in compliant wheels, 50A, hold a coral at the end of the arm. The coral can't bend, so the wheels do.",
-                    "model": {
-                        "robot": "chill-out-2025",
-                        "file": "Arm.assembly.json",
-                        "parts": [
-                            "Front Left 3in Compliant Wheel",
-                            "Front Right 3in Compliant Wheel",
-                            "Back Left 3in Compliant Wheel",
-                            "Back Right 3in Compliant Wheel"
-                        ]
-                    },
-                    "around": [
-                        "Front Roller Shaft",
-                        "Back Roller Shaft",
-                        "Left Side Plate",
-                        "Right Side Plate"
-                    ]
                 }
             ]
         },
@@ -169,13 +167,9 @@
             "title": "How hard to squeeze",
             "text": [
                 "The squeeze, or compression, is how much smaller the gap is than the game piece. Squeeze is what makes a wheel grip, and matters as much as which wheel you pick.",
-                "Too little and the wheel spins against the game piece. Too much and the motor stalls, the plates spread apart, or the game piece gets damaged."
-            ],
-            "points": [
+                "Too little and the wheel spins against the game piece. Too much and the motor stalls, the plates spread apart, or the game piece gets damaged.",
                 "For something hard, start near 1/8 to 1/4 in for each wheel that touches. For a soft ball, start near 1/2 in and go up. These are places to start, not answers.",
-                "Make the gap easy to change: slots, a few rows of holes, or plates you can cut again quickly.",
-                "If the game piece slips, try a grippier wheel first. More squeeze costs motor power, and bends plates.",
-                "A sprung roller helps if game pieces vary in size, but means more parts."
+                "Make the gap easy to change: slots, a few rows of holes, or plates you can cut again quickly. If the game piece slips, try a grippier wheel first. More squeeze costs motor power, and bends plates."
             ],
             "alerts": [
                 {
@@ -269,7 +263,8 @@
             "title": "Size and speed",
             "text": [
                 "What a game piece feels is how fast the wheel's edge moves, called its surface speed. In feet per second, that's about the wheel's diameter in inches, times the rpm, divided by 229.",
-                "A bigger wheel is faster at the same rpm, but pushes with less force. So pick the size for the space and the reach, then the gearing for the speed."
+                "A bigger wheel is faster at the same rpm, but pushes with less force. So pick the size for the space and the reach, then the gearing for the speed.",
+                "An intake's edge should move faster than the robot, or the wheels push game pieces away as you drive at them. Twice as fast is an old rule. Robots are faster now, and FRC 254 used about 15 ft/s in both [2024](https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf) and [2025](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf)."
             ],
             "ways": [
                 {
@@ -282,12 +277,6 @@
                     "goodFor": "Reaching past plates and bumpers, more give, and shooting",
                     "costs": "Room and weight"
                 }
-            ],
-            "points": [
-                "An intake's edge should move faster than the robot, or the wheels push game pieces away as you drive at them. Twice as fast is an old rule. Robots are faster now, and FRC 254 used about 15 ft/s in both [2024](https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf) and [2025](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf).",
-                "Too fast isn't free: the wheels can skid on a hard game piece rather than grab.",
-                "Rollers on the same belt but of different sizes move at different speeds. A faster one behind pulls game pieces apart, and a faster one in front can jam them.",
-                "A shooter's wheel limits how fast you can shoot, so choose the size and top rpm together. Look up the wheel's highest rpm, as soft ones have lower limits."
             ],
             "examples": [
                 {
@@ -362,7 +351,9 @@
             "id": "mounting",
             "title": "Holding the wheel on the shaft",
             "text": [
-                "A wheel that slips on its hub looks just like one that slips on the game piece. Decide how you'll hold the wheel before you order, as the same wheel comes with different middles."
+                "A wheel that slips on its hub looks just like one that slips on the game piece. Decide how you'll hold the wheel before you order, as the same wheel comes with different middles.",
+                "Put a spacer on both sides of each wheel, and leave no gap that the game piece can fall into, at any angle.",
+                "For rollers on a shaft, an axle or stubs, see [Rollers and stub shafts](/aster/articles/shafts#rollers)."
             ],
             "ways": [
                 {
@@ -429,24 +420,14 @@
                     "goodFor": "Wide rollers that carry a lot of load",
                     "costs": "Fewer wheels to choose from"
                 }
-            ],
-            "points": [
-                "For rollers on a shaft, an axle or stubs, see [Rollers and stub shafts](/aster/articles/shafts#rollers).",
-                "Put a spacer on both sides of each wheel, and leave no gap that the game piece can fall into, at any angle.",
-                "Before you count on a stretched wheel for a heavy load, pull on one and watch whether the hub turns inside the wheel."
             ]
         },
         {
             "id": "wear",
             "title": "Keeping the grip",
             "text": [
-                "Grip fades with dust and wear, usually before anyone notices. Treat wheels as something you replace, and make that quick."
-            ],
-            "points": [
-                "Wipe wheels between matches. Dust from carpet and foam is slippery.",
-                "Keep spares of the exact wheel, and note the hardness.",
-                "Test with worn game pieces as well as new ones. They're slicker, softer or smaller by the end of an event.",
-                "Grippy tape around a roller is quick to try, but wears out fast."
+                "Grip fades with dust and wear, usually before anyone notices. Treat wheels as something you replace, and make that quick.",
+                "Wipe wheels between matches. Dust from carpet and foam is slippery. Test with worn game pieces as well as new ones. They're slicker, softer or smaller by the end of an event."
             ],
             "examples": [
                 {
@@ -479,12 +460,8 @@
             "id": "try",
             "title": "Try the wheels before you decide",
             "text": [
-                "Nobody can tell you the right wheel for a new game piece. Two boards, a few shafts and a drill will, in an afternoon."
-            ],
-            "points": [
-                "Try the bad cases: off to one side, at an angle, against a wall, and two at once.",
-                "Pull on the game piece. The best set holds on without the motor stalling.",
-                "Change one thing at a time: the wheel, the squeeze or the speed. Write down what failed as well."
+                "Nobody can tell you the right wheel for a new game piece. Two boards, a few shafts and a drill will, in an afternoon.",
+                "Try the bad cases: off to one side, at an angle, against a wall, and two at once. Change one thing at a time: the wheel, the squeeze or the speed. Write down what failed as well."
             ]
         }
     ],
