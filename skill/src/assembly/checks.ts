@@ -1400,7 +1400,7 @@ function checkOverlaps(
     for (const pose of poses) {
         const frames = assembly.placed(pose);
         const worlds = worldsIn(assembly, start, pose);
-        const stale = runsMovedAlong(assembly, frames);
+        const stale = chainsMovedAlong(assembly, frames);
         for (let i = 0; i < worlds.length; i++) {
             for (let k = i + 1; k < worlds.length; k++) {
                 const [a, b] = [worlds[i], worlds[k]];
@@ -1459,28 +1459,36 @@ function checkOverlaps(
     }
 }
 
-/** Belts and chains that what they go around has moved along, as they're only drawn where they start. Ropes are drawn again. */
-function runsMovedAlong(
-    { parts, runs, placed }: Assembly,
+/** Chains whose ends, at a clamp or tab, have moved along them: they're only drawn with their gaps where those start. */
+function chainsMovedAlong(
+    assembly: Assembly,
     now: readonly Frame[]
 ): Set<Part> {
+    const { parts, runs, placed } = assembly;
     const start = placed("start");
-    const from = (frames: readonly Frame[], run: number, wheel: number) =>
-        pointFrom(inverse(frames[run]), frames[wheel].origin);
-    const isMoved = (run: number, wheel: number) =>
-        norm(sub(from(now, run, wheel), from(start, run, wheel))) > SAME_PLACE;
+    const from = (frames: readonly Frame[], run: number, end: number) =>
+        pointFrom(inverse(frames[run]), frames[end].origin);
     return new Set(
         runs.filter((run) => {
-            if (run.rope) return false;
             const own = parts.indexOf(run);
-            return run.around.some(({ part }) =>
-                isMoved(own, parts.indexOf(part))
-            );
+            const ends = (run.run.breaks ?? [])
+                .flat()
+                .flatMap((end) =>
+                    partsOf(assembly, run.entry.folder + end.split(".")[0])
+                )
+                .map((id) => parts.findIndex((part) => part.id === id));
+            return ends.some((end) => {
+                const [then, later] = [
+                    from(start, own, end),
+                    from(now, own, end)
+                ];
+                return norm(sub(then, later)) > SAME_PLACE;
+            });
         })
     );
 }
 
-/** How far a wheel's middle is from where it was and still in the same place, in millimeters. */
+/** How far an end is from where it was and still in the same place, in millimeters. */
 const SAME_PLACE = 0.1;
 
 /** What the team does to a bought part whose shape is as it's sold, before that. */

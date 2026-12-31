@@ -6608,6 +6608,8 @@ describe("parts the operations make", () => {
                     }
                 },
                 {
+                    // The chain is drawn with its gap where the clamp starts
+                    poses: { Up: { Clamp: 4 } },
                     runs: {
                         Chain: {
                             type: "chain",
@@ -6625,70 +6627,6 @@ describe("parts the operations make", () => {
         expect(() => overlaps(clamped(-3, ends))).toThrow(
             "Chain doesn't go past Clamp.low, where it breaks"
         );
-    });
-
-    it("doesn't move a chain, only drawn where it starts, into what its sprockets stay clear of", () => {
-        const across = { zAxis: [1, 0, 0], xAxis: [0, 1, 0] };
-        const sprocket = {
-            part: "sprockets/sprocket",
-            choices: {
-                vendor: "TTB",
-                chain: "ANSI_25",
-                bore: "HEX_1_2",
-                teeth: "T22_ALUMINUM"
-            }
-        };
-        const slides = { moves: { type: "slide", axis: "z" } };
-        const lifted = (isCarried: boolean) =>
-            allOf(
-                load(
-                    {
-                        Clamp: {
-                            shape: "box",
-                            size: [0.25, 0.25, 2.4],
-                            at: [3, 0, 18],
-                            material: "aluminum",
-                            connectors: {
-                                low: { at: [-3, 0, -18], ...across },
-                                high: { at: [-3, 0, 18], ...across }
-                            },
-                            ...slides
-                        },
-                        Low: {
-                            ...sprocket,
-                            ...(isCarried
-                                ? { on: "Clamp.low" }
-                                : { at: [0, 0, 0], ...across })
-                        },
-                        High: {
-                            ...sprocket,
-                            ...(isCarried
-                                ? { on: "Clamp.high" }
-                                : { at: [0, 0, 36], ...across })
-                        },
-                        Stop: {
-                            shape: "box",
-                            size: [2, 2, 1],
-                            at: [0, 0, 39],
-                            material: "aluminum"
-                        }
-                    },
-                    {
-                        poses: { Up: { Clamp: 3 } },
-                        runs: {
-                            Chain: {
-                                type: "chain",
-                                around: ["Low", "High"],
-                                fixedTo: ["Clamp"]
-                            }
-                        }
-                    }
-                )
-            )
-                .filter(({ check }) => check === "overlap")
-                .map(({ parts }) => parts.join(" "));
-        expect(lifted(false)).toEqual([]);
-        expect(lifted(true)).toContain("Stop Chain");
     });
 
     it("pays a constant force spring's strip out to what its end is on", () => {
