@@ -254,7 +254,7 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     await userEvent.click(screen.getByTitle("Menu"));
     const items = await screen.findAllByRole("menuitem");
     expect(items.map(({ textContent }) => textContent)).toEqual([
-        "Proven methods",
+        "About this robot",
         "Proposals",
         "Versions",
         "Share",
