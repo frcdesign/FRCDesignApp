@@ -2,7 +2,7 @@
  * Draws Aster's video, `src/frontend/features/aster/film/aster-film.mp4`, a frame at a time from the example robot. Needs
  * ffmpeg, Playwright on `NODE_PATH`, and `npm run aster:examples` first. Calls no Onshape.
  *
- *     npx tsx scripts/aster-film.ts            the whole video, in about six minutes
+ *     npx tsx scripts/aster-film.ts            the whole video, in about ten minutes
  *     npx tsx scripts/aster-film.ts 8.5 29     a picture at each of those seconds, in the folder it prints
  */
 import { execFileSync } from "node:child_process";
@@ -36,10 +36,17 @@ const SIZE = 540;
 const FPS = 30;
 const TABS = 4;
 /** The whole robot, for before the video plays. */
-const POSTER_SECONDS = 17.2;
-const GRAMS_PER_POUND = 453.592;
-const CARRIAGE = "Elevator/Stages/Carriage/";
-const PLATES = ["Back Plate", "Left Side Plate", "Right Side Plate"];
+const POSTER_SECONDS = 60;
+const INTAKE = "Intake/";
+const ARMS = ["Left Arm", "Right Arm"];
+/** What's another shape in the first intake, then what's only somewhere else. */
+const CHANGED = [
+    ...ARMS.map((name) => `Roller Frame/${name}`),
+    "Pivot Gearbox/Motor Plate"
+];
+const MOVED = [2, 3].map((i) => `Pivot Gearbox/Motor Screws#${i}`);
+/** Where its motor's screws were, in degrees: two of them behind the first gear. */
+const FIRST_SCREWS = [90, 150, -150, -90];
 const EXAMPLES = "skill/plugin/frcdesign/skills/frc-parts/examples";
 
 interface Page {
@@ -55,19 +62,42 @@ const work = mkdtempSync(join(tmpdir(), "aster-film-"));
 const site = join(work, "site");
 mkdirSync(join(site, "before"), { recursive: true });
 
-/** The carriage as it was, with its plates solid. */
-async function buildBefore() {
+interface EditedFile {
+    parts: Record<
+        string,
+        {
+            material?: string;
+            motors?: Record<string, { screws: number[] }>;
+        }
+    >;
+}
+
+/** The first intake, with what the video's checks find: heavy arms, screws behind a gear, and loose bearings. */
+async function buildFirst(): Promise<AssemblyScene> {
     cpSync(join(root, EXAMPLES), join(work, "examples"), { recursive: true });
-    const path = join(work, "examples/robot/Carriage.assembly.json");
-    const file = JSON.parse(readFileSync(path, "utf8")) as {
-        parts: Record<string, { lighten?: unknown }>;
+    const pathOf = (name: string) =>
+        join(work, `examples/robot/${name}.assembly.json`);
+    const edit = (
+        name: string,
+        change: (parts: EditedFile["parts"]) => void
+    ) => {
+        const file = JSON.parse(
+            readFileSync(pathOf(name), "utf8")
+        ) as EditedFile;
+        change(file.parts);
+        writeFileSync(pathOf(name), JSON.stringify(file));
     };
-    for (const name of PLATES) delete file.parts[name].lighten;
-    writeFileSync(path, JSON.stringify(file));
+    edit("Roller Frame", (parts) => {
+        for (const name of ARMS) parts[name].material = "aluminum";
+        delete parts["Bearing Screws"];
+    });
+    edit("Pivot Gearbox", (parts) => {
+        parts["Motor Plate"].motors!.motor.screws = FIRST_SCREWS;
+    });
     await Promise.all([loadGeometryKernel(), loadSandbox()]);
     const { files, manifest } = buildRobot(
         new Loader(await partLibrary(root, "examples")),
-        path,
+        pathOf("Intake"),
         { isChecked: false }
     );
     for (const [hash, bytes] of files) {
@@ -78,18 +108,6 @@ async function buildBefore() {
 
 function sceneOf(bytes: Uint8Array): AssemblyScene {
     return JSON.parse(gunzipSync(bytes).toString()) as AssemblyScene;
-}
-
-function modelsOf(scene: AssemblyScene, within: string) {
-    return PLATES.map((name) => {
-        const part = scene.parts.find(({ id }) => id === within + name)!;
-        return scene.models[part.model];
-    });
-}
-
-function poundsOf(models: AssemblyScene["models"]): number {
-    const grams = models.reduce((sum, each) => sum + (each.massGrams ?? 0), 0);
-    return grams / GRAMS_PER_POUND;
 }
 
 async function writeSite(): Promise<void> {
@@ -105,8 +123,9 @@ async function writeSite(): Promise<void> {
     for (const hash of [scene, ...after.packs!]) {
         cpSync(fileOf(hash), join(site, "after", `${hash}.bin`));
     }
-    const was = await buildBefore();
-    const solid = modelsOf(was, "");
+    const first = await buildFirst();
+    const firstPart = (id: string) =>
+        first.parts.find((part) => part.id === id)!;
     const [petals, middle] = readFileSync(
         join(film, "../components/aster-icon.tsx"),
         "utf8"
@@ -116,16 +135,19 @@ async function writeSite(): Promise<void> {
         JSON.stringify({
             scene: `after/${scene}.bin`,
             before: Object.fromEntries(
-                solid.map(({ packed }, i) => [
-                    CARRIAGE + PLATES[i],
-                    [`before/${was.packs![packed![0]]}.bin`, packed![1]]
-                ])
+                CHANGED.map((id) => {
+                    const { packed } = first.models[firstPart(id).model];
+                    const [pack, at] = packed!;
+                    return [
+                        INTAKE + id,
+                        [`before/${first.packs![pack]}.bin`, at]
+                    ];
+                })
+            ),
+            moved: Object.fromEntries(
+                MOVED.map((id) => [INTAKE + id, firstPart(id).placed.start])
             ),
             parts: manifest.parts,
-            masses: {
-                before: poundsOf(solid),
-                after: poundsOf(modelsOf(after, CARRIAGE))
-            },
             flower: `<svg viewBox="0 0 512 512" fill="currentColor"><path d="${petals[1]}"/><path fill-rule="evenodd" d="${middle[1]}"/></svg>`
         })
     );
@@ -200,7 +222,8 @@ if (seconds.length === 0) {
         execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...args]);
     ffmpeg(
         ...["-framerate", String(FPS), "-i", join(work, "%04d.jpg")],
-        ...["-c:v", "libx264", "-preset", "slow", "-crf", "29"],
+        ...["-vf", "scale=864:-2"],
+        ...["-c:v", "libx264", "-preset", "slow", "-crf", "30"],
         ...["-pix_fmt", "yuv420p", "-movflags", "+faststart"],
         join(film, "aster-film.mp4")
     );

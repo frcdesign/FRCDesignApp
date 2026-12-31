@@ -93,6 +93,66 @@
     .ai .who {
         background: #fff;
     }
+    #badge.pass {
+        color: #fff;
+        background: #2b8a3e;
+    }
+    #checks {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        padding: 12px 14px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 3px 16px #3b255026;
+    }
+    #checks b {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 6px;
+        color: #862e9c;
+    }
+    #checks svg {
+        width: 22px;
+    }
+    #checks.pass b {
+        color: #2b8a3e;
+    }
+    #checks p {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 5px 8px;
+        margin: 0 -8px;
+        border-radius: 9px;
+    }
+    #checks p.now {
+        background: #fff0f0;
+    }
+    #checks p.fixed.now {
+        background: #ebfbee;
+    }
+    #checks i {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 22px;
+        text-align: center;
+        color: #fff;
+        background: #fa5252;
+        border-radius: 11px;
+    }
+    #checks .fixed i {
+        background: #2f9e44;
+    }
+    [hidden] {
+        display: none !important;
+    }
     .cursor {
         display: inline-block;
         width: 2px;
@@ -147,5 +207,6 @@
 <div id="badge"></div>
 <div id="pins"></div>
 <div id="talk"></div>
+<div id="checks"></div>
 <div id="title"></div>
 <script type="module" src="film.js"></script>

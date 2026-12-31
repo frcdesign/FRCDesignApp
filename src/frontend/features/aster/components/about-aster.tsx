@@ -36,6 +36,7 @@ import asterFilm from "../film/aster-film.mp4";
 import asterFilmStart from "../film/aster-film.webp";
 import { ExampleRobot } from "./example-robot";
 import { SHOWN_EXAMPLE } from "./example-picture";
+import { MadeExamples } from "./made-examples";
 
 /** Wider than this and it takes the whole window. */
 const FILM_WIDTH = 540;
@@ -66,6 +67,11 @@ export function AboutAster(): ReactNode {
                         </Button>
                     </Group>
                 </Stack>
+                <SectionHeading
+                    title={m.asterMadeTitle()}
+                    description={m.asterMadeDescription()}
+                />
+                <MadeExamples />
                 <ExampleRobot />
                 <SimpleGrid cols={{ base: 1, sm: 3 }}>
                     <Point

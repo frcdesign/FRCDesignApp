@@ -38,20 +38,27 @@ const INCH = 0.0254;
 
 /** When each step starts, in seconds. */
 const BLOCKS = 2.4;
-const REAL = 9.6;
-const COMMENTS = 17.4;
-const FIX = 23.4;
-const FIELD = 31.6;
-/** From the carriage to the field. */
-const CUT = 32.2;
-const END = 40.4;
-const LENGTH = 43;
+const REAL = 8.8;
+const CHECKS = 15.4;
+const FIXES = 24.6;
+const PASSED = 32.6;
+const COMMENTS = 34.8;
+const ANSWERS = 42.6;
+const REST = 54.6;
+const FIELD = 60.2;
+/** From the robot to the field. */
+const CUT = 61.4;
+const END = 68.6;
+const LENGTH = 71;
 
 const STEPS: [number, string][] = [
     [BLOCKS, "Block CAD"],
     [REAL, "Real CAD"],
-    [COMMENTS, "Comments"],
-    [FIX, "Answers and fixes"],
+    [CHECKS, "Checks"],
+    [FIXES, "AI iterates"],
+    [COMMENTS, "Team review"],
+    [ANSWERS, "Answers and fixes"],
+    [REST, "Real CAD"],
     [FIELD, "On the field"]
 ];
 
@@ -65,16 +72,24 @@ interface Said {
     typedBy?: number;
 }
 
+const HIT = "It sticks out past the bumpers. What if we get hit?";
+const SENSE = "How will the robot know it has a coral?";
+const SIDEWAYS = "What if a coral comes in off to one side?";
+/** When each comment is answered, in that order. */
+const ANSWER_SIDEWAYS = ANSWERS;
+const ANSWER_HIT = 46.4;
+const ANSWER_SENSE = 50.4;
+
 const SAID: Said[] = [
     {
         from: BLOCKS,
         to: REAL,
         by: "You",
         text: "Block out a Reefscape robot that can score on every level.",
-        typedBy: 4.6
+        typedBy: 4.4
     },
     {
-        from: 7,
+        from: 6.6,
         to: REAL,
         by: "AI",
         text: "The elevator sets the height, and the arm swings out to the branch.",
@@ -82,75 +97,180 @@ const SAID: Said[] = [
     },
     {
         from: REAL,
-        to: COMMENTS,
+        to: CHECKS,
         by: "You",
-        text: "We like it. Make it real.",
-        typedBy: 11
+        text: "We like it. Make the intake real first.",
+        typedBy: 10.4
     },
     {
-        from: 12,
-        to: COMMENTS,
+        from: 11.6,
+        to: CHECKS,
         by: "AI",
-        text: "Swapping each block for tubes, motors, plates and screws.",
+        text: "Two rollers pull a coral in, and small wheels center it.",
+        isAi: true
+    },
+    { from: 36, to: ANSWERS, by: "1", text: HIT, typedBy: 37.6 },
+    { from: 38, to: ANSWERS, by: "2", text: SENSE, typedBy: 39.4 },
+    { from: 39.8, to: ANSWERS, by: "3", text: SIDEWAYS, typedBy: 41.2 },
+    { from: ANSWER_SIDEWAYS, to: ANSWER_HIT, by: "3", text: SIDEWAYS },
+    {
+        from: ANSWER_SIDEWAYS + 0.5,
+        to: ANSWER_HIT,
+        by: "AI",
+        text: "The wheels on each side spin inward, so it slides to the middle.",
+        isAi: true
+    },
+    { from: ANSWER_HIT, to: ANSWER_SENSE, by: "1", text: HIT },
+    {
+        from: ANSWER_HIT + 0.5,
+        to: ANSWER_SENSE,
+        by: "AI",
+        text: "Added a crash bar that ties the arms together, so they share a hit.",
+        isAi: true
+    },
+    { from: ANSWER_SENSE, to: REST, by: "2", text: SENSE },
+    {
+        from: ANSWER_SENSE + 0.5,
+        to: REST,
+        by: "AI",
+        text: "Added a sensor in the middle, so the rollers can stop by themselves.",
         isAi: true
     },
     {
-        from: 18.6,
-        to: FIX,
-        by: "1",
-        text: "What do these rollers do?",
-        typedBy: 19.8
-    },
-    {
-        from: 20.4,
-        to: FIX,
-        by: "2",
-        text: "These plates look heavy. Can they be lighter?",
-        typedBy: 22
-    },
-    {
-        from: FIX,
-        to: 26.4,
-        by: "1",
-        text: "What do these rollers do?"
-    },
-    {
-        from: FIX + 0.5,
-        to: 26.4,
-        by: "AI",
-        text: "They ride on the elevator's tubes, so the carriage slides without twisting.",
-        isAi: true
-    },
-    {
-        from: 26.4,
+        from: REST,
         to: FIELD,
-        by: "2",
-        text: "These plates look heavy. Can they be lighter?"
-    },
-    {
-        from: 26.9,
-        to: FIELD,
-        by: "AI",
-        text: "Cut away what carries little load, and left ribs between the holes.",
-        isAi: true
+        by: "You",
+        text: "Looks good. Build the rest.",
+        typedBy: 55.8
     },
     {
         from: FIELD,
         to: END,
         by: "You",
         text: "Show it scoring on the reef.",
-        typedBy: 33
+        typedBy: 61.6
     }
 ];
 
-/** What still shows, faintly, behind the parts a comment is about. */
-const FRAME = /(Rail|Upright|Crossbar|Brace)$/;
+/** What Aster's checks said of the first intake, which `scripts/aster-film.ts` builds, and what changed. */
+const FOUND = [
+    {
+        at: 17,
+        problem: "Solid arms could be 47% lighter",
+        fixedAt: 25.8,
+        fix: "Polycarbonate arms, 56% lighter"
+    },
+    {
+        at: 19.4,
+        problem: "No tool can reach 2 motor screws",
+        fixedAt: 28.4,
+        fix: "Moved them out from behind the gear"
+    },
+    {
+        at: 22,
+        problem: "Only a tight fit holds the bearings in",
+        fixedAt: 31,
+        fix: "Added screws to hold them in"
+    }
+];
+const [ARMS, SCREWS, BEARINGS] = FOUND;
 
-const PLATES = ["Back Plate", "Left Side Plate", "Right Side Plate"].map(
-    (name) => `Elevator/Stages/Carriage/${name}`
-);
-const ROLLERS = "Elevator/Stages/Carriage/Left Top Bearing Block";
-const CARRIAGE = "Elevator/Stages/Carriage/";
+const ARM = /^Intake\/Roller Frame\/(Left|Right) Arm$/;
+const MOTOR_SCREW = /^Intake\/Pivot Gearbox\/Motor Screws#[23]$/;
+const GEAR = /^Intake\/Pivot Gearbox\/First Gear$/;
+const BEARING = /^Intake\/Roller Frame\/Roller Bearings#/;
+const BEARING_SCREW = /^Intake\/Roller Frame\/Bearing Screws#/;
+const CRASH_BAR = /^Intake\/Roller Frame\/Crash Bar/;
+const SENSOR =
+    /^Intake\/Roller Frame\/Centering\/(Coral Sensor|Sensor (Screws|Nuts))/;
+const CENTERING =
+    /^Intake\/Roller Frame\/Centering\/(Flex Wheels|.* (Hub|Belt)$|.* Belt#|Motor Pulley)/;
+const CENTER_WHEEL = "Intake/Roller Frame/Centering/Flex Wheels#1";
+const CORALS = ["Intake/Roller Frame/Coral", "Arm/Claw/Coral"];
+
+/** What a moment is about: the rest is see-through. */
+interface Focus {
+    from: number;
+    to: number;
+    /** In one color. */
+    marked: RegExp;
+    color: "found" | "changed" | "added";
+    /** What else is drawn as it is. */
+    near?: RegExp;
+}
+
+const GEARBOX =
+    /^Intake\/Pivot Gearbox\/(Motor Plate|Pivot Motor|Motor Screws|Motor Pinion|Standoffs|Middle Shaft)/;
+const ROLLER_END =
+    /^Intake\/Roller Frame\/((Left|Right) Arm$|Top Roller|Bottom Roller|Roller Bearings|Bearing Screws)/;
+
+const FOCUSES: Focus[] = [
+    { from: ARMS.at, to: SCREWS.at, marked: ARM, color: "found" },
+    {
+        from: SCREWS.at,
+        to: BEARINGS.at,
+        marked: MOTOR_SCREW,
+        color: "found",
+        near: GEARBOX
+    },
+    {
+        from: BEARINGS.at,
+        to: FIXES,
+        marked: BEARING,
+        color: "found",
+        near: ROLLER_END
+    },
+    { from: ARMS.fixedAt, to: 26.7, marked: ARM, color: "changed" },
+    {
+        from: 27.2,
+        to: SCREWS.fixedAt,
+        marked: MOTOR_SCREW,
+        color: "found",
+        near: GEARBOX
+    },
+    {
+        from: SCREWS.fixedAt,
+        to: 29.8,
+        marked: MOTOR_SCREW,
+        color: "changed",
+        near: GEARBOX
+    },
+    {
+        from: 29.8,
+        to: BEARINGS.fixedAt,
+        marked: BEARING,
+        color: "found",
+        near: ROLLER_END
+    },
+    {
+        from: BEARINGS.fixedAt,
+        to: PASSED,
+        marked: BEARING_SCREW,
+        color: "added",
+        near: ROLLER_END
+    },
+    {
+        from: ANSWER_SIDEWAYS + 0.4,
+        to: ANSWER_HIT,
+        marked: CENTERING,
+        color: "changed"
+    },
+    {
+        from: ANSWER_HIT + 0.8,
+        to: ANSWER_SENSE,
+        marked: CRASH_BAR,
+        color: "added",
+        near: /^Intake\//
+    },
+    {
+        from: ANSWER_SENSE + 0.8,
+        to: REST - 1,
+        marked: SENSOR,
+        color: "added",
+        near: /^Intake\/Roller Frame\/Centering\//
+    }
+];
+const FOCUS_COLORS = { found: 0xfa5252, changed: 0xff922b, added: 0x40c057 };
 
 /** What's in each block, in the order they come. The rest of the robot has none. */
 const BLOCK_COLORS = {
@@ -190,7 +310,6 @@ const BLOCK_PARTS: [keyof typeof BLOCK_COLORS, RegExp][] = [
     ["intake", /^Intake\/Pivot Gearbox\/.* Plate$/],
     ["intake", /^Intake\/Roller Frame\/Left Arm$/],
     ["intake", /^Intake\/Roller Frame\/Right Arm$/],
-    ["intake", /^Intake\/Roller Frame\/Crash Bar$/],
     ["intake", /^Intake\/Roller Frame\/Centering\/.* Plate$/],
     ["intake", /^Intake\/Roller Frame\/Top Roller\/Axle$/],
     ["intake", /^Intake\/Roller Frame\/Bottom Roller\/Axle$/]
@@ -199,11 +318,11 @@ const BLOCK_PARTS: [keyof typeof BLOCK_COLORS, RegExp][] = [
 interface Given {
     scene: AssemblyScene;
     packs: PackedMesh[][];
-    /** The plates before they're lightened, by their ids. */
+    /** The parts of the first intake that changed, by their ids. */
     before: Record<string, PackedMesh>;
+    /** Where the first intake's screws were, by their ids. */
+    moved: Record<string, number[]>;
     parts: number;
-    /** Of the plates, in pounds. */
-    masses: { before: number; after: number };
     flower: string;
 }
 
@@ -253,25 +372,55 @@ const REEF_MIDDLE = [50.37 * INCH, 0.32 * INCH] as const;
 const BASE_WIDTH = 28 * INCH;
 const BASE_HEIGHT = 17.5 * INCH;
 
+type View = [number, number, number, [number, number, number], number];
+
+const WHOLE: [number, number, number] = [0, 0, 0.5];
+const INTAKE: [number, number, number] = [0, -0.24, 0.3];
+const DOWN: [number, number, number] = [0, -0.42, 0.18];
+const MIDDLE: [number, number, number] = [0, -0.44, 0.2];
+const GEARS: [number, number, number] = [-0.03, -0.24, 0.125];
+const ROLLERS: [number, number, number] = [-0.35, -0.25, 0.5];
+
 /** Where the camera is, as it goes from one to the next: degrees around and up, what it looks at, and how far off. */
-const CAMERA: [number, number, number, [number, number, number], number][] = [
-    [2.4, -62, 24, [0, 0, 0.5], 5.2],
-    [9.6, -40, 22, [0, 0, 0.5], 4.9],
-    [17.4, -8, 20, [0, 0, 0.5], 4.7],
-    [18.8, -38, 14, [0, 0, 0.24], 1.45],
-    [23.4, -48, 14, [0, 0, 0.24], 1.4],
-    [27, -52, 12, [0, 0, 0.2], 1.25],
-    [31.4, -30, 12, [0, 0, 0.2], 1.25],
-    [CUT - 0.001, -28, 12, [0, 0, 0.2], 1.25],
+const CAMERA: View[] = [
+    [2.4, -62, 24, WHOLE, 5.2],
+    [REAL, -42, 22, WHOLE, 5],
+    [10.6, -66, 20, INTAKE, 2.7],
+    [CHECKS, -48, 20, INTAKE, 2.6],
+    [ARMS.at, -52, 18, INTAKE, 2.7],
+    [SCREWS.at - 0.2, -44, 18, INTAKE, 2.6],
+    [SCREWS.at + 0.8, -22, 14, GEARS, 0.85],
+    [BEARINGS.at - 0.2, -14, 12, GEARS, 0.8],
+    [BEARINGS.at + 0.9, -152, 14, ROLLERS, 1.05],
+    [FIXES, -146, 14, ROLLERS, 1],
+    [ARMS.fixedAt - 0.1, -60, 18, INTAKE, 2.7],
+    [27, -54, 18, INTAKE, 2.6],
+    [27.9, -20, 14, GEARS, 0.85],
+    [29.7, -14, 12, GEARS, 0.8],
+    [30.7, -152, 14, ROLLERS, 1.05],
+    [PASSED, -146, 14, ROLLERS, 1],
+    [33.6, -58, 20, INTAKE, 2.8],
+    [COMMENTS, -56, 20, INTAKE, 2.8],
+    [36, -52, 26, DOWN, 3.1],
+    [ANSWERS, -40, 26, DOWN, 3],
+    [ANSWERS + 0.9, -66, 42, DOWN, 2.4],
+    [ANSWER_HIT, -76, 40, DOWN, 2.3],
+    [ANSWER_HIT + 0.9, -58, 22, DOWN, 2.7],
+    [ANSWER_SENSE, -48, 22, DOWN, 2.7],
+    [ANSWER_SENSE + 0.9, -80, 40, MIDDLE, 0.9],
+    [REST - 1.4, -84, 38, MIDDLE, 0.9],
+    [REST, -80, 34, DOWN, 2.6],
+    [56, -52, 22, WHOLE, 4.9],
+    [CUT - 0.001, -36, 20, WHOLE, 4.7],
     [CUT, -122, 14, [0, 0, 0.95], 7.6],
-    [38, -104, 9, [0.32, 0, 1.16], 7],
-    [43, -98, 8, [0.32, 0, 1.16], 6.8]
+    [65.6, -104, 9, [0.32, 0, 1.16], 7],
+    [LENGTH, -98, 8, [0.32, 0, 1.16], 6.8]
 ];
 
 const byId = (id: string) => document.getElementById(id)!;
 
 function open(given: Given) {
-    const { scene: assembly, packs, before, parts, masses } = given;
+    const { scene: assembly, packs, before, moved, parts } = given;
     const renderer = new WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(2);
     renderer.setSize(SIZE, SIZE);
@@ -327,20 +476,43 @@ function open(given: Given) {
             if (place) at.applyMatrix4(place);
             return { each, height: at.z + 0.15 * (at.x + at.y) };
         })
-        .sort((a, b) => a.height - b.height);
-    inOrder.forEach(({ each }, i) => {
-        each.comes = 12.2 + (3.9 * i) / inOrder.length;
-    });
+        .sort((a, b) => a.height - b.height)
+        .map(({ each }) => each);
+    const isIntake = ({ part }: Drawn) => part.id.startsWith("Intake/");
+    const arrive = (some: Drawn[], from: number, seconds: number) =>
+        some.forEach((each, i) => {
+            each.comes = from + (seconds * i) / some.length;
+        });
+    arrive(inOrder.filter(isIntake), 10.8, 3.4);
+    arrive(
+        inOrder.filter((each) => !isIntake(each)),
+        56,
+        3
+    );
+    for (const each of drawn) {
+        const { id } = each.part;
+        if (id.startsWith("Intake/Roller Frame/Bearing Screws#"))
+            each.comes = BEARINGS.fixedAt;
+        if (id.startsWith("Intake/Roller Frame/Crash Bar"))
+            each.comes = ANSWER_HIT + 0.9;
+        if (SENSOR.test(id)) each.comes = ANSWER_SENSE + 0.9;
+    }
 
-    const wasPlates = drawn
-        .filter(({ part }) => PLATES.includes(part.id))
+    const was = drawn
+        .filter(({ part }) => before[part.id])
         .map((after) => {
             const group = buildPart(before[after.part.id]);
             robot.add(group);
-            const own = group.children.map(
-                (child) => (child as Mesh).material as Material
+            const own = new Map(
+                group.children.map((child) => [
+                    child,
+                    (child as Mesh).material as Material
+                ])
             );
-            return { after, group, own };
+            const until = ARM.test(after.part.id)
+                ? ARMS.fixedAt + 0.45
+                : SCREWS.fixedAt;
+            return { after, group, own, until };
         });
 
     const blocks = BLOCK_PARTS.map(([kind, pattern], i) => {
@@ -386,7 +558,7 @@ function open(given: Given) {
             object,
             face,
             edge,
-            comes: 5 + (2.4 * i) / BLOCK_PARTS.length
+            comes: 4.7 + (2.1 * i) / BLOCK_PARTS.length
         };
     });
 
@@ -426,33 +598,49 @@ function open(given: Given) {
         transparent: true,
         opacity: 0.16
     });
-    const diffFace = new MeshStandardMaterial({
-        color: 0xff922b,
-        roughness: 0.5,
-        polygonOffset: true,
-        polygonOffsetFactor: 1,
-        polygonOffsetUnits: 1
+    /** The gear in the way of the screws, which still show behind it. */
+    const gearFace = new MeshStandardMaterial({
+        color: 0x4dabf7,
+        transparent: true,
+        opacity: 0.5,
+        depthWrite: false
     });
-    const diffEdge = new LineBasicMaterial({ color: 0x7a3d00 });
+    const gearEdge = new LineBasicMaterial({ color: 0x1864ab });
+    const marks = Object.fromEntries(
+        Object.entries(FOCUS_COLORS).map(([name, color]) => {
+            const edge = new LineBasicMaterial({ color });
+            edge.color.multiplyScalar(0.4);
+            const face = new MeshStandardMaterial({
+                color,
+                roughness: 0.5,
+                polygonOffset: true,
+                polygonOffsetFactor: 1,
+                polygonOffsetUnits: 1
+            });
+            return [name, { face, edge }];
+        })
+    ) as Record<
+        Focus["color"],
+        { face: MeshStandardMaterial; edge: LineBasicMaterial }
+    >;
     const pictured = (child: Object3D, face: Material, edge: Material) =>
         ((child as Mesh).material =
             child instanceof LineSegments ? edge : face);
 
     const poses = assembly.motion!.poses;
+    const PIVOT = "Intake/Pivot Gearbox/Pivot Shaft";
     const positionAt = (t: number) => {
-        const up = ease(during(t, 35.4, 1.9));
-        const from = poses.start;
-        const to = poses[FIELD_POSE];
+        const up = ease(during(t, CUT + 2.6, 1.9));
+        const swung = ease(during(t, CUT + 3.5, 1.5));
+        const down =
+            ease(during(t, COMMENTS, 1.1)) - ease(during(t, REST + 0.4, 1));
         const amounts = Object.fromEntries(
-            Object.keys(to).map((id) => [
+            Object.entries(poses[FIELD_POSE]).map(([id, amount]) => [
                 id,
-                mix(
-                    from[id] ?? 0,
-                    to[id],
-                    id.startsWith("Arm") ? ease(during(t, 36.3, 1.5)) : up
-                )
+                amount * (id.startsWith("Arm") ? swung : up)
             ])
         );
+        amounts[PIVOT] = poses.Deployed[PIVOT] * down;
         return mechanism.moveTo(amounts).position;
     };
 
@@ -464,22 +652,56 @@ function open(given: Given) {
 
     return (t: number): void => {
         const position = positionAt(t);
-        const isClose = t > COMMENTS + 0.7 && t < CUT;
-        const isFixed = t > 28.4;
-        const isDiff = t > 27.4 && t < 30.2;
-        const isMade = t > FIELD;
+        const isOnField = t >= CUT;
+        const focus = FOCUSES.find(({ from, to }) => t >= from && t < to);
+
+        /** Colors a part for what the moment is about, or says it isn't shown. */
+        const paint = (
+            { id, category }: ScenePart,
+            own: Map<Object3D, Material>
+        ): boolean => {
+            const isMarked = focus?.marked.test(id) ?? false;
+            const isFaint =
+                focus !== undefined && !isMarked && !focus.near?.test(id);
+            const isInTheWay = focus?.near === GEARBOX && GEAR.test(id);
+            if (
+                isFaint &&
+                !isInTheWay &&
+                category !== "stock" &&
+                category !== "plate"
+            ) {
+                return false;
+            }
+            for (const [child, material] of own) {
+                child.visible =
+                    !child.userData.isDecal || !(isFaint || isMarked);
+                if (isFaint) {
+                    if (isInTheWay) pictured(child, gearFace, gearEdge);
+                    else pictured(child, ghostFace, ghostEdge);
+                } else if (isMarked) {
+                    const { face, edge } = marks[focus!.color];
+                    pictured(child, face, edge);
+                } else (child as Mesh).material = material;
+            }
+            return true;
+        };
 
         for (const each of drawn) {
             if (each.isIn === "field") continue;
             const { part, object, bodies, own, middle, comes } = each;
-            const isCoral = part.id === "Arm/Claw/Coral";
-            const isPlate = PLATES.includes(part.id);
-            const grown = isMade ? 1 : pop(during(t, comes, 0.45));
-            object.visible = isCoral
-                ? isMade
-                : grown > 0.01 && (!isPlate || isFixed);
+            const grown = isOnField ? 1 : pop(during(t, comes, 0.45));
+            const old = was.find(({ after }) => after === each);
+            object.visible =
+                (CORALS.includes(part.id)
+                    ? isOnField
+                    : grown > 0.01 && !(old && t < old.until)) &&
+                paint(part, own);
             if (!object.visible) continue;
-            const places = placesOf(each, position);
+            const first = moved[part.id];
+            const isFirst = first !== undefined && t < SCREWS.fixedAt;
+            const places = isFirst
+                ? [placedAt(first)]
+                : placesOf(each, position);
             for (const [i, place] of places.entries()) {
                 const body = bodies[i];
                 body.matrixAutoUpdate = false;
@@ -496,36 +718,28 @@ function open(given: Given) {
                             )
                     );
             }
-            const isAbout = part.id.startsWith(CARRIAGE);
-            const isFaint = isClose && !isAbout;
-            if (isFaint && !FRAME.test(part.id)) {
-                object.visible = false;
-                continue;
-            }
-            for (const [child, material] of own) {
-                child.visible = !child.userData.isDecal || !isFaint;
-                if (isFaint) pictured(child, ghostFace, ghostEdge);
-                else if (isPlate && isDiff) pictured(child, diffFace, diffEdge);
-                else (child as Mesh).material = material;
-            }
         }
-        for (const { after, group, own } of wasPlates) {
+        for (const { after, group, own, until } of was) {
             const grown = pop(during(t, after.comes, 0.45));
-            group.visible = grown > 0.01 && !isFixed;
+            group.visible = grown > 0.01 && t < until && paint(after.part, own);
+            if (!group.visible) continue;
             group.matrixAutoUpdate = false;
             group.matrix
                 .copy(placesOf(after, position)[0])
-                .scale(new Vector3().setScalar(Math.max(grown, 0.01)));
-            group.children.forEach((child, i) => {
-                if (isDiff) pictured(child, diffFace, diffEdge);
-                else (child as Mesh).material = own[i];
-            });
+                .scale(new Vector3().setScalar(grown));
         }
+        // The rest is still blocks while the intake is worked on
+        const aside =
+            ease(during(t, 9.6, 1)) - ease(during(t, REST + 0.6, 0.8));
         for (const block of blocks) {
             const { first, middle, object, face, edge, comes } = block;
             const shown = pop(during(t, comes, 0.5));
-            const left = 1 - ease(during(t, first.comes + 0.1, 0.7));
-            object.visible = shown > 0.01 && left > 0;
+            const isAside = !isIntake(first);
+            const left =
+                (1 - ease(during(t, first.comes + 0.1, 0.7))) *
+                (isAside ? 1 - 0.86 * aside : 1);
+            object.visible =
+                shown > 0.01 && left > 0 && !(isAside && focus) && !isOnField;
             if (!object.visible) continue;
             const drop = (1 - ease(during(t, comes, 0.45))) * 0.35;
             object.matrixAutoUpdate = false;
@@ -535,15 +749,16 @@ function open(given: Given) {
                 .multiply(new Matrix4().makeTranslation(middle))
                 .scale(new Vector3().setScalar(shown));
             face.opacity = left;
+            face.depthWrite = left > 0.5;
             edge.opacity = left;
         }
 
-        const drive = ease(during(t, 33.9, 2.2));
-        robot.position.x = t < CUT ? 0 : mix(-inches(70), -inches(9), drive);
-        if (t > 37.2) {
-            robot.position.x = mix(-inches(9), 0, ease(during(t, 37.2, 1)));
-        }
-        field.visible = t >= CUT;
+        const drive = ease(during(t, CUT + 0.8, 2.4));
+        const reach = ease(during(t, CUT + 4.6, 1));
+        robot.position.x = isOnField
+            ? mix(mix(-inches(70), -inches(9), drive), 0, reach)
+            : 0;
+        field.visible = isOnField;
 
         const next = CAMERA.findIndex(([at]) => at > t);
         const b = CAMERA[next === -1 ? CAMERA.length - 1 : Math.max(next, 1)];
@@ -578,13 +793,40 @@ function open(given: Given) {
                       .concat(STEPS[step][1]);
 
         const badge = byId("badge");
-        const made = clamp(during(t, 12.2, 4.1));
-        const saved = (masses.before - masses.after).toFixed(1);
-        const isCounted = t > 12.2 && t < COMMENTS + 0.6;
-        badge.hidden = !isCounted && !(t > 28.4 && t < FIELD);
-        badge.textContent = isCounted
-            ? `${Math.round(parts * made).toLocaleString("en-US")} parts`
-            : `${masses.before.toFixed(1)} lb → ${masses.after.toFixed(1)} lb (−${saved} lb)`;
+        const isPassed = t > 53 && t < REST;
+        const made = drawn.filter(
+            ({ part, comes }) => t >= comes && !CORALS.includes(part.id)
+        ).length;
+        const isCounted =
+            (t > 10.8 && t < CHECKS) || (t > 56 && t < FIELD + 0.6);
+        badge.hidden = !isCounted && !isPassed;
+        badge.className = isPassed ? "pass" : "";
+        badge.textContent = isPassed
+            ? "✓ All checks pass"
+            : `${Math.min(made, parts).toLocaleString("en-US")} parts`;
+
+        const checks = byId("checks");
+        checks.hidden = t < CHECKS || t >= COMMENTS;
+        const isPassing = t >= PASSED;
+        const heading =
+            t < ARMS.at - 0.4
+                ? "Running checks…"
+                : t < FIXES
+                  ? "3 things to fix"
+                  : isPassing
+                    ? "All checks pass"
+                    : "AI is fixing them…";
+        checks.className = isPassing ? "pass" : "";
+        checks.innerHTML =
+            `<b>${given.flower}${heading}</b>` +
+            FOUND.map(({ at, problem, fixedAt, fix }) => {
+                const isFixed = t >= fixedAt;
+                const isNow =
+                    (t >= at && t < at + 2.5) ||
+                    (t >= fixedAt - 1.2 && t < fixedAt + 1.4);
+                const come = ease(during(t, at - 0.4, 0.3));
+                return `<p class="${isFixed ? "fixed" : ""} ${isNow && !isPassing ? "now" : ""}" style="opacity:${come}"><i>${isFixed ? "✓" : "!"}</i>${isFixed ? fix : problem}</p>`;
+            }).join("");
 
         byId("talk").replaceChildren(
             ...SAID.filter(({ from, to }) => t >= from && t < to).map(
@@ -618,8 +860,14 @@ function open(given: Given) {
         );
 
         const pins: [string, string, number, number][] = [
-            ["1", ROLLERS, 18.6, 26.4],
-            ["2", PLATES[0], 20.4, FIELD]
+            ["1", "Intake/Roller Frame/Right Arm", 36, ANSWER_SENSE],
+            [
+                "2",
+                "Intake/Roller Frame/Centering/Top Plate",
+                38,
+                ANSWER_SENSE + 0.9
+            ],
+            ["3", CENTER_WHEEL, 39.8, ANSWER_HIT]
         ];
         byId("pins").replaceChildren(
             ...pins
