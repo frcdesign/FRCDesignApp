@@ -871,6 +871,11 @@ const assemblyFile = z.strictObject({
             massKg: positive.optional()
         })
         .optional(),
+    /**
+     * `block` while it's laid out in blocks, when only what decides the layout is checked. It goes for each assembly in it
+     * that doesn't say. `detailed` without.
+     */
+    stage: z.enum(["block", "detailed"]).optional(),
     /** It's as another CAD program had it. Taken out once its parts are swapped and it's been gone through. */
     imported: z.literal(true).optional(),
     parts: z.record(name, entry),

@@ -104,7 +104,7 @@ export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
     intake: intake as Article,
-    wheels,
+    wheels: wheels as Article,
     manufacturing,
     frames: frames as Article,
     plates: plates as Article,

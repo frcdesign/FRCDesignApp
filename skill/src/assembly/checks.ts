@@ -107,6 +107,7 @@ import { type RatioOptions, ratiosFor } from "./ratio.ts";
 import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
+import { Stages } from "./stage.ts";
 import { checkToolAccess } from "./tool-access.ts";
 import { isOnlyTurned } from "./turned.ts";
 import {
@@ -165,6 +166,7 @@ export function check(whole: Assembly): Report {
     const assembly = withoutPieces(whole);
     const { file, parts, poses } = assembly;
     const scripts = scriptsFor(assembly);
+    const stages = new Stages(assembly);
     const findings = findingsWithout(scripts.without);
     checkImported(assembly, findings);
     const worlds = parts.map((part, i) =>
@@ -227,6 +229,8 @@ export function check(whole: Assembly): Report {
     checkOverlaps(assembly, worlds, settled, findings);
     checkFloating(assembly, worlds, findings);
     checkPieces(whole, assembly, worlds, findings);
+    checkStage(assembly, stages, findings);
+    if (assembly.stage === "block") checkOnTheWay(whole, findings);
     const sizeMm = checkSizes(assembly, findings);
     const { massGrams, massUnknown } = checkMass(assembly, findings);
     const scripted = runScripts(scripts, assembly, {
@@ -243,7 +247,12 @@ export function check(whole: Assembly): Report {
         ...scripts.findings,
         ...scripted
     ]);
-    const kept = gathered(whole, answered.kept);
+    const kept = gathered(
+        whole,
+        answered.kept.filter(
+            (finding) => !stages.isWaiting(finding, scripts.inBlocks)
+        )
+    );
     const accepted = gathered(whole, answered.accepted);
     const said = new Set([...kept, ...accepted].map(({ check }) => check));
     const rank = { error: 0, warning: 1, consideration: 2 };
@@ -260,6 +269,7 @@ export function check(whole: Assembly): Report {
             .map(tidy),
         accepted: accepted.map(tidy),
         off: scripts.off,
+        blockCad: stages.report,
         guides: Object.fromEntries(
             [...scripts.guides].filter(([check]) =>
                 said.has(check as CheckName)
@@ -373,9 +383,11 @@ function settleOthers(
 /** Two or more parts that meet on the way. */
 interface Hit {
     parts: string[];
+    /** The pose it's on the way to. */
+    pose: string;
     /** How far along it is when they first do. */
     atPercent: number;
-    atMm?: number[];
+    atMm?: Vec3;
 }
 
 /** How many places between two poses to look for what's hit on the way. */
@@ -387,10 +399,83 @@ const ON_THE_WAY = 8;
  */
 export function sweep(whole: Assembly): {
     looked: string;
-    hits: { way: string; pairs: Hit[] }[];
+    hits: { way: string; pairs: Omit<Hit, "pose">[] }[];
     about: string;
 } {
-    const poses = whole.poses.filter((pose) => pose !== "start");
+    const poses = posesToGoTo(whole);
+    return {
+        looked: `At ${ON_THE_WAY - 1} places on the way from start to each of ${poses.length} poses`,
+        hits: [...Map.groupBy(hitsOnTheWay(whole), ({ pose }) => pose)].map(
+            ([pose, some]) => ({
+                way: `start to ${pose}`,
+                pairs: some.map(({ parts, atPercent, atMm }) => ({
+                    parts,
+                    atPercent,
+                    atMm
+                }))
+            })
+        ),
+        about: "Everything is taken to move at once, at an even speed. Where something hits, the robot has to move one part before another, so tell whoever writes its code, or change the design. Something thin can still be missed between two places."
+    };
+}
+
+function posesToGoTo({ poses }: Assembly): string[] {
+    return poses.filter((pose) => pose !== "start");
+}
+
+/** What `sweep` finds, for block CAD, where how things get past each other is still to be settled. */
+function checkOnTheWay(whole: Assembly, findings: Finding[]): void {
+    // Once for each two mechanisms, since one that hits another hits many of its parts
+    const told = new Set<string>();
+    for (const { parts, pose, atMm } of hitsOnTheWay(whole)) {
+        const names = apart(parts);
+        const key = JSON.stringify([pose, [...names].sort()]);
+        if (told.has(key)) continue;
+        told.add(key);
+        findings.push({
+            check: "on-the-way",
+            severity: "consideration",
+            parts,
+            message: `${listed(names)} hit on the way to ${pose}.`,
+            fix: "Consider which has to move first, or how to make room.",
+            atMm
+        });
+    }
+}
+
+/** The outermost assemblies that some parts aren't all in, or the parts themselves. */
+function apart(ids: readonly string[]): string[] {
+    const paths = ids.map((id) => id.split("/"));
+    const [first] = paths;
+    const shared = first.findIndex((name, i) =>
+        paths.some((path) => path[i] !== name)
+    );
+    return paths.map((path) => path.slice(0, shared + 1).join("/"));
+}
+
+/** What's still marked as block CAD with nothing left to design. */
+function checkStage(
+    { file, parts }: Assembly,
+    stages: Stages,
+    findings: Finding[]
+): void {
+    if (file.stage !== "block" || !parts.length) return;
+    const isLeft = parts.some(
+        (part) => isMockup(part) && stages.of(part.id) === "block"
+    );
+    if (isLeft) return;
+    findings.push({
+        check: "stage",
+        severity: "warning",
+        parts: [],
+        message: `${file.name} is marked as block CAD, but has no blocks left.`,
+        fix: "Its detailed checks wait until that's changed.",
+        inFile: 'Ask the person, then take out "stage": "block"'
+    });
+}
+
+function hitsOnTheWay(whole: Assembly): Hit[] {
+    const poses = posesToGoTo(whole);
     const between = new Map(
         poses.flatMap((pose) =>
             Array.from({ length: ON_THE_WAY - 1 }, (_, i) => {
@@ -441,29 +526,19 @@ export function sweep(whole: Assembly): {
     checkOverlaps(assembly, worlds, settled, findings);
     checkPieces(along, assembly, worlds, findings);
     const { kept } = accept(whole, findings);
-    const hits = kept.flatMap(({ parts, pose, atMm }) => {
+    return kept.flatMap(({ parts, pose, atMm }) => {
         const way = pose === undefined ? undefined : between.get(pose);
         return way
             ? [
                   {
-                      way: `start to ${way.pose}`,
-                      hit: {
-                          parts,
-                          atPercent: Math.round(way.share * 100),
-                          atMm: atMm?.map(rounded)
-                      }
+                      parts,
+                      pose: way.pose,
+                      atPercent: Math.round(way.share * 100),
+                      atMm: atMm && (atMm.map(rounded) as Vec3)
                   }
               ]
             : [];
     });
-    return {
-        looked: `At ${ON_THE_WAY - 1} places on the way from start to each of ${poses.length} poses`,
-        hits: [...Map.groupBy(hits, ({ way }) => way)].map(([way, some]) => ({
-            way,
-            pairs: some.map(({ hit }) => hit)
-        })),
-        about: "Everything is taken to move at once, at an even speed. Where something hits, the robot has to move one part before another, so tell whoever writes its code, or change the design. Something thin can still be missed between two places."
-    };
 }
 
 /** How fast what moves goes at each gear ratio, and what sold gears would make a good one. */

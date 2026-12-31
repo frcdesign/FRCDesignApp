@@ -58,6 +58,7 @@ import {
 import { namedSprings, type Spring, springRuns } from "./springs.ts";
 import { piecesOf } from "./rope-path.ts";
 import { readSettings, type Settings } from "./settings.ts";
+import { type Stage, stageAt } from "./stage.ts";
 import { aroundNamed, eachFile } from "./names.ts";
 import { type Made, Operations, type Stock } from "./operations.ts";
 import { middleOfPulley, type RunPart, runParts } from "./runs.ts";
@@ -168,6 +169,8 @@ export interface Part {
 
 export interface Assembly {
     file: AssemblyFile;
+    /** Its file's, or that of what it's in. */
+    stage: Stage;
     settings: Settings;
     /** The library's checks that are scripts. */
     checks: PartLibrary["checks"];
@@ -418,6 +421,7 @@ export class Loader {
         poses.forEach(positionIn);
         return {
             file,
+            stage: stageAt(start, file),
             settings,
             checks: this.library.checks,
             paths,
