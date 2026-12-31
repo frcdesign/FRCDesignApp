@@ -1,0 +1,21 @@
+{
+    "format": 1,
+    "name": "Arm With Cube",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Arm": {
+            "assembly": "../../../robots/citrus-2023/Arm.assembly.json"
+        },
+        "Cube": {
+            "shape": "box",
+            "size": [9.5, 9.5, 9.5],
+            "color": "#6b3fa0",
+            "gamePiece": true,
+            "on": "Arm/Wrist",
+            "at": [0, 5.36, 12.18],
+            "zAxis": [0, -0.445, 0.895],
+            "xAxis": [1, 0, 0]
+        }
+    }
+}
