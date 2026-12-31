@@ -77,7 +77,31 @@
     },
     "Flywheel Shaft": {
       "step": "step/1678-22-P-0911.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.437541,
+            0.00017,
+            29.968609
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.197787257,
+            0.98024497
+          ]
+        }
+      }
     },
     "Left Flywheel": {
       "part": "wheels/wheel",
@@ -707,7 +731,31 @@
     },
     "Hood Pinion Shaft": {
       "step": "step/1678-22-P-0912.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.062541,
+            -9.531069,
+            23.177773
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
     },
     "Hood Stop": {
       "step": "step/1678-22-P-0840 2.step",
@@ -729,7 +777,31 @@
         0.01383,
         -2.49943,
         -2.30256
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.66,
+            4.270309,
+            9.120633
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      }
     },
     "Right Pinion Flange": {
       "step": "step/1678-22-P-0916.step",
@@ -950,7 +1022,31 @@
     },
     "Front Roller Shaft": {
       "step": "step/1678-22-P-0802.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.419175,
+            -4.152232,
+            19.782479
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.499999976,
+            -0.866025418
+          ]
+        }
+      }
     },
     "Right Motor Pulley": {
       "part": "pulleys/pulley",
@@ -1318,7 +1414,31 @@
     },
     "Front Star Wheel Shaft": {
       "step": "step/1678-22-P-0803.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.590199,
+            -2.493316,
+            16.559326
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.499999657,
+            0.866025602
+          ]
+        }
+      }
     },
     "Small Bearing": {
       "part": "bearings/bearing",
@@ -1658,7 +1778,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.66,
+            4.270309,
+            9.120633
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      }
     },
     "14t Pinion": {
       "part": "gears/gear",
@@ -1710,7 +1854,31 @@
     },
     "Bottom Star Wheel Shaft": {
       "step": "step/1678-22-P-0804.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.041872,
+            3.845748,
+            6.370299
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.499999976,
+            0.866025418
+          ]
+        }
+      }
     },
     "Spacer 6": {
       "part": "shaftSpacers/spacer",
@@ -2089,7 +2257,31 @@
     },
     "Back Star Wheel Shaft": {
       "step": "step/1678-22-P-0805.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -6.100041,
+            9.500173,
+            16.954617
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.499999338,
+            -0.866025786
+          ]
+        }
+      }
     },
     "Left Motor Pulley": {
       "part": "pulleys/pulley",
@@ -2349,7 +2541,31 @@
     },
     "Back Roller Shaft": {
       "step": "step/1678-22-P-0801.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -5.236675,
+            11.900173,
+            15.362637
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.499997471,
+            -0.866026864
+          ]
+        }
+      }
     },
     "Spacer": {
       "part": "shaftSpacers/spacer",
@@ -2551,7 +2767,31 @@
     },
     "Base Cross Shaft": {
       "step": "step/1678-22-P-0822.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "round"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -4.125,
+            0,
+            5.75
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.831476343,
+            0.55556016
+          ]
+        }
+      }
     },
     "Cross Standoff": {
       "step": "step/1678-22-P-0815.step",

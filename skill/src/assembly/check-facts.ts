@@ -15,7 +15,7 @@ import { teethOf } from "./runs.ts";
 import { forceOf } from "./springs.ts";
 import { sizeOfAmount } from "./motion.ts";
 import { labelOf, listed } from "./report.ts";
-import { isIn, isShaft, shaftSize, slid } from "./shaft-slide.ts";
+import { isIn, isShaft, joinedTo, shaftSize, slid } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import {
     isBearing,
@@ -261,9 +261,17 @@ function joinedOf(
 /** Answers what a check asks, by name. What it's asked with is whatever the check gave. */
 export function answersFor({
     assembly,
-    worlds
+    worlds,
+    fastened,
+    welds
 }: Known): Record<string, (...args: never[]) => unknown> {
     const inPose = (pose: string) => worldsIn(assembly, worlds, pose);
+    const placeOf = new Map(worlds.map(({ part }, i) => [part, i]));
+    let groups: Groups<World> | undefined;
+    const joined = (i: number) => {
+        groups ??= joinedTo(worlds, fastened, welds).groups;
+        return [...groups.of(worlds[i])].map(({ part }) => placeOf.get(part)!);
+    };
     return {
         places: (pose: string) =>
             inPose(pose).map(({ part, at, box }) => ({
@@ -296,8 +304,12 @@ export function answersFor({
                 throw new Error("Give a way to slide, such as [0, 0, 1]");
             const holding = new Set(stops.map((n) => all[n]));
             const along = scale(way, 1 / size);
-            const pushed = slid(all, new Set([all[i]]), along, (each) =>
-                holding.has(each)
+            const pushed = slid(
+                all,
+                new Set([all[i]]),
+                along,
+                (each) => holding.has(each),
+                ({ part }) => joined(placeOf.get(part)!).map((n) => all[n])
             );
             return pushed !== undefined;
         },
