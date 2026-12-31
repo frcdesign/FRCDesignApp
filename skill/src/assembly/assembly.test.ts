@@ -235,6 +235,12 @@ const JOINT = {
 
 const ROBOTS = join(import.meta.dirname, "../../../robots");
 
+/** The folders of the examples in `scripts/aster-examples.ts`. */
+const OUR_EXAMPLES: Record<string, string | undefined> = {
+    reefscape: "robot",
+    "thrifty-elevator": "elevator"
+};
+
 const partIn = (folder: string, file: string, name: string): boolean => {
     const { parts, runs, energyChains } = JSON.parse(
         readFileSync(join(folder, file), "utf8")
@@ -277,13 +283,14 @@ it("has what each article points to, and an article for each check that names on
             ];
         });
         const gone = shown.flatMap(({ robot: id, file, parts = [], view }) => {
-            const folder =
-                id === "thrifty-elevator"
-                    ? join(
-                          ROOT,
-                          "skill/plugin/frcdesign/skills/frc-parts/examples/elevator"
-                      )
-                    : join(ROBOTS, id);
+            const ours = OUR_EXAMPLES[id];
+            const folder = ours
+                ? join(
+                      ROOT,
+                      "skill/plugin/frcdesign/skills/frc-parts/examples",
+                      ours
+                  )
+                : join(ROBOTS, id);
             // A robot's own article can show all of it. Any other picks something out
             if (!parts.length && !view && topic !== id) return [id];
             return parts.filter((part) => !partIn(folder, file!, part));
