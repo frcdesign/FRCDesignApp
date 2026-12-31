@@ -30,7 +30,7 @@ const RADII = [0, 3, 4.5, 5.5, 8, 12];
 const AROUND = [0, 60, 120, 180, 240, 300];
 
 /** Whether one part is all around another's axis, inside its bore. */
-function isInBore(hub: World, shaft: World): boolean {
+export function isInBore(hub: World, shaft: World): boolean {
     const about = axisOf(hub);
     const [low, high] = boundsOnAxis(hub.part);
     return [0.1, 0.5, 0.9].some((share) => {
