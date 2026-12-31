@@ -45,6 +45,7 @@ import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { shortened } from "./assembly/shorten.ts";
 import { nearPart } from "./assembly/near.ts";
+import { query } from "./assembly/query.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
 import { about, commentType, extras } from "./assembly/comment-schema.ts";
@@ -115,6 +116,7 @@ const USAGE = `Usage:
   parts assembly checks
   parts assembly checks copy <check> --note WHY
   parts assembly near <file> <part>
+  parts assembly query <file> <JavaScript>
   parts assembly bom <file>
   parts assembly view <file> [--port 4310]
   parts assembly export <file> [--pose start] [--out DIR]
@@ -246,6 +248,7 @@ const MEASURING = [
     "energy-chains",
     "bom",
     "near",
+    "query",
     "export",
     "import",
     "comments",
@@ -659,6 +662,9 @@ export async function command(
                     return shaftLayouts(assembly, only);
                 case "energy-chains":
                     return findEnergyChains(assembly, values.on);
+                case "query":
+                    if (!only) throw new PartsError(USAGE);
+                    return query(assembly, only);
                 case "near":
                     if (!only) throw new PartsError(USAGE);
                     return nearPart(assembly, only);

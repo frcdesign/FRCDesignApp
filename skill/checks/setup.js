@@ -2,7 +2,7 @@
  * Runs in the sandbox ahead of a check, and makes what its `check` is given from what `scripts.ts` knows. What a check can
  * read is public: references/checks.md lists it, and docs/architecture/assemblies.md says how to change it.
  */
-globalThis.start = (module, facts, retired) => {
+globalThis.start = (module, facts, retired, isQuery = false) => {
     const noted = new Set();
 
     const ask = (name, ...args) => {
@@ -90,6 +90,8 @@ globalThis.start = (module, facts, retired) => {
                     strict("bearing", { part: all[bearing], alongMm })
                 )
             );
+            // A query's answer names a part, rather than holding all it's joined to
+            Object.defineProperty(part, "toJSON", { value: () => part.id });
             const made = strict("part", part);
             known.set(made, { i, pose });
             all.push(made);
@@ -114,8 +116,17 @@ globalThis.start = (module, facts, retired) => {
     const partsAt = (numbers) => numbers.map((i) => parts[i]);
     const inEachPose = (values) => values && strict("a pose's value", values);
 
+    /** What only a query is given, so that a team's checks don't come to need it. */
+    const forQuery = isQuery && {
+        touching(part, byMm = 0.05) {
+            const { i, pose } = knownPart(part);
+            const all = inPose(pose);
+            return ask("touching", i, pose, byMm).map((n) => all[n]);
+        }
+    };
     const ending = module.default.check(
         strict("check's input", {
+            ...forQuery,
             name: facts.name,
             kind: facts.kind ?? undefined,
             units: facts.units,
@@ -194,5 +205,6 @@ globalThis.start = (module, facts, retired) => {
     if (typeof ending?.then === "function") {
         throw new TypeError("check can't be async");
     }
+    if (isQuery) return JSON.stringify(ending) ?? "null";
     return JSON.stringify([...noted]);
 };
