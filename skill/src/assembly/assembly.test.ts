@@ -3661,6 +3661,25 @@ describe("considering how it's made and put together", () => {
                 }
             };
             expect(stuck(shaft(screws))).toEqual([]);
+            // Its heads a little in the bearings
+            expect(stuck(shaft(screws, { length: 4.35 }))).toEqual([]);
+        });
+
+        it("counts as one with a collar on it", () => {
+            const collars = [0.4, 3.82].map((at) => ({
+                part: "shaftHardware/collar",
+                on: "Shaft",
+                at: [0, 0, at]
+            }));
+            const [A, B] = collars;
+            const inward = {
+                ...shaft({ A, B }, { on: "Bearings#1.bottom", length: 4.25 }),
+                Bearings: {
+                    partNumber: "WCP-0783",
+                    on: ["Left.b", "Right.b.back"]
+                }
+            };
+            expect(stuck(inward)).toEqual([]);
         });
 
         it("can be stopped by what's fixed to it, or spacers", () => {
