@@ -15,6 +15,8 @@ const PITCH = 5;
 const TO_TIPS = 0.571;
 /** How much wider a pulley is between its flanges than its belt. */
 const BELT_ROOM = 2.1;
+/** What the library's pulley allows. */
+const MOST_SLOPE = 60;
 const BELT_WIDTHS: Record<string, number> = {
     _9_MM: 9,
     _15_MM: 15,
@@ -61,14 +63,19 @@ function pulleys(name: string, geometry: Geometry): Guess[] {
     const pitchRadius = (teeth * PITCH) / (2 * Math.PI);
     const radii = geometry.shanks.map(({ radius }) => radius);
     // One for two belts has a flange between them too
-    const flanges = radii.filter((each) => isNear(each, round.radius)).length;
+    const flanges = geometry.shanks.filter(({ radius }) =>
+        isNear(radius, round.radius)
+    );
     if (
-        flanges > 2 ||
+        flanges.length > 2 ||
         !radii.some((each) => isNear(each, pitchRadius - TO_TIPS))
     ) {
         return [];
     }
     const flange = round.radius - pitchRadius;
+    const rim = Math.min(
+        ...flanges.map(({ start, end }) => norm(sub(end, start)))
+    );
     const said = Number(/\b(\d{1,2})\s?mm\b(?! htd)/i.exec(name)?.[1]);
     return Object.entries(BELT_WIDTHS)
         .filter(([, width]) => !said || width === said)
@@ -88,12 +95,20 @@ function pulleys(name: string, geometry: Geometry): Guess[] {
                     ? {
                           flangeSize: "CUSTOM",
                           flangeHeight: inches(flange),
-                          flangeWidth: inches(flangeWidth)
+                          flangeWidth: inches(flangeWidth),
+                          flangeAngle: slope(flangeWidth - rim, flange)
                       }
                     : { flanges: "false" }),
                 boreType: "HEX_1_2_IN"
             }
         }));
+}
+
+/** How far a flange leans out past the belt, over its height. */
+function slope(lean: number, height: number): string {
+    if (lean < SAME) return "0 deg";
+    const degrees = (Math.atan2(lean, height) * 180) / Math.PI;
+    return `${Math.min(Math.round(degrees), MOST_SLOPE)} deg`;
 }
 
 /** A round spacer, by how much of it its bore leaves. One for a screw has to be called a spacer. */

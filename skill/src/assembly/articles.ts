@@ -20,7 +20,8 @@ export const LESSON_IDS: readonly string[] = [
     "block-lessons",
     "frame-lessons",
     "drive-lessons",
-    "pivot-lessons"
+    "pivot-lessons",
+    "intake-lessons"
 ];
 
 /** `articles/ID.json`, or one published in the app since. */

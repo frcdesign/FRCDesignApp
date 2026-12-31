@@ -1,41 +1,29 @@
 {
     "version": 1,
     "title": "Intakes",
-    "intro": "An intake reaches out over the bumper, picks a game piece up off the floor and hands it to the rest of the robot. The choices are how it folds, how wide it is, which way its rollers face, and how it's driven.",
+    "intro": "An intake picks game pieces up off the floor and hands them to the rest of the robot. The main choices are how the intake gets out to the floor, how wide to make it, which way its rollers face, and how to drive them.",
     "sections": [
         {
             "id": "folding",
-            "title": "How it folds",
+            "title": "The main types",
             "text": [
-                "A match starts with everything inside the frame, so an intake that reaches over the bumper has to fold. Where you have room to put it when it's up usually decides how.",
-                "Draw it up and down in one sketch before anything else, with the bumper, the floor and the game piece in it."
-            ],
-            "ways": [
-                {
-                    "title": "Slapdown: arms on one pivot",
-                    "goodFor": "The fewest parts, and the easiest to make stiff. Start here if it fits",
-                    "costs": "It stands straight up when it's folded, and swings through everything above and in front of its pivot"
-                },
-                {
-                    "title": "Four bar: two pairs of links",
-                    "goodFor": "Folding lower or flatter, as you choose how the rollers tilt on the way. It suits a wide intake with something above it",
-                    "costs": "Twice the pivots, and each one adds slop. It's harder to lay out and to put together"
-                },
-                {
-                    "title": "On the end of an arm",
-                    "goodFor": "One mechanism that picks up and scores, with nothing to hand over",
-                    "costs": "The whole arm goes down to the floor for each game piece, and carries the intake's weight at its end"
-                }
+                "Most intakes reach over the bumper. A match starts with everything inside the frame, so they start folded, then come out and down to the floor. A slapdown, a four bar and an intake on an arm are three ways to do that.",
+                "Our examples lean toward games with elevators, such as 2023 and 2025, so look at robots from other years too.",
+                "Draw the intake folded and out in one sketch before anything else, with the bumper, the floor and the game piece."
             ],
             "rules": [
                 {
                     "verdict": "do",
                     "text": "Check the middle of its travel as well as the ends. The rollers have to clear the bumper all the way."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Let a four bar's link line up with the one it pushes. Near a straight line, it jams or folds the wrong way."
                 }
+            ]
+        },
+        {
+            "id": "slapdown",
+            "title": "Slapdown",
+            "text": [
+                "Two arms turn on one pivot, and slap down over the bumper. Start here if there's room: a slapdown has the fewest parts, and is the easiest to make stiff.",
+                "The cost is space. A folded slapdown stands straight up, and swings through everything above and in front of the pivot."
             ],
             "examples": [
                 {
@@ -54,6 +42,45 @@
                     "moves": "Arm"
                 },
                 {
+                    "title": "Reefscape robot: slapdown",
+                    "text": "Two polycarbonate arms, clamped to one HXL. The rollers are at their tips, so the whole intake comes down in front of the bumper.",
+                    "model": {
+                        "robot": "reefscape",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Roller Frame/Left Arm",
+                            "Roller Frame/Right Arm",
+                            "Pivot Gearbox/Pivot Shaft"
+                        ]
+                    },
+                    "around": [
+                        "Roller Frame",
+                        "Pivot Gearbox",
+                        "Left Pivot Plate",
+                        "Right Pivot Plate",
+                        "Left Arm Collar",
+                        "Right Arm Collar"
+                    ],
+                    "moves": "Pivot Gearbox/Pivot Shaft"
+                }
+            ]
+        },
+        {
+            "id": "four-bar",
+            "title": "Four bar",
+            "text": [
+                "A four bar is four stiff links joined in a loop by four pivots. On an intake, the front plates and the back plates are two of them, and the roller assembly is the third. The robot's frame is the fourth, which is why there only seem to be three.",
+                "Turn one link, and the other two have only one way to move. With opposite links the same length, the rollers stay at one angle all the way. Change a length, and they tilt as they move, so you choose how they sit when folded and on the floor.",
+                "That lets a wide intake fold lower or flatter than a slapdown, under whatever is above. The cost is twice the pivots, each with some slop, and a harder layout."
+            ],
+            "rules": [
+                {
+                    "verdict": "dont",
+                    "text": "Let the driven link line up with the roller assembly. Near a straight line, the four bar jams or folds the wrong way."
+                }
+            ],
+            "examples": [
+                {
                     "title": "FRC 1678, 2022: four bar",
                     "text": "The front plates are driven and the back ones follow. Their pivots are 5.8 in apart, and the two pairs differ in length, so the rollers tip as they come out.",
                     "model": {
@@ -68,119 +95,68 @@
                     },
                     "around": ["Frame", "Crank", "Rocker", "Rollers"],
                     "moves": "Crank"
-                },
+                }
+            ]
+        },
+        {
+            "id": "on-arm",
+            "title": "On the end of an arm",
+            "text": [
+                "One mechanism picks game pieces up and scores them, with nothing to hand over.",
+                "The whole arm goes down to the floor for each one, though, and carries the intake's weight at its end."
+            ],
+            "examples": [
                 {
                     "title": "FRC 1678, 2023: on an arm",
-                    "text": "Wide rollers on a wrist, at the end of an arm that turns and slides out. The same rollers pick game pieces up and place them.",
+                    "text": "Three rollers reach all the way across a wrist, at the end of an arm that turns and slides out. A cube sits against the outer two, and the same rollers push it out again to score.",
                     "model": {
-                        "robot": "citrus-2023",
-                        "file": "Arm.assembly.json",
+                        "robot": "intake-lessons",
+                        "file": "Arm With Cube.assembly.json",
                         "parts": [
-                            "Wrist/Inner Roller",
-                            "Wrist/Middle Roller",
-                            "Wrist/Outer Roller",
-                            "Base/Left Pivot Block",
-                            "Base/Right Pivot Block"
+                            "Arm/Wrist/Inner Roller",
+                            "Arm/Wrist/Middle Roller",
+                            "Arm/Wrist/Outer Roller",
+                            "Arm/Base/Left Pivot Block",
+                            "Arm/Base/Right Pivot Block"
                         ]
                     },
-                    "around": [
-                        "Base",
-                        "Outer Stage",
-                        "Middle Stage",
-                        "Inner Stage",
-                        "Wrist"
+                    "around": ["Arm"],
+                    "held": {
+                        "name": "cube",
+                        "parts": ["Cube"]
+                    },
+                    "links": [
+                        {
+                            "title": "1678's 2023 CAD release",
+                            "url": "https://www.chiefdelphi.com/t/1678-citrus-circuits-2023-cad-and-code-release/437632"
+                        }
                     ]
                 }
             ]
         },
         {
-            "id": "width",
-            "title": "How wide it is",
+            "id": "under-bumper",
+            "title": "Under the bumper",
             "text": [
-                "Make it as wide as the robot if you can. The driver then only has to hit the game piece with that side of the robot, not aim at it, and that saves time on every cycle.",
-                "Most robots only have room for one game piece further in, so a wide intake also needs a way to bring it to the middle."
-            ],
-            "ways": [
-                {
-                    "title": "Full width",
-                    "goodFor": "Picking up fast, and without aiming, by a driver or in autonomous",
-                    "costs": "Weight, a long roller that can bend in the middle, and something to center the game piece. Two can also jam side by side"
-                },
-                {
-                    "title": "Only as wide as the game piece",
-                    "goodFor": "A light intake, such as one on an arm, that already holds the piece where you want it",
-                    "costs": "Every pickup has to be lined up"
-                }
-            ],
-            "points": [
-                "To center a game piece, turn upright wheels behind the rollers toward the middle. Mecanum or vectored wheels on the roller itself can do it too.",
-                "Hold a long roller up near its middle if it bends, or use a tube that's wider."
-            ],
-            "examples": [
-                {
-                    "title": "Reefscape robot: centering behind the rollers",
-                    "text": "Two rollers go nearly the full width of the robot. Upright wheels behind them turn toward the middle, so a coral that comes in anywhere ends up in the same place.",
-                    "model": {
-                        "robot": "reefscape",
-                        "file": "Roller Frame.assembly.json",
-                        "parts": ["Centering/Flex Wheels"]
-                    },
-                    "around": [
-                        "Left Arm",
-                        "Right Arm",
-                        "Top Roller",
-                        "Bottom Roller",
-                        "Centering"
-                    ],
-                    "held": {
-                        "name": "Coral",
-                        "parts": ["Coral"]
-                    }
-                },
-                {
-                    "title": "FRC 1678, 2022: centering inside the frame",
-                    "text": "The intake is far wider than the path to the shooter. Two 4 in omni wheels just inside the frame sweep the balls to the middle.",
-                    "model": {
-                        "robot": "citrus-2022",
-                        "file": "Drivetrain.assembly.json",
-                        "parts": [
-                            "Singulator/Left Omni Wheel",
-                            "Singulator/Right Omni Wheel"
-                        ]
-                    },
-                    "around": [
-                        "Singulator",
-                        "Front Rail",
-                        "Left Rail",
-                        "Right Rail",
-                        "Front Belly Pan"
-                    ]
-                }
+                "Now and then a game piece is flat enough to go under the bumper, such as 2024's notes. The rollers then stay in one place inside the frame, with nothing to fold and nothing sticking out to be hit.",
+                "The rollers take up the space where the front rail and bellypan would be, so the frame has to be stiff some other way."
+            ]
+        },
+        {
+            "id": "width",
+            "title": "How wide to make it",
+            "text": [
+                "Go as wide as the robot if you can. The driver then only has to hit the game piece with that side of the robot, not aim, which saves time on every cycle. The cost is weight, and a long roller that can bend: hold it up near the middle, or use a wider tube.",
+                "An intake only as wide as the game piece is lighter, and already holds the piece where you want it, which suits an arm. Every pickup has to be lined up, though."
             ]
         },
         {
             "id": "rollers",
             "title": "Which way the rollers face",
             "text": [
-                "A horizontal roller, or beater bar, always pulls in. Wherever a game piece touches the front of it, that side is moving the same way: under it or over it, and into the robot.",
-                "An upright roller only pulls in on one side. The other side is moving out, so a game piece that touches it there, or right at the front, can be pushed away or off to the side. It has to get between a pair of them first."
-            ],
-            "ways": [
-                {
-                    "title": "Horizontal",
-                    "goodFor": "Pulling in whatever it touches, all the way across. The usual choice at the front",
-                    "costs": "It doesn't center anything, and its height has to suit the game piece: too low, and a tall one stops against it"
-                },
-                {
-                    "title": "Upright, in pairs",
-                    "goodFor": "Gripping a game piece by its sides, centering it, or turning it",
-                    "costs": "It can push away what it doesn't meet in the middle, so the driver has to aim"
-                },
-                {
-                    "title": "Horizontal in front, upright behind",
-                    "goodFor": "Both: the first pulls in from anywhere, and the second centers",
-                    "costs": "The second set turns the other way up, so it needs its own motor, or gears that turn the corner"
-                }
+                "A horizontal roller, or beater bar, always pulls in, wherever along its length a game piece touches. That makes it the usual choice at the front. Set its height by the game piece: too low, and a tall one stops against it.",
+                "Upright rollers work in pairs, and grip a game piece by its sides. Only the inner side of each one pulls in. The outer side is moving out, so a game piece that touches there, or right at the front, can be pushed away.",
+                "Some intakes have both: horizontal in front to pull in from anywhere, then upright behind to grip or turn the game piece. The second set needs its own motor, or gears that turn the corner."
             ],
             "points": [
                 "Which wheels to put on them, and how far to squeeze the game piece, are in [Choosing wheels](/aster/articles/wheels).",
@@ -189,7 +165,7 @@
             "examples": [
                 {
                     "title": "FRC 1678, 2022: three horizontal rollers",
-                    "text": "A ball goes in under the front one, over the bumper. Every wheel on them turns the same way.",
+                    "text": "A ball goes in under the front one and over the bumper. Every wheel turns the same way.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Intake.assembly.json",
@@ -250,30 +226,16 @@
             "title": "Turning it up and down",
             "text": [
                 "A wide intake driven on one side twists: the other side lags, and drops when something hits it. So drive both sides, from one motor.",
-                "The two common ways differ in what goes across. Either a shaft in the gearbox does, with a chain up to each arm, or the arms are clamped to one big tube that turns with them."
-            ],
-            "ways": [
-                {
-                    "title": "A chain to each side",
-                    "goodFor": "A big last reduction at the arms. The shaft across is before it, so it carries less and can be 1/2 in hex. The pivot can stay still",
-                    "costs": "Two chains to keep tight, and to keep the same"
-                },
-                {
-                    "title": "MAXSpline or HXL, clamped to both arms",
-                    "goodFor": "One chain or gear, anywhere along the tube, and a tube that also holds the two arms square",
-                    "costs": "It carries the whole load, so its hubs matter. It needs big bearings at the frame, too"
-                }
+                "The most common way is a shaft across the gearbox, with a chain up to each arm. The last, big reduction is at the arms, so the shaft carries less and can be 1/2 in hex. The cost is two chains to keep equally tight."
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Give it a solid stop at each end. It can also be where the intake finds its position when it's turned on."
+                    "text": "Give the intake a solid stop at each end. The code can also find its position there when the robot is turned on."
                 }
             ],
             "points": [
-                "How to clamp an arm to the tube, and the tube to the frame, is in [Turning the arm through the shaft](/aster/articles/pivot-hubs#torque).",
-                "The three below are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio).",
-                "For what each shape costs and gains, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing).",
+                "These intakes are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio).",
                 "For keeping its chains tight, see [Taking up a chain's slack](/aster/articles/belts-and-chain#slack)."
             ],
             "examples": [
@@ -317,7 +279,21 @@
                         ]
                     },
                     "around": ["Frame", "Crank"]
-                },
+                }
+            ]
+        },
+        {
+            "id": "drive-tube",
+            "title": "Turning both arms with one tube",
+            "text": [
+                "The other common way is to clamp both arms to one MAXSpline or HXL that turns with them. One chain or gear drives it, anywhere along its length, and the tube also keeps the two arms square.",
+                "The tube carries the whole load, so its hubs matter, and the frame needs big bearings."
+            ],
+            "points": [
+                "How to clamp an arm to the tube, and the tube to the frame, is in [Turning the arm through the shaft](/aster/articles/pivot-hubs#torque).",
+                "For what each shape costs and gains, see [Hex, HXL or MAXSpline](/aster/articles/shafts#choosing)."
+            ],
+            "examples": [
                 {
                     "title": "Reefscape robot: one HXL across",
                     "text": "One chain turns a 36 tooth sprocket on the HXL, near its middle, for about 30:1 in all. A collar clamps the HXL at each end and is screwed to that arm.",
@@ -347,7 +323,7 @@
             "id": "spinning",
             "title": "Turning the rollers",
             "text": [
-                "One motor usually turns every roller, by belts or chain from one to the next along a side plate. Keep it close to the pivot, where its weight counts least."
+                "One motor usually turns every roller, by belts or chain from one to the next along a side plate. Keep the motor close to the pivot, where its weight counts least."
             ],
             "points": [
                 "The rollers' surface has to move faster than the robot drives, or it pushes the game piece ahead of it: see [Size and speed](/aster/articles/wheels#size).",
@@ -358,43 +334,86 @@
             "examples": [
                 {
                     "title": "FRC 2910, 2025: belts that skipped",
-                    "text": "Their first version was all belts, and they skipped under load. Nearly all became chain or gears.",
+                    "text": "Their first version was all belts, which skipped under load. Now the motor turns gears, then a chain to the front roller. Another gear reverses the back roller, which has the only belt left, 15 mm wide.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Wrist.assembly.json",
                         "parts": [
                             "Roller Kraken X60",
+                            "40t Gear 5",
+                            "24t Gear",
+                            "28t Gear",
+                            "10t Sprocket",
+                            "16t Sprocket",
                             "Roller Chain",
-                            "Front Roller Shaft",
-                            "Rear Roller Shaft"
+                            "15t Pulley",
+                            "Belt",
+                            "Roller Pulley"
                         ]
                     },
                     "around": [
                         "Left Side Plate",
                         "Right Side Plate",
+                        "Left Gearbox Plate",
+                        "Right Gearbox Plate",
+                        "Roller Spacer 6",
+                        "Roller Spacer 5",
+                        "Roller Wheel 4",
+                        "Roller Wheel 3",
+                        "Roller Spacer 8",
+                        "Roller Spacer 4",
+                        "Roller Wheel 2",
+                        "Roller Spacer 2",
+                        "Roller Spacer 3",
+                        "Roller Wheel 8",
+                        "Bearing 17",
+                        "Roller Wheel 7",
+                        "Shoulder Screw 1",
+                        "Roller Wheel 6",
+                        "Bearing 18",
+                        "Roller Spacer 7",
+                        "Shoulder Screw 2",
+                        "Front Roller Shaft",
+                        "Roller Wheel 9",
+                        "Roller Spacer 1",
+                        "Roller Wheel 1",
+                        "Roller Wheel 5",
+                        "Roller Spacer 9",
                         "Roller Wheel 11",
                         "Roller Wheel 12",
-                        "Roller Wheel 4",
                         "Roller Wheel 14",
                         "Roller Wheel 10",
-                        "Roller Wheel 3",
-                        "Roller Wheel 2",
-                        "Roller Wheel 8",
+                        "Shoulder Screw 3",
+                        "Hex Insert 1",
                         "Roller Wheel 17",
+                        "Bearing 20",
+                        "Rear Roller Shaft",
                         "Roller Wheel 15",
-                        "Roller Wheel 7",
                         "Roller Wheel 13",
-                        "Roller Wheel 6",
                         "Roller Wheel 16",
+                        "Shoulder Screw 4",
                         "Roller Wheel 18",
-                        "Roller Wheel 9",
-                        "Roller Wheel 1",
-                        "Roller Wheel 5"
+                        "Bearing 19",
+                        "Hex Insert 2",
+                        "Roller Drive Spacer 2",
+                        "Roller Drive Spacer 1",
+                        "Right Roller Drive Shaft",
+                        "Bearing 16",
+                        "Bearing 15",
+                        "Shaft Collar 5",
+                        "Left Roller Drive Shaft",
+                        "Hex Adapter 2",
+                        "Hex Adapter 1",
+                        "Shaft Collar 4",
+                        "Shaft End Screw 14",
+                        "Shaft End Screw 15",
+                        "Bearing 13",
+                        "Bearing 14"
                     ]
                 },
                 {
                     "title": "FRC 1678, 2022: belts from roller to roller",
-                    "text": "The motor is on a back plate, near its pivot. A belt goes from it to the first roller, and one from each roller to the next.",
+                    "text": "The motor is on a back plate, near the pivot, and belts carry on from roller to roller. The front roller has a belt at each end, so one can break without stopping it. Thin plates over the polycarbonate side plates stiffen them where the rollers sit.",
                     "model": {
                         "robot": "citrus-2022",
                         "file": "Intake.assembly.json",
@@ -403,7 +422,9 @@
                             "Rocker/Motor Belt",
                             "Rollers/Inner Belt",
                             "Rollers/Left Outer Belt",
-                            "Rollers/Right Outer Belt"
+                            "Rollers/Right Outer Belt",
+                            "Rollers/Left Cover Plate",
+                            "Rollers/Right Cover Plate"
                         ]
                     },
                     "around": ["Rollers", "Rocker"]
@@ -414,28 +435,17 @@
             "id": "hits",
             "title": "Taking a hit",
             "text": [
-                "It's the part that sticks out furthest, so it hits walls and other robots all season. Make it bend and come back, or make it strong enough that something else gives, and bring a spare of whatever breaks."
-            ],
-            "ways": [
-                {
-                    "title": "Polycarbonate side plates",
-                    "goodFor": "Bending and springing back. A common choice for an over the bumper intake",
-                    "costs": "They flex, so the rollers' spacing and the belts' tension move with them"
-                },
-                {
-                    "title": "Aluminum side plates",
-                    "goodFor": "Holding rollers and gears exactly in place, such as on an arm that also scores",
-                    "costs": "Once it bends, it stays bent"
-                }
+                "An intake sticks out furthest, so walls and other robots hit it all season. Either let it bend and come back, or make it strong enough that something else gives. Bring a spare of whatever breaks.",
+                "Polycarbonate side plates bend and spring back, and are common over the bumper. They flex in use, too, so the rollers' spacing and the belts' tension move with them. Aluminum plates hold rollers and gears exactly in place, such as on an arm that also scores, but stay bent once they bend."
             ],
             "rules": [
                 {
                     "verdict": "do",
-                    "text": "Put a bar across the front, out past the rollers, so that it hits first and ties the two sides together."
+                    "text": "Put a bar across the front, out past the rollers, to hit first and tie the two sides together."
                 },
                 {
                     "verdict": "dont",
-                    "text": "Gear it so far down that a hit can't push it back up. Then something breaks instead of the motor turning."
+                    "text": "Gear the intake so far down that a hit can't push it back up. Then something breaks instead of the motor turning."
                 }
             ],
             "examples": [
@@ -478,6 +488,58 @@
                         "Roller Wheel 9",
                         "Roller Wheel 1",
                         "Roller Wheel 5"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "centering",
+            "title": "Less common: centering",
+            "text": [
+                "Few intakes center the game piece themselves, so leave this until you know you need it. The need comes from a wide intake that feeds a narrow path.",
+                "Upright wheels behind the rollers, turning toward the middle, are one way. Mecanum or vectored wheels on the roller are another."
+            ],
+            "examples": [
+                {
+                    "title": "Reefscape robot: centering behind the rollers",
+                    "text": "Two rollers go nearly the full width of the robot. Upright wheels behind them turn toward the middle, so a coral that comes in anywhere ends up in the same place.",
+                    "model": {
+                        "robot": "reefscape",
+                        "file": "Roller Frame.assembly.json",
+                        "parts": ["Centering/Flex Wheels"]
+                    },
+                    "around": [
+                        "Left Arm",
+                        "Right Arm",
+                        "Top Roller",
+                        "Bottom Roller",
+                        "Centering"
+                    ],
+                    "held": {
+                        "name": "Coral",
+                        "parts": ["Coral"]
+                    }
+                },
+                {
+                    "title": "FRC 1678, 2022: centering inside the frame",
+                    "text": "The intake is far wider than the path to the shooter. Two 4 in omni wheels, just inside the frame behind the rollers, sweep the balls to the middle.",
+                    "model": {
+                        "robot": "citrus-2022",
+                        "file": "Citrus 2022.assembly.json",
+                        "pose": "Intaking",
+                        "parts": [
+                            "Drivetrain/Singulator/Left Omni Wheel",
+                            "Drivetrain/Singulator/Right Omni Wheel",
+                            "Intake/Rollers/Outer Roller Shaft"
+                        ]
+                    },
+                    "around": [
+                        "Drivetrain/Singulator",
+                        "Drivetrain/Front Rail",
+                        "Drivetrain/Left Rail",
+                        "Drivetrain/Right Rail",
+                        "Drivetrain/Front Belly Pan",
+                        "Intake"
                     ]
                 }
             ]

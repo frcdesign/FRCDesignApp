@@ -110,6 +110,12 @@ const LESSONS = [
         name: "Pivots on MAXSpline and HXL",
         file: "articles/models/pivot-lessons/Pivots.assembly.json",
         isLesson: true as const
+    },
+    {
+        id: "intake-lessons",
+        name: "Intakes with game pieces",
+        file: "articles/models/intake-lessons/Arm With Cube.assembly.json",
+        isLesson: true as const
     }
 ];
 
