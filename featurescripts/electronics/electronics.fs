@@ -82,6 +82,7 @@ const BUILDERS = {
         "buildSystemCore" : buildSystemCore,
         "buildVoltageRegulatorModule" : buildVoltageRegulatorModule,
         "buildPowerDistributionPanel" : buildPowerDistributionPanel,
+        "buildAndyMarkPowerDistribution" : buildAndyMarkPowerDistribution,
         "buildCandle" : buildCandle,
         "buildLimelight4" : buildLimelight4,
         "buildLimelight3G" : buildLimelight3G,

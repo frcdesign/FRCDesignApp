@@ -621,6 +621,32 @@ export const CONTROL_DEVICES: Device[] = [
         }
     },
     {
+        id: "ANDYMARK_POWER_DISTRIBUTION",
+        studio: "andyMarkPowerDistribution",
+        tab: "AndyMark Power Distribution",
+        name: "AndyMark Power Distribution (AMPD)",
+        vendor: "ANDYMARK",
+        partNumber: "am-5754",
+        url: "https://andymark.com/products/ampd-andymark-power-distribution",
+        builder: "buildAndyMarkPowerDistribution",
+        // TODO: assumed
+        material: "ABS",
+        color: "SLATE",
+        // AndyMark's page
+        mass: 1.25 * POUND,
+        role: "power-distribution",
+        terminals: [
+            { id: "batteryPositive", name: "Battery +, from the main breaker", at: [-124.5, 6.5, 18.05], out: [-1, 0, 0] },
+            { id: "batteryNegative", name: "Battery -, from the battery", at: [-124.5, -4.3, 18.05], out: [-1, 0, 0] }
+        ],
+        wireRoom: [
+            { name: "battery", from: [-128.8 - HEAVY_BEND, -9.6, 12], to: [-128.8, 12, 24] },
+            { name: "outputs toward +Y", from: [-88.9, 51.1, 13], to: [91, 51.1 + BEND, 26] },
+            { name: "outputs toward -Y", from: [-88.3, -51.1 - BEND, 13], to: [91.6, -51.1, 26] }
+        ],
+        holes: { spec: clearance(5.14, "#10"), at: [[-101.6, -44.45], [101.6, -44.45], [-101.6, 44.45], [101.6, 44.45]], from: 0, length: 11.38 }
+    },
+    {
         id: "CANDLE",
         studio: "candle",
         tab: "CANdle",

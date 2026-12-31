@@ -72,6 +72,7 @@ const MEASURED: Record<string, Measured> = {
     voltageRegulatorModule: { low: [-28.194, -25.781, 0], high: [28.194, 25.781, 19.91], diameter: 3.81, holes: corners(23.876, 21.463), height: 10 },
     // FRCDesignLib's CAD
     powerDistributionPanel: { low: [-118, -53.34, 0], high: [117.4, 53.34, 36.58], diameter: 5.004, holes: corners(111.125, 45.97) },
+    andyMarkPowerDistribution: { low: [-128.7, -51.04, 0], high: [110.7, 51.04, 39.88], diameter: 5.14, holes: corners(101.6, 44.45) },
     candle: { low: [-38.1, -12.7, -10.8], high: [38.1, 12.7, 11.7], diameter: 4.88, holes: [[-31.75, 0], [31.75, 0]], height: -5 },
     vortexSoloAdapter: { low: [-30, -25.4, 0], high: [41.56, 25.4, 28.26] },
     // SYSTEMCORE_SIMPLIFIED_STEP.step

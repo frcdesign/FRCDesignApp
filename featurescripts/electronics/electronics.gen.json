@@ -273,6 +273,23 @@
         }
       ]
     },
+    "andyMarkPowerDistribution": {
+      "name": "AndyMark Power Distribution",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "AndyMark Power Distribution (AMPD)",
+          "vendor": "AndyMark",
+          "partNumber": "am-5754",
+          "material": "ABS",
+          "mass": 0.5669904625000001,
+          "url": "https://andymark.com/products/ampd-andymark-power-distribution"
+        }
+      ]
+    },
     "candle": {
       "name": "CANdle",
       "feature": "libraryElectronicDevice",
@@ -1132,6 +1149,65 @@
             98.3,
             -53.4,
             32
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "ANDYMARK_POWER_DISTRIBUTION",
+      "studio": "andyMarkPowerDistribution",
+      "vendor": "ANDYMARK",
+      "partNumber": "am-5754",
+      "role": "power-distribution",
+      "terminals": [
+        {
+          "id": "batteryPositive",
+          "name": "Battery +, from the main breaker"
+        },
+        {
+          "id": "batteryNegative",
+          "name": "Battery -, from the battery"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "battery",
+          "from": [
+            -179.60000000000002,
+            -9.6,
+            12
+          ],
+          "to": [
+            -128.8,
+            12,
+            24
+          ]
+        },
+        {
+          "name": "outputs toward +Y",
+          "from": [
+            -88.9,
+            51.1,
+            13
+          ],
+          "to": [
+            91,
+            89.2,
+            26
+          ]
+        },
+        {
+          "name": "outputs toward -Y",
+          "from": [
+            -88.3,
+            -89.2,
+            13
+          ],
+          "to": [
+            91.6,
+            -51.1,
+            26
           ]
         }
       ],
