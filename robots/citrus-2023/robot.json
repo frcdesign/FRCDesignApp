@@ -107,7 +107,7 @@
             "id": "three-nested-stages-from-plain-2x1",
             "topic": "elevator",
             "title": "Three nested stages from plain 2x1 tube",
-            "works": "The arm extends with pairs of 2x1 tube about 25 in long, side by side: the outer pair fixed, and two inside it that slide on bearing blocks.\n\nTwo Falcon 500s turn one tube, with a 60 tooth belt at each end of it, and cord winds onto both ends. On each side the cord goes over a pulley on the outer tube and around two on the middle one, then across under the inner one to the other side. For each inch of cord wound in on each side, the arm goes out an inch.\n\nCitrus's CAD shows the cord's route, but not how it ends at the tube, which is our guess here, or what pulls the arm back in.",
+            "works": "The arm extends with pairs of 2x1 tube about 25 in long, side by side: the outer pair fixed, and two inside it that slide on bearing blocks.\n\nTwo Falcon 500s turn one tube, with a 60 tooth belt at each end of it, and cord winds onto both ends. On each side the cord goes over a pulley on the outer tube and around two on the middle one, then across under the inner one to the other side. For each inch of cord wound in on each side, the arm goes out an inch.\n\nCitrus's CAD shows that cord's route, but not how it ends at the tube. The cord that pulls the arm back in isn't in the CAD, so ours is a guess: down the middle from a hex shaft in the inner stage, and onto the same tube the other way round. The tube then lets it out about as fast as it winds the other in, and a block named \"Wrench\" on that shaft could tighten it.",
             "change": "Each stage adds its own slop. Cord stretches, so leave a way to tighten it.",
             "file": "Arm.assembly.json",
             "parts": [
@@ -115,7 +115,8 @@
                 "Middle Stage",
                 "Inner Stage",
                 "Spool",
-                "String"
+                "String",
+                "Return String"
             ],
             "view": "rigging",
             "picture": "three-nested-stages-from-plain-2x1.webp"

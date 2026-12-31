@@ -260,6 +260,23 @@
         0.492,
         0.805
       ]
+    },
+    "Return String": {
+      "type": "cable",
+      "around": [
+        "Spool/1678 23 P 0236.returnString",
+        "Inner Stage/Part 79.string"
+      ],
+      "ends": true,
+      "ways": [
+        "clockwise",
+        "clockwise"
+      ],
+      "diameter": 0.109,
+      "radius": [
+        0.805,
+        0.325
+      ]
     }
   }
 }

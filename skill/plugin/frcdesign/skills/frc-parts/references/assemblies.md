@@ -66,7 +66,7 @@ Most robots start as blocks. Work the same way, in one file that gets more exact
 A plate or other shape can be a mockup too, with `"mockup": true`.
 
 The checks cover geometry, fit, what's wired to what, and what usually makes a robot last. They don't cover strength, wire
-sizes, motor sizing or whether the mechanism works. Say so rather than calling a design proven.
+sizes, how fast a motor gets something moving, or whether the mechanism works. Say so rather than calling a design proven.
 
 ### Dividing up a robot
 
@@ -187,6 +187,36 @@ Each entry in `parts` is one of:
 - **Another assembly**: `"assembly": "Intake.assembly.json"`. Its parts are then `Intake/Roller`.
 
 Any of them can have `connectors` of its own, as `{ "NAME": { "at", "zAxis", "xAxis" } }`. `at` is one point or a list, as for holes.
+
+### A part the library doesn't have
+
+A plain shape, a STEP file or a plate can say what it `acts` as, so the checks and `assembly drives` count it as they do the
+library's. Look for one in the library first. Take its numbers from the vendor's page, and tell the person which you couldn't find.
+
+A worm gear motor from AndyMark, much like a window motor, with the numbers on its page (`holdsStill` is from its reviews):
+
+```json
+"Window Motor": {
+    "step": "cad/am-2235a.step",
+    "buy": { "name": "Snow Blower Motor", "vendor": "AndyMark", "partNumber": "am-2235a" },
+    "massLb": 1.1,
+    "connectors": { "shaft": { "at": [0, 0, 1.2], "zAxis": [0, 0, 1] } },
+    "acts": { "as": "motor", "axis": "shaft", "stallTorqueNm": 7.91, "stallAmps": 24, "freeRpm": 100, "holdsStill": true }
+}
+```
+
+- `axis` is the connector it turns about, along its Z. Without, it's the part's own Z. A motor's is where its shaft leaves its
+  face, pointing out. A gear's, sprocket's or pulley's is in the middle of its teeth.
+- `motor`: `stallTorqueNm` or `stallTorqueInLb`, `stallAmps`, `freeRpm` and `peakWatts`, at 12 V, after any gears inside it. Give
+  what's known. The torque can come from `peakWatts` and `freeRpm`, and the speed from `peakWatts` and the torque. Without a
+  torque, nothing can say what it lifts. `holdsStill` is for one that can't be turned from its shaft, such as with a worm gear in it.
+  It needs a motor controller in the file unless it has `ownController`.
+- `bearing` and `wheel`: nothing more.
+- `gear`: `teeth` and `pitch`, its diametral pitch.
+- `sprocket`: `teeth` and `chain`, `#25` or `#35`.
+- `pulley`: `teeth`, `belt` (`5mm HTD`, `3mm GT2` and so on) and maybe `beltWidth`.
+
+A made `gear`, `pulley`, `hub` or `shaft` already is what it is, and one that's bought can be drawn that way, with `buy`.
 
 `"lighten": { "pattern": "truss", "wall": 0.25, "tab": 0.2, "rib": 0.25, "corner": 0.1875 }` pockets a plate all the way through,
 with straight ribs from hole to hole. They only end along an edge where no hole is near, or on a long, narrow arm. They're where they hold the holes stiffest against each other, for a few pockets of about one size
@@ -323,7 +353,12 @@ The library's don't say, since it depends on the stages in it. Without one, noth
   the carriage over the second stage's top pulley, through a clamp on the base, and back under the bottom pulley to another cam.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
-  the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil.
+  the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil. The library's coils know how hard
+  they pull. For another, give `forceLb` or `forceN`.
+- An `elastic` is surgical tubing or a bungee: `{ "type": "elastic", "around": ["Frame.hook", "Arm.hook"], "diameter": 0.375,
+"restLength": 8, "lbPerIn": 1.5 }`. `restLength` is how long it is before it's stretched, and `lbPerIn` or `nPerMm` how much harder it
+  pulls for each inch or millimeter past that. No page says that for a team's tubing, so have them stretch it with a luggage
+  scale: how much it pulls, over how far it stretched. It's drawn from the first to the last as they move, around what's between.
 - `fixedTo` on a run lists what it's clamped, tied or hooked to, such as the block that a chain pulls a stage by. A run is only
   drawn around its pulleys, so it goes straight through these.
 - `energyChains`: each energy chain (cable carrier, e-chain) that holds wires to a part that slides:
@@ -335,6 +370,11 @@ The library's don't say, since it depends on the stages in it. Without one, noth
 - A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
   shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with
   `--on "PART,PART"`, for the connectors to add to them.
+- `springs`: each spring that isn't a strip or tubing, for its force alone: `{ "Gas Spring": { "between": ["Base.springPin",
+"Arm.springPin"], "pushes": true, "forceLb": 40 } }`. A gas spring's force is about the same all along, and is on its label. One that
+  pulls harder as it stretches has `lbPerIn` or `nPerMm` instead, with its `restLength`. Without `pushes`, it pulls its ends
+  together. Draw what it looks like in `parts`, or leave that out. For a gas spring that has to turn as it's pushed, add a
+  `linkages` entry too.
 - `wires`: each list is parts wired one to the next.
 - The battery isn't in the robot's weight, as FIRST weighs a robot without it, and comes out to get a tool to what's behind it.
 - The library's electronics know what they do, where their power terminals are (connectors such as `batteryPositive`, which
@@ -444,7 +484,8 @@ One finding stands for all of an entry's copies with the same problem, and names
 `assembly drives <file>` follows each motor through its gears, belts, chains and gearboxes, and answers with the numbers:
 
 - `moves`: each arm or lift, with its `reduction` and the `steps` that make it, the most that `holdingTakes`, the
-  `ampsToHold` it for each motor, and `secondsAtFreeSpeed` for its whole travel.
+  `ampsToHold` it for each motor, and `secondsAtFreeSpeed` for its whole travel. Where `springs` act on it, `holdingTakes` counts
+  them, and `withoutSprings` is what it would be. A spring that's too strong has to be held back, so more isn't always better.
 - `rolls`: each other motor, with the wheels it turns, their `freeRpm` and their `surfaceSpeed`.
 - `strength`: how close each gear's `teeth` and each of the `shafts` between a motor and what it moves is to its limit, the
   closest first. `assumed` is what its vendor doesn't say, such as the alloy. Printed gears and large tube shafts aren't in it.
@@ -492,9 +533,12 @@ Lay out a shaft with the person in this order, since each step decides the next:
 
 1. What has a place already: its bearings, in their plates, and each gear, pulley or sprocket that lines up with one on another shaft.
 2. The order of the rest. What carries the most load goes beside a bearing, and the bearings go far apart.
-3. The spacers. Give each one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
+3. Where they go. Add each to the file with no place of its own, then `assembly shafts <file> <shaft> --stack "Bearing,Spacer,Gear,Spacer,Far Bearing"`
+   puts them on in that order from the shaft's start, each touching the last, so there's nothing to add up. Bearings, and what's `on` anything but the shaft, stay put. `tooLong` says by how much they
+   don't fit, and then the file is as it was. `spaces` is the room still to fill. Do each shaft this way, then check that its gears line up.
+4. The spacers. Give a printed one any length, and `assembly shafts <file> <shaft> --fill` makes it as long as its room. Run it again
    after a gear, bearing or plate changes.
-4. The shaft's length, from `flushLength`, and what stops it at each end.
+5. The shaft's length, from `flushLength`, and what stops it at each end.
 
 `--fill` needs the shaft's bearings, so use the file of the assembly that has them. `notFilled` lists spacers it left alone, such
 as two that share a room: which one to change is a choice.

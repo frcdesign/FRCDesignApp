@@ -383,25 +383,29 @@ export function piecesIn(place: Place): number | undefined {
     return "rope" in place ? piecesOf(place.path) : undefined;
 }
 
+/** Where something held is once an assembly has moved. */
+export function heldAt({ joint, at }: Held, { joints }: Position): Frame {
+    return joint === undefined || joints[joint] === WORLD
+        ? at
+        : within(joints[joint], at);
+}
+
 /** Where a place is once an assembly has moved: one frame, or an energy chain's links' or a rope's pieces'. */
-export function framesOf(place: Place, { joints }: Position): Frame[] {
-    const heldAt = ({ joint, at }: Held) =>
-        joint === undefined || joints[joint] === WORLD
-            ? at
-            : within(joints[joint], at);
+export function framesOf(place: Place, position: Position): Frame[] {
+    const whereIs = (held: Held) => heldAt(held, position);
     if ("chain" in place) {
-        const [from, to] = place.chain.map(heldAt);
+        const [from, to] = place.chain.map(whereIs);
         return linksAlong(from, to, place.path);
     }
-    if ("rope" in place) return ropeAlong(place.rope.map(heldAt), place.path);
+    if ("rope" in place) return ropeAlong(place.rope.map(whereIs), place.path);
     if ("strip" in place) {
         const { radius, drawn, past } = place.path;
-        const [coil, end] = place.strip.map(heldAt);
+        const [coil, end] = place.strip.map(whereIs);
         const { at, length } = stripAlong(coil, end, radius);
         return [{ ...at, x: scale(at.x, (length + past) / drawn) }];
     }
-    if ("run" in place) return [runFrame(place.run.map(heldAt))];
-    return [heldAt(place)];
+    if ("run" in place) return [runFrame(place.run.map(whereIs))];
+    return [whereIs(place)];
 }
 
 /** A run's own frame: in the middle of its first pulley, with X toward its second. */
