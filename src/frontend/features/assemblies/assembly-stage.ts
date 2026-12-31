@@ -5,6 +5,7 @@ import {
     BufferGeometry,
     DoubleSide,
     Group,
+    InstancedMesh,
     Line,
     LineBasicMaterial,
     LineSegments,
@@ -39,7 +40,9 @@ import type { PackedMesh } from "../../../../skill/src/assembly/mesh-pack.ts";
 import type {
     AssemblyScene,
     SceneModel,
-    ScenePart
+    ScenePart,
+    SceneSpin,
+    SceneTrain
 } from "../../../../skill/src/assembly/scene.ts";
 import type {
     CommentView,
@@ -53,12 +56,20 @@ import {
     type Position,
     sizeOfAmount
 } from "../../../../skill/src/assembly/motion.ts";
+import {
+    type Detail,
+    DetailPicker,
+    type DetailSetting,
+    PIXEL_RATIOS,
+    startingDetail
+} from "./detail";
 import { pulled } from "./drag";
 import type { Screenshot } from "./drawing";
 import { formatAmount, roundAmount } from "./format-amount";
 import { type GuideColors, Guides, type GuidesShown } from "./guides";
 import { type Handle, handleAt, Handles } from "./handles";
 import { addLights, buildPart, dispose } from "../generated-parts/part-object";
+import { LoopLinks } from "./loop-links";
 import { forgetFingers } from "./lost-fingers";
 import { measuredAt } from "./measure";
 import {
@@ -67,6 +78,7 @@ import {
     type MouseControls,
     wheelZoomsInToward
 } from "./mouse-controls";
+import { RUNNING_SPEED } from "./running";
 import { type Drawn, findTagged, geometryAt } from "./tagged-geometry";
 import { threeColor } from "./three-color";
 import {
@@ -89,8 +101,6 @@ const TOUCH_SLOP = 12;
 /** The longest between a double tap's two, and the furthest apart, in pixels. */
 const DOUBLE_TAP_MS = 300;
 const DOUBLE_TAP_REACH = 30;
-/** A phone's screen has more pixels than it can draw a whole robot on smoothly. */
-const MOST_PIXEL_RATIO = 2;
 const MARGIN = 1.15;
 /** How close to a handle takes hold of it, in pixels. */
 const HANDLE_REACH = 10;
@@ -113,6 +123,10 @@ const NUDGE = 1e-2;
 const TRACED_GIRTH = 2;
 /** How many pixels across each point of a screenshot that knows its part is. */
 const SEEN_STEP = 2;
+/** How far a train's fastest part turns before every gear's teeth are between the next one's, in radians. */
+const CLOCKED = Math.PI;
+/** The most time one frame moves things on by, in seconds. */
+const LONGEST_FRAME = 0.1;
 
 /** How a part is told apart from the rest. */
 export interface Tint {
@@ -147,6 +161,8 @@ export interface Shown {
     tints?: ReadonlyMap<string, Tint>;
     /** What it goes through over and over, in place of staying in its pose. */
     playing?: Playing;
+    /** Whether what its motors drive turns, over and over. What moves turns what drives it either way. */
+    isRunning?: boolean;
     /** What the drawing is centered on, and so turns around, wherever all of it is fitted. The middle of what's fitted, without. */
     centeredOn?: ReadonlySet<string>;
 }
@@ -218,6 +234,8 @@ interface PlacedPart {
     /** What moves by itself: each link of an energy chain, or just `object`. */
     bodies: Group[];
     own: Map<Object3D, Material>;
+    /** Only a belt's or chain's, in enough detail to have them. */
+    links?: LoopLinks;
 }
 
 /** What someone is moving, or will be once the pointer goes far enough. */
@@ -259,6 +277,13 @@ function buildPlaceholder({ bounds: [low, high] }: SceneModel): Group {
             })
         )
     );
+}
+
+/** What turning a part about its own axis does, in meters. */
+function turnedBy({ origin, axis }: SceneSpin, angle: number): Matrix4 {
+    const at = new Vector3(...origin).divideScalar(1000);
+    const turn = new Matrix4().makeRotationAxis(new Vector3(...axis), angle);
+    return turn.setPosition(at.clone().sub(at.clone().applyMatrix4(turn)));
 }
 
 const NOTHING_MOVES = new Mechanism({ movers: [], joints: [], linkages: [] });
@@ -312,6 +337,13 @@ export class AssemblyStage {
     private readonly tagMarks: Mesh[] = [];
     private readonly tagEdge: LineMaterial;
     private readonly tagFace: MeshBasicMaterial;
+    private trains: readonly SceneTrain[] = [];
+    /** How far each train that moves nothing has turned, in radians of its fastest part. */
+    private turned: number[] = [];
+    private running = 0;
+    private detail: Detail = startingDetail();
+    /** Only while nobody has picked how much is drawn. */
+    private picker: DetailPicker | undefined = new DetailPicker(this.detail);
     private pins: { pin: Pin; element: HTMLElement }[] = [];
     private mouse: MouseControls = DEFAULT_MOUSE_CONTROLS;
     private pressed:
@@ -331,9 +363,7 @@ export class AssemblyStage {
         private readonly actions: StageActions
     ) {
         this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
-        this.renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio || 1, MOST_PIXEL_RATIO)
-        );
+        this.setPixels();
         const canvas = this.renderer.domElement;
         canvas.style.display = "block";
         canvas.style.touchAction = "none";
@@ -419,6 +449,8 @@ export class AssemblyStage {
         });
         this.parts.forEach(this.dress);
         this.motion = scene.motion;
+        this.trains = scene.trains ?? [];
+        this.turned = this.trains.map(() => 0);
         this.mechanism = scene.motion
             ? new Mechanism(scene.motion)
             : NOTHING_MOVES;
@@ -454,11 +486,18 @@ export class AssemblyStage {
     }
 
     /** Draws a part as its model now is. */
-    private readonly dress = ({ part, bodies, own }: PlacedPart) => {
+    private readonly dress = (placed: PlacedPart) => {
+        const { part, bodies, own } = placed;
         own.clear();
+        placed.links?.dispose();
+        const { run } = part;
+        placed.links =
+            run?.loop &&
+            LoopLinks.of(run.loop, run.type === "chain", this.detail);
         for (const body of bodies) {
             body.clear();
-            const { children } = this.models[part.model].clone();
+            const { children } =
+                placed.links?.object ?? this.models[part.model].clone();
             for (const child of children.slice()) {
                 child.userData.part = part.id;
                 own.set(child, (child as Mesh).material as Material);
@@ -466,6 +505,27 @@ export class AssemblyStage {
             }
         }
     };
+
+    setDetail(setting: DetailSetting): void {
+        const isAuto = setting === "auto";
+        if (isAuto && this.picker) return;
+        this.picker = isAuto ? new DetailPicker(this.detail) : undefined;
+        if (!isAuto) this.drawIn(setting);
+    }
+
+    private setPixels(): void {
+        this.renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, PIXEL_RATIOS[this.detail])
+        );
+    }
+
+    private drawIn(detail: Detail): void {
+        if (detail === this.detail) return;
+        this.detail = detail;
+        this.setPixels();
+        this.parts.filter(({ part }) => part.run?.loop).forEach(this.dress);
+        if (this.shown) this.show(this.shown);
+    }
 
     setMouse(mouse: MouseControls): void {
         this.mouse = mouse;
@@ -494,6 +554,10 @@ export class AssemblyStage {
                 child.visible = !child.userData.isDecal || face === material;
                 child.renderOrder = !isSelected && tint?.isTraced ? 1 : 0;
             }
+        }
+        if (shown.isRunning !== before?.isRunning) {
+            if (shown.isRunning) this.run();
+            else cancelAnimationFrame(this.running);
         }
         // Meshes still come while someone drags
         if (shown.playing) {
@@ -837,7 +901,6 @@ export class AssemblyStage {
     }
 
     dispose(): void {
-        cancelAnimationFrame(this.moving);
         cancelAnimationFrame(this.turning);
         cancelAnimationFrame(this.queued ?? 0);
         this.observer.disconnect();
@@ -869,8 +932,12 @@ export class AssemblyStage {
 
     private clear(): void {
         cancelAnimationFrame(this.moving);
+        cancelAnimationFrame(this.running);
         this.letGo();
-        for (const { object } of this.parts) this.scene.remove(object);
+        for (const { object, links } of this.parts) {
+            this.scene.remove(object);
+            links?.dispose();
+        }
         this.models.forEach(dispose);
         this.models = [];
         this.awaited.clear();
@@ -891,6 +958,9 @@ export class AssemblyStage {
     private readonly draw = () => {
         cancelAnimationFrame(this.queued ?? 0);
         this.queued = undefined;
+        if (this.picker?.sees(performance.now())) {
+            this.drawIn(this.picker.detail);
+        }
         const metersPerPixel = this.metersPerPixel();
         this.guides.resize(metersPerPixel);
         for (const child of this.ruler.children) {
@@ -986,14 +1056,64 @@ export class AssemblyStage {
 
     /** Where each of a part's bodies goes. None where it's left out. */
     private placesOf({ part }: PlacedPart, position: Position): Matrix4[] {
-        if (part.place) return framesOf(part.place, position).map(matrixOf);
-        const place = placeOf(part, this.shown!.pose);
-        return place ? [place] : [];
+        const { place, spin } = part;
+        const posed = placeOf(part, this.shown!.pose);
+        const places = place
+            ? framesOf(place, position).map(matrixOf)
+            : posed
+              ? [posed]
+              : [];
+        if (!spin) return places;
+        const { train, turns, clocked = 0 } = spin;
+        const turned = this.turnedIn(train, position);
+        // Its teeth go between the next ones' as it starts, since parts are drawn however they were put in
+        const angle =
+            turned * turns + clocked * Math.min(1, Math.abs(turned) / CLOCKED);
+        return places.map((each) => each.multiply(turnedBy(spin, angle)));
     }
 
-    private place(position: Position): void {
+    /** How far a train's fastest part has turned, in radians. */
+    private turnedIn(train: number, { amounts }: Position): number {
+        const { mover } = this.trains[train];
+        return mover ? amounts[mover.index] * mover.turns : this.turned[train];
+    }
+
+    /** Turns each train that moves nothing, until something else is shown. */
+    private run(): void {
+        cancelAnimationFrame(this.running);
+        let before = performance.now();
+        const next = () => {
+            const now = performance.now();
+            // A tab that was hidden goes on from where it was
+            const seconds = Math.min((now - before) / 1000, LONGEST_FRAME);
+            before = now;
+            this.turned = this.turned.map(
+                (each) => each + RUNNING_SPEED * seconds
+            );
+            // What plays places everything as it goes
+            if (!this.shown?.playing) {
+                this.place(
+                    this.position,
+                    this.parts.filter(({ part: { spin, run } }) => {
+                        const train = spin?.train ?? run?.loop?.train?.index;
+                        return train !== undefined && !this.trains[train].mover;
+                    })
+                );
+            }
+            this.running = requestAnimationFrame(next);
+        };
+        this.running = requestAnimationFrame(next);
+    }
+
+    private place(position: Position, parts = this.parts): void {
         this.position = position;
-        for (const placed of this.parts) {
+        for (const placed of parts) {
+            const train = placed.part.run?.loop?.train;
+            if (placed.links && train) {
+                placed.links.move(
+                    train.links * this.turnedIn(train.index, position)
+                );
+            }
             for (const [i, place] of this.placesOf(
                 placed,
                 position
@@ -1400,6 +1520,7 @@ function drawnOf(body: Object3D): Drawn {
     const faces = body.children.filter(
         (child): child is Mesh<BufferGeometry> =>
             child instanceof Mesh &&
+            !(child instanceof InstancedMesh) &&
             !child.userData.isDecal &&
             !child.userData.isTag
     );

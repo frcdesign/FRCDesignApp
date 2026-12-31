@@ -27,6 +27,8 @@ import {
     ChatCircleIcon,
     ClockCounterClockwiseIcon,
     CornersOutIcon,
+    PauseIcon,
+    PlayIcon,
     RulerIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -82,6 +84,7 @@ import { MeasureWindow } from "./measure-window";
 import { MouseSettings } from "./mouse-settings";
 import { PartDetails } from "./part-details";
 import { PosePicker } from "./pose-picker";
+import { canRun, playRunning } from "../running";
 import { lookAtRigging, playRigging, riggingOf, viewsOf } from "../views";
 import { RiggingWindow } from "./rigging-window";
 import { ViewPicker } from "./view-picker";
@@ -185,6 +188,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         rigging ? hiddenBut(scene, rigging.shown) : NONE
     );
     const [isPlaying, setIsPlaying] = useState(true);
+    const [isRunning, setIsRunning] = useState(false);
     const [isGhosted, setIsGhosted] = useState(selected.size > 0);
     // Kept from one assembly to the next
     const [tab, setTab] = useSessionStorage<string | null>({
@@ -269,12 +273,15 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     // A saved file can lose the pose being shown
     const pose = scene.poses.includes(chosenPose) ? chosenPose : firstPose;
     const moved = scene.motion && draggedTo;
+    const running = useMemo(() => playRunning(scene), [scene]);
     const playing = useMemo(
         () =>
             rigging && isPlaying
                 ? playRigging(scene, moved ?? scene.motion?.poses[pose] ?? {})
-                : undefined,
-        [rigging, isPlaying, scene, moved, pose]
+                : isRunning
+                  ? running
+                  : undefined,
+        [rigging, isPlaying, isRunning, running, scene, moved, pose]
     );
     const activeTags = comments?.comments.find(
         ({ id }) => id === activeComment
@@ -296,6 +303,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             isTagging,
             tints: rigging?.tints,
             centeredOn: rigging?.middle,
+            isRunning,
             playing
         }),
         [
@@ -307,6 +315,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             isMeasuring,
             isTagging,
             rigging,
+            isRunning,
             playing
         ]
     );
@@ -328,6 +337,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     const showPose = (value: string) => {
         setChosenPose(value);
         setDraggedTo(undefined);
+        setIsRunning(false);
     };
     const select = (ids: Iterable<string>) => {
         setSelected(new Set(ids));
@@ -438,6 +448,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
         if (isHere && comment.pose && scene.poses.includes(comment.pose)) {
             setChosenPose(comment.pose);
             setDraggedTo(comment.moved);
+            setIsRunning(false);
         }
         const view = isHere ? comment.view : undefined;
         // What's drawn on a picture is only where it was from there
@@ -564,6 +575,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             next && riggingOf(scene, (name) => colors[name][FILLED_SHADE]);
         setChosenView(next);
         setIsPlaying(true);
+        setIsRunning(false);
         setDraggedTo(undefined);
         select([]);
         setHidden(nextRigging ? hiddenBut(scene, nextRigging.shown) : NONE);
@@ -586,10 +598,16 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
     }
     /** Stops it where it is. */
     const pause = () => {
+        setIsRunning(false);
         if (!playing) return;
         setDraggedTo(canvasRef.current?.moved());
         setIsPlaying(false);
     };
+    const run = () => {
+        setMeasuring(false);
+        setIsRunning(true);
+    };
+    const RunningIcon = isRunning ? PauseIcon : PlayIcon;
     const showAll = () => (only ? showView(undefined) : setHidden(NONE));
     const setMeasuring = (isOn: boolean) => {
         if (isOn) pause();
@@ -949,6 +967,27 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                 onClick={comment}
                                             >
                                                 <ChatCircleIcon
+                                                    size={IconSize.MEDIUM}
+                                                />
+                                            </ActionIcon>
+                                        </Tooltip>
+                                    )}
+                                    {canRun(scene) && !only && (
+                                        <Tooltip
+                                            label={
+                                                isRunning
+                                                    ? m.assemblyViewerPause()
+                                                    : m.assemblyViewerPlay()
+                                            }
+                                        >
+                                            <ActionIcon
+                                                variant="default"
+                                                size="lg"
+                                                onClick={() =>
+                                                    isRunning ? pause() : run()
+                                                }
+                                            >
+                                                <RunningIcon
                                                     size={IconSize.MEDIUM}
                                                 />
                                             </ActionIcon>

@@ -15,6 +15,7 @@ import type {
     SceneModel
 } from "./scene.ts";
 import { MM_IN } from "./shapes.ts";
+import { spinsOf } from "./spins.ts";
 
 /** Names files by their path from the top assembly's folder. */
 export function fileNamer(top: string): (path: string) => string {
@@ -48,6 +49,7 @@ export function toScene(
     const { motion, places } = assembly;
     const models: SceneModel[] = [];
     const indices = new Map<string, number>();
+    const { trains, spins, loops } = spinsOf(assembly);
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
     return {
         name: file.name,
@@ -108,14 +110,17 @@ export function toScene(
                     })
                 ),
                 place: isMoved(places[i]) ? places[i] : undefined,
+                spin: spins.get(part),
                 run: isRun(part)
                     ? {
                           type: part.run.type,
-                          around: part.around.map(({ part }) => part.id)
+                          around: part.around.map(({ part }) => part.id),
+                          loop: loops.get(part)
                       }
                     : undefined
             };
         }),
+        trains,
         folders: eachFile(assembly).flatMap(({ file: each, folder }) =>
             Object.entries(each.folders ?? {}).map(([name, inside]) => ({
                 id: folder + name,

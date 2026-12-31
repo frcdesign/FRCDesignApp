@@ -1,6 +1,8 @@
 /** An assembly as the viewer draws it. A leaf, which the viewer imports for its types. */
 
 import type { Run } from "./file.ts";
+import type { Vec3 } from "./frames.ts";
+import type { LoopWheel } from "./loop-path.ts";
 import type { Motion, Place } from "./motion.ts";
 import type { PageMesh } from "../../../fs/src/cli/page-mesh.ts";
 
@@ -53,7 +55,43 @@ export interface ScenePart {
     /** What moves it, in millimeters. Absent where nothing does. */
     place?: Place;
     /** Only a belt's, chain's, cable's or spring's: the ids of the parts it goes around, in order. Absent where an older command published it. */
-    run?: Pick<Run, "type"> & { around: string[] };
+    run?: Pick<Run, "type"> & { around: string[]; loop?: SceneLoop };
+    /** How it turns with its train. Absent where nothing here drives it, or it's what the train moves. */
+    spin?: SceneSpin;
+}
+
+/** Everything that gears, belts and chains turn together, at speeds that are each a share of its fastest's. */
+export interface SceneTrain {
+    /** The id of a motor that drives it. */
+    motor?: string;
+    /** What it moves, by index, and how far its fastest part turns for each of that one's amount, in radians. */
+    mover?: { index: number; turns: number };
+}
+
+export interface SceneSpin {
+    /** Its index in `trains`. */
+    train: number;
+    /** How many times it turns for each turn of its train's fastest part. */
+    turns: number;
+    /** What it turns about, in its own axes and millimeters. */
+    origin: Vec3;
+    axis: Vec3;
+    /** How much further around it has to be, in radians, for its teeth to go between those they meet. */
+    clocked?: number;
+}
+
+/** A belt's or chain's shape in its own XY plane, in millimeters. */
+export interface SceneLoop {
+    wheels: LoopWheel[];
+    pitch: number;
+    /** How far it reaches inside and outside its pitch line. */
+    inside: number;
+    outside: number;
+    width: number;
+    /** How far along it the first of its links is. */
+    first: number;
+    /** What drives it, and how many of its links go past, counterclockwise, for each radian of that train. */
+    train?: { index: number; links: number };
 }
 
 /** What can be moved, and how far each pose moves it, by its id. */
@@ -101,6 +139,8 @@ export interface AssemblyScene {
     parts: ScenePart[];
     /** Absent from a robot published before parts could be dragged. */
     motion?: SceneMotion;
+    /** Absent from a robot published before its gears could turn. */
+    trains?: SceneTrain[];
     /** The assemblies inside it, at any depth. A part's id starts with those it's in. */
     assemblies: SceneAssembly[];
     /** At any depth. */

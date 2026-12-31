@@ -34,6 +34,7 @@ import {
 } from "../assembly-stage";
 import type { Screenshot } from "../drawing";
 import type { GuidesShown } from "../guides";
+import { useDetail } from "../use-detail";
 import styles from "./assembly-viewer.module.css";
 
 export interface CanvasHandle {
@@ -75,6 +76,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     const { scene, packs, shown, mouse, guides } = props;
     const { onPick, onDoubleTap, onMenu, onMove, onMeasure, onTag } = props;
     const { ruler, tags, pins, onPin, onPinMenu, ref } = props;
+    const [detail] = useDetail();
     const { colors } = useMantineTheme();
     const isDark = useComputedColorScheme("light") === "dark";
     const boxRef = useRef<HTMLDivElement>(null);
@@ -145,6 +147,11 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
         };
     }, [colors, isDark, isDrawable]);
 
+    // First, so that nothing is built twice
+    useEffect(
+        () => stageRef.current?.setDetail(detail),
+        [detail, colors, isDark]
+    );
     // Again for a new stage, which has nothing on it
     useEffect(() => stageRef.current?.load(scene), [scene, colors, isDark]);
     useEffect(() => {

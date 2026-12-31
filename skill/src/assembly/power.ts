@@ -143,6 +143,11 @@ export class Power {
         this.driven = this.findDriven(welds);
     }
 
+    /** Everything that turns together with something, by its id or a mover's `moverNode`. */
+    rotorOf(id: string): ReadonlySet<string> {
+        return this.groups.of(id);
+    }
+
     /** Whether a motor turns a part by what it meets, not through the shaft it's on. */
     isDrivenThrough(id: string, shaft: string): boolean {
         const own = this.groups.of(shaft);
@@ -499,7 +504,7 @@ const TURNERS =
     /^(gears|pulleys|sprockets|customPulleys|wheels|rollerHardware|hubs)\//;
 
 const inputOf = (id: string) => `${id}>in`;
-const moverNode = (id: string) => `${id}>moves`;
+export const moverNode = (id: string) => `${id}>moves`;
 
 const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
     from: to,
@@ -509,7 +514,7 @@ const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
     ...(teeth && { teeth: [teeth[1], teeth[0]] })
 });
 
-function isGearbox({ model, entry: { entry } }: Part): boolean {
+export function isGearbox({ model, entry: { entry } }: Part): boolean {
     return (
         (model.part ?? "").startsWith("blockPlanetaries/") ||
         ("reduction" in entry && entry.reduction !== undefined)
