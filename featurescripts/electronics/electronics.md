@@ -37,6 +37,7 @@ messages of its own.
 | Power Distribution Hub | Power Distribution Hub (PDH) | REV | REV-11-1850 | 517 g | REV's STEP file |
 | Robot Battery | Robot Battery | MK Battery | ES17-12 | 5.86 kg | MK's data sheet |
 | 120A Main Breaker | 120A Main Breaker | AndyMark | am-0282a | 109 g | Bussmann's Series 185 sheet, and AndyMark's STEP file of the 185 |
+| CANnect Direct, CANnect Inject | CANnect V2 Direct, CANnect V2 Inject | SWYFT Robotics | SR-CAN-DIRECT-02, SR-CAN-INJECT-02 | 32 g, 16 g, assumed | Its STEP files, and [its page's](https://swyftrobotics.com/kits/swyft-cannect-v2) photographs |
 | Terminal Block | 2x12 Position Terminal Block (16A) | CZH-LABS | B091F9CGQF, Amazon's | 38 g, assumed | The CAD of it in Citrus Circuits' 2022 robot, and [its listing](https://www.amazon.com/dp/B091F9CGQF) |
 | Robot Radio | Robot Radio (VH-109) | WCP | WCP-1538 | 181 g | Vivid-Hosting's drawing |
 | CANivore | CANivore CAN FD Adapter | WCP | WCP-1522 | 45 g, estimated | CTRE's STEP file |
@@ -63,6 +64,8 @@ messages of its own.
 | Talon FXS | Talon FXS Motor Controller | WCP | WCP-1692 | 136 g, with its mounting plate | CTRE's guide, and WCP's STEP file |
 | CANcoder | CANcoder Magnetic Encoder | WCP | WCP-1484 | 32 g, with its wires and magnet | WCP's STEP file, from [its page](https://wcproducts.com/products/wcp-1484) |
 | Magnetic Limit Switch, Limit Switch Magnet | Magnetic Limit Switch, Magnetic Limit Switch Magnet | REV | REV-31-1462 | 7 g and 1.4 g, assumed | REV's drawing and STEP file, from [its page](https://www.revrobotics.com/rev-31-1462/) |
+| Encoder Magnet 1/4 x 1/2 in, Encoder Magnet 6 x 2.5 mm, Encoder Ring Magnet | The same, with their sizes | WCP | WCP-0156, WCP-0035, WCP-0030 | 3 g, 0.53 g and 4.5 g, from their volumes | Their names in WCP's store |
+| USB Camera (38 mm) | OV9281 USB Camera (38 mm Square) | Arducam | B0332 | 20 g, assumed | FRCDesignLib's CAD |
 
 Names are FRCDesignLib's, but for the sensors', and each Description is its product page. The mass is always an override: a
 simplified device's volume doesn't give its weight.
@@ -120,8 +123,10 @@ number, so a robot's parts list counts it twice for a pair.
 - **Sensors to measure:**
   - CANrange: its weight. CTRE's leaves out its enclosure.
   - Limelight 3, 3G and 4, and CANivore: their weights, and what the Limelight 3's housing is made of.
-  - Voltage Regulator Module: its mounting holes, 45.72 by 40.64 mm apart and 4.4 mm across, are scaled off CTRE's pictures, and its
-    ears' height too. CTRE's guide gives only its overall size.
+  - Voltage Regulator Module: its mounting holes, 47.75 by 42.93 mm apart and 3.81 mm across, are from FRCDesignLib's sketch of it, and
+    its ears' height is scaled off CTRE's pictures. CTRE's guide gives only its overall size.
+  - USB Camera (38 mm): FRCDesignLib's names no maker. It's taken as Arducam's B0332, whose 70° lens fits the view drawn in
+    that CAD, and its markings are left out until there's a photo to draw them from.
   - LaserCAN: it's the bare board, as Grapple sells it. The case The Thrifty Bot adds (TTB-0112) has no published
     dimensions. Its thickness, 1.6 mm, and its parts' heights are assumed; Grapple's page gives 7.5 mm in all.
   - CAN Lidar Sensor: its windows are scaled off the IMU's drawing, which AndyMark's lidar page shows. That drawing's
@@ -148,6 +153,8 @@ number, so a robot's parts list counts it twice for a pair.
 - **Terminals nobody has labeled:** which of the main breaker's studs is the battery's. The SystemCore's and the radio's are
   as the pictures of them show.
 - The radio's two Ethernet ports on its other end have no labels here, as no picture found shows them.
+- **CANnect's weight is assumed**, from its pieces' volumes: SWYFT lists 91 g and 45 g, which may be with its cable. Its housing
+  is resin, taken as ABS. The Direct's labels are drawn from photographs taken at an angle, so they may be a little out of place.
 - **The Terminal Block's labels, colors and terminals' insides are assumed.** Its size, holes and pins are from Citrus's CAD, which
   is only boxes, and its listing gives its terminals' kind and spacing. That its outputs alternate A and B is a guess.
 - The room wires need is assumed: 2 in. for the battery's 6 AWG, and 1.5 in. for the rest.

@@ -22,8 +22,9 @@
         <PackageReference Include="SolidWorks.Interop.sldworks" Version="[32.1.0]" />
         <PackageReference Include="SolidWorks.Interop.swconst" Version="[32.1.0]" />
         <PackageReference Include="SolidWorks.Interop.swpublished" Version="[32.1.0]" />
-        <PackageReference Include="Microsoft.Web.WebView2" Version="[1.0.4443.33]" />
+        <PackageReference Include="Microsoft.Web.WebView2" Version="[1.0.4443.33]" GeneratePathProperty="true" />
         <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="all" />
+        <Content Include="$(PkgMicrosoft_Web_WebView2)\LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
         <Reference Include="System.Windows.Forms" />
         <Reference Include="System.Drawing" />
         <Reference Include="System.Web.Extensions" />

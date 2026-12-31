@@ -205,6 +205,40 @@
         }
       ]
     },
+    "cannectDirect": {
+      "name": "CANnect Direct",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CANnect V2 Direct",
+          "vendor": "Swyft",
+          "partNumber": "SR-CAN-DIRECT-02",
+          "material": "ABS",
+          "mass": 0.032,
+          "url": "https://swyftrobotics.com/kits/swyft-cannect-v2"
+        }
+      ]
+    },
+    "cannectInject": {
+      "name": "CANnect Inject",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CANnect V2 Inject",
+          "vendor": "Swyft",
+          "partNumber": "SR-CAN-INJECT-02",
+          "material": "ABS",
+          "mass": 0.016,
+          "url": "https://swyftrobotics.com/kits/swyft-cannect-v2"
+        }
+      ]
+    },
     "voltageRegulatorModule": {
       "name": "Voltage Regulator Module",
       "feature": "libraryElectronicDevice",
@@ -263,6 +297,14 @@
     {
       "id": "LIMELIGHT",
       "name": "Limelight"
+    },
+    {
+      "id": "SWYFT",
+      "name": "Swyft"
+    },
+    {
+      "id": "ARDUCAM",
+      "name": "Arducam"
     }
   ],
   "electronics": [
@@ -750,6 +792,60 @@
         {
           "id": "outputs7",
           "name": "A and B by turns, 7 to 12"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "CANNECT_DIRECT",
+      "studio": "cannectDirect",
+      "vendor": "SWYFT",
+      "partNumber": "SR-CAN-DIRECT-02",
+      "role": null,
+      "terminals": [
+        {
+          "id": "power",
+          "name": "Power and ground"
+        },
+        {
+          "id": "signals1",
+          "name": "CAN H and CAN L, left front"
+        },
+        {
+          "id": "signals2",
+          "name": "CAN H and CAN L, right front"
+        },
+        {
+          "id": "signals3",
+          "name": "CAN H and CAN L, back"
+        },
+        {
+          "id": "in",
+          "name": "CANnect cable in"
+        },
+        {
+          "id": "out",
+          "name": "CANnect cable out"
+        }
+      ],
+      "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "CANNECT_INJECT",
+      "studio": "cannectInject",
+      "vendor": "SWYFT",
+      "partNumber": "SR-CAN-INJECT-02",
+      "role": null,
+      "terminals": [
+        {
+          "id": "wires",
+          "name": "Power, ground, CAN H and CAN L"
+        },
+        {
+          "id": "cable",
+          "name": "CANnect cable"
         }
       ],
       "wireRoom": null,

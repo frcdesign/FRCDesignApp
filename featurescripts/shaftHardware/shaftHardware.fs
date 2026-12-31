@@ -903,10 +903,18 @@ function buildStubShaft(context is Context, id is Id, shaft is map) returns Quer
 function buildCollar(context is Context, id is Id, collar is map, bore is CollarBore, collarType is CollarType) returns Query
 {
     const base = plane(-collar.width / 2 * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
+    if (collarType == CollarType.SET_SCREW)
+    {
+        return buildSetScrewCollar(context, id, collar, base);
+    }
     const sides = collarType == CollarType.ONE_PIECE ? [1] : [1, -1];
     const body = collar.webWidth == undefined ?
         cylinder(context, id + "body", base, collar.width, collar.outside) :
         moldedCollar(context, id + "body", base, collar, sides);
+    if (collar.earEnd != undefined)
+    {
+        widenCollar(context, id + "ear", body, base, collar);
+    }
     const gap = prism(context, id + "gap", plane(-collar.gap / 2 * Y_DIRECTION, Y_DIRECTION, X_DIRECTION), collar.gap, function(sketch is Sketch)
         {
             const corner = vector(collar.outside, collar.width);
@@ -943,6 +951,15 @@ function buildCollar(context is Context, id is Id, collar is map, bore is Collar
     {
         cuts = append(cuts, collarFaceTools(context, id + "faces", collar, face));
     }
+    if (collar.lipHeight != undefined)
+    {
+        // Its lip, at its bottom, is what's left inside this
+        cuts = append(cuts, prism(context, id + "lip", plane((collar.lipHeight - collar.width / 2) * Z_DIRECTION, -Z_DIRECTION, X_DIRECTION), collar.lipHeight + OVERRUN, function(sketch is Sketch)
+                {
+                    skCircle(sketch, "outside", { "center" : vector(0, 0) * meter, "radius" : collar.earEnd + OVERRUN });
+                    skCircle(sketch, "lip", { "center" : vector(0, 0) * meter, "radius" : collar.lipDiameter / 2 });
+                }));
+    }
     if (screwsPastFace)
     {
         cuts = append(cuts, screws);
@@ -965,8 +982,73 @@ function buildCollar(context is Context, id is Id, collar is map, bore is Collar
     {
         subtract(context, id + ("cut" ~ i), body, cut);
     }
+    if (collar.screwHeadOutside != undefined)
+    {
+        addScrewHead(context, id + "head", body, collar);
+    }
     const threadBase = plane(base.origin + recess * Z_DIRECTION, Z_DIRECTION, X_DIRECTION);
     markHoles(context, id + "mark", body, threadBase, collar.width - 2 * recess, collar.holes);
+    return body;
+}
+
+/** Adds a one-piece collar's screw's head, in its pocket, where it stands out past the collar. */
+function addScrewHead(context is Context, id is Id, body is Query, collar is map)
+{
+    const out = -Y_DIRECTION;
+    const end = plane(collar.screwSpacing / 2 * X_DIRECTION + (collar.row ?? 0 * meter) * Z_DIRECTION + collar.screwHeadEnd * out, out, X_DIRECTION);
+    const height = collar.screwDiameter;
+    const head = cylinder(context, id + "head", plane(end.origin - 1.1 * height * out, out, X_DIRECTION), 1.1 * height, collar.screwHeadOutside);
+    opBoolean(context, id + "union", { "tools" : qUnion([body, head]), "operationType" : BooleanOperationType.UNION });
+    subtract(context, id + "key", body, prism(context, id + "keyTool", plane(end.origin - height / 2 * out, out, X_DIRECTION), height, function(sketch is Sketch)
+                {
+                    skRegularPolygon(sketch, "hex", {
+                                "center" : vector(0, 0) * meter,
+                                "firstVertex" : vector(0 * meter, collar.screwKey / sqrt(3)),
+                                "sides" : 6
+                            });
+                }));
+}
+
+/** Widens a collar around its screw, past its outside. */
+function widenCollar(context is Context, id is Id, body is Query, base is Plane, collar is map)
+{
+    const tools = [body, prism(context, id + "ear", base, collar.width, function(sketch is Sketch)
+                {
+                    const half = [
+                            vector(collar.earEnd, collar.earEndHeight / 2),
+                            vector(collar.earStart, collar.earHeight / 2),
+                            vector(0 * meter, collar.earHeight / 2)
+                        ];
+                    const points = concatenateArrays([half, reverse(mapArray(half, point => vector(point[0], -point[1])))]);
+                    skPolyline(sketch, "ear", { "points" : append(points, points[0]) });
+                })];
+    opBoolean(context, id + "union", { "tools" : qUnion(tools), "operationType" : BooleanOperationType.UNION });
+}
+
+/** A collar held by its two set screws, along X and Y, which are part of it. */
+function buildSetScrewCollar(context is Context, id is Id, collar is map, base is Plane) returns Query
+{
+    const body = cylinder(context, id + "body", base, collar.width, collar.outside);
+    subtract(context, id + "chamfer", body, collarChamferTools(context, id + "chamfers", collar, collar.width / 2));
+    var screws = [body];
+    var keys = [];
+    for (var i, out in [X_DIRECTION, Y_DIRECTION])
+    {
+        const start = plane(collar.setScrewStart * out, out, Z_DIRECTION);
+        const end = plane((collar.setScrewStart + collar.setScrewLength / 2) * out, out, Z_DIRECTION);
+        screws = append(screws, cylinder(context, id + ("screw" ~ i), start, collar.setScrewLength, collar.setScrewDiameter));
+        keys = append(keys, prism(context, id + ("key" ~ i), end, collar.setScrewLength, function(sketch is Sketch)
+                {
+                    skRegularPolygon(sketch, "hex", {
+                                "center" : vector(0, 0) * meter,
+                                "firstVertex" : vector(0 * meter, collar.setScrewKey / sqrt(3)),
+                                "sides" : 6
+                            });
+                }));
+    }
+    subtract(context, id + "bore", body, cylinder(context, id + "boreTool", plane(base.origin - OVERRUN * Z_DIRECTION, Z_DIRECTION, X_DIRECTION), collar.width + 2 * OVERRUN, collar.bore));
+    opBoolean(context, id + "union", { "tools" : qUnion(screws), "operationType" : BooleanOperationType.UNION });
+    subtract(context, id + "keys", body, qUnion(keys));
     return body;
 }
 
@@ -1052,8 +1134,14 @@ function clampingScrewTools(context is Context, id is Id, collar is map, sides i
         const head = plane(center + collar.screwHeadEnd * toHead, toHead, X_DIRECTION);
         const end = plane(center - collar.screwEnd * toHead, -toHead, X_DIRECTION);
         const keyDepth = collar.screwDiameter / 2;
-        tools = append(tools, cylinder(context, screwId + "head", head, collar.outside / 2, collar.screwHeadDiameter));
         tools = append(tools, cylinder(context, screwId + "end", end, collar.outside / 2, collar.screwHoleDiameter));
+        if (collar.screwHeadOutside != undefined)
+        {
+            const seat = plane(head.origin - collar.screwDiameter * toHead, toHead, X_DIRECTION);
+            tools = append(tools, cylinder(context, screwId + "head", seat, collar.outside / 2, collar.screwHeadDiameter));
+            continue;
+        }
+        tools = append(tools, cylinder(context, screwId + "head", head, collar.outside / 2, collar.screwHeadDiameter));
         tools = append(tools, prism(context, screwId + "key", plane(head.origin - keyDepth * toHead, toHead, X_DIRECTION), 2 * keyDepth, function(sketch is Sketch)
                 {
                     skRegularPolygon(sketch, "hex", {

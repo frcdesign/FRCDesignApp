@@ -212,8 +212,16 @@ export enum CollarBore
 
 export enum CollarOutside
 {
+    annotation { "Name" : "0.52 in" }
+    OD_0_52,
+    annotation { "Name" : "0.55 in" }
+    OD_0_55,
     annotation { "Name" : "0.709 in" }
     OD_0_709,
+    annotation { "Name" : "0.84 in" }
+    OD_0_84,
+    annotation { "Name" : "0.87 in" }
+    OD_0_87,
     annotation { "Name" : "22 mm" }
     OD_22MM,
     annotation { "Name" : "7/8 in" }
@@ -245,7 +253,9 @@ export enum CollarType
     annotation { "Name" : "Split" }
     SPLIT,
     annotation { "Name" : "Balanced split" }
-    BALANCED
+    BALANCED,
+    annotation { "Name" : "Set screw" }
+    SET_SCREW
 }
 
 export enum SpacerBore
@@ -804,6 +814,41 @@ export const SHAFT_COLLARS = {
             CollarOutside.OD_1_1_8 : {
                 CollarType.SPLIT : { "outside" : 1.125 * inch, "width" : 0.406 * inch, "gap" : 0.0625 * inch, "bore" : 0.5 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.812 * inch, "screwDiameter" : 0.164 * inch, "screwHeadDiameter" : 0.2812 * inch, "screwHeadEnd" : 0.33 * inch, "screwKey" : 0.140625 * inch, "screwEnd" : 0.334 * inch, "screwHoleDiameter" : 0.136 * inch, "holes" : [], "boreTurned" : true, "material" : "ALUMINUM", "mass" : 14.9 * gram, "url" : "https://www.thethriftybot.com/products/qty-5-aluminum-1-2-inch-hex-bore-split-clamping-collar", "name" : "1/2\" Hex Clamping Shaft Collar (Split)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0002" },
                 CollarType.BALANCED : { "outside" : 1.125 * inch, "width" : 0.406 * inch, "gap" : 0.0625 * inch, "bore" : 0.5 * inch, "chamfer" : 0.02 * inch, "screwSpacing" : 0.812 * inch, "screwDiameter" : 0.164 * inch, "screwHeadDiameter" : 0.2812 * inch, "screwHeadEnd" : 0.33 * inch, "screwKey" : 0.140625 * inch, "screwEnd" : 0.334 * inch, "screwHoleDiameter" : 0.136 * inch, "holes" : [], "boreTurned" : true, "material" : "ALUMINUM", "mass" : 14.9 * gram, "url" : "https://www.thethriftybot.com/products/qty-5-balanced-1-2-inch-hex-bore-split-clamping-collar", "name" : "1/2\" Hex Clamping Shaft Collar (Split, Balanced)", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0013" }
+            }
+        }
+    },
+    ShaftHardwareVendor.SWYFT : {
+        CollarBore.HEX_1_2 : {
+            CollarOutside.OD_1_3_8 : {
+                CollarType.BALANCED : { "outside" : 1.378 * inch, "width" : 0.4 * inch, "gap" : 0.04 * inch, "bore" : 0.51 * inch, "screwSpacing" : 0.938 * inch, "screwDiameter" : 0.19 * inch, "screwHeadDiameter" : 0.34 * inch, "screwHeadEnd" : 0.3 * inch, "screwKey" : 0.15625 * inch, "screwEnd" : 0.39 * inch, "screwHoleDiameter" : 0.159 * inch, "holes" : [{ "circle" : 1 * inch, "angles" : [90, 270], "tapped" : true }, { "circle" : 1.118033988749895 * inch, "angles" : [63.435, 116.565, 243.435, 296.565], "tapped" : true }], "boreTurned" : true, "material" : "ALUMINUM", "mass" : 22.4 * gram, "url" : "https://swyftrobotics.com/structure/shaft-collars", "name" : "1/2\" Hex Clamping Shaft Collar (High Strength, Split, Balanced)", "vendor" : "SWYFT Robotics", "partNumber" : "SR-HUB-01" }
+            },
+            CollarOutside.OD_0_84 : {
+                CollarType.ONE_PIECE : { "outside" : 0.8412 * inch, "width" : 0.2362204724409449 * inch, "gap" : 0.04 * inch, "gapEnd" : 0.3025 * inch, "bore" : 0.505 * inch, "screwSpacing" : 0.755 * inch, "screwDiameter" : 0.11811023622047245 * inch, "screwHeadDiameter" : 0.22637795275590553 * inch, "screwHeadEnd" : 0.335 * inch, "screwKey" : 0.0984251968503937 * inch, "screwEnd" : 0.0981 * inch, "screwHoleDiameter" : 0.0984251968503937 * inch, "screwHeadOutside" : 0.21653543307086615 * inch, "earStart" : 0.307 * inch, "earHeight" : 0.592 * inch, "earEnd" : 0.4907 * inch, "earEndHeight" : 0.42 * inch, "holes" : [], "boreTurned" : true, "material" : "ALUMINUM", "mass" : 4.7 * gram, "url" : "https://swyftrobotics.com/structure/shaft-collars", "name" : "1/2\" Hex Clamping Shaft Collar (Ultra Light)", "vendor" : "SWYFT Robotics", "partNumber" : "SR-HUB-03" }
+            }
+        },
+        CollarBore.HEX_3_8 : {
+            CollarOutside.OD_0_87 : {
+                CollarType.ONE_PIECE : { "outside" : 0.87 * inch, "width" : 0.34 * inch, "gap" : 0.09 * inch, "gapEnd" : 0.295 * inch, "bore" : 0.375 * inch, "chamfer" : 0.009 * inch, "screwSpacing" : 0.62 * inch, "screwDiameter" : 0.138 * inch, "screwHeadDiameter" : 0.28 * inch, "screwHeadEnd" : 0.323 * inch, "screwKey" : 0.109375 * inch, "screwEnd" : 0.19 * inch, "screwHoleDiameter" : 0.107 * inch, "holes" : [], "boreTurned" : true, "material" : "ALUMINUM", "mass" : 7.2 * gram, "url" : "https://swyftrobotics.com/structure/shaft-collars", "name" : "3/8\" Hex Clamping Shaft Collar", "vendor" : "SWYFT Robotics", "partNumber" : "SHC-0005" }
+            }
+        },
+        CollarBore.ROUND_1_2 : {
+            CollarOutside.OD_1_1_8 : {
+                CollarType.ONE_PIECE : { "outside" : 1.125 * inch, "width" : 0.4 * inch, "gap" : 0.09 * inch, "gapEnd" : 0.385 * inch, "bore" : 0.5 * inch, "chamfer" : 0.009 * inch, "screwSpacing" : 0.806 * inch, "screwDiameter" : 0.164 * inch, "screwHeadDiameter" : 0.33 * inch, "screwHeadEnd" : 0.399 * inch, "screwKey" : 0.140625 * inch, "screwEnd" : 0.265 * inch, "screwHoleDiameter" : 0.136 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 14.2 * gram, "url" : "https://swyftrobotics.com/structure/shaft-collars", "name" : "1/2\" Round Clamping Shaft Collar", "vendor" : "SWYFT Robotics", "partNumber" : "SHC-0003" }
+            }
+        },
+        CollarBore.ROUND_3_8 : {
+            CollarOutside.OD_0_87 : {
+                CollarType.ONE_PIECE : { "outside" : 0.87 * inch, "width" : 0.34 * inch, "gap" : 0.09 * inch, "gapEnd" : 0.295 * inch, "bore" : 0.375 * inch, "chamfer" : 0.009 * inch, "screwSpacing" : 0.614 * inch, "screwDiameter" : 0.138 * inch, "screwHeadDiameter" : 0.28 * inch, "screwHeadEnd" : 0.323 * inch, "screwKey" : 0.109375 * inch, "screwEnd" : 0.19 * inch, "screwHoleDiameter" : 0.107 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 7.4 * gram, "url" : "https://swyftrobotics.com/structure/shaft-collars", "name" : "3/8\" Round Clamping Shaft Collar", "vendor" : "SWYFT Robotics", "partNumber" : "SHC-0004" }
+            }
+        },
+        CollarBore.SPLINE_XS : {
+            CollarOutside.OD_0_52 : {
+                CollarType.ONE_PIECE : { "outside" : 0.5217 * inch, "width" : 0.2559055118110236 * inch, "gap" : 0.04 * inch, "gapEnd" : 0.19 * inch, "screwSpacing" : 0.5296 * inch, "screwDiameter" : 0.11811023622047245 * inch, "screwHeadDiameter" : 0.22637795275590553 * inch, "screwHeadEnd" : 0.2168 * inch, "screwKey" : 0.0984251968503937 * inch, "screwEnd" : 0.2163 * inch, "screwHoleDiameter" : 0.0984251968503937 * inch, "screwHeadOutside" : 0.21653543307086615 * inch, "earStart" : 0.312 * inch, "earHeight" : 0.438 * inch, "earEnd" : 0.3905 * inch, "earEndHeight" : 0.18 * inch, "row" : 0.00984251968503937 * inch, "lipDiameter" : 0.3937007874015748 * inch, "lipHeight" : 0.01968503937007874 * inch, "holes" : [], "material" : "ALUMINUM", "mass" : 2.8 * gram, "url" : "https://swyftrobotics.com/structure/shaft-collars", "name" : "8mm SplineXS Clamping Shaft Collar", "vendor" : "SWYFT Robotics", "partNumber" : "SR-COLLAR-HEXSPLINE-CLAMP-01" }
+            }
+        },
+        CollarBore.ROUND_8MM : {
+            CollarOutside.OD_0_55 : {
+                CollarType.SET_SCREW : { "outside" : 0.5472 * inch, "width" : 0.315 * inch, "bore" : 0.315 * inch, "chamfer" : 0.02 * inch, "setScrewDiameter" : 0.15748031496062992 * inch, "setScrewStart" : 0.159 * inch, "setScrewLength" : 0.15748031496062992 * inch, "setScrewKey" : 2 * millimeter, "holes" : [], "material" : "ALUMINUM", "mass" : 2.5 * gram, "url" : "https://swyftrobotics.com/structure/shaft-collars", "name" : "8mm Round Set Screw Shaft Collar", "vendor" : "SWYFT Robotics", "partNumber" : "SR-COLLAR-8mm-SETSCREW" }
             }
         }
     }

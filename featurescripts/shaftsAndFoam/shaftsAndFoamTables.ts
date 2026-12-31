@@ -19,6 +19,8 @@ const productPage = productPages(definitionFiles(), dirname(dirname(modulePath(i
 const OutputShaftVendor = vendorEnum("OutputShaftVendor", ["WCP"]);
 const OutputShaftEnd = new Enum("OutputShaftEnd", ["HEX", "ROUND"], { HEX: "Hex", ROUND: "1/2 in round" });
 const OutputShaftLength = new Enum("OutputShaftLength", ["IN_4", "IN_6", "IN_8"], { IN_4: "4 in", IN_6: "6 in", IN_8: "8 in" });
+const LiveAxleVendor = vendorEnum("LiveAxleVendor", ["WCP"]);
+const LiveAxleLength = new Enum("LiveAxleLength", ["IN_1_25", "IN_3"], { IN_1_25: "1-1/4 in", IN_3: "3 in" });
 const BumperFoamVendor = vendorEnum("BumperFoamVendor", ["THRIFTYBOT", "WCP"]);
 
 interface Part {
@@ -43,6 +45,12 @@ const OUTPUT_SHAFTS = [
     shaft(4, "ROUND", "WCP-1504"),
     shaft(6, "ROUND", "WCP-1505"),
     shaft(8, "ROUND", "WCP-1506")
+];
+
+/** `length` is from under its flange to its end, and `tapped` how deep it's drilled for its thread, where that isn't right through. */
+const LIVE_AXLE_INSERTS: [Key, Part][] = [
+    [["WCP", "IN_1_25"], { partNumber: "WCP-1397", name: '1-1/4" Long x 1/2" Hex OD Live Axle Insert', dimensions: { length: 1.4375 } }],
+    [["WCP", "IN_3"], { partNumber: "WCP-1396", name: '3" Long x 1/2" Hex OD Live Axle Insert', dimensions: { length: 3.0625, tapped: 0.75 } }]
 ];
 
 /** How long the foam comes, in inches. */
@@ -75,6 +83,15 @@ const SPECS: Record<string, StudioSpec> = {
             end: ["End", OutputShaftEnd, "HEX"],
             length: ["Length", OutputShaftLength, "IN_4"]
         }
+    },
+    liveAxleInsert: {
+        feature: "libraryLiveAxleInsert",
+        tab: "Live axle insert",
+        material: "Aluminum - 7075",
+        constant: "LIVE_AXLE_INSERTS",
+        doc: "The live axle inserts each vendor sells",
+        parts: new KeyMap(keyOf, LIVE_AXLE_INSERTS),
+        inputs: { vendor: ["Vendor", LiveAxleVendor, "WCP"], length: ["Length", LiveAxleLength, "IN_1_25"] }
     },
     bumperFoam: {
         feature: "libraryBumperFoam",
@@ -152,6 +169,8 @@ export const CONTENTS = [
     OutputShaftVendor,
     OutputShaftEnd,
     OutputShaftLength,
+    LiveAxleVendor,
+    LiveAxleLength,
     BumperFoamVendor,
     ...Object.values(SPECS).map(
         ({ constant, doc, parts, inputs }) =>

@@ -63,7 +63,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `assembly comments <file>`         | What people asked in `view`, with any screenshots                 |
 | `assembly listen <file>`           | Waits for the next comment there, for you to answer               |
 | `proven [topic]`                   | How other teams solved it on robots that played, or every topic   |
-| `login`                            | Signs in to FRCDesignApp, for the team's robots in Aster          |
+| `login`                            | Signs in to FRCDesignApp. `--wait` ends once the person connects  |
 | `robots`                           | Those robots, and how many comments are open on each              |
 | `robot pull <robot>`               | The files one is designed in, to change and publish               |
 | `robot propose <robot> <title>`    | A copy of one to model an idea in, for the team to decide on      |
@@ -142,7 +142,7 @@ number: `find` one, then choose its motors with `options`. Use `electronics/` or
 have: only their parts have the terminals `check` reads.
 
 **Use the full-detail part where the library has one**, even for laying out, as it's what the team will buy, down to its
-connectors and labels: `motors/` for a Kraken or a NEO, `swerves/` for an MK5n or MK4i, and `planetaries/` for a MAXPlanetary. They sit
+connectors and labels: `motors/` for a Kraken, NEO or Falcon, `swerves/` for an MK5n or MK4i, and `planetaries/` for a MAXPlanetary. They sit
 where the block ones do, with the same mounting holes and connectors, but for the block motor's pinion, which is a part of
 its own. A Kraken's `wiring` is a Powerpole board or ring terminals: ask which the team uses. An MK5n takes about
 10 seconds to build, and an MK4i about 35.

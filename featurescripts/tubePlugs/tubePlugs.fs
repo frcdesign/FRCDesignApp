@@ -133,6 +133,142 @@ export const libraryTubePlugSleeve = defineFeature(function(context is Context, 
         setTubePlugProperties(context, body, mergeMaps(sleeve, { "appearance" : "BLACK", "material" : ABS }));
     });
 
+/**
+ * A support goes inside a tube, where screws cross it: its middle is at the origin, the tube along Z and its width along
+ * X. It's cored from both sides, every other hole's from the other.
+ */
+annotation { "Feature Type Name" : "Tube internal support",
+        "Feature Type Description" : "A support that keeps screws from crushing a tube." ~ CREDIT }
+export const libraryTubeSupport = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Vendor", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.vendor is TubePlugVendor;
+
+        annotation { "Name" : "Dimensions", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.dimensions is TubePlugDimensions;
+
+        annotation { "Name" : "Wall", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
+        definition.wall is TubePlugWall;
+    }
+    {
+        const choices = resolveChoices(TUBE_SUPPORTS, definition, ["vendor", "dimensions", "wall"]);
+        if (choices.unmade != undefined)
+        {
+            throw regenError("Selected vendor does not sell this combination, change the highlighted input.", [choices.unmade]);
+        }
+        const support = choices.made;
+        const color = switch (support.appearance) {
+                    "BLACK" : BLACK,
+                    "MEDIUM_GRAY" : MEDIUM_GRAY,
+                    "LIGHT_GRAY" : LIGHT_GRAY
+                };
+        const half = support.outside;
+        const outline = support.outline == [] ? roundedRectangle([-half[0], -half[1]], half, SUPPORT_CORNER_RADIUS) : support.outline;
+        if (support.pockets == undefined)
+        {
+            // Across X, a point is [y, z]: thinner toward its faces
+            const section = bothWays([[half[1], SUPPORT_HALF_LENGTH - SUPPORT_TAPER * half[1]], [0, SUPPORT_HALF_LENGTH], [-half[1], SUPPORT_HALF_LENGTH - SUPPORT_TAPER * half[1]]]);
+            buildPiece(context, id + "piece", color, [
+                        [prism(X_DIRECTION, -half[0], half[0], [section])],
+                        concatenateArrays([
+                                    [prism(Z_DIRECTION, -SUPPORT_HALF_LENGTH - PAST, SUPPORT_HALF_LENGTH + PAST, outside(outline, 2))],
+                                    // Only through the walls between the other holes: brepkit can't cut it crossing them
+                                    mapArray([[-half[0] - PAST, -0.52], [-0.48, -0.02], [0.02, 0.48], [0.52, half[0] + PAST]], ends => cylinder(X_DIRECTION, [0, 0], SUPPORT_HOLE, ends[0], ends[1])),
+                                    rowCores(support, 1),
+                                    rowCores(support, -1)
+                                ])
+                    ]);
+        }
+        else
+        {
+            buildPiece(context, id + "piece", color, [
+                        [prism(Z_DIRECTION, -SUPPORT_HALF_LENGTH, SUPPORT_HALF_LENGTH, [outline])],
+                        concatenateArrays([squareCores(support), crossHoles(support)])
+                    ]);
+        }
+        const body = qCreatedBy(id + "piece", EntityType.BODY)->qBodyType(BodyType.SOLID);
+        opMateConnector(context, id + "mateConnector", { "coordSystem" : coordSystem(WORLD_ORIGIN, X_DIRECTION, Z_DIRECTION), "owner" : body });
+        cleanup(context, id + "deleteSketches", qCreatedBy(id, EntityType.BODY)->qSketchFilter(SketchObject.YES));
+        setTubePlugProperties(context, body, mergeMaps(support, { "material" : GLASS_FILLED_NYLON }));
+        setProperty(context, { "entities" : body, "propertyType" : PropertyType.APPEARANCE, "value" : color });
+    });
+
+/** A section's top, from the right, and its reflection. */
+function bothWays(top is array) returns array
+{
+    return concatenateArrays([top, turnedBack(mirroredLoop(top, 1))]);
+}
+
+/** Along Y from one side: each hole, and the pocket beside it toward `side`, that lighten a 2 in wide support. */
+function rowCores(support is map, side is number) returns array
+{
+    // The sides' a little apart, since brepkit can't cut two holes with one wall
+    const half = SUPPORT_CORE / 2 + side * JOIN / 2;
+    const end = support.outside[0];
+    // Past the hole along X, so neither side's end is in the other's
+    const reach = [-PAST, support.outside[1] + PAST];
+    const from = side > 0 ? reach[0] : -reach[1];
+    const to = side > 0 ? reach[1] : -reach[0];
+    // Across Y, a point is [z, x]
+    var cores = mapArray(support.across, function(x is number) returns map
+        {
+            const past = x + side * (x * side > 0.4 ? 0.265 : 0.285);
+            return prism(Y_DIRECTION, from, to, [[
+                                [half, x],
+                                [half, past],
+                                [-half, past],
+                                [-half, x],
+                                [half, x, 0, x - side * half]
+                            ]]);
+        });
+    const last = -side * 0.69;
+    return append(cores, prism(Y_DIRECTION, from, to, [rectangle([-half, min(last, -side * (end + PAST))], [half, max(last, -side * (end + PAST))])]));
+}
+
+/** From each end, a 1 x 1 in support's middle pocket and the two beside it, one end's turned from the other's. */
+function squareCores(support is map) returns array
+{
+    const half = SUPPORT_CORE / 2;
+    const middle = support.pockets[0];
+    const beside = support.pockets[1];
+    const edge = support.outside[0] + PAST;
+    return concatenateArrays(mapArray([1, -1], function(side is number) returns array
+                {
+                    const loops = [
+                            rectangle([-middle, -half], [middle, half]),
+                            rectangle([-half, beside], [half, edge]),
+                            rectangle([-half, -edge], [half, -beside])
+                        ];
+                    return mapArray(loops, function(loop is array) returns map
+                        {
+                            const turned = side > 0 ? loop : mapArray(loop, point => [-point[1], point[0]]);
+                            return side > 0 ? prism(Z_DIRECTION, 0, SUPPORT_HALF_LENGTH + PAST, [turned]) : prism(Z_DIRECTION, -SUPPORT_HALF_LENGTH - PAST, 0, [turned]);
+                        });
+                }));
+}
+
+/** A 1 x 1 in support's holes, in from each side to its pockets: brepkit can't cut them crossing. */
+function crossHoles(support is map) returns array
+{
+    const edge = support.outside[0] + PAST;
+    const start = SUPPORT_HOLE / 2 + 0.002;
+    return concatenateArrays(mapArray([X_DIRECTION, Y_DIRECTION], axis => [
+                        cylinder(axis, [0, 0], SUPPORT_HOLE, start, edge),
+                        cylinder(axis, [0, 0], SUPPORT_HOLE, -edge, -start)
+                    ]));
+}
+
+// A support's sizes, in inches: half its length along the tube, and how much that loses toward its faces, its holes, and
+// the width of what lightens it
+const SUPPORT_HALF_LENGTH = 0.24;
+const SUPPORT_TAPER = 0.0875;
+const SUPPORT_HOLE = 5 / 25.4;
+const SUPPORT_CORE = 0.213;
+const SUPPORT_CORNER_RADIUS = 0.04;
+/** REV gives no grade: 30% glass's usual density. */
+const GLASS_FILLED_NYLON = material("Glass-Filled Nylon", 1.36 * gram / centimeter ^ 3);
+
 // A sleeve's sizes, in inches: the lip its plug stops on, its side holes, and its corners
 const SLEEVE_LIP = 0.0625;
 const SLEEVE_HOLE = 0.25;

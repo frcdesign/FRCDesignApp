@@ -13,6 +13,9 @@ Part Studio, Tube Plug, is built from its definition's `STUDIOS`, never by hand.
 A second Part Studio, Tube Plug Sleeve (`libraryTubePlugSleeve`), has WCP's eight plastic sleeves, WCP-0377 to WCP-0384,
 which fit its 1/8 in wall plugs to thinner tube.
 
+A third, Tube Internal Support (`libraryTubeSupport`), has REV's nylon supports, which keep screws from crushing a tube:
+REV-21-2717, 3717 and 3618 for 1 x 1 in tube, and 2715, 2716, 3619, 3620 and 3623 for 2 x 1 in.
+
 ## Strings
 
 Its labels and descriptions are in [tubePlugs.strings.txt](tubePlugs.strings.txt), which `fs gen` writes.
@@ -79,7 +82,14 @@ There are no `try`s.
 0.75 in deep to a 1/16 in lip, with 1/4 in holes over its plug's side holes. Its connectors are where a plug's are. The
 tests check each against its STEP file's volume, within 5%.
 
+`libraryTubeSupport` builds a support from its STEP file's sizes, and the tests check its volume against it, within 5%. Its
+weight is REV's.
+
 ## Issues found
+
+- REV's drawing calls the 1/16 in wall 1 x 1 in support REV-21-3617, but its store sells it as REV-21-3717, as here.
+- FRCDesignLib has REV-21-3619 and REV-21-3620 the wrong way round: 3619 is for 1/16 in wall and 3620 for 1/8 in.
+- The supports' density is assumed to be glass-filled nylon's, 1.36 g/cm³. Their weight doesn't depend on it.
 
 - The sleeves' material is assumed to be ABS: WCP says plastic. The 0.03 in chamfer round their lip is left out, and their
   holes aren't marked, as no screw threads or seats in them. WCP sells them in pairs, and each here is one.

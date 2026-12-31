@@ -1,7 +1,7 @@
 /** Waiting for the team's next comment, for an agent that runs a command and is woken when it ends. */
 import { statSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
-import { AppRefusal, Unreachable } from "../app/client.ts";
+import { minutesFrom, passing } from "../app/client.ts";
 import { PartsError } from "../library.ts";
 import { isAskedAfter, lastAt } from "./answering.ts";
 import type { Comment } from "./comment.ts";
@@ -32,9 +32,7 @@ export async function listen<T extends Pick<Comment, "messages">>(
     if (Number.isNaN(from)) {
         throw new PartsError("--after takes the time the last listen gave");
     }
-    const limit = Number(minutes);
-    if (!(limit > 0)) throw new PartsError("--minutes takes a number over 0");
-    const end = Date.now() + limit * 60_000;
+    const end = minutesFrom(minutes);
     let hadNothing = false;
     for (;;) {
         const found = await look(from).catch(passing);
@@ -63,16 +61,6 @@ export async function listen<T extends Pick<Comment, "messages">>(
         }
         hadNothing = true;
     }
-}
-
-/** Throws unless it's a moment offline, which isn't the end of listening. */
-function passing(error: unknown): undefined {
-    const isPassing =
-        error instanceof Unreachable ||
-        (error instanceof AppRefusal &&
-            (error.status >= 500 || error.status === 429));
-    if (!isPassing) throw error;
-    return undefined;
 }
 
 /** Finds what's asked on an assembly's own comments, loading it again only once it's changed. */

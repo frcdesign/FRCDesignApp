@@ -109,21 +109,26 @@ describe("spacers", () => {
     });
 });
 
-/** Each motor spacer's volume in its STEP file, fillets and all, in cubic inches, and its hole count. */
+/** Each motor spacer's volume in its STEP file, fillets and all, in cubic inches, how near it is, and its hole count. */
 it.each([
-    ["CIRCLE_2", "TTB-0286", 0.2401, 9],
-    ["KRAKEN_X44", "TTB-0293", 0.1915, 7]
-] as const)("a motor spacer on %s is %s", async (boltCircle, partNumber, volume, holes) => {
+    ["TTB-0286", { vendor: "THRIFTYBOT", boltCircle: "CIRCLE_2" }, 0.2401, 0.025, 9],
+    ["TTB-0293", { vendor: "THRIFTYBOT", boltCircle: "KRAKEN_X44" }, 0.1915, 0.025, 7],
+    ["WCP-1465", { vendor: "WCP", boltCircle: "CIRCLE_2", length: "IN_0_25" }, 0.521, 0.01, 12],
+    ["WCP-1462", { vendor: "WCP", boltCircle: "CIRCLE_2", length: "IN_0_5" }, 0.9082, 0.01, 12],
+    ["WCP-1733", { vendor: "WCP", boltCircle: "BOTH" }, 1.266, 0.01, 18],
+    ["WCP-2082", { vendor: "WCP", boltCircle: "KRAKEN_X44", length: "IN_0_25" }, 0.3256, 0.01, 12],
+    ["WCP-2083", { vendor: "WCP", boltCircle: "KRAKEN_X44", length: "IN_0_5" }, 0.6455, 0.01, 12]
+] as const)("motor spacer %s is its vendor's", async (partNumber, choices, volume, near, holes) => {
     const config = loadConfig(nodeFiles, process.cwd());
     await loadGeometryKernel();
     const evaluator = new Evaluator(nodeFiles, config.root, { geometry: true });
     const studio = (await partSetStudios(config, "spacers")).find((ref) => ref.studio.name === "motorSpacer")!;
-    const model = build(evaluator, studio, configuration(studio.studio, { boltCircle }));
+    const model = build(evaluator, studio, configuration(studio.studio, choices));
     expect(model.solids.pieces(model.parts()[0]!.shape!.solid!)).toHaveLength(1);
     const { parts } = metadata(model) as { parts: Record<string, any>[] };
     expect(parts).toHaveLength(1);
-    expect(parts[0]).toMatchObject({ partNumber, vendor: "The Thrifty Bot" });
-    expect(Math.abs(parts[0]!.volume / INCH ** 3 / volume - 1)).toBeLessThan(0.025);
+    expect(parts[0]).toMatchObject({ partNumber });
+    expect(Math.abs(parts[0]!.volume / INCH ** 3 / volume - 1)).toBeLessThan(near);
     expect(markedHoles(model)).toHaveLength(holes);
     model.solids.dispose();
 }, 60_000);

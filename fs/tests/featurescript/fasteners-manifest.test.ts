@@ -850,7 +850,7 @@ describe("hardware manifest", () => {
             expect.arrayContaining(["REV-21-2805", "REV-21-3741", "WCP-0571", "WCP-1740", "WCP-2397", "WCP-2404"])
         );
         expect(partNumbers(HARDWARE.EXPORTS, "insert")).toEqual(
-            expect.arrayContaining(["WCP-0297", "WCP-0305", "WCP-0306", "WCP-0469", "WCP-0470", "TTB-0074"])
+            expect.arrayContaining(["WCP-0297", "WCP-0305", "WCP-0306", "WCP-0469", "WCP-0470", "TTB-0074", "94459A250", "94459A390"])
         );
         expect(partNumbers(HARDWARE.EXPORTS, "tubeNut")).toEqual(
             expect.arrayContaining(["REV-21-2382", "REV-21-2383", "WCP-0428", "WCP-0431", "WCP-1187", "WCP-1190"])

@@ -247,7 +247,7 @@ export const buildTalonFxs = function(context is Context, id is Id)
                 ]]);
     };
 
-/** The Voltage Regulator Module, from CTRE's guide and pictures: its label up, its input toward +Y. */
+/** The Voltage Regulator Module, from CTRE's guide and pictures, and FRCDesignLib's sketch of it: its label up, its input toward +Y. */
 export const buildVoltageRegulatorModule = function(context is Context, id is Id)
     {
         const TOP = 18.6;
@@ -255,7 +255,7 @@ export const buildVoltageRegulatorModule = function(context is Context, id is Id
         const wires = STANDARD_COLORS[StandardColor.DARK_BLACK];
         const side = [28.194, 25.781];
         // Notched at its corners, over the ears its screws go through
-        const notch = [20.5, 17.8];
+        const notch = [20.63, 18.33];
         const quarter = [[side[0], notch[1]], notch, [notch[0], side[1]]];
         const outline = concatenateArrays([
                     quarter,
@@ -266,7 +266,7 @@ export const buildVoltageRegulatorModule = function(context is Context, id is Id
 
         buildPiece(context, id + "housing", BLACK, [[
                         prism(Z_DIRECTION, 0, TOP, [roundedLoop(outline, concatenateArrays(makeArray(4, [1.5, 2, 1.5])))]),
-                        prism(Z_DIRECTION, 0, 10, [roundedRectangle([-26.5, -23.5], [26.5, 23.5], 4.5)])
+                        prism(Z_DIRECTION, 0, 10, [roundedRectangle([-28, -25.6], [28, 25.6], 4.5)])
                     ]], millimeter);
         const housing = qCreatedBy(id + "housing", EntityType.BODY)->qBodyType(BodyType.SOLID);
 

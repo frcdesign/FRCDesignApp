@@ -101,6 +101,7 @@ Section "Uninstall"
     RMDir /r "$INSTDIR\icons"
     Delete "$INSTDIR\*.dll"
     Delete "$INSTDIR\origin.txt"
+    Delete "$INSTDIR\WebView2 license.txt"
     Delete "$INSTDIR\Uninstall.exe"
     RMDir "$INSTDIR"
 SectionEnd

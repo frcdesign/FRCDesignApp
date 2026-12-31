@@ -56,9 +56,12 @@ export const hardwareInsert = defineFeature(function(context is Context, id is I
 
         annotation { "Name" : "Thread", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"] }
         definition.thread is HardwareThread;
+
+        annotation { "Name" : "Length", "UIHint" : ["REMEMBER_PREVIOUS_VALUE"], "Default" : InsertLength.IN_0_375 }
+        definition.length is InsertLength;
     }
     {
-        buildHardware(context, id, madePart(INSERTS, definition, ["vendor", "insertType", "thread"]));
+        buildHardware(context, id, madePart(INSERTS, definition, ["vendor", "insertType", "thread", "length"]));
     });
 
 annotation { "Feature Type Name" : "Tube nut",

@@ -85,6 +85,8 @@ it.each([
     ["hardware/shaftEndScrew", { vendor: "REV", type: "V1" }, "REV-21-2056", [15.265, 15.875, 15.875]],
     ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "NO_10_32" }, "WCP-0305", [10.541, 10.541, 15.494]],
     ["hardware/insert", { vendor: "WCP", type: "RIVET_NUT", thread: "QUARTER_20" }, "WCP-0306", [12.7, 12.7, 15.494]],
+    ["hardware/insert", { vendor: "MCMASTER", thread: "NO_10_32", length: "IN_0_25" }, "94459A340", [6.35, 7.112, 7.112]],
+    ["hardware/insert", { vendor: "MCMASTER", thread: "NO_4_40", length: "IN_0_135" }, "94459A250", [3.429, 4.724, 4.724]],
     ["hardware/tubeNut", { vendor: "REV", direction: "LEFT" }, "REV-21-2383", [15.381, 18.794, 19.05]],
     ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_625" }, "WCP-0428", [10.84, 16.301, 16.5]],
     ["hardware/tubeNut", { vendor: "WCP", thread: "QUARTER_20", tube: "IN_0_75" }, "WCP-0429", [10.34, 20.636, 20.828]],

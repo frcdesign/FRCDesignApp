@@ -5,6 +5,7 @@
  * added to but never change. See docs/architecture/cad.md.
  */
 import { CadHost, type CadPartInfo } from "@backend/features/cad/contract";
+import type { CadDecal } from "./decals";
 
 /** Fusion passes a message as one string, so a file goes in pieces. */
 const CHUNK_LENGTH = 256 * 1024;
@@ -21,7 +22,10 @@ export type CadMessage =
           part: CadPartInfo & { name: string };
           /** How many `step` messages follow, in order. */
           chunks: number;
+          /** How many `decals` messages come before them, together a JSON list of `CadDecal`s. */
+          decalChunks: number;
       }
+    | { type: "decals"; id: string; index: number; text: string }
     | { type: "step"; id: string; index: number; text: string }
     | { type: "open-url"; url: string };
 
@@ -38,7 +42,12 @@ export enum CadProblem {
 }
 
 export type CadAnswer =
-    | { type: "inserted"; id: string }
+    | {
+          type: "inserted";
+          id: string;
+          /** Why some of its decals are missing. */
+          decalProblem?: string;
+      }
     | { type: "problem"; id: string; problem: CadProblem; detail?: string };
 
 export class CadInsertError extends Error {
@@ -118,16 +127,38 @@ async function send(host: CadHost, message: CadMessage): Promise<void> {
     }
 }
 
+function piecesOf(text: string): string[] {
+    return Array.from(
+        { length: Math.ceil(text.length / CHUNK_LENGTH) },
+        (_, index) =>
+            text.slice(index * CHUNK_LENGTH, (index + 1) * CHUNK_LENGTH)
+    );
+}
+
+export interface CadFile {
+    /** Names the configuration; see `CadPartOut`. */
+    fileKey: string;
+    part: CadPartInfo & { name: string };
+    step: string;
+    decals: CadDecal[];
+}
+
+interface CadInserted {
+    /** Why some of its decals are missing. */
+    decalProblem?: string;
+}
+
 /** Resolves once the part is in; throws a {@link CadInsertError} when the add-in says why it isn't. */
 export async function insertIntoCad(
     host: CadHost,
-    fileKey: string,
-    part: CadPartInfo & { name: string },
-    step: string
-): Promise<void> {
+    file: CadFile
+): Promise<CadInserted> {
     listen(host);
     const id = crypto.randomUUID();
-    const chunks = Math.ceil(step.length / CHUNK_LENGTH);
+    const { fileKey, part } = file;
+    const steps = piecesOf(file.step);
+    const decals =
+        file.decals.length > 0 ? piecesOf(JSON.stringify(file.decals)) : [];
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
         const answered = new Promise<CadAnswer>((resolve, reject) => {
@@ -144,15 +175,20 @@ export async function insertIntoCad(
             );
         });
         const sending = (async () => {
-            await send(host, { type: "insert", id, fileKey, part, chunks });
-            for (let index = 0; index < chunks; index++) {
-                const start = index * CHUNK_LENGTH;
-                await send(host, {
-                    type: "step",
-                    id,
-                    index,
-                    text: step.slice(start, start + CHUNK_LENGTH)
-                });
+            await send(host, {
+                type: "insert",
+                id,
+                fileKey,
+                part,
+                chunks: steps.length,
+                decalChunks: decals.length
+            });
+            for (const [index, text] of decals.entries()) {
+                await send(host, { type: "decals", id, index, text });
+            }
+            // Last, as an add-in starts once it has them all
+            for (const [index, text] of steps.entries()) {
+                await send(host, { type: "step", id, index, text });
             }
         })();
         // The answer can come before the last send resolves, and a send that fails gets none
@@ -160,6 +196,7 @@ export async function insertIntoCad(
         if (answer.type === "problem") {
             throw new CadInsertError(answer.problem, answer.detail);
         }
+        return { decalProblem: answer.decalProblem };
     } finally {
         clearTimeout(timer);
         waiting.delete(id);

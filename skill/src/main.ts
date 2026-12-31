@@ -118,8 +118,8 @@ const USAGE = `Usage:
   parts assembly listen <file> [--after TIME] [--minutes 60]
   parts library find <words...> [--library frc|config|mkcad] [--limit 10]
   parts library options <part> [INPUT=OPTION...] [--library frc]
-  parts library download <part> [INPUT=OPTION...] [--library frc] [--out DIR] [--force]
-  parts login
+  parts library download <part> [INPUT=OPTION...] [--library frc] [--out DIR] [--force] [--wait]
+  parts login [--wait] [--minutes 60]
   parts logout
   parts robots
   parts robot pull <robot> [--out DIR] [--version N] [--force]
@@ -365,13 +365,15 @@ export async function command(
             if (action === "download") {
                 return downloadPart(from, part, picked, {
                     out: values.out ?? PARTS_FOLDER,
-                    isForced: values.force
+                    isForced: values.force,
+                    wait: values.wait,
+                    minutes: values.minutes
                 });
             }
             throw new PartsError(USAGE);
         }
         case "login":
-            return login(values.app);
+            return login(values.app, values);
         case "logout":
             return logout(values.app);
         case "proven": {
@@ -795,6 +797,7 @@ function parse(argv: readonly string[]) {
                 lighten: { type: "boolean", default: false },
                 note: { type: "string" },
                 after: { type: "string" },
+                wait: { type: "boolean", default: false },
                 minutes: { type: "string", default: "60" },
                 from: { type: "string" },
                 to: { type: "string" },

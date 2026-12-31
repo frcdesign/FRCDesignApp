@@ -10,6 +10,15 @@ Dialog
     End: Hex | 1/2 in round
     Length: 4 in | 6 in | 8 in
 
+Live axle insert
+================
+A 1/2 in hex axle that turns with a tube roller.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP
+    Length: 1-1/4 in | 3 in
+
 Bumper foam
 ===========
 Foam for a bumper, cut to length.

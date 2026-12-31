@@ -13,7 +13,9 @@ export enum HardwareVendor
     annotation { "Name" : "WCP" }
     WCP,
     annotation { "Name" : "ThriftyBot" }
-    THRIFTYBOT
+    THRIFTYBOT,
+    annotation { "Name" : "McMaster-Carr" }
+    MCMASTER
 }
 
 export enum HardwareThread
@@ -23,7 +25,11 @@ export enum HardwareThread
     annotation { "Name" : "1/4-20" }
     QUARTER_20,
     annotation { "Name" : "1/4-28" }
-    QUARTER_28
+    QUARTER_28,
+    annotation { "Name" : "#4-40" }
+    NO_4_40,
+    annotation { "Name" : "#8-32" }
+    NO_8_32
 }
 
 export enum ThreadDirection
@@ -86,6 +92,32 @@ export enum InsertType
     RIVET_NUT
 }
 
+export enum InsertLength
+{
+    annotation { "Name" : "0.135 in" }
+    IN_0_135,
+    annotation { "Name" : "0.17 in" }
+    IN_0_17,
+    annotation { "Name" : "0.185 in" }
+    IN_0_185,
+    annotation { "Name" : "0.226 in" }
+    IN_0_226,
+    annotation { "Name" : "1/4 in" }
+    IN_0_25,
+    annotation { "Name" : "0.31 in" }
+    IN_0_31,
+    annotation { "Name" : "0.312 in" }
+    IN_0_312,
+    annotation { "Name" : "0.321 in" }
+    IN_0_321,
+    annotation { "Name" : "3/8 in" }
+    IN_0_375,
+    annotation { "Name" : "1/2 in" }
+    IN_0_5,
+    annotation { "Name" : "0.61 in" }
+    IN_0_61
+}
+
 export enum TubeDiameter
 {
     annotation { "Name" : "5/8 in" }
@@ -102,7 +134,9 @@ export enum TubeDiameter
 export const HARDWARE_THREADS = {
     HardwareThread.NO_10_32 : { "name" : "#10-32", "threadPitch" : inch / 32, "majorDiameter" : 0.19 * inch, "minorDiameter" : 0.1528 * inch, "tapDrillDiameter" : 0.159 * inch },
     HardwareThread.QUARTER_20 : { "name" : "1/4-20", "threadPitch" : inch / 20, "majorDiameter" : 0.25 * inch, "minorDiameter" : 0.1894 * inch, "tapDrillDiameter" : 0.201 * inch },
-    HardwareThread.QUARTER_28 : { "name" : "1/4-28", "threadPitch" : inch / 28, "majorDiameter" : 0.25 * inch, "minorDiameter" : 0.2074 * inch, "tapDrillDiameter" : 0.213 * inch }
+    HardwareThread.QUARTER_28 : { "name" : "1/4-28", "threadPitch" : inch / 28, "majorDiameter" : 0.25 * inch, "minorDiameter" : 0.2074 * inch, "tapDrillDiameter" : 0.213 * inch },
+    HardwareThread.NO_4_40 : { "name" : "#4-40", "threadPitch" : inch / 40, "majorDiameter" : 0.112 * inch, "minorDiameter" : 0.0814 * inch, "tapDrillDiameter" : 0.089 * inch },
+    HardwareThread.NO_8_32 : { "name" : "#8-32", "threadPitch" : inch / 32, "majorDiameter" : 0.164 * inch, "minorDiameter" : 0.1259 * inch, "tapDrillDiameter" : 0.136 * inch }
 };
 
 /** The shaft end screws, by vendor, type, and length. */
@@ -137,26 +171,62 @@ export const SHAFT_END_SCREWS = {
     }
 };
 
-/** The threaded inserts, by vendor, type, and thread. */
+/** The threaded inserts, by vendor, type, thread, and length. */
 export const INSERTS = {
     HardwareVendor.WCP : {
         InsertType.HEAT_SET : {
-            HardwareThread.NO_10_32 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.199, 0], [0.297, 0], [0.297, -0.01], [0.277, -0.01], [0.277, -0.097], [0.251, -0.097], [0.251, -0.14], [0.277, -0.14], [0.277, -0.214], [0.251, -0.227], [0.251, -0.273], [0.277, -0.273], [0.251, -0.286], [0.251, -0.362], [0.277, -0.362], [0.251, -0.375], [0.199, -0.375], [0.159, -0.355], [0.159, -0.02]]], "internalThread" : { "bottom" : -0.355 * inch, "length" : 0.335 * inch }, "bottom" : -0.375 * inch, "name" : "#10-32 x 3/8 in Heat Set Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-0297", "url" : "https://wcproducts.com/products/wcp-0297", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            HardwareThread.NO_10_32 : {
+                InsertLength.IN_0_375 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.199, 0], [0.297, 0], [0.297, -0.01], [0.277, -0.01], [0.277, -0.097], [0.251, -0.097], [0.251, -0.14], [0.277, -0.14], [0.277, -0.214], [0.251, -0.227], [0.251, -0.273], [0.277, -0.273], [0.251, -0.286], [0.251, -0.362], [0.277, -0.362], [0.251, -0.375], [0.199, -0.375], [0.159, -0.355], [0.159, -0.02]]], "internalThread" : { "bottom" : -0.355 * inch, "length" : 0.335 * inch }, "bottom" : -0.375 * inch, "name" : "#10-32 x 3/8 in Heat Set Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-0297", "url" : "https://wcproducts.com/products/wcp-0297", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            }
         },
         InsertType.EXPAND_FRONT : {
-            HardwareThread.NO_10_32 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.199, 0.04], [0.3121, 0.04], [0.3121, 0], [0.25, 0], [0.25, -0.0787], [0.262, -0.0787], [0.262, -0.315], [0.222, -0.335], [0.159, -0.335], [0.159, 0.02]]], "slot" : { "width" : 0.0394 * inch, "bottom" : -0.335 * inch, "top" : -0.0787 * inch }, "internalThread" : { "bottom" : -0.335 * inch, "length" : 0.355 * inch }, "top" : 0.04 * inch, "bottom" : -0.335 * inch, "name" : "#10-32 x 3/8 in Front Side Screw to Expand Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-0470", "url" : "https://wcproducts.com/products/wcp-0470", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            HardwareThread.NO_10_32 : {
+                InsertLength.IN_0_375 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.199, 0.04], [0.3121, 0.04], [0.3121, 0], [0.25, 0], [0.25, -0.0787], [0.262, -0.0787], [0.262, -0.315], [0.222, -0.335], [0.159, -0.335], [0.159, 0.02]]], "slot" : { "width" : 0.0394 * inch, "bottom" : -0.335 * inch, "top" : -0.0787 * inch }, "internalThread" : { "bottom" : -0.335 * inch, "length" : 0.355 * inch }, "top" : 0.04 * inch, "bottom" : -0.335 * inch, "name" : "#10-32 x 3/8 in Front Side Screw to Expand Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-0470", "url" : "https://wcproducts.com/products/wcp-0470", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            }
         },
         InsertType.EXPAND_BACK : {
-            HardwareThread.NO_10_32 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.159, 0.04], [0.3121, 0.04], [0.3121, 0], [0.25, 0], [0.25, -0.03], [0.262, -0.03], [0.262, -0.2503], [0.25, -0.2563], [0.25, -0.315], [0.2269, -0.335], [0.199, -0.335], [0.159, -0.315]]], "slot" : { "width" : 0.0394 * inch, "bottom" : -0.285 * inch, "top" : -0.03 * inch }, "internalThread" : { "bottom" : -0.315 * inch, "length" : 0.355 * inch }, "top" : 0.04 * inch, "bottom" : -0.335 * inch, "name" : "#10-32 x 3/8 in Back Side Screw to Expand Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-0469", "url" : "https://wcproducts.com/products/wcp-0469", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            HardwareThread.NO_10_32 : {
+                InsertLength.IN_0_375 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.159, 0.04], [0.3121, 0.04], [0.3121, 0], [0.25, 0], [0.25, -0.03], [0.262, -0.03], [0.262, -0.2503], [0.25, -0.2563], [0.25, -0.315], [0.2269, -0.335], [0.199, -0.335], [0.159, -0.315]]], "slot" : { "width" : 0.0394 * inch, "bottom" : -0.285 * inch, "top" : -0.03 * inch }, "internalThread" : { "bottom" : -0.315 * inch, "length" : 0.355 * inch }, "top" : 0.04 * inch, "bottom" : -0.335 * inch, "name" : "#10-32 x 3/8 in Back Side Screw to Expand Insert", "vendor" : "West Coast Products", "partNumber" : "WCP-0469", "url" : "https://wcproducts.com/products/wcp-0469", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            }
         },
         InsertType.RIVET_NUT : {
-            HardwareThread.NO_10_32 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.253, 0.03], [0.3507, 0.03], [0.415, 0.015], [0.415, 0], [0.2963, 0], [0.2963, -0.54], [0.2163, -0.58], [0.159, -0.58], [0.159, -0.247], [0.253, -0.2]]], "internalThread" : { "bottom" : -0.58 * inch, "length" : 0.333 * inch }, "top" : 0.03 * inch, "bottom" : -0.58 * inch, "name" : "#10-32 Rivet Nut (0.020 to 0.165 in grip)", "vendor" : "West Coast Products", "partNumber" : "WCP-0305", "url" : "https://wcproducts.com/products/wcp-0305", "material" : STEEL, "appearance" : ZINC_COATED_STEEL },
-            HardwareThread.QUARTER_20 : { "thread" : HardwareThread.QUARTER_20, "outlines" : [[[0.35, 0.03], [0.4357, 0.03], [0.5, 0.015], [0.5, 0], [0.39, 0], [0.39, -0.54], [0.31, -0.58], [0.201, -0.58], [0.201, -0.2745], [0.35, -0.2]]], "internalThread" : { "bottom" : -0.58 * inch, "length" : 0.3055 * inch }, "top" : 0.03 * inch, "bottom" : -0.58 * inch, "name" : "1/4-20 Rivet Nut (0.020 to 0.165 in grip)", "vendor" : "West Coast Products", "partNumber" : "WCP-0306", "url" : "https://wcproducts.com/products/wcp-0306", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+            HardwareThread.NO_10_32 : {
+                InsertLength.IN_0_61 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.253, 0.03], [0.3507, 0.03], [0.415, 0.015], [0.415, 0], [0.2963, 0], [0.2963, -0.54], [0.2163, -0.58], [0.159, -0.58], [0.159, -0.247], [0.253, -0.2]]], "internalThread" : { "bottom" : -0.58 * inch, "length" : 0.333 * inch }, "top" : 0.03 * inch, "bottom" : -0.58 * inch, "name" : "#10-32 Rivet Nut (0.020 to 0.165 in grip)", "vendor" : "West Coast Products", "partNumber" : "WCP-0305", "url" : "https://wcproducts.com/products/wcp-0305", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+            },
+            HardwareThread.QUARTER_20 : {
+                InsertLength.IN_0_61 : { "thread" : HardwareThread.QUARTER_20, "outlines" : [[[0.35, 0.03], [0.4357, 0.03], [0.5, 0.015], [0.5, 0], [0.39, 0], [0.39, -0.54], [0.31, -0.58], [0.201, -0.58], [0.201, -0.2745], [0.35, -0.2]]], "internalThread" : { "bottom" : -0.58 * inch, "length" : 0.3055 * inch }, "top" : 0.03 * inch, "bottom" : -0.58 * inch, "name" : "1/4-20 Rivet Nut (0.020 to 0.165 in grip)", "vendor" : "West Coast Products", "partNumber" : "WCP-0306", "url" : "https://wcproducts.com/products/wcp-0306", "material" : STEEL, "appearance" : ZINC_COATED_STEEL }
+            }
         }
     },
     HardwareVendor.THRIFTYBOT : {
         InsertType.EXPAND_FRONT : {
-            HardwareThread.NO_10_32 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.1963, 0.04], [0.307, 0.04], [0.312, 0.0375], [0.312, 0.0025], [0.307, 0], [0.25, 0], [0.25, -0.0256], [0.257, -0.0256], [0.262, -0.0281], [0.262, -0.324], [0.254, -0.335], [0.1963, -0.335], [0.159, -0.3164], [0.159, 0.0214]]], "slot" : { "width" : 0.0394 * inch, "bottom" : -0.335 * inch, "top" : -0.0537 * inch }, "internalThread" : { "bottom" : -0.3164 * inch, "length" : 0.3378 * inch }, "top" : 0.04 * inch, "bottom" : -0.335 * inch, "name" : "#10-32 x 3/8 in Front Side Screw to Expand Insert", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0074", "url" : "https://www.thethriftybot.com/products/qty-25-10-32-brass-flanged-screw-to-expand-inserts-for-plastic", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            HardwareThread.NO_10_32 : {
+                InsertLength.IN_0_375 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.1963, 0.04], [0.307, 0.04], [0.312, 0.0375], [0.312, 0.0025], [0.307, 0], [0.25, 0], [0.25, -0.0256], [0.257, -0.0256], [0.262, -0.0281], [0.262, -0.324], [0.254, -0.335], [0.1963, -0.335], [0.159, -0.3164], [0.159, 0.0214]]], "slot" : { "width" : 0.0394 * inch, "bottom" : -0.335 * inch, "top" : -0.0537 * inch }, "internalThread" : { "bottom" : -0.3164 * inch, "length" : 0.3378 * inch }, "top" : 0.04 * inch, "bottom" : -0.335 * inch, "name" : "#10-32 x 3/8 in Front Side Screw to Expand Insert", "vendor" : "The Thrifty Bot", "partNumber" : "TTB-0074", "url" : "https://www.thethriftybot.com/products/qty-25-10-32-brass-flanged-screw-to-expand-inserts-for-plastic", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            }
+        }
+    },
+    HardwareVendor.MCMASTER : {
+        InsertType.HEAT_SET : {
+            HardwareThread.NO_10_32 : {
+                InsertLength.IN_0_25 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.159, 0], [0.28, 0], [0.28, -0.0833], [0.2212, -0.0833], [0.2212, -0.1111], [0.28, -0.1111], [0.28, -0.1944], [0.2212, -0.1944], [0.2212, -0.2222], [0.249, -0.2222], [0.249, -0.25], [0.159, -0.25]]], "internalThread" : { "bottom" : -0.25 * inch, "length" : 0.25 * inch }, "bottom" : -0.25 * inch, "name" : "#10-32 x 1/4 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A340", "url" : "https://www.mcmaster.com/94459A340/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_31 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.159, 0], [0.28, 0], [0.28, -0.1033], [0.2146, -0.1033], [0.2146, -0.1378], [0.28, -0.1378], [0.28, -0.2411], [0.2146, -0.2411], [0.2146, -0.2756], [0.249, -0.2756], [0.249, -0.31], [0.159, -0.31]]], "internalThread" : { "bottom" : -0.31 * inch, "length" : 0.31 * inch }, "bottom" : -0.31 * inch, "name" : "#10-32 x 0.31 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A350", "url" : "https://www.mcmaster.com/94459A350/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_375 : { "thread" : HardwareThread.NO_10_32, "outlines" : [[[0.159, 0], [0.28, 0], [0.28, -0.125], [0.2073, -0.125], [0.2073, -0.1667], [0.28, -0.1667], [0.28, -0.2917], [0.2073, -0.2917], [0.2073, -0.3333], [0.249, -0.3333], [0.249, -0.375], [0.159, -0.375]]], "internalThread" : { "bottom" : -0.375 * inch, "length" : 0.375 * inch }, "bottom" : -0.375 * inch, "name" : "#10-32 x 3/8 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A360", "url" : "https://www.mcmaster.com/94459A360/", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            },
+            HardwareThread.QUARTER_20 : {
+                InsertLength.IN_0_312 : { "thread" : HardwareThread.QUARTER_20, "outlines" : [[[0.201, 0], [0.342, 0], [0.342, -0.104], [0.2773, -0.104], [0.2773, -0.1387], [0.342, -0.1387], [0.342, -0.2427], [0.2773, -0.2427], [0.2773, -0.2773], [0.312, -0.2773], [0.312, -0.312], [0.201, -0.312]]], "internalThread" : { "bottom" : -0.312 * inch, "length" : 0.312 * inch }, "bottom" : -0.312 * inch, "name" : "1/4-20 x 0.312 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A370", "url" : "https://www.mcmaster.com/94459A370/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_375 : { "thread" : HardwareThread.QUARTER_20, "outlines" : [[[0.201, 0], [0.342, 0], [0.342, -0.125], [0.2703, -0.125], [0.2703, -0.1667], [0.342, -0.1667], [0.342, -0.2917], [0.2703, -0.2917], [0.2703, -0.3333], [0.312, -0.3333], [0.312, -0.375], [0.201, -0.375]]], "internalThread" : { "bottom" : -0.375 * inch, "length" : 0.375 * inch }, "bottom" : -0.375 * inch, "name" : "1/4-20 x 3/8 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A380", "url" : "https://www.mcmaster.com/94459A380/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_5 : { "thread" : HardwareThread.QUARTER_20, "outlines" : [[[0.201, 0], [0.342, 0], [0.342, -0.1667], [0.2564, -0.1667], [0.2564, -0.2222], [0.342, -0.2222], [0.342, -0.3889], [0.2564, -0.3889], [0.2564, -0.4444], [0.312, -0.4444], [0.312, -0.5], [0.201, -0.5]]], "internalThread" : { "bottom" : -0.5 * inch, "length" : 0.5 * inch }, "bottom" : -0.5 * inch, "name" : "1/4-20 x 1/2 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A390", "url" : "https://www.mcmaster.com/94459A390/", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            },
+            HardwareThread.NO_4_40 : {
+                InsertLength.IN_0_135 : { "thread" : HardwareThread.NO_4_40, "outlines" : [[[0.089, 0], [0.186, 0], [0.186, -0.045], [0.139, -0.045], [0.139, -0.06], [0.186, -0.06], [0.186, -0.105], [0.139, -0.105], [0.139, -0.12], [0.154, -0.12], [0.154, -0.135], [0.089, -0.135]]], "internalThread" : { "bottom" : -0.135 * inch, "length" : 0.135 * inch }, "bottom" : -0.135 * inch, "name" : "#4-40 x 0.135 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A250", "url" : "https://www.mcmaster.com/94459A250/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_17 : { "thread" : HardwareThread.NO_4_40, "outlines" : [[[0.089, 0], [0.186, 0], [0.186, -0.0567], [0.1351, -0.0567], [0.1351, -0.0756], [0.186, -0.0756], [0.186, -0.1322], [0.1351, -0.1322], [0.1351, -0.1511], [0.154, -0.1511], [0.154, -0.17], [0.089, -0.17]]], "internalThread" : { "bottom" : -0.17 * inch, "length" : 0.17 * inch }, "bottom" : -0.17 * inch, "name" : "#4-40 x 0.17 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A260", "url" : "https://www.mcmaster.com/94459A260/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_226 : { "thread" : HardwareThread.NO_4_40, "outlines" : [[[0.089, 0], [0.186, 0], [0.186, -0.0753], [0.1289, -0.0753], [0.1289, -0.1004], [0.186, -0.1004], [0.186, -0.1758], [0.1289, -0.1758], [0.1289, -0.2009], [0.154, -0.2009], [0.154, -0.226], [0.089, -0.226]]], "internalThread" : { "bottom" : -0.226 * inch, "length" : 0.226 * inch }, "bottom" : -0.226 * inch, "name" : "#4-40 x 0.226 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A270", "url" : "https://www.mcmaster.com/94459A270/", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            },
+            HardwareThread.NO_8_32 : {
+                InsertLength.IN_0_185 : { "thread" : HardwareThread.NO_8_32, "outlines" : [[[0.136, 0], [0.249, 0], [0.249, -0.0617], [0.1974, -0.0617], [0.1974, -0.0822], [0.249, -0.0822], [0.249, -0.1439], [0.1974, -0.1439], [0.1974, -0.1644], [0.218, -0.1644], [0.218, -0.185], [0.136, -0.185]]], "internalThread" : { "bottom" : -0.185 * inch, "length" : 0.185 * inch }, "bottom" : -0.185 * inch, "name" : "#8-32 x 0.185 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A310", "url" : "https://www.mcmaster.com/94459A310/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_25 : { "thread" : HardwareThread.NO_8_32, "outlines" : [[[0.136, 0], [0.249, 0], [0.249, -0.0833], [0.1902, -0.0833], [0.1902, -0.1111], [0.249, -0.1111], [0.249, -0.1944], [0.1902, -0.1944], [0.1902, -0.2222], [0.218, -0.2222], [0.218, -0.25], [0.136, -0.25]]], "internalThread" : { "bottom" : -0.25 * inch, "length" : 0.25 * inch }, "bottom" : -0.25 * inch, "name" : "#8-32 x 1/4 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A320", "url" : "https://www.mcmaster.com/94459A320/", "material" : BRASS, "appearance" : BRASS_YELLOW },
+                InsertLength.IN_0_321 : { "thread" : HardwareThread.NO_8_32, "outlines" : [[[0.136, 0], [0.249, 0], [0.249, -0.107], [0.1823, -0.107], [0.1823, -0.1427], [0.249, -0.1427], [0.249, -0.2497], [0.1823, -0.2497], [0.1823, -0.2853], [0.218, -0.2853], [0.218, -0.321], [0.136, -0.321]]], "internalThread" : { "bottom" : -0.321 * inch, "length" : 0.321 * inch }, "bottom" : -0.321 * inch, "name" : "#8-32 x 0.321 in Heat Set Insert", "vendor" : "McMaster-Carr", "partNumber" : "94459A330", "url" : "https://www.mcmaster.com/94459A330/", "material" : BRASS, "appearance" : BRASS_YELLOW }
+            }
         }
     }
 };
