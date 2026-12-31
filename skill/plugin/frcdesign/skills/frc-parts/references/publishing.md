@@ -94,11 +94,11 @@ For an assembly on this computer alone, copy its folder to `proposals/<title>/`,
 A big idea is worth seeing in an hour, not in a week, and most are dropped or changed once seen. Unless they ask for detail (a
 comment's `detail` is then `full`), model it in blocks first:
 
-- **As few blocks as show it.** One `box` or `cylinder` for each thing someone would name: the motor, the arm, the hook. Five to
-  fifteen are enough for most mechanisms. Leave out holes, screws, bearings and brackets.
-  What something slides in is a `tube` with `"mockup": true`, as two solid blocks would overlap.
+- **Every wheel and every tube**, and no side plates, holes, screws or bearings.
+  [From a mockup to the real thing](assemblies.md#from-a-mockup-to-the-real-thing) says what goes in. The robot's own swerves and
+  bumpers are there already.
 - **The right size, place and weight.** That's what a block model is for: does it fit, does it reach, what does it weigh and
-  what's in its way? Take sizes from `get` for a motor or gearbox, and guess the rest with a `massLb`. Say which are guesses.
+  what's in its way? Take sizes from `get` for a wheel or motor, and guess the rest with a `massLb`. Say which are guesses.
 - **Make it move.** Give what pivots or slides a joint, and a pose for each thing it does, such as `Stowed`, `Reaching` and
   `Hanging`. Overlaps, reach and height are checked in each.
 - **Keep it together.** Put the idea in an assembly file of its own, so that it reads as one thing in the list and in the changes.
@@ -108,5 +108,5 @@ comment's `detail` is then `full`), model it in blocks first:
   each `--note`. Which one is theirs to choose.
 
 Findings about a block's fit, reach and weight matter: they're the answer to whether the idea works. When the team likes it, ask
-whether to merge the blocks and design them on the robot, or to detail the proposal first. Then turn blocks into real parts one
-at a time, as in [From a mockup to the real thing](assemblies.md#from-a-mockup-to-the-real-thing).
+whether to merge the blocks and design them on the robot, or to detail the proposal first. Then refine the
+same blocks into real parts, one at a time.

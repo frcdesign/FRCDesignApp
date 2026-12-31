@@ -6,8 +6,7 @@ import {
     SegmentedControl,
     Select,
     Stack,
-    Text,
-    Textarea
+    Text
 } from "@mantine/core";
 import { PencilSimpleIcon, PolygonIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useState } from "react";
@@ -37,6 +36,7 @@ import { useHover } from "../hovering";
 import { tagName } from "../tag-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
+import { CommentInput } from "./comment-input";
 import styles from "./comment-window.module.css";
 import { DrawingEditor } from "./drawing-editor";
 import { ViewerWindow } from "./viewer-window";
@@ -87,6 +87,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     );
 
     const save = async () => {
+        if (!text.trim() || isSaving) return;
         setIsSaving(true);
         try {
             await onSave({
@@ -191,14 +192,14 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                             ? m.assemblyViewerTagging()
                             : m.assemblyViewerTag()}
                     </Button>
-                    <Textarea
+                    <CommentInput
                         autoFocus
-                        autosize
                         minRows={2}
-                        maxRows={6}
                         placeholder={commentPrompt(type)}
                         value={text}
-                        onChange={(event) => setText(event.currentTarget.value)}
+                        onChange={setText}
+                        onSubmit={() => void save()}
+                        onQuit={onClose}
                     />
                     {picture && (
                         <Image

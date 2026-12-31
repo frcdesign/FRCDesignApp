@@ -190,8 +190,8 @@ function checkStiff(
             check: "outside-frame",
             severity: "consideration",
             parts: [part.entry.id],
-            message: `${labelOf(part.entry.id)} is metal, and goes outside the frame.`,
-            fix: "Consider polycarbonate, with small metal plates where it needs them. What bends and springs back lasts longer than what's stiff."
+            message: `${labelOf(part.entry.id)} is metal, and goes outside the frame, where it gets hit.`,
+            fix: "Consider polycarbonate, which bends and springs back where metal stays bent. Small metal plates can stiffen it where it needs them."
         });
     }
 }

@@ -90,6 +90,7 @@ import {
     type Report
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
+import { checkFloating } from "./floating.ts";
 import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
 import { checkPieces } from "./pieces.ts";
@@ -218,6 +219,11 @@ export function check(whole: Assembly): Report {
     checkStandoffs(fastened, turning, findings);
     settleOthers(assembly, worlds, turning, settled);
     checkOverlaps(assembly, worlds, settled, findings);
+    checkFloating(
+        assembly,
+        worlds.filter(({ part }) => !isMockup(part)),
+        findings
+    );
     checkPieces(whole, assembly, worlds, findings);
     const sizeMm = checkSizes(assembly, findings);
     const { massGrams, massUnknown } = checkMass(assembly, findings);
@@ -851,7 +857,7 @@ function checkFasteners(
 }
 
 /** The parts each is fixed to, as the file says. */
-function fixed(assembly: Assembly): [string, string][] {
+export function fixed(assembly: Assembly): [string, string][] {
     return assembly.parts.flatMap(({ id, entry }) =>
         (entry.entry.fixedTo ?? [])
             .flatMap((other) => partsOf(assembly, entry.folder + other))

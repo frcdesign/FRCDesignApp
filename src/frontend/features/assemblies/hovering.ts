@@ -47,13 +47,16 @@ export const HoverContext = createContext<HoverContextValue | undefined>(
     undefined
 );
 
+/** Worked out only once it's hovered, as a function. */
+type Names = readonly string[] | (() => readonly string[]);
+
 interface HoverProps {
     onPointerEnter: (event: PointerEvent<Element>) => void;
     onPointerLeave: () => void;
 }
 
 /** Props for whatever stands for some parts, by the names `partsOf` takes, to highlight them while the pointer is on it. */
-export function useHover(): (names: readonly string[]) => HoverProps {
+export function useHover(): (names: Names) => HoverProps {
     const context = use(HoverContext);
     const overRef = useRef<{ element: Element; leave: () => void }>(undefined);
     const leave = () => {
@@ -70,7 +73,8 @@ export function useHover(): (names: readonly string[]) => HoverProps {
             // A finger never leaves
             if (!context || pointerType === "touch") return;
             const { hovering, parts } = context;
-            const ids = new Set(partsOf(parts, names).map(({ id }) => id));
+            const named = typeof names === "function" ? names() : names;
+            const ids = new Set(partsOf(parts, named).map(({ id }) => id));
             hovering.enter(ids);
             overRef.current = {
                 element: currentTarget,

@@ -53,14 +53,23 @@ leave the choices to them.
 
 ### From a mockup to the real thing
 
-Most robots start as blocks. Work the same way, in one file that gets more exact:
+Most robots start as block CAD. The finished robot is the same file, with its plates, gears and gearboxes
+worked out, so good block CAD already looks much like it:
 
-1. **Block it out.** Use a `box` or `cylinder` for each thing that isn't designed yet, of about the right size, with `massLb` if
-   you can guess it. Each is a mockup until it says how it's got: `check` lists them as `mockups`, and skips what doesn't
-   matter yet, such as how they're fastened. It still checks overlaps, reach, size and weight, which are what a mockup is for.
-   Give a mockup `connectors` where other things mount.
+1. **Block it out.** Leave out side plates, gearboxes, bearings and screws. Put in:
+    - **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width, and the
+      game piece itself.
+    - **Every tube and other structural part**: the frame, uprights, stages and arms, at their real size. Make each a `tube` with
+      `"mockup": true`.
+    - **Real swerve modules, and bumpers at their real size.** The example robot's `Drivetrain` and `Bumpers` are a place to start.
+
+    A `box` does for anything else that takes up room, such as the battery. Give each `massLb` if you can guess it. `check` lists all but the
+    swerves as `mockups`, and skips what doesn't matter yet, such as how they're fastened. It still checks overlaps, reach, size
+    and weight, which are what a mockup is for. Give a mockup `connectors` where other things mount.
+
 2. **Agree on it.** Show the person every pose. Settle where things pivot and how far they reach before any detail.
-3. **Replace one at a time.** Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
+3. **Refine it, one part at a time.** Never start over. Draw the plates around the wheels and tubes that are there, then add the
+   gears and gearboxes. Swap a mockup for a library part, a shape to make, or an assembly of its own, under the same
    name, so what's mounted on it stays put. A real part keeps the `connectors` you list on its entry. Run `check` after each.
 4. **Finish.** The design is done when `mockups` is empty.
 
@@ -89,6 +98,9 @@ Each holds all that's part of it:
 - **Only what joins two mechanisms**, such as wires, is in the robot's file.
 - **What moves on its own** is its own assembly, even when it sits on another mechanism: a hood is apart from its shooter.
 - **What the team makes more than one of** is one file used again, such as two climber arms.
+- **A part's name says what it is**, such as `Left Side Plate` or `48t Gear`, never `Part 21` or only a number. After an import,
+  rename those first. Say `Left`, `Right`, `Front`, `Back`, `Upper` or `Lower` where copies mirror each other, and number the rest.
+- **A long list goes in `folders`**, one for each shaft with all that's on it, then each drive, the frame, guards and electronics.
 
 Ask whether the team numbers its parts. If it does, follow that. If not, offer it: two digits for the mechanism and two for the part,
 so 0201 is the arm's first. `proven organizing` shows how a team that played on Einstein did both.
@@ -392,6 +404,8 @@ or its motors are strong enough, isn't checked.
   across it. Put the fixed end near the middle of the travel, and it needs about half the travel, plus 3.14 times `bend`, plus two
   links. For one that isn't listed, leave out `partNumber` and give `pitch` from link to link, `bend` to the middle of its links,
   `size`, a link's width and height outside, `massKg` and `buy`, all from the vendor's page.
+  One that lies flat and then goes back over a roller or round guide names a connector on its axis: `"over": "Base/Roller.axle"`.
+  Its two ends then point opposite ways.
 - A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
   shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with
   `--on "PART,PART"`, for the connectors to add to them.
@@ -513,7 +527,8 @@ One finding stands for all of an entry's copies with the same problem, and names
   them, and `withoutSprings` is what it would be. A spring that's too strong has to be held back, so more isn't always better.
 - `rolls`: each other motor, with the wheels it turns, their `freeRpm` and their `surfaceSpeed`.
 - `strength`: how close each gear's `teeth` and each of the `shafts` between a motor and what it moves is to its limit, the
-  closest first. `assumed` is what its vendor doesn't say, such as the alloy. Printed gears and large tube shafts aren't in it.
+  closest first. `assumed` is what its vendor doesn't say, such as the alloy. `windsUpDegrees` is how far
+  one end of a shaft turns past the other. Printed gears and large tube shafts aren't in it.
 - `notes`: what it couldn't tell.
 
 `check` uses the same numbers for `motor-load`. Go through them with the person as they choose a gear ratio, since more gearing

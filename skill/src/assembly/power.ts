@@ -34,7 +34,7 @@ export interface MotorSpec {
     holdsStill?: boolean;
 }
 
-/** By the library's names for them, from WPILib's DCMotor, REV's page for the NEO 2.0 and The Thrifty Bot's for the Pulsar. */
+/** By the library's names for them, from WPILib's DCMotor, REV's page for the NEO 2.0, The Thrifty Bot's for the Pulsar and AndyMark's for the 775. */
 export const MOTORS: Record<string, MotorSpec> = {
     KRAKEN_X60: { stallTorque: 7.09, stallAmps: 366, freeRpm: 6000 },
     KRAKEN_X44: { stallTorque: 4.11, stallAmps: 279, freeRpm: 7758 },
@@ -45,7 +45,9 @@ export const MOTORS: Record<string, MotorSpec> = {
     NEO_2_0: { stallTorque: 3.75, stallAmps: 150, freeRpm: 5676 },
     NEO_550: { stallTorque: 0.97, stallAmps: 100, freeRpm: 11000 },
     NEO_VORTEX: { stallTorque: 3.6, stallAmps: 211, freeRpm: 6784 },
-    THRIFTY_PULSAR: { stallTorque: 3.1, stallAmps: 189, freeRpm: 7500 }
+    THRIFTY_PULSAR: { stallTorque: 3.1, stallAmps: 189, freeRpm: 7500 },
+    MINION: { stallTorque: 3.17, stallAmps: 212, freeRpm: 7704 },
+    RS_775: { stallTorque: 0.7, stallAmps: 130, freeRpm: 21020 }
 };
 
 const GRAVITY = 9.81;
@@ -141,6 +143,11 @@ export class Power {
         this.meshGears();
         this.linkRuns();
         this.driven = this.findDriven(welds);
+    }
+
+    /** Everything that turns together with something, by its id or a mover's `moverNode`. */
+    rotorOf(id: string): ReadonlySet<string> {
+        return this.groups.of(id);
     }
 
     /** Whether a motor turns a part by what it meets, not through the shaft it's on. */
@@ -499,7 +506,7 @@ const TURNERS =
     /^(gears|pulleys|sprockets|customPulleys|wheels|rollerHardware|hubs)\//;
 
 const inputOf = (id: string) => `${id}>in`;
-const moverNode = (id: string) => `${id}>moves`;
+export const moverNode = (id: string) => `${id}>moves`;
 
 const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
     from: to,
@@ -509,7 +516,7 @@ const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
     ...(teeth && { teeth: [teeth[1], teeth[0]] })
 });
 
-function isGearbox({ model, entry: { entry } }: Part): boolean {
+export function isGearbox({ model, entry: { entry } }: Part): boolean {
     return (
         (model.part ?? "").startsWith("blockPlanetaries/") ||
         ("reduction" in entry && entry.reduction !== undefined)
