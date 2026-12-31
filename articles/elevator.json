@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Rigging an elevator",
     "intro": "An elevator's rigging is how one motor lifts every stage. Cascade and continuous are the two ways to route the lines, and either works with rope, belt or chain.",
     "sections": [
@@ -311,7 +311,6 @@
                     "around": [
                         "Left Cable",
                         "Base Stage/Crossbar",
-                        "Base Stage/Left Crossbar Strap",
                         "Base Stage/Left Upright"
                     ],
                     "links": [
