@@ -190,6 +190,20 @@ export function exampleFilePath(hash: string): string {
     return `/assets/aster/${hash}.bin`;
 }
 
+/** Articles' thumbnails, each a PNG's hash by its example's `pictureKey`. */
+export type ArticlePictures = Record<string, string>;
+
+/** Holds {@link ArticlePictures}, among the app's static files. */
+export const ARTICLE_PICTURES_PATH = "/aster-article-pictures.json";
+
+export function articlePicturePath(hash: string): string {
+    return `/assets/aster-articles/${hash}.png`;
+}
+
+export function designPicturePath(designId: string, hash: string): string {
+    return `/api/designs/${encodeURIComponent(designId)}/picture/${hash}`;
+}
+
 /** A robot in a list. */
 export interface DesignSummary {
     id: string;

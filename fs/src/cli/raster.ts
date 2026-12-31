@@ -57,14 +57,14 @@ function camera(direction: Vec3): [Vec3, Vec3, Vec3] {
 }
 
 /**
- * The part drawn from `view`, `width` by `height`, fitted and centered. Its highlights are drawn over it, each color a
+ * The part drawn from `view`, one of `VIEWS` or a way to look from, `width` by `height`, fitted and centered. Its highlights are drawn over it, each color a
  * translucent layer over the last, so what's inside the part shows, unless they're `occluded`. With `mateScale`, its mate
  * connectors are drawn over it, that many times the size Onshape draws them, and so are `manipulators`, over those. It's
  * fitted to `fitted` instead when that's given, which holds an animation's frames still.
  */
 export function render(
     mesh: PartMesh,
-    view = "iso",
+    view: string | Vec3 = "iso",
     width = 640,
     height = width,
     supersample = 3,
@@ -130,14 +130,14 @@ type Projection = ReturnType<typeof projection>;
  */
 export function projection(
     fitted: PartMesh,
-    view: string,
+    view: string | Vec3,
     nx: number,
     ny: number,
     glyphRoom = 0,
     manipulators: readonly Manipulator[] = [],
     pixel = 0
 ) {
-    const [right, up, toward] = camera(VIEWS[view] ?? VIEWS.iso!);
+    const [right, up, toward] = camera(typeof view === "string" ? (VIEWS[view] ?? VIEWS.iso!) : view);
     // Fitted to the outline, not the bounding box, whose corners reach past a round part's
     const outline = { minAcross: Infinity, maxAcross: -Infinity, minUp: Infinity, maxUp: -Infinity };
     const extend = (point: Vec3) => {

@@ -113,10 +113,6 @@ function linkQuery(link: string | undefined): Record<string, string> {
     return link ? { link } : {};
 }
 
-export function pictureUrl(designId: string, hash: string): string {
-    return `/api${toDesignPath(designId)}/picture/${hash}`;
-}
-
 /** Signed out, only the examples. */
 export function useDesignsQuery() {
     const { isPending } = useAccessData();

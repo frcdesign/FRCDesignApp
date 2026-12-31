@@ -19,7 +19,10 @@ import {
     NutIcon
 } from "@phosphor-icons/react";
 import { type ReactNode } from "react";
-import type { DesignSummary } from "@backend/features/aster/contract";
+import {
+    designPicturePath,
+    type DesignSummary
+} from "@backend/features/aster/contract";
 import { AppIcon } from "../../../components/app-icon";
 import {
     FontWeight,
@@ -31,7 +34,7 @@ import {
 import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
-import { pictureUrl, useDesignsQuery } from "../queries";
+import { useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
 import asterFilm from "../film/aster-film.mp4";
 import asterFilmStart from "../film/aster-film.webp";
@@ -216,7 +219,7 @@ function PastRobot(props: PastRobotProps): ReactNode {
             {published && (
                 <Card.Section bg={RENDER_BACKGROUND}>
                     <Image
-                        src={pictureUrl(id, published.picture)}
+                        src={designPicturePath(id, published.picture)}
                         h={PAST_PICTURE_HEIGHT}
                         fit="contain"
                     />
