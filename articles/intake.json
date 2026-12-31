@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Intakes",
     "intro": "An intake picks game pieces up off the floor and hands them to the rest of the robot. The main choices are how the intake gets out to the floor, how wide to make it, which way its rollers face, and how to drive them.",
     "sections": [
@@ -11,11 +11,8 @@
                 "Our examples lean toward games with elevators, such as 2023 and 2025, so look at robots from other years too.",
                 "Draw the intake folded and out in one sketch before anything else, with the bumper, the floor and the game piece."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Check the middle of its travel as well as the ends. The rollers have to clear the bumper all the way."
-                }
+            "points": [
+                "Check the middle of the travel as well as the ends. The rollers have to clear the bumper all the way."
             ]
         },
         {
@@ -73,10 +70,11 @@
                 "Turn one link, and the other two have only one way to move. With opposite links the same length, the rollers stay at one angle all the way. Change a length, and they tilt as they move, so you choose how they sit when folded and on the floor.",
                 "That lets a wide intake fold lower or flatter than a slapdown, under whatever is above. The cost is twice the pivots, each with some slop, and a harder layout."
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "dont",
-                    "text": "Let the driven link line up with the roller assembly. Near a straight line, the four bar jams or folds the wrong way."
+                    "severity": "warning",
+                    "title": "Four bars jam in a straight line",
+                    "text": "Keep the driven link from lining up with the roller assembly. Near there, the four bar jams or folds the wrong way."
                 }
             ],
             "examples": [
@@ -228,15 +226,10 @@
                 "A wide intake driven on one side twists: the other side lags, and drops when something hits it. So drive both sides, from one motor.",
                 "The most common way is a shaft across the gearbox, with a chain up to each arm. The last, big reduction is at the arms, so the shaft carries less and can be 1/2 in hex. The cost is two chains to keep equally tight."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Give the intake a solid stop at each end. The code can also find its position there when the robot is turned on."
-                }
-            ],
             "points": [
                 "These intakes are geared from 30:1 to 76:1, with one motor. Work yours out from how long the move should take: see [Choosing a ratio](/aster/articles/arm-pivot#ratio).",
-                "For keeping its chains tight, see [Taking up a chain's slack](/aster/articles/belts-and-chain#slack)."
+                "For keeping its chains tight, see [Taking up a chain's slack](/aster/articles/belts-and-chain#slack).",
+                "Give the intake a solid stop at each end. The code can also find its position there when the robot is turned on."
             ],
             "examples": [
                 {
@@ -438,15 +431,9 @@
                 "An intake sticks out furthest, so walls and other robots hit it all season. Either let it bend and come back, or make it strong enough that something else gives. Bring a spare of whatever breaks.",
                 "Polycarbonate side plates bend and spring back, and are common over the bumper. They flex in use, too, so the rollers' spacing and the belts' tension move with them. Aluminum plates hold rollers and gears exactly in place, such as on an arm that also scores, but stay bent once they bend."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Put a bar across the front, out past the rollers, to hit first and tie the two sides together."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Gear the intake so far down that a hit can't push it back up. Then something breaks instead of the motor turning."
-                }
+            "points": [
+                "Put a bar across the front, out past the rollers, to hit first and tie the two sides together.",
+                "Gear the intake so that a hit can still push it back up. Too far down, and something breaks instead of the motor turning."
             ],
             "examples": [
                 {

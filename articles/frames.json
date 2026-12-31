@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "sections": [
@@ -75,19 +75,8 @@
                     ]
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Tie two plates together near what loads them, such as beside a pivot, and out at their ends."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Run tube straight between the places that carry load, such as from a pivot down to the frame."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Hang something heavy from the face of one plate. Add a second plate, or a tube behind."
-                }
+            "points": [
+                "Tie two plates together near what loads them, such as beside a pivot, and out at their ends."
             ]
         },
         {
@@ -118,19 +107,9 @@
                     "costs": "Nothing bolts flat to a round tube"
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Stand 2x1 on the narrow side where it carries weight. That way up is 3 times as stiff."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Use the same prepunched tube everywhere, so that every gusset and block fits every tube."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Go thinner than 1/16 in for a drivetrain."
-                }
+            "points": [
+                "Stand 2x1 on the narrow side where it carries weight. That way up is 3 times as stiff.",
+                "Use the same prepunched tube everywhere, so that every gusset and block fits every tube."
             ]
         },
         {
@@ -209,26 +188,11 @@
             "text": [
                 "A gusset holds a corner by the distance between the screws. Two that are close together act as a hinge, however thick the plate is."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Put one on each side of the joint. With only one, all of the load is off to one side, and twists the joint."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Reach a few holes along both tubes, in two directions."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Make them thick. 1/16 to 1/8 in aluminum is plenty, as the tube's wall gives first."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Buy them. Bought ones fit prepunched tube, and are quicker than a turn on the router. Cut your own for odd angles."
-                }
-            ],
             "points": [
-                "Use one gusset in as many places as you can. See [Make fewer different parts](/aster/articles/manufacturing#repeat)."
+                "Use one gusset in as many places as you can. See [Make fewer different parts](/aster/articles/manufacturing#repeat).",
+                "Reach a few holes along both tubes, in two directions.",
+                "1/16 to 1/8 in aluminum is plenty, as the tube's wall gives first.",
+                "Bought gussets fit prepunched tube, and are quicker than a turn on the router. Cut your own for odd angles."
             ],
             "examples": [
                 {
@@ -297,23 +261,10 @@
                     "costs": "The most expensive and heaviest of these"
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Give a block a lip as wide as the tube, so that the block can't slide in and the holes stay lined up."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Print the block so that the bolts squeeze the layers together, with plenty of walls."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Fill a whole tube. Put a block only where a bolt has to be tight."
-                },
-                {
-                    "verdict": "maybe",
-                    "text": "Put one in the middle of a tube. If something heavy bolts on there, plan how the block gets in, and what holds the block while you find the holes."
-                }
+            "points": [
+                "Give a block a lip as wide as the tube, so that the block can't slide in and the holes stay lined up.",
+                "Print the block so that the bolts squeeze the layers together, with plenty of walls.",
+                "In the middle of a tube, plan how the block gets in, and what holds the block while you find the holes."
             ],
             "examples": [
                 {
@@ -439,24 +390,20 @@
                 }
             ],
             "points": [
-                "For screws in the end of a shaft, see [Keeping a shaft from sliding](/aster/articles/shafts#ends)."
+                "For screws in the end of a shaft, see [Keeping a shaft from sliding](/aster/articles/shafts#ends).",
+                "Pick screws that reach the far side of a nut strip. More threads share the load.",
+                "Check a strip's pattern before you drill. The holes on neighboring sides are a quarter inch off from each other."
             ],
-            "rules": [
+            "alerts": [
                 {
-                    "verdict": "do",
-                    "text": "Pick screws that reach the far side of a nut strip. More threads share the load."
+                    "severity": "error",
+                    "title": "Threadlocker cracks polycarbonate",
+                    "text": "Keep it away from polycarbonate plates and tube. Use lock nuts there."
                 },
                 {
-                    "verdict": "do",
-                    "text": "Use threadlocker on them, but not near polycarbonate, which it can crack."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Trust a tube nut with a load that pulls the nut out, or one that turns back and forth. Put a bolt or threaded rod all the way through the tube instead."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Drill all the holes before you know the strip's pattern. The holes on neighboring sides are a quarter inch off from each other."
+                    "severity": "warning",
+                    "title": "Tube nuts pull out",
+                    "text": "For a load that pulls straight out, or turns back and forth, put a bolt or threaded rod all the way through the tube."
                 }
             ]
         },
@@ -489,31 +436,12 @@
                     "costs": "Both sides have to be reached, and bolts are heavier"
                 }
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Load rivets sideways, across the joint. Use screws for whatever pulls straight out."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Put at least one screw in each riveted joint. The bolt pulls the parts together before you rivet, and holds if the rivets loosen."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Add up the thickness of the parts, and buy the grip range that covers the total. The wrong one is the usual reason rivets loosen."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Drill with a #11 bit, 0.191 in, where only rivets go. A #10 screw still fits. Prepunched holes are a little bigger, and work too."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Rivet what you'll take off, or what holds a gearbox or an arm."
-                }
-            ],
             "points": [
                 "Four at each tube is a good start. If they break, add more or change them for screws. A 3/16 in rivet and a #10 screw go in the same hole.",
-                "The strengths are each vendor's typical ones for a 3/16 in rivet that's put in well. Yours will be lower, so don't design close to them."
+                "The strengths are each vendor's typical ones for a 3/16 in rivet that's put in well. Yours will be lower, so don't design close to them.",
+                "Put at least one screw in each riveted joint. The screw pulls the parts together before you rivet, and holds if the rivets loosen.",
+                "Add up the thickness of the parts, and buy the grip range that covers the total. The wrong one is the usual reason rivets loosen.",
+                "Drill with a #11 bit, 0.191 in, where only rivets go. A #10 screw still fits."
             ],
             "examples": [
                 {
@@ -565,22 +493,10 @@
             "text": [
                 "Four tubes in a rectangle lean into a diamond as soon as the corners give a little. A triangle can't. So close off each large opening with a diagonal, or with a plate over it."
             ],
-            "rules": [
-                {
-                    "verdict": "do",
-                    "text": "Rivet or screw the belly pan to every rail, all the way around. The plate stops the frame from leaning, and holds the electronics too."
-                },
-                {
-                    "verdict": "do",
-                    "text": "Run a brace from high on a tall part to far away on the frame. The wider the triangle, the less the brace carries."
-                },
-                {
-                    "verdict": "dont",
-                    "text": "Rest a brace on the middle of a long tube, which bends. Bring the brace down at a corner, or where another tube crosses."
-                }
-            ],
             "points": [
-                "For how elevators are braced, see [Keeping it straight](/aster/articles/elevator#even)."
+                "For how elevators are braced, see [Keeping it straight](/aster/articles/elevator#even).",
+                "Rivet or screw the belly pan to every rail, all the way around. The plate stops the frame from leaning, and holds the electronics too.",
+                "Run a brace from high on a tall part to far away on the frame, and down at a corner or where another tube crosses. A long tube bends in the middle."
             ],
             "examples": [
                 {

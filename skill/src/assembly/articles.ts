@@ -46,7 +46,7 @@ export interface ArticleSection {
     /** What there is to choose from. */
     ways?: ArticleWay[];
     points?: string[];
-    rules?: ArticleRule[];
+    alerts?: ArticleAlert[];
     examples?: ArticleExample[];
 }
 
@@ -54,9 +54,12 @@ export const VERDICTS = ["do", "dont", "maybe"] as const;
 
 export type Verdict = (typeof VERDICTS)[number];
 
-/** A point, in an alert that says "Don't" or "Maybe", so its text doesn't. What can be seen is a pair of examples. */
-export interface ArticleRule {
-    verdict: Verdict;
+export const ALERT_SEVERITIES = ["info", "warning", "error"] as const;
+
+/** What few would guess, and that costs them something. Its title says what, and any other point is one of `points`. */
+export interface ArticleAlert {
+    severity: (typeof ALERT_SEVERITIES)[number];
+    title: string;
     text: string;
 }
 
