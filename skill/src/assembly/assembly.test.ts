@@ -580,6 +580,66 @@ describe("checking what fits", () => {
         expect(fits(holding(1.125))).toEqual([]);
         expect(fits(holding(1.1))).toEqual(["bearing-fit Bearing Plate"]);
         expect(fits(holding(1.15))).toEqual(["bearing-fit Bearing Plate"]);
+
+        const row = Array.from({ length: 6 }, (_, i) => [2 + 2 * i, 1]);
+        const many = {
+            Plate: plate({
+                outline: [
+                    [0, 0],
+                    [14, 0],
+                    [14, 2],
+                    [0, 2]
+                ],
+                holes: { b: { at: row, diameter: 1.1 } },
+                fixedTo: ["Plate"]
+            }),
+            Bearings: { partNumber: "WCP-0783", on: "Plate.b" }
+        };
+        const said = allOf(load(many)).filter(
+            ({ check }) => check === "bearing-fit"
+        );
+        expect(said).toMatchObject([
+            {
+                message: "6 bearings are too big for their holes.",
+                fix: "Make each hole 1.125 in. They're 1.1 in."
+            }
+        ]);
+    });
+
+    it("takes a shaft in a bearing, and what's round on it, as held", () => {
+        const disc = (radius: number, thickness: number, at: number[]) =>
+            plate({
+                at,
+                thickness,
+                corner: 0.001,
+                outline: Array.from({ length: 32 }, (_, i) => [
+                    radius * Math.cos((i * Math.PI) / 16),
+                    radius * Math.sin((i * Math.PI) / 16)
+                ]),
+                holes: {}
+            });
+        const loose = (x: number, others: object) =>
+            found({
+                Plate: plate({
+                    holes: { b: { at: [2, 1], diameter: 1.125 } },
+                    fixedTo: ["Plate"]
+                }),
+                Bearing: { partNumber: "WCP-0783", on: "Plate.b" },
+                Shaft: disc(0.25, 4, [x, 1, -1]),
+                ...others
+            }).filter((each) => each.startsWith("loose-part"));
+        expect(loose(2, {})).toEqual([]);
+        expect(loose(3, {})).toContain("loose-part Shaft");
+        const washer = (x: number, bore: number) => ({
+            Washer: {
+                ...disc(0.5, 0.25, [x, 1, 2]),
+                holes: { bore: { at: [0, 0], diameter: bore } }
+            }
+        });
+        expect(loose(2, washer(2, 0.505))).toEqual([]);
+        // Not touching it, or only beside it
+        expect(loose(2, washer(2, 0.8))).toEqual(["loose-part Washer"]);
+        expect(loose(2, washer(3.5, 0.505))).toEqual(["loose-part Washer"]);
     });
 
     it("lets a hex bearing's race turn to meet its shaft, but not grow", () => {
@@ -671,6 +731,8 @@ describe("checking what fits", () => {
         expect(found(pair(2.503))).toEqual([]);
         expect(found(pair(2.45))).toEqual(["gear-spacing A B"]);
         expect(found(pair(2.55))).toEqual(["gear-spacing A B"]);
+        // Only near each other, not meant to mesh
+        expect(found(pair(2.75)).join()).not.toContain("gear-spacing");
 
         const slanted = (helix?: number, x = 0) => ({
             shape: "gear",

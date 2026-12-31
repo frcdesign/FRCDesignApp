@@ -1058,6 +1058,7 @@ function checkBearings(
     settled: Pairs,
     findings: Finding[]
 ): void {
+    const fits: Finding[] = [];
     for (const bearing of worlds) {
         if (!isBearing(bearing.part)) continue;
         const { origin, z } = axisOf(bearing);
@@ -1090,14 +1091,14 @@ function checkBearings(
                 };
                 if (room < -BEARING_TIGHT) {
                     settled.add(bearing, world);
-                    findings.push({
+                    fits.push({
                         ...finding,
                         severity: "error",
                         message: `${labelOf(id)} is too big for ${holeIn}.`,
                         fix
                     });
                 } else if (room > BEARING_LOOSE) {
-                    findings.push({
+                    fits.push({
                         ...finding,
                         severity: "warning",
                         message: `${labelOf(id)} is loose in ${holeIn}.`,
@@ -1107,7 +1108,28 @@ function checkBearings(
             }
         }
     }
+    const byFit = Map.groupBy(fits, ({ severity, fix }) => severity + fix);
+    for (const same of byFit.values()) {
+        if (same.length < MANY_ALIKE) {
+            findings.push(...same);
+            continue;
+        }
+        const [first] = same;
+        const ids = [...new Set(same.map(({ parts: [id] }) => id))];
+        const isTight = first.severity === "error";
+        findings.push({
+            ...first,
+            parts: ids,
+            message: `${ids.length} bearings are ${isTight ? "too big for" : "loose in"} their holes.`,
+            fix: first
+                .fix!.replace("the hole", "each hole")
+                .replace("It's", "They're")
+        });
+    }
 }
+
+/** This many of one bearing in one size of hole is one thing to change. */
+const MANY_ALIKE = 5;
 
 /** What's wrong with a part wherever it is. */
 function checkParts(
