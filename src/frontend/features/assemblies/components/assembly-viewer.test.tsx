@@ -65,7 +65,8 @@ function show(
             "limits" | "poses" | "motion" | "startingPose" | "parts"
         >
     >,
-    team?: Pick<Report, "off" | "guides">
+    team?: Pick<Report, "off" | "guides">,
+    isChecked?: boolean
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
     const placed = { start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] };
@@ -135,6 +136,7 @@ function show(
             onOpen={onOpen}
             renderMethods={(topic) => <p>Methods on {topic}</p>}
             comments={comments}
+            isChecked={isChecked}
         />
     );
     return onOpen;
@@ -1292,6 +1294,13 @@ it("turns with one finger after another's lifting was never reported", () => {
     forgetFingers(controls);
     press(3);
     expect(stateOf()).toBe(turning);
+});
+
+it("has no tabs where there are only instances, whichever was open before", () => {
+    sessionStorage.setItem("assembly-viewer-tab", JSON.stringify("comments"));
+    show([], undefined, undefined, undefined, false);
+    expect(screen.queryByText("Instances")).toBeNull();
+    expect(row("Arm")).toBeDefined();
 });
 
 describe("the rigging view", () => {

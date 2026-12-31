@@ -295,6 +295,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             isMeasuring,
             isTagging,
             tints: rigging?.tints,
+            centeredOn: rigging?.middle,
             playing
         }),
         [
@@ -650,6 +651,9 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
             />
         );
 
+    const hasTabs = isChecked || comments !== undefined;
+    // The one kept can be from another robot, which has more
+    const hasKept = tab === "comments" ? comments !== undefined : isChecked;
     const mass = formatMass(grams, units);
     const come = packs?.filter((pack) => pack !== undefined).length ?? 0;
     return (
@@ -694,7 +698,7 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                         </Box>
                     )}
                     <Tabs
-                        value={tab}
+                        value={hasKept ? tab : "instances"}
                         onChange={setTab}
                         className={styles.tabs}
                         classNames={{
@@ -702,46 +706,69 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                             tabSection: styles.tabSection
                         }}
                     >
-                        <Tabs.List grow>
-                            <Tabs.Tab value="instances">
-                                {m.assemblyViewerInstances()}
-                            </Tabs.Tab>
-                            {isChecked && (
-                                <>
-                                    <Tabs.Tab
-                                        value="problems"
-                                        rightSection={
-                                            isChecking ? (
-                                                <Loader size="xs" />
-                                            ) : (
-                                                findings.length > 0 && (
+                        {hasTabs && (
+                            <Tabs.List grow>
+                                <Tabs.Tab value="instances">
+                                    {m.assemblyViewerInstances()}
+                                </Tabs.Tab>
+                                {isChecked && (
+                                    <>
+                                        <Tabs.Tab
+                                            value="problems"
+                                            rightSection={
+                                                isChecking ? (
+                                                    <Loader size="xs" />
+                                                ) : (
+                                                    findings.length > 0 && (
+                                                        <Badge
+                                                            size={
+                                                                isPhone
+                                                                    ? "xs"
+                                                                    : undefined
+                                                            }
+                                                            color={
+                                                                STATUS_COLOR[
+                                                                    // The worst is first
+                                                                    findingStatus(
+                                                                        findings[0]
+                                                                    )
+                                                                ]
+                                                            }
+                                                        >
+                                                            {findings.length}
+                                                        </Badge>
+                                                    )
+                                                )
+                                            }
+                                        >
+                                            {m.assemblyViewerProblems()}
+                                        </Tabs.Tab>
+                                        <Tabs.Tab
+                                            value="guidance"
+                                            rightSection={
+                                                guidance.length > 0 && (
                                                     <Badge
+                                                        color={StatusColor.INFO}
                                                         size={
                                                             isPhone
                                                                 ? "xs"
                                                                 : undefined
                                                         }
-                                                        color={
-                                                            STATUS_COLOR[
-                                                                // The worst is first
-                                                                findingStatus(
-                                                                    findings[0]
-                                                                )
-                                                            ]
-                                                        }
                                                     >
-                                                        {findings.length}
+                                                        {guidance.length}
                                                     </Badge>
                                                 )
-                                            )
-                                        }
-                                    >
-                                        {m.assemblyViewerProblems()}
-                                    </Tabs.Tab>
+                                            }
+                                        >
+                                            {m.assemblyViewerGuidance()}
+                                        </Tabs.Tab>
+                                    </>
+                                )}
+                                {comments && (
                                     <Tabs.Tab
-                                        value="guidance"
+                                        value="comments"
                                         rightSection={
-                                            guidance.length > 0 && (
+                                            openOf(comments).length > 0 && (
                                                 <Badge
                                                     color={StatusColor.INFO}
                                                     size={
@@ -750,35 +777,16 @@ export function AssemblyViewer(props: AssemblyViewerProps): ReactNode {
                                                             : undefined
                                                     }
                                                 >
-                                                    {guidance.length}
+                                                    {openOf(comments).length}
                                                 </Badge>
                                             )
                                         }
                                     >
-                                        {m.assemblyViewerGuidance()}
+                                        {m.assemblyViewerComments()}
                                     </Tabs.Tab>
-                                </>
-                            )}
-                            {comments && (
-                                <Tabs.Tab
-                                    value="comments"
-                                    rightSection={
-                                        openOf(comments).length > 0 && (
-                                            <Badge
-                                                color={StatusColor.INFO}
-                                                size={
-                                                    isPhone ? "xs" : undefined
-                                                }
-                                            >
-                                                {openOf(comments).length}
-                                            </Badge>
-                                        )
-                                    }
-                                >
-                                    {m.assemblyViewerComments()}
-                                </Tabs.Tab>
-                            )}
-                        </Tabs.List>
+                                )}
+                            </Tabs.List>
+                        )}
                         <Tabs.Panel value="instances" className={styles.list}>
                             <InstanceList
                                 instances={instances}

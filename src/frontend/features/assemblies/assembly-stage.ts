@@ -147,6 +147,8 @@ export interface Shown {
     tints?: ReadonlyMap<string, Tint>;
     /** What it goes through over and over, in place of staying in its pose. */
     playing?: Playing;
+    /** What the drawing is centered on, and so turns around, wherever all of it is fitted. The middle of what's fitted, without. */
+    centeredOn?: ReadonlySet<string>;
 }
 
 export interface Playing {
@@ -779,7 +781,9 @@ export class AssemblyStage {
     /** Fits what's shown, or some of it, to the canvas, turning to a view if it's given one. */
     fit(isAnimated = true, { only, from, covered = 0 }: Fit = {}): void {
         const around = new Box3();
+        const center = new Box3();
         const { mechanism, shown } = this;
+        const centeredOn = shown?.centeredOn ?? new Set<string>();
         // Where it's going, when it's on its way to another pose, or everywhere it plays through
         const positions = shown?.playing?.stops.map(
             (amounts) => mechanism.moveTo(amounts).position
@@ -792,19 +796,29 @@ export class AssemblyStage {
                 for (const [i, place] of places.entries()) {
                     for (const { geometry } of bodies[i].children as Mesh[]) {
                         geometry.computeBoundingBox();
-                        around.union(
-                            geometry.boundingBox!.clone().applyMatrix4(place)
-                        );
+                        const box = geometry
+                            .boundingBox!.clone()
+                            .applyMatrix4(place);
+                        around.union(box);
+                        if (centeredOn.has(part.id)) center.union(box);
                     }
                 }
             }
         }
         if (around.isEmpty()) return;
         if (!only) around.union(this.guides.bounds());
-        const target = around.getCenter(new Vector3());
+        const isWhole = !only || [...centeredOn].every((id) => only.has(id));
+        const target = (
+            isWhole && !center.isEmpty() ? center : around
+        ).getCenter(new Vector3());
         const direction = from ? new Vector3(...from) : this.direction();
         const { right, up } = axesOf(direction);
-        const size = around.getSize(new Vector3());
+        // As far each way as the side that goes furthest
+        const size = around.max
+            .clone()
+            .sub(target)
+            .max(target.clone().sub(around.min))
+            .multiplyScalar(2);
         const reach = (axis: Vector3) =>
             Math.abs(axis.x) * size.x +
             Math.abs(axis.y) * size.y +

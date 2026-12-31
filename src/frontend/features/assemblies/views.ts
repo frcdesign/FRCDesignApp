@@ -58,6 +58,8 @@ export interface RiggingView {
     cords: Cord[];
     /** The cords, their wheels, and what those are on. */
     shown: ReadonlySet<string>;
+    /** The cords and their wheels alone. */
+    middle: ReadonlySet<string>;
     tints: ReadonlyMap<string, Tint>;
 }
 
@@ -154,7 +156,12 @@ export function riggingOf(
     }
     for (const { id, color } of cords)
         tints.set(id, { color, isFaint: false, isTraced: true });
-    return { cords, shown: new Set(tints.keys()), tints };
+    return {
+        cords,
+        shown: new Set(tints.keys()),
+        middle: new Set([...wheels, ...cords.map(({ id }) => id)]),
+        tints
+    };
 }
 
 /** What moves the cords' wheels apart the most from a position, to the ends of how far it goes. */
