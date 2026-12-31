@@ -31,6 +31,7 @@ import {
 } from "../drawing";
 import { outlineAround } from "../guides";
 import { type Handle, Handles } from "../handles";
+import { passGestures } from "../pin-gestures";
 import { forgetFingers } from "../lost-fingers";
 import {
     distancesBetween,
@@ -1628,6 +1629,33 @@ it("opens a row's menu when a finger holds it, but not for a pinch", async () =>
     expect(isPicked("Drivetrain")).toBe(true);
 });
 
+it("pinches from a pin, which a tap still opens", () => {
+    const box = document.createElement("div");
+    const canvas = document.createElement("canvas");
+    const pin = document.createElement("button");
+    box.appendChild(canvas);
+    box.appendChild(pin);
+    const ids: number[] = [];
+    canvas.addEventListener("pointerdown", ({ pointerId }) =>
+        ids.push(pointerId)
+    );
+    const stop = passGestures(box, canvas);
+    const press = (target: Element, pointerId: number) =>
+        fireEvent.pointerDown(target, {
+            pointerType: "touch",
+            pointerId,
+            isPrimary: pointerId === 1
+        });
+    press(pin, 1);
+    fireEvent.pointerUp(pin, { pointerId: 1 });
+    expect(ids).toEqual([]);
+
+    press(pin, 1);
+    press(canvas, 2);
+    expect(ids).toEqual([2, 1]);
+    stop();
+});
+
 it("turns with one finger after another's lifting was never reported", () => {
     const canvas = document.createElement("canvas");
     canvas.setPointerCapture = vi.fn();
@@ -1642,6 +1670,49 @@ it("turns with one finger after another's lifting was never reported", () => {
     forgetFingers(controls);
     press(3);
     expect(stateOf()).toBe(turning);
+});
+
+it("puts one list at a time over the drawing on a phone, and goes back to it for what's picked", () => {
+    holdPhone();
+    const onPlace = vi.fn();
+    renderWithProviders(
+        <AssemblyViewer
+            scene={
+                {
+                    name: "Robot",
+                    units: "in",
+                    poses: ["start"],
+                    models: [{ name: "Part" }],
+                    parts: [
+                        {
+                            id: "Arm",
+                            entry: "Arm",
+                            category: "cots",
+                            model: 0,
+                            placed: {
+                                start: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+                            }
+                        }
+                    ],
+                    assemblies: [],
+                    folders: []
+                } as unknown as AssemblyScene
+            }
+            file="robot.assembly.json"
+            documents={[]}
+            onOpen={vi.fn()}
+            onPlace={onPlace}
+        />
+    );
+    expect(screen.queryByRole("heading", { name: "Instances" })).toBeNull();
+    fireEvent.click(rail("Instances"));
+    expect(onPlace).toHaveBeenLastCalledWith({ list: "instances" });
+    expect(screen.getByRole("heading", { name: "Instances" })).toBeDefined();
+
+    fireEvent.click(row("Arm"));
+    expect(onPlace).toHaveBeenLastCalledWith({});
+    expect(screen.queryByRole("heading", { name: "Instances" })).toBeNull();
+    expect(isPicked("Arm")).toBe(true);
 });
 
 it("has no comments or problems where there can't be, whichever was open before", () => {
@@ -1821,6 +1892,29 @@ describe("a view of some of it", () => {
         expect(rigging.playing).toBeUndefined();
     });
 
+    it("hides comments' marks", () => {
+        const comment = {
+            id: "one",
+            file: "robot.assembly.json",
+            status: "open",
+            type: "change",
+            parts: ["Plate"],
+            hasPicture: false,
+            messages: [{ by: "team", at: "2026-01-01T00:00:00Z", text: "" }]
+        } as PlacedComment;
+        const store = {
+            comments: [comment],
+            add: vi.fn(),
+            reply: vi.fn(),
+            pictureUrl: () => "",
+            canPropose: true
+        };
+        show([], store, rigged);
+        expect(screen.getByRole("button", { name: "1" })).toBeDefined();
+        openView("Mechanisms");
+        expect(screen.queryByRole("button", { name: "1" })).toBeNull();
+    });
+
     it("shows only the mechanism, with what stays still faint", () => {
         const [plate, , pulley] = rigged.parts;
         const scene = {
@@ -1886,7 +1980,7 @@ describe("a view of some of it", () => {
                 file="robot.assembly.json"
                 documents={[]}
                 onOpen={vi.fn()}
-                startingView="rigging"
+                place={{ view: "rigging" }}
             />
         );
         expect(screen.getByText("Pivot")).toBeDefined();

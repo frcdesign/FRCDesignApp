@@ -46,6 +46,7 @@ export interface CanvasHandle {
         from?: CommentView["direction"],
         covered?: number
     ) => void;
+    zoomBy: (times: number) => void;
     view: () => CommentView | undefined;
     /** `covered` is how many pixels at the bottom are under something. */
     lookFrom: (view: CommentView, covered?: number) => void;
@@ -215,6 +216,7 @@ export function AssemblyCanvas(props: AssemblyCanvasProps): ReactNode {
     useImperativeHandle(ref, () => ({
         fit: (only, from, covered) =>
             stageRef.current?.fit(true, { only, from, covered }),
+        zoomBy: (times) => stageRef.current?.zoomBy(times),
         view: () => stageRef.current?.view(),
         lookFrom: (view, covered) => stageRef.current?.lookFrom(view, covered),
         capture: () =>

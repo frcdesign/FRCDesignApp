@@ -1,14 +1,24 @@
 import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import { m } from "../../paraglide/messages";
 
-/** What the sidebar lists. */
-export type Section =
-    | "instances"
-    | "views"
-    | "plates"
-    | "problems"
-    | "guidance"
-    | "comments";
+/** What the sidebar lists. Named in urls, so one is never renamed. */
+export const SECTIONS = [
+    "instances",
+    "views",
+    "plates",
+    "problems",
+    "guidance",
+    "comments"
+] as const;
+
+export type Section = (typeof SECTIONS)[number];
+
+/** Where in the viewer someone is. */
+export interface Place {
+    view?: ViewId;
+    /** The list over the drawing, on a phone. Plate review's is its view. */
+    list?: Section;
+}
 
 /** Where a view is listed. */
 export function sectionOf(view: ViewId | undefined): Section {
