@@ -9,7 +9,7 @@ import {
     Stack,
     Text
 } from "@mantine/core";
-import { ChatCircleIcon } from "@phosphor-icons/react";
+import { ChatCircleIcon, TrashIcon } from "@phosphor-icons/react";
 import { type ReactNode, type RefObject, useEffect, useState } from "react";
 import type { Article } from "../../../../../skill/src/assembly/articles.ts";
 import {
@@ -18,7 +18,7 @@ import {
     type PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
 import { MAX_QUOTE_LENGTH } from "../../../../../skill/src/assembly/comment-schema.ts";
-import { useHasRoom } from "../../../lib/layout";
+import { useHasRoom, useIsTouchscreen } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -193,13 +193,15 @@ interface SelectionButtonProps {
     /** What holds the article. Each section in it has its id. */
     articleRef: RefObject<HTMLElement | null>;
     onComment: (draft: ArticleQuote) => void;
+    onDelete: (draft: ArticleQuote) => void;
 }
 
-/** Offers to comment on what's selected, over it. */
+/** Offers to comment on what's selected, or to ask for it to be deleted. */
 export function SelectionButton(props: SelectionButtonProps): ReactNode {
-    const { articleRef, onComment } = props;
+    const { articleRef, onComment, onDelete } = props;
+    const isTouchscreen = useIsTouchscreen();
     const [found, setFound] = useState<
-        ArticleQuote & { left: number; top: number }
+        ArticleQuote & { left: number; top: number; isWhole: boolean }
     >();
     useEffect(() => {
         const look = () => {
@@ -222,6 +224,7 @@ export function SelectionButton(props: SelectionButtonProps): ReactNode {
             setFound({
                 section: section.id,
                 quote: quote.slice(0, MAX_QUOTE_LENGTH),
+                isWhole: quote.length <= MAX_QUOTE_LENGTH,
                 left: left + width / 2,
                 top: Math.max(top, 64)
             });
@@ -235,23 +238,47 @@ export function SelectionButton(props: SelectionButtonProps): ReactNode {
         };
     }, [articleRef]);
     if (!found) return null;
-    const { left, top, ...draft } = found;
+    const { left, top, isWhole, ...draft } = found;
+    const size = isTouchscreen ? "sm" : "compact-sm";
     return (
         <Portal>
-            <Button
-                size="compact-sm"
-                leftSection={<ChatCircleIcon />}
-                className={styles.commentButton}
-                style={{ left, top }}
+            <Paper
+                withBorder
+                shadow="md"
+                p={4}
+                // A phone's own menu is over what's selected
+                className={isTouchscreen ? styles.bar : styles.over}
+                style={isTouchscreen ? undefined : { left, top }}
                 // Pressing it would let go of what's selected
                 onMouseDown={(event) => event.preventDefault()}
-                onClick={() => {
-                    onComment(draft);
-                    document.getSelection()?.removeAllRanges();
-                }}
             >
-                {m.assemblyViewerComment()}
-            </Button>
+                <Group gap={4} wrap="nowrap">
+                    <Button
+                        size={size}
+                        leftSection={<ChatCircleIcon />}
+                        onClick={() => {
+                            onComment(draft);
+                            document.getSelection()?.removeAllRanges();
+                        }}
+                    >
+                        {m.assemblyViewerComment()}
+                    </Button>
+                    {isWhole && (
+                        <Button
+                            size={size}
+                            variant="subtle"
+                            color={StatusColor.ERROR}
+                            leftSection={<TrashIcon />}
+                            onClick={() => {
+                                onDelete(draft);
+                                document.getSelection()?.removeAllRanges();
+                            }}
+                        >
+                            {m.asterArticleRemove()}
+                        </Button>
+                    )}
+                </Group>
+            </Paper>
         </Portal>
     );
 }

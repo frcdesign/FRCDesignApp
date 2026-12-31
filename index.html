@@ -3,7 +3,11 @@
     <head>
         <meta charset="UTF-8" />
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Without a minimum, a phone zooms out for a dropdown before it is placed, which moves it again, and it never shows. -->
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, minimum-scale=1.0"
+        />
         <title>FRCDesignApp</title>
     </head>
     <body>

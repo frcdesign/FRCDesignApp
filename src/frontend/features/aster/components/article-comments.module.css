@@ -7,7 +7,15 @@
     overflow-y: auto;
 }
 
-.commentButton {
+.bar {
+    position: fixed;
+    z-index: var(--mantine-z-index-popover);
+    bottom: calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.over {
     position: fixed;
     z-index: var(--mantine-z-index-popover);
     transform: translate(-50%, calc(-100% - 0.5rem));

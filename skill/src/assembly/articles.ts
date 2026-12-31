@@ -63,6 +63,12 @@ export interface ArticleExample {
         parts?: string[];
         view?: ViewId;
     };
+    /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't. */
+    around?: string[];
+    /** What its parts are for, such as a battery, which can be hidden to see them alone. */
+    held?: { name: string; parts: string[] };
+    /** The one movement it plays, by its id, or `all`. It holds still without, as most should. */
+    moves?: string;
     links?: ArticleLink[];
 }
 
