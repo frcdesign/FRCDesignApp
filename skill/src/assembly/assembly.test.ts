@@ -8853,7 +8853,13 @@ describe("a STEP file of a whole assembly", () => {
                         thickness: 0.5,
                         bore: { profile: "hex", across: 0.5 },
                         at: [0, 5, 0]
-                    }
+                    },
+                    ...Object.fromEntries(
+                        [1, 2, 3, 4].map((n) => [
+                            `Block ${n}`,
+                            { shape: "box", size: [1, 1, n], at: [n * 2, 9, 0] }
+                        ])
+                    )
                 },
                 {
                     runs: {
@@ -8865,16 +8871,34 @@ describe("a STEP file of a whole assembly", () => {
                 }
             )
         );
+        // Numbered as the team's own, so that nothing in the library is tried for them
+        const names = [
+            "23t HTD Pulley",
+            "37t HTD Pulley",
+            "40t Gear",
+            "Drive Belt",
+            ...[1, 2, 3, 4].map((n) => `Block ${n}`)
+        ];
+        writeFileSync(
+            file,
+            names.reduce(
+                (text, name, i) =>
+                    text.replaceAll(`'${name}'`, `'25-01-0${i + 1} ${name}'`),
+                readFileSync(file, "utf-8")
+            )
+        );
         const { file: path } = imported(file, "belted");
         const read = () =>
             JSON.parse(readFileSync(path, "utf-8")) as {
                 parts: Record<string, object>;
                 folders?: object;
             };
-        const belt = Object.keys(read().parts).find((name) =>
-            /belt/i.test(name)
-        )!;
-        expect(read().parts["40t Gear"]).toMatchObject({
+        const [small, large, gear, belt] = names.map((_, i) =>
+            Object.keys(read().parts).find((name) =>
+                name.startsWith(`25 01 0${i + 1}`)
+            )
+        ) as string[];
+        expect(read().parts[gear]).toMatchObject({
             acts: { as: "gear", axis: "axis", teeth: 40, pitch: 20 }
         });
         // Something else that names it would be left without it
@@ -8884,9 +8908,7 @@ describe("a STEP file of a whole assembly", () => {
             JSON.stringify({ ...rest, parts, folders: { Drive: [belt] } })
         );
         const report = swaps(loader, library, path, { isApplied: true });
-        expect(report.runs).toEqual([
-            { part: belt, around: ["23t HTD Pulley", "37t HTD Pulley"] }
-        ]);
+        expect(report.runs).toEqual([{ part: belt, around: [small, large] }]);
         expect(read().parts).not.toHaveProperty([belt]);
         expect(read().folders).toEqual({ Drive: [belt] });
         const { runs } = loader.load(path);
