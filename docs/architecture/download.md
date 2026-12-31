@@ -24,6 +24,9 @@ which anyone may download.
   to be an admin of the main library, asked again each time, and to have turned
   that on when they connected it. It ends when they sign out of that
   session, disconnect the agent, or connect it again without it.
+- Besides library parts, such an agent exports any assembly from its link, but
+  only of a document that opens with no sign-in. The check is made with no
+  credentials, so it never reaches the admin's private documents.
 - A generated part's stored file comes from the release its manifest names, in
   the version the library loaded. It is served to anyone, signed in or not.
 - The export is of the version-pinned tab, at every value of the selection that

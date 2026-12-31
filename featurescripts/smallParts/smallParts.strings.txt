@@ -17,6 +17,7 @@ Dialog
         | Nano
         | Horn
         | Double arm
+        | 1/2 in rounded hex shaft
         | 5 mm hex adapter (aluminum)
         | 5 mm hex adapter (acetal)
         | 15t gear (0.75 module)
@@ -24,8 +25,31 @@ Dialog
         | Pawl
         | Left
         | Right
+        | #25 chain idler (12t)
         | Continuous belt tensioner
+        | Open loop tensioner (9 mm belt)
+        | Open loop tensioner (18 mm belt)
+        | Belt clamping block (9 mm belt)
+        | Belt clamping block (18 mm belt)
+        | Smooth
+        | 14t HTD 5 mm
+        | 1.625 in
+        | 2 in
         | Tube roller insert (hex end)
         | Bumper mounting stud
         | Bumper mounting nut
         | Zip tie
+        | Snap latch
+        | Screwed on
+        | #10 heat set inserts
+        | 1/4 in heat set inserts
+        | Zip tied on
+        | 50 mm stroke, 35:1
+        | 100 mm stroke, 35:1
+        | 140 mm stroke, 35:1
+        | 50 mm stroke, 63:1
+        | 100 mm stroke, 63:1
+        | 140 mm stroke, 63:1
+        | 50 mm stroke, 150:1
+        | 100 mm stroke, 150:1
+        | 140 mm stroke, 150:1
