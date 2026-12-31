@@ -1,9 +1,9 @@
 {
-    "loose-part": 296,
+    "loose-part": 273,
     "overlap": 160,
-    "bearing-fit": 11,
     "bearing-retention": 10,
     "tool-access": 8,
+    "bearing-fit": 7,
     "discontinued": 6,
     "wire-room": 3,
     "screw-hold": 2,
