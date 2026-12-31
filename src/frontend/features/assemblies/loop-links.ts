@@ -30,17 +30,17 @@ const ROLLER = 0.265;
 const PIN = 0.18;
 const PLATE = 0.125;
 const BETWEEN_PLATES = 0.5;
-/** How far a belt's cords are above the bottom of its teeth's gaps, as a share of its pitch. */
-const CORD_DEPTH = 0.115;
+/** How far a belt's teeth stick out, as a share of its pitch, as HTD, GT2 and RT25 all nearly do. */
+const TOOTH_DEPTH = 0.38;
 /** How wide a belt's tooth is at its root and its tip, as a share of its pitch. */
 const TOOTH_ROOT = 0.62;
-const TOOTH_TIP = 0.4;
+const TOOTH_TIP = 0.48;
 /** How far apart the points around a belt's bends are, in radians. */
 const BEND = Math.PI / 32;
 
 const INNER_LINK = 0xa3a8b0;
 const OUTER_LINK = 0x7b818a;
-const RUBBER = 0x212124;
+const RUBBER = 0x2b2b2f;
 
 /** One shape that's drawn at each of some of a loop's links. */
 interface Links {
@@ -163,10 +163,12 @@ export class LoopLinks {
     }
 
     private lay(): void {
-        const { wheels, path, past } = this;
+        const { wheels, path, past, isChain } = this;
         const { fits, pitch } = this.loop;
-        const first =
+        const fit =
             (fits && linksTo(wheels, path, fits.wheel, fits.angle)) ?? 0;
+        // A chain's pins are at the ends of its links, and a belt's teeth in the middle of theirs
+        const first = isChain ? fit : fit - 0.5;
         const matrix = new Matrix4();
         for (const { mesh, from, every } of this.links) {
             for (let i = 0; i < mesh.count; i++) {
@@ -206,10 +208,7 @@ export class LoopLinks {
     }
 
     private bandGeometry(): BufferGeometry {
-        const { loop, wheels, path, detail } = this;
-        const { inside, pitch } = loop;
-        const depth = detail === "low" ? inside : CORD_DEPTH * pitch;
-        return bandAround(loop, wheels, path, depth);
+        return bandAround(this.loop, this.wheels, this.path);
     }
 
     dispose(): void {
@@ -283,12 +282,15 @@ function plateShape(pitch: number, half: number, isWaisted: boolean): Shape {
 
 /** A belt's tooth in the middle of its link, pointing in toward its wheels, in meters. */
 function toothGeometry(
-    { pitch, inside, width }: SceneLoop,
+    { pitch, inside, width: whole }: SceneLoop,
     detail: Detail
 ): BufferGeometry {
-    const root = CORD_DEPTH * pitch;
+    // Into the band behind it, and a hair narrower, so that no two faces are in one place
+    const root = inside * 0.8;
+    const tip = inside + TOOTH_DEPTH * pitch;
+    const width = whole * 0.98;
     if (detail === "medium") {
-        const depth = inside - root;
+        const depth = tip - root;
         return inMeters(
             new BoxGeometry(
                 ((TOOTH_ROOT + TOOTH_TIP) / 2) * pitch,
@@ -306,17 +308,17 @@ function toothGeometry(
     shape.lineTo(middle + wide, root);
     shape.bezierCurveTo(
         middle + narrow,
-        root + (inside - root) * 0.3,
+        root + (tip - root) * 0.3,
         middle + narrow,
-        inside,
+        tip,
         middle,
-        inside
+        tip
     );
     shape.bezierCurveTo(
         middle - narrow,
-        inside,
+        tip,
         middle - narrow,
-        root + (inside - root) * 0.3,
+        root + (tip - root) * 0.3,
         middle - wide,
         root
     );
@@ -329,12 +331,11 @@ function toothGeometry(
     );
 }
 
-/** All of a loop from `depth` inside its pitch line out, which looks the same as it goes around, in meters. */
+/** All of a loop, which looks the same as it goes around, in meters. */
 function bandAround(
-    { outside, width }: SceneLoop,
+    { inside, outside, width }: SceneLoop,
     wheels: readonly LoopWheel[],
-    { stretches }: LoopPath,
-    depth: number
+    { stretches }: LoopPath
 ): BufferGeometry {
     const around = (past: number) =>
         stretches.flatMap(({ wheel, from, sweep }) => {
@@ -350,7 +351,7 @@ function bandAround(
             });
         });
     const shape = new Shape(around(outside));
-    shape.holes.push(new Path(around(-depth).reverse()));
+    shape.holes.push(new Path(around(-inside).reverse()));
     return inMeters(
         new ExtrudeGeometry(shape, {
             depth: width,

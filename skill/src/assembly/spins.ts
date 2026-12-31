@@ -246,7 +246,7 @@ export function spinsOf(
     /** An idler rolls along with what it presses on. */
     function turnIdler(
         run: RunPart,
-        { wheels, pitch, inside }: SceneLoop,
+        { wheels, pitch, inside, outside }: SceneLoop,
         { index, links }: NonNullable<SceneLoop["train"]>
     ): void {
         const idler = idlerOf(run);
@@ -257,7 +257,9 @@ export function spinsOf(
         const facing = wheel.isOutside ? -1 : 1;
         spins.set(idler.part, {
             train: index,
-            turns: (facing * links * pitch) / (wheel.radius - inside),
+            turns:
+                (facing * links * pitch) /
+                (wheel.radius - (wheel.isOutside ? outside : inside)),
             origin: pointFrom(own, axisOf(idler).origin),
             axis: pointFrom({ ...own, origin: [0, 0, 0] }, at.z)
         });
@@ -291,10 +293,11 @@ export function spinsOf(
         const near = path && nearestOn(loop.wheels, path, [x, y]);
         if (!near) return loop;
         const [, [across]] = boundsOnAxis(idler.part);
+        const isOutside = near.out > 0;
         loop.wheels.push({
             center: [x, y],
-            radius: across + loop.inside,
-            ...(near.out > 0 && { isOutside: true })
+            radius: across + (isOutside ? loop.outside : loop.inside),
+            ...(isOutside && { isOutside })
         });
         const slide = slides.get(idler.part);
         if (slide) {
