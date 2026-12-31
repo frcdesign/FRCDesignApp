@@ -505,10 +505,6 @@ export function strengthReport(
     };
 }
 
-/** What to use in place of a hex shaft: 1/16 in walls 1-1/8 in across are 9 times as stiff as 1/2 in hex. */
-export const HXL =
-    "HXL, a large hex tube that's about 9 times as hard to twist as 1/2 in hex";
-
 /** Gear teeth and shafts that their motors can break. */
 export function checkStrength(
     assembly: Assembly,
@@ -547,7 +543,7 @@ export function checkStrength(
                 severity: "consideration",
                 parts: [id],
                 message: `${labelOf(id)} could twist.`,
-                fix: `Consider ${HXL}, or a shorter way between what turns it and what it turns. One end turns up to ${Math.round(woundBy)}° past the other. ${assumes(undefined)}`,
+                fix: `One end turns up to ${Math.round(woundBy)}° past the other. ${assumes(undefined)}`,
                 inFile: "assembly drives gives the numbers"
             });
             continue;
@@ -560,7 +556,7 @@ export function checkStrength(
                 share < 1
                     ? `${labelOf(id)} is close to what it can take.`
                     : `${labelOf(id)} could ${twist > bend ? "twist" : "bend"}.`,
-            fix: `${share < 1 ? "Consider" : "Use"} ${HXL}, a stronger metal, bearings closer to its load, or more of the gearing after it. It's twisted by up to ${torqueText(twist, units)} and bent by ${torqueText(bend, units)}, ${percent(share)} of what bends it for good. ${assumes(assumed)}`,
+            fix: `It's twisted by up to ${torqueText(twist, units)} and bent by ${torqueText(bend, units)}, ${percent(share)} of what bends it for good. ${assumes(assumed)}`,
             inFile: "assembly drives gives the numbers"
         });
     }

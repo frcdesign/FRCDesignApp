@@ -13,7 +13,8 @@ import { Status } from "../lib/status";
 import { m } from "../paraglide/messages";
 import { FileError } from "./file-error";
 
-const PROVEN_URL = "https://app.frcdesign.org/aster/proven";
+const APP_URL = "https://app.frcdesign.org";
+const PROVEN_URL = `${APP_URL}/aster/proven`;
 
 type Shown = Extract<SceneUpdate, { file: string }>;
 
@@ -160,6 +161,7 @@ export function LocalViewer(): ReactNode {
                 onOpen={(next) =>
                     setHash(new URLSearchParams({ file: next }).toString())
                 }
+                appUrl={APP_URL}
                 renderMethods={(topic) => (
                     <AppLink
                         href={`${PROVEN_URL}?topic=${topic}`}

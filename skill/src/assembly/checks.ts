@@ -75,6 +75,7 @@ import {
     isNutStrip
 } from "./hardware.ts";
 import { checkOutside, checkStartingConfiguration } from "./outside.ts";
+import { articleFor } from "./articles.ts";
 import { guideFor } from "./guides.ts";
 import { isOurs, runScripts, scriptsFor } from "./scripts.ts";
 import { holesOf, outlineOf } from "./outline.ts";
@@ -517,10 +518,14 @@ function rounded(value: number): number {
 function tidy<Each extends Finding>(finding: Each): Each {
     const { atMm } = finding;
     const guide = guideOf(finding);
+    const article =
+        finding.article ??
+        (isOurs(finding.check) ? articleFor(finding.check) : undefined);
     return {
         ...finding,
         ...(atMm && { atMm: atMm.map(rounded) }),
-        ...(guide && { guide })
+        ...(guide && { guide }),
+        ...(article && { article })
     };
 }
 
