@@ -1,0 +1,243 @@
+{
+    "format": 1,
+    "name": "Truss 4 Ft",
+    "units": "in",
+    "parts": {
+        "Chord 1": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 48.0,
+            "color": "#c3c8cf",
+            "at": [0, 5, 5],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Chord 2": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 48.0,
+            "color": "#c3c8cf",
+            "at": [0, -5, 5],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Chord 3": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 48.0,
+            "color": "#c3c8cf",
+            "at": [0, -5, -5],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Chord 4": {
+            "shape": "cylinder",
+            "diameter": 2,
+            "length": 48.0,
+            "color": "#c3c8cf",
+            "at": [0, 5, -5],
+            "zAxis": [1.0, 0.0, 0.0],
+            "gamePiece": true
+        },
+        "Brace 1": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [2.0, 4.2, 5],
+            "zAxis": [0.794768, -0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 2": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [13.0, -4.2, 5],
+            "zAxis": [0.794768, 0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 3": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [24.0, 4.2, 5],
+            "zAxis": [0.794768, -0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 4": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [35.0, -4.2, 5],
+            "zAxis": [0.794768, 0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 5": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [2.0, -4.2, -5],
+            "zAxis": [0.794768, 0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 6": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [13.0, 4.2, -5],
+            "zAxis": [0.794768, -0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 7": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [24.0, -4.2, -5],
+            "zAxis": [0.794768, 0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 8": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [35.0, 4.2, -5],
+            "zAxis": [0.794768, -0.606914, 0.0],
+            "gamePiece": true
+        },
+        "Brace 9": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [2.0, 5, 4.2],
+            "zAxis": [0.794768, 0.0, -0.606914],
+            "gamePiece": true
+        },
+        "Brace 10": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [13.0, 5, -4.2],
+            "zAxis": [0.794768, 0.0, 0.606914],
+            "gamePiece": true
+        },
+        "Brace 11": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [24.0, 5, 4.2],
+            "zAxis": [0.794768, 0.0, -0.606914],
+            "gamePiece": true
+        },
+        "Brace 12": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [35.0, 5, -4.2],
+            "zAxis": [0.794768, 0.0, 0.606914],
+            "gamePiece": true
+        },
+        "Brace 13": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [2.0, -5, -4.2],
+            "zAxis": [0.794768, 0.0, 0.606914],
+            "gamePiece": true
+        },
+        "Brace 14": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [13.0, -5, 4.2],
+            "zAxis": [0.794768, 0.0, -0.606914],
+            "gamePiece": true
+        },
+        "Brace 15": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [24.0, -5, -4.2],
+            "zAxis": [0.794768, 0.0, 0.606914],
+            "gamePiece": true
+        },
+        "Brace 16": {
+            "shape": "cylinder",
+            "diameter": 1,
+            "length": 13.841,
+            "color": "#c3c8cf",
+            "at": [35.0, -5, 4.2],
+            "zAxis": [0.794768, 0.0, -0.606914],
+            "gamePiece": true
+        },
+        "End Plate 1": {
+            "shape": "box",
+            "size": [1.4, 1.6, 8],
+            "color": "#c3c8cf",
+            "at": [0.7, 5, -4],
+            "gamePiece": true
+        },
+        "End Plate 3": {
+            "shape": "box",
+            "size": [1.4, 8, 1.6],
+            "color": "#c3c8cf",
+            "at": [0.7, 0, 4.2],
+            "gamePiece": true
+        },
+        "End Plate 2": {
+            "shape": "box",
+            "size": [1.4, 1.6, 8],
+            "color": "#c3c8cf",
+            "at": [0.7, -5, -4],
+            "gamePiece": true
+        },
+        "End Plate 4": {
+            "shape": "box",
+            "size": [1.4, 8, 1.6],
+            "color": "#c3c8cf",
+            "at": [0.7, 0, -5.8],
+            "gamePiece": true
+        },
+        "End Plate 5": {
+            "shape": "box",
+            "size": [1.4, 1.6, 8],
+            "color": "#c3c8cf",
+            "at": [47.300000000000004, 5, -4],
+            "gamePiece": true
+        },
+        "End Plate 7": {
+            "shape": "box",
+            "size": [1.4, 8, 1.6],
+            "color": "#c3c8cf",
+            "at": [47.300000000000004, 0, 4.2],
+            "gamePiece": true
+        },
+        "End Plate 6": {
+            "shape": "box",
+            "size": [1.4, 1.6, 8],
+            "color": "#c3c8cf",
+            "at": [47.300000000000004, -5, -4],
+            "gamePiece": true
+        },
+        "End Plate 8": {
+            "shape": "box",
+            "size": [1.4, 8, 1.6],
+            "color": "#c3c8cf",
+            "at": [47.300000000000004, 0, -5.8],
+            "gamePiece": true
+        }
+    }
+}

@@ -1,0 +1,122 @@
+{
+    "format": 1,
+    "name": "Citrus 2022 On Hangar",
+    "units": "in",
+    "poses": {
+        "Under Mid Rung": {
+            "Floor Mark": 0.0,
+            "Height Mark": 0.0,
+            "Robot": 0,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -5.23,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -4.39,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Lifted Off Floor": {
+            "Floor Mark": 11.73,
+            "Height Mark": 18.25,
+            "Robot": -16.42,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -24.5,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -23.66,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Reaching High Rung": {
+            "Floor Mark": 14.08,
+            "Height Mark": 17.52,
+            "Robot": -32.08,
+            "Robot/Climber/Left Arm": 14.06,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -0.92,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "On High Rung": {
+            "Floor Mark": -13.21,
+            "Height Mark": 33.68,
+            "Robot": -10.49,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -24,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Trading Hooks": {
+            "Floor Mark": -11.43,
+            "Height Mark": 32.67,
+            "Robot": -21.83,
+            "Robot/Climber/Left Arm": 5.03,
+            "Robot/Climber/Left Arm/Tube": -24.05,
+            "Robot/Climber/Right Arm": 10,
+            "Robot/Climber/Right Arm/Tube": -24,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Reaching Traversal Rung": {
+            "Floor Mark": -9.92,
+            "Height Mark": 32.86,
+            "Robot": -32.08,
+            "Robot/Climber/Left Arm": 14.06,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -0.92,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "On Traversal Rung": {
+            "Floor Mark": -37.21,
+            "Height Mark": 49.03,
+            "Robot": -10.49,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -24,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        }
+    },
+    "parts": {
+        "Hangar": {
+            "assembly": "Hangar.assembly.json"
+        },
+        "Floor Mark": {
+            "shape": "cylinder",
+            "diameter": 4,
+            "length": 0.05,
+            "color": "#f2b71f",
+            "at": [11.337, 0, 0.37],
+            "moves": {
+                "type": "slide",
+                "axis": "x"
+            },
+            "gamePiece": true
+        },
+        "Height Mark": {
+            "shape": "cylinder",
+            "diameter": 0.5,
+            "length": 0.05,
+            "color": "#f2b71f",
+            "on": "Floor Mark",
+            "at": [0, 0, 0],
+            "moves": {
+                "type": "slide",
+                "axis": "z"
+            },
+            "gamePiece": true
+        },
+        "Robot": {
+            "assembly": "../../robots/citrus-2022/Citrus 2022.assembly.json",
+            "on": "Height Mark",
+            "moves": {
+                "type": "turn",
+                "axis": "y"
+            }
+        }
+    }
+}
