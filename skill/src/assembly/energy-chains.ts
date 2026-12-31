@@ -33,7 +33,7 @@ export interface LinkPart extends Part {
 
 export interface EnergyChainPlace {
     id: string;
-    /** With any round it goes back over last. */
+    /** With any rounds it goes back over last. */
     ends: readonly Held[];
     /** The connectors they're on. */
     from: string;
@@ -121,15 +121,13 @@ export function energyChainParts(
                 mm
             );
             const { from, to, over } = chain;
-            const ends = [from, to, ...(over ? [over] : [])].map(
-                (reference) => {
-                    const held = heldAt(id, folder, reference);
-                    if (held.length === 1) return held[0];
-                    throw new PartsError(
-                        `${id} is on ${reference}, which is ${held.length} places. Name one, like ${reference}#1`
-                    );
-                }
-            );
+            const ends = [from, to, ...[over ?? []].flat()].map((reference) => {
+                const held = heldAt(id, folder, reference);
+                if (held.length === 1) return held[0];
+                throw new PartsError(
+                    `${id} is on ${reference}, which is ${held.length} places. Name one, like ${reference}#1`
+                );
+            });
             const way = over ? -1 : 1;
             if (way * dot(ends[0].at.z, ends[1].at.z) < PARALLEL) {
                 throw new PartsError(
@@ -195,15 +193,16 @@ export function checkEnergyChains(
         const own = labelOf(id);
         const lanesIn = poses.map((pose) => {
             const position = positionIn(pose);
-            const [a, b, over] = ends.map((end) => framesOf(end, position)[0]);
+            const [a, b, over, last] = ends.map(
+                (end) => framesOf(end, position)[0]
+            );
             if (!over) {
                 const { ahead, apart } = lanesOf(a, b);
                 const needs = Math.abs(ahead);
                 return { pose, turned: dot(a.z, b.z), apart, needs };
             }
-            const { ahead, apart, round, radius } = lanesOver(a, b, over);
-            const needs =
-                Math.PI * radius + ahead - 2 * round + 2 * Math.max(round, 0);
+            const { apart, round, beyond } = lanesOver(a, b, over, last);
+            const needs = beyond - round + 2 * Math.max(round, 0);
             return { pose, turned: -dot(a.z, b.z), apart, needs };
         });
         const where = (pose: string) => (pose === "start" ? "" : ` in ${pose}`);

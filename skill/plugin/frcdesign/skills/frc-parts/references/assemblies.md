@@ -374,7 +374,9 @@ or its motors are strong enough, isn't checked.
 - `runs`: each chain or belt, by the sprockets or pulleys it's `around`. For a pulley in a `hub`, that's `Hub.name`. `tensioner` is the part that takes up its slack: a
   tensioner, an idler, or a slotted plate that one sprocket is on. Chain needs one, though
   a short one can do without if its sprockets are spaced for a whole, even number of links. A belt on the right spacing doesn't.
-  An inline tensioner is part of the chain, which is drawn to its two ends.
+  An inline tensioner is part of the chain, which is drawn to its two ends. For a tensioner or clamp block you made, give it a
+  connector on the pin at each end, its Z along the pins, and list the pair in `breaks`: `[["Block.front", "Block.rear"]]`. The
+  chain stops at each one and starts again at the other.
   The belt or chain is drawn, weighed and listed for you, as a part with the run's name. Its size and a belt's width come from
   its pulleys, or say `size` (`5mm HTD`, `3mm GT2`, `#25` and so on) and `width`. `teeth` is how many it's bought with: `check`
   says how far to move a pulley when that doesn't fit. An idler can be a `cylinder`. Add `buy` for its part number.
@@ -408,6 +410,7 @@ or its motors are strong enough, isn't checked.
   links. For one that isn't listed, leave out `partNumber` and give `pitch` from link to link, `bend` to the middle of its links,
   `size`, a link's width and height outside, `massKg` and `buy`, all from the vendor's page.
   One that lies flat and then goes back over a roller or round guide names a connector on its axis: `"over": "Base/Roller.axle"`.
+  A guide with two rounded corners names both centers, the upper one first: `"over": ["Base/Guide.top", "Base/Guide.bottom"]`.
   Its two ends then point opposite ways.
 - A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
   shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with

@@ -59,6 +59,8 @@ export class LoopLinks {
     private wheels: readonly LoopWheel[];
     /** Between which of its links an inline tensioner is, at the start. */
     private readonly gap: [number, number] | undefined;
+    /** That, and wherever else it stops and starts again. */
+    private readonly gaps: [number, number][];
     private slid = 0;
     private past = 0;
 
@@ -81,6 +83,18 @@ export class LoopLinks {
                 const mesh = new InstancedMesh(geometry, material, count / 2);
                 return { mesh, from, every: 2 };
             });
+        } else if (loop.joined ?? loop.breaks) {
+            // Its gaps move, which a band's can't
+            const material = new MeshStandardMaterial({
+                color: OUTER_LINK,
+                roughness: 0.8
+            });
+            const mesh = new InstancedMesh(
+                blockGeometry(loop),
+                material,
+                count
+            );
+            this.links = [{ mesh, from: 0, every: 1 }];
         } else {
             const material = new MeshStandardMaterial({
                 color: isChain ? OUTER_LINK : RUBBER,
@@ -99,12 +113,17 @@ export class LoopLinks {
             }
         }
         for (const { mesh } of this.links) this.object.add(mesh);
-        const { joined } = loop;
-        const ends = joined && [joined.from, joined.to].map(this.linksAt);
-        if (ends) {
-            const [from, to] = ends.sort((a, b) => a - b);
-            this.gap = to - from < count / 2 ? [from, to] : [to, from + count];
-        }
+        const gapOf = (
+            ends: Pick<NonNullable<SceneLoop["joined"]>, "from" | "to">
+        ): [number, number] => {
+            const [from, to] = [ends.from, ends.to]
+                .map(this.linksAt)
+                .sort((a, b) => a - b);
+            return to - from < count / 2 ? [from, to] : [to, from + count];
+        };
+        const { joined, breaks = [] } = loop;
+        this.gap = joined && gapOf(joined);
+        this.gaps = [...(this.gap ? [this.gap] : []), ...breaks.map(gapOf)];
         this.lay();
     }
 
@@ -114,8 +133,6 @@ export class LoopLinks {
         isChain: boolean,
         detail: Detail
     ): LoopLinks | undefined {
-        // One with a tensioner in it has a gap only its own shape shows
-        if (detail === "low" && loop.joined) return undefined;
         const path = loopPath(loop.wheels, loop.pitch, isChain);
         return path && new LoopLinks(loop, isChain, detail, path);
     }
@@ -201,10 +218,11 @@ export class LoopLinks {
     }
 
     private isInGap(link: number): boolean {
-        if (!this.gap) return false;
-        const [from, to] = this.gap;
         const { count } = this.path;
-        return (((link - from) % count) + count) % count < to - from;
+        return this.gaps.some(
+            ([from, to]) =>
+                (((link - from) % count) + count) % count < to - from
+        );
     }
 
     private bandGeometry(): BufferGeometry {
@@ -222,6 +240,22 @@ export class LoopLinks {
 }
 
 const inMeters = (geometry: BufferGeometry) => geometry.scale(1e-3, 1e-3, 1e-3);
+
+/** All of a link that a plain chain shows, from its pin at the origin along X, in meters. */
+function blockGeometry({
+    pitch,
+    inside,
+    outside,
+    width
+}: SceneLoop): BufferGeometry {
+    return inMeters(
+        new BoxGeometry(pitch, inside + outside, width).translate(
+            pitch / 2,
+            (inside - outside) / 2,
+            0
+        )
+    );
+}
 
 /** A chain's link from its pin at the origin to its next along X, in meters. */
 function linkGeometry(

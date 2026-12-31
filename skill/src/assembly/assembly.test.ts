@@ -6493,6 +6493,60 @@ describe("parts the operations make", () => {
         expect(about(chained(30, { tensioner: "Base" }))).toEqual(["overlap"]);
     });
 
+    it("ends a chain at each side of a team's own clamp, which slides with it", () => {
+        const sprocket = (z: number) => ({
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "TTB",
+                chain: "ANSI_25",
+                bore: "HEX_1_2",
+                teeth: "T22_ALUMINUM"
+            },
+            at: [0, 0, z],
+            zAxis: [1, 0, 0],
+            xAxis: [0, 1, 0],
+            fixedTo: ["Base"]
+        });
+        const pin = (z: number) => ({
+            at: [0, 0, z],
+            zAxis: [1, 0, 0],
+            xAxis: [0, 0, 1]
+        });
+        const clamped = (away: number, breaks?: string[][]) =>
+            load(
+                {
+                    Base: base,
+                    Low: sprocket(0),
+                    High: sprocket(36),
+                    Clamp: {
+                        shape: "box",
+                        size: [0.25, 0.25, 2.4],
+                        at: [0, away, 18],
+                        material: "aluminum",
+                        moves: { type: "slide", axis: "z" },
+                        connectors: { low: pin(-0.3), high: pin(2.7) }
+                    }
+                },
+                {
+                    runs: {
+                        Chain: {
+                            type: "chain",
+                            around: ["Low", "High"],
+                            ...(breaks && { breaks })
+                        }
+                    }
+                }
+            );
+        const overlaps = (assembly: Assembly) =>
+            allOf(assembly).filter(({ check }) => check === "overlap");
+        const ends = [["Clamp.low", "Clamp.high"]];
+        expect(overlaps(clamped(-0.8783, ends))).toEqual([]);
+        expect(overlaps(clamped(-0.8783))).toHaveLength(1);
+        expect(() => overlaps(clamped(-3, ends))).toThrow(
+            "Chain doesn't go past Clamp.low, where it breaks"
+        );
+    });
+
     it("pays a constant force spring's strip out to what its end is on", () => {
         const pulled = (end: number[], run: object = {}) =>
             load(
@@ -7799,6 +7853,53 @@ describe("moving", () => {
             expect(problems(rolled(40))).toMatchObject([
                 { message: "Chain is too short in Out." }
             ]);
+        });
+
+        it("goes around a guide's two corners, flat between them", () => {
+            const assembly = load(
+                {
+                    Tube: {
+                        ...box,
+                        connectors: {
+                            top: { at: [0, 0, 4], zAxis: [0, 1, 0] },
+                            high: { at: [0, -1, 4] },
+                            low: { at: [0, -2, 1] }
+                        }
+                    },
+                    Slide: {
+                        ...box,
+                        moves: { type: "slide", axis: "y" },
+                        connectors: {
+                            back: { at: [0, -1, 0], zAxis: [0, -1, 0] }
+                        }
+                    }
+                },
+                {
+                    energyChains: {
+                        Chain: {
+                            from: "Tube.top",
+                            to: "Slide.back",
+                            over: ["Tube.high", "Tube.low"],
+                            links: 72,
+                            pitch: 0.5,
+                            bend: 1,
+                            size: [1, 0.5]
+                        }
+                    }
+                }
+            );
+            expect(problems(assembly)).toEqual([]);
+            const pins = assembly
+                .placed("start")
+                .slice(2)
+                .map(({ origin, x }) =>
+                    origin.map((value, i) => value / 25.4 + x[i] * 0.25)
+                );
+            const flat = pins.filter(([, , z]) => z > 1.3 && z < 3.7);
+            expect(flat.length).toBeGreaterThan(3);
+            for (const [, y] of flat) expect(y).toBeCloseTo(-3, 1);
+            expect(Math.max(...pins.map(([, , z]) => z))).toBeCloseTo(6, 1);
+            expect(pins.at(-1)![2]).toBeCloseTo(0, 0);
         });
 
         it("is one part to buy and to look at", () => {
