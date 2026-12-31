@@ -120,7 +120,7 @@ function buildPlate(context is Context, id is Id)
     uniteSolids(context, id + "uniteBearing", solidsOf(id));
     buildPiece(context, id + "screws", SCREW_BLACK, [
                 concatenateArrays([
-                            mapArray(PLATE_SCREWS, center => turned(append(center, PAD_FACE), -Z_DIRECTION, [[0, -1], [4.3, -1], [4.3, 0.7], [3.1, 2.3], [2, 2.57], [0, 2.57]])),
+                            mapArray(PLATE_SCREWS, center => turned(append(center, PAD_FACE), Z_DIRECTION, [[0, -2.57], [2, -2.57], [3.1, -2.3], [4.3, -0.7], [4.3, 1], [0, 1]])),
                             mapArray(PLATE_STANDOFFS, center => cylinder(Z_DIRECTION, center, 4.7, PAD_FACE - 0.07, PAD_FACE + 1))
                         ]),
                 mapArray(PLATE_SCREWS, center => hexSocket(append(center, PAD_FACE), -Z_DIRECTION, 3.18, 2.57, 1.6))

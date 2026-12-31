@@ -198,6 +198,8 @@ export interface Assembly {
     /** What puts each of `parts` where it is, wherever the assembly has moved to. */
     places: Place[];
     positionIn: (pose: string) => Position;
+    /** With the game pieces it holds, where they're left out of this. */
+    whole?: Assembly;
     /** Where each of `assemblies` is in a pose. */
     placedAssemblies: (pose: string) => Frame[];
 }
@@ -210,6 +212,7 @@ export function withoutPieces(assembly: Assembly): Assembly {
     const kept = <T>(list: readonly T[]) => list.filter((_, i) => isKept[i]);
     return {
         ...assembly,
+        whole: assembly,
         parts: kept(parts),
         places: kept(places),
         placed: (pose) => kept(placed(pose)),
