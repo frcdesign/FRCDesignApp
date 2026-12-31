@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "name": "Drivetrain Bumpers",
+  "units": "in",
+  "parts": {
+    "Back Bumper Mount": {
+      "step": "step/1678-22-P-0114.step",
+      "color": "#adb3ba"
+    },
+    "Back Left Board": {
+      "step": "step/Board.step",
+      "color": "#e6e0cf",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Back Left Corner Bracket": {
+      "step": "step/Corner Bracket.step",
+      "color": "#adb3ba",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Right Board": {
+      "step": "step/Board 2.step",
+      "color": "#e6e0cf"
+    },
+    "Back Right Corner Bracket": {
+      "step": "step/Corner Bracket.step",
+      "color": "#adb3ba"
+    },
+    "Front Bumper Mount": {
+      "step": "step/1678-22-P-0114.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        -26.1875,
+        0
+      ]
+    },
+    "Front Left Board": {
+      "step": "step/Board 2.step",
+      "color": "#e6e0cf",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Left Corner Bracket": {
+      "step": "step/Corner Bracket.step",
+      "color": "#adb3ba",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Right Board": {
+      "step": "step/Board.step",
+      "color": "#e6e0cf"
+    },
+    "Front Right Corner Bracket": {
+      "step": "step/Corner Bracket.step",
+      "color": "#adb3ba",
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Bumper Mount": {
+      "step": "step/1678-22-P-0715.step",
+      "color": "#adb3ba",
+      "at": [
+        -26.1875,
+        0,
+        0
+      ]
+    },
+    "Left Padding": {
+      "step": "step/Padding.step",
+      "color": "#0b3767",
+      "at": [
+        0,
+        0,
+        7.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Left Side Board": {
+      "step": "step/Left Side Board.step",
+      "color": "#e6e0cf"
+    },
+    "Right Bumper Mount": {
+      "step": "step/1678-22-P-0715.step",
+      "color": "#adb3ba"
+    },
+    "Right Padding": {
+      "step": "step/Padding.step",
+      "color": "#0b3767"
+    },
+    "Right Side Board": {
+      "step": "step/Right Side Board.step",
+      "color": "#e6e0cf"
+    }
+  }
+}

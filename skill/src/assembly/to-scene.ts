@@ -6,6 +6,7 @@ import { frameOutline } from "./footprint.ts";
 import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
 import { type Assembly, drawnOf, movedIn, type Part } from "./load.ts";
 import type { Place } from "./motion.ts";
+import { plateShapeOf } from "./plate-shape.ts";
 import type { RunPart } from "./runs.ts";
 import { eachFile } from "./names.ts";
 import type {
@@ -15,6 +16,8 @@ import type {
     SceneModel
 } from "./scene.ts";
 import { MM_IN } from "./shapes.ts";
+import { spinsOf } from "./spins.ts";
+import { withSlides } from "./tensioner-slides.ts";
 
 /** Names files by their path from the top assembly's folder. */
 export function fileNamer(top: string): (path: string) => string {
@@ -45,9 +48,10 @@ export function toScene(
     fileOf: (path: string) => string
 ): AssemblyScene {
     const { file, parts, poses, placed, isLeftOut } = assembly;
-    const { motion, places } = assembly;
+    const { motion, places, slides } = withSlides(assembly);
     const models: SceneModel[] = [];
     const indices = new Map<string, number>();
+    const { trains, spins, loops } = spinsOf(assembly, slides);
     const frames = poses.map((pose) => ({ pose, at: placed(pose) }));
     return {
         name: file.name,
@@ -88,6 +92,10 @@ export function toScene(
                     url,
                     material,
                     massGrams,
+                    plate:
+                        categoryOf(part) === "cots"
+                            ? undefined
+                            : plateShapeOf(model.geometry.mesh),
                     bounds: mesh.bounds,
                     mesh
                 });
@@ -108,14 +116,17 @@ export function toScene(
                     })
                 ),
                 place: isMoved(places[i]) ? places[i] : undefined,
+                spin: spins.get(part),
                 run: isRun(part)
                     ? {
                           type: part.run.type,
-                          around: part.around.map(({ part }) => part.id)
+                          around: part.around.map(({ part }) => part.id),
+                          loop: loops.get(part)
                       }
                     : undefined
             };
         }),
+        trains,
         folders: eachFile(assembly).flatMap(({ file: each, folder }) =>
             Object.entries(each.folders ?? {}).map(([name, inside]) => ({
                 id: folder + name,

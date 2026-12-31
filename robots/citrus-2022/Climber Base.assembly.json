@@ -3,7 +3,28 @@
   "name": "Climber Base",
   "units": "in",
   "parts": {
-    "BOLT BHCS 1 4 20 1 375": {
+    "Left Axle Cap": {
+      "step": "step/1678-22-P-0610.step",
+      "color": "#adb3ba"
+    },
+    "Left Pivot Bushing": {
+      "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
+      "color": "#a9824c",
+      "at": [
+        7.125,
+        -1.375,
+        2.75
+      ]
+    },
+    "Left Pivot Spacer": {
+      "step": "step/1678-22-P-0630.step",
+      "color": "#a5a5a5"
+    },
+    "Left Pivot Washer": {
+      "step": "step/1678-22-P-0631.step",
+      "color": "#a5a5a5"
+    },
+    "Left Screw": {
       "part": "fasteners/screw",
       "choices": {
         "vendor": "GENERIC",
@@ -28,7 +49,7 @@
         0.999999935
       ]
     },
-    "1678 22 P 0608": {
+    "Pivot Axle": {
       "step": "step/1678-22-P-0608.step",
       "color": "#adb3ba",
       "at": [
@@ -47,40 +68,53 @@
         0
       ]
     },
-    "1 4 20 Washer 90107A029": {
-      "part": "fasteners/washer",
-      "choices": {
-        "vendor": "GENERIC",
-        "size": "QUARTER_20",
-        "type": "OD_5_8_X_0_05",
-        "finish": "BLACK"
-      },
+    "Right Axle Cap": {
+      "step": "step/1678-22-P-0610.step",
+      "color": "#adb3ba",
       "at": [
-        9.000114,
-        -0.8785,
-        7.011167
-      ],
-      "zAxis": [
         0,
-        1,
+        8.3425,
         0
-      ],
-      "xAxis": [
-        0.968803792,
-        0,
-        -0.247828997
       ]
     },
-    "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing": {
+    "Right Pivot Bushing": {
       "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
       "color": "#a9824c",
       "at": [
         7.125,
-        -1.375,
+        1.375,
         2.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
       ]
     },
-    "BOLT BHCS 1 4 20 1 375 2": {
+    "Right Pivot Spacer": {
+      "step": "step/1678-22-P-0630.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        1.75,
+        0
+      ]
+    },
+    "Right Pivot Washer": {
+      "step": "step/1678-22-P-0631.step",
+      "color": "#a5a5a5",
+      "at": [
+        0,
+        2.5625,
+        0
+      ]
+    },
+    "Right Screw": {
       "part": "fasteners/screw",
       "choices": {
         "vendor": "GENERIC",
@@ -105,117 +139,7 @@
         -0.999999935
       ]
     },
-    "1 4 20 Washer 90107A029 2": {
-      "part": "fasteners/washer",
-      "choices": {
-        "vendor": "GENERIC",
-        "size": "QUARTER_20",
-        "type": "OD_5_8_X_0_05",
-        "finish": "BLACK"
-      },
-      "at": [
-        9.000114,
-        0.8285,
-        7.011167
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0.968803792,
-        0,
-        -0.247828997
-      ]
-    },
-    "2938T25 High Load Oil Embedded 863 Bronze Sleeve Bearing 2": {
-      "step": "step/2938T25_High-Load Oil-Embedded 863 Bronze Sleeve Bearing.step",
-      "color": "#a9824c",
-      "at": [
-        7.125,
-        1.375,
-        2.75
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ]
-    },
-    "4138T525 Gas Spring": {
-      "step": "step/4138T525_Gas Spring.step",
-      "color": "#2b2b2e",
-      "by": "pin",
-      "at": [
-        11.757,
-        0.37185,
-        4.315
-      ],
-      "zAxis": [
-        -0.81395,
-        0,
-        0.58093
-      ],
-      "xAxis": [
-        -0.58093,
-        0,
-        -0.81395
-      ],
-      "flip": true,
-      "moves": {
-        "type": "turn",
-        "axis": "y"
-      },
-      "connectors": {
-        "pin": {
-          "at": [
-            0,
-            0,
-            -3.7
-          ]
-        }
-      }
-    },
-    "4138T525 Gas Spring 2": {
-      "step": "step/4138T525_Gas Spring 2.step",
-      "color": "#8c9199",
-      "on": "4138T525 Gas Spring",
-      "at": [
-        0,
-        0,
-        1.4186
-      ],
-      "moves": {
-        "type": "slide",
-        "axis": "z"
-      },
-      "connectors": {
-        "pin": {
-          "at": [
-            0,
-            0,
-            1.34
-          ],
-          "zAxis": [
-            0,
-            1,
-            0
-          ],
-          "xAxis": [
-            1,
-            0,
-            0
-          ]
-        }
-      }
-    },
-    "4138T525 Gas Spring 3": {
+    "Left Gas Spring Body": {
       "step": "step/4138T525_Gas Spring.step",
       "color": "#2b2b2e",
       "by": "pin",
@@ -249,14 +173,10 @@
         }
       }
     },
-    "1678 22 P 0631": {
-      "step": "step/1678-22-P-0631.step",
-      "color": "#a5a5a5"
-    },
-    "4138T525 Gas Spring 4": {
+    "Left Gas Spring Rod": {
       "step": "step/4138T525_Gas Spring 2.step",
       "color": "#8c9199",
-      "on": "4138T525 Gas Spring 3",
+      "on": "Left Gas Spring Body",
       "at": [
         0,
         0,
@@ -286,20 +206,78 @@
         }
       }
     },
-    "1678 22 P 2": {
-      "step": "step/1678-22-P-0608.step",
+    "Left Gas Spring Spacer": {
+      "step": "step/1678-22-P-0632.step",
       "color": "#adb3ba"
     },
-    "1678 22 P 0631 2": {
-      "step": "step/1678-22-P-0631.step",
-      "color": "#a5a5a5",
+    "Right Gas Spring Body": {
+      "step": "step/4138T525_Gas Spring.step",
+      "color": "#2b2b2e",
+      "by": "pin",
+      "at": [
+        11.757,
+        0.37185,
+        4.315
+      ],
+      "zAxis": [
+        -0.81395,
+        0,
+        0.58093
+      ],
+      "xAxis": [
+        -0.58093,
+        0,
+        -0.81395
+      ],
+      "flip": true,
+      "moves": {
+        "type": "turn",
+        "axis": "y"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0,
+            0,
+            -3.7
+          ]
+        }
+      }
+    },
+    "Right Gas Spring Rod": {
+      "step": "step/4138T525_Gas Spring 2.step",
+      "color": "#8c9199",
+      "on": "Right Gas Spring Body",
       "at": [
         0,
-        2.5625,
-        0
-      ]
+        0,
+        1.4186
+      ],
+      "moves": {
+        "type": "slide",
+        "axis": "z"
+      },
+      "connectors": {
+        "pin": {
+          "at": [
+            0,
+            0,
+            1.34
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
     },
-    "1678 22 P 0632": {
+    "Right Gas Spring Spacer": {
       "step": "step/1678-22-P-0632.step",
       "color": "#adb3ba",
       "at": [
@@ -308,24 +286,11 @@
         0
       ]
     },
-    "1678 22 P 0610": {
-      "step": "step/1678-22-P-0610.step",
-      "color": "#adb3ba"
-    },
-    "1678 22 P 0603": {
+    "Left Base Plate": {
       "step": "step/1678-22-P-0603.step",
       "color": "#adb3ba"
     },
-    "1678 22 P 0630": {
-      "step": "step/1678-22-P-0630.step",
-      "color": "#a5a5a5",
-      "at": [
-        0,
-        1.75,
-        0
-      ]
-    },
-    "6338K572": {
+    "Left Flanged Bushing": {
       "part": "bushings/bushing",
       "choices": {
         "vendor": "MCMASTER",
@@ -350,24 +315,40 @@
         -0.08165949
       ]
     },
-    "1678 22 P 0630 2": {
-      "step": "step/1678-22-P-0630.step",
-      "color": "#a5a5a5"
+    "Left Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "OD_5_8_X_0_05",
+        "finish": "BLACK"
+      },
+      "at": [
+        9.000114,
+        -0.8785,
+        7.011167
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.968803792,
+        0,
+        -0.247828997
+      ]
     },
-    "1678 22 P 0610 2": {
-      "step": "step/1678-22-P-0610.step",
+    "Right Base Plate": {
+      "step": "step/1678-22-P-0603.step",
       "color": "#adb3ba",
       "at": [
         0,
-        8.3425,
+        2.25,
         0
       ]
     },
-    "1678 22 P 0632 2": {
-      "step": "step/1678-22-P-0632.step",
-      "color": "#adb3ba"
-    },
-    "6338K572 2": {
+    "Right Flanged Bushing": {
       "part": "bushings/bushing",
       "choices": {
         "vendor": "MCMASTER",
@@ -392,14 +373,60 @@
         0.08165949
       ]
     },
-    "1678 22 P 0603 2": {
-      "step": "step/1678-22-P-0603.step",
-      "color": "#adb3ba",
+    "Right Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "OD_5_8_X_0_05",
+        "finish": "BLACK"
+      },
       "at": [
+        9.000114,
+        0.8285,
+        7.011167
+      ],
+      "zAxis": [
         0,
-        2.25,
+        1,
         0
+      ],
+      "xAxis": [
+        0.968803792,
+        0,
+        -0.247828997
       ]
     }
+  },
+  "folders": {
+    "Pivot": [
+      "Left Axle Cap",
+      "Left Pivot Bushing",
+      "Left Pivot Spacer",
+      "Left Pivot Washer",
+      "Left Screw",
+      "Pivot Axle",
+      "Right Axle Cap",
+      "Right Pivot Bushing",
+      "Right Pivot Spacer",
+      "Right Pivot Washer",
+      "Right Screw"
+    ],
+    "Gas Springs": [
+      "Left Gas Spring Body",
+      "Left Gas Spring Rod",
+      "Left Gas Spring Spacer",
+      "Right Gas Spring Body",
+      "Right Gas Spring Rod",
+      "Right Gas Spring Spacer"
+    ],
+    "Plates": [
+      "Left Base Plate",
+      "Left Flanged Bushing",
+      "Left Washer",
+      "Right Base Plate",
+      "Right Flanged Bushing",
+      "Right Washer"
+    ]
   }
 }

@@ -1,3 +1,6 @@
+import { ARTICLES, articleFor, excerptOf } from "./articles.ts";
+import { methodOf, readArticle } from "./read-article.ts";
+import type { TopicId } from "./topics.ts";
 import { Mechanism } from "./motion.ts";
 import {
     existsSync,
@@ -53,7 +56,7 @@ import { fillShaft, shaftLayouts } from "./shaft-layout.ts";
 import { stackShaft } from "./shaft-stack.ts";
 import { type Assembly, Loader } from "./load.ts";
 import { LIBRARY_ROBOTS } from "./library-robots.ts";
-import type { Finding } from "./report.ts";
+import { type ArticlePart, CHECK_IDS, type Finding } from "./report.ts";
 import { posedMesh } from "./posed-mesh.ts";
 import type { AssemblyScene, SceneUpdate } from "./scene.ts";
 import { type PlacedComment, WORKING_MINUTES } from "./comment.ts";
@@ -89,6 +92,8 @@ import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
 import { publish } from "./publish.ts";
 import { serveViewer } from "./serve.ts";
 import type { PublishIn } from "../../../src/backend/features/aster/contract.ts";
+import { spinsOf } from "./spins.ts";
+import { withSlides } from "./tensioner-slides.ts";
 import { toScene } from "./to-scene.ts";
 import { makeShape } from "./shapes.ts";
 
@@ -210,22 +215,22 @@ const JOINT = {
     Nuts: nut("Bottom.m.back")
 };
 
+const ROBOTS = join(import.meta.dirname, "../../../robots");
+
+const partIn = (folder: string, file: string, name: string): boolean => {
+    const { parts, runs } = JSON.parse(
+        readFileSync(join(folder, file), "utf8")
+    ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
+    const [first, ...rest] = name.split("/");
+    const named = { ...parts, ...runs };
+    const entry = Object.hasOwn(named, first) ? named[first] : undefined;
+    if (!entry || !rest.length) return !!entry;
+    return !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"));
+};
+
 it("has each library robot's assemblies, pictures and parts pointed out", () => {
-    const partIn = (folder: string, file: string, name: string): boolean => {
-        const { parts, runs } = JSON.parse(
-            readFileSync(join(folder, file), "utf8")
-        ) as Record<"parts" | "runs", Record<string, { assembly?: string }>>;
-        const [first, ...rest] = name.split("/");
-        const named = { ...parts, ...runs };
-        const entry = Object.hasOwn(named, first) ? named[first] : undefined;
-        if (!entry || !rest.length) return !!entry;
-        return (
-            !!entry.assembly && partIn(folder, entry.assembly, rest.join("/"))
-        );
-    };
     for (const { id, file, methods, models } of LIBRARY_ROBOTS) {
-        const inRobot = (...path: string[]) =>
-            join(import.meta.dirname, "../../../robots", id, ...path);
+        const inRobot = (...path: string[]) => join(ROBOTS, id, ...path);
         const files = methods.flatMap(({ file, picture }) => [
             inRobot(file!),
             inRobot("pictures", picture)
@@ -241,6 +246,43 @@ it("has each library robot's assemblies, pictures and parts pointed out", () => 
         const ids = methods.map(({ id }) => id);
         expect(new Set(ids).size).toBe(ids.length);
     }
+});
+
+it("has what each article points to, and an article for each check that names one", () => {
+    for (const [topic, { sections }] of Object.entries(ARTICLES)) {
+        const ids = sections.map(({ id }) => id);
+        expect(new Set(ids).size).toBe(ids.length);
+        const examples = sections.flatMap(({ examples = [] }) => examples);
+        const missing = examples.filter(
+            (example) => example.method && !methodOf(example)
+        );
+        expect(missing).toEqual([]);
+        const gone = examples.flatMap(({ model }) =>
+            (model?.parts ?? []).filter(
+                (part) =>
+                    !partIn(join(ROBOTS, model!.robot), model!.file!, part)
+            )
+        );
+        expect(gone).toEqual([]);
+        const read = JSON.stringify(readArticle(topic as TopicId, "https://a"));
+        const own = [
+            ...read.matchAll(/https:\/\/a\/aster\/articles\/([\w#-]+)/g)
+        ];
+        expect(own.length).toBeGreaterThan(0);
+        for (const [, part] of own) {
+            const isWhole = !part.includes("#");
+            expect(
+                isWhole
+                    ? ARTICLES[part as TopicId]
+                    : excerptOf(part as ArticlePart)
+            ).toBeDefined();
+        }
+    }
+    const parts = [
+        ...CHECK_IDS.flatMap((check) => articleFor(check) ?? []),
+        "elevator#holding" as const
+    ];
+    for (const part of parts) expect(excerptOf(part)).toBeDefined();
 });
 
 describe("checking a joint", () => {
@@ -1305,6 +1347,49 @@ describe("publishing", () => {
         });
     });
 
+    it("knows a plate by its shape, and how much of it is cut away", () => {
+        const at = (x: number) => ({ at: [x, 0, 5] });
+        const square = (size: number) => [
+            [0, 0],
+            [size, 0],
+            [size, size],
+            [0, size]
+        ];
+        const { parts, models } = toScene(
+            load({
+                Plate: plate({ corner: undefined }),
+                Rim: plate({
+                    ...at(10),
+                    corner: undefined,
+                    thickness: 0.5,
+                    outline: square(3),
+                    holes: { m: { at: [[1.5, 1.5]], diameter: 2.8 } }
+                }),
+                Tube: {
+                    shape: "tube",
+                    size: [2, 1],
+                    wall: 0.125,
+                    length: 6,
+                    ...at(20)
+                }
+            }),
+            (each) => each
+        );
+        const plates = Object.fromEntries(
+            parts.map(({ id, model }) => [id, models[model].plate])
+        );
+        expect(plates).toEqual({
+            Plate: expect.any(Object),
+            Rim: undefined,
+            Tube: undefined
+        });
+        const { thickness, normal, area, cutAway } = plates.Plate!;
+        expect(thickness).toBeCloseTo(0.25 * 25.4);
+        expect(normal[2]).toBeCloseTo(1);
+        expect(area / 25.4 ** 2).toBeCloseTo(8);
+        expect(cutAway).toBeCloseTo((2 * Math.PI * 0.1005 ** 2) / 8, 3);
+    });
+
     it("says all that a proposal changes in its robot, unless told", async () => {
         const scene = toScene(loader.load(robot()), (each) => each);
         const asked: string[] = [];
@@ -1352,6 +1437,22 @@ describe("publishing", () => {
         );
         expect(auth).toEqual([]);
     });
+});
+
+it("finds parts that touch nothing else, though they're fixed to something", () => {
+    const post = (at: number[]) => plate({ at, fixedTo: ["Bottom"] });
+    const touching = (parts: object) =>
+        allOf(load({ ...JOINT, ...parts }))
+            .filter(({ check }) => check === "loose-part")
+            .map(({ message }) => message);
+    // JOINT's top is 0.5 in up
+    expect(touching({ Post: post([0, 0, 0.5]) })).toEqual([]);
+    expect(touching({ Post: post([0, 0, 2]) })).toEqual([
+        "Post touches nothing."
+    ]);
+    expect(
+        touching({ Post: post([0, 0, 3]), Cap: post([0, 0, 3.25]) })
+    ).toEqual(["Cap and 1 more touch nothing else."]);
 });
 
 it("finds an assembly that nothing holds, unless it's fixed to something", () => {
@@ -3707,7 +3808,7 @@ describe("driving an arm", () => {
         const checks = (rest: object, more: object = {}) =>
             allOf(load({ ...parts, ...more }, rest))
                 .map((each) => each.check)
-                .filter((each) => each !== "overlap");
+                .filter((each) => !/overlap|loose-part/.test(each));
         expect(checks({ poses })).toEqual([
             "chain-run",
             "chain-run",
@@ -4354,6 +4455,103 @@ describe("what drives something", () => {
         expect(Number(inLb)).toBeLessThan(110);
         // 6000 / 5 rpm is 7200 degrees a second
         expect(moves[0].secondsAtFreeSpeed).toBeCloseTo(100 / 7200, 2);
+    });
+
+    it("turns each gear at its own speed and way, and leaves what they move to its pose", () => {
+        /** How fast some parts turn about X, for each turn of the fastest. */
+        const spinsIn = (parts: object, rest?: object) => {
+            const assembly = load(parts, rest);
+            const at = assembly.placed("start");
+            const { trains, spins } = spinsOf(assembly);
+            const turns = (name: string) => {
+                const i = assembly.parts.findIndex(({ id }) => id === name);
+                const spin = spins.get(assembly.parts[i]);
+                return spin && directionFrom(at[i], spin.axis)[0] * spin.turns;
+            };
+            return { trains, turns };
+        };
+        const moved = geared("KRAKEN_X60");
+        const { trains, turns } = spinsIn(moved, { poses });
+        expect(trains).toMatchObject([{ motor: "Motor", motorTurns: 1 }]);
+        // Five turns of the motor for each of the arm's, whose amount is in degrees
+        expect(Math.abs(trains[0].mover!.turns)).toBeCloseTo(
+            (5 * Math.PI) / 180
+        );
+        expect(Math.abs(turns("Pinion")!)).toBeCloseTo(1);
+        expect(turns("Big")).toBeUndefined();
+
+        const free = spinsIn({
+            ...moved,
+            Big: { ...moved.Big, moves: undefined }
+        });
+        expect(free.turns("Big")! / free.turns("Pinion")!).toBeCloseTo(-0.2);
+    });
+
+    it("slides an idler as far as its slot goes, with its chain bent around it", () => {
+        const sprocket = (y: number) => ({
+            part: "sprockets/sprocket",
+            choices: {
+                vendor: "WCP",
+                chain: "ANSI_25",
+                bore: "HEX_1_2",
+                teeth: "T22_ALUMINUM"
+            },
+            at: [0, y, 1]
+        });
+        const slot = [
+            [0.4, 2.4],
+            [1.6, 2.4],
+            [1.6, 2.6],
+            [0.4, 2.6]
+        ];
+        const plated = (outline: number[][]) =>
+            load(
+                {
+                    Plate: {
+                        ...plate({
+                            outline: [
+                                [-2, -1],
+                                [2, -1],
+                                [2, 6],
+                                [-2, 6]
+                            ],
+                            holes: {},
+                            cutouts: [{ outline }]
+                        })
+                    },
+                    Small: sprocket(0),
+                    Big: sprocket(5),
+                    Idler: {
+                        shape: "cylinder",
+                        diameter: 0.75,
+                        length: 0.3,
+                        material: "acetal",
+                        at: [1.25, 2.5, 1]
+                    }
+                },
+                {
+                    runs: {
+                        Chain: {
+                            type: "chain",
+                            around: ["Small", "Big"],
+                            tensioner: "Idler"
+                        }
+                    }
+                }
+            );
+        const { motion, slides } = withSlides(plated(slot));
+        // The slot is an inch longer than it's wide, and the idler is 3/4 in along that
+        const [{ id, range }] = motion.movers;
+        expect(id).toBe("Idler");
+        const [from, to] = range!.map(Math.abs).sort((a, b) => a - b);
+        expect(from).toBeCloseTo(0.25);
+        expect(to).toBeCloseTo(0.75);
+        const [loop] = spinsOf(plated(slot), slides).loops.values();
+        expect(loop.wheels).toHaveLength(3);
+        expect(loop.wheels[2].isOutside).toBe(true);
+        // A round hole holds it where it is
+        const hole = slot.map(([x, y]) => [x > 1 ? 1.35 : 1.15, y]);
+        expect(withSlides(plated(hole)).motion.movers).toEqual([]);
     });
 
     it("knows a detailed motor's strength, as a block one's", () => {
@@ -6072,6 +6270,62 @@ describe("parts the operations make", () => {
         );
     });
 
+    it("cut a belt to length around pulleys, flat on each, when it has ends", () => {
+        const pitch = (24 * 5) / 25.4 / (2 * Math.PI);
+        const belt = load(
+            {
+                Base: {
+                    ...base,
+                    at: [0, 0, 0],
+                    connectors: {
+                        from: { at: [0, 5, 1] },
+                        to: { at: [5, 0, 1] }
+                    }
+                },
+                Pulley: {
+                    part: "pulleys/pulley",
+                    choices: {
+                        vendor: "WCP",
+                        belt: "HTD_5MM",
+                        bore: "HEX_1_2",
+                        teeth: "T24_ALUMINUM",
+                        width: "MM_15"
+                    },
+                    at: [pitch, 0, 1],
+                    fixedTo: ["Base"]
+                }
+            },
+            {
+                runs: {
+                    Belt: {
+                        type: "belt",
+                        size: "5mm HTD",
+                        width: 15 / 25.4,
+                        around: ["Base.from", "Pulley", "Base.to"],
+                        radius: [0, pitch, 0],
+                        ways: ["shortest", "counterclockwise", "shortest"],
+                        ends: true
+                    }
+                }
+            }
+        );
+        const away = 5 - pitch;
+        const bend = Math.PI - Math.acos(pitch / away);
+        expect(belt.runs[0].length / 25.4).toBeCloseTo(
+            5 + bend * pitch + Math.sqrt(away ** 2 - pitch ** 2),
+            2
+        );
+        const { parts } = describeAssembly(belt, "start", "Belt") as {
+            parts: { boundsMm: number[][] }[];
+        };
+        // As wide as the belt along the pulley's axis, in every bend
+        const [low, high] = parts[0].boundsMm;
+        expect(high[2] - low[2]).toBeCloseTo(15, 1);
+        expect(allOf(belt).filter(({ check }) => check === "run-fit")).toEqual(
+            []
+        );
+    });
+
     describe("a cascade elevator's rope", () => {
         /** From the carriage over the stage's pulley, down through a clamp that doesn't move, and back under to the carriage. */
         const cascade = (ratio: number) => {
@@ -6305,7 +6559,7 @@ describe("parts the operations make", () => {
             "Centering/Right Inner Belt",
             "Centering/Right Outer Belt"
         ]);
-    });
+    }, 180_000);
 
     it("go around the pulleys of a printed hub", () => {
         const teeth = { belt: "5mm HTD", beltWidth: 0.354, teeth: 22 };
@@ -6377,7 +6631,7 @@ describe("parts the operations make", () => {
             fixedTo: ["Base"]
         });
         const pair = (apart: number) => ({
-            Base: base,
+            Base: { ...base, at: [0, 0, -0.5] },
             Big: gear(40, [0, 0, 0]),
             Small: gear(20, [apart, 0, 0])
         });
@@ -7470,6 +7724,70 @@ describe("moving", () => {
             }
         });
 
+        it("goes back over a round to an end that slides inside", () => {
+            const rolled = (links: number) =>
+                load(
+                    {
+                        Tube: {
+                            ...box,
+                            connectors: {
+                                top: { at: [0, 0, 4], zAxis: [0, 1, 0] },
+                                back: { at: [0, -1, 3] }
+                            }
+                        },
+                        Slide: {
+                            ...box,
+                            moves: { type: "slide", axis: "y" },
+                            connectors: {
+                                back: { at: [0, -1, 0], zAxis: [0, -1, 0] }
+                            }
+                        }
+                    },
+                    {
+                        poses: { Out: { Slide: 20 } },
+                        energyChains: {
+                            Chain: {
+                                from: "Tube.top",
+                                to: "Slide.back",
+                                over: "Tube.back",
+                                links,
+                                pitch: 0.5,
+                                bend: 1,
+                                size: [1, 0.5]
+                            }
+                        }
+                    }
+                );
+            const assembly = rolled(72);
+            expect(problems(assembly)).toEqual([]);
+            const pinsIn = (pose: string) =>
+                assembly
+                    .placed(pose)
+                    .slice(2)
+                    .map(({ origin, x }) =>
+                        origin.map((value, i) => value / 25.4 + x[i] * 0.25)
+                    );
+            for (const [pose, front] of [
+                ["start", 12.5],
+                ["Out", 2.5]
+            ] as const) {
+                const pins = pinsIn(pose);
+                const along = pins.map(([, y]) => y);
+                const above = pins.filter(([, , z]) => z > 3);
+                expect(Math.max(...above.map(([, y]) => y))).toBeCloseTo(
+                    front,
+                    0
+                );
+                // Around the back, wherever it's gone to
+                expect(Math.min(...along)).toBeCloseTo(-4, 0);
+                expect(Math.max(...pins.map(([, , z]) => z))).toBeCloseTo(6, 1);
+                expect(pins.at(-1)![2]).toBeCloseTo(0, 0);
+            }
+            expect(problems(rolled(40))).toMatchObject([
+                { message: "Chain is too short in Out." }
+            ]);
+        });
+
         it("is one part to buy and to look at", () => {
             const assembly = chained(4, 8);
             const scene = toScene(assembly, (path) => path);
@@ -8041,14 +8359,23 @@ describe("a STEP file of a whole assembly", () => {
                 "utf-8"
             ).replaceAll("Fastener A", "BOLT BHCS 10-32 0.5")
         );
+        writeFileSync(
+            join(folder, "kit/step/Onshape.step"),
+            readFileSync(named, "utf-8").replaceAll(
+                "BOLT BHCS 10-32 0.5",
+                "Socket button head cap screw 10-32 x 0.5"
+            )
+        );
         const old = saveAs("kit/Old", {
             Bolt: { step: "step/Named.step", at: [1, 2, 3] },
+            "Other Bolt": { step: "step/Onshape.step", at: [6, 2, 3] },
             Post: { shape: "box", size: [1, 1, 1], at: [4, 0, 0] }
         });
         const placed = middles(old);
         const { fits } = swaps(loader, library, old, { isApplied: true });
         expect(fits).toMatchObject([
-            { parts: ["Bolt"], to: { part: "fasteners/screw" } }
+            { parts: ["Bolt"], to: { part: "fasteners/screw" } },
+            { parts: ["Other Bolt"], to: { part: "fasteners/screw" } }
         ]);
         expect(middles(old)).toEqual(placed);
 

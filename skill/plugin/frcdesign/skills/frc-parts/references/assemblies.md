@@ -98,6 +98,9 @@ Each holds all that's part of it:
 - **Only what joins two mechanisms**, such as wires, is in the robot's file.
 - **What moves on its own** is its own assembly, even when it sits on another mechanism: a hood is apart from its shooter.
 - **What the team makes more than one of** is one file used again, such as two climber arms.
+- **A part's name says what it is**, such as `Left Side Plate` or `48t Gear`, never `Part 21` or only a number. After an import,
+  rename those first. Say `Left`, `Right`, `Front`, `Back`, `Upper` or `Lower` where copies mirror each other, and number the rest.
+- **A long list goes in `folders`**, one for each shaft with all that's on it, then each drive, the frame, guards and electronics.
 
 Ask whether the team numbers its parts. If it does, follow that. If not, offer it: two digits for the mechanism and two for the part,
 so 0201 is the arm's first. `proven organizing` shows how a team that played on Einstein did both.
@@ -385,6 +388,8 @@ or its motors are strong enough, isn't checked.
   its +Z.
   [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) has one on each side: from a cam on
   the carriage over the second stage's top pulley, through a clamp on the base, and back under the bottom pulley to another cam.
+- A `belt` can have two ends too, such as one clamped to an elevator's carriage: `ends`, `radius`, `ways` and `fixedTo` work as they do for
+  a `cable`, with its `size` and `width`. It's drawn flat on each pulley, and listed by its length.
 - A `spring` is a constant force spring's strip: `{ "type": "spring", "around": ["Stage/Spring", "Carriage/Spring Screw"] }`, its
   coil and then what its end is on. It comes straight off the coil's +X side, and pays out as the poses move them. Put what
   the end is clamped to in `fixedTo`. The strip isn't weighed or listed, as it's part of the coil. The library's coils know how hard
@@ -401,6 +406,8 @@ or its motors are strong enough, isn't checked.
   across it. Put the fixed end near the middle of the travel, and it needs about half the travel, plus 3.14 times `bend`, plus two
   links. For one that isn't listed, leave out `partNumber` and give `pitch` from link to link, `bend` to the middle of its links,
   `size`, a link's width and height outside, `massKg` and `buy`, all from the vendor's page.
+  One that lies flat and then goes back over a roller or round guide names a connector on its axis: `"over": "Base/Roller.axle"`.
+  Its two ends then point opposite ways.
 - A robot from other CAD has its energy chain as one solid that doesn't move. `parts assembly energy-chains <file>` finds those by
   shape, and says which one each is, how many links it has and where it ends. Give it the parts its two ends are on, with
   `--on "PART,PART"`, for the connectors to add to them.
@@ -474,6 +481,9 @@ file, checks again, and puts back any that made a new problem. If a script write
 `findings` are what's wrong. `guidance` is apart: what's often a mistake, and has to be decided. How to build a robot that
 lasts is there, not here, and much of it is about choices to make early, such as how an arm is driven or where the battery
 goes. So `check` a rough layout too, and act on its guidance before adding detail.
+
+One with an `article`, such as `arm-pivot#across`, is only the measured part. Read `articles arm-pivot`, and its section `across`,
+and give the person the ways there with what each costs. It takes the place of the `guide`.
 
 One with a `guide` has more behind it, such as the ways to hold a bearing in, best first. Read it with
 `assembly guide <guide>` the first time you meet it, before you choose. `assembly guide` lists them all. Its

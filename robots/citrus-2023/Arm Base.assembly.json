@@ -3,282 +3,11 @@
   "name": "Arm Base",
   "units": "in",
   "parts": {
-    "1678 23 P 0209": {
-      "step": "step/1678-23-P-0209.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0207": {
+    "Cross Shaft": {
       "step": "step/1678-23-P-0207.step",
       "color": "#adb3ba"
     },
-    "1678 23 P 0226": {
-      "step": "step/1678-23-P-0226.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0226 2": {
-      "step": "step/1678-23-P-0226 2.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0225": {
-      "step": "step/1678-23-P-0225.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0225 2": {
-      "step": "step/1678-23-P-0225 2.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0237": {
-      "step": "step/1678-23-P-0237.step",
-      "color": "#adb3ba"
-    },
-    "1 16 LG 1 2 Hex Acetal Spacer": {
-      "part": "shaftSpacers/spacer",
-      "choices": {
-        "vendor": "WCP",
-        "bore": "HEX_1_2",
-        "width": "IN_1_16"
-      },
-      "at": [
-        5.21875,
-        4.59976,
-        2.942905
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.866026912,
-        0.499997388
-      ]
-    },
-    "1678 23 P 0201": {
-      "step": "step/1678-23-P-0201.step",
-      "color": "#adb3ba",
-      "at": [
-        1.09,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0104": {
-      "step": "step/1678-23-P-0104.step",
-      "color": "#adb3ba"
-    },
-    "1 4 LG 1 2 Hex Acetal Spacer": {
-      "part": "shaftSpacers/spacer",
-      "choices": {
-        "vendor": "WCP",
-        "bore": "HEX_1_2",
-        "width": "IN_1_4"
-      },
-      "at": [
-        -5.125,
-        4.599983,
-        2.943347
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        3e-06,
-        -1
-      ]
-    },
-    "1678 23 P 0235": {
-      "step": "step/1678-23-P-0235.step",
-      "color": "#e6e6e6",
-      "at": [
-        11.294,
-        3.81049,
-        -0.74317
-      ]
-    },
-    "1678 23 P 0205": {
-      "step": "step/1678-23-P-0205.step",
-      "color": "#adb3ba",
-      "at": [
-        11.294,
-        3.81049,
-        -0.74317
-      ]
-    },
-    "30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705": {
-      "part": "gears/gear",
-      "choices": {
-        "vendor": "WCP",
-        "pitch": "DP_20",
-        "bore": "HEX_1_2",
-        "teeth": "T30_ALUMINUM"
-      },
-      "at": [
-        4.6885,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.86602541,
-        0.49999999
-      ]
-    },
-    "Part 2 2": {
-      "step": "step/Part 2 2.step",
-      "color": "#7f7f7d",
-      "at": [
-        -5,
-        6.62789,
-        7.83429
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "1678 23 P 204": {
-      "step": "step/1678-23-P-204.step",
-      "color": "#adb3ba"
-    },
-    "Part 1 2": {
-      "step": "step/Part 1 3.step",
-      "color": "#7f7f7d",
-      "at": [
-        6.294,
-        2.38485,
-        6.94393
-      ],
-      "zAxis": [
-        0,
-        1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
-    "Chain Mockup": {
-      "step": "step/Chain Mockup.step",
-      "color": "#8c9199"
-    },
-    "12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662": {
-      "step": "step/12t 1-2- Hex Bore 35 Chain Aluminum Hub Sprocket (217-2662).step",
-      "color": "#404040",
-      "at": [
-        5.7095,
-        4.27585,
-        5.27363
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "Chain Mockup 2": {
-      "step": "step/Chain Mockup.step",
-      "color": "#8c9199",
-      "at": [
-        11.419,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0201 2": {
-      "step": "step/1678-23-P-0201.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0238": {
-      "step": "step/1678-23-P-0238.step",
-      "color": "#adb3ba",
-      "at": [
-        14.713,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0205 2": {
-      "step": "step/1678-23-P-0205.step",
-      "color": "#adb3ba",
-      "at": [
-        11.294,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0256": {
-      "step": "step/1678-23-P-0256.step",
-      "color": "#adb3ba",
-      "at": [
-        13.588,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 204 2": {
-      "step": "step/1678-23-P-204.step",
-      "color": "#adb3ba",
-      "at": [
-        10.25,
-        0,
-        0
-      ]
-    },
-    "2938T25 High Load Oil Embedded Sleeve Bearing": {
-      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#a9824c",
-      "at": [
-        6.919,
-        9.2396,
-        10
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
-    "1678 23 P 0235 2": {
-      "step": "step/1678-23-P-0235.step",
-      "color": "#e6e6e6"
-    },
-    "1678 23 P 203": {
-      "step": "step/1678-23-P-203.step",
-      "color": "#adb3ba",
-      "at": [
-        12.338,
-        0,
-        0
-      ]
-    },
-    "12t 1 2 Hex Bore 35 Chain Aluminum Hub Sprocket 217 2662 2": {
+    "Left 12t Sprocket": {
       "step": "step/12t 1-2- Hex Bore 35 Chain Aluminum Hub Sprocket (217-2662).step",
       "color": "#404040",
       "at": [
@@ -297,26 +26,18 @@
         0
       ]
     },
-    "1678 23 P 0235 3": {
-      "step": "step/1678-23-P-0235.step",
-      "color": "#e6e6e6",
-      "at": [
-        0,
-        3.81049,
-        -0.74317
-      ]
-    },
-    "1 4 LG 1 2 Hex Acetal Spacer 2": {
-      "part": "shaftSpacers/spacer",
+    "Left 30t Gear": {
+      "part": "gears/gear",
       "choices": {
         "vendor": "WCP",
+        "pitch": "DP_20",
         "bore": "HEX_1_2",
-        "width": "IN_1_4"
+        "teeth": "T30_ALUMINUM"
       },
       "at": [
-        5.0625,
-        4.599983,
-        2.943347
+        -4.751,
+        4.6,
+        2.94306
       ],
       "zAxis": [
         1,
@@ -325,129 +46,11 @@
       ],
       "xAxis": [
         0,
-        3e-06,
-        -1
+        0.86602541,
+        0.49999999
       ]
     },
-    "1678 23 P 0205 3": {
-      "step": "step/1678-23-P-0205.step",
-      "color": "#adb3ba"
-    },
-    "Part 3": {
-      "step": "step/Part 3 2.step",
-      "color": "#7f7f7d",
-      "at": [
-        5.374,
-        6.62789,
-        7.83429
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "1678 23 P 0233": {
-      "step": "step/1678-23-P-0233.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0201 3": {
-      "step": "step/1678-23-P-0201.step",
-      "color": "#adb3ba",
-      "at": [
-        13.588,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0228": {
-      "step": "step/1678-23-P-0228.step",
-      "color": "#adb3ba",
-      "at": [
-        -11.294,
-        0,
-        11.98555
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 203 2": {
-      "step": "step/1678-23-P-203.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0235 4": {
-      "step": "step/1678-23-P-0235.step",
-      "color": "#e6e6e6",
-      "at": [
-        11.294,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0238 2": {
-      "step": "step/1678-23-P-0238.step",
-      "color": "#adb3ba"
-    },
-    "1678 23 P 0202": {
-      "step": "step/1678-23-P-0202.step",
-      "color": "#adb3ba"
-    },
-    "2938T25 High Load Oil Embedded Sleeve Bearing 2": {
-      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#a9824c",
-      "at": [
-        -6.669,
-        9.2396,
-        10
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
-    "2938T25 High Load Oil Embedded Sleeve Bearing 3": {
-      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#a9824c",
-      "at": [
-        6.679,
-        9.2396,
-        10
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
-    "1678 23 P 0256 2": {
-      "step": "step/1678-23-P-0256.step",
-      "color": "#adb3ba"
-    },
-    "64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122": {
+    "Left 64t Gear": {
       "part": "gears/gear",
       "choices": {
         "vendor": "WCP",
@@ -471,60 +74,17 @@
         3.03e-06
       ]
     },
-    "1678 23 P 0228 2": {
+    "Left Arm Chain": {
+      "step": "step/Chain Mockup.step",
+      "color": "#8c9199"
+    },
+    "Left Hex Standoff": {
       "step": "step/1678-23-P-0228.step",
       "color": "#adb3ba",
       "at": [
-        11.294,
+        -11.294,
         0,
-        0
-      ]
-    },
-    "Part 2 3": {
-      "step": "step/Part 2 2.step",
-      "color": "#7f7f7d",
-      "at": [
-        5.374,
-        6.62789,
-        7.83429
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "2938T25 High Load Oil Embedded Sleeve Bearing 4": {
-      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
-      "color": "#a9824c",
-      "at": [
-        -6.909,
-        9.2396,
-        10
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
-    "1678 23 P 0202 2": {
-      "step": "step/1678-23-P-0202.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        0,
-        10.54726
+        11.98555
       ],
       "zAxis": [
         0,
@@ -537,416 +97,11 @@
         0
       ]
     },
-    "1678 23 P 0201 4": {
-      "step": "step/1678-23-P-0201.step",
-      "color": "#adb3ba",
-      "at": [
-        14.678,
-        0,
-        0
-      ]
+    "Left Inner Gearbox Plate": {
+      "step": "step/1678-23-P-204.step",
+      "color": "#adb3ba"
     },
-    "30t 20dp Aluminum 1 2 Hex Bore Gear 217 2705 2": {
-      "part": "gears/gear",
-      "choices": {
-        "vendor": "WCP",
-        "pitch": "DP_20",
-        "bore": "HEX_1_2",
-        "teeth": "T30_ALUMINUM"
-      },
-      "at": [
-        -4.751,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.86602541,
-        0.49999999
-      ]
-    },
-    "1678 23 P 0104 2": {
-      "step": "step/1678-23-P-0104.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        26.1875,
-        0
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "1678 23 P 0233 2": {
-      "step": "step/1678-23-P-0233.step",
-      "color": "#adb3ba",
-      "at": [
-        13.588,
-        0,
-        0
-      ]
-    },
-    "Part 1 5": {
-      "step": "step/Part 1 3.step",
-      "color": "#7f7f7d",
-      "at": [
-        -6.294,
-        6.16686,
-        6.94393
-      ],
-      "zAxis": [
-        0,
-        -1,
-        0
-      ],
-      "xAxis": [
-        0,
-        0,
-        1
-      ]
-    },
-    "Part 3 2": {
-      "step": "step/Part 3 2.step",
-      "color": "#7f7f7d",
-      "at": [
-        -5,
-        6.62789,
-        7.83429
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "1678 23 P 0205 4": {
-      "step": "step/1678-23-P-0205.step",
-      "color": "#adb3ba",
-      "at": [
-        0,
-        3.81049,
-        -0.74317
-      ]
-    },
-    "64t 20dp Aluminum 1 2 Hex Bore Pocketed Gear WCP 0122 2": {
-      "part": "gears/gear",
-      "choices": {
-        "vendor": "WCP",
-        "pitch": "DP_20",
-        "bore": "HEX_1_2",
-        "teeth": "T64_ALUMINUM_POCKETED"
-      },
-      "at": [
-        4.751,
-        4.27585,
-        5.27363
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        3.03e-06,
-        -1
-      ]
-    },
-    "10 Socket Head Cap Screw": {
-      "step": "step/#10 Socket Head Cap Screw.step",
-      "color": "#202020",
-      "at": [
-        7.625,
-        5.43211,
-        3.49768
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "217 6515 202 Rev7": {
-      "step": "step/217-6515-202 Rev7.step",
-      "at": [
-        8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        -0.06425768,
-        0.99793334
-      ]
-    },
-    "217 6515 201 Rev6": {
-      "step": "step/217-6515-201 Rev6 2.step",
-      "at": [
-        8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        -0.06425768,
-        0.99793334
-      ]
-    },
-    "REV 21 2124": {
-      "step": "step/REV-21-2124.step",
-      "color": "#808080",
-      "at": [
-        7.12085,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0.06425768,
-        -0.99793334
-      ],
-      "xAxis": [
-        0,
-        -0.99793334,
-        -0.06425768
-      ]
-    },
-    "10 Socket Head Cap Screw 2": {
-      "step": "step/#10 Socket Head Cap Screw.step",
-      "color": "#202020",
-      "at": [
-        7.625,
-        3.76789,
-        2.38845
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "REV 21 2103": {
-      "step": "step/REV-21-2103.step",
-      "color": "#808080",
-      "at": [
-        6.75,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "REV 21 2": {
-      "step": "step/REV-21-2103.step",
-      "color": "#808080",
-      "at": [
-        6.25,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "REV 21 2106": {
-      "step": "step/REV-21-2106.step",
-      "color": "#202020",
-      "at": [
-        7.375,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        -1,
-        0
-      ]
-    },
-    "Socket Head Screw 10 32 X1 1 2in REV 29 2926": {
-      "part": "fasteners/screw",
-      "choices": {
-        "vendor": "GENERIC",
-        "size": "NO_10_32",
-        "head": "SOCKET",
-        "finish": "BLACK",
-        "length": "IN_1_5",
-        "fullyThreaded": "false"
-      },
-      "at": [
-        7.125,
-        5.66285,
-        2.09931
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.11906394,
-        0.992886589
-      ]
-    },
-    "Socket Head Screw 10 32 X1 1 2in REV 29 2926 2": {
-      "part": "fasteners/screw",
-      "choices": {
-        "vendor": "GENERIC",
-        "size": "NO_10_32",
-        "head": "SOCKET",
-        "finish": "BLACK",
-        "length": "IN_1_5",
-        "fullyThreaded": "false"
-      },
-      "at": [
-        7.125,
-        3.5375,
-        3.78681
-      ],
-      "zAxis": [
-        1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        0.11906394,
-        0.992886589
-      ]
-    },
-    "Button Head Hex Drive Screw 10 32 X 1 2in REV 29 2943": {
-      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
-      "color": "#202020",
-      "at": [
-        5.7375,
-        4.60018,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "REV 21 2104": {
-      "step": "step/REV-21-2104.step",
-      "color": "#b3b3b3",
-      "at": [
-        5.625,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        -1,
-        0,
-        0
-      ]
-    },
-    "Falcon 1": {
-      "part": "motors/falcon500V1V2",
-      "at": [
-        7.75,
-        4.59998,
-        2.94307
-      ],
-      "zAxis": [
-        -1,
-        0,
-        0
-      ],
-      "xAxis": [
-        0,
-        -0.06425768,
-        0.99793334
-      ]
-    },
-    "10 Socket Head Cap Screw 3": {
-      "step": "step/#10 Socket Head Cap Screw.step",
-      "color": "#202020",
-      "at": [
-        -7.625,
-        5.43211,
-        2.38845
-      ],
-      "zAxis": [
-        0,
-        0,
-        -1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "REV 21 3": {
+    "Left MAXPlanetary Coupler": {
       "step": "step/REV-21-2124.step",
       "color": "#808080",
       "at": [
@@ -965,13 +120,132 @@
         -0.06425768
       ]
     },
-    "10 Socket Head Cap Screw 4": {
-      "step": "step/#10 Socket Head Cap Screw.step",
+    "Left MAXPlanetary Input Block": {
+      "step": "step/REV-21-2106.step",
       "color": "#202020",
       "at": [
-        -7.625,
-        3.76789,
-        3.49768
+        -7.375,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Left MAXPlanetary Output Block": {
+      "step": "step/REV-21-2104.step",
+      "color": "#b3b3b3",
+      "at": [
+        -5.625,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Motor": {
+      "part": "motors/falcon500V1V2",
+      "at": [
+        -7.75,
+        4.60002,
+        2.94307
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.06425768,
+        0.99793334
+      ]
+    },
+    "Left Motor Shaft": {
+      "step": "step/217-6515-201 Rev6 2.step",
+      "at": [
+        -8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        -0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        0.06425768,
+        0.99793334
+      ]
+    },
+    "Left Motor Shaft Ring": {
+      "step": "step/217-6515-202 Rev7.step",
+      "at": [
+        -8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        -0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        0.06425768,
+        0.99793334
+      ]
+    },
+    "Left Outer Gearbox Plate": {
+      "step": "step/1678-23-P-203.step",
+      "color": "#adb3ba"
+    },
+    "Left Output Screw": {
+      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
+      "color": "#202020",
+      "at": [
+        -5.7375,
+        4.59983,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Output Shaft": {
+      "step": "step/1678-23-P-0202.step",
+      "color": "#adb3ba"
+    },
+    "Left Wide Shaft Spacer": {
+      "step": "step/Wide Shaft Spacer.step",
+      "color": "#7f7f7d",
+      "at": [
+        -5,
+        6.62789,
+        7.83429
       ],
       "zAxis": [
         0,
@@ -984,45 +258,7 @@
         0
       ]
     },
-    "REV 21 4": {
-      "step": "step/REV-21-2103.step",
-      "color": "#808080",
-      "at": [
-        -6.75,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "REV 21 5": {
-      "step": "step/REV-21-2103.step",
-      "color": "#808080",
-      "at": [
-        -6.25,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        0,
-        1
-      ],
-      "xAxis": [
-        0,
-        1,
-        0
-      ]
-    },
-    "Socket Head Screw 10 32 X1 1 2in REV 29 2": {
+    "Lower Left Screw": {
       "part": "fasteners/screw",
       "choices": {
         "vendor": "GENERIC",
@@ -1048,7 +284,170 @@
         0.992886589
       ]
     },
-    "Socket Head Screw 10 32 X1 1 2in REV 29 2926 3": {
+    "MAXPlanetary Stage": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        -6.75,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "MAXPlanetary Stage 2": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        -6.25,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Motor Screw": {
+      "step": "step/#10 Socket Head Cap Screw.step",
+      "color": "#202020",
+      "at": [
+        -7.625,
+        5.43211,
+        2.38845
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Motor Screw 2": {
+      "step": "step/#10 Socket Head Cap Screw.step",
+      "color": "#202020",
+      "at": [
+        -7.625,
+        3.76789,
+        3.49768
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Plate Spacer": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "Plate Spacer 2": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6"
+    },
+    "Plate Spacer Sleeve": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "Plate Spacer Sleeve 2": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#adb3ba"
+    },
+    "Shaft Spacer": {
+      "step": "step/Shaft Spacer 2.step",
+      "color": "#7f7f7d",
+      "at": [
+        -6.294,
+        6.16686,
+        6.94393
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Shaft Spacer 2": {
+      "step": "step/Shaft Spacer.step",
+      "color": "#7f7f7d",
+      "at": [
+        -5,
+        6.62789,
+        7.83429
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        -5.125,
+        4.599983,
+        2.943347
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        3e-06,
+        -1
+      ]
+    },
+    "Upper Left Screw": {
       "part": "fasteners/screw",
       "choices": {
         "vendor": "GENERIC",
@@ -1074,13 +473,77 @@
         0.992886589
       ]
     },
-    "Button Head Hex Drive Screw 10 32 X 1 2in REV 29 2": {
-      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
+    "Lower Right Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        7.125,
+        5.66285,
+        2.09931
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.11906394,
+        0.992886589
+      ]
+    },
+    "MAXPlanetary Stage 3": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        6.25,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "MAXPlanetary Stage 4": {
+      "step": "step/REV-21-2103.step",
+      "color": "#808080",
+      "at": [
+        6.75,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Motor Screw 3": {
+      "step": "step/#10 Socket Head Cap Screw.step",
       "color": "#202020",
       "at": [
-        -5.7375,
-        4.59983,
-        2.94306
+        7.625,
+        3.76789,
+        2.38845
       ],
       "zAxis": [
         0,
@@ -1093,11 +556,179 @@
         0
       ]
     },
-    "REV 21 6": {
+    "Motor Screw 4": {
+      "step": "step/#10 Socket Head Cap Screw.step",
+      "color": "#202020",
+      "at": [
+        7.625,
+        5.43211,
+        3.49768
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Plate Spacer 3": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6",
+      "at": [
+        11.294,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "Plate Spacer 4": {
+      "step": "step/1678-23-P-0235.step",
+      "color": "#e6e6e6",
+      "at": [
+        11.294,
+        0,
+        0
+      ]
+    },
+    "Plate Spacer Sleeve 3": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#adb3ba",
+      "at": [
+        11.294,
+        3.81049,
+        -0.74317
+      ]
+    },
+    "Plate Spacer Sleeve 4": {
+      "step": "step/1678-23-P-0205.step",
+      "color": "#adb3ba",
+      "at": [
+        11.294,
+        0,
+        0
+      ]
+    },
+    "Right 12t Sprocket": {
+      "step": "step/12t 1-2- Hex Bore 35 Chain Aluminum Hub Sprocket (217-2662).step",
+      "color": "#404040",
+      "at": [
+        5.7095,
+        4.27585,
+        5.27363
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right 30t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        4.6885,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.86602541,
+        0.49999999
+      ]
+    },
+    "Right 64t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T64_ALUMINUM_POCKETED"
+      },
+      "at": [
+        4.751,
+        4.27585,
+        5.27363
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        3.03e-06,
+        -1
+      ]
+    },
+    "Right Arm Chain": {
+      "step": "step/Chain Mockup.step",
+      "color": "#8c9199",
+      "at": [
+        11.419,
+        0,
+        0
+      ]
+    },
+    "Right Hex Standoff": {
+      "step": "step/1678-23-P-0228.step",
+      "color": "#adb3ba",
+      "at": [
+        11.294,
+        0,
+        0
+      ]
+    },
+    "Right Inner Gearbox Plate": {
+      "step": "step/1678-23-P-204.step",
+      "color": "#adb3ba",
+      "at": [
+        10.25,
+        0,
+        0
+      ]
+    },
+    "Right MAXPlanetary Coupler": {
+      "step": "step/REV-21-2124.step",
+      "color": "#808080",
+      "at": [
+        7.12085,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0.06425768,
+        -0.99793334
+      ],
+      "xAxis": [
+        0,
+        -0.99793334,
+        -0.06425768
+      ]
+    },
+    "Right MAXPlanetary Input Block": {
       "step": "step/REV-21-2106.step",
       "color": "#202020",
       "at": [
-        -7.375,
+        7.375,
         4.6,
         2.94306
       ],
@@ -1108,15 +739,15 @@
       ],
       "xAxis": [
         0,
-        1,
+        -1,
         0
       ]
     },
-    "REV 21 7": {
+    "Right MAXPlanetary Output Block": {
       "step": "step/REV-21-2104.step",
       "color": "#b3b3b3",
       "at": [
-        -5.625,
+        5.625,
         4.6,
         2.94306
       ],
@@ -1126,74 +757,419 @@
         -1
       ],
       "xAxis": [
-        1,
+        -1,
         0,
         0
       ]
     },
-    "217 6515 202 Rev7 2": {
-      "step": "step/217-6515-202 Rev7.step",
-      "at": [
-        -8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        -0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        0.06425768,
-        0.99793334
-      ]
-    },
-    "217 6515 201 Rev6 2": {
-      "step": "step/217-6515-201 Rev6 2.step",
-      "at": [
-        -8.04134,
-        4.6,
-        2.94306
-      ],
-      "zAxis": [
-        0,
-        -0.99793334,
-        0.06425768
-      ],
-      "xAxis": [
-        0,
-        0.06425768,
-        0.99793334
-      ]
-    },
-    "Falcon 2": {
+    "Right Motor": {
       "part": "motors/falcon500V1V2",
       "at": [
-        -7.75,
-        4.60002,
+        7.75,
+        4.59998,
         2.94307
       ],
       "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.06425768,
+        0.99793334
+      ]
+    },
+    "Right Motor Shaft": {
+      "step": "step/217-6515-201 Rev6 2.step",
+      "at": [
+        8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        -0.06425768,
+        0.99793334
+      ]
+    },
+    "Right Motor Shaft Ring": {
+      "step": "step/217-6515-202 Rev7.step",
+      "at": [
+        8.04134,
+        4.6,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0.99793334,
+        0.06425768
+      ],
+      "xAxis": [
+        0,
+        -0.06425768,
+        0.99793334
+      ]
+    },
+    "Right Outer Gearbox Plate": {
+      "step": "step/1678-23-P-203.step",
+      "color": "#adb3ba",
+      "at": [
+        12.338,
+        0,
+        0
+      ]
+    },
+    "Right Output Screw": {
+      "step": "step/Button Head Hex Drive Screw #10-32 x 1-2in (REV-29-2943).step",
+      "color": "#202020",
+      "at": [
+        5.7375,
+        4.60018,
+        2.94306
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Output Shaft": {
+      "step": "step/1678-23-P-0202.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        0,
+        10.54726
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Wide Shaft Spacer": {
+      "step": "step/Wide Shaft Spacer.step",
+      "color": "#7f7f7d",
+      "at": [
+        5.374,
+        6.62789,
+        7.83429
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Shaft Spacer 3": {
+      "step": "step/Shaft Spacer.step",
+      "color": "#7f7f7d",
+      "at": [
+        5.374,
+        6.62789,
+        7.83429
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Shaft Spacer 4": {
+      "step": "step/Shaft Spacer 2.step",
+      "color": "#7f7f7d",
+      "at": [
+        6.294,
+        2.38485,
+        6.94393
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Spacer 2": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_4"
+      },
+      "at": [
+        5.0625,
+        4.599983,
+        2.943347
+      ],
+      "zAxis": [
         1,
         0,
         0
       ],
       "xAxis": [
         0,
-        0.06425768,
-        0.99793334
+        3e-06,
+        -1
       ]
     },
-    "Part": {
-      "step": "step/Part.step",
+    "Spacer 3": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "WCP",
+        "bore": "HEX_1_2",
+        "width": "IN_1_16"
+      },
+      "at": [
+        5.21875,
+        4.59976,
+        2.942905
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866026912,
+        0.499997388
+      ]
+    },
+    "Upper Right Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_5",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        7.125,
+        3.5375,
+        3.78681
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.11906394,
+        0.992886589
+      ]
+    },
+    "Left Pivot Block": {
+      "step": "step/1678-23-P-0256.step",
+      "color": "#adb3ba"
+    },
+    "Left Pivot Washer": {
+      "step": "step/1678-23-P-0238.step",
+      "color": "#adb3ba"
+    },
+    "Nut": {
+      "step": "step/Nut.step",
       "color": "#c0c0c0"
     },
-    "Part 2": {
-      "step": "step/Part 7.step",
+    "Pivot Bushing": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#a9824c",
+      "at": [
+        -6.909,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Pivot Bushing 2": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#a9824c",
+      "at": [
+        -6.669,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Pivot Bushing 3": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#a9824c",
+      "at": [
+        6.679,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Pivot Bushing 4": {
+      "step": "step/2938T25_High-Load Oil-Embedded Sleeve Bearing.step",
+      "color": "#a9824c",
+      "at": [
+        6.919,
+        9.2396,
+        10
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Pivot Plate": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#adb3ba"
+    },
+    "Pivot Plate 2": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#adb3ba",
+      "at": [
+        1.09,
+        0,
+        0
+      ]
+    },
+    "Pivot Plate 3": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#adb3ba",
+      "at": [
+        13.588,
+        0,
+        0
+      ]
+    },
+    "Pivot Plate 4": {
+      "step": "step/1678-23-P-0201.step",
+      "color": "#adb3ba",
+      "at": [
+        14.678,
+        0,
+        0
+      ]
+    },
+    "Right Pivot Block": {
+      "step": "step/1678-23-P-0256.step",
+      "color": "#adb3ba",
+      "at": [
+        13.588,
+        0,
+        0
+      ]
+    },
+    "Right Pivot Washer": {
+      "step": "step/1678-23-P-0238.step",
+      "color": "#adb3ba",
+      "at": [
+        14.713,
+        0,
+        0
+      ]
+    },
+    "Washer": {
+      "step": "step/Washer.step",
       "color": "#c0c0c0"
     },
-    "1678 23 P 0209 2": {
+    "Back Left Gusset": {
+      "step": "step/1678-23-P-0225 2.step",
+      "color": "#adb3ba"
+    },
+    "Back Right Gusset": {
+      "step": "step/1678-23-P-0225.step",
+      "color": "#adb3ba"
+    },
+    "Front Left Gusset": {
+      "step": "step/1678-23-P-0226.step",
+      "color": "#adb3ba"
+    },
+    "Front Right Gusset": {
+      "step": "step/1678-23-P-0226 2.step",
+      "color": "#adb3ba"
+    },
+    "Left Brace": {
+      "step": "step/1678-23-P-0237.step",
+      "color": "#adb3ba"
+    },
+    "Left Upright": {
+      "step": "step/1678-23-P-0209.step",
+      "color": "#adb3ba"
+    },
+    "Left Upright Cap": {
+      "step": "step/1678-23-P-0233.step",
+      "color": "#adb3ba"
+    },
+    "Left Upright Plate": {
+      "step": "step/1678-23-P-0104.step",
+      "color": "#adb3ba"
+    },
+    "Right Brace": {
+      "step": "step/1678-23-P-0237 2.step",
+      "color": "#adb3ba"
+    },
+    "Right Upright": {
       "step": "step/1678-23-P-0209.step",
       "color": "#adb3ba",
       "at": [
@@ -1202,9 +1178,128 @@
         0
       ]
     },
-    "1678 23 P 0237 2": {
-      "step": "step/1678-23-P-0237 2.step",
-      "color": "#adb3ba"
+    "Right Upright Cap": {
+      "step": "step/1678-23-P-0233.step",
+      "color": "#adb3ba",
+      "at": [
+        13.588,
+        0,
+        0
+      ]
+    },
+    "Right Upright Plate": {
+      "step": "step/1678-23-P-0104.step",
+      "color": "#adb3ba",
+      "at": [
+        0,
+        26.1875,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
     }
+  },
+  "folders": {
+    "Left Drive": [
+      "Left 12t Sprocket",
+      "Left 30t Gear",
+      "Left 64t Gear",
+      "Left Arm Chain",
+      "Left Hex Standoff",
+      "Left Inner Gearbox Plate",
+      "Left MAXPlanetary Coupler",
+      "Left MAXPlanetary Input Block",
+      "Left MAXPlanetary Output Block",
+      "Left Motor",
+      "Left Motor Shaft",
+      "Left Motor Shaft Ring",
+      "Left Outer Gearbox Plate",
+      "Left Output Screw",
+      "Left Output Shaft",
+      "Left Wide Shaft Spacer",
+      "Lower Left Screw",
+      "MAXPlanetary Stage",
+      "MAXPlanetary Stage 2",
+      "Motor Screw",
+      "Motor Screw 2",
+      "Plate Spacer",
+      "Plate Spacer 2",
+      "Plate Spacer Sleeve",
+      "Plate Spacer Sleeve 2",
+      "Shaft Spacer",
+      "Shaft Spacer 2",
+      "Spacer",
+      "Upper Left Screw"
+    ],
+    "Right Drive": [
+      "Lower Right Screw",
+      "MAXPlanetary Stage 3",
+      "MAXPlanetary Stage 4",
+      "Motor Screw 3",
+      "Motor Screw 4",
+      "Plate Spacer 3",
+      "Plate Spacer 4",
+      "Plate Spacer Sleeve 3",
+      "Plate Spacer Sleeve 4",
+      "Right 12t Sprocket",
+      "Right 30t Gear",
+      "Right 64t Gear",
+      "Right Arm Chain",
+      "Right Hex Standoff",
+      "Right Inner Gearbox Plate",
+      "Right MAXPlanetary Coupler",
+      "Right MAXPlanetary Input Block",
+      "Right MAXPlanetary Output Block",
+      "Right Motor",
+      "Right Motor Shaft",
+      "Right Motor Shaft Ring",
+      "Right Outer Gearbox Plate",
+      "Right Output Screw",
+      "Right Output Shaft",
+      "Right Wide Shaft Spacer",
+      "Shaft Spacer 3",
+      "Shaft Spacer 4",
+      "Spacer 2",
+      "Spacer 3",
+      "Upper Right Screw"
+    ],
+    "Pivots": [
+      "Left Pivot Block",
+      "Left Pivot Washer",
+      "Nut",
+      "Pivot Bushing",
+      "Pivot Bushing 2",
+      "Pivot Bushing 3",
+      "Pivot Bushing 4",
+      "Pivot Plate",
+      "Pivot Plate 2",
+      "Pivot Plate 3",
+      "Pivot Plate 4",
+      "Right Pivot Block",
+      "Right Pivot Washer",
+      "Washer"
+    ],
+    "Frame": [
+      "Back Left Gusset",
+      "Back Right Gusset",
+      "Front Left Gusset",
+      "Front Right Gusset",
+      "Left Brace",
+      "Left Upright",
+      "Left Upright Cap",
+      "Left Upright Plate",
+      "Right Brace",
+      "Right Upright",
+      "Right Upright Cap",
+      "Right Upright Plate"
+    ]
   }
 }

@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "name": "Climber Right Spool",
+  "units": "in",
+  "parts": {
+    "52t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T52_ALUMINUM"
+      },
+      "at": [
+        0.0,
+        0.67697,
+        0.0
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99999999,
+        0,
+        -0.00014601
+      ]
+    },
+    "Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "HEX_1_2_IN",
+        "fit": "NONE",
+        "outside": "0.75 in",
+        "length": "0.427 in",
+        "color": "666b75"
+      },
+      "at": [
+        0.000158,
+        -0.513,
+        -0.000238
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.499997434,
+        0,
+        0.866026885
+      ]
+    },
+    "Spool Shaft": {
+      "step": "step/1678-22-P-0609.step",
+      "color": "#adb3ba",
+      "at": [
+        -10.17566,
+        2.675,
+        -7.67449
+      ]
+    },
+    "String Spool": {
+      "step": "step/1678-22-P-0622.step",
+      "color": "#adb3ba",
+      "at": [
+        -10.15,
+        2.675,
+        -4.16868
+      ],
+      "connectors": {
+        "string": {
+          "at": [
+            10.15,
+            -2.715,
+            4.17
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}
