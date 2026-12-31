@@ -269,8 +269,8 @@
             "id": "across",
             "title": "When to use hex shaft",
             "text": [
-                "1/2 in hex shaft is easy to buy parts for, and fine where the twist is small. That means a short shaft, or one early in the gearbox with most of the reduction still to come.",
                 "How far a shaft twists depends on its length, and most of all on how wide the shaft is. Half the length twists half as much, and a shaft twice as wide is 16 times as hard to twist. Steel hex twists about a third as much as aluminum, and weighs about three times as much.",
+                "1/2 in hex shaft is easy to buy parts for, and fine where the twist is small. That means a short shaft, or one early in the gearbox with most of the reduction still to come.",
                 "If a hex shaft has to carry the arm's whole load across the robot, use [HXL, MAXSpline or a large tube](/aster/articles/arm-pivot#ways) there."
             ],
             "examples": [
