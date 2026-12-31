@@ -9,6 +9,7 @@ import { robotOf } from "../article-groups";
 import { useArticleSearch } from "../queries";
 import { robotTeamLine } from "../record-values";
 import { useArticleGroups } from "../use-article-groups";
+import { RobotThumbnail } from "./robot-thumbnail";
 import styles from "./article-nav.module.css";
 
 /** Every article by what it's about, beside the one that's open. */
@@ -36,6 +37,7 @@ function ArticleGroups(): ReactNode {
                         key={topic}
                         active={topic === open}
                         label={robot?.name ?? title}
+                        leftSection={robot && <RobotThumbnail topic={topic} />}
                         description={
                             robot && robotTeamLine(undefined, robot.record)
                         }
@@ -96,6 +98,9 @@ function Hits(props: HitsProps): ReactNode {
                 <NavLink
                     key={`${topic} ${section}`}
                     label={title}
+                    leftSection={
+                        robotOf(topic) && <RobotThumbnail topic={topic} />
+                    }
                     description={article}
                     renderRoot={(others) => (
                         <Link

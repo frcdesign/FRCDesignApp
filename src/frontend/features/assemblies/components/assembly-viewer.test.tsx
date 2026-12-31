@@ -88,7 +88,7 @@ function show(
             "limits" | "poses" | "motion" | "startingPose" | "parts" | "trains"
         >
     >,
-    team?: Pick<Report, "off" | "guides">,
+    team?: Pick<Report, "off" | "guides" | "blockCad">,
     isChecked?: boolean
 ) {
     const mesh = { primitives: [], lines: [], connectors: [] };
@@ -270,6 +270,19 @@ it("says why a team has a check of its own, and why it turned one of ours off", 
     expect(screen.getByText("Turned off")).toBeDefined();
     expect(screen.getByText("Tapped plate")).toBeDefined();
     expect(screen.getByText("We use thread locker")).toBeDefined();
+});
+
+it("says what of a robot has only had its layout checked", () => {
+    show([], undefined, undefined, {
+        blockCad: { isWhole: true, others: ["Arm"] }
+    });
+    fireEvent.click(rail("Problems"));
+    expect(screen.getAllByText("Block CAD").length).toBeGreaterThan(0);
+    expect(
+        screen.getAllByText(
+            "Only its layout is checked so far, except for Arm."
+        ).length
+    ).toBeGreaterThan(0);
 });
 
 it("lists an assembly's parts under it, and its copies under them", () => {
