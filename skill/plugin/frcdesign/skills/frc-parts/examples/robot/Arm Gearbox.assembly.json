@@ -386,7 +386,8 @@
             "at": [0, 0, -2.17],
             "on": "Back Plate.pivot",
             "moves": {
-                "type": "turn"
+                "type": "turn",
+                "range": [-540, 180]
             }
         },
         "Arm Sprocket": {
