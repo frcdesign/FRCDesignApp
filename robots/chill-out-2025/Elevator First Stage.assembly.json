@@ -1,0 +1,1776 @@
+{
+  "format": 1,
+  "name": "Elevator First Stage",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Left Upright Tube": {
+      "step": "step/Tube 2-x1-x37-.step"
+    },
+    "Upper Cross Tube": {
+      "step": "step/Tube 2-x1-x9.5-.step"
+    },
+    "Lower Cross Tube": {
+      "step": "step/Tube 2-x1-x9.5- 2.step"
+    },
+    "Right Upright Tube": {
+      "step": "step/Tube 2-x1-x37- 2.step"
+    },
+    "Jam Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        5,
+        -0.133,
+        40
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.86606764,
+        0,
+        0.49992684
+      ]
+    },
+    "Rivet": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -5.526623,
+        2.125004,
+        40.527
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -5.250252,
+        0.0005,
+        4.250126
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        -0.500032449
+      ]
+    },
+    "Jam Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        5.5,
+        -0.008,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86606764,
+        0,
+        -0.49992684
+      ]
+    },
+    "Lower Right Belt Idler": {
+      "step": "step/StandardIdler.step",
+      "color": "#3b61b4",
+      "at": [
+        -0.75,
+        1.98032,
+        42.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "connectors": {
+        "belt": {
+          "at": [
+            6.25,
+            0.97532,
+            37.0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Jam Nut 3": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -5.5,
+        -0.008,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86606764,
+        0,
+        -0.49992684
+      ]
+    },
+    "Socket Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -4.875,
+        0.5,
+        3.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50003746,
+        -0.86600378
+      ]
+    },
+    "Lower Right 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        4.75,
+        1,
+        3.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Socket Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.25,
+        1.5,
+        3.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.50003746,
+        0.86600378,
+        0
+      ]
+    },
+    "Jam Nut 4": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "WCP",
+        "size": "NO_10_32"
+      },
+      "at": [
+        -5,
+        -0.133,
+        40
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.86606764,
+        0,
+        -0.49992684
+      ]
+    },
+    "Rivet 2": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -3.749623,
+        -0.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Idler Spacer": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -11.75,
+        0,
+        -31.5
+      ]
+    },
+    "Right Lower Hardstop": {
+      "step": "step/FirstStageHardstop.step",
+      "color": "#3b61b4"
+    },
+    "Idler Spacer 2": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -1.25,
+        0,
+        3
+      ]
+    },
+    "Rivet 3": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -5.526623,
+        -0.125004,
+        40.527
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -5,
+        0.71826,
+        40
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        0.08045946
+      ]
+    },
+    "Button Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        4.249748,
+        1.9995,
+        3.249874
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        0.500032449
+      ]
+    },
+    "Front Left Top Gusset": {
+      "step": "step/FirstStageGusset.step",
+      "color": "#eaeaea"
+    },
+    "Lower Left Belt Idler": {
+      "step": "step/StandardIdler.step",
+      "color": "#3b61b4",
+      "at": [
+        -11.75,
+        0.01969,
+        -31.5
+      ],
+      "connectors": {
+        "belt": {
+          "at": [
+            6.25,
+            0.98531,
+            37.0
+          ],
+          "zAxis": [
+            0,
+            -1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Button Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -4.250252,
+        0.0005,
+        3.250126
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        -0.500032449
+      ]
+    },
+    "Rivet 4": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        4.249623,
+        2.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shoulder Screw": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "MCMASTER",
+        "diameter": "IN_1_4",
+        "head": "STANDARD",
+        "thread": "NO_10_24",
+        "length": "IN_2"
+      },
+      "at": [
+        -5.500251,
+        2.00025,
+        5.499873
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.393204944,
+        0,
+        0.919450853
+      ]
+    },
+    "Lower Left 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -4.75,
+        1,
+        3.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Button Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -4.250252,
+        1.9995,
+        3.249874
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        0.500032449
+      ]
+    },
+    "Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -5,
+        1.24237,
+        40
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        -0.08045946
+      ]
+    },
+    "Rivet 5": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        5.526623,
+        2.125004,
+        40.527
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Idler Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        5,
+        0.71826,
+        40
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        0.08045946
+      ]
+    },
+    "Right Lower Hardstop 2": {
+      "step": "step/FirstStageHardstop.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        2.25,
+        0
+      ]
+    },
+    "Idler Spacer 3": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -1.25,
+        2,
+        77
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Rivet 6": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        5.526623,
+        -0.125004,
+        40.527
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Shoulder Screw 2": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "MCMASTER",
+        "diameter": "IN_1_4",
+        "head": "STANDARD",
+        "thread": "NO_10_24",
+        "length": "IN_2"
+      },
+      "at": [
+        5.499749,
+        2.00025,
+        5.499873
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.393204944,
+        0,
+        0.919450853
+      ]
+    },
+    "Rivet 7": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        3.249623,
+        2.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Right Belt Idler": {
+      "step": "step/StandardIdler.step",
+      "color": "#3b61b4",
+      "at": [
+        -1.25,
+        1.98032,
+        77
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "connectors": {
+        "belt": {
+          "at": [
+            6.25,
+            0.97532,
+            37.0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Idler Bearing 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -5.5,
+        1.28174,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        -0.08045946
+      ]
+    },
+    "Rivet 8": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        3.749623,
+        -0.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Idler Bearing 5": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        -5.5,
+        0.75763,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        0.08045946
+      ]
+    },
+    "Idler Spacer 4": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -0.75,
+        2,
+        42.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Rivet 9": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -4.249623,
+        -0.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Upper Left 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -5.25,
+        1,
+        3.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Idler Spacer 5": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -11.25,
+        2,
+        77
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Rivet 10": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -3.249623,
+        -0.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Idler Spacer 6": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -0.75,
+        0,
+        -31.5
+      ]
+    },
+    "Rivet 11": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -3.249623,
+        2.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 12": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        3.749623,
+        2.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Socket Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -5.25,
+        0.5,
+        3.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.50003746,
+        0.86600378,
+        0
+      ]
+    },
+    "Left Lower Hardstop": {
+      "step": "step/FirstStageHardstop.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        0,
+        12.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Rivet 13": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -3.749623,
+        2.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        4.249748,
+        0.0005,
+        3.250126
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        -0.500032449
+      ]
+    },
+    "Idler Bearing 6": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        5.5,
+        0.71826,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        0.08045946
+      ]
+    },
+    "Rivet 14": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        3.249623,
+        -0.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Socket Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -4.875,
+        1.5,
+        3.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.50003746,
+        -0.86600378
+      ]
+    },
+    "Button Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -5.250252,
+        1.9995,
+        4.249874
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        0.500032449
+      ]
+    },
+    "Rivet 15": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        -4.249623,
+        2.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Idler Bearing 7": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        5.5,
+        1.24237,
+        5.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        -0.08045946
+      ]
+    },
+    "Shoulder Screw 3": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "MCMASTER",
+        "diameter": "IN_1_4",
+        "head": "STANDARD",
+        "thread": "NO_10_24",
+        "length": "IN_2_25"
+      },
+      "at": [
+        4.999749,
+        2.12525,
+        39.999873
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.393203647,
+        0,
+        0.919451408
+      ]
+    },
+    "Upper Right 2x1 Tube Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "WCP",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        5.25,
+        1,
+        3.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Button Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        5.249748,
+        1.9995,
+        4.249874
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        0.500032449
+      ]
+    },
+    "Shoulder Screw 4": {
+      "part": "fasteners/shoulderScrew",
+      "choices": {
+        "vendor": "MCMASTER",
+        "diameter": "IN_1_4",
+        "head": "STANDARD",
+        "thread": "NO_10_24",
+        "length": "IN_2_25"
+      },
+      "at": [
+        -5.000251,
+        2.12525,
+        39.999873
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.393203647,
+        0,
+        0.919451408
+      ]
+    },
+    "Upper Left Belt Idler": {
+      "step": "step/StandardIdler.step",
+      "color": "#3b61b4",
+      "at": [
+        -11.25,
+        1.98032,
+        77
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ],
+      "connectors": {
+        "belt": {
+          "at": [
+            6.25,
+            0.97532,
+            37.0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Socket Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.25,
+        1.5,
+        3.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.50003746,
+        -0.86600378,
+        0
+      ]
+    },
+    "Left Lower Hardstop 2": {
+      "step": "step/FirstStageHardstop.step",
+      "color": "#3b61b4",
+      "at": [
+        0,
+        2,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Idler Spacer 7": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -11.75,
+        2,
+        42.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Rivet 16": {
+      "part": "fasteners/rivet",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "IN_3_16",
+        "head": "DOME",
+        "material": "ALUMINUM",
+        "grip": "GRIP_1_4"
+      },
+      "at": [
+        4.249623,
+        -0.125004,
+        40.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Socket Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4.875,
+        1.5,
+        3.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50003746,
+        -0.86600378
+      ]
+    },
+    "Socket Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        5.25,
+        0.5,
+        3.625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.50003746,
+        -0.86600378,
+        0
+      ]
+    },
+    "Idler Spacer 8": {
+      "step": "step/IdlerSpacer.step",
+      "color": "#3b61b4",
+      "at": [
+        -11.25,
+        0,
+        3
+      ]
+    },
+    "Back Right Top Gusset": {
+      "step": "step/FirstStageGusset.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        2,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Button Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_25"
+      },
+      "at": [
+        5.249748,
+        0.0005,
+        4.250126
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866006668,
+        0,
+        -0.500032449
+      ]
+    },
+    "Back Left Top Gusset": {
+      "step": "step/FirstStageGusset.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        2.125,
+        0
+      ]
+    },
+    "Front Right Top Gusset": {
+      "step": "step/FirstStageGusset.step",
+      "color": "#eaeaea",
+      "at": [
+        0,
+        -0.125,
+        0
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Right Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "LONG"
+      },
+      "at": [
+        6,
+        0.999619,
+        3.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        4.067e-06,
+        -1
+      ]
+    },
+    "Socket Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        4.875,
+        0.5,
+        3.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.50003746,
+        -0.86600378
+      ]
+    },
+    "Left Bearing Block": {
+      "part": "elevatorBlocks/elevatorBlock",
+      "choices": {
+        "vendor": "SDS",
+        "spacerLength": "LONG"
+      },
+      "at": [
+        -6,
+        1.000381,
+        3.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -4.067e-06,
+        -1
+      ]
+    },
+    "Idler Bearing 8": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "WCP",
+        "type": "RADIAL",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_5_X_0_188"
+      },
+      "at": [
+        5,
+        1.24237,
+        40
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.99675788,
+        0,
+        -0.08045946
+      ]
+    }
+  },
+  "folders": {
+    "Lower Left Belt Idler": [
+      "Idler Bearing 4",
+      "Idler Bearing 5",
+      "Idler Spacer",
+      "Idler Spacer 7",
+      "Jam Nut 3",
+      "Lower Left Belt Idler",
+      "Shoulder Screw"
+    ],
+    "Lower Right Belt Idler": [
+      "Idler Bearing 6",
+      "Idler Bearing 7",
+      "Idler Spacer 4",
+      "Idler Spacer 6",
+      "Jam Nut 2",
+      "Lower Right Belt Idler",
+      "Shoulder Screw 2"
+    ],
+    "Upper Left Belt Idler": [
+      "Idler Bearing",
+      "Idler Bearing 2",
+      "Idler Spacer 5",
+      "Idler Spacer 8",
+      "Jam Nut 4",
+      "Shoulder Screw 4",
+      "Upper Left Belt Idler"
+    ],
+    "Upper Right Belt Idler": [
+      "Idler Bearing 3",
+      "Idler Bearing 8",
+      "Idler Spacer 2",
+      "Idler Spacer 3",
+      "Jam Nut",
+      "Shoulder Screw 3",
+      "Upper Right Belt Idler"
+    ],
+    "Frame": [
+      "Back Left Top Gusset",
+      "Back Right Top Gusset",
+      "Front Left Top Gusset",
+      "Front Right Top Gusset",
+      "Left Bearing Block",
+      "Left Lower Hardstop",
+      "Left Lower Hardstop 2",
+      "Left Upright Tube",
+      "Lower Cross Tube",
+      "Lower Left 2x1 Tube Plug",
+      "Lower Right 2x1 Tube Plug",
+      "Right Bearing Block",
+      "Right Lower Hardstop",
+      "Right Lower Hardstop 2",
+      "Right Upright Tube",
+      "Rivet",
+      "Rivet 10",
+      "Rivet 11",
+      "Rivet 12",
+      "Rivet 13",
+      "Rivet 14",
+      "Rivet 15",
+      "Rivet 16",
+      "Rivet 2",
+      "Rivet 3",
+      "Rivet 4",
+      "Rivet 5",
+      "Rivet 6",
+      "Rivet 7",
+      "Rivet 8",
+      "Rivet 9",
+      "Upper Cross Tube",
+      "Upper Left 2x1 Tube Plug",
+      "Upper Right 2x1 Tube Plug"
+    ],
+    "Hardware": [
+      "Button Screw",
+      "Button Screw 2",
+      "Button Screw 3",
+      "Button Screw 4",
+      "Button Screw 5",
+      "Button Screw 6",
+      "Button Screw 7",
+      "Button Screw 8",
+      "Socket Screw",
+      "Socket Screw 2",
+      "Socket Screw 3",
+      "Socket Screw 4",
+      "Socket Screw 5",
+      "Socket Screw 6",
+      "Socket Screw 7",
+      "Socket Screw 8"
+    ]
+  }
+}

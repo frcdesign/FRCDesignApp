@@ -5,6 +5,12 @@ import ASSEMBLIES from "../../../../skill/plugin/frcdesign/skills/frc-parts/refe
 import CHECKS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/checks.md?raw";
 import COMMENTS from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/comments.md?raw";
 import PUBLISHING from "../../../../skill/plugin/frcdesign/skills/frc-parts/references/publishing.md?raw";
+import { ARTICLES } from "../../../../skill/src/assembly/articles.ts";
+import {
+    listArticles,
+    readArticle
+} from "../../../../skill/src/assembly/read-article.ts";
+import { TOPIC_IDS } from "../../../../skill/src/assembly/topics.ts";
 import { type GuideId, GUIDES } from "../../../../skill/src/assembly/guides.ts";
 import { getDb } from "../../db/client";
 import { forbiddenError, handledError } from "../../lib/api-error";
@@ -71,6 +77,8 @@ const guideTopic = z.enum([
     ...(Object.keys(GUIDES) as GuideId[])
 ]);
 
+const ARTICLE_TOPICS = TOPIC_IDS.filter((topic) => ARTICLES[topic]);
+
 const TOOLS = {
     list_robots: mcpTool({
         description:
@@ -90,6 +98,18 @@ const TOOLS = {
                     ? MANUAL[topic as keyof typeof MANUAL]
                     : GUIDES[topic as GuideId]
             )
+    }),
+    read_article: mcpTool({
+        description:
+            "An article on ways to build part of a robot, such as driving an arm or rigging an elevator: what each way costs, and real robots that did it. A check's `article` names the one it's about, before the #. Without a topic, lists them.",
+        input: z.object({ topic: z.enum(ARTICLE_TOPICS).optional() }),
+        isReadOnly: true,
+        run: (c, { topic }) => {
+            const { origin } = new URL(c.req.url);
+            return Promise.resolve(
+                topic ? readArticle(topic, origin) : listArticles(origin)
+            );
+        }
     }),
     read_robot: mcpTool({
         description:
