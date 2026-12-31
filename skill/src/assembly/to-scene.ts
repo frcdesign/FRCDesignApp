@@ -6,6 +6,7 @@ import { frameOutline } from "./footprint.ts";
 import { isLaterPiece, isLink, isPiece, wholeMassOf } from "./energy-chains.ts";
 import { type Assembly, drawnOf, movedIn, type Part } from "./load.ts";
 import type { Place } from "./motion.ts";
+import { plateShapeOf } from "./plate-shape.ts";
 import type { RunPart } from "./runs.ts";
 import { eachFile } from "./names.ts";
 import type {
@@ -91,6 +92,10 @@ export function toScene(
                     url,
                     material,
                     massGrams,
+                    plate:
+                        categoryOf(part) === "cots"
+                            ? undefined
+                            : plateShapeOf(model.geometry.mesh),
                     bounds: mesh.bounds,
                     mesh
                 });

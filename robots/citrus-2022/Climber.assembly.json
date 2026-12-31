@@ -15,22 +15,22 @@
   "linkages": {
     "Right Arm Gas Spring": {
       "joins": [
-        "Base/4138T525 Gas Spring 2.pin",
+        "Base/Right Gas Spring Rod.pin",
         "Right Arm.spring"
       ],
       "solves": [
-        "Base/4138T525 Gas Spring",
-        "Base/4138T525 Gas Spring 2"
+        "Base/Right Gas Spring Body",
+        "Base/Right Gas Spring Rod"
       ]
     },
     "Left Arm Gas Spring": {
       "joins": [
-        "Base/4138T525 Gas Spring 4.pin",
+        "Base/Left Gas Spring Rod.pin",
         "Left Arm.spring"
       ],
       "solves": [
-        "Base/4138T525 Gas Spring 3",
-        "Base/4138T525 Gas Spring 4"
+        "Base/Left Gas Spring Body",
+        "Base/Left Gas Spring Rod"
       ]
     }
   },

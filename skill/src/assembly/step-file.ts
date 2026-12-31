@@ -674,15 +674,21 @@ export class StepFile {
                 high[axis] = Math.max(high[axis], at);
             }
         };
+        // SolidWorks sometimes gives an edge something else for a vertex
         const pointAt = (vertex: string) =>
-            this.numbers(reference(this.argumentsAt(reference(vertex))[1]));
+            this.typeOf(reference(vertex)) === "VERTEX_POINT"
+                ? this.numbers(
+                      reference(this.argumentsAt(reference(vertex))[1])
+                  )
+                : undefined;
         for (const id of this.closure(solids)) {
             const entity = this.entity(id);
             if (!entity.startsWith("EDGE_CURVE(")) continue;
             const [, from, to, curve, isForward] = argumentsOf(entity);
             const [start, end] = [pointAt(from), pointAt(to)];
-            reach(start);
-            reach(end);
+            if (start) reach(start);
+            if (end) reach(end);
+            if (!start || !end) continue;
             const line = this.entity(reference(curve));
             if (!line.startsWith("CIRCLE(")) continue;
             const [, at, radius] = argumentsOf(line);
