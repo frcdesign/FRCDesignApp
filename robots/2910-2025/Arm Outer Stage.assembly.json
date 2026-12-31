@@ -632,7 +632,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.8125,
+            14.125,
+            9.763729
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.499998653,
+            -0.866026181
+          ]
+        }
+      }
     },
     "Climber Drive Shaft": {
       "step": "step/61-01-12.step",
@@ -651,7 +675,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -2.15625,
+            8.790538,
+            5.1875
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -0.866026181,
+            0.499998653
+          ]
+        }
+      }
     },
     "Spacer 6": {
       "part": "customSpacers/customSpacer",
@@ -911,7 +959,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.8125,
+            12.916187,
+            11.894755
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
     },
     "Spacer 7": {
       "part": "customSpacers/customSpacer",
@@ -1026,7 +1098,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -1.987,
+            -10,
+            9.763729
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.839835885,
+            0.542840387
+          ]
+        }
+      }
     },
     "Left Side Plate": {
       "step": "step/61-01-07.step",
@@ -1140,7 +1236,31 @@
         -1,
         0,
         0
-      ]
+      ],
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -2.15625,
+            10.339716,
+            5.5875
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            0.866023921,
+            -0.500002568
+          ]
+        }
+      }
     },
     "Spacer 4": {
       "part": "customSpacers/customSpacer",

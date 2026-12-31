@@ -1,8 +1,8 @@
 {
-    "loose-part": 252,
+    "loose-part": 247,
     "overlap": 135,
+    "bearing-retention": 14,
     "wrong-way": 14,
-    "bearing-retention": 10,
     "tool-access": 8,
     "bearing-fit": 7,
     "discontinued": 6,
@@ -14,6 +14,7 @@
     "uneven-pair": 2,
     "energy-chain": 1,
     "gear-spacing": 1,
+    "shaft-slide": 1,
     "electronics": 1,
     "battery": 1,
     "arm-encoder": 1

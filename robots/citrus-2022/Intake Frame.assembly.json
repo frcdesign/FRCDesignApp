@@ -109,7 +109,31 @@
     },
     "Gear Shaft": {
       "step": "step/1678-22-P-1010.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.1875,
+            -2.598806,
+            5.000002
+          ],
+          "zAxis": [
+            1,
+            0.000001309,
+            0.000001286
+          ],
+          "xAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
     },
     "Gearbox Plate": {
       "step": "step/1678-22-P-1007.step",
@@ -234,7 +258,31 @@
     },
     "Cross Shaft": {
       "step": "step/1678-22-P-1002.step",
-      "color": "#adb3ba"
+      "color": "#adb3ba",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.38,
+            -4.56146,
+            5.399994
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
     },
     "Left 16t Sprocket": {
       "part": "sprockets/sprocket",
