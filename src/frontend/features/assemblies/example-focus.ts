@@ -1,12 +1,14 @@
 import { framesOf, Mechanism } from "../../../../skill/src/assembly/motion.ts";
-import { ALL_MOVES } from "../../../../skill/src/assembly/view-ids.ts";
+import {
+    ALL_MOVES,
+    type ViewId
+} from "../../../../skill/src/assembly/view-ids.ts";
 import { labelOf } from "../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyScene,
     ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
-import type { ViewId } from "../../../../skill/src/assembly/view-ids.ts";
 import type { Playing, Shown, Tint } from "./assembly-stage";
 import { partsOf } from "./comments";
 import { focusOn, lookAtFocus, playFocus } from "./focus";
