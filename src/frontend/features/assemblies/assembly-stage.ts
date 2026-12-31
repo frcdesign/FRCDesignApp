@@ -1036,13 +1036,6 @@ export class AssemblyStage {
         );
     }
 
-    /** Closer by this many times, or further away under 1. */
-    zoomBy(times: number): void {
-        const { controls, camera } = this;
-        const zoom = camera.zoom * times;
-        this.look(this.direction(), controls.target.clone(), zoom, true);
-    }
-
     dispose(): void {
         cancelAnimationFrame(this.turning);
         cancelAnimationFrame(this.queued ?? 0);
