@@ -11,6 +11,7 @@ import materials from "../../../articles/materials.json" with { type: "json" };
 import plates from "../../../articles/plates.json" with { type: "json" };
 import prints from "../../../articles/prints.json" with { type: "json" };
 import servicing from "../../../articles/servicing.json" with { type: "json" };
+import wheels from "../../../articles/wheels.json" with { type: "json" };
 import type { ArticlePart, CheckId } from "./report.ts";
 import type { TopicId } from "./topics.ts";
 import type { ViewId } from "./view-ids.ts";
@@ -100,6 +101,7 @@ export interface ArticleLink {
 export const ARTICLES: Partial<Record<ArticleId, Article>> = {
     "arm-pivot": armPivot,
     elevator: elevator as Article,
+    wheels,
     manufacturing,
     plates: plates as Article,
     prints,

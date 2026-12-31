@@ -27,6 +27,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     intake: "mechanisms",
     shooter: "mechanisms",
     turret: "mechanisms",
+    wheels: "mechanisms",
     bumpers: "drivetrain",
     drivetrain: "drivetrain",
     "outside-frame": "drivetrain",
