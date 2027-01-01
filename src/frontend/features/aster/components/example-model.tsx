@@ -215,7 +215,9 @@ function Model(props: ModelProps): ReactNode {
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
-    const [isPlaying, setIsPlaying] = useState(true);
+    // A whole robot can reach far past where it rests, which it's framed for until it's played
+    const [hasPlayed, setHasPlayed] = useState(Boolean(parts?.length || view));
+    const [isPlaying, setIsPlaying] = useState(hasPlayed);
     const [picked, setPicked] = useState<string>();
     /** What was hidden by hand. */
     const [putAway, setPutAway] = useState<ReadonlySet<string>>(NONE);
@@ -260,6 +262,7 @@ function Model(props: ModelProps): ReactNode {
         const left = partsOf(scene.parts, heldHidden ?? []);
         return {
             ...focus.shown,
+            playing: hasPlayed ? focus.shown.playing : undefined,
             selected: new Set(picked ? [picked] : []),
             hidden: new Set([
                 ...focus.shown.hidden,
@@ -267,14 +270,28 @@ function Model(props: ModelProps): ReactNode {
                 ...putAway
             ])
         };
-    }, [scene, focus, heldHidden, picked, putAway]);
+    }, [scene, focus, hasPlayed, heldHidden, picked, putAway]);
+    const tags = useMemo(() => {
+        const tints = [...(close.shown.tints ?? [])];
+        return close.legend.map(
+            ({ name = "", color }, i): ArticleLabel =>
+                labels?.[i] ?? {
+                    name,
+                    parts: tints.flatMap(([id, tint]) =>
+                        tint.color === color ? [id] : []
+                    )
+                }
+        );
+    }, [close, labels]);
     const shown = useMemo(() => {
         if (!pointed) return settled;
         const colorOf = colorFrom(colors);
-        const color = labelColor(labels?.indexOf(pointed) ?? 0, colorOf);
+        const color =
+            close.legend[tags.indexOf(pointed)]?.color ??
+            labelColor(0, colorOf);
         const on = { names: pointed.parts, color };
         return pointOut(scene, settled, on, colorOf);
-    }, [scene, settled, pointed, labels, colors]);
+    }, [scene, settled, pointed, close, tags, colors]);
     const drawn = useMemo(() => {
         const { hidden } = shown;
         return new Set(
@@ -283,34 +300,17 @@ function Model(props: ModelProps): ReactNode {
     }, [scene, shown]);
     const { packs } = usePackQueries(robot, undefined, scene, drawn);
     useEffect(() => canvasRef.current?.fit(around, from), [around, from]);
-    const { playing } = shown;
+    useEffect(() => {
+        if (hasPlayed) canvasRef.current?.fit(around);
+    }, [hasPlayed, around]);
+    const { playing } = focus.shown;
     const slide = (moved: Parameters<CanvasHandle["slideTo"]>[0]) => {
+        setHasPlayed(true);
         setIsPlaying(false);
         canvasRef.current?.slideTo(moved);
     };
     return (
         <Stack gap={0} h="100%">
-            {legend.length > 0 && (
-                <Group gap="xs" p="sm" wrap="wrap">
-                    {legend.map(({ name, color }, i) => (
-                        <Badge
-                            key={color + name}
-                            {...pointingAt(
-                                labels?.[i],
-                                onPoint,
-                                pointed !== undefined && pointed === labels?.[i]
-                            )}
-                            color={color}
-                            size="lg"
-                            tt="none"
-                            variant="filled"
-                            autoContrast
-                        >
-                            {name ?? m.assemblyViewerStill()}
-                        </Badge>
-                    ))}
-                </Group>
-            )}
             <Box pos="relative" flex={1}>
                 <AssemblyCanvas
                     ref={canvasRef}
@@ -365,6 +365,7 @@ function Model(props: ModelProps): ReactNode {
                         stops={playing.stops}
                         isPlaying={isPlaying}
                         onPlay={(isOn) => {
+                            setHasPlayed(true);
                             setIsPlaying(isOn);
                             canvasRef.current?.slideTo(
                                 isOn ? undefined : canvasRef.current.moved()
@@ -373,6 +374,27 @@ function Model(props: ModelProps): ReactNode {
                         onSlide={slide}
                         onSlid={slide}
                     />
+                </Group>
+            )}
+            {legend.length > 0 && (
+                <Group gap="xs" p="sm" wrap="wrap">
+                    {legend.map(({ name, color }, i) => (
+                        <Badge
+                            key={color + name}
+                            {...pointingAt(
+                                tags[i],
+                                onPoint,
+                                pointed === tags[i]
+                            )}
+                            color={color}
+                            size="lg"
+                            tt="none"
+                            variant="filled"
+                            autoContrast
+                        >
+                            {name ?? m.assemblyViewerStill()}
+                        </Badge>
+                    ))}
                 </Group>
             )}
         </Stack>
