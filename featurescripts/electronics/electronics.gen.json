@@ -200,8 +200,59 @@
           "vendor": "REV",
           "partNumber": "REV-11-2159",
           "material": "ABS",
-          "mass": 0.12,
+          "mass": 0.142,
           "url": "https://www.revrobotics.com/rev-11-2159/"
+        }
+      ]
+    },
+    "thriftyNova": {
+      "name": "Thrifty Nova",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Thrifty Nova Brushless Motor Controller",
+          "vendor": "ThriftyBot",
+          "partNumber": "TTB-0100",
+          "material": "ABS",
+          "mass": 0.102,
+          "url": "https://www.thethriftybot.com/products/thrifty-nova"
+        }
+      ]
+    },
+    "servoHub": {
+      "name": "Servo Hub",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "Servo Hub",
+          "vendor": "REV",
+          "partNumber": "REV-11-1855",
+          "material": "ABS",
+          "mass": 0.044,
+          "url": "https://www.revrobotics.com/rev-11-1855/"
+        }
+      ]
+    },
+    "candi": {
+      "name": "CANdi",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "CANdi CAN Digital Input Device",
+          "vendor": "WCP",
+          "partNumber": "WCP-1698",
+          "material": "Polycarbonate",
+          "mass": 0.0281,
+          "url": "https://wcproducts.com/products/wcp-1698"
         }
       ]
     },
@@ -1000,6 +1051,155 @@
             80.1,
             10,
             17
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "THRIFTY_NOVA",
+      "studio": "thriftyNova",
+      "vendor": "THRIFTYBOT",
+      "partNumber": "TTB-0100",
+      "role": "motor-controller",
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        },
+        {
+          "id": "motorA",
+          "name": "Motor phase A, red"
+        },
+        {
+          "id": "motorB",
+          "name": "Motor phase B, black"
+        },
+        {
+          "id": "motorC",
+          "name": "Motor phase C, white"
+        },
+        {
+          "id": "can",
+          "name": "CAN"
+        },
+        {
+          "id": "data",
+          "name": "Motor's sensor cable"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            -79.1,
+            -8,
+            5
+          ],
+          "to": [
+            -41,
+            8,
+            19
+          ]
+        },
+        {
+          "name": "motor",
+          "from": [
+            41,
+            -11,
+            5
+          ],
+          "to": [
+            79.1,
+            11,
+            19
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "SERVO_HUB",
+      "studio": "servoHub",
+      "vendor": "REV",
+      "partNumber": "REV-11-1855",
+      "role": null,
+      "terminals": [
+        {
+          "id": "can",
+          "name": "CAN H and L, in and out"
+        },
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "wires",
+          "from": [
+            -12,
+            -81.1,
+            3
+          ],
+          "to": [
+            12,
+            -43,
+            15
+          ]
+        }
+      ],
+      "beam": null
+    },
+    {
+      "device": "CANDI",
+      "studio": "candi",
+      "vendor": "WCP",
+      "partNumber": "WCP-1698",
+      "role": null,
+      "terminals": [
+        {
+          "id": "input",
+          "name": "Power and CAN, in and out"
+        },
+        {
+          "id": "sensors",
+          "name": "Sensors' power and signals"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "input",
+          "from": [
+            -69.1,
+            -11,
+            2
+          ],
+          "to": [
+            -31,
+            11,
+            14
+          ]
+        },
+        {
+          "name": "sensors",
+          "from": [
+            31,
+            -11,
+            2
+          ],
+          "to": [
+            69.1,
+            11,
+            14
           ]
         }
       ],

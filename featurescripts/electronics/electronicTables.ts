@@ -17,6 +17,7 @@ import { KeyMap } from "../../fs/src/util/pyformat.ts";
 import { capitalize, jsonDumps } from "../../fs/src/util/text.ts";
 import { listedPartNumber } from "../core/lib/pages.ts";
 import {
+    CANDI_LABEL,
     CANCODER_LABEL,
     CANIVORE_LABEL,
     CANRANGE_LABEL,
@@ -29,12 +30,13 @@ import {
     VRM_LABEL
 } from "./lib/ctreArt.ts";
 import { LIMELIGHT_3_NAME, LIMELIGHT_3_POLARITY, LIMELIGHT_4_NAME, LIMELIGHT_4_POLARITY } from "./lib/limelightArt.ts";
+import { THRIFTY_NOVA_LABEL } from "./lib/novaArt.ts";
 import { ROBORIO_LABELS } from "./lib/niArt.ts";
 import { PDP_END, PDP_LABELS, PDP_SIDE } from "./lib/pdpArt.ts";
 import { BATTERY_LABEL, MAIN_BREAKER_LABELS, MAIN_BREAKER_RESET } from "./lib/powerArt.ts";
 import { RADIO_LIGHTS, RADIO_NAME, RADIO_PORTS } from "./lib/radioArt.ts";
 import { ORANGE_PI_CASE_LABELS } from "./lib/reduxArt.ts";
-import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, PH_LABELS, PH_PORTS, PH_VOLTAGES, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
+import { MPM_LABELS, PDH_DIGITS, PDH_LABELS, PDH_TERMINALS, PH_LABELS, PH_PORTS, PH_VOLTAGES, SERVO_HUB_LABEL, SERVO_HUB_PORTS, SERVO_HUB_TERMINALS, SPARK_FLEX_LABEL, SPARK_FLEX_MODE, SPARK_MAX_LABEL, SPARK_MAX_PHASES, SPARK_MAX_POWER } from "./lib/revArt.ts";
 import { SIGNAL_LIGHT_BAND } from "./lib/signalLightArt.ts";
 import { SYSTEM_CORE_LABELS } from "./lib/systemCoreArt.ts";
 import { CANNECT_DIRECT, CANNECT_INJECT } from "./lib/swyftArt.ts";
@@ -489,8 +491,8 @@ export const CONTROL_DEVICES: Device[] = [
         // TODO: assumed
         material: "ABS",
         color: "BLACK",
-        // TODO: confirm
-        mass: 0.12,
+        // REV's product page, with its wires
+        mass: 0.142,
         role: "motor-controller",
         holes: {
             spec: "TAPPED_HOLE_10_32",
@@ -503,7 +505,93 @@ export const CONTROL_DEVICES: Device[] = [
             { id: "negative", name: "Power -", at: [41.5, 5, 9.1], out: [1, 0, 0] },
             { id: "can", name: "CAN", at: [41.5, 0, 13.35], out: [1, 0, 0] }
         ],
-        wireRoom: [{ name: "power", from: [42, -10, 3], to: [42 + BEND, 10, 17] }]
+        wireRoom: [{ name: "power", from: [42, -10, 3], to: [42 + BEND, 10, 17] }],
+        decals: {
+            label: { art: SPARK_FLEX_LABEL, on: { origin: [0, 25.4, 13.3], across: [-1, 0, 0], out: [0, 1, 0] } },
+            mode: { art: SPARK_FLEX_MODE, on: { origin: [23.78, 17.04, 14.4], across: [-0.5787, 0.8156, 0], out: [0.8156, 0.5787, 0] } }
+        }
+    },
+    {
+        id: "THRIFTY_NOVA",
+        studio: "thriftyNova",
+        tab: "Thrifty Nova",
+        name: "Thrifty Nova Brushless Motor Controller",
+        vendor: "THRIFTYBOT",
+        partNumber: "TTB-0100",
+        url: "https://www.thethriftybot.com/products/thrifty-nova",
+        builder: "buildThriftyNova",
+        material: "ABS",
+        color: "BLACK",
+        // Its drawing: 0.225 lb
+        mass: 0.102,
+        role: "motor-controller",
+        holes: { spec: "TAPPED_HOLE_10_32", at: [[-12.6, 1.86], [12.8, 1.86]], from: 0, length: 9.08 },
+        terminals: [
+            { id: "positive", name: "Power +", at: [-40.5, -2.7, 9.8], out: [-1, 0, 0] },
+            { id: "negative", name: "Power -", at: [-40.5, 3.2, 9.8], out: [-1, 0, 0] },
+            { id: "motorA", name: "Motor phase A, red", at: [40.25, 7.6, 9.8], out: [1, 0, 0] },
+            { id: "motorB", name: "Motor phase B, black", at: [40.25, 0, 9.8], out: [1, 0, 0] },
+            { id: "motorC", name: "Motor phase C, white", at: [40.25, -7.6, 9.8], out: [1, 0, 0] },
+            { id: "can", name: "CAN", at: [-26.48, 0, 16], out: [-1, 0, 0] },
+            { id: "data", name: "Motor's sensor cable", at: [25.28, 0, 16], out: [1, 0, 0] }
+        ],
+        wireRoom: [
+            { name: "power", from: [-41 - BEND, -8, 5], to: [-41, 8, 19] },
+            { name: "motor", from: [41, -11, 5], to: [41 + BEND, 11, 19] }
+        ],
+        decals: { label: { art: THRIFTY_NOVA_LABEL, touching: [0, 0], on: { origin: [0, 0, 19.33], across: [0, 1, 0], out: [0, 0, 1] } } }
+    },
+    {
+        id: "SERVO_HUB",
+        studio: "servoHub",
+        tab: "Servo Hub",
+        name: "Servo Hub",
+        vendor: "REV",
+        partNumber: "REV-11-1855",
+        url: "https://www.revrobotics.com/rev-11-1855/",
+        builder: "buildServoHub",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // REV's product page
+        mass: 0.044,
+        holes: { spec: clearance(5, "#10"), at: [[-19.05, -38.1], [19.05, -38.1], [-19.05, 38.1], [19.05, 38.1]], from: 0, length: 6.35 },
+        terminals: [
+            { id: "can", name: "CAN H and L, in and out", at: [-4.05, -42.9, 9.6], out: [0, -1, 0] },
+            { id: "positive", name: "Power +", at: [4.7, -42.9, 9.6], out: [0, -1, 0] },
+            { id: "negative", name: "Power -", at: [8.2, -42.9, 9.6], out: [0, -1, 0] }
+        ],
+        wireRoom: [{ name: "wires", from: [-12, -43 - BEND, 3], to: [12, -43, 15] }],
+        decals: {
+            label: { art: SERVO_HUB_LABEL, on: 14.55 },
+            ports: { art: SERVO_HUB_PORTS, on: 12.05 },
+            terminals: { art: SERVO_HUB_TERMINALS, on: 12, touching: [-15, -30.6] }
+        }
+    },
+    {
+        id: "CANDI",
+        studio: "candi",
+        tab: "CANdi",
+        name: "CANdi CAN Digital Input Device",
+        vendor: "WCP",
+        partNumber: "WCP-1698",
+        url: "https://wcproducts.com/products/wcp-1698",
+        builder: "buildCandi",
+        // TODO: assumed
+        material: "POLYCARBONATE",
+        color: "WHITE",
+        // CTRE's guide, without its wires
+        mass: 0.0281,
+        holes: { spec: clearance(3.302, "#4"), at: [[-12.7, 0], [12.7, 0]], from: 0, length: 14.998 },
+        terminals: [
+            { id: "input", name: "Power and CAN, in and out", at: [-28.9, 0, 8], out: [-1, 0, 0] },
+            { id: "sensors", name: "Sensors' power and signals", at: [28.9, 0, 8], out: [1, 0, 0] }
+        ],
+        wireRoom: [
+            { name: "input", from: [-31 - BEND, -11, 2], to: [-31, 11, 14] },
+            { name: "sensors", from: [31, -11, 2], to: [31 + BEND, 11, 14] }
+        ],
+        decals: { label: { art: CANDI_LABEL, on: 18.05, touching: [0, 1] } }
     },
     {
         id: "TALON_FXS",
