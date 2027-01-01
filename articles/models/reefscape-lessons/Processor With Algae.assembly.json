@@ -1,0 +1,16 @@
+{
+    "format": 1,
+    "name": "Processor With Algae",
+    "units": "in",
+    "parts": {
+        "Processor": {
+            "assembly": "../../../fields/2025/Processor.assembly.json"
+        },
+        "Algae": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [0, -8, 15.2],
+            "gamePiece": true
+        }
+    }
+}

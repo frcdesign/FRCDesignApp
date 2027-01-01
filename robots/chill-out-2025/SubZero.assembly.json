@@ -4,21 +4,37 @@
   "units": "in",
   "kind": "robot",
   "poses": {
+    "start": {
+      "Reef": false,
+      "Coral": false
+    },
     "Intaking": {
       "Intake/Arm": 127,
       "Elevator/First Stage": 8,
       "Elevator/Carriage": 26,
-      "Elevator/Arm": -180
+      "Elevator/Arm": -180,
+      "Reef": false,
+      "Coral": false
     },
     "Handoff": {
       "Elevator/First Stage": 6,
       "Elevator/Carriage": 26,
-      "Elevator/Arm": -180
+      "Elevator/Arm": -180,
+      "Reef": false,
+      "Coral": false
     },
     "Reaching High": {
       "Elevator/First Stage": 29,
       "Elevator/Carriage": 26,
-      "Elevator/Arm": 45
+      "Elevator/Arm": 45,
+      "Reef": false,
+      "Coral": false
+    },
+    "Scoring On L4": {
+      "Intake/Arm": 0,
+      "Elevator/First Stage": 29,
+      "Elevator/Carriage": 26,
+      "Elevator/Arm": 60
     }
   },
   "parts": {
@@ -33,6 +49,39 @@
     },
     "Intake": {
       "assembly": "Intake.assembly.json"
+    },
+    "Reef": {
+      "assembly": "../../fields/2025/Reef.assembly.json",
+      "at": [
+        51.235,
+        -3.03,
+        0
+      ]
+    },
+    "Coral": {
+      "shape": "shaft",
+      "profile": "round",
+      "across": 4.5,
+      "bore": 4,
+      "length": 11.875,
+      "material": "pvc",
+      "color": "#f3f3f0",
+      "at": [
+        15.217,
+        -9.5,
+        79.394
+      ],
+      "zAxis": [
+        0.5,
+        0,
+        -0.86603
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ],
+      "gamePiece": true
     }
   }
 }

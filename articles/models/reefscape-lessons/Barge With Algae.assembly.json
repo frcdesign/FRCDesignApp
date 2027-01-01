@@ -1,0 +1,28 @@
+{
+    "format": 1,
+    "name": "Barge With Algae",
+    "units": "in",
+    "parts": {
+        "Barge": {
+            "assembly": "../../../fields/2025/Barge.assembly.json"
+        },
+        "Algae 1": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [50, 0, 83.5],
+            "gamePiece": true
+        },
+        "Algae 2": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [66.5, 0, 83.5],
+            "gamePiece": true
+        },
+        "Algae 3": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [100, 0, 83.5],
+            "gamePiece": true
+        }
+    }
+}

@@ -20,7 +20,11 @@ import { partLibrary } from "../skill/part-library.ts";
 import type { PartLibrary } from "../skill/src/library.ts";
 import { LIBRARY_ROBOTS } from "../skill/src/assembly/library-robots.ts";
 import { floatingIn } from "../skill/src/assembly/floating.ts";
-import { type Assembly, Loader } from "../skill/src/assembly/load.ts";
+import {
+    type Assembly,
+    isGamePiece,
+    Loader
+} from "../skill/src/assembly/load.ts";
 import { buildRobot } from "../skill/src/assembly/build-robot.ts";
 import { check, uncheckedReport } from "../skill/src/assembly/checks.ts";
 import { ModelCache } from "../skill/src/assembly/model-cache.ts";
@@ -133,6 +137,12 @@ const LESSONS = [
         isLesson: true as const
     },
     {
+        id: "reefscape-lessons",
+        name: "Reefscape's field and game pieces",
+        file: "articles/models/reefscape-lessons/Scenes.assembly.json",
+        isLesson: true as const
+    },
+    {
         id: "climb-lessons",
         name: "Climbs",
         file: "fields/2022/Citrus 2022 On Hangar.assembly.json",
@@ -225,7 +235,9 @@ async function build({
 function checkFloating(robot: Assembly): void {
     const at = robot.placed("start");
     const floating = floatingIn(
-        robot.parts.map((part, i) => worldOf(part, at[i])),
+        robot.parts.flatMap((part, i) =>
+            isGamePiece(part) ? [] : [worldOf(part, at[i])]
+        ),
         robot.runs
     );
     if (!floating.length) return;

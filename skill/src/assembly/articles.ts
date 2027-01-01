@@ -26,6 +26,7 @@ export const LESSON_IDS: readonly string[] = [
     "intake-lessons",
     "component-lessons",
     "way-lessons",
+    "reefscape-lessons",
     "climb-lessons"
 ];
 

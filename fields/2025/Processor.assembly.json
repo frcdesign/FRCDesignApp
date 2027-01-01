@@ -1,0 +1,73 @@
+{
+    "format": 1,
+    "name": "Processor",
+    "units": "in",
+    "parts": {
+        "Below": {
+            "shape": "box",
+            "size": [36, 0.5, 7],
+            "at": [0, 0, 0],
+            "color": "#55595f",
+            "gamePiece": true
+        },
+        "Left Side": {
+            "shape": "box",
+            "size": [4, 0.5, 20],
+            "at": [-16, 0, 7],
+            "color": "#55595f",
+            "gamePiece": true
+        },
+        "Right Side": {
+            "shape": "box",
+            "size": [4, 0.5, 20],
+            "at": [16, 0, 7],
+            "color": "#55595f",
+            "gamePiece": true
+        },
+        "Above": {
+            "shape": "box",
+            "size": [36, 0.5, 4],
+            "at": [0, 0, 27],
+            "color": "#55595f",
+            "gamePiece": true
+        },
+        "April Tag": {
+            "shape": "box",
+            "size": [10.5, 0.1, 10.5],
+            "at": [0, -0.3, 45.9],
+            "color": "#f3f3f0",
+            "gamePiece": true
+        },
+        "April Tag Square": {
+            "shape": "box",
+            "size": [6.5, 0.1, 6.5],
+            "at": [0, -0.4, 47.9],
+            "color": "#22252a",
+            "gamePiece": true
+        },
+        "Panel": {
+            "shape": "box",
+            "size": [36, 0.25, 29],
+            "at": [0, 0, 31],
+            "color": "#c9d3da",
+            "gamePiece": true,
+            "material": "polycarbonate"
+        },
+        "Left Guardrail": {
+            "shape": "box",
+            "size": [40, 0.25, 20],
+            "at": [-38, 0, 0],
+            "color": "#c9d3da",
+            "gamePiece": true,
+            "material": "polycarbonate"
+        },
+        "Right Guardrail": {
+            "shape": "box",
+            "size": [40, 0.25, 20],
+            "at": [38, 0, 0],
+            "color": "#c9d3da",
+            "gamePiece": true,
+            "material": "polycarbonate"
+        }
+    }
+}

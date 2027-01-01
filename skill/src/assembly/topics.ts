@@ -28,6 +28,7 @@ export const TOPIC_IDS = [
     "pivot-hubs",
     "plates",
     "prints",
+    "reefscape",
     "robot-parts",
     "sensing",
     "servicing",

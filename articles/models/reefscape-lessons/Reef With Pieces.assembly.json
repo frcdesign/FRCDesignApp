@@ -1,0 +1,92 @@
+{
+    "format": 1,
+    "name": "Reef With Pieces",
+    "units": "in",
+    "parts": {
+        "Reef": {
+            "assembly": "../../../fields/2025/Reef.assembly.json"
+        },
+        "Coral On L1": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "color": "#f3f3f0",
+            "at": [27.6, -5.94, 18.5],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true
+        },
+        "Coral On L2": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "color": "#f3f3f0",
+            "at": [22.887, -6.47, 24.347],
+            "zAxis": [0.819152, 0, 0.573576],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Coral On L3": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "color": "#f3f3f0",
+            "at": [22.887, 6.47, 40.215],
+            "zAxis": [0.819152, 0, 0.573576],
+            "xAxis": [0, 1, 0],
+            "gamePiece": true
+        },
+        "Coral On L4": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "color": "#f3f3f0",
+            "at": [31.1, -6.47, 63.9],
+            "zAxis": [0, 0, 1],
+            "xAxis": [1, 0, 0],
+            "gamePiece": true
+        },
+        "Algae 1": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [13.46, 23.313, 52.0],
+            "gamePiece": true
+        },
+        "Algae 2": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [-13.46, 23.313, 36.15],
+            "gamePiece": true
+        },
+        "Algae 3": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [-26.92, 0.0, 52.0],
+            "gamePiece": true
+        },
+        "Algae 4": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [-13.46, -23.313, 36.15],
+            "gamePiece": true
+        },
+        "Algae 5": {
+            "step": "../component-lessons/step/Algae.step",
+            "color": "#35b79a",
+            "at": [13.46, -23.313, 52.0],
+            "gamePiece": true
+        }
+    }
+}
