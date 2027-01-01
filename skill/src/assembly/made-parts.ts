@@ -29,6 +29,7 @@ import {
     holesOf,
     isInside,
     isWorthCutting,
+    KINK,
     joinedArea,
     outlineOf,
     shortJoins
@@ -72,6 +73,11 @@ const PAST_END = 0.8;
 const BIT_RADIUS = 1.58;
 /** Turns smaller than this, in degrees, are a curve drawn as straight lines. */
 const SHARP_TURN = 30;
+/** A smaller turn is still a corner, and no curve, where a curve would be this far from it, in millimeters: 0.01 in. */
+const OFF_CURVE = 0.25;
+/** What to round an inside corner to, in millimeters, and the most of each side that can take: 1/4 in. */
+const FILLETS = [50.8, 25.4, 12.7, 6.35, 3.175, 1.5875];
+const FILLET_BACK = 6.35;
 /** How far from a plate its gears can be, in millimeters: 3 in. */
 const BESIDE_PLATE = 76;
 /** Metal this thick or more is worth pocketing, in millimeters. */
@@ -961,7 +967,7 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
                           units,
                           false
                       )
-                    : { inside: 0, outside: 0 })
+                    : { inside: 0, outside: 0, isShallow: false })
             },
             ...(entry.cutouts ?? []).map((cutout, i) => ({
                 name: `cutout ${i + 1}`,
@@ -993,11 +999,20 @@ export function checkCorners({ parts }: Assembly, findings: Finding[]): void {
             severity: "warning",
             parts: [id],
             message: `${labelOf(id)} has unfilleted corners.`,
-            inFile: `Give its ${names} a corner${isUncut ? ", of 0.0625 in or more inside, which is what a 1/8 in router bit leaves. If something square fits in there, give it dogEars instead" : ""}`,
-            changes: loops.flatMap(({ at, loop, hasEars }) => {
-                const corner = cornerFor(loop, units);
-                return corner && !hasEars
-                    ? [changeTo(part, [...at, "corner"], corner)]
+            inFile: loops.every(({ isShallow }) => isShallow)
+                ? `Where the edge of its ${names} bends in, which a cutter can't leave sharp. assembly fix rounds only those corners`
+                : `Give its ${names} a corner${isUncut ? ", of 0.0625 in or more inside, which is what a 1/8 in router bit leaves. If something square fits in there, give it dogEars instead" : ""}`,
+            changes: loops.flatMap(({ name, at, loop, hasEars, ...sharp }) => {
+                if (hasEars) return [];
+                const isCutout = name !== "outline";
+                const corner = sharp.isShallow
+                    ? undefined
+                    : cornerFor(loop, units);
+                if (corner) return [changeTo(part, [...at, "corner"], corner)];
+                const filled =
+                    sharp.inside && filletedInside(loop, units, isCutout);
+                return filled
+                    ? [changeTo(part, [...at, "outline"], filled)]
                     : [];
             })
         });
@@ -1173,6 +1188,57 @@ function hasPoint(outline: readonly Point[], notch: readonly Point[]): boolean {
     );
 }
 
+/** How far a loop turns at each of its points, in degrees, and the shorter of its sides there. */
+function turnsOf(
+    loop: readonly Point[],
+    isCutout: boolean
+): { turn: number; isInside: boolean; side: number }[] {
+    const isLeftTurn = areaOf(loop) > 0;
+    return loop.map((at, i) => {
+        const before = loop.at(i - 1)!;
+        const after = loop[(i + 1) % loop.length];
+        const a = [at[0] - before[0], at[1] - before[1]];
+        const b = [after[0] - at[0], after[1] - at[1]];
+        const turn =
+            (Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]) *
+                180) /
+            Math.PI;
+        return {
+            turn: Math.abs(turn),
+            isInside: (turn > 0 === isLeftTurn) === isCutout,
+            side: Math.min(Math.hypot(...a), Math.hypot(...b))
+        };
+    });
+}
+
+/** Whether a turn is a corner, and not part of a curve drawn as straight lines. */
+function isCorner(turn: number, side: number, units: Units): boolean {
+    if (turn >= SHARP_TURN) return true;
+    const off = (side * MM_IN[units] * turn * Math.PI) / 180 / 8;
+    return turn > KINK && off > OFF_CURVE;
+}
+
+/** A loop with only its inside corners rounded, which a cutter can't leave sharp. */
+function filletedInside(
+    loop: readonly Point[],
+    units: Units,
+    isCutout: boolean
+): Point[] | undefined {
+    const mm = MM_IN[units];
+    const radii = turnsOf(loop, isCutout).map(({ turn, isInside, side }) => {
+        if (!isInside || !isCorner(turn, side, units)) return 0;
+        const most = Math.min(FILLET_BACK, (side * mm) / 3);
+        const isIn = (radius: number) =>
+            radius * Math.tan((turn * Math.PI) / 360) <= most;
+        return (FILLETS.find(isIn) ?? 0) / mm;
+    });
+    if (!radii.some(Boolean)) return undefined;
+    const digits = units === "mm" ? 2 : 3;
+    return rounded(loop, radii)?.map(
+        (at) => at.map((each) => Number(each.toFixed(digits))) as Point
+    );
+}
+
 /** How many of a loop's corners are sharp, by whether they're inside ones: those the plate goes around. */
 function loopOf(
     {
@@ -1182,28 +1248,21 @@ function loopOf(
     }: { outline: readonly Point[]; corner?: number; dogEars?: number },
     units: Units,
     isCutout: boolean
-): { inside: number; outside: number } {
-    const isLeftTurn = areaOf(outline) > 0;
-    let inside = 0;
-    let outside = 0;
-    outline.forEach((at, i) => {
-        const before = outline.at(i - 1)!;
-        const after = outline[(i + 1) % outline.length];
-        const a = [at[0] - before[0], at[1] - before[1]];
-        const b = [after[0] - at[0], after[1] - at[1]];
-        const turn =
-            (Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]) *
-                180) /
-            Math.PI;
-        if (Math.abs(turn) < SHARP_TURN) return;
-        const isConvex = turn > 0 === isLeftTurn;
-        if (isConvex !== isCutout) {
-            if (corner === 0) outside++;
-        } else if (Math.max(corner, dogEars / 2) * MM_IN[units] < BIT_RADIUS) {
+): { inside: number; outside: number; isShallow: boolean } {
+    let [inside, outside] = [0, 0];
+    let isShallow = true;
+    const isCut = Math.max(corner, dogEars / 2) * MM_IN[units] >= BIT_RADIUS;
+    for (const { turn, isInside, side } of turnsOf(outline, isCutout)) {
+        if (isInside) {
+            if (isCut || !isCorner(turn, side, units)) continue;
             inside++;
+        } else {
+            if (corner || turn < SHARP_TURN) continue;
+            outside++;
         }
-    });
-    return { inside, outside };
+        if (turn >= SHARP_TURN) isShallow = false;
+    }
+    return { inside, outside, isShallow };
 }
 
 /** Where a part is along a tube, if it's in it, and whether its lip stops it going further in. */

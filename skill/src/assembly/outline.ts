@@ -11,7 +11,7 @@ type Plate = Extract<PartEntry, { shape: "plate" }>;
 /** How far a curve turns at each of its points, in degrees. */
 const STEP = 5;
 /** Turns bigger than this, in degrees, are corners and not part of a curve. */
-const KINK = STEP * 1.5;
+export const KINK = STEP * 1.5;
 /** Shorter than any edge a plate has, in the file's units. */
 const SAME = 1e-4;
 const SCAN_LINES = 300;
@@ -403,13 +403,14 @@ export function dogEarsOf(
     });
 }
 
-/** A loop with its corners rounded, where they fit. */
+/** A loop with its corners rounded, all to one radius or each to its own, where they fit. */
 export function rounded(
     loop: readonly Point[],
-    corner = 0
+    corners: number | readonly number[] = 0
 ): Point[] | undefined {
-    if (!corner) return [...loop];
+    if (!corners) return [...loop];
     const backs = loop.map((at, i) => {
+        const corner = typeof corners === "number" ? corners : corners[i];
         const ways = [loop.at(i - 1)!, loop[(i + 1) % loop.length]].map(
             (to): Point => {
                 const size = distance(to, at);
@@ -419,7 +420,7 @@ export function rounded(
         const [[ax, ay], [bx, by]] = ways;
         const half =
             Math.acos(Math.max(-1, Math.min(1, ax * bx + ay * by))) / 2;
-        return { ways, half, back: corner / Math.tan(half) };
+        return { ways, half, corner, back: corner / Math.tan(half) };
     });
     const fits = loop.every(
         (at, i) =>
@@ -428,9 +429,9 @@ export function rounded(
     );
     if (!fits) return undefined;
     return loop.flatMap((at, i): Point[] => {
-        const { ways, half, back } = backs[i];
+        const { ways, half, corner, back } = backs[i];
         const turn = Math.PI - 2 * half;
-        if (turn < 1e-6) return [at];
+        if (turn < 1e-6 || !corner) return [at];
         const [[ax, ay], [bx, by]] = ways;
         const size = Math.hypot(ax + bx, ay + by);
         const reach = corner / Math.sin(half) / size;
