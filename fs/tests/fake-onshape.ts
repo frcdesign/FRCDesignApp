@@ -238,6 +238,10 @@ export class FakeOnshape implements Remote {
         if (files?.has(elementId)) files.set(elementId, [name, files.get(elementId)![1]]);
     }
 
+    async tabName(instance: InstancePath, elementId: string): Promise<string | undefined> {
+        return (await this.frontendTabs(instance)).find((tab) => tab.elementId === elementId)?.name;
+    }
+
     async featureNames(instance: InstancePath, elementId: string): Promise<string[]> {
         this.calls.add("feature_names");
         return this.studios(instance.documentId, instance.instanceId).get(elementId)!.features;
@@ -316,14 +320,15 @@ export class FakeOnshape implements Remote {
         featureStudioId: string,
         microversionId: string,
         elementId: string | null = null,
-        byName = true
+        byName = true,
+        except: ReadonlySet<string> = new Set()
     ): Promise<Built> {
         this.calls.add("build_studio");
         const at = key(instance.documentId, instance.instanceId);
         if (!this.partStudios.has(at)) this.partStudios.set(at, new Map());
         const tabs = this.partStudios.get(at)!;
         let found = [...tabs].find(([, id]) => id === elementId)?.[0];
-        if (found === undefined && byName && tabs.has(studio.tabName)) found = studio.tabName;
+        if (found === undefined && byName && tabs.has(studio.tabName) && !except.has(tabs.get(studio.tabName)!)) found = studio.tabName;
         const created = found === undefined;
         if (found === undefined) {
             found = studio.tabName;

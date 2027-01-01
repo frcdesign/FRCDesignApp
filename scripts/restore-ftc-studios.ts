@@ -52,13 +52,32 @@ export async function restore(
         const frontend =
             document.instance ??
             (await remote.defaultWorkspace(document.documentId));
-        const old = (await remote.listStudios(frontend)).find(
-            (each) => each.name === deprecatedName(studio)
-        );
-        if (!old) throw new Error(`${name} has no deprecated ${studio}.`);
-        const code = await remote.pull(frontend, old.elementId);
-        if (!code.includes(` * ${wrote}\n`)) {
-            console.log(`${old.name} in ${name} doesn't have ${wrote}.`);
+        // By its code, as Onshape's listing can give either name
+        const holding = new Map<string, string>();
+        for (const each of await remote.listStudios(frontend)) {
+            if (![studio, deprecatedName(studio)].includes(each.name)) continue;
+            const [now, code] = [
+                await remote.tabName(frontend, each.elementId),
+                await remote.pull(frontend, each.elementId)
+            ];
+            console.log(
+                `${each.elementId}: listed as ${each.name}, named ${now}, ` +
+                    `${/^ \* (.* - v.*)$/m.exec(code)?.[1]}`
+            );
+            for (const release of [before, wrote]) {
+                if (code.includes(` * ${release}\n`)) {
+                    holding.set(release, each.elementId);
+                }
+            }
+        }
+        const old = holding.get(wrote) ?? holding.get(before);
+        if (!old) throw new Error(`${name} has no ${studio} to restore.`);
+        if ((await remote.tabName(frontend, old)) !== deprecatedName(studio)) {
+            await remote.rename(frontend, old, deprecatedName(studio));
+            console.log(`Renamed it ${deprecatedName(studio)}.`);
+        }
+        if (!holding.has(wrote)) {
+            console.log(`${name} has ${before} already.`);
             continue;
         }
         const version = versions.find((each) => each.name === before);
@@ -68,18 +87,24 @@ export async function restore(
             (each) => each.name === studio
         );
         if (!source) throw new Error(`${before} has no ${studio}.`);
-        await remote.push(
-            frontend,
-            old.elementId,
-            releaseStudioCode(
-                before,
-                await backend.latestStdVersion(),
-                ElementPath.fromInstance(instance, source.elementId),
-                source.microversionId,
-                config.github
-            )
+        const code = releaseStudioCode(
+            before,
+            await backend.latestStdVersion(),
+            ElementPath.fromInstance(instance, source.elementId),
+            source.microversionId,
+            config.github
         );
-        console.log(`Put ${before} back in ${old.name} in ${name}.`);
+        try {
+            await remote.push(frontend, old, code);
+        } catch (error) {
+            // Onshape can take the code and never answer
+            if (
+                !(await remote.pull(frontend, old)).includes(` * ${before}\n`)
+            ) {
+                throw error;
+            }
+        }
+        console.log(`Put ${before} back in ${name}.`);
         restored.push(name);
     }
     return restored;

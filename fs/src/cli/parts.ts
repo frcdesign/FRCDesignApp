@@ -177,7 +177,8 @@ export async function buildStudios(
     feature: RemoteStudio,
     log: Log = print,
     known?: Readonly<Record<string, string>>,
-    byName = true
+    byName = true,
+    except?: ReadonlySet<string>
 ): Promise<Record<string, Built>> {
     const built: Record<string, Built> = {};
     for (const studio of studios) {
@@ -190,7 +191,8 @@ export async function buildStudios(
                 feature.elementId,
                 feature.microversionId,
                 known?.[studio.name],
-                byName
+                byName,
+                except
             );
         } catch (error) {
             if (error instanceof ConfigureError) throw new UsageError(error.message);
@@ -420,7 +422,8 @@ export async function runPartRelease(
                 cut.has(definition) ? undefined : knownTabs(plan.target, definition),
                 // TEMP: also take a tab by its name, for documents whose tabs no record names. Every release since
                 // 2026-11-08 records them, so remove this once none predates it.
-                true
+                true,
+                new Set([...old, ...Object.values(readEditions(nodeFiles, definition).former).flat()])
             )
         ]);
     }

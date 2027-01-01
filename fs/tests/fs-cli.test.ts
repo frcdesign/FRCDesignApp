@@ -1250,7 +1250,12 @@ describe("part sets", () => {
 
         // The next release stays in the new tabs
         const cut = recorded();
+        const stale = vi.spyOn(onshape, "listStudios").mockImplementation(async (instance) =>
+            (await list(instance)).map((each) => new RemoteStudio(each.elementId, each.name.replace("DEPRECATED ", ""), each.microversionId))
+        );
         expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
+        stale.mockRestore();
+        expect(onshape.studios(PART_FRONTEND, "lw").get(oldStudio)!.code).toBe(code);
         expect(await tabNames(PART_FRONTEND)).toEqual(tabs);
         expect(recorded()).toEqual(cut);
     });

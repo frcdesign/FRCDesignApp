@@ -1174,6 +1174,7 @@ function checkConfiguration(studio: ConfiguredStudio, written: Json): void {
  *
  * @param elementId The tab it was built in before, found first, whatever it's named now.
  * @param byName Whether a tab named `studio.tabName` is it, where `elementId` names none.
+ * @param except Tabs that aren't it, whatever Onshape's listing names them.
  */
 export async function build(
     api: Api,
@@ -1182,7 +1183,8 @@ export async function build(
     featureStudioId: string,
     featureStudioMicroversion: string,
     elementId?: string | null,
-    byName = true
+    byName = true,
+    except: ReadonlySet<string> = new Set()
 ): Promise<Built> {
     const step = async <T>(doing: string, run: () => Promise<T>): Promise<T> => {
         try {
@@ -1196,7 +1198,7 @@ export async function build(
     };
 
     const tabs = await getDocumentElements(api, workspace, ElementType.PART_STUDIO);
-    const named = tabs.filter((element) => element.name === studio.tabName);
+    const named = tabs.filter((element) => element.name === studio.tabName && !except.has(element.id));
     if (named.length > 1) {
         throw new ConfigureError(`The document has ${named.length} Part Studios named ${studio.tabName}; keep one.`);
     }
