@@ -103,7 +103,7 @@ import { checkAlone, checkScrewOverhang, checkSupport } from "./cantilever.ts";
 import { checkFloating } from "./floating.ts";
 import { depthOf } from "./depth.ts";
 import { gathered } from "./gather.ts";
-import { amountsBetween } from "./motion.ts";
+import { amountsBetween, liftsOf } from "./motion.ts";
 import { gearOf } from "./names.ts";
 import { checkGroundClearance } from "./ground-clearance.ts";
 import { checkHardStops } from "./hard-stop.ts";
@@ -437,8 +437,8 @@ interface Way {
 const ON_THE_WAY = 8;
 
 /**
- * What hits something on the way to each pose, with everything that moves going there at once. What it hits at either end
- * is for `check`.
+ * What hits something on the way to each pose, with everything that moves going there at once, but for a continuous
+ * elevator's stages. What it hits at either end is for `check`.
  */
 export function sweep(whole: Assembly): {
     looked: string;
@@ -461,7 +461,7 @@ export function sweep(whole: Assembly): {
                 atMm
             }))
         })),
-        about: "Everything is taken to move at once, at an even speed. Where something hits, the robot has to move one part before another, so tell whoever writes its code, or change the design. A sequence says which poses it goes through. Something thin can still be missed between two places."
+        about: "Everything is taken to move at once, at an even speed, but for a continuous elevator's stages, which go up from the inside out. Where something hits, the robot has to move one part before another, so tell whoever writes its code, or change the design. A sequence says which poses it goes through. Something thin can still be missed between two places."
     };
 }
 
@@ -481,6 +481,7 @@ export function paths(whole: Assembly) {
 /** Each step of its sequences once, then from the start to each pose that no sequence goes to. */
 function waysIn(whole: Assembly): Way[] {
     const { poses, file, sequences } = whole;
+    const lifts = liftsOf(whole.motion, whole.places);
     const ways = new Map<string, Way>();
     for (const sequence of sequences) {
         sequence.steps.slice(1).forEach(({ pose, holds }, i) => {
@@ -504,7 +505,7 @@ function waysIn(whole: Assembly): Way[] {
             from: "start",
             to,
             amountsAt: (share: number) =>
-                amountsBetween({}, movedIn(file, to), share)
+                amountsBetween({}, movedIn(file, to), share, lifts)
         }))
     ];
 }

@@ -52,8 +52,11 @@ import type {
     TaggedGeometry
 } from "../../../../skill/src/assembly/comment.ts";
 import {
+    amountsBetween,
     type Driver,
     framesOf,
+    heightOf,
+    type Lift,
     Mechanism,
     piecesIn,
     type Position,
@@ -102,6 +105,7 @@ import {
     takeRenderer
 } from "./page-renderers";
 import { passGestures } from "./pin-gestures";
+import { liftsIn } from "./lifts";
 import { amountsAt, eased, partOf, uneased } from "./playback";
 import { moversOf, RUNNING_SPEED } from "./running";
 import { poseIn } from "./sequences";
@@ -312,6 +316,8 @@ interface PlacedPart {
 /** What someone is moving, or will be once the pointer goes far enough. */
 interface Drag {
     driver: Driver;
+    /** The lift it drives all of, from wherever that's held: `driver` is its innermost stage. */
+    lift?: Lift;
     /** What's held, before its joint moved, in millimeters. */
     home: [number, number, number];
     isMoving: boolean;
@@ -413,6 +419,7 @@ export class AssemblyStage {
     private position = NOTHING_MOVES.start;
     /** Where it's on its way to. */
     private goal = NOTHING_MOVES.start;
+    private lifts: Lift[] = [];
     private drag: Drag | undefined;
     /** Whether it's wherever someone slides it, over whatever is shown. */
     private isSliding = false;
@@ -581,6 +588,7 @@ export class AssemblyStage {
             return material;
         });
         this.motion = scene.motion;
+        this.lifts = liftsIn(scene);
         this.trains = scene.trains ?? [];
         this.turned = this.trains.map(() => 0);
         this.mechanism = scene.motion
@@ -1565,12 +1573,12 @@ export class AssemblyStage {
 
     /** Goes to the nearest of what it plays, then through it all until something else is shown. */
     private play({ stops, seconds, isOneWay }: Playing): void {
-        const { mechanism } = this;
+        const { mechanism, lifts } = this;
         cancelAnimationFrame(this.moving);
-        const first = partOf(stops, this.moved());
+        const first = partOf(stops, this.moved(), lifts);
         const begun = uneased(first);
         this.goal = mechanism.moveTo(
-            amountsAt(stops, first),
+            amountsAt(stops, first, lifts),
             this.position
         ).position;
         const go = () => {
@@ -1582,7 +1590,8 @@ export class AssemblyStage {
                 const isBack = !isOneWay && Math.floor(passes) % 2 === 1;
                 const amounts = amountsAt(
                     stops,
-                    eased(isBack ? 1 - part : part)
+                    eased(isBack ? 1 - part : part),
+                    lifts
                 );
                 this.place(mechanism.moveTo(amounts, this.position).position);
                 this.moving = requestAnimationFrame(next);
@@ -1595,17 +1604,12 @@ export class AssemblyStage {
 
     /** Moves everything to where it's going, the way it would go there. */
     private move(onThere?: () => void): void {
-        const { mechanism, goal } = this;
+        const { mechanism, goal, lifts } = this;
         const from = mechanism.drivenIn(this.position);
         const to = mechanism.drivenIn(goal);
         this.moving = animate(
             (part) => {
-                const amounts = Object.fromEntries(
-                    Object.entries(to).map(([id, amount]) => [
-                        id,
-                        from[id] + (amount - from[id]) * part
-                    ])
-                );
+                const amounts = amountsBetween(from, to, part, lifts);
                 this.place(
                     part === 1
                         ? goal
@@ -1722,11 +1726,17 @@ export class AssemblyStage {
         if (driver) this.take(driver, hit.point);
     }
 
-    private take(driver: Driver, point: Vector3): void {
+    private take(held: Driver, point: Vector3): void {
+        const lift = this.lifts.find((stages) =>
+            stages.some(({ mover }) => mover === held.mover)
+        );
+        // An outer stage waits its turn, so the pointer leads the innermost
+        const driver = lift ? lift[0] : held;
         const at = point.clone().multiplyScalar(1000).toArray();
         const joint = this.position.joints[driver.joint];
         this.drag = {
             driver,
+            lift,
             home: pointFrom(inverse(joint), at),
             isMoving: false
         };
@@ -1745,13 +1755,21 @@ export class AssemblyStage {
             cancelAnimationFrame(this.moving);
             drag.isMoving = true;
         }
-        const { driver, home } = drag;
+        const { driver, lift, home } = drag;
         const mover = motion.movers[driver.mover];
         const size = sizeOfAmount(mover);
         const others = mechanism.drivenIn(this.position);
         const start = this.position;
         const reach = (amount: number) =>
-            mechanism.moveTo({ ...others, [mover.id]: amount }, start);
+            mechanism.moveTo(
+                {
+                    ...others,
+                    ...(lift
+                        ? mechanism.raised(lift, amount, start)
+                        : { [mover.id]: amount })
+                },
+                start
+            );
         const heldAt = ({ joints }: Position) =>
             this.toPixels(
                 new Vector3(
@@ -1762,8 +1780,12 @@ export class AssemblyStage {
         const pixelsPerMm =
             (clientHeight * this.camera.zoom) / this.span / 1000;
         const amount = pulled({
-            amount: start.amounts[driver.mover],
-            range: mechanism.rangeIn(driver.mover, start),
+            amount: lift
+                ? heightOf(lift, start.amounts)
+                : start.amounts[driver.mover],
+            range: lift
+                ? mechanism.heightsIn(lift, start)
+                : mechanism.rangeIn(driver.mover, start),
             seenAt: (amount) => {
                 const { position, isThere } = reach(amount);
                 return isThere ? heldAt(position) : undefined;
@@ -1775,17 +1797,18 @@ export class AssemblyStage {
         });
         this.place(reach(amount).position);
         this.goal = this.position;
-        this.say(heldAt(this.position), driver);
+        this.say(heldAt(this.position), drag);
     }
 
-    private say([x, y]: [number, number], { mover: driver, joint }: Driver) {
+    private say([x, y]: [number, number], { driver: by, lift }: Drag) {
+        const { mover: driver, joint } = by;
         const { readout, motion, position } = this;
         if (!readout || !motion) return;
         const own = motion.joints[joint].mover;
         // One that's solved for has no amount that anyone chose
         const mover = motion.movers[own].follows ? own : driver;
         readout.textContent = formatAmount(
-            position.amounts[mover],
+            lift ? heightOf(lift, position.amounts) : position.amounts[mover],
             motion.movers[mover]
         );
         readout.style.visibility = "visible";

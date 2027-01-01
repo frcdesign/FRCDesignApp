@@ -9,7 +9,7 @@ import { TOPIC_IDS } from "./topics.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
 import { examplesOf, heldIn, readArticle } from "./read-article.ts";
-import { framesOf, Mechanism } from "./motion.ts";
+import { framesOf, liftsOf, Mechanism } from "./motion.ts";
 import { playedStops } from "./sequences.ts";
 import {
     existsSync,
@@ -7864,7 +7864,7 @@ describe("parts the operations make", () => {
 
     describe("a cascade elevator's rope", () => {
         /** From the carriage over the stage's pulley, down through a clamp that doesn't move, and back under to the carriage. */
-        const cascade = (ratio: number) => {
+        const cascade = (ratio?: number) => {
             const slides = { type: "slide", axis: "y" };
             return load(
                 {
@@ -7881,12 +7881,14 @@ describe("parts the operations make", () => {
                             high: { at: [0, 5, 3.5] },
                             low: { at: [0, -5, 3.5] }
                         },
-                        moves: slides
+                        moves: { ...slides, range: [0, 3] }
                     },
                     Carriage: {
                         shape: "box",
                         size: [0.1, 1, 0.1],
-                        at: [-1, 1.5, -1],
+                        // Without a ratio, it's a continuous one's
+                        ...(!ratio && { on: "Stage" }),
+                        at: ratio ? [-1, 1.5, -1] : [-1, -3.5, 2],
                         material: "aluminum",
                         connectors: {
                             top: { at: [0, 0.5, 1.5] },
@@ -7894,12 +7896,16 @@ describe("parts the operations make", () => {
                         },
                         moves: {
                             ...slides,
-                            follows: { part: "Stage", ratio }
+                            ...(ratio
+                                ? { follows: { part: "Stage", ratio } }
+                                : { range: [0, 2] })
                         }
                     }
                 },
                 {
-                    poses: { Up: { Stage: 3 } },
+                    poses: {
+                        Up: { Stage: 3, ...(!ratio && { Carriage: 2 }) }
+                    },
                     runs: {
                         Rope: {
                             type: "cable",
@@ -7919,6 +7925,13 @@ describe("parts the operations make", () => {
                 }
             );
         };
+
+        it("has stages that take turns only where nothing ties them", () => {
+            const lifts = ({ motion, places }: Assembly) =>
+                liftsOf(motion, places).map((lift) => lift.map(({ id }) => id));
+            expect(lifts(cascade(2))).toEqual([]);
+            expect(lifts(cascade())).toEqual([["Carriage", "Stage"]]);
+        });
 
         it("says what it goes around, in order", () => {
             const { parts } = toScene(cascade(2), (path) => path);
@@ -9129,9 +9142,25 @@ describe("moving", () => {
         );
         const circle = {
             A: slide({ follows: { part: "B", ratio: 1 } }),
-            B: slide({ follows: { part: "A", ratio: 1 } })
+            B: slide({ follows: { part: ["C", "A"], ratio: 1 } }),
+            C: slide()
         };
         expect(() => load(circle)).toThrow("in a circle");
+    });
+
+    it("takes a follower along by how far all that it follows have gone", () => {
+        const parts = {
+            Middle: slide({ range: [0, 10] }),
+            Inner: { on: "Middle", ...slide({ range: [0, 10] }) },
+            Spool: slide({ follows: { part: ["Middle", "Inner"], ratio: -2 } })
+        };
+        const assembly = load(parts, {
+            poses: { Out: { Middle: 1, Inner: 4 } }
+        });
+        expect(outAt(assembly, "Spool")).toEqual([0, 0, -10]);
+        const { motion, places } = assembly;
+        const drivers = new Mechanism(motion).driversOf(places[2]);
+        expect(drivers.map(({ mover }) => mover)).toEqual([0, 1]);
     });
 
     it("goes only as far as where another part is lets it", () => {

@@ -20,6 +20,7 @@ import {
     amountsBetween,
     heldAt,
     type Held,
+    liftsOf,
     type Mover,
     type Motion,
     type PieceStop,
@@ -186,13 +187,18 @@ function facing(
 
 /** How far each driver is some of the way from the step before, from 0 to 1. */
 export function amountsAlong(
-    { motion, moveTo }: Pick<Assembly, "motion" | "moveTo">,
+    { motion, places, moveTo }: Pick<Assembly, "motion" | "places" | "moveTo">,
     { steps }: Sequence,
     to: number,
     share: number
 ): Record<string, number> {
     const [from, next] = [steps[to - 1], steps[to]];
-    const amounts = amountsBetween(from.amounts, next.amounts, share);
+    const amounts = amountsBetween(
+        from.amounts,
+        next.amounts,
+        share,
+        liftsOf(motion, places)
+    );
     if (!next.holds || share === 0 || share === 1) return amounts;
     const held = next.holds;
     const gapIn = (each: Record<string, number>): Vec3 | undefined => {
@@ -281,7 +287,7 @@ export function withSequences(
 
 /** What plays a sequence: how far each driver is at each stop, the same time apart. */
 export function playedStops(
-    assembly: Pick<Assembly, "motion" | "moveTo">,
+    assembly: Pick<Assembly, "motion" | "places" | "moveTo">,
     sequence: Sequence
 ): Record<string, number>[] {
     const { steps, name } = sequence;

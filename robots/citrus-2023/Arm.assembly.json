@@ -10,17 +10,18 @@
     },
     "Low": {
       "Outer Stage": 56,
-      "Middle Stage": 3,
+      "Inner Stage": 6,
       "Wrist": 35
     },
     "Climbing": {
       "Outer Stage": -45,
-      "Middle Stage": 3,
+      "Inner Stage": 6,
       "Wrist": -20
     },
     "Reaching": {
       "Outer Stage": 18,
       "Middle Stage": 19.75,
+      "Inner Stage": 19.75,
       "Wrist": 45
     }
   },
@@ -83,8 +84,8 @@
         "type": "turn",
         "axis": "x",
         "follows": {
-          "part": "Middle Stage",
-          "ratio": -142.35
+          "part": ["Middle Stage", "Inner Stage"],
+          "ratio": -71.175
         }
       }
     },
@@ -94,10 +95,10 @@
       "moves": {
         "type": "slide",
         "axis": "z",
-        "follows": {
-          "part": "Middle Stage",
-          "ratio": 1
-        }
+        "range": [
+          0,
+          19.75
+        ]
       }
     },
     "Wrist": {
@@ -118,10 +119,10 @@
         "limits": [
           {
             "while": {
-              "part": "Middle Stage",
+              "part": "Inner Stage",
               "range": [
                 0,
-                1
+                2
               ]
             },
             "range": [
@@ -131,10 +132,10 @@
           },
           {
             "while": {
-              "part": "Middle Stage",
+              "part": "Inner Stage",
               "range": [
-                1,
-                2
+                2,
+                4
               ]
             },
             "range": [
@@ -144,10 +145,10 @@
           },
           {
             "while": {
-              "part": "Middle Stage",
+              "part": "Inner Stage",
               "range": [
-                2,
-                3
+                4,
+                6
               ]
             },
             "range": [
@@ -157,10 +158,10 @@
           },
           {
             "while": {
-              "part": "Middle Stage",
+              "part": "Inner Stage",
               "range": [
-                3,
-                4
+                6,
+                8
               ]
             },
             "range": [
@@ -170,10 +171,10 @@
           },
           {
             "while": {
-              "part": "Middle Stage",
+              "part": "Inner Stage",
               "range": [
-                4,
-                5
+                8,
+                10
               ]
             },
             "range": [

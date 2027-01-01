@@ -1,5 +1,5 @@
 import { Stack, Text, UnstyledButton } from "@mantine/core";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -35,22 +35,29 @@ export function MovementList(props: MovementListProps): ReactNode {
                         {mechanism.name}
                     </Text>
                     {mechanism.movements.map((each) => (
-                        <UnstyledButton
-                            key={each.id}
-                            className={styles.row}
-                            data-active={each.id === movement || undefined}
-                            onClick={() => onPick(each.id)}
-                            {...hover(() => [
-                                ...partsMovedBy(scene, mechanism, each).moving
-                            ])}
-                        >
-                            <Text fz="sm" truncate flex={1}>
-                                {each.name}
-                            </Text>
-                            <Text fz="sm" c={StatusColor.DIMMED}>
-                                {formatAmount(each.travel, each.driver)}
-                            </Text>
-                        </UnstyledButton>
+                        <Fragment key={each.id}>
+                            <UnstyledButton
+                                className={styles.row}
+                                data-active={each.id === movement || undefined}
+                                onClick={() => onPick(each.id)}
+                                {...hover(() => [
+                                    ...partsMovedBy(scene, mechanism, each)
+                                        .moving
+                                ])}
+                            >
+                                <Text fz="sm" truncate flex={1}>
+                                    {each.name}
+                                </Text>
+                                <Text fz="sm" c={StatusColor.DIMMED}>
+                                    {formatAmount(each.travel, each.driver)}
+                                </Text>
+                            </UnstyledButton>
+                            {each.lift && (
+                                <Text fz="xs" px={4} c={StatusColor.DIMMED}>
+                                    {m.assemblyViewerLiftHelp()}
+                                </Text>
+                            )}
+                        </Fragment>
                     ))}
                 </Stack>
             ))}

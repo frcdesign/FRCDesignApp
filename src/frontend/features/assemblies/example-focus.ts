@@ -286,12 +286,13 @@ function focusOnParts(
 
 /** One movement, with everything else staying where it is. */
 function playOnly(
-    { motion }: AssemblyScene,
+    scene: AssemblyScene,
     moves: string | undefined,
     amounts: Record<string, number>
 ): Playing | undefined {
+    const { motion } = scene;
     if (!motion?.movers.some(({ id }) => id === moves)) return undefined;
-    return playMovement(motion, { id: moves! }, amounts);
+    return playMovement({ ...scene, motion }, { id: moves! }, amounts);
 }
 
 /** Square on, where there's nothing but plates that face one way. */

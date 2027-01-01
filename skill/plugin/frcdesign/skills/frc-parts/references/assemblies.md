@@ -8,7 +8,7 @@ intake that swings out over them, an elevator and an arm, each a file made of sm
 [`examples/elevator/Elevator.assembly.json`](../examples/elevator/Elevator.assembly.json) is The Thrifty Bot's two stage
 elevator, with a box tube carriage and its chains, ropes and spring.
 [`examples/wcp-elevator/Elevator.assembly.json`](../examples/wcp-elevator/Elevator.assembly.json) is a continuous one on WCP's
-blocks, whose belts run inside its tubes.
+blocks, whose belts run inside its tubes, and whose tube carriage is joined with tube plugs.
 
 ```
 node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
@@ -300,7 +300,10 @@ on it goes along. People drag these parts in `view`, so give each one its real l
 - `"limits": [{ "while": { "part": "Elevator", "range": [0, 5] }, "range": [-20, 45] }]`: how far it goes while another part
   is in a range of its own, such as a wrist that would hit the arm it's pulled into. Neither can be dragged past it.
 - `"follows": { "part": "Second Stage", "ratio": 2 }`: it goes along with another part, as a cascade elevator's carriage
-  does. Poses then move only the one it follows.
+  does. Poses then move only the one it follows. A continuous elevator's stages need none: put each on the one outside it, with
+  a `range` and no `follows`, and its cord through all of them has them go up from the inside out, whichever one is dragged.
+  A real one usually needs magnets to hold the outer stages down until then, so tell the person.
+  What turns for all of them, such as its spool, lists them: `"part": ["Middle Stage", "Inner Stage"]` adds up how far each goes.
 
 A loop of parts, such as a four bar, needs one more thing: which connectors its last pivot joins.
 

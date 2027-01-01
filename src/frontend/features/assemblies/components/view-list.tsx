@@ -1,4 +1,4 @@
-import { Accordion, Box, Checkbox } from "@mantine/core";
+import { Accordion, Checkbox } from "@mantine/core";
 import {
     GearSixIcon,
     type Icon,
@@ -12,7 +12,6 @@ import { m } from "../../../paraglide/messages";
 import type { Moved } from "../assembly-stage";
 import type { Focus } from "../focus";
 import { CordList } from "./cord-list";
-import { DetailSwitch } from "./detail-switch";
 import { MovementList } from "./movement-list";
 import { SequenceList } from "./sequence-list";
 
@@ -31,7 +30,7 @@ interface ViewListProps {
     view?: ViewId;
     /** What's in the open one. */
     focus?: Focus;
-    /** Whether what the view is about is drawn in color. */
+    /** Whether what each view is about is drawn in color. */
     isHighlighted: boolean;
     onHighlight: (isHighlighted: boolean) => void;
     onView: (view: ViewId | undefined) => void;
@@ -48,6 +47,13 @@ export function ViewList(props: ViewListProps): ReactNode {
     const { isHighlighted, onHighlight, onPose } = props;
     return (
         <>
+            <Checkbox
+                px="md"
+                py="xs"
+                label={m.assemblyViewerHighlight()}
+                checked={isHighlighted}
+                onChange={(event) => onHighlight(event.currentTarget.checked)}
+            />
             <Accordion
                 value={view ?? null}
                 onChange={(opened) =>
@@ -75,8 +81,6 @@ export function ViewList(props: ViewListProps): ReactNode {
                                     <SequenceList
                                         sequences={scene.sequences ?? []}
                                         sequence={focus.sequence}
-                                        isSeeThrough={isHighlighted}
-                                        onSeeThrough={onHighlight}
                                         onPick={(name) =>
                                             onMovement(each, name)
                                         }
@@ -84,32 +88,16 @@ export function ViewList(props: ViewListProps): ReactNode {
                                     />
                                 )}
                                 {each === "rigging" && focus?.rigging && (
-                                    <>
-                                        <Checkbox
-                                            px="sm"
-                                            pt="xs"
-                                            label={m.assemblyViewerHighlight()}
-                                            checked={isHighlighted}
-                                            onChange={(event) =>
-                                                onHighlight(
-                                                    event.currentTarget.checked
-                                                )
-                                            }
-                                        />
-                                        <CordList
-                                            cords={focus.rigging.cords}
-                                            onPick={onWheel}
-                                        />
-                                    </>
+                                    <CordList
+                                        cords={focus.rigging.cords}
+                                        onPick={onWheel}
+                                    />
                                 )}
                             </Accordion.Panel>
                         </Accordion.Item>
                     );
                 })}
             </Accordion>
-            <Box p="md">
-                <DetailSwitch />
-            </Box>
         </>
     );
 }

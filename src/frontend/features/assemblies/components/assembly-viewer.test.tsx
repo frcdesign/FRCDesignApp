@@ -63,13 +63,15 @@ import {
     isSameGeometry
 } from "../tagged-geometry";
 import { DetailPicker } from "../detail";
-import { edgeOpacity } from "../assembly-stage";
+import { Mechanism } from "../../../../../skill/src/assembly/motion.ts";
+import { edgeOpacity, type Moved } from "../assembly-stage";
 import { buildSimplePart, loadSimplifier, SimpleMesh } from "../simple-part";
 import { plateAlone } from "../plate-look";
 import { platesOf } from "../plates";
 import { focusOnExample, type RestShown, showRest } from "../example-focus";
-import { focusOn, plainTints, playFocus } from "../focus";
+import { focusOn, playFocus, tintsOf } from "../focus";
 import { poseIn } from "../sequences";
+import { liftsIn } from "../lifts";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
 import { playRunning, RUNNING_SPEED } from "../running";
@@ -662,7 +664,8 @@ it("offers the extension limits only where the assembly has them", async () => {
         {
             hasOrigin: true,
             hasLimits: true,
-            hasComments: true
+            hasComments: true,
+            isSeeThrough: true
         }
     );
 });
@@ -1872,13 +1875,6 @@ describe("a view of some of it", () => {
         expect(highlight.checked).toBe(true);
         fireEvent.click(highlight);
         expect(highlight.checked).toBe(false);
-        const { tints } = focusOn(rigged as AssemblyScene, "rigging", String)!;
-        expect(tints!.has("Cord")).toBe(true);
-        const plain = plainTints(tints, String);
-        expect(plain.has("Cord")).toBe(false);
-        expect([...plain.values()].every((each) => each.color === "gray")).toBe(
-            true
-        );
         // Only the pivot and the stage carry it
         const stage = screen.getByText("Stage");
         expect(screen.getByText("Pivot")).toBeDefined();
@@ -2171,9 +2167,6 @@ describe("a view of some of it", () => {
             expect(screen.getByText("Pause")).toBeDefined();
             fireEvent.click(screen.getByText("Up"));
             expect(screen.getByText("Play")).toBeDefined();
-            expect(screen.getByLabelText("See-through robot")).toBeDefined();
-            fireEvent.click(screen.getByText("Climb"));
-            expect(screen.queryByLabelText("See-through robot")).toBeNull();
         });
     });
 
@@ -2212,12 +2205,42 @@ describe("a view of some of it", () => {
         } as AssemblyScene;
         const focus = focusOn(scene, "mechanisms", String, "Lift/Stage")!;
         expect([...focus.shown]).toEqual(["Lift/Pulley", "Lift/Frame"]);
-        expect([...focus.tints!.keys()]).toEqual(["Lift/Frame"]);
+        expect(focus.tints!.get("Lift/Frame")!.isFaint).toBe(true);
+        expect(focus.tints!.get("Lift/Pulley")!.isFaint).toBe(false);
         const played = playFocus(scene, focus, { Pivot: 45 });
         expect(played?.stops).toEqual([
             { Pivot: 45, "Lift/Stage": 0 },
             { Pivot: 45, "Lift/Stage": 10 }
         ]);
+    });
+
+    it("keeps its colors apart from what's see-through", () => {
+        const focus = {
+            shown: new Set<string>(),
+            tints: new Map([
+                ["Cord", { color: "orange", isFaint: false }],
+                ["Stage", { color: "teal", isFaint: true }],
+                ["Frame", { color: "gray", isFaint: true }]
+            ])
+        };
+        const drawn = (isHighlighted: boolean, isSeeThrough: boolean) =>
+            [...tintsOf(focus, { isHighlighted, isSeeThrough }, String)].map(
+                ([id, { color, isFaint }]) => [id, color, isFaint]
+            );
+        expect(drawn(true, true)).toEqual([
+            ["Cord", "orange", false],
+            ["Stage", "teal", true],
+            ["Frame", "gray", true]
+        ]);
+        expect(drawn(false, true)).toEqual([
+            ["Stage", "gray", true],
+            ["Frame", "gray", true]
+        ]);
+        expect(drawn(true, false)).toEqual([
+            ["Cord", "orange", false],
+            ["Stage", "teal", false]
+        ]);
+        expect(drawn(false, false)).toEqual([]);
     });
 
     it("slides through what it plays, and says where that is", () => {
@@ -2257,8 +2280,7 @@ describe("a view of some of it", () => {
         show([], undefined, rigged);
         openView("Mechanisms");
         expect(screen.getByRole("heading", { name: "Views" })).toBeDefined();
-        fireEvent.click(screen.getByText("Low"));
-        expect(localStorage.getItem("assembly-viewer-detail")).toBe('"low"');
+        expect(screen.queryByText("Detail")).toBeNull();
         fireEvent.click(screen.getByText("Stage"));
         expect(screen.queryByRole("heading", { name: "Views" })).toBeNull();
         expect(screen.getByRole("slider")).toBeDefined();
@@ -2288,6 +2310,106 @@ describe("a view of some of it", () => {
             />
         );
         expect(screen.getByText("Pivot")).toBeDefined();
+    });
+
+    describe("a continuous elevator", () => {
+        const [, , pulley, , cord] = rigged.parts;
+        const range: [number, number] = [0, 10];
+        /** The carriage is on the stage, which a cord from the plate goes over on its way to it. */
+        const lifted = {
+            ...rigged,
+            poses: ["start"],
+            motion: {
+                movers: [
+                    { id: "Stage", ...slide, range },
+                    { id: "Carriage", ...slide, range: [0, 5] }
+                ],
+                joints: [
+                    { mover: 0, origin: [0, 0, 0], axis: [0, 0, 1] },
+                    { mover: 1, parent: 0, origin: [0, 0, 0], axis: [0, 0, 1] }
+                ],
+                linkages: [],
+                poses: { start: {} }
+            },
+            parts: [
+                { ...pulley, id: "Pulley", place: held(0, 100) },
+                { ...pulley, id: "Clamp", place: held(1, 0) },
+                {
+                    ...cord,
+                    place: {
+                        rope: [held(undefined, 0), held(0, 100), held(1, 0)],
+                        path: { wheels: [], diameter: 3 }
+                    },
+                    run: {
+                        type: "cable",
+                        around: ["Pulley", "Pulley", "Clamp"]
+                    }
+                }
+            ]
+        } as unknown as AssemblyScene & Required<Pick<AssemblyScene, "motion">>;
+        const [lift] = liftsIn(lifted);
+
+        const near = (carriage: number, stage: number) => ({
+            Carriage: expect.closeTo(carriage) as number,
+            Stage: expect.closeTo(stage) as number
+        });
+
+        it("goes up from the inside out as any of it is dragged, and down the other way", () => {
+            const mechanism = new Mechanism(lifted.motion);
+            expect(lift.map(({ id }) => id)).toEqual(["Carriage", "Stage"]);
+            const go = (from: Moved, height: number) => {
+                const { position } = mechanism.moveTo(from);
+                expect(mechanism.heightsIn(lift, position)).toEqual([0, 15]);
+                return mechanism.raised(lift, height, position);
+            };
+            expect(go({}, 3)).toEqual(near(3, 0));
+            expect(go({ Carriage: 3 }, 9)).toEqual(near(5, 4));
+            expect(go({ Carriage: 5, Stage: 4 }, 2)).toEqual(near(2, 0));
+            // A pose can have them out of order
+            expect(go({ Carriage: 2, Stage: 4 }, 5)).toEqual(near(2, 3));
+        });
+
+        it("isn't one where the cord never leaves what would be its first stage", () => {
+            const [stage, clamp, rope] = lifted.parts;
+            const place = {
+                rope: [held(0, 100), held(1, 0)],
+                path: { wheels: [], diameter: 3 }
+            } as never;
+            const parts = [stage, clamp, { ...rope, place }];
+            expect(liftsIn({ ...lifted, parts })).toEqual([]);
+        });
+
+        it("plays in order, and its slider is where that is", () => {
+            const up = { Stage: 10, Carriage: 5 };
+            const down = { Stage: 0, Carriage: 0 };
+            expect(playRigging(lifted, {})?.stops).toEqual([down, up]);
+            expect(amountsAt([down, up], 0.2, [lift])).toEqual(near(3, 0));
+            expect(amountsAt([up, down], 0.2, [lift])).toEqual(near(5, 7));
+            for (const part of [0, 0.2, 0.5, 1]) {
+                const at = amountsAt([down, up], part, [lift]);
+                expect(partOf([down, up], at, [lift])).toBeCloseTo(part);
+            }
+            // Stages that pass each other go at once
+            const passed: Moved[] = [{ Carriage: 5 }, { Stage: 5 }];
+            expect(amountsAt(passed, 0.4, [lift])).toEqual(near(3, 2));
+            expect(
+                partOf(passed, { Stage: 2, Carriage: 3 }, [lift])
+            ).toBeCloseTo(0.4);
+        });
+
+        it("is one movement, as far as its carriage goes", () => {
+            show([], undefined, lifted);
+            openView("Mechanisms");
+            expect(screen.getByText("15.00 in")).toBeDefined();
+            expect(screen.queryByText("10.00 in")).toBeNull();
+            expect(screen.getByText(/usually need magnets/)).toBeDefined();
+            const focus = focusOn(lifted, "mechanisms", String, "Stage")!;
+            expect(focus.moving!.movement.id).toBe("Carriage");
+            // All of it moves
+            expect(
+                [...focus.tints!.values()].some((each) => each.isFaint)
+            ).toBe(false);
+        });
     });
 
     it("isn't offered where there's no cord", () => {

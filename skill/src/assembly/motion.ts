@@ -30,8 +30,8 @@ export interface Mover {
         while: { mover: number; range: [number, number] };
         range: [number, number];
     }[];
-    /** The mover it goes along with, by index, and how far it goes for each of that one's. */
-    follows?: { mover: number; ratio: number };
+    /** The mover it goes along with, by index, and how far it goes for each of that one's. `also` are more, which each add to it. */
+    follows?: { mover: number; ratio: number; also?: number[] };
 }
 
 /** One place a mover is at, since an entry can be on several connectors. In millimeters, as everything is at the start. */
@@ -61,6 +61,18 @@ export interface Motion {
     joints: MotionJoint[];
     linkages: Linkage[];
 }
+
+/** One stage of a lift, by index. */
+export interface LiftStage {
+    mover: number;
+    joint: number;
+    id: string;
+    /** Millimeters for each of its amount. */
+    size: number;
+}
+
+/** A continuous elevator's stages, the innermost first, which is the order they go up in. */
+export type Lift = readonly LiftStage[];
 
 /** How an energy chain is laid out, in millimeters. */
 export interface ChainPath {
@@ -130,11 +142,21 @@ const JUMP = { slide: 40, turn: 0.5 };
 /** To see which way a linkage's ends go. */
 const NUDGE = 1e-4;
 const CLOSED = 1e-5;
+/** The cosine of less than a degree. */
+const ALIKE = 0.9999;
 const MOST_TRIES = 25;
 /** How far a linkage's ends can be from one axis at the start, in millimeters: what rounding a file's numbers makes. */
 export const LINKAGE_GAP = 0.25;
 
 const MM = { in: 25.4, mm: 1 };
+
+/** Every mover that one goes along with. */
+export function leadersOf({
+    mover,
+    also = []
+}: NonNullable<Mover["follows"]>): number[] {
+    return [mover, ...also];
+}
 
 /** Millimeters or radians for each of a mover's amount. */
 export function sizeOfAmount({
@@ -162,6 +184,69 @@ export function limitsNow(
     });
 }
 
+/** The stages that one cord goes through, each on the next, where nothing ties how far one goes to another. */
+export function liftsOf(
+    { movers, joints, linkages }: Motion,
+    places: readonly (Place | undefined)[]
+): Lift[] {
+    const solved = new Set(linkages.flatMap(({ solves }) => solves));
+    const slideOf = ({ joint }: Held): number | undefined => {
+        let at = joint;
+        while (at !== undefined && movers[joints[at].mover].type !== "slide") {
+            at = joints[at].parent;
+        }
+        return at;
+    };
+    const isOn = (joint: number, other: number): boolean => {
+        const { parent } = joints[joint];
+        return (
+            parent !== undefined && (parent === other || isOn(parent, other))
+        );
+    };
+    const lifts = new Map<string, Lift>();
+    for (const place of places) {
+        if (!place || !("rope" in place)) continue;
+        const stages = [...new Set(place.rope.map(slideOf))]
+            .filter((joint) => joint !== undefined)
+            .filter((joint) => {
+                const { mover } = joints[joint];
+                const { range, follows } = movers[mover];
+                // One that carries all of a cord, such as the robot, isn't pulled by it
+                const isPulled = place.rope.some(
+                    ({ joint: other }) =>
+                        other === undefined ||
+                        (other !== joint && !isOn(other, joint))
+                );
+                return range && !follows && !solved.has(mover) && isPulled;
+            })
+            .sort((a, b) => Number(isOn(b, a)) - Number(isOn(a, b)));
+        const isStacked = stages
+            .slice(1)
+            .every(
+                (joint, i) =>
+                    isOn(stages[i], joint) &&
+                    dot(joints[joint].axis, joints[stages[i]].axis) > ALIKE
+            );
+        if (stages.length < 2 || !isStacked) continue;
+        const lift = stages.map((joint): LiftStage => {
+            const { mover } = joints[joint];
+            const { id } = movers[mover];
+            return { mover, joint, id, size: sizeOfAmount(movers[mover]) };
+        });
+        lifts.set(lift.map(({ mover }) => mover).join(), lift);
+    }
+    return [...lifts.values()];
+}
+
+/** How far a lift's innermost stage is from the bottom of all of them, in that one's own units. */
+export function heightOf(lift: Lift, amounts: readonly number[]): number {
+    const height = lift.reduce(
+        (sum, { mover, size }) => sum + amounts[mover] * size,
+        0
+    );
+    return height / lift[0].size;
+}
+
 /** Moves an assembly, and says where that puts its parts. */
 export class Mechanism {
     readonly start: Position;
@@ -177,7 +262,7 @@ export class Mechanism {
         const add = (index: number) => {
             if (this.inOrder.includes(index)) return;
             const { follows } = movers[index];
-            if (follows) add(follows.mover);
+            if (follows) leadersOf(follows).forEach(add);
             this.inOrder.push(index);
         };
         movers.forEach((_, index) => add(index));
@@ -212,6 +297,38 @@ export class Mechanism {
         if (from === -Infinity && to === Infinity) return undefined;
         // Somewhere it can't be already, it can still go back
         return [Math.min(from, now), Math.max(to, now)];
+    }
+
+    /** The least and most of a lift's `heightOf` from where everything is. */
+    heightsIn(lift: Lift, position: Position): [number, number] {
+        const ends = lift.map(({ mover }) => this.rangeIn(mover, position)!);
+        const heightAt = (end: 0 | 1) => {
+            const amounts = [...position.amounts];
+            lift.forEach(({ mover }, i) => (amounts[mover] = ends[i][end]));
+            return heightOf(lift, amounts);
+        };
+        return [heightAt(0), heightAt(1)];
+    }
+
+    /** How far each stage of a lift is once it's at a height: up from the innermost on, and down from the outermost. */
+    raised(
+        lift: Lift,
+        height: number,
+        position: Position
+    ): Record<string, number> {
+        const { amounts } = position;
+        let left = (height - heightOf(lift, amounts)) * lift[0].size;
+        const isUp = left > 0;
+        return Object.fromEntries(
+            (isUp ? lift : lift.toReversed()).map(({ id, mover, size }) => {
+                const now = amounts[mover];
+                const [low, high] = this.rangeIn(mover, position)!;
+                const room = ((isUp ? high : low) - now) * size;
+                const by = isUp ? Math.min(left, room) : Math.max(left, room);
+                left -= by;
+                return [id, now + by / size];
+            })
+        );
     }
 
     /** Whether someone says how far it goes, and nothing else does. */
@@ -295,8 +412,9 @@ export class Mechanism {
             if (seen.has(mover)) return;
             seen.add(mover);
             const { follows } = movers[mover];
-            if (follows) addMover(follows.mover, joint);
-            else if (this.solved.has(mover)) {
+            if (follows) {
+                leadersOf(follows).forEach((each) => addMover(each, joint));
+            } else if (this.solved.has(mover)) {
                 const { joins } = linkages.find(({ solves }) =>
                     solves.includes(mover)
                 )!;
@@ -327,7 +445,9 @@ export class Mechanism {
         const all = [...amounts];
         for (const index of this.inOrder) {
             const { follows } = this.motion.movers[index];
-            if (follows) all[index] = all[follows.mover] * follows.ratio;
+            if (!follows) continue;
+            const gone = leadersOf(follows).map((each) => all[each]);
+            all[index] = gone.reduce((a, b) => a + b) * follows.ratio;
         }
         return all;
     }
@@ -509,19 +629,49 @@ function turnedToward(from: Frame, to: Frame, share: number): Frame {
     };
 }
 
-/** How far each driver is some of the way from one place to another. */
+/** How far each driver is some of the way from one place to another. All go at once, but for a lift's stages, which take turns. */
 export function amountsBetween(
     from: Readonly<Record<string, number>>,
     to: Readonly<Record<string, number>>,
-    share: number
+    share: number,
+    lifts: readonly Lift[] = []
 ): Record<string, number> {
     const ids = new Set([...Object.keys(from), ...Object.keys(to)]);
-    return Object.fromEntries(
+    const between = Object.fromEntries(
         [...ids].map((id) => {
             const [a, b] = [from[id] ?? 0, to[id] ?? 0];
             return [id, a + (b - a) * share];
         })
     );
+    for (const lift of lifts) {
+        const way = wayOfLift(lift, from, to);
+        if (!way) continue;
+        const stages = (way > 0 ? lift : lift.toReversed()).map(
+            ({ id, size }) => {
+                const [a, b] = [from[id] ?? 0, to[id] ?? 0];
+                return { id, size, a, b, far: Math.abs(b - a) * size };
+            }
+        );
+        let left = share * stages.reduce((sum, { far }) => sum + far, 0);
+        for (const { id, size, a, b, far } of stages) {
+            between[id] = left >= far ? b : a + (way * left) / size;
+            left = Math.max(0, left - far);
+        }
+    }
+    return between;
+}
+
+/** 1 where all of a lift that moves goes up, and -1 where it goes down. 0 where stages pass each other, or none moves. */
+export function wayOfLift(
+    lift: Lift,
+    from: Readonly<Record<string, number>>,
+    to: Readonly<Record<string, number>>
+): number {
+    const ways = new Set(
+        lift.map(({ id }) => Math.sign((to[id] ?? 0) - (from[id] ?? 0)))
+    );
+    ways.delete(0);
+    return ways.size === 1 ? [...ways][0] : 0;
 }
 
 /** A run's own frame: in the middle of its first pulley, with X toward its second. */
