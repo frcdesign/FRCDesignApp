@@ -7,6 +7,8 @@ export interface CadLaunch {
     host: CadHost;
     /** Made at random by the add-in when it's installed. */
     installId: string;
+    /** The add-in's, which counts up as it learns messages. */
+    version: number;
 }
 
 interface CadLaunchState {

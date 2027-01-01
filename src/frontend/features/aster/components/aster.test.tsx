@@ -473,6 +473,21 @@ describe("importing a robot", () => {
         ]);
     });
 
+    it("makes one of a robot SOLIDWORKS is sending, by the name it has there", async () => {
+        mocks.importRobot.mockResolvedValue("new");
+        const transfer = { id: "sent", name: "Robot 2027" };
+        renderWithProviders(
+            <NewRobotForm teams={[TEAM]} transfer={transfer} />,
+            client()
+        );
+        expect(screen.queryByRole("radio", { name: "Onshape" })).toBeNull();
+        await userEvent.click(importButton());
+        expect(mocks.importRobot.mock.calls[0].slice(0, 2)).toEqual([
+            { transfer: "sent" },
+            { teamId: "team-1", name: "Robot 2027" }
+        ]);
+    });
+
     it("says which still need cleaning up", () => {
         const published = {
             picture: "a",

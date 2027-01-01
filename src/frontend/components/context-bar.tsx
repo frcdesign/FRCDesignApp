@@ -9,10 +9,12 @@ import {
     TargetIcon
 } from "@phosphor-icons/react";
 import { AssemblyJobState } from "@backend/features/auto-assembly/contract";
+import { CadHost } from "@backend/features/cad/contract";
 import { type ElementPath } from "@backend/lib/onshape/path";
 import { useIsSignedIn } from "../features/auth/access-level";
 import { openAssembleDialog } from "../features/auto-assembly/open-assemble-dialog";
 import { useAssemblyJobQuery } from "../features/auto-assembly/queries";
+import { SendToAsterButton } from "../features/cad/components/send-to-aster-button";
 import { EditPartsPicker } from "../features/edit-parts/components/edit-parts-picker";
 import {
     EDIT_PARTS_LIST,
@@ -29,6 +31,7 @@ import {
     FASTEN_TARGETS_LIST,
     useFastenPicks
 } from "../features/insert/fasten-picks";
+import { useCadLaunch } from "../lib/cad-host";
 import { useTargetAssembly } from "../lib/onshape-params";
 import { useOnshapeSelection } from "../lib/selection";
 import { IconSize, StatusColor } from "../lib/style-constants";
@@ -49,12 +52,20 @@ interface ContextBarProps {
 /**
  * The header's last row, in an assembly: on a library page, the actions that
  * work with the Onshape window, each opening its query lists under the bar and
- * starting to select; on Auto Assembly's, its runs that need no picks. Nothing
- * elsewhere.
+ * starting to select; on Auto Assembly's, its runs that need no picks. In
+ * SOLIDWORKS, sending what's open to Aster. Nothing elsewhere.
  */
 export function ContextBar(props: ContextBarProps): ReactNode {
     const assembly = useTargetAssembly();
     const isSignedIn = useIsSignedIn();
+    const launch = useCadLaunch((state) => state.launch);
+    if (launch) {
+        return props.isLibrary && launch.host === CadHost.SOLIDWORKS ? (
+            <BarRow>
+                <SendToAsterButton launch={launch} />
+            </BarRow>
+        ) : null;
+    }
     if (!assembly || !isSignedIn) {
         return null;
     }

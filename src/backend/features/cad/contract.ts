@@ -59,3 +59,15 @@ export const CAD_DOWNLOADS: Record<CadHost, string> = {
     [CadHost.SOLIDWORKS]: "/cad/FRCDesignApp-SOLIDWORKS.exe",
     [CadHost.FUSION]: "/cad/FRCDesignApp-Fusion.zip"
 };
+
+/** A robot on its way from an add-in to Aster goes in pieces a request can hold. */
+export const TRANSFER_PIECE_BYTES = 50_000_000;
+export const MAX_TRANSFER_PIECES = 8;
+
+/** `GET /api/cad-transfer/:transferId`. */
+export interface TransferOut {
+    /** Whether a browser is ready to receive it. */
+    isClaimed: boolean;
+    /** How many it's in, once all of them are there. */
+    pieces?: number;
+}

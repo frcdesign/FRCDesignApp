@@ -648,6 +648,8 @@ function importProgress(progress: ImportProgress): string {
     switch (progress) {
         case "exporting":
             return m.asterImportExporting();
+        case "receiving":
+            return m.asterImportReceiving();
         case "reading":
             return m.asterImportReading();
         case "matching":

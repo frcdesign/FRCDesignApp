@@ -17,7 +17,7 @@ import {
     WrenchIcon
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import {
     designPicturePath,
     type DesignSummary
@@ -43,15 +43,30 @@ import { openNewRobot } from "../open-modals";
 import { useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { CardPicture } from "./card-picture";
+import type { RobotTransfer } from "./new-robot-form";
 import { SignInNotice } from "./sign-in-notice";
 
 const PICTURE_HEIGHT = 200;
 
+interface DesignListProps {
+    /** One a CAD program is sending, which asks what to make of it. */
+    transfer?: RobotTransfer;
+    /** Once it has asked. */
+    onAsked?: () => void;
+}
+
 /** Your teams' robots, then the library's and the examples, then everyone's public ones. Signed out, only what comes with the app. */
-export function DesignList(): ReactNode {
+export function DesignList(props: DesignListProps): ReactNode {
+    const { transfer, onAsked } = props;
     const needsSignIn = useNeedsIdentity();
     const designsQuery = useDesignsQuery();
     const teamsQuery = useTeamContextQuery();
+    const myTeams = teamsQuery.data?.teams;
+    useEffect(() => {
+        if (!transfer || needsSignIn || !myTeams) return;
+        openNewRobot(myTeams, undefined, transfer);
+        onAsked?.();
+    }, [transfer, needsSignIn, myTeams, onAsked]);
     if (designsQuery.isPending || (teamsQuery.isPending && !needsSignIn)) {
         return <PageLoading title={m.asterLoading()} />;
     }

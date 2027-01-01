@@ -41,10 +41,19 @@ namespace FRCDesignApp.SolidWorks
                 [decals.slice(0, 20), decals.slice(20)].forEach((text, index) => send({ type: 'decals', id, index, text }));
                 text.forEach((text, index) => send({ type: 'step', id, index, text }));
             };
-            webview.addEventListener('message', (event) => {
+            const unzip = (text) => {
+                const bytes = Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
+                return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+            };
+            webview.addEventListener('message', async (event) => {
                 const answer = JSON.parse(event.data);
+                if (answer.type === 'robot') answer.type = await unzip(answer.text);
                 answers.push(answer.problem ? `${answer.problem} ${answer.detail ?? ''}`.trim() : answer.decalProblem ?? answer.type);
                 if (answers.length < keys.length) insert(keys[answers.length]);
+                else if (answers.length === keys.length) {
+                    // Not a page a browser would open
+                    webview.postMessage(JSON.stringify({ type: 'export', id: 'robot', url: 'none:?transfer=1' }));
+                }
                 else fetch('/answers', { method: 'POST', body: location.search + '\n' + answers.join('\n') });
             });
             insert(keys[0]);
@@ -87,7 +96,7 @@ namespace FRCDesignApp.SolidWorks
                 .Select(Path.GetFileName)
                 .OrderBy(name => name)
                 .ToArray();
-            bool passed = Check("the page got an install id", Guid.TryParse(lines[0].Replace("?install=", ""), out _));
+            bool passed = Check("the page got an install id", Guid.TryParse(lines[0].Replace("?install=", "").Replace("&version=2", ""), out _));
             passed &= Check(
                 "each insert got its answer",
                 lines
@@ -99,7 +108,8 @@ namespace FRCDesignApp.SolidWorks
                             "inserted",
                             "No face is where it goes.",
                             "unsaved",
-                            "no-document"
+                            "no-document",
+                            "ISO-10303-21;robot"
                         }
                     )
             );
@@ -175,6 +185,14 @@ namespace FRCDesignApp.SolidWorks
             {
                 int activeAsked = 0;
                 var component = Fake<Component2>((_, _) => true);
+                var extension = Fake<ModelDocExtension>(
+                    (method, args) =>
+                    {
+                        if (method != "SaveAs") return null;
+                        File.WriteAllText((string)args[0], "ISO-10303-21;robot");
+                        return true;
+                    }
+                );
                 _assembly = Fake<ModelDoc2>(
                     (method, args) =>
                         method switch
@@ -183,6 +201,7 @@ namespace FRCDesignApp.SolidWorks
                             // The page's fourth insert is into an assembly nobody has saved
                             "GetPathName" => activeAsked == 4 ? "" : Path.Combine(folder, "Robot.SLDASM"),
                             "GetTitle" => "Robot",
+                            "get_Extension" => extension,
                             "AddComponents3" => new object[] { Place(((string[])args[0])[0], component) },
                             _ => null
                         },

@@ -32,7 +32,7 @@ namespace FRCDesignApp.SolidWorks
                     .Select(size => Path.Combine(Folder, "icons", $"{size}.png"))
                     .ToArray();
                 _view = (ITaskpaneView)app.CreateTaskpaneView3(icons, "FRCDesignApp");
-                _pane = new AppPane(new PartInserter(app));
+                _pane = new AppPane(new PartInserter(app), new RobotExporter(app));
                 _view.DisplayWindowFromHandlex64(_pane.Handle.ToInt64());
                 _pane.Open();
                 return true;
