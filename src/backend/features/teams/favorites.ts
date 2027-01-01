@@ -5,7 +5,6 @@ import { z } from "zod";
 import { type Db, getDb } from "../../db/client";
 import { teamFavorites } from "../../db/schema";
 import { handledError } from "../../lib/api-error";
-import { cacheMiddleware } from "../../lib/cache";
 import { getApp } from "../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { validate } from "../../lib/validate";
@@ -15,6 +14,8 @@ import {
     resolveStoredSelection
 } from "../configurations/stored-selections";
 import { toSelection, toStoredSelection } from "../configurations/selection";
+import { ScopeKind } from "../cache-versions/contract";
+import { teamPartsCache } from "../cache-versions/reader";
 import type { LibraryId } from "../library/library-id";
 import {
     MAX_TEAM_FAVORITES,
@@ -69,11 +70,11 @@ async function getTeamFavorites(
     return { favorites, favoriteOrder: rows.map((row) => row.id) };
 }
 
-/** GET /api/teams/:teamId/favorites/library/:libraryId */
+/** GET /api/teams/:teamId/favorites/library/:libraryId?v= */
 teamFavoriteRoutes.get(
     teamRoute() + "/favorites" + libraryRoute(),
     requireTeamMemberMiddleware,
-    cacheMiddleware(),
+    teamPartsCache(ScopeKind.TEAM_SAVED),
     async (c) =>
         c.json(
             await getTeamFavorites(

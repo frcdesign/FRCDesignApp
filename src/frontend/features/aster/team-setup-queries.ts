@@ -22,7 +22,7 @@ import { m } from "../../paraglide/messages";
 import { useIsIdentified } from "../auth/access-level";
 import { toJpeg } from "./jpeg";
 import { readPdfText } from "./read-pdf";
-import { keptQuery, readVersionsAgain } from "./versions";
+import { keptQuery, readVersionsAgain } from "../../lib/reader-versions";
 
 export const teamSetupsQueryKey = ["team-setups"];
 const SETUPS_PATH = "/team-setups";

@@ -26,7 +26,7 @@ import {
 import { ApiErrorKind } from "@backend/lib/api-error";
 import { LibraryId } from "@backend/features/library/library-id";
 import {
-    type AsterVersionsOut,
+    type ReaderVersionsOut,
     SHARED_SCOPE,
     WIKI_SCOPE
 } from "@backend/features/cache-versions/contract";
@@ -127,7 +127,7 @@ const {
     useCommentsQuery,
     useSendCommentMutation
 } = await import("../queries");
-const { asterVersionsKey } = await import("../versions");
+const { readerVersionsKey } = await import("../../../lib/reader-versions");
 const { ArticlePage } = await import("./article-page");
 const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
@@ -181,7 +181,7 @@ function client(signedIn = true, maxAccessLevel = AccessLevel.USER) {
             seenHints: []
         });
     }
-    queryClient.setQueryData<AsterVersionsOut>(asterVersionsKey, {
+    queryClient.setQueryData<ReaderVersionsOut>(readerVersionsKey, {
         versions: { [WIKI_SCOPE]: 0, [SHARED_SCOPE]: 0 }
     });
     return queryClient;
@@ -906,7 +906,7 @@ describe("what's kept of a robot", () => {
     const reads = (path: string) =>
         mocks.apiGet.mock.calls.filter(([read]) => read === path);
 
-    let server: AsterVersionsOut;
+    let server: ReaderVersionsOut;
     let texts: string[];
 
     /** A robot's comments, listening as its page does. */
@@ -948,14 +948,14 @@ describe("what's kept of a robot", () => {
         };
         texts = ["Thicker"];
         mocks.apiGet.mockImplementation((path) =>
-            path === "/aster-versions"
+            path === "/reader-versions"
                 ? Promise.resolve(server)
                 : path.endsWith("/comments")
                   ? Promise.resolve(comments())
                   : new Promise(() => undefined)
         );
         const queryClient = client();
-        queryClient.removeQueries({ queryKey: asterVersionsKey });
+        queryClient.removeQueries({ queryKey: readerVersionsKey });
         queryClient.setQueryData(designQueryKey("one", undefined), {
             canComment: true
         });
@@ -991,7 +991,7 @@ describe("what's kept of a robot", () => {
                 expect.objectContaining({ cacheId: "me-2-1-1" })
             ]
         ]);
-        expect(reads("/aster-versions")).toEqual([]);
+        expect(reads("/reader-versions")).toEqual([]);
     });
 
     it("is read again after a change here whose push never came, with the change shown from the start", async () => {
@@ -1006,7 +1006,7 @@ describe("what's kept of a robot", () => {
         });
         let answer: (value: unknown) => void = () => undefined;
         mocks.apiGet.mockImplementation((path) =>
-            path === "/aster-versions"
+            path === "/reader-versions"
                 ? Promise.resolve(server)
                 : new Promise((resolve) => (answer = resolve))
         );
@@ -1031,9 +1031,9 @@ describe("what's kept of a robot", () => {
         act(() => void vi.advanceTimersByTime(11_000));
         expect(socket.close).toHaveBeenCalled();
         const next = TestSocket.opened[1];
-        expect(reads("/aster-versions")).toEqual([]);
+        expect(reads("/reader-versions")).toEqual([]);
         act(() => next.onopen?.());
-        expect(reads("/aster-versions")).toHaveLength(1);
+        expect(reads("/reader-versions")).toHaveLength(1);
     });
 });
 

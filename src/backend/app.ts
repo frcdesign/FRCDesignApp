@@ -58,7 +58,7 @@ import { asterImportRoutes } from "./features/aster/import-routes";
 import { asterJobRoutes } from "./features/aster/job-routes";
 import { asterMcpRoutes } from "./features/aster/mcp-routes";
 import { asterRecordRoutes } from "./features/aster/record-routes";
-import { asterVersionRoute } from "./features/aster/reader-cache";
+import { readerVersionRoutes } from "./features/cache-versions/reader";
 import { asterRoutes } from "./features/aster/routes";
 import { asterUploadRoutes } from "./features/aster/upload-routes";
 import { asterProposalRoutes } from "./features/aster/proposal-routes";
@@ -116,7 +116,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["teams", teamRoutes],
     ["teams", teamFavoriteRoutes],
     ["teams", teamInviteRoutes],
-    ["aster", asterVersionRoute],
+    ["aster", readerVersionRoutes],
     ["aster", asterRoutes],
     ["aster", asterUploadRoutes],
     ["aster", asterImportRoutes],

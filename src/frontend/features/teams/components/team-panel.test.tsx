@@ -162,7 +162,7 @@ describe("the Team panel", () => {
                         isYou: false
                     }
                 ],
-                invite: { token: "secret", expiresAt: 0 }
+                invite: { token: "secret", expiresAt: Date.now() + 60_000 }
             }
         );
         expect(

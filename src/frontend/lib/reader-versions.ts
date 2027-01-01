@@ -1,9 +1,10 @@
 /**
- * What Aster reads is kept in the browser for good, under versions the server raises. They're read at each visit and
+ * What someone reads as themselves is kept in the browser for good, under versions the server raises. They're read at each visit and
  * return to the page, and pushed in between; whatever was read under one that has gone up is then read again.
  */
 import {
     type QueryClient,
+    type QueryKey,
     type QueryFunctionContext,
     queryOptions,
     useQuery,
@@ -11,20 +12,23 @@ import {
 } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import {
-    type AsterVersionsOut,
-    readerVersion
+    type ReaderVersionsOut,
+    readerVersion,
+    withLibraryVersion
 } from "@backend/features/cache-versions/contract";
+import type { LibraryId } from "@backend/features/library/library-id";
 import type { CacheVersionPush } from "@backend/features/push/contract";
-import { apiGet } from "../../lib/api-client";
+import { apiGet } from "./api-client";
+import { getVersionsQuery } from "./versions";
 
-type VersionOf = (versions: AsterVersionsOut) => string;
+type VersionOf = (versions: ReaderVersionsOut) => string;
 
-export const asterVersionsKey = ["aster-versions"];
+export const readerVersionsKey = ["reader-versions"];
 
-function getAsterVersionsQuery() {
+export function getReaderVersionsQuery() {
     return queryOptions({
-        queryKey: asterVersionsKey,
-        queryFn: () => apiGet<AsterVersionsOut>("/aster-versions"),
+        queryKey: readerVersionsKey,
+        queryFn: () => apiGet<ReaderVersionsOut>("/reader-versions"),
         staleTime: Infinity,
         // For as long as what was read under them
         gcTime: Infinity
@@ -40,7 +44,7 @@ export function keptQuery<Value>(
     return {
         queryFn: async (context: QueryFunctionContext) => {
             const versions = await context.client.ensureQueryData(
-                getAsterVersionsQuery()
+                getReaderVersionsQuery()
             );
             return read(versionOf(versions), context);
         },
@@ -49,11 +53,25 @@ export function keptQuery<Value>(
     };
 }
 
+/** As {@link keptQuery}, for what's read in a library, whose own refresh has it read again. */
+export function keptLibraryQuery<Value>(
+    libraryId: LibraryId,
+    path: string,
+    versionOf: VersionOf
+) {
+    return keptQuery(async (version, { client }) => {
+        const { libraries } = await client.ensureQueryData(getVersionsQuery());
+        return apiGet<Value>(path, {
+            cacheId: withLibraryVersion(version, libraries[libraryId])
+        });
+    }, versionOf);
+}
+
 /** Keeps what's read current. Mounted once, by whatever page reads it. */
-export function useAsterVersions(): void {
+export function useReaderVersions(): void {
     const queryClient = useQueryClient();
     const { data } = useQuery({
-        ...getAsterVersionsQuery(),
+        ...getReaderVersionsQuery(),
         // A push can have been missed while the page was hidden, or not there
         refetchOnMount: "always",
         refetchOnWindowFocus: "always"
@@ -75,14 +93,23 @@ export function useAsterVersions(): void {
 
 /** Has whatever changed read again. For after a change made here, whose push can be missed. */
 export function readVersionsAgain(client: QueryClient): Promise<void> {
-    return client.invalidateQueries({ queryKey: asterVersionsKey });
+    return client.invalidateQueries({ queryKey: readerVersionsKey });
+}
+
+/** Reads what a change made here was to, whether it worked or not, since what's shown may have been changed first. */
+export async function readKeptAgain(
+    client: QueryClient,
+    queryKey?: QueryKey
+): Promise<void> {
+    await readVersionsAgain(client);
+    await client.invalidateQueries({ queryKey }, { cancelRefetch: false });
 }
 
 export function applyVersionPush(
     client: QueryClient,
     { scope, version }: CacheVersionPush
 ): void {
-    const state = client.getQueryState<AsterVersionsOut>(asterVersionsKey);
+    const state = client.getQueryState<ReaderVersionsOut>(readerVersionsKey);
     const known = state?.data?.versions[scope];
     // Someone's own goes up with the teams they're on, which only the server knows
     if (
@@ -94,8 +121,8 @@ export function applyVersionPush(
         return;
     }
     if (version <= known) return;
-    client.setQueryData<AsterVersionsOut>(
-        asterVersionsKey,
+    client.setQueryData<ReaderVersionsOut>(
+        readerVersionsKey,
         (old) =>
             old && { ...old, versions: { ...old.versions, [scope]: version } }
     );

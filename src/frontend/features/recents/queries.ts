@@ -1,5 +1,8 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
-import { apiGet } from "../../lib/api-client";
+import {
+    partsVersion,
+    ScopeKind
+} from "@backend/features/cache-versions/contract";
 import type { RecentsData } from "@backend/features/recents/contract";
 import { LibraryId } from "@backend/features/library/library-id";
 import { getAccessDataQuery, useIsSignedIn } from "../auth/access-level";
@@ -7,11 +10,16 @@ import { useLibraryId } from "../../lib/library";
 import { queryClient } from "../../lib/query-client";
 import { recentsQueryKey } from "../../lib/query-keys";
 import { toLibraryPath } from "../../lib/api-paths";
+import { keptLibraryQuery, readKeptAgain } from "../../lib/reader-versions";
 
 function getRecentsQuery(libraryId: LibraryId) {
-    return queryOptions<RecentsData>({
+    return queryOptions({
         queryKey: recentsQueryKey(libraryId),
-        queryFn: () => apiGet("/recents" + toLibraryPath(libraryId))
+        ...keptLibraryQuery<RecentsData>(
+            libraryId,
+            "/recents" + toLibraryPath(libraryId),
+            (versions) => partsVersion(versions, ScopeKind.RECENTS)
+        )
     });
 }
 
@@ -37,7 +45,5 @@ export function useRecentsQuery() {
 
 /** The server records every insert, so the list only needs fetching again. */
 export function invalidateRecents(libraryId: LibraryId): Promise<void> {
-    return queryClient.invalidateQueries({
-        queryKey: recentsQueryKey(libraryId)
-    });
+    return readKeptAgain(queryClient, recentsQueryKey(libraryId));
 }

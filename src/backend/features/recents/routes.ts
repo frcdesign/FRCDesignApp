@@ -1,5 +1,4 @@
 import { desc } from "drizzle-orm";
-import { cacheMiddleware } from "../../lib/cache";
 import { getApp } from "../../lib/context";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { getDb, type Db } from "../../db/client";
@@ -8,6 +7,8 @@ import {
     getInsertableConfigurations,
     resolveStoredSelection
 } from "../configurations/stored-selections";
+import { ScopeKind } from "../cache-versions/contract";
+import { partsCache } from "../cache-versions/reader";
 import type { LibraryId } from "../library/library-id";
 import { requireSignInMiddleware } from "../auth/guards";
 import { MAX_RECENTS, type RecentInsert, type RecentsData } from "./contract";
@@ -50,11 +51,11 @@ async function getRecents(
     return { recents };
 }
 
-/** GET /api/recents/library/:libraryId */
+/** GET /api/recents/library/:libraryId?v= */
 recentRoutes.get(
     "/recents" + libraryRoute(),
     requireSignInMiddleware,
-    cacheMiddleware(),
+    partsCache(ScopeKind.RECENTS),
     async (c) => {
         const userId = await c.var.getUserId();
         const db = getDb(c.env.DB);

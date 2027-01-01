@@ -8,6 +8,7 @@ import { trackTeam } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { requireIdentifiedMiddleware } from "../auth/guards";
 import { isIdentified } from "../auth/request-auth";
+import { teamCache } from "../cache-versions/reader";
 import {
     type CreateTeamIn,
     type InviteOut,
@@ -73,7 +74,7 @@ teamInviteRoutes.post(
 teamInviteRoutes.get(
     teamRoute() + "/members",
     requireTeamAdminMiddleware,
-    cacheMiddleware(),
+    teamCache,
     async (c) =>
         c.json(
             (await getTeamMembers(
