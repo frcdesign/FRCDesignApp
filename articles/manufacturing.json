@@ -1,7 +1,13 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Designing parts you can make",
     "intro": "A part isn't finished when the CAD looks right. Someone has to make the part, often late and in a hurry, so the best design is one your team can make well with the tools you have.",
+    "picture": {
+        "model": {
+            "robot": "2910-2025",
+            "file": "Climber.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "tools",

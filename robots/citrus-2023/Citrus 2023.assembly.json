@@ -4,6 +4,7 @@
   "units": "in",
   "kind": "robot",
   "startingPose": "Stowed",
+  "shownPose": "Reaching",
   "poses": {
     "Stowed": {
       "Arm/Outer Stage": 45,

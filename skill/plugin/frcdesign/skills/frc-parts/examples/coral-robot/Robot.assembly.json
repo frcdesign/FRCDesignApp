@@ -91,6 +91,18 @@
             "Outtake/Coral": false
         }
     },
+    "sequences": {
+        "Station To L3": {
+            "piece": "Outtake/Coral",
+            "steps": [
+                "Loading",
+                "Passing Through",
+                "Loaded",
+                "Score L3",
+                { "pose": "Score L3", "at": "Reef/Left L3 Pipe.scored" }
+            ]
+        }
+    },
     "energyChains": {
         "Energy Chain": {
             "from": "Elevator/Chain Mount.chain",

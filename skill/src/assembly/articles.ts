@@ -34,6 +34,8 @@ export interface Article {
     title: string;
     /** What it's about, and the choice in it. */
     intro: string;
+    /** What its thumbnail is of, in place of its first example. */
+    picture?: ArticlePicture;
     sections: ArticleSection[];
     /** Where others go deeper. */
     links: ArticleLink[];
@@ -108,6 +110,14 @@ export interface ArticleExample {
     links?: ArticleLink[];
 }
 
+/** An example that's only seen. */
+export type ArticlePicture = Pick<
+    ArticleExample,
+    "around" | "faint" | "held" | "from"
+> & {
+    model: NonNullable<ArticleExample["model"]>;
+};
+
 export interface ArticleLabel {
     name: string;
     /** What else its example's words call them, without an "s". */
@@ -148,6 +158,8 @@ const FOR_CHECK: Partial<Record<CheckId, ArticlePart>> = {
     "loose-plug": "frames#joints",
     "motor-load": "arm-pivot#holding",
     "on-the-way": "architecture#check",
+    "piece-path": "architecture#check",
+    "piece-squeeze": "wheels#squeeze",
     "plate-dips": "plates#outline",
     "plate-flimsy": "plates#solid",
     "plate-pockets": "plates#ribs",

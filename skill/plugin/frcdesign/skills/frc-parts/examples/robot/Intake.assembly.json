@@ -262,56 +262,18 @@
             },
             "fixedTo": ["Pivot Gearbox/Standoffs"]
         },
-        "Left Arm Collar": {
+        "Left Arm Hub": {
             "on": "Pivot Gearbox/Pivot Shaft",
             "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
-            "partNumber": "WCP-2208",
-            "at": [0, 0, 1.059]
+            "partNumber": "WCP-2015",
+            "at": [0, 0, 1.059],
+            "zAxis": [0, 0, -1]
         },
-        "Right Arm Collar": {
+        "Right Arm Hub": {
             "on": "Pivot Gearbox/Pivot Shaft",
             "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
-            "partNumber": "WCP-2208",
+            "partNumber": "WCP-2015",
             "at": [0, 0, 27.559]
-        },
-        "Half Inch Spacers": {
-            "partNumber": "WCP-2190",
-            "on": "Pivot Gearbox/Pivot Shaft.half",
-            "fixedTo": ["Pivot Gearbox/Pivot Shaft"]
-        },
-        "Quarter Inch Spacers": {
-            "partNumber": "WCP-2189",
-            "on": "Pivot Gearbox/Pivot Shaft.quarter",
-            "fixedTo": ["Pivot Gearbox/Pivot Shaft"]
-        },
-        "Eighth Inch Spacers": {
-            "partNumber": "WCP-2188",
-            "on": "Pivot Gearbox/Pivot Shaft.eighth",
-            "fixedTo": ["Pivot Gearbox/Pivot Shaft"]
-        },
-        "Left Pivot Spacer": {
-            "on": "Pivot Gearbox/Pivot Shaft",
-            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
-            "shape": "shaft",
-            "category": "print",
-            "profile": "round",
-            "across": 1.6,
-            "bore": 1.32,
-            "length": 0.273,
-            "material": "PETG",
-            "at": [0, 0, 0.281]
-        },
-        "Right Pivot Spacer": {
-            "on": "Pivot Gearbox/Pivot Shaft",
-            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
-            "shape": "shaft",
-            "category": "print",
-            "profile": "round",
-            "across": 1.6,
-            "bore": 1.32,
-            "length": 0.273,
-            "material": "PETG",
-            "at": [0, 0, 28.064]
         },
         "Roller Frame": {
             "assembly": "Roller Frame.assembly.json",
@@ -320,19 +282,139 @@
             "zAxis": [0.7071, 0.7071, 0],
             "xAxis": [0, 0, 1]
         },
-        "Collar Screws": {
+        "Hub Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_625"
+                "length": "IN_0_5"
             },
             "on": [
                 "Roller Frame/Left Arm.clamp.back",
                 "Roller Frame/Right Arm.clamp"
             ]
+        },
+        "Shaft Collar": {
+            "on": "Pivot Gearbox/Pivot Shaft",
+            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
+            "partNumber": "WCP-2207",
+            "at": [0, 0, 13.55]
+        },
+        "Left End Sleeve": {
+            "on": "Pivot Gearbox/Pivot Shaft",
+            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
+            "shape": "plate",
+            "category": "print",
+            "thickness": 0.273,
+            "material": "PETG",
+            "outline": {
+                "wall": 0.1675
+            },
+            "holes": {
+                "bore": {
+                    "at": [0, 0],
+                    "diameter": 1.265
+                }
+            },
+            "bosses": {
+                "sleeve": {
+                    "at": [0, 0],
+                    "across": 1.376,
+                    "height": 0.27,
+                    "diameter": 1.265
+                }
+            },
+            "at": [0, 0, 0.554],
+            "zAxis": [0, 0, -1]
+        },
+        "Right End Sleeve": {
+            "on": "Pivot Gearbox/Pivot Shaft",
+            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
+            "shape": "plate",
+            "category": "print",
+            "thickness": 0.273,
+            "material": "PETG",
+            "outline": {
+                "wall": 0.1675
+            },
+            "holes": {
+                "bore": {
+                    "at": [0, 0],
+                    "diameter": 1.265
+                }
+            },
+            "bosses": {
+                "sleeve": {
+                    "at": [0, 0],
+                    "across": 1.376,
+                    "height": 0.27,
+                    "diameter": 1.265
+                }
+            },
+            "at": [0, 0, 28.064],
+            "zAxis": [0, 0, 1]
+        },
+        "Left Middle Sleeve": {
+            "on": "Pivot Gearbox/Pivot Shaft",
+            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
+            "shape": "plate",
+            "category": "print",
+            "thickness": 0.267,
+            "material": "PETG",
+            "outline": {
+                "wall": 0.1675
+            },
+            "holes": {
+                "bore": {
+                    "at": [0, 0],
+                    "diameter": 1.265
+                }
+            },
+            "bosses": {
+                "sleeve": {
+                    "at": [0, 0],
+                    "across": 1.376,
+                    "height": 0.27,
+                    "diameter": 1.265
+                }
+            },
+            "at": [0, 0, 13.298],
+            "zAxis": [0, 0, -1]
+        },
+        "Right Middle Sleeve": {
+            "on": "Pivot Gearbox/Pivot Shaft",
+            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
+            "shape": "plate",
+            "category": "print",
+            "thickness": 0.594,
+            "material": "PETG",
+            "outline": {
+                "wall": 0.1675
+            },
+            "holes": {
+                "bore": {
+                    "at": [0, 0],
+                    "diameter": 1.265
+                }
+            },
+            "bosses": {
+                "sleeve": {
+                    "at": [0, 0],
+                    "across": 1.376,
+                    "height": 0.27,
+                    "diameter": 1.265
+                }
+            },
+            "at": [0, 0, 14.493],
+            "zAxis": [0, 0, 1]
+        },
+        "Sprocket Spacer": {
+            "partNumber": "WCP-2190",
+            "on": "Pivot Gearbox/Pivot Shaft",
+            "fixedTo": ["Pivot Gearbox/Pivot Shaft"],
+            "at": [0, 0, 14.1]
         }
     },
     "folders": {
@@ -351,14 +433,15 @@
             "Right Zip Tie"
         ],
         "Pivot": [
-            "Left Arm Collar",
-            "Right Arm Collar",
-            "Half Inch Spacers",
-            "Quarter Inch Spacers",
-            "Eighth Inch Spacers",
-            "Left Pivot Spacer",
-            "Right Pivot Spacer",
-            "Collar Screws"
+            "Left Arm Hub",
+            "Right Arm Hub",
+            "Hub Screws",
+            "Shaft Collar",
+            "Left End Sleeve",
+            "Right End Sleeve",
+            "Left Middle Sleeve",
+            "Right Middle Sleeve",
+            "Sprocket Spacer"
         ]
     },
     "poses": {
@@ -375,15 +458,13 @@
     "accept": [
         {
             "check": "tool-access",
-            "parts": ["Collar Screws", "Left Pivot Plate", "Pivot Bearings"],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "3d1e7e77"
+            "parts": ["Hub Screws", "Left Pivot Plate", "Pivot Bearings"],
+            "why": "The arms go on their shaft before its plates go on the frame"
         },
         {
             "check": "tool-access",
-            "parts": ["Collar Screws", "Right Pivot Plate", "Pivot Bearings"],
-            "why": "The arms go on their shaft before its plates go on the frame",
-            "state": "a3329eab"
+            "parts": ["Hub Screws", "Right Pivot Plate", "Pivot Bearings"],
+            "why": "The arms go on their shaft before its plates go on the frame"
         },
         {
             "check": "screw-hold",

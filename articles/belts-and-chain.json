@@ -1,7 +1,13 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Belts and chain",
     "intro": "Belts and chain carry a motor's turning to somewhere gears can't reach. Belts are light and need little care, but skip when they're overloaded. Chain takes far more, but gets longer as it wears, so plan how you'll tighten the chain before you cut a plate.",
+    "picture": {
+        "model": {
+            "robot": "chill-out-2025",
+            "file": "Intake Arm.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "ways",

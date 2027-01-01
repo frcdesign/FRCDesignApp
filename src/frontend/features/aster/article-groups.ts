@@ -7,6 +7,7 @@ import type { TopicId } from "../../../../skill/src/assembly/topics.ts";
 import { m } from "../../paraglide/messages";
 
 const GROUPS = [
+    "start",
     "planning",
     "mechanisms",
     "drivetrain",
@@ -20,26 +21,30 @@ const GROUPS = [
 
 type ArticleGroup = (typeof GROUPS)[number];
 
-/** In the order they're listed. */
+/** In the order they're listed. Those in `start` are read in theirs. */
 const GROUP_OF: Record<TopicId, ArticleGroup> = {
+    materials: "start",
+    servicing: "start",
+    fits: "start",
+    shafts: "start",
     architecture: "planning",
-    "arm-pivot": "mechanisms",
-    claw: "mechanisms",
-    climber: "mechanisms",
-    elevator: "mechanisms",
-    indexer: "mechanisms",
     intake: "mechanisms",
+    wheels: "mechanisms",
+    indexer: "mechanisms",
+    "arm-pivot": "mechanisms",
     "pivot-hubs": "mechanisms",
+    elevator: "mechanisms",
+    claw: "mechanisms",
     shooter: "mechanisms",
     turret: "mechanisms",
-    wheels: "mechanisms",
+    climber: "mechanisms",
     bumpers: "drivetrain",
     drivetrain: "drivetrain",
     "outside-frame": "drivetrain",
-    "belt-tension": "power",
-    "belts-and-chain": "power",
-    "chain-tension": "power",
     gearbox: "power",
+    "belts-and-chain": "power",
+    "belt-tension": "power",
+    "chain-tension": "power",
     "motor-mounting": "power",
     "bearing-retention": "power",
     frames: "structure",
@@ -47,11 +52,7 @@ const GROUP_OF: Record<TopicId, ArticleGroup> = {
     plates: "structure",
     manufacturing: "making",
     prints: "making",
-    fits: "making",
-    servicing: "making",
-    materials: "making",
     "shaft-retention": "power",
-    shafts: "power",
     "tube-joints": "structure",
     electronics: "electronics",
     sensing: "electronics",
@@ -85,6 +86,8 @@ export function groupArticles<T extends { topic: ArticleId }>(
 
 export function groupName(group: ArticleGroup): string {
     switch (group) {
+        case "start":
+            return m.asterArticleStart();
         case "planning":
             return m.asterArticlePlanning();
         case "mechanisms":
@@ -104,4 +107,8 @@ export function groupName(group: ArticleGroup): string {
         case "robots":
             return m.asterArticleRobots();
     }
+}
+
+export function groupDescription(group: ArticleGroup): string | undefined {
+    return group === "start" ? m.asterArticleStartDescription() : undefined;
 }

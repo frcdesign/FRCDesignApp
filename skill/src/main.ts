@@ -16,6 +16,12 @@ import {
     waitForAsked,
     workOnRobotComment
 } from "./app/robots.ts";
+import {
+    addTeamReference,
+    readTeamReference,
+    readTeams,
+    setTeam
+} from "./app/teams.ts";
 import { originOf } from "./app/client.ts";
 import { relinkRobot, renamesFrom } from "./app/links.ts";
 import {
@@ -36,7 +42,7 @@ import {
 } from "./app/versions.ts";
 import { answerOf, taggedOf } from "./assembly/answering.ts";
 import { listen, lookAt } from "./assembly/listening.ts";
-import { check, drives, ratios, sweep } from "./assembly/checks.ts";
+import { check, drives, paths, ratios, sweep } from "./assembly/checks.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
@@ -102,6 +108,7 @@ const USAGE = `Usage:
   parts assembly drives <file>
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
   parts assembly sweep <file>
+  parts assembly path <file>
   parts assembly gearing <file>
   parts assembly shafts <file> [shaft] [--fill] [--stack PART,PART]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
@@ -133,6 +140,10 @@ const USAGE = `Usage:
   parts library export <link to an Onshape assembly> [--out DIR] [--wait]
   parts login [--wait] [--minutes 60]
   parts logout
+  parts team
+  parts team set <tools|materials|drivetrain|motors|electronics|hardware|always>=TEXT... [--team ID]
+  parts team add <title> [--note TEXT] [--url URL] [--text TEXT] [--file notes.md] [--team ID]
+  parts team reference <id> [--out DIR]
   parts robots
   parts robot pull <robot> [--out DIR] [--version N] [--force]
   parts robot propose <robot> <title> --note TEXT [--for COMMENT] [--out DIR]
@@ -217,6 +228,7 @@ const MEASURING = [
     "drives",
     "ratio",
     "sweep",
+    "path",
     "hang",
     "shafts",
     "joints",
@@ -394,6 +406,28 @@ export async function command(
             throw new PartsError(
                 `There's no article on ${topic}. There are: ${Object.keys(ARTICLES).join(", ")}`
             );
+        }
+        case "team": {
+            const [action, first] = rest;
+            const send = agentSender(values.app);
+            switch (action) {
+                case undefined:
+                    return readTeams(send);
+                case "set":
+                    return setTeam(send, rest.slice(1), values.team);
+                case "add":
+                    if (!first) throw new PartsError(USAGE);
+                    return addTeamReference(send, first, values);
+                case "reference":
+                    if (!first) throw new PartsError(USAGE);
+                    return readTeamReference(
+                        send,
+                        first,
+                        values.out ?? PARTS_FOLDER
+                    );
+                default:
+                    throw new PartsError(USAGE);
+            }
         }
         case "robots":
             return listRobots(agentSender(values.app));
@@ -632,6 +666,8 @@ export async function command(
                     return ratios(assembly, library, only, values);
                 case "sweep":
                     return sweep(assembly);
+                case "path":
+                    return paths(assembly);
                 case "gearing":
                     return gearingIn(assembly, loader.operations);
                 case "shafts":
@@ -842,6 +878,9 @@ function parse(argv: readonly string[]) {
                 with: { type: "string", multiple: true },
                 lighten: { type: "boolean", default: false },
                 note: { type: "string" },
+                team: { type: "string" },
+                url: { type: "string" },
+                text: { type: "string" },
                 after: { type: "string" },
                 wait: { type: "boolean", default: false },
                 minutes: { type: "string", default: "60" },

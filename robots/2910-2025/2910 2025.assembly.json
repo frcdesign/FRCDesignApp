@@ -4,6 +4,7 @@
   "units": "in",
   "kind": "robot",
   "startingPose": "Starting",
+  "shownPose": "Ground Intake",
   "poses": {
     "start": {
       "Reef": false,

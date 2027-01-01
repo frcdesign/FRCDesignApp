@@ -21,6 +21,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
 | `assembly hang <file> --pose NAME` | Hangs a robot from a field element in that pose, by a hook. See [Posing on the field](#posing-on-the-field) |
 | `assembly show <file> [part]`      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too                             |
+| `assembly path <file>`             | How a game piece goes through the robot. See [Sequences](#sequences)                                        |
 | `assembly near <file> <part>`      | What holds one part, and what it touches, meshes with and moves with                                        |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                                                                 |
 | `assembly view <file> [--port N]`  | A web page showing it in 3D on this computer, which follows each save                                       |
@@ -29,6 +30,7 @@ The rest is in files of its own. Read one when you get to it, not before:
 
 | When                                                                                  | Read                           |
 | ------------------------------------------------------------------------------------- | ------------------------------ |
+| Starting a new robot or mechanism, before you model any of it                         | [brief.md](brief.md)           |
 | Sending a design to other CAD, or bringing one in and cleaning it up                  | [cad-files.md](cad-files.md)   |
 | Publishing to Aster, versions, or modeling a big idea apart from the design first     | [publishing.md](publishing.md) |
 | `check` counts open comments, someone asks you to look at them, or you leave your own | [comments.md](comments.md)     |
@@ -40,7 +42,7 @@ The rest is in files of its own. Read one when you get to it, not before:
 The person should be able to explain the robot to a judge when it's done, so do this with them: say why at each step, and
 leave the choices to them.
 
-1. Agree the limits with the person: frame perimeter, starting size and height, reach past the frame, and weight. Take
+1. Agree the [brief](brief.md) with the person, and keep it in the top file's `brief`. Then the limits: frame perimeter, starting size and height, reach past the frame, and weight. Take
    them from this season's game manual, never from memory, since they change every year. Then ask how the robot folds up to
    start a match, its starting configuration, before designing anything that reaches out: each mechanism needs a way back in.
 2. Start `assembly view` in the background, since it runs until stopped, and give the person its `url`.
@@ -131,9 +133,12 @@ always in millimeters and grams.
   assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
   piece, or an assembly of them, such as `"start": { "Intake/Coral": false }`.
+- `sequences`: what the robot does in order, such as scoring or climbing. See [Sequences](#sequences).
 - `startingPose`: the pose that's the robot's **starting configuration**, how it's folded up when a match starts. It's `start`
   without one. There, everything but the bumpers has to be inside the frame perimeter, and `startSize` and `startHeight` are
   what the season allows. A screw's head can stick out up to 1/4 in.
+- `shownPose`: the pose it opens in, and that its picture is of, such as one with its intake out. It's `startingPose` without
+  one.
 - `accept`: findings to leave out, by `check` and `parts`, each with a `why`. See "Answering what `check` finds".
 
 A robot's origin is the middle of its frame, on the floor, with its front toward -Y and its right toward +X. Give a drivetrain
@@ -332,6 +337,49 @@ How it tilts depends on its weight. `massGuessed` is how many parts' masses are 
 that is. If they know where its weight is, put a connector there and name it with `--weight`. It hangs still in each pose: whether it swings,
 or its motors are strong enough, isn't checked.
 
+## Sequences
+
+A sequence is some poses in order, such as a game piece's way from the floor to where it scores. People play it in the viewer's
+Sequences view, and `check` follows the game piece along it. Write one for each way a game piece goes through the robot, and for
+anything else worth watching, such as a climb or taking the battery out:
+
+```json
+"sequences": {
+    "Floor To High": {
+        "piece": "Intake/Ball",
+        "steps": [
+            { "pose": "Intaking", "at": "Intake/Roller Plate.floor" },
+            "Intaking",
+            "Handoff",
+            { "pose": "Handoff", "at": "Arm/Ball" },
+            "Score High",
+            { "pose": "Score High", "at": "Goal.inside" }
+        ]
+    }
+}
+```
+
+- `piece`: the game piece it takes along. Leave it out for a climb.
+- `at`: where the piece is at that step: another game piece, for its place, or a connector as `part.connector`. Without it, it's where
+  the `piece` itself is drawn. Between two steps at the same place, it's carried along. Otherwise it goes straight from one to the other.
+- `around`: a connector whose Z it goes around on the way there, as it does around a flywheel or a curved hood.
+- `holds`: two connectors kept together on the way there, such as `["Robot/Climber/Arm.hook", "High Rung.middle"]`, for a robot posed
+  [on the field](#posing-on-the-field). Without it, a hook leaves its rung between poses.
+
+Put a step wherever the piece changes direction, and two steps at one place while the robot moves with it. `check` then finds:
+
+- `piece-path`: what it hits on its way.
+- `piece-gap`: where nothing drives it for over an inch. Sliding down a slope steeper than 20 degrees is fine, though slopes that
+  shallow need something slippery.
+- `piece-squeeze`: a wheel or roller that only just misses it, hardly touches it, or squeezes it too much.
+
+`assembly path <file>` lists how far each wheel squeezes it, even where nothing's wrong. Go through it with the person, since how hard
+to squeeze is theirs to choose: more grips better, but takes more power and can jam or mark the piece. The real answer comes from
+trying it with the real piece and a wheel on a board. A roller drawn as a `cylinder` only counts as driving it with
+`"acts": { "as": "wheel" }`. There's no ball shape: use a STEP file, or a cylinder lying across its path.
+
+`check` only looks at what the robot does to the piece. `assembly sweep` says what the robot itself hits on the way.
+
 ## Chains, encoders and wiring
 
 ```json
@@ -459,7 +507,8 @@ top folder:
 { "format": 1, "allow": ["pocketed", "lathe"] }
 ```
 
-Ask the person before you add to it: it says what their shop can do, not what the design needs.
+Ask the person before you add to it: it says what their shop can do, not what the design needs. A team that has said how it builds in Aster
+has the answer already: `team` gives it as `settings`.
 
 `"prefer": "WCP"` or `"REV"` there says whose parts they mostly build with. `find` then lists that vendor's first. Start from
 them, since they fit together, and use anyone else's where it does the job better.
@@ -541,7 +590,8 @@ it takes to hold still. Masses nobody knows are left out, so the load is at leas
 move. If the robot's code sets a lower limit, the share goes down with it, so say so in the `why` of an `accept`. Show the person what
 a stronger metal, a wider gear or a later reduction would do, since that's their choice.
 
-`assembly sweep <file>` looks for what hits on the way from the start to each pose, with everything moving at once. `check`
+`assembly sweep <file>` looks for what hits on the way along each sequence, and from the start to any other pose, with everything
+moving at once. `check`
 only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
 whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
 

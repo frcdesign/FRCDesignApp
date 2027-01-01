@@ -218,9 +218,9 @@
             },
             "on": "Right Arm Tube.standoffs"
         },
-        "Sprocket Clamp": {
-            "partNumber": "WCP-2208",
-            "at": [3.4, 0, 0],
+        "Sprocket Hub": {
+            "partNumber": "WCP-2015",
+            "at": [3.625, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1],
             "fixedTo": ["Shaft"]
@@ -233,7 +233,7 @@
                 "bore": "HXL",
                 "teeth": "T60_ALUMINUM"
             },
-            "at": [3.709, 0, 0],
+            "at": [3.934, 0, 0],
             "zAxis": [1, 0, 0],
             "xAxis": [0, 0, 1],
             "fixedTo": ["Shaft"],
@@ -256,9 +256,37 @@
                 "size": "NO_10_32",
                 "head": "BUTTON",
                 "finish": "BLACK",
-                "length": "IN_0_5"
+                "length": "IN_0_375"
             },
             "on": "Arm Sprocket.bolts"
+        },
+        "Hub Spacer": {
+            "partNumber": "WCP-2188",
+            "at": [3.0625, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.45,
+            "bore": 1.265,
+            "length": 1.54,
+            "material": "PETG",
+            "category": "print",
+            "at": [3.993, 0, 0],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.45,
+            "bore": 1.265,
+            "length": 2.533,
+            "material": "PETG",
+            "category": "print",
+            "at": [-5.533, 0, 0],
+            "zAxis": [1, 0, 0]
         }
     },
     "accept": [

@@ -12,14 +12,15 @@ import { openAppModal } from "../../components/open-app-modal";
 import { IconSize } from "../../lib/style-constants";
 import { m } from "../../paraglide/messages";
 import { RobotAboutPanel } from "./components/robot-about-panel";
+import { AddReferenceForm } from "./components/add-reference-form";
 import { NewArticleForm } from "./components/new-article-form";
-import { NewRobotForm } from "./components/new-robot-form";
+import { NewRobotForm, type RobotStart } from "./components/new-robot-form";
 import { ProposalList } from "./components/proposal-list";
 import { SharePanel } from "./components/share-panel";
 import { VersionList } from "./components/version-list";
 import { MODAL_SIZE } from "./open-upload-key";
 
-export function openNewRobot(teams: MyTeam[]): void {
+export function openNewRobot(teams: MyTeam[], start?: RobotStart): void {
     openAppModal({
         title: (
             <AppTitle
@@ -28,7 +29,7 @@ export function openNewRobot(teams: MyTeam[]): void {
             />
         ),
         size: MODAL_SIZE,
-        children: <NewRobotForm teams={teams} />
+        children: <NewRobotForm teams={teams} initialStart={start} />
     });
 }
 
@@ -42,6 +43,20 @@ export function openNewArticle(teams: MyTeam[]): void {
         ),
         size: MODAL_SIZE,
         children: <NewArticleForm teams={teams} />
+    });
+}
+
+/** For a team, or whoever's on their own. */
+export function openAddReference(teamId: string | undefined): void {
+    openAppModal({
+        title: (
+            <AppTitle
+                title={m.asterReferenceAdd()}
+                icon={<PlusIcon size={IconSize.MEDIUM} />}
+            />
+        ),
+        size: MODAL_SIZE,
+        children: <AddReferenceForm teamId={teamId} />
     });
 }
 

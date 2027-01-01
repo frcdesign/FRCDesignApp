@@ -65,6 +65,7 @@ import { plateAlone } from "../plate-look";
 import { platesOf } from "../plates";
 import { focusOnExample, type RestShown, showRest } from "../example-focus";
 import { focusOn, plainTints, playFocus } from "../focus";
+import { poseIn } from "../sequences";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
 import { playRunning } from "../running";
@@ -93,7 +94,13 @@ function show(
     rest?: Partial<
         Pick<
             AssemblyScene,
-            "limits" | "poses" | "motion" | "startingPose" | "parts" | "trains"
+            | "limits"
+            | "poses"
+            | "motion"
+            | "startingPose"
+            | "shownPose"
+            | "parts"
+            | "trains"
         >
     >,
     team?: Pick<Report, "off" | "guides" | "blockCad">,
@@ -610,7 +617,7 @@ it("leaves out of its menu what there's nothing to do with", async () => {
     expect(screen.queryByRole("menuitem", { name: "Expand" })).toBeNull();
 });
 
-it("opens on the starting configuration, and says which pose it is", () => {
+it("opens on the starting configuration or the pose chosen for it, and says which pose it is", () => {
     show([], undefined, {
         poses: ["start", "Stowed", "Up"],
         startingPose: "Stowed"
@@ -622,6 +629,14 @@ it("opens on the starting configuration, and says which pose it is", () => {
 
     show([], undefined, { poses: ["start", "Up"] });
     expect(screen.getByDisplayValue("Start")).toBeDefined();
+    cleanup();
+
+    show([], undefined, {
+        poses: ["start", "Stowed", "Deployed"],
+        startingPose: "Stowed",
+        shownPose: "Deployed"
+    });
+    expect(screen.getAllByDisplayValue("Deployed")).not.toEqual([]);
 });
 
 it("offers the extension limits only where the assembly has them", async () => {
@@ -2038,6 +2053,82 @@ describe("a view of some of it", () => {
         const view = { view: "rigging" as const };
         const rigging = focusOnExample(scene, view, String).shown;
         expect(rigging.playing).toBeUndefined();
+    });
+
+    describe("of a sequence", () => {
+        const mover = ">Score";
+        const sequence = {
+            name: "Score",
+            mover,
+            steps: ["start", "start", "Up"],
+            stops: [
+                { Pivot: 0, [mover]: 1 },
+                { Pivot: 0, [mover]: 2 },
+                { Pivot: 90, [mover]: 3 }
+            ],
+            piece: {
+                part: "Loose",
+                shownBy: ["Loose", "Plate"],
+                touching: ["Pulley"]
+            }
+        };
+        const climb = {
+            name: "Climb",
+            mover: ">Climb",
+            steps: ["start", "Up"],
+            stops: [
+                { Pivot: 0, ">Climb": 1 },
+                { Pivot: 90, ">Climb": 2 }
+            ]
+        };
+        const played = {
+            ...rigged,
+            poses: ["start", "Up"],
+            sequences: [sequence, climb]
+        } as unknown as AssemblyScene;
+
+        it("picks out its piece and what drives it, and plays it one way", () => {
+            const focus = focusOn(played, "sequences", String)!;
+            // Another of the same piece would be a second one
+            expect(focus.shown.has("Plate")).toBe(false);
+            expect(focus.tints!.get("Pulley")!.isFaint).toBe(false);
+            expect(focus.tints!.get("Winch")!.isFaint).toBe(true);
+            expect(playFocus(played, focus, {})).toMatchObject({
+                stops: sequence.stops,
+                isOneWay: true
+            });
+            const other = focusOn(played, "sequences", String, "Climb")!;
+            expect(other.tints).toBeUndefined();
+            expect(other.shown.size).toBe(played.parts.length);
+        });
+
+        it("is in the pose it's going to", () => {
+            const poseAt = (along: number) =>
+                poseIn(played.sequences![0], { [mover]: along });
+            expect([1, 2, 2.1, 3].map(poseAt)).toEqual([
+                "start",
+                "start",
+                "Up",
+                "Up"
+            ]);
+        });
+
+        it("lists each, and goes to a pose of the one shown", () => {
+            show([], undefined, played);
+            openView("Sequences");
+            const bar = screen
+                .getByRole("slider")
+                .closest<HTMLElement>(".mantine-Paper-root")!;
+            const [play] = within(bar).getAllByRole("button");
+            fireEvent.mouseEnter(play);
+            fireEvent.click(play);
+            expect(screen.getByText("Pause")).toBeDefined();
+            fireEvent.click(screen.getByText("Up"));
+            expect(screen.getByText("Play")).toBeDefined();
+            expect(screen.getByLabelText("See-through robot")).toBeDefined();
+            fireEvent.click(screen.getByText("Climb"));
+            expect(screen.queryByLabelText("See-through robot")).toBeNull();
+        });
     });
 
     it("hides comments' marks", () => {

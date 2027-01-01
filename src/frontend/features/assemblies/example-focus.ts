@@ -6,9 +6,10 @@ import {
     type ViewId
 } from "../../../../skill/src/assembly/view-ids.ts";
 import { labelOf } from "../../../../skill/src/assembly/report.ts";
-import type {
-    AssemblyScene,
-    ScenePart
+import {
+    firstPoseOf,
+    type AssemblyScene,
+    type ScenePart
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Playing, Shown, Tint } from "./assembly-stage";
@@ -154,7 +155,9 @@ function focusOnParts(
 ): ExampleFocus {
     const { parts = [], labels = [], around, faint, held } = example;
     const { view, pose: asked, moves } = example;
-    const starting = scene.startingPose ?? scene.poses[0];
+    const starting = parts.length
+        ? (scene.startingPose ?? scene.poses[0])
+        : firstPoseOf(scene);
     const pose = asked && scene.poses.includes(asked) ? asked : starting;
     const amounts = scene.motion?.poses[pose] ?? {};
     const still: Shown = {
@@ -166,7 +169,7 @@ function focusOnParts(
     };
     const focus = focusOn(scene, view, colorOf);
     if (focus) {
-        const { shown, middle, tints, rigging } = focus;
+        const { shown, middle, tints, rigging, sequence } = focus;
         const cords = rigging?.cords ?? [];
         const carriers = new Map(
             cords.flatMap(({ wheels }) =>
@@ -183,6 +186,8 @@ function focusOnParts(
                 ),
                 tints,
                 centeredOn: middle,
+                sequence,
+                moved: sequence?.stops[0],
                 playing:
                     moves === ALL_MOVES
                         ? playFocus(scene, focus, amounts)
