@@ -24,7 +24,7 @@ import {
     SphereGeometry,
     Vector2,
     Vector3,
-    WebGLRenderer,
+    type WebGLRenderer,
     WebGLRenderTarget
 } from "three";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
@@ -92,6 +92,13 @@ import {
     type MouseControls,
     wheelZoomsInToward
 } from "./mouse-controls";
+import {
+    endRenderer,
+    keepShaders,
+    leaveRenderer,
+    makeRenderer,
+    takeRenderer
+} from "./page-renderers";
 import { passGestures } from "./pin-gestures";
 import { amountsAt, eased, partOf, uneased } from "./playback";
 import { RUNNING_SPEED } from "./running";
@@ -152,6 +159,10 @@ const SEEN_LAYER = 2;
 const CLOCKED = Math.PI;
 /** The most of a frame spent drawing parts another way, in ms, for the view to still turn meanwhile. */
 const REDRAWING_MS = 25;
+/** How many triangles are in all that a page's viewer draws before low detail makes its parts simpler, which takes a while. */
+const HEAVY = 1_500_000;
+/** That in a page, which could be scrolling. */
+const REDRAWING_IN_PAGE_MS = 6;
 /** The most time one frame moves things on by, in seconds. */
 const LONGEST_FRAME = 0.1;
 
@@ -380,8 +391,11 @@ export class AssemblyStage {
     /** The models to draw another way, by index. */
     private stale = new Set<number>();
     private redrawing: number | undefined;
+    private isSettled = false;
     private simplifier: Simplifier | undefined;
     private isDisposed = false;
+    /** To what's on the canvas, which outlives this in a page. */
+    private readonly listening = new AbortController();
     private parts: PlacedPart[] = [];
     private shown: Shown | undefined;
     /** What moves the parts. A robot published before they could be dragged has none. */
@@ -440,10 +454,11 @@ export class AssemblyStage {
         /** Whether it's a figure in a page, which still scrolls over it. */
         private readonly isInPage = false
     ) {
-        this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer = isInPage ? takeRenderer() : makeRenderer();
         this.setPixels();
         const canvas = this.renderer.domElement;
         canvas.style.display = "block";
+        if (isInPage) canvas.style.visibility = "hidden";
         canvas.style.touchAction = "none";
         box.appendChild(canvas);
         this.camera.up.copy(UP);
@@ -505,14 +520,15 @@ export class AssemblyStage {
             passive: true
         });
         box.addEventListener("contextmenu", this.steerMenu, { capture: true });
-        canvas.addEventListener("pointerdown", this.press);
-        canvas.addEventListener("pointermove", this.hover);
-        canvas.addEventListener("pointerup", this.release);
-        canvas.addEventListener("pointercancel", this.letGo);
-        canvas.addEventListener("touchend", this.lift);
-        canvas.addEventListener("touchcancel", this.lift);
-        canvas.addEventListener("click", this.click);
-        canvas.addEventListener("pointerleave", this.leave);
+        const { signal } = this.listening;
+        canvas.addEventListener("pointerdown", this.press, { signal });
+        canvas.addEventListener("pointermove", this.hover, { signal });
+        canvas.addEventListener("pointerup", this.release, { signal });
+        canvas.addEventListener("pointercancel", this.letGo, { signal });
+        canvas.addEventListener("touchend", this.lift, { signal });
+        canvas.addEventListener("touchcancel", this.lift, { signal });
+        canvas.addEventListener("click", this.click, { signal });
+        canvas.addEventListener("pointerleave", this.leave, { signal });
         this.stopPassing = passGestures(box, canvas);
         this.observer = new ResizeObserver(this.resize);
         this.observer.observe(box);
@@ -525,8 +541,6 @@ export class AssemblyStage {
         this.clear();
         this.meshes = scene.models.map(({ mesh }) => mesh);
         this.models = scene.models.map((model, i) => {
-            const built = model.mesh && this.buildNow(model.mesh);
-            if (built) return built;
             if (model.packed) this.awaited.set(i, model.packed);
             else this.stale.add(i);
             return buildPlaceholder(model);
@@ -572,50 +586,86 @@ export class AssemblyStage {
             isGhosted: false
         });
         if (isFirst) this.fit(false);
-        this.redraw();
     }
 
-    /** A model as it's drawn in full, or undefined in low detail, where making it can take longer. */
-    private buildNow(mesh: DrawnMesh): Group | undefined {
-        return this.detail === "low" ? undefined : buildPart(mesh);
+    /** The models of what's drawn or outlined, by index. */
+    private needed(): Set<number> {
+        return new Set(
+            this.parts.flatMap(({ part, object }) =>
+                object.visible || this.highlighted.has(part.id)
+                    ? [part.model]
+                    : []
+            )
+        );
     }
 
-    /** Draws each model that's stale as the detail now has it, a few a frame. */
+    /** Draws each model that's needed and stale as the detail now has it, a few a frame. */
     private redraw(): void {
-        if (this.stale.size === 0) return;
-        this.redrawing ??= requestAnimationFrame(this.redrawSome);
-        if (this.detail !== "low" || this.simplifier) return;
-        cancelAnimationFrame(this.redrawing);
-        this.redrawing = undefined;
+        const isLeft = this.stale.size > 0 && this.hasAny(this.stale);
+        if (!isLeft) {
+            if (!this.hasAny(this.awaited)) this.settle();
+            return;
+        }
+        if (this.redrawing !== undefined) return;
+        if (this.detail !== "low" || this.simplifier) {
+            this.redrawing = requestAnimationFrame(this.redrawSome);
+            return;
+        }
         void loadSimplifier().then((simplifier) => {
-            // Without one, they're drawn in full
             if (this.isDisposed) return;
             this.simplifier = simplifier;
+            // Without one, they're drawn in full
             this.redrawing ??= requestAnimationFrame(this.redrawSome);
         });
+    }
+
+    private trianglesIn(models: ReadonlySet<number>): number {
+        return [...models].reduce(
+            (sum, i) =>
+                sum +
+                (this.meshes[i]?.primitives ?? []).reduce(
+                    (own, { indices }) =>
+                        own +
+                        (typeof indices === "string"
+                            ? (indices.length * 3) / 4 / 4 / 3
+                            : indices.length / 3),
+                    0
+                ),
+            0
+        );
+    }
+
+    private hasAny(models: { has: (model: number) => boolean }): boolean {
+        return [...this.needed()].some((model) => models.has(model));
+    }
+
+    /** Once everything to show is there. Until then a page has none of it, and nothing moves to where it starts. */
+    private settle(): void {
+        this.isSettled = true;
+        this.renderer.domElement.style.visibility = "";
     }
 
     private readonly redrawSome = () => {
         this.redrawing = undefined;
         const { simplifier, detail } = this;
         const start = performance.now();
+        const most = this.isInPage ? REDRAWING_IN_PAGE_MS : REDRAWING_MS;
         const done = new Set<number>();
-        for (const i of this.stale) {
+        const needed = this.needed();
+        const isHeavy = !this.isInPage || this.trianglesIn(needed) > HEAVY;
+        for (const i of needed) {
             const mesh = this.meshes[i];
-            this.stale.delete(i);
-            if (!mesh) continue;
+            if (!mesh || !this.stale.delete(i)) continue;
             dispose(this.models[i]);
             this.models[i] =
-                detail === "low" && simplifier
+                detail === "low" && simplifier && isHeavy
                     ? buildSimplePart(mesh, simplifier)
-                    : buildPart(mesh);
+                    : buildPart(mesh, detail !== "low");
             done.add(i);
-            if (performance.now() - start > REDRAWING_MS) break;
+            if (performance.now() - start > most) break;
         }
         this.dressAll(done);
-        if (this.stale.size > 0) {
-            this.redrawing = requestAnimationFrame(this.redrawSome);
-        }
+        this.redraw();
     };
 
     /** Draws every part of some models as they now are. */
@@ -630,22 +680,13 @@ export class AssemblyStage {
 
     /** Puts each model in its placeholder's place, once its mesh has come. */
     showPacks(packs: Packs): void {
-        const come = new Set<number>();
         for (const [i, [pack, place]] of this.awaited) {
             const mesh = packs[pack]?.[place];
             if (!mesh) continue;
             this.awaited.delete(i);
             this.meshes[i] = mesh;
-            const built = this.buildNow(mesh);
-            if (!built) {
-                this.stale.add(i);
-                continue;
-            }
-            dispose(this.models[i]);
-            this.models[i] = built;
-            come.add(i);
+            this.stale.add(i);
         }
-        this.dressAll(come);
         this.redraw();
     }
 
@@ -698,9 +739,9 @@ export class AssemblyStage {
         this.setPixels();
         if (isOtherShape) {
             this.meshes.forEach((mesh, i) => mesh && this.stale.add(i));
-            this.redraw();
         }
         this.parts.filter(({ part }) => part.run?.loop).forEach(this.dress);
+        // Which also draws what's stale
         if (this.shown) this.show(this.shown);
     }
 
@@ -733,8 +774,7 @@ export class AssemblyStage {
                     child instanceof LineSegments
                         ? this.detail !== "low"
                         : // A see-through face would show where its decals lie
-                          !child.userData.isDecal ||
-                          (face === material && this.detail !== "low");
+                          !child.userData.isDecal || face === material;
                 // See-through parts are blended in one order, or they'd change color as they pass each other
                 child.renderOrder =
                     face === material || isSelected
@@ -754,10 +794,11 @@ export class AssemblyStage {
         } else if (shown.playing) {
             if (shown.playing !== before?.playing) this.play(shown.playing);
         } else if (!this.drag?.isMoving) {
-            this.goTo(this.goalOf(shown), !before);
+            this.goTo(this.goalOf(shown), !before || !this.isSettled);
         }
         this.handles.show(this.handlesOn(shown));
         this.changed();
+        this.redraw();
     }
 
     /** Outlines some parts, even those that are hidden or behind others. */
@@ -772,6 +813,7 @@ export class AssemblyStage {
                 else child.layers.disable(OUTLINED_LAYER);
             }
         }
+        this.redraw();
         this.queue();
     }
 
@@ -1158,6 +1200,8 @@ export class AssemblyStage {
         this.box.removeEventListener("wheel", this.steerWheel, true);
         this.box.removeEventListener("contextmenu", this.steerMenu, true);
         this.controls.dispose();
+        this.listening.abort();
+        if (this.isInPage) keepShaders(this.renderer);
         this.clear();
         this.cube.dispose();
         this.guides.dispose();
@@ -1179,9 +1223,8 @@ export class AssemblyStage {
         for (const materials of this.tinted.values()) {
             materials.forEach((material) => material.dispose());
         }
-        this.renderer.dispose();
-        this.renderer.forceContextLoss();
-        this.renderer.domElement.remove();
+        if (this.isInPage) leaveRenderer(this.renderer);
+        else endRenderer(this.renderer);
     }
 
     private clear(): void {
@@ -1201,6 +1244,7 @@ export class AssemblyStage {
         this.meshes = [];
         this.awaited.clear();
         this.stale.clear();
+        this.isSettled = false;
         this.parts = [];
     }
 
@@ -1225,7 +1269,10 @@ export class AssemblyStage {
         cancelAnimationFrame(this.queued ?? 0);
         this.queued = undefined;
         // Frames that also draw parts another way are slow for that
-        if (this.stale.size === 0 && this.picker?.sees(performance.now())) {
+        if (
+            this.redrawing === undefined &&
+            this.picker?.sees(performance.now())
+        ) {
             this.drawIn(this.picker.detail);
         }
         const metersPerPixel = this.metersPerPixel();
@@ -1337,7 +1384,7 @@ export class AssemblyStage {
             controls.update();
             this.changed();
         };
-        if (!isAnimated) step(1);
+        if (!isAnimated || !this.isSettled) step(1);
         else this.turning = animate(step, (id) => (this.turning = id));
     }
 
