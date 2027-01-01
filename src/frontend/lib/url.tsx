@@ -37,6 +37,10 @@ export function toOnshapeOrigin(server: string | undefined): string {
     return isOnshape ? url.origin : DEFAULT_ONSHAPE_ORIGIN;
 }
 
+/** How to get the app, in Onshape and in SOLIDWORKS. */
+export const SETUP_URL = "/setup";
+export const SOLIDWORKS_SETUP_URL = "/solidworks";
+
 /** Onshape fills in whatever the configuration leaves out. */
 export function makeUrl(
     origin: string,

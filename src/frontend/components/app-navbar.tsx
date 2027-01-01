@@ -5,8 +5,10 @@ import {
     Group,
     Input,
     Menu,
+    Popover,
     SegmentedControl,
     Stack,
+    Text,
     TextInput
 } from "@mantine/core";
 import {
@@ -48,6 +50,7 @@ import { useNeedsSignIn } from "../features/auth/access-level";
 import { startSignIn } from "../features/auth/sign-in";
 import { getVersionsQuery } from "../lib/versions";
 import { useCadHost } from "../lib/cad-host";
+import { usePagePickerPointer } from "../features/tour/page-picker-pointer";
 import { LibraryId } from "@backend/features/library/library-id";
 import { LIBRARY_PROGRAM, Program } from "@backend/features/library/program";
 import { getLibraryColor, toShade } from "../theme";
@@ -320,6 +323,8 @@ function PagePicker(): ReactNode {
     const current = useCurrentTab();
     const navigateToTab = useNavigateToTab();
 
+    const pointer = usePagePickerPointer();
+
     const currentPage = pages.find((page) => page.tab === current);
 
     // Warm the versions on hover, so picking one has nothing left to wait for.
@@ -333,45 +338,65 @@ function PagePicker(): ReactNode {
     };
 
     return (
-        <Menu position="bottom-start">
-            {/* The dot wraps the target: the menu hands its props to the
-                button, and the wrapper is what the row centres. */}
-            <DotIndicator
-                shown={pages.some((page) => page.isNew)}
-                my="auto"
-                miw={0}
+        <Menu position="bottom-start" onOpen={pointer.close}>
+            <Popover
+                opened={pointer.isShown}
+                position="bottom-start"
+                width={240}
+                withArrow
+                shadow="md"
             >
-                <Menu.Target>
-                    <Button
-                        maw="100%"
-                        styles={{
-                            label: {
-                                display: "block",
-                                // Trimmed, a "g" is cut off.
-                                textBoxTrim: "none",
-                                height: "auto",
-                                textOverflow: "ellipsis"
-                            }
-                        }}
-                        variant="subtle"
-                        color={StatusColor.NEUTRAL}
-                        px="xs"
-                        onMouseEnter={prefetchVersions}
-                        leftSection={
-                            currentPage && (
-                                <AppIcon
-                                    icon={currentPage.icon}
-                                    size={IconSize.MEDIUM}
-                                    color={toShade(currentPage.color)}
-                                />
-                            )
-                        }
-                        rightSection={<CaretDownIcon size={IconSize.SMALL} />}
+                <Popover.Target>
+                    {/* The dot wraps the target: the menu hands its props to the
+                button, and the wrapper is what the row centres. */}
+                    <DotIndicator
+                        shown={pages.some((page) => page.isNew)}
+                        my="auto"
+                        miw={0}
                     >
-                        {getTabName(current)}
-                    </Button>
-                </Menu.Target>
-            </DotIndicator>
+                        <Menu.Target>
+                            <Button
+                                maw="100%"
+                                styles={{
+                                    label: {
+                                        display: "block",
+                                        // Trimmed, a "g" is cut off.
+                                        textBoxTrim: "none",
+                                        height: "auto",
+                                        textOverflow: "ellipsis"
+                                    }
+                                }}
+                                variant="subtle"
+                                color={StatusColor.NEUTRAL}
+                                px="xs"
+                                onMouseEnter={prefetchVersions}
+                                leftSection={
+                                    currentPage && (
+                                        <AppIcon
+                                            icon={currentPage.icon}
+                                            size={IconSize.MEDIUM}
+                                            color={toShade(currentPage.color)}
+                                        />
+                                    )
+                                }
+                                rightSection={
+                                    <CaretDownIcon size={IconSize.SMALL} />
+                                }
+                            >
+                                {getTabName(current)}
+                            </Button>
+                        </Menu.Target>
+                    </DotIndicator>
+                </Popover.Target>
+                <Popover.Dropdown>
+                    <Stack gap="xs" align="flex-start">
+                        <Text>{m.pagePickerPointer()}</Text>
+                        <Button size="compact-sm" onClick={pointer.close}>
+                            {m.pagePickerPointerClose()}
+                        </Button>
+                    </Stack>
+                </Popover.Dropdown>
+            </Popover>
             <Menu.Dropdown>
                 {groupPages(pages).map(([group, grouped]) => (
                     <MenuSection key={group} label={group}>

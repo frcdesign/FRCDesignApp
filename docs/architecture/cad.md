@@ -9,7 +9,8 @@ port of the rest: no fastening, saved parts, utilities or sign-in. SOLIDWORKS's
 also sends the open robot to Aster.
 
 `/solidworks` and `/fusion` serve both ends. An add-in opens its own with
-`?install=`; an ordinary browser gets the page that offers the add-in.
+`?install=`; an ordinary browser goes on to `/setup`, which says how to get the
+app in every program.
 
 ## Invariants
 
@@ -26,7 +27,7 @@ also sends the open robot to Aster.
   the plain one.
 - An insert is recorded once the add-in says the part is in, with the part, its
   selection, the program and the add-in's random id, and nothing about the
-  person, their files or their designs. `/solidworks` and `/fusion` say so:
+  person, their files or their designs. `/setup` says so:
   change what is recorded only with that text.
 - A decal that can't be put back never costs somebody the part.
 - SOLIDWORKS takes decals only while the part is open in a window. It says it

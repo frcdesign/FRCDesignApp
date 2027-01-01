@@ -49,7 +49,7 @@ import { FeatureScriptDocumentSetting } from "../../environments/components/feat
 import { addEmulatedLinks } from "../../version-manager/queries";
 import { useAddEmulatedFolderGroupMutation } from "../../library/queries";
 import { useNavigate } from "@tanstack/react-router";
-import { showSplashScreenAgain } from "../../../components/splash-screen-again";
+import { showSplashScreenAgain } from "../../tour/splash-screen-again";
 import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { ElementType } from "@backend/lib/onshape/element-type";
 import { useAppModal } from "../../../components/open-app-modal";

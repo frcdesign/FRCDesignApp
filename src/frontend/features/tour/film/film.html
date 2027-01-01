@@ -1,0 +1,119 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+    }
+    body {
+        position: relative;
+        width: 540px;
+        height: 304px;
+        overflow: hidden;
+        color: #1f1d2b;
+        font:
+            600 21px/1.25 Inter,
+            "Liberation Sans",
+            Arial,
+            sans-serif;
+        background: radial-gradient(circle at 50% 38%, #fff, #e3e9f2);
+    }
+    body > div {
+        position: absolute;
+        inset: 0;
+        display: none;
+    }
+    body > .shown {
+        display: block;
+    }
+    #features img {
+        position: absolute;
+        top: 12px;
+        left: 152px;
+        width: 236px;
+        height: 236px;
+    }
+    #features span {
+        position: absolute;
+        right: 0;
+        bottom: 14px;
+        left: 0;
+        text-align: center;
+    }
+    .document {
+        position: absolute;
+        width: 190px;
+        padding: 14px 16px;
+        background: #fff;
+        border: 2px solid #ced4da;
+        border-radius: 12px;
+        box-shadow: 0 3px 14px #25324f1f;
+    }
+    .document small {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 2px 10px;
+        font-size: 17px;
+        color: #1864ab;
+        background: #d0ebff;
+        border-radius: 12px;
+    }
+    .document .new {
+        color: #2b8a3e;
+        background: #d3f9d8;
+    }
+    #intake {
+        top: 78px;
+        left: 24px;
+    }
+    #robot {
+        top: 36px;
+        right: 24px;
+    }
+    #practice {
+        top: 170px;
+        right: 24px;
+    }
+    #push {
+        display: block;
+        margin-top: 12px;
+        padding: 7px 0;
+        font-size: 19px;
+        text-align: center;
+        color: #fff;
+        background: #1c7ed6;
+        border-radius: 8px;
+    }
+    svg {
+        position: absolute;
+        inset: 0;
+    }
+</style>
+<div id="hardware"></div>
+<div id="features"><img /><img /><span></span></div>
+<div id="versions">
+    <svg width="540" height="304" fill="none" stroke-width="4">
+        <path stroke="#ced4da" d="M214 152 C270 152 270 80 326 80" />
+        <path stroke="#ced4da" d="M214 152 C270 152 270 214 326 214" />
+        <path
+            class="run"
+            stroke="#1c7ed6"
+            pathLength="1"
+            d="M214 152 C270 152 270 80 326 80"
+        />
+        <path
+            class="run"
+            stroke="#1c7ed6"
+            pathLength="1"
+            d="M214 152 C270 152 270 214 326 214"
+        />
+    </svg>
+    <div class="document" id="intake">
+        Intake<br /><small></small><span id="push">Push</span>
+    </div>
+    <div class="document" id="robot">Robot<br /><small></small></div>
+    <div class="document" id="practice">
+        Practice robot<br /><small></small>
+    </div>
+</div>
+<script type="module" src="film.js"></script>
