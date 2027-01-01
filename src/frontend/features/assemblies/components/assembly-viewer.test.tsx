@@ -8,6 +8,7 @@ import {
 } from "@testing-library/react";
 import {
     CylinderGeometry,
+    type LineSegments,
     OrthographicCamera,
     Raycaster,
     Vector3
@@ -2253,16 +2254,30 @@ describe("what a motor turns", () => {
             normals: floats("normal"),
             indices: Uint32Array.from(cylinder.index!.array)
         };
+        // A hole's edge, in 200 pieces that come one after another, then one apart from it
+        const around = (i: number) => {
+            const angle = (i / 200) * 2 * Math.PI;
+            return [0.02 * Math.cos(angle), 0.05, 0.02 * Math.sin(angle)];
+        };
+        const circle = Array.from({ length: 200 }, (_, i) => [
+            ...around(i),
+            ...around((i + 1) % 200)
+        ]).flat();
         const mesh = {
             primitives: [primitive, { ...primitive, color: [0, 0, 1, 0.5] }],
-            edges: new Float32Array(),
+            edges: Float32Array.from([...circle, 0, 0, 0, 1, 0, 0]),
             metallic: 0
         };
-        const [solid, clear] = buildSimplePart(mesh, simplifier)
-            .children as SimpleMesh[];
+        const { children } = buildSimplePart(mesh, simplifier);
+        const [solid, clear] = children as SimpleMesh[];
         const whole = primitive.indices.length / 3;
         expect(solid.geometry.index!.count / 3).toBeLessThan(whole / 10);
         expect(clear.material.transparent).toBe(true);
+        const edges = (children[2] as LineSegments).geometry;
+        const pieces = edges.getAttribute("position");
+        expect(pieces.count / 2).toBeLessThan(40);
+        expect(pieces.count / 2).toBeGreaterThan(12);
+        expect(Array.from(pieces.array.slice(-6))).toEqual([0, 0, 0, 1, 0, 0]);
 
         const ray = new Raycaster(new Vector3(1, 0, 0), new Vector3(-1, 0, 0));
         const [hit] = ray.intersectObject(solid.clone());
