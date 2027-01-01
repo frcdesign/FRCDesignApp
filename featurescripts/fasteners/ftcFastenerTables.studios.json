@@ -1,9 +1,9 @@
 {
   "documentId": "d67349e2db0a99ac62c57a10",
   "elements": {
-    "screw": "7c4dbd25e4274f4d5490ee33",
-    "nut": "ee29f4513c05613e73ec1c45",
-    "washer": "5c93e3ec8ef0fbbc9b09551a"
+    "screw": "e1142a9d4ba33dff70bce16b",
+    "nut": "76324098ff824d82d2cb7d8d",
+    "washer": "f5bfb49487a2eb6e9ae31491"
   },
   "backend": {
     "documentId": "00dd11dabe44da2db458f898",
@@ -12,5 +12,17 @@
       "nut": "4c820c02320930280fc5df27",
       "washer": "c331ea88bcb97172d875da75"
     }
+  },
+  "edition": 2,
+  "former": {
+    "screw": [
+      "7c4dbd25e4274f4d5490ee33"
+    ],
+    "nut": [
+      "ee29f4513c05613e73ec1c45"
+    ],
+    "washer": [
+      "5c93e3ec8ef0fbbc9b09551a"
+    ]
   }
 }
