@@ -269,9 +269,10 @@
             "Turret/Shooter/Right Upper Shooter Motor Screw 3 | Turret/Shooter/Right Upper Shooter Motor Spacer": 0.089,
             "Turret/Shooter/Right Upper Shooter Motor Screw 4 | Turret/Shooter/Right Upper Shooter Motor Spacer": 0.089,
             "Turret/Shooter/Right Upper Shooter Motor Screw | Turret/Shooter/Right Upper Shooter Motor Spacer": 0.076
+        },
+        "The hose of wires is soft, and presses on the guides it runs through": {
+            "Turret/Shooter/Front Left Wire Guide Corner | Turret/Wire Hose": 0.01,
+            "Turret/Shooter/Front Right Wire Guide Corner | Turret/Wire Hose": 0.015
         }
-    },
-    "toReview": {
-        "Intake/Slide/Left Inner Rack | Turret/Wire Hose": 0.02
     }
 }
