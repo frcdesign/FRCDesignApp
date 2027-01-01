@@ -1,0 +1,76 @@
+{
+    "format": 1,
+    "name": "Standoffs",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Bottom Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, -0.25],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0, 0],
+                        [3, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Top Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, 1.5],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bolts": {
+                    "at": [
+                        [0, 0],
+                        [3, 0]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Standoffs": {
+            "part": "spacers/standoff",
+            "choices": {
+                "vendor": "MCMASTER",
+                "shape": "HEX",
+                "outside": "IN_0_375",
+                "length": "IN_1_5"
+            },
+            "on": "Bottom Plate.bolts"
+        },
+        "Top Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Top Plate.bolts"
+        },
+        "Bottom Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Bottom Plate.bolts.back"
+        }
+    }
+}
