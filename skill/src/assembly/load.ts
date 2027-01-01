@@ -45,6 +45,7 @@ import { energyChainParts, isPiece } from "./energy-chains.ts";
 import {
     framesOf,
     type Held,
+    leadersOf,
     limitsNow,
     type Linkage,
     Mechanism,
@@ -1141,7 +1142,7 @@ function checkPoses(file: AssemblyFile, entries: Map<string, Entry>): void {
             const { follows } = entry.entry.moves;
             if (follows) {
                 throw new PartsError(
-                    `Pose ${pose} moves ${id}, which follows ${follows.part}: move only that`
+                    `Pose ${pose} moves ${id}, which follows ${[follows.part].flat().join(" and ")}: move only that`
                 );
             }
         }
@@ -1402,26 +1403,32 @@ function moversIn(file: AssemblyFile, entries: Map<string, Entry>): Mover[] {
                 }))
             };
         }
-        const mover = indexOf(follows.part);
-        if (mover < 0) {
+        const [mover, ...also] = [follows.part].flat().map((part) => {
+            const leader = indexOf(part);
+            if (leader >= 0) return leader;
             throw new PartsError(
-                `${id} follows ${follows.part}, which isn't a part with moves`
+                `${id} follows ${part}, which isn't a part with moves`
+            );
+        });
+        const { ratio } = follows;
+        return {
+            id,
+            type,
+            units,
+            follows: { mover, ratio, ...(also.length && { also }) }
+        };
+    });
+    const follow = ({ id, follows }: Mover, before: readonly string[]) => {
+        const ids = [...before, id];
+        if (before.includes(id)) {
+            throw new PartsError(
+                `Parts follow each other in a circle: ${ids.join(", ")}`
             );
         }
-        return { id, type, units, follows: { mover, ratio: follows.ratio } };
-    });
-    for (const { id, follows } of movers) {
-        const seen = new Set([id]);
-        for (let next = follows; next; next = movers[next.mover].follows) {
-            const { id: leader } = movers[next.mover];
-            if (seen.has(leader)) {
-                throw new PartsError(
-                    `Parts follow each other in a circle: ${[...seen, leader].join(", ")}`
-                );
-            }
-            seen.add(leader);
-        }
-    }
+        if (!follows) return;
+        for (const each of leadersOf(follows)) follow(movers[each], ids);
+    };
+    for (const mover of movers) follow(mover, []);
     return movers;
 }
 

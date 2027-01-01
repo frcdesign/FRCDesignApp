@@ -170,7 +170,8 @@ function withMotion(
                         id: BEFORE + id,
                         follows: follows && {
                             ...follows,
-                            mover: follows.mover + movers
+                            mover: follows.mover + movers,
+                            also: follows.also?.map((each) => each + movers)
                         },
                         limits: limits?.map((limit) => ({
                             ...limit,

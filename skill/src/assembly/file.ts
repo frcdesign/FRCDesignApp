@@ -101,9 +101,12 @@ const place = {
                 )
                 .min(1)
                 .optional(),
-            /** The part that takes it along, and how far it goes for each of that one's. */
+            /** The part that takes it along, or parts that each add to it, and how far it goes for each of theirs. */
             follows: z
-                .strictObject({ part: z.string(), ratio: z.number() })
+                .strictObject({
+                    part: z.union([z.string(), z.array(z.string()).min(1)]),
+                    ratio: z.number()
+                })
                 .optional()
         })
         .refine(

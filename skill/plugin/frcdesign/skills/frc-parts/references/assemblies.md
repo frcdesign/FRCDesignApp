@@ -303,6 +303,7 @@ on it goes along. People drag these parts in `view`, so give each one its real l
   does. Poses then move only the one it follows. A continuous elevator's stages need none: put each on the one outside it, with
   a `range` and no `follows`, and its cord through all of them has them go up from the inside out, whichever one is dragged.
   A real one usually needs magnets to hold the outer stages down until then, so tell the person.
+  What turns for all of them, such as its spool, lists them: `"part": ["Middle Stage", "Inner Stage"]` adds up how far each goes.
 
 A loop of parts, such as a four bar, needs one more thing: which connectors its last pivot joins.
 
