@@ -1416,29 +1416,6 @@
         1
       ]
     },
-    "Front Star Wheel Belt": {
-      "step": "step/120t HTD 5mm.step",
-      "color": "#212124",
-      "at": [
-        -0.6413,
-        -0.15281,
-        -0.00204
-      ],
-      "zAxis": [
-        0,
-        0.00924348,
-        0.99995728
-      ],
-      "xAxis": [
-        1,
-        0,
-        0
-      ],
-      "buy": {
-        "name": "120T 5mm HTD Belt, 15 mm wide",
-        "vendor": "Any"
-      }
-    },
     "Front Star Wheel Shaft": {
       "step": "step/1678-22-P-0803.step",
       "color": "#adb3ba",
@@ -4020,7 +3997,6 @@
       "18t Pulley 4",
       "56t Gear 2",
       "Front Star Wheel Belt",
-      "Front Star Wheel Belt 2",
       "Front Star Wheel Shaft",
       "Small Bearing",
       "Small Bearing 2",
@@ -4203,7 +4179,7 @@
       "width": 0.3543,
       "teeth": 130
     },
-    "Front Star Wheel Belt 2": {
+    "Front Star Wheel Belt": {
       "type": "belt",
       "around": [
         "18t Pulley 3",

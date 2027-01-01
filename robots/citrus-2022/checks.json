@@ -1,6 +1,6 @@
 {
-    "loose-part": 281,
-    "print-bore": 64,
+    "loose-part": 280,
+    "print-bore": 58,
     "shaft-slide": 26,
     "bearing-retention": 24,
     "hole-size": 21,
@@ -10,7 +10,7 @@
     "lookalike": 11,
     "wrong-way": 8,
     "wire-room": 5,
-    "run-fit": 4,
+    "run-fit": 2,
     "hard-stop": 4,
     "chain-run": 3,
     "screw-hold": 2,
