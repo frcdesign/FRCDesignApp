@@ -1825,6 +1825,19 @@ describe("articles", () => {
         await screen.findByText(/^Clamps parts together/);
     });
 
+    it("take a white PVC pipe for coral, not for a robot's pipe", async () => {
+        mocks.apiGet.mockReturnValue(new Promise(() => undefined));
+        renderWithProviders(
+            <p>
+                <WordsWithCards>Coral is a white PVC pipe.</WordsWithCards>
+            </p>,
+            client(true, AccessLevel.USER)
+        );
+        expect(screen.getByText(/is a white PVC pipe/)).toBeTruthy();
+        await userEvent.hover(screen.getByText("Coral"));
+        await screen.findByText(/^2025's game piece/);
+    });
+
     it("color the words for what an example picks out, which point at it", async () => {
         mocks.apiGet.mockReturnValue(new Promise(() => undefined));
         const [section] = ARTICLES["arm-pivot"]!.sections;

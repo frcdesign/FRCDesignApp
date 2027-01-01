@@ -13,7 +13,7 @@
             "id": "whole",
             "title": "The whole robot",
             "text": [
-                "A robot is a drivetrain with one or more mechanisms on top. The drivetrain moves the robot around the field. Each mechanism does one job with the game piece, the object that a game is about. In 2025 that was coral, a length of white pipe.",
+                "A robot is a drivetrain with one or more mechanisms on top. The drivetrain moves the robot around the field. Each mechanism does one job with the game piece, the object that a game is about. In 2025 that was coral, a length of white PVC pipe.",
                 "Teams usually split a robot up this way too, with a few people designing each mechanism."
             ],
             "examples": [
