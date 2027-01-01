@@ -262,18 +262,23 @@ namespace FRCDesignApp.SolidWorks
         )
         {
             // A point and its two parameters
-            var on = (double[])
-                face.GetClosestPointOn(decal.point[0], decal.point[1], decal.point[2]);
-            var bounds = (double[])face.GetUVBounds();
+            object closest = face.GetClosestPointOn(
+                decal.point[0],
+                decal.point[1],
+                decal.point[2]
+            );
+            object limits = face.GetUVBounds();
+            var (on, bounds) = ((double[])closest, (double[])limits);
             const double turn = 2 * Math.PI;
             double middle = (bounds[0] + bounds[1]) / 2;
             double around = on[3] - middle;
             around -= turn * Math.Round(around / turn);
 
             // The point, then how far it moves with each parameter
-            var surface = (double[])((ISurface)face.GetSurface()).Evaluate(on[3], on[4], 1, 1);
-            double[] u = surface.Skip(3).Take(3).ToArray();
-            double[] v = surface.Skip(6).Take(3).ToArray();
+            object surface = face.GetSurface();
+            object evaluated = ((ISurface)surface).Evaluate(on[3], on[4], 1, 1);
+            double[] u = ((double[])evaluated).Skip(3).Take(3).ToArray();
+            double[] v = ((double[])evaluated).Skip(6).Take(3).ToArray();
             double perU = Math.Sqrt(Dot(u, u));
             double perV = Math.Sqrt(Dot(v, v));
             material.XPosition = around * perU;
