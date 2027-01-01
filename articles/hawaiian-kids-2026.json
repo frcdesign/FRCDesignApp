@@ -24,6 +24,7 @@
                     "text": "The rollers feed the tunnel, and the kicker takes over at the end.",
                     "model": {
                         "robot": "hawaiian-kids-2026",
+                        "file": "Poi Pounder XXVII.assembly.json",
                         "parts": ["Hopper Rollers", "Tunnel", "Kicker"]
                     },
                     "labels": [
@@ -130,6 +131,7 @@
                     "text": "The upright roller is in the hopper, beside where the tunnel starts.",
                     "model": {
                         "robot": "hawaiian-kids-2026",
+                        "file": "Poi Pounder XXVII.assembly.json",
                         "parts": [
                             "Tunnel/170t Belt",
                             "Tunnel/170t Belt 2",
