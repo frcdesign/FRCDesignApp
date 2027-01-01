@@ -4,7 +4,7 @@ description: Builds the example robots that changed since the last build into pu
 runs:
     using: composite
     steps:
-        - uses: actions/cache@v4
+        - uses: actions/cache/restore@v4
           id: examples
           with:
               path: |
@@ -41,6 +41,19 @@ runs:
           with:
               path: .aster-parts
               key: ${{ steps.build.outputs.parts }}
+
+        # A build that failed or was cancelled keeps the robots it finished for the next, under a key no build looks for whole
+        - uses: actions/cache/save@v4
+          if: always() && steps.examples.outputs.cache-primary-key && steps.examples.outputs.cache-hit != 'true'
+          with:
+              path: |
+                  public/assets/aster
+                  public/assets/aster-parts
+                  public/aster-examples.json
+                  public/aster-library.json
+                  public/aster-parts.json
+                  .aster-robots
+              key: ${{ steps.examples.outputs.cache-primary-key }}${{ steps.build.outcome != 'success' && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
 
         # Articles change far more often than what they draw, and the script draws only what changed
         - uses: actions/cache@v4
