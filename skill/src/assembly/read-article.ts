@@ -3,6 +3,7 @@ import {
     modelPath
 } from "../../../src/backend/features/aster/records-contract.ts";
 import {
+    type ArticlePicture,
     type Article,
     type ArticleExample,
     type ArticleHeld,
