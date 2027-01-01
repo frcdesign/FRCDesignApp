@@ -91,6 +91,9 @@ const filesIn = (folder: string) =>
         .filter((each) => each.isFile())
         .map((each) => join(each.parentPath, each.name));
 
+/** This build's, then those of staging's last, which CI puts beside them. */
+export const KEPT_IN = [".aster-robots", ".aster-robots-staging"] as const;
+
 /** What was made of robots, by what it was made with. Any of it can be lost. */
 export class KeptRobots<Made extends { sources: string[] }> {
     constructor(
@@ -103,28 +106,33 @@ export class KeptRobots<Made extends { sources: string[] }> {
 
     /** `madeWith` is everything but its files that decides what comes out. */
     get(id: string, file: string, madeWith: string): Made | undefined {
-        try {
-            const { key, made } = JSON.parse(
-                readFileSync(this.fileOf(id), "utf8")
-            ) as { key: string; made: Made };
-            return key === this.keyOf(file, madeWith, made.sources) &&
-                this.isWhole(made)
-                ? made
-                : undefined;
-        } catch {
-            return undefined;
+        for (const folder of KEPT_IN) {
+            try {
+                const text = readFileSync(this.fileOf(id, folder), "utf8");
+                const { key, made } = JSON.parse(text) as {
+                    key: string;
+                    made: Made;
+                };
+                if (key !== this.keyOf(file, madeWith, made.sources)) continue;
+                if (!this.isWhole(made)) continue;
+                this.write(id, text);
+                return made;
+            } catch {
+                continue;
+            }
         }
     }
 
     set(id: string, file: string, madeWith: string, made: Made): void {
-        const path = this.fileOf(id);
-        mkdirSync(dirname(path), { recursive: true });
         const sources = made.sources.map((each) => relative(this.root, each));
         const key = this.keyOf(file, madeWith, sources);
-        writeFileSync(
-            path,
-            JSON.stringify({ key, made: { ...made, sources } })
-        );
+        this.write(id, JSON.stringify({ key, made: { ...made, sources } }));
+    }
+
+    private write(id: string, text: string): void {
+        const path = this.fileOf(id, KEPT_IN[0]);
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, text);
     }
 
     /** Its folder counts whole, as settings and scripts can be added to it, and so does what it read outside that. */
@@ -140,7 +148,7 @@ export class KeptRobots<Made extends { sources: string[] }> {
         );
     }
 
-    private fileOf(id: string): string {
-        return join(this.root, ".aster-robots", this.kind, `${id}.json`);
+    private fileOf(id: string, folder: string): string {
+        return join(this.root, folder, this.kind, `${id}.json`);
     }
 }

@@ -26,7 +26,7 @@ import { check, uncheckedReport } from "../skill/src/assembly/checks.ts";
 import { ModelCache } from "../skill/src/assembly/model-cache.ts";
 import { loadSandbox } from "../skill/src/assembly/sandbox.ts";
 import { worldOf } from "../skill/src/assembly/world.ts";
-import { type Built, hashOfCode, KeptRobots } from "./aster-kept.ts";
+import { type Built, hashOfCode, KEPT_IN, KeptRobots } from "./aster-kept.ts";
 import {
     commonParts,
     filesOf,
@@ -159,9 +159,7 @@ const LARGEST_FIRST = all.toSorted(
 );
 
 /** A deploy doesn't compare what the checks find, as its pull request did, and two that each pass can't stop it together. */
-const isDeploy =
-    !!process.env.GITHUB_ACTIONS &&
-    process.env.GITHUB_EVENT_NAME !== "pull_request";
+const isDeploy = process.env.ASTER_BUILD_FOR === "deploy";
 
 /** Every robot and prebuilt part takes about 2 GB. */
 const MOST_PART_BYTES = 5e9;
@@ -356,7 +354,7 @@ async function buildAll(library: PartLibrary, made: string): Promise<Built[]> {
     return robots;
 }
 
-const LAST_PARTS = join(root, ".aster-robots", "parts.json");
+const LAST_PARTS = "parts.json";
 /** One that took too little to build to be worth a file. */
 const QUICK = "quick";
 
@@ -365,19 +363,22 @@ interface LastParts {
     parts: Record<string, PrebuiltParts["parts"][string] | typeof QUICK>;
 }
 
-/** The last build's parts, if they were made the same way and their files are there. */
+/** The last builds' parts that were made the same way, and whose files are there. */
 function lastParts(made: string): LastParts["parts"] {
-    if (!existsSync(LAST_PARTS)) return {};
-    const last = JSON.parse(readFileSync(LAST_PARTS, "utf8")) as LastParts;
-    if (last.made !== made) return {};
+    const last = KEPT_IN.map((folder) => join(root, folder, LAST_PARTS))
+        .filter((path) => existsSync(path))
+        .map((path) => JSON.parse(readFileSync(path, "utf8")) as LastParts)
+        .filter((each) => each.made === made);
     return Object.fromEntries(
-        Object.entries(last.parts).filter(
-            ([, part]) =>
-                part === QUICK ||
-                Object.values(part).every((hash) =>
-                    existsSync(inPublic(partFilePath(hash)))
-                )
-        )
+        last
+            .flatMap(({ parts }) => Object.entries(parts))
+            .filter(
+                ([, part]) =>
+                    part === QUICK ||
+                    Object.values(part).every((hash) =>
+                        existsSync(inPublic(partFilePath(hash)))
+                    )
+            )
     );
 }
 
@@ -421,7 +422,7 @@ async function prebuild(
         [...choices.keys()].map((key) => [key, all[key] ?? QUICK] as const)
     );
     writeFileSync(
-        LAST_PARTS,
+        join(root, KEPT_IN[0], LAST_PARTS),
         JSON.stringify({ made, parts } satisfies LastParts)
     );
     return {

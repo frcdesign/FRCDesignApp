@@ -49,6 +49,8 @@ jobs:
             - uses: ./.github/actions/setup
 
             - uses: ./.github/actions/aster-examples
+              with:
+                  for: deploy
 
             - uses: ./.github/actions/cad-addins
               with:

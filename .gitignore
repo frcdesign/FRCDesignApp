@@ -57,6 +57,7 @@ public/aster-component-pictures.json
 # Parts they're made of, kept for the next build
 .aster-parts/
 .aster-robots/
+.aster-robots-staging/
 .aster-pictures/
 
 # The agent plugin, for the app to serve (npm run skill:build)
