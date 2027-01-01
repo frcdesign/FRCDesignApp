@@ -671,8 +671,8 @@ configuration. So that references last:
 - Give every mate connector a fixed id, and keep it at the same place and way round on the part. What fastens in
   FRCDesignApp uses those.
 
-**Don't rename a released part's**: mates to its faces would break when a document updates. The fasteners' profiles are still
-numbered.
+**Don't rename a released part's in place**: mates to its faces would break when a document updates. Raise its set's edition,
+which releases it into new tabs ([Replacing released parts](parts.md#replacing-released-parts)).
 
 Booleans are slow. To cut many holes, cut one (or one of each kind) and face pattern it with `opPattern`, rather than
 cutting a tool for each.
