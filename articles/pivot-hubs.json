@@ -1,7 +1,7 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Pivot hubs",
-    "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs, blocks and collars that hold them.",
+    "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs and blocks that fit them.",
     "picture": {
         "model": {
             "robot": "chill-out-2025",
@@ -93,7 +93,7 @@
                     "examples": [
                         {
                             "title": "HXL that turns an arm",
-                            "text": "The sprocket and both hubs have the shaft's hex cut right into them.",
+                            "text": "The sprocket bolts to a hub, and each side of the arm is a tube on a hub of its own. Nothing is clamped to turn the arm.",
                             "model": {
                                 "robot": "pivot-lessons",
                                 "file": "Driven HXL Arm.assembly.json",
@@ -102,11 +102,10 @@
                             "around": [
                                 "Left Arm Hub",
                                 "Right Arm Hub",
-                                "Sprocket Clamp",
+                                "Sprocket Hub",
                                 "Arm Sprocket",
                                 "Sprocket Screws",
-                                "Left Collar",
-                                "Right Collar"
+                                "Hub Spacer"
                             ],
                             "faint": ["Left Arm Tube", "Right Arm Tube"]
                         }
@@ -423,10 +422,117 @@
                     ]
                 },
                 {
-                    "title": "A hub made for a tube",
-                    "text": "For a shaft that turns the arm. WCP's has an HXL hole, and goes into the end of a 2x1 tube.",
+                    "title": "Hubs or clamps, on a shaft that turns",
+                    "text": "HXL has [hubs](/aster/articles/pivot-hubs#hubs) to bolt the arm to. On MAXSpline, a clamp collar does the same job, screwed to the arm.",
+                    "examples": [
+                        {
+                            "title": "A clamp on MAXSpline",
+                            "text": "The clamp is screwed to the side of the arm's tube, and turns both with the shaft.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven MAXSpline Arm.assembly.json",
+                                "parts": ["Left Clamp"]
+                            },
+                            "around": [
+                                "Shaft",
+                                "Left Arm Tube",
+                                "Left Clamp Screws",
+                                "Left Clamp Nuts"
+                            ],
+                            "from": [-1, -1, 0.6]
+                        }
+                    ]
+                }
+            ],
+            "alerts": [
+                {
+                    "severity": "error",
+                    "title": "Bushings don't slide on a spline or a hex",
+                    "text": "Bushings need a smooth round shaft. One with a hex hole turns with the shaft, and slides in the plate instead."
+                }
+            ]
+        },
+        {
+            "id": "hubs",
+            "title": "WCP's hubs for HXL",
+            "text": [
+                "A hub is what turns a part with the shaft. WCP makes a few for HXL, and nearly everything else bolts to one of them. Gears and sprockets with an HXL hole fit the shaft by themselves, but a sprocket is thin. Bolted to a hub, a sprocket grips far more of the shaft and has less play.",
+                "The hubs, WCP's sprockets and the larger gears share one pattern of #10-32 holes, called MotionX, so the screws line up. Drill the same pattern in your own plates.",
+                "A hub slides on, so something has to keep the parts in place. Fill the shaft with spacers from one bearing to the other, and add a shaft collar to stop the shaft itself from sliding. The collar doesn't have to turn anything."
+            ],
+            "ways": [
+                {
+                    "title": "MotionX hub with an HXL hole",
+                    "text": "The hub for most pivots. The shaft goes through the middle, and a plate, sprocket or gear screws to the flange. The holes are tapped, so no nuts are needed.",
+                    "examples": [
+                        {
+                            "title": "A sprocket on a hub",
+                            "text": "Four screws go through the sprocket into the hub. Spacers on both sides keep the two in place.",
+                            "model": {
+                                "robot": "pivot-lessons",
+                                "file": "Driven HXL Arm.assembly.json",
+                                "parts": ["Sprocket Hub", "Arm Sprocket"]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Hub",
+                                    "parts": ["Sprocket Hub"],
+                                    "names": ["hub"]
+                                },
+                                {
+                                    "name": "Sprocket",
+                                    "parts": ["Arm Sprocket"]
+                                }
+                            ],
+                            "around": [
+                                "Shaft",
+                                "Sprocket Screws",
+                                "Hub Spacer",
+                                "Right Spacer"
+                            ],
+                            "from": [-1, -0.8, 0.5]
+                        },
+                        {
+                            "title": "Reefscape robot: an intake arm on a hub",
+                            "text": "Each polycarbonate arm is screwed to a hub at one end of the HXL. One sprocket in the middle turns both arms.",
+                            "model": {
+                                "robot": "reefscape",
+                                "file": "Intake.assembly.json",
+                                "parts": [
+                                    "Left Arm Hub",
+                                    "Right Arm Hub",
+                                    "Roller Frame/Left Arm",
+                                    "Roller Frame/Right Arm"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Hubs",
+                                    "parts": ["Left Arm Hub", "Right Arm Hub"],
+                                    "names": ["hub"]
+                                },
+                                {
+                                    "name": "Arms",
+                                    "parts": [
+                                        "Roller Frame/Left Arm",
+                                        "Roller Frame/Right Arm"
+                                    ],
+                                    "names": ["arm"]
+                                }
+                            ],
+                            "around": [
+                                "Pivot Gearbox/Pivot Shaft",
+                                "Pivot Gearbox/Pivot Sprocket",
+                                "Hub Screws"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Hub for the end of a 2x1 tube",
+                    "text": "The bottom goes around the HXL, and the top goes into the end of a 2x1 tube with 1/8 in walls.",
                     "goodFor": "No plates to make",
-                    "costs": "The arm has to use that tube, with 1/8 in walls",
+                    "costs": "The arm has to use that tube",
                     "examples": [
                         {
                             "title": "A hub in the end of each tube",
@@ -448,34 +554,31 @@
                     ]
                 },
                 {
-                    "title": "A clamp collar, screwed to the arm's plate",
-                    "text": "For a shaft that turns the arm.",
-                    "goodFor": "No play",
-                    "costs": "More screws to check",
+                    "title": "MotionX hub with an HXL outside",
+                    "text": "This one goes the other way around. The middle fits 1/2 in hex, and the outside plugs into any gear or sprocket with an HXL hole. Use one in the gearbox, so the same sprockets and gears work on both sizes of shaft.",
                     "examples": [
                         {
-                            "title": "A clamp that turns with the shaft",
-                            "text": "Here the clamp holds a sprocket. An arm's plate bolts on the same way.",
+                            "title": "An HXL sprocket on 1/2 in hex",
+                            "text": "The hub fills the sprocket's HXL hole, and four screws hold the two together.",
                             "model": {
                                 "robot": "pivot-lessons",
-                                "file": "Driven HXL Arm.assembly.json",
-                                "parts": ["Sprocket Clamp"]
+                                "file": "HXL Hub On Hex.assembly.json",
+                                "parts": ["Hub", "Sprocket"]
                             },
-                            "around": [
-                                "Shaft",
-                                "Arm Sprocket",
-                                "Sprocket Screws"
+                            "labels": [
+                                {
+                                    "name": "Hub",
+                                    "parts": ["Hub"]
+                                },
+                                {
+                                    "name": "Sprocket",
+                                    "parts": ["Sprocket"]
+                                }
                             ],
-                            "from": [-1, -1, 0.6]
+                            "around": ["Shaft", "Screws"],
+                            "from": [1, 0.2, 0.3]
                         }
                     ]
-                }
-            ],
-            "alerts": [
-                {
-                    "severity": "error",
-                    "title": "Bushings don't slide on a spline or a hex",
-                    "text": "Bushings need a smooth round shaft. One with a hex hole turns with the shaft, and slides in the plate instead."
                 }
             ]
         },
@@ -485,25 +588,26 @@
             "text": [
                 "Here the shaft turns in the frame, and the arm is fixed to it. This suits two sides driven from one place, as on many intakes, because the shaft keeps them together.",
                 "Watch for play. A part that only slides onto the shaft has a little, which grows along a long arm. A wide shaft has less play than 1/2 in hex, as the same gap is further from the middle.",
-                "Clamp what carries the most, and slide on only what has to come off."
+                "Bolt the arm and the sprocket to [hubs](/aster/articles/pivot-hubs#hubs), rather than let a thin plate or sprocket turn on the hex alone."
             ],
             "examples": [
                 {
                     "title": "HXL that turns two arms",
-                    "text": "The sprocket is screwed to a clamp collar, so has no play. Each arm is a 2x1 tube on WCP's hub, whose hole fits the hex. The shaft turns in a bearing at each end, with a collar outside each.",
+                    "text": "The sprocket bolts to a MotionX hub, and each arm is a 2x1 tube on a hub of its own. The shaft turns in a bearing at each end. The collars past the bearings only stop the shaft from sliding.",
                     "model": {
                         "robot": "pivot-lessons",
                         "file": "Driven HXL Pivot.assembly.json",
                         "parts": [
-                            "Turning Arm/Sprocket Clamp",
+                            "Turning Arm/Sprocket Hub",
                             "Turning Arm/Left Arm Hub",
                             "Turning Arm/Right Arm Hub"
                         ]
                     },
                     "labels": [
                         {
-                            "name": "Sprocket clamp",
-                            "parts": ["Turning Arm/Sprocket Clamp"]
+                            "name": "Sprocket hub",
+                            "parts": ["Turning Arm/Sprocket Hub"],
+                            "names": ["motionx hub"]
                         },
                         {
                             "name": "Arm hubs",
@@ -523,7 +627,8 @@
                         "Right Upright",
                         "Base Rail"
                     ],
-                    "moves": "Turning Arm"
+                    "moves": "Turning Arm",
+                    "from": [-1, -1, 0.6]
                 }
             ]
         }
@@ -536,6 +641,10 @@
         {
             "title": "WCP: HXL tube and accessories",
             "url": "https://wcproducts.com/products/hxl-stock-accessories"
+        },
+        {
+            "title": "WCP: Introducing HXL, with every hub",
+            "url": "https://wcproducts.com/pages/introducing-hxl"
         },
         {
             "title": "WCP on HXL's strength, on Chief Delphi",

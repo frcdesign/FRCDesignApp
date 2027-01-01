@@ -35,7 +35,12 @@
             "color": "#8f7fc4",
             "at": [2.1011, -6.5, 46.9451],
             "zAxis": [0.819152, 0, -0.573576],
-            "xAxis": [0, 1, 0]
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "scored": {
+                    "at": [0, 0, -2.5]
+                }
+            }
         },
         "Left L4 Pipe": {
             "shape": "shaft",
@@ -47,7 +52,21 @@
             "gamePiece": true,
             "color": "#8f7fc4",
             "at": [1.955, -6.5, 60],
-            "zAxis": [0, 0, 1]
+            "zAxis": [0, 0, 1],
+            "connectors": {
+                "tipping": {
+                    "at": [-4.17, 0, 18.95],
+                    "zAxis": [0.4226, 0, -0.9063]
+                },
+                "dropping": {
+                    "at": [-1.37, 0, 15.76],
+                    "zAxis": [0.1736, 0, -0.9848]
+                },
+                "scored": {
+                    "at": [0, 0, 12.5],
+                    "zAxis": [0, 0, -1]
+                }
+            }
         },
         "Left L4 Bend": {
             "shape": "shaft",

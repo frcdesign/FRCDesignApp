@@ -10,11 +10,7 @@ import {
 import { articleSchema } from "../../../../../skill/src/assembly/article-schema.ts";
 import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { ModalsProvider } from "@mantine/modals";
-import {
-    Notifications,
-    notifications,
-    notificationsStore
-} from "@mantine/notifications";
+import { Notifications, notifications } from "@mantine/notifications";
 import {
     act,
     fireEvent,
@@ -136,11 +132,9 @@ afterEach(() => {
     vi.clearAllMocks();
     mocks.apiGet.mockReset();
     sessionStorage.clear();
-    // Only five show at once, so those a test leaves would keep the next one's waiting
-    const { notifications: shown, queue } = notificationsStore.getState();
-    act(() =>
-        [...shown, ...queue].forEach(({ id }) => notifications.hide(id!))
-    );
+    // Only a few show at once, so another test's would hold up the next
+    notifications.cleanQueue();
+    notifications.clean();
 });
 
 const FIRST = { program: Program.FRC, number: 254, name: "Poofs" };
