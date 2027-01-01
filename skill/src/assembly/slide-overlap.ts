@@ -22,6 +22,8 @@ const BESIDE = 25.4;
 const LEAST_SHARE = 0.15;
 /** And in millimeters, for a short carriage: 3 in. Assumed. */
 const LEAST_OVERLAP = 76;
+/** How far past a tube's end its bearing block starts, in millimeters: 2 in, as a belt block can be between. */
+const PAST_TUBE = 51;
 
 interface Span {
     from: number;
@@ -47,12 +49,20 @@ export function checkSlideOverlap(
         const back = assembly.movedTo(farthest(assembly, scale(axis, -1)));
         const out = assembly.movedTo(farthest(assembly, axis));
         if (!back || !out) return;
+        const blocks = parts.flatMap((part, i) => {
+            const place = places[i];
+            return isBearingBlock(part) && "at" in place
+                ? [{ part, at: back[i], on: place.joint }]
+                : [];
+        });
         const longIn = (isKept: (on: number | undefined) => boolean) =>
             parts.flatMap((part, i): Long[] => {
                 const place = places[i];
                 if (part.model.fastener || !("at" in place)) return [];
                 if (!isKept(place.joint)) return [];
-                return longOf(part, axis, [back[i], out[i]]);
+                const ends = [back[i], out[i]] as const;
+                const ridden = blocks.filter(({ on }) => on === place.joint);
+                return longOf(part, axis, ends, ridden);
             });
         const own = longIn((on) => on === joint);
         if (!own.length) return;
@@ -128,11 +138,30 @@ function isUnder(
     return at === on;
 }
 
-function longOf(part: Part, axis: Vec3, [back, out]: [Frame, Frame]): Long[] {
+/** Its rollers hold the other stage, and it can reach past the end of its tube. */
+function isBearingBlock({ model: { part, choices } }: Part): boolean {
+    return (
+        part === "elevatorBlocks/elevatorBlock" &&
+        !choices?.blockType?.startsWith("BELT")
+    );
+}
+
+function longOf(
+    part: Part,
+    axis: Vec3,
+    [back, out]: readonly [Frame, Frame],
+    blocks: Pick<Long, "part" | "at">[]
+): Long[] {
     const [low, high] = part.model.geometry.bounds;
     if (norm(sub(high, low)) < LEAST_LENGTH) return [];
-    const { from, to } = spanAlong(part, back, axis);
-    if (to - from < LEAST_LENGTH) return [];
+    const tube = spanAlong(part, back, axis);
+    if (tube.to - tube.from < LEAST_LENGTH) return [];
+    const own = blocks
+        .filter((block) => isBeside({ part, at: back }, block, axis))
+        .map((block) => spanAlong(block.part, block.at, axis))
+        .filter((block) => shared(block, tube) >= -PAST_TUBE);
+    const from = Math.min(tube.from, ...own.map((block) => block.from));
+    const to = Math.max(tube.to, ...own.map((block) => block.to));
     const gone = dot(sub(out.origin, back.origin), axis);
     return [
         {
@@ -164,7 +193,11 @@ function spanAlong(
     return { from, to };
 }
 
-function isBeside(a: Long, b: Long, axis: Vec3): boolean {
+function isBeside(
+    a: Pick<Long, "part" | "at">,
+    b: Pick<Long, "part" | "at">,
+    axis: Vec3
+): boolean {
     const { x, y } = frame([0, 0, 0], axis);
     return [x, y].every(
         (way) =>
