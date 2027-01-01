@@ -33,6 +33,7 @@ import { COMMENT_TOOLS } from "./mcp-comments";
 import INSTRUCTIONS from "./mcp-guide.md?raw";
 import { robotId as robot } from "./mcp-input";
 import { TEAM_SETUP_TOOLS } from "./mcp-team-setup";
+import { isProtected, openedProposal, requireUnprotected } from "./proposals";
 import {
     type DesignAccess,
     type DesignRow,
@@ -97,14 +98,14 @@ const guideTopic = z.enum([
 const TOOLS = {
     list_robots: mcpTool({
         description:
-            "The robots of your person's teams, and proposals for them, with each one's id and url. Their teams' own wiki articles too, and for an admin Aster's, whose comments are read and answered as a robot's are.",
+            "The robots of your person's teams, with each one's id and url, and its open workspaces as proposals: copies to work in, apart from the robot until a person merges them. Their teams' own wiki articles too, and for an admin Aster's, whose comments are read and answered as a robot's are.",
         input: z.object({}),
         isReadOnly: true,
         run: (c) => getRobotSummaries(c)
     }),
     guide: mcpTool({
         description:
-            "How to write a robot's files (assemblies), agree what a new robot or mechanism is for before you model it (brief), lay one out (block-cad), write a team's own checks (checks), answer comments (comments), make versions and proposals (publishing), or advice on one subject.",
+            "How to write a robot's files (assemblies), agree what a new robot or mechanism is for before you model it (brief), lay one out (block-cad), write a team's own checks (checks), answer comments (comments), make versions and workspaces (publishing), or advice on one subject.",
         input: z.object({ topic: guideTopic }),
         isReadOnly: true,
         run: (_, { topic }) =>
@@ -217,7 +218,7 @@ const TOOLS = {
     }),
     publish_change: mcpTool({
         description:
-            "Makes a checked change the robot's newest version, in the person's tab. Its team can undo it.",
+            "Makes a checked change the robot's newest version, in the person's tab. Its team can undo it. A protected robot takes none: publish to a workspace of it instead. Work on a workspace goes to that, never to its robot.",
         input: z.object({
             robot,
             job: z.string().describe("The job of the check_change to publish"),
@@ -268,7 +269,7 @@ interface OpenedRobot {
     userId: string;
 }
 
-/** A robot or proposal of the caller's own team, who alone read its files. */
+/** A robot or workspace of the caller's own team, who alone read its files. */
 async function requireRobot(c: AppContext, id: string): Promise<OpenedRobot> {
     const db = getDb(c.env.DB);
     const design = await getDesign(db, id);
@@ -286,8 +287,11 @@ async function readRobot(
     c: AppContext,
     { robot, files = [] }: { robot: string; files?: string[] }
 ) {
-    const { design, access } = await requireRobot(c, robot);
-    const version = await findVersion(getDb(c.env.DB), design.id);
+    const { design, access, userId } = await requireRobot(c, robot);
+    const db = getDb(c.env.DB);
+    const version = await findVersion(db, design.id);
+    const workspace = await openedProposal(db, design, userId);
+    const isKept = await isProtected(db, design);
     const source = version?.source;
     const paths = Object.keys(source?.files ?? {});
     const unknown = files.filter((path) => !paths.includes(path));
@@ -318,7 +322,14 @@ async function readRobot(
         name: design.name,
         url: urlOf(c, design),
         version: version?.number ?? 0,
-        canPublish: access.canManage,
+        canPublish: access.canManage && !isKept,
+        // Then only a merged workspace can change it
+        isProtected: isKept || undefined,
+        workspace: workspace && {
+            robot: workspace.robot,
+            base: workspace.base,
+            isBehind: workspace.isBehind
+        },
         whole: source?.top,
         files: paths,
         texts,
@@ -449,6 +460,7 @@ async function publishChange(
 ) {
     const opened = await requireRobot(c, robot);
     if (!opened.access.canManage) throw notManagedError();
+    await requireUnprotected(getDb(c.env.DB), opened.design);
     const { base, files, isBuilt } = await changesOf(c, opened, job);
     if (!isBuilt) {
         throw handledError(

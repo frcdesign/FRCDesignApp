@@ -38,7 +38,7 @@ import {
 } from "./guards";
 import { designRecord } from "./record-routes";
 import { saveRecord } from "./records";
-import { requireRobotManager } from "./proposals";
+import { listWorkspaces, requireDeletable } from "./proposals";
 import { readerCache, robotsCache } from "./reader-cache";
 import { designComments, designs } from "./schema";
 import { serveFile, serveJson } from "./serve-file";
@@ -57,11 +57,17 @@ const nameType = z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH);
 /** GET /api/designs — only the examples for somebody signed out. */
 asterRoutes.get("/designs", robotsCache, async (c) => {
     const robotsInApp = await listExamples(c);
-    const robots = (await isIdentified(c))
-        ? await listDesigns(getDb(c.env.DB), await c.var.getUserId())
+    const db = getDb(c.env.DB);
+    const { mine, shared } = (await isIdentified(c))
+        ? await listDesigns(db, await c.var.getUserId())
         : { mine: [], shared: [] };
+    const workspaces = await listWorkspaces(db, mine);
     return c.json({
-        ...robots,
+        mine: mine.flatMap((robot) => [
+            robot,
+            ...(workspaces.get(robot.id) ?? [])
+        ]),
+        shared,
         examples: robotsInApp.filter(({ record }) => !record),
         library: robotsInApp.filter(({ record }) => record)
     } satisfies DesignsOut);
@@ -215,8 +221,8 @@ function nextToken(
     }
 }
 
-/** A proposal is its team's alone, and only agents publish to it. */
-const NOT_SHARED = "A proposal can't be shared outside your team.";
+/** A workspace is its team's alone, and only agents publish to it. */
+const NOT_SHARED = "A workspace can't be shared outside your team.";
 
 /** Replaces the key the command publishes with. */
 asterRoutes.post(
@@ -244,7 +250,7 @@ asterRoutes.delete(designRoute(), requireViewerMiddleware, async (c) => {
     const db = getDb(c.env.DB);
     const isProposal = design.proposalFor !== null;
     if (isProposal) {
-        await requireRobotManager(db, design, await c.var.getUserId());
+        await requireDeletable(db, design, await c.var.getUserId());
     }
     const proposals = await db
         .select({ id: designs.id })

@@ -248,6 +248,7 @@ teamRoutes.post(
             membersEditFavorites: z.boolean().optional(),
             vendorRanking: z.array(z.enum(Vendor)).optional(),
             genericVendor: z.enum(GenericVendorPolicy).optional(),
+            protectsRobots: z.boolean().optional(),
             colors: z
                 .array(
                     z.object({

@@ -8,7 +8,8 @@ export const SECTIONS = [
     "plates",
     "problems",
     "guidance",
-    "comments"
+    "comments",
+    "history"
 ] as const;
 
 export type Section = (typeof SECTIONS)[number];
@@ -34,6 +35,13 @@ export function sectionOf(view: ViewId | undefined): Section {
     }
 }
 
+/** Under its icon along the bottom of a phone, where they all have to fit. */
+export function shortSectionName(section: Section): string {
+    return section === "plates"
+        ? m.assemblyViewerPlates()
+        : sectionName(section);
+}
+
 export function sectionName(section: Section): string {
     switch (section) {
         case "instances":
@@ -48,5 +56,7 @@ export function sectionName(section: Section): string {
             return m.assemblyViewerGuidance();
         case "comments":
             return m.assemblyViewerComments();
+        case "history":
+            return m.assemblyViewerHistory();
     }
 }

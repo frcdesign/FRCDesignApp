@@ -28,7 +28,7 @@ wait for you as `needReply`. After a person says they've left some, and before y
 | `update`   | Large update | Rework it on the robot itself, through everything it touches. They resolve it, once they've looked |
 | `question` | Question     | **Always answer.** Explain why, and change nothing. They resolve it, once it makes sense           |
 | `idea`     | Options      | Give ways to go, with what each gains and costs. Change nothing until they choose                  |
-| `proposal` | Experiment   | Model it apart from the design, as under [Proposals](publishing.md#proposals). They decide on it   |
+| `proposal` | Experiment   | Model it apart from the design, in a [workspace](publishing.md#workspaces). They decide on it      |
 | `note`     | Note         | Leave it. It's the team's own, and never waits for you                                             |
 
 **A small fix stays small.** Don't swap the mechanism, move other parts around or tidy up what's near it, even where you'd have done

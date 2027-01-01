@@ -18,7 +18,8 @@ A team gets:
     - team favorites, above each member's saved parts, and whether members may
       edit them;
     - an order of preferred vendors;
-    - team colors, offered by the Color control.
+    - team colors, offered by the Color control;
+    - whether its robots in Aster are protected ([aster.md](./aster.md)).
 - **Shared recents**: what any member inserted in the team's context.
 
 It is not:

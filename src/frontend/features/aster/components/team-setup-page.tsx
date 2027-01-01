@@ -1,11 +1,18 @@
-import { Select, Stack, Text, Title } from "@mantine/core";
+import { Select, Stack, Switch, Text, Title } from "@mantine/core";
 import { type ReactNode, useState } from "react";
-import { teamLabel } from "@backend/features/teams/contract";
+import {
+    type MyTeam,
+    teamLabel,
+    TeamRole
+} from "@backend/features/teams/contract";
 import { PageError, PageLoading } from "../../../components/app-notice";
 import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { useNeedsIdentity } from "../../auth/access-level";
-import { useTeamContextQuery } from "../../teams/queries";
+import {
+    useTeamContextQuery,
+    useTeamSettingsMutation
+} from "../../teams/queries";
 import { setupOf, useTeamSetupsQuery } from "../team-setup-queries";
 import { SignInNotice } from "./sign-in-notice";
 import { TeamReferences } from "./team-references";
@@ -32,6 +39,7 @@ export function TeamSetupPage(): ReactNode {
     const { teams } = teamsQuery.data;
     const shown = chosen ?? teams[0]?.id ?? SOLO;
     const teamId = shown === SOLO ? undefined : shown;
+    const team = teams.find(({ id }) => id === teamId);
     const found = setupOf(setupsQuery.data, teamId);
     return (
         <Stack gap="xl">
@@ -54,6 +62,7 @@ export function TeamSetupPage(): ReactNode {
                     allowDeselect={false}
                 />
             )}
+            {team?.role === TeamRole.ADMIN && <ProtectSwitch team={team} />}
             <TeamSetupForm
                 key={shown}
                 teamId={teamId}
@@ -65,5 +74,24 @@ export function TeamSetupPage(): ReactNode {
                 references={found?.references ?? []}
             />
         </Stack>
+    );
+}
+
+interface ProtectSwitchProps {
+    team: MyTeam;
+}
+
+function ProtectSwitch(props: ProtectSwitchProps): ReactNode {
+    const { id, settings } = props.team;
+    const save = useTeamSettingsMutation(id);
+    return (
+        <Switch
+            label={m.asterProtect()}
+            description={m.asterProtectDescription()}
+            checked={settings.protectsRobots}
+            onChange={(event) =>
+                save.mutate({ protectsRobots: event.currentTarget.checked })
+            }
+        />
     );
 }

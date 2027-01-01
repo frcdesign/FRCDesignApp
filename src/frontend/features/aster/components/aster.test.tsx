@@ -13,6 +13,7 @@ import { ModalsProvider } from "@mantine/modals";
 import { Notifications, notifications } from "@mantine/notifications";
 import {
     act,
+    cleanup,
     fireEvent,
     screen,
     waitFor,
@@ -133,6 +134,7 @@ const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
+const { WorkspaceMenu } = await import("./workspace-menu");
 const { NewRobotForm } = await import("./new-robot-form");
 const { TeamSetupForm } = await import("./team-setup-form");
 const { AddReferenceForm } = await import("./add-reference-form");
@@ -143,8 +145,7 @@ const { FittedSettingsControls } =
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
 const { useAiChanges } = await import("../use-ai-changes");
-const { VersionList } = await import("./version-list");
-const { ProposalList } = await import("./proposal-list");
+const { HistoryList } = await import("./history-list");
 const { SignInForm } = await import("../../accounts/components/sign-in-form");
 const { ConnectAgent } = await import("../../agents/components/connect-agent");
 const { AllowAgent } = await import("../../agents/components/allow-agent");
@@ -255,6 +256,28 @@ describe("the robots listed", () => {
         screen.getByText("New robot");
     });
 
+    it("sets a workspace apart from the robot it's from", () => {
+        const workspace = {
+            robot: { id: "a", name: "Robot a" },
+            isBehind: true,
+            author: "Sam Lee"
+        };
+        renderList({
+            mine: [robot("a"), robot("b", { workspace }), robot("c")],
+            examples: [],
+            library: [],
+            shared: []
+        });
+        const [main, apart, alone] = screen
+            .getAllByText(/^Robot [abc]$/)
+            .map((name) => name.closest("a")!.textContent);
+        expect(main).toContain("Main");
+        expect(apart).toContain("Workspace");
+        expect(apart).toContain("From Robot a · Sam Lee");
+        expect(apart).toContain("Behind main");
+        expect(alone).not.toMatch(/Main|Workspace/);
+    });
+
     it("introduces one that played by its team and its best result", () => {
         const record = {
             season: 2022,
@@ -298,13 +321,11 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
     renderWithProviders(<AsterNavbar />, queryClient);
     screen.getByText("Robot one");
     expect(screen.queryByText("Aster")).toBeNull();
-    expect(screen.queryByText("Versions")).toBeNull();
+    expect(screen.queryByText("Share")).toBeNull();
     await userEvent.click(screen.getByTitle("Menu"));
     const items = await screen.findAllByRole("menuitem");
     expect(items.map(({ textContent }) => textContent)).toEqual([
         "About this robot",
-        "Proposals",
-        "Versions",
         "Share",
         expect.stringMatching(/^(Light|Dark) mode$/),
         "Team",
@@ -1159,15 +1180,29 @@ describe("what an AI changed", () => {
 
 describe("versions", () => {
     const versions = [
-        { number: 3, at: "2026-03-01T00:00:00Z" },
+        {
+            number: 3,
+            at: "2026-03-01T00:00:00Z",
+            note: "Moved the pivot back",
+            by: "ai",
+            author: "Sam Lee"
+        },
         { number: 2, name: "Week 1", at: "2026-02-01T00:00:00Z" }
     ];
     const renderVersions = (canManage: boolean) => {
-        mocks.apiGet.mockResolvedValue({ versions });
-        renderWithProviders(
-            <VersionList designId="one" canManage={canManage} />,
-            client()
+        mocks.apiGet.mockImplementation((path) =>
+            Promise.resolve(
+                path.endsWith("/proposals") ? { proposals: [] } : { versions }
+            )
         );
+        const design: DesignOut = {
+            ...robot("one"),
+            documents: [],
+            canComment: true,
+            version: 3,
+            manage: canManage ? {} : undefined
+        };
+        renderWithProviders(<HistoryList design={design} />, client());
     };
     const openMenu = async (row: number) =>
         userEvent.click(screen.getAllByTitle("View options")[row]);
@@ -1186,6 +1221,20 @@ describe("versions", () => {
         expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/versions", {
             body: { from: 2 }
         });
+    });
+
+    it("say who changed what, and show the change", async () => {
+        renderVersions(false);
+        await screen.findByText(/Sam Lee's AI/);
+        await userEvent.click(screen.getByText("Moved the pivot back"));
+        expect(mocks.navigate).toHaveBeenLastCalledWith(
+            expect.objectContaining({ search: { compare: 2, to: 3 } })
+        );
+        // There's nothing before the first
+        await userEvent.click(screen.getByText("Week 1"));
+        expect(mocks.navigate).toHaveBeenLastCalledWith(
+            expect.objectContaining({ search: { version: 2 } })
+        );
     });
 
     it("are renamed in the list", async () => {
@@ -1261,6 +1310,7 @@ describe("proposals", () => {
         base: 1,
         isBehind: false,
         canMerge: true,
+        canDelete: true,
         ...over
     });
     const document = {
@@ -1332,13 +1382,13 @@ describe("proposals", () => {
 
     it("offer only what can be done with them", async () => {
         const cases: [Partial<OpenedProposal>, string[]][] = [
-            [{}, ["See changes", "Merge", "Close"]],
-            [{ canMerge: false }, ["See changes", "Close"]],
-            [{ isModeled: false }, ["Close"]],
+            [{}, ["See changes", "Merge", "Close workspace"]],
+            [{ canMerge: false }, ["See changes", "Close workspace"]],
+            [{ isModeled: false }, ["Close workspace"]],
             [{ status: "closed" }, ["See changes", "Reopen"]],
             [{ status: "merged" }, ["See changes"]]
         ];
-        const all = ["See changes", "Merge", "Close", "Reopen"];
+        const all = ["See changes", "Merge", "Close workspace", "Reopen"];
         for (const [over, offered] of cases) {
             const { unmount } = show(over);
             await screen.findByText("Hangs from the cage");
@@ -1346,7 +1396,7 @@ describe("proposals", () => {
             unmount();
         }
         show({ isBehind: true });
-        await screen.findByText(/The robot has changed since/);
+        await screen.findByText(/Main has changed since/);
         expect(button("Merge")).toHaveProperty("disabled", true);
     });
 
@@ -1360,30 +1410,96 @@ describe("proposals", () => {
         ).toEqual(["/designs/idea/compare", { query: {} }]);
     });
 
-    it("are listed with those to decide on first, and deleted only by a manager", async () => {
-        const proposals = [
+    it("are listed with those still open first, and deleted only by who can", async () => {
+        const all = [
             proposal({ id: "done", name: "Turret", status: "closed" }),
+            // Its version says what it became
+            proposal({
+                id: "in",
+                name: "Intake",
+                status: "merged",
+                mergedVersion: 1
+            }),
             proposal()
         ];
-        for (const canManage of [false, true]) {
-            answer({ proposals: { proposals } });
+        const versions = [{ number: 1, at: "2026-01-01T00:00:00Z" }];
+        for (const canDelete of [false, true]) {
+            const proposals = all.map((each) => ({ ...each, canDelete }));
+            answer({ proposals: { proposals }, versions: { versions } });
             const { unmount } = renderWithProviders(
-                <ProposalList designId="one" canManage={canManage} />,
+                <HistoryList
+                    design={{
+                        ...robot("one"),
+                        documents: [],
+                        canComment: true
+                    }}
+                />,
                 client()
             );
             await screen.findByText("Climber");
-            const names = screen.getAllByText(/^(Climber|Turret)$/);
+            const names = screen.getAllByText(/^(Climber|Intake|Turret)$/);
             expect(names.map((each) => each.textContent)).toEqual([
                 "Climber",
                 "Turret"
             ]);
             await userEvent.click(screen.getAllByTitle("View options")[0]);
             await screen.findByText("View");
-            expect(screen.queryByText("Delete proposal") !== null).toBe(
-                canManage
+            expect(screen.queryByText("Delete workspace") !== null).toBe(
+                canDelete
             );
             unmount();
         }
+    });
+
+    it("are brought up to main where nobody has changed them", async () => {
+        mocks.apiPost.mockResolvedValue(undefined);
+        show({ isBehind: true, isModeled: false });
+        await userEvent.click(
+            await screen.findByRole("button", { name: "Update" })
+        );
+        expect(mocks.apiPost).toHaveBeenCalledWith(
+            "/designs/idea/proposal/update"
+        );
+    });
+
+    it("are switched between and made from the navbar", async () => {
+        const design: DesignOut = {
+            ...robot("idea", { name: "Climber" }),
+            documents: [document],
+            canComment: true,
+            version: 1,
+            proposal: proposal()
+        };
+        answer({ proposals: { proposals: [proposal()] } });
+        mocks.apiPost.mockResolvedValue({ id: "new", url: "" });
+        renderWithProviders(
+            <ModalsProvider>
+                <WorkspaceMenu design={design} />
+            </ModalsProvider>,
+            client()
+        );
+        const goesTo = (designId: string) =>
+            expect(mocks.navigate).toHaveBeenLastCalledWith({
+                to: "/aster/$designId",
+                params: { designId }
+            });
+        const open = () =>
+            userEvent.click(screen.getByRole("button", { name: "Climber" }));
+        await open();
+        await userEvent.click(
+            await screen.findByRole("menuitem", { name: "Main" })
+        );
+        goesTo("one");
+        await open();
+        await userEvent.click(
+            await screen.findByRole("menuitem", { name: "New workspace" })
+        );
+        await userEvent.type(await screen.findByLabelText("Name"), "Intake");
+        await userEvent.click(screen.getByRole("button", { name: "Create" }));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/proposals", {
+            body: { name: "Intake" }
+        });
+        await vi.waitFor(() => goesTo("new"));
     });
 
     it("are opened from the comment that asked for them", async () => {
@@ -1574,7 +1690,8 @@ it("compares a robot with how it was when a comment was written", async () => {
         if (path.endsWith("/comments")) return Promise.resolve({ comments });
         return new Promise(() => undefined);
     });
-    mocks.apiGetGzipped.mockReturnValue(new Promise(() => undefined));
+    // One that never comes would hold up the packs of later tests
+    mocks.apiGetGzipped.mockRejectedValue(new Error("Dropped"));
     const design: DesignOut = {
         ...robot("one"),
         documents: [document(3)],
@@ -1609,6 +1726,19 @@ it("compares a robot with how it was when a comment was written", async () => {
     screen.getByText("1.00 lb");
     await userEvent.click(screen.getAllByRole("button")[0]);
     expect(mocks.back).toHaveBeenCalledOnce();
+    cleanup();
+
+    // One change after another, without going back to the list
+    renderWithProviders(
+        <HostedRobot design={design} link={undefined} compare={2} to={3} />,
+        client()
+    );
+    await userEvent.click(
+        await screen.findByRole("button", { name: "Older change" })
+    );
+    expect(mocks.apiGet).toHaveBeenCalledWith("/designs/one/compare", {
+        query: { from: "1", to: "2" }
+    });
 });
 
 it("connects an agent only once someone chooses to", async () => {

@@ -129,13 +129,16 @@ export interface TeamSettings {
     /** In the order offered. At most `MAX_TEAM_COLORS`. */
     colors: TeamColor[];
     genericVendor: GenericVendorPolicy;
+    /** Whether a robot in Aster changes only when a person merges a proposal. */
+    protectsRobots: boolean;
 }
 
 export const DEFAULT_TEAM_SETTINGS: TeamSettings = {
     membersEditFavorites: false,
     vendorRanking: [],
     colors: [],
-    genericVendor: GenericVendorPolicy.ANY
+    genericVendor: GenericVendorPolicy.ANY,
+    protectsRobots: false
 };
 
 /** One of the caller's teams. A team is its own id: several may claim one FIRST number. */

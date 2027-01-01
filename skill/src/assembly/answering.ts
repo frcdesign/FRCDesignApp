@@ -52,7 +52,11 @@ const beforeAnswering = (by: Answering) =>
 
 /** Where publishing is up to nobody, so that a change is seen as soon as it's made. */
 export const PUBLISH_CHANGES =
-    "Publish each change yourself once check agrees with it, without asking: assembly publish with --robot, --note and --for with this comment's id. Everyone on the robot is told, and its comment shows them what changed, with a way to undo it. Then reply. Only a proposal's changes stay off the robot until a person merges them.";
+    "Publish each change yourself once check agrees with it, without asking: assembly publish with --robot, --note and --for with this comment's id. Everyone on the robot is told, and its comment shows them what changed, with a way to undo it. Then reply. Only a workspace's changes stay off the robot until a person merges them.";
+
+/** In place of publishing, on a robot whose team protects it. */
+export const PROPOSE_CHANGES =
+    "This robot is protected: it changes only when a person merges a workspace, and a publish to it is refused. So wherever howToAnswer has you make a change, make a workspace for it with propose, naming this comment, publish the change to that, then reply with its url and what changed, and leave the comment open: merging resolves it. A comment on a workspace is different: publish to that workspace, then answer.";
 
 type Shown = Pick<Comment, "type" | "status" | "messages" | "isWorking">;
 

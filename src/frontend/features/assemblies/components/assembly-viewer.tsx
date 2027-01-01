@@ -23,7 +23,6 @@ import {
 } from "@mantine/hooks";
 import {
     ChatCircleIcon,
-    ClockCounterClockwiseIcon,
     CornersOutIcon,
     EyeIcon,
     RulerIcon
@@ -135,6 +134,8 @@ interface AssemblyViewerProps {
     comments?: CommentStore;
     /** None where there's nothing to compare it with. */
     versions?: VersionsShown;
+    /** What it was before, and how many proposals wait to be decided on. None where none are kept. */
+    history?: { count: number; list: ReactNode };
     /** Whether it's held to the checks, which one that's played needn't be. @default true */
     isChecked?: boolean;
     /** Where the app is, for links to its articles. @default this page's */
@@ -191,7 +192,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const { scene, report, isChecking = false, file, opening } = props;
     const { packs, documents, onOpen, comments, versions, notice } = props;
     const { appUrl, isChecked = true, pointedOut, posed } = props;
-    const { place = NOWHERE, onPlace } = props;
+    const { place = NOWHERE, onPlace, history } = props;
     const { colors, primaryColor } = useMantineTheme();
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
@@ -975,6 +976,15 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                           color: StatusColor.INFO
                       }
                   ]
+                : []),
+            ...(history
+                ? [
+                      {
+                          section: "history" as const,
+                          count: history.count,
+                          color: StatusColor.INFO
+                      }
+                  ]
                 : [])
         ]
     ];
@@ -1257,6 +1267,14 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                     />
                                 </Tabs.Panel>
                             )}
+                            {section === "history" && (
+                                <Tabs.Panel
+                                    value="history"
+                                    className={styles.list}
+                                >
+                                    {history?.list}
+                                </Tabs.Panel>
+                            )}
                         </Tabs>
                     </div>
                 </div>
@@ -1404,25 +1422,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                 }
                                             >
                                                 <RulerIcon
-                                                    size={IconSize.MEDIUM}
-                                                />
-                                            </ActionIcon>
-                                        </Tooltip>
-                                    )}
-                                    {versions && !isNarrow && (
-                                        <Tooltip
-                                            label={m.assemblyViewerCompare()}
-                                        >
-                                            <ActionIcon
-                                                variant="default"
-                                                size="lg"
-                                                onClick={() =>
-                                                    versions.onCompare(
-                                                        versions.version - 1
-                                                    )
-                                                }
-                                            >
-                                                <ClockCounterClockwiseIcon
                                                     size={IconSize.MEDIUM}
                                                 />
                                             </ActionIcon>

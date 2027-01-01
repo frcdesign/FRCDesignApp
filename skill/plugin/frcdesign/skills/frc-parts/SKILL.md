@@ -74,7 +74,7 @@ node "<this skill's folder>/scripts/parts.mjs" <command>
 | `login`                            | Signs in to FRCDesignApp. `--wait` ends once the person connects    |
 | `robots`                           | Those robots, and how many comments are open on each                |
 | `robot pull <robot>`               | The files one is designed in, to change and publish                 |
-| `robot propose <robot> <title>`    | A copy of one to model an idea in, for the team to decide on        |
+| `robot propose <robot> <title>`    | A workspace: a copy of one to work in, for the team to merge        |
 | `robot comments <robot>`           | What the team asked on one, with any screenshots                    |
 | `robot comment <robot> <text>`     | Points something out on one, for the team to look at                |
 | `robot listen <robot>`             | Waits for the team's next comment on it, for you to answer          |
@@ -124,14 +124,16 @@ with `assembly comment`, or `robot comment` for one in Aster: what could go wron
 decision to them. [references/comments.md](references/comments.md) says when, and how to answer theirs: read it before you do either.
 
 **Publish what you change on a robot in Aster as you go**, without asking each time. Its team is told, sees what changed, and can
-undo it. Only the first publish of a design, and merging a proposal, need a person to say so.
+undo it. Only the first publish of a design, and merging a workspace, need a person to say so.
+Where `robots` says `isProtected`, every change goes in a workspace instead, however small. Where the person works in a
+workspace, or gives you one's url, publish to that and never to its robot.
 
 ### Propose major work first
 
 **Don't start major work on the design itself.** That's a redesign, a new or different mechanism, another layout, or anything
 that changes many parts or undoes what the team settled. Model it apart from the design, usually as block CAD, say what it
 gains and costs, and stop there. Change the design only once a person approves it.
-[references/publishing.md](references/publishing.md) says how, under Proposals, and holds versions and publishing. Go straight ahead only when:
+[references/publishing.md](references/publishing.md) says how, under Workspaces, and holds versions and publishing. Go straight ahead only when:
 
 - **The robot is at an early stage**: mostly blocks, or a mechanism that isn't there yet, so there's little to undo. Still stop
   at each decision.

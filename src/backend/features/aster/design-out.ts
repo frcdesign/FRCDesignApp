@@ -2,7 +2,7 @@ import type { Db } from "../../db/client";
 import { getTeamsById, shownTeam } from "../teams/store";
 import type { DesignOut } from "./contract";
 import { getRecords } from "./records";
-import { openedProposal } from "./proposals";
+import { isProtected, openedProposal } from "./proposals";
 import { type DesignAccess, type DesignRow, toSummary } from "./store";
 import { findVersion } from "./versions";
 
@@ -23,6 +23,7 @@ export async function toDesignOut(
         version: isMember
             ? (await findVersion(db, design.id))?.number
             : undefined,
+        isProtected: (isMember && (await isProtected(db, design))) || undefined,
         proposal: await openedProposal(db, design, userId),
         manage: canManage
             ? { linkToken: design.linkToken ?? undefined }

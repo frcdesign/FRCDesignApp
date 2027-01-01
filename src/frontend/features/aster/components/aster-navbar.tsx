@@ -1,11 +1,8 @@
 import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import {
-    ArrowLeftIcon,
     BookOpenIcon,
     CaretLeftIcon,
     CaretRightIcon,
-    ClockCounterClockwiseIcon,
-    GitBranchIcon,
     InfoIcon,
     ShareNetworkIcon,
     SignInIcon,
@@ -21,10 +18,7 @@ import {
     useSearch
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-import {
-    ARTICLES_ID,
-    type OpenedProposal
-} from "@backend/features/aster/contract";
+import { ARTICLES_ID } from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { isArticleId } from "../../../../../skill/src/assembly/read-article.ts";
@@ -50,15 +44,11 @@ import { openAiSetup } from "../../agents/open-ai-setup";
 import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
 import { robotTeamLine } from "../record-values";
-import {
-    openRobotAbout,
-    openProposals,
-    openShare,
-    openVersions
-} from "../open-modals";
+import { openRobotAbout, openShare } from "../open-modals";
 import { ARTICLES_URL } from "../navigation";
 import { useDesignQuery } from "../queries";
 import { AsterBrand } from "./aster-brand";
+import { WorkspaceMenu } from "./workspace-menu";
 
 /** The brand, then the robot that's open, and the robot's sharing for whoever can change it. */
 export function AsterNavbar(): ReactNode {
@@ -141,64 +131,50 @@ function RobotName(props: RobotProps): ReactNode {
     const { data: design } = useDesignQuery(designId, link);
     const isNarrow = useIsNarrow();
     if (!design) return null;
-    if (design.proposal) {
+    const { proposal } = design;
+    // Only its team is told a version, and can work in a workspace
+    const menu = design.version !== undefined && (
+        <WorkspaceMenu design={design} />
+    );
+    if (proposal) {
         return (
-            <ProposalName name={design.name} robot={design.proposal.robot} />
+            <>
+                {/* On a phone there's only room for the workspace's own */}
+                {!isNarrow && (
+                    <Anchor
+                        inherit
+                        truncate
+                        renderRoot={(others) => (
+                            <Link
+                                to="/aster/$designId"
+                                params={{ designId: proposal.robot.id }}
+                                {...others}
+                            />
+                        )}
+                    >
+                        {proposal.robot.name}
+                    </Anchor>
+                )}
+                {menu}
+            </>
         );
     }
     return (
-        <Text truncate>
-            {design.name}
-            {!isNarrow && (
-                <Text span inherit c={StatusColor.DIMMED}>
-                    {" "}
-                    {design.isExample
-                        ? (robotTeamLine(design.team, design.record) ??
-                          m.asterExample())
-                        : design.team && teamLabel(design.team)}
-                </Text>
-            )}
-        </Text>
-    );
-}
-
-interface ProposalNameProps {
-    name: string;
-    robot: OpenedProposal["robot"];
-}
-
-/** After the robot it would change, which is only an arrow back on a phone. */
-function ProposalName(props: ProposalNameProps): ReactNode {
-    const { name, robot } = props;
-    const isNarrow = useIsNarrow();
-    const toRobot = (others: object) => (
-        <Link
-            to="/aster/$designId"
-            params={{ designId: robot.id }}
-            {...others}
-        />
-    );
-    if (isNarrow) {
-        return (
-            <Group gap={4} wrap="nowrap" miw={0}>
-                <ActionIcon
-                    title={robot.name}
-                    variant="subtle"
-                    renderRoot={toRobot}
-                >
-                    <ArrowLeftIcon size={IconSize.CONTROL} />
-                </ActionIcon>
-                <Text truncate>{name}</Text>
-            </Group>
-        );
-    }
-    return (
-        <Text truncate>
-            <Anchor inherit renderRoot={toRobot}>
-                {robot.name}
-            </Anchor>
-            {` / ${name}`}
-        </Text>
+        <>
+            <Text truncate>
+                {design.name}
+                {!isNarrow && (
+                    <Text span inherit c={StatusColor.DIMMED}>
+                        {" "}
+                        {design.isExample
+                            ? (robotTeamLine(design.team, design.record) ??
+                              m.asterExample())
+                            : design.team && teamLabel(design.team)}
+                    </Text>
+                )}
+            </Text>
+            {menu}
+        </>
     );
 }
 
@@ -208,8 +184,7 @@ function useRobotActions(designId: string): NavbarAction[] {
     const { data: design } = useDesignQuery(designId, link);
     const navigate = useNavigate();
     if (!design) return [];
-    const { isExample, canComment, published, proposal, manage, record } =
-        design;
+    const { published, proposal, manage, record } = design;
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
     if (isArticleId(designId) && ARTICLES[designId]) {
@@ -228,22 +203,6 @@ function useRobotActions(designId: string): NavbarAction[] {
             label: m.asterRobotAbout(),
             icon: InfoIcon,
             onClick: () => openRobotAbout(designId, link)
-        });
-    }
-    // For the robot's team, once there's something to change
-    const isTeams = !isExample && canComment && published;
-    if (isTeams && !proposal) {
-        actions.push({
-            label: m.asterProposals(),
-            icon: GitBranchIcon,
-            onClick: () => openProposals(designId, canManage)
-        });
-    }
-    if (isTeams) {
-        actions.push({
-            label: m.asterVersions(),
-            icon: ClockCounterClockwiseIcon,
-            onClick: () => openVersions(designId, canManage)
         });
     }
     if (canManage && !proposal) {

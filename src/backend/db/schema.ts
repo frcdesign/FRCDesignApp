@@ -402,6 +402,10 @@ export const teams = sqliteTable(
             .$type<GenericVendorPolicy>()
             .notNull()
             .default(GenericVendorPolicy.ANY),
+        // Whether its robots in Aster change only by merging a proposal.
+        protectsRobots: integer("protects_robots", { mode: "boolean" })
+            .notNull()
+            .default(false),
         // An Onshape team whose members are the team's admins; null for its organizations' admins.
         adminTeamId: text("admin_team_id"),
         adminTeamName: text("admin_team_name"),

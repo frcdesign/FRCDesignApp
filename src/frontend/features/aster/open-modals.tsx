@@ -1,6 +1,5 @@
 /** Separate so the component files export only components, which React Refresh needs. */
 import {
-    ClockCounterClockwiseIcon,
     GitBranchIcon,
     InfoIcon,
     PlusIcon,
@@ -19,9 +18,8 @@ import {
     type RobotStart,
     type RobotTransfer
 } from "./components/new-robot-form";
-import { ProposalList } from "./components/proposal-list";
+import { NewWorkspaceForm } from "./components/new-workspace-form";
 import { SharePanel } from "./components/share-panel";
-import { VersionList } from "./components/version-list";
 import { MODAL_SIZE } from "./open-upload-key";
 
 export function openNewRobot(
@@ -44,6 +42,19 @@ export function openNewRobot(
                 transfer={transfer}
             />
         )
+    });
+}
+
+export function openNewWorkspace(robotId: string): void {
+    openAppModal({
+        title: (
+            <AppTitle
+                title={m.asterNewWorkspace()}
+                icon={<GitBranchIcon size={IconSize.MEDIUM} />}
+            />
+        ),
+        size: MODAL_SIZE,
+        children: <NewWorkspaceForm robotId={robotId} />
     });
 }
 
@@ -100,31 +111,5 @@ export function openRobotAbout(
         ),
         size: MODAL_SIZE,
         children: <RobotAboutPanel designId={designId} link={link} />
-    });
-}
-
-export function openProposals(designId: string, canManage: boolean): void {
-    openAppModal({
-        title: (
-            <AppTitle
-                title={m.asterProposals()}
-                icon={<GitBranchIcon size={IconSize.MEDIUM} />}
-            />
-        ),
-        size: MODAL_SIZE,
-        children: <ProposalList designId={designId} canManage={canManage} />
-    });
-}
-
-export function openVersions(designId: string, canManage: boolean): void {
-    openAppModal({
-        title: (
-            <AppTitle
-                title={m.asterVersions()}
-                icon={<ClockCounterClockwiseIcon size={IconSize.MEDIUM} />}
-            />
-        ),
-        size: MODAL_SIZE,
-        children: <VersionList designId={designId} canManage={canManage} />
     });
 }

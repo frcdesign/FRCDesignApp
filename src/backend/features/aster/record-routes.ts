@@ -42,7 +42,7 @@ export const designRecord: z.ZodType<DesignRecord> = z.object({
 
 async function requireManagedRobot(c: AppContext): Promise<DesignRow> {
     const design = await requireManagedDesign(c);
-    requireRobot(design, "Only a robot has a season, not a proposal.");
+    requireRobot(design, "Only a robot has a season, not a workspace.");
     return design;
 }
 

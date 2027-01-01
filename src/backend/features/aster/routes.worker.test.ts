@@ -697,6 +697,7 @@ describe("versions", () => {
             [2, undefined],
             [1, "Week 1"]
         ]);
+        expect((await versionsOf(id))[0].note).toBe("Restored version 1.");
         const now: DesignOut = await (
             await as("member").request(`/api/designs/${id}`, {}, env)
         ).json();
@@ -1863,7 +1864,13 @@ describe("proposals", () => {
         return (await ask(path, jsonRequest("POST", publish))).status;
     };
     const see = async <T = DesignOut>(path: string, userId = "member") =>
-        (await as(userId).request(`/api/designs/${path}`, {}, env)).json<T>();
+        (
+            await as(userId).request(
+                `/api/designs/${path}`.replace(/\/$/, ""),
+                {},
+                env
+            )
+        ).json<T>();
     const merge = async (userId: string, id: string) =>
         (await post(userId, `/designs/${id}/proposal/merge`, {})).status;
     const decide = async (id: string, status: string) =>
@@ -1932,6 +1939,110 @@ describe("proposals", () => {
         );
     });
 
+    it("are the only way to change a robot its team protects, but for a person restoring one", async () => {
+        const robot = await create();
+        const protect = (userId: string, protectsRobots: boolean) =>
+            post(userId, `/teams/${TEAM}/settings`, { protectsRobots });
+        expect((await protect("maker", true)).status).toBe(403);
+        expect((await protect("admin", true)).status).toBe(200);
+        // There's nothing to propose a change to yet
+        await publish(robot.uploadKey, "one");
+        expect((await see(robot.id)).isProtected).toBe(true);
+        await connect("maker");
+        const refused = await tryPublish(robot.uploadKey, "two", {});
+        expect(refused.response.status).toBe(403);
+        expect(await model(robot.id, "two", { base: 1 })).toBe(403);
+
+        const id = await propose(robot.id);
+        expect((await see(id)).isProtected).toBeUndefined();
+        expect(await model(id, "climber", { base: 1 })).toBe(200);
+        expect(await merge("maker", id)).toBe(200);
+        expect((await see(robot.id)).version).toBe(2);
+
+        const restore = jsonRequest("POST", { from: 1 });
+        const versions = `agent/robots/${robot.id}/versions`;
+        expect((await ask(versions, restore)).status).toBe(403);
+        const named = jsonRequest("POST", { name: "Week 1" });
+        expect((await ask(versions, named)).status).toBe(200);
+        expect(
+            (await post("maker", `/designs/${robot.id}/versions`, { from: 1 }))
+                .status
+        ).toBe(200);
+
+        const { robots } = await (
+            await ask("agent/robots")
+        ).json<AgentRobotsOut>();
+        expect(robots[0].isProtected).toBe(true);
+        const comments = async (path: string) =>
+            (
+                await ask(`agent/robots/${path}/comments`)
+            ).json<DesignCommentsOut>();
+        expect((await comments(robot.id)).isProtected).toBe(true);
+        expect((await comments(id)).isProtected).toBeUndefined();
+        const app = createTestApp({ userId: "maker", userName: "Sam Lee" });
+        await app.request(`/api/designs/${robot.id}/comments`, {}, env);
+        const authors = ({ versions }: DesignVersionsOut) =>
+            new Set(versions.map(({ author }) => author));
+        expect(authors(await see(`${robot.id}/versions`))).toEqual(
+            new Set(["Sam Lee"])
+        );
+        expect(authors(await (await ask(versions)).json())).toEqual(
+            new Set([undefined])
+        );
+
+        await protect("admin", false);
+        expect(await model(robot.id, "two")).toBe(200);
+    });
+
+    it("are made by anyone on the team, and listed beside their robot", async () => {
+        const { id: robot, uploadKey } = await setUp();
+        const make = async (userId: string) =>
+            post(userId, `/designs/${robot}/proposals`, { name: "Intake" });
+        expect((await make("outsider")).status).toBe(404);
+        const { id } = await (await make("member")).json<NewProposalOut>();
+        const list = async () =>
+            (await see<DesignsOut>("")).mine.map(({ id, workspace }) => [
+                id,
+                workspace?.isBehind
+            ]);
+        expect(await list()).toEqual([
+            [robot, undefined],
+            [id, false]
+        ]);
+
+        // Nobody has changed it, so main's newest goes in as it is
+        await publish(uploadKey, "two");
+        expect(await list()).toEqual([
+            [robot, undefined],
+            [id, true]
+        ]);
+        const update = async () =>
+            (await post("member", `/designs/${id}/proposal/update`, {})).status;
+        expect(await update()).toBe(204);
+        expect((await see(id)).documents).toEqual((await see(robot)).documents);
+        expect((await see(id)).proposal).toMatchObject({
+            isModeled: false,
+            isBehind: false,
+            base: 2
+        });
+        expect(await merge("maker", id)).toBe(409);
+        // Files pulled before that would undo it
+        expect(await model(id, "intake on one", { base: 1 })).toBe(409);
+
+        const note = "Lowered the rollers";
+        expect(await model(id, "intake on two", { base: 2, note })).toBe(200);
+        await publish(uploadKey, "three");
+        expect(await update()).toBe(409);
+        await model(id, "intake on three", { onto: 3, note: "Wider" });
+        expect(await merge("maker", id)).toBe(200);
+        const { versions } = await see<DesignVersionsOut>(`${robot}/versions`);
+        expect(versions[0]).toMatchObject({
+            name: "Intake",
+            note: `${note}\nWider`
+        });
+        expect(await list()).toEqual([[robot, undefined]]);
+    });
+
     it("never undo what the robot has changed since", async () => {
         const { id: robot, uploadKey } = await setUp();
         const id = await propose(robot);
@@ -1955,7 +2066,7 @@ describe("proposals", () => {
         }
     });
 
-    it("are their team's alone, and in no list of robots", async () => {
+    it("are their team's alone, even where the robot is public", async () => {
         const { id: robot } = await setUp();
         await settings("maker", robot, { isPublic: true });
         const id = await propose(robot);
@@ -1972,20 +2083,18 @@ describe("proposals", () => {
         for (const body of [{ isPublic: true }, { link: "new" }]) {
             expect((await settings("maker", id, body)).status).toBe(400);
         }
-        const lists: DesignsOut = await (
-            await as("member").request("/api/designs", {}, env)
-        ).json();
-        expect(lists.mine.map((each) => each.id)).toEqual([robot]);
+        const { shared } = await see<DesignsOut>("", "outsider");
+        expect(shared.map((each) => each.id)).toEqual([robot]);
         const agents = await ask("agent/robots");
         const { robots } = await agents.json<AgentRobotsOut>();
         expect(robots).toMatchObject([{ id: robot, proposals: [{ id }] }]);
-        expect(await decide(id, "closed")).toBe(200);
+        expect(await decide(id, "closed")).toBe(204);
         const later = await ask("agent/robots");
         expect(
             (await later.json<AgentRobotsOut>()).robots[0].proposals
         ).toEqual([]);
         expect(await model(id, "climber")).toBe(409);
-        expect(await decide(id, "open")).toBe(200);
+        expect(await decide(id, "open")).toBe(204);
         expect(await model(id, "climber")).toBe(200);
     });
 
@@ -2130,8 +2239,13 @@ describe("proposals", () => {
             ).status;
         // Past the time that an unfinished publish's files are kept for
         vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
-        expect(await remove("member", dropped)).toBe(403);
-        expect(await remove("maker", dropped)).toBe(204);
+        // Its own, which the robot's creator made none of
+        const made = await post("maker", `/designs/${robot}/proposals`, {
+            name: "Mine"
+        });
+        const { id: others } = await made.json<NewProposalOut>();
+        expect(await remove("member", others)).toBe(403);
+        expect(await remove("member", dropped)).toBe(204);
         const files = await listFiles(env.BLOB, robot);
         expect(files.has(droppedScene)).toBe(false);
         expect(files.has(keptScene)).toBe(true);
@@ -2675,7 +2789,13 @@ describe("what's read in Aster", () => {
             "someone's name": () =>
                 db
                     .insert(designCommenters)
-                    .values({ userId: "maker", name: "Ada" })
+                    .values({ userId: "maker", name: "Ada" }),
+            workspace: () =>
+                post("member", `${path}/proposals`, { name: "Intake" }),
+            "name of who made it": () =>
+                db
+                    .insert(designCommenters)
+                    .values({ userId: "member", name: "Sam" })
         };
         const stranger = await versionFor("stranger");
         for (const [name, change] of Object.entries(changes)) {

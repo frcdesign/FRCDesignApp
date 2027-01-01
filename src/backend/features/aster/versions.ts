@@ -8,12 +8,13 @@ import { type ApiError, handledError } from "../../lib/api-error";
 import {
     type ComparedVersion,
     MAX_DESIGN_VERSIONS,
+    MAX_VERSION_NOTE_LENGTH,
     type DesignManifest,
     type DesignSource,
     type DesignVersion,
     type DesignVersionOut
 } from "./contract";
-import { designs, designVersions } from "./schema";
+import { designCommenters, designs, designVersions } from "./schema";
 
 /** Null before a robot's first, read as it's written. */
 export function newestNumber(designId: string): SQL<number | null> {
@@ -22,18 +23,29 @@ export function newestNumber(designId: string): SQL<number | null> {
 
 export type VersionRow = typeof designVersions.$inferSelect;
 
-/** The newest first. */
+/** The newest first. Whose each is goes only to people, not to their agents. */
 export async function listVersions(
     db: Db,
-    designId: string
+    designId: string,
+    reader: Author
 ): Promise<DesignVersion[]> {
     const { number, name, note, createdAt, by, comments } = designVersions;
     const rows = await db
-        .select({ number, name, note, createdAt, by, comments })
+        .select({
+            version: { number, name, note, createdAt, by, comments },
+            author: designCommenters.name
+        })
         .from(designVersions)
+        .leftJoin(
+            designCommenters,
+            eq(designCommenters.userId, designVersions.createdBy)
+        )
         .where(eq(designVersions.designId, designId))
         .orderBy(desc(number));
-    return rows.map(toVersion);
+    return rows.map(({ version, author }) => ({
+        ...toVersion(version),
+        author: reader === "team" ? (author ?? undefined) : undefined
+    }));
 }
 
 function toVersion({
@@ -172,11 +184,32 @@ export async function renamesSince(
     return rows.flatMap(({ renames }) => renames ?? []);
 }
 
-/** Makes the robot's newest version, and answers its number. */
+/** What was said of each version after one, in order. */
+export async function notesSince(
+    db: Db,
+    designId: string,
+    number: number
+): Promise<string | undefined> {
+    const rows = await db
+        .select({ note: designVersions.note })
+        .from(designVersions)
+        .where(
+            and(
+                eq(designVersions.designId, designId),
+                gt(designVersions.number, number)
+            )
+        )
+        .orderBy(designVersions.number);
+    const notes = rows.flatMap(({ note }) => note ?? []).join("\n");
+    return notes.slice(0, MAX_VERSION_NOTE_LENGTH) || undefined;
+}
+
+/** Makes the robot's newest version, and answers its number. With `after`, it's refused unless that's the newest. */
 export async function addVersion(
     db: Db,
     designId: string,
-    { userId, ...version }: NewVersion
+    { userId, ...version }: NewVersion,
+    after?: number
 ): Promise<number> {
     const kept = await db
         .select({ value: count() })
@@ -191,6 +224,9 @@ export async function addVersion(
     }
     const newest = await findVersion(db, designId);
     const number = (newest?.number ?? 0) + 1;
+    if (after !== undefined && number !== after + 1) {
+        throw staleError(number - 1);
+    }
     const createdAt = new Date();
     const [added] = await db.batch([
         // Nothing when someone else just made that number

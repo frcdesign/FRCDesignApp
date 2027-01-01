@@ -1,6 +1,7 @@
 import {
     ActionIcon,
     Badge,
+    Box,
     Button,
     Card,
     Group,
@@ -20,7 +21,8 @@ import { Link } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
 import {
     designPicturePath,
-    type DesignSummary
+    type DesignSummary,
+    type ListedWorkspace
 } from "@backend/features/aster/contract";
 import {
     PageError,
@@ -45,6 +47,7 @@ import { robotTeamLine, seasonLine } from "../record-values";
 import { CardPicture } from "./card-picture";
 import type { RobotTransfer } from "./new-robot-form";
 import { SignInNotice } from "./sign-in-notice";
+import { MainBadge, WorkspaceBadge } from "./workspace-badge";
 
 const PICTURE_HEIGHT = 200;
 
@@ -55,7 +58,7 @@ interface DesignListProps {
     onAsked?: () => void;
 }
 
-/** Your teams' robots, then the library's and the examples, then everyone's public ones. Signed out, only what comes with the app. */
+/** Your teams' robots, each followed by its workspaces, then the library's and the examples, then everyone's public ones. Signed out, only what comes with the app. */
 export function DesignList(props: DesignListProps): ReactNode {
     const { transfer, onAsked } = props;
     const needsSignIn = useNeedsIdentity();
@@ -197,6 +200,9 @@ interface DesignCardsProps {
 
 function DesignCards(props: DesignCardsProps): ReactNode {
     const { designs, isOwn = false } = props;
+    const branched = new Set(
+        designs.map(({ workspace }) => workspace?.robot.id)
+    );
     return (
         <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
             {designs.map((design) => (
@@ -204,6 +210,7 @@ function DesignCards(props: DesignCardsProps): ReactNode {
                     key={design.id}
                     design={design}
                     isPublicShown={isOwn && design.isPublic}
+                    isMainShown={branched.has(design.id)}
                 />
             ))}
         </SimpleGrid>
@@ -213,12 +220,16 @@ function DesignCards(props: DesignCardsProps): ReactNode {
 interface DesignCardProps {
     design: DesignSummary;
     isPublicShown: boolean;
+    /** Whether it's the one its workspaces beside it are merged into. */
+    isMainShown: boolean;
 }
 
 function DesignCard(props: DesignCardProps): ReactNode {
-    const { design, isPublicShown } = props;
-    const { id, name, team, record, published } = design;
-    const whose = robotTeamLine(team, record);
+    const { design, isPublicShown, isMainShown } = props;
+    const { id, name, team, record, workspace, published } = design;
+    const whose = workspace
+        ? workspaceLine(workspace)
+        : robotTeamLine(team, record);
     return (
         <Card
             c="inherit"
@@ -231,18 +242,28 @@ function DesignCard(props: DesignCardProps): ReactNode {
                 />
             )}
         >
-            <Card.Section>
+            <Card.Section pos="relative">
                 <CardPicture
                     src={published && designPicturePath(id, published.picture)}
                     height={PICTURE_HEIGHT}
                     icon={RobotIcon}
                 />
+                {(workspace || isMainShown) && (
+                    <Box pos="absolute" top={0} left={0} p="xs">
+                        {workspace ? <WorkspaceBadge /> : <MainBadge />}
+                    </Box>
+                )}
             </Card.Section>
             <Group justify="space-between" wrap="nowrap" mt="md">
                 <Text fw={FontWeight.SEMI_BOLD} size="md" truncate>
                     {name}
                 </Text>
                 <Group gap="xs" wrap="nowrap">
+                    {workspace?.isBehind && (
+                        <Badge color={StatusColor.WARNING}>
+                            {m.asterWorkspaceBehind()}
+                        </Badge>
+                    )}
                     {published?.isImported && (
                         <Badge color="yellow">{m.asterCleanup()}</Badge>
                     )}
@@ -259,6 +280,13 @@ function DesignCard(props: DesignCardProps): ReactNode {
             </Text>
         </Card>
     );
+}
+
+/** Which robot it's from, and whose it is. */
+function workspaceLine({ robot, author }: ListedWorkspace): string {
+    return [m.asterWorkspaceFrom({ robot: robot.name }), author]
+        .filter(Boolean)
+        .join(" · ");
 }
 
 function factsOf(published: NonNullable<DesignSummary["published"]>): string {

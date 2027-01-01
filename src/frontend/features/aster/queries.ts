@@ -37,6 +37,8 @@ import {
     type NewDesignComment,
     type DesignCommentsOut,
     type DesignDocument,
+    type NewProposalIn,
+    type NewProposalOut,
     type ProposalStatusIn,
     type DesignOut,
     type DesignProposalsOut,
@@ -945,7 +947,7 @@ export function useDeleteVersionMutation(designId: string) {
     });
 }
 
-/** A robot's proposals, for its team alone. */
+/** A robot's workspaces, for its team alone. */
 export function useProposalsQuery(designId: string, isEnabled = true) {
     return useQuery({
         queryKey: [DESIGNS_KEY, designId, "proposals"],
@@ -958,7 +960,34 @@ export function useProposalsQuery(designId: string, isEnabled = true) {
     });
 }
 
-/** Makes a proposal its robot's newest version. */
+/** Copies a robot as it is now into a workspace of its own. */
+export function useCreateWorkspaceMutation(robotId: string) {
+    const readAgain = useReadAgain();
+    return useMutation({
+        mutationFn: (body: NewProposalIn) =>
+            apiPost<NewProposalOut>(`${toDesignPath(robotId)}/proposals`, {
+                body
+            }),
+        onError: (error) =>
+            showReportableErrorToast(m.asterWorkspaceCreateFailed(), error),
+        // Not waited for, as the workspace opens on success
+        onSettled: () => void readAgain()
+    });
+}
+
+/** Brings main's newest into a workspace nobody has changed. */
+export function useUpdateProposalMutation(proposalId: string) {
+    const readAgain = useReadAgain();
+    return useMutation({
+        mutationFn: () =>
+            apiPost(`${toDesignPath(proposalId)}/proposal/update`),
+        onError: (error) =>
+            showReportableErrorToast(m.asterWorkspaceUpdateFailed(), error),
+        onSettled: readAgain
+    });
+}
+
+/** Makes a workspace its robot's newest version. */
 export function useMergeProposalMutation(proposalId: string) {
     const readAgain = useReadAgain();
     return useMutation({
@@ -967,7 +996,7 @@ export function useMergeProposalMutation(proposalId: string) {
                 `${toDesignPath(proposalId)}/proposal/merge`
             ),
         onError: (error) =>
-            showReportableErrorToast(m.asterProposalMergeFailed(), error),
+            showReportableErrorToast(m.asterWorkspaceMergeFailed(), error),
         // Not waited for, as the robot opens on success
         onSettled: () => void readAgain()
     });
@@ -977,10 +1006,9 @@ export function useProposalStatusMutation(proposalId: string) {
     const readAgain = useReadAgain();
     return useMutation({
         mutationFn: (status: ProposalStatusIn["status"]) =>
-            apiPost<DesignProposalsOut>(
-                `${toDesignPath(proposalId)}/proposal/status`,
-                { body: { status } satisfies ProposalStatusIn }
-            ),
+            apiPost(`${toDesignPath(proposalId)}/proposal/status`, {
+                body: { status } satisfies ProposalStatusIn
+            }),
         onError: (error) =>
             showReportableErrorToast(m.asterSaveFailed(), error),
         onSettled: readAgain
@@ -992,7 +1020,7 @@ export function useDeleteProposalMutation(proposalId: string) {
     return useMutation({
         mutationFn: () => apiDelete(toDesignPath(proposalId)),
         onError: (error) =>
-            showReportableErrorToast(m.asterProposalDeleteFailed(), error),
+            showReportableErrorToast(m.asterWorkspaceDeleteFailed(), error),
         onSettled: readAgain
     });
 }

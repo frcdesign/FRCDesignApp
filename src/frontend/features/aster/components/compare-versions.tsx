@@ -19,6 +19,8 @@ import {
 import {
     ArrowCounterClockwiseIcon,
     ArrowRightIcon,
+    CaretLeftIcon,
+    CaretRightIcon,
     CornersOutIcon
 } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
@@ -136,6 +138,11 @@ function Comparison(props: ComparisonProps): ReactNode {
     const note = comparedQuery.data?.to.note;
     const at = versions.findIndex(({ number }) => number === newer);
     const isOneStep = versions.at(at + 1)?.number === older;
+    /** Goes to what one version changed. */
+    const step = (to: number) => {
+        setNewer(versions[to].number);
+        setOlder(versions[to + 1].number);
+    };
     return (
         <Changes
             designId={designId}
@@ -158,6 +165,28 @@ function Comparison(props: ComparisonProps): ReactNode {
                 data={options}
                 allowDeselect={false}
             />
+            {isOneStep && versions.length > 2 && (
+                <Group gap="xs" grow>
+                    <Button
+                        size="compact-sm"
+                        variant="default"
+                        leftSection={<CaretLeftIcon />}
+                        disabled={at + 2 >= versions.length}
+                        onClick={() => step(at + 1)}
+                    >
+                        {m.asterCompareOlder()}
+                    </Button>
+                    <Button
+                        size="compact-sm"
+                        variant="default"
+                        rightSection={<CaretRightIcon />}
+                        disabled={at === 0}
+                        onClick={() => step(at - 1)}
+                    >
+                        {m.asterCompareNewer()}
+                    </Button>
+                </Group>
+            )}
             {note && <Note text={note} />}
             {isOneStep && (
                 <AnsweredComments
@@ -269,7 +298,7 @@ export function ProposalChanges(props: ProposalChangesProps): ReactNode {
         <Changes
             designId={designId}
             link={undefined}
-            title={m.asterProposalChangesTitle()}
+            title={m.asterWorkspaceChangesTitle()}
             comparedQuery={comparedQuery}
             onClose={onClose}
         >

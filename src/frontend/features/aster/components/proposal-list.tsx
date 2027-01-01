@@ -3,89 +3,46 @@ import { modals } from "@mantine/modals";
 import {
     ArrowsLeftRightIcon,
     CubeIcon,
-    GitBranchIcon,
     TrashIcon
 } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { DesignProposal } from "@backend/features/aster/contract";
-import { AppModalBody } from "../../../components/app-modal";
-import {
-    SectionError,
-    SectionLoading,
-    SectionNotice
-} from "../../../components/app-notice";
-import { CardTitle, ItemRow, ItemTable } from "../../../components/item-row";
-import { useAppModal } from "../../../components/open-app-modal";
+import { ItemRow, ItemTable } from "../../../components/item-row";
 import { formatTimeAgo } from "../../../lib/format-time";
-import { IconSize, StatusColor } from "../../../lib/style-constants";
+import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
-import { useDeleteProposalMutation, useProposalsQuery } from "../queries";
+import { useDeleteProposalMutation } from "../queries";
+import { HistoryEntry } from "./history-entry";
 import { ProposalBadges } from "./proposal-badges";
 
 interface ProposalListProps {
-    designId: string;
-    /** Whether the robot can be changed, and so its proposals deleted. */
-    canManage: boolean;
+    proposals: DesignProposal[];
 }
 
-/** A robot's proposals, those to decide on first. */
+/** Some of a robot's workspaces, in the order given. */
 export function ProposalList(props: ProposalListProps): ReactNode {
-    const { designId, canManage } = props;
-    const proposalsQuery = useProposalsQuery(designId);
-    if (proposalsQuery.isPending) {
-        return <SectionLoading title={m.asterProposalsLoading()} />;
-    }
-    if (proposalsQuery.isError) {
-        return (
-            <SectionError
-                title={m.asterProposalsFailed()}
-                error={proposalsQuery.error}
-            />
-        );
-    }
-    const { proposals } = proposalsQuery.data;
-    if (proposals.length === 0) {
-        return (
-            <SectionNotice
-                icon={<GitBranchIcon size={IconSize.SECTION} />}
-                title={m.asterNoProposals()}
-                description={m.asterNoProposalsDescription()}
-            />
-        );
-    }
-    const isOpen = ({ status }: DesignProposal) => status === "open";
     return (
-        <AppModalBody gap={0}>
-            <ItemTable>
-                {[
-                    ...proposals.filter(isOpen),
-                    ...proposals.filter((each) => !isOpen(each))
-                ].map((proposal) => (
-                    <ProposalRow
-                        key={proposal.id}
-                        proposal={proposal}
-                        canManage={canManage}
-                    />
-                ))}
-            </ItemTable>
-        </AppModalBody>
+        <ItemTable>
+            {props.proposals.map((proposal) => (
+                <ProposalRow key={proposal.id} proposal={proposal} />
+            ))}
+        </ItemTable>
     );
 }
 
-interface ProposalRowProps extends Pick<ProposalListProps, "canManage"> {
+interface ProposalRowProps {
     proposal: DesignProposal;
 }
 
 function ProposalRow(props: ProposalRowProps): ReactNode {
-    const { proposal, canManage } = props;
-    const { id, name, at, isModeled } = proposal;
+    const { proposal } = props;
+    const { id, name, description, at, author } = proposal;
+    const { isModeled, canDelete } = proposal;
     const remove = useDeleteProposalMutation(id);
     const navigate = useNavigate();
-    const modal = useAppModal();
     const open = (search: { changes?: true } = {}) => {
-        modal.close();
         void navigate({
             to: `${ASTER_URL}/$designId`,
             params: { designId: id },
@@ -94,10 +51,10 @@ function ProposalRow(props: ProposalRowProps): ReactNode {
     };
     const confirmDelete = () =>
         modals.openConfirmModal({
-            title: m.asterProposalDelete(),
+            title: m.asterWorkspaceDelete(),
             children: <Text>{m.asterDeleteConfirm({ name })}</Text>,
             labels: {
-                confirm: m.asterProposalDelete(),
+                confirm: m.asterWorkspaceDelete(),
                 cancel: m.asterCancel()
             },
             confirmProps: { color: StatusColor.ERROR },
@@ -107,14 +64,13 @@ function ProposalRow(props: ProposalRowProps): ReactNode {
         <ItemRow
             onClick={() => open()}
             left={
-                <CardTitle
+                <HistoryEntry
                     title={name}
-                    subtitle={
-                        <Text size="sm" c={StatusColor.DIMMED} truncate>
-                            {formatTimeAgo(Date.parse(at))}
-                        </Text>
-                    }
                     badge={<ProposalBadges proposal={proposal} />}
+                    about={[formatTimeAgo(Date.parse(at)), author]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    note={description || undefined}
                 />
             }
             menuItems={
@@ -123,23 +79,23 @@ function ProposalRow(props: ProposalRowProps): ReactNode {
                         leftSection={<CubeIcon />}
                         onClick={() => open()}
                     >
-                        {m.asterProposalView()}
+                        {m.asterWorkspaceView()}
                     </Menu.Item>
                     {isModeled && (
                         <Menu.Item
                             leftSection={<ArrowsLeftRightIcon />}
                             onClick={() => open({ changes: true })}
                         >
-                            {m.asterProposalChanges()}
+                            {m.asterWorkspaceChanges()}
                         </Menu.Item>
                     )}
-                    {canManage && (
+                    {canDelete && (
                         <Menu.Item
                             leftSection={<TrashIcon />}
                             color={StatusColor.ERROR}
                             onClick={confirmDelete}
                         >
-                            {m.asterProposalDelete()}
+                            {m.asterWorkspaceDelete()}
                         </Menu.Item>
                     )}
                 </>

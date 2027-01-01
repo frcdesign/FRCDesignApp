@@ -67,7 +67,7 @@ each for what it'll be: `Climber Winch`, not `Box 3`. Give one `connectors` wher
 4. **Show a picture after the first pass**, before you tidy anything, in each pose that matters. Ask the one question that decides the
    most, such as where the arm pivots.
 5. **Change one thing a round**, `check` it, and show it again. Say what it did to the reach, height and weight.
-6. **Try 2 or 3 layouts where they really differ**, each a copy or a [proposal](publishing.md#proposals) of its own. Compare what they
+6. **Try 2 or 3 layouts where they really differ**, each a copy or a [workspace](publishing.md#workspaces) of its own. Compare what they
    score, their weight, how many things move, and the hardest part to build.
 7. **Get these right before any plate or gearbox starts.** Each is cheap to fix now and means starting over later:
     - It reaches every place it picks up and scores, in a pose for each, and nothing blocks the game piece along its [sequence](assemblies.md#sequences).

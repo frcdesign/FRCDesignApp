@@ -47,6 +47,7 @@ import {
     designRoute
 } from "./guards";
 import { waitForAsked } from "./listening";
+import { isProtected } from "./proposals";
 import { readerCache } from "./reader-cache";
 import { noteRenames } from "./versions";
 
@@ -158,7 +159,10 @@ export function commentRoutes(
     const routes = getApp();
     const list = async (c: AppContext, design: Commented) =>
         c.json({
-            comments: await listComments(getDb(c.env.DB), design, by)
+            comments: await listComments(getDb(c.env.DB), design, by),
+            isProtected:
+                (by === "ai" && (await isProtected(getDb(c.env.DB), design))) ||
+                undefined
         } satisfies DesignCommentsOut);
 
     routes.get(

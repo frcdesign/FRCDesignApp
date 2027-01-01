@@ -17,6 +17,7 @@ import {
 import {
     answerOf,
     isAskedAfter,
+    PROPOSE_CHANGES,
     PUBLISH_CHANGES,
     taggedOf
 } from "../assembly/answering.ts";
@@ -70,7 +71,7 @@ export async function robotComments(
 ) {
     const path = `${robotPath(robot)}/comments`;
     const query = next === undefined ? "" : `?next=${next}`;
-    const { comments } = await ask<DesignCommentsOut>(
+    const { comments, isProtected } = await ask<DesignCommentsOut>(
         send,
         "GET",
         path + query
@@ -79,7 +80,9 @@ export async function robotComments(
     const answer = answerOf(comments, comments.filter(isShown));
     return {
         ...answer,
-        publishing: answer.howToAnswer && PUBLISH_CHANGES,
+        publishing:
+            answer.howToAnswer &&
+            (isProtected ? PROPOSE_CHANGES : PUBLISH_CHANGES),
         comments: await Promise.all(
             answer.comments.map(async (comment) => {
                 const { id, file, status, type, parts, drawnOn } = comment;

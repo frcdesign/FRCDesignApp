@@ -30,4 +30,4 @@ asterAgentRoutes.get(`${ROBOT}/files/:hash`, requireAgentMiddleware, serveJson);
 
 asterAgentRoutes.route("/", commentRoutes(ROBOT, requireAgentMiddleware, "ai"));
 
-asterAgentRoutes.route("/", versionRoutes(ROBOT, requireAgentMiddleware));
+asterAgentRoutes.route("/", versionRoutes(ROBOT, requireAgentMiddleware, "ai"));
