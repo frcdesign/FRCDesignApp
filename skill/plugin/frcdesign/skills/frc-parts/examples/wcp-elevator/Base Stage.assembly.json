@@ -17,12 +17,24 @@
                 [-4.858, -0.833],
                 [-4.797, -0.846],
                 [-4.74, -0.85],
-                [-2.196, -0.757],
+                [-2.424, -0.765],
+                [-2.348, -0.764],
+                [-2.272, -0.766],
+                [-2.197, -0.77],
+                [-2.122, -0.777],
+                [-2.047, -0.787],
+                [-1.972, -0.8],
                 [-1.137, -0.961],
                 [-0.997, -0.972],
                 [1.007, -0.972],
                 [1.137, -0.961],
-                [2.196, -0.757],
+                [1.972, -0.8],
+                [2.047, -0.787],
+                [2.122, -0.777],
+                [2.197, -0.77],
+                [2.272, -0.766],
+                [2.348, -0.764],
+                [2.424, -0.765],
                 [4.74, -0.85],
                 [4.797, -0.846],
                 [4.858, -0.833],
@@ -1649,13 +1661,13 @@
             "check": "plate-motor",
             "parts": ["Front Gearbox Plate", "Left Motor"],
             "why": "The second stage comes down over its top edge",
-            "state": "ba2047c0"
+            "state": "0020a4d4"
         },
         {
             "check": "plate-motor",
             "parts": ["Front Gearbox Plate", "Right Motor"],
             "why": "The second stage comes down over its top edge",
-            "state": "3cb00e72"
+            "state": "d05ac93a"
         },
         {
             "check": "tube-plug",
@@ -1679,7 +1691,7 @@
             "check": "wrong-way",
             "parts": ["Front Gearbox Plate"],
             "why": "The countersinks show which way it goes",
-            "state": "42da909e"
+            "state": "0d76212f"
         }
     ]
 }
