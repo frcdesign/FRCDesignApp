@@ -9,7 +9,6 @@ import {
 import { useIsDashboard } from "../../dashboard/dashboard-nav";
 import { ASTER_URL, useIsAster } from "../../aster/navigation";
 import { showAsterPopupAgain } from "../../aster/aster-popup-again";
-import { useCadHost } from "../../../lib/cad-host";
 import { StatusColor } from "../../../lib/style-constants";
 import { ReactNode, useState } from "react";
 import {
@@ -53,7 +52,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { showSplashScreenAgain } from "../../../components/splash-screen-again";
 import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { ElementType } from "@backend/lib/onshape/element-type";
-import { SETUP_URL } from "../../../lib/url";
 import { useAppModal } from "../../../components/open-app-modal";
 import { m } from "../../../paraglide/messages";
 import {
@@ -101,7 +99,6 @@ export function SettingsMenuContent(): ReactNode {
 function UserSettings(): ReactNode {
     const libraryId = useLibraryId();
     const isConnected = useIsConnectedToOnshape();
-    const cadHost = useCadHost();
     const isDashboard = useIsDashboard();
     const isAster = useIsAster();
 
@@ -135,16 +132,6 @@ function UserSettings(): ReactNode {
                     <OpenUrlButton
                         text={m.settingsOpenAster()}
                         url={ASTER_URL}
-                    />
-                </InputRow>
-            )}
-            {/* Only worth offering to somebody who is not already running the
-                app, which inside a CAD program's panel they are. */}
-            {!isConnected && !cadHost && (
-                <InputRow label={m.settingsGetApp()}>
-                    <OpenUrlButton
-                        text={m.settingsInstructions()}
-                        url={SETUP_URL}
                     />
                 </InputRow>
             )}

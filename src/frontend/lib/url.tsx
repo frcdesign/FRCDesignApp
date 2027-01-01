@@ -37,9 +37,6 @@ export function toOnshapeOrigin(server: string | undefined): string {
     return isOnshape ? url.origin : DEFAULT_ONSHAPE_ORIGIN;
 }
 
-/** Opened in a new window so the insert menu stays. */
-export const SETUP_URL = "/setup";
-
 /** Onshape fills in whatever the configuration leaves out. */
 export function makeUrl(
     origin: string,
