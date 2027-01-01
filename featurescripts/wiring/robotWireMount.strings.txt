@@ -1,0 +1,29 @@
+Generated from robotWireMount.fs by `fs gen` -- DO NOT EDIT
+
+Robot wire mount
+================
+Mark points where wires are tied down to a part.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Type: Zip tie
+    Sketch points to place mounts
+    Part
+    [Wire direction]
+        Flip primary axis
+        Reorient secondary axis
+        Angle reference
+        Angle
+        Opposite direction
+
+Messages
+    error:   Select sketch points to place mounts.
+    error:   Select a part to mount wires on.
+
+Messages from core/coreUtils.fs
+    error:   Expected a sketch vertex or mate connector.
+
+Messages from core/mounting.fs
+    error:   The angle reference is on the axis, so it doesn't give an angle.
+    error:   The angle reference must be parallel to the location's plane.
+    error:   The angle reference must be a point, circle, or line.
