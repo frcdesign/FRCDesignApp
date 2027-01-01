@@ -4,6 +4,7 @@
   "units": "in",
   "kind": "robot",
   "startingPose": "Starting",
+  "shownPose": "Ground Intake",
   "poses": {
     "Starting": {
       "Arm/Outer Stage": 46.7,

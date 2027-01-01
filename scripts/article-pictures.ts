@@ -23,13 +23,15 @@ import {
     pointFrom,
     type Vec3
 } from "../skill/src/assembly/frames.ts";
-import { ARTICLES, LESSON_IDS } from "../skill/src/assembly/articles.ts";
+import {
+    type ArticlePicture,
+    ARTICLES
+} from "../skill/src/assembly/articles.ts";
 import {
     type PackedMesh,
     unpackMeshes
 } from "../skill/src/assembly/mesh-pack.ts";
 import {
-    type PicturedExample,
     picturedIn,
     pictureKey,
     heldIn
@@ -68,10 +70,10 @@ function readScene(hash: string): AssemblyScene {
     ) as AssemblyScene;
 }
 
-/** An example in its real colors, without what the page picks out. */
+/** An example in its real colors, without what the page picks out, and with nothing cut off. */
 function draw(
     scene: AssemblyScene,
-    example: PicturedExample,
+    example: ArticlePicture,
     width = WIDTH,
     height = HEIGHT
 ): Uint8Array {
@@ -84,14 +86,9 @@ function draw(
         packs.set(hash, meshes);
         return meshes;
     };
-    const {
-        shown,
-        around: fitted,
-        from
-    } = focusOnExample(
+    const { shown, from } = focusOnExample(
         scene,
         {
-            isOnRobot: !LESSON_IDS.includes(model.robot),
             parts: model.parts,
             pose: model.pose,
             around: example.around,
@@ -102,7 +99,6 @@ function draw(
         (name) => name
     );
     const whole = emptyMesh();
-    const fit = emptyMesh();
     const clear: Highlights = { primitives: [], lines: [], occluded: true };
     for (const part of scene.parts) {
         const at = part.placed[shown.pose];
@@ -124,12 +120,11 @@ function draw(
             continue;
         }
         addTo(whole, placed);
-        if (fitted.has(part.id)) addTo(fit, placed);
     }
     const drawn = clear.primitives.length
         ? { ...whole, highlights: clear }
         : whole;
-    return png(render(drawn, from ?? "iso", width, height, 2, 0, fit));
+    return png(render(drawn, from ?? "iso", width, height, 2));
 }
 
 function emptyMesh(): PartMesh & { decals: MeshDecal[] } {

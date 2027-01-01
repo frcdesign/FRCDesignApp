@@ -1,7 +1,13 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Choosing a material",
     "intro": "Most of a robot is aluminum, polycarbonate and printed plastic. Which one suits a part depends on whether the part has to be stiff, survive hits or be light, and one part can rarely be all three.",
+    "picture": {
+        "model": {
+            "robot": "citrus-2023",
+            "file": "Wrist.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "needs",

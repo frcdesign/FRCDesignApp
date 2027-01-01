@@ -40,11 +40,12 @@ import type {
 } from "../../../../../skill/src/assembly/report.ts";
 import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
-import type {
-    AssemblyDocument,
-    AssemblyScene,
-    PartCategory,
-    SceneAssembly
+import {
+    firstPoseOf,
+    type AssemblyDocument,
+    type AssemblyScene,
+    type PartCategory,
+    type SceneAssembly
 } from "../../../../../skill/src/assembly/scene.ts";
 import { useIsNarrow, useIsPhone, useIsTouchscreen } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
@@ -195,7 +196,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const dockRef = useRef<HTMLDivElement>(null);
     const layoutRef = useRef<LayoutHandle>(null);
     const playBarRef = useRef<PlayBarHandle>(null);
-    const firstPose = scene.startingPose ?? scene.poses[0];
+    const firstPose = firstPoseOf(scene);
     const [chosenPose, setChosenPose] = useState(posed ?? firstPose);
     const [draggedTo, setDraggedTo] = useState<Moved>();
     const [selected, setSelected] = useState<ReadonlySet<string>>(
