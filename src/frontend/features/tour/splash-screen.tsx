@@ -115,7 +115,7 @@ function RegisteredMark(): ReactNode {
     return <sup>&reg;</sup>;
 }
 
-/** A message's ® raised, as FIRST's names carry it. */
+/** A message's ® raised. */
 function withRegisteredMarks(text: string): ReactNode[] {
     const nodes: ReactNode[] = [];
     let start = 0;
@@ -134,7 +134,7 @@ interface CardTextProps {
     icon: Icon;
     /** A Mantine shade, which the icon takes unless it has its own colors. */
     shade?: string;
-    name: string;
+    name: ReactNode;
     isNew?: boolean;
     description: ReactNode;
 }
@@ -195,7 +195,8 @@ function TrademarkDisclaimer(): ReactNode {
                 www.firstinspires.org
             </AppLink>
             ) which is not overseeing, involved with, or responsible for this
-            activity, product, or service. {m.splashScreenSolidworksTrademark()}
+            activity, product, or service.{" "}
+            {withRegisteredMarks(m.splashScreenSolidworksTrademark())}
         </Text>
     );
 }
@@ -267,7 +268,12 @@ export function SplashScreen(): ReactNode {
                     ))}
                     <PageCard
                         icon={SolidworksLogo}
-                        name={m.cadSolidworks()}
+                        name={
+                            <>
+                                {m.cadSolidworks()}
+                                <RegisteredMark />
+                            </>
+                        }
                         isNew
                         description={m.splashScreenSolidworksDescription()}
                         onClick={() => openUrlInNewTab(SOLIDWORKS_SETUP_URL)}
