@@ -1,7 +1,15 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "Driving an arm",
     "intro": "An arm is a long lever, so a small force at the end becomes a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without parts bending, twisting or slipping.",
+    "picture": {
+        "model": {
+            "robot": "2910-2025",
+            "file": "2910 2025.assembly.json",
+            "parts": ["Pivot", "Arm/Outer Stage"],
+            "pose": "Ground Intake"
+        }
+    },
     "sections": [
         {
             "id": "ways",

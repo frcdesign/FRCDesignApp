@@ -1,7 +1,13 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Pivot hubs",
     "intro": "A pivot needs a shaft that's stiff enough, a way to hold the shaft to the frame, and a way to put the arm on. A plain pipe is the lightest for the same stiffness. MAXSpline and HXL cost a little of that, and in return you can buy the hubs and blocks that fit them.",
+    "picture": {
+        "model": {
+            "robot": "chill-out-2025",
+            "file": "Elevator Carriage.assembly.json"
+        }
+    },
     "sections": [
         {
             "id": "choosing",
