@@ -15,6 +15,7 @@ import(path : "electronics/revElectronics.fs", version : "");
 import(path : "electronics/sensorElectronics.fs", version : "");
 import(path : "electronics/signalElectronics.fs", version : "");
 import(path : "electronics/swyftElectronics.fs", version : "");
+import(path : "electronics/thriftyElectronics.fs", version : "");
 import(path : "elevatorBlocks/blockShapes.fs", version : "");
 // Also exports the enum used as a parameter type
 export import(path : "electronics/electronicTables.gen.fs", version : "");
@@ -91,6 +92,10 @@ const BUILDERS = {
         "buildPowerDistributionHub" : buildPowerDistributionHub,
         "buildMiniPowerModule" : buildMiniPowerModule,
         "buildSparkMax" : buildSparkMax,
+        "buildSparkFlex" : buildSparkFlex,
+        "buildServoHub" : buildServoHub,
+        "buildCandi" : buildCandi,
+        "buildThriftyNova" : buildThriftyNova,
         "buildVortexSoloAdapter" : buildVortexSoloAdapter,
         "buildTalonFxs" : buildTalonFxs,
         "buildBattery" : buildBattery,
