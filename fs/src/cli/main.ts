@@ -1563,7 +1563,7 @@ async function releasePartSet(workspace: Workspace, partSet: PartSet, document: 
         steps.push(`Delete the tabs it no longer uses, or rename them ${DEPRECATED}... where a frontend's version holds them`);
     }
     if (plan.definitions.some(([path]) => cutsTabs(path, partSet, document.documentId))) {
-        steps.splice(2, 0, `Rename its tabs in the ${plan.label} ${DEPRECATED}..., and leave them as they are: the steps below make new ones`);
+        steps.splice(1, 0, `Rename its tabs in the ${plan.label} ${DEPRECATED}..., and leave them as they are: the steps below make new ones`);
     }
     if (args.hard) steps.push(`Create version ${plan.versionName} in the ${plan.label}`);
     steps.push(`Write its release record${args.hard ? "s" : ""} to ${RECORDS_FOLDER}/`);

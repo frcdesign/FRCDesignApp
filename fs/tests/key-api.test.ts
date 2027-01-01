@@ -2,8 +2,8 @@
 
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ApiError, KeyApi } from "../src/onshape-api/api.ts";
-import { downloadFile } from "../src/onshape-api/endpoints.ts";
-import { ElementPath } from "../src/onshape-api/paths.ts";
+import { downloadFile, renameElement } from "../src/onshape-api/endpoints.ts";
+import { ElementPath, InstancePath } from "../src/onshape-api/paths.ts";
 
 const DOCUMENT = "/documents/d/00dd11dabe44da2db458f898/w/6c20cd994b174cc99668701f/elements";
 const OTHER = "/documents/d/111111111111111111111111/w/6c20cd994b174cc99668701f/elements";
@@ -56,6 +56,18 @@ it("private documents fall back to credentials once", async () => {
         [OTHER, true],
         [DOCUMENT, false]
     ]);
+});
+
+it("a tab is renamed by what its metadata says with credentials", async () => {
+    const answer = fetch;
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+        await answer(url, init);
+        const editable = "Authorization" in (init.headers as Record<string, string>);
+        return respond(200, JSON.stringify({ properties: [{ name: "Name", propertyId: "p1", editable }] }));
+    });
+    const path = ElementPath.fromInstance(new InstancePath("00dd11dabe44da2db458f898", "6c20cd994b174cc99668701f"), "1".repeat(24));
+    await renameElement(new KeyApi("access", "secret"), path, "New name");
+    expect(sent.map(([, signed]) => signed)).toEqual([true, true]);
 });
 
 it("other errors aren't retried", async () => {

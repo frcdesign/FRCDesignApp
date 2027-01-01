@@ -167,9 +167,9 @@ export function getFeatureSpecs(api: Api, featureStudioPath: ElementPath): Promi
 
 // Metadata
 
-/** Fetches an element's (tab's) metadata: its properties, like its name. Anonymous for public documents. */
+/** Fetches an element's (tab's) metadata: its properties, like its name. Signed, as none is `editable` to an anonymous request. */
 export function getElementMetadata(api: Api, elementPath: ElementPath): Promise<any> {
-    return api.get(apiPath("metadata", elementPath, "element"), { anonymous: true });
+    return api.get(apiPath("metadata", elementPath, "element"));
 }
 
 /** Updates an element's metadata properties, each a map of `propertyId` and `value`. */

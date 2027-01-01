@@ -1222,6 +1222,10 @@ describe("part sets", () => {
         const old = recorded().elements.screw;
         const [oldStudio, { code }] = [...onshape.studios(PART_FRONTEND, "lw")][0]!;
         raise();
+        const refused = vi.spyOn(onshape, "rename").mockRejectedValueOnce(new Error("no editable Name property"));
+        await expect(run(onshape, "release", "parts", "--minor", "-y")).rejects.toThrow("no editable Name");
+        expect(versionNames("back")).toEqual(["Parts - v0.1.0"]);
+        refused.mockRestore();
         capsys.readouterr();
 
         expect(await run(onshape, "release", "parts", "--minor", "-y")).toBe(0);
