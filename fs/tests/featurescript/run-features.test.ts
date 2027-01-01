@@ -507,3 +507,49 @@ it("embeds the manipulators' code in the page as it runs here", async () => {
     const { of } = every();
     for (const manipulator of Object.values(of)) expect(page.drawManipulator(manipulator, FRONT)).toEqual(drawManipulator(manipulator, FRONT));
 });
+
+const TUBE_PLUG = "released/tubePlug/robotTubePlug.fs";
+
+function namesOf({ model }: FeatureRun): string[] {
+    return model.parts().map((body) => String(body.properties.get("NAME") ?? "Part"));
+}
+
+/** Each part's volume, in cubic inches: the plug, the tube and the plate it ends at. */
+function volumes({ model }: FeatureRun): number[] {
+    return model.parts().map((body) => model.solids.volume(body.shape!.solid!).volume / INCH ** 3);
+}
+
+it("runs Robot tube plug on a tube's end: the plug that fits, flush inside it, and holes for its screws", () => {
+    const made = run(TUBE_PLUG, "tubeEnd");
+    expect(namesOf(made)).toEqual(["Tube Plug (2 x 1 in, 1/16 in Wall)", "Part", "Part"]);
+    const [lo, hi] = made.model.solids.bounds([made.model.parts()[0]!.shape!.solid!]);
+    [0.9325, 0, 0.4325].forEach((at, i) => expect(hi[i]! / INCH).toBeCloseTo(at, 4));
+    [-0.9325, -0.75, -0.4325].forEach((at, i) => expect(lo[i]! / INCH).toBeCloseTo(at, 4));
+    const hole = Math.PI * 0.1005 ** 2;
+    const [, tube, plate] = volumes(made);
+    // Three through each wide side and one through each narrow one
+    expect(tube).toBeCloseTo((2 - 1.875 * 0.875) * 6 - 8 * hole * 0.0625, 3);
+    expect(plate).toBeCloseTo(4 * 2 * 0.25 - 3 * hole * 0.25, 3);
+
+    const narrow = volumes(run(TUBE_PLUG, "tubeEnd", { sides: "NARROW", endHoles: "ALL" }));
+    expect(narrow[1]! - tube!).toBeCloseTo(6 * hole * 0.0625, 4);
+    expect(plate! - narrow[2]!).toBeCloseTo(4 * hole * 0.25, 4);
+}, 60_000);
+
+function plugged(sceneName: string, choices: Record<string, string> = {}): FeatureRun {
+    const scene = evaluator.module(resolve("fs/tests/featurescript/scenes/tubeEnd.fs"));
+    return runFeature(config.project(nodeFiles), evaluator, `${config.codeDir}/${TUBE_PLUG}`, { scene, sceneName, choices: new Map(Object.entries(choices)) });
+}
+
+it("finds the plug for MAXTube's hollow sections, in both ends of each tube picked", () => {
+    const plugs = namesOf(plugged("sold")).filter((name) => name.startsWith("Tube Plug"));
+    const sizes = ["1 x 1 in, MAXTube Classic", "2 x 1 in, MAXTube Classic Light", "2 x 1 in, MAXTube Classic", "2 x 1 in, VersaTube 0.08 in"];
+    expect(plugs).toEqual(sizes.flatMap((size) => [0, 1].map(() => `Tube Plug with Sleeve (${size})`)));
+    expect(() => plugged("sold", { vendor: "WCP" })).toThrow("These do: REV Robotics, SWYFT Robotics, The Thrifty Bot.");
+}, 60_000);
+
+it("finds a tube's plug from one piece of an end that's cut through its holes", () => {
+    const made = plugged("cutThroughHoles");
+    expect(namesOf(made)).toContain("Tube Plug (2 x 1 in, 1/8 in Wall)");
+    expect(made.model.parts()).toHaveLength(2);
+}, 60_000);

@@ -62,6 +62,7 @@ import { hang } from "./hang.ts";
 import { gearing, gearingIn } from "./gearing.ts";
 import { holeFits } from "./hole-fits.ts";
 import { type JointOptions, joints } from "./joints.ts";
+import { type PlugOptions, plugs } from "./plugs.ts";
 import { ModelCache } from "./model-cache.ts";
 import { readPart, writePart } from "./part-file.ts";
 import { query } from "./query.ts";
@@ -4609,6 +4610,137 @@ describe("bolting parts together", () => {
         expect(() => at(JOINT, "Top.m", { hold: "nut" })).toThrow("already");
         file(parts);
         expect(readFileSync(before, "utf8")).toBe(text);
+    });
+});
+
+describe("putting plugs in tubes", () => {
+    const Rail = { shape: "tube", stock: "WCP-1025", length: 10 };
+    const End = {
+        shape: "plate",
+        material: "aluminum",
+        thickness: 0.25,
+        corner: 0.25,
+        outline: [
+            [-1.5, -1.5],
+            [1.5, -1.5],
+            [1.5, 1.5],
+            [-1.5, 1.5]
+        ],
+        at: [10, 0, 0],
+        zAxis: [1, 0, 0],
+        xAxis: [0, 1, 0]
+    };
+    const path = () => join(folder, "plugs.assembly.json");
+    const at = (parts: object, tube?: string, given: PlugOptions = {}) => {
+        save(
+            "plugs.assembly.json",
+            JSON.stringify({ format: 1, name: "Test", units: "in", parts })
+        );
+        return plugs(loader, library, path(), tube, given) as unknown as Record<
+            string,
+            unknown
+        >;
+    };
+    const written = () =>
+        (
+            JSON.parse(readFileSync(path(), "utf8")) as {
+                parts: Record<string, Record<string, unknown>>;
+            }
+        ).parts;
+    const about = () =>
+        allOf(loader.load(path())).filter(({ check }) =>
+            ["tube-plug", "loose-plug", "screw-alone", "overlap"].includes(
+                check
+            )
+        );
+
+    it("lists ends with no plug, and the plugs that fit", () => {
+        expect(at({ Rail, End }).open).toEqual([
+            { tube: "Rail", end: "end", against: ["End"], long: "10 in" }
+        ]);
+        const { plugs: fitting } = at({ Rail, End }, "Rail");
+        expect(fitting).toMatchObject([
+            { vendor: "WCP", partNumber: "WCP-2067", endHoles: 7 },
+            { vendor: "REV", partNumber: "REV-21-3613", endHoles: 3 },
+            { vendor: "THRIFTYBOT", partNumber: "TTB-0260" },
+            { vendor: "SWYFT", partNumber: "SR-TUBEBLOCK-11" },
+            { vendor: "LAI", partNumber: "240105" }
+        ]);
+    });
+
+    it("puts one in, drills the plate, and screws both to it", () => {
+        const made = at({ Rail, End }, "Rail", { vendor: "WCP" });
+        expect(made).toMatchObject({
+            saved: true,
+            added: [
+                "Rail End Plug",
+                "Rail End Plug End Screws",
+                "Rail End Plug Side Screws"
+            ]
+        });
+        expect(made.notScrewed).toBeUndefined();
+        expect(written().End.holes).toEqual({
+            railPlug: {
+                at: [
+                    [0, -0.5],
+                    [0, 0.5]
+                ],
+                diameter: 0.201
+            }
+        });
+        // In the tube's own holes, short of the screws in the plug's end
+        expect(written()["Rail End Plug Side Screws"]).toMatchObject({
+            on: [
+                expect.stringMatching(/^Rail\.(left|right)1#\d+$/),
+                expect.stringMatching(/^Rail\.(left|right)3#\d+$/)
+            ],
+            choices: { length: "IN_0_375" }
+        });
+        expect(written().Rail).toEqual(Rail);
+        expect(about()).toEqual([]);
+        expect(at(written(), undefined).open).toEqual([]);
+        expect(() => at(written(), "Rail", { vendor: "WCP" })).toThrow(
+            "filled there already, by Rail End Plug"
+        );
+    });
+
+    it("drills a tube with no holes, and says what it can't screw to", () => {
+        const Tube = {
+            shape: "tube",
+            material: "aluminum",
+            size: [1, 1],
+            wall: 0.0625,
+            length: 10
+        };
+        const Block = {
+            shape: "box",
+            size: [1, 1, 1],
+            at: [10.5, 0, -0.5],
+            category: "print"
+        };
+        const made = at({ Tube, Block }, "Tube", { vendor: "wcp" });
+        expect(made).toMatchObject({
+            saved: true,
+            notScrewed: [{ end: "end", to: "Block" }]
+        });
+        expect(written().Tube.holes).toMatchObject({
+            plugEnd: { at: [[9.5, 0]], diameter: 0.201, through: false }
+        });
+        const text = readFileSync(path(), "utf8");
+        expect(() => at({ Tube }, "Tube", { vendor: "REX" })).toThrow(
+            "These do: WCP, REV, THRIFTYBOT, SWYFT, SDS, LAI"
+        );
+        expect(text).toContain("WALL_1_16");
+    });
+
+    it("leaves alone a tube whose holes would run into the plug's", () => {
+        const Cut = { ...Rail, firstHole: 0.4 };
+        const { notScrewed } = at({ Rail: Cut, End }, "Rail", {
+            vendor: "WCP"
+        });
+        expect(notScrewed).toMatchObject([
+            { to: "Rail", why: expect.stringContaining("Cut it so") as string }
+        ]);
     });
 });
 

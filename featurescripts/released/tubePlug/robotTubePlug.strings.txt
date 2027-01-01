@@ -1,0 +1,30 @@
+Generated from robotTubePlug.fs by `fs gen` -- DO NOT EDIT
+
+Robot tube plug
+===============
+Add plugs to the ends of box tube, with holes for their screws.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Vendor: WCP | REV | ThriftyBot | Swyft | SDS | LAI
+    Tubes or tube ends
+    Drill tubes
+    [Drill tubes]
+        Sides: All sides | Wide sides | Narrow sides
+    Drill parts at ends
+    [Drill parts at ends]
+        Parts to drill
+        End holes: Center row | All
+    Fit: Free | Close | None | Custom
+    Clearance
+
+Messages
+    error:   Select tubes or tube ends.
+    error:   This face isn't the square cut end of a box tube.
+    error:   This part has no square cut box tube ends.
+    error:   No vendor has a plug that fits this tube.
+    error:   This vendor has no plug that fits this tube. These do: <value>.
+    warning: Some parts to drill don't touch a tube end.
+
+Messages from core/fit.fs
+    error:   There's no clearance hole for a <fastener size> fastener.
