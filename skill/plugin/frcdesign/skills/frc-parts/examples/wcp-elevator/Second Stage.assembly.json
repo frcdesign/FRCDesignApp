@@ -7,8 +7,8 @@
         "Top Crossbar": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 12.5,
-            "at": [-6.25, 0, 40.25],
+            "length": 14.5,
+            "at": [-7.25, 0, 37.625],
             "zAxis": [0, -1, 0],
             "firstHole": 0.5,
             "holes": {
@@ -18,9 +18,9 @@
                         [0.5, -0.5],
                         [0.5, 0],
                         [0.5, 0.5],
-                        [12.0, -0.5],
-                        [12.0, 0],
-                        [12.0, 0.5]
+                        [14.0, -0.5],
+                        [14.0, 0],
+                        [14.0, 0.5]
                     ],
                     "diameter": 0.4,
                     "through": false
@@ -31,42 +31,145 @@
             "shape": "tube",
             "stock": "WCP-0895",
             "length": 12.5,
-            "at": [-6.25, 0, 4.25],
+            "at": [-6.25, 0, 1.625],
             "zAxis": [0, -1, 0],
             "firstHole": 0.5,
-            "holes": {
-                "access": {
-                    "face": "-y",
-                    "at": [
-                        [0.5, -0.5],
-                        [0.5, 0],
-                        [0.5, 0.5],
-                        [12.0, -0.5],
-                        [12.0, 0],
-                        [12.0, 0.5]
-                    ],
-                    "diameter": 0.4,
-                    "through": false
-                }
-            },
             "windows": [
                 {
                     "face": "+y",
                     "at": [
-                        [3.0, 0],
-                        [9.5, 0]
+                        [2.25, 0],
+                        [10.25, 0]
                     ],
-                    "size": [0.5, 1.3],
+                    "size": [0.85, 1.3],
                     "corner": 0.125,
                     "through": true
                 }
             ]
         },
+        "Left Lower Crossbar Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [-6.25, 0.0, 1.625],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "lowerCrossbarScrews": {
+                    "at": [
+                        [-0.5, 0.0, 0.1],
+                        [0.0, 0.0, 0.1],
+                        [0.5, 0.0, 0.1]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [1.0, 0.0, 0.0]
+                }
+            }
+        },
+        "Left Lower Crossbar Front Plug Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "at": [-5.75, -1.0, 1.625],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Lower Crossbar Back Plug Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "at": [-5.75, 1.0, 1.625],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Lower Crossbar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Lower Crossbar Plug.lowerCrossbarScrews"
+        },
+        "Right Lower Crossbar Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [6.25, 0.0, 1.625],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "connectors": {
+                "lowerCrossbarScrews": {
+                    "at": [
+                        [-0.5, 0.0, 0.1],
+                        [0.0, 0.0, 0.1],
+                        [0.5, 0.0, 0.1]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [1.0, 0.0, 0.0]
+                }
+            }
+        },
+        "Right Lower Crossbar Front Plug Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "at": [5.75, -1.0, 1.625],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Lower Crossbar Back Plug Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "at": [5.75, 1.0, 1.625],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Lower Crossbar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Lower Crossbar Plug.lowerCrossbarScrews"
+        },
         "Left Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 31,
-            "at": [-5.75, 0, 7.25],
+            "length": 32,
+            "at": [-6.75, 0, 3.625],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
             "firstHole": 0.25
@@ -79,7 +182,7 @@
                 "pulleyType": "SMOOTH",
                 "hardstop": "NO_HARDSTOP"
             },
-            "at": [-5.75, 0.0, 7.25],
+            "at": [-6.75, 0.0, 3.625],
             "zAxis": [0.0, 0.0, -1.0],
             "xAxis": [0.0, 1.0, 0.0],
             "connectors": {
@@ -87,10 +190,49 @@
                     "at": [0, -0.184, 0.5512],
                     "zAxis": [-1, 0, 0],
                     "xAxis": [0, 0, 1]
+                },
+                "bottomBeltBlockFrontBolts": {
+                    "at": [
+                        [-1.0, 0.0, -0.25],
+                        [-1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [-1.0, 0.0, 0.0],
+                    "xAxis": [0.0, 1.0, 0.0]
+                },
+                "bottomBeltBlockBackBolts": {
+                    "at": [
+                        [1.0, 0.0, -0.25],
+                        [1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [1.0, 0.0, 0.0],
+                    "xAxis": [0.0, 1.0, 0.0]
                 }
             }
         },
-        "Left Bottom Belt Block Screws": {
+        "Left Bottom Belt Block Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "at": [-6.934, -1.0, 3.0738],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Bottom Belt Block Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "WCP",
+                "size": "NO_10_32"
+            },
+            "at": [-6.934, 1.0, 3.0738],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Bottom Belt Block Front Bolts": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -99,37 +241,52 @@
                 "finish": "BLACK",
                 "length": "IN_0_375"
             },
-            "on": ["Left Upright.top1#1", "Left Upright.bottom1#1"]
+            "on": "Left Bottom Belt Block.bottomBeltBlockFrontBolts"
+        },
+        "Left Bottom Belt Block Back Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Left Bottom Belt Block.bottomBeltBlockBackBolts"
         },
         "Left Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
             "choices": {
                 "vendor": "WCP",
                 "blockType": "CORNER",
-                "spacerLength": "LONG",
+                "spacerLength": "SHORT",
                 "tubePlug": "NO"
             },
-            "at": [-6.5, 0.0, 5.25],
+            "at": [-7.5, 0.0, 1.625],
             "zAxis": [1.0, 0.0, 0.0],
-            "xAxis": [0.0, 0.0, -1.0]
+            "xAxis": [0.0, 0.0, -1.0],
+            "connectors": {
+                "bottomBearingBlockScrews": {
+                    "at": [
+                        [0.295, -0.5, 0.75],
+                        [0.295, 0.0, 0.75],
+                        [0.295, 0.5, 0.75]
+                    ],
+                    "zAxis": [1.0, 0.0, 0.0],
+                    "xAxis": [0.0, 0.0, 1.0]
+                }
+            }
         },
-        "Left Lower Crossbar Screws": {
+        "Left Bottom Bearing Block Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_1_5",
-                "fullyThreaded": "false"
+                "length": "IN_1_125"
             },
-            "on": [
-                "Lower Crossbar.left1#1",
-                "Lower Crossbar.left2#1",
-                "Lower Crossbar.left3#1"
-            ],
-            "at": [0, 0, -0.0625],
-            "flip": true
+            "on": "Left Bottom Bearing Block.bottomBearingBlockScrews"
         },
         "Left Top Belt Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -137,9 +294,9 @@
                 "vendor": "WCP",
                 "blockType": "BELT_IN_TUBE",
                 "pulleyType": "SMOOTH",
-                "hardstop": "CUSTOM"
+                "hardstop": "NO_HARDSTOP"
             },
-            "at": [-5.75, 0.0, 38.25],
+            "at": [-6.75, 0.0, 35.625],
             "zAxis": [0.0, 0.0, 1.0],
             "xAxis": [0.0, 1.0, 0.0],
             "connectors": {
@@ -147,10 +304,58 @@
                     "at": [0, -0.184, 0.5512],
                     "zAxis": [-1, 0, 0],
                     "xAxis": [0, 0, 1]
+                },
+                "topBeltBlockFrontBolts": {
+                    "at": [
+                        [-1.0, 0.0, -0.25],
+                        [-1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [-1.0, 0.0, 0.0],
+                    "xAxis": [0.0, -1.0, 0.0]
+                },
+                "topBeltBlockBackBolts": {
+                    "at": [
+                        [1.0, 0.0, -0.25],
+                        [1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [1.0, 0.0, 0.0],
+                    "xAxis": [0.0, -1.0, 0.0]
+                },
+                "topCrossbarScrews": {
+                    "at": [
+                        [-0.5, 0.0, 1.5625],
+                        [0.0, 0.0, 1.5625],
+                        [0.5, 0.0, 1.5625]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [0.0, -1.0, 0.0]
                 }
             }
         },
-        "Left Top Belt Block Screws": {
+        "Left Top Belt Block Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "at": [-6.566, -1.0, 36.1762],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Top Belt Block Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "WCP",
+                "size": "NO_10_32"
+            },
+            "at": [-6.566, 1.0, 36.1762],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Top Belt Block Front Bolts": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -159,7 +364,88 @@
                 "finish": "BLACK",
                 "length": "IN_0_375"
             },
-            "on": ["Left Upright.top1#62", "Left Upright.bottom1#62"]
+            "on": "Left Top Belt Block.topBeltBlockFrontBolts"
+        },
+        "Left Top Belt Block Back Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Left Top Belt Block.topBeltBlockBackBolts"
+        },
+        "Left Front Hardstop": {
+            "partNumber": "WCP-2169",
+            "at": [-6.75, -1.25, 6.125],
+            "xAxis": [0, 0, -1],
+            "zAxis": [0, 1, 0],
+            "connectors": {
+                "frontHardstopBolts": {
+                    "at": [
+                        [0.25, 0.0, 0.0],
+                        [-0.25, 0.0, 0.0]
+                    ],
+                    "zAxis": [0.0, 0.0, -1.0],
+                    "xAxis": [0.0, -1.0, 0.0]
+                }
+            }
+        },
+        "Left Front Hardstop Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [-6.75, -0.6865, 5.625],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Front Hardstop Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Left Front Hardstop.frontHardstopBolts"
+        },
+        "Left Back Hardstop": {
+            "partNumber": "WCP-2169",
+            "at": [-6.75, 1.0, 6.125],
+            "xAxis": [0, 0, -1],
+            "zAxis": [0, 1, 0],
+            "connectors": {
+                "backHardstopBolts": {
+                    "at": [
+                        [0.25, 0.0, 0.25],
+                        [-0.25, 0.0, 0.25]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [0.0, -1.0, 0.0]
+                }
+            }
+        },
+        "Left Back Hardstop Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [-6.75, 0.6865, 5.625],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Back Hardstop Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Left Back Hardstop.backHardstopBolts"
         },
         "Left Top Crossbar Screws": {
             "part": "fasteners/screw",
@@ -170,53 +456,88 @@
                 "finish": "BLACK",
                 "length": "IN_0_375"
             },
-            "on": [
-                "Top Crossbar.right1#1",
-                "Top Crossbar.right2#1",
-                "Top Crossbar.right3#1"
-            ],
-            "at": [0, 0, -0.0625],
-            "flip": true
+            "on": "Left Top Belt Block.topCrossbarScrews"
         },
-        "Left Lower Bumper": {
+        "Left Lower Stop": {
             "shape": "plate",
             "category": "print",
             "material": "TPU",
             "color": "#333333",
-            "thickness": 2.75,
+            "thickness": 0.125,
             "outline": [
-                [-0.4, -0.9],
-                [0.4, -0.9],
-                [0.4, 0.9],
-                [-0.4, 0.9]
+                [-0.25, -0.9],
+                [0.25, -0.9],
+                [0.25, 0.9],
+                [-0.25, 0.9]
             ],
-            "corner": 0.125,
-            "at": [-4.5, 0, 4.75],
+            "corner": 0.0625,
+            "at": [-5.5, 0.0, 2.125],
             "xAxis": [1, 0, 0],
             "fixedTo": ["Lower Crossbar"]
         },
-        "Left Upper Bumper": {
+        "Left Stop Tube": {
+            "shape": "tube",
+            "stock": "WCP-0924",
+            "length": 2,
+            "at": [-5.25, -1, 36.625],
+            "xAxis": [0, 1, 0],
+            "zAxis": [0, 0, 1],
+            "firstHole": 0.5,
+            "holes": {
+                "access": {
+                    "face": "-z",
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            },
+            "connectors": {
+                "stopTubeRivets": {
+                    "at": [
+                        [0.5, 0.0, 0.4375],
+                        [1.5, 0.0, 0.4375]
+                    ],
+                    "zAxis": [0.0, 0.0, -1.0],
+                    "xAxis": [0.0, -1.0, 0.0]
+                }
+            }
+        },
+        "Left Stop Tube Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_8"
+            },
+            "on": "Left Stop Tube.stopTubeRivets"
+        },
+        "Left Upper Stop": {
             "shape": "plate",
             "category": "print",
             "material": "TPU",
             "color": "#333333",
-            "thickness": 1.95,
+            "thickness": 0.125,
             "outline": [
-                [-0.4, -0.9],
-                [0.4, -0.9],
-                [0.4, 0.9],
-                [-0.4, 0.9]
+                [-0.25, -0.9],
+                [0.25, -0.9],
+                [0.25, 0.9],
+                [-0.25, 0.9]
             ],
-            "corner": 0.125,
-            "at": [-4.5, 0, 37.8],
+            "corner": 0.0625,
+            "at": [-5.25, 0.0, 36.0],
             "xAxis": [1, 0, 0],
-            "fixedTo": ["Top Crossbar"]
+            "fixedTo": ["Left Stop Tube"]
         },
         "Right Upright": {
             "shape": "tube",
             "stock": "WCP-0895",
-            "length": 31,
-            "at": [5.75, 0, 7.25],
+            "length": 32,
+            "at": [6.75, 0, 3.625],
             "xAxis": [0, 0, 1],
             "zAxis": [0, 1, 0],
             "firstHole": 0.25
@@ -229,7 +550,7 @@
                 "pulleyType": "SMOOTH",
                 "hardstop": "NO_HARDSTOP"
             },
-            "at": [5.75, 0.0, 7.25],
+            "at": [6.75, 0.0, 3.625],
             "zAxis": [0.0, 0.0, -1.0],
             "xAxis": [0.0, -1.0, 0.0],
             "connectors": {
@@ -237,10 +558,49 @@
                     "at": [0, -0.184, 0.5512],
                     "zAxis": [1, 0, 0],
                     "xAxis": [0, 0, 1]
+                },
+                "bottomBeltBlockFrontBolts": {
+                    "at": [
+                        [1.0, 0.0, -0.25],
+                        [1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [1.0, 0.0, 0.0],
+                    "xAxis": [0.0, -1.0, 0.0]
+                },
+                "bottomBeltBlockBackBolts": {
+                    "at": [
+                        [-1.0, 0.0, -0.25],
+                        [-1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [-1.0, 0.0, 0.0],
+                    "xAxis": [0.0, -1.0, 0.0]
                 }
             }
         },
-        "Right Bottom Belt Block Screws": {
+        "Right Bottom Belt Block Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "at": [6.934, -1.0, 3.0738],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Bottom Belt Block Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "WCP",
+                "size": "NO_10_32"
+            },
+            "at": [6.934, 1.0, 3.0738],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Bottom Belt Block Front Bolts": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -249,37 +609,52 @@
                 "finish": "BLACK",
                 "length": "IN_0_375"
             },
-            "on": ["Right Upright.top1#1", "Right Upright.bottom1#1"]
+            "on": "Right Bottom Belt Block.bottomBeltBlockFrontBolts"
+        },
+        "Right Bottom Belt Block Back Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Right Bottom Belt Block.bottomBeltBlockBackBolts"
         },
         "Right Bottom Bearing Block": {
             "part": "elevatorBlocks/elevatorBlock",
             "choices": {
                 "vendor": "WCP",
                 "blockType": "CORNER",
-                "spacerLength": "LONG",
+                "spacerLength": "SHORT",
                 "tubePlug": "NO"
             },
-            "at": [6.5, 0.0, 5.25],
+            "at": [7.5, 0.0, 1.625],
             "zAxis": [-1.0, 0.0, 0.0],
-            "xAxis": [0.0, 0.0, -1.0]
+            "xAxis": [0.0, 0.0, -1.0],
+            "connectors": {
+                "bottomBearingBlockScrews": {
+                    "at": [
+                        [0.295, 0.5, 0.75],
+                        [0.295, 0.0, 0.75],
+                        [0.295, -0.5, 0.75]
+                    ],
+                    "zAxis": [1.0, 0.0, 0.0],
+                    "xAxis": [0.0, 0.0, -1.0]
+                }
+            }
         },
-        "Right Lower Crossbar Screws": {
+        "Right Bottom Bearing Block Screws": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
                 "size": "NO_10_32",
                 "head": "SOCKET",
                 "finish": "BLACK",
-                "length": "IN_1_5",
-                "fullyThreaded": "false"
+                "length": "IN_1_125"
             },
-            "on": [
-                "Lower Crossbar.left1#24",
-                "Lower Crossbar.left2#24",
-                "Lower Crossbar.left3#24"
-            ],
-            "at": [0, 0, -0.0625],
-            "flip": true
+            "on": "Right Bottom Bearing Block.bottomBearingBlockScrews"
         },
         "Right Top Belt Block": {
             "part": "elevatorBlocks/elevatorBlock",
@@ -287,9 +662,9 @@
                 "vendor": "WCP",
                 "blockType": "BELT_IN_TUBE",
                 "pulleyType": "SMOOTH",
-                "hardstop": "CUSTOM"
+                "hardstop": "NO_HARDSTOP"
             },
-            "at": [5.75, 0.0, 38.25],
+            "at": [6.75, 0.0, 35.625],
             "zAxis": [0.0, 0.0, 1.0],
             "xAxis": [0.0, -1.0, 0.0],
             "connectors": {
@@ -297,10 +672,58 @@
                     "at": [0, -0.184, 0.5512],
                     "zAxis": [1, 0, 0],
                     "xAxis": [0, 0, 1]
+                },
+                "topBeltBlockFrontBolts": {
+                    "at": [
+                        [1.0, 0.0, -0.25],
+                        [1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [1.0, 0.0, 0.0],
+                    "xAxis": [0.0, 1.0, 0.0]
+                },
+                "topBeltBlockBackBolts": {
+                    "at": [
+                        [-1.0, 0.0, -0.25],
+                        [-1.0, 0.0, -0.75]
+                    ],
+                    "zAxis": [-1.0, 0.0, 0.0],
+                    "xAxis": [0.0, 1.0, 0.0]
+                },
+                "topCrossbarScrews": {
+                    "at": [
+                        [0.5, 0.0, 1.5625],
+                        [0.0, 0.0, 1.5625],
+                        [-0.5, 0.0, 1.5625]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [0.0, 1.0, 0.0]
                 }
             }
         },
-        "Right Top Belt Block Screws": {
+        "Right Top Belt Block Pulley Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "at": [6.566, -1.0, 36.1762],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Top Belt Block Pulley Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "WCP",
+                "size": "NO_10_32"
+            },
+            "at": [6.566, 1.0, 36.1762],
+            "zAxis": [0, 1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Top Belt Block Front Bolts": {
             "part": "fasteners/screw",
             "choices": {
                 "vendor": "GENERIC",
@@ -309,7 +732,88 @@
                 "finish": "BLACK",
                 "length": "IN_0_375"
             },
-            "on": ["Right Upright.top1#62", "Right Upright.bottom1#62"]
+            "on": "Right Top Belt Block.topBeltBlockFrontBolts"
+        },
+        "Right Top Belt Block Back Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Right Top Belt Block.topBeltBlockBackBolts"
+        },
+        "Right Front Hardstop": {
+            "partNumber": "WCP-2169",
+            "at": [6.75, -1.0, 6.125],
+            "xAxis": [0, 0, -1],
+            "zAxis": [0, -1, 0],
+            "connectors": {
+                "frontHardstopBolts": {
+                    "at": [
+                        [0.25, 0.0, 0.25],
+                        [-0.25, 0.0, 0.25]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [0.0, 1.0, 0.0]
+                }
+            }
+        },
+        "Right Front Hardstop Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [6.75, -0.6865, 5.625],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Front Hardstop Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Front Hardstop.frontHardstopBolts"
+        },
+        "Right Back Hardstop": {
+            "partNumber": "WCP-2169",
+            "at": [6.75, 1.25, 6.125],
+            "xAxis": [0, 0, -1],
+            "zAxis": [0, -1, 0],
+            "connectors": {
+                "backHardstopBolts": {
+                    "at": [
+                        [0.25, 0.0, 0.0],
+                        [-0.25, 0.0, 0.0]
+                    ],
+                    "zAxis": [0.0, 0.0, -1.0],
+                    "xAxis": [0.0, 1.0, 0.0]
+                }
+            }
+        },
+        "Right Back Hardstop Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [6.75, 0.6865, 5.625],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Back Hardstop Bolts": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "on": "Right Back Hardstop.backHardstopBolts"
         },
         "Right Top Crossbar Screws": {
             "part": "fasteners/screw",
@@ -320,48 +824,129 @@
                 "finish": "BLACK",
                 "length": "IN_0_375"
             },
-            "on": [
-                "Top Crossbar.right1#24",
-                "Top Crossbar.right2#24",
-                "Top Crossbar.right3#24"
-            ],
-            "at": [0, 0, -0.0625],
-            "flip": true
+            "on": "Right Top Belt Block.topCrossbarScrews"
         },
-        "Right Lower Bumper": {
+        "Right Lower Stop": {
             "shape": "plate",
             "category": "print",
             "material": "TPU",
             "color": "#333333",
-            "thickness": 2.75,
+            "thickness": 0.125,
             "outline": [
-                [-0.4, -0.9],
-                [0.4, -0.9],
-                [0.4, 0.9],
-                [-0.4, 0.9]
+                [-0.25, -0.9],
+                [0.25, -0.9],
+                [0.25, 0.9],
+                [-0.25, 0.9]
             ],
-            "corner": 0.125,
-            "at": [4.5, 0, 4.75],
+            "corner": 0.0625,
+            "at": [5.5, 0.0, 2.125],
             "xAxis": [1, 0, 0],
             "fixedTo": ["Lower Crossbar"]
         },
-        "Right Upper Bumper": {
+        "Right Stop Tube": {
+            "shape": "tube",
+            "stock": "WCP-0924",
+            "length": 2,
+            "at": [5.25, -1, 36.625],
+            "xAxis": [0, 1, 0],
+            "zAxis": [0, 0, 1],
+            "firstHole": 0.5,
+            "holes": {
+                "access": {
+                    "face": "-z",
+                    "at": [
+                        [0.5, 0],
+                        [1.5, 0]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            },
+            "connectors": {
+                "stopTubeRivets": {
+                    "at": [
+                        [0.5, 0.0, 0.4375],
+                        [1.5, 0.0, 0.4375]
+                    ],
+                    "zAxis": [0.0, 0.0, -1.0],
+                    "xAxis": [0.0, -1.0, 0.0]
+                }
+            }
+        },
+        "Right Stop Tube Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_8"
+            },
+            "on": "Right Stop Tube.stopTubeRivets"
+        },
+        "Right Upper Stop": {
             "shape": "plate",
             "category": "print",
             "material": "TPU",
             "color": "#333333",
-            "thickness": 1.95,
+            "thickness": 0.125,
             "outline": [
-                [-0.4, -0.9],
-                [0.4, -0.9],
-                [0.4, 0.9],
-                [-0.4, 0.9]
+                [-0.25, -0.9],
+                [0.25, -0.9],
+                [0.25, 0.9],
+                [-0.25, 0.9]
             ],
-            "corner": 0.125,
-            "at": [4.5, 0, 37.8],
+            "corner": 0.0625,
+            "at": [5.25, 0.0, 36.0],
             "xAxis": [1, 0, 0],
-            "fixedTo": ["Top Crossbar"]
+            "fixedTo": ["Right Stop Tube"]
         }
     },
-    "accept": []
+    "accept": [
+        {
+            "check": "screw-alone",
+            "parts": [
+                "Left Bottom Belt Block Pulley Bolt",
+                "Left Bottom Belt Block"
+            ],
+            "why": "It holds the pulley, which is part of the block"
+        },
+        {
+            "check": "screw-alone",
+            "parts": ["Left Top Belt Block Pulley Bolt", "Left Top Belt Block"],
+            "why": "It holds the pulley, which is part of the block"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Left Lower Crossbar Screws",
+                "Left Bottom Bearing Block"
+            ],
+            "why": "They go in before the block's roller pin, as in WCP's steps"
+        },
+        {
+            "check": "screw-alone",
+            "parts": [
+                "Right Bottom Belt Block Pulley Bolt",
+                "Right Bottom Belt Block"
+            ],
+            "why": "It holds the pulley, which is part of the block"
+        },
+        {
+            "check": "screw-alone",
+            "parts": [
+                "Right Top Belt Block Pulley Bolt",
+                "Right Top Belt Block"
+            ],
+            "why": "It holds the pulley, which is part of the block"
+        },
+        {
+            "check": "tool-access",
+            "parts": [
+                "Right Lower Crossbar Screws",
+                "Right Bottom Bearing Block"
+            ],
+            "why": "They go in before the block's roller pin, as in WCP's steps"
+        }
+    ]
 }
