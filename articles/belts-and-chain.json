@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Belts and chain",
     "intro": "Belts and chain carry a motor's turning to somewhere gears can't reach. Belts are light and need little care, but skip when they're overloaded. Chain takes far more, but gets longer as it wears, so plan how you'll tighten the chain before you cut a plate.",
     "picture": {
@@ -25,7 +25,8 @@
                     "costs": "Skips when a hit is too hard, most of all on small pulleys. Comes in set lengths",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: the belt they kept",
+                            "title": "The wrist's one belt",
+                            "source": "FRC 2910, 2025",
                             "text": "The roller that holds algae never skipped, as those pulleys had been sized for a belt from the start. That drive stayed a belt when the rest of the intake changed.",
                             "model": {
                                 "robot": "2910-2025",
@@ -59,7 +60,8 @@
                     "costs": "Gets longer with wear, so needs a way to be tightened",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: a wrist that outgrew belts",
+                            "title": "Chains in the wrist",
+                            "source": "FRC 2910, 2025",
                             "text": "The intake's first version had two belts, which skipped when the wrist stopped with an algae in the intake. They changed to two #25 chains side by side. Those skipped a few times too, while the sprockets had cut-down teeth to fit where the belts had been. Full teeth fixed that.",
                             "model": {
                                 "robot": "2910-2025",
@@ -124,7 +126,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: rollers placed by their belts",
+                    "title": "Rollers spaced to fit their belts",
+                    "source": "FRC 1678, 2022",
                     "text": "The rollers are spaced to suit a belt that's sold, so nothing has to tighten them.",
                     "model": {
                         "robot": "citrus-2022",
@@ -239,7 +242,8 @@
                             ]
                         },
                         {
-                            "title": "FRC 1678, 2023: two bearings as an idler",
+                            "title": "Two bearings as an idler",
+                            "source": "FRC 1678, 2023",
                             "text": "Two flanged bearings sit side by side on one standoff, with their flanges outward to keep the chain between them. One long screw clamps the standoff between the plates, and slides along a slot in each.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -307,7 +311,8 @@
                     "costs": "Moves less than a slot does",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: three chains, one shaft, two cams",
+                            "title": "Three chains, one shaft, two cams",
+                            "source": "FRC 2910, 2025",
                             "text": "A cam at each end pushes one shaft of idlers into all three of the wrist's chains. That works because all three have the same links and sprockets, so they loosen together. The shaft is thick so that it doesn't bend and let one go slack.",
                             "model": {
                                 "robot": "2910-2025",
@@ -350,7 +355,8 @@
                             ]
                         },
                         {
-                            "title": "FRC 1778, 2025: an idler on a cam and a screw",
+                            "title": "An idler on a cam",
+                            "source": "FRC 1778, 2025",
                             "text": "An idler pushes out on the arm's chain from inside the loop, just past the small sprocket. A cam moves the front of the idler's bolt, and a screw pushes the back, so the bolt stays straight.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -410,7 +416,8 @@
                     "costs": "Can't go around a sprocket, so needs a straight stretch as long as the whole travel",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: a tensioner in the chain",
+                            "title": "A tensioner in the chain",
+                            "source": "FRC 2910, 2025",
                             "text": "Each of the arm's extension chains is in two pieces, joined by a clamp inside the arm and a tensioner on top. Two screws pull the tensioner's ends together. The arm goes together with the chain already inside, and the loop is closed from outside.",
                             "model": {
                                 "robot": "2910-2025",
@@ -452,7 +459,8 @@
                     "costs": "What drives that shaft has to move too, or swing around the shaft before it",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: a pivot that slides",
+                            "title": "A pivot that slides",
+                            "source": "FRC 1678, 2023",
                             "text": "The arm turns in a block inside each brace, and the block slides in a slot in the brace. Two holes in the cap at the brace's end line up with two in the block, for screws that pull the block up and tighten the #35 chain.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -503,7 +511,8 @@
                             "from": [-1, -0.5, 0.35]
                         },
                         {
-                            "title": "FRC 2910, 2025: a shaft that swings",
+                            "title": "A shaft that swings",
+                            "source": "FRC 2910, 2025",
                             "text": "The arm's small sprocket is on plates that swing around the shaft before it, so the gears' spacing never changes. Two long screws on each side pull the plates toward a fixed shaft, which tightens the chain.",
                             "model": {
                                 "robot": "2910-2025",
@@ -609,7 +618,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: an idler between two motors",
+                    "title": "An idler between two motors",
+                    "source": "FRC 1678, 2022",
                     "text": "One belt runs from two motors up to the flywheel. Between the motors, an idler pushes the belt's back, so that the belt goes about halfway around each pulley. The idler's screw is in a slot, so sliding the idler up tightens the belt.",
                     "model": {
                         "robot": "citrus-2022",
@@ -662,7 +672,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: idlers that lead the chain away",
+                    "title": "Idlers that lead the chain away",
+                    "source": "FRC 2910, 2025",
                     "text": "The wrist's idlers do two jobs. They tighten the chains, and hold them clear of the arm's bearings when the wrist folds back. That's how the arm turns more than 180 degrees.",
                     "model": {
                         "robot": "2910-2025",

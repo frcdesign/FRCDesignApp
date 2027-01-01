@@ -327,7 +327,7 @@ function Ways(props: WaysProps): ReactNode {
     return ways.map(({ title, text, goodFor, costs, examples }) => (
         <Stack key={title} gap="sm">
             <Title order={4}>
-                <ArticleWords>{title}</ArticleWords>
+                <ArticleWords isInline>{title}</ArticleWords>
             </Title>
             {text && <ArticleWords>{text}</ArticleWords>}
             {goodFor && (
@@ -450,6 +450,7 @@ interface ExampleProps {
 export function Example(props: ExampleProps): ReactNode {
     const {
         title,
+        source,
         text,
         verdict,
         model: shown,
@@ -520,13 +521,18 @@ export function Example(props: ExampleProps): ReactNode {
                 </Card.Section>
             )}
             <Stack gap="xs" mt={(shown || drawing) && "md"}>
-                <Group gap="xs" wrap="nowrap">
-                    <Title order={4}>{title}</Title>
-                    {onComment && (
-                        <CommentButton onComment={() => onComment(title)} />
-                    )}
-                    {section && <MarkButton target={pieceId(section, title)} />}
-                </Group>
+                <Stack gap={0}>
+                    <Group gap="xs" wrap="nowrap">
+                        <Title order={5}>{title}</Title>
+                        {onComment && (
+                            <CommentButton onComment={() => onComment(title)} />
+                        )}
+                        {section && (
+                            <MarkButton target={pieceId(section, title)} />
+                        )}
+                    </Group>
+                    {source && <Text c={StatusColor.DIMMED}>{source}</Text>}
+                </Stack>
                 <PointingProvider value={pointing}>
                     <ArticleWords>{text}</ArticleWords>
                 </PointingProvider>

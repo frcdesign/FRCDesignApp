@@ -67,12 +67,14 @@ export function PointingProvider(props: PointingProviderProps): ReactNode {
 }
 
 interface ArticleWordsProps {
+    /** In a title, whose size it takes. */
+    isInline?: boolean;
     children: string;
 }
 
 /** `ArticleText`, with a card on each component that its section names here first, and an example's labels in their colors. */
 export function ArticleWords(props: ArticleWordsProps): ReactNode {
-    const { children } = props;
+    const { children, isInline } = props;
     const mentions = useContext(Mentions).get(children) ?? NONE;
     const pointing = useContext(Pointed);
     const marks = useMemo(
@@ -97,6 +99,7 @@ export function ArticleWords(props: ArticleWordsProps): ReactNode {
         );
     return (
         <ArticleText
+            isInline={isInline}
             renderWords={withCards}
             renderOwnLink={(url, words) => (
                 <WikiLink href={url}>{words}</WikiLink>

@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Making parts fit",
     "intro": "No part comes out exactly the size you drew. Most of the time the exact size doesn't matter. The skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
@@ -45,7 +45,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: sanding a tube to fit",
+                    "title": "A tube sanded to fit",
+                    "source": "FRC 1778, 2025",
                     "text": "The arm's pivot is a large tube bought off the shelf, and sanded down until the bearings went on. Sanding is slow, but needs no machine.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -156,7 +157,8 @@
                     "from": [1, -1, 0.35]
                 },
                 {
-                    "title": "FRC 2910, 2025: shims beside the rollers",
+                    "title": "Shims beside the rollers",
+                    "source": "FRC 2910, 2025",
                     "text": "Shims are thin metal rings. These are 1/32 and 3/32 in thick, and fill the space beside the bearings that guide the arm's inner stage.",
                     "model": {
                         "robot": "2910-2025",
@@ -235,7 +237,8 @@
                     "text": "A cam makes small, exact changes, such as a chain's tension.",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: a cam for the chain",
+                            "title": "A cam for the chain",
+                            "source": "FRC 1778, 2025",
                             "text": "A 16 tooth idler sits on a cam, and turning the cam presses the idler against the arm's chain. In back, a screw through a NutStrip pushes the other end of the idler's bolt.",
                             "model": {
                                 "robot": "chill-out-2025",
