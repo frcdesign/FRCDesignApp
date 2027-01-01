@@ -1,0 +1,61 @@
+{
+    "format": 1,
+    "name": "HXL Hub On Hex",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 4,
+            "at": [0, 0, -2]
+        },
+        "Hub": {
+            "partNumber": "WCP-2013",
+            "at": [0, 0, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HXL",
+                "teeth": "T36_ALUMINUM"
+            },
+            "at": [0, 0, -0.059],
+            "zAxis": [0, 0, -1],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Hub"],
+            "connectors": {
+                "bolts": {
+                    "at": [
+                        [0.5, 0.866, 0.059],
+                        [-0.5, 0.866, 0.059],
+                        [-0.5, -0.866, 0.059],
+                        [0.5, -0.866, 0.059]
+                    ],
+                    "zAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": "Sprocket.bolts"
+        }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Sprocket"],
+            "why": "The chain is left out, to show the hub"
+        }
+    ]
+}
