@@ -6,7 +6,6 @@ import { m } from "../../../paraglide/messages";
 const QUESTIONS = [
     { question: m.asterFaqCost, answer: m.asterFaqCostAnswer },
     { question: m.asterFaqAccount, answer: m.asterFaqAccountAnswer },
-    { question: m.asterFaqOwner, answer: m.asterFaqOwnerAnswer },
     { question: m.asterFaqSeen, answer: m.asterFaqSeenAnswer },
     { question: m.asterFaqAgents, answer: m.asterFaqAgentsAnswer },
     { question: m.asterFaqDecisions, answer: m.asterFaqDecisionsAnswer },
