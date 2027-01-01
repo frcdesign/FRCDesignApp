@@ -187,9 +187,366 @@
             "partNumber": "REV-11-1271",
             "at": [50, 40, 0]
         },
+        "Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1"
+            },
+            "at": [0, 60, 0]
+        },
+        "Small Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "at": [0.8, 60, 0]
+        },
+        "Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "HEX"
+            },
+            "at": [10, 60, 0]
+        },
+        "Thrust Bearing": {
+            "part": "bearings/thrustBearing",
+            "at": [20, 60, 0]
+        },
+        "Stealth Wheel": {
+            "partNumber": "am-3155_green",
+            "at": [30, 60, 0]
+        },
+        "Colson Wheel": {
+            "partNumber": "WCP-1535",
+            "at": [40, 60, 0]
+        },
+        "Star Wheel": {
+            "partNumber": "WCP-2205",
+            "at": [50, 60, 0]
+        },
+        "Flywheel": {
+            "partNumber": "WCP-2818",
+            "at": [0, 70, 0]
+        },
+        "Gear": {
+            "part": "gears/gear",
+            "choices": {
+                "vendor": "WCP",
+                "pitch": "DP_20",
+                "bore": "HEX_1_2"
+            },
+            "at": [10, 70, 0]
+        },
         "Hub": {
-            "partNumber": "WCP-2015",
-            "at": [0, 50, 0]
+            "partNumber": "am-4124",
+            "at": [20, 70, 0]
+        },
+        "Belt Idler": {
+            "partNumber": "WCP-1472",
+            "at": [30, 70, 0]
+        },
+        "Kraken X60": {
+            "part": "motors/krakenX60",
+            "at": [40, 70, 0]
+        },
+        "Kraken X44": {
+            "part": "motors/krakenX44",
+            "at": [50, 70, 0]
+        },
+        "Falcon 500": {
+            "part": "motors/falcon500V1V2",
+            "at": [0, 80, 0]
+        },
+        "NEO": {
+            "part": "motors/neo",
+            "at": [10, 80, 0]
+        },
+        "Planetary": {
+            "part": "planetaries/maxPlanetary",
+            "at": [20, 80, 0]
+        },
+        "Beam Break": {
+            "part": "sensors/breakBeamEmitter5",
+            "at": [30, 80, 0]
+        },
+        "Beam Break Receiver": {
+            "part": "sensors/breakBeamReceiver5",
+            "at": [31.5, 80, 0]
+        },
+        "Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 4,
+            "at": [40, 80, 0]
+        },
+        "Rounded Hex": {
+            "shape": "shaft",
+            "stock": "WCP-0914",
+            "length": 3,
+            "at": [50, 80, 0]
+        },
+        "Shaft": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "length": 4,
+            "material": "steel",
+            "at": [0, 90, 0]
+        },
+        "Roller": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 2,
+            "bore": 1.875,
+            "length": 8,
+            "material": "polycarbonate",
+            "at": [10, 90, 0]
+        },
+        "Pipe": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.5,
+            "bore": 1.375,
+            "length": 5,
+            "material": "aluminum",
+            "at": [20, 90, 0]
+        },
+        "Tube": {
+            "shape": "tube",
+            "size": [1, 2],
+            "wall": 0.125,
+            "length": 5,
+            "material": "aluminum",
+            "holes": {
+                "screws": {
+                    "face": "+y",
+                    "at": [
+                        [0, -2],
+                        [0, -1.5],
+                        [0, -1],
+                        [0, -0.5],
+                        [0, 0],
+                        [0, 0.5],
+                        [0, 1],
+                        [0, 1.5],
+                        [0, 2]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [30, 90, 0]
+        },
+        "Plate": {
+            "shape": "plate",
+            "thickness": 0.25,
+            "material": "aluminum",
+            "outline": {
+                "wall": 0.4
+            },
+            "holes": {
+                "bearing": {
+                    "at": [[0, 0]],
+                    "diameter": 1.125
+                },
+                "screws": {
+                    "at": [
+                        [-1.5, -1],
+                        [1.5, -1],
+                        [0, 2.2]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [40, 90, 0]
+        },
+        "Battery": {
+            "part": "electronics/battery",
+            "at": [0, 140, 0]
+        },
+        "RoboRIO": {
+            "part": "electronics/roboRio",
+            "at": [40, 140, 0]
+        },
+        "Limelight": {
+            "part": "sensors/limelight4",
+            "at": [80, 140, 0]
+        },
+        "Radio": {
+            "part": "blockElectronics/blockElectronic",
+            "choices": {
+                "device": "RADIO_2_0"
+            },
+            "at": [120, 140, 0]
+        },
+        "Swerve Module": {
+            "part": "swerves/mk5n",
+            "at": [160, 140, 0]
+        },
+        "Gear Rack": {
+            "partNumber": "WCP-0291",
+            "at": [200, 140, 0]
+        },
+        "Omni Wheel": {
+            "step": "../../../robots/citrus-2022/step/4- Vexpro Omni Wheel V2 (217-6194).step",
+            "at": [0, 190, 0]
+        },
+        "Mecanum Hub": {
+            "step": "step/Mecanum Hub.step",
+            "color": "#b8bcc2",
+            "massLb": 1,
+            "at": [40, 190, 0]
+        },
+        "Mecanum Rollers": {
+            "step": "step/Mecanum Rollers.step",
+            "color": "#2b2d30",
+            "massLb": 1,
+            "at": [40, 190, 0]
+        },
+        "Algae": {
+            "step": "step/Algae.step",
+            "color": "#35b79a",
+            "massLb": 1,
+            "at": [80, 190, 0]
+        },
+        "Cargo": {
+            "step": "step/Cargo.step",
+            "color": "#c8202f",
+            "massLb": 1,
+            "at": [120, 190, 0]
+        },
+        "Fuel": {
+            "step": "step/Fuel.step",
+            "color": "#f2d21b",
+            "massLb": 1,
+            "at": [160, 190, 0]
+        },
+        "Power Cell": {
+            "step": "step/Power Cell.step",
+            "color": "#f5e12a",
+            "massLb": 1,
+            "at": [200, 190, 0]
+        },
+        "Note": {
+            "step": "step/Note.step",
+            "color": "#f07a1a",
+            "massLb": 1,
+            "at": [240, 190, 0]
+        },
+        "Cube": {
+            "step": "step/Cube.step",
+            "color": "#6b3fa0",
+            "massLb": 1,
+            "at": [280, 190, 0]
+        },
+        "Cone": {
+            "step": "step/Cone.step",
+            "color": "#f4c20d",
+            "massLb": 1,
+            "at": [320, 190, 0]
+        },
+        "Coral": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 4.5,
+            "bore": 4,
+            "length": 11.875,
+            "material": "pvc",
+            "color": "#f3f3f0",
+            "at": [360, 190, 0]
+        },
+        "Chain Small": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T22_ALUMINUM"
+            },
+            "at": [0, 230, 0]
+        },
+        "Chain Large": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "WCP",
+                "chain": "ANSI_25",
+                "bore": "HEX_1_2",
+                "teeth": "T36_ALUMINUM"
+            },
+            "at": [4.5, 230, 0]
+        },
+        "Belt Small": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "width": "MM_9",
+                "teeth": "T24_ALUMINUM"
+            },
+            "at": [30, 230, 0]
+        },
+        "Belt Large": {
+            "part": "pulleys/pulley",
+            "choices": {
+                "vendor": "WCP",
+                "belt": "HTD_5MM",
+                "bore": "HEX_1_2",
+                "width": "MM_9",
+                "teeth": "T36_ALUMINUM"
+            },
+            "at": [34.921, 230, 0]
+        },
+        "Gas Spring": {
+            "step": "../../../robots/citrus-2022/step/4138T525_Gas Spring.step",
+            "color": "#2b2b2e",
+            "at": [0.0, 270.0, 0.0]
+        },
+        "Gas Spring Rod": {
+            "step": "../../../robots/citrus-2022/step/4138T525_Gas Spring 2.step",
+            "color": "#8c9199",
+            "at": [0, 0, 1.4186],
+            "on": "Gas Spring"
+        },
+        "Reamer": {
+            "step": "step/Reamer.step",
+            "color": "#9aa0a8",
+            "massLb": 0.1,
+            "at": [30, 270, 0]
+        },
+        "Tap": {
+            "step": "step/Tap.step",
+            "color": "#9aa0a8",
+            "massLb": 0.1,
+            "at": [40, 270, 0]
+        },
+        "Shim": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.505,
+            "length": 0.03,
+            "at": [50, 270, 0],
+            "material": "steel"
+        }
+    },
+    "runs": {
+        "Chain": {
+            "type": "chain",
+            "around": ["Chain Small", "Chain Large"]
+        },
+        "Belt": {
+            "type": "belt",
+            "around": ["Belt Small", "Belt Large"]
         }
     }
 }
