@@ -124,6 +124,25 @@ export interface SceneMotion extends Motion {
     poses: Record<string, Record<string, number>>;
 }
 
+/** What a robot does one pose after another, such as a climb. */
+export interface SceneSequence {
+    name: string;
+    /** The id of the mover that says how far along it is: 1 at its first step, 2 at the next. */
+    mover: string;
+    /** The pose each step is in. */
+    steps: string[];
+    /** How far each driver is at each stop from the first step to the last, the same time apart. */
+    stops: Record<string, number>[];
+    /** The game piece it takes along, by id. */
+    piece?: {
+        part: string;
+        /** Every part that shows the same one, of which only `part` is drawn. */
+        shownBy: string[];
+        /** The wheels and belts that touch it on the way. */
+        touching: string[];
+    };
+}
+
 export interface SceneAssembly {
     id: string;
     name: string;
@@ -166,6 +185,8 @@ export interface AssemblyScene {
     parts: ScenePart[];
     /** Absent from a robot published before parts could be dragged. */
     motion?: SceneMotion;
+    /** Absent where there are none, or from a robot published before there could be. */
+    sequences?: SceneSequence[];
     /** Absent from a robot published before its gears could turn. */
     trains?: SceneTrain[];
     /** The assemblies inside it, at any depth. A part's id starts with those it's in. */

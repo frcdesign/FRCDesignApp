@@ -132,7 +132,7 @@ const [ARMS, SHAFT, ROLLERS] = FOUND;
 const ARM = /^Intake\/Roller Frame\/(Left|Right) Arm$/;
 const PIVOT_SHAFT = /^Intake\/Pivot Gearbox\/Pivot Shaft$/;
 const PIVOT_ENDS =
-    /^Intake\/((Left|Right) (Pivot Plate|Arm Collar)$|Pivot Gearbox\/(Pivot Sprocket|Pivot Chain|Motor Plate|Outer Plate))/;
+    /^Intake\/((Left|Right) (Pivot Plate|Arm (Collar|Hub))$|Pivot Gearbox\/(Pivot Sprocket|Pivot Chain|Motor Plate|Outer Plate))/;
 const ROLLER = /^Intake\/Roller Frame\/(Top|Bottom) Roller\/(Axle|Wheels)/;
 const HELD =
     /^Intake\/Roller Frame\/((Left|Right) (Top|Bottom) Support$|Middle Bearings|Support Screws|Centering\/.*Middle Strip|(Top|Bottom) Roller\/(Left|Right) Support Spacers)/;

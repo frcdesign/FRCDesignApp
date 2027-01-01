@@ -22,6 +22,10 @@
         "Spring Balanced Arm": {
             "assembly": "Spring Balanced Arm.assembly.json",
             "at": [54, 0, 0]
+        },
+        "HXL Hub On Hex": {
+            "assembly": "HXL Hub On Hex.assembly.json",
+            "at": [72, 0, 10]
         }
     },
     "accept": [
@@ -87,6 +91,20 @@
                 "Driven HXL Pivot/Turning Arm/Right Arm Tube"
             ],
             "why": "Each pivot stands on its own"
+        },
+        {
+            "check": "loose-part",
+            "parts": [
+                "HXL Hub On Hex/Sprocket",
+                "HXL Hub On Hex/Screws#4",
+                "HXL Hub On Hex/Screws#3",
+                "HXL Hub On Hex/Screws#2",
+                "HXL Hub On Hex/Screws#1",
+                "HXL Hub On Hex/Hub",
+                "HXL Hub On Hex/Shaft"
+            ],
+            "why": "It's shown by itself",
+            "state": "41a53445"
         }
     ]
 }

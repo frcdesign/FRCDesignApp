@@ -43,6 +43,7 @@ import type {
     AssemblyScene,
     SceneModel,
     ScenePart,
+    SceneSequence,
     SceneSpin,
     SceneTrain
 } from "../../../../skill/src/assembly/scene.ts";
@@ -103,6 +104,7 @@ import {
 import { passGestures } from "./pin-gestures";
 import { amountsAt, eased, partOf, uneased } from "./playback";
 import { RUNNING_SPEED } from "./running";
+import { poseIn } from "./sequences";
 import {
     type Drawn,
     findTagged,
@@ -211,6 +213,8 @@ export interface Shown {
     playing?: Playing;
     /** Where it could go, for all of that to be fitted before it plays. */
     reaches?: readonly Moved[];
+    /** What it goes through in order, whose poses say what's there in place of `pose`. */
+    sequence?: SceneSequence;
     /** Whether what its motors drive turns, over and over. What moves turns what drives it either way. */
     isRunning?: boolean;
     /** What the drawing is centered on, and so turns around, wherever all of it is fitted. The middle of what's fitted, without. */
@@ -766,9 +770,7 @@ export class AssemblyStage {
         this.shown = shown;
         this.controls.touches.ONE = shown.isFlat ? TOUCH.PAN : TOUCH.ROTATE;
         for (const [i, { part, object, own }] of this.parts.entries()) {
-            object.visible =
-                !shown.hidden.has(part.id) &&
-                part.placed[shown.pose] !== undefined;
+            object.visible = this.isDrawn(part);
             const isSelected =
                 shown.selected.has(part.id) && !shown.taggedOn?.has(part.id);
             const tint = shown.tints?.get(part.id);
@@ -808,6 +810,18 @@ export class AssemblyStage {
         this.handles.show(this.handlesOn(shown));
         this.changed();
         this.redraw();
+    }
+
+    /** Whether a part is there now, or in any pose of the sequence it's in. */
+    private isDrawn({ id, placed }: ScenePart, isEver = false): boolean {
+        const { hidden, pose, sequence } = this.shown!;
+        if (hidden.has(id)) return false;
+        if (!sequence) return placed[pose] !== undefined;
+        if (id === sequence.piece?.part) return true;
+        const poses = isEver
+            ? sequence.steps
+            : [poseIn(sequence, this.moved())];
+        return poses.some((each) => placed[each] !== undefined);
     }
 
     /** Outlines some parts, even those that are hidden or behind others. */
@@ -1127,7 +1141,10 @@ export class AssemblyStage {
         ) ?? [this.goal];
         for (const placed of this.parts) {
             const { part, object, bodies } = placed;
-            if (!object.visible || (only && !only.has(part.id))) continue;
+            const isShown = shown?.sequence
+                ? this.isDrawn(part, true)
+                : object.visible;
+            if (!isShown || (only && !only.has(part.id))) continue;
             for (const position of positions) {
                 const places = this.placesOf(placed, position);
                 for (const [i, place] of places.entries()) {
@@ -1463,6 +1480,12 @@ export class AssemblyStage {
 
     private place(position: Position, parts = this.parts): void {
         this.position = position;
+        // A field element comes and goes with its poses
+        if (this.shown?.sequence) {
+            for (const { part, object } of this.parts) {
+                object.visible = this.isDrawn(part);
+            }
+        }
         // First, since an inline tensioner goes where its chain does
         for (const { part, links } of parts) {
             const { train, slides } = part.run?.loop ?? {};

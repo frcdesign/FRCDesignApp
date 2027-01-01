@@ -213,6 +213,18 @@ function withMotion(
                 return { ...place, rope: place.rope.map(heldIn) };
             }
             if ("run" in place) return { run: bothIn(place.run) };
+            if ("paths" in place) {
+                return {
+                    own: heldIn(place.own),
+                    paths: place.paths.map(({ mover, stops }) => ({
+                        mover: mover + movers,
+                        stops: stops.map(({ at, around }) => ({
+                            at: heldIn(at),
+                            around: around && heldIn(around)
+                        }))
+                    }))
+                };
+            }
             return heldIn(place);
         }
     };
