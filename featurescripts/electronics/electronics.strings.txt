@@ -18,6 +18,7 @@ Dialog
         | Robot Signal Light (RSL)
         | SPARK MAX Brushless Motor Controller
         | NEO Vortex Solo Adapter
+        | SPARK Flex Brushless Motor Controller
         | Talon FXS Motor Controller
         | Mini Power Module (MPM)
         | 2x12 Position Terminal Block (16A)

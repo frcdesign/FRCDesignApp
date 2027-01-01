@@ -188,6 +188,23 @@
         }
       ]
     },
+    "sparkFlex": {
+      "name": "SPARK Flex",
+      "feature": "libraryElectronicDevice",
+      "mateConnector": "mateConnector",
+      "location": null,
+      "records": [
+        {
+          "values": {},
+          "name": "SPARK Flex Brushless Motor Controller",
+          "vendor": "REV",
+          "partNumber": "REV-11-2159",
+          "material": "ABS",
+          "mass": 0.12,
+          "url": "https://www.revrobotics.com/rev-11-2159/"
+        }
+      ]
+    },
     "talonFxs": {
       "name": "Talon FXS",
       "feature": "libraryElectronicDevice",
@@ -949,6 +966,43 @@
         }
       ],
       "wireRoom": null,
+      "beam": null
+    },
+    {
+      "device": "SPARK_FLEX",
+      "studio": "sparkFlex",
+      "vendor": "REV",
+      "partNumber": "REV-11-2159",
+      "role": "motor-controller",
+      "terminals": [
+        {
+          "id": "positive",
+          "name": "Power +"
+        },
+        {
+          "id": "negative",
+          "name": "Power -"
+        },
+        {
+          "id": "can",
+          "name": "CAN"
+        }
+      ],
+      "wireRoom": [
+        {
+          "name": "power",
+          "from": [
+            42,
+            -10,
+            3
+          ],
+          "to": [
+            80.1,
+            10,
+            17
+          ]
+        }
+      ],
       "beam": null
     },
     {

@@ -91,6 +91,7 @@ const BUILDERS = {
         "buildPowerDistributionHub" : buildPowerDistributionHub,
         "buildMiniPowerModule" : buildMiniPowerModule,
         "buildSparkMax" : buildSparkMax,
+        "buildSparkFlex" : buildSparkFlex,
         "buildVortexSoloAdapter" : buildVortexSoloAdapter,
         "buildTalonFxs" : buildTalonFxs,
         "buildBattery" : buildBattery,

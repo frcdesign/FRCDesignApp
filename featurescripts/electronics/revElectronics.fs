@@ -335,17 +335,23 @@ export const buildThroughBoreEncoder = function(context is Context, id is Id)
         buildPiece(context, id + "plug", WHITE, [[prism(Y_DIRECTION, -36.15, -31, [[[6, -7], [11, -7], [11, 7], [6, 7]]])]], millimeter);
     };
 
+/** What docks to a NEO Vortex, seen from above, `scale` its size. */
+function vortexOutline(scale is number) returns array
+{
+    const outline = [
+            [12.76, -25.4], [20.16, -22.14, 16.9, -24.65], [27.4, -11.94], [27.4, 11.94, 30, 0], [20.16, 22.14], [12.76, 25.4, 16.9, 24.65],
+            [-12.76, 25.4], [-20.16, 22.14, -16.9, 24.65], [-27.4, 11.94], [-27.4, -11.94, -30, 0], [-20.16, -22.14], [-12.76, -25.4, -16.9, -24.65]
+        ];
+    return mapArray(outline, point => mapArray(point, value => value * scale));
+}
+
 /** The NEO Vortex Solo Adapter, from REV-11-2828's CAD: the side the motor docks to up, its wires toward +X. */
 export const buildVortexSoloAdapter = function(context is Context, id is Id)
     {
-        const outline = [
-                [12.76, -25.4], [20.16, -22.14, 16.9, -24.65], [27.4, -11.94], [27.4, 11.94, 30, 0], [20.16, 22.14], [12.76, 25.4, 16.9, 24.65],
-                [-12.76, 25.4], [-20.16, 22.14, -16.9, 24.65], [-27.4, 11.94], [-27.4, -11.94, -30, 0], [-20.16, -22.14], [-12.76, -25.4, -16.9, -24.65]
-            ];
-        const inner = mapArray(outline, point => mapArray(point, value => value * 0.945));
+        const inner = vortexOutline(0.945);
         const posts = grid([-13.25, 13.25], [-22.3, 22.3]);
         buildPiece(context, id + "housing", BLACK, [
-                    [prism(Z_DIRECTION, 0, 28.2, [outline])],
+                    [prism(Z_DIRECTION, 0, 28.2, [vortexOutline(1)])],
                     [
                         prism(Z_DIRECTION, 17.76, 29, [inner]),
                         prism(Z_DIRECTION, -1, 29, [circle([0, 0], 16.51)]),
@@ -374,5 +380,89 @@ export const buildVortexSoloAdapter = function(context is Context, id is Id)
         for (var name, wire in wires)
         {
             buildPiece(context, id + name, wire[1], [[cylinder(X_DIRECTION, wire[0], 4.5, 26, 41.56)]], millimeter);
+        }
+    };
+
+/** The SPARK Flex, from REV's model of it on a NEO Vortex: the side the motor docks to up, its wires toward +X. */
+export const buildSparkFlex = function(context is Context, id is Id)
+    {
+        const posts = grid([-13.24, 13.24], [-22.38, 22.38]);
+        // The Vortex's screws go through it, and its shaft
+        const through = prism(Z_DIRECTION, -1, 29, append(mapArray(posts, at => circle(at, 3.44)), circle([0, 0], 16.5)));
+        const phases = [[-23.5, 0], [-19.67, -11.43], [-19.67, 11.43]];
+        const inner = vortexOutline(0.945);
+        buildPiece(context, id + "housing", BLACK, [
+                    [prism(Z_DIRECTION, 0, 28.2, [vortexOutline(1)])],
+                    [
+                        prism(Z_DIRECTION, 17.66, 29, [inner]),
+                        prism(Z_DIRECTION, 12.96, 18, [[[-10.5, -24], [-18.6, -20.4], [-25.9, -11.3], [-25.9, 11.3, -28.3, 0], [-18.6, 20.4], [-10.5, 24]]]),
+                        // Its wall is lower but where the motor's is cut away round it
+                        prism(Z_DIRECTION, 25.2, 29, [rectangle([-16, -31], [31, 7]), rectangle([10.4, 16], [16, 31]), rectangle([-16, 16], [-6, 31])]),
+                        prism(X_DIRECTION, 24, 31, [rectangle([-11, 17.7], [7, 29])]),
+                        cylinder(Z_DIRECTION, [0, 0], 31.48, -1, 1.6),
+                        through
+                    ]
+                ], millimeter);
+        buildPiece(context, id + "posts", BLACK, [
+                    [prism(Z_DIRECTION, 10, 25.15, mapArray(posts, at => circle(at, 5.9))), prism(Z_DIRECTION, 10, 24.9, [rectangle([-7.1, 16.1], [10.3, 24.8])]), cylinder(Z_DIRECTION, [0, 0], 18.48, 10, 19.54)],
+                    [prism(Z_DIRECTION, 18, 26, [rectangle([-5.7, 17.4], [9, 23.3])]), through]
+                ], millimeter);
+        buildPiece(context, id + "cover", WHITE, [
+                    [
+                        cylinder(Z_DIRECTION, [0, 0], 38, 16.2, 21.7),
+                        prism(Z_DIRECTION, 16.2, 25.1, [[[-12.7, -24.5], [12.3, -24.5], [19.4, -21.4], [26.4, -11.5], [28.9, -6, 28, -8.8], [28.9, 6], [26.4, 11.5, 28, 8.8], [19.4, 21.4], [12.3, 24.5], [-12.7, 24.5]]])
+                    ],
+                    [
+                        cylinder(Z_DIRECTION, [0, 0], 36.8, 21.7, 26),
+                        turned([0, 0, 0], Z_DIRECTION, [[0, 18.74], [10, 18.74], [10.3, 20.5], [11.9, 21.75], [11.9, 23], [0, 23]]),
+                        prism(Z_DIRECTION, 15, 26, [rectangle([-6.6, 16.6], [9.8, 25]), circle([0, 0], 17.5)]),
+                        through
+                    ]
+                ], millimeter);
+        buildPiece(context, id + "sockets", BRASS_YELLOW, [
+                    [prism(Z_DIRECTION, 12, 20.96, mapArray(phases, at => circle(at, 5.5)))],
+                    [prism(Z_DIRECTION, 14, 22, mapArray(phases, at => circle(at, 4.5)))]
+                ], millimeter);
+        buildPiece(context, id + "motorPort", MEDIUM_GRAY, [
+                    [prism(Z_DIRECTION, 17, 24.4, [rectangle([-5.3, 17.7], [8.6, 23])])],
+                    [prism(Z_DIRECTION, 20, 25, [rectangle([-4, 18.3], [7.4, 22.4])])],
+                    [prism(Z_DIRECTION, 19, 23.5, [rectangle([-2.8, 19.6], [6.3, 20.8])])]
+                ], millimeter);
+
+        // The window over its USB port and lights, its two ears screwed down
+        buildPiece(context, id + "window", WHITE, [
+                    [prism(X_DIRECTION, 27, 30.25, [[[-10.9, 10.8], [-7, 10.8], [-7, 15], [7, 15], [7, 10.8], [10.9, 10.8], [10.9, 17.6], [6.9, 17.6], [6.9, 25.15], [-10.9, 25.15]]])],
+                    [prism(X_DIRECTION, 28.6, 32, [slot([-3, 19.4], [3, 19.4], 3.4)])]
+                ], millimeter);
+        buildPiece(context, id + "usb", STEEL_GRAY, [
+                    [prism(X_DIRECTION, 27, 29.5, [slot([-2.9, 19.4], [2.9, 19.4], 3.5)])],
+                    [prism(X_DIRECTION, 28.7, 31, [slot([-2.9, 19.4], [2.9, 19.4], 2.5)])]
+                ], millimeter);
+        buildPiece(context, id + "windowScrews", STEEL_GRAY, [mapArray([-8.84, 8.84], y => turned([0, y, 15.2], X_DIRECTION, [[0, 28], [1.7, 28], [1.7, 30.6], [1, 31.36], [0, 31.36]]))], millimeter);
+
+        const out = -36 * degree;
+        const at = (along, across) => [along * cos(out) - across * sin(out), along * sin(out) + across * cos(out)];
+        const opening = (from, to, half) => [at(from, -half), at(to, -half), at(to, half), at(from, half)];
+        buildPiece(context, id + "dataPort", MEDIUM_GRAY, [
+                    [prism(Z_DIRECTION, 17.5, 23.9, [opening(25.5, 35, 6.5)])],
+                    [prism(Z_DIRECTION, 18.8, 22.6, [opening(27.5, 36, 5.6)])]
+                ], millimeter);
+        buildPiece(context, id + "dataPins", BRASS_YELLOW, [
+                    concatenateArrays(mapArray([19.95, 21.45], z => mapArray(range(0, 4), i => prism(Z_DIRECTION, z - 0.2, z + 0.2, [[at(27, 1.27 * (i - 2) - 0.2), at(33, 1.27 * (i - 2) - 0.2), at(33, 1.27 * (i - 2) + 0.2), at(27, 1.27 * (i - 2) + 0.2)]]))))
+                ], millimeter);
+
+        // Its wires, cut short: they come 300 mm long
+        buildPiece(context, id + "boot", BLACK, [[prism(X_DIRECTION, 27, 35.9, [roundedRectangle([-5, 11.05], [5, 15.75], 1.5)])]], millimeter);
+        const wires = {
+                "positive" : { "at" : [-5, 9.1], "diameter" : 4.5, "color" : RED },
+                "negative" : { "at" : [5, 9.1], "diameter" : 4.5, "color" : DARK_BLOCK },
+                "canLow1" : { "at" : [-2.45, 13.35], "diameter" : 1.5, "color" : STANDARD_COLORS[StandardColor.CAN_LOW] },
+                "canHigh1" : { "at" : [-0.82, 13.35], "diameter" : 1.5, "color" : STANDARD_COLORS[StandardColor.CAN_HIGH] },
+                "canLow2" : { "at" : [0.82, 13.35], "diameter" : 1.5, "color" : STANDARD_COLORS[StandardColor.CAN_LOW] },
+                "canHigh2" : { "at" : [2.45, 13.35], "diameter" : 1.5, "color" : STANDARD_COLORS[StandardColor.CAN_HIGH] }
+            };
+        for (var name, wire in wires)
+        {
+            buildPiece(context, id + name, wire.color, [[cylinder(X_DIRECTION, wire.at, wire.diameter, 27, 41.5)]], millimeter);
         }
     };

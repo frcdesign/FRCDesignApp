@@ -478,6 +478,34 @@ export const CONTROL_DEVICES: Device[] = [
         ]
     },
     {
+        id: "SPARK_FLEX",
+        studio: "sparkFlex",
+        tab: "SPARK Flex",
+        name: "SPARK Flex Brushless Motor Controller",
+        vendor: "REV",
+        partNumber: "REV-11-2159",
+        url: "https://www.revrobotics.com/rev-11-2159/",
+        builder: "buildSparkFlex",
+        // TODO: assumed
+        material: "ABS",
+        color: "BLACK",
+        // TODO: confirm
+        mass: 0.12,
+        role: "motor-controller",
+        holes: {
+            spec: "TAPPED_HOLE_10_32",
+            at: [[-25.4, 0], [25.4, 0], [-17.96, -17.96], [17.96, -17.96], [-17.96, 17.96], [17.96, 17.96]],
+            from: 0,
+            length: 6.34
+        },
+        terminals: [
+            { id: "positive", name: "Power +", at: [41.5, -5, 9.1], out: [1, 0, 0] },
+            { id: "negative", name: "Power -", at: [41.5, 5, 9.1], out: [1, 0, 0] },
+            { id: "can", name: "CAN", at: [41.5, 0, 13.35], out: [1, 0, 0] }
+        ],
+        wireRoom: [{ name: "power", from: [42, -10, 3], to: [42 + BEND, 10, 17] }]
+    },
+    {
         id: "TALON_FXS",
         studio: "talonFxs",
         tab: "Talon FXS",
