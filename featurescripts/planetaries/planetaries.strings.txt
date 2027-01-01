@@ -116,6 +116,7 @@ Dialog
     Stage 1 ratio: 3:1 | 4:1 | 5:1
     Stage 2 ratio: 3:1 | 4:1 | 5:1
     Stage 3 ratio: 3:1 | 4:1 | 5:1
+    Output: 1/2" hex shaft | 5 mm hex bore
     Motor:
         | Kraken X60
         | Kraken X44
@@ -131,3 +132,54 @@ Dialog
         | 775 RedLine
         | CIM
         | None
+
+PlanetaryX
+==========
+A PlanetaryX gearbox in full detail.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Stages: 1 | 2 | 3
+    Stage 1 ratio: 3:1 | 4:1 | 5:1
+    Stage 2 ratio: 3:1 | 4:1 | 5:1
+    Stage 3 ratio: 3:1 | 4:1 | 5:1
+    Motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+        | Minion
+        | 775 RedLine
+        | CIM
+        | None
+    Wiring: Powerpole board | Ring terminals
+
+Thrifty Cycloidal
+=================
+A Thrifty Cycloidal gearbox in full detail.
+FeatureScript by Alex Kempen.
+
+Dialog
+    Output: Face | Adapter
+    Motor:
+        | Kraken X60
+        | Kraken X44
+        | NEO Vortex
+        | NEO V2.0
+        | Thrifty Pulsar
+        | Falcon 500 V1/2
+        | Falcon 500 V3
+        | NEO V1.1
+        | NEO V1.0
+        | NEO 550
+        | Minion
+        | 775 RedLine
+        | CIM
+        | None
+    Wiring: Powerpole board | Ring terminals

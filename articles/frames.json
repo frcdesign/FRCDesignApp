@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "sections": [
@@ -639,18 +639,16 @@
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
-                    "title": "Thrifty Bot elevator: rivets, and a few screws",
-                    "text": "The gussets where each upright meets the bottom rail have both. The screws go where there's room for a nut, or a plug to screw into.",
+                    "title": "Thriftybot Elevator: rivets, and a few screws",
+                    "text": "The gussets where each upright meets the bottom rail have both. The screws go all the way through the tube, where there's room for a nut.",
                     "model": {
                         "robot": "thrifty-elevator",
                         "file": "Base Stage.assembly.json",
                         "parts": [
                             "Left Bottom Front Gusset",
                             "Left Bottom Front Gusset Rivets",
-                            "Left Bottom Front Gusset Screw",
                             "Left Bottom Back Gusset",
                             "Left Bottom Back Gusset Rivets",
-                            "Left Bottom Back Gusset Screw",
                             "Left Gusset Bolts",
                             "Left Gusset Nuts"
                         ]

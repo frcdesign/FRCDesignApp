@@ -81,6 +81,42 @@ export enum UltraCartridge
     RATIO_5
 }
 
+export enum UltraOutput
+{
+    annotation { "Name" : "1/2\" hex shaft" }
+    HEX_1_2,
+    annotation { "Name" : "5 mm hex bore" }
+    HEX_5MM
+}
+
+export enum PlanetaryXStageCount
+{
+    annotation { "Name" : "1" }
+    STAGES_1,
+    annotation { "Name" : "2" }
+    STAGES_2,
+    annotation { "Name" : "3" }
+    STAGES_3
+}
+
+export enum PlanetaryXRatio
+{
+    annotation { "Name" : "3:1" }
+    RATIO_3,
+    annotation { "Name" : "4:1" }
+    RATIO_4,
+    annotation { "Name" : "5:1" }
+    RATIO_5
+}
+
+export enum CycloidalOutput
+{
+    annotation { "Name" : "Face" }
+    FACE,
+    annotation { "Name" : "Adapter" }
+    ADAPTER
+}
+
 /** Each MAX 180 Degree Gearbox's motor, in millimeters from its output, and its weight without it. */
 export const MAX_180_RATIOS = {
     Max180Ratio.RATIO_1 : { "name" : "1:1", "center" : 76.2, "mass" : 0.324 * kilogram },
@@ -129,10 +165,23 @@ export const ULTRA_CARTRIDGES = {
     UltraCartridge.RATIO_4 : { "ratio" : 4, "actual" : 76 / 21, "label" : { "width" : 6.75 * millimeter, "height" : 3.7 * millimeter, "center" : vector(-0.015, 0.93) * millimeter } },
     UltraCartridge.RATIO_5 : { "ratio" : 5, "actual" : 68 / 13, "label" : { "width" : 6.5 * millimeter, "height" : 3.7 * millimeter, "center" : vector(0.01, 0.93) * millimeter } }
 };
-/** What each cartridge weighs, and what its output and motor plate do. */
+/** What each cartridge weighs, what its output and motor plate do, and what its 1/2 in hex shaft does. */
 export const ULTRA_CARTRIDGE_MASS = 0.0355 * kilogram;
 export const ULTRA_MASS = 0.1 * kilogram;
+export const ULTRA_HEX_MASS = 0.018 * kilogram;
 export const ULTRA_PAGE = "https://www.revrobotics.com/frc/motion/ultraplanetary/";
+
+/** Each PlanetaryX gear set's ratio, and what a stage and the rest weigh. */
+export const PLANETARY_X_RATIOS = { PlanetaryXRatio.RATIO_3 : 3, PlanetaryXRatio.RATIO_4 : 4, PlanetaryXRatio.RATIO_5 : 5 };
+export const PLANETARY_X_STAGE_MASS = 0.31 * pound;
+export const PLANETARY_X_MASS = 0.57 * pound;
+export const PLANETARY_X_PAGE = "https://wcproducts.com/products/wcp-planetaryx";
+
+/** The Thrifty Cycloidal's weight, and what its adapter and motor plate add. */
+export const CYCLOIDAL_MASS = 0.91 * pound;
+export const CYCLOIDAL_ADAPTER_MASS = 0.16 * pound;
+export const CYCLOIDAL_PLATE_MASS = 0.1 * pound;
+export const CYCLOIDAL_PAGE = "https://www.thethriftybot.com/products/thrifty-cycloidal-gearbox";
 
 /** The MAX 90 Degree Gearbox's label, from the middle of its bottom. */
 export const MAX_90_LABEL = { "width" : 24 * millimeter, "height" : 38.95 * millimeter, "center" : vector(0.07, 34.185) * millimeter };
