@@ -248,10 +248,10 @@ it("quotes the article a finding is about, and links to the rest of it", () => {
     ]);
     fireEvent.click(rail("Guidance"));
     fireEvent.click(screen.getByText("Plate could twist."));
-    screen.getByText(/A shaft winds up like a spring/);
+    screen.getByText(/How far a shaft twists/);
     expect(
         screen
-            .getByText("Driving an arm: Getting the load across")
+            .getByText("Driving an arm: When to use hex shaft")
             .closest("a")!
             .getAttribute("href")
     ).toBe("/aster/articles/arm-pivot#across");

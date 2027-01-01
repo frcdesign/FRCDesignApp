@@ -92,6 +92,9 @@ export class SimpleMesh extends Mesh<BufferGeometry, MeshStandardMaterial> {
     }
 }
 
+/** What each of a part's colors was simplified to, since an article draws the same parts again each time they're scrolled to. */
+const known = new WeakMap<DrawnMesh, (BufferGeometry | undefined)[]>();
+
 /** A part drawn simply. What's see-through is apart from the rest, as it's drawn after it. */
 export function buildSimplePart(
     mesh: DrawnMesh,
@@ -112,14 +115,21 @@ export function buildSimplePart(
     };
     const isClear = ({ color: [, , , opacity = 1] }: Colored) => opacity < 1;
     const part = new Group();
+    const shapes = known.get(mesh) ?? [];
+    known.set(mesh, shapes);
     for (const isSeeThrough of [false, true]) {
         const colors = mesh.primitives.flatMap((primitive, i) =>
             isClear(primitive) === isSeeThrough ? [i] : []
         );
-        const geometry = simplified(
-            colors.map((i) => mesh.primitives[i]),
-            simplifier
-        );
+        const place = Number(isSeeThrough);
+        if (!(place in shapes)) {
+            shapes[place] = simplified(
+                colors.map((i) => mesh.primitives[i]),
+                simplifier
+            );
+        }
+        // Its own, since it's disposed of with the part. The numbers in it are shared
+        const geometry = shapes[place] && sharing(shapes[place]);
         if (!geometry) continue;
         const drawn = new SimpleMesh(
             geometry,
@@ -137,6 +147,14 @@ export function buildSimplePart(
         part.add(drawn);
     }
     return part;
+}
+
+function sharing({ attributes, index }: BufferGeometry): BufferGeometry {
+    const geometry = new BufferGeometry().setIndex(index);
+    for (const [name, attribute] of Object.entries(attributes)) {
+        geometry.setAttribute(name, attribute);
+    }
+    return geometry;
 }
 
 type Colored = DrawnMesh["primitives"][number];

@@ -1,0 +1,258 @@
+{
+    "format": 1,
+    "name": "Driven MAXSpline Arm",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Shaft": {
+            "shape": "shaft",
+            "stock": "REV-21-2520",
+            "length": 12,
+            "at": [-6, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Arm Tube": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 15.5,
+            "at": [-2.5, 0, -1.3],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, -1, 0],
+            "holes": {
+                "shaft": {
+                    "face": "+y",
+                    "at": [1.3, 0],
+                    "diameter": 1.5
+                },
+                "clamp": {
+                    "face": "+y",
+                    "at": [
+                        [0.3, -0.5],
+                        [0.3, 0.5],
+                        [2.3, -0.5],
+                        [2.3, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "standoffs": {
+                    "face": "+y",
+                    "at": [
+                        [14.3, -0.5],
+                        [14.3, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Left Clamp": {
+            "partNumber": "REV-21-2581",
+            "at": [-3.25, 0, 0],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Right Arm Tube": {
+            "shape": "tube",
+            "stock": "am-4205",
+            "length": 15.5,
+            "at": [2.5, 0, -1.3],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "holes": {
+                "shaft": {
+                    "face": "+y",
+                    "at": [1.3, 0],
+                    "diameter": 1.5
+                },
+                "clamp": {
+                    "face": "+y",
+                    "at": [
+                        [0.3, -0.5],
+                        [0.3, 0.5],
+                        [2.3, -0.5],
+                        [2.3, 0.5]
+                    ],
+                    "diameter": 0.201
+                },
+                "standoffs": {
+                    "face": "+y",
+                    "at": [
+                        [14.3, -0.5],
+                        [14.3, 0.5]
+                    ],
+                    "diameter": 0.201
+                }
+            }
+        },
+        "Right Clamp": {
+            "partNumber": "REV-21-2581",
+            "at": [3.25, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Shaft"]
+        },
+        "Left Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_75"
+            },
+            "on": "Left Arm Tube.clamp",
+            "at": [0, 0, 0.5]
+        },
+        "Left Clamp Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Left Arm Tube.clamp.back"
+        },
+        "Arm Sprocket": {
+            "part": "sprockets/sprocket",
+            "choices": {
+                "vendor": "REV",
+                "chain": "ANSI_35",
+                "bore": "MAX_SPLINE",
+                "teeth": "T48_ALUMINUM_BILLET"
+            },
+            "at": [3.75, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1],
+            "fixedTo": ["Shaft"],
+            "connectors": {
+                "bolts": {
+                    "at": [
+                        [1, 0.5, 0.0625],
+                        [1, -0.5, 0.0625],
+                        [-1, 0.5, 0.0625],
+                        [-1, -0.5, 0.0625]
+                    ],
+                    "zAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Standoff 1": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "length": 4,
+            "material": "aluminum",
+            "at": [-2, -0.5, 13],
+            "zAxis": [1, 0, 0]
+        },
+        "Standoff 2": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.5,
+            "bore": 0.159,
+            "boreDepth": 0.75,
+            "tap": "#10-32",
+            "length": 4,
+            "material": "aluminum",
+            "at": [-2, 0.5, 13],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Left Arm Tube.standoffs"
+        },
+        "Right Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_1_5"
+            },
+            "on": "Right Arm Tube.standoffs"
+        },
+        "Sprocket Spacers": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.201,
+            "length": 0.1875,
+            "material": "aluminum",
+            "on": "Right Arm Tube.clamp",
+            "at": [0, 0, 0.5]
+        },
+        "Sprocket Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_2_25"
+            },
+            "on": "Arm Sprocket.bolts"
+        },
+        "Sprocket Nuts": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "type": "NYLOCK"
+            },
+            "on": "Right Arm Tube.clamp.back"
+        },
+        "Right Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.55,
+            "bore": 1.395,
+            "length": 1.42,
+            "material": "PETG",
+            "category": "print",
+            "at": [4.01, 0, 0],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 1.55,
+            "bore": 1.395,
+            "length": 1.92,
+            "material": "PETG",
+            "category": "print",
+            "at": [-5.43, 0, 0],
+            "zAxis": [1, 0, 0]
+        }
+    },
+    "accept": [
+        {
+            "check": "chain-run",
+            "parts": ["Arm Sprocket"],
+            "why": "The motors and chain are left out, to show the pivot"
+        },
+        {
+            "check": "through-screw",
+            "parts": ["Standoff 1"],
+            "why": "It only keeps the two sides apart",
+            "state": "0fcaef4a"
+        },
+        {
+            "check": "through-screw",
+            "parts": ["Standoff 2"],
+            "why": "It only keeps the two sides apart",
+            "state": "0fcaef4a"
+        }
+    ]
+}
