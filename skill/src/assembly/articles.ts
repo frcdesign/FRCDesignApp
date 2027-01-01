@@ -59,6 +59,8 @@ export type Verdict = (typeof VERDICTS)[number];
 
 export const ALERT_SEVERITIES = ["info", "warning", "error"] as const;
 
+export const DRAWINGS = ["plate"] as const;
+
 /** What few would guess, and that costs them something. Its title says what. */
 export interface ArticleAlert {
     severity: (typeof ALERT_SEVERITIES)[number];
@@ -92,6 +94,8 @@ export interface ArticleExample {
         /** The pose it's drawn in, by its name. Its first one without. */
         pose?: string;
     };
+    /** A drawing of ours to play, in place of a model: a plate, a step at a time. */
+    drawing?: (typeof DRAWINGS)[number];
     /** What sorts of parts are picked out, each in its own color with its name beside it. */
     labels?: ArticleLabel[];
     /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't, so none shows its parts alone. */

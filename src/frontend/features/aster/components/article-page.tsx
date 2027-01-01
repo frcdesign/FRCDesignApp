@@ -58,6 +58,7 @@ import {
 import { WikiLink } from "./wiki-link";
 import { CopyLinkButton } from "./copy-link-button";
 import { ExampleModel } from "./example-model";
+import { PlateDrawing } from "./plate-drawing";
 import { VerdictFrame } from "./verdict-frame";
 import { RobotThumbnail } from "./robot-thumbnail";
 import styles from "./article-page.module.css";
@@ -385,6 +386,7 @@ function Example(props: ExampleProps): ReactNode {
         text,
         verdict,
         model: shown,
+        drawing,
         labels,
         around,
         faint,
@@ -445,7 +447,12 @@ function Example(props: ExampleProps): ReactNode {
                     </ExampleModel>
                 </Card.Section>
             )}
-            <Stack gap="xs" mt={shown && "md"}>
+            {drawing === "plate" && (
+                <Card.Section withBorder>
+                    <PlateDrawing />
+                </Card.Section>
+            )}
+            <Stack gap="xs" mt={(shown || drawing) && "md"}>
                 <Group gap="xs" wrap="nowrap">
                     <Title order={4}>{title}</Title>
                     {onComment && (

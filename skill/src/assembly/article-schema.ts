@@ -1,6 +1,11 @@
 /** What an article may hold, wherever it's kept. A leaf: the app's server reads it too. */
 import { z } from "zod";
-import { ALERT_SEVERITIES, type Article, VERDICTS } from "./articles.ts";
+import {
+    ALERT_SEVERITIES,
+    type Article,
+    DRAWINGS,
+    VERDICTS
+} from "./articles.ts";
 import { VIEW_IDS } from "./view-ids.ts";
 
 const line = z.string().trim().min(1).max(200);
@@ -25,6 +30,7 @@ const example = z
                 pose: line.optional()
             })
             .optional(),
+        drawing: z.enum(DRAWINGS).optional(),
         labels: some(
             z.strictObject({
                 name: line,
@@ -45,6 +51,10 @@ const example = z
         ({ model, around, faint, held }) =>
             (!around && !faint && !held) || (model?.parts && !model.view),
         "Only an example that picks out parts, and has no view, has something around them"
+    )
+    .refine(
+        ({ model, drawing }) => !model || !drawing,
+        "An example has a model or a drawing, not both"
     )
     .refine(
         ({ model, labels = [] }) =>

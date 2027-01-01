@@ -12,6 +12,11 @@
             ],
             "examples": [
                 {
+                    "title": "A plate, step by step",
+                    "text": "This is an intake's side plate. The big holes are bearings, and the small ones are screws into spacers. The outline goes past the screw in the middle, and every rib runs to it.",
+                    "drawing": "plate"
+                },
+                {
                     "title": "A ring of screws, in one arc",
                     "text": "The edge goes around the whole ring in one arc, then runs straight to the pivot.",
                     "verdict": "do",

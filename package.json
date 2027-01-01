@@ -11,7 +11,7 @@
     "scripts": {
         "dev": "wrangler d1 migrations apply DB --local && vite dev",
         "tunnel": "cloudflared tunnel run --token-file .tunnel-token",
-        "messages": "paraglide-js compile --project ./project.inlang --outdir ./src/frontend/paraglide --strategy baseLocale --emit-ts-declarations --silent && tsx scripts/articles.ts",
+        "messages": "paraglide-js compile --project ./project.inlang --outdir ./src/frontend/paraglide --strategy baseLocale --emit-ts-declarations --silent && tsx scripts/articles.ts && tsx scripts/plate-drawing.ts",
         "pretsc": "npm run messages",
         "tsc": "tsc -b",
         "cad:build": "tsx scripts/cad-addins.ts",
