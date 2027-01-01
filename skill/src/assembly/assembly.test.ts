@@ -300,6 +300,7 @@ const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 const OURS: Partial<Record<string, string>> = {
     reefscape: join(EXAMPLES, "robot"),
     "thrifty-elevator": join(EXAMPLES, "elevator"),
+    "wcp-elevator": join(EXAMPLES, "wcp-elevator"),
     "coral-robot": join(EXAMPLES, "coral-robot"),
     ...Object.fromEntries(
         LESSON_IDS.map((id) => [id, join(ROOT, "articles/models", id)])
@@ -6895,6 +6896,23 @@ describe("cutting stock", () => {
         const cut = holes({ length: 10.375, firstHole: 0.1875 });
         expect(cut).toHaveLength(21);
         expect(cut[0]).toBeCloseTo(0.1875);
+    });
+
+    it("cuts windows in a tube's faces", () => {
+        const size = [2, 1];
+        const grams = (windows?: object[]) =>
+            load({ Rail: rail({ windows }) }).parts[0].model.massGrams!;
+        const one = { face: "+y", at: [5.25, 0], size };
+        const whole = grams();
+        const near = whole - grams([one]);
+        expect(near).toBeGreaterThan(0);
+        expect(whole - grams([{ ...one, through: true }])).toBeCloseTo(
+            2 * near,
+            1
+        );
+        const both = grams([one, { ...one, face: "-y", corner: 0.125 }]);
+        expect(whole - both).toBeGreaterThan(1.8 * near);
+        expect(() => grams([{ ...one, face: "top" }])).toThrow(/windows/);
     });
 
     it("asks about custom tube", () => {

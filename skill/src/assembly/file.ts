@@ -429,6 +429,21 @@ const tube = z
                     through: z.boolean().default(true)
                 })
             )
+            .optional(),
+        /** Rectangles cut in its faces, such as for a belt to come out through. */
+        windows: z
+            .array(
+                z.strictObject({
+                    face: z.enum(["+y", "-y", "+z", "-z"]),
+                    /** Their middles, as a hole's are. */
+                    at: hole.at,
+                    /** How long each is along the tube, and how wide across it. */
+                    size: z.tuple([positive, positive]),
+                    corner: positive.optional(),
+                    /** Through both walls, or only its face's. */
+                    through: z.boolean().default(false)
+                })
+            )
             .optional()
     })
     .superRefine(({ stock, size, wall }, context) => {

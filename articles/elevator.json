@@ -1,5 +1,5 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Rigging an elevator",
     "intro": "An elevator's rigging is how one motor lifts every stage. Cascade and continuous are the two ways to route the lines, and either works with rope, belt or chain.",
     "sections": [
@@ -80,7 +80,24 @@
                 {
                     "title": "Belt",
                     "goodFor": "A continuous elevator that's driven up and down by one pulley",
-                    "costs": "Bigger pulleys, all facing the same way, and a clamp that fits the belt's teeth"
+                    "costs": "Bigger pulleys, all facing the same way, and a clamp that fits the belt's teeth",
+                    "examples": [
+                        {
+                            "title": "WCP belt elevator: belt inside the tubes",
+                            "text": "The belt on each side runs up inside the base's tube, over the top, down between the stages and up inside the second stage. Running the belt inside the tubes keeps it out of the way and protects it. The layout is inspired by FRC 2056's 2025 robot.",
+                            "model": {
+                                "robot": "wcp-elevator",
+                                "view": "rigging"
+                            },
+                            "moves": "all",
+                            "links": [
+                                {
+                                    "title": "FRC 2056, 2025 technical binder",
+                                    "url": "https://www.chiefdelphi.com/t/team-2056-op-robotics-2025-technical-binder-release/502550"
+                                }
+                            ]
+                        }
+                    ]
                 },
                 {
                     "title": "Chain",
@@ -234,6 +251,55 @@
                         "Carriage/Right Upper Belt Clamp",
                         "Carriage/Left Upper Toothed Belt Clamp",
                         "Carriage/Right Upper Toothed Belt Clamp",
+                        "Left Belt",
+                        "Right Belt"
+                    ]
+                },
+                {
+                    "title": "WCP belt elevator: a screw that pulls the clamp",
+                    "text": "The upper end of each belt is clamped to a block that slides in slots. Turning a screw pulls the block up, which tightens the belt. Two bolts then hold the block in place.",
+                    "model": {
+                        "robot": "wcp-elevator",
+                        "file": "Elevator.assembly.json",
+                        "parts": [
+                            "Carriage/Left Tension Screw",
+                            "Carriage/Right Tension Screw",
+                            "Carriage/Left Upper Belt Clamp",
+                            "Carriage/Right Upper Belt Clamp",
+                            "Carriage/Left Upper Toothed Plate",
+                            "Carriage/Right Upper Toothed Plate",
+                            "Carriage/Left Upper Clamp Plate",
+                            "Carriage/Right Upper Clamp Plate"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Tension screws",
+                            "parts": [
+                                "Carriage/Left Tension Screw",
+                                "Carriage/Right Tension Screw"
+                            ]
+                        },
+                        {
+                            "name": "Clamps that slide",
+                            "parts": [
+                                "Carriage/Left Upper Belt Clamp",
+                                "Carriage/Right Upper Belt Clamp",
+                                "Carriage/Left Upper Toothed Plate",
+                                "Carriage/Right Upper Toothed Plate",
+                                "Carriage/Left Upper Clamp Plate",
+                                "Carriage/Right Upper Clamp Plate"
+                            ]
+                        }
+                    ],
+                    "around": [
+                        "Carriage/Left Tension Bar",
+                        "Carriage/Right Tension Bar",
+                        "Carriage/Left Upright",
+                        "Carriage/Right Upright",
+                        "Carriage/Left Belt Idler",
+                        "Carriage/Right Belt Idler",
+                        "Carriage/Back Plate",
                         "Left Belt",
                         "Right Belt"
                     ]

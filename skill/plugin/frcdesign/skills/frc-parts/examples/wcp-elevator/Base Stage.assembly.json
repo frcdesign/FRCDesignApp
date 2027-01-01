@@ -1,0 +1,1450 @@
+{
+    "format": 1,
+    "name": "Base Stage",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Bottom Rail": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 27,
+            "at": [-13.5, 0, 0.5],
+            "zAxis": [0, -1, 0],
+            "firstHole": 0.5,
+            "holes": {
+                "access": {
+                    "face": "-y",
+                    "at": [
+                        [6.5, -0.5],
+                        [6.5, 0],
+                        [6.5, 0.5],
+                        [20.5, -0.5],
+                        [20.5, 0],
+                        [20.5, 0.5]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            }
+        },
+        "Front Gearbox Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-7, 0.5],
+                        [-6, 0.5],
+                        [-5, 0.5],
+                        [-3.5, 0.5],
+                        [-2, 0.5],
+                        [-0.5, 0.5],
+                        [7, 0.5],
+                        [6, 0.5],
+                        [5, 0.5],
+                        [3.5, 0.5],
+                        [2, 0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "plug": {
+                    "at": [
+                        [-7, 1.5],
+                        [7, 1.5]
+                    ],
+                    "diameter": 0.196
+                },
+                "upright": {
+                    "at": [
+                        [-7, 3],
+                        [-7, 3.5],
+                        [-7, 4],
+                        [7, 3],
+                        [7, 3.5],
+                        [7, 4]
+                    ],
+                    "diameter": 0.191
+                },
+                "shaft": {
+                    "at": [
+                        [-1.5, 2.7],
+                        [1.5, 2.7]
+                    ],
+                    "diameter": 1.125
+                },
+                "corner": {
+                    "at": [
+                        [-6.783, 2.387],
+                        [6.783, 2.387]
+                    ],
+                    "diameter": 0.257
+                },
+                "idler": {
+                    "at": [
+                        [-3.232, 3.6],
+                        [3.232, 3.6]
+                    ],
+                    "diameter": 0.257
+                },
+                "standoff": {
+                    "at": [
+                        [-5.75, 4.3],
+                        [5.75, 4.3],
+                        [0, 4.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.125
+            },
+            "motors": {
+                "leftMotor": {
+                    "motor": "KRAKEN_X60",
+                    "at": [-3.2387, 2.2341],
+                    "bore": 0.95,
+                    "screws": [150, 210, 270]
+                },
+                "rightMotor": {
+                    "motor": "KRAKEN_X60",
+                    "at": [3.2387, 2.2341],
+                    "bore": 0.95,
+                    "screws": [30, 330, 270]
+                }
+            },
+            "at": [0, -1, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Back Gearbox Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "rail": {
+                    "at": [
+                        [-7, 0.5],
+                        [-6, 0.5],
+                        [-5, 0.5],
+                        [-3.5, 0.5],
+                        [-2, 0.5],
+                        [-0.5, 0.5],
+                        [7, 0.5],
+                        [6, 0.5],
+                        [5, 0.5],
+                        [3.5, 0.5],
+                        [2, 0.5],
+                        [0.5, 0.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "plug": {
+                    "at": [
+                        [-7, 1.5],
+                        [7, 1.5]
+                    ],
+                    "diameter": 0.196
+                },
+                "upright": {
+                    "at": [
+                        [-7, 3],
+                        [-7, 3.5],
+                        [-7, 4],
+                        [7, 3],
+                        [7, 3.5],
+                        [7, 4]
+                    ],
+                    "diameter": 0.191
+                },
+                "shaft": {
+                    "at": [
+                        [-1.5, 2.7],
+                        [1.5, 2.7]
+                    ],
+                    "diameter": 1.125
+                },
+                "corner": {
+                    "at": [
+                        [-6.783, 2.387],
+                        [6.783, 2.387]
+                    ],
+                    "diameter": 0.257
+                },
+                "idler": {
+                    "at": [
+                        [-3.232, 3.6],
+                        [3.232, 3.6]
+                    ],
+                    "diameter": 0.257
+                },
+                "standoff": {
+                    "at": [
+                        [-5.75, 4.3],
+                        [5.75, 4.3],
+                        [0, 4.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "lighten": {
+                "pattern": "truss",
+                "wall": 0.25,
+                "tab": 0.2,
+                "rib": 0.25,
+                "corner": 0.125
+            },
+            "at": [0, 1.125, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Back Plate Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Back Gearbox Plate.rail.back",
+                "Back Gearbox Plate.upright.back"
+            ]
+        },
+        "Front Plate Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_3_8"
+            },
+            "on": ["Front Gearbox Plate.rail", "Front Gearbox Plate.upright"]
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 33.5,
+            "at": [-7, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "firstHole": 0.5,
+            "holes": {
+                "corner": {
+                    "face": "+z",
+                    "at": [[1.387, 0.21699999999999964]],
+                    "diameter": 0.257
+                }
+            },
+            "windows": [
+                {
+                    "face": "+y",
+                    "at": [1.387, 0],
+                    "size": [1.35, 1.2],
+                    "corner": 0.125
+                }
+            ]
+        },
+        "Left Upright Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [-7, 0, 1],
+            "zAxis": [0, 0, -1],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Upright Rail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": [
+                "Bottom Rail.left1#13",
+                "Bottom Rail.left2#13",
+                "Bottom Rail.left3#13"
+            ],
+            "at": [0, 0, -0.0625],
+            "flip": true
+        },
+        "Left Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": ["Back Gearbox Plate.plug.back#1"]
+        },
+        "Left Front Plug Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": ["Front Gearbox Plate.plug#1"]
+        },
+        "Left Motor": {
+            "part": "motors/krakenX60",
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
+            "on": "Front Gearbox Plate.leftMotor",
+            "flip": true
+        },
+        "Left Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Front Gearbox Plate.leftMotorScrews.back"
+        },
+        "Left Motor Pinion": {
+            "partNumber": "WCP-1010",
+            "on": "Left Motor",
+            "at": [0, 0, 0.495],
+            "fixedTo": ["Left Motor"]
+        },
+        "Left Drive Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0915",
+            "length": 2.48,
+            "at": [-1.5, 1.24, 2.7],
+            "zAxis": [0, -1, 0],
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20"
+        },
+        "Left Drive Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Front Gearbox Plate.shaft.back#1",
+                "Back Gearbox Plate.shaft#1"
+            ]
+        },
+        "Left Shaft Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Left Drive Shaft.start", "Left Drive Shaft.end"],
+            "at": [0, 0, 0.01]
+        },
+        "Left Shaft Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Shaft Washers.top"
+        },
+        "Left Front Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_32"
+            },
+            "at": [-1.5, -0.9214, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Drive Gear": {
+            "partNumber": "WCP-0121",
+            "at": [-1.5, -0.657, 2.7],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Left Drive Shaft"]
+        },
+        "Left Drive Pulley": {
+            "partNumber": "WCP-0993",
+            "at": [-1.5, 0.029500000000000026, 2.7],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Left Drive Shaft"],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.0295],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Wide Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_4"
+            },
+            "at": [-1.5, 0.5920000000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Medium Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_8"
+            },
+            "at": [-1.5, 0.7795000000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Narrow Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_16"
+            },
+            "at": [-1.5, 0.8732500000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Thin Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_32"
+            },
+            "at": [-1.5, 0.9201250000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Corner Idler": {
+            "shape": "hub",
+            "category": "print",
+            "material": "Onyx",
+            "at": [-6.783, 0.53125, 2.387],
+            "zAxis": [0, -1, 0],
+            "layers": [
+                {
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.709,
+                    "teeth": 16,
+                    "flanges": "small",
+                    "name": "belt"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.45
+            },
+            "seats": {
+                "across": 0.625,
+                "depth": 0.196
+            },
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.5312],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Smooth Idler": {
+            "shape": "hub",
+            "category": "print",
+            "material": "Onyx",
+            "layers": [
+                {
+                    "across": 0.84,
+                    "length": 0.8
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.45
+            },
+            "seats": {
+                "across": 0.625,
+                "depth": 0.196
+            },
+            "at": [-3.232, 0.4, 3.6],
+            "zAxis": [0, -1, 0],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.4],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Corner Idler Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Front Gearbox Plate.corner#1"
+        },
+        "Left Corner Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Back Gearbox Plate.corner.back#1"
+        },
+        "Left Smooth Idler Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Front Gearbox Plate.idler#1"
+        },
+        "Left Smooth Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Back Gearbox Plate.idler.back#1"
+        },
+        "Left Stage Bumper": {
+            "shape": "plate",
+            "category": "print",
+            "material": "TPU",
+            "color": "#333333",
+            "thickness": 1.9,
+            "outline": [
+                [-0.45, -0.45],
+                [0.45, -0.45],
+                [0.45, 0.45],
+                [-0.45, 0.45]
+            ],
+            "corner": 0.1,
+            "holes": {
+                "standoff": {
+                    "at": [0, 0],
+                    "diameter": 0.51
+                }
+            },
+            "at": [-5.75, 0.95, 4.3],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Gearbox Standoffs"]
+        },
+        "Left Top Belt Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "BELT_IN_TUBE",
+                "pulleyType": "TOOTHED",
+                "hardstop": "WCP"
+            },
+            "at": [-7.0, 0.0, 34.5],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0.0, 1.0, 0.0],
+            "connectors": {
+                "belt": {
+                    "at": [0, -0.184, 0.5512],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Left Top Belt Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": [
+                "Left Upright.top1#65",
+                "Left Upright.top1#66",
+                "Left Upright.bottom1#65",
+                "Left Upright.bottom1#66"
+            ],
+            "at": [0, 0, 0.25]
+        },
+        "Left Top Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "NO"
+            },
+            "at": [-6.25, 0.0, 36.5],
+            "zAxis": [-1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, 1.0],
+            "connectors": {
+                "seats": {
+                    "at": [
+                        [0.295, -0.5, 0.75],
+                        [0.295, 0, 0.75],
+                        [0.295, 0.5, 0.75]
+                    ],
+                    "zAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Top Bearing Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_125"
+            },
+            "on": ["Left Top Bearing Block.seats"]
+        },
+        "Left Crossbar Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "upright": {
+                    "at": [
+                        [-0.5, 30.5],
+                        [-0.5, 31.5],
+                        [-0.5, 32.5],
+                        [0.5, 30.5],
+                        [0.5, 31.5],
+                        [0.5, 32.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "crossbar": {
+                    "at": [
+                        [2.25, 31],
+                        [2.25, 31.5],
+                        [2.25, 32]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [-7.625, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Crossbar Plate Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": "Left Crossbar Plate.upright.back"
+        },
+        "Left Crossbar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Left Crossbar Plate.crossbar.back"
+        },
+        "Left Crossbar Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [-7.5, 2.25, 31.5],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Left Crossbar Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": ["Crossbar.top1#1", "Crossbar.bottom1#1"]
+        },
+        "Left Corner Idler Front Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [-6.783, -0.53125, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Corner Idler Back Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [-6.783, 0.53125, 2.387],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Corner Idler Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.6705,
+            "material": "aluminum",
+            "at": [-6.783, 0.3352, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Corner Idler Front Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4062,
+            "material": "aluminum",
+            "at": [-6.783, -0.5312, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Corner Idler Back Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4062,
+            "material": "aluminum",
+            "at": [-6.783, 0.9375, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Smooth Idler Front Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [-3.232, -0.4, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Smooth Idler Back Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [-3.232, 0.4, 3.6],
+            "zAxis": [0, 1, 0]
+        },
+        "Left Smooth Idler Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.408,
+            "material": "aluminum",
+            "at": [-3.232, 0.204, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Smooth Idler Front Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.6,
+            "material": "aluminum",
+            "at": [-3.232, -0.4, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Left Smooth Idler Back Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.6,
+            "material": "aluminum",
+            "at": [-3.232, 1.0, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 33.5,
+            "at": [7, 0, 1],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "firstHole": 0.5,
+            "holes": {
+                "corner": {
+                    "face": "+z",
+                    "at": [[1.387, -0.21699999999999964]],
+                    "diameter": 0.257
+                }
+            },
+            "windows": [
+                {
+                    "face": "-y",
+                    "at": [1.387, 0],
+                    "size": [1.35, 1.2],
+                    "corner": 0.125
+                }
+            ]
+        },
+        "Right Upright Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [7, 0, 1],
+            "zAxis": [0, 0, -1],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Upright Rail Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": [
+                "Bottom Rail.left1#41",
+                "Bottom Rail.left2#41",
+                "Bottom Rail.left3#41"
+            ],
+            "at": [0, 0, -0.0625],
+            "flip": true
+        },
+        "Right Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": ["Back Gearbox Plate.plug.back#2"]
+        },
+        "Right Front Plug Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": ["Front Gearbox Plate.plug#2"]
+        },
+        "Right Motor": {
+            "part": "motors/krakenX60",
+            "choices": {
+                "wiring": "RING_TERMINALS"
+            },
+            "on": "Front Gearbox Plate.rightMotor",
+            "flip": true
+        },
+        "Right Motor Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Front Gearbox Plate.rightMotorScrews.back"
+        },
+        "Right Motor Pinion": {
+            "partNumber": "WCP-1010",
+            "on": "Right Motor",
+            "at": [0, 0, 0.495],
+            "fixedTo": ["Right Motor"]
+        },
+        "Right Drive Shaft": {
+            "shape": "shaft",
+            "stock": "WCP-0915",
+            "length": 2.48,
+            "at": [1.5, 1.24, 2.7],
+            "zAxis": [0, -1, 0],
+            "bore": 0.201,
+            "boreDepth": 0.75,
+            "tap": "1/4-20"
+        },
+        "Right Drive Bearings": {
+            "partNumber": "WCP-0783",
+            "on": [
+                "Front Gearbox Plate.shaft.back#2",
+                "Back Gearbox Plate.shaft#2"
+            ]
+        },
+        "Right Shaft Washers": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "on": ["Right Drive Shaft.start", "Right Drive Shaft.end"],
+            "at": [0, 0, 0.01]
+        },
+        "Right Shaft Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Shaft Washers.top"
+        },
+        "Right Front Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_32"
+            },
+            "at": [1.5, -0.9214, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Drive Gear": {
+            "partNumber": "WCP-0121",
+            "at": [1.5, -0.657, 2.7],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Right Drive Shaft"]
+        },
+        "Right Drive Pulley": {
+            "partNumber": "WCP-0993",
+            "at": [1.5, 0.029500000000000026, 2.7],
+            "zAxis": [0, -1, 0],
+            "fixedTo": ["Right Drive Shaft"],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.0295],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Wide Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_4"
+            },
+            "at": [1.5, 0.5920000000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Medium Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_8"
+            },
+            "at": [1.5, 0.7795000000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Narrow Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_16"
+            },
+            "at": [1.5, 0.8732500000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Thin Shaft Spacer": {
+            "part": "shaftSpacers/spacer",
+            "choices": {
+                "vendor": "WCP",
+                "bore": "HEX_1_2",
+                "width": "IN_1_32"
+            },
+            "at": [1.5, 0.9201250000000001, 2.7],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Corner Idler": {
+            "shape": "hub",
+            "category": "print",
+            "material": "Onyx",
+            "at": [6.783, 0.53125, 2.387],
+            "zAxis": [0, -1, 0],
+            "layers": [
+                {
+                    "belt": "5mm HTD",
+                    "beltWidth": 0.709,
+                    "teeth": 16,
+                    "flanges": "small",
+                    "name": "belt"
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.45
+            },
+            "seats": {
+                "across": 0.625,
+                "depth": 0.196
+            },
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.5312],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Smooth Idler": {
+            "shape": "hub",
+            "category": "print",
+            "material": "Onyx",
+            "layers": [
+                {
+                    "across": 0.84,
+                    "length": 0.8
+                }
+            ],
+            "bore": {
+                "profile": "round",
+                "across": 0.45
+            },
+            "seats": {
+                "across": 0.625,
+                "depth": 0.196
+            },
+            "at": [3.232, 0.4, 3.6],
+            "zAxis": [0, -1, 0],
+            "connectors": {
+                "belt": {
+                    "at": [0, 0, 0.4],
+                    "zAxis": [0, 0, 1],
+                    "xAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Corner Idler Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Front Gearbox Plate.corner#2"
+        },
+        "Right Corner Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Back Gearbox Plate.corner.back#2"
+        },
+        "Right Smooth Idler Bolt": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_2_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Front Gearbox Plate.idler#2"
+        },
+        "Right Smooth Idler Nut": {
+            "part": "fasteners/nut",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "NYLOCK"
+            },
+            "on": "Back Gearbox Plate.idler.back#2"
+        },
+        "Right Stage Bumper": {
+            "shape": "plate",
+            "category": "print",
+            "material": "TPU",
+            "color": "#333333",
+            "thickness": 1.9,
+            "outline": [
+                [-0.45, -0.45],
+                [0.45, -0.45],
+                [0.45, 0.45],
+                [-0.45, 0.45]
+            ],
+            "corner": 0.1,
+            "holes": {
+                "standoff": {
+                    "at": [0, 0],
+                    "diameter": 0.51
+                }
+            },
+            "at": [5.75, 0.95, 4.3],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Gearbox Standoffs"]
+        },
+        "Right Top Belt Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "BELT_IN_TUBE",
+                "pulleyType": "TOOTHED",
+                "hardstop": "WCP"
+            },
+            "at": [7.0, 0.0, 34.5],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0.0, -1.0, 0.0],
+            "connectors": {
+                "belt": {
+                    "at": [0, -0.184, 0.5512],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Right Top Belt Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": [
+                "Right Upright.top1#65",
+                "Right Upright.top1#66",
+                "Right Upright.bottom1#65",
+                "Right Upright.bottom1#66"
+            ],
+            "at": [0, 0, 0.25]
+        },
+        "Right Top Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "NO"
+            },
+            "at": [6.25, 0.0, 36.5],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, 1.0],
+            "connectors": {
+                "seats": {
+                    "at": [
+                        [0.295, -0.5, 0.75],
+                        [0.295, 0, 0.75],
+                        [0.295, 0.5, 0.75]
+                    ],
+                    "zAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Top Bearing Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_125"
+            },
+            "on": ["Right Top Bearing Block.seats"]
+        },
+        "Right Crossbar Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": {
+                "wall": 0.25
+            },
+            "holes": {
+                "upright": {
+                    "at": [
+                        [-0.5, 30.5],
+                        [-0.5, 31.5],
+                        [-0.5, 32.5],
+                        [0.5, 30.5],
+                        [0.5, 31.5],
+                        [0.5, 32.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "crossbar": {
+                    "at": [
+                        [2.25, 31],
+                        [2.25, 31.5],
+                        [2.25, 32]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [7.5, 0, 0],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Right Crossbar Plate Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": "Right Crossbar Plate.upright"
+        },
+        "Right Crossbar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": "Right Crossbar Plate.crossbar"
+        },
+        "Right Crossbar Plug": {
+            "part": "tubePlugs/tubePlug",
+            "choices": {
+                "vendor": "WCP",
+                "dimensions": "TUBE_2X1",
+                "wall": "WALL_1_16"
+            },
+            "at": [7.5, 2.25, 31.5],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 0, 1]
+        },
+        "Right Crossbar Plug Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": ["Crossbar.top1#29", "Crossbar.bottom1#29"]
+        },
+        "Right Corner Idler Front Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [6.783, -0.53125, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Corner Idler Back Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [6.783, 0.53125, 2.387],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Corner Idler Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.6705,
+            "material": "aluminum",
+            "at": [6.783, 0.3352, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Corner Idler Front Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4062,
+            "material": "aluminum",
+            "at": [6.783, -0.5312, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Corner Idler Back Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.4062,
+            "material": "aluminum",
+            "at": [6.783, 0.9375, 2.387],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Smooth Idler Front Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [3.232, -0.4, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Smooth Idler Back Bearing": {
+            "part": "bearings/bearing",
+            "choices": {
+                "vendor": "WCP",
+                "type": "RADIAL",
+                "size": "IN_1_4",
+                "dimensions": "OD_0_625_X_0_196"
+            },
+            "at": [3.232, 0.4, 3.6],
+            "zAxis": [0, 1, 0]
+        },
+        "Right Smooth Idler Inner Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.408,
+            "material": "aluminum",
+            "at": [3.232, 0.204, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Smooth Idler Front Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.6,
+            "material": "aluminum",
+            "at": [3.232, -0.4, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Right Smooth Idler Back Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.375,
+            "bore": 0.257,
+            "length": 0.6,
+            "material": "aluminum",
+            "at": [3.232, 1.0, 3.6],
+            "zAxis": [0, -1, 0]
+        },
+        "Crossbar": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 15,
+            "at": [-7.5, 2.25, 31.5],
+            "zAxis": [0, 0, 1],
+            "firstHole": 0.5
+        },
+        "Gearbox Standoffs": {
+            "partNumber": "WCP-0230",
+            "on": ["Front Gearbox Plate.standoff.back"]
+        },
+        "Gearbox Standoff Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_5"
+            },
+            "on": [
+                "Front Gearbox Plate.standoff",
+                "Back Gearbox Plate.standoff.back"
+            ]
+        }
+    },
+    "accept": [
+        {
+            "check": "overlap",
+            "parts": ["Left Upright", "Left Top Belt Block"],
+            "why": "The hardstops lie flat against the tube"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Right Upright", "Right Top Belt Block"],
+            "why": "The hardstops lie flat against the tube"
+        },
+        {
+            "check": "uneven-pair",
+            "parts": ["Left Motor", "Right Motor"],
+            "why": "Only the motors' wires are off center",
+            "state": "17c9db49"
+        },
+        {
+            "check": "uneven-pair",
+            "parts": ["Left Top Belt Block", "Right Top Belt Block"],
+            "why": "Only the bolt and nut through each pulley are off center",
+            "state": "95059357"
+        }
+    ]
+}
