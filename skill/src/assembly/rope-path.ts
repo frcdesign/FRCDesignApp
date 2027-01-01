@@ -51,6 +51,15 @@ const PASSING = 0.5;
 const TIMES = 12;
 /** How much of a turn each piece of a bend is at most. */
 const PIECE = Math.PI / 12;
+/** How far inside a bend its pieces cut, in millimeters. It's what makes a wide one have more. */
+const CUT = 0.5;
+
+/** How many pieces to draw a bend as, which has to do for however far it goes around as it moves. */
+function piecesFor(radius: number, turn: number): number {
+    if (!radius) return 0;
+    const each = Math.min(PIECE, 2 * Math.acos(Math.max(0, 1 - CUT / radius)));
+    return Math.max(4, Math.ceil(Math.abs(turn) / each));
+}
 
 function onWheel({ at, radius }: RopeBend, angle: number): Vec3 {
     return add(
@@ -166,9 +175,7 @@ export function ropePath(
         wheels: radii.map((radius, i) => ({
             radius,
             side: sides[i],
-            pieces: radius
-                ? Math.max(4, Math.ceil(Math.abs(lay.bends[i].turn) / PIECE))
-                : 0
+            pieces: piecesFor(radius, lay.bends[i].turn)
         }))
     };
 }

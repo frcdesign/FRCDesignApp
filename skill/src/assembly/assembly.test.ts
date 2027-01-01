@@ -44,7 +44,7 @@ import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { readStep } from "../../../fs/tests/step-reader.ts";
 import { partLibrary } from "../../part-library.ts";
-import { check, drives, ratios, sweep } from "./checks.ts";
+import { check, drives, ratios, sweep, uncheckedReport } from "./checks.ts";
 import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
 import { madeToSize } from "./made-to-size.ts";
@@ -106,6 +106,7 @@ import {
     within,
     WORLD
 } from "./frames.ts";
+import { ropePath } from "./rope-path.ts";
 import { Fitter } from "./fit.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
@@ -7439,6 +7440,25 @@ describe("parts the operations make", () => {
             ]);
         });
 
+        it("bends around something wide in more pieces", () => {
+            const origin = (x: number, y: number) => ({
+                ...WORLD,
+                origin: [x, y, 0] as Vec3
+            });
+            const pieces = (radius: number) =>
+                ropePath(
+                    [
+                        origin(-2 * radius, -radius),
+                        origin(0, 0),
+                        origin(-2 * radius, radius)
+                    ],
+                    [0, radius, 0],
+                    3
+                ).wheels[1].pieces;
+            expect(pieces(20)).toBe(12);
+            expect(pieces(150)).toBeGreaterThan(18);
+        });
+
         it("finds one that would have to stretch", () => {
             const found = allOf(cascade(1)).filter(
                 (finding) => finding.check === "rope-length"
@@ -9585,9 +9605,11 @@ describe("a STEP file of a whole assembly", () => {
         );
         const { findings } = check(loader.load(back.file));
         expect(findings.map((finding) => finding.check)).toContain("imported");
-        const { manifest } = buildRobot(new Loader(library), back.file, {
-            isChecked: false
-        });
+        const { manifest } = buildRobot(
+            new Loader(library),
+            back.file,
+            uncheckedReport
+        );
         expect(manifest.isImported).toBe(true);
     });
 

@@ -1,0 +1,2503 @@
+{
+  "format": 1,
+  "name": "Climber Base",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Right Angle Gearbox": {
+      "part": "planetaries/max90Gearbox",
+      "at": [
+        2.75,
+        10.375,
+        6.5
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Outer Tube": {
+      "step": "step/am-4669 1.5 x 1.5 x 30 Full Drilled 1 Stage Tube.step",
+      "color": "#e5eaed",
+      "buy": {
+        "name": "1.5 x 1.5 x 30 Full Drilled 1 Stage Tube",
+        "vendor": "AndyMark",
+        "partNumber": "am-4669"
+      }
+    },
+    "Climber Clamp Block": {
+      "step": "step/3DP Climber Clamp Block.step",
+      "color": "#323232"
+    },
+    "Winch Spacer": {
+      "part": "shaftSpacers/spacer",
+      "choices": {
+        "vendor": "THRIFTYBOT",
+        "width": "IN_1_4"
+      },
+      "at": [
+        2.750087,
+        11.5,
+        5.249722
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.240827104,
+        0,
+        0.970568033
+      ]
+    },
+    "Climber Motor": {
+      "part": "motors/krakenX60",
+      "at": [
+        2.752085,
+        10.373354,
+        9.0
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.0662739,
+        0.997801468,
+        0.0
+      ]
+    },
+    "Planetary Output": {
+      "step": "step/MAXPlanetary Output Slice.step",
+      "color": "#404040"
+    },
+    "Gearbox Screw": {
+      "step": "step/#10-32 x 0.5_ L BHCS (Steel, Black Oxide).step",
+      "color": "#373737",
+      "buy": {
+        "name": "#10-32 x 0.5_ L BHCS (Steel, Black Oxide)",
+        "vendor": "Any"
+      }
+    },
+    "Planetary Stage": {
+      "step": "step/MAXPlanetary 3_1 Slice.step",
+      "color": "#eaeaea"
+    },
+    "Planetary Input": {
+      "step": "step/MAXPlanetary Input Slice.step",
+      "color": "#404040"
+    },
+    "Planetary Motor Coupler": {
+      "step": "step/Kraken Spline MAXPlanetary Input Coupler.step",
+      "color": "#b3b3b3"
+    },
+    "Gearbox Screw 2": {
+      "step": "step/#10-32 x 0.375_ L SHCS (Steel, Black Oxide).step",
+      "color": "#373737",
+      "buy": {
+        "name": "#10-32 x 0.375_ L SHCS (Steel, Black Oxide)",
+        "vendor": "Any"
+      },
+      "at": [
+        1.921463,
+        9.816517,
+        8.875
+      ],
+      "zAxis": [
+        -0.002682813,
+        0.999996401,
+        0
+      ],
+      "xAxis": [
+        -0.999996401,
+        -0.002682813,
+        0
+      ]
+    },
+    "Gearbox Screw 3": {
+      "step": "step/#10-32 x 1.5_ L SHCS (Steel, Black Oxide).step",
+      "color": "#373737",
+      "buy": {
+        "name": "#10-32 x 1.5_ L SHCS (Steel, Black Oxide)",
+        "vendor": "Any"
+      },
+      "at": [
+        3.816845,
+        9.532457,
+        8.375
+      ],
+      "zAxis": [
+        0.002682813,
+        -0.999996401,
+        0
+      ],
+      "xAxis": [
+        -0.999996401,
+        -0.002682813,
+        0
+      ]
+    },
+    "Gearbox Screw 4": {
+      "step": "step/#10-32 x 1.5_ L SHCS (Steel, Black Oxide).step",
+      "color": "#373737",
+      "buy": {
+        "name": "#10-32 x 1.5_ L SHCS (Steel, Black Oxide)",
+        "vendor": "Any"
+      },
+      "at": [
+        1.687325,
+        11.21425,
+        8.375
+      ],
+      "zAxis": [
+        0.002682813,
+        -0.999996401,
+        0
+      ],
+      "xAxis": [
+        -0.999996401,
+        -0.002682813,
+        0
+      ]
+    },
+    "Gearbox Screw 5": {
+      "step": "step/#10-32 x 0.375_ L SHCS (Steel, Black Oxide).step",
+      "color": "#373737",
+      "buy": {
+        "name": "#10-32 x 0.375_ L SHCS (Steel, Black Oxide)",
+        "vendor": "Any"
+      },
+      "at": [
+        3.582707,
+        10.93019,
+        8.875
+      ],
+      "zAxis": [
+        -0.002682813,
+        0.999996401,
+        0
+      ],
+      "xAxis": [
+        -0.999996401,
+        -0.002682813,
+        0
+      ]
+    },
+    "Winch Spacer 2": {
+      "step": "step/am-xxxx 1.313t x .192id x .375od AS38-10-84.step",
+      "color": "#e5eaed"
+    },
+    "Winch Bearing Plate": {
+      "step": "step/1.125 1.75in Bearing Plate.step",
+      "color": "#e5eaed"
+    },
+    "Winch Spool": {
+      "step": "step/am-4647_1500 Full Winch Spool 1.5 in. Wide.step",
+      "color": "#e5eaed"
+    },
+    "Winch Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "type": "FLANGED",
+        "bore": "HEX",
+        "size": "IN_1_2"
+      },
+      "at": [
+        2.750057,
+        12.87175,
+        5.249611
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.145039283,
+        0,
+        0.989425897
+      ]
+    },
+    "Winch Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.625,
+        13.125,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        1.25,
+        13.125,
+        4.375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        0.6875,
+        11.375,
+        5.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865991965,
+        0,
+        0.500057913
+      ]
+    },
+    "Winch Nut 3": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        3.457107,
+        13.125,
+        5.957107
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Spacer 3": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        4.124946,
+        11.5,
+        4.374724
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.991523063,
+        0,
+        0.129930808
+      ]
+    },
+    "Winch Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -0.625,
+        11.375,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865991965,
+        0,
+        0.500057913
+      ]
+    },
+    "Winch Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        2.04291,
+        12.8755,
+        4.543174
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.001017668,
+        0,
+        -0.999999482
+      ]
+    },
+    "Winch Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.25,
+        11.375,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865991965,
+        0,
+        0.500057913
+      ]
+    },
+    "Winch Nut 4": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.3125,
+        12.875,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.977473258,
+        0,
+        -0.211059303
+      ]
+    },
+    "Winch Spacer 4": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -0.625054,
+        11.5,
+        4.374724
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.991523063,
+        0,
+        0.129930808
+      ]
+    },
+    "Winch Nut 5": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.3125,
+        12.875,
+        4.125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.995915029,
+        0,
+        0.090295372
+      ]
+    },
+    "Winch Nut 6": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.6875,
+        13.125,
+        5.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        4.125,
+        11.375,
+        4.375
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.431764181,
+        0,
+        -0.901986526
+      ]
+    },
+    "Winch Nut 7": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.3125,
+        11.625,
+        4.125
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.997184099,
+        0,
+        -0.07499249
+      ]
+    },
+    "Winch Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        0.312517,
+        13.1245,
+        4.124719
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.001017668,
+        0,
+        0.999999482
+      ]
+    },
+    "Winch Nut 8": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        2.042893,
+        13.125,
+        4.542893
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Nut 9": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.3125,
+        11.625,
+        5.625
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.998313554,
+        0,
+        -0.05805212
+      ]
+    },
+    "Winch Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.457124,
+        12.8755,
+        5.957388
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.001017668,
+        0,
+        -0.999999482
+      ]
+    },
+    "Winch Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        0.312408,
+        11.3755,
+        4.125266
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.383988858,
+        0,
+        -0.923337726
+      ]
+    },
+    "Winch Nut 10": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        4.125,
+        13.125,
+        4.375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.25,
+        11.375,
+        4.375
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865991965,
+        0,
+        0.500057913
+      ]
+    },
+    "Winch Plate": {
+      "step": "step/am-4646 Climber In A Box Winch Plate.step",
+      "color": "#e5ebed",
+      "buy": {
+        "name": "Climber In A Box Winch Plate",
+        "vendor": "AndyMark",
+        "partNumber": "am-4646"
+      },
+      "at": [
+        -0.6875,
+        13.125,
+        3.75
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Winch Nut 11": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        1.25,
+        13.125,
+        6.125
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Spacer 5": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        1.249946,
+        11.5,
+        4.374724
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.991523063,
+        0,
+        0.129930808
+      ]
+    },
+    "Winch Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        -0.625,
+        11.375,
+        4.375
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865991965,
+        0,
+        0.500057913
+      ]
+    },
+    "Winch Spacer 6": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -0.625054,
+        11.5,
+        6.124724
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.991523063,
+        0,
+        0.129930808
+      ]
+    },
+    "Winch Nut 12": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.625,
+        13.125,
+        4.375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866025091,
+        0,
+        -0.500000541
+      ]
+    },
+    "Winch Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        0.312517,
+        13.1245,
+        5.624719
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.001017668,
+        0,
+        0.999999482
+      ]
+    },
+    "Winch Spacer 7": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        1.249946,
+        11.5,
+        6.124724
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.991523063,
+        0,
+        0.129930808
+      ]
+    },
+    "Winch Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        0.312408,
+        11.3755,
+        5.625266
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.383988858,
+        0,
+        -0.923337726
+      ]
+    },
+    "Winch Plate 2": {
+      "step": "step/am-4646 Climber In A Box Winch Plate.step",
+      "color": "#e5ebed",
+      "buy": {
+        "name": "Climber In A Box Winch Plate",
+        "vendor": "AndyMark",
+        "partNumber": "am-4646"
+      },
+      "at": [
+        -0.6875,
+        11.5,
+        3.75
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Guide Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        0.9675,
+        12.25,
+        16.375
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1.074e-06,
+        1
+      ]
+    },
+    "Guide Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        0.312718,
+        11.721929,
+        15.249822
+      ],
+      "zAxis": [
+        2.1e-08,
+        -1,
+        9.1e-08
+      ],
+      "xAxis": [
+        -0.735163466,
+        4.7e-08,
+        0.677889872
+      ]
+    },
+    "Guide Washer": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_1_2_X_0_04"
+      },
+      "at": [
+        -0.6025,
+        12.25,
+        15.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.746982759,
+        0.664843409
+      ]
+    },
+    "Guide Roller": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_8"
+      },
+      "at": [
+        -0.041909,
+        11.314455,
+        16.500283
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.626384328,
+        0.779514383
+      ]
+    },
+    "Guide Roller 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_8"
+      },
+      "at": [
+        0.9425,
+        13.185393,
+        16.500221
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.089365331,
+        0.995998914
+      ]
+    },
+    "Guide Roller 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_8"
+      },
+      "at": [
+        -0.041909,
+        13.185478,
+        16.499732
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.795855066,
+        -0.60548717
+      ]
+    },
+    "Guide Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.5625,
+        11.3125,
+        14.75
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.747832923,
+        0.663886978
+      ]
+    },
+    "Guide Nut 3": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.3125,
+        12.708071,
+        15.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.219446009,
+        0,
+        -0.975624646
+      ]
+    },
+    "Guide Roller 4": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "MM_8"
+      },
+      "at": [
+        0.9425,
+        11.314435,
+        16.500284
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.571543653,
+        0.820571662
+      ]
+    },
+    "Guide Nut 4": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.3125,
+        11.791929,
+        15.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.693602532,
+        0,
+        0.720357916
+      ]
+    },
+    "Guide Nut 5": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -0.4375,
+        12.25,
+        14.875
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.748937472,
+        0.662640674
+      ]
+    },
+    "Guide Spacer": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -0.4375,
+        13.18766,
+        15.625232
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.785643685,
+        0.618679239
+      ]
+    },
+    "Guide Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.602,
+        12.250185,
+        16.375212
+      ],
+      "zAxis": [
+        -1,
+        3.6e-08,
+        -8.6e-08
+      ],
+      "xAxis": [
+        4.7e-08,
+        -0.608409907,
+        -0.793622949
+      ]
+    },
+    "Guide Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.1875,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865991965,
+        0.500057913
+      ]
+    },
+    "Inside Slider Block": {
+      "step": "step/am-4629 Inside Slider Block.step",
+      "color": "#808080",
+      "buy": {
+        "name": "Inside Slider Block",
+        "vendor": "AndyMark",
+        "partNumber": "am-4629"
+      },
+      "at": [
+        0.6885,
+        12.25,
+        15.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Guide Washer 2": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        -0.3175,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.250219677,
+        -0.96818909
+      ],
+      "xAxis": [
+        0,
+        0.96818909,
+        -0.250219677
+      ]
+    },
+    "Guide Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.602,
+        12.250185,
+        15.625212
+      ],
+      "zAxis": [
+        -1,
+        3.6e-08,
+        -8.6e-08
+      ],
+      "xAxis": [
+        4.7e-08,
+        -0.608409907,
+        -0.793622949
+      ]
+    },
+    "Guide Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.1875,
+        11.3125,
+        14.75
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865991965,
+        0.500057913
+      ]
+    },
+    "Guide Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.227,
+        12.250218,
+        14.874822
+      ],
+      "zAxis": [
+        1,
+        2.1e-08,
+        9.1e-08
+      ],
+      "xAxis": [
+        -4.7e-08,
+        -0.735163466,
+        0.677889872
+      ]
+    },
+    "Guide Nut 6": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -0.3425,
+        12.25,
+        16.375
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.866025941,
+        0.49999907
+      ]
+    },
+    "Guide Nut 7": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.5625,
+        13.1875,
+        15.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866025091,
+        -0.500000541
+      ]
+    },
+    "Guide Plate": {
+      "step": "step/am-4644 Climber In A Box 1.5IN Bearing Plate.step",
+      "color": "#e5eaed",
+      "buy": {
+        "name": "Climber In A Box 1.5IN Bearing Plate",
+        "vendor": "AndyMark",
+        "partNumber": "am-4644"
+      },
+      "at": [
+        1.0625,
+        12.25,
+        15.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Guide Washer 3": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        1.0025,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.601998798,
+        0.798496993
+      ],
+      "xAxis": [
+        0,
+        0.798496993,
+        0.601998798
+      ]
+    },
+    "Guide Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.227,
+        12.250135,
+        16.374753
+      ],
+      "zAxis": [
+        1,
+        5.4e-08,
+        7.7e-08
+      ],
+      "xAxis": [
+        -4.7e-08,
+        -0.423765834,
+        0.90577178
+      ]
+    },
+    "Guide Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        1.227,
+        12.249918,
+        15.624731
+      ],
+      "zAxis": [
+        1,
+        9.2e-08,
+        1.5e-08
+      ],
+      "xAxis": [
+        -4.7e-08,
+        0.349879965,
+        0.93679454
+      ]
+    },
+    "Guide Nut 8": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.5625,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866025091,
+        -0.500000541
+      ]
+    },
+    "Guide Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        0.312365,
+        12.778071,
+        15.249753
+      ],
+      "zAxis": [
+        -5.4e-08,
+        1,
+        7.7e-08
+      ],
+      "xAxis": [
+        0.423765834,
+        -4.7e-08,
+        0.90577178
+      ]
+    },
+    "Guide Nut 9": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.5625,
+        13.1875,
+        14.75
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866025091,
+        -0.500000541
+      ]
+    },
+    "Guide Nut 10": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        1.0625,
+        12.25,
+        14.875
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.059437104,
+        0.998232052
+      ]
+    },
+    "Inside Slider Block 2": {
+      "step": "step/am-4629 Inside Slider Block.step",
+      "color": "#808080",
+      "buy": {
+        "name": "Inside Slider Block",
+        "vendor": "AndyMark",
+        "partNumber": "am-4629"
+      },
+      "at": [
+        -0.0635,
+        12.25,
+        15.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Guide Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.3125 in",
+        "length": "1.5 in",
+        "color": "c0c0c0"
+      },
+      "at": [
+        -0.4375,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.768347688,
+        -0.64003268
+      ]
+    },
+    "Guide Washer 4": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        -0.3775,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.250219677,
+        -0.96818909
+      ],
+      "xAxis": [
+        0,
+        0.96818909,
+        -0.250219677
+      ]
+    },
+    "Guide Washer 5": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_1_2_X_0_04"
+      },
+      "at": [
+        1.2275,
+        12.25,
+        14.875
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.746982759,
+        -0.664843409
+      ]
+    },
+    "Guide Washer 6": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_1_2_X_0_04"
+      },
+      "at": [
+        -0.6025,
+        12.25,
+        16.375
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.746982759,
+        0.664843409
+      ]
+    },
+    "Guide Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.1875,
+        13.1875,
+        14.75
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865991965,
+        0.500057913
+      ]
+    },
+    "Guide Spacer 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.192 in",
+        "outside": "0.3125 in",
+        "length": "1.5 in",
+        "color": "c0c0c0"
+      },
+      "at": [
+        -0.4375,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.723397596,
+        0.69043169
+      ]
+    },
+    "Guide Spacer 4": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -0.4375,
+        13.187532,
+        14.75028
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.984236642,
+        0.176856531
+      ]
+    },
+    "Guide Spacer 5": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -0.4375,
+        11.312344,
+        15.625235
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86612777,
+        -0.499822654
+      ]
+    },
+    "Climber Spring": {
+      "step": "step/SH8J30 Spring.step",
+      "color": "#a69e96",
+      "at": [
+        0.625,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Guide Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.1875,
+        11.3125,
+        15.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.901616335,
+        0.432536686
+      ]
+    },
+    "Guide Nut 11": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        0.9675,
+        12.25,
+        15.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.866024867,
+        0.50000093
+      ]
+    },
+    "Guide Roller Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.375 in",
+        "outside": "0.5 in",
+        "length": "0.688 in",
+        "color": "404040"
+      },
+      "at": [
+        0.6565,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.123576748,
+        -0.992335018
+      ]
+    },
+    "Guide Washer 7": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        0.9425,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.601998798,
+        0.798496993
+      ],
+      "xAxis": [
+        0,
+        0.798496993,
+        0.601998798
+      ]
+    },
+    "Guide Washer 8": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        -0.3775,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.250219677,
+        -0.96818909
+      ],
+      "xAxis": [
+        0,
+        0.96818909,
+        -0.250219677
+      ]
+    },
+    "Guide Washer 9": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        1.0025,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.601998798,
+        0.798496993
+      ],
+      "xAxis": [
+        0,
+        0.798496993,
+        0.601998798
+      ]
+    },
+    "Guide Washer 10": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_1_2_X_0_04"
+      },
+      "at": [
+        -0.6025,
+        12.25,
+        14.875
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.746982759,
+        0.664843409
+      ]
+    },
+    "Guide Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -0.602,
+        12.250185,
+        14.875212
+      ],
+      "zAxis": [
+        -1,
+        3.6e-08,
+        -8.6e-08
+      ],
+      "xAxis": [
+        4.7e-08,
+        -0.608409907,
+        -0.793622949
+      ]
+    },
+    "Guide Washer 11": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_1_2_X_0_04"
+      },
+      "at": [
+        1.2275,
+        12.25,
+        16.375
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.746982759,
+        -0.664843409
+      ]
+    },
+    "Guide Nut 12": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -0.3425,
+        12.25,
+        15.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.866025941,
+        0.49999907
+      ]
+    },
+    "Guide Nut 13": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.5625,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866025091,
+        -0.500000541
+      ]
+    },
+    "Guide Washer 12": {
+      "part": "fasteners/washer",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "OD_1_2_X_0_04"
+      },
+      "at": [
+        1.2275,
+        12.25,
+        15.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.746982759,
+        -0.664843409
+      ]
+    },
+    "Guide Nut 14": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.5625,
+        11.3125,
+        15.625
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.866025091,
+        -0.500000541
+      ]
+    },
+    "Guide Screw 13": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.1875,
+        13.1875,
+        15.625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865991965,
+        0.500057913
+      ]
+    },
+    "Guide Spacer 6": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -0.4375,
+        11.312344,
+        14.750235
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.86612777,
+        -0.499822654
+      ]
+    },
+    "Climber Spring 2": {
+      "step": "step/SH8J30 Spring.step",
+      "color": "#a69e96",
+      "at": [
+        0,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Guide Plate 2": {
+      "step": "step/am-4644 Climber In A Box 1.5IN Bearing Plate.step",
+      "color": "#e5eaed",
+      "buy": {
+        "name": "Climber In A Box 1.5IN Bearing Plate",
+        "vendor": "AndyMark",
+        "partNumber": "am-4644"
+      },
+      "at": [
+        -0.5625,
+        12.25,
+        15.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Guide Roller Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.375 in",
+        "outside": "0.5 in",
+        "length": "0.688 in",
+        "color": "404040"
+      },
+      "at": [
+        0.6565,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.276658785,
+        -0.960968218
+      ]
+    },
+    "Guide Washer 13": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        0.9425,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.601998798,
+        0.798496993
+      ],
+      "xAxis": [
+        0,
+        0.798496993,
+        0.601998798
+      ]
+    },
+    "Guide Washer 14": {
+      "step": "step/am-1009 5-16 flat washer.step",
+      "color": "#d6785e",
+      "buy": {
+        "name": "5-16 flat washer",
+        "vendor": "AndyMark",
+        "partNumber": "am-1009"
+      },
+      "at": [
+        -0.3175,
+        11.314429,
+        16.5
+      ],
+      "zAxis": [
+        0,
+        -0.250219677,
+        -0.96818909
+      ],
+      "xAxis": [
+        0,
+        0.96818909,
+        -0.250219677
+      ]
+    },
+    "Guide Screw 14": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_2",
+        "fullyThreaded": "false"
+      },
+      "at": [
+        1.1875,
+        13.185571,
+        16.5
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865991965,
+        0.500057913
+      ]
+    }
+  },
+  "folders": {
+    "Gearbox": [
+      "Right Angle Gearbox",
+      "Climber Motor",
+      "Planetary Output",
+      "Gearbox Screw",
+      "Planetary Stage",
+      "Planetary Input",
+      "Planetary Motor Coupler",
+      "Gearbox Screw 2",
+      "Gearbox Screw 3",
+      "Gearbox Screw 4",
+      "Gearbox Screw 5"
+    ],
+    "Upper Guide": [
+      "Guide Nut",
+      "Guide Screw",
+      "Guide Washer",
+      "Guide Roller",
+      "Guide Roller 2",
+      "Guide Roller 3",
+      "Guide Nut 2",
+      "Guide Nut 3",
+      "Guide Roller 4",
+      "Guide Nut 4",
+      "Guide Nut 5",
+      "Guide Spacer",
+      "Guide Screw 2",
+      "Guide Screw 3",
+      "Inside Slider Block",
+      "Guide Washer 2",
+      "Guide Screw 4",
+      "Guide Screw 5",
+      "Guide Screw 6",
+      "Guide Nut 6",
+      "Guide Nut 7",
+      "Guide Plate",
+      "Guide Washer 3",
+      "Guide Screw 7",
+      "Guide Screw 8",
+      "Guide Nut 8",
+      "Guide Screw 9",
+      "Guide Nut 9",
+      "Guide Nut 10",
+      "Inside Slider Block 2",
+      "Guide Spacer 2",
+      "Guide Washer 4",
+      "Guide Washer 5",
+      "Guide Washer 6",
+      "Guide Screw 10",
+      "Guide Spacer 3",
+      "Guide Spacer 4",
+      "Guide Spacer 5",
+      "Climber Spring",
+      "Guide Screw 11",
+      "Guide Nut 11",
+      "Guide Roller Spacer",
+      "Guide Washer 7",
+      "Guide Washer 8",
+      "Guide Washer 9",
+      "Guide Washer 10",
+      "Guide Screw 12",
+      "Guide Washer 11",
+      "Guide Nut 12",
+      "Guide Nut 13",
+      "Guide Washer 12",
+      "Guide Nut 14",
+      "Guide Screw 13",
+      "Guide Spacer 6",
+      "Climber Spring 2",
+      "Guide Plate 2",
+      "Guide Roller Spacer 2",
+      "Guide Washer 13",
+      "Guide Washer 14",
+      "Guide Screw 14"
+    ],
+    "Winch": [
+      "Winch Spacer 2",
+      "Winch Bearing Plate",
+      "Winch Spool",
+      "Winch Bearing",
+      "Winch Nut",
+      "Winch Nut 2",
+      "Winch Screw",
+      "Winch Nut 3",
+      "Winch Spacer 3",
+      "Winch Screw 2",
+      "Winch Screw 3",
+      "Winch Screw 4",
+      "Winch Nut 4",
+      "Winch Spacer 4",
+      "Winch Nut 5",
+      "Winch Nut 6",
+      "Winch Screw 5",
+      "Winch Nut 7",
+      "Winch Screw 6",
+      "Winch Nut 8",
+      "Winch Nut 9",
+      "Winch Screw 7",
+      "Winch Screw 8",
+      "Winch Nut 10",
+      "Winch Screw 9",
+      "Winch Plate",
+      "Winch Nut 11",
+      "Winch Spacer 5",
+      "Winch Screw 10",
+      "Winch Spacer 6",
+      "Winch Nut 12",
+      "Winch Screw 11",
+      "Winch Spacer 7",
+      "Winch Screw 12",
+      "Winch Plate 2"
+    ]
+  }
+}

@@ -3,6 +3,7 @@ import type { DesignRecord } from "../../../src/backend/features/aster/records-c
 import chillOut2025 from "../../../robots/chill-out-2025/robot.json" with { type: "json" };
 import citrus2022 from "../../../robots/citrus-2022/robot.json" with { type: "json" };
 import citrus2023 from "../../../robots/citrus-2023/robot.json" with { type: "json" };
+import hawaiianKids2026 from "../../../robots/hawaiian-kids-2026/robot.json" with { type: "json" };
 import jackInTheBot2025 from "../../../robots/2910-2025/robot.json" with { type: "json" };
 
 /** `robots/ID/robot.json`, whose `id` is in urls, so it never changes. */
@@ -22,6 +23,7 @@ export interface LibraryRobot {
 }
 
 export const LIBRARY_ROBOTS = [
+    hawaiianKids2026,
     jackInTheBot2025,
     citrus2023,
     citrus2022,

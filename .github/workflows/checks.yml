@@ -16,35 +16,68 @@ concurrency:
     group: checks-${{ github.ref }}-${{ github.sha }}
     cancel-in-progress: false
 
+env:
+    # What the FeatureScripts' tests read nothing of. They run without these, so a test that starts to fails.
+    APART: src skill articles robots docs cad drizzle public containers scripts fields
+
 jobs:
     find:
         runs-on: ubuntu-latest
         outputs:
             tree: ${{ steps.find.outputs.tree }}
             passed: ${{ steps.find.outputs.passed }}
+            featurescripts: ${{ steps.find.outputs.featurescripts }}
+            featurescripts-passed: ${{ steps.find.outputs.featurescripts-passed }}
         steps:
-            - name: Look for a run that passed with these files
+            - name: Look for runs that passed with these files
               id: find
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
+                  passed() {
+                      gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$1" \
+                          --jq '[.artifacts[] | select(.expired | not) | .workflow_run.id][0] // empty'
+                  }
+                  say() {
+                      [ -z "$2" ] || echo "$1 passed in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$2" >> "$GITHUB_STEP_SUMMARY"
+                  }
                   tree=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq .tree.sha)
-                  passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=checked-$tree" \
-                      --jq '[.artifacts[] | select(.expired | not) | .workflow_run.id][0] // empty')
-                  echo "tree=$tree" >> "$GITHUB_OUTPUT"
-                  echo "passed=$passed" >> "$GITHUB_OUTPUT"
-                  if [ -n "$passed" ]; then
-                      echo "Passed in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$passed" >> "$GITHUB_STEP_SUMMARY"
-                  fi
+                  all=$(passed "checked-$tree")
+                  # Every file but those, and but documents
+                  entries=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$tree" --jq '.tree[] | "\(.path) \(.sha)"')
+                  featurescripts=$(echo "$entries" | grep -vE "^(${APART// /|}|[A-Z]+\.md) " | sha256sum | cut -c1-40)
+                  some=$(passed "checked-featurescripts-$featurescripts")
+                  say Everything "$all"
+                  say "The FeatureScripts' tests" "$some"
+                  {
+                      echo "tree=$tree"
+                      echo "passed=$all"
+                      echo "featurescripts=$featurescripts"
+                      echo "featurescripts-passed=$some"
+                  } >> "$GITHUB_OUTPUT"
 
-    code:
+    # What `npm run check:code` does, apart from lint, which takes longest
+    types:
         needs: find
         if: needs.find.outputs.passed == ''
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
             - uses: ./.github/actions/setup
-            - run: npm run check:code
+            - run: npm run tsc
+            - run: npm run check:docs
+            - run: npm run check:migrations
+            - run: npm run fs -- check
+            - run: npm run fs -- releases
+
+    lint:
+        needs: find
+        if: needs.find.outputs.passed == ''
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: ./.github/actions/setup
+            - run: npm run lint
 
     app:
         needs: find
@@ -55,10 +88,20 @@ jobs:
             - uses: ./.github/actions/setup
             - run: npm run test:app
 
-    # The FeatureScripts' and the agents' plugin's tests, which build parts: most of the time all the tests take
-    parts:
+    # The agents' plugin's, which build parts and whole robots
+    plugin:
         needs: find
         if: needs.find.outputs.passed == ''
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: ./.github/actions/setup
+            - run: npx vitest run --project agent-plugin
+
+    # Most of the time all the tests take, and few changes are to what they read
+    featurescripts:
+        needs: find
+        if: needs.find.outputs.passed == '' && needs.find.outputs.featurescripts-passed == ''
         runs-on: ubuntu-latest
         strategy:
             fail-fast: false
@@ -67,10 +110,25 @@ jobs:
         steps:
             - uses: actions/checkout@v4
             - uses: ./.github/actions/setup
-            - run: npm run test:parts -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+            - run: rm -r $APART
+            - run: npx vitest run --config vitest.fs.config.ts --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+
+    record-featurescripts:
+        needs: [find, featurescripts]
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "$GITHUB_SHA" > checked
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: checked-featurescripts-${{ needs.find.outputs.featurescripts }}
+                  path: checked
+                  retention-days: 90
+                  overwrite: true
 
     record:
-        needs: [find, code, app, parts]
+        needs: [find, types, lint, app, plugin, featurescripts]
+        # Explicit, since FeatureScripts' tests that passed before are skipped
+        if: needs.find.outputs.passed == '' && !cancelled() && !failure()
         runs-on: ubuntu-latest
         steps:
             - run: echo "$GITHUB_SHA" > checked

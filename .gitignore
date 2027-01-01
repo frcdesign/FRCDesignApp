@@ -43,6 +43,7 @@ dist-ssr
 # Paraglide's compiled messages (`npm run messages`) and inlang's own files
 src/frontend/paraglide/
 skill/src/assembly/articles.gen.ts
+src/frontend/features/aster/plate-drawing.gen.ts
 project.inlang/*
 !project.inlang/settings.json
 
@@ -55,6 +56,8 @@ public/aster-article-pictures.json
 public/aster-component-pictures.json
 # Parts they're made of, kept for the next build
 .aster-parts/
+.aster-robots/
+.aster-pictures/
 
 # The agent plugin, for the app to serve (npm run skill:build)
 public/agent-plugin/

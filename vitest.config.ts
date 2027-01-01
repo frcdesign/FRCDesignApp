@@ -102,18 +102,7 @@ export default defineConfig({
                     setupFiles: ["./src/__test_utils__/dom-setup.ts"]
                 }
             },
-            {
-                // The FeatureScript tooling in fs/, and the FeatureScripts' own tests.
-                test: {
-                    name: "fs",
-                    environment: "node",
-                    include: [
-                        "fs/tests/**/*.test.ts",
-                        "featurescripts/**/*.test.ts"
-                    ],
-                    testTimeout: 60000
-                }
-            },
+            "./vitest.fs.config.ts",
             {
                 // The agents' plugin, whose tests build parts as the FeatureScripts' do. Vitest
                 // runs projects by name, and this has the longest file, so it goes first.

@@ -11,7 +11,8 @@ export type ArticleId =
     | "2910-2025"
     | "chill-out-2025"
     | "citrus-2022"
-    | "citrus-2023";
+    | "citrus-2023"
+    | "hawaiian-kids-2026";
 
 /** Models drawn for an article, in `articles/models/`. They're no robots, so no list has them. */
 export const LESSON_IDS: readonly string[] = [
@@ -61,6 +62,8 @@ export type Verdict = (typeof VERDICTS)[number];
 
 export const ALERT_SEVERITIES = ["info", "warning", "error"] as const;
 
+export const DRAWINGS = ["plate"] as const;
+
 /** What few would guess, and that costs them something. Its title says what. */
 export interface ArticleAlert {
     severity: (typeof ALERT_SEVERITIES)[number];
@@ -94,6 +97,8 @@ export interface ArticleExample {
         /** The pose it's drawn in, by its name. Its first one without. */
         pose?: string;
     };
+    /** A drawing of ours to play, in place of a model: a plate, a step at a time. */
+    drawing?: (typeof DRAWINGS)[number];
     /** What sorts of parts are picked out, each in its own color with its name beside it. */
     labels?: ArticleLabel[];
     /** What's drawn around its parts. With this or `held`, the rest of the assembly isn't, so none shows its parts alone. */

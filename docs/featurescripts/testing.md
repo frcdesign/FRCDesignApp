@@ -8,7 +8,7 @@ cd fs/vscode-extension && npm run test:integration   # the extension inside a re
 ```
 
 On a headless Linux machine, run the integration test under `xvfb-run -a`. `npm test` and `npm run check` run the `fs`
-tests with the app's; `npm run test:parts` runs them with the agents' plugin's, as CI does.
+tests with the app's. CI skips them where nothing they read has changed (see `.github/workflows/checks.yml`).
 
 ## The FeatureScripts' tests, and the tooling's
 
