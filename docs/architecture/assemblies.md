@@ -101,8 +101,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
 - **Views are one of the sidebar's lists.** One rail picks what's listed, so nothing about views is over the robot. The view
   open under Views is what's drawn, and stays drawn in the other lists until it's closed or everything is shown.
 - **A view opens still**, and moves once someone presses play.
-- **Color and see-through are separate options, for every view.** Highlight, under Views, is what's picked out in color.
-  See-through, in View options, is what's around it, and around anything else that's pointed out.
+- **Highlight holds for every view.** It's what's picked out in color. What's faint around it stays so.
+- **What's hidden can be drawn as ghosts**, which nothing picks, measures or fits, so it's still hidden in every other way.
 - **Plate review is for fixing plates**, so it's a list of its own and not a view. It goes through pocketed plates first,
   since those are what a generator can get wrong, and each comment asks for a change.
 - **A click picks a part, where CAD picks a face.** People look at parts and comment on them here, and build elsewhere.

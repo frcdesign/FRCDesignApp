@@ -25,7 +25,8 @@ import type {
 } from "../../../../../skill/src/assembly/report.ts";
 import type {
     AssemblyScene,
-    ScenePart
+    ScenePart,
+    SceneSequence
 } from "../../../../../skill/src/assembly/scene.ts";
 import type { CommentStore } from "../comments";
 import { pulled } from "../drag";
@@ -462,8 +463,15 @@ it("isolates what's picked from its card, and shows all again", () => {
     fireEvent.click(within(card).getAllByRole("button")[1]);
     expect(opacityOf("Plate")).toBe("1");
     expect(opacityOf("Arm")).toBe("0.5");
+    // Ghosts are still hidden
+    const ghosts = screen.getByLabelText<HTMLInputElement>("Ghosts");
+    expect(ghosts.checked).toBe(false);
+    fireEvent.click(ghosts);
+    expect(ghosts.checked).toBe(true);
+    expect(opacityOf("Arm")).toBe("0.5");
     fireEvent.click(screen.getByText("Show all"));
     expect(opacityOf("Arm")).toBe("1");
+    expect(screen.queryByLabelText("Ghosts")).toBeNull();
 });
 
 /** A round hole's edge or wall, about z. */
@@ -664,8 +672,7 @@ it("offers the extension limits only where the assembly has them", async () => {
         {
             hasOrigin: true,
             hasLimits: true,
-            hasComments: true,
-            isSeeThrough: true
+            hasComments: true
         }
     );
 });
@@ -2260,33 +2267,18 @@ describe("a view of some of it", () => {
         ]);
     });
 
-    it("keeps its colors apart from what's see-through", () => {
-        const focus = {
-            shown: new Set<string>(),
-            tints: new Map([
-                ["Cord", { color: "orange", isFaint: false }],
-                ["Stage", { color: "teal", isFaint: true }],
-                ["Frame", { color: "gray", isFaint: true }]
-            ])
-        };
-        const drawn = (isHighlighted: boolean, isSeeThrough: boolean) =>
-            [...tintsOf(focus, { isHighlighted, isSeeThrough }, String)].map(
-                ([id, { color, isFaint }]) => [id, color, isFaint]
-            );
-        expect(drawn(true, true)).toEqual([
-            ["Cord", "orange", false],
-            ["Stage", "teal", true],
-            ["Frame", "gray", true]
+    it("keeps what's around it faint without its colors", () => {
+        const tints = new Map([
+            ["Cord", { color: "orange", isFaint: false }],
+            ["Stage", { color: "teal", isFaint: true }]
         ]);
-        expect(drawn(false, true)).toEqual([
-            ["Stage", "gray", true],
-            ["Frame", "gray", true]
+        const focus = { shown: new Set<string>(), tints };
+        expect(tintsOf(focus, true, String)).toBe(tints);
+        expect([...tintsOf(focus, false, String)!]).toEqual([
+            ["Stage", { color: "gray", isFaint: true }]
         ]);
-        expect(drawn(true, false)).toEqual([
-            ["Cord", "orange", false],
-            ["Stage", "teal", false]
-        ]);
-        expect(drawn(false, false)).toEqual([]);
+        const sequence = { name: "Score" } as SceneSequence;
+        expect(tintsOf({ ...focus, sequence }, false, String)).toBeUndefined();
     });
 
     it("slides through what it plays, and says where that is", () => {

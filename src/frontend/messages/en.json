@@ -1660,7 +1660,7 @@
     "assemblyViewerLiftHelp": "The inside stage goes up first. Real elevators usually need magnets to hold the others down.",
     "assemblyViewerSequences": "Sequences",
     "assemblyViewerSequencesHelp": "Press play, or pick a pose to go to it.",
-    "assemblyViewerSeeThrough": "See-through",
+    "assemblyViewerGhosts": "Ghosts",
     "assemblyViewerPlay": "Play",
     "assemblyViewerPause": "Pause",
     "assemblyViewerGeared": "Geared {ratio} from its motor",

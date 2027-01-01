@@ -16,9 +16,17 @@
     .bar {
         flex-basis: 0;
         min-width: 0;
+        container-type: inline-size;
     }
 }
 
 .slider {
     flex: 1;
+}
+
+/* Too short to slide along. */
+@container (max-width: 5rem) {
+    .slider {
+        display: none;
+    }
 }

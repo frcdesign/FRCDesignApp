@@ -125,6 +125,8 @@ import {
     ViewCube
 } from "./view-cube";
 
+/** A whole robot can be in front of what's isolated in it. */
+const GHOST_OPACITY = 0.1;
 /** From the model to the camera, front on the left, as Onshape's own isometric. */
 const HOME = new Vector3(1, -1, 1).normalize();
 const UP = new Vector3(0, 0, 1);
@@ -201,6 +203,8 @@ export interface Shown {
     moved?: Moved;
     selected: ReadonlySet<string>;
     hidden: ReadonlySet<string>;
+    /** The color hidden parts are drawn in, see-through and out of reach. They aren't drawn without. */
+    ghosts?: string;
     /** Whether the rest is see-through, for what's selected to show behind it. */
     isGhosted: boolean;
     /** Whether nothing can be dragged. */
@@ -610,7 +614,9 @@ export class AssemblyStage {
     private needed(): Set<number> {
         return new Set(
             this.parts.flatMap(({ part, object }) =>
-                object.visible || this.highlighted.has(part.id)
+                object.visible ||
+                this.isGhost(part) ||
+                this.highlighted.has(part.id)
                     ? [part.model]
                     : []
             )
@@ -785,7 +791,14 @@ export class AssemblyStage {
             object.visible = this.isDrawn(part);
             const isSelected =
                 shown.selected.has(part.id) && !shown.taggedOn?.has(part.id);
-            const tint = shown.tints?.get(part.id);
+            const tint =
+                this.isGhost(part) && shown.ghosts
+                    ? {
+                          color: shown.ghosts,
+                          isFaint: true,
+                          opacity: GHOST_OPACITY
+                      }
+                    : shown.tints?.get(part.id);
             for (const [child, material] of own) {
                 const [face, edge] = isSelected
                     ? [this.selectedFace, this.selectedEdge]
@@ -822,6 +835,21 @@ export class AssemblyStage {
         this.handles.show(this.handlesOn(shown));
         this.changed();
         this.redraw();
+    }
+
+    private isGhost({ id, placed }: ScenePart): boolean {
+        const { ghosts, hidden, pose } = this.shown!;
+        return (
+            ghosts !== undefined && hidden.has(id) && placed[pose] !== undefined
+        );
+    }
+
+    /** Draws everything, with ghosts only there meanwhile, so that nothing picks, measures or fits them. */
+    private drawScene(): void {
+        const ghosts = this.parts.filter(({ part }) => this.isGhost(part));
+        for (const { object } of ghosts) object.visible = true;
+        this.renderer.render(this.scene, this.camera);
+        for (const { object } of ghosts) object.visible = false;
     }
 
     /** Whether a part is there now, or in any pose of the sequence it's in. */
@@ -1078,7 +1106,7 @@ export class AssemblyStage {
         context.fillRect(0, 0, picture.width, picture.height);
         this.handles.root.visible = false;
         // What's drawn is gone once this returns to the browser
-        this.renderer.render(this.scene, this.camera);
+        this.drawScene();
         context.drawImage(domElement, 0, 0);
         const screenshot = {
             picture,
@@ -1327,7 +1355,7 @@ export class AssemblyStage {
             this.direction()
         );
         this.thinEdges(metersPerPixel / this.renderer.getPixelRatio());
-        this.renderer.render(this.scene, this.camera);
+        this.drawScene();
         this.drawOutline();
         const up = new Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
         if (!this.isInPage) {
