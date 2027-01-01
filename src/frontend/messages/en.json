@@ -1653,7 +1653,7 @@
     "assemblyViewerMechanismsHelp": "Pick a movement, then press play. Faint parts stay still.",
     "assemblyViewerSequences": "Sequences",
     "assemblyViewerSequencesHelp": "Press play, or pick a pose to go to it.",
-    "assemblyViewerSeeThrough": "See-through robot",
+    "assemblyViewerSeeThrough": "See-through",
     "assemblyViewerPlay": "Play",
     "assemblyViewerPause": "Pause",
     "assemblyViewerGeared": "Geared {ratio} from its motor",

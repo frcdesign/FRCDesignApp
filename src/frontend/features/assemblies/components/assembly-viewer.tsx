@@ -154,7 +154,8 @@ const NOTHING: readonly Measured[] = [];
 const DEFAULT_VIEW: ViewShown = {
     hasOrigin: true,
     hasLimits: false,
-    hasComments: true
+    hasComments: true,
+    isSeeThrough: true
 };
 
 /** What the menu is open for: some parts, a comment and any parts of its, or nothing. */
@@ -213,7 +214,11 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     // A saved file can lose what it shows
     const only = views.find((each) => each === chosenView);
     const [movement, setMovement] = useState<string>();
-    const [isHighlighted, setIsHighlighted] = useState(true);
+    const [isHighlighted, setIsHighlighted] = useLocalStorage({
+        key: "assembly-viewer-highlight",
+        defaultValue: true,
+        getInitialValueInEffect: false
+    });
     const focus = useMemo(
         () =>
             focusOn(
@@ -305,6 +310,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         () => ({ ...DEFAULT_VIEW, ...savedView }),
         [savedView]
     );
+    const { isSeeThrough } = view;
     // Once what it looks at is shown, and where its pose has it
     useEffect(() => {
         if (!look) return;
@@ -392,8 +398,12 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const tints = useMemo(
         () =>
             focus &&
-            tintsOf(focus, isHighlighted, (name) => colors[name][FILLED_SHADE]),
-        [isHighlighted, focus, colors]
+            tintsOf(
+                focus,
+                { isHighlighted, isSeeThrough },
+                (name) => colors[name][FILLED_SHADE]
+            ),
+        [isHighlighted, isSeeThrough, focus, colors]
     );
     const shown = useMemo(
         () => ({
@@ -401,7 +411,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             moved,
             selected: isMeasuring ? measuredParts : selected,
             hidden,
-            isGhosted,
+            isGhosted: isGhosted && isSeeThrough,
             isFixed: isMeasuring,
             isMeasuring,
             isTagging: isMeasuring
@@ -421,6 +431,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             selected,
             hidden,
             isGhosted,
+            isSeeThrough,
             isMeasuring,
             measuredParts,
             measurePicks,
