@@ -23,6 +23,7 @@ export const CATEGORIES: readonly CategoryFeatures[] = [
             "robotSpacer",
             "robotShaft",
             "robotNutStrip",
+            "robotTubePlug",
             "robotBearing",
             "robotBearingHat",
             "robotBushing",

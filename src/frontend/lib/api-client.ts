@@ -73,6 +73,24 @@ export async function apiPostFile<T>(
     return handleResponse<T>(response, "POST", path);
 }
 
+/** {@link apiPostFile} for a PUT. */
+export async function apiPutFile(
+    path: string,
+    file: Blob,
+    options?: QueryOptions
+): Promise<void> {
+    const response = await fetch(getUrl(path, options?.query), {
+        method: "PUT",
+        headers: {
+            ...baseHeaders(),
+            "Content-Type": "application/octet-stream"
+        },
+        body: file,
+        signal: options?.signal
+    });
+    await handleResponse(response, "PUT", path);
+}
+
 /** {@link apiPut} for plain text. */
 export async function apiPutText(path: string, text: string): Promise<void> {
     const response = await fetch(getUrl(path), {

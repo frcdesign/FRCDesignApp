@@ -37,14 +37,22 @@ const SOLO = "solo";
 
 export type RobotStart = "agent" | "step" | "onshape";
 
+export interface RobotTransfer {
+    id: string;
+    /** What the program calls it. */
+    name: string;
+}
+
 interface NewRobotFormProps {
     teams: MyTeam[];
     /** @default agent */
     initialStart?: RobotStart;
+    /** One on its way from a CAD program, in place of a choice of where to start. */
+    transfer?: RobotTransfer;
 }
 
 export function NewRobotForm(props: NewRobotFormProps): ReactNode {
-    const { teams, initialStart = "agent" } = props;
+    const { teams, initialStart = "agent", transfer } = props;
     const modal = useAppModal();
     const navigate = useNavigate();
     const create = useCreateDesignMutation();
@@ -53,21 +61,23 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
     const open = (id: string) =>
         void navigate({ to: "/aster/$designId", params: { designId: id } });
     const importRobot = useImportRobotMutation(open);
-    const [name, setName] = useState("");
+    const [name, setName] = useState(transfer?.name ?? "");
     const [teamId, setTeamId] = useState(teams[0]?.id ?? SOLO);
 
     const [isPast, setIsPast] = useState(false);
     const [values, setValues] = useState(toRecordValues);
     const record = isPast ? fromRecordValues(values) : undefined;
 
-    const [start, setStart] = useState(initialStart);
+    const [start, setStart] = useState(transfer ? "step" : initialStart);
     const [step, setStep] = useState<File | null>(null);
     const [link, setLink] = useState("");
     const assembly = toAssembly(link);
     const setup = setupOf(setups.data, teamId === SOLO ? undefined : teamId);
     const hasNoSetup =
         setups.isSuccess && Object.keys(setup?.setup ?? {}).length === 0;
-    const from = importOf(start, step, assembly);
+    const from = transfer
+        ? { transfer: transfer.id }
+        : importOf(start, step, assembly);
 
     const submit = (event: SubmitEvent) => {
         event.preventDefault();
@@ -116,18 +126,23 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                         allowDeselect={false}
                     />
                 )}
-                <Input.Wrapper label={m.asterStart()}>
-                    <SegmentedControl<RobotStart>
-                        fullWidth
-                        value={start}
-                        onChange={setStart}
-                        data={[
-                            { value: "agent", label: m.asterStartAgent() },
-                            { value: "step", label: m.asterStartStep() },
-                            { value: "onshape", label: m.asterStartOnshape() }
-                        ]}
-                    />
-                </Input.Wrapper>
+                {!transfer && (
+                    <Input.Wrapper label={m.asterStart()}>
+                        <SegmentedControl<RobotStart>
+                            fullWidth
+                            value={start}
+                            onChange={setStart}
+                            data={[
+                                { value: "agent", label: m.asterStartAgent() },
+                                { value: "step", label: m.asterStartStep() },
+                                {
+                                    value: "onshape",
+                                    label: m.asterStartOnshape()
+                                }
+                            ]}
+                        />
+                    </Input.Wrapper>
+                )}
                 {start === "agent" && hasNoSetup && (
                     <Anchor
                         onClick={modal.close}
@@ -138,7 +153,7 @@ export function NewRobotForm(props: NewRobotFormProps): ReactNode {
                         {m.asterSetupSuggest()}
                     </Anchor>
                 )}
-                {start === "step" && (
+                {!transfer && start === "step" && (
                     <FileInput
                         label={m.asterStepFile()}
                         description={m.asterStepFileDescription()}

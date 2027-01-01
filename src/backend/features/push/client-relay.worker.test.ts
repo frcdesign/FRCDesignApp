@@ -70,7 +70,7 @@ describe("the push hub", () => {
     it("tells a robot's viewers when an agent starts and stops listening", async () => {
         const relay = getClientRelay(env);
         await runInDurableObject(relay, (instance) => {
-            instance.lingerMs = 200;
+            instance.lingerMs = 1000;
         });
         const viewer = await connect({ design: "heard" });
         const listen = async () => {
@@ -93,11 +93,14 @@ describe("the push hub", () => {
         // Between two waits, it's still listening
         expect((await presence()).isListening).toBe(true);
         const second = await listen();
-        await new Promise((resolve) => setTimeout(resolve, 300));
+        await new Promise((resolve) => setTimeout(resolve, 1100));
         expect(viewer.received).toEqual([push]);
 
         second.close();
-        await vi.waitFor(() => expect(viewer.received).toEqual([push, push]));
+        await vi.waitFor(
+            () => expect(viewer.received).toEqual([push, push]),
+            3000
+        );
         expect(await presence()).toEqual({
             isListening: false,
             checkedAt: expect.any(Number) as number

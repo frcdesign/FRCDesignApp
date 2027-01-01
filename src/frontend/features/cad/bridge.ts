@@ -5,10 +5,17 @@
  * added to but never change. See docs/architecture/cad.md.
  */
 import { CadHost, type CadPartInfo } from "@backend/features/cad/contract";
+import { fromBase64 } from "../../../../skill/src/assembly/mesh-pack.ts";
 import type { CadDecal } from "./decals";
 
 /** Fusion passes a message as one string, so a file goes in pieces. */
 const CHUNK_LENGTH = 256 * 1024;
+
+/** A whole robot takes SOLIDWORKS minutes to export. */
+const EXPORT_TIMEOUT_MS = 30 * 60 * 1000;
+
+/** The first add-in that exports. */
+const EXPORTING_VERSION = 2;
 
 /** A large part takes SOLIDWORKS a while to import; past this the add-in has died. */
 const ANSWER_TIMEOUT_MS = 5 * 60 * 1000;
@@ -27,7 +34,9 @@ export type CadMessage =
       }
     | { type: "decals"; id: string; index: number; text: string }
     | { type: "step"; id: string; index: number; text: string }
-    | { type: "open-url"; url: string };
+    | { type: "open-url"; url: string }
+    /** Since version 2. Opens the url, with the document's name as `name`, once there's something to export. */
+    | { type: "export"; id: string; url: string };
 
 /** Why an add-in couldn't insert a part. */
 export enum CadProblem {
@@ -47,6 +56,14 @@ export type CadAnswer =
           id: string;
           /** Why some of its decals are missing. */
           decalProblem?: string;
+      }
+    /** A piece of an exported robot: its STEP file, gzipped, in base64. */
+    | {
+          type: "robot";
+          id: string;
+          index: number;
+          pieces: number;
+          text: string;
       }
     | { type: "problem"; id: string; problem: CadProblem; detail?: string };
 
@@ -196,7 +213,56 @@ export async function insertIntoCad(
         if (answer.type === "problem") {
             throw new CadInsertError(answer.problem, answer.detail);
         }
+        if (answer.type !== "inserted") throw unexpected(answer);
         return { decalProblem: answer.decalProblem };
+    } finally {
+        clearTimeout(timer);
+        waiting.delete(id);
+    }
+}
+
+function unexpected(answer: CadAnswer): CadInsertError {
+    return new CadInsertError(CadProblem.FAILED, `Answered ${answer.type}.`);
+}
+
+/** Whether the add-in showing the app is new enough to export. */
+export function canExport(version: number): boolean {
+    return version >= EXPORTING_VERSION;
+}
+
+/** What's open in the program as a gzipped STEP file, once it has opened `url` in the person's browser. */
+export async function exportFromCad(host: CadHost, url: string): Promise<Blob> {
+    listen(host);
+    const id = crypto.randomUUID();
+    const pieces = new Map<number, ArrayBuffer>();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+        const count = await new Promise<number>((resolve, reject) => {
+            waiting.set(id, (answer) => {
+                if (answer.type === "problem") {
+                    reject(new CadInsertError(answer.problem, answer.detail));
+                } else if (answer.type !== "robot") {
+                    reject(unexpected(answer));
+                } else {
+                    pieces.set(answer.index, fromBase64(answer.text));
+                    if (pieces.size === answer.pieces) resolve(answer.pieces);
+                }
+            });
+            timer = setTimeout(
+                () =>
+                    reject(
+                        new CadInsertError(
+                            CadProblem.FAILED,
+                            "The add-in didn't answer."
+                        )
+                    ),
+                EXPORT_TIMEOUT_MS
+            );
+            send(host, { type: "export", id, url }).catch(reject);
+        });
+        return new Blob(
+            Array.from({ length: count }, (_, index) => pieces.get(index)!)
+        );
     } finally {
         clearTimeout(timer);
         waiting.delete(id);

@@ -13,6 +13,7 @@ import {
 import { apiGet, apiPost } from "../../../lib/api-client";
 import { appError } from "../../../lib/errors";
 import { m } from "../../../paraglide/messages";
+import { receiveRobot } from "../../cad/transfer";
 import { checked, uploadRobot } from "../upload-robot";
 import type { UploadedRobot } from "../uploaded-robot";
 import type { ImportReply, ImportRequest, ImportStage } from "./protocol";
@@ -23,9 +24,13 @@ const LAST_LOOK_MS = 30_000;
 const EXPORT_TIMEOUT_MS = 20 * 60 * 1000;
 
 /** What a robot is made of. */
-export type ImportFrom = { step: Blob } | { onshape: OnshapeImportIn };
+export type ImportFrom =
+    | { step: Blob }
+    | { onshape: OnshapeImportIn }
+    /** The id of one on its way from a CAD program's add-in. */
+    | { transfer: string };
 
-export type ImportProgress = ImportStage | "exporting";
+export type ImportProgress = ImportStage | "exporting" | "receiving";
 
 /** Answers with the robot's id. It's added only once it's built, so a file that can't be read leaves none behind. */
 export async function importRobot(
@@ -33,8 +38,7 @@ export async function importRobot(
     robot: CreateDesignIn,
     onProgress: (progress: ImportProgress) => void
 ): Promise<string> {
-    const step =
-        "step" in from ? from.step : await exported(from.onshape, onProgress);
+    const step = await stepOf(from, onProgress);
     const built = await buildInWorker({ name: robot.name, step }, onProgress);
     onProgress("uploading");
     const { id, uploadKey } = await apiPost<UploadKeyOut>("/designs", {
@@ -42,6 +46,16 @@ export async function importRobot(
     });
     await uploadRobot(built, { key: uploadKey });
     return id;
+}
+
+async function stepOf(
+    from: ImportFrom,
+    onProgress: (progress: ImportProgress) => void
+): Promise<Blob> {
+    if ("step" in from) return from.step;
+    if ("onshape" in from) return exported(from.onshape, onProgress);
+    onProgress("receiving");
+    return receiveRobot(from.transfer);
 }
 
 async function exported(

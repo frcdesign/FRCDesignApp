@@ -48,6 +48,7 @@ import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
 import { shortened } from "./assembly/shorten.ts";
 import { nearPart } from "./assembly/near.ts";
+import { plugs } from "./assembly/plugs.ts";
 import { query } from "./assembly/query.ts";
 import { stackShaft } from "./assembly/shaft-stack.ts";
 import { needsReply } from "./assembly/comment.ts";
@@ -112,6 +113,7 @@ const USAGE = `Usage:
   parts assembly gearing <file>
   parts assembly shafts <file> [shaft] [--fill] [--stack PART,PART]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
+  parts assembly plugs <file> [tube] [--vendor WCP] [--end start|end]
   parts assembly energy-chains <file> [--on PART,PART]
   parts assembly hang <file> --pose NAME --hook PART.HOOK --on PART.RUNG [--reach PART.HOOK --to PART.RUNG --by PART,PART] [--weight PART.PLACE]
   parts assembly show <file> [part] [--pose start] [--out DIR] [--view iso]
@@ -232,6 +234,7 @@ const MEASURING = [
     "hang",
     "shafts",
     "joints",
+    "plugs",
     "gearing",
     "energy-chains",
     "bom",
@@ -619,6 +622,9 @@ export async function command(
             if (action === "joints") {
                 return joints(loader, library, resolve(path), only, values);
             }
+            if (action === "plugs") {
+                return plugs(loader, library, resolve(path), only, values);
+            }
             if (action === "shafts" && values.stack !== undefined) {
                 const names = values.stack
                     .split(",")
@@ -861,6 +867,7 @@ function parse(argv: readonly string[]) {
                 hold: { type: "string" },
                 size: { type: "string" },
                 head: { type: "string" },
+                end: { type: "string" },
                 hook: { type: "string" },
                 reach: { type: "string" },
                 by: { type: "string" },

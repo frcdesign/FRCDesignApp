@@ -41,10 +41,19 @@ namespace FRCDesignApp.SolidWorks
                 [decals.slice(0, 20), decals.slice(20)].forEach((text, index) => send({ type: 'decals', id, index, text }));
                 text.forEach((text, index) => send({ type: 'step', id, index, text }));
             };
-            webview.addEventListener('message', (event) => {
+            const unzip = (text) => {
+                const bytes = Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
+                return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+            };
+            webview.addEventListener('message', async (event) => {
                 const answer = JSON.parse(event.data);
+                if (answer.type === 'robot') answer.type = await unzip(answer.text);
                 answers.push(answer.problem ? `${answer.problem} ${answer.detail ?? ''}`.trim() : answer.decalProblem ?? answer.type);
                 if (answers.length < keys.length) insert(keys[answers.length]);
+                else if (answers.length === keys.length) {
+                    // Not a page a browser would open
+                    webview.postMessage(JSON.stringify({ type: 'export', id: 'robot', url: 'none:?transfer=1' }));
+                }
                 else fetch('/answers', { method: 'POST', body: location.search + '\n' + answers.join('\n') });
             });
             insert(keys[0]);
@@ -87,7 +96,7 @@ namespace FRCDesignApp.SolidWorks
                 .Select(Path.GetFileName)
                 .OrderBy(name => name)
                 .ToArray();
-            bool passed = Check("the page got an install id", Guid.TryParse(lines[0].Replace("?install=", ""), out _));
+            bool passed = Check("the page got an install id", Guid.TryParse(lines[0].Replace("?install=", "").Replace("&version=2", ""), out _));
             passed &= Check(
                 "each insert got its answer",
                 lines
@@ -99,17 +108,18 @@ namespace FRCDesignApp.SolidWorks
                             "inserted",
                             "No face is where it goes.",
                             "unsaved",
-                            "no-document"
+                            "no-document",
+                            "ISO-10303-21;robot"
                         }
                     )
             );
             passed &= Check(
                 "each configuration has one file, whose name Windows takes",
-                files.SequenceEqual(new[] { "Bearing 1 2 hex abc.SLDPRT", "Bearing 1 2 hex def.SLDPRT" })
+                files.SequenceEqual(new[] { "Bearing 1 2 hex def.SLDPRT", "Bearing 1 2 hex.SLDPRT" })
             );
             passed &= Check(
                 "each file holds the whole STEP file",
-                File.ReadAllText(Path.Combine(folder, "FRCDesignApp", "Bearing 1 2 hex abc.SLDPRT")) == "ISO-10303-21;abc"
+                File.ReadAllText(Path.Combine(folder, "FRCDesignApp", "Bearing 1 2 hex.SLDPRT")) == "ISO-10303-21;abc"
             );
             passed &= Check(
                 "each part has the decal with a face to go on, with its image beside it",
@@ -125,7 +135,12 @@ namespace FRCDesignApp.SolidWorks
                     )
                 )
             );
-            passed &= Check("the assembly has all three", solidworks.Placed.Count == 3);
+            passed &= Check(
+                "the assembly has the first twice, and the second",
+                solidworks.Placed.SequenceEqual(
+                    new[] { "Bearing 1 2 hex.SLDPRT", "Bearing 1 2 hex.SLDPRT", "Bearing 1 2 hex def.SLDPRT" }
+                )
+            );
             passed &= Check("no part's window is left open", solidworks.OpenParts == 0);
             passed &= Check("3D Interconnect is on again", solidworks.HasInterconnect);
             passed &= Check("the part weighs what it should", Math.Abs(solidworks.Density - 6000) < 1);
@@ -162,6 +177,8 @@ namespace FRCDesignApp.SolidWorks
         private sealed class FakeSolidWorks
         {
             private readonly IModelDoc2 _assembly;
+            private readonly Dictionary<string, string> _keys = new();
+            private bool _isHidden;
             private string _file = "";
 
             public ISldWorks App { get; }
@@ -175,6 +192,14 @@ namespace FRCDesignApp.SolidWorks
             {
                 int activeAsked = 0;
                 var component = Fake<Component2>((_, _) => true);
+                var extension = Fake<ModelDocExtension>(
+                    (method, args) =>
+                    {
+                        if (method != "SaveAs") return null;
+                        File.WriteAllText((string)args[0], "ISO-10303-21;robot");
+                        return true;
+                    }
+                );
                 _assembly = Fake<ModelDoc2>(
                     (method, args) =>
                         method switch
@@ -183,6 +208,7 @@ namespace FRCDesignApp.SolidWorks
                             // The page's fourth insert is into an assembly nobody has saved
                             "GetPathName" => activeAsked == 4 ? "" : Path.Combine(folder, "Robot.SLDASM"),
                             "GetTitle" => "Robot",
+                            "get_Extension" => extension,
                             "AddComponents3" => new object[] { Place(((string[])args[0])[0], component) },
                             _ => null
                         },
@@ -220,15 +246,16 @@ namespace FRCDesignApp.SolidWorks
                                 if (HasInterconnect) throw new InvalidOperationException("Linked to the STEP file");
                                 _file = File.ReadAllText((string)args[0]);
                                 OpenParts++;
-                                return Part();
+                                return Part("");
                             case "OpenDoc6":
                                 OpenParts++;
-                                return Part();
+                                return Part((string)args[0]);
                             case "CloseDoc":
                                 OpenParts--;
                                 return null;
                             case "DocumentVisible":
-                                throw new InvalidOperationException("Decals don't take while a part is hidden");
+                                _isHidden = !(bool)args[0];
+                                return null;
                             default:
                                 return null;
                         }
@@ -243,13 +270,21 @@ namespace FRCDesignApp.SolidWorks
             }
 
             /// <summary>A part of 2 cm^3.</summary>
-            private IModelDoc2 Part()
+            private IModelDoc2 Part(string file)
             {
                 const double volume = 2e-6;
                 var mass = Fake<MassProperty>(
                     (method, _) => method == "get_Volume" ? volume : volume * Density
                 );
-                var properties = Fake<CustomPropertyManager>((_, _) => 0);
+                var properties = Fake<CustomPropertyManager>(
+                    (method, args) =>
+                    {
+                        bool isKey = (string)args[0] == "FRCDesignApp";
+                        if (method == "Get") return isKey && _keys.TryGetValue(file, out string key) ? key : "";
+                        if (isKey) _keys[file] = (string)args[2];
+                        return 0;
+                    }
+                );
                 var configuration = Fake<Configuration>((_, _) => null);
                 var faces = new[] { Face(0), Face(0.01), Face(0.02) };
                 var body = Fake<Body2>((_, _) => faces);
@@ -303,6 +338,8 @@ namespace FRCDesignApp.SolidWorks
                                 return properties;
                             case "CreateDecal":
                                 return decal;
+                            case "AddDecal" when _isHidden:
+                                return true;
                             case "AddDecal":
                                 double[] on = ((IFace2)decalFace!).GetClosestPointOn(0, 0, 0) as double[] ?? [];
                                 Decals.Add(
