@@ -10,7 +10,7 @@ interface CommentInputProps extends Omit<
     onChange: (value: string) => void;
     /** On Enter, but for a touchscreen's keyboard, where Shift+Enter's new line is hard to type. */
     onSubmit: () => void;
-    /** On Escape, or a Backspace with nothing left to delete. */
+    /** On Escape, or but for a touchscreen's keyboard, a Backspace with nothing left to delete. */
     onQuit: () => void;
     ref?: Ref<HTMLTextAreaElement>;
 }
@@ -24,7 +24,11 @@ export function CommentInput(props: CommentInputProps): ReactNode {
         if (event.nativeEvent.isComposing) return;
         // One held down to delete it all stops there
         const isBackingOut =
-            event.key === "Backspace" && !value && !event.repeat;
+            event.key === "Backspace" &&
+            !value &&
+            !event.repeat &&
+            // Android's keyboard never says that one is held down
+            !isTouchscreen;
         if (event.key === "Enter") {
             if (isTouchscreen || event.shiftKey) return;
             event.preventDefault();

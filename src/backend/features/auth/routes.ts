@@ -1,10 +1,9 @@
-import { HttpStatus } from "http-status-ts";
-import { internalError } from "../../lib/api-error";
 import { getApp } from "../../lib/context";
 import { cacheMiddleware } from "../../lib/cache";
 import { getLibraryParam, libraryRoute } from "../../lib/route-params";
 import { canEmailCodes } from "../accounts/email";
 import { type AccessData } from "./access-level";
+import { requireKnownSignIn } from "./guards";
 import { isSignedIn } from "./request-auth";
 import { getSeenHints } from "../hints/store";
 import { doCallback, doSignIn } from "./onshape-oauth";
@@ -24,14 +23,9 @@ accessRoutes.get(
     "/access-data" + libraryRoute(),
     cacheMiddleware(),
     async (c) => {
+        // Signed out would close what's open
+        await requireKnownSignIn(c);
         const signedIn = await isSignedIn(c);
-        // The app keeps the answer it has, where signed out would close what's open
-        if (c.get("isSignInUnknown")) {
-            throw internalError(
-                "Failed to refresh the session",
-                HttpStatus.SERVICE_UNAVAILABLE
-            );
-        }
         const account = await c.var.getAccount();
         return c.json({
             maxAccessLevel: await c.var.getAccessLevel(getLibraryParam(c)),

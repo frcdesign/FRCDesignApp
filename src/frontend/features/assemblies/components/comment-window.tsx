@@ -19,6 +19,7 @@ import {
     type TaggedGeometry
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
+import { useIsTouchscreen } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
 import {
     FontWeight,
@@ -77,13 +78,17 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     const { tagged, onUntag, isTagging, onTagging } = props;
     const hover = useHover();
     const [text, setText] = useCommentDraft(about, "");
-    const [type, setType] = useState<CommentType>("auto");
+    const [type, setType] = useCommentDraft<CommentType>(
+        `${about} type`,
+        "auto"
+    );
     const [detail, setDetail] = useState<ProposalDetail>("blocks");
     const [screenshot, setScreenshot] = useState<Screenshot>();
     const [shapes, setShapes] = useState<Shape[]>([]);
     /** What's being drawn on, which only goes with the comment once that's done. */
     const [drawnOn, setDrawnOn] = useState<Screenshot>();
     const [isSaving, setIsSaving] = useState(false);
+    const isTouchscreen = useIsTouchscreen();
     const picture = useMemo(
         () => screenshot && toPng(screenshot, shapes),
         [screenshot, shapes]
@@ -107,11 +112,16 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                 moved: screenshot?.moved
             });
             setText("");
+            setType("auto");
         } catch (error) {
             console.error(error);
             showErrorToast(m.assemblyViewerCommentFailed());
             setIsSaving(false);
         }
+    };
+    const close = () => {
+        if (!text.trim()) setType("auto");
+        onClose();
     };
     const removeDrawing = () => {
         setScreenshot(undefined);
@@ -130,7 +140,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                         {m.assemblyViewerNewComment()}
                     </Text>
                 }
-                onClose={onClose}
+                onClose={close}
             >
                 <Stack gap="sm" p="sm" pt={0}>
                     <Select
@@ -197,13 +207,14 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                             : m.assemblyViewerTag()}
                     </Button>
                     <CommentInput
-                        autoFocus
+                        // Its keyboard would be over the parts to tag
+                        autoFocus={!isTouchscreen}
                         minRows={2}
                         placeholder={commentPrompt(type)}
                         value={text}
                         onChange={setText}
                         onSubmit={() => void save()}
-                        onQuit={onClose}
+                        onQuit={close}
                     />
                     {picture && (
                         <Image

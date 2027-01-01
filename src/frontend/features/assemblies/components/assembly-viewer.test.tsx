@@ -839,19 +839,52 @@ it("keeps a comment that isn't sent, and starts a new line on a phone's Enter", 
     expand("Arm");
     await choose("Screws", "Comment");
     const input = screen.getByPlaceholderText(prompt);
+    // It would bring up the keyboard, over the parts to tag
+    expect(document.activeElement).not.toBe(input);
+    fireEvent.keyDown(input, { key: "Backspace" });
+    expect(screen.getByText("New comment")).toBeDefined();
     fireEvent.change(input, { target: { value: "Use longer ones" } });
     // Not prevented, so that the browser types it
     expect(fireEvent.keyDown(input, { key: "Enter" })).toBe(true);
     expect(add).not.toHaveBeenCalled();
     cleanup();
 
+    // As open as it was, once the page is loaded again
     show([], store);
-    expand("Arm");
-    await choose("Screws", "Comment");
     expect(screen.getByPlaceholderText(prompt)).toHaveProperty(
         "value",
         "Use longer ones"
     );
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() =>
+        expect(add).toHaveBeenCalledWith(
+            expect.objectContaining({
+                text: "Use longer ones",
+                parts: ["Arm/Screws"]
+            })
+        )
+    );
+    await waitFor(() => expect(screen.queryByText("New comment")).toBeNull());
+    cleanup();
+
+    show([], store);
+    expect(screen.queryByText("New comment")).toBeNull();
+});
+
+it("says that comments failed to load, rather than that there are none", () => {
+    const retry = vi.fn();
+    show([], {
+        comments: [],
+        unread: { isFailed: true, retry },
+        add: vi.fn(),
+        reply: vi.fn(),
+        pictureUrl: () => "",
+        canPropose: true
+    });
+    fireEvent.click(rail("Comments"));
+    expect(screen.queryByText("No comments yet")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(retry).toHaveBeenCalledOnce();
 });
 
 /** 100 by 100 pixels: a part on its left half, and another on its right. */

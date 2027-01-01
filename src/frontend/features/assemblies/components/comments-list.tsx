@@ -2,8 +2,10 @@ import {
     Anchor,
     Badge,
     Blockquote,
+    Box,
     Button,
     Card,
+    Center,
     Divider,
     Group,
     Image,
@@ -13,7 +15,11 @@ import {
     Text,
     Tooltip
 } from "@mantine/core";
-import { GitBranchIcon, LinkBreakIcon } from "@phosphor-icons/react";
+import {
+    ArrowClockwiseIcon,
+    GitBranchIcon,
+    LinkBreakIcon
+} from "@phosphor-icons/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
     needsReply,
@@ -22,9 +28,11 @@ import {
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import type { ScenePart } from "../../../../../skill/src/assembly/scene.ts";
+import { Callout, CalloutButton } from "../../../components/callout";
 import { formatShortTimeAgo, formatTimeAgo } from "../../../lib/format-time";
 import { useIsPhone } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
+import { Status } from "../../../lib/status";
 import {
     CATEGORY_COLOR,
     FontWeight,
@@ -35,7 +43,12 @@ import { m } from "../../../paraglide/messages";
 import { tagName } from "../tag-name";
 import { commentTypeName } from "../comment-type-name";
 import { useHover } from "../hovering";
-import { type CommentReply, type CommentStore, isGone } from "../comments";
+import {
+    type CommentReply,
+    type CommentStore,
+    isGone,
+    type Unread
+} from "../comments";
 import type { VersionsShown } from "./assembly-viewer";
 import { useCommentDraft } from "../use-comment-draft";
 import { useWordCards } from "../word-cards";
@@ -178,7 +191,8 @@ export function CommentsList(props: CommentsListProps): ReactNode {
 
     return (
         <Stack gap={0}>
-            {store.comments.length === 0 && (
+            {store.unread && <UnreadComments {...store.unread} />}
+            {store.comments.length === 0 && !store.unread && (
                 <Text c={StatusColor.DIMMED} m="sm">
                     {m.assemblyViewerNoComments()}
                 </Text>
@@ -194,6 +208,34 @@ export function CommentsList(props: CommentsListProps): ReactNode {
             )}
             {resolved.map((comment) => rowOf(comment))}
         </Stack>
+    );
+}
+
+function UnreadComments(props: Unread): ReactNode {
+    const { isFailed, retry } = props;
+    if (!isFailed) {
+        return (
+            <Center p="md">
+                <Loader />
+            </Center>
+        );
+    }
+    return (
+        <Box p="sm">
+            <Callout
+                status={Status.ERROR}
+                text={m.assemblyViewerCommentsFailed()}
+                action={
+                    <CalloutButton
+                        status={Status.ERROR}
+                        icon={<ArrowClockwiseIcon />}
+                        onClick={retry}
+                    >
+                        {m.asterRetry()}
+                    </CalloutButton>
+                }
+            />
+        </Box>
     );
 }
 

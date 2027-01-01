@@ -47,6 +47,7 @@ import {
     type PartCategory,
     type SceneAssembly
 } from "../../../../../skill/src/assembly/scene.ts";
+import { useKeyboardShortensPage } from "../../../lib/keyboard";
 import { useIsNarrow, useIsPhone, useIsTouchscreen } from "../../../lib/layout";
 import { showErrorToast } from "../../../lib/notifications";
 import { STATUS_COLOR } from "../../../lib/status";
@@ -76,6 +77,7 @@ import { useMouseControls } from "../use-mouse-controls";
 import { AssemblyCanvas, type CanvasHandle } from "./assembly-canvas";
 import styles from "./assembly-viewer.module.css";
 import { isSameTag } from "../tag-name";
+import { keepComment, readKeptComment } from "../kept-comment";
 import { type CommentDraft, CommentWindow } from "./comment-window";
 import { CommentsList } from "./comments-list";
 import { FindingsList } from "./findings-list";
@@ -194,6 +196,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const { colors, primaryColor } = useMantineTheme();
     const isNarrow = useIsNarrow();
     const isPhone = useIsPhone();
+    useKeyboardShortensPage(isPhone);
     const isTouchscreen = useIsTouchscreen();
     const canvasRef = useRef<CanvasHandle>(null);
     const dockRef = useRef<HTMLDivElement>(null);
@@ -202,13 +205,22 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const firstPose = firstPoseOf(scene);
     const [chosenPose, setChosenPose] = useState(posed ?? firstPose);
     const [draggedTo, setDraggedTo] = useState<Moved>();
+    const about = `${window.location.pathname} ${file}`;
+    // A link's parts are what's to be seen, over what was being written
+    const [keptComment] = useState(() =>
+        comments && !pointedOut?.length ? readKeptComment(about) : undefined
+    );
     const [selected, setSelected] = useState<ReadonlySet<string>>(
         () =>
-            new Set(partsOf(scene.parts, pointedOut ?? []).map(({ id }) => id))
+            new Set(
+                partsOf(
+                    scene.parts,
+                    keptComment?.parts ?? pointedOut ?? []
+                ).map(({ id }) => id)
+            )
     );
     const views = useMemo(() => viewsOf(scene), [scene]);
     const drawnViews = views.filter((view) => view !== "plates");
-    const about = `${window.location.pathname} ${file}`;
     const review = usePlateReview(scene, about);
     const plateRef = useRef<CanvasHandle>(null);
     const [chosenView, setChosenView] = useState(place.view);
@@ -236,7 +248,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const [isPlaying, setIsPlaying] = useState(false);
     /** The one picked part that's played by itself, until it's let go of. */
     const [traveling, setTraveling] = useState<string>();
-    const [isGhosted, setIsGhosted] = useState(selected.size > 0);
+    const [isGhosted, setIsGhosted] = useState(
+        !keptComment && selected.size > 0
+    );
     // Kept from one assembly to the next
     const [keptTab, keepTab] = useSessionStorage<string>({
         key: "assembly-viewer-tab",
@@ -255,8 +269,12 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     };
     const [activeComment, setActiveComment] = useState<string>();
     /** What was last clicked, and where on it. */
-    const [touched, setTouched] = useState<Pin>();
-    const [isCommenting, setIsCommenting] = useState(false);
+    const [touched, setTouched] = useState(keptComment?.touched);
+    const [isCommentOpen, setIsCommentOpen] = useState(
+        keptComment !== undefined
+    );
+    const canComment = comments !== undefined;
+    const isCommenting = isCommentOpen && canComment;
     const [isTagging, setIsTagging] = useState(false);
     const [picks, setPicks] = useLocalStorage<Picks>({
         key: "assembly-viewer-picks",
@@ -266,7 +284,13 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     /** Whether a click picks an edge or a face, for a comment or for good. */
     const isPickingGeometry = isTagging || picks === "geometry";
     /** Each of a part that's picked, as they're about that. */
-    const [tagged, setTagged] = useState<TaggedGeometry[]>([]);
+    const [tagged, setTagged] = useState(keptComment?.tagged ?? []);
+    useEffect(() => {
+        // An earlier version, at the same address, has no comments to write
+        if (!canComment) return;
+        const kept = { parts: [...selected], tagged, touched };
+        keepComment(about, isCommentOpen ? kept : undefined);
+    }, [about, canComment, isCommentOpen, selected, tagged, touched]);
     const [isMeasuring, setIsMeasuring] = useState(false);
     /** People measure from edges and faces, whatever a click picks otherwise. */
     const [measurePicks, setMeasurePicks] = useState<Picks>("geometry");
@@ -673,7 +697,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         select([...selected, next.part]);
     };
     const stopCommenting = () => {
-        setIsCommenting(false);
+        setIsCommentOpen(false);
         setIsTagging(false);
         setTagged([]);
     };
@@ -862,7 +886,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         (() => {
             pause();
             setMeasuring(false);
-            setIsCommenting(true);
+            setIsCommentOpen(true);
             showDrawing();
         });
     const partMenuProps = {

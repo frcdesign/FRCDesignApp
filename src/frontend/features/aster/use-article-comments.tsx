@@ -15,7 +15,8 @@ import {
     commentPictureUrl,
     useArticleChangesQuery,
     useCommentsQuery,
-    useSendCommentMutation
+    useSendCommentMutation,
+    useUnread
 } from "./queries";
 import { useIsWikiAdmin } from "./use-review";
 
@@ -36,13 +37,14 @@ export function useArticleComments(
     const isAdmin = useIsWikiAdmin();
     const commentedId = commentedIdOf(topic);
     const canComment = commentedId !== ARTICLES_ID || isAdmin;
-    const { data } = useCommentsQuery(commentedId, canComment);
+    const commentsQuery = useCommentsQuery(commentedId, canComment);
+    const unread = useUnread(commentsQuery);
     const { data: changed } = useArticleChangesQuery(
         topic,
         canComment && topic !== FRONT_PAGE
     );
     const { mutateAsync } = useSendCommentMutation(commentedId);
-    const comments = data?.comments ?? NONE;
+    const comments = commentsQuery.data?.comments ?? NONE;
     const changes = changed?.changes ?? NONE;
     const notHeard = useNotHeard(commentedId);
     return useMemo(() => {
@@ -51,6 +53,7 @@ export function useArticleComments(
             comments: comments.filter(({ file }) =>
                 file.startsWith(`${topic}#`)
             ),
+            unread,
             add: async (section, comment) => {
                 await mutateAsync({
                     body: { ...comment, file: `${topic}#${section}` }
@@ -79,7 +82,8 @@ export function useArticleComments(
         comments,
         notHeard,
         mutateAsync,
-        topic
+        topic,
+        unread
     ]);
 }
 

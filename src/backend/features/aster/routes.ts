@@ -11,6 +11,7 @@ import { validate } from "../../lib/validate";
 import { SIGNED_OUT_USER_ID } from "../analytics/logged-event";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
+import { requireKnownSignIn } from "../auth/guards";
 import { isIdentified } from "../auth/request-auth";
 import {
     type CreateDesignIn,
@@ -109,6 +110,8 @@ asterRoutes.post(
 asterRoutes.get(designRoute(), requireViewerOrExampleMiddleware, async (c) => {
     const example = await namedExample(c);
     if (example) {
+        // Or an admin's comments would be gone until it's read again
+        await requireKnownSignIn(c);
         await trackAster(
             c,
             EventType.ASTER_OPEN,
