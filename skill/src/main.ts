@@ -42,7 +42,7 @@ import {
 } from "./app/versions.ts";
 import { answerOf, taggedOf } from "./assembly/answering.ts";
 import { listen, lookAt } from "./assembly/listening.ts";
-import { check, drives, ratios, sweep } from "./assembly/checks.ts";
+import { check, drives, paths, ratios, sweep } from "./assembly/checks.ts";
 import { gearing, gearingIn } from "./assembly/gearing.ts";
 import { joints } from "./assembly/joints.ts";
 import { fillShaft, shaftLayouts } from "./assembly/shaft-layout.ts";
@@ -109,6 +109,7 @@ const USAGE = `Usage:
   parts assembly drives <file>
   parts assembly ratio <file> [part] [--seconds 0.5] [--amps 80] [--motor KRAKEN_X60] [--count 2]
   parts assembly sweep <file>
+  parts assembly path <file>
   parts assembly gearing <file>
   parts assembly shafts <file> [shaft] [--fill] [--stack PART,PART]
   parts assembly joints <file> [holes] [--hold nut|threads] [--size "#10-32"] [--head button]
@@ -229,6 +230,7 @@ const MEASURING = [
     "drives",
     "ratio",
     "sweep",
+    "path",
     "hang",
     "shafts",
     "joints",
@@ -670,6 +672,8 @@ export async function command(
                     return ratios(assembly, library, only, values);
                 case "sweep":
                     return sweep(assembly);
+                case "path":
+                    return paths(assembly);
                 case "gearing":
                     return gearingIn(assembly, loader.operations);
                 case "shafts":

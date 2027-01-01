@@ -797,7 +797,13 @@ function countersink(
 function makeTube(
     solids: Solids,
     id: string,
-    { size = [0, 0], wall = 0, length, holes = {} }: Shaped<"tube">,
+    {
+        size = [0, 0],
+        wall = 0,
+        length,
+        holes = {},
+        windows = []
+    }: Shaped<"tube">,
     units: Units,
     blank?: Blank
 ): MadeShape {
@@ -833,24 +839,38 @@ function makeTube(
     if (sold) punched(connectors, sold, run - sold.holeDiameter / 2);
     const taps: MadeShape["taps"] = [];
     const drills: number[] = [];
+    /** Where each of a hole's or window's middles is, its X along the tube, and how deep the tube is there. */
+    const onFace = ({
+        face,
+        at
+    }: Pick<NonNullable<Shaped<"tube">["windows"]>[number], "face" | "at">) => {
+        const isUp = face.endsWith("z");
+        const sign = face.startsWith("+") ? 1 : -1;
+        const out: Vec3 = isUp ? [0, 0, sign] : [0, sign, 0];
+        const deep = isUp ? height : width;
+        // `across` is along +Y or +Z, whichever face it's on
+        const frames = centers(at, mm).map(([x, across]): Frame => {
+            const origin: Vec3 = isUp
+                ? [x, across, (sign * deep) / 2]
+                : [x, (sign * deep) / 2, across];
+            return frame(origin, out, [1, 0, 0]);
+        });
+        return { at: frames, deep };
+    };
+    const drill = (at: Frame, outer: RegionLoop, depth: number) => {
+        const face = solids.regionFace(
+            { outer, holes: [], nested: false },
+            plane(at)
+        );
+        drills.push(...solids.extrude([face], at.z, depth * METERS, METERS));
+    };
     for (const [name, hole] of Object.entries(holes)) {
         if (connectors.has(name)) {
             throw new PartsError(
                 `${id}: ${name} is already one of its stock's rows of holes`
             );
         }
-        const isUp = hole.face.endsWith("z");
-        const sign = hole.face.startsWith("+") ? 1 : -1;
-        const out: Vec3 = isUp ? [0, 0, sign] : [0, sign, 0];
-        const deep = isUp ? height : width;
-        const points = centers(hole.at, mm);
-        // `across` is along +Y or +Z, whichever face it's on
-        const at = points.map(([x, across]): Frame => {
-            const origin: Vec3 = isUp
-                ? [x, across, (sign * deep) / 2]
-                : [x, (sign * deep) / 2, across];
-            return frame(origin, out, [1, 0, 0]);
-        });
+        const { at, deep } = onFace(hole);
         const depth = hole.through ? deep : thick;
         connectors.set(name, at);
         connectors.set(
@@ -858,24 +878,18 @@ function makeTube(
             at.flatMap((each) => facing(each, [[0, 0]], -depth, true))
         );
         for (const each of at) {
-            const face = solids.regionFace(
-                {
-                    outer: circle([0, 0], hole.diameter * mm),
-                    holes: [],
-                    nested: false
-                },
-                plane(each)
-            );
-            drills.push(
-                ...solids.extrude(
-                    [face],
-                    each.z,
-                    (depth + (hole.through ? 1 : thick / 2)) * METERS,
-                    METERS
-                )
-            );
+            const past = hole.through ? 1 : thick / 2;
+            drill(each, circle([0, 0], hole.diameter * mm), depth + past);
             if (hole.tap) taps.push({ at: each, thread: hole.tap });
         }
+    }
+    for (const window of windows) {
+        const { at, deep } = onFace(window);
+        const [along, across] = window.size.map((side) => side * mm);
+        const corner = (window.corner ?? 0) * mm;
+        const outer = polygon(id, rectangle(along, across), corner);
+        const depth = window.through ? deep + 1 : thick * 1.5;
+        for (const each of at) drill(each, outer, depth);
     }
     const solid = drills.length ? solids.cutAll(whole, drills).solid : whole;
     return { solid, connectors, taps, wall: thick };

@@ -11,16 +11,22 @@ export type Stage = NonNullable<AssemblyFile["stage"]>;
 const IN_BLOCKS: ReadonlySet<string> = new Set<CheckId>([
     "accept",
     "balance",
+    "battery-access",
     "bumper-gap",
     "check-script",
+    "ground-clearance",
     "game-piece",
     "imported",
     "mass",
     "on-the-way",
     "outside-frame",
     "overlap",
+    "piece-gap",
+    "piece-path",
+    "piece-squeeze",
     "reach",
     "size",
+    "slide-overlap",
     "stage",
     "starting-configuration"
 ]);

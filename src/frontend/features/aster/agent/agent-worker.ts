@@ -136,7 +136,7 @@ async function work(given: WorkRequest): Promise<WorkReply> {
             await saved.openRobot(`drawn ${robotId}`);
             try {
                 const { documents, problems, manifest, source, files } =
-                    buildRobot(loader, `${folder}/${top}`);
+                    buildRobot(loader, `${folder}/${top}`, check);
                 const renames = findRenames(base!.documents, documents);
                 return {
                     built: { manifest, source, files },

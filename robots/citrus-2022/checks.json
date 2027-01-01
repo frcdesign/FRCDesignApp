@@ -12,6 +12,7 @@
     "wrong-way": 8,
     "wire-room": 5,
     "run-fit": 4,
+    "hard-stop": 4,
     "chain-run": 3,
     "screw-hold": 2,
     "gear-spacing": 2,
@@ -20,5 +21,6 @@
     "electronics": 1,
     "battery": 1,
     "thin-jackshaft": 1,
+    "battery-access": 1,
     "shaft-strength": 1
 }

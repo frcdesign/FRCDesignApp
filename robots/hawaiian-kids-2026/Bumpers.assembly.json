@@ -1,0 +1,2628 @@
+{
+  "format": 1,
+  "name": "Bumpers",
+  "units": "in",
+  "kind": "bumpers",
+  "parts": {
+    "Back Right Bumper": {
+      "step": "step/bumper back left.step",
+      "color": "#ee0000"
+    },
+    "Back Right Bumper Plywood": {
+      "step": "step/bumperwood back left.step",
+      "color": "#ebcca7"
+    },
+    "Back Right Bumper T Nut": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        5.602084,
+        14.105,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.924767178,
+        0,
+        0.380533396
+      ]
+    },
+    "Back Right Bumper T Nut 2": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        12.875,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.969631575,
+        -0.244570253
+      ]
+    },
+    "Back Right Bumper T Nut 3": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        3.41875,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.607455488,
+        -0.794353719
+      ]
+    },
+    "Back Right Bumper Back Mount Plate": {
+      "step": "step/bumpersquaretubemountplate REAR LEFT.step",
+      "color": "#bfbfbf"
+    },
+    "Back Right Bumper Back Mount Block": {
+      "step": "step/bumper squaretube mount rear.step",
+      "color": "#e6e6e6",
+      "at": [
+        19.725299,
+        0.088883,
+        6.75
+      ]
+    },
+    "Back Right Bumper T Nut 4": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.103186,
+        13.615,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Back Right Bumper Corner Bracket": {
+      "step": "step/wood corner steel brackets.step",
+      "color": "#e6e6e6",
+      "at": [
+        12.353186,
+        14.1575,
+        1.8
+      ]
+    },
+    "Back Right Bumper T Nut 5": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.103186,
+        13.615,
+        2.3
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Back Right Bumper T Nut 6": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        7.602084,
+        14.105,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.924767178,
+        0,
+        0.380533396
+      ]
+    },
+    "Back Right Bumper T Nut 7": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        5.41875,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.549573308,
+        -0.835445497
+      ]
+    },
+    "Back Right Bumper T Nut 8": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        12.875,
+        4.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.969631575,
+        -0.244570253
+      ]
+    },
+    "Back Right Bumper T Nut 9": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.365,
+        12.353186,
+        6.2
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.894089186,
+        0.447888968
+      ]
+    },
+    "Back Right Bumper T Nut 10": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.625,
+        14.105,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.999616164,
+        0,
+        -0.027704243
+      ]
+    },
+    "Back Right Bumper T Nut 11": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.365,
+        12.353186,
+        4.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.308164958,
+        0.951332938
+      ]
+    },
+    "Back Right Bumper Back Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        6.401717,
+        12.499888,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.970726156,
+        0.240188945,
+        0
+      ]
+    },
+    "Back Right Bumper Back Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        6.402084,
+        12.5,
+        6.1875
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        0.290489766,
+        0.956878099,
+        0.0
+      ]
+    },
+    "Back Right Bumper Back Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        6.402084,
+        12.5,
+        6.188
+      ],
+      "zAxis": [
+        0.27721321,
+        0.960808429,
+        0
+      ],
+      "xAxis": [
+        0.960808429,
+        -0.27721321,
+        0
+      ]
+    },
+    "Back Right Bumper Back Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        6.402084,
+        12.5,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.8001333,
+        -0.599822226,
+        0
+      ]
+    },
+    "Back Right Bumper T Nut 12": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.625,
+        14.105,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.999616164,
+        0,
+        -0.027704243
+      ]
+    },
+    "Back Right Bumper Side Mount Block": {
+      "step": "step/bumper squaretube mount sides and rear.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.903092,
+        -2.290013,
+        6.75
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Back Right Bumper Side Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        13.5,
+        4.41875,
+        6.188
+      ],
+      "zAxis": [
+        0.952693905,
+        -0.303931444,
+        0
+      ],
+      "xAxis": [
+        -0.303931444,
+        -0.952693905,
+        0
+      ]
+    },
+    "Back Right Bumper Side Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        13.5,
+        4.41875,
+        6.1875
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        0.948394419,
+        -0.317093088,
+        0.0
+      ]
+    },
+    "Back Right Bumper Side Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        13.5,
+        4.41875,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.621928551,
+        -0.783073993,
+        0
+      ]
+    },
+    "Back Right Bumper Side Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        13.499898,
+        4.41912,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.212992091,
+        -0.977053923,
+        0
+      ]
+    },
+    "Back Right Bumper Side Mount Plate": {
+      "step": "step/bumpersquaretubemountplate front.step",
+      "color": "#bfbfbf",
+      "at": [
+        14.375,
+        4.91875,
+        5.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Back Right Bumper T Nut 13": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.103186,
+        13.615,
+        6.2
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Back Right Bumper T Nut 14": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.365,
+        12.355194,
+        2.302182
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.735821633,
+        0.677175402
+      ]
+    },
+    "Back Left Bumper Plywood": {
+      "step": "step/bumperwood back right.step",
+      "color": "#ebcca7"
+    },
+    "Back Left Bumper": {
+      "step": "step/bumper back right.step",
+      "color": "#ee0000"
+    },
+    "Back Left Bumper T Nut": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.365,
+        12.353186,
+        6.2
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Left Bumper T Nut 2": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -13.103186,
+        13.615,
+        2.3
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.335304005,
+        0,
+        -0.942109985
+      ]
+    },
+    "Back Left Bumper Corner Bracket": {
+      "step": "step/wood corner steel brackets.step",
+      "color": "#e6e6e6",
+      "at": [
+        -14.9075,
+        11.603186,
+        1.8
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Left Bumper T Nut 3": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -13.103186,
+        13.615,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.335290635,
+        0,
+        -0.942114744
+      ]
+    },
+    "Back Left Bumper T Nut 4": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -13.103186,
+        13.615,
+        6.2
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.099969529,
+        0,
+        -0.994990499
+      ]
+    },
+    "Back Left Bumper Back Mount Block": {
+      "step": "step/bumper squaretube mount rear.step",
+      "color": "#e6e6e6",
+      "at": [
+        5.323215,
+        0.088883,
+        6.75
+      ]
+    },
+    "Back Left Bumper Back Mount Plate": {
+      "step": "step/bumpersquaretubemountplate front.step",
+      "color": "#bfbfbf",
+      "at": [
+        -8.5,
+        13.625,
+        5.75
+      ]
+    },
+    "Back Left Bumper Back Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -7.999827,
+        12.499657,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.400226419,
+        0.916416288,
+        0
+      ]
+    },
+    "Back Left Bumper Back Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        -8,
+        12.5,
+        6.188
+      ],
+      "zAxis": [
+        -0.993769263,
+        0.111456948,
+        0
+      ],
+      "xAxis": [
+        0.111456948,
+        0.993769263,
+        0
+      ]
+    },
+    "Back Left Bumper Back Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -8.0,
+        12.5,
+        6.1875
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.992130797,
+        0.125205761,
+        0.0
+      ]
+    },
+    "Back Left Bumper Back Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        -8,
+        12.5,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.456516097,
+        0.889715153,
+        0
+      ]
+    },
+    "Back Left Bumper Handle Washer": {
+      "step": "step/wood carry rope washer.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "wood carry rope washer",
+        "vendor": "Any"
+      },
+      "at": [
+        -14.9075,
+        8.095,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Left Bumper Side Mount Block": {
+      "step": "step/bumper squaretube mount sides and rear.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.903092,
+        11.708763,
+        6.75
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Left Bumper Side Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        -13.5,
+        5,
+        6.188
+      ],
+      "zAxis": [
+        -0.952693905,
+        0.303931444,
+        0
+      ],
+      "xAxis": [
+        0.303931444,
+        0.952693905,
+        0
+      ]
+    },
+    "Back Left Bumper Side Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        -13.5,
+        5,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.621928551,
+        0.783073993,
+        0
+      ]
+    },
+    "Back Left Bumper Side Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -13.499898,
+        4.99963,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.212992091,
+        0.977053923,
+        0
+      ]
+    },
+    "Back Left Bumper Side Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -13.5,
+        5.0,
+        6.1875
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.948394419,
+        0.317093088,
+        0.0
+      ]
+    },
+    "Back Left Bumper Side Mount Plate": {
+      "step": "step/bumpersquaretubemountplate front.step",
+      "color": "#bfbfbf",
+      "at": [
+        -14.375,
+        4.5,
+        5.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Left Bumper T Nut 5": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.365,
+        12.353186,
+        2.3
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Back Left Bumper T Nut 6": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.365,
+        12.353186,
+        4.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Hopper Side": {
+      "step": "step/Real Left Bumper Hopper.step",
+      "color": "#e6e6e6"
+    },
+    "Hopper Roof": {
+      "step": "step/Bumper Hopper Roof.step",
+      "color": "#e6e6e6"
+    },
+    "Front Bumper Plywood": {
+      "step": "step/bumperwood front-sides.step",
+      "color": "#ebcca7"
+    },
+    "Front Bumper": {
+      "step": "step/bumper front-sides.step",
+      "color": "#ee0000"
+    },
+    "Left Hopper Side": {
+      "step": "step/Real Right Bumper Hopper.step",
+      "color": "#e6e6e6"
+    },
+    "Front Bumper T Nut": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.365,
+        -11.728186,
+        2.3
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.851949418,
+        0.523624091
+      ]
+    },
+    "Front Bumper T Nut 2": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.365,
+        -11.728186,
+        6.2
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.868614404,
+        -0.495488664
+      ]
+    },
+    "Front Bumper T Nut 3": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        -2.75,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.642302772,
+        0.766451009
+      ]
+    },
+    "Front Bumper T Nut 4": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        -0.75,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.650617248,
+        0.759405818
+      ]
+    },
+    "Front Bumper Corner Bracket": {
+      "step": "step/wood corner steel brackets.step",
+      "color": "#e6e6e6",
+      "at": [
+        -12.353186,
+        -13.5325,
+        1.8
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Bumper T Nut 5": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        0.7438,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.642302772,
+        0.766451009
+      ]
+    },
+    "Front Bumper T Nut 6": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        -12.5,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.642302772,
+        0.766451009
+      ]
+    },
+    "Front Bumper T Nut 7": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.103186,
+        -12.99,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.957050752,
+        0,
+        0.289920434
+      ]
+    },
+    "Front Bumper T Nut 8": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.365,
+        -11.728186,
+        6.2
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.924198116,
+        -0.381913396
+      ]
+    },
+    "Front Bumper T Nut 9": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -13.103186,
+        -12.99,
+        6.2
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.365218222,
+        0,
+        0.930921936
+      ]
+    },
+    "Front Bumper T Nut 10": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.365,
+        -11.728186,
+        4.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.873462451,
+        -0.486891514
+      ]
+    },
+    "Front Bumper T Nut 11": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        12.5,
+        -13.48,
+        5.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Front Bumper T Nut 12": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        -11,
+        2.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.642302772,
+        0.766451009
+      ]
+    },
+    "Front Bumper T Nut 13": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.855,
+        0,
+        6.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.999802252,
+        0.019886115
+      ]
+    },
+    "Front Bumper T Nut 14": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -13.103186,
+        -12.99,
+        4.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.365218222,
+        0,
+        0.930921936
+      ]
+    },
+    "Front Bumper T Nut 15": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.103186,
+        -12.99,
+        6.2
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.957050752,
+        0,
+        0.289920434
+      ]
+    },
+    "Front Bumper Handle Washer": {
+      "step": "step/wood carry rope washer.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "wood carry rope washer",
+        "vendor": "Any"
+      },
+      "at": [
+        14.845,
+        -7.47,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Bumper T Nut 16": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -12.5,
+        -13.48,
+        5.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Front Bumper Left Mount Plate": {
+      "step": "step/bumpersquaretubemountplate front.step",
+      "color": "#bfbfbf",
+      "at": [
+        -14.375,
+        -1.5,
+        5.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Front Bumper Left Mount Block": {
+      "step": "step/bumper squaretube mount sides and rear.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.903092,
+        5.708763,
+        6.75
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Front Bumper Left Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        -13.5,
+        -1,
+        6.188
+      ],
+      "zAxis": [
+        -0.952693905,
+        0.303931444,
+        0
+      ],
+      "xAxis": [
+        0.303931444,
+        0.952693905,
+        0
+      ]
+    },
+    "Front Bumper Left Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        -13.5,
+        -1,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.621928551,
+        0.783073993,
+        0
+      ]
+    },
+    "Front Bumper Left Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -13.5,
+        -1.0,
+        6.1875
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.948394419,
+        0.317093088,
+        0.0
+      ]
+    },
+    "Front Bumper Left Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -13.499898,
+        -1.00037,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.212992091,
+        0.977053923,
+        0
+      ]
+    },
+    "Front Bumper T Nut 17": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -13.5,
+        -13.48,
+        4.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "Front Bumper Front Right Mount Plate": {
+      "step": "step/bumpersquaretubemountplate front outers.step",
+      "color": "#e6e6e6",
+      "at": [
+        13,
+        -13,
+        5.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Front Bumper Front Right Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        13.500105,
+        -12.499631,
+        6.43
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.324284393,
+        -0.945959636,
+        0
+      ]
+    },
+    "Front Bumper Front Right Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        13.5,
+        -12.5,
+        6.67648
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Bumper Front Right Mount Block": {
+      "step": "step/bumper squaretube mount front.step",
+      "color": "#e6e6e6",
+      "at": [
+        6.791237,
+        0.096908,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Bumper Front Right Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        13.5,
+        -12.5,
+        5.864008
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.716517786,
+        0.697568823,
+        0.0
+      ]
+    },
+    "Front Bumper Front Right Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        13.5,
+        -12.5,
+        5.964508
+      ],
+      "zAxis": [
+        0.275870305,
+        0.961194868,
+        0
+      ],
+      "xAxis": [
+        -0.961194868,
+        0.275870305,
+        0
+      ]
+    },
+    "Front Bumper T Nut 18": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.855,
+        -2,
+        6.25
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.999649264,
+        0.026482994
+      ]
+    },
+    "Front Bumper Right Mount Plate": {
+      "step": "step/bumpersquaretubemountplate front.step",
+      "color": "#bfbfbf",
+      "at": [
+        14.375,
+        -1.25,
+        5.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Bumper Right Mount Block": {
+      "step": "step/bumper squaretube mount sides and rear.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.903092,
+        -8.458763,
+        6.75
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Bumper Right Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        13.5,
+        -1.75,
+        6.1875
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        0.948394419,
+        -0.317093088,
+        0.0
+      ]
+    },
+    "Front Bumper Right Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        13.5,
+        -1.75,
+        6.188
+      ],
+      "zAxis": [
+        0.952693905,
+        -0.303931444,
+        0
+      ],
+      "xAxis": [
+        -0.303931444,
+        -0.952693905,
+        0
+      ]
+    },
+    "Front Bumper Right Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        13.499898,
+        -1.74963,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.212992091,
+        -0.977053923,
+        0
+      ]
+    },
+    "Front Bumper Right Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        13.5,
+        -1.75,
+        6.93
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.621928551,
+        -0.783073993,
+        0
+      ]
+    },
+    "Front Bumper T Nut 19": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.365,
+        -11.728186,
+        4.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.920653322,
+        -0.390381174
+      ]
+    },
+    "Front Bumper Front Left Mount Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "type": "NYLOCK"
+      },
+      "at": [
+        -13.5,
+        -12.5,
+        5.6875
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "xAxis": [
+        -0.716517786,
+        0.697568823,
+        0.0
+      ]
+    },
+    "Front Bumper Front Left Mount Washer": {
+      "step": "step/delrin spacer.step",
+      "color": "#050505",
+      "at": [
+        -13.5,
+        -12.5,
+        5.788
+      ],
+      "zAxis": [
+        0.275870305,
+        0.961194868,
+        0
+      ],
+      "xAxis": [
+        -0.961194868,
+        0.275870305,
+        0
+      ]
+    },
+    "Front Bumper Front Left Mount Plate": {
+      "step": "step/bumpersquaretubemountplate front outers.step",
+      "color": "#e6e6e6",
+      "at": [
+        -13,
+        -13,
+        5.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Bumper Front Left Mount Block": {
+      "step": "step/bumper squaretube mount front.step",
+      "color": "#e6e6e6",
+      "at": [
+        -20.208763,
+        0.096908,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Bumper Front Left Mount Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -13.499895,
+        -12.499631,
+        6.43
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.324284393,
+        -0.945959636,
+        0
+      ]
+    },
+    "Front Bumper Front Left Mount Spring": {
+      "step": "step/9434K51_Music-Wire Steel Compression Springs.step",
+      "color": "#bebcba",
+      "buy": {
+        "name": "Music-Wire Steel Compression Springs",
+        "vendor": "McMaster-Carr",
+        "partNumber": "9434K51",
+        "url": "https://www.mcmaster.com/9434K51"
+      },
+      "at": [
+        -13.5,
+        -12.5,
+        6.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Front Bumper Handle Washer 2": {
+      "step": "step/wood carry rope washer.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "wood carry rope washer",
+        "vendor": "Any"
+      },
+      "at": [
+        -14.9075,
+        -7.47,
+        6.25
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Bumper T Nut 20": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -13.103186,
+        -12.99,
+        2.3
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.365218222,
+        0,
+        0.930921936
+      ]
+    },
+    "Front Bumper T Nut 21": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        -5.6,
+        2.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.642302772,
+        0.766451009
+      ]
+    },
+    "Front Bumper T Nut 22": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        0.7438,
+        2.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.642302772,
+        0.766451009
+      ]
+    },
+    "Front Bumper T Nut 23": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        14.855,
+        -5.8781,
+        6.25
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.642302772,
+        0.766451009
+      ]
+    },
+    "Front Bumper T Nut 24": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        -14.365,
+        -11.728186,
+        2.3
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.917383283,
+        -0.398004915
+      ]
+    },
+    "Front Bumper Corner Bracket 2": {
+      "step": "step/wood corner steel brackets.step",
+      "color": "#e6e6e6",
+      "at": [
+        14.9075,
+        -10.978186,
+        1.8
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Front Bumper T Nut 25": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.5,
+        -13.48,
+        4.75
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Front Bumper T Nut 26": {
+      "step": "step/90975A302_Steel Tee Nut Inserts.step",
+      "color": "#bfbfbf",
+      "buy": {
+        "name": "Steel Tee Nut Inserts",
+        "vendor": "McMaster-Carr",
+        "partNumber": "90975A302",
+        "url": "https://www.mcmaster.com/90975A302"
+      },
+      "at": [
+        13.103186,
+        -12.99,
+        2.3
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.957050752,
+        0,
+        0.289920434
+      ]
+    },
+    "Back Left Bumper Side Pad": {
+      "shape": "plate",
+      "outline": [
+        [
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75
+        ],
+        [
+          -0.75,
+          0.75
+        ]
+      ],
+      "corner": 0.125,
+      "thickness": 0.25,
+      "category": "print",
+      "material": "PETG",
+      "color": "#303030",
+      "at": [
+        -14.125,
+        10.0,
+        2.75
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Back Left Bumper Back Pad": {
+      "shape": "plate",
+      "outline": [
+        [
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75
+        ],
+        [
+          -0.75,
+          0.75
+        ]
+      ],
+      "corner": 0.125,
+      "thickness": 0.5,
+      "category": "print",
+      "material": "PETG",
+      "color": "#303030",
+      "at": [
+        -11.0,
+        13.125,
+        2.75
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Back Right Bumper Side Pad": {
+      "shape": "plate",
+      "outline": [
+        [
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75
+        ],
+        [
+          -0.75,
+          0.75
+        ]
+      ],
+      "corner": 0.125,
+      "thickness": 0.375,
+      "category": "print",
+      "material": "PETG",
+      "color": "#303030",
+      "at": [
+        14.0,
+        7.5,
+        2.75
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Back Right Bumper Back Pad": {
+      "shape": "plate",
+      "outline": [
+        [
+          -0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          -0.75
+        ],
+        [
+          0.75,
+          0.75
+        ],
+        [
+          -0.75,
+          0.75
+        ]
+      ],
+      "corner": 0.125,
+      "thickness": 0.625,
+      "category": "print",
+      "material": "PETG",
+      "color": "#303030",
+      "at": [
+        8.0,
+        13.0,
+        2.75
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "folders": {
+    "Back Left Bumper": [
+      "Back Left Bumper Back Pad",
+      "Back Left Bumper Side Pad",
+      "Back Left Bumper Plywood",
+      "Back Left Bumper",
+      "Back Left Bumper T Nut",
+      "Back Left Bumper T Nut 2",
+      "Back Left Bumper Corner Bracket",
+      "Back Left Bumper T Nut 3",
+      "Back Left Bumper T Nut 4",
+      "Back Left Bumper Handle Washer",
+      "Back Left Bumper T Nut 5",
+      "Back Left Bumper T Nut 6"
+    ],
+    "Back Left Bumper Back Mount": [
+      "Back Left Bumper Back Mount Block",
+      "Back Left Bumper Back Mount Plate",
+      "Back Left Bumper Back Mount Screw",
+      "Back Left Bumper Back Mount Washer",
+      "Back Left Bumper Back Mount Nut",
+      "Back Left Bumper Back Mount Spring"
+    ],
+    "Back Left Bumper Side Mount": [
+      "Back Left Bumper Side Mount Block",
+      "Back Left Bumper Side Mount Washer",
+      "Back Left Bumper Side Mount Spring",
+      "Back Left Bumper Side Mount Screw",
+      "Back Left Bumper Side Mount Nut",
+      "Back Left Bumper Side Mount Plate"
+    ],
+    "Back Right Bumper": [
+      "Back Right Bumper Back Pad",
+      "Back Right Bumper Side Pad",
+      "Back Right Bumper",
+      "Back Right Bumper Plywood",
+      "Back Right Bumper T Nut",
+      "Back Right Bumper T Nut 2",
+      "Back Right Bumper T Nut 3",
+      "Back Right Bumper T Nut 4",
+      "Back Right Bumper Corner Bracket",
+      "Back Right Bumper T Nut 5",
+      "Back Right Bumper T Nut 6",
+      "Back Right Bumper T Nut 7",
+      "Back Right Bumper T Nut 8",
+      "Back Right Bumper T Nut 9",
+      "Back Right Bumper T Nut 10",
+      "Back Right Bumper T Nut 11",
+      "Back Right Bumper T Nut 12",
+      "Back Right Bumper T Nut 13",
+      "Back Right Bumper T Nut 14"
+    ],
+    "Back Right Bumper Back Mount": [
+      "Back Right Bumper Back Mount Plate",
+      "Back Right Bumper Back Mount Block",
+      "Back Right Bumper Back Mount Screw",
+      "Back Right Bumper Back Mount Nut",
+      "Back Right Bumper Back Mount Washer",
+      "Back Right Bumper Back Mount Spring"
+    ],
+    "Back Right Bumper Side Mount": [
+      "Back Right Bumper Side Mount Block",
+      "Back Right Bumper Side Mount Washer",
+      "Back Right Bumper Side Mount Nut",
+      "Back Right Bumper Side Mount Spring",
+      "Back Right Bumper Side Mount Screw",
+      "Back Right Bumper Side Mount Plate"
+    ],
+    "Front Bumper": [
+      "Front Bumper Plywood",
+      "Front Bumper",
+      "Front Bumper T Nut",
+      "Front Bumper T Nut 2",
+      "Front Bumper T Nut 3",
+      "Front Bumper T Nut 4",
+      "Front Bumper Corner Bracket",
+      "Front Bumper T Nut 5",
+      "Front Bumper T Nut 6",
+      "Front Bumper T Nut 7",
+      "Front Bumper T Nut 8",
+      "Front Bumper T Nut 9",
+      "Front Bumper T Nut 10",
+      "Front Bumper T Nut 11",
+      "Front Bumper T Nut 12",
+      "Front Bumper T Nut 13",
+      "Front Bumper T Nut 14",
+      "Front Bumper T Nut 15",
+      "Front Bumper Handle Washer",
+      "Front Bumper T Nut 16",
+      "Front Bumper T Nut 17",
+      "Front Bumper T Nut 18",
+      "Front Bumper T Nut 19",
+      "Front Bumper Handle Washer 2",
+      "Front Bumper T Nut 20",
+      "Front Bumper T Nut 21",
+      "Front Bumper T Nut 22",
+      "Front Bumper T Nut 23",
+      "Front Bumper T Nut 24",
+      "Front Bumper Corner Bracket 2",
+      "Front Bumper T Nut 25",
+      "Front Bumper T Nut 26"
+    ],
+    "Front Bumper Front Left Mount": [
+      "Front Bumper Front Left Mount Nut",
+      "Front Bumper Front Left Mount Washer",
+      "Front Bumper Front Left Mount Plate",
+      "Front Bumper Front Left Mount Block",
+      "Front Bumper Front Left Mount Screw",
+      "Front Bumper Front Left Mount Spring"
+    ],
+    "Front Bumper Front Right Mount": [
+      "Front Bumper Front Right Mount Plate",
+      "Front Bumper Front Right Mount Screw",
+      "Front Bumper Front Right Mount Spring",
+      "Front Bumper Front Right Mount Block",
+      "Front Bumper Front Right Mount Nut",
+      "Front Bumper Front Right Mount Washer"
+    ],
+    "Front Bumper Left Mount": [
+      "Front Bumper Left Mount Plate",
+      "Front Bumper Left Mount Block",
+      "Front Bumper Left Mount Washer",
+      "Front Bumper Left Mount Spring",
+      "Front Bumper Left Mount Nut",
+      "Front Bumper Left Mount Screw"
+    ],
+    "Front Bumper Right Mount": [
+      "Front Bumper Right Mount Plate",
+      "Front Bumper Right Mount Block",
+      "Front Bumper Right Mount Nut",
+      "Front Bumper Right Mount Washer",
+      "Front Bumper Right Mount Screw",
+      "Front Bumper Right Mount Spring"
+    ],
+    "Hopper Walls": [
+      "Right Hopper Side",
+      "Hopper Roof",
+      "Left Hopper Side"
+    ]
+  }
+}

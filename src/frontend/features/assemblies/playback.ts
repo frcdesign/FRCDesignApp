@@ -1,3 +1,4 @@
+import { amountsBetween } from "../../../../skill/src/assembly/motion.ts";
 import type { Moved } from "./assembly-stage";
 
 /** Slow at both ends, from 0 to 1. */
@@ -16,13 +17,7 @@ export function amountsAt(stops: readonly Moved[], part: number): Moved {
     const i = Math.min(Math.floor(along), stops.length - 2);
     // One stop is held
     if (i < 0) return stops[0];
-    const [from, to] = [stops[i], stops[i + 1]];
-    return Object.fromEntries(
-        idsOf([from, to]).map((id) => {
-            const [a, b] = [from[id] ?? 0, to[id] ?? 0];
-            return [id, a + (b - a) * (along - i)];
-        })
-    );
+    return amountsBetween(stops[i], stops[i + 1], along - i);
 }
 
 /** How far through the stops, from 0 to 1, comes nearest to these amounts. */

@@ -1,0 +1,1676 @@
+{
+  "format": 1,
+  "name": "Turret Base",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Climber Tube Clamp": {
+      "step": "step/Top Climber 1.5x1.5 tube to turrert plate tie clamp.step",
+      "color": "#e6e6e6"
+    },
+    "32t Turret Gear 2": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T32_ALUMINUM"
+      },
+      "at": [
+        -8.72902,
+        2,
+        12.96775
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.000184295,
+        0.999999983,
+        0
+      ]
+    },
+    "Turret Gearbox Plate": {
+      "step": "step/Turret Gearbox Plate.step",
+      "color": "#e6e6e6"
+    },
+    "12t Motor Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_STEEL"
+      },
+      "at": [
+        -10.7008,
+        1.25,
+        12.34375
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.505331421,
+        -0.862925347,
+        0
+      ]
+    },
+    "Turret Motor Spacer": {
+      "step": "step/Turret Motor Spacer.step",
+      "color": "#323232"
+    },
+    "Turret Plate": {
+      "step": "step/Turret Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Turret Gearbox 14t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T14_STEEL"
+      },
+      "at": [
+        -9.6008,
+        1.25,
+        12.965751
+      ]
+    },
+    "Left Guard Post": {
+      "step": "step/3DP Guard Post.step",
+      "color": "#323232"
+    },
+    "Shooter Guard": {
+      "step": "step/Shooter Guard.step",
+      "color": "#e6e6e6"
+    },
+    "Turret Gearbox Shaft": {
+      "step": "step/3-8- Rounded Hex (2.125- L, 10.25mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -9.6008,
+            1.25,
+            11.9375
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
+    },
+    "Turret Pinion Shaft": {
+      "step": "step/1-2- Rounded Hex (2.125- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -8.72902,
+            2,
+            11.9375
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ],
+          "xAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
+    },
+    "Turret Pinion": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_10",
+        "bore": "HEX_1_2",
+        "teeth": "T10_STEEL"
+      },
+      "at": [
+        -8.72902,
+        2,
+        13.53225
+      ]
+    },
+    "32t Turret Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_3_8",
+        "teeth": "T32_ALUMINUM"
+      },
+      "at": [
+        -9.6008,
+        1.25,
+        12.46775
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.000241965,
+        -0.999999971,
+        0
+      ]
+    },
+    "Right Guard Post": {
+      "step": "step/Curved 3DP Guard Post.step",
+      "color": "#323232"
+    },
+    "Turret Gearbox Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -10.075547,
+        0.249875,
+        12.0005
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865985635,
+        0.500068875,
+        0
+      ]
+    },
+    "Turret Plate Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.75,
+        6.4375,
+        14
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Turret Plate Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.75,
+        10.9375,
+        14
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Turret Gearbox Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -11.388048,
+        1.250125,
+        12.1245
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.865995756,
+        -0.500051349,
+        0
+      ]
+    },
+    "Turret Plate Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.75,
+        12.4375,
+        14
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Turret Pinion Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -8.72902,
+        2,
+        14.002375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.865983716,
+        0.500072199,
+        0
+      ]
+    },
+    "Turret Gearbox Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -11.575547,
+        1.974875,
+        12.0005
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865985635,
+        0.500068875,
+        0
+      ]
+    },
+    "Turret Pinion Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -8.72902,
+        2,
+        14.0625
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.866012293,
+        -0.500022708,
+        0
+      ]
+    },
+    "Turret Gearbox Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -9.6008,
+        1.25,
+        14.0625
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.866012293,
+        -0.500022708,
+        0
+      ]
+    },
+    "Turret Gearbox Standoff": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "1.625 in",
+        "color": "323232"
+      },
+      "at": [
+        -10.075519,
+        0.249982,
+        13.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.999999999,
+        4.5911e-05,
+        0
+      ]
+    },
+    "Turret Gearbox Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -9.6008,
+        1.25,
+        11.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.866012293,
+        0.500022708,
+        0
+      ]
+    },
+    "Turret Gearbox Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -8.541268,
+        0.874875,
+        12.0005
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865985635,
+        0.500068875,
+        0
+      ]
+    },
+    "Turret Gearbox Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -9.600194,
+        1.248744,
+        11.997625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.905871647,
+        -0.42355231,
+        0
+      ]
+    },
+    "Turret Gearbox Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -10.356798,
+        1.845518,
+        12.1245
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.865995756,
+        -0.500051349,
+        0
+      ]
+    },
+    "Turret Plate Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.75,
+        9.4375,
+        14
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Left Limelight Mount": {
+      "step": "step/ll4 rightmount.step",
+      "color": "#323232"
+    },
+    "Left Limelight Fan Cover": {
+      "shape": "plate",
+      "outline": [
+        [
+          -1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          0.94
+        ],
+        [
+          -1.575,
+          0.94
+        ]
+      ],
+      "corner": 0.15,
+      "thickness": 0.15,
+      "holes": {
+        "screws": {
+          "at": [
+            [
+              -1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              0.72
+            ],
+            [
+              -1.35,
+              0.72
+            ]
+          ],
+          "diameter": 0.17
+        }
+      },
+      "bosses": {
+        "fan": {
+          "at": [
+            0,
+            0
+          ],
+          "across": 1.85,
+          "height": 0.69,
+          "diameter": 1.5
+        }
+      },
+      "color": "#484848",
+      "at": [
+        -12.259423,
+        7.394912,
+        10.060823
+      ],
+      "zAxis": [
+        0.832359377,
+        0.30480085,
+        -0.462897731
+      ],
+      "xAxis": [
+        0.337309559,
+        -0.941300143,
+        -0.013277899
+      ]
+    },
+    "Left Limelight": {
+      "part": "sensors/limelight4",
+      "at": [
+        -12.259423,
+        7.394912,
+        10.060823
+      ],
+      "zAxis": [
+        -0.832359377,
+        -0.30480085,
+        0.462897731
+      ],
+      "xAxis": [
+        0.337309559,
+        -0.941300143,
+        -0.013277899
+      ]
+    },
+    "Turret Gearbox Standoff 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "1.625 in",
+        "color": "323232"
+      },
+      "at": [
+        -11.575519,
+        1.974982,
+        13.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.999999999,
+        4.5911e-05,
+        0
+      ]
+    },
+    "Turret Gearbox Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_3_8"
+      },
+      "at": [
+        -9.600194,
+        1.251256,
+        14.002375
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.905871647,
+        0.42355231,
+        0
+      ]
+    },
+    "Turret Plate Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.75,
+        4.9375,
+        14
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Climber Clamp Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_3125"
+      },
+      "at": [
+        2.8625,
+        12.75,
+        14.06
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.866006889,
+        0.500032067,
+        0
+      ]
+    },
+    "Turret Gearbox Standoff 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "1.625 in",
+        "color": "323232"
+      },
+      "at": [
+        -8.541239,
+        0.874982,
+        13.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.999999999,
+        4.5911e-05,
+        0
+      ]
+    },
+    "Turret Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        -10.7008,
+        1.25,
+        11.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Turret Gearbox Standoff 4": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "1.625 in",
+        "color": "323232"
+      },
+      "at": [
+        -9.926351,
+        2.322482,
+        13.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.999999999,
+        4.5911e-05,
+        0
+      ]
+    },
+    "Turret Gearbox Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -9.92638,
+        2.322375,
+        12.0005
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        -0.865985635,
+        0.500068875,
+        0
+      ]
+    },
+    "Turret Gearbox Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -10.356798,
+        0.654733,
+        12.1245
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        -0.865995756,
+        -0.500051349,
+        0
+      ]
+    },
+    "Turret Plate Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        1.75,
+        7.9375,
+        14
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Back Left Limelight Mount": {
+      "step": "step/ll4 back right mount v2.step",
+      "color": "#323232"
+    },
+    "Back Left Limelight Fan Cover": {
+      "shape": "plate",
+      "outline": [
+        [
+          -1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          0.94
+        ],
+        [
+          -1.575,
+          0.94
+        ]
+      ],
+      "corner": 0.15,
+      "thickness": 0.15,
+      "holes": {
+        "screws": {
+          "at": [
+            [
+              -1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              0.72
+            ],
+            [
+              -1.35,
+              0.72
+            ]
+          ],
+          "diameter": 0.17
+        }
+      },
+      "bosses": {
+        "fan": {
+          "at": [
+            0,
+            0
+          ],
+          "across": 1.85,
+          "height": 0.69,
+          "diameter": 1.5
+        }
+      },
+      "color": "#484848",
+      "at": [
+        -8.953383,
+        11.477594,
+        10.200517
+      ],
+      "zAxis": [
+        0.498590632,
+        -0.740969802,
+        -0.449856794
+      ],
+      "xAxis": [
+        -0.82671767,
+        -0.5625233,
+        0.010267918
+      ]
+    },
+    "Back Left Limelight": {
+      "part": "sensors/limelight4",
+      "at": [
+        -8.953383,
+        11.477594,
+        10.200517
+      ],
+      "zAxis": [
+        -0.498590632,
+        0.740969802,
+        0.449856794
+      ],
+      "xAxis": [
+        -0.82671767,
+        -0.5625233,
+        0.010267918
+      ]
+    },
+    "Back Limelight Mount": {
+      "step": "step/ll4 backmount.step",
+      "color": "#323232"
+    },
+    "Back Limelight": {
+      "part": "sensors/limelight4",
+      "at": [
+        5.366701,
+        11.286914,
+        11.574509
+      ],
+      "zAxis": [
+        0.0,
+        0.882947593,
+        0.469471563
+      ],
+      "xAxis": [
+        -1.0,
+        -1.398e-06,
+        2.628e-06
+      ]
+    },
+    "Back Limelight Fan Cover": {
+      "shape": "plate",
+      "outline": [
+        [
+          -1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          0.94
+        ],
+        [
+          -1.575,
+          0.94
+        ]
+      ],
+      "corner": 0.15,
+      "thickness": 0.15,
+      "holes": {
+        "screws": {
+          "at": [
+            [
+              -1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              0.72
+            ],
+            [
+              -1.35,
+              0.72
+            ]
+          ],
+          "diameter": 0.17
+        }
+      },
+      "bosses": {
+        "fan": {
+          "at": [
+            0,
+            0
+          ],
+          "across": 1.85,
+          "height": 0.69,
+          "diameter": 1.5
+        }
+      },
+      "color": "#484848",
+      "at": [
+        5.366701,
+        11.286914,
+        11.574509
+      ],
+      "zAxis": [
+        0.0,
+        -0.882947593,
+        -0.469471563
+      ],
+      "xAxis": [
+        -1.0,
+        -1.397e-06,
+        2.628e-06
+      ]
+    },
+    "Right Limelight Mount": {
+      "step": "step/ll4 leftmount.step",
+      "color": "#323232"
+    },
+    "Right Limelight": {
+      "part": "sensors/limelight4",
+      "at": [
+        11.215857,
+        11.237874,
+        15.226001
+      ],
+      "zAxis": [
+        0.882947593,
+        0.0,
+        0.469471563
+      ],
+      "xAxis": [
+        1.33e-06,
+        1.0,
+        -2.502e-06
+      ]
+    },
+    "Right Limelight Fan Cover": {
+      "shape": "plate",
+      "outline": [
+        [
+          -1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          0.94
+        ],
+        [
+          -1.575,
+          0.94
+        ]
+      ],
+      "corner": 0.15,
+      "thickness": 0.15,
+      "holes": {
+        "screws": {
+          "at": [
+            [
+              -1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              0.72
+            ],
+            [
+              -1.35,
+              0.72
+            ]
+          ],
+          "diameter": 0.17
+        }
+      },
+      "bosses": {
+        "fan": {
+          "at": [
+            0,
+            0
+          ],
+          "across": 1.85,
+          "height": 0.69,
+          "diameter": 1.5
+        }
+      },
+      "color": "#484848",
+      "at": [
+        11.215857,
+        11.237874,
+        15.226001
+      ],
+      "zAxis": [
+        -0.882947593,
+        0.0,
+        -0.469471563
+      ],
+      "xAxis": [
+        1.33e-06,
+        1.0,
+        -2.502e-06
+      ]
+    },
+    "Climber Clamp Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_3125"
+      },
+      "at": [
+        -1.05,
+        12.75,
+        14.06
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0.866006889,
+        0.500032067,
+        0
+      ]
+    },
+    "Turret Pinion Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -8.72902,
+        2,
+        11.9375
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.866012293,
+        0.500022708,
+        0
+      ]
+    },
+    "Turret Pinion Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -8.72902,
+        2,
+        11.997625
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0.865983716,
+        -0.500072199,
+        0
+      ]
+    },
+    "Front Limelight Mount": {
+      "step": "step/ll4 front mount.step",
+      "color": "#323232"
+    },
+    "Front Limelight Post": {
+      "step": "step/ll4 front aluminum post.step",
+      "color": "#e6e6e6"
+    },
+    "Front Limelight Fan Cover": {
+      "shape": "plate",
+      "outline": [
+        [
+          -1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          -0.94
+        ],
+        [
+          1.575,
+          0.94
+        ],
+        [
+          -1.575,
+          0.94
+        ]
+      ],
+      "corner": 0.15,
+      "thickness": 0.15,
+      "holes": {
+        "screws": {
+          "at": [
+            [
+              -1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              -0.72
+            ],
+            [
+              1.35,
+              0.72
+            ],
+            [
+              -1.35,
+              0.72
+            ]
+          ],
+          "diameter": 0.17
+        }
+      },
+      "bosses": {
+        "fan": {
+          "at": [
+            0,
+            0
+          ],
+          "across": 1.85,
+          "height": 0.69,
+          "diameter": 1.5
+        }
+      },
+      "color": "#484848",
+      "at": [
+        10.753843,
+        4.676488,
+        20.20098
+      ],
+      "zAxis": [
+        0.0,
+        0.882947593,
+        -0.469471563
+      ],
+      "xAxis": [
+        1.0,
+        -1.33e-06,
+        -2.502e-06
+      ]
+    },
+    "Front Limelight": {
+      "part": "sensors/limelight4",
+      "at": [
+        10.753843,
+        4.676488,
+        20.20098
+      ],
+      "zAxis": [
+        0.0,
+        -0.882947593,
+        0.469471563
+      ],
+      "xAxis": [
+        1.0,
+        -1.33e-06,
+        -2.502e-06
+      ]
+    },
+    "Outer Race Clamp": {
+      "step": "step/Top Outer Race Clamp-rebuild CNC.step",
+      "color": "#e6e6e6"
+    },
+    "Front Turret Leg": {
+      "step": "step/back turret table leg.step",
+      "color": "#e6e6e6"
+    },
+    "Back Right Turret Leg": {
+      "step": "step/front turret table leg.step",
+      "color": "#e6e6e6"
+    },
+    "Back Left Turret Leg": {
+      "step": "step/corner turret table leg.step",
+      "color": "#e6e6e6"
+    },
+    "Leg Gusset": {
+      "step": "step/Corner Leg Gusset.step",
+      "color": "#e6e6e6",
+      "at": [
+        -27.125,
+        -1,
+        1.75
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Turret Leg Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "SWYFT",
+        "dimensions": "TUBE_1X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -13.5,
+        12.5,
+        13
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Turret Leg Plug 2": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "SWYFT",
+        "dimensions": "TUBE_1X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -3,
+        12.5,
+        4.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Turret Leg Plug 3": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "SWYFT",
+        "dimensions": "TUBE_1X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -12.5,
+        0.5,
+        13
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Leg Gusset 2": {
+      "step": "step/Corner Leg Gusset.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        0,
+        1.75
+      ]
+    },
+    "Turret Leg Plug 4": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "SWYFT",
+        "dimensions": "TUBE_1X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -3,
+        12.5,
+        13
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "Turret Leg Plug 5": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "SWYFT",
+        "dimensions": "TUBE_1X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -12.5,
+        0.5,
+        2.5
+      ],
+      "zAxis": [
+        0,
+        0,
+        1
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Turret Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "type": "X_CONTACT",
+        "size": "IN_7"
+      },
+      "at": [
+        -7.25,
+        6.25,
+        14.125
+      ]
+    },
+    "Wire Hose Clip": {
+      "shape": "plate",
+      "outline": [
+        [
+          -0.45,
+          -0.25
+        ],
+        [
+          0.45,
+          -0.25
+        ],
+        [
+          0.45,
+          0.25
+        ],
+        [
+          -0.45,
+          0.25
+        ]
+      ],
+      "corner": 0.06,
+      "thickness": 1.2,
+      "category": "print",
+      "color": "#323232",
+      "connectors": {
+        "hose": {
+          "at": [
+            0,
+            0,
+            0.863
+          ],
+          "zAxis": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "at": [
+        -10.839929,
+        12.236051,
+        14.0
+      ],
+      "zAxis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "xAxis": [
+        0.882947593,
+        -0.469471563,
+        0.0
+      ]
+    }
+  },
+  "folders": {
+    "Back Left Limelight": [
+      "Back Left Limelight Mount",
+      "Back Left Limelight Fan Cover",
+      "Back Left Limelight"
+    ],
+    "Back Limelight": [
+      "Back Limelight Mount",
+      "Back Limelight",
+      "Back Limelight Fan Cover"
+    ],
+    "Front Limelight": [
+      "Front Limelight Mount",
+      "Front Limelight Post",
+      "Front Limelight Fan Cover",
+      "Front Limelight"
+    ],
+    "Left Limelight": [
+      "Left Limelight Mount",
+      "Left Limelight Fan Cover",
+      "Left Limelight"
+    ],
+    "Right Limelight": [
+      "Right Limelight Mount",
+      "Right Limelight",
+      "Right Limelight Fan Cover"
+    ],
+    "Shooter Guard": [
+      "Left Guard Post",
+      "Shooter Guard",
+      "Right Guard Post"
+    ],
+    "Turret Bearing": [
+      "Turret Bearing",
+      "Outer Race Clamp"
+    ],
+    "Turret Gearbox": [
+      "Turret Gearbox Plate",
+      "12t Motor Gear",
+      "Turret Motor Spacer",
+      "Turret Gearbox Screw",
+      "Turret Gearbox Screw 2",
+      "Turret Gearbox Screw 3",
+      "Turret Gearbox Standoff",
+      "Turret Gearbox Screw 4",
+      "Turret Gearbox Screw 5",
+      "Turret Gearbox Standoff 2",
+      "Turret Gearbox Standoff 3",
+      "Turret Motor",
+      "Turret Gearbox Standoff 4",
+      "Turret Gearbox Screw 6",
+      "Turret Gearbox Screw 7"
+    ],
+    "Turret Gearbox Shaft": [
+      "Turret Gearbox 14t Gear",
+      "Turret Gearbox Shaft",
+      "32t Turret Gear",
+      "Turret Gearbox Shaft End Screw",
+      "Turret Gearbox Shaft End Screw 2",
+      "Turret Gearbox Bearing",
+      "Turret Gearbox Bearing 2"
+    ],
+    "Turret Mount": [
+      "Climber Tube Clamp",
+      "Turret Plate",
+      "Turret Plate Screw",
+      "Turret Plate Screw 2",
+      "Turret Plate Screw 3",
+      "Turret Plate Screw 4",
+      "Turret Plate Screw 5",
+      "Climber Clamp Screw",
+      "Turret Plate Screw 6",
+      "Climber Clamp Screw 2",
+      "Front Turret Leg",
+      "Back Right Turret Leg",
+      "Back Left Turret Leg",
+      "Leg Gusset",
+      "Turret Leg Plug",
+      "Turret Leg Plug 2",
+      "Turret Leg Plug 3",
+      "Leg Gusset 2",
+      "Turret Leg Plug 4",
+      "Turret Leg Plug 5"
+    ],
+    "Turret Pinion Shaft": [
+      "32t Turret Gear 2",
+      "Turret Pinion Shaft",
+      "Turret Pinion",
+      "Turret Pinion Bearing",
+      "Turret Pinion Shaft End Screw",
+      "Turret Pinion Shaft End Screw 2",
+      "Turret Pinion Bearing 2"
+    ],
+    "Wire Hose": [
+      "Wire Hose Clip"
+    ]
+  }
+}

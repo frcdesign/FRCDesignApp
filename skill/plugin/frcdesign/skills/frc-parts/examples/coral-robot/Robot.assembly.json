@@ -91,6 +91,18 @@
             "Outtake/Coral": false
         }
     },
+    "sequences": {
+        "Station To L3": {
+            "piece": "Outtake/Coral",
+            "steps": [
+                "Loading",
+                "Passing Through",
+                "Loaded",
+                "Score L3",
+                { "pose": "Score L3", "at": "Reef/Left L3 Pipe.scored" }
+            ]
+        }
+    },
     "energyChains": {
         "Energy Chain": {
             "from": "Elevator/Chain Mount.chain",
@@ -123,9 +135,9 @@
     ],
     "accept": [
         {
-            "check": "balance",
-            "parts": [],
-            "why": "It only goes up this far with its bumpers against the reef",
+            "check": "hard-stop",
+            "parts": ["Funnel/Flap"],
+            "why": "No motor turns it. Someone folds it up by hand before a match, and it drops from there",
             "state": "4f53cda1"
         },
         {

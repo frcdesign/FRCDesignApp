@@ -10,7 +10,7 @@ import {
 import { articleSchema } from "../../../../../skill/src/assembly/article-schema.ts";
 import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { ModalsProvider } from "@mantine/modals";
-import { Notifications } from "@mantine/notifications";
+import { Notifications, notifications } from "@mantine/notifications";
 import {
     act,
     fireEvent,
@@ -132,6 +132,9 @@ afterEach(() => {
     vi.clearAllMocks();
     mocks.apiGet.mockReset();
     sessionStorage.clear();
+    // Only a few show at once, so another test's would hold up the next
+    notifications.cleanQueue();
+    notifications.clean();
 });
 
 const FIRST = { program: Program.FRC, number: 254, name: "Poofs" };
@@ -1840,6 +1843,19 @@ describe("articles", () => {
         );
         await userEvent.click(words);
         expect(screen.getByText("pulleys")).toBe(words);
+    });
+
+    it("draw a plate a step at a time, but only once it's played", async () => {
+        const plates = ARTICLES.plates!;
+        const drawn = { title: "By step", text: "A plate.", drawing: "plate" };
+        const article = articleSchema.parse({
+            ...plates,
+            sections: [{ ...plates.sections[0], examples: [drawn] }]
+        });
+        renderWithProviders(<ArticlePage topic="plates" article={article} />);
+        const drawing = screen.getByText(/^5\. /).parentElement!;
+        await userEvent.click(within(drawing).getByRole("button"));
+        expect(within(drawing).queryByText(/^1\. /)).not.toBeNull();
     });
 
     it("warn in an alert with a title, and frame an example to copy or avoid", () => {

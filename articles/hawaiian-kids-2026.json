@@ -1,0 +1,322 @@
+{
+    "version": 1,
+    "title": "Poi Pounder XXVII, FRC 359's 2026 robot",
+    "intro": "Poi Pounder XXVII picks balls up with a wide intake that slides out over the bumper, and shoots them from a turret in one corner. This is the second robot the team built that season, and the one they played with at the Utah Regional and the World Championship.",
+    "sections": [
+        {
+            "id": "layout",
+            "title": "A turret in the corner",
+            "text": [
+                "Balls come in at the front, roll across powered rollers on the floor, and go through a tunnel of belts to the corner. A kicker lifts them there into the shooter, which turns on the turret above.",
+                "Putting the turret in the corner leaves the rest of the robot for holding balls. The turret has to stay small to turn there without hitting the hopper."
+            ],
+            "examples": [
+                {
+                    "title": "The whole robot",
+                    "text": "Play it to see the intake slide out, and the turret and hood move.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026"
+                    },
+                    "moves": "all"
+                },
+                {
+                    "title": "The balls' path",
+                    "text": "The rollers feed the tunnel, and the kicker takes over at the end.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Poi Pounder XXVII.assembly.json",
+                        "parts": ["Hopper Rollers", "Tunnel", "Kicker"]
+                    },
+                    "labels": [
+                        {
+                            "name": "Floor rollers",
+                            "names": ["rollers"],
+                            "parts": ["Hopper Rollers"]
+                        },
+                        {
+                            "name": "Tunnel",
+                            "parts": ["Tunnel"]
+                        },
+                        {
+                            "name": "Kicker",
+                            "parts": ["Kicker"]
+                        }
+                    ],
+                    "around": ["Drivetrain"]
+                }
+            ]
+        },
+        {
+            "id": "intake",
+            "title": "An intake that slides out",
+            "text": [
+                "The first robot's intake swung down. This one slides out on racks, and the hopper's front walls are bolted to the intake, so the hopper grows as the intake goes out. That took fewer parts than a hopper on rails of its own, and left more room for balls.",
+                "An intake out in front gets hit. The team kept the motor's current limit low, so a hit pushes the intake back in rather than breaking teeth off the racks. Each rack is two layers of polycarbonate, to take hits from the side.",
+                "Aluminum gears caught on the racks, so the team changed them to Delrin, and the intake then slid smoothly."
+            ],
+            "examples": [
+                {
+                    "title": "Racks on both sides",
+                    "text": "One shaft drives the gears on both sides, so the intake stays straight.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Intake.assembly.json",
+                        "parts": [
+                            "Slide/Left Outer Rack",
+                            "Slide/Left Inner Rack",
+                            "Slide/Right Outer Rack",
+                            "Slide/Right Inner Rack",
+                            "Base/Left Rack Gear Outer Half",
+                            "Base/Left Rack Gear Inner Half",
+                            "Base/Right Rack Gear Outer Half",
+                            "Base/Right Rack Gear Inner Half",
+                            "Base/Extension Cross Shaft"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Racks",
+                            "parts": [
+                                "Slide/Left Outer Rack",
+                                "Slide/Left Inner Rack",
+                                "Slide/Right Outer Rack",
+                                "Slide/Right Inner Rack"
+                            ]
+                        },
+                        {
+                            "name": "Gears",
+                            "parts": [
+                                "Base/Left Rack Gear Outer Half",
+                                "Base/Left Rack Gear Inner Half",
+                                "Base/Right Rack Gear Outer Half",
+                                "Base/Right Rack Gear Inner Half"
+                            ]
+                        },
+                        {
+                            "name": "Shaft",
+                            "parts": ["Base/Extension Cross Shaft"]
+                        }
+                    ],
+                    "moves": "Slide"
+                },
+                {
+                    "title": "A bar that drops in front",
+                    "text": "Velcro holds the bar up inside the frame. The intake knocks the bar loose the first time the intake slides out, and the bar stays down for the match.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Intake.assembly.json",
+                        "parts": ["Kicker Bar"],
+                        "pose": "Out"
+                    },
+                    "labels": [
+                        {
+                            "name": "Bar",
+                            "parts": ["Kicker Bar"]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "tunnel",
+            "title": "Belts that grip",
+            "text": [
+                "Belts above and below carry balls through the tunnel. Balls slipped on plain belts and got stuck behind each other.",
+                "Belts coated in rubber gripped better, and being thicker, squeezed the balls more. The robot went from about 7 balls a second to 11.",
+                "A powered upright roller stands where the tunnel starts, and keeps balls from jamming at the corner."
+            ],
+            "examples": [
+                {
+                    "title": "The tunnel",
+                    "text": "The upright roller is in the hopper, beside where the tunnel starts.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Poi Pounder XXVII.assembly.json",
+                        "parts": [
+                            "Tunnel/170t Belt",
+                            "Tunnel/170t Belt 2",
+                            "Tunnel/150t Belt",
+                            "Tunnel/150t Belt 2",
+                            "Hopper Rollers/Upright Roller Tube"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Belts",
+                            "parts": [
+                                "Tunnel/170t Belt",
+                                "Tunnel/170t Belt 2",
+                                "Tunnel/150t Belt",
+                                "Tunnel/150t Belt 2"
+                            ]
+                        },
+                        {
+                            "name": "Upright roller",
+                            "parts": ["Hopper Rollers/Upright Roller Tube"]
+                        }
+                    ],
+                    "around": [
+                        "Tunnel/Lower Belt Front Plate",
+                        "Tunnel/Lower Belt Back Plate",
+                        "Tunnel/Upper Belt Front Plate",
+                        "Tunnel/Upper Belt Back Plate",
+                        "Tunnel/Tunnel Back Wall",
+                        "Tunnel/Lower Drive Wide 24t Pulley",
+                        "Tunnel/Lower Idler Wide 24t Pulley",
+                        "Tunnel/Upper Drive Wide 24t Pulley",
+                        "Tunnel/Upper Idler Wide 24t Pulley",
+                        "Kicker/Left Kicker Wheel",
+                        "Kicker/Right Kicker Wheel"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "turret",
+            "title": "The turret",
+            "text": [
+                "The turret turns on one large bearing bought whole. The team chose that for stiffness, as driving over the field's bump and hitting other robots shakes a turret hard. [Turrets](/aster/articles/turret) compares this with the other ways.",
+                "Wires to the shooter run in one fabric hose that wraps around the turret, and let the turret turn 200 degrees each way. The first robot had an energy chain there at first, which was heavy and kept catching on the shooter.",
+                "One Kraken X44 turns the turret, at 48.8:1. No sensor is on the turret itself. Before each match someone turns the turret by hand to a known place and presses a button, and the motor's own encoder counts from there. A second button lets the motor turn freely for that.",
+                "That only works if the gears have little play. The team makes the gearbox and shims the gears where they fit on their hex shafts."
+            ],
+            "examples": [
+                {
+                    "title": "How the turret turns",
+                    "text": "The large gear is bolted to the plate that turns, just above the bearing.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Turret.assembly.json",
+                        "parts": [
+                            "Base/Turret Bearing",
+                            "Shooter/80t Turret Gear",
+                            "Base/Turret Pinion",
+                            "Base/32t Turret Gear",
+                            "Base/32t Turret Gear 2",
+                            "Base/Turret Gearbox 14t Gear",
+                            "Base/12t Motor Gear",
+                            "Base/Turret Motor"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Bearing",
+                            "parts": ["Base/Turret Bearing"]
+                        },
+                        {
+                            "name": "Gears",
+                            "names": ["gear"],
+                            "parts": [
+                                "Shooter/80t Turret Gear",
+                                "Base/Turret Pinion",
+                                "Base/32t Turret Gear",
+                                "Base/32t Turret Gear 2",
+                                "Base/Turret Gearbox 14t Gear",
+                                "Base/12t Motor Gear"
+                            ]
+                        },
+                        {
+                            "name": "Motor",
+                            "parts": ["Base/Turret Motor"]
+                        }
+                    ],
+                    "moves": "Shooter"
+                }
+            ]
+        },
+        {
+            "id": "shooter",
+            "title": "The shooter",
+            "text": [
+                "Three Kraken X44s drive the flywheel by belt. They're narrower than the X60s on the first robot, and smaller wheels fit beside them, so the turret sweeps a smaller circle. The X44 spins faster, which makes up for the smaller wheels.",
+                "Without extra weight on the flywheel, shots spread out more. Steel disks on the shaft brought the shots closer together.",
+                "A second set of wheels on the hood spins the other way, for backspin and longer passes. The flywheel drives them by belt. The hood turns about the flywheel's shaft, so the belt stays tight at any angle.",
+                "The hood sticks up too high for the trench. The software lowers the hood whenever the robot drives toward one."
+            ],
+            "examples": [
+                {
+                    "title": "Three motors on one flywheel",
+                    "text": "Two motors are on one side and one on the other. The fourth moves the hood.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Flywheel",
+                            "Flywheel 2",
+                            "Flywheel 3",
+                            "Flywheel Shaft",
+                            "Right Upper Shooter Motor",
+                            "Right Lower Shooter Motor",
+                            "Left Upper Shooter Motor",
+                            "55t Belt",
+                            "45t Belt"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Flywheel",
+                            "parts": [
+                                "Flywheel",
+                                "Flywheel 2",
+                                "Flywheel 3",
+                                "Flywheel Shaft"
+                            ]
+                        },
+                        {
+                            "name": "Motors",
+                            "parts": [
+                                "Right Upper Shooter Motor",
+                                "Right Lower Shooter Motor",
+                                "Left Upper Shooter Motor"
+                            ]
+                        },
+                        {
+                            "name": "Belts",
+                            "parts": ["55t Belt", "45t Belt"]
+                        }
+                    ]
+                },
+                {
+                    "title": "The hood",
+                    "text": "A small gear moves the hood by teeth cut into its side plate, at 48.3:1.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Turret.assembly.json",
+                        "parts": ["Hood", "Shooter/Hood Pinion"]
+                    },
+                    "labels": [
+                        {
+                            "name": "Hood",
+                            "parts": ["Hood"]
+                        },
+                        {
+                            "name": "Small gear",
+                            "parts": ["Shooter/Hood Pinion"]
+                        }
+                    ],
+                    "moves": "Hood"
+                }
+            ]
+        },
+        {
+            "id": "climber",
+            "title": "A climber that never paid off",
+            "text": [
+                "The climber is one tube that slides out of another, and lifts the robot onto the lowest rung. The team kept the climber on the second robot for one more ranking point, never earned that point at the Championship, and called the climber useless in hindsight."
+            ],
+            "examples": [
+                {
+                    "title": "The climber",
+                    "text": "The hooks slide up, then pull the robot up.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Climber.assembly.json",
+                        "parts": ["Hooks"]
+                    },
+                    "moves": "Hooks"
+                }
+            ]
+        }
+    ],
+    "links": []
+}

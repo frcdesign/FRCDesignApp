@@ -9,7 +9,8 @@ import { TOPIC_IDS } from "./topics.ts";
 import { ALL_MOVES } from "./view-ids.ts";
 import { articleSchema } from "./article-schema.ts";
 import { examplesOf, heldIn, readArticle } from "./read-article.ts";
-import { Mechanism } from "./motion.ts";
+import { framesOf, Mechanism } from "./motion.ts";
+import { playedStops } from "./sequences.ts";
 import {
     existsSync,
     mkdirSync,
@@ -43,7 +44,7 @@ import { loadGeometryKernel } from "../../../fs/src/eval/geometry-node.ts";
 import { Solids } from "../../../fs/src/eval/solids.ts";
 import { readStep } from "../../../fs/tests/step-reader.ts";
 import { partLibrary } from "../../part-library.ts";
-import { check, drives, ratios, sweep } from "./checks.ts";
+import { check, drives, ratios, sweep, uncheckedReport } from "./checks.ts";
 import { secondsFor } from "./ratio.ts";
 import { entryName, importStep } from "./import-step.ts";
 import { madeToSize } from "./made-to-size.ts";
@@ -106,6 +107,7 @@ import {
     within,
     WORLD
 } from "./frames.ts";
+import { ropePath } from "./rope-path.ts";
 import { Fitter } from "./fit.ts";
 import { moved, worldOf } from "./world.ts";
 import { fromBase64, packMeshes, unpackMeshes } from "./mesh-pack.ts";
@@ -301,6 +303,7 @@ const EXAMPLES = join(ROOT, "skill/plugin/frcdesign/skills/frc-parts/examples");
 const OURS: Partial<Record<string, string>> = {
     reefscape: join(EXAMPLES, "robot"),
     "thrifty-elevator": join(EXAMPLES, "elevator"),
+    "wcp-elevator": join(EXAMPLES, "wcp-elevator"),
     "coral-robot": join(EXAMPLES, "coral-robot"),
     ...Object.fromEntries(
         LESSON_IDS.map((id) => [id, join(ROOT, "articles/models", id)])
@@ -6315,6 +6318,16 @@ describe("what's hit on the way to a pose", () => {
         expect(sweep(load(parts(3), rest)).hits).toEqual([]);
     });
 
+    it("goes along a sequence, from one of its poses to the next", () => {
+        const assembly = load(parts(0), {
+            poses: { Near: { Slider: 2 }, Out: { Slider: 8 } },
+            sequences: { Reach: { steps: ["start", "Near", "Out"] } }
+        });
+        expect(sweep(assembly).hits.map(({ way }) => way)).toEqual([
+            "Near to Out"
+        ]);
+    });
+
     it("leaves what a pose already hits to check", () => {
         const there = { poses: { Out: { Slider: 4 } } };
         expect(sweep(load(parts(0), there)).hits).toEqual([]);
@@ -7032,6 +7045,23 @@ describe("cutting stock", () => {
         expect(cut[0]).toBeCloseTo(0.1875);
     });
 
+    it("cuts windows in a tube's faces", () => {
+        const size = [2, 1];
+        const grams = (windows?: object[]) =>
+            load({ Rail: rail({ windows }) }).parts[0].model.massGrams!;
+        const one = { face: "+y", at: [5.25, 0], size };
+        const whole = grams();
+        const near = whole - grams([one]);
+        expect(near).toBeGreaterThan(0);
+        expect(whole - grams([{ ...one, through: true }])).toBeCloseTo(
+            2 * near,
+            1
+        );
+        const both = grams([one, { ...one, face: "-y", corner: 0.125 }]);
+        expect(whole - both).toBeGreaterThan(1.8 * near);
+        expect(() => grams([{ ...one, face: "top" }])).toThrow(/windows/);
+    });
+
     it("asks about custom tube", () => {
         const tubes = (parts: object) =>
             found(parts).filter((each) => each.startsWith("custom-tube"));
@@ -7203,6 +7233,154 @@ describe("a robot that tips", () => {
         expect(tips(5)).toMatchObject([
             { pose: "Raised", message: "Test can tip over in Raised." }
         ]);
+        // Nowhere it's steady enough to drive
+        const tall = { ...base, Mast: { ...base.Mast, at: [0, 0, 5] } };
+        expect(
+            allOf(load(tall, rest(1))).filter(
+                ({ check }) => check === "balance"
+            )
+        ).toMatchObject([
+            {
+                message:
+                    "Test can tip over while it drives, even at its steadiest."
+            }
+        ]);
+    });
+});
+
+describe("a robot's layout", () => {
+    const box = (size: number[], at: number[], more: object = {}) => ({
+        shape: "box",
+        size,
+        massLb: 1,
+        at,
+        ...more
+    });
+    /** Wheels 20 in apart, the floor at their bottoms. */
+    const wheels = Object.fromEntries(
+        [-10, 10].flatMap((x) =>
+            [-10, 10].map((y) => [
+                `Wheel ${x + 11} ${y + 11}`,
+                box([0.5, 0.5, 4], [x, y, 0])
+            ])
+        )
+    );
+    const pan = { Pan: box([20, 20, 0.25], [0, 0, 2]) };
+    const of = (check: string, parts: object, rest: object = {}) =>
+        allOf(load(parts, { kind: "robot", ...rest })).filter(
+            (each) => each.check === check
+        );
+
+    it("says what's low, and what a ramp hits", () => {
+        const ground = (parts: object, limits?: object) =>
+            of("ground-clearance", { ...wheels, ...parts }, { limits });
+        expect(ground(pan)).toEqual([]);
+        expect(ground({ Skid: box([1, 1, 1], [0, 0, 0.25]) })).toMatchObject([
+            { message: "Skid is only 0.25 in off the floor." }
+        ]);
+        // A flat top bends half as far as a peak
+        expect(ground(pan, { ramp: { slope: 15 } })).toEqual([]);
+        expect(ground(pan, { ramp: { slope: 15, crest: 30 } })).toMatchObject([
+            {
+                parts: ["Pan"],
+                message:
+                    "Pan would hit the field's ramp as the robot drives over it."
+            }
+        ]);
+        const nose = { Nose: box([2, 2, 1], [0, -18, 2.2]) };
+        expect(ground(nose, { ramp: { slope: 10 } })).toEqual([]);
+        expect(ground(nose, { ramp: { slope: 15 } })).toHaveLength(1);
+    });
+
+    it("says when a slide hardly overlaps what it's on", () => {
+        const stages = (travel: number) => ({
+            Base: box([1, 1, 30], [0, 0, 0]),
+            Stage: box([1, 1, 30], [1.25, 0, 1], {
+                moves: { type: "slide", range: [0, travel] }
+            })
+        });
+        const overlap = (travel: number) =>
+            of("slide-overlap", stages(travel), { kind: "mechanism" });
+        expect(overlap(24)).toEqual([]);
+        expect(overlap(27)).toMatchObject([
+            {
+                parts: ["Stage", "Base"],
+                message:
+                    "Only 2 in of Stage is still in what it slides along at the end of its travel."
+            }
+        ]);
+        expect(overlap(40)).toMatchObject([
+            { message: "Stage comes out of what it slides along." }
+        ]);
+        // A carriage on that stage goes up with it
+        const carriage = box([1, 1, 8], [2.5, 0, 2], {
+            moves: { type: "slide", range: [0, 46] }
+        });
+        expect(
+            of(
+                "slide-overlap",
+                { ...stages(24), Carriage: carriage },
+                { kind: "mechanism" }
+            )
+        ).toEqual([]);
+    });
+
+    it("says when nothing solid stops what moves", () => {
+        const arm = (stops: object) =>
+            of("hard-stop", {
+                Post: box([1, 1, 4], [0, 0, 0]),
+                Arm: box([10, 1, 1], [6, 0, 4.5], {
+                    moves: { type: "slide", axis: "z", range: [0, 10] }
+                }),
+                ...stops
+            });
+        const low = { Low: box([1, 1, 1], [8, 0, 3.4]) };
+        const high = { High: box([1, 1, 1], [8, 0, 15.6]) };
+        expect(arm({})).toMatchObject([
+            {
+                parts: ["Arm"],
+                message: "Nothing solid stops Arm at either end of its travel."
+            }
+        ]);
+        expect(arm(low)).toMatchObject([
+            { message: "Nothing solid stops Arm at 10 in." }
+        ]);
+        expect(arm({ ...low, ...high })).toEqual([]);
+    });
+
+    it("says when the battery can't come out", () => {
+        const battery = {
+            ...wheels,
+            ...pan,
+            Battery: box([7, 7, 3], [0, 0, 2.3], { electrical: "battery" })
+        };
+        const walls = Object.fromEntries(
+            [
+                [5, 0],
+                [-5, 0],
+                [0, 5],
+                [0, -5]
+            ].map(([x, y]) => [
+                `Wall ${x + 6} ${y + 6}`,
+                box([y ? 11 : 1, x ? 11 : 1, 6], [x, y, 2.3])
+            ])
+        );
+        const lid = { Lid: box([12, 12, 0.25], [0, 0, 8.5]) };
+        const shut = (parts: object, rest?: object) =>
+            of("battery-access", { ...battery, ...parts }, rest);
+        expect(shut({})).toEqual([]);
+        expect(shut(walls)).toEqual([]);
+        expect(shut({ ...walls, ...lid })).toMatchObject([
+            {
+                message:
+                    "Battery can't come out without taking something apart."
+            }
+        ]);
+        // Some pose where it does is enough
+        const opens = { ...lid.Lid, moves: { type: "slide", axis: "z" } };
+        expect(
+            shut({ ...walls, Lid: opens }, { poses: { Open: { Lid: 20 } } })
+        ).toEqual([]);
     });
 });
 
@@ -7558,6 +7736,25 @@ describe("parts the operations make", () => {
                 expect.closeTo(1.9375, 2),
                 expect.closeTo(14.0625, 2)
             ]);
+        });
+
+        it("bends around something wide in more pieces", () => {
+            const origin = (x: number, y: number) => ({
+                ...WORLD,
+                origin: [x, y, 0] as Vec3
+            });
+            const pieces = (radius: number) =>
+                ropePath(
+                    [
+                        origin(-2 * radius, -radius),
+                        origin(0, 0),
+                        origin(-2 * radius, radius)
+                    ],
+                    [0, radius, 0],
+                    3
+                ).wheels[1].pieces;
+            expect(pieces(20)).toBe(12);
+            expect(pieces(150)).toBeGreaterThan(18);
         });
 
         it("finds one that would have to stretch", () => {
@@ -9225,6 +9422,169 @@ describe("moving", () => {
     });
 });
 
+describe("a sequence", () => {
+    const along = (x: number) => ({ at: [x, 0, 0], zAxis: [0, 1, 0] });
+    const wheel = (x: number, squeeze = 0.25) => ({
+        shape: "cylinder",
+        diameter: 2,
+        length: 2,
+        zAxis: [0, 1, 0],
+        at: [x, 0, 3 - squeeze],
+        acts: { as: "wheel" }
+    });
+    const Ball = {
+        shape: "cylinder",
+        diameter: 4,
+        length: 2,
+        gamePiece: true,
+        zAxis: [0, 1, 0]
+    };
+    const Guide = {
+        shape: "box",
+        size: [1, 1, 1],
+        at: [0, 20, 0],
+        connectors: { out: { ...along(8), at: [8, -20, 0] } }
+    };
+    const through = (at = "Guide.out", more: object = {}) => ({
+        Through: {
+            piece: "Ball",
+            steps: ["start", { pose: "start", at, ...more }]
+        }
+    });
+    const block = { stage: "block" };
+    const found = (parts: object, sequences: object = through()) => {
+        const { findings, guidance } = check(
+            load({ Ball, Guide, ...parts }, { ...block, sequences })
+        );
+        return [...findings, ...guidance]
+            .filter(({ check }) => check.startsWith("piece-"))
+            .map(({ check, parts }) => [check, ...parts].join(" "));
+    };
+    const wheels = {
+        First: wheel(0),
+        Second: wheel(3),
+        Third: wheel(6),
+        Fourth: wheel(8.5)
+    };
+
+    it("is clear where wheels drive its piece all the way", () => {
+        expect(found(wheels)).toEqual([]);
+    });
+
+    it("finds where nothing drives its piece", () => {
+        expect(found({ First: wheel(0), Fourth: wheel(8.5) })).toEqual([
+            expect.stringMatching(/^piece-gap Ball/)
+        ]);
+    });
+
+    it("finds what its piece hits on the way, and not what it misses", () => {
+        const post = (z: number) => ({
+            ...wheels,
+            Post: { shape: "box", size: [1, 1, 1], at: [4, 0, z] }
+        });
+        expect(found(post(-2))).toEqual([
+            expect.stringMatching(/^piece-path .*Post/)
+        ]);
+        expect(found(post(-4))).toEqual([]);
+    });
+
+    it("finds wheels that squeeze its piece too much, or just miss it", () => {
+        const second = (squeeze: number) =>
+            found({ ...wheels, Second: wheel(3, squeeze) }).filter((each) =>
+                each.startsWith("piece-squeeze")
+            );
+        expect(second(1.9)).toEqual([expect.stringMatching(/Second/)]);
+        expect(second(-0.1)).toEqual([expect.stringMatching(/Second/)]);
+        expect(second(0.25)).toEqual([]);
+    });
+
+    it("takes its piece around a connector", () => {
+        const Axle = {
+            shape: "box",
+            size: [0.1, 0.1, 0.1],
+            at: [4, 20, 0],
+            connectors: { axis: { at: [0, -20, 0], zAxis: [0, 1, 0] } }
+        };
+        const Post = { shape: "box", size: [1, 1, 1], at: [4, 0, 0] };
+        const hits = (more: object) =>
+            found({ Axle, Post }, through("Guide.out", more)).filter((each) =>
+                each.startsWith("piece-path")
+            );
+        expect(hits({})).toHaveLength(1);
+        expect(hits({ around: "Axle.axis" })).toEqual([]);
+    });
+
+    it("says what's wrong with one", () => {
+        const fails = (steps: unknown[], piece?: string) => () =>
+            load({ Ball, Guide }, { sequences: { Through: { piece, steps } } });
+        expect(fails(["start", "Gone"])).toThrow(/goes to Gone/);
+        expect(fails(["start", "start"], "Guide")).toThrow(/a game piece/);
+        expect(fails(["start", { pose: "start", at: "Guide.out" }])).toThrow(
+            /needs a piece/
+        );
+    });
+
+    it("keeps a hook on what it hangs on as the robot moves", () => {
+        const slide = (axis: string) => ({
+            shape: "box",
+            size: [1, 1, 1],
+            moves: { type: "slide", axis }
+        });
+        const parts = {
+            Floor: slide("x"),
+            Height: { ...slide("z"), on: "Floor" },
+            Robot: {
+                shape: "box",
+                size: [1, 1, 1],
+                on: "Height",
+                moves: { type: "turn", axis: "y" },
+                connectors: { hook: { at: [0, 0, 10] } }
+            },
+            Rung: {
+                shape: "box",
+                size: [1, 1, 1],
+                gamePiece: true,
+                connectors: { middle: { at: [0, 0, 10] } }
+            }
+        };
+        const holds = ["Robot.hook", "Rung.middle"];
+        const assembly = load(parts, {
+            poses: { Tilted: { Robot: 90, Floor: -10, Height: 10 } },
+            sequences: {
+                Climb: { steps: ["start", { pose: "Tilted", holds }] }
+            }
+        });
+        const stops = playedStops(assembly, assembly.sequences[0]);
+        const halfway = stops[(stops.length - 1) / 2];
+        const size = 10 * Math.SQRT1_2;
+        expect(halfway.Robot).toBe(45);
+        expect(halfway.Floor).toBeCloseTo(-size, 3);
+        expect(halfway.Height).toBeCloseTo(10 - size, 3);
+    });
+
+    it("is drawn with its piece going along it", () => {
+        const assembly = load(
+            { Ball, Guide, ...wheels },
+            { sequences: through() }
+        );
+        const scene = toScene(assembly, (path) => path);
+        const [{ mover, stops, piece }] = scene.sequences!;
+        const xAt = (amount: number) =>
+            framesOf(
+                scene.parts[0].place!,
+                new Mechanism(scene.motion!).moveTo({ [mover]: amount })
+                    .position
+            )[0].origin[0] / 25.4;
+        expect(xAt(0)).toBeCloseTo(0);
+        expect(xAt(1.5)).toBeCloseTo(4);
+        expect(xAt(stops.at(-1)![mover])).toBeCloseTo(8);
+        expect(piece).toMatchObject({
+            part: "Ball",
+            touching: ["First", "Second", "Third", "Fourth"]
+        });
+    });
+});
+
 describe("a game piece", () => {
     const parts = (at: number) => ({
         Arm: { ...plate({}), moves: { type: "slide" } },
@@ -9543,9 +9903,11 @@ describe("a STEP file of a whole assembly", () => {
         );
         const { findings } = check(loader.load(back.file));
         expect(findings.map((finding) => finding.check)).toContain("imported");
-        const { manifest } = buildRobot(new Loader(library), back.file, {
-            isChecked: false
-        });
+        const { manifest } = buildRobot(
+            new Loader(library),
+            back.file,
+            uncheckedReport
+        );
         expect(manifest.isImported).toBe(true);
     });
 

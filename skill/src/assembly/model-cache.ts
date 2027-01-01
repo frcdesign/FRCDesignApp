@@ -22,7 +22,11 @@ const MOST_BYTES = 2e9;
  */
 export class ModelCache implements KeptParts {
     /** `made` is what makes parts what they are: another plugin builds them again. */
-    static in(folder: string, made: string): ModelCache {
+    static in(
+        folder: string,
+        made: string,
+        mostBytes = MOST_BYTES
+    ): ModelCache {
         const own = join(folder, hashed(made));
         quietly(() => {
             mkdirSync(own, { recursive: true });
@@ -30,7 +34,7 @@ export class ModelCache implements KeptParts {
                 const path = join(folder, other);
                 if (path !== own) rmSync(path, { recursive: true });
             }
-            prune(own);
+            prune(own, mostBytes);
         });
         return new ModelCache(own);
     }
@@ -70,17 +74,17 @@ export function cacheFolder(): string {
     return join(own ?? join(homedir(), ".cache"), "frcdesign", "parts");
 }
 
-function prune(folder: string): void {
+function prune(folder: string, mostBytes: number): void {
     const files = readdirSync(folder)
         .map((name) => join(folder, name))
         .map((path) => ({ path, ...sizeAndTime(path) }))
         .sort((a, b) => b.at - a.at);
     let bytes = 0;
     const whole = files.reduce((sum, { size }) => sum + size, 0);
-    if (whole <= MOST_BYTES) return;
+    if (whole <= mostBytes) return;
     for (const { path, size } of files) {
         bytes += size;
-        if (bytes > MOST_BYTES / 2) rmSync(path);
+        if (bytes > mostBytes / 2) rmSync(path);
     }
 }
 

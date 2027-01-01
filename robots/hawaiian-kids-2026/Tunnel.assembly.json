@@ -1,0 +1,1978 @@
+{
+  "format": 1,
+  "name": "Tunnel",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Tunnel Corner Post": {
+      "step": "step/3DP Tunnel Bar Top Plate Mount.step",
+      "color": "#323232"
+    },
+    "Tunnel Back Wall": {
+      "step": "step/Tunnel Back Wall.step",
+      "color": "#e6e6e6"
+    },
+    "Lower Belt Front Plate": {
+      "step": "step/Bottom Tunnel.step",
+      "color": "#e6e6e6"
+    },
+    "Lower Belt Back Plate": {
+      "step": "step/Bottom Tunnel Motor.step",
+      "color": "#e6e6e6"
+    },
+    "Lower Belt Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.685252,
+        5.3755,
+        5.262625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Lower Belt Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "1.5 in",
+        "color": "323232"
+      },
+      "at": [
+        3.684765,
+        7,
+        5.262344
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866125529,
+        0,
+        0.499826537
+      ]
+    },
+    "Lower Idler Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -3.5,
+        5.3125,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Lower Drive Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        10.87,
+        7.127375,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Lower Drive Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        10.87,
+        5.372625,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Lower Belt Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        8.685252,
+        5.3755,
+        5.262625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Lower Drive Shaft": {
+      "step": "step/1-2- Rounded Hex (2.438- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        10.87,
+        5.3125,
+        5.0125
+      ]
+    },
+    "Lower Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.5,
+        7.127375,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Lower Belt Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        5.091352,
+        8.125,
+        4.8875
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "Lower Belt Nut Strip": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -2.5,
+        7.375,
+        4.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Lower Drive 30t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        10.87,
+        7.46875,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866004254,
+        0,
+        0.50003663
+      ]
+    },
+    "Lower Belt Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        5.0911,
+        7.0005,
+        5.575125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865988226,
+        0,
+        -0.500064388
+      ]
+    },
+    "Lower Belt Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "1.5 in",
+        "color": "323232"
+      },
+      "at": [
+        8.684765,
+        7,
+        5.262344
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866125529,
+        0,
+        0.499826537
+      ]
+    },
+    "Lower Belt Motor 12t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_ALUMINUM_LONG",
+        "width": "MM_9"
+      },
+      "at": [
+        5.091352,
+        7.53125,
+        4.887883
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.000470796,
+        0,
+        -0.999999889
+      ]
+    },
+    "Lower Belt Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        3.685252,
+        7.1245,
+        5.262375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        0.500046919
+      ]
+    },
+    "Lower Belt Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -1.314748,
+        7.1245,
+        5.262375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        0.500046919
+      ]
+    },
+    "Lower Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.5,
+        5.372625,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Lower Drive Wide 24t Pulley": {
+      "step": "step/24t Custom HTD 5mm Pulley (1.188- Wide, 1-2- Hex Bore w- WCP Insert ).step",
+      "color": "#373737",
+      "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 24,
+        "belt": "5mm HTD"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frontBelt": {
+          "at": [
+            0.0,
+            -0.32,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "backBelt": {
+          "at": [
+            0.0,
+            0.27,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "at": [
+        10.87,
+        6.25,
+        5.0125
+      ]
+    },
+    "Lower Belt Motor Standoff": {
+      "step": "step/Bottom Tunnel Motor Mount.step",
+      "color": "#323232",
+      "at": [
+        0,
+        0,
+        1.75
+      ]
+    },
+    "Lower Belt Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        5.0911,
+        7.0005,
+        4.200125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865988226,
+        0,
+        -0.500064388
+      ]
+    },
+    "Lower Belt Nut Strip 2": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        10,
+        5.125,
+        4.125
+      ]
+    },
+    "Lower Idler Shaft": {
+      "step": "step/1-2- Rounded Hex (1.875- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        -3.5,
+        5.3125,
+        5.0125
+      ]
+    },
+    "Lower Belt Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -1.314748,
+        5.3755,
+        5.262625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        -0.500046919
+      ]
+    },
+    "Lower Belt Motor Standoff 2": {
+      "step": "step/Bottom Tunnel Motor Mount.step",
+      "color": "#323232",
+      "at": [
+        -0.6875,
+        0,
+        1.0625
+      ]
+    },
+    "Lower Idler Wide 24t Pulley": {
+      "step": "step/24t Custom HTD 5mm Pulley (1.188- Wide, 1-2- Hex Bore w- WCP Insert ).step",
+      "color": "#373737",
+      "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 24,
+        "belt": "5mm HTD"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frontBelt": {
+          "at": [
+            0.0,
+            -0.32,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "backBelt": {
+          "at": [
+            0.0,
+            0.27,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "at": [
+        -3.5,
+        6.25,
+        5.0125
+      ]
+    },
+    "Lower Belt Nut Strip 3": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        2.5,
+        7.375,
+        4.125
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Lower Idler Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -3.5,
+        7.1875,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        0.500022708
+      ]
+    },
+    "Lower Drive Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        10.87,
+        7.75,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        0.500022708
+      ]
+    },
+    "Lower Belt Motor Standoff 3": {
+      "step": "step/Bottom Tunnel Motor Mount.step",
+      "color": "#323232",
+      "at": [
+        0,
+        0,
+        0.375
+      ]
+    },
+    "Lower Belt Spacer 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "1.5 in",
+        "color": "323232"
+      },
+      "at": [
+        -1.315235,
+        7,
+        5.262344
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866125529,
+        0,
+        0.499826537
+      ]
+    },
+    "Lower Belt Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        4.4036,
+        7.0005,
+        4.887625
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865988226,
+        0,
+        -0.500064388
+      ]
+    },
+    "Lower Belt Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        8.685252,
+        7.1245,
+        5.262375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865998314,
+        0,
+        0.500046919
+      ]
+    },
+    "Lower Belt Nut Strip 4": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -2.5,
+        5.125,
+        4.125
+      ]
+    },
+    "Lower Drive Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        10.87,
+        5.3125,
+        5.0125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Upper Belt Front Plate": {
+      "step": "step/Top Conveyor.step",
+      "color": "#e6e6e6"
+    },
+    "Upper Belt Back Plate": {
+      "step": "step/Top Conveyor Motor.step",
+      "color": "#e6e6e6"
+    },
+    "Upper Belt Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        8.075795,
+        6.99767,
+        13.085
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865995219,
+        0,
+        0.500052278
+      ]
+    },
+    "Upper Idler Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -1.532,
+        5.31017,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.866012293,
+        0,
+        0.500022708
+      ]
+    },
+    "Upper Drive Shaft": {
+      "step": "step/1-2- Rounded Hex (2.438- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        10.87,
+        5.31017,
+        12.2725
+      ]
+    },
+    "Upper Belt Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        4.669,
+        5.37267,
+        12.0225
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866005769,
+        0,
+        0.500034006
+      ]
+    },
+    "Upper Drive Wide 24t Pulley": {
+      "step": "step/24t Custom HTD 5mm Pulley (1.188- Wide, 1-2- Hex Bore w- WCP Insert ).step",
+      "color": "#373737",
+      "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 24,
+        "belt": "5mm HTD"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frontBelt": {
+          "at": [
+            0.0,
+            -0.26767,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "backBelt": {
+          "at": [
+            0.0,
+            0.32233,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "at": [
+        10.87,
+        6.24767,
+        12.2725
+      ]
+    },
+    "Upper Belt Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        8.075795,
+        6.99767,
+        11.71
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865995219,
+        0,
+        0.500052278
+      ]
+    },
+    "Upper Belt Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        0.044,
+        7.12267,
+        12.0225
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866005769,
+        0,
+        -0.500034006
+      ]
+    },
+    "Upper Belt Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        9.294,
+        5.37267,
+        12.0225
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866005769,
+        0,
+        0.500034006
+      ]
+    },
+    "Upper Drive Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        10.87,
+        5.370295,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Upper Belt Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "1.5 in",
+        "color": "323232"
+      },
+      "at": [
+        9.293765,
+        5.49767,
+        12.022656
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866125529,
+        0,
+        -0.499826537
+      ]
+    },
+    "Upper Belt Motor Standoff": {
+      "step": "step/Bottom Tunnel Motor Mount.step",
+      "color": "#323232",
+      "at": [
+        2.984443,
+        15.24767,
+        15.535
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Belt Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        0.044,
+        5.37267,
+        12.0225
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866005769,
+        0,
+        0.500034006
+      ]
+    },
+    "Upper Belt Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        8.075795,
+        8.12267,
+        12.3975
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Belt Nut Strip": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        9.62,
+        5.74767,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Belt Motor Standoff 2": {
+      "step": "step/Bottom Tunnel Motor Mount.step",
+      "color": "#323232",
+      "at": [
+        2.296943,
+        15.24767,
+        16.2225
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Belt Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "1.5 in",
+        "color": "323232"
+      },
+      "at": [
+        0.043765,
+        6.99767,
+        12.022344
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866125529,
+        0,
+        0.499826537
+      ]
+    },
+    "Upper Belt Nut Strip 2": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -0.38,
+        5.74767,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Drive Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        10.87,
+        7.74767,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Upper Drive 30t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        10.87,
+        7.46642,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866004254,
+        0,
+        0.50003663
+      ]
+    },
+    "Upper Idler Shaft": {
+      "step": "step/1-2- Rounded Hex (1.875- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        -1.532,
+        5.31017,
+        12.2725
+      ]
+    },
+    "Upper Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -1.532,
+        7.125045,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Upper Belt Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        7.388295,
+        6.99767,
+        12.3975
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865995219,
+        0,
+        0.500052278
+      ]
+    },
+    "Upper Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -1.532,
+        5.370295,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Upper Belt Motor 12t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_ALUMINUM_LONG",
+        "width": "MM_9"
+      },
+      "at": [
+        8.076178,
+        7.52892,
+        12.3975
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.999999889,
+        0,
+        -0.000470796
+      ]
+    },
+    "Upper Idler Wide 24t Pulley": {
+      "step": "step/24t Custom HTD 5mm Pulley (1.188- Wide, 1-2- Hex Bore w- WCP Insert ).step",
+      "color": "#373737",
+      "acts": {
+        "as": "pulley",
+        "axis": "axis",
+        "teeth": 24,
+        "belt": "5mm HTD"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "frontBelt": {
+          "at": [
+            0.0,
+            -0.26767,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "backBelt": {
+          "at": [
+            0.0,
+            0.32233,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "at": [
+        -1.532,
+        6.24767,
+        12.2725
+      ]
+    },
+    "Upper Drive Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        10.87,
+        7.125045,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Upper Belt Motor Standoff 3": {
+      "step": "step/Bottom Tunnel Motor Mount.step",
+      "color": "#323232",
+      "at": [
+        2.984443,
+        15.24767,
+        16.91
+      ],
+      "zAxis": [
+        0,
+        0,
+        -1
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Belt Nut Strip 3": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -0.38,
+        6.74767,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Belt Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        9.294,
+        7.12267,
+        12.0225
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866005769,
+        0,
+        -0.500034006
+      ]
+    },
+    "Upper Drive Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        10.87,
+        5.31017,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.866012293,
+        0,
+        0.500022708
+      ]
+    },
+    "Upper Idler Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -1.532,
+        7.18517,
+        12.2725
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Upper Belt Nut Strip 4": {
+      "step": "step/Nut Strip (1-2- Square ,1.5-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1.5\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        9.62,
+        6.74767,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Upper Belt Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "SOCKET",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        4.669,
+        7.12267,
+        12.0225
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866005769,
+        0,
+        -0.500034006
+      ]
+    },
+    "Upper Belt Spacer 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "1.5 in",
+        "color": "323232"
+      },
+      "at": [
+        4.668765,
+        5.49767,
+        12.022656
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866125529,
+        0,
+        -0.499826537
+      ]
+    }
+  },
+  "folders": {
+    "Lower Belt Frame": [
+      "Lower Belt Front Plate",
+      "Lower Belt Back Plate",
+      "Lower Belt Screw",
+      "Lower Belt Spacer",
+      "Lower Belt Screw 2",
+      "Lower Belt Nut Strip",
+      "Lower Belt Spacer 2",
+      "Lower Belt Screw 3",
+      "Lower Belt Screw 4",
+      "Lower Belt Nut Strip 2",
+      "Lower Belt Screw 5",
+      "Lower Belt Nut Strip 3",
+      "Lower Belt Spacer 3",
+      "Lower Belt Screw 6",
+      "Lower Belt Nut Strip 4"
+    ],
+    "Lower Belt Motor": [
+      "Lower Belt Motor",
+      "Lower Belt Motor Screw",
+      "Lower Belt Motor 12t Pulley",
+      "Lower Belt Motor Standoff",
+      "Lower Belt Motor Screw 2",
+      "Lower Belt Motor Standoff 2",
+      "Lower Belt Motor Standoff 3",
+      "Lower Belt Motor Screw 3"
+    ],
+    "Lower Drive Shaft": [
+      "Lower Drive Bearing",
+      "Lower Drive Bearing 2",
+      "Lower Drive Shaft",
+      "Lower Drive 30t Pulley",
+      "Lower Drive Wide 24t Pulley",
+      "Lower Drive Shaft End Screw",
+      "Lower Drive Shaft End Screw 2"
+    ],
+    "Lower Idler Shaft": [
+      "Lower Idler Shaft End Screw",
+      "Lower Idler Bearing",
+      "Lower Idler Bearing 2",
+      "Lower Idler Shaft",
+      "Lower Idler Wide 24t Pulley",
+      "Lower Idler Shaft End Screw 2"
+    ],
+    "Tunnel Walls": [
+      "Tunnel Corner Post",
+      "Tunnel Back Wall"
+    ],
+    "Upper Belt Frame": [
+      "Upper Belt Front Plate",
+      "Upper Belt Back Plate",
+      "Upper Belt Screw",
+      "Upper Belt Screw 2",
+      "Upper Belt Screw 3",
+      "Upper Belt Spacer",
+      "Upper Belt Screw 4",
+      "Upper Belt Nut Strip",
+      "Upper Belt Spacer 2",
+      "Upper Belt Nut Strip 2",
+      "Upper Belt Nut Strip 3",
+      "Upper Belt Screw 5",
+      "Upper Belt Nut Strip 4",
+      "Upper Belt Screw 6",
+      "Upper Belt Spacer 3"
+    ],
+    "Upper Belt Motor": [
+      "Upper Belt Motor Screw",
+      "Upper Belt Motor Screw 2",
+      "Upper Belt Motor Standoff",
+      "Upper Belt Motor",
+      "Upper Belt Motor Standoff 2",
+      "Upper Belt Motor Screw 3",
+      "Upper Belt Motor 12t Pulley",
+      "Upper Belt Motor Standoff 3"
+    ],
+    "Upper Drive Shaft": [
+      "Upper Drive Shaft",
+      "Upper Drive Wide 24t Pulley",
+      "Upper Drive Bearing",
+      "Upper Drive Shaft End Screw",
+      "Upper Drive 30t Pulley",
+      "Upper Drive Bearing 2",
+      "Upper Drive Shaft End Screw 2"
+    ],
+    "Upper Idler Shaft": [
+      "Upper Idler Shaft End Screw",
+      "Upper Idler Shaft",
+      "Upper Idler Bearing",
+      "Upper Idler Bearing 2",
+      "Upper Idler Wide 24t Pulley",
+      "Upper Idler Shaft End Screw 2"
+    ]
+  },
+  "runs": {
+    "80t Belt": {
+      "type": "belt",
+      "around": [
+        "Lower Belt Motor 12t Pulley",
+        "Lower Drive 30t Pulley"
+      ],
+      "buy": {
+        "name": "80T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 80
+    },
+    "170t Belt": {
+      "type": "belt",
+      "around": [
+        "Lower Drive Wide 24t Pulley.frontBelt",
+        "Lower Idler Wide 24t Pulley.frontBelt"
+      ],
+      "buy": {
+        "name": "170T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.5906,
+      "teeth": 170
+    },
+    "170t Belt 2": {
+      "type": "belt",
+      "around": [
+        "Lower Drive Wide 24t Pulley.backBelt",
+        "Lower Idler Wide 24t Pulley.backBelt"
+      ],
+      "buy": {
+        "name": "170T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.5906,
+      "teeth": 170
+    },
+    "50t Belt": {
+      "type": "belt",
+      "around": [
+        "Upper Belt Motor 12t Pulley",
+        "Upper Drive 30t Pulley"
+      ],
+      "buy": {
+        "name": "50T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 50
+    },
+    "150t Belt": {
+      "type": "belt",
+      "around": [
+        "Upper Drive Wide 24t Pulley.backBelt",
+        "Upper Idler Wide 24t Pulley.backBelt"
+      ],
+      "buy": {
+        "name": "150T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.5906,
+      "teeth": 150
+    },
+    "150t Belt 2": {
+      "type": "belt",
+      "around": [
+        "Upper Drive Wide 24t Pulley.frontBelt",
+        "Upper Idler Wide 24t Pulley.frontBelt"
+      ],
+      "buy": {
+        "name": "150T 5mm HTD Belt, 15 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.5906,
+      "teeth": 150
+    }
+  }
+}
