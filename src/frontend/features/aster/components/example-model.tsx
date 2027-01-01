@@ -115,7 +115,7 @@ export function ExampleModel(props: ExampleModelProps): ReactNode {
         rest: isLesson ? "hidden" : "ghost",
         isHighlighted: true
     });
-    const isPartOfIt = !!parts?.length || !!view;
+    const isPartOfIt = !!parts?.length || (!!view && !isLesson);
     return (
         <Box bg={RENDER_BACKGROUND}>
             {/* A browser draws only a few models at once */}
