@@ -15,10 +15,10 @@
                 {
                     "face": "+y",
                     "at": [
-                        [1.06, 0],
-                        [8.94, 0]
+                        [1.0, 0],
+                        [9.0, 0]
                     ],
-                    "size": [0.48, 1.3],
+                    "size": [0.4, 1.3],
                     "corner": 0.125,
                     "through": true
                 }
@@ -332,17 +332,6 @@
                     "diameter": 0.4,
                     "through": false
                 }
-            },
-            "connectors": {
-                "lowerClampScrews": {
-                    "at": [
-                        [0.75, -0.5, 0.0],
-                        [1.25, -0.5, 0.0],
-                        [1.75, -0.5, 0.0]
-                    ],
-                    "zAxis": [0.0, -1.0, 0.0],
-                    "xAxis": [0.0, 0.0, 1.0]
-                }
             }
         },
         "Left Bottom Bearing Block": {
@@ -525,63 +514,6 @@
             "at": [-5.3995, 1.0, 6.25],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
-        },
-        "Left Lower Clamp Spacer": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.5,
-            "outline": [
-                [-0.5, 3.75],
-                [0.5, 3.75],
-                [0.5, 5.25],
-                [-0.5, 5.25]
-            ],
-            "corner": 0.0625,
-            "holes": {
-                "clamp": {
-                    "at": [
-                        [0, 4.0],
-                        [0, 4.5],
-                        [0, 5.0]
-                    ],
-                    "diameter": 0.196
-                }
-            },
-            "at": [-5.0, 0.0, 0.0],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0]
-        },
-        "Left Lower Belt Clamp": {
-            "part": "beltTensioners/beltTensioner",
-            "choices": {
-                "partType": "BELT_CLAMP_18"
-            },
-            "at": [-4.5, 0.0, 4.5],
-            "zAxis": [1, 0, 0],
-            "xAxis": [0, 1, 0],
-            "connectors": {
-                "entry": {
-                    "at": [0, -0.65, 0.6378],
-                    "zAxis": [1, 0, 0],
-                    "xAxis": [0, 1, 0]
-                },
-                "end": {
-                    "at": [0, 0.65, 0.6378],
-                    "zAxis": [1, 0, 0],
-                    "xAxis": [0, 1, 0]
-                }
-            }
-        },
-        "Left Lower Clamp Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_1_75"
-            },
-            "on": "Left Upright.lowerClampScrews"
         },
         "Left Cam Slider": {
             "shape": "plate",
@@ -820,6 +752,253 @@
             },
             "on": "Left Upper Belt Clamp.upperClampScrews"
         },
+        "Left Lower Clamp Spacer 1": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.75, -0.5],
+                [0.75, -0.5],
+                [0.75, 0.5],
+                [-0.75, 0.5]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.5, -0.25],
+                        [-0.5, 0.25],
+                        [0.5, -0.25],
+                        [0.5, 0.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [-5.0, 0.0, 4.75],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Lower Clamp Spacer 2": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.75, -0.5],
+                [0.75, -0.5],
+                [0.75, 0.5],
+                [-0.75, 0.5]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.5, -0.25],
+                        [-0.5, 0.25],
+                        [0.5, -0.25],
+                        [0.5, 0.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [-4.75, 0.0, 4.75],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Lower Clamp Spacer 3": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.75, -0.5],
+                [0.75, -0.5],
+                [0.75, 0.5],
+                [-0.75, 0.5]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.5, -0.25],
+                        [-0.5, 0.25],
+                        [0.5, -0.25],
+                        [0.5, 0.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [-4.5, 0.0, 4.75],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0]
+        },
+        "Left Lower Toothed Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-1, 7.0600000000000005],
+                [1, 7.0600000000000005],
+                [1, 8.44],
+                [-1, 8.44]
+            ],
+            "corner": 0.125,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.3, 7.292799212598425],
+                        [0.3, 7.292799212598425],
+                        [0.3, 7.419799212598425],
+                        [-0.3, 7.419799212598425]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 7.489649606299213],
+                        [0.3, 7.489649606299213],
+                        [0.3, 7.616649606299213],
+                        [-0.3, 7.616649606299213]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 7.6865],
+                        [0.3, 7.6865],
+                        [0.3, 7.8135],
+                        [-0.3, 7.8135]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 7.883350393700787],
+                        [0.3, 7.883350393700787],
+                        [0.3, 8.010350393700786],
+                        [-0.3, 8.010350393700786]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 8.080200787401575],
+                        [0.3, 8.080200787401575],
+                        [0.3, 8.207200787401574],
+                        [-0.3, 8.207200787401574]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.6, 7.18],
+                        [-0.4, 7.18],
+                        [-0.4, 8.32],
+                        [-0.6, 8.32]
+                    ],
+                    "corner": 0.0995
+                },
+                {
+                    "outline": [
+                        [0.4, 7.18],
+                        [0.6, 7.18],
+                        [0.6, 8.32],
+                        [0.4, 8.32]
+                    ],
+                    "corner": 0.0995
+                }
+            ],
+            "holes": {
+                "grip": {
+                    "at": [
+                        [-0.8, 7.75],
+                        [0.8, 7.75]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [-4.25, 0.0, -3.22],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Left Lower Clamp Spacer 3"]
+        },
+        "Left Lower Belt Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.09,
+            "outline": [
+                [-1, 7.0600000000000005],
+                [1, 7.0600000000000005],
+                [1, 8.44],
+                [-1, 8.44]
+            ],
+            "corner": 0.125,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.6, 7.18],
+                        [-0.4, 7.18],
+                        [-0.4, 8.32],
+                        [-0.6, 8.32]
+                    ],
+                    "corner": 0.0995
+                },
+                {
+                    "outline": [
+                        [0.4, 7.18],
+                        [0.6, 7.18],
+                        [0.6, 8.32],
+                        [0.4, 8.32]
+                    ],
+                    "corner": 0.0995
+                }
+            ],
+            "holes": {
+                "grip": {
+                    "at": [
+                        [-0.8, 7.75],
+                        [0.8, 7.75]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [-3.9345, 0.0, -3.22],
+            "zAxis": [1, 0, 0],
+            "xAxis": [0, 1, 0],
+            "fixedTo": ["Left Lower Toothed Clamp"],
+            "connectors": {
+                "entry": {
+                    "at": [0, 7.16, -0.0765],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "end": {
+                    "at": [0, 8.34, -0.0765],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "lowerClampScrews": {
+                    "at": [
+                        [-0.5, 7.72, 0.09],
+                        [-0.5, 8.22, 0.09],
+                        [0.5, 7.72, 0.09],
+                        [0.5, 8.22, 0.09]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [1.0, 0.0, 0.0]
+                }
+            }
+        },
+        "Left Lower Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Left Lower Belt Clamp.lowerClampScrews"
+        },
         "Left Belt Cam": {
             "part": "tensioners/tensioner",
             "choices": {
@@ -843,11 +1022,27 @@
             "zAxis": [-1, 0, 0],
             "xAxis": [0, 1, 0]
         },
+        "Left Front Lower Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [-5.3135, -0.5, 4.25],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
         "Left Front Upper Nut Strip": {
             "shape": "nutStrip",
             "stock": "WCP-0336",
             "length": 1,
             "at": [-5.3135, -0.5, 7.25],
+            "xAxis": [0, 0, 1],
+            "zAxis": [1, 0, 0]
+        },
+        "Left Back Lower Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [-5.3135, 0.5, 4.25],
             "xAxis": [0, 0, 1],
             "zAxis": [1, 0, 0]
         },
@@ -888,17 +1083,6 @@
                     "at": [[5.75, 0]],
                     "diameter": 0.4,
                     "through": false
-                }
-            },
-            "connectors": {
-                "lowerClampScrews": {
-                    "at": [
-                        [0.75, 0.5, 0.0],
-                        [1.25, 0.5, 0.0],
-                        [1.75, 0.5, 0.0]
-                    ],
-                    "zAxis": [0.0, 1.0, 0.0],
-                    "xAxis": [0.0, 0.0, 1.0]
                 }
             }
         },
@@ -1082,63 +1266,6 @@
             "at": [5.3995, 1.0, 6.25],
             "zAxis": [0, 1, 0],
             "xAxis": [1, 0, 0]
-        },
-        "Right Lower Clamp Spacer": {
-            "shape": "plate",
-            "material": "aluminum",
-            "thickness": 0.5,
-            "outline": [
-                [-0.5, 3.75],
-                [0.5, 3.75],
-                [0.5, 5.25],
-                [-0.5, 5.25]
-            ],
-            "corner": 0.0625,
-            "holes": {
-                "clamp": {
-                    "at": [
-                        [0, 4.0],
-                        [0, 4.5],
-                        [0, 5.0]
-                    ],
-                    "diameter": 0.196
-                }
-            },
-            "at": [5.0, 0.0, 0.0],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, -1, 0]
-        },
-        "Right Lower Belt Clamp": {
-            "part": "beltTensioners/beltTensioner",
-            "choices": {
-                "partType": "BELT_CLAMP_18"
-            },
-            "at": [4.5, 0.0, 4.5],
-            "zAxis": [-1, 0, 0],
-            "xAxis": [0, -1, 0],
-            "connectors": {
-                "entry": {
-                    "at": [0, -0.65, 0.6378],
-                    "zAxis": [1, 0, 0],
-                    "xAxis": [0, 1, 0]
-                },
-                "end": {
-                    "at": [0, 0.65, 0.6378],
-                    "zAxis": [1, 0, 0],
-                    "xAxis": [0, 1, 0]
-                }
-            }
-        },
-        "Right Lower Clamp Screws": {
-            "part": "fasteners/screw",
-            "choices": {
-                "vendor": "GENERIC",
-                "size": "NO_10_32",
-                "head": "BUTTON",
-                "finish": "BLACK",
-                "length": "IN_1_75"
-            },
-            "on": "Right Upright.lowerClampScrews"
         },
         "Right Cam Slider": {
             "shape": "plate",
@@ -1377,6 +1504,253 @@
             },
             "on": "Right Upper Belt Clamp.upperClampScrews"
         },
+        "Right Lower Clamp Spacer 1": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.75, -0.5],
+                [0.75, -0.5],
+                [0.75, 0.5],
+                [-0.75, 0.5]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.5, -0.25],
+                        [-0.5, 0.25],
+                        [0.5, -0.25],
+                        [0.5, 0.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [5.0, 0.0, 4.75],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Right Lower Clamp Spacer 2": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.75, -0.5],
+                [0.75, -0.5],
+                [0.75, 0.5],
+                [-0.75, 0.5]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.5, -0.25],
+                        [-0.5, 0.25],
+                        [0.5, -0.25],
+                        [0.5, 0.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [4.75, 0.0, 4.75],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Right Lower Clamp Spacer 3": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-0.75, -0.5],
+                [0.75, -0.5],
+                [0.75, 0.5],
+                [-0.75, 0.5]
+            ],
+            "corner": 0.125,
+            "holes": {
+                "clamp": {
+                    "at": [
+                        [-0.5, -0.25],
+                        [-0.5, 0.25],
+                        [0.5, -0.25],
+                        [0.5, 0.25]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [4.5, 0.0, 4.75],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0]
+        },
+        "Right Lower Toothed Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "outline": [
+                [-1, 7.0600000000000005],
+                [1, 7.0600000000000005],
+                [1, 8.44],
+                [-1, 8.44]
+            ],
+            "corner": 0.125,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.3, 7.292799212598425],
+                        [0.3, 7.292799212598425],
+                        [0.3, 7.419799212598425],
+                        [-0.3, 7.419799212598425]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 7.489649606299213],
+                        [0.3, 7.489649606299213],
+                        [0.3, 7.616649606299213],
+                        [-0.3, 7.616649606299213]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 7.6865],
+                        [0.3, 7.6865],
+                        [0.3, 7.8135],
+                        [-0.3, 7.8135]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 7.883350393700787],
+                        [0.3, 7.883350393700787],
+                        [0.3, 8.010350393700786],
+                        [-0.3, 8.010350393700786]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.3, 8.080200787401575],
+                        [0.3, 8.080200787401575],
+                        [0.3, 8.207200787401574],
+                        [-0.3, 8.207200787401574]
+                    ],
+                    "corner": 0.0627
+                },
+                {
+                    "outline": [
+                        [-0.6, 7.18],
+                        [-0.4, 7.18],
+                        [-0.4, 8.32],
+                        [-0.6, 8.32]
+                    ],
+                    "corner": 0.0995
+                },
+                {
+                    "outline": [
+                        [0.4, 7.18],
+                        [0.6, 7.18],
+                        [0.6, 8.32],
+                        [0.4, 8.32]
+                    ],
+                    "corner": 0.0995
+                }
+            ],
+            "holes": {
+                "grip": {
+                    "at": [
+                        [-0.8, 7.75],
+                        [0.8, 7.75]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [4.25, 0.0, -3.22],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "fixedTo": ["Right Lower Clamp Spacer 3"]
+        },
+        "Right Lower Belt Clamp": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.09,
+            "outline": [
+                [-1, 7.0600000000000005],
+                [1, 7.0600000000000005],
+                [1, 8.44],
+                [-1, 8.44]
+            ],
+            "corner": 0.125,
+            "cutouts": [
+                {
+                    "outline": [
+                        [-0.6, 7.18],
+                        [-0.4, 7.18],
+                        [-0.4, 8.32],
+                        [-0.6, 8.32]
+                    ],
+                    "corner": 0.0995
+                },
+                {
+                    "outline": [
+                        [0.4, 7.18],
+                        [0.6, 7.18],
+                        [0.6, 8.32],
+                        [0.4, 8.32]
+                    ],
+                    "corner": 0.0995
+                }
+            ],
+            "holes": {
+                "grip": {
+                    "at": [
+                        [-0.8, 7.75],
+                        [0.8, 7.75]
+                    ],
+                    "diameter": 0.196
+                }
+            },
+            "at": [3.9345, 0.0, -3.22],
+            "zAxis": [-1, 0, 0],
+            "xAxis": [0, -1, 0],
+            "fixedTo": ["Right Lower Toothed Clamp"],
+            "connectors": {
+                "entry": {
+                    "at": [0, 7.16, -0.0765],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "end": {
+                    "at": [0, 8.34, -0.0765],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 1, 0]
+                },
+                "lowerClampScrews": {
+                    "at": [
+                        [0.5, 7.72, 0.09],
+                        [0.5, 8.22, 0.09],
+                        [-0.5, 7.72, 0.09],
+                        [-0.5, 8.22, 0.09]
+                    ],
+                    "zAxis": [0.0, 0.0, 1.0],
+                    "xAxis": [-1.0, 0.0, 0.0]
+                }
+            }
+        },
+        "Right Lower Clamp Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_75",
+                "fullyThreaded": "false"
+            },
+            "on": "Right Lower Belt Clamp.lowerClampScrews"
+        },
         "Right Belt Cam": {
             "part": "tensioners/tensioner",
             "choices": {
@@ -1400,11 +1774,27 @@
             "zAxis": [1, 0, 0],
             "xAxis": [0, 1, 0]
         },
+        "Right Front Lower Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [5.3135, -0.5, 4.25],
+            "xAxis": [0, 0, 1],
+            "zAxis": [-1, 0, 0]
+        },
         "Right Front Upper Nut Strip": {
             "shape": "nutStrip",
             "stock": "WCP-0336",
             "length": 1,
             "at": [5.3135, -0.5, 7.25],
+            "xAxis": [0, 0, 1],
+            "zAxis": [-1, 0, 0]
+        },
+        "Right Back Lower Nut Strip": {
+            "shape": "nutStrip",
+            "stock": "WCP-0336",
+            "length": 1,
+            "at": [5.3135, 0.5, 4.25],
             "xAxis": [0, 0, 1],
             "zAxis": [-1, 0, 0]
         },

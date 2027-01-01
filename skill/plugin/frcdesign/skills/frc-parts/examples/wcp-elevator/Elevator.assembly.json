@@ -72,6 +72,7 @@
             "tensioner": "Carriage/Left Cam Slider",
             "fixedTo": [
                 "Carriage/Left Lower Belt Clamp",
+                "Carriage/Left Lower Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
                 "Carriage/Left Upper Toothed Clamp",
                 "Carriage/Left Belt Guide"
@@ -119,6 +120,7 @@
             "tensioner": "Carriage/Right Cam Slider",
             "fixedTo": [
                 "Carriage/Right Lower Belt Clamp",
+                "Carriage/Right Lower Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
                 "Carriage/Right Upper Toothed Clamp",
                 "Carriage/Right Belt Guide"
@@ -140,19 +142,31 @@
                 "Carriage/Right Upper Stop",
                 "Carriage/Left Upright",
                 "Carriage/Left Belt Guide",
-                "Carriage/Left Lower Clamp Spacer",
                 "Carriage/Left Cam Slider",
                 "Carriage/Left Upper Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
+                "Carriage/Left Lower Clamp Spacer 1",
+                "Carriage/Left Lower Clamp Spacer 2",
+                "Carriage/Left Lower Clamp Spacer 3",
+                "Carriage/Left Lower Toothed Clamp",
+                "Carriage/Left Lower Belt Clamp",
+                "Carriage/Left Front Lower Nut Strip",
                 "Carriage/Left Front Upper Nut Strip",
+                "Carriage/Left Back Lower Nut Strip",
                 "Carriage/Left Back Upper Nut Strip",
                 "Carriage/Right Upright",
                 "Carriage/Right Belt Guide",
-                "Carriage/Right Lower Clamp Spacer",
                 "Carriage/Right Cam Slider",
                 "Carriage/Right Upper Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
+                "Carriage/Right Lower Clamp Spacer 1",
+                "Carriage/Right Lower Clamp Spacer 2",
+                "Carriage/Right Lower Clamp Spacer 3",
+                "Carriage/Right Lower Toothed Clamp",
+                "Carriage/Right Lower Belt Clamp",
+                "Carriage/Right Front Lower Nut Strip",
                 "Carriage/Right Front Upper Nut Strip",
+                "Carriage/Right Back Lower Nut Strip",
                 "Carriage/Right Back Upper Nut Strip"
             ],
             "why": "It rides on the bearing blocks, and the belts hold it up"
@@ -180,30 +194,12 @@
         {
             "check": "tool-access",
             "parts": [
-                "Carriage/Left Lower Clamp Screws",
-                "Second Stage/Left Upright"
-            ],
-            "why": "They go in before the carriage does, and the cam takes up the slack",
-            "state": "751cfc4b"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
                 "Carriage/Left Belt Cam Screw",
                 "Base Stage/Left Upright",
                 "Second Stage/Left Upright"
             ],
             "why": "It's snug before the carriage goes in. The clamp's screws hold the tension",
             "state": "c5dc5eb8"
-        },
-        {
-            "check": "tool-access",
-            "parts": [
-                "Carriage/Right Lower Clamp Screws",
-                "Second Stage/Right Upright"
-            ],
-            "why": "They go in before the carriage does, and the cam takes up the slack",
-            "state": "6dfd286e"
         },
         {
             "check": "tool-access",
