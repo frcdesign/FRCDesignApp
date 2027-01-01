@@ -8,7 +8,7 @@ export type DetailSetting = Detail | "auto";
 
 /** The most pixels drawn for each of the page's, across. A whole robot is slow at a phone's own. */
 export const PIXEL_RATIOS: Record<Detail, number> = {
-    low: 1,
+    low: 1.5,
     medium: 1.5,
     high: 2
 };

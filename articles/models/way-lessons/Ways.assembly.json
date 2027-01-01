@@ -102,6 +102,10 @@
         "Shaft Too Short": {
             "assembly": "Shaft Too Short.assembly.json",
             "at": [0, 36, 0]
+        },
+        "Colson Wheel": {
+            "assembly": "Colson Wheel.assembly.json",
+            "at": [0, 60, 0]
         }
     }
 }

@@ -1,5 +1,4 @@
 import {
-    ActionIcon,
     Alert,
     Anchor,
     Button,
@@ -12,7 +11,7 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import { ChatCircleIcon, CubeIcon } from "@phosphor-icons/react";
+import { CubeIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 import { modelPath } from "@backend/features/aster/records-contract";
 import {
@@ -36,7 +35,6 @@ import {
 } from "../../../../../skill/src/assembly/read-article.ts";
 import { AppLink } from "../../../components/app-link";
 import { StatusIcon } from "../../../components/status-icon";
-import { showErrorToast, showSuccessToast } from "../../../lib/notifications";
 import { useHasRoom } from "../../../lib/layout";
 import { Status, STATUS_COLOR } from "../../../lib/status";
 import {
@@ -45,16 +43,12 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { useCommentDraft } from "../../assemblies/use-comment-draft";
 import { robotOf } from "../article-groups";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { useArticlesQuery } from "../queries";
-import { useArticleComments } from "../use-article-comments";
-import {
-    ArticleComments,
-    type ArticleQuote,
-    QuoteButtons
-} from "./article-comments";
+import { useCommenting } from "../use-commenting";
+import { ArticleCommenting } from "./article-comments";
+import { CommentButton, CommentsButton } from "./comment-buttons";
 import { ArticleMenu } from "./article-menu";
 import {
     ArticleWords,
@@ -62,6 +56,7 @@ import {
     SectionMentions
 } from "./article-words";
 import { WikiLink } from "./wiki-link";
+import { CopyLinkButton } from "./copy-link-button";
 import { ExampleModel } from "./example-model";
 import { VerdictFrame } from "./verdict-frame";
 import { RobotThumbnail } from "./robot-thumbnail";
@@ -76,32 +71,10 @@ interface ArticlePageProps {
 export function ArticlePage(props: ArticlePageProps): ReactNode {
     const { topic, article } = props;
     const { title, intro, sections, links } = article;
-    const store = useArticleComments(topic);
+    const commenting = useCommenting(topic);
     const articleRef = useRef<HTMLDivElement>(null);
-    const [draft, setDraft] = useCommentDraft<ArticleQuote | null>(topic, null);
-    const [areCommentsOpen, setAreCommentsOpen] = useState(draft !== null);
-    const comment = (on: ArticleQuote) => {
-        setDraft(on);
-        setAreCommentsOpen(true);
-    };
-    const askToDelete = async ({ section, quote }: ArticleQuote) => {
-        try {
-            await store?.add(section, {
-                text: m.asterArticleRemoveComment(),
-                type: "change",
-                quote,
-                parts: []
-            });
-            showSuccessToast(m.asterArticleRemoveAsked());
-        } catch (error) {
-            console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
-        }
-    };
-    const open =
-        store?.comments.filter(({ status }) => status === "open") ?? [];
     // The comments take its place
-    const hasAside = useHasRoom(1400) && !areCommentsOpen;
+    const hasAside = useHasRoom(1400) && !commenting?.isOpen;
     const anchors = sections.map(({ id, title }) => (
         <Anchor key={id} href={`#${id}`}>
             {title}
@@ -125,24 +98,18 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                 <Group justify="space-between" wrap="nowrap">
                     <Group gap="xs">
                         <Title order={2}>{title}</Title>
-                        {store && (
+                        <CopyLinkButton path={articlePath(topic)} />
+                        {commenting && (
                             <CommentButton
-                                onComment={() => comment({ section: INTRO_ID })}
+                                onComment={() =>
+                                    commenting.comment({ section: INTRO_ID })
+                                }
                             />
                         )}
                     </Group>
                     <Group gap="xs" flex="none" wrap="nowrap">
-                        {store && (
-                            <Button
-                                flex="none"
-                                variant={areCommentsOpen ? "light" : "default"}
-                                leftSection={<ChatCircleIcon />}
-                                onClick={() =>
-                                    setAreCommentsOpen(!areCommentsOpen)
-                                }
-                            >
-                                {m.asterArticleComments({ count: open.length })}
-                            </Button>
+                        {commenting && (
+                            <CommentsButton commenting={commenting} />
                         )}
                         {!isArticleId(topic) && (
                             <ArticleMenu id={topic} article={article} />
@@ -159,10 +126,15 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             {sections.map((section) => (
                 <SectionMentions key={section.id} section={section}>
                     <Section
+                        topic={topic}
                         section={section}
                         onComment={
-                            store &&
-                            ((quote) => comment({ section: section.id, quote }))
+                            commenting &&
+                            ((quote) =>
+                                commenting.comment({
+                                    section: section.id,
+                                    quote
+                                }))
                         }
                     />
                 </SectionMentions>
@@ -175,41 +147,19 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             )}
         </Stack>
     );
-    if (!store) {
-        return (
-            <Group align="start" gap="xl" wrap="nowrap">
-                {words}
-                {aside}
-            </Group>
-        );
-    }
     return (
         <Group align="start" gap="xl" wrap="nowrap">
             {words}
             {aside}
-            <QuoteButtons
-                articleRef={articleRef}
-                onComment={comment}
-                onDelete={(on) => void askToDelete(on)}
-            />
-            {areCommentsOpen && (
-                <ArticleComments
+            {commenting && (
+                <ArticleCommenting
+                    commenting={commenting}
                     article={article}
-                    store={store}
-                    draft={draft ?? undefined}
-                    onDraft={(on) => setDraft(on ?? null)}
-                    onSent={(sent) =>
-                        setDraft((on) => (isSameQuote(on, sent) ? null : on))
-                    }
-                    onClose={() => setAreCommentsOpen(false)}
+                    articleRef={articleRef}
                 />
             )}
         </Group>
     );
-}
-
-function isSameQuote(one: ArticleQuote | null, other: ArticleQuote): boolean {
-    return one?.section === other.section && one.quote === other.quote;
 }
 
 interface AsideListProps {
@@ -281,17 +231,19 @@ function RobotLines(props: RobotLinesProps): ReactNode {
 type OnComment = (example?: string) => void;
 
 interface SectionProps {
+    topic: string;
     section: ArticleSection;
     onComment?: OnComment;
 }
 
 function Section(props: SectionProps): ReactNode {
-    const { section, onComment } = props;
+    const { topic, section, onComment } = props;
     const { id, title, text, ways, points = [], alerts, examples } = section;
     return (
         <Stack gap="md" id={id} component="section">
             <Group gap="xs">
                 <Title order={3}>{title}</Title>
+                <CopyLinkButton path={articlePath(topic, id)} />
                 {onComment && <CommentButton onComment={() => onComment()} />}
             </Group>
             {[...text, ...points].map((each) => (
@@ -303,23 +255,6 @@ function Section(props: SectionProps): ReactNode {
             ))}
             {examples && <Examples examples={examples} onComment={onComment} />}
         </Stack>
-    );
-}
-
-interface CommentButtonProps {
-    onComment: () => void;
-}
-
-function CommentButton(props: CommentButtonProps): ReactNode {
-    return (
-        <ActionIcon
-            title={m.assemblyViewerComment()}
-            variant="subtle"
-            color={StatusColor.NEUTRAL}
-            onClick={props.onComment}
-        >
-            <ChatCircleIcon />
-        </ActionIcon>
     );
 }
 

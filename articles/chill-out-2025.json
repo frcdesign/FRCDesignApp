@@ -1,7 +1,7 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "SubZero, FRC 1778's 2025 robot",
-    "intro": "SubZero picks coral up off the floor with an intake on one side, hands the coral to an arm, and places it from an elevator. This is how Chill Out laid the robot out and what they'd change. The reasons are theirs, from their release thread.",
+    "intro": "SubZero picks coral up off the floor with an intake on one side, hands the coral to an arm, and places it from an elevator.",
     "sections": [
         {
             "id": "layout",
@@ -153,15 +153,6 @@
                     },
                     "moves": "Arm"
                 }
-            ]
-        },
-        {
-            "id": "weigh",
-            "title": "Before you copy this robot",
-            "text": [
-                "SubZero won 53 matches and lost 12. These are what the design asks of you.",
-                "A handoff is one more thing that has to line up. A single arm that picks up and scores skips the handoff, and has to reach the floor.",
-                "Can you brace the elevator at its sides as well as behind? Is there weight left for a climber, if your game rewards one?"
             ]
         }
     ],

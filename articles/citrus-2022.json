@@ -1,7 +1,7 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Margie, FRC 1678's 2022 robot",
-    "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar. This is how Citrus Circuits laid the robot out.",
+    "intro": "Margie picks balls up off the floor, feeds them up the middle and shoots them, then climbs from bar to bar.",
     "sections": [
         {
             "id": "layout",
@@ -302,14 +302,6 @@
                     },
                     "moves": "Left Arm/Tube"
                 }
-            ]
-        },
-        {
-            "id": "weigh",
-            "title": "Before you copy this robot",
-            "text": [
-                "This robot was built for a game with balls and bars, so take the pieces and not the whole.",
-                "Does your intake have to fold into a small space? If not, one pivot is simpler than four bars. Is your game piece soft? Star wheels and omni wheels rely on the game piece giving a little. Can you change each belt and chain quickly? Several here can't be tightened, only replaced."
             ]
         }
     ],

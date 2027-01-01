@@ -202,6 +202,9 @@ export function excerptOf(part: ArticlePart): Excerpt | undefined {
 export const INTRO_ID = "intro";
 
 /** What of an article can be commented on, as files are of a robot. */
+/** The page that lists the articles, which is commented on as its introduction. */
+export const FRONT_PAGE = "wiki";
+
 export function commentableIn(
     topic: string,
     { sections }: Pick<Article, "sections">

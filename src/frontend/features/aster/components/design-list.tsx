@@ -68,12 +68,10 @@ export function DesignList(): ReactNode {
             <Stack>
                 <Group justify="space-between">
                     <Title order={3}>{m.asterYours()}</Title>
-                    {!needsSignIn && (
-                        <Group gap="xs">
-                            <ArticlesButton />
-                            {mine.length > 0 && newRobot}
-                        </Group>
-                    )}
+                    <Group gap="xs">
+                        <ArticlesButton />
+                        {!needsSignIn && mine.length > 0 && newRobot}
+                    </Group>
                 </Group>
                 {needsSignIn ? (
                     <SignInNotice title={m.asterSignIn()} />

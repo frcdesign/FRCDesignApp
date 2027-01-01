@@ -1,7 +1,7 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Tangerine Tumbler, FRC 1678's 2023 robot",
-    "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end. This is how Citrus Circuits laid the robot out.",
+    "intro": "Tangerine Tumbler does everything with one arm that turns and telescopes, with wide rollers on the arm's end.",
     "sections": [
         {
             "id": "layout",
@@ -291,7 +291,7 @@
             "id": "rollers",
             "title": "The rollers",
             "text": [
-                "The rollers are 2 in tubes about 23 in long, with no shaft. A plug in each end holds a small bearing that turns on a screw through the side plate.",
+                "The rollers are 2 in tubes about 23 in long, covered in silicone tubing, with no shaft. A plug in each end holds a small bearing that turns on a screw through the side plate.",
                 "One motor drives the nearest two, by belts to a 30 tooth pulley on the end of each. The third isn't driven.",
                 "Don't copy the thin 1x1 and 2x1 aluminum tubes behind the rollers. Citrus is thought to have used carbon fiber instead on the robot they competed with."
             ],
@@ -328,14 +328,6 @@
                         }
                     ]
                 }
-            ]
-        },
-        {
-            "id": "weigh",
-            "title": "Before you copy this robot",
-            "text": [
-                "An arm like this scores everywhere from one mechanism, and everything then depends on that mechanism.",
-                "Can you cut plates accurately? This arm's chains only fit if you can. Is the arm wide enough to need driving at both sides? How will you tighten each cord and chain, and who checks them between matches?"
             ]
         }
     ],
