@@ -9006,9 +9006,25 @@ describe("moving", () => {
         );
         const circle = {
             A: slide({ follows: { part: "B", ratio: 1 } }),
-            B: slide({ follows: { part: "A", ratio: 1 } })
+            B: slide({ follows: { part: ["C", "A"], ratio: 1 } }),
+            C: slide()
         };
         expect(() => load(circle)).toThrow("in a circle");
+    });
+
+    it("takes a follower along by how far all that it follows have gone", () => {
+        const parts = {
+            Middle: slide({ range: [0, 10] }),
+            Inner: { on: "Middle", ...slide({ range: [0, 10] }) },
+            Spool: slide({ follows: { part: ["Middle", "Inner"], ratio: -2 } })
+        };
+        const assembly = load(parts, {
+            poses: { Out: { Middle: 1, Inner: 4 } }
+        });
+        expect(outAt(assembly, "Spool")).toEqual([0, 0, -10]);
+        const { motion, places } = assembly;
+        const drivers = new Mechanism(motion).driversOf(places[2]);
+        expect(drivers.map(({ mover }) => mover)).toEqual([0, 1]);
     });
 
     it("goes only as far as where another part is lets it", () => {

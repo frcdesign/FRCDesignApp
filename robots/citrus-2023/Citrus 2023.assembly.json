@@ -12,17 +12,18 @@
     },
     "Low": {
       "Arm/Outer Stage": 56,
-      "Arm/Middle Stage": 3,
+      "Arm/Inner Stage": 6,
       "Arm/Wrist": 35
     },
     "Climbing": {
       "Arm/Outer Stage": -45,
-      "Arm/Middle Stage": 3,
+      "Arm/Inner Stage": 6,
       "Arm/Wrist": -20
     },
     "Reaching": {
       "Arm/Outer Stage": 18,
       "Arm/Middle Stage": 19.75,
+      "Arm/Inner Stage": 19.75,
       "Arm/Wrist": 45
     }
   },
