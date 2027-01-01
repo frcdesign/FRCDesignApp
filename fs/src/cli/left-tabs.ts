@@ -18,6 +18,7 @@ import { isDeprecated } from "./frontend.ts";
 import { atVersion, deprecatedName, type Log } from "./release.ts";
 import type { Remote } from "./remote.ts";
 import type { InstancePath } from "../onshape-api/paths.ts";
+import { RELIST_DELAYS, UsageError } from "./workspace.ts";
 import { nodeFiles } from "../util/node-files.ts";
 import { dirname } from "../util/path.ts";
 import { removeSuffix } from "../util/text.ts";
@@ -129,7 +130,8 @@ export function cutsTabs(definition: string, partSet: Pick<PartSet, "edition">, 
 /**
  * Renames the tabs a cut leaves DEPRECATED: a definition's Part Studios, and the Feature Studio they're built from, which
  * keeps the code it had, so what people made with them doesn't change when they update. The Feature Studio goes first,
- * so a cut that stopped partway knows by the Part Studios whether the one of its name is the old one.
+ * so a cut that stopped partway knows by the Part Studios whether the one of its name is the old one. Answers the
+ * element ids of those renamed, once Onshape lists them by their new names: the release would build in them otherwise.
  */
 export async function cutTabs(
     remote: Remote,
@@ -138,15 +140,37 @@ export async function cutTabs(
     featureStudio: string,
     label: string,
     log: Log
-): Promise<void> {
+): Promise<Set<string>> {
     const recorded = new Set(Object.values(readLocations(nodeFiles, definition)).map(({ elementId }) => elementId));
     const tabs = await remote.frontendTabs(workspace);
     const parts = tabs.filter((tab) => recorded.has(tab.elementId) && !isDeprecated(tab));
-    if (!parts.length) return;
+    if (!parts.length) return new Set();
     const studios = tabs.filter((tab) => tab.elementType === "FEATURESTUDIO" && tab.name === featureStudio);
     for (const tab of [...studios, ...parts]) {
         log(`Renaming ${tab.name} in the ${label} ${deprecatedName(tab.name)}, and leaving it as it is...`);
         await remote.rename(workspace, tab.elementId, deprecatedName(tab.name));
+    }
+    const renamed = new Set([...studios, ...parts].map(({ elementId }) => elementId));
+    await untilListedDeprecated(remote, workspace, renamed, label);
+    return renamed;
+}
+
+/** Waits for both of Onshape's listings to name `renamed` DEPRECATED, as each can lag behind a rename. */
+async function untilListedDeprecated(
+    remote: Remote,
+    workspace: InstancePath,
+    renamed: ReadonlySet<string>,
+    label: string
+): Promise<void> {
+    for (const delay of [...RELIST_DELAYS, undefined]) {
+        const listed = [...(await remote.listStudios(workspace)), ...(await remote.listPartStudios(workspace))];
+        const lagging = listed.filter((tab) => renamed.has(tab.elementId) && tab.name !== deprecatedName(tab.name));
+        if (!lagging.length) return;
+        if (delay === undefined) {
+            const names = lagging.map(({ name }) => name).join(", ");
+            throw new UsageError(`Onshape still lists ${names} in the ${label} by the old name: release it again in a minute.`);
+        }
+        await new Promise((resolve) => setTimeout(resolve, delay * 1000));
     }
 }
 

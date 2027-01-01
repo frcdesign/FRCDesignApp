@@ -395,9 +395,12 @@ export async function runPartRelease(
             .map(([definition]) => definition)
             .filter((definition) => cutsTabs(definition, plan.partSet, plan.target.documentId))
     );
-    for (const definition of cut) await cutTabs(remote, plan.target, definition, name, plan.label, log);
+    const old = new Set<string>();
+    for (const definition of cut) {
+        for (const elementId of await cutTabs(remote, plan.target, definition, name, plan.label, log)) old.add(elementId);
+    }
     const backend = await versionBackend(workspace, plan.studio, plan.versionName, description, log);
-    const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, name, plan.label, log);
+    const targetStudio = await findOrCreateFrontendStudio(remote, plan.target, name, plan.label, log, old);
     log(`Updating ${name} in the ${plan.label}...`);
     await remote.push(plan.target, targetStudio.elementId, backend.code);
     // Its microversion as pushed, which the Part Studios insert its features at
