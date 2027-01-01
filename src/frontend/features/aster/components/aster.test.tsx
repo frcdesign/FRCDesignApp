@@ -79,6 +79,8 @@ vi.mock("../../../lib/api-client", () => ({
     apiGetGzipped: mocks.apiGetGzipped,
     apiPost: mocks.apiPost,
     apiPut: mocks.apiPut,
+    apiPostFile: vi.fn(),
+    apiPutText: vi.fn(),
     apiDelete: vi.fn()
 }));
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
@@ -113,6 +115,8 @@ const { RobotAbout } = await import("./robot-about");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
+const { TeamSetupForm } = await import("./team-setup-form");
+const { AddReferenceForm } = await import("./add-reference-form");
 const { AiButton } = await import("../../agents/components/ai-button");
 const { AsterNavbar } = await import("./aster-navbar");
 const { SharePanel } = await import("./share-panel");
@@ -509,6 +513,44 @@ it("makes a robot of one's own, with a team or without", async () => {
         ["/designs", { body: { teamId: undefined, name: "Mine" } }],
         ["/designs", { body: { teamId: undefined, name: "Mine" } }]
     ]);
+});
+
+it("saves only what was changed of a team's setup, so a teammate's change stays", async () => {
+    mocks.apiPut.mockResolvedValue({});
+    renderWithProviders(
+        <TeamSetupForm
+            teamId="team-1"
+            setup={{ motors: "NEO", materials: "Birch" }}
+        />
+    );
+    const motors = screen.getByLabelText("Motors");
+    await userEvent.clear(motors);
+    await userEvent.type(motors, "Kraken X60");
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(mocks.apiPut).toHaveBeenCalledWith("/team-setups", {
+        body: { teamId: "team-1", setup: { motors: "Kraken X60" } }
+    });
+});
+
+it("adds a link as reference material once it's a website's", async () => {
+    mocks.apiPost.mockResolvedValue({ id: "one" });
+    renderWithProviders(<AddReferenceForm teamId="team-1" />);
+    await userEvent.click(screen.getByText("Link"));
+    await userEvent.type(screen.getByLabelText("Title"), "Our binder");
+    const add = screen.getByRole("button", { name: "Add reference" });
+    const link = screen.getByRole("textbox", { name: "Link" });
+    await userEvent.type(link, "example.com");
+    expect(add).toHaveProperty("disabled", true);
+    await userEvent.clear(link);
+    await userEvent.type(link, "https://example.com/binder");
+    await userEvent.click(add);
+    expect(mocks.apiPost).toHaveBeenCalledWith("/team-references", {
+        body: {
+            teamId: "team-1",
+            title: "Our binder",
+            url: "https://example.com/binder"
+        }
+    });
 });
 
 it("shows the examples to somebody on no team", () => {

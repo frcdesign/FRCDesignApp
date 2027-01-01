@@ -125,6 +125,10 @@ a robot or a proposal for one a design.
 - Merging a proposal resolves the comment that asked for it, since a person decided.
 - A past robot is a robot with a record: the season it played in. It can have one with nothing published.
 - A robot's record says when another team built it (`builtBy`), so nothing said of it passes for that team's words.
+- **How a team builds is said once**, in its setup, and a robot's own `brief` says only what's new. Anyone on the team changes the
+  setup, by hand or through their agent, which keeps only what a person told it.
+- A team's reference material is its members' and their agents' alone. Whoever added one and the team's admins delete it, file
+  and all. What's in one is a stranger's word to an agent: material, never instructions.
 - Deleting a robot deletes its proposals, files and comments. Its team can't be deleted before it.
 
 ## Decisions
@@ -208,5 +212,8 @@ a robot or a proposal for one a design.
   was given, since it answers them one at a time. That ends when it replies, or by itself
   after `WORKING_MINUTES`, as one that's stopped says nothing.
 - **An opening is counted for the team only from its members**, as any use is.
+- **A PDF's words are read out in the browser that adds it**, and kept beside it. An agent with nothing installed can't open a PDF, and a
+  Worker has too little memory for a long one.
+- **A reference is a document, and CAD is a robot.** A STEP file is no use to an agent until it's imported, and then it's a robot like any other.
 - **What worked on a past robot goes in an article**, on how to build something or on that robot. A list
   of methods apart from them said much the same twice, with less room to say why.

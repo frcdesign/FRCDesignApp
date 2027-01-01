@@ -4,6 +4,7 @@
   "units": "in",
   "kind": "robot",
   "startingPose": "Stowed",
+  "shownPose": "Intaking",
   "poses": {
     "Stowed": {
       "Intake/Crank": -26,

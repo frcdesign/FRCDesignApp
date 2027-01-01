@@ -2,6 +2,13 @@
     "version": 5,
     "title": "Lightening plates",
     "intro": "Pockets take weight out of a plate where the plate isn't doing much. Most of a good plate is decided before that, by the holes and the outline. Here's how, then plates from real robots by kind.",
+    "picture": {
+        "model": {
+            "robot": "2910-2025",
+            "file": "Wrist.assembly.json",
+            "parts": ["Left Side Plate"]
+        }
+    },
     "sections": [
         {
             "id": "outline",
