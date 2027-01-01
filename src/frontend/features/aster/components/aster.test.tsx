@@ -119,6 +119,8 @@ const { TeamSetupForm } = await import("./team-setup-form");
 const { AddReferenceForm } = await import("./add-reference-form");
 const { AiButton } = await import("../../agents/components/ai-button");
 const { AsterNavbar } = await import("./aster-navbar");
+const { FittedSettingsControls } =
+    await import("../../../components/app-navbar");
 const { SharePanel } = await import("./share-panel");
 const { HostedRobot } = await import("./hosted-robot");
 const { useAiChanges } = await import("../use-ai-changes");
@@ -287,6 +289,23 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
         "Settings"
     ]);
     vi.mocked(window.matchMedia).mockRestore();
+});
+
+it("keeps the navbar's buttons that fit, and puts only the rest in the menu", async () => {
+    const width = vi
+        .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+        .mockReturnValue({ width: 110 } as DOMRect);
+    onTestFinished(() => width.mockRestore());
+    renderWithProviders(<FittedSettingsControls />, client());
+    screen.getByTitle(/^(Light|Dark) mode$/);
+    screen.getByTitle("Team");
+    expect(screen.queryByTitle("Settings")).toBeNull();
+    await userEvent.click(screen.getByTitle("Menu"));
+    const items = await screen.findAllByRole("menuitem");
+    expect(items.map(({ textContent }) => textContent)).toEqual([
+        "Leave feedback",
+        "Settings"
+    ]);
 });
 
 it("signs in with an emailed code, and asks a new account for its name", async () => {
