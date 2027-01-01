@@ -235,7 +235,7 @@ export function check(whole: Assembly): Report {
     checkGroundClearance(assembly, worlds, findings);
     checkBatteryAccess(assembly, worlds, findings);
     if (assembly.stage !== "block") {
-        checkHardStops(assembly, worlds, findings);
+        checkHardStops(assembly, worlds, stageSlides, findings);
     }
     checkMechanisms(assembly, findings);
     checkShop(assembly, findings);
