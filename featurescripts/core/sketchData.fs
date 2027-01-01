@@ -225,7 +225,7 @@ export function skTurnedSection(sketch is Sketch, name is string, entities is ar
 }
 
 /**
- * Sketches a closed polygon through `points`. `names` says what the edge from each is, and names it, so a mate to what it
+ * Sketches a polygon through `points`. `names` says what the edge from each is, one for the last too where it closes, and names it, so a mate to what it
  * makes lasts when another configuration's polygon has more edges or fewer.
  */
 export function skNamedPolygon(sketch is Sketch, points is array, names is array)

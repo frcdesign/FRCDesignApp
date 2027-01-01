@@ -6,6 +6,7 @@ import(path : "onshape/std/externalThread.fs", version : "2960.0");
 import(path : "core/robotFeature.fs", version : "");
 import(path : "core/coreUtils.fs", version : "");
 import(path : "core/robotProperties.fs", version : "");
+import(path : "core/sketchData.fs", version : "");
 // Also exports the enums used as parameter types
 export import(path : "fasteners/fastenerTables.gen.fs", version : "");
 
@@ -82,7 +83,7 @@ export const fastenerScrew = defineFeature(function(context is Context, id is Id
         // chamfered tip; a hex head's shank alone, its head extruded on top
         const sketchId = id + "profile";
         const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
-        skPolyline(sketch, "profile", { "points" : screwProfile(size, head, definition.head, length.length) });
+        skNamedPolygon(sketch, screwProfile(size, head, definition.head, length.length), screwEdges(definition.head));
         if (definition.head == ScrewHead.BUTTON)
         {
             skArc(sketch, "dome", buttonDome(head));
@@ -176,7 +177,7 @@ function addHexHead(context is Context, id is Id, shank is Query, head is map)
 
     const profileId = id + "chamfer";
     const profile = newSketchOnPlane(context, profileId, { "sketchPlane" : PROFILE_PLANE });
-    skPolyline(profile, "profile", { "points" : hexHeadProfile(head) });
+    skNamedPolygon(profile, hexHeadProfile(head), ["bottom", "side", "chamfer", "top", "axis"]);
     skSolve(profile);
     opRevolve(context, id + "revolve", {
                 "entities" : qSketchRegion(profileId),
@@ -328,7 +329,7 @@ export const fastenerNut = defineFeature(function(context is Context, id is Id, 
         // 2. Keep what's inside its profile, revolved: its bore, chamfers, and a nylock's dome and insert
         const profileId = id + "profile";
         const profileSketch = newSketchOnPlane(context, profileId, { "sketchPlane" : PROFILE_PLANE });
-        skPolyline(profileSketch, "profile", { "points" : nutProfile(size, nut, definition.nutType) });
+        skNamedPolygon(profileSketch, nutProfile(size, nut, definition.nutType), nutEdges(definition.nutType));
         if (isNylock)
         {
             skArc(profileSketch, "dome", nylockDome(nut));
@@ -468,11 +469,13 @@ export const fastenerRivet = defineFeature(function(context is Context, id is Id
         const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
         if (choices.definition.rivetHead == RivetHead.COUNTERSUNK)
         {
-            skPolyline(sketch, "profile", { "points" : countersunkRivetProfile(size, rivet.length) });
+            skNamedPolygon(sketch, countersunkRivetProfile(size, rivet.length),
+                ["headCone", "body", "tailChamfer", "tail", "axis", "recess", "recessWall", "headTop"]);
         }
         else
         {
-            skPolyline(sketch, "profile", { "points" : rivetProfile(size, rivet.length) });
+            skNamedPolygon(sketch, rivetProfile(size, rivet.length),
+                ["headSide", "underHead", "body", "tailChamfer", "tail", "axis", "recess", "recessWall"]);
             skArc(sketch, "dome", rivetDome(size));
         }
         skSolve(sketch);
@@ -530,7 +533,10 @@ export const fastenerShoulderScrew = defineFeature(function(context is Context, 
         // 1. Revolve its profile, and cut its socket down from the top of its head
         const sketchId = id + "profile";
         const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : PROFILE_PLANE });
-        skPolyline(sketch, "profile", { "points" : shoulderScrewProfile(diameter, head, thread, length, stock.threadLength) });
+        skNamedPolygon(sketch, shoulderScrewProfile(diameter, head, thread, length, stock.threadLength), [
+                    "headTop", "headChamfer", "headSide", "underHead", "shoulder", "shoulderEnd", "neck", "threadStart", "thread",
+                    "tipChamfer", "tip", "axis"
+                ]);
         skSolve(sketch);
         opRevolve(context, id + "revolve", {
                     "entities" : qSketchRegion(sketchId),
@@ -711,6 +717,16 @@ export function nutProfile(size is map, nut is map, nutType is NutType) returns 
                 bottom,
                 [vector(outer, nut.hexHeight - rise), vector(flat, nut.hexHeight)]
             ]);
+}
+
+/** What each of `nutProfile`'s edges is. */
+function nutEdges(nutType is NutType) returns array
+{
+    if (isNylockType(nutType))
+    {
+        return ["top", "insertWall", "insert", "bore", "bottom", "bottomChamfer", "side", "topChamfer"];
+    }
+    return concatenateArrays([["bottom"], nutType == NutType.SQUARE ? [] : ["bottomChamfer"], ["side", "topChamfer", "top", "bore"]]);
 }
 
 /**
@@ -991,6 +1007,25 @@ export function screwProfile(size is map, head is map, headType is ScrewHead, le
                 shank,
                 [vector(zero, head.headHeight)]
             ]);
+}
+
+/** What each of `screwProfile`'s edges is. */
+function screwEdges(headType is ScrewHead) returns array
+{
+    const shank = ["shank", "tipChamfer", "tip", "axis"];
+    if (isHexHead(headType))
+    {
+        return concatenateArrays([["shankTop"], shank]);
+    }
+    if (headType == ScrewHead.FLAT)
+    {
+        return concatenateArrays([["headTop", "headSide", "headCone"], shank]);
+    }
+    if (headType == ScrewHead.BUTTON)
+    {
+        return concatenateArrays([["headSide", "underHead"], shank, ["headTop"]]);
+    }
+    return concatenateArrays([["headTop", "headChamfer", "headSide", "underHead"], shank]);
 }
 
 function buttonSideHeight(head is map) returns ValueWithUnits
