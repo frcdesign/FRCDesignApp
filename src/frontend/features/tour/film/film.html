@@ -28,17 +28,10 @@
     }
     #features img {
         position: absolute;
-        top: 12px;
-        left: 152px;
-        width: 236px;
-        height: 236px;
-    }
-    #features span {
-        position: absolute;
-        right: 0;
-        bottom: 14px;
-        left: 0;
-        text-align: center;
+        top: 22px;
+        left: 140px;
+        width: 260px;
+        height: 260px;
     }
     .document {
         position: absolute;
@@ -63,15 +56,15 @@
         background: #d3f9d8;
     }
     #intake {
-        top: 78px;
+        top: 30px;
+        left: 24px;
+    }
+    #elevator {
+        top: 190px;
         left: 24px;
     }
     #robot {
-        top: 36px;
-        right: 24px;
-    }
-    #practice {
-        top: 170px;
+        top: 84px;
         right: 24px;
     }
     #push {
@@ -90,30 +83,24 @@
     }
 </style>
 <div id="hardware"></div>
-<div id="features"><img /><img /><span></span></div>
+<div id="features"><img /><img /></div>
 <div id="versions">
     <svg width="540" height="304" fill="none" stroke-width="4">
-        <path stroke="#ced4da" d="M214 152 C270 152 270 80 326 80" />
-        <path stroke="#ced4da" d="M214 152 C270 152 270 214 326 214" />
+        <path stroke="#ced4da" d="M214 94 C270 94 270 126 326 126" />
+        <path stroke="#ced4da" d="M214 232 C270 232 270 178 326 178" />
         <path
             class="run"
             stroke="#1c7ed6"
             pathLength="1"
-            d="M214 152 C270 152 270 80 326 80"
-        />
-        <path
-            class="run"
-            stroke="#1c7ed6"
-            pathLength="1"
-            d="M214 152 C270 152 270 214 326 214"
+            d="M214 94 C270 94 270 126 326 126"
         />
     </svg>
     <div class="document" id="intake">
-        Intake<br /><small></small><span id="push">Push</span>
+        Intake<br /><small class="new">V5</small><span id="push">Push</span>
     </div>
-    <div class="document" id="robot">Robot<br /><small></small></div>
-    <div class="document" id="practice">
-        Practice robot<br /><small></small>
+    <div class="document" id="elevator">Elevator<br /><small>V2</small></div>
+    <div class="document" id="robot">
+        Robot<br /><small id="used"></small><br /><small>Elevator V2</small>
     </div>
 </div>
 <script type="module" src="film.js"></script>

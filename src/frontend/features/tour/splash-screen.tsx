@@ -7,13 +7,14 @@ import {
     Title,
     UnstyledButton
 } from "@mantine/core";
-import { CubeIcon, type Icon } from "@phosphor-icons/react";
+import { type Icon } from "@phosphor-icons/react";
 import { ReactNode } from "react";
 import { LibraryId } from "@backend/features/library/library-id";
 import { type AppTab, UtilityTab } from "../../lib/app-tab";
 import { AppBrandMark } from "../../components/app-brand";
 import { AppModal, AppModalBody } from "../../components/app-modal";
 import { AppIcon } from "../../components/app-icon";
+import { NewBadge } from "../../components/new-feature";
 import { LoopingClip } from "../../components/looping-clip";
 import { FontWeight, IconSize, StatusColor } from "../../lib/style-constants";
 import { getLibraryName } from "../../lib/library";
@@ -35,6 +36,7 @@ import {
 } from "../hints/queries";
 import { m } from "../../paraglide/messages";
 import { useCadHost } from "../../lib/cad-host";
+import { SolidworksLogo } from "../cad/components/solidworks-logo";
 import { useShownAgain } from "./splash-screen-again";
 import { openUrlInNewTab, SOLIDWORKS_SETUP_URL } from "../../lib/url";
 import aster from "./film/aster.mp4";
@@ -58,6 +60,7 @@ interface Tool {
     clip: string;
     /** Shown until the clip loads. */
     still: string;
+    isNew?: boolean;
 }
 
 /** What the app is offered for. MKCad is deprecated, so nobody is started in it. */
@@ -96,7 +99,8 @@ const TOOLS: Tool[] = [
         tab: UtilityTab.ASTER,
         description: m.splashScreenAsterDescription,
         clip: aster,
-        still: asterStill
+        still: asterStill,
+        isNew: true
     }
 ];
 
@@ -128,19 +132,23 @@ function withRegisteredMarks(text: string): ReactNode[] {
 
 interface CardTextProps {
     icon: Icon;
-    /** A Mantine shade, which the icon takes. */
-    shade: string;
+    /** A Mantine shade, which the icon takes unless it has its own colors. */
+    shade?: string;
     name: string;
+    isNew?: boolean;
     description: ReactNode;
 }
 
 function CardText(props: CardTextProps): ReactNode {
-    const { icon, shade, name, description } = props;
+    const { icon, shade, name, isNew, description } = props;
     return (
         <Group gap="sm" wrap="nowrap">
             <AppIcon icon={icon} size={IconSize.CONTROL} color={shade} />
             <Stack gap={0} flex={1} miw={0} ta="left">
-                <Text fw={FontWeight.BOLD}>{name}</Text>
+                <Group gap="xs">
+                    <Text fw={FontWeight.BOLD}>{name}</Text>
+                    {isNew && <NewBadge />}
+                </Group>
                 <Text size="sm" lh={1.3} c={StatusColor.DIMMED}>
                     {description}
                 </Text>
@@ -172,7 +180,7 @@ function PageCard(props: PageCardProps): ReactNode {
     );
 }
 
-/** FIRST's required notice, under the two names it covers. */
+/** FIRST's required notice, and whose the SOLIDWORKS logo is. */
 function TrademarkDisclaimer(): ReactNode {
     return (
         <Text size="xs" c={StatusColor.DIMMED} ta="center">
@@ -187,7 +195,7 @@ function TrademarkDisclaimer(): ReactNode {
                 www.firstinspires.org
             </AppLink>
             ) which is not overseeing, involved with, or responsible for this
-            activity, product, or service.
+            activity, product, or service. {m.splashScreenSolidworksTrademark()}
         </Text>
     );
 }
@@ -239,7 +247,7 @@ export function SplashScreen(): ReactNode {
                     </Stack>
                 </Group>
                 <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
-                    {TOOLS.map(({ tab, description, clip, still }) => (
+                    {TOOLS.map(({ tab, description, clip, still, isNew }) => (
                         <PageCard
                             key={tab}
                             picture={
@@ -252,14 +260,15 @@ export function SplashScreen(): ReactNode {
                             icon={getUtilityIcon(tab)}
                             shade={toShade(getUtilityColor(tab))}
                             name={getUtilityName(tab)}
+                            isNew={isNew}
                             description={description()}
                             onClick={() => selectTab(tab)}
                         />
                     ))}
                     <PageCard
-                        icon={CubeIcon}
-                        shade={toShade(StatusColor.ERROR)}
+                        icon={SolidworksLogo}
                         name={m.cadSolidworks()}
+                        isNew
                         description={m.splashScreenSolidworksDescription()}
                         onClick={() => openUrlInNewTab(SOLIDWORKS_SETUP_URL)}
                     />

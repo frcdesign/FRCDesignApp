@@ -3,12 +3,9 @@ import {
     Box3,
     Group,
     Matrix4,
-    Mesh,
-    MeshBasicMaterial,
     type Object3D,
     PerspectiveCamera,
     Scene,
-    TorusGeometry,
     Vector3,
     WebGLRenderer
 } from "three";
@@ -27,46 +24,29 @@ const ease = (value: number) => {
 };
 const byId = (id: string) => document.getElementById(id)!;
 
-/** Each with its example's own thumbnail. */
-const FEATURES = [
-    ["lighten", "Robot lighten"],
-    ["pulley", "Robot pulley"],
-    ["gear", "Robot gear"],
-    ["frame", "Robot frame"]
-];
+/** Thumbnails of FeatureScripts' examples. */
+const FEATURES = ["lighten", "pulley", "gear", "frame"];
 const FEATURE_SECONDS = 1.8;
 
 function drawFeatures(t: number): void {
     const [now, next] = byId("features").querySelectorAll("img");
     const at = Math.floor(t / FEATURE_SECONDS);
     const fade = ease((t / FEATURE_SECONDS - at - 0.8) / 0.2);
-    const [shown, name] = FEATURES[at % FEATURES.length];
-    const [coming, nextName] = FEATURES[(at + 1) % FEATURES.length];
-    now.src = `${shown}.webp`;
-    next.src = `${coming}.webp`;
+    now.src = `${FEATURES[at % FEATURES.length]}.webp`;
+    next.src = `${FEATURES[(at + 1) % FEATURES.length]}.webp`;
     now.style.opacity = String(1 - fade);
     next.style.opacity = String(fade);
-    const words = byId("features").querySelector("span")!;
-    words.textContent = fade < 0.5 ? name : nextName;
-    words.style.opacity = String(Math.abs(1 - 2 * fade));
 }
 
 const PRESSED = 1.4;
 const ARRIVES = 2.5;
 
 function drawVersions(t: number): void {
-    const set = (id: string, text: string, isNew: boolean) => {
-        const label = byId(id).querySelector("small")!;
-        label.textContent = text;
-        label.className = isNew ? "new" : "";
-    };
-    const isPushed = t > PRESSED + 0.15;
-    set("intake", isPushed ? "V4" : "2 changes", isPushed);
-    for (const id of ["robot", "practice"]) {
-        set(id, t > ARRIVES ? "Intake V4" : "Intake V3", t > ARRIVES);
-        const grown = 1 + 0.06 * Math.sin(Math.PI * clamp((t - ARRIVES) / 0.4));
-        byId(id).style.scale = String(grown);
-    }
+    const used = byId("used");
+    used.textContent = t > ARRIVES ? "Intake V5" : "Intake V4";
+    used.className = t > ARRIVES ? "new" : "";
+    const grown = 1 + 0.06 * Math.sin(Math.PI * clamp((t - ARRIVES) / 0.4));
+    byId("robot").style.scale = String(grown);
     const press = Math.sin(Math.PI * clamp((t - PRESSED + 0.15) / 0.3));
     byId("push").style.scale = String(1 - 0.08 * press);
     const run = ease((t - PRESSED) / (ARRIVES - PRESSED));
@@ -86,8 +66,7 @@ async function bytesOf(hash: string): Promise<ArrayBuffer> {
 }
 
 const FASTENER = /(Screws?|Nuts?|Washers?|Rivets)(#\d+)?$/;
-const PICKED = 0.5;
-const COMES = 1.7;
+const COMES = 0.7;
 /** How far out each starts, in meters. */
 const OUT = 0.07;
 /** What the camera is on, and where from it, in meters. */
@@ -116,12 +95,7 @@ async function openHardware(hash: string): Promise<(t: number) => void> {
         buildPart(packs[packed![0]][packed![1]])
     );
     const fasteners: { object: Object3D; at: Matrix4; order: number }[] = [];
-    const rings: Mesh[] = [];
     const corner = new Box3();
-    const blue = new MeshBasicMaterial({
-        color: 0x1c7ed6,
-        transparent: true
-    });
     for (const part of built.parts) {
         const start = part.placed.start;
         if (!start) continue;
@@ -140,15 +114,6 @@ async function openHardware(hash: string): Promise<(t: number) => void> {
         }
         const origin = axis(9);
         fasteners.push({ object, at, order: origin.x + 0.4 * origin.z });
-        if (/(Screws?|Rivets)(#\d+)?$/.test(part.id)) {
-            const ring = new Mesh(
-                new TorusGeometry(0.0052, 0.0011, 8, 32),
-                blue
-            );
-            ring.applyMatrix4(at);
-            rings.push(ring);
-            scene.add(ring);
-        }
     }
     fasteners.sort((a, b) => a.order - b.order);
     const middle = corner.getCenter(new Vector3()).add(CENTERED);
@@ -173,10 +138,6 @@ async function openHardware(hash: string): Promise<(t: number) => void> {
                 .copy(at)
                 .multiply(new Matrix4().makeTranslation(0, 0, gone * OUT));
         }
-        for (const [i, ring] of rings.entries()) {
-            ring.visible = t > PICKED + (0.8 * i) / rings.length;
-        }
-        blue.opacity = 1 - ease((t - COMES - 0.6) / 0.8);
         renderer.render(scene, camera);
     };
 }
@@ -190,7 +151,7 @@ const CLIPS: Record<string, { seconds: number; draw: (t: number) => void }> = {
         draw: drawFeatures
     },
     versions: { seconds: 4.6, draw: drawVersions },
-    hardware: { seconds: 5.4, draw: await openHardware(carriage) }
+    hardware: { seconds: 4.8, draw: await openHardware(carriage) }
 };
 
 const film = {
