@@ -1,5 +1,5 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "Frames and structure",
     "intro": "A frame's job is to hold everything in line while the robot gets hit. Most of one is box tube with plates where tubes meet, and how those joints are made matters as much as what they join.",
     "picture": {
@@ -23,7 +23,8 @@
                     "costs": "Parts have to line up with the holes, and thin walls can crush",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: a drivetrain of 2x1",
+                            "title": "A drivetrain of 2x1",
+                            "source": "FRC 1678, 2023",
                             "text": "Four tubes between the swerve modules, and one across the middle.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -56,7 +57,8 @@
                     "costs": "Each plate alone is floppy, and somebody has to cut them",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: plates, held apart",
+                            "title": "Plates, held apart",
+                            "source": "FRC 2910, 2025",
                             "text": "The climber is small and full of bearings, so two plates hold everything. Standoffs and a square bracket between them keep them parallel.",
                             "model": {
                                 "robot": "2910-2025",
@@ -77,7 +79,8 @@
                     "text": "Tube makes the shape, and plates hold the motors and bearings. Most mechanisms are built this way.",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: tube for the shape, plate for the details",
+                            "title": "Tube for the shape, plate for the details",
+                            "source": "FRC 1678, 2022",
                             "text": "The shooter stands on upright and diagonal tubes. Large side plates bolt to them, and hold the shafts, bearings and motors where they belong.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -214,7 +217,8 @@
                     "costs": "Stick out by their thickness, where a bearing block or another tube may have to go",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: gussets above",
+                            "title": "Gussets above",
+                            "source": "FRC 1778, 2025",
                             "text": "At the top there's room, so the crossbar is held by a gusset on the front and one on the back, at each end.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -241,7 +245,8 @@
                     "costs": "Cost more, and the tube's end has to be cut square. The screws are close together, so a long tube can still lever on them",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: plugs below",
+                            "title": "Plugs below",
+                            "source": "FRC 1778, 2025",
                             "text": "The elevator's first stage uses both. At the bottom, the crossbar has a plug in each end, with screws through the bearing block into the plug. No gusset gets in the way of the bearings.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -345,7 +350,8 @@
                     "costs": "Has to go in from the end, so one far down the tube is hard to place",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: a block under the elevator",
+                            "title": "Crush blocks under the elevator",
+                            "source": "FRC 1778, 2025",
                             "text": "The whole elevator bolts to the middle of two frame rails. Each rail has a printed block inside, right where those bolts go through. Hide the side rails to see them.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -485,7 +491,8 @@
                             }
                         },
                         {
-                            "title": "FRC 2910, 2025: nut strip in a corner",
+                            "title": "Nut strip in a corner",
+                            "source": "FRC 2910, 2025",
                             "text": "A brace ties the two sides of the arm's tower together. Nut strip in each corner takes screws from both plates, at a right angle, with no bent part.",
                             "model": {
                                 "robot": "2910-2025",
@@ -507,7 +514,8 @@
                     "costs": "Only friction holds the nut, so it can work loose or spin",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: tube nuts in a spacer",
+                            "title": "Tube nuts in a spacer",
+                            "source": "FRC 1678, 2023",
                             "text": "A round tube holds the arm's two side plates apart. A tube nut in each end takes the screw. Hide the tube to see them.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -679,7 +687,8 @@
                     "around": ["Tube", "Load Screw", "Load Nut"]
                 },
                 {
-                    "title": "Thriftybot Elevator: rivets, and a few screws",
+                    "title": "Rivets, and a few screws",
+                    "source": "Thriftybot Elevator",
                     "text": "The gussets where each upright meets the bottom rail have both. The screws go all the way through the tube, where there's room for a nut.",
                     "model": {
                         "robot": "thrifty-elevator",
@@ -707,7 +716,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: a diagonal on each side",
+                    "title": "A diagonal on each side",
+                    "source": "FRC 1778, 2025",
                     "text": "A 1x1 tube runs from high on each upright down to the far end of the base. The ends have a gusset, and a printed block inside for the bolts.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -728,7 +738,8 @@
                     ]
                 },
                 {
-                    "title": "FRC 1678, 2023: a pan and a crossbar",
+                    "title": "A belly pan and a crossbar",
+                    "source": "FRC 1678, 2023",
                     "text": "The belly pan covers the front of the frame from rail to rail. The tube across the middle closes off the frame's open edge.",
                     "model": {
                         "robot": "citrus-2023",

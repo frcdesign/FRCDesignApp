@@ -125,16 +125,19 @@ export function ExampleModel(props: ExampleModelProps): ReactNode {
         rest: isLesson ? "hidden" : "ghost",
         isHighlighted: true
     });
+    const [hasRest, setHasRest] = useState(true);
     const isPartOfIt = !!parts?.length || (!!view && !isLesson);
     return (
         <Box bg={RENDER_BACKGROUND}>
             {/* A browser draws only a few models at once */}
             <Box ref={ref} className={styles.model}>
-                {inViewport && <LoadedModel {...props} look={look} />}
+                {inViewport && (
+                    <LoadedModel {...props} look={look} onRest={setHasRest} />
+                )}
             </Box>
             {(isPartOfIt || children) && (
                 <Group p="sm" wrap="wrap">
-                    {isPartOfIt && !isLesson && (
+                    {isPartOfIt && !isLesson && hasRest && (
                         <SegmentedControl
                             value={look.rest}
                             onChange={(rest) => setLook({ ...look, rest })}
@@ -195,6 +198,8 @@ export function PartModel(props: PartModelProps): ReactNode {
 
 interface LoadedModelProps extends ExampleModelProps {
     look: Look;
+    /** Told whether there's more to the robot than the example's parts. */
+    onRest?: (hasRest: boolean) => void;
     fallback?: ReactNode;
     /** Without anything to press. */
     isBare?: boolean;
@@ -226,7 +231,7 @@ interface ModelProps extends LoadedModelProps {
 function Model(props: ModelProps): ReactNode {
     const { robot, parts, labels, around: near, faint, scene } = props;
     const { held, heldHidden, view, pose, from: side, moves, look } = props;
-    const { pointed, onPoint, isBare } = props;
+    const { pointed, onPoint, isBare, onRest } = props;
     const { rest, isHighlighted } = look;
     const { colors } = useMantineTheme();
     const canvasRef = useRef<CanvasHandle>(null);
@@ -285,6 +290,12 @@ function Model(props: ModelProps): ReactNode {
         side,
         colors
     ]);
+    // A field isn't there in every pose
+    const hasRest = scene.parts.some(
+        ({ id, placed }) =>
+            close.shown.hidden.has(id) && placed[close.shown.pose]
+    );
+    useEffect(() => onRest?.(hasRest), [onRest, hasRest]);
     const focus = useMemo(
         () => showRest(scene, close, rest, isHighlighted, colorFrom(colors)),
         [scene, close, rest, isHighlighted, colors]

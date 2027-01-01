@@ -323,6 +323,15 @@ it("has what each article points to, and an article for each check that names on
         expect(new Set(ids).size).toBe(ids.length);
         const examples = sections.flatMap(examplesOf);
         expect(articleSchema.safeParse(article).error).toBeUndefined();
+        for (const { title } of examples) {
+            expect(title, "its team and year go in source").not.toMatch(
+                /^FRC /
+            );
+        }
+        for (const section of sections) {
+            const titles = examplesOf(section).map(({ title }) => title);
+            expect(new Set(titles).size, section.title).toBe(titles.length);
+        }
         const shown = examples.flatMap((example) => {
             const drawn = example.model;
             if (!drawn) return [];
@@ -7547,6 +7556,18 @@ describe("a robot's layout", () => {
                 parts: ["Hard Stop Plate"],
                 message: "Hard Stop Plate never stops anything."
             }
+        ]);
+        // A carriage tied to the stage stops both where it meets the stage's top
+        const tied = (ratio: number) => ({
+            moves: { type: "slide", follows: { part: "Stage", ratio } }
+        });
+        const carriage = (ratio: number) => ({
+            "Top Rail": box([1, 1, 1], [2.5, 0, 30], tied(1)),
+            Carriage: box([1, 1, 8], [2.5, 0, 1.9], tied(ratio))
+        });
+        expect(stops(carriage(2))).toEqual([]);
+        expect(stops(carriage(1.5))).toMatchObject([
+            { message: "Nothing solid stops Stage at 20 in." }
         ]);
     });
 

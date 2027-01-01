@@ -1,5 +1,5 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "Rigging an elevator",
     "intro": "An elevator's rigging is how one motor lifts every stage. Cascade and continuous are the two ways to route the lines, and either works with rope, belt or chain.",
     "picture": {
@@ -26,7 +26,8 @@
                     "costs": "The stages go up with the carriage, which raises the center of gravity. Needs a line for each stage, and the first carries the most",
                     "examples": [
                         {
-                            "title": "Thriftybot Elevator: cascade, chain then rope",
+                            "title": "Cascade, chain then rope",
+                            "source": "Thriftybot Elevator",
                             "text": "A chain on each side lifts the second stage. Rope goes over that stage's pulleys, from the base to the carriage, so the carriage rises twice as fast. Clamp plates hold the string to the base's crossbar.",
                             "model": {
                                 "robot": "thrifty-elevator",
@@ -49,7 +50,8 @@
                     "costs": "A longer line around more pulleys, and usually magnets to keep the stages in order",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: continuous, rope",
+                            "title": "Continuous, rope",
+                            "source": "FRC 1678, 2023",
                             "text": "On each side, one cord goes over a pulley on the outer tube and around two on the middle one, then under the inner one.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -59,7 +61,8 @@
                             "moves": "all"
                         },
                         {
-                            "title": "FRC 1778, 2025: continuous, belt",
+                            "title": "Continuous, belt",
+                            "source": "FRC 1778, 2025",
                             "text": "A belt on each side goes through both stages. Both ends of the belt are on the carriage, so the motors pull the carriage down as well as up.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -93,7 +96,8 @@
                     "costs": "Bigger pulleys, all facing the same way, and a clamp that fits the belt's teeth",
                     "examples": [
                         {
-                            "title": "WCP belt elevator: belt inside the tubes",
+                            "title": "Belt inside the tubes",
+                            "source": "WCP belt elevator",
                             "text": "The belt on each side runs up inside the base's tube, over the top, down between the stages and up inside the second stage. Running the belt inside the tubes keeps it out of the way and protects it. The layout is inspired by FRC 2056's 2025 robot.",
                             "model": {
                                 "robot": "wcp-elevator",
@@ -116,7 +120,8 @@
                     "costs": "Heavy, and needs a way to take up slack",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: chain, then rope",
+                            "title": "Chain, then rope",
+                            "source": "FRC 2910, 2025",
                             "text": "Their arm extends as a cascade, with chain for the first stage and rope for the second. One rope pulls out and one pulls in.",
                             "model": {
                                 "robot": "2910-2025",
@@ -180,7 +185,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: large plates that let the elevator wobble",
+                    "title": "Large plates that let the elevator wobble",
+                    "source": "FRC 1778, 2025",
                     "text": "The braces join the elevator through these large plates, which bent and let the elevator sway under load. Smaller plates, with the braces right against the elevator, are much stiffer.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -226,7 +232,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: a clamp that moves",
+                    "title": "A belt clamp that moves",
+                    "source": "FRC 1778, 2025",
                     "text": "A cam moves the clamp at the upper end of each belt, which tightens the belt.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -266,7 +273,8 @@
                     ]
                 },
                 {
-                    "title": "Thriftybot Elevator: a cam at each end",
+                    "title": "A cam at each end",
+                    "source": "Thriftybot Elevator",
                     "text": "Each end of a rope goes around a cam, then around a screw. A washer under the screw's head clamps the string to the tube. Turning the cam takes up the slack.",
                     "model": {
                         "robot": "thrifty-elevator",
@@ -323,7 +331,8 @@
                     "from": [-0.4, -1, 0.3]
                 },
                 {
-                    "title": "Thriftybot Elevator: clamp plates on the crossbar",
+                    "title": "Clamp plates on the crossbar",
+                    "source": "Thriftybot Elevator",
                     "text": "Where a rope passes the base, screws squeeze it between two plates. The rope can't slip there, so raising the second stage pulls the carriage up.",
                     "model": {
                         "robot": "thrifty-elevator",

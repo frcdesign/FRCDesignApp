@@ -308,13 +308,6 @@
             ],
             "why": "The chain mount's plate spreads the load, and it only holds an energy chain, so its nuts are just snug",
             "state": "36ad8a45"
-        },
-        {
-            "check": "hard-stop",
-            "parts": ["Second Stage"],
-            "why": "The bolts through the braces stop it, and they're in Elevator",
-            "alone": true,
-            "state": "4f53cda1"
         }
     ]
 }

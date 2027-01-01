@@ -425,7 +425,7 @@ export function useArticleReviewsQuery(isEnabled: boolean) {
     });
 }
 
-/** Marks some of an article, or keeps a changed piece's mark. */
+/** Marks some of an article, or keeps a changed piece's mark. Whoever does says that it failed. */
 export function useMarkArticleMutation(topic: string) {
     const queryClient = useQueryClient();
     return useMutation({
@@ -434,12 +434,15 @@ export function useMarkArticleMutation(topic: string) {
                 `${toArticlePath(topic)}/${"piece" in body ? "seen" : "mark"}`,
                 { body }
             ),
-        onSuccess: (pieces) =>
+        onSuccess: async (pieces) => {
+            // One asked for before it was saved would put the old mark back
+            await queryClient.cancelQueries({ queryKey: reviewsQueryKey });
             queryClient.setQueryData<ArticleReviewsOut>(
                 reviewsQueryKey,
                 (old) => ({ reviews: { ...old?.reviews, [topic]: pieces } })
-            ),
-        onError: (error) => handleAppError(error, m.asterMarkFailed())
+            );
+        },
+        onError: (error) => console.error(error)
     });
 }
 
@@ -609,12 +612,12 @@ export function useCommentsQuery(designId: string, isEnabled: boolean) {
     });
 }
 
-/** Keeps comments that weren't read from being taken for none. */
+/** Keeps what wasn't read from being taken for nothing. */
 export function useUnread({
     data,
     isError,
     refetch
-}: ReturnType<typeof useCommentsQuery>): Unread | undefined {
+}: Pick<UseQueryResult, "data" | "isError" | "refetch">): Unread | undefined {
     const isRead = data !== undefined;
     return useMemo(
         () =>

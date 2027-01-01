@@ -20,7 +20,6 @@ import {
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import { useIsTouchscreen } from "../../../lib/layout";
-import { showErrorToast } from "../../../lib/notifications";
 import {
     FontWeight,
     IconSize,
@@ -38,6 +37,7 @@ import { tagName } from "../tag-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
 import { useCommentDraft } from "../use-comment-draft";
+import { CommentFailed } from "./comment-failed";
 import { CommentInput } from "./comment-input";
 import styles from "./comment-window.module.css";
 import { DrawingEditor } from "./drawing-editor";
@@ -88,6 +88,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     /** What's being drawn on, which only goes with the comment once that's done. */
     const [drawnOn, setDrawnOn] = useState<Screenshot>();
     const [isSaving, setIsSaving] = useState(false);
+    const [hasFailed, setHasFailed] = useState(false);
     const isTouchscreen = useIsTouchscreen();
     const picture = useMemo(
         () => screenshot && toPng(screenshot, shapes),
@@ -97,6 +98,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     const save = async () => {
         if (!text.trim() || isSaving) return;
         setIsSaving(true);
+        setHasFailed(false);
         try {
             await onSave({
                 text: text.trim(),
@@ -115,7 +117,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
             setType("auto");
         } catch (error) {
             console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
+            setHasFailed(true);
             setIsSaving(false);
         }
     };
@@ -216,6 +218,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                         onSubmit={() => void save()}
                         onQuit={close}
                     />
+                    {hasFailed && <CommentFailed />}
                     {picture && (
                         <Image
                             src={picture}

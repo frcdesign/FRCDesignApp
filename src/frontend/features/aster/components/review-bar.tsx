@@ -1,4 +1,4 @@
-import { Button, Group, Paper } from "@mantine/core";
+import { Button, Group, Paper, Stack } from "@mantine/core";
 import { ArrowDownIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useRef } from "react";
@@ -6,6 +6,8 @@ import {
     isToReview,
     WHOLE_ARTICLE
 } from "../../../../../skill/src/assembly/article-marks.ts";
+import { Callout } from "../../../components/callout";
+import { Status } from "../../../lib/status";
 import { m } from "../../../paraglide/messages";
 import { useArticleGroups } from "../use-article-groups";
 import { type Review, useReviews } from "../use-review";
@@ -19,7 +21,7 @@ interface ReviewBarProps {
 
 /** Marks the whole article, and goes through what's still to look at. */
 export function ReviewBar(props: ReviewBarProps): ReactNode {
-    const { topic, pieces } = props.review;
+    const { topic, pieces, failure } = props.review;
     const navigate = useNavigate();
     const reviews = useReviews();
     const topics = useArticleGroups().flatMap(({ articles }) =>
@@ -47,37 +49,40 @@ export function ReviewBar(props: ReviewBarProps): ReactNode {
     };
     return (
         <Paper withBorder shadow="sm" p="xs" className={styles.review}>
-            <Group gap="sm" justify="space-between" wrap="wrap">
-                <Group gap="sm">
-                    <MarkButton target={WHOLE_ARTICLE} />
-                    <ReviewCounts pieces={pieces} />
+            <Stack gap="xs">
+                <Group gap="sm" justify="space-between" wrap="wrap">
+                    <Group gap="sm">
+                        <MarkButton target={WHOLE_ARTICLE} />
+                        <ReviewCounts pieces={pieces} />
+                    </Group>
+                    {isLeft && (
+                        <Button
+                            size="compact-sm"
+                            variant="default"
+                            rightSection={<ArrowDownIcon />}
+                            onClick={goToNext}
+                        >
+                            {m.asterReviewNext()}
+                        </Button>
+                    )}
+                    {!isLeft && nextTopic && (
+                        <Button
+                            size="compact-sm"
+                            variant="default"
+                            rightSection={<ArrowRightIcon />}
+                            onClick={() =>
+                                void navigate({
+                                    to: "/aster/articles/$topic",
+                                    params: { topic: nextTopic }
+                                })
+                            }
+                        >
+                            {m.asterReviewNextArticle()}
+                        </Button>
+                    )}
                 </Group>
-                {isLeft && (
-                    <Button
-                        size="compact-sm"
-                        variant="default"
-                        rightSection={<ArrowDownIcon />}
-                        onClick={goToNext}
-                    >
-                        {m.asterReviewNext()}
-                    </Button>
-                )}
-                {!isLeft && nextTopic && (
-                    <Button
-                        size="compact-sm"
-                        variant="default"
-                        rightSection={<ArrowRightIcon />}
-                        onClick={() =>
-                            void navigate({
-                                to: "/aster/articles/$topic",
-                                params: { topic: nextTopic }
-                            })
-                        }
-                    >
-                        {m.asterReviewNextArticle()}
-                    </Button>
-                )}
-            </Group>
+                {failure && <Callout status={Status.ERROR} text={failure} />}
+            </Stack>
         </Paper>
     );
 }

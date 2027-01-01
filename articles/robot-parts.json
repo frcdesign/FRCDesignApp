@@ -1,5 +1,5 @@
 {
-    "version": 2,
+    "version": 3,
     "title": "The parts of a robot",
     "intro": "Most FRC robots are built from the same few things, whatever the game. Learn what they're called and what each one does, and you can look at any robot, or any other article here, and follow along.",
     "picture": {
@@ -18,7 +18,8 @@
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: a drivetrain and three mechanisms",
+                    "title": "A drivetrain and three mechanisms",
+                    "source": "Reefscape robot",
                     "text": "The intake picks coral up off the floor and hands it to the arm. The elevator lifts the arm, and the arm scores.",
                     "model": {
                         "robot": "reefscape",
@@ -62,12 +63,12 @@
             "title": "Drivetrain",
             "text": [
                 "The frame is a rectangle of aluminum tubes, and everything else bolts to it. A flat plate called the belly pan closes off the bottom. The belly pan holds the electronics and keeps the frame square.",
-                "Most teams now use swerve, with a swerve module in each corner. Each module can turn its own wheel to face any way, so the robot can drive in any direction while facing any other. Teams buy the modules and build the frame.",
-                "Bumpers go all the way around the outside. They're foam on a wooden board, covered in cloth that's red or blue for the team's alliance, with the team's number on it. They come off so that the cloth can be changed between matches."
+                "Most teams now use swerve, with a swerve module in each corner. Each module can turn its own wheel to face any way, so the robot can drive in any direction while facing any other. Teams buy the modules and build the frame."
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: frame and modules",
+                    "title": "Frame and swerve modules",
+                    "source": "Reefscape robot",
                     "text": "Four tubes, or rails, with a module in each corner and the belly pan underneath.",
                     "model": {
                         "robot": "reefscape",
@@ -111,8 +112,9 @@
                     ]
                 },
                 {
-                    "title": "Reefscape robot: bumpers",
-                    "text": "The boards bolt to the frame through brackets, and the foam takes the hits. The cloth isn't drawn.",
+                    "title": "Bumpers",
+                    "source": "Reefscape robot",
+                    "text": "Bumpers go all the way around the outside, and take the hits. Each one is foam on a wooden board, which bolts to the frame through brackets. Cloth goes over the foam, in red or blue for the team's alliance, with the team's number on it. They come off so that the cloth can be changed between matches. The cloth isn't drawn here.",
                     "model": {
                         "robot": "reefscape",
                         "file": "Bumpers.assembly.json",
@@ -167,7 +169,8 @@
                     "text": "An intake picks game pieces up, with spinning wheels or rollers that pull them in. Most fold out over the bumper when they're needed. [Intakes](/aster/articles/intake) has the kinds.",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: an intake that folds out",
+                            "title": "An intake that folds out",
+                            "source": "FRC 1778, 2025",
                             "text": "The rollers reach the floor in front of the bumper, then lift the coral into the robot.",
                             "model": {
                                 "robot": "chill-out-2025",
@@ -219,33 +222,49 @@
                     "text": "An arm turns around a pivot, and some also get longer. A small joint at the end is called a wrist. [Driving an arm](/aster/articles/arm-pivot) covers how to turn one.",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: an arm that turns and extends",
-                            "text": "Two stages slide out of the arm, and the wrist at the end carries the intake.",
+                            "title": "One arm with a claw on the end",
+                            "source": "Reefscape robot",
+                            "text": "A motor and a chain turn the arm around its pivot, and the claw on the end holds the coral.",
                             "model": {
-                                "robot": "2910-2025",
+                                "robot": "reefscape",
                                 "file": "Arm.assembly.json",
                                 "parts": [
-                                    "Outer Stage",
-                                    "Middle Stage",
-                                    "Inner Stage",
-                                    "Wrist"
+                                    "Tube",
+                                    "Front Plate",
+                                    "Back Plate",
+                                    "Arm Gearbox/Pivot Pipe",
+                                    "Claw",
+                                    "Arm Gearbox/Arm Motor",
+                                    "Arm Gearbox/Arm Chain"
                                 ]
                             },
                             "labels": [
                                 {
-                                    "name": "Outer tube",
-                                    "parts": ["Outer Stage"]
+                                    "name": "Arm",
+                                    "parts": [
+                                        "Tube",
+                                        "Front Plate",
+                                        "Back Plate"
+                                    ]
                                 },
                                 {
-                                    "name": "Stages",
-                                    "parts": ["Middle Stage", "Inner Stage"]
+                                    "name": "Pivot",
+                                    "parts": ["Arm Gearbox/Pivot Pipe"]
                                 },
                                 {
-                                    "name": "Wrist",
-                                    "parts": ["Wrist"]
+                                    "name": "Claw",
+                                    "parts": ["Claw"]
+                                },
+                                {
+                                    "name": "Motor",
+                                    "parts": ["Arm Gearbox/Arm Motor"]
+                                },
+                                {
+                                    "name": "Chain",
+                                    "parts": ["Arm Gearbox/Arm Chain"]
                                 }
                             ],
-                            "moves": "all"
+                            "moves": "Arm Gearbox/Pivot Pipe"
                         }
                     ]
                 },
@@ -254,7 +273,8 @@
                     "text": "A shooter throws a game piece with fast wheels, usually on a shaft called the flywheel. A curved plate or set of rollers called the hood sets the angle. What carries game pieces from the intake to the shooter is called an indexer.",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: a flywheel and a hood",
+                            "title": "A flywheel and a hood",
+                            "source": "FRC 1678, 2022",
                             "text": "Balls come up from below, and leave between the flywheel and the hood.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -296,7 +316,8 @@
                     "text": "A climber lifts the whole robot off the floor at the end of a match. The weight of the robot is on it, so a climber is slow and very strong.",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: two arms that climb",
+                            "title": "Two arms that climb",
+                            "source": "FRC 1678, 2022",
                             "text": "Each arm hooks a bar, and a motor winds in a rope to pull the robot up.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -318,7 +339,8 @@
             ],
             "examples": [
                 {
-                    "title": "Simple coral robot: one motor, eight wheels",
+                    "title": "One motor, eight wheels",
+                    "source": "Simple coral robot",
                     "text": "Start at the motor and follow the turning along. Small gears turn big ones, belts carry that to each shaft, and the wheels push the coral out.",
                     "model": {
                         "robot": "coral-robot",
@@ -411,7 +433,8 @@
             ],
             "examples": [
                 {
-                    "title": "Simple coral robot: tubes and gussets",
+                    "title": "Tubes and gussets",
+                    "source": "Simple coral robot",
                     "text": "The bottom of an elevator. Gussets on both sides of each corner keep the uprights straight, held by rivets and a screw.",
                     "model": {
                         "robot": "coral-robot",
@@ -475,7 +498,8 @@
                     "around": []
                 },
                 {
-                    "title": "FRC 2910, 2025: a gearbox between plates",
+                    "title": "A gearbox between plates",
+                    "source": "FRC 2910, 2025",
                     "text": "Two plates hold every shaft at both ends, so the gears stay lined up. A third holds the motors.",
                     "model": {
                         "robot": "2910-2025",
@@ -538,7 +562,8 @@
             ],
             "examples": [
                 {
-                    "title": "Reefscape robot: on the belly pan",
+                    "title": "Electronics on the belly pan",
+                    "source": "Reefscape robot",
                     "text": "Only the signal light is somewhere else. That's up on the elevator, where everyone can see whether the robot is on.",
                     "model": {
                         "robot": "reefscape",

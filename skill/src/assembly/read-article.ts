@@ -150,6 +150,7 @@ function wordsOf(section: ArticleSection): string {
         ]),
         ...examplesOf(section).flatMap((example) => [
             example.title,
+            example.source ?? "",
             example.text
         ])
     ].join(" ");
@@ -196,8 +197,8 @@ function readSection(topic: string, section: ArticleSection, app: string) {
 }
 
 function readExample(example: ArticleExample, app: string) {
-    const { title, text, verdict, links } = example;
-    return { title, text, verdict, ...shownBy(example, app), links };
+    const { title, source, text, verdict, links } = example;
+    return { title, source, text, verdict, ...shownBy(example, app), links };
 }
 
 /** What's known of an example's robot, when it's a team's. */

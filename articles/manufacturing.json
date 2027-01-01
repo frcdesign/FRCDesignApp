@@ -1,5 +1,5 @@
 {
-    "version": 7,
+    "version": 8,
     "title": "Designing parts you can make",
     "intro": "A part isn't finished when the CAD looks right. Someone has to make the part, often late and in a hurry, so the best design is one your team can make well with the tools you have.",
     "picture": {
@@ -23,7 +23,8 @@
                     "costs": "Costs money and shipping, and comes only in their sizes",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: bought swerve modules",
+                            "title": "Bought swerve modules",
+                            "source": "FRC 1678, 2023",
                             "text": "All four are bought complete, and bolt onto the frame.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -57,7 +58,8 @@
                     "costs": "Needs somebody who can run it, and a queue forms when everyone needs it",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: a gearbox's plates",
+                            "title": "Gearbox plates",
+                            "source": "FRC 1678, 2023",
                             "text": "Flat, with holes that all have to line up. Standoffs hold the plates apart.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -94,7 +96,8 @@
                     "costs": "Takes the most skill and time of any of these",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: what a router can't do",
+                            "title": "What a router can't do",
+                            "source": "FRC 2910, 2025",
                             "text": "The arm's tubes, bearing blocks, axle and plugs were the hardest parts to machine. A router would be fine for nearly everything else.",
                             "model": {
                                 "robot": "2910-2025",
@@ -130,7 +133,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: a tower made of plates",
+                    "title": "A tower made of plates",
+                    "source": "FRC 2910, 2025",
                     "text": "The arm's pivot stands on flat plates and tubes. The two gearboxes do different jobs, but use the same plates.",
                     "model": {
                         "robot": "2910-2025",
@@ -238,7 +242,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: many setups, but plain ones",
+                    "title": "Many setups, but plain ones",
+                    "source": "FRC 2910, 2025",
                     "text": "The arm's rear bearing blocks were the hardest parts on the robot, because of how many setups they took. Any 3-axis mill and a plain vise can still make them.",
                     "model": {
                         "robot": "2910-2025",
@@ -267,7 +272,8 @@
                     }
                 },
                 {
-                    "title": "FRC 1778, 2025: shafts from the lathe",
+                    "title": "Shafts from the lathe",
+                    "source": "FRC 1778, 2025",
                     "text": "They turned down hex shafts to take smaller bearings. That made the gearbox smaller, and the shoulders hold the shafts in place, but took a week.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -304,7 +310,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2023: one gusset, four places",
+                    "title": "One gusset, four places",
+                    "source": "FRC 1678, 2023",
                     "text": "The tube across the drivetrain is held at each end by a plate above and one below. All four are the same part.",
                     "model": {
                         "robot": "citrus-2023",
@@ -319,7 +326,8 @@
                     "around": ["Cross Tube", "Left Rail", "Right Rail"]
                 },
                 {
-                    "title": "FRC 2910, 2025: the same foot on both sides",
+                    "title": "The same foot on both sides",
+                    "source": "FRC 2910, 2025",
                     "text": "Four identical plates hold the feet of the tower's rear tubes, two on each side.",
                     "model": {
                         "robot": "2910-2025",
@@ -344,7 +352,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: rounding by hand",
+                    "title": "Edges rounded by hand",
+                    "source": "FRC 2910, 2025",
                     "text": "Game pieces caught on an edge of the first intake's plates, so they rounded it with a file. Later plates were rounded on the machine, and both worked just as well.",
                     "links": [
                         {

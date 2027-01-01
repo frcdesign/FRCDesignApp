@@ -50,11 +50,12 @@ import {
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import { robotOf } from "../article-groups";
+import { articleName, robotOf } from "../article-groups";
 import { robotTeamLine, seasonLine } from "../record-values";
 import { useArticlesQuery } from "../queries";
 import { useCommenting } from "../use-commenting";
-import { ReviewProvider, useReview } from "../use-review";
+import { ReviewProvider, useReview, useUnreadReviews } from "../use-review";
+import { UnreadNotice } from "../../assemblies/components/comment-failed";
 import { ArticleCommenting } from "./article-comments";
 import { CommentButton, CommentsButton } from "./comment-buttons";
 import { ArticleMenu } from "./article-menu";
@@ -84,6 +85,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
     const { title, intro, sections, links } = article;
     const commenting = useCommenting(topic);
     const review = useReview(topic, article.version);
+    const unreadReviews = useUnreadReviews();
     const robot = robotOf(topic);
     const articleRef = useRef<HTMLDivElement>(null);
     // The comments take its place
@@ -108,6 +110,9 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
             className={styles.words}
         >
             {review && <ReviewBar review={review} />}
+            {unreadReviews && (
+                <UnreadNotice {...unreadReviews} text={m.asterMarksFailed()} />
+            )}
             <Stack gap="sm" id={INTRO_ID} component="section">
                 <Group justify="space-between" wrap="wrap">
                     <Group gap="xs">
@@ -322,7 +327,7 @@ function Ways(props: WaysProps): ReactNode {
     return ways.map(({ title, text, goodFor, costs, examples }) => (
         <Stack key={title} gap="sm">
             <Title order={4}>
-                <ArticleWords>{title}</ArticleWords>
+                <ArticleWords isInline>{title}</ArticleWords>
             </Title>
             {text && <ArticleWords>{text}</ArticleWords>}
             {goodFor && (
@@ -445,6 +450,7 @@ interface ExampleProps {
 export function Example(props: ExampleProps): ReactNode {
     const {
         title,
+        source,
         text,
         verdict,
         model: shown,
@@ -515,13 +521,18 @@ export function Example(props: ExampleProps): ReactNode {
                 </Card.Section>
             )}
             <Stack gap="xs" mt={(shown || drawing) && "md"}>
-                <Group gap="xs" wrap="nowrap">
-                    <Title order={4}>{title}</Title>
-                    {onComment && (
-                        <CommentButton onComment={() => onComment(title)} />
-                    )}
-                    {section && <MarkButton target={pieceId(section, title)} />}
-                </Group>
+                <Stack gap={0}>
+                    <Group gap="xs" wrap="nowrap">
+                        <Title order={5}>{title}</Title>
+                        {onComment && (
+                            <CommentButton onComment={() => onComment(title)} />
+                        )}
+                        {section && (
+                            <MarkButton target={pieceId(section, title)} />
+                        )}
+                    </Group>
+                    {source && <Text c={StatusColor.DIMMED}>{source}</Text>}
+                </Stack>
                 <PointingProvider value={pointing}>
                     <ArticleWords>{text}</ArticleWords>
                 </PointingProvider>
@@ -601,21 +612,28 @@ function Links(props: LinksProps): ReactNode {
 interface ArticleSummaryProps {
     topic: string;
     article: Pick<Article, "title" | "intro">;
+    /** Beside its title. */
+    children?: ReactNode;
 }
 
 /** What an article is about, for a list of them. */
 export function ArticleSummary(props: ArticleSummaryProps): ReactNode {
-    const { title, intro } = props.article;
-    const robot = robotOf(props.topic);
+    const { topic, article } = props;
+    const robot = robotOf(topic);
     return (
         <Stack gap="xs">
-            <Text fw={FontWeight.SEMI_BOLD}>{robot?.name ?? title}</Text>
+            <Group gap="xs" wrap="nowrap">
+                <Text fw={FontWeight.SEMI_BOLD}>
+                    {articleName(topic, article)}
+                </Text>
+                {props.children}
+            </Group>
             {robot && (
                 <Stack gap={0}>
                     <RobotLines record={robot.record} />
                 </Stack>
             )}
-            <Text c={StatusColor.DIMMED}>{intro}</Text>
+            <Text c={StatusColor.DIMMED}>{article.intro}</Text>
         </Stack>
     );
 }
