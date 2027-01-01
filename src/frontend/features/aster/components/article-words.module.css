@@ -3,3 +3,9 @@
     text-underline-offset: 0.2em;
     cursor: help;
 }
+
+.labeled {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}

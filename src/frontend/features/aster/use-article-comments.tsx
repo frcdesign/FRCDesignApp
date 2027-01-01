@@ -6,6 +6,7 @@ import {
 } from "@backend/features/auth/access-level";
 import { ARTICLES_ID } from "@backend/features/aster/contract";
 import { DEFAULT_LIBRARY } from "@backend/features/library/library-id";
+import { FRONT_PAGE } from "../../../../skill/src/assembly/articles.ts";
 import { AppModalBody } from "../../components/app-modal";
 import { AppTitle } from "../../components/app-title";
 import { openAppModal } from "../../components/open-app-modal";
@@ -45,7 +46,10 @@ export function useArticleComments(
     const commentedId = commentedIdOf(topic);
     const canComment = commentedId !== ARTICLES_ID || isAdmin;
     const { data } = useCommentsQuery(commentedId, canComment);
-    const { data: changed } = useArticleChangesQuery(topic, canComment);
+    const { data: changed } = useArticleChangesQuery(
+        topic,
+        canComment && topic !== FRONT_PAGE
+    );
     const { mutateAsync } = useSendCommentMutation(commentedId);
     const comments = data?.comments ?? NONE;
     const changes = changed?.changes ?? NONE;

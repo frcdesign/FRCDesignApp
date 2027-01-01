@@ -25,7 +25,13 @@ const example = z
                 pose: line.optional()
             })
             .optional(),
-        labels: some(z.strictObject({ name: line, parts: some(line) }))
+        labels: some(
+            z.strictObject({
+                name: line,
+                names: some(line).optional(),
+                parts: some(line)
+            })
+        )
             .max(6)
             .optional(),
         around: z.array(line).max(100).optional(),
@@ -55,8 +61,9 @@ const section = z.strictObject({
     ways: some(
         z.strictObject({
             title: line,
-            goodFor: words,
-            costs: words,
+            text: words.optional(),
+            goodFor: words.optional(),
+            costs: words.optional(),
             examples: some(example).optional()
         })
     ).optional(),
