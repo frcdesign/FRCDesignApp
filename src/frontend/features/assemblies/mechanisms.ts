@@ -1,4 +1,5 @@
 import {
+    type Lift,
     Mechanism,
     type Mover,
     type Position
@@ -9,6 +10,7 @@ import type {
     SceneMotion
 } from "../../../../skill/src/assembly/scene.ts";
 import type { Moved, Playing } from "./assembly-stage";
+import { liftsIn } from "./lifts";
 
 const PLAY_SECONDS = 2.5;
 /** The fastest anything turns, in degrees a second, or its spokes seem to flash. */
@@ -22,6 +24,8 @@ export interface Movement {
     driver: Mover;
     /** How far it goes from where the first pose has everything. */
     travel: number;
+    /** A continuous elevator's stages, which all go along. `driver` is the innermost. */
+    lift?: Lift;
 }
 
 /** Something on a robot that moves by itself. */
@@ -42,12 +46,17 @@ export function mechanismsOf(scene: AssemblyScene): MovingMechanism[] {
             place ? mechanism.driversOf(place).map(({ mover }) => mover) : []
         )
     );
-    const found = motion.movers.flatMap((driver, i) => {
+    const lifts = liftsIn(scene);
+    const found = motion.movers.flatMap((driver, i): Movement[] => {
         if (!drawn.has(i)) return [];
-        const [from, to] = extentOf(motion, mechanism, i, mechanism.start);
-        if (from === to) return [];
         const { id } = driver;
-        return [{ id, name: labelOf(id), driver, travel: to - from }];
+        const lift = liftOf(lifts, id);
+        if (lift && lift[0].id !== id) return [];
+        const [from, to] = lift
+            ? mechanism.heightsIn(lift, mechanism.start)
+            : extentOf(motion, mechanism, i, mechanism.start);
+        if (from === to) return [];
+        return [{ id, name: labelOf(id), driver, travel: to - from, lift }];
     });
     // One that isn't in an assembly inside this moves an assembly of this one's own
     const groups = Map.groupBy(found, ({ id }) =>
@@ -60,6 +69,11 @@ export function mechanismsOf(scene: AssemblyScene): MovingMechanism[] {
     }));
 }
 
+/** The lift that a driver is a stage of. */
+export function liftOf(lifts: readonly Lift[], id: string): Lift | undefined {
+    return lifts.find((lift) => lift.some((stage) => stage.id === id));
+}
+
 /** The parts of a mechanism, and those of them that one of its movements moves. */
 export function partsMovedBy(
     { parts, motion }: AssemblyScene,
@@ -68,6 +82,8 @@ export function partsMovedBy(
 ): { all: string[]; moving: Set<string> } {
     const mechanism = new Mechanism(motion!);
     const { movers } = motion!;
+    const { lift = [movement] } = movement;
+    const drivers = new Set(lift.map(({ id }) => id));
     const own = parts.filter(
         (part) => id === undefined || part.id.startsWith(`${id}/`)
     );
@@ -76,7 +92,7 @@ export function partsMovedBy(
             place &&
             mechanism
                 .driversOf(place)
-                .some(({ mover }) => movers[mover].id === movement.id)
+                .some(({ mover }) => drivers.has(movers[mover].id))
     );
     return {
         all: own.map((part) => part.id),
@@ -98,19 +114,36 @@ export function extentOf(
     return [Math.min(...amounts), Math.max(...amounts)];
 }
 
+/** A driver at each end of how far it goes, along with the rest of its lift, and everything else staying where it is. */
+export function endsOf(
+    scene: AssemblyScene,
+    driver: string,
+    amounts: Moved
+): [Moved, Moved] {
+    const motion = scene.motion!;
+    const mechanism = new Mechanism(motion);
+    const { position } = mechanism.moveTo(amounts);
+    const lift = liftOf(liftsIn(scene), driver) ?? [{ id: driver }];
+    const ends = lift.map(({ id }) => {
+        const mover = motion.movers.findIndex((each) => each.id === id);
+        return { id, extent: extentOf(motion, mechanism, mover, position) };
+    });
+    const at = (end: 0 | 1) => ({
+        ...amounts,
+        ...Object.fromEntries(ends.map(({ id, extent }) => [id, extent[end]]))
+    });
+    return [at(0), at(1)];
+}
+
 /** A movement from one end to the other, with everything else staying where it is. */
 export function playMovement(
-    motion: SceneMotion,
-    movement: Pick<Movement, "id">,
+    scene: AssemblyScene & { motion: SceneMotion },
+    { id }: Pick<Movement, "id">,
     amounts: Moved
 ): Playing {
-    const mechanism = new Mechanism(motion);
-    const mover = motion.movers.findIndex(({ id }) => id === movement.id);
-    const { position } = mechanism.moveTo(amounts);
-    const stops = extentOf(motion, mechanism, mover, position).map(
-        (amount) => ({ ...amounts, [movement.id]: amount })
-    );
-    return { stops, seconds: secondsFor(motion, mechanism, stops) };
+    const { motion } = scene;
+    const stops = endsOf(scene, id, amounts);
+    return { stops, seconds: secondsFor(motion, new Mechanism(motion), stops) };
 }
 
 /** How long to take from one stop to the last. */

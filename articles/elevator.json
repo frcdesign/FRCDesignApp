@@ -44,9 +44,9 @@
                 },
                 {
                     "title": "Continuous",
-                    "text": "One line goes through every stage, and the carriage usually rises first.",
+                    "text": "One line goes through every stage, and they rise from the inside out. Friction can make an outer stage go up early, so magnets usually hold it down until its turn.",
                     "goodFor": "A lower center of gravity until the elevator is all the way up. Easier to fit, and to pass a game piece through",
-                    "costs": "A longer line around more pulleys, and friction can make a stage go up early",
+                    "costs": "A longer line around more pulleys, and usually magnets to keep the stages in order",
                     "examples": [
                         {
                             "title": "FRC 1678, 2023: continuous, rope",

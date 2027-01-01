@@ -1,6 +1,7 @@
 import { ActionIcon, Paper, Slider, Tooltip } from "@mantine/core";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
+import type { Lift } from "../../../../../skill/src/assembly/motion.ts";
 import { IconSize, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import type { Moved } from "../assembly-stage";
@@ -15,6 +16,8 @@ export interface PlayBarHandle {
 interface PlayBarProps {
     /** None where it only turns, with nowhere to slide to. */
     stops?: readonly Moved[];
+    /** What takes turns between two stops. */
+    lifts?: readonly Lift[];
     /** Where it is as this is first shown: the first stop, without. */
     at?: Moved;
     isPlaying: boolean;
@@ -27,18 +30,18 @@ interface PlayBarProps {
 
 /** Plays what's shown, stops it, and slides through it. */
 export function PlayBar(props: PlayBarProps): ReactNode {
-    const { stops, at, isPlaying, onPlay, onSlide, onSlid, ref } = props;
+    const { stops, lifts, at, isPlaying, onPlay, onSlide, onSlid, ref } = props;
     const [part, setPart] = useState(() =>
-        stops && at ? partOf(stops, at) : 0
+        stops && at ? partOf(stops, at, lifts) : 0
     );
     useImperativeHandle(
         ref,
         () => ({
             follow: (moved) => {
-                if (stops) setPart(partOf(stops, moved));
+                if (stops) setPart(partOf(stops, moved, lifts));
             }
         }),
-        [stops]
+        [stops, lifts]
     );
     const Icon = isPlaying ? PauseIcon : PlayIcon;
     return (
@@ -71,9 +74,11 @@ export function PlayBar(props: PlayBarProps): ReactNode {
                     value={part}
                     onChange={(value) => {
                         setPart(value);
-                        onSlide(amountsAt(stops, value));
+                        onSlide(amountsAt(stops, value, lifts));
                     }}
-                    onChangeEnd={(value) => onSlid(amountsAt(stops, value))}
+                    onChangeEnd={(value) =>
+                        onSlid(amountsAt(stops, value, lifts))
+                    }
                 />
             )}
         </Paper>
