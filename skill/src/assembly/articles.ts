@@ -11,7 +11,8 @@ export type ArticleId =
     | "2910-2025"
     | "chill-out-2025"
     | "citrus-2022"
-    | "citrus-2023";
+    | "citrus-2023"
+    | "hawaiian-kids-2026";
 
 /** Models drawn for an article, in `articles/models/`. They're no robots, so no list has them. */
 export const LESSON_IDS: readonly string[] = [

@@ -1,0 +1,459 @@
+{
+  "format": 1,
+  "name": "Climber Hooks",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Inner Tube": {
+      "step": "step/1x1 Simple Example Tube.step",
+      "color": "#e5eaed",
+      "at": [
+        -0.3125,
+        -12.25,
+        -6.0
+      ]
+    },
+    "Hook Extension": {
+      "step": "step/Double Hooks V3 Side Extension.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.3125,
+        -12.25,
+        -6.0
+      ]
+    },
+    "Hook Spacer": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "screw": "NO_10",
+        "material": "ALUMINUM",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        -0.687747,
+        0.5,
+        11.499864
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.425187859,
+        0.0,
+        -0.905105123
+      ]
+    },
+    "Hook Standoff": {
+      "step": "step/Aluminum Spacer 1 inch long tap 8-32.step",
+      "color": "#e5eaed",
+      "at": [
+        -1.0,
+        -0.625,
+        15.354492
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.988873349,
+        0.0,
+        -0.148759871
+      ]
+    },
+    "Hook Spacer 2": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "ANDYMARK",
+        "screw": "NO_10",
+        "material": "ALUMINUM",
+        "outside": "IN_0_375",
+        "length": "IN_1"
+      },
+      "at": [
+        0.687243,
+        0.5,
+        11.499885
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.351411953,
+        0.0,
+        -0.936220935
+      ]
+    },
+    "Hook Standoff 2": {
+      "step": "step/Aluminum Spacer 1 inch long tap 8-32.step",
+      "color": "#e5eaed",
+      "at": [
+        1.0,
+        -0.625,
+        15.354492
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.988873349,
+        0.0,
+        -0.148759871
+      ]
+    },
+    "Hook Standoff 3": {
+      "step": "step/Aluminum Spacer 1 inch long tap 8-32.step",
+      "color": "#e5eaed",
+      "at": [
+        2.624969,
+        0.5,
+        15.031047
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.987704881,
+        0.0,
+        -0.156329998
+      ]
+    },
+    "Hook Standoff 4": {
+      "step": "step/Aluminum Spacer 1 inch long tap 8-32.step",
+      "color": "#e5eaed",
+      "at": [
+        -2.176777,
+        0.5,
+        11.573223
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.989140016,
+        0.0,
+        -0.146976286
+      ]
+    },
+    "Hook Plate": {
+      "step": "step/Double Hooks V3.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.5,
+        -0.5,
+        12.875
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Hook Standoff 5": {
+      "step": "step/Aluminum Spacer 1 inch long tap 8-32.step",
+      "color": "#e5eaed",
+      "at": [
+        2.676777,
+        0.5,
+        11.573223
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.987704881,
+        0.0,
+        -0.156329998
+      ]
+    },
+    "Hook Standoff 6": {
+      "step": "step/Aluminum Spacer 1 inch long tap 8-32.step",
+      "color": "#e5eaed",
+      "at": [
+        -2.128744,
+        0.5,
+        15.089565
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.998167253,
+        0.0,
+        -0.060515571
+      ]
+    },
+    "Hook Standoff 7": {
+      "step": "step/Aluminum Spacer 1 inch long tap 8-32.step",
+      "color": "#e5eaed",
+      "at": [
+        0.0,
+        0.5,
+        15.487196
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        0.988873349,
+        0.0,
+        -0.148759871
+      ]
+    },
+    "Hook Plate 2": {
+      "step": "step/Double Hooks V3.step",
+      "color": "#e6e6e6",
+      "at": [
+        -0.5,
+        0.625,
+        12.875
+      ],
+      "zAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Clamp Slider Standoff": {
+      "shape": "box",
+      "size": [
+        0.875,
+        0.3125,
+        0.3125
+      ],
+      "at": [
+        0.0,
+        0.0,
+        0.09375
+      ]
+    },
+    "Clamp Slider Screw": {
+      "step": "step/FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C.step",
+      "color": "#c6c1bc",
+      "buy": {
+        "name": "FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C",
+        "vendor": "Any"
+      },
+      "at": [
+        -0.62,
+        0.0,
+        0.25
+      ],
+      "zAxis": [
+        0.0,
+        -0.685596622,
+        0.727981643
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Clamp Slider Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        0.4375,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.991326553,
+        0.131421705
+      ]
+    },
+    "Clamp Slider Nut 2": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_10_32",
+        "type": "THIN_NYLOCK"
+      },
+      "at": [
+        -0.4375,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.555302378,
+        0.831648525
+      ]
+    },
+    "Clamp Slider Block": {
+      "step": "step/am-4630 1x1 Clamp Slider Block.step",
+      "color": "#808080",
+      "buy": {
+        "name": "1x1 Clamp Slider Block",
+        "vendor": "AndyMark",
+        "partNumber": "am-4630"
+      },
+      "at": [
+        0.67,
+        0.0,
+        0.625
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "Clamp Slider Screw 2": {
+      "step": "step/FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C.step",
+      "color": "#c6c1bc",
+      "buy": {
+        "name": "FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C",
+        "vendor": "Any"
+      },
+      "at": [
+        0.62,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        0.0,
+        0.502976614,
+        0.864300021
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Clamp Slider Screw 3": {
+      "step": "step/FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C.step",
+      "color": "#c6c1bc",
+      "buy": {
+        "name": "FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C",
+        "vendor": "Any"
+      },
+      "at": [
+        0.62,
+        0.0,
+        0.25
+      ],
+      "zAxis": [
+        0.0,
+        -0.702184002,
+        -0.711995524
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Clamp Slider Screw 4": {
+      "step": "step/FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C.step",
+      "color": "#c6c1bc",
+      "buy": {
+        "name": "FHCS 10-32x0.50_SCHCSCREW 0.19-32x0.75x0.75-HX-C",
+        "vendor": "Any"
+      },
+      "at": [
+        -0.62,
+        0.0,
+        1.0
+      ],
+      "zAxis": [
+        0.0,
+        -0.888103067,
+        -0.459644364
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Clamp Slider Block 2": {
+      "step": "step/am-4630 1x1 Clamp Slider Block.step",
+      "color": "#808080",
+      "buy": {
+        "name": "1x1 Clamp Slider Block",
+        "vendor": "AndyMark",
+        "partNumber": "am-4630"
+      },
+      "at": [
+        -0.67,
+        0.0,
+        0.625
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "folders": {
+    "Clamp Slider": [
+      "Clamp Slider Standoff",
+      "Clamp Slider Screw",
+      "Clamp Slider Nut",
+      "Clamp Slider Nut 2",
+      "Clamp Slider Block",
+      "Clamp Slider Screw 2",
+      "Clamp Slider Screw 3",
+      "Clamp Slider Screw 4",
+      "Clamp Slider Block 2"
+    ]
+  }
+}

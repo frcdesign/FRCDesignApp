@@ -1,0 +1,258 @@
+{
+    "version": 1,
+    "title": "Turrets",
+    "intro": "A turret turns the shooter without turning the robot, so the robot can shoot while driving any way. The turret needs a bearing wide enough for game pieces to pass through, a motor with little play, and wires that can follow.",
+    "sections": [
+        {
+            "id": "bearing",
+            "title": "What the turret turns on",
+            "text": [
+                "Balls go up through the middle of most turrets, so the bearing has to be wide and hollow. The bearing also takes every hit, as the whole shooter stands on it."
+            ],
+            "ways": [
+                {
+                    "title": "One large bearing",
+                    "text": "An X-contact bearing holds up, down and sideways by itself. Its balls touch each ring in two places, so one thin bearing does the work of two.",
+                    "goodFor": "Stiff, strong and thin, with one part to fit",
+                    "costs": "Expensive, and both rings need clamping all the way around",
+                    "examples": [
+                        {
+                            "title": "FRC 359, 2026: clamped between rings",
+                            "text": "One pair of plates holds the outer ring to the robot. Another holds the inner ring to the turret.",
+                            "model": {
+                                "robot": "hawaiian-kids-2026",
+                                "file": "Turret.assembly.json",
+                                "parts": [
+                                    "Base/Turret Bearing",
+                                    "Base/Outer Race Clamp",
+                                    "Shooter/Upper Inner Race Clamp",
+                                    "Shooter/Lower Inner Race Clamp"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Bearing",
+                                    "parts": ["Base/Turret Bearing"]
+                                },
+                                {
+                                    "name": "Outer clamp",
+                                    "parts": ["Base/Outer Race Clamp"]
+                                },
+                                {
+                                    "name": "Inner clamps",
+                                    "names": ["inner ring"],
+                                    "parts": [
+                                        "Shooter/Upper Inner Race Clamp",
+                                        "Shooter/Lower Inner Race Clamp"
+                                    ]
+                                }
+                            ],
+                            "around": ["Base/Turret Plate"]
+                        }
+                    ]
+                },
+                {
+                    "title": "A ring of small bearings",
+                    "text": "Small bearings stand around a round plate. Some roll on its edge, and others above and below it. [FRC 341 built theirs this way in 2026](https://www.chiefdelphi.com/t/521088).",
+                    "goodFor": "Any size, from common bearings that are cheap to replace",
+                    "costs": "Many parts, and every bearing has to line up before the turret turns smoothly"
+                },
+                {
+                    "title": "A plastic ring",
+                    "text": "The turret slides on rings of Delrin or HDPE, with no bearing at all.",
+                    "goodFor": "Cheap, light and simple to cut",
+                    "costs": "More friction, and looser as the plastic wears. Takes hits worse than a bearing"
+                }
+            ]
+        },
+        {
+            "id": "drive",
+            "title": "Driving the turret",
+            "text": [
+                "A large gear goes around the bearing, and a small gear on a gearbox beside the turret drives the large one. Cut the large gear from a plate so that balls fit through the middle.",
+                "Play between the gears becomes aim you can't control, so use few stages and keep the gears close. Shim gears that are loose on their hex shafts."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 359, 2026: one Kraken X44",
+                    "text": "The gearbox hangs under the turret plate, and turns the turret at 48.8:1.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Turret.assembly.json",
+                        "parts": [
+                            "Shooter/80t Turret Gear",
+                            "Base/Turret Pinion",
+                            "Base/32t Turret Gear",
+                            "Base/32t Turret Gear 2",
+                            "Base/Turret Gearbox 14t Gear",
+                            "Base/12t Motor Gear",
+                            "Base/Turret Motor"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Large gear",
+                            "parts": ["Shooter/80t Turret Gear"]
+                        },
+                        {
+                            "name": "Small gear",
+                            "parts": ["Base/Turret Pinion"]
+                        },
+                        {
+                            "name": "Gearbox",
+                            "parts": [
+                                "Base/32t Turret Gear",
+                                "Base/32t Turret Gear 2",
+                                "Base/Turret Gearbox 14t Gear",
+                                "Base/12t Motor Gear",
+                                "Base/Turret Motor"
+                            ]
+                        }
+                    ],
+                    "around": [
+                        "Base/Turret Gearbox Plate",
+                        "Base/Turret Bearing"
+                    ],
+                    "moves": "Shooter"
+                }
+            ]
+        },
+        {
+            "id": "position",
+            "title": "Knowing where the turret points",
+            "text": [
+                "A turret turns many times more slowly than the motor, so the motor's own encoder reads fine steps. What the encoder can't tell is where the turret was when the robot turned on."
+            ],
+            "ways": [
+                {
+                    "title": "Set by hand before each match",
+                    "text": "Someone turns the turret to a mark and presses a button. The motor counts from there. FRC 359 did this all season in 2026, by eye.",
+                    "goodFor": "No sensor to fit, wire or break",
+                    "costs": "Someone has to remember, and a restart during a match loses the place"
+                },
+                {
+                    "title": "Two encoders on different gears",
+                    "text": "Two small gears with different numbers of teeth follow the large gear, each with an encoder. The two readings together happen in only one place. [FRC 341 did this in 2026](https://www.chiefdelphi.com/t/521088).",
+                    "goodFor": "Knows the angle as soon as the robot turns on, even past a full turn",
+                    "costs": "Two more gears and sensors to fit beside the turret"
+                }
+            ]
+        },
+        {
+            "id": "wires",
+            "title": "Wires that turn with the turret",
+            "text": [
+                "The shooter's motors turn with the turret, so their wires have to wrap and unwrap. Stop the turret in software before the wires pull tight, and turn back the long way around when a target is past the end."
+            ],
+            "ways": [
+                {
+                    "title": "A fabric hose",
+                    "text": "All the wires go in one hose, and stretchy tubing pulls the slack in. Printed guides help the hose wrap around the shooter.",
+                    "goodFor": "Light and small. FRC 359 saved more than a pound over an energy chain that bends both ways",
+                    "costs": "Nothing guides the hose but the guides you make, so expect a few tries",
+                    "examples": [
+                        {
+                            "title": "FRC 359, 2026: where the hose holds on",
+                            "text": "The tray turns with the shooter, and the printed corners keep the hose from catching.",
+                            "model": {
+                                "robot": "hawaiian-kids-2026",
+                                "file": "Turret.assembly.json",
+                                "parts": [
+                                    "Shooter/Wire Tray",
+                                    "Shooter/Front Left Wire Guide Corner",
+                                    "Shooter/Front Right Wire Guide Corner",
+                                    "Shooter/Back Left Wire Guide Corner",
+                                    "Shooter/Back Right Wire Guide Corner",
+                                    "Shooter/Wire Hose Connector"
+                                ]
+                            },
+                            "labels": [
+                                {
+                                    "name": "Tray",
+                                    "parts": ["Shooter/Wire Tray"]
+                                },
+                                {
+                                    "name": "Corners",
+                                    "parts": [
+                                        "Shooter/Front Left Wire Guide Corner",
+                                        "Shooter/Front Right Wire Guide Corner",
+                                        "Shooter/Back Left Wire Guide Corner",
+                                        "Shooter/Back Right Wire Guide Corner"
+                                    ]
+                                },
+                                {
+                                    "name": "Hose connector",
+                                    "parts": ["Shooter/Wire Hose Connector"]
+                                }
+                            ],
+                            "around": [
+                                "Shooter/Turntable Plate",
+                                "Shooter/80t Turret Gear"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "An energy chain",
+                    "text": "A chain that bends both ways wraps around the turret, with the wires inside.",
+                    "goodFor": "Always folds the same way, and protects the wires",
+                    "costs": "Heavy, and takes up a wide ring around the turret"
+                }
+            ]
+        },
+        {
+            "id": "size",
+            "title": "Keep the circle small",
+            "text": [
+                "A turret sweeps a circle as wide as the shooter's farthest corner. Everything else on the robot has to stay out of that circle, so a smaller shooter leaves more room for game pieces.",
+                "Put the flywheel's motors inside the shooter's width, and use more small motors rather than a few large ones."
+            ],
+            "examples": [
+                {
+                    "title": "FRC 359, 2026: four small motors",
+                    "text": "The motors sit end to end under the flywheel, inside the side plates.",
+                    "model": {
+                        "robot": "hawaiian-kids-2026",
+                        "file": "Shooter.assembly.json",
+                        "parts": [
+                            "Right Upper Shooter Motor",
+                            "Right Lower Shooter Motor",
+                            "Left Upper Shooter Motor",
+                            "Hood Motor",
+                            "Left Shooter Plate",
+                            "Right Shooter Plate"
+                        ]
+                    },
+                    "labels": [
+                        {
+                            "name": "Motors",
+                            "parts": [
+                                "Right Upper Shooter Motor",
+                                "Right Lower Shooter Motor",
+                                "Left Upper Shooter Motor",
+                                "Hood Motor"
+                            ]
+                        },
+                        {
+                            "name": "Side plates",
+                            "parts": [
+                                "Left Shooter Plate",
+                                "Right Shooter Plate"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "title": "FRC 359's 2026 robots, by the team",
+            "url": "https://www.chiefdelphi.com/t/521575"
+        },
+        {
+            "title": "FRC 341's 2026 robot, by the team",
+            "url": "https://www.chiefdelphi.com/t/521088"
+        }
+    ]
+}

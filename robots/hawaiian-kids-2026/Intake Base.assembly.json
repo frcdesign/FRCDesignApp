@@ -1,0 +1,2469 @@
+{
+  "format": 1,
+  "name": "Intake Base",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Right Inner Side Plate": {
+      "step": "step/Right Inner Intake Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Right Outer Side Plate": {
+      "step": "step/Right Outer Intake Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Extension Cross Shaft": {
+      "step": "step/1-2- Rounded Hex (27.5- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            -13.75,
+            -7.25,
+            5.209937
+          ],
+          "zAxis": [
+            1,
+            0,
+            0
+          ],
+          "xAxis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
+    },
+    "Extension Gearbox Plate": {
+      "step": "step/Lintake 1st stage gearbox plate.step",
+      "color": "#e6e6e6"
+    },
+    "Left Outer Side Plate": {
+      "step": "step/Left Outer Intake Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Left Spring Mount": {
+      "step": "step/Intake Bar Spring Mount.step"
+    },
+    "Right Spring Mount": {
+      "step": "step/Intake Bar Spring Mount MIR.step"
+    },
+    "Extension 32t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T32_ALUMINUM"
+      },
+      "at": [
+        4.34475,
+        -7.25,
+        5.209936
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.000184296,
+        0.999999983
+      ]
+    },
+    "Left Inner Side Plate": {
+      "step": "step/Left Inner Intake Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Extension Motor Spacer": {
+      "step": "step/Intake Extension Motor Spacer.step",
+      "color": "#323232"
+    },
+    "Right Side Plate Standoff": {
+      "step": "step/Intake Plate Standoff.step",
+      "color": "#323232"
+    },
+    "Left Front Idler Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -8.77877,
+        8.183287
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Left Side Plate Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -2.81538,
+        6.249875
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Right Back Guide Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -3.292886,
+        12.82401
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Left Slide Block Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -5.7077,
+        12.176711
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Left Slide Block Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -7.156589,
+        11.788483
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Right Slide Block": {
+      "step": "step/3DP Teflon Intake Block.step",
+      "color": "#323232",
+      "at": [
+        0,
+        0,
+        1.75
+      ]
+    },
+    "14t Extension Motor Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T14_STEEL"
+      },
+      "at": [
+        4.21875,
+        -6.132612,
+        4.772392
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75894944,
+        -0.651149559
+      ]
+    },
+    "Left Slide Block Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -4.258811,
+        12.56494
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Right Front Idler Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -8.77877,
+        8.183538
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Right Rack Gear Shaft": {
+      "step": "step/1-2- Rounded Hex (1- L, 13.75mm OD).step",
+      "color": "#373737",
+      "at": [
+        13,
+        -6,
+        7.375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "shaft",
+        "profile": "hex",
+        "axis": "axis"
+      }
+    },
+    "Right Front Guide Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -8.122515,
+        11.529914
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Left Front Guide Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -8.122515,
+        11.529664
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Right Slide Block Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -5.7077,
+        12.176962
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Extension Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        13.002375,
+        -7.25,
+        5.209936
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        0.865983716
+      ]
+    },
+    "Extension Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        5.3125,
+        -6.132612,
+        4.772392
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Left Slide Block": {
+      "step": "step/3DP Teflon Intake Block.step",
+      "color": "#323232",
+      "at": [
+        -27,
+        0,
+        1.75
+      ]
+    },
+    "Left Rack Gear Shaft": {
+      "step": "step/1-2- Rounded Hex (1- L, 13.75mm OD).step",
+      "color": "#373737",
+      "at": [
+        -14,
+        -6,
+        7.375
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0,
+        0,
+        1
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "shaft",
+        "profile": "hex",
+        "axis": "axis"
+      }
+    },
+    "Left Front Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        -13.396,
+        -8.778518,
+        8.183413
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Left Front Idler Gear": {
+      "step": "step/10t Idler Pinion.step",
+      "color": "#323232",
+      "at": [
+        -27,
+        -6.278518,
+        0.067676
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.5,
+            -2.499982,
+            8.115324
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 10,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    },
+    "Left Front Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        -13.679,
+        -8.778518,
+        8.183413
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Left Front Idler Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        -13.125,
+        -8.778518,
+        8.183413
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Extension Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.75,
+        -7.249312,
+        5.209539
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -3.3694e-05,
+        0.999999999
+      ]
+    },
+    "Left Rack Gear Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -6.000252,
+        7.374875
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Right Rack Gear Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -6.000252,
+        7.375125
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Extension Left Pinion": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_10",
+        "bore": "HEX_1_2",
+        "teeth": "T10_STEEL"
+      },
+      "at": [
+        -13.499,
+        -7.25,
+        5.209936
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Extension Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "REV",
+        "type": "V2",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.75,
+        -7.249312,
+        5.210334
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -3.3694e-05,
+        -0.999999999
+      ]
+    },
+    "Left Front Guide Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        -13,
+        -8.122326,
+        11.529515
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Left Front Guide Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -13.598,
+        -8.122501,
+        11.529641
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Left Front Guide Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        -13.794,
+        -8.122326,
+        11.529515
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Left Front Guide Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -13.402,
+        -8.122501,
+        11.529641
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Left Front Guide Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -13.794,
+        -8.122501,
+        11.529641
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Extension Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        4.814875,
+        -7.25,
+        5.209936
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        0.865983716
+      ]
+    },
+    "Left Back Idler Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -2.500252,
+        9.865611
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Right Side Plate Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -2.81538,
+        6.250125
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Extension Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -13.002375,
+        -7.25,
+        5.209936
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.500072199,
+        -0.865983716
+      ]
+    },
+    "Left Back Guide Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        -13.794,
+        -3.292563,
+        12.823726
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Left Back Guide Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -13.794,
+        -3.292739,
+        12.823852
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Left Back Guide Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -13.402,
+        -3.292739,
+        12.823852
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Left Back Guide Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        -13.598,
+        -3.292739,
+        12.823852
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Left Back Guide Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        -13.0,
+        -3.292563,
+        12.823726
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Right Back Idler Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -2.500252,
+        9.865862
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Right Slide Block Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -7.156589,
+        11.788733
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Left Rack Gear Outer Half": {
+      "step": "step/40t Intake Rack Pinion.step",
+      "color": "#e6e6e6",
+      "at": [
+        -27,
+        0,
+        1.75
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.375,
+            -6.0,
+            5.625
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 40,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    },
+    "Left Rack Gear Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -13.247625,
+        -6,
+        7.375
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.500072199,
+        -0.865983716
+      ]
+    },
+    "Left Rack Gear Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.25,
+        -6,
+        8.75
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Left Rack Gear Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -13.752375,
+        -6,
+        7.375
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.500072199,
+        0.865983716
+      ]
+    },
+    "Left Rack Gear Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.25,
+        -7.190785,
+        6.6875
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Left Rack Gear Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.25,
+        -4.809215,
+        6.6875
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Left Rack Gear Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.25,
+        -7.190785,
+        8.0625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Left Rack Gear Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.25,
+        -4.809215,
+        8.0625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Left Rack Gear Inner Half": {
+      "step": "step/Countersunk 40t Intake Pinion.step",
+      "color": "#e6e6e6",
+      "at": [
+        -27,
+        0,
+        1.75
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.625,
+            -6.0,
+            5.625
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 40,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    },
+    "Left Rack Gear Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.25,
+        -6,
+        6
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Right Back Guide Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        14,
+        -3.292697,
+        12.82361
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Right Back Guide Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        13.206,
+        -3.292697,
+        12.82361
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Right Back Guide Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        13.402,
+        -3.292872,
+        12.823736
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Right Back Guide Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        13.598,
+        -3.292872,
+        12.823736
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Right Back Guide Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        13.206,
+        -3.292872,
+        12.823736
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Right Rack Gear Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        13.247625,
+        -6,
+        7.375
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.500072199,
+        0.865983716
+      ]
+    },
+    "Right Rack Gear Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.75,
+        -7.190785,
+        6.6875
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Right Rack Gear Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.75,
+        -4.809215,
+        8.0625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Right Rack Gear Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.75,
+        -6,
+        8.75
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Right Rack Gear Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.75,
+        -4.809215,
+        6.6875
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Right Rack Gear Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.75,
+        -7.190785,
+        8.0625
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Right Rack Gear Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        13.752375,
+        -6,
+        7.375
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.500072199,
+        -0.865983716
+      ]
+    },
+    "Right Rack Gear Outer Half": {
+      "step": "step/Countersunk 40t Intake Pinion.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        0,
+        1.75
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.625,
+            -6.0,
+            5.625
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 40,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    },
+    "Right Rack Gear Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "FLAT",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.75,
+        -6,
+        6
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.8660254,
+        -0.500000007
+      ]
+    },
+    "Right Rack Gear Inner Half": {
+      "step": "step/40t Intake Rack Pinion.step",
+      "color": "#e6e6e6",
+      "at": [
+        0,
+        0,
+        1.75
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.375,
+            -6.0,
+            5.625
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 40,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    },
+    "Extension Right Pinion": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_10",
+        "bore": "HEX_1_2",
+        "teeth": "T10_STEEL"
+      },
+      "at": [
+        13.499,
+        -7.25,
+        5.209936
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "Right Slide Block Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        14.187,
+        -4.258811,
+        12.56519
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        -0.500064388
+      ]
+    },
+    "Right Front Guide Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        13.206,
+        -8.122501,
+        11.529641
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Right Front Guide Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        13.402,
+        -8.122501,
+        11.529641
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Right Front Guide Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        14,
+        -8.122326,
+        11.529515
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Right Front Guide Spacer 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.159 in",
+        "outside": "0.375 in",
+        "length": "0.206 in",
+        "color": "323232"
+      },
+      "at": [
+        13.206,
+        -8.122326,
+        11.529515
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.161736643,
+        0.986833957
+      ]
+    },
+    "Right Front Guide Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_1_4",
+        "dimensions": "OD_0_625_X_0_196",
+        "seal": "SHIELDED"
+      },
+      "at": [
+        13.598,
+        -8.122501,
+        11.529641
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        -0.75106866,
+        -0.660224105
+      ]
+    },
+    "Left Back Guide Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_375"
+      },
+      "at": [
+        -14.187,
+        -3.292886,
+        12.823759
+      ],
+      "zAxis": [
+        -1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.865988226,
+        0.500064388
+      ]
+    },
+    "Left Back Idler Gear": {
+      "step": "step/10t Idler Pinion.step",
+      "color": "#323232",
+      "at": [
+        -27,
+        0,
+        1.75
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.5,
+            -2.5,
+            8.116
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 10,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    },
+    "Left Back Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        -13.679,
+        -2.5,
+        9.865736
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Left Back Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        -13.396,
+        -2.5,
+        9.865736
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Left Back Idler Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        -13.125,
+        -2.5,
+        9.865736
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Right Back Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        13.321,
+        -2.5,
+        9.865736
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Right Back Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        13.604,
+        -2.5,
+        9.865736
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Right Back Idler Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        13.875,
+        -2.5,
+        9.865736
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Right Back Idler Gear": {
+      "step": "step/10t Idler Pinion.step",
+      "color": "#323232",
+      "at": [
+        0,
+        0,
+        1.75
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.5,
+            -2.5,
+            8.116
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 10,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    },
+    "Right Front Idler Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        13.875,
+        -8.778518,
+        8.183413
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Right Front Idler Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        13.321,
+        -8.778518,
+        8.183413
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Right Front Idler Bearing 3": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "RADIAL",
+        "bore": "ROUND",
+        "size": "IN_3_16",
+        "dimensions": "OD_0_5_X_0_196"
+      },
+      "at": [
+        13.604,
+        -8.778518,
+        8.183413
+      ],
+      "zAxis": [
+        1,
+        0,
+        0
+      ],
+      "xAxis": [
+        0,
+        0.958142291,
+        0.286292421
+      ]
+    },
+    "Right Front Idler Gear": {
+      "step": "step/10t Idler Pinion.step",
+      "color": "#323232",
+      "at": [
+        0,
+        -6.278518,
+        0.067676
+      ],
+      "connectors": {
+        "axis": {
+          "at": [
+            13.5,
+            -2.499982,
+            8.115324
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "gear",
+        "teeth": 10,
+        "pitch": 10,
+        "axis": "axis"
+      }
+    }
+  },
+  "folders": {
+    "Extension Cross Shaft": [
+      "Extension Cross Shaft",
+      "Extension 32t Gear",
+      "Extension Bearing",
+      "Extension Shaft End Screw",
+      "Extension Left Pinion",
+      "Extension Shaft End Screw 2",
+      "Extension Bearing 2",
+      "Extension Bearing 3",
+      "Extension Right Pinion"
+    ],
+    "Extension Gearbox": [
+      "Extension Gearbox Plate",
+      "Extension Motor Spacer",
+      "14t Extension Motor Gear",
+      "Extension Motor"
+    ],
+    "Left Back Guide": [
+      "Left Back Guide Spacer",
+      "Left Back Guide Bearing",
+      "Left Back Guide Bearing 2",
+      "Left Back Guide Bearing 3",
+      "Left Back Guide Spacer 2",
+      "Left Back Guide Screw"
+    ],
+    "Left Back Idler": [
+      "Left Back Idler Screw",
+      "Left Back Idler Gear",
+      "Left Back Idler Bearing",
+      "Left Back Idler Bearing 2",
+      "Left Back Idler Bearing 3"
+    ],
+    "Left Front Guide": [
+      "Left Front Guide Screw",
+      "Left Front Guide Spacer",
+      "Left Front Guide Bearing",
+      "Left Front Guide Spacer 2",
+      "Left Front Guide Bearing 2",
+      "Left Front Guide Bearing 3"
+    ],
+    "Left Front Idler": [
+      "Left Front Idler Screw",
+      "Left Front Idler Bearing",
+      "Left Front Idler Gear",
+      "Left Front Idler Bearing 2",
+      "Left Front Idler Bearing 3"
+    ],
+    "Left Rack Gear": [
+      "Left Rack Gear Shaft",
+      "Left Rack Gear Screw",
+      "Left Rack Gear Outer Half",
+      "Left Rack Gear Bearing",
+      "Left Rack Gear Screw 2",
+      "Left Rack Gear Bearing 2",
+      "Left Rack Gear Screw 3",
+      "Left Rack Gear Screw 4",
+      "Left Rack Gear Screw 5",
+      "Left Rack Gear Screw 6",
+      "Left Rack Gear Inner Half",
+      "Left Rack Gear Screw 7"
+    ],
+    "Right Back Guide": [
+      "Right Back Guide Screw",
+      "Right Back Guide Spacer",
+      "Right Back Guide Spacer 2",
+      "Right Back Guide Bearing",
+      "Right Back Guide Bearing 2",
+      "Right Back Guide Bearing 3"
+    ],
+    "Right Back Idler": [
+      "Right Back Idler Screw",
+      "Right Back Idler Bearing",
+      "Right Back Idler Bearing 2",
+      "Right Back Idler Bearing 3",
+      "Right Back Idler Gear"
+    ],
+    "Right Front Guide": [
+      "Right Front Guide Screw",
+      "Right Front Guide Bearing",
+      "Right Front Guide Bearing 2",
+      "Right Front Guide Spacer",
+      "Right Front Guide Spacer 2",
+      "Right Front Guide Bearing 3"
+    ],
+    "Right Front Idler": [
+      "Right Front Idler Screw",
+      "Right Front Idler Bearing",
+      "Right Front Idler Bearing 2",
+      "Right Front Idler Bearing 3",
+      "Right Front Idler Gear"
+    ],
+    "Right Rack Gear": [
+      "Right Rack Gear Shaft",
+      "Right Rack Gear Screw",
+      "Right Rack Gear Bearing",
+      "Right Rack Gear Screw 2",
+      "Right Rack Gear Screw 3",
+      "Right Rack Gear Screw 4",
+      "Right Rack Gear Screw 5",
+      "Right Rack Gear Screw 6",
+      "Right Rack Gear Bearing 2",
+      "Right Rack Gear Outer Half",
+      "Right Rack Gear Screw 7",
+      "Right Rack Gear Inner Half"
+    ],
+    "Side Plates": [
+      "Right Inner Side Plate",
+      "Right Outer Side Plate",
+      "Left Outer Side Plate",
+      "Left Spring Mount",
+      "Right Spring Mount",
+      "Left Inner Side Plate",
+      "Right Side Plate Standoff",
+      "Left Side Plate Screw",
+      "Left Slide Block Screw",
+      "Left Slide Block Screw 2",
+      "Right Slide Block",
+      "Left Slide Block Screw 3",
+      "Right Slide Block Screw",
+      "Left Slide Block",
+      "Right Side Plate Screw",
+      "Right Slide Block Screw 2",
+      "Right Slide Block Screw 3"
+    ]
+  }
+}

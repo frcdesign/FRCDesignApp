@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "name": "Turret",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Base": {
+      "assembly": "Turret Base.assembly.json"
+    },
+    "Shooter": {
+      "assembly": "Shooter.assembly.json",
+      "at": [
+        -7.25,
+        6.25,
+        14.0
+      ],
+      "moves": {
+        "type": "turn",
+        "axis": "z",
+        "range": [
+          -180,
+          180
+        ]
+      }
+    },
+    "Hood": {
+      "assembly": "Hood.assembly.json",
+      "at": [
+        0.0,
+        2.8104,
+        4.5
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "on": "Shooter",
+      "moves": {
+        "type": "turn",
+        "axis": "z",
+        "range": [
+          0,
+          30
+        ]
+      }
+    }
+  },
+  "runs": {
+    "85t Belt": {
+      "type": "belt",
+      "around": [
+        "Shooter/Flywheel 18t Pulley 2",
+        "Hood/Roller Drive 18t Pulley"
+      ],
+      "buy": {
+        "name": "85T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 85
+    }
+  }
+}
