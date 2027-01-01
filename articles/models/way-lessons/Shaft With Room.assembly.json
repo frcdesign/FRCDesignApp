@@ -1,0 +1,114 @@
+{
+    "format": 1,
+    "name": "Shaft With Room",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Shaft": {
+            "shape": "shaft",
+            "profile": "hex",
+            "across": 0.5,
+            "length": 3.91,
+            "bore": 0.201,
+            "boreDepth": 0.9,
+            "tap": "1/4-20",
+            "at": [0, 0, -0.33]
+        },
+        "Bottom Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, -0.3125],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                }
+            }
+        },
+        "Top Plate": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.25,
+            "at": [0, 0, 3.0625],
+            "outline": {
+                "wall": 0.3
+            },
+            "holes": {
+                "bearing": {
+                    "at": [0, 0],
+                    "diameter": 1.125
+                }
+            }
+        },
+        "Bearings": {
+            "partNumber": "WCP-0783",
+            "on": ["Bottom Plate.bearing", "Top Plate.bearing.back"]
+        },
+        "Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 2.99,
+            "at": [0, 0, 0]
+        },
+        "Extra Spacer": {
+            "shape": "shaft",
+            "profile": "round",
+            "across": 0.75,
+            "bore": 0.59,
+            "length": 0.25,
+            "at": [0, 0, 3.3125]
+        },
+        "Bottom Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "at": [0, 0, -0.33],
+            "zAxis": [0, 0, -1]
+        },
+        "Top Washer": {
+            "part": "fasteners/washer",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "type": "OD_5_8_X_0_065",
+                "finish": "BLACK"
+            },
+            "at": [0, 0, 3.58],
+            "zAxis": [0, 0, 1]
+        },
+        "Bottom Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "at": [0, 0, -0.395],
+            "zAxis": [0, 0, -1]
+        },
+        "Top Screw": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "QUARTER_20",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_75"
+            },
+            "at": [0, 0, 3.645],
+            "zAxis": [0, 0, 1]
+        }
+    }
+}

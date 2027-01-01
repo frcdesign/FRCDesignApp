@@ -147,7 +147,7 @@
             "title": "Keeping the elevator straight",
             "text": [
                 "A stage that's pulled on one side only tips, and jams in the bearings. Pull both sides, and join them so that neither gets ahead.",
-                "One shaft across turns both sides together. Make the shaft wide enough that it doesn't wind up: see [Getting the load across](/aster/articles/arm-pivot#across). A motor on each side works too, with their controllers set to follow each other.",
+                "One shaft across turns both sides together. Make the shaft wide enough that one side can't lag the other, as [hex shaft twists](/aster/articles/arm-pivot#across). A motor on each side works too, with their controllers set to follow each other.",
                 "Space each stage's bearings well apart, up and down. The further out the load hangs, the more that matters. Brace the uprights. Straight back can be enough if everything else is stiff, and diagonals out to the frame's corners help hold it at the sides. Keep the plates that join them small, since a long flat plate bends."
             ],
             "examples": [
