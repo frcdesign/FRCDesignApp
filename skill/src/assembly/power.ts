@@ -1,6 +1,15 @@
 import { actsAs, axisOf, boundsOnAxis } from "./acts.ts";
 import type { Units } from "./file.ts";
-import { add, dot, norm, scale, sub, type Vec3 } from "./frames.ts";
+import {
+    add,
+    dot,
+    type Frame,
+    norm,
+    scale,
+    sub,
+    type Vec3,
+    within
+} from "./frames.ts";
 import { Groups } from "./groups.ts";
 import type { Assembly, Part } from "./load.ts";
 import { type Mover, type Position, sizeOfAmount } from "./motion.ts";
@@ -13,7 +22,8 @@ import {
     type Spring,
     springsMoved
 } from "./springs.ts";
-import { teethOf } from "./runs.ts";
+import { ropePassed } from "./rope-path.ts";
+import { type RunPart, teethOf } from "./runs.ts";
 import { isShaft, shaftSize, turnedBy } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import {
@@ -60,6 +70,8 @@ const SAME_AXIS = 0.5;
 const AT_END = 40;
 /** How far gears can be from their ideal spacing and still be meant to mesh, in millimeters. */
 const NEARLY_MESHED = 1;
+/** How much of a slide's travel a belt has to go past a pulley by to turn it. */
+const LEAST_PASSED = 0.01;
 /** How many places along its travel to weigh something that moves at. */
 const PLACES = 16;
 
@@ -88,6 +100,8 @@ export interface Link {
     /** The parts that meet, `from`'s first, and their teeth. */
     parts: [string, string];
     teeth?: [number, number];
+    /** Only by a belt with two ends: 1 where both turn counterclockwise about their own axes, or a slide goes forward. */
+    way?: 1 | -1;
 }
 
 /** How a motor turns something: each pair that meets on the way, from the motor on. */
@@ -342,8 +356,13 @@ export class Power {
     }
 
     private linkRuns(): void {
-        for (const { run, around } of this.assembly.runs) {
+        for (const each of this.assembly.runs) {
+            const { run, around } = each;
             if (run.type !== "chain" && run.type !== "belt") continue;
+            if (each.rope) {
+                this.linkOpenBelt(each);
+                continue;
+            }
             const toothed = around.flatMap((each) => {
                 const teeth = teethOf(each);
                 return teeth ? [{ id: each.part.id, teeth }] : [];
@@ -355,9 +374,46 @@ export class Power {
         }
     }
 
-    private meet(parts: [string, string], teeth: [number, number]): void {
+    /** Links a belt's pulleys that don't move apart. What moves between two others takes up some of the belt. */
+    private linkOpenBelt(run: RunPart): void {
+        const { parts, places } = this.assembly;
+        const firsts = new Map<number | undefined, number>();
+        run.around.forEach((each, i) => {
+            const { part } = each;
+            const teeth = teethOf(each);
+            const place = places[parts.indexOf(part)];
+            if (!teeth || !place || !("joint" in place)) return;
+            const { joint } = place;
+            const first = firsts.get(joint);
+            if (first === undefined) {
+                firsts.set(joint, i);
+                return;
+            }
+            const other = run.around[first];
+            this.meet(
+                [other.part.id, part.id],
+                [teethOf(other)!, teeth],
+                this.sideOf(run, first) === this.sideOf(run, i) ? 1 : -1
+            );
+        });
+    }
+
+    /** 1 where a belt with two ends goes counterclockwise about a pulley's own axis. */
+    private sideOf({ rope, around }: RunPart, i: number): 1 | -1 {
+        const world = this.byId.get(around[i].part.id)!;
+        const { z } = within(world.at, rope!.inParts[i]);
+        const facing = dot(z, axisOf(world).z) < 0 ? -1 : 1;
+        return rope!.path.wheels[i].side === facing ? 1 : -1;
+    }
+
+    private meet(
+        parts: [string, string],
+        teeth: [number, number],
+        way?: 1 | -1
+    ): void {
         const [from, to] = parts;
-        this.links.push({ from, to, ratio: teeth[0] / teeth[1], parts, teeth });
+        const ratio = teeth[0] / teeth[1];
+        this.links.push({ from, to, ratio, parts, teeth, way });
     }
 
     private findDriven(welds: readonly (readonly string[])[]): Driven[] {
@@ -379,7 +435,12 @@ export class Power {
             const ids = new Set(carried.map(({ id }) => id));
             const node = moverNode(mover.id);
             if (mover.type === "turn") this.joinTurn(node, i, ids, welds);
-            else this.linkSlide(node, ids);
+            else {
+                this.linkSlide(node, ids);
+                const by =
+                    (moved.amounts[i] - still.amounts[i]) * sizeOfAmount(mover);
+                this.linkOpenBelts(node, ids, [start, nudged], by);
+            }
             const drives = this.drivesOf(node);
             const springs = springsMoved(assembly, still, moved);
             const known = springs.filter(isForceKnown);
@@ -484,6 +545,43 @@ export class Power {
         }
     }
 
+    /** Links a slide to each pulley that a belt with two ends goes past as it moves `by`, in millimeters. */
+    private linkOpenBelts(
+        node: string,
+        carried: ReadonlySet<string>,
+        [start, nudged]: readonly (readonly Frame[])[],
+        by: number
+    ): void {
+        const { parts, runs } = this.assembly;
+        for (const run of runs) {
+            const { id, run: made, rope, around, band } = run;
+            if (made.type !== "belt" || !rope) continue;
+            const framesIn = (frames: readonly Frame[]) =>
+                around.map(({ part }, i) =>
+                    within(frames[parts.indexOf(part)], rope.inParts[i])
+                );
+            const passed = ropePassed(
+                framesIn(start),
+                framesIn(nudged),
+                rope.path.wheels
+            );
+            around.forEach(({ part }, i) => {
+                const teeth = teethOf(around[i]);
+                if (!teeth || carried.has(part.id)) return;
+                const share = passed[i] / by;
+                if (Math.abs(share) < LEAST_PASSED) return;
+                this.links.push({
+                    from: part.id,
+                    to: node,
+                    ratio:
+                        (teeth * band.pitch) / (2 * Math.PI) / Math.abs(share),
+                    parts: [part.id, id],
+                    way: this.sideOf(run, i) === Math.sign(share) ? 1 : -1
+                });
+            });
+        }
+    }
+
     /** Gearboxes that might drive something, but don't say by how much. */
     private unknownFrom(rotor: string): string[] {
         const seen = new Set([this.groups.of(rotor)]);
@@ -510,12 +608,13 @@ const TURNERS =
 const inputOf = (id: string) => `${id}>in`;
 export const moverNode = (id: string) => `${id}>moves`;
 
-const reversed = ({ from, to, ratio, parts, teeth }: Link): Link => ({
+const reversed = ({ from, to, ratio, parts, teeth, way }: Link): Link => ({
     from: to,
     to: from,
     ratio: 1 / ratio,
     parts: [parts[1], parts[0]],
-    ...(teeth && { teeth: [teeth[1], teeth[0]] })
+    ...(teeth && { teeth: [teeth[1], teeth[0]] }),
+    way
 });
 
 export function isGearbox({ model, entry: { entry } }: Part): boolean {

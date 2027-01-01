@@ -68,7 +68,7 @@ import { focusOn, plainTints, playFocus } from "../focus";
 import { poseIn } from "../sequences";
 import { amountsAt, eased, partOf, uneased } from "../playback";
 import { playRigging } from "../rigging";
-import { playRunning } from "../running";
+import { playRunning, RUNNING_SPEED } from "../running";
 import { DrawingEditor } from "./drawing-editor";
 import type { Span } from "../shape-distance";
 import { MeasureWindow } from "./measure-window";
@@ -2317,6 +2317,32 @@ describe("what a motor turns", () => {
             ["Arm"],
             ["Arm"]
         ]);
+    });
+
+    it("runs as long as a belt's pulley takes to turn for all that slides on it", () => {
+        const lift = (by: number) => {
+            const slides = { type: "slide", units: "in", range: [0, 10] };
+            const scene = {
+                trains: [
+                    {
+                        mover: { index: 0, turns: 3 },
+                        also: [{ index: 1, turns: by }]
+                    }
+                ],
+                motion: {
+                    movers: [
+                        { id: "Stage", ...slides },
+                        { id: "Carriage", ...slides }
+                    ],
+                    linkages: [],
+                    poses: {}
+                },
+                parts: []
+            };
+            return playRunning(scene as unknown as AssemblyScene)!.seconds;
+        };
+        expect(lift(3)).toBeCloseTo(60 / RUNNING_SPEED);
+        expect(lift(1)).toBeCloseTo(40 / RUNNING_SPEED);
     });
 
     it("draws a part simply in low detail, and still hits its own triangles", async () => {
