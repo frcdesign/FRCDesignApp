@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Designing parts you can make",
     "intro": "A part isn't finished when the CAD looks right. Someone has to make the part, often late and in a hurry, so the best design is one your team can make well with the tools you have.",
     "picture": {
@@ -143,7 +143,9 @@
                             "Left Inner Gearbox Plate",
                             "Right Inner Gearbox Plate",
                             "Left Outer Gearbox Plate",
-                            "Right Outer Gearbox Plate"
+                            "Right Outer Gearbox Plate",
+                            "Left Motor Plate",
+                            "Right Motor Plate"
                         ]
                     },
                     "around": [
