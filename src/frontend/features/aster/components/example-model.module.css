@@ -10,3 +10,16 @@
     top: var(--mantine-spacing-sm);
     right: var(--mantine-spacing-sm);
 }
+
+.drawing {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.picked {
+    position: absolute;
+    bottom: var(--mantine-spacing-sm);
+    left: var(--mantine-spacing-sm);
+    max-width: calc(100% - 2 * var(--mantine-spacing-sm));
+}

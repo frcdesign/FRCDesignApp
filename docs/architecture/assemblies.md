@@ -178,6 +178,9 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   it or a team admin deletes it. Its sections can go, since no check names them. Each is
   commented on by itself, under its own id.
 - **An example is drawn live**, never from a picture, so every one looks the same.
+- **An example has the robot viewer's own controls**: its mouse settings, its menu and its picking, over the model so that nothing
+  around it moves. Two things differ, as it's in a page: the left button turns it, and the wheel scrolls the page until
+  somebody presses on the model, then zooms until the pointer leaves it.
 - **An example holds still until somebody plays it**, and opens already turned and fitted, as models that move while a page is
   scrolled are hard to follow. Viewers in a page hand on one WebGL renderer, as starting another stops the scrolling.
   It shows what it's about, what that holds (`held`, which can be hidden) and what's

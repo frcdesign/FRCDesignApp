@@ -5,9 +5,11 @@ import {
     Button,
     Center,
     Checkbox,
+    CloseButton,
     Group,
     Loader,
     type MantineTheme,
+    Paper,
     SegmentedControl,
     Stack,
     Text,
@@ -19,7 +21,7 @@ import {
     EyeSlashIcon,
     MinusIcon,
     PlusIcon,
-    SelectionIcon
+    SelectionForegroundIcon
 } from "@phosphor-icons/react";
 import { useInViewport } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -34,7 +36,8 @@ import type { ViewId } from "../../../../../skill/src/assembly/view-ids.ts";
 import {
     FILLED_SHADE,
     IconSize,
-    RENDER_BACKGROUND
+    RENDER_BACKGROUND,
+    StatusColor
 } from "../../../lib/style-constants";
 import { SectionError } from "../../../components/app-notice";
 import { m } from "../../../paraglide/messages";
@@ -46,6 +49,12 @@ import {
     PlayBar,
     type PlayBarHandle
 } from "../../assemblies/components/play-bar";
+import {
+    PartMenuItems,
+    SpaceMenuItems
+} from "../../assemblies/components/menu-items";
+import { ViewerMenu } from "../../assemblies/components/viewer-menu";
+import { assembliesAround } from "../../assemblies/assemblies-around";
 import { partsOf } from "../../assemblies/comments";
 import {
     focusOnExample,
@@ -55,7 +64,7 @@ import {
     showRest
 } from "../../assemblies/example-focus";
 import type { GuidesShown } from "../../assemblies/guides";
-import { DEFAULT_MOUSE_CONTROLS } from "../../assemblies/mouse-controls";
+import { useMouseControls } from "../../assemblies/use-mouse-controls";
 import {
     useExampleDocumentQuery,
     usePackQueries,
@@ -226,12 +235,26 @@ function Model(props: ModelProps): ReactNode {
     // Everything holds still until then, since models that move as they're scrolled to are hard to follow
     const [hasPlayed, setHasPlayed] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
-    const [picked, setPicked] = useState<string>();
+    const [mouse] = useMouseControls();
+    const [picked, setPicked] = useState<ReadonlySet<string>>(NONE);
+    const [isMenuOnPart, setIsMenuOnPart] = useState(false);
     /** What was hidden by hand. */
     const [putAway, setPutAway] = useState<ReadonlySet<string>>(NONE);
-    const putAwayOnly = (ids: Iterable<string>) => {
-        setPutAway(new Set(ids));
-        setPicked(undefined);
+    const pick = (id: string | undefined) => {
+        if (!id) return setPicked(NONE);
+        const others = [...picked].filter((each) => each !== id);
+        setPicked(new Set(picked.has(id) ? others : [...others, id]));
+    };
+    const hide = (ids: string[], isHidden: boolean) => {
+        const others = [...putAway].filter((id) => !ids.includes(id));
+        setPutAway(new Set(isHidden ? [...others, ...ids] : others));
+        if (isHidden) setPicked(NONE);
+    };
+    const isolate = (ids: string[]) => {
+        const kept = new Set(ids);
+        const others = scene.parts.filter(({ id }) => !kept.has(id));
+        setPutAway(new Set(others.map(({ id }) => id)));
+        canvasRef.current?.fit(kept);
     };
     const close = useMemo(() => {
         const example = {
@@ -272,7 +295,7 @@ function Model(props: ModelProps): ReactNode {
             ...focus.shown,
             playing: hasPlayed ? focus.shown.playing : undefined,
             reaches: isFramedForAll ? focus.shown.playing?.stops : undefined,
-            selected: new Set(picked ? [picked] : []),
+            selected: picked,
             hidden: new Set([
                 ...focus.shown.hidden,
                 ...left.map(({ id }) => id),
@@ -318,57 +341,92 @@ function Model(props: ModelProps): ReactNode {
         setIsPlaying(false);
         canvasRef.current?.slideTo(moved);
     };
+    const fit = () => canvasRef.current?.fit(around, from);
+    const showAll = putAway.size > 0 ? () => setPutAway(NONE) : undefined;
+    const openMenu = (id: string | undefined) => {
+        setIsMenuOnPart(id !== undefined);
+        if (id && !picked.has(id)) setPicked(new Set([id]));
+    };
+    const canvas = (
+        <AssemblyCanvas
+            ref={canvasRef}
+            scene={scene}
+            packs={packs}
+            shown={shown}
+            mouse={mouse}
+            guides={NO_GUIDES}
+            pins={NO_PINS}
+            isInPage
+            onPick={isBare ? ignore : pick}
+            onDoubleTap={
+                isBare
+                    ? ignore
+                    : (id) =>
+                          id ? canvasRef.current?.fit(new Set([id])) : fit()
+            }
+            onMenu={isBare ? ignore : openMenu}
+            onMove={ignore}
+            onPlaced={(moved) => playBarRef.current?.follow(moved)}
+        />
+    );
+    const menuItems =
+        isMenuOnPart && picked.size > 0 ? (
+            <PartMenuItems
+                parts={scene.parts}
+                picked={picked}
+                hidden={putAway}
+                assemblies={assembliesAround(scene.assemblies, [...picked])}
+                onSelect={(ids) => setPicked(new Set(ids))}
+                onHide={hide}
+                onIsolate={isolate}
+                onZoom={() => canvasRef.current?.fit(picked)}
+            />
+        ) : (
+            <SpaceMenuItems
+                onShowAll={showAll}
+                onClear={picked.size > 0 ? () => setPicked(NONE) : undefined}
+                onFit={fit}
+            />
+        );
     return (
         <Stack gap={0} h="100%">
             <Box pos="relative" flex={1}>
-                <AssemblyCanvas
-                    ref={canvasRef}
-                    scene={scene}
-                    packs={packs}
-                    shown={shown}
-                    mouse={DEFAULT_MOUSE_CONTROLS}
-                    guides={NO_GUIDES}
-                    pins={NO_PINS}
-                    isInPage
-                    onPick={isBare ? ignore : setPicked}
-                    onDoubleTap={ignore}
-                    onMenu={ignore}
-                    onMove={ignore}
-                    onPlaced={(moved) => playBarRef.current?.follow(moved)}
-                />
-                {!isBare && (
-                    <ZoomButtons
-                        onZoom={(times) => canvasRef.current?.zoomBy(times)}
-                        onFit={() => canvasRef.current?.fit(around, from)}
-                    />
+                {isBare ? (
+                    canvas
+                ) : (
+                    <>
+                        <ViewerMenu
+                            items={menuItems}
+                            className={styles.drawing}
+                        >
+                            {canvas}
+                        </ViewerMenu>
+                        <ZoomButtons
+                            onZoom={(times) => canvasRef.current?.zoomBy(times)}
+                            onFit={fit}
+                        />
+                        <Group gap="xs" className={styles.picked}>
+                            {picked.size > 0 && (
+                                <PickedParts
+                                    ids={[...picked]}
+                                    onHide={() => hide([...picked], true)}
+                                    onIsolate={() => isolate([...picked])}
+                                    onClose={() => setPicked(NONE)}
+                                />
+                            )}
+                            {showAll && (
+                                <Button
+                                    size="compact-lg"
+                                    fz="sm"
+                                    onClick={showAll}
+                                >
+                                    {m.assemblyViewerShowAll()}
+                                </Button>
+                            )}
+                        </Group>
+                    </>
                 )}
             </Box>
-            {(picked || putAway.size > 0) && (
-                <Group gap="xs" p="sm" pb={0} wrap="wrap">
-                    {picked && (
-                        <PickedPart
-                            id={picked}
-                            onHide={() => putAwayOnly([...putAway, picked])}
-                            onIsolate={() =>
-                                putAwayOnly(
-                                    scene.parts.flatMap(({ id }) =>
-                                        id === picked ? [] : [id]
-                                    )
-                                )
-                            }
-                        />
-                    )}
-                    {putAway.size > 0 && (
-                        <Button
-                            size="compact-sm"
-                            variant="default"
-                            onClick={() => putAwayOnly([])}
-                        >
-                            {m.assemblyViewerShowAll()}
-                        </Button>
-                    )}
-                </Group>
-            )}
             {playing && (
                 <Group p="sm" justify="center">
                     <PlayBar
@@ -412,35 +470,47 @@ function Model(props: ModelProps): ReactNode {
     );
 }
 
-interface PickedPartProps {
-    id: string;
+interface PickedPartsProps {
+    /** At least one. */
+    ids: string[];
     onHide: () => void;
     onIsolate: () => void;
+    onClose: () => void;
 }
 
-/** The part that was tapped, to take it out of the way or see it by itself. */
-function PickedPart(props: PickedPartProps): ReactNode {
-    const { id, onHide, onIsolate } = props;
+/** What's picked, over the model so that nothing makes way for it. */
+function PickedParts(props: PickedPartsProps): ReactNode {
+    const { ids, onHide, onIsolate, onClose } = props;
+    const buttons = [
+        { label: m.assemblyViewerHide(), icon: EyeSlashIcon, onClick: onHide },
+        {
+            label: m.assemblyViewerIsolate(),
+            icon: SelectionForegroundIcon,
+            onClick: onIsolate
+        }
+    ];
     return (
-        <>
-            <Text>{labelOf(id)}</Text>
-            <Button
-                size="compact-sm"
-                variant="default"
-                leftSection={<EyeSlashIcon />}
-                onClick={onHide}
-            >
-                {m.assemblyViewerHide()}
-            </Button>
-            <Button
-                size="compact-sm"
-                variant="default"
-                leftSection={<SelectionIcon />}
-                onClick={onIsolate}
-            >
-                {m.assemblyViewerIsolate()}
-            </Button>
-        </>
+        <Paper withBorder shadow="lg" radius="md" px="sm" py={4} maw="100%">
+            <Group gap={2} wrap="nowrap">
+                <Text mr="xs" truncate>
+                    {ids.length > 1
+                        ? m.assemblyViewerPartCount({ count: ids.length })
+                        : labelOf(ids[0])}
+                </Text>
+                {buttons.map(({ label, icon: Icon, onClick }) => (
+                    <Tooltip key={label} label={label}>
+                        <ActionIcon
+                            variant="subtle"
+                            color={StatusColor.NEUTRAL}
+                            onClick={onClick}
+                        >
+                            <Icon size={IconSize.SMALL} />
+                        </ActionIcon>
+                    </Tooltip>
+                ))}
+                <CloseButton onClick={onClose} />
+            </Group>
+        </Paper>
     );
 }
 
