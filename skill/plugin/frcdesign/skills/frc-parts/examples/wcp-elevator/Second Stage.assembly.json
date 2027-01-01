@@ -1,0 +1,559 @@
+{
+    "format": 1,
+    "name": "Second Stage",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Top Crossbar": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 12.5,
+            "at": [-6.25, 0, 40.25],
+            "zAxis": [0, -1, 0],
+            "firstHole": 0.5,
+            "holes": {
+                "access": {
+                    "face": "+y",
+                    "at": [
+                        [0.5, -0.5],
+                        [0.5, 0],
+                        [0.5, 0.5],
+                        [12.0, -0.5],
+                        [12.0, 0],
+                        [12.0, 0.5]
+                    ],
+                    "diameter": 0.4,
+                    "through": false
+                }
+            }
+        },
+        "Lower Crossbar": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 10.5,
+            "at": [-5.25, 0, 9],
+            "zAxis": [0, -1, 0],
+            "firstHole": 0.25,
+            "windows": [
+                {
+                    "face": "+y",
+                    "at": [
+                        [1.5499999999999998, 0],
+                        [8.95, 0]
+                    ],
+                    "size": [0.6, 0.95],
+                    "corner": 0.125,
+                    "through": true
+                }
+            ]
+        },
+        "Left Upright": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 31,
+            "at": [-5.75, 0, 7.25],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "firstHole": 0.25
+        },
+        "Left Bottom Belt Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "BELT_IN_TUBE",
+                "pulleyType": "SMOOTH",
+                "hardstop": "WCP"
+            },
+            "at": [-5.75, 0.0, 7.25],
+            "zAxis": [0.0, 0.0, -1.0],
+            "xAxis": [0.0, 1.0, 0.0],
+            "connectors": {
+                "belt": {
+                    "at": [0, -0.184, 0.5512],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Left Bottom Belt Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": [
+                "Left Upright.top1#1",
+                "Left Upright.top1#2",
+                "Left Upright.bottom1#1",
+                "Left Upright.bottom1#2"
+            ],
+            "at": [0, 0, 0.25]
+        },
+        "Left Bottom Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "NO"
+            },
+            "at": [-6.5, 0.0, 5.25],
+            "zAxis": [1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, -1.0],
+            "connectors": {
+                "seats": {
+                    "at": [
+                        [0.295, -0.5, 0.75],
+                        [0.295, 0, 0.75],
+                        [0.295, 0.5, 0.75]
+                    ],
+                    "zAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Left Bottom Bearing Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_125"
+            },
+            "on": ["Left Bottom Bearing Block.seats"]
+        },
+        "Left Top Belt Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "BELT_IN_TUBE",
+                "pulleyType": "TOOTHED",
+                "hardstop": "CUSTOM"
+            },
+            "at": [-5.75, 0.0, 38.25],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0.0, 1.0, 0.0],
+            "connectors": {
+                "belt": {
+                    "at": [0, -0.184, 0.5512],
+                    "zAxis": [-1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Left Top Belt Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": [
+                "Left Upright.top1#61",
+                "Left Upright.top1#62",
+                "Left Upright.bottom1#61",
+                "Left Upright.bottom1#62"
+            ]
+        },
+        "Left Top Crossbar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": [
+                "Top Crossbar.right1#1",
+                "Top Crossbar.right2#1",
+                "Top Crossbar.right3#1"
+            ],
+            "at": [0, 0, -0.0625],
+            "flip": true
+        },
+        "Left Front Gusset": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": {
+                "wall": 0.19
+            },
+            "holes": {
+                "upright": {
+                    "at": [
+                        [-5.75, 9],
+                        [-5.75, 9.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "crossbar": {
+                    "at": [
+                        [-5, 9],
+                        [-4.5, 9],
+                        [-4, 9]
+                    ],
+                    "diameter": 0.191
+                }
+            },
+            "at": [0, -1, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Front Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": ["Left Front Gusset.upright", "Left Front Gusset.crossbar"]
+        },
+        "Left Back Gusset": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": {
+                "wall": 0.19
+            },
+            "holes": {
+                "upright": {
+                    "at": [
+                        [-5.75, 9],
+                        [-5.75, 9.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "crossbar": {
+                    "at": [
+                        [-5, 9],
+                        [-4.5, 9],
+                        [-4, 9]
+                    ],
+                    "diameter": 0.191
+                }
+            },
+            "at": [0, 1.125, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Left Back Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Left Back Gusset.upright.back",
+                "Left Back Gusset.crossbar.back"
+            ]
+        },
+        "Left Lower Bumper": {
+            "shape": "plate",
+            "category": "print",
+            "material": "TPU",
+            "color": "#333333",
+            "thickness": 0.25,
+            "outline": [
+                [-0.4, -0.9],
+                [0.4, -0.9],
+                [0.4, 0.9],
+                [-0.4, 0.9]
+            ],
+            "corner": 0.125,
+            "at": [-4.5, 0, 9.5],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Lower Crossbar"]
+        },
+        "Left Upper Bumper": {
+            "shape": "plate",
+            "category": "print",
+            "material": "TPU",
+            "color": "#333333",
+            "thickness": 2.45,
+            "outline": [
+                [-0.4, -0.9],
+                [0.4, -0.9],
+                [0.4, 0.9],
+                [-0.4, 0.9]
+            ],
+            "corner": 0.125,
+            "at": [-4.5, 0, 37.3],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Top Crossbar"]
+        },
+        "Right Upright": {
+            "shape": "tube",
+            "stock": "WCP-0895",
+            "length": 31,
+            "at": [5.75, 0, 7.25],
+            "xAxis": [0, 0, 1],
+            "zAxis": [0, 1, 0],
+            "firstHole": 0.25
+        },
+        "Right Bottom Belt Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "BELT_IN_TUBE",
+                "pulleyType": "SMOOTH",
+                "hardstop": "WCP"
+            },
+            "at": [5.75, 0.0, 7.25],
+            "zAxis": [0.0, 0.0, -1.0],
+            "xAxis": [0.0, -1.0, 0.0],
+            "connectors": {
+                "belt": {
+                    "at": [0, -0.184, 0.5512],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Right Bottom Belt Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_625"
+            },
+            "on": [
+                "Right Upright.top1#1",
+                "Right Upright.top1#2",
+                "Right Upright.bottom1#1",
+                "Right Upright.bottom1#2"
+            ],
+            "at": [0, 0, 0.25]
+        },
+        "Right Bottom Bearing Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "CORNER",
+                "spacerLength": "LONG",
+                "tubePlug": "NO"
+            },
+            "at": [6.5, 0.0, 5.25],
+            "zAxis": [-1.0, 0.0, 0.0],
+            "xAxis": [0.0, 0.0, -1.0],
+            "connectors": {
+                "seats": {
+                    "at": [
+                        [0.295, -0.5, 0.75],
+                        [0.295, 0, 0.75],
+                        [0.295, 0.5, 0.75]
+                    ],
+                    "zAxis": [1, 0, 0]
+                }
+            }
+        },
+        "Right Bottom Bearing Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_1_125"
+            },
+            "on": ["Right Bottom Bearing Block.seats"]
+        },
+        "Right Top Belt Block": {
+            "part": "elevatorBlocks/elevatorBlock",
+            "choices": {
+                "vendor": "WCP",
+                "blockType": "BELT_IN_TUBE",
+                "pulleyType": "TOOTHED",
+                "hardstop": "CUSTOM"
+            },
+            "at": [5.75, 0.0, 38.25],
+            "zAxis": [0.0, 0.0, 1.0],
+            "xAxis": [0.0, -1.0, 0.0],
+            "connectors": {
+                "belt": {
+                    "at": [0, -0.184, 0.5512],
+                    "zAxis": [1, 0, 0],
+                    "xAxis": [0, 0, 1]
+                }
+            }
+        },
+        "Right Top Belt Block Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "BUTTON",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": [
+                "Right Upright.top1#61",
+                "Right Upright.top1#62",
+                "Right Upright.bottom1#61",
+                "Right Upright.bottom1#62"
+            ]
+        },
+        "Right Top Crossbar Screws": {
+            "part": "fasteners/screw",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "NO_10_32",
+                "head": "SOCKET",
+                "finish": "BLACK",
+                "length": "IN_0_375"
+            },
+            "on": [
+                "Top Crossbar.right1#24",
+                "Top Crossbar.right2#24",
+                "Top Crossbar.right3#24"
+            ],
+            "at": [0, 0, -0.0625],
+            "flip": true
+        },
+        "Right Front Gusset": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": {
+                "wall": 0.19
+            },
+            "holes": {
+                "upright": {
+                    "at": [
+                        [5.75, 9],
+                        [5.75, 9.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "crossbar": {
+                    "at": [
+                        [5, 9],
+                        [4.5, 9],
+                        [4, 9]
+                    ],
+                    "diameter": 0.191
+                }
+            },
+            "at": [0, -1, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Front Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": ["Right Front Gusset.upright", "Right Front Gusset.crossbar"]
+        },
+        "Right Back Gusset": {
+            "shape": "plate",
+            "material": "aluminum",
+            "thickness": 0.125,
+            "outline": {
+                "wall": 0.19
+            },
+            "holes": {
+                "upright": {
+                    "at": [
+                        [5.75, 9],
+                        [5.75, 9.5]
+                    ],
+                    "diameter": 0.191
+                },
+                "crossbar": {
+                    "at": [
+                        [5, 9],
+                        [4.5, 9],
+                        [4, 9]
+                    ],
+                    "diameter": 0.191
+                }
+            },
+            "at": [0, 1.125, 0],
+            "zAxis": [0, -1, 0],
+            "xAxis": [1, 0, 0]
+        },
+        "Right Back Gusset Rivets": {
+            "part": "fasteners/rivet",
+            "choices": {
+                "vendor": "GENERIC",
+                "size": "IN_3_16",
+                "head": "DOME",
+                "material": "ALUMINUM",
+                "grip": "GRIP_1_4"
+            },
+            "on": [
+                "Right Back Gusset.upright.back",
+                "Right Back Gusset.crossbar.back"
+            ]
+        },
+        "Right Lower Bumper": {
+            "shape": "plate",
+            "category": "print",
+            "material": "TPU",
+            "color": "#333333",
+            "thickness": 0.25,
+            "outline": [
+                [-0.4, -0.9],
+                [0.4, -0.9],
+                [0.4, 0.9],
+                [-0.4, 0.9]
+            ],
+            "corner": 0.125,
+            "at": [4.5, 0, 9.5],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Lower Crossbar"]
+        },
+        "Right Upper Bumper": {
+            "shape": "plate",
+            "category": "print",
+            "material": "TPU",
+            "color": "#333333",
+            "thickness": 2.45,
+            "outline": [
+                [-0.4, -0.9],
+                [0.4, -0.9],
+                [0.4, 0.9],
+                [-0.4, 0.9]
+            ],
+            "corner": 0.125,
+            "at": [4.5, 0, 37.3],
+            "xAxis": [1, 0, 0],
+            "fixedTo": ["Top Crossbar"]
+        }
+    },
+    "accept": [
+        {
+            "check": "overlap",
+            "parts": ["Left Upright", "Left Bottom Belt Block"],
+            "why": "The hardstops lie flat against the tube"
+        },
+        {
+            "check": "overlap",
+            "parts": ["Right Upright", "Right Bottom Belt Block"],
+            "why": "The hardstops lie flat against the tube"
+        },
+        {
+            "check": "uneven-pair",
+            "parts": ["Left Bottom Belt Block", "Right Bottom Belt Block"],
+            "why": "Only the bolt and nut through each pulley are off center",
+            "state": "b008e3ae"
+        }
+    ]
+}

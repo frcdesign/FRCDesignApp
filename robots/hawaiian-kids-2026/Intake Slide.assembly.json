@@ -1,0 +1,2024 @@
+{
+  "format": 1,
+  "name": "Intake Slide",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Crash Bar": {
+      "step": "step/Intake Crash Bar.step",
+      "color": "#eaeaea",
+      "at": [
+        0.0,
+        -11.092054,
+        -10.486483
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Right Sliding Wall": {
+      "step": "step/Left Hopper Wall.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.0,
+        -11.092054,
+        -10.486483
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Left Sliding Wall": {
+      "step": "step/Right Hopper Wall.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.0,
+        -11.092054,
+        -10.486483
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Front Sliding Wall": {
+      "step": "step/Front Hopper Wall.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.0,
+        -11.092054,
+        -10.486483
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Left Rack Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.7495,
+        -0.015624,
+        -11.497793
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.70714509,
+        0.707068471
+      ]
+    },
+    "Crash Bar Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -12.750252,
+        3.44465,
+        10.048422
+      ],
+      "zAxis": [
+        0.0,
+        -0.258819045,
+        -0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        0.482994257,
+        -0.129417921
+      ]
+    },
+    "Crash Bar Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        13.812,
+        4.540163,
+        10.272261
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.707151496,
+        -0.707062064
+      ]
+    },
+    "12t Roller Motor Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "SPLINE_XS",
+        "teeth": "T12_ALUMINUM_LONG",
+        "width": "MM_9"
+      },
+      "at": [
+        12.718996,
+        6.517508,
+        8.74607
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.258364262,
+        0.96604757
+      ]
+    },
+    "Crash Bar Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        12.749748,
+        4.669378,
+        10.754498
+      ],
+      "zAxis": [
+        0.0,
+        0.258819045,
+        0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        -0.482994257,
+        0.129417921
+      ]
+    },
+    "Left Outer Rack": {
+      "step": "step/Outer Intake Rack.step",
+      "color": "#e6e6e6",
+      "at": [
+        -27.25,
+        -9.401684,
+        1.066755
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Right Rack Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.7495,
+        1.709062,
+        8.745602
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258871377,
+        0.965911803
+      ]
+    },
+    "Crash Bar Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        13.812,
+        3.574237,
+        10.53108
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.707151496,
+        -0.707062064
+      ]
+    },
+    "Left Rack Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.7495,
+        1.708821,
+        8.745667
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.70714509,
+        0.707068471
+      ]
+    },
+    "Crash Bar Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -13.812,
+        4.539922,
+        10.272326
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.258880128,
+        -0.965909457
+      ]
+    },
+    "Lower Intake Roller Left Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -13.8125,
+        1.145513,
+        10.019105
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.258883981,
+        -0.965908424
+      ]
+    },
+    "Right Crash Bar Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        13.245,
+        4.057014,
+        10.40146
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ]
+    },
+    "Left Inner Rack": {
+      "step": "step/Inner Tapped Intake Rack.step",
+      "color": "#e6e6e6",
+      "at": [
+        -26.75,
+        -9.401684,
+        1.066755
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Roller Motor Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        13.812,
+        5.774649,
+        9.415782
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.707160285,
+        -0.707053274
+      ]
+    },
+    "Crash Bar Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        12.749748,
+        4.410575,
+        9.789603
+      ],
+      "zAxis": [
+        0.0,
+        -0.258819045,
+        -0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        0.482994257,
+        -0.129417921
+      ]
+    },
+    "Right Rack Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.7495,
+        1.984619,
+        -11.497858
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258871377,
+        0.965911803
+      ]
+    },
+    "Crash Bar Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -12.750252,
+        4.410575,
+        9.789603
+      ],
+      "zAxis": [
+        0.0,
+        -0.258819045,
+        -0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        0.482994257,
+        -0.129417921
+      ]
+    },
+    "Crash Bar Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        12.749748,
+        3.703452,
+        11.013317
+      ],
+      "zAxis": [
+        0.0,
+        0.258819045,
+        0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        -0.482994257,
+        0.129417921
+      ]
+    },
+    "Crash Bar Screw 9": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -12.750252,
+        3.703452,
+        11.013317
+      ],
+      "zAxis": [
+        0.0,
+        0.258819045,
+        0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        -0.482994257,
+        0.129417921
+      ]
+    },
+    "Lower Intake Roller Right Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.8125,
+        1.145768,
+        10.019037
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.707154316,
+        -0.707059243
+      ]
+    },
+    "Upper Intake Roller Left Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -13.8125,
+        4.047768,
+        7.986923
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.258883981,
+        -0.965908424
+      ]
+    },
+    "Right Washer Plate": {
+      "step": "step/Intake Washer Plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.0,
+        -9.401684,
+        1.066755
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Right Rack Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.7495,
+        0.984618,
+        -11.497858
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258871377,
+        0.965911803
+      ]
+    },
+    "Roller Motor Standoff": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.25,
+        7.468931,
+        9.055368
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258863108,
+        -0.965914018
+      ]
+    },
+    "Upper Intake Roller Right Axle Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "QUARTER_20",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.8125,
+        4.048023,
+        7.986855
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.707154316,
+        -0.707059243
+      ]
+    },
+    "Crash Bar Screw 10": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        12.749748,
+        3.44465,
+        10.048422
+      ],
+      "zAxis": [
+        0.0,
+        -0.258819045,
+        -0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        0.482994257,
+        -0.129417921
+      ]
+    },
+    "Right Rack Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.7495,
+        -0.015382,
+        -11.497858
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258871377,
+        0.965911803
+      ]
+    },
+    "Right Rack Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.7495,
+        0.260174,
+        9.133831
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258871377,
+        0.965911803
+      ]
+    },
+    "Left Washer Plate": {
+      "step": "step/Intake Washer Plate.step",
+      "color": "#e6e6e6",
+      "at": [
+        -27.5625,
+        -9.401684,
+        1.066755
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Roller Motor Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        13.812,
+        7.46885,
+        9.055669
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.707160285,
+        -0.707053274
+      ]
+    },
+    "Left Rack Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.7495,
+        1.984376,
+        -11.497793
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.70714509,
+        0.707068471
+      ]
+    },
+    "Left Rack Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.7495,
+        0.984376,
+        -11.497793
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.70714509,
+        0.707068471
+      ]
+    },
+    "Crash Bar Screw 11": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -12.750252,
+        4.669378,
+        10.754498
+      ],
+      "zAxis": [
+        0.0,
+        0.258819045,
+        0.965925826
+      ],
+      "xAxis": [
+        0.866006668,
+        -0.482994257,
+        0.129417921
+      ]
+    },
+    "Right Rack Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        13.7495,
+        0.984618,
+        8.939717
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258871377,
+        0.965911803
+      ]
+    },
+    "Roller Motor": {
+      "part": "motors/krakenX60",
+      "at": [
+        12.125,
+        6.517607,
+        8.74644
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.978147601,
+        -0.207911691
+      ]
+    },
+    "Left Rack Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.7495,
+        0.984376,
+        8.939781
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.70714509,
+        0.707068471
+      ]
+    },
+    "Roller Motor Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        13.812,
+        6.309882,
+        7.768504
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.707160285,
+        -0.707053274
+      ]
+    },
+    "Right Outer Rack": {
+      "step": "step/Outer Intake Rack.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.0,
+        -9.401684,
+        1.066755
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Left Rack Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_5"
+      },
+      "at": [
+        -13.7495,
+        0.259932,
+        9.133896
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.70714509,
+        0.707068471
+      ]
+    },
+    "Roller Motor Standoff 2": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.25,
+        5.77473,
+        9.415481
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258863108,
+        -0.965914018
+      ]
+    },
+    "Left Crash Bar Plug": {
+      "part": "tubePlugs/tubePlug",
+      "choices": {
+        "vendor": "REV",
+        "dimensions": "TUBE_2X1",
+        "wall": "WALL_1_16"
+      },
+      "at": [
+        -13.245,
+        4.057014,
+        10.40146
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.965925826,
+        0.258819045
+      ]
+    },
+    "Roller Motor Standoff 3": {
+      "part": "spacers/spacer",
+      "choices": {
+        "vendor": "MCMASTER",
+        "length": "IN_1_125"
+      },
+      "at": [
+        13.25,
+        6.309963,
+        7.768203
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258863108,
+        -0.965914018
+      ]
+    },
+    "Crash Bar Screw 12": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_75"
+      },
+      "at": [
+        -13.812,
+        3.573996,
+        10.531145
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.258880128,
+        -0.965909457
+      ]
+    },
+    "Upper Intake Roller Right 42t Pulley": {
+      "step": "step/Roller Endcap_HTD_42_Tooth_Tapped.step",
+      "color": "#404040",
+      "connectors": {
+        "axis": {
+          "at": [
+            12.7,
+            -21.76,
+            9.843
+          ],
+          "zAxis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 42,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      },
+      "at": [
+        0.0,
+        -11.092054,
+        -10.486483
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Upper Intake Roller Right Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.874719,
+        4.771312,
+        7.790871
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Upper Intake Roller Right Spline Insert": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "NEEDLE_ROLLER"
+      },
+      "at": [
+        13.0,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.342159472,
+        -0.939641898
+      ]
+    },
+    "Upper Intake Roller Left Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.755 in",
+        "outside": "1 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -13.25,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.531866159,
+        -0.84682843
+      ]
+    },
+    "Upper Intake Roller Left Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.875281,
+        3.323381,
+        8.178808
+      ],
+      "zAxis": [
+        0.0,
+        -0.965925826,
+        0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Upper Intake Roller": {
+      "step": "step/Deadaxle Tube_24.75_in.step",
+      "at": [
+        0.0,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        0.0,
+        -0.965925826,
+        0.258819045
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Upper Intake Roller Right Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.874719,
+        3.323381,
+        8.178808
+      ],
+      "zAxis": [
+        0.0,
+        -0.965925826,
+        0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Upper Intake Roller Left Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.875281,
+        4.771312,
+        7.790871
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Upper Intake Roller Axle": {
+      "step": "step/0.625- ID x 0.75- OD Aluminum Round Tube (26.5- L).step",
+      "color": "#eaeaea",
+      "connectors": {
+        "axis": {
+          "at": [
+            0.000192,
+            0.0,
+            -0.000207
+          ],
+          "zAxis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "shaft",
+        "profile": "round",
+        "axis": "axis"
+      },
+      "at": [
+        -13.25,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        0.0,
+        -0.258819045,
+        -0.965925826
+      ],
+      "xAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ]
+    },
+    "Upper Intake Roller Left Tube Nut": {
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
+      "at": [
+        -13.250028,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258240938,
+        -0.966080544
+      ]
+    },
+    "Upper Intake Roller Right Tube Nut": {
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
+      "at": [
+        13.250028,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.25939706,
+        0.965770762
+      ]
+    },
+    "Upper Intake Roller Left Spline Insert": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "NEEDLE_ROLLER"
+      },
+      "at": [
+        -12.5,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.342159472,
+        -0.939641898
+      ]
+    },
+    "Upper Intake Roller Right Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.755 in",
+        "outside": "1 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        13.25,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.88402382,
+        -0.467441853
+      ]
+    },
+    "Upper Intake Roller Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 5.step",
+      "color": "#404040",
+      "connectors": {
+        "axis": {
+          "at": [
+            -0.000293,
+            0.000192,
+            -0.3
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      },
+      "at": [
+        -13.0,
+        4.047347,
+        7.984839
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.258819045,
+        0.965925826
+      ]
+    },
+    "Lower Intake Roller Right Tube Nut": {
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
+      "at": [
+        13.250028,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.25939706,
+        0.965770762
+      ]
+    },
+    "Lower Intake Roller Axle": {
+      "step": "step/0.625- ID x 0.75- OD Aluminum Round Tube (26.5- L).step",
+      "color": "#eaeaea",
+      "connectors": {
+        "axis": {
+          "at": [
+            2.3e-05,
+            26.5,
+            -0.000571
+          ],
+          "zAxis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "xAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "shaft",
+        "profile": "round",
+        "axis": "axis"
+      },
+      "at": [
+        13.25,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        0.0,
+        0.258819045,
+        0.965925826
+      ],
+      "xAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ]
+    },
+    "Lower Intake Roller Right Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.755 in",
+        "outside": "1 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        13.25,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.88402382,
+        0.467441853
+      ]
+    },
+    "Lower Intake Roller Left Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.874719,
+        1.869048,
+        9.82302
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Lower Intake Roller Left 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 5.step",
+      "color": "#404040",
+      "connectors": {
+        "axis": {
+          "at": [
+            7.1e-05,
+            0.000477,
+            -0.3
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      },
+      "at": [
+        -13.0,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258819045,
+        -0.965925826
+      ]
+    },
+    "Lower Intake Roller Right Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.875281,
+        0.421134,
+        10.211023
+      ],
+      "zAxis": [
+        0.0,
+        -0.965925826,
+        0.258819045
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Lower Intake Roller": {
+      "step": "step/Deadaxle Tube_24.75_in.step",
+      "at": [
+        0.0,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        0.0,
+        -0.965925826,
+        0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Lower Intake Roller Left Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        -11.874719,
+        0.421134,
+        10.211023
+      ],
+      "zAxis": [
+        0.0,
+        -0.965925826,
+        0.258819045
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Lower Intake Roller Left Spacer": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.755 in",
+        "outside": "1 in",
+        "length": "0.25 in",
+        "color": "404040"
+      },
+      "at": [
+        -13.25,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.531866159,
+        0.84682843
+      ]
+    },
+    "Lower Intake Roller Left Spline Insert": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "NEEDLE_ROLLER"
+      },
+      "at": [
+        -13.0,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.173502154,
+        0.98483349
+      ]
+    },
+    "Lower Intake Roller Right 24t Pulley": {
+      "step": "step/Roller Endcap_HTD_24_Tooth_Tapped 5.step",
+      "color": "#404040",
+      "connectors": {
+        "axis": {
+          "at": [
+            7.1e-05,
+            -0.000477,
+            -0.3
+          ],
+          "zAxis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "xAxis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "acts": {
+        "as": "pulley",
+        "teeth": 24,
+        "belt": "5mm HTD",
+        "beltWidth": 0.3543,
+        "axis": "axis"
+      },
+      "at": [
+        13.0,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258819045,
+        -0.965925826
+      ]
+    },
+    "Lower Intake Roller Right Spline Insert": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "REV",
+        "type": "NEEDLE_ROLLER"
+      },
+      "at": [
+        12.5,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        0.173502154,
+        0.98483349
+      ]
+    },
+    "Lower Intake Roller Left Tube Nut": {
+      "part": "hardware/tubeNut",
+      "choices": {
+        "vendor": "REV",
+        "direction": "RIGHT"
+      },
+      "at": [
+        -13.250028,
+        1.145091,
+        10.017021
+      ],
+      "zAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "xAxis": [
+        0.0,
+        -0.258240938,
+        -0.966080544
+      ]
+    },
+    "Lower Intake Roller Right Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_375"
+      },
+      "at": [
+        11.875281,
+        1.869048,
+        9.82302
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Right Inner Rack": {
+      "step": "step/Inner Tapped Intake Rack.step",
+      "color": "#e6e6e6",
+      "at": [
+        0.0,
+        -9.401684,
+        1.066755
+      ],
+      "zAxis": [
+        0.0,
+        0.965925826,
+        -0.258819045
+      ],
+      "xAxis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "folders": {
+    "Hopper Walls": [
+      "Right Sliding Wall",
+      "Left Sliding Wall",
+      "Front Sliding Wall"
+    ],
+    "Intake Frame": [
+      "Crash Bar",
+      "Crash Bar Screw",
+      "Crash Bar Screw 2",
+      "Crash Bar Screw 3",
+      "Crash Bar Screw 4",
+      "Crash Bar Screw 5",
+      "Right Crash Bar Plug",
+      "Crash Bar Screw 6",
+      "Crash Bar Screw 7",
+      "Crash Bar Screw 8",
+      "Crash Bar Screw 9",
+      "Right Washer Plate",
+      "Crash Bar Screw 10",
+      "Left Washer Plate",
+      "Crash Bar Screw 11",
+      "Left Crash Bar Plug",
+      "Crash Bar Screw 12"
+    ],
+    "Lower Intake Roller": [
+      "Lower Intake Roller Left Axle Screw",
+      "Lower Intake Roller Right Axle Screw",
+      "Lower Intake Roller Right Tube Nut",
+      "Lower Intake Roller Axle",
+      "Lower Intake Roller Right Spacer",
+      "Lower Intake Roller Left Screw",
+      "Lower Intake Roller Left 24t Pulley",
+      "Lower Intake Roller Right Screw",
+      "Lower Intake Roller",
+      "Lower Intake Roller Left Screw 2",
+      "Lower Intake Roller Left Spacer",
+      "Lower Intake Roller Left Spline Insert",
+      "Lower Intake Roller Right 24t Pulley",
+      "Lower Intake Roller Right Spline Insert",
+      "Lower Intake Roller Left Tube Nut",
+      "Lower Intake Roller Right Screw 2"
+    ],
+    "Racks": [
+      "Left Rack Screw",
+      "Left Outer Rack",
+      "Right Rack Screw",
+      "Left Rack Screw 2",
+      "Left Inner Rack",
+      "Right Rack Screw 2",
+      "Right Rack Screw 3",
+      "Right Rack Screw 4",
+      "Right Rack Screw 5",
+      "Left Rack Screw 3",
+      "Left Rack Screw 4",
+      "Right Rack Screw 6",
+      "Left Rack Screw 5",
+      "Right Outer Rack",
+      "Left Rack Screw 6",
+      "Right Inner Rack"
+    ],
+    "Roller Motor": [
+      "12t Roller Motor Pulley",
+      "Roller Motor Screw",
+      "Roller Motor Standoff",
+      "Roller Motor Screw 2",
+      "Roller Motor",
+      "Roller Motor Screw 3",
+      "Roller Motor Standoff 2",
+      "Roller Motor Standoff 3"
+    ],
+    "Upper Intake Roller": [
+      "Upper Intake Roller Left Axle Screw",
+      "Upper Intake Roller Right Axle Screw",
+      "Upper Intake Roller Right 42t Pulley",
+      "Upper Intake Roller Right Screw",
+      "Upper Intake Roller Right Spline Insert",
+      "Upper Intake Roller Left Spacer",
+      "Upper Intake Roller Left Screw",
+      "Upper Intake Roller",
+      "Upper Intake Roller Right Screw 2",
+      "Upper Intake Roller Left Screw 2",
+      "Upper Intake Roller Axle",
+      "Upper Intake Roller Left Tube Nut",
+      "Upper Intake Roller Right Tube Nut",
+      "Upper Intake Roller Left Spline Insert",
+      "Upper Intake Roller Right Spacer",
+      "Upper Intake Roller Left 24t Pulley"
+    ]
+  },
+  "runs": {
+    "60t Belt": {
+      "type": "belt",
+      "around": [
+        "Lower Intake Roller Left 24t Pulley",
+        "Upper Intake Roller Left 24t Pulley"
+      ],
+      "buy": {
+        "name": "60T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 60
+    },
+    "55t Belt": {
+      "type": "belt",
+      "around": [
+        "12t Roller Motor Pulley",
+        "Upper Intake Roller Right 42t Pulley"
+      ],
+      "buy": {
+        "name": "55T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 55
+    }
+  }
+}

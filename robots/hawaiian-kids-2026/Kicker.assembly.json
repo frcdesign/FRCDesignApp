@@ -1,0 +1,1605 @@
+{
+  "format": 1,
+  "name": "Kicker",
+  "units": "in",
+  "kind": "mechanism",
+  "parts": {
+    "Kicker Gearbox Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_125"
+      },
+      "at": [
+        -10.358592,
+        9.4995,
+        7.269486
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865989881,
+        0,
+        0.500061522
+      ]
+    },
+    "Kicker Ramp": {
+      "step": "step/Kicker Ramp.step",
+      "color": "#323232"
+    },
+    "Kicker Gearbox Nut": {
+      "part": "fasteners/nut",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "type": "HEX"
+      },
+      "at": [
+        -10.358845,
+        8.5,
+        9.019611
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        -3.594e-06
+      ]
+    },
+    "Back Kicker Plate": {
+      "step": "step/Kicker Motor Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Kicker Motor Spacer": {
+      "step": "step/Kicker Motor Spacer.step",
+      "color": "#323232"
+    },
+    "Kicker Gearbox Plate": {
+      "step": "step/Kicker Gearbox Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Front Kicker Plate": {
+      "step": "step/Kicker Vert Roller Plate.step",
+      "color": "#e6e6e6"
+    },
+    "Kicker Gearbox Standoff": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "0.75 in",
+        "color": "323232"
+      },
+      "at": [
+        -10.437068,
+        8.625,
+        6.605822
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866128022,
+        0,
+        -0.499822218
+      ]
+    },
+    "Right Kicker Shaft": {
+      "step": "step/1-2- Rounded Hex (7.187- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        -3.638062,
+        2.9375,
+        12.25
+      ]
+    },
+    "Kicker Gear Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -10.480526,
+        8.497625,
+        7.969611
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Kicker Drive 30t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        -11.408845,
+        9.03225,
+        9.14784
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.499998195,
+        0,
+        -0.866026446
+      ]
+    },
+    "Kicker Gearbox Standoff 2": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "0.75 in",
+        "color": "323232"
+      },
+      "at": [
+        -10.35908,
+        8.625,
+        9.019767
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866128022,
+        0,
+        -0.499822218
+      ]
+    },
+    "Kicker Gearbox Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -10.437086,
+        9.4995,
+        6.605541
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865987567,
+        0,
+        0.500065529
+      ]
+    },
+    "Ramp Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -10.219237,
+        3.0005,
+        10.144678
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        -0.500068875
+      ]
+    },
+    "Kicker Gear Shaft": {
+      "step": "step/1-2- Rounded Hex (1.688- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        -10.480526,
+        8.427657,
+        7.969611
+      ]
+    },
+    "Left Kicker 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -10.861658,
+        9.84375,
+        12.24971
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.866025505,
+        0,
+        -0.499999824
+      ]
+    },
+    "Left Kicker Shaft": {
+      "step": "step/1-2- Rounded Hex (7.187- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        -10.861939,
+        2.9375,
+        12.25
+      ]
+    },
+    "Kicker Gear Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -10.480526,
+        9.502375,
+        7.969611
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Kicker Gearbox Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -11.56342,
+        9.4995,
+        7.394209
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865987567,
+        0,
+        0.500065529
+      ]
+    },
+    "Kicker Gearbox Standoff 3": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "0.75 in",
+        "color": "323232"
+      },
+      "at": [
+        -11.394569,
+        8.625,
+        6.436989
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866128022,
+        0,
+        -0.499822218
+      ]
+    },
+    "Kicker Motor": {
+      "part": "motors/krakenX44",
+      "at": [
+        -11.000001,
+        8.25,
+        7.0
+      ],
+      "zAxis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "xAxis": [
+        -0.996194698,
+        0.0,
+        0.087155743
+      ]
+    },
+    "Ramp Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -7.724746,
+        3.0005,
+        6.678316
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        -0.500068875
+      ]
+    },
+    "Kicker Gearbox Standoff 4": {
+      "part": "customSpacers/customSpacer",
+      "choices": {
+        "boreType": "ROUND",
+        "boreDiameter": "0.196 in",
+        "outside": "0.375 in",
+        "length": "0.75 in",
+        "color": "323232"
+      },
+      "at": [
+        -11.563402,
+        8.625,
+        7.39449
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866128022,
+        0,
+        -0.499822218
+      ]
+    },
+    "Kicker Drive Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -11.408845,
+        9.502375,
+        9.14784
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Ramp Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -10.219237,
+        9.4995,
+        10.144428
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        0.500068875
+      ]
+    },
+    "Kicker Nut Strip": {
+      "step": "step/Nut Strip (1-2- Square ,1-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -11.611939,
+        3.375,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Ramp Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -7.724746,
+        9.4995,
+        6.678066
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        0.500068875
+      ]
+    },
+    "Left Kicker Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A50"
+      },
+      "at": [
+        -10.861939,
+        6.25,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.500000269,
+        0,
+        0.866025249
+      ]
+    },
+    "Kicker Gear Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -10.480526,
+        10.115157,
+        7.969611
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        0.500022708
+      ]
+    },
+    "14t Kicker Motor Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "SPLINE_XS",
+        "teeth": "T14_STEEL"
+      },
+      "at": [
+        -11.000001,
+        8.84375,
+        7
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.651149559,
+        0,
+        0.75894944
+      ]
+    },
+    "Kicker Nut Strip 2": {
+      "step": "step/Nut Strip (1-2- Square ,1-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -11.611939,
+        9.125,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Kicker Gear 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -10.480246,
+        9.84375,
+        7.969321
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.866025505,
+        0,
+        -0.499999824
+      ]
+    },
+    "Kicker Drive 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -11.408565,
+        9.84375,
+        9.14755
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.866025505,
+        0,
+        -0.499999824
+      ]
+    },
+    "Right Kicker Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.638062,
+        9.502375,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Kicker Drive Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -11.408845,
+        8.4375,
+        9.14784
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Kicker Gearbox Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_5"
+      },
+      "at": [
+        -11.394587,
+        9.4995,
+        6.436708
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865987567,
+        0,
+        0.500065529
+      ]
+    },
+    "Left Kicker Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -10.861939,
+        2.9375,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Left Kicker Bearing": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -10.861939,
+        2.997625,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Right Kicker Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -3.638062,
+        2.997625,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Kicker Nut Strip 3": {
+      "step": "step/Nut Strip (1-2- Square ,1-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -3.388062,
+        9.125,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Kicker Screw": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -11.361687,
+        3.0005,
+        13.500125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        -0.500051349
+      ]
+    },
+    "Kicker Gear Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -10.480526,
+        8.427657,
+        7.969611
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Kicker Gear 30t Gear": {
+      "part": "gears/gear",
+      "choices": {
+        "vendor": "WCP",
+        "pitch": "DP_20",
+        "bore": "HEX_1_2",
+        "teeth": "T30_ALUMINUM"
+      },
+      "at": [
+        -10.480526,
+        9.03225,
+        7.969611
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.499998195,
+        0,
+        -0.866026446
+      ]
+    },
+    "Left Kicker Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -10.861939,
+        10.125,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        0.500022708
+      ]
+    },
+    "Ramp Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -4.749748,
+        9.4995,
+        5.429927
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        0.500068875
+      ]
+    },
+    "Kicker Screw 2": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -11.361687,
+        9.4995,
+        13.499875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        0.500051349
+      ]
+    },
+    "Right Kicker Wheel": {
+      "part": "wheels/wheel",
+      "choices": {
+        "vendor": "AM",
+        "wheelType": "STEALTH",
+        "bore": "HEX_1_2",
+        "size": "D2_W1",
+        "durometer": "A50"
+      },
+      "at": [
+        -3.638062,
+        6.25,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.500000269,
+        0,
+        0.866025249
+      ]
+    },
+    "Kicker Screw 3": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -11.861687,
+        3.0005,
+        13.500125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        -0.500051349
+      ]
+    },
+    "Kicker Screw 4": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -11.861687,
+        9.4995,
+        13.499875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        0.500051349
+      ]
+    },
+    "Right Kicker Shaft End Screw": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -3.638062,
+        10.125,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        0.500022708
+      ]
+    },
+    "Kicker Screw 5": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -3.13781,
+        3.0005,
+        13.500125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        -0.500051349
+      ]
+    },
+    "Kicker Nut Strip 4": {
+      "step": "step/Nut Strip (1-2- Square ,1-  , #10-32 Tapped, Alternating .5- Hole Spacing).step",
+      "color": "#373737",
+      "buy": {
+        "name": "Nut Strip (1/2\" Square ,1\" , #10-32 Tapped, Alternating .5\" Hole Spacing)",
+        "vendor": "Any"
+      },
+      "at": [
+        -3.388062,
+        3.375,
+        13.5
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "Left Kicker Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -10.861939,
+        9.502375,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        -0.500072199
+      ]
+    },
+    "Ramp Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -9.246501,
+        9.4995,
+        8.213702
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        0.500068875
+      ]
+    },
+    "Kicker Screw 6": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -3.63781,
+        9.4995,
+        13.499875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        0.500051349
+      ]
+    },
+    "Kicker Drive Shaft": {
+      "step": "step/1-2- Rounded Hex (1.688- L, 13.75mm OD).step",
+      "color": "#373737",
+      "acts": {
+        "as": "shaft",
+        "axis": "axis",
+        "profile": "hex"
+      },
+      "connectors": {
+        "axis": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "zAxis": [
+            0,
+            1,
+            0
+          ],
+          "xAxis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "at": [
+        -11.408845,
+        8.4375,
+        9.14784
+      ]
+    },
+    "Kicker Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -3.63781,
+        3.0005,
+        13.500125
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        -0.500051349
+      ]
+    },
+    "Ramp Screw 7": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -4.749748,
+        3.0005,
+        5.430177
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        -0.500068875
+      ]
+    },
+    "Kicker Drive Bearing 2": {
+      "part": "bearings/bearing",
+      "choices": {
+        "vendor": "GENERIC",
+        "type": "FLANGED",
+        "bore": "ROUNDED_HEX",
+        "size": "IN_1_2",
+        "dimensions": "OD_1_X_0_281"
+      },
+      "at": [
+        -11.408845,
+        8.497625,
+        9.14784
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.865983716,
+        0,
+        0.500072199
+      ]
+    },
+    "Kicker Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_0_625"
+      },
+      "at": [
+        -3.13781,
+        9.4995,
+        13.499875
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.865995756,
+        0,
+        0.500051349
+      ]
+    },
+    "Right Kicker 18t Pulley": {
+      "part": "pulleys/pulley",
+      "choices": {
+        "vendor": "WCP",
+        "belt": "HTD_5MM",
+        "bore": "HEX_1_2",
+        "teeth": "T18_ALUMINUM",
+        "width": "MM_9"
+      },
+      "at": [
+        -3.637781,
+        9.84375,
+        12.24971
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        -0.866025505,
+        0,
+        -0.499999824
+      ]
+    },
+    "Right Kicker Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -3.638062,
+        2.9375,
+        12.25
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        -0.500022708
+      ]
+    },
+    "Ramp Screw 8": {
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "GENERIC",
+        "size": "NO_10_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_2"
+      },
+      "at": [
+        -9.246501,
+        3.0005,
+        8.213953
+      ],
+      "zAxis": [
+        0,
+        -1,
+        0
+      ],
+      "xAxis": [
+        -0.865985635,
+        0,
+        -0.500068875
+      ]
+    },
+    "Kicker Drive Shaft End Screw 2": {
+      "part": "hardware/shaftEndScrew",
+      "choices": {
+        "vendor": "WCP",
+        "type": "STANDARD",
+        "length": "IN_0_25"
+      },
+      "at": [
+        -11.408845,
+        10.125,
+        9.14784
+      ],
+      "zAxis": [
+        0,
+        1,
+        0
+      ],
+      "xAxis": [
+        0.866012293,
+        0,
+        0.500022708
+      ]
+    }
+  },
+  "folders": {
+    "Kicker Drive Shaft": [
+      "Kicker Drive 30t Gear",
+      "Kicker Drive Bearing",
+      "Kicker Drive 18t Pulley",
+      "Kicker Drive Shaft End Screw",
+      "Kicker Drive Shaft",
+      "Kicker Drive Bearing 2",
+      "Kicker Drive Shaft End Screw 2"
+    ],
+    "Kicker Frame": [
+      "Kicker Ramp",
+      "Back Kicker Plate",
+      "Front Kicker Plate",
+      "Ramp Screw",
+      "Ramp Screw 2",
+      "Ramp Screw 3",
+      "Kicker Nut Strip",
+      "Ramp Screw 4",
+      "Kicker Nut Strip 2",
+      "Kicker Nut Strip 3",
+      "Kicker Screw",
+      "Ramp Screw 5",
+      "Kicker Screw 2",
+      "Kicker Screw 3",
+      "Kicker Screw 4",
+      "Kicker Screw 5",
+      "Kicker Nut Strip 4",
+      "Ramp Screw 6",
+      "Kicker Screw 6",
+      "Kicker Screw 7",
+      "Ramp Screw 7",
+      "Kicker Screw 8",
+      "Ramp Screw 8"
+    ],
+    "Kicker Gear Shaft": [
+      "Kicker Gear Bearing",
+      "Kicker Gear Shaft",
+      "Kicker Gear Bearing 2",
+      "Kicker Gear Shaft End Screw",
+      "Kicker Gear 18t Pulley",
+      "Kicker Gear Shaft End Screw 2",
+      "Kicker Gear 30t Gear"
+    ],
+    "Kicker Gearbox": [
+      "Kicker Gearbox Screw",
+      "Kicker Gearbox Nut",
+      "Kicker Motor Spacer",
+      "Kicker Gearbox Plate",
+      "Kicker Gearbox Standoff",
+      "Kicker Gearbox Standoff 2",
+      "Kicker Gearbox Screw 2",
+      "Kicker Gearbox Screw 3",
+      "Kicker Gearbox Standoff 3",
+      "Kicker Motor",
+      "Kicker Gearbox Standoff 4",
+      "14t Kicker Motor Gear",
+      "Kicker Gearbox Screw 4"
+    ],
+    "Left Kicker Shaft": [
+      "Left Kicker 18t Pulley",
+      "Left Kicker Shaft",
+      "Left Kicker Wheel",
+      "Left Kicker Shaft End Screw",
+      "Left Kicker Bearing",
+      "Left Kicker Shaft End Screw 2",
+      "Left Kicker Bearing 2"
+    ],
+    "Right Kicker Shaft": [
+      "Right Kicker Shaft",
+      "Right Kicker Bearing",
+      "Right Kicker Bearing 2",
+      "Right Kicker Wheel",
+      "Right Kicker Shaft End Screw",
+      "Right Kicker 18t Pulley",
+      "Right Kicker Shaft End Screw 2"
+    ]
+  },
+  "runs": {
+    "100t Belt": {
+      "type": "belt",
+      "around": [
+        "Kicker Gear 18t Pulley",
+        "Right Kicker 18t Pulley"
+      ],
+      "buy": {
+        "name": "100T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 100
+    },
+    "50t Belt": {
+      "type": "belt",
+      "around": [
+        "Kicker Drive 18t Pulley",
+        "Left Kicker 18t Pulley"
+      ],
+      "buy": {
+        "name": "50T 5mm HTD Belt, 9 mm wide",
+        "vendor": "Any"
+      },
+      "width": 0.3543,
+      "teeth": 50
+    }
+  }
+}
