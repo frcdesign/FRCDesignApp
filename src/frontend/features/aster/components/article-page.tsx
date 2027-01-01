@@ -13,7 +13,10 @@ import {
 } from "@mantine/core";
 import { CubeIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
-import { modelPath } from "@backend/features/aster/records-contract";
+import {
+    blueAllianceUrl,
+    modelPath
+} from "@backend/features/aster/records-contract";
 import {
     type Article,
     type ArticleAlert,
@@ -73,6 +76,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
     const { topic, article } = props;
     const { title, intro, sections, links } = article;
     const commenting = useCommenting(topic);
+    const robot = robotOf(topic);
     const articleRef = useRef<HTMLDivElement>(null);
     // The comments take its place
     const hasAside = useHasRoom(1400) && !commenting?.isOpen;
@@ -117,6 +121,7 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                         )}
                     </Group>
                 </Group>
+                {robot && <RobotHeader robot={robot} />}
                 <ArticleWords>{intro}</ArticleWords>
                 {!hasAside && (
                     <Group gap="md" wrap="wrap">
@@ -160,6 +165,32 @@ export function ArticlePage(props: ArticlePageProps): ReactNode {
                 />
             )}
         </Group>
+    );
+}
+
+interface RobotHeaderProps {
+    robot: LibraryRobot;
+}
+
+/** When the robot played, and where its team and others show it. */
+function RobotHeader(props: RobotHeaderProps): ReactNode {
+    const { record } = props.robot;
+    const { cadUrl, threadUrl } = record;
+    const blueAlliance = blueAllianceUrl(undefined, record);
+    const links: ArticleLink[] = [
+        ...(cadUrl ? [{ title: m.asterOpenCad(), url: cadUrl }] : []),
+        { title: m.asterArticleThread(), url: threadUrl },
+        ...(blueAlliance
+            ? [{ title: m.asterBlueAlliance(), url: blueAlliance }]
+            : [])
+    ];
+    return (
+        <Stack gap="xs">
+            <Stack gap={0}>
+                <RobotLines record={record} />
+            </Stack>
+            <Links links={links} />
+        </Stack>
     );
 }
 

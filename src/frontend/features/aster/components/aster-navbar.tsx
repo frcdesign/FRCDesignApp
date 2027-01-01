@@ -1,6 +1,7 @@
 import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import {
     ArrowLeftIcon,
+    BookOpenIcon,
     CaretLeftIcon,
     CaretRightIcon,
     ClockCounterClockwiseIcon,
@@ -14,6 +15,7 @@ import {
     Link,
     useCanGoBack,
     useLocation,
+    useNavigate,
     useParams,
     useRouter,
     useSearch
@@ -24,6 +26,8 @@ import {
     type OpenedProposal
 } from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
+import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
+import { isArticleId } from "../../../../../skill/src/assembly/read-article.ts";
 import { NavbarRow, SettingsControls } from "../../../components/app-navbar";
 import { NavbarMenu } from "../../../components/navbar-menu";
 import {
@@ -47,6 +51,7 @@ import {
     openShare,
     openVersions
 } from "../open-modals";
+import { ARTICLES_URL } from "../navigation";
 import { useDesignQuery } from "../queries";
 import { AsterBrand } from "./aster-brand";
 
@@ -190,13 +195,24 @@ function ProposalName(props: ProposalNameProps): ReactNode {
 function useRobotActions(designId: string): NavbarAction[] {
     const { link } = useSearch({ strict: false });
     const { data: design } = useDesignQuery(designId, link);
+    const navigate = useNavigate();
     if (!design) return [];
     const { isExample, canComment, published, proposal, manage, record } =
         design;
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
-    // One with nothing published says it on its page
-    if (published && !proposal && (record || canManage)) {
+    if (isArticleId(designId) && ARTICLES[designId]) {
+        actions.push({
+            label: m.asterRobotWriteup(),
+            icon: BookOpenIcon,
+            onClick: () =>
+                void navigate({
+                    to: `${ARTICLES_URL}/$topic`,
+                    params: { topic: designId }
+                })
+        });
+        // One with nothing published says it on its page
+    } else if (published && !proposal && (record || canManage)) {
         actions.push({
             label: m.asterRobotAbout(),
             icon: InfoIcon,

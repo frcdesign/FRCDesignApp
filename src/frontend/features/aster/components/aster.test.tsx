@@ -69,7 +69,8 @@ const mocks = vi.hoisted(() => ({
     navigate: vi.fn(),
     back: vi.fn(),
     openUploadKey: vi.fn(),
-    importRobot: vi.fn()
+    importRobot: vi.fn(),
+    useParams: vi.fn(() => ({ designId: "one" }))
 }));
 
 vi.mock("../import/import-robot", () => ({ importRobot: mocks.importRobot }));
@@ -92,7 +93,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     useCanGoBack: () => true,
     useRouter: () => ({ history: { back: mocks.back } }),
     useLocation: () => ({}),
-    useParams: () => ({ designId: "one" }),
+    useParams: mocks.useParams,
     useSearch: () => ({})
 }));
 vi.mock("../open-upload-key", () => ({
@@ -111,7 +112,6 @@ const { commentsQueryKey, designQueryKey, designsQueryKey } =
 const { ArticlePage } = await import("./article-page");
 const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
-const { RobotAbout } = await import("./robot-about");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
 const { NewRobotForm } = await import("./new-robot-form");
@@ -131,6 +131,7 @@ const { AllowAgent } = await import("../../agents/components/allow-agent");
 afterEach(() => {
     vi.clearAllMocks();
     mocks.apiGet.mockReset();
+    mocks.useParams.mockReturnValue({ designId: "one" });
     sessionStorage.clear();
     // Only a few show at once, so another test's would hold up the next
     notifications.cleanQueue();
@@ -287,6 +288,40 @@ it("keeps to the robot's name and a menu in the navbar on a phone", async () => 
         "Settings"
     ]);
     vi.mocked(window.matchMedia).mockRestore();
+});
+
+it("goes from a library robot to its writeup, which links its CAD", async () => {
+    mocks.useParams.mockReturnValue({ designId: "2910-2025" });
+    const queryClient = client();
+    queryClient.setQueryData<DesignOut>(
+        designQueryKey("2910-2025", undefined),
+        {
+            ...robot("2910-2025"),
+            record: { season: 2025, builtBy: 2910 },
+            documents: [],
+            canComment: false,
+            published: { version: 1 } as unknown as DesignOut["published"]
+        }
+    );
+    const { unmount } = renderWithProviders(<AsterNavbar />, queryClient);
+    expect(screen.queryByText("About this robot")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Writeup" }));
+    expect(mocks.navigate).toHaveBeenCalledWith({
+        to: "/aster/articles/$topic",
+        params: { topic: "2910-2025" }
+    });
+    unmount();
+
+    renderWithProviders(
+        <ArticlePage topic="2910-2025" article={ARTICLES["2910-2025"]!} />,
+        queryClient
+    );
+    const hrefOf = (text: string) =>
+        screen.getAllByText(text)[0].closest("a")!.getAttribute("href");
+    expect(hrefOf("Open CAD")).toMatch(/^https:\/\/2910\.onshape\.com\//);
+    expect(hrefOf("The Blue Alliance")).toBe(
+        "https://www.thebluealliance.com/team/2910/2025"
+    );
 });
 
 it("signs in with an emailed code, and asks a new account for its name", async () => {
@@ -1908,26 +1943,6 @@ describe("articles", () => {
         );
         within(screen.getByRole("alert")).getByText("Dips");
         screen.getByText("Maybe");
-    });
-
-    it("are listed on each robot they show", async () => {
-        mocks.apiGet.mockRejectedValue(new Error("Only hosted robots are"));
-        renderWithProviders(
-            <RobotAbout
-                design={{
-                    ...robot("2910-2025"),
-                    record: { season: 2025, builtBy: 2910 },
-                    documents: [],
-                    canComment: false
-                }}
-                link={undefined}
-            />,
-            client(false)
-        );
-        const link = await screen.findByText(/^Rigging an elevator: /);
-        expect(link.closest("a")!.getAttribute("href")).toMatch(
-            /^\/aster\/articles\/elevator#./
-        );
     });
 
     it("can be on a robot marked as a past one when it's made", async () => {
