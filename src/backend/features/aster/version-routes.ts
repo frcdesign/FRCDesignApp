@@ -1,6 +1,7 @@
 /** A hosted robot's versions, which its team sees, and its managers and their agents change. */
 import type { MiddlewareHandler } from "hono";
 import z from "zod";
+import type { Author } from "../../../../skill/src/assembly/comment.ts";
 import { undoRenames } from "../../../../skill/src/assembly/relink.ts";
 import { getDb } from "../../db/client";
 import { runInBackground } from "../../lib/background";
@@ -25,7 +26,11 @@ import {
     requireViewerMiddleware,
     designRoute
 } from "./guards";
-import { requireUndecided, versionBefore } from "./proposals";
+import {
+    requireUndecided,
+    requireUnprotected,
+    versionBefore
+} from "./proposals";
 import type { DesignRow } from "./store";
 import {
     addVersion,
@@ -61,12 +66,13 @@ const comparedVersions = z.object({
 /** The same routes for people and their agents. */
 export function versionRoutes(
     base: string,
-    guard: MiddlewareHandler<AppContextEnv>
+    guard: MiddlewareHandler<AppContextEnv>,
+    by: Author
 ) {
     const routes = getApp();
     const list = async (c: AppContext, { id }: DesignRow) =>
         c.json({
-            versions: await listVersions(getDb(c.env.DB), id)
+            versions: await listVersions(getDb(c.env.DB), id, by)
         } satisfies DesignVersionsOut);
     const named = (c: AppContext, { id }: DesignRow) =>
         getVersion(getDb(c.env.DB), id, Number(getRequiredParam(c, "number")));
@@ -112,6 +118,10 @@ export function versionRoutes(
             const { from, name } = c.req.valid("json");
             const db = getDb(c.env.DB);
             await requireUndecided(db, design);
+            // Without an earlier one it only names the robot as it is
+            if (by === "ai" && from !== undefined) {
+                await requireUnprotected(db, design);
+            }
             const userId = await c.var.getUserId();
             const copied = await getVersion(db, design.id, from);
             const { manifest, source, files } = copied;
@@ -124,6 +134,10 @@ export function versionRoutes(
                 source,
                 files,
                 name: name ?? kept ?? undefined,
+                note:
+                    from === undefined
+                        ? undefined
+                        : `Restored version ${from}.`,
                 userId,
                 renames
             });
@@ -167,5 +181,6 @@ export function versionRoutes(
 
 export const asterVersionRoutes = versionRoutes(
     designRoute(),
-    requireViewerMiddleware
+    requireViewerMiddleware,
+    "team"
 );

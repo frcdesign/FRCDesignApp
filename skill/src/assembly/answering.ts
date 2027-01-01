@@ -49,6 +49,10 @@ const beforeAnswering = (by: Answering) =>
 export const PUBLISH_CHANGES =
     "Publish each change yourself once check agrees with it, without asking: assembly publish with --robot, --note and --for with this comment's id. Everyone on the robot is told, and its comment shows them what changed, with a way to undo it. Then reply. Only a proposal's changes stay off the robot until a person merges them.";
 
+/** In place of publishing, on a robot whose team protects it. */
+export const PROPOSE_CHANGES =
+    "This robot is protected: it changes only when a person merges a proposal, and a publish to it is refused. So wherever howToAnswer has you make a change, propose it instead, naming this comment, publish the change to the proposal, then reply with its url and what changed, and leave the comment open: merging resolves it. A comment on a proposal is different: publish to that proposal, then answer.";
+
 type Shown = Pick<Comment, "type" | "status" | "messages" | "isWorking">;
 
 /** What someone tagged, in millimeters, as connectors are. */

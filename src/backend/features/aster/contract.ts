@@ -123,6 +123,8 @@ export interface DesignVersion {
     note?: string;
     /** `ai` for one an agent published by itself. */
     by?: Author;
+    /** Whoever made it, or whose agent did, by name. Only people are told. */
+    author?: string;
     /** The comments it's an answer to, by id. */
     comments?: string[];
 }
@@ -254,6 +256,8 @@ export interface DesignOut extends DesignSummary {
     canComment: boolean;
     /** The number of the one that's shown, for its team alone. */
     version?: number;
+    /** Whether it changes only when a person merges a proposal, for its team alone. */
+    isProtected?: true;
     /** What it proposes, if it's a proposal and not a robot. */
     proposal?: OpenedProposal;
     /** What its managers can change; absent for everybody else. */
@@ -382,6 +386,8 @@ export interface DesignCommentsOut {
     comments: PlacedComment[];
     /** What agents are doing about them. Only people are told. */
     agents?: AgentPresence;
+    /** Whether the robot changes only when a person merges a proposal. Only agents are told. */
+    isProtected?: true;
 }
 
 /** The longest one request waits for a comment, which is less than what sits between would cut it off at. */
@@ -411,6 +417,8 @@ export interface AgentRobot extends AgentProposal {
     /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
     isPublished: boolean;
+    /** Whether it changes only when a person merges a proposal. */
+    isProtected?: true;
     /** The open ones. */
     proposals: AgentProposal[];
 }

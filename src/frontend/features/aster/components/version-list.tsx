@@ -2,22 +2,21 @@ import { Badge, Menu, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import {
     ArrowCounterClockwiseIcon,
+    ArrowsLeftRightIcon,
     ClockCounterClockwiseIcon,
     CubeIcon,
+    GitBranchIcon,
     PencilSimpleIcon,
     TrashIcon
 } from "@phosphor-icons/react";
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import {
     MAX_VERSION_NAME_LENGTH,
     type DesignVersion
 } from "@backend/features/aster/contract";
-import { AppModalBody } from "../../../components/app-modal";
-import { SectionError, SectionLoading } from "../../../components/app-notice";
 import { EditableName } from "../../../components/editable-name";
-import { CardTitle, ItemRow, ItemTable } from "../../../components/item-row";
-import { useAppModal } from "../../../components/open-app-modal";
+import { ItemRow, ItemTable } from "../../../components/item-row";
 import { formatTimeAgo } from "../../../lib/format-time";
 import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
@@ -25,78 +24,85 @@ import { ASTER_URL } from "../navigation";
 import {
     useDeleteVersionMutation,
     useNameVersionMutation,
-    useRestoreVersionMutation,
-    useVersionsQuery
+    useRestoreVersionMutation
 } from "../queries";
 import { versionLabel } from "../version-label";
+import { HistoryEntry } from "./history-entry";
 
 interface VersionListProps {
     designId: string;
+    /** The newest first. */
+    versions: DesignVersion[];
     /** Whether they can be changed, not only opened. */
     canManage: boolean;
+    /** The number of the one that's open, in place of the newest. */
+    shown?: number;
+    /** The proposal a version was merged from, by its number. */
+    mergedFrom: ReadonlyMap<number, string>;
 }
 
-/** A robot's versions, the newest first. */
+/** A robot's versions, each with what changed in it. */
 export function VersionList(props: VersionListProps): ReactNode {
-    const { designId, canManage } = props;
-    const versionsQuery = useVersionsQuery(designId);
-    if (versionsQuery.isPending) {
-        return <SectionLoading title={m.asterVersionsLoading()} />;
-    }
-    if (versionsQuery.isError) {
-        return (
-            <SectionError
-                title={m.asterVersionsFailed()}
-                error={versionsQuery.error}
-            />
-        );
-    }
+    const { designId, versions, canManage, shown, mergedFrom } = props;
     return (
-        <AppModalBody gap={0}>
-            <ItemTable>
-                {versionsQuery.data.versions.map((version, i) => (
-                    <VersionRow
-                        key={version.number}
-                        designId={designId}
-                        version={version}
-                        isCurrent={i === 0}
-                        canManage={canManage}
-                    />
-                ))}
-            </ItemTable>
-        </AppModalBody>
+        <ItemTable>
+            {versions.map((version, i) => (
+                <VersionRow
+                    key={version.number}
+                    designId={designId}
+                    version={version}
+                    before={versions.at(i + 1)?.number}
+                    isCurrent={i === 0}
+                    isShown={version.number === shown}
+                    proposalId={mergedFrom.get(version.number)}
+                    canManage={canManage}
+                />
+            ))}
+        </ItemTable>
     );
 }
 
-interface VersionRowProps extends VersionListProps {
+interface VersionRowProps extends Pick<
+    VersionListProps,
+    "designId" | "canManage"
+> {
     version: DesignVersion;
+    /** The number of the one before it, unless it's the first. */
+    before: number | undefined;
     isCurrent: boolean;
+    isShown: boolean;
+    /** The proposal it was merged from. */
+    proposalId: string | undefined;
 }
 
+/** Shows what a version changed, and the robot as it was from its menu. */
 function VersionRow(props: VersionRowProps): ReactNode {
-    const { designId, version, isCurrent, canManage } = props;
-    const { number, name, at } = version;
+    const { designId, version, before, canManage } = props;
+    const { isCurrent, isShown, proposalId } = props;
+    const { number, name, at, note } = version;
     const nameMutation = useNameVersionMutation(designId);
     const restoreMutation = useRestoreVersionMutation(designId);
     const deleteMutation = useDeleteVersionMutation(designId);
     const [isRenaming, setIsRenaming] = useState(false);
     const navigate = useNavigate();
-    const { compare: compared } = useSearch({ strict: false });
-    const modal = useAppModal();
     const label = versionLabel(version);
     const when = formatTimeAgo(Date.parse(at));
 
-    const show = (search: { version?: number; compare?: number }) => {
-        modal.close();
+    const show = (search: {
+        version?: number;
+        compare?: number;
+        to?: number;
+    }) =>
         void navigate({
             to: `${ASTER_URL}/$designId`,
             params: { designId },
-            search,
-            // Closing a comparison goes back, which is never to another one
-            replace: compared !== undefined && search.compare !== undefined
+            search
         });
-    };
-    const open = (shown: number | undefined) => show({ version: shown });
+    const open = () => show({ version: isCurrent ? undefined : number });
+    const seeChanges =
+        before !== undefined
+            ? () => show({ compare: before, to: number })
+            : undefined;
     const confirmDelete = () =>
         modals.openConfirmModal({
             title: m.asterVersionDelete(),
@@ -112,7 +118,7 @@ function VersionRow(props: VersionRowProps): ReactNode {
     return (
         <ItemRow
             onClick={() => {
-                if (!isRenaming) open(isCurrent ? undefined : number);
+                if (!isRenaming) (seeChanges ?? open)();
             }}
             left={
                 <EditableName
@@ -124,33 +130,55 @@ function VersionRow(props: VersionRowProps): ReactNode {
                     }
                     maxLength={MAX_VERSION_NAME_LENGTH}
                 >
-                    <CardTitle
+                    <HistoryEntry
                         title={label}
-                        subtitle={
-                            <Text size="sm" c={StatusColor.DIMMED} truncate>
-                                {name === undefined
-                                    ? when
-                                    : m.asterVersionWhen({ number, when })}
-                            </Text>
-                        }
                         badge={
-                            isCurrent && (
-                                <Badge variant="light">
-                                    {m.asterVersionCurrent()}
+                            (isCurrent || isShown) && (
+                                <Badge variant={isShown ? "filled" : "light"}>
+                                    {isShown
+                                        ? m.asterVersionShown()
+                                        : m.asterVersionCurrent()}
                                 </Badge>
                             )
                         }
+                        about={[
+                            name === undefined
+                                ? when
+                                : m.asterVersionWhen({ number, when }),
+                            authorOf(version)
+                        ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        note={note}
                     />
                 </EditableName>
             }
             menuItems={
                 <>
-                    <Menu.Item
-                        leftSection={<CubeIcon />}
-                        onClick={() => open(isCurrent ? undefined : number)}
-                    >
+                    {seeChanges && (
+                        <Menu.Item
+                            leftSection={<ArrowsLeftRightIcon />}
+                            onClick={seeChanges}
+                        >
+                            {m.asterSeeChanges()}
+                        </Menu.Item>
+                    )}
+                    <Menu.Item leftSection={<CubeIcon />} onClick={open}>
                         {m.asterVersionOpen()}
                     </Menu.Item>
+                    {proposalId !== undefined && (
+                        <Menu.Item
+                            leftSection={<GitBranchIcon />}
+                            onClick={() =>
+                                void navigate({
+                                    to: `${ASTER_URL}/$designId`,
+                                    params: { designId: proposalId }
+                                })
+                            }
+                        >
+                            {m.asterVersionProposal()}
+                        </Menu.Item>
+                    )}
                     {!isCurrent && (
                         <Menu.Item
                             leftSection={<ClockCounterClockwiseIcon />}
@@ -174,7 +202,7 @@ function VersionRow(props: VersionRowProps): ReactNode {
                                 disabled={restoreMutation.isPending}
                                 onClick={() =>
                                     restoreMutation.mutate(number, {
-                                        onSuccess: () => open(undefined)
+                                        onSuccess: () => show({})
                                     })
                                 }
                             >
@@ -193,4 +221,12 @@ function VersionRow(props: VersionRowProps): ReactNode {
             }
         />
     );
+}
+
+/** Who made it, or whose agent did, where that's known. */
+function authorOf({ by, author }: DesignVersion): string | undefined {
+    if (by !== "ai") return author;
+    return author
+        ? m.assemblyViewerByAiFor({ name: author })
+        : m.assemblyViewerByAi();
 }

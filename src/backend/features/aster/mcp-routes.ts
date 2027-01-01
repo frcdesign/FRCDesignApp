@@ -32,6 +32,7 @@ import { COMMENT_TOOLS } from "./mcp-comments";
 import INSTRUCTIONS from "./mcp-guide.md?raw";
 import { robotId as robot } from "./mcp-input";
 import { TEAM_SETUP_TOOLS } from "./mcp-team-setup";
+import { isProtected, requireUnprotected } from "./proposals";
 import {
     type DesignAccess,
     type DesignRow,
@@ -216,7 +217,7 @@ const TOOLS = {
     }),
     publish_change: mcpTool({
         description:
-            "Makes a checked change the robot's newest version, in the person's tab. Its team can undo it.",
+            "Makes a checked change the robot's newest version, in the person's tab. Its team can undo it. A protected robot takes none: publish to a proposal for it instead.",
         input: z.object({
             robot,
             job: z.string().describe("The job of the check_change to publish"),
@@ -285,7 +286,9 @@ async function readRobot(
     { robot, files = [] }: { robot: string; files?: string[] }
 ) {
     const { design, access } = await requireRobot(c, robot);
-    const version = await findVersion(getDb(c.env.DB), design.id);
+    const db = getDb(c.env.DB);
+    const version = await findVersion(db, design.id);
+    const isKept = await isProtected(db, design);
     const source = version?.source;
     const paths = Object.keys(source?.files ?? {});
     const unknown = files.filter((path) => !paths.includes(path));
@@ -316,7 +319,9 @@ async function readRobot(
         name: design.name,
         url: urlOf(c, design),
         version: version?.number ?? 0,
-        canPublish: access.canManage,
+        canPublish: access.canManage && !isKept,
+        // Then only a proposal can change it
+        isProtected: isKept || undefined,
         whole: source?.top,
         files: paths,
         texts,
@@ -447,6 +452,7 @@ async function publishChange(
 ) {
     const opened = await requireRobot(c, robot);
     if (!opened.access.canManage) throw notManagedError();
+    await requireUnprotected(getDb(c.env.DB), opened.design);
     const { base, files, isBuilt } = await changesOf(c, opened, job);
     if (!isBuilt) {
         throw handledError(

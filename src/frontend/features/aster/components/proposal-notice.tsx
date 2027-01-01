@@ -84,7 +84,7 @@ export function ProposalNotice(props: ProposalNoticeProps): ReactNode {
                     />
                 )}
                 {!isModeled && <Callout text={m.asterProposalNotModeled()} />}
-                <Group gap="xs">
+                <Group gap="xs" wrap="wrap">
                     {isModeled && (
                         <Button
                             size="compact-sm"

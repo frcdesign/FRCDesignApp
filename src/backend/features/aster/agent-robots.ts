@@ -6,7 +6,7 @@ import {
     ARTICLES_ID
 } from "./contract";
 import { canCommentOnExamples, listExamples } from "./examples";
-import { listOpenProposals } from "./proposals";
+import { listOpenProposals, protectedRobots } from "./proposals";
 import { articlePath } from "../../../../skill/src/assembly/articles.ts";
 import { getOpenComments, listDesigns } from "./store";
 import { listTeamArticles } from "./team-articles";
@@ -21,10 +21,9 @@ export async function getRobotSummaries(
     const teamArticles = await listTeamArticles(db, userId);
     const isAdmin = await canCommentOnExamples(c);
     const robots = isAdmin ? [...mine, ...(await listExamples(c))] : mine;
-    const proposals = await listOpenProposals(
-        db,
-        robots.map(({ id }) => id)
-    );
+    const ids = robots.map(({ id }) => id);
+    const proposals = await listOpenProposals(db, ids);
+    const kept = await protectedRobots(db, ids);
     const open = await getOpenComments(db, [
         ...[...robots, ...proposals, ...teamArticles].map(({ id }) => id),
         ARTICLES_ID
@@ -48,6 +47,7 @@ export async function getRobotSummaries(
             ...commented(id, name),
             team,
             isPublished: published !== undefined,
+            isProtected: kept.has(id) || undefined,
             proposals: proposals
                 .filter(({ robotId }) => robotId === id)
                 .map((each) => commented(each.id, each.name))

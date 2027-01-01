@@ -125,6 +125,7 @@ decision to them. [references/comments.md](references/comments.md) says when, an
 
 **Publish what you change on a robot in Aster as you go**, without asking each time. Its team is told, sees what changed, and can
 undo it. Only the first publish of a design, and merging a proposal, need a person to say so.
+Where `robots` says `isProtected`, every change is a proposal instead, however small.
 
 ### Propose major work first
 

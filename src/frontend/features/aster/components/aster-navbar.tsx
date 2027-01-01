@@ -4,8 +4,6 @@ import {
     BookOpenIcon,
     CaretLeftIcon,
     CaretRightIcon,
-    ClockCounterClockwiseIcon,
-    GitBranchIcon,
     InfoIcon,
     ShareNetworkIcon,
     SignInIcon,
@@ -50,12 +48,7 @@ import { openAiSetup } from "../../agents/open-ai-setup";
 import { useAiStatus } from "../../agents/use-ai-status";
 import { AiButton } from "../../agents/components/ai-button";
 import { robotTeamLine } from "../record-values";
-import {
-    openRobotAbout,
-    openProposals,
-    openShare,
-    openVersions
-} from "../open-modals";
+import { openRobotAbout, openShare } from "../open-modals";
 import { ARTICLES_URL } from "../navigation";
 import { useDesignQuery } from "../queries";
 import { AsterBrand } from "./aster-brand";
@@ -208,8 +201,7 @@ function useRobotActions(designId: string): NavbarAction[] {
     const { data: design } = useDesignQuery(designId, link);
     const navigate = useNavigate();
     if (!design) return [];
-    const { isExample, canComment, published, proposal, manage, record } =
-        design;
+    const { published, proposal, manage, record } = design;
     const canManage = manage !== undefined;
     const actions: NavbarAction[] = [];
     if (isArticleId(designId) && ARTICLES[designId]) {
@@ -228,22 +220,6 @@ function useRobotActions(designId: string): NavbarAction[] {
             label: m.asterRobotAbout(),
             icon: InfoIcon,
             onClick: () => openRobotAbout(designId, link)
-        });
-    }
-    // For the robot's team, once there's something to change
-    const isTeams = !isExample && canComment && published;
-    if (isTeams && !proposal) {
-        actions.push({
-            label: m.asterProposals(),
-            icon: GitBranchIcon,
-            onClick: () => openProposals(designId, canManage)
-        });
-    }
-    if (isTeams) {
-        actions.push({
-            label: m.asterVersions(),
-            icon: ClockCounterClockwiseIcon,
-            onClick: () => openVersions(designId, canManage)
         });
     }
     if (canManage && !proposal) {

@@ -19,7 +19,7 @@ Building and checking a robot happens in the person's own browser, in a tab that
    Before a new robot or mechanism, call `read_team` and read the guide's `brief`: agree what it's for, ask only what the team hasn't said already, and start from a mechanism that's been built, saying what you changed. Encourage them to give you reference material of their own.
 3. `find_parts` and `part_options` for real parts. Never invent a part, or give a size, mass or part number from memory.
 4. `check_change` after each change. It publishes nothing. Check only the assembly you changed while you work, with `only`, and the whole robot once before you publish. The first check in a tab builds every part, which can take a few minutes. Later ones take seconds.
-5. `publish_change` makes the checked change the robot's newest version. Its team is told, sees what changed and why, and can undo it.
+5. `publish_change` makes the checked change the robot's newest version. Its team is told, sees what changed and why, and can undo it. Where `read_robot` says `isProtected`, the team merges every change itself: `propose` it, then check and publish it to the proposal.
 
 A finding is there to explain to the person, not only to clear. Where it has an `article`, read it with `read_article` and show them the ways there, with what each costs. Never turn off or accept one without them.
 

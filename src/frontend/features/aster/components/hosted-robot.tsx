@@ -23,12 +23,14 @@ import type { Packs } from "../../assemblies/assembly-stage";
 import { ASTER_URL } from "../navigation";
 import { CleanupNotice } from "./cleanup-notice";
 import { CompareVersions, ProposalChanges } from "./compare-versions";
+import { HistoryList } from "./history-list";
 import { ProposalNotice } from "./proposal-notice";
 import { RobotAbout } from "./robot-about";
 import { openShare } from "../open-modals";
 import {
     type ShownDocument,
     usePackQueries,
+    useProposalsQuery,
     useReportQuery,
     useSceneQuery,
     useVersionQuery
@@ -191,6 +193,7 @@ function EarlierVersion(props: EarlierVersionProps): ReactNode {
         <PublishedRobot
             // Comments are about the robot as it is now
             design={{ ...design, documents, canComment: false }}
+            earlier={number}
             link={undefined}
             assembly={assembly}
             place={place}
@@ -230,6 +233,8 @@ interface Drawn {
 interface PublishedRobotProps {
     design: DesignOut;
     link: string | undefined;
+    /** The number of the version it shows, in place of the newest. */
+    earlier?: number;
     /** The file of the one to show: the whole robot without. */
     assembly: string | undefined;
     /** What to point out in it at first. */
@@ -246,8 +251,11 @@ interface PublishedRobotProps {
 
 function PublishedRobot(props: PublishedRobotProps): ReactNode {
     const { design, link, assembly, parts, pose, place, onPlace } = props;
-    const { onOpen, notice, onCompare } = props;
-    const { id, documents, version } = design;
+    const { onOpen, notice, onCompare, earlier } = props;
+    const { id, documents, version, proposal } = design;
+    // Only its team is told a version
+    const isTeams = version !== undefined;
+    const proposalsQuery = useProposalsQuery(id, isTeams && !proposal);
     const asked =
         documents.find((document) => document.file === assembly) ??
         documents[0];
@@ -312,6 +320,17 @@ function PublishedRobot(props: PublishedRobotProps): ReactNode {
             versions={
                 onCompare && version !== undefined && version > 1
                     ? { version, onCompare }
+                    : undefined
+            }
+            history={
+                isTeams
+                    ? {
+                          count:
+                              proposalsQuery.data?.proposals.filter(
+                                  ({ status }) => status === "open"
+                              ).length ?? 0,
+                          list: <HistoryList design={design} shown={earlier} />
+                      }
                     : undefined
             }
             notice={

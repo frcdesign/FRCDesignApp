@@ -1,7 +1,8 @@
 /** Ideas modeled in a copy of a robot, which its team reviews and merges into it or closes. */
-import { and, count, desc, eq, type SQL, sql } from "drizzle-orm";
+import { and, count, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { Db } from "../../db/client";
+import { teams } from "../../db/schema";
 import {
     type ApiError,
     forbiddenError,
@@ -239,6 +240,45 @@ function requireOpen({ status }: ProposalRow): void {
                 HttpStatus.CONFLICT
             );
     }
+}
+
+/** Those of some robots whose teams let only a merged proposal change them. One with no files yet has nothing to propose a change to. */
+export async function protectedRobots(
+    db: Db,
+    ids: string[]
+): Promise<Set<string>> {
+    const rows = await db
+        .select({ id: designs.id })
+        .from(designs)
+        .innerJoin(teams, eq(teams.id, designs.teamId))
+        .where(
+            and(
+                // One parameter, since a statement takes at most 100
+                sql`${designs.id} in (select value from json_each(${JSON.stringify(ids)}))`,
+                isNull(designs.proposalFor),
+                eq(teams.protectsRobots, true),
+                sql`(select source from design_versions where design_id = ${designs.id} order by number desc limit 1) is not null`
+            )
+        );
+    return new Set(rows.map(({ id }) => id));
+}
+
+export async function isProtected(
+    db: Db,
+    { id }: Pick<DesignRow, "id">
+): Promise<boolean> {
+    return (await protectedRobots(db, [id])).has(id);
+}
+
+/** Refuses what would change a protected robot without anyone deciding on it. */
+export async function requireUnprotected(
+    db: Db,
+    design: DesignRow
+): Promise<void> {
+    if (!(await isProtected(db, design))) return;
+    throw forbiddenError(
+        "This robot is protected, so a person has to merge each change. Make a proposal and publish to that."
+    );
 }
 
 /** Makes a proposal the robot's newest version, and answers the robot. */

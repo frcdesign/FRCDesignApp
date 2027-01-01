@@ -63,11 +63,13 @@ A proposal is a copy of a robot that an idea is modeled in. The robot stays as i
 on it and has it changed, until they merge it or close it. Make one when:
 
 - a comment's `type` is `proposal`, or someone asks for one;
+- the robot is protected, as `isProtected` in `robots` says: its team merges every change itself, and a publish or a `restore` to it
+  is refused. Small changes asked for together can share one proposal, whose `--note` lists them;
 - the work is major, whoever thought of it: a redesign, a new or different mechanism, or another layout. An `idea` that's too
   big to weigh up in words is one too.
 
 Then wait for a person to approve it, and don't make the change on the robot meanwhile. Skip the proposal only for a robot at an
-early stage, or when they've said clearly what to build. A small, clear change doesn't need one.
+early stage, or when they've said clearly what to build. Where the robot isn't protected, a small, clear change doesn't need one.
 
 1. `robot propose <robot> "Climber on the back" --note "<what it's for, what it gains and costs>"` makes it, and writes its files to
    `proposals/<id>/`. Add `--for <comment>` if a comment asked for it. It answers with the `proposal`'s id, its `url` and the

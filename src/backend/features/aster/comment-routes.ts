@@ -47,6 +47,7 @@ import {
     designRoute
 } from "./guards";
 import { waitForAsked } from "./listening";
+import { isProtected } from "./proposals";
 import { noteRenames } from "./versions";
 
 /** All but its words and picture. */
@@ -164,7 +165,10 @@ export function commentRoutes(
                           design.id,
                           design.proposalFor ?? undefined
                       )
-                    : undefined
+                    : undefined,
+            isProtected:
+                (by === "ai" && (await isProtected(getDb(c.env.DB), design))) ||
+                undefined
         } satisfies DesignCommentsOut);
 
     routes.get(

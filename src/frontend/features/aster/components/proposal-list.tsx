@@ -3,74 +3,39 @@ import { modals } from "@mantine/modals";
 import {
     ArrowsLeftRightIcon,
     CubeIcon,
-    GitBranchIcon,
     TrashIcon
 } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { DesignProposal } from "@backend/features/aster/contract";
-import { AppModalBody } from "../../../components/app-modal";
-import {
-    SectionError,
-    SectionLoading,
-    SectionNotice
-} from "../../../components/app-notice";
-import { CardTitle, ItemRow, ItemTable } from "../../../components/item-row";
-import { useAppModal } from "../../../components/open-app-modal";
+import { ItemRow, ItemTable } from "../../../components/item-row";
 import { formatTimeAgo } from "../../../lib/format-time";
-import { IconSize, StatusColor } from "../../../lib/style-constants";
+import { StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
-import { useDeleteProposalMutation, useProposalsQuery } from "../queries";
+import { useDeleteProposalMutation } from "../queries";
+import { HistoryEntry } from "./history-entry";
 import { ProposalBadges } from "./proposal-badges";
 
 interface ProposalListProps {
-    designId: string;
+    proposals: DesignProposal[];
     /** Whether the robot can be changed, and so its proposals deleted. */
     canManage: boolean;
 }
 
-/** A robot's proposals, those to decide on first. */
+/** Some of a robot's proposals, in the order given. */
 export function ProposalList(props: ProposalListProps): ReactNode {
-    const { designId, canManage } = props;
-    const proposalsQuery = useProposalsQuery(designId);
-    if (proposalsQuery.isPending) {
-        return <SectionLoading title={m.asterProposalsLoading()} />;
-    }
-    if (proposalsQuery.isError) {
-        return (
-            <SectionError
-                title={m.asterProposalsFailed()}
-                error={proposalsQuery.error}
-            />
-        );
-    }
-    const { proposals } = proposalsQuery.data;
-    if (proposals.length === 0) {
-        return (
-            <SectionNotice
-                icon={<GitBranchIcon size={IconSize.SECTION} />}
-                title={m.asterNoProposals()}
-                description={m.asterNoProposalsDescription()}
-            />
-        );
-    }
-    const isOpen = ({ status }: DesignProposal) => status === "open";
+    const { proposals, canManage } = props;
     return (
-        <AppModalBody gap={0}>
-            <ItemTable>
-                {[
-                    ...proposals.filter(isOpen),
-                    ...proposals.filter((each) => !isOpen(each))
-                ].map((proposal) => (
-                    <ProposalRow
-                        key={proposal.id}
-                        proposal={proposal}
-                        canManage={canManage}
-                    />
-                ))}
-            </ItemTable>
-        </AppModalBody>
+        <ItemTable>
+            {proposals.map((proposal) => (
+                <ProposalRow
+                    key={proposal.id}
+                    proposal={proposal}
+                    canManage={canManage}
+                />
+            ))}
+        </ItemTable>
     );
 }
 
@@ -80,12 +45,10 @@ interface ProposalRowProps extends Pick<ProposalListProps, "canManage"> {
 
 function ProposalRow(props: ProposalRowProps): ReactNode {
     const { proposal, canManage } = props;
-    const { id, name, at, isModeled } = proposal;
+    const { id, name, description, at, isModeled } = proposal;
     const remove = useDeleteProposalMutation(id);
     const navigate = useNavigate();
-    const modal = useAppModal();
     const open = (search: { changes?: true } = {}) => {
-        modal.close();
         void navigate({
             to: `${ASTER_URL}/$designId`,
             params: { designId: id },
@@ -107,14 +70,11 @@ function ProposalRow(props: ProposalRowProps): ReactNode {
         <ItemRow
             onClick={() => open()}
             left={
-                <CardTitle
+                <HistoryEntry
                     title={name}
-                    subtitle={
-                        <Text size="sm" c={StatusColor.DIMMED} truncate>
-                            {formatTimeAgo(Date.parse(at))}
-                        </Text>
-                    }
                     badge={<ProposalBadges proposal={proposal} />}
+                    about={formatTimeAgo(Date.parse(at))}
+                    note={description}
                 />
             }
             menuItems={

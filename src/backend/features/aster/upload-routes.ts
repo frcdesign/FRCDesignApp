@@ -51,6 +51,7 @@ import { findJob } from "./jobs";
 import { JOB_PARAM } from "./jobs-contract";
 import {
     requireUndecided,
+    requireUnprotected,
     requireUpdatable,
     updateProposal
 } from "./proposals";
@@ -83,6 +84,7 @@ asterUploadRoutes.post(
         const { files, base } = c.req.valid("json");
         const db = getDb(c.env.DB);
         await requireUndecided(db, design);
+        await requireUnprotected(db, design);
         await requireNewest(db, design.id, base);
         const stored = await deleteStaleFiles(db, c.env.BLOB, filesId(design));
         const missing = files.filter((hash) => !stored.has(hash));
@@ -170,6 +172,7 @@ asterUploadRoutes.post(
         const db = getDb(c.env.DB);
         for (const id of comments ?? []) await getComment(db, design, id);
         await requireUndecided(db, design);
+        await requireUnprotected(db, design);
         await requireUpdatable(db, design, { onto, about });
         await requireNewest(db, design.id, base);
         const hashes = [

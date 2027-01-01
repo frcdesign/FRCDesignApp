@@ -5,6 +5,7 @@ import {
     answerOf,
     isAskedAfter,
     lastAt,
+    PROPOSE_CHANGES,
     taggedOf
 } from "../../../../skill/src/assembly/answering.ts";
 import {
@@ -35,7 +36,7 @@ import {
 import { requireCommentedDesign, requireTeamDesign } from "./guards";
 import { waitForAsked } from "./listening";
 import { robotId as robot } from "./mcp-input";
-import { propose } from "./proposals";
+import { isProtected, propose } from "./proposals";
 
 const MAX_WAIT_MINUTES = 60;
 
@@ -265,13 +266,17 @@ async function readComments(
     design: Commented,
     isShown: (comment: PlacedComment) => boolean
 ) {
-    const all = await listComments(getDb(c.env.DB), design, "ai");
+    const db = getDb(c.env.DB);
+    const all = await listComments(db, design, "ai");
+    const publishing = design.isArticle
+        ? PUBLISHING_ARTICLES
+        : (await isProtected(db, design))
+          ? PROPOSE_CHANGES
+          : PUBLISHING;
     const answered = answerOf(all, all.filter(isShown), "tools");
     return {
         ...answered,
-        publishing:
-            answered.howToAnswer &&
-            (design.isArticle ? PUBLISHING_ARTICLES : PUBLISHING),
+        publishing: answered.howToAnswer && publishing,
         comments: answered.comments.map((each) => ({
             ...each,
             // Where it was looked at from is for the page

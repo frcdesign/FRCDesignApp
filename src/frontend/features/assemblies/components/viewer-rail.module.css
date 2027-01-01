@@ -41,7 +41,7 @@
         justify-content: space-between;
         gap: 0;
         width: auto;
-        padding: 4px;
+        padding: 4px 2px;
         overflow-x: auto;
         border-right: none;
         border-top: 1px solid var(--mantine-color-default-border);
@@ -52,12 +52,11 @@
         flex-direction: column;
         gap: 2px;
         width: auto;
-        min-width: 2.75rem;
-        padding-inline: 2px;
+        padding-inline: 1px;
         font-size: 0.625rem;
     }
 
     .divider {
-        margin: 4px 2px;
+        margin: 4px 0;
     }
 }

@@ -90,7 +90,7 @@ a robot or a proposal for one a design.
   same thing is called something else. One on an assembly or a part
   that's gone is still listed. Their pictures are in R2 apart from the robot's
   files, since publishing clears those.
-- A comment is under the name of whoever wrote it, or whose agent did, as Onshape
+- A comment, and a version, is under the name of whoever wrote or made it, or whose agent did, as Onshape
   or their account last gave it when they opened the robot's comments. Only its team is sent
   names: an agent is told only whether a person or an AI wrote it.
 - **What an agent asks of a tab is done only by its own person's**, signed in, with that robot open. Being told that
@@ -117,6 +117,9 @@ a robot or a proposal for one a design.
   was made. It never changes the robot until it's merged, which makes its newest version
   the robot's. One made on an older version is refused until someone publishes it with
   what changed since, so merging undoes nothing.
+- **A protected robot changes only by a person's decision**: merging a proposal, or restoring a version on the website.
+  Every publish to it is refused, by an agent, its tab or an upload key, and so is an agent's restore. A robot with no files yet takes
+  its first publish, as there's nothing to propose a change to.
 - Only a person merges or closes a proposal, on the website. No agent's key can.
 - Anyone on the team, and their agents, can make a proposal and publish to it, even
   someone who can't change the robot. Merging or deleting one takes someone who can. It's
@@ -192,6 +195,10 @@ a robot or a proposal for one a design.
 - **Agents publish without asking, and people review after.** A comment shows the version made for
   it, with what changed and a way to undo it. Waiting for a yes left finished fixes where nobody
   could see them. A redesign is still a proposal, since undoing one wastes more than it teaches.
+- **A team can protect its robots, and starts without it.** Then every change waits for whoever can change the robot to merge it.
+  It's one setting for all of a team's robots, which only its admins change.
+- **The history is a list beside the robot**, since reviewing goes back and forth between the two. Picking a version
+  shows what it changed.
 - **What a comment is after says how far an agent goes.** `auto` leaves it to the agent, `change` asks
   for the fix outright, `proposal` never touches the robot, and `note` asks for nothing.
 - **The command works out what was renamed**, since the server opens no files: only the same shape,

@@ -681,6 +681,7 @@ describe("versions", () => {
             [2, undefined],
             [1, "Week 1"]
         ]);
+        expect((await versionsOf(id))[0].note).toBe("Restored version 1.");
         const now: DesignOut = await (
             await as("member").request(`/api/designs/${id}`, {}, env)
         ).json();
@@ -1905,6 +1906,61 @@ describe("proposals", () => {
                 EventType.ASTER_MERGE
             ])
         );
+    });
+
+    it("are the only way to change a robot its team protects, but for a person restoring one", async () => {
+        const robot = await create();
+        const protect = (userId: string, protectsRobots: boolean) =>
+            post(userId, `/teams/${TEAM}/settings`, { protectsRobots });
+        expect((await protect("maker", true)).status).toBe(403);
+        expect((await protect("admin", true)).status).toBe(200);
+        // There's nothing to propose a change to yet
+        await publish(robot.uploadKey, "one");
+        expect((await see(robot.id)).isProtected).toBe(true);
+        await connect("maker");
+        const refused = await tryPublish(robot.uploadKey, "two", {});
+        expect(refused.response.status).toBe(403);
+        expect(await model(robot.id, "two", { base: 1 })).toBe(403);
+
+        const id = await propose(robot.id);
+        expect((await see(id)).isProtected).toBeUndefined();
+        expect(await model(id, "climber", { base: 1 })).toBe(200);
+        expect(await merge("maker", id)).toBe(200);
+        expect((await see(robot.id)).version).toBe(2);
+
+        const restore = jsonRequest("POST", { from: 1 });
+        const versions = `agent/robots/${robot.id}/versions`;
+        expect((await ask(versions, restore)).status).toBe(403);
+        const named = jsonRequest("POST", { name: "Week 1" });
+        expect((await ask(versions, named)).status).toBe(200);
+        expect(
+            (await post("maker", `/designs/${robot.id}/versions`, { from: 1 }))
+                .status
+        ).toBe(200);
+
+        const { robots } = await (
+            await ask("agent/robots")
+        ).json<AgentRobotsOut>();
+        expect(robots[0].isProtected).toBe(true);
+        const comments = async (path: string) =>
+            (
+                await ask(`agent/robots/${path}/comments`)
+            ).json<DesignCommentsOut>();
+        expect((await comments(robot.id)).isProtected).toBe(true);
+        expect((await comments(id)).isProtected).toBeUndefined();
+        const app = createTestApp({ userId: "maker", userName: "Sam Lee" });
+        await app.request(`/api/designs/${robot.id}/comments`, {}, env);
+        const authors = ({ versions }: DesignVersionsOut) =>
+            new Set(versions.map(({ author }) => author));
+        expect(authors(await see(`${robot.id}/versions`))).toEqual(
+            new Set(["Sam Lee"])
+        );
+        expect(authors(await (await ask(versions)).json())).toEqual(
+            new Set([undefined])
+        );
+
+        await protect("admin", false);
+        expect(await model(robot.id, "two")).toBe(200);
     });
 
     it("never undo what the robot has changed since", async () => {

@@ -13,7 +13,7 @@ import {
     type DesignVersion,
     type DesignVersionOut
 } from "./contract";
-import { designs, designVersions } from "./schema";
+import { designCommenters, designs, designVersions } from "./schema";
 
 /** Null before a robot's first, read as it's written. */
 export function newestNumber(designId: string): SQL<number | null> {
@@ -22,18 +22,29 @@ export function newestNumber(designId: string): SQL<number | null> {
 
 export type VersionRow = typeof designVersions.$inferSelect;
 
-/** The newest first. */
+/** The newest first. Whose each is goes only to people, not to their agents. */
 export async function listVersions(
     db: Db,
-    designId: string
+    designId: string,
+    reader: Author
 ): Promise<DesignVersion[]> {
     const { number, name, note, createdAt, by, comments } = designVersions;
     const rows = await db
-        .select({ number, name, note, createdAt, by, comments })
+        .select({
+            version: { number, name, note, createdAt, by, comments },
+            author: designCommenters.name
+        })
         .from(designVersions)
+        .leftJoin(
+            designCommenters,
+            eq(designCommenters.userId, designVersions.createdBy)
+        )
         .where(eq(designVersions.designId, designId))
         .orderBy(desc(number));
-    return rows.map(toVersion);
+    return rows.map(({ version, author }) => ({
+        ...toVersion(version),
+        author: reader === "team" ? (author ?? undefined) : undefined
+    }));
 }
 
 function toVersion({

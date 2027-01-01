@@ -337,6 +337,13 @@
             "when": 1798786429358,
             "tag": "0047_article_marks",
             "breakpoints": true
+        },
+        {
+            "idx": 48,
+            "version": "6",
+            "when": 1798809914645,
+            "tag": "0048_protect_robots",
+            "breakpoints": true
         }
     ]
 }

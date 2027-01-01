@@ -70,7 +70,8 @@ export function toSettings(team: TeamRow): TeamSettings {
         membersEditFavorites: team.membersEditFavorites,
         vendorRanking: team.vendorRanking,
         colors: team.colors,
-        genericVendor: team.genericVendor
+        genericVendor: team.genericVendor,
+        protectsRobots: team.protectsRobots
     };
 }
 

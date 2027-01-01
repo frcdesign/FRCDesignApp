@@ -1,6 +1,7 @@
 import { Divider, Indicator, Tooltip, UnstyledButton } from "@mantine/core";
 import {
     ChatCircleIcon,
+    ClockCounterClockwiseIcon,
     CubeFocusIcon,
     CubeIcon,
     EyeIcon,
@@ -12,7 +13,7 @@ import {
 import { Fragment, type ReactNode } from "react";
 import { useIsNarrow } from "../../../lib/layout";
 import { m } from "../../../paraglide/messages";
-import { type Section, sectionName } from "../section-name";
+import { type Section, sectionName, shortSectionName } from "../section-name";
 import styles from "./viewer-rail.module.css";
 
 export interface RailLink {
@@ -29,7 +30,8 @@ const ICONS: Record<Section, Icon> = {
     plates: StackSimpleIcon,
     problems: WarningIcon,
     guidance: LightbulbIcon,
-    comments: ChatCircleIcon
+    comments: ChatCircleIcon,
+    history: ClockCounterClockwiseIcon
 };
 
 interface ViewerRailProps {
@@ -74,7 +76,11 @@ export function ViewerRail(props: ViewerRailProps): ReactNode {
                                 key={link.section}
                                 {...link}
                                 icon={ICONS[link.section]}
-                                name={sectionName(link.section)}
+                                name={
+                                    isNarrow
+                                        ? shortSectionName(link.section)
+                                        : sectionName(link.section)
+                                }
                                 isActive={link.section === section}
                                 isNamed={isNarrow}
                                 onClick={() => onChange(link.section)}
