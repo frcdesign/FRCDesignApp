@@ -29,7 +29,21 @@
         },
         "Intake": {
             "assembly": "Intake.assembly.json",
-            "fixedTo": ["Drivetrain/Front Rail"]
+            "fixedTo": ["Drivetrain/Front Rail"],
+            "connectors": {
+                "floor": {
+                    "at": [-5.9375, -31, 2.25],
+                    "zAxis": [1, 0, 0]
+                },
+                "under": {
+                    "at": [-5.9375, -23.6, 2.25],
+                    "zAxis": [1, 0, 0]
+                },
+                "between": {
+                    "at": [-5.9375, -22.775, 3.28],
+                    "zAxis": [1, 0, 0]
+                }
+            }
         },
         "Elevator": {
             "assembly": "Elevator.assembly.json"
@@ -53,6 +67,20 @@
             "Intake/Pivot Gearbox/Pivot Shaft": 122.4608,
             "Reef": false,
             "Intake/Roller Frame/Coral": false,
+            "Arm/Claw/Coral": false
+        },
+        "Arm Ready": {
+            "Intake/Pivot Gearbox/Pivot Shaft": 122.4608,
+            "Elevator/Stages/Second Stage": 21.5,
+            "Arm/Arm Gearbox/Pivot Pipe": -180,
+            "Reef": false,
+            "Arm/Claw/Coral": false
+        },
+        "Intake Back": {
+            "Intake/Pivot Gearbox/Pivot Shaft": -17,
+            "Elevator/Stages/Second Stage": 21.5,
+            "Arm/Arm Gearbox/Pivot Pipe": -180,
+            "Reef": false,
             "Arm/Claw/Coral": false
         },
         "Handoff": {
@@ -91,6 +119,31 @@
             "Reef": false,
             "Intake/Roller Frame/Coral": false,
             "Arm/Claw/Coral": false
+        }
+    },
+    "sequences": {
+        "Floor To L4": {
+            "piece": "Arm/Claw/Coral",
+            "steps": [
+                { "pose": "Deployed", "at": "Intake.floor" },
+                { "pose": "Deployed", "at": "Intake.under" },
+                { "pose": "Deployed", "at": "Intake.between" },
+                { "pose": "Deployed", "at": "Intake/Roller Frame/Coral" },
+                {
+                    "pose": "Arm Ready",
+                    "at": "Intake/Roller Frame/Coral"
+                },
+                {
+                    "pose": "Intake Back",
+                    "at": "Intake/Roller Frame/Coral"
+                },
+                { "pose": "Handoff", "at": "Intake/Roller Frame/Coral" },
+                "Handoff",
+                "Score L4",
+                { "pose": "Score L4", "at": "Reef/Left L4 Pipe.tipping" },
+                { "pose": "Score L4", "at": "Reef/Left L4 Pipe.dropping" },
+                { "pose": "Score L4", "at": "Reef/Left L4 Pipe.scored" }
+            ]
         }
     },
     "wires": [

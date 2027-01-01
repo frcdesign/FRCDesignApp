@@ -21,6 +21,7 @@ node "<skill>/scripts/parts.mjs" assembly check robot.assembly.json
 | `assembly joints <file> [holes]`   | What a screw there goes through, and the ways to hold it. `--hold` puts it in                               |
 | `assembly hang <file> --pose NAME` | Hangs a robot from a field element in that pose, by a hook. See [Posing on the field](#posing-on-the-field) |
 | `assembly show <file> [part]`      | A picture, and where every part (or one) is. `--pose`, `--view` and `--out` too                             |
+| `assembly path <file>`             | How a game piece goes through the robot. See [Sequences](#sequences)                                        |
 | `assembly near <file> <part>`      | What holds one part, and what it touches, meshes with and moves with                                        |
 | `assembly bom <file>`              | What to order, cut, print and make, counted                                                                 |
 | `assembly view <file> [--port N]`  | A web page showing it in 3D on this computer, which follows each save                                       |
@@ -133,6 +134,7 @@ always in millimeters and grams.
   assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
   piece, or an assembly of them, such as `"start": { "Intake/Coral": false }`.
+- `sequences`: what the robot does in order, such as scoring or climbing. See [Sequences](#sequences).
 - `startingPose`: the pose that's the robot's **starting configuration**, how it's folded up when a match starts. It's `start`
   without one. There, everything but the bumpers has to be inside the frame perimeter, and `startSize` and `startHeight` are
   what the season allows. A screw's head can stick out up to 1/4 in.
@@ -336,6 +338,49 @@ hook on the robot one where the rung sits in it. The robot goes on two small `ga
 How it tilts depends on its weight. `massGuessed` is how many parts' masses are only from their size, so tell the person how sure
 that is. If they know where its weight is, put a connector there and name it with `--weight`. It hangs still in each pose: whether it swings,
 or its motors are strong enough, isn't checked.
+
+## Sequences
+
+A sequence is some poses in order, such as a game piece's way from the floor to where it scores. People play it in the viewer's
+Sequences view, and `check` follows the game piece along it. Write one for each way a game piece goes through the robot, and for
+anything else worth watching, such as a climb or taking the battery out:
+
+```json
+"sequences": {
+    "Floor To High": {
+        "piece": "Intake/Ball",
+        "steps": [
+            { "pose": "Intaking", "at": "Intake/Roller Plate.floor" },
+            "Intaking",
+            "Handoff",
+            { "pose": "Handoff", "at": "Arm/Ball" },
+            "Score High",
+            { "pose": "Score High", "at": "Goal.inside" }
+        ]
+    }
+}
+```
+
+- `piece`: the game piece it takes along. Leave it out for a climb.
+- `at`: where the piece is at that step: another game piece, for its place, or a connector as `part.connector`. Without it, it's where
+  the `piece` itself is drawn. Between two steps at the same place, it's carried along. Otherwise it goes straight from one to the other.
+- `around`: a connector whose Z it goes around on the way there, as it does around a flywheel or a curved hood.
+- `holds`: two connectors kept together on the way there, such as `["Robot/Climber/Arm.hook", "High Rung.middle"]`, for a robot posed
+  [on the field](#posing-on-the-field). Without it, a hook leaves its rung between poses.
+
+Put a step wherever the piece changes direction, and two steps at one place while the robot moves with it. `check` then finds:
+
+- `piece-path`: what it hits on its way.
+- `piece-gap`: where nothing drives it for over an inch. Sliding down a slope steeper than 20 degrees is fine, though slopes that
+  shallow need something slippery.
+- `piece-squeeze`: a wheel or roller that only just misses it, hardly touches it, or squeezes it too much.
+
+`assembly path <file>` lists how far each wheel squeezes it, even where nothing's wrong. Go through it with the person, since how hard
+to squeeze is theirs to choose: more grips better, but takes more power and can jam or mark the piece. The real answer comes from
+trying it with the real piece and a wheel on a board. A roller drawn as a `cylinder` only counts as driving it with
+`"acts": { "as": "wheel" }`. There's no ball shape: use a STEP file, or a cylinder lying across its path.
+
+`check` only looks at what the robot does to the piece. `assembly sweep` says what the robot itself hits on the way.
 
 ## Chains, encoders and wiring
 
@@ -547,7 +592,8 @@ it takes to hold still. Masses nobody knows are left out, so the load is at leas
 move. If the robot's code sets a lower limit, the share goes down with it, so say so in the `why` of an `accept`. Show the person what
 a stronger metal, a wider gear or a later reduction would do, since that's their choice.
 
-`assembly sweep <file>` looks for what hits on the way from the start to each pose, with everything moving at once. `check`
+`assembly sweep <file>` looks for what hits on the way along each sequence, and from the start to any other pose, with everything
+moving at once. `check`
 only looks at the poses themselves. What it finds isn't always wrong: often the robot only has to move one part first, which
 whoever writes its code needs to know. It takes a few minutes for a whole robot, so run it on the mechanism where you can.
 

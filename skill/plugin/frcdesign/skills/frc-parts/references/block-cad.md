@@ -24,6 +24,8 @@ Put `"stage": "block"` in the robot's file. It goes for every assembly in it, so
 
 - what overlaps in a pose, and what hits on the way to one, which is `on-the-way`;
 - what the game piece and field hit;
+- along each of the robot's [sequences](assemblies.md#sequences), what the game piece hits, where nothing drives it, and which wheels
+  squeeze it too much or miss it;
 - the frame perimeter, starting configuration, height, reach, bumper gap and weight;
 - whether it tips over, and what metal is outside the frame, where it gets hit;
 - how much an elevator's or telescoping arm's stages still overlap at the end of their travel, which is `slide-overlap`;
@@ -36,7 +38,8 @@ A team's own checks wait too, unless one has `inBlocks: true`: see [checks.md](c
 
 ## What to put in
 
-- **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width.
+- **Everything that touches the game piece**: each wheel and roller, as a `cylinder` of its real diameter and width, with
+  `"acts": { "as": "wheel" }`.
 - **The game piece, and each field element it's scored on or picked up from**, with `"gamePiece": true`. `check` can't tell that a
   robot misses a goal that isn't in the file.
 - **Every tube**: the frame, uprights, stages and arms, at their real size. Make each a `tube` with `"mockup": true`.
@@ -58,14 +61,15 @@ each for what it'll be: `Climber Winch`, not `Box 3`. Give one `connectors` wher
 2. **Reuse a drivetrain and bumpers**, from the example or the team's last robot.
    For each mechanism, start from [one that's proven](brief.md#4-start-from-something-proven), and say what you changed.
 3. **Draw the game piece's path, then what touches it**: its wheels and rollers, the tubes that carry them, then rough plates. Give
-   what pivots or slides a joint.
+   what pivots or slides a joint. Write the path as a [sequence](assemblies.md#sequences), so that `check` follows it and the team
+   can play it.
 4. **Show a picture after the first pass**, before you tidy anything, in each pose that matters. Ask the one question that decides the
    most, such as where the arm pivots.
 5. **Change one thing a round**, `check` it, and show it again. Say what it did to the reach, height and weight.
 6. **Try 2 or 3 layouts where they really differ**, each a copy or a [proposal](publishing.md#proposals) of its own. Compare what they
    score, their weight, how many things move, and the hardest part to build.
 7. **Get these right before any plate or gearbox starts.** Each is cheap to fix now and means starting over later:
-    - It reaches every place it picks up and scores, in a pose for each, and nothing blocks the game piece on its way.
+    - It reaches every place it picks up and scores, in a pose for each, and nothing blocks the game piece along its [sequence](assemblies.md#sequences).
     - It doesn't tip over where its weight is highest or reaches furthest out. Give every block a `massLb`, or this means little.
     - Every slide has a `range`, and its stages still overlap at the end of it.
     - It clears the field's ramps, with `ramp` in `limits` if there are any, and the battery comes out in some pose.

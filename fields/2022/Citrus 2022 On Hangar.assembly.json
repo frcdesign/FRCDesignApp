@@ -47,6 +47,50 @@
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
+        "Lowered On High Rung": {
+            "Floor Mark": -12.898,
+            "Height Mark": 28.92,
+            "Robot": -9.784,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -25,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -18,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Swung Back": {
+            "Floor Mark": -11.469,
+            "Height Mark": 28.279,
+            "Robot": -20.667,
+            "Robot/Climber/Left Arm": 0,
+            "Robot/Climber/Left Arm/Tube": -23.7,
+            "Robot/Climber/Right Arm": 10,
+            "Robot/Climber/Right Arm/Tube": -18.4,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Left Hook Past Rung": {
+            "Floor Mark": -11.765,
+            "Height Mark": 29.851,
+            "Robot": -20.667,
+            "Robot/Climber/Left Arm": 3.425,
+            "Robot/Climber/Left Arm/Tube": -18.5,
+            "Robot/Climber/Right Arm": 10,
+            "Robot/Climber/Right Arm/Tube": -20,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Left Hook Over Rung": {
+            "Floor Mark": -12.012,
+            "Height Mark": 31.162,
+            "Robot": -20.667,
+            "Robot/Climber/Left Arm": 5.138,
+            "Robot/Climber/Left Arm/Tube": -21.647,
+            "Robot/Climber/Right Arm": 10,
+            "Robot/Climber/Right Arm/Tube": -21.333,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
         "Trading Hooks": {
             "Floor Mark": -11.596,
             "Height Mark": 31.444,
@@ -55,6 +99,61 @@
             "Robot/Climber/Left Arm/Tube": -23.221,
             "Robot/Climber/Right Arm": 14,
             "Robot/Climber/Right Arm/Tube": -22,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Weight On Left Hook": {
+            "Floor Mark": -12.135,
+            "Height Mark": 31.817,
+            "Robot": -20.667,
+            "Robot/Climber/Left Arm": 5.138,
+            "Robot/Climber/Left Arm/Tube": -23.221,
+            "Robot/Climber/Right Arm": 10,
+            "Robot/Climber/Right Arm/Tube": -22,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Right Hook Lifted": {
+            "Floor Mark": -12.135,
+            "Height Mark": 31.817,
+            "Robot": -20.667,
+            "Robot/Climber/Left Arm": 5.138,
+            "Robot/Climber/Left Arm/Tube": -23.221,
+            "Robot/Climber/Right Arm": 10,
+            "Robot/Climber/Right Arm/Tube": -18,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Right Hook Swung Out": {
+            "Floor Mark": -12.135,
+            "Height Mark": 31.817,
+            "Robot": -20.667,
+            "Robot/Climber/Left Arm": 5.138,
+            "Robot/Climber/Left Arm/Tube": -23.221,
+            "Robot/Climber/Right Arm": 17,
+            "Robot/Climber/Right Arm/Tube": -18,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Right Hook Below Rung": {
+            "Floor Mark": -11.296,
+            "Height Mark": 26.745,
+            "Robot": -20,
+            "Robot/Climber/Left Arm": 5.138,
+            "Robot/Climber/Left Arm/Tube": -18,
+            "Robot/Climber/Right Arm": 17,
+            "Robot/Climber/Right Arm/Tube": -22,
+            "Robot/Intake/Crank": -26,
+            "Robot/Shooter/Hood": 25
+        },
+        "Right Arm Upright": {
+            "Floor Mark": -10.298,
+            "Height Mark": 27.108,
+            "Robot": -22.584,
+            "Robot/Climber/Left Arm": 6.538,
+            "Robot/Climber/Left Arm/Tube": -18.437,
+            "Robot/Climber/Right Arm": 0,
+            "Robot/Climber/Right Arm/Tube": -20.625,
             "Robot/Intake/Crank": -26,
             "Robot/Shooter/Hood": 25
         },
@@ -122,6 +221,118 @@
                     "at": [0.3, -0.9, 7.8]
                 }
             }
+        }
+    },
+    "sequences": {
+        "Climb": {
+            "steps": [
+                "Under Mid Rung",
+                {
+                    "pose": "Lifted Off Floor",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/Mid Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Reaching High Rung",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/Mid Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "On High Rung",
+                    "holds": [
+                        "Robot/Climber/Right Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Lowered On High Rung",
+                    "holds": [
+                        "Robot/Climber/Right Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Swung Back",
+                    "holds": [
+                        "Robot/Climber/Right Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Left Hook Past Rung",
+                    "holds": [
+                        "Robot/Climber/Right Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Left Hook Over Rung",
+                    "holds": [
+                        "Robot/Climber/Right Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Trading Hooks",
+                    "holds": [
+                        "Robot/Climber/Right Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Weight On Left Hook",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Right Hook Lifted",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Right Hook Swung Out",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Right Hook Below Rung",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Right Arm Upright",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "Reaching Traversal Rung",
+                    "holds": [
+                        "Robot/Climber/Left Arm/Tube/Inner Tube.hook",
+                        "Hangar/High Rung.middle"
+                    ]
+                },
+                {
+                    "pose": "On Traversal Rung",
+                    "holds": [
+                        "Robot/Climber/Right Arm/Tube/Inner Tube.hook",
+                        "Hangar/Traversal Rung.middle"
+                    ]
+                }
+            ]
         }
     }
 }

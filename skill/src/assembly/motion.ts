@@ -5,6 +5,7 @@ import {
     dot,
     type Frame,
     frame,
+    inverse,
     norm,
     pointFrom,
     scale,
@@ -91,7 +92,22 @@ export type Place =
     | { strip: [Held, Held]; path: StripPath }
     /** Its two ends, then any rounds it goes back over. */
     | { chain: readonly Held[]; path: ChainPath }
-    | { rope: Held[]; path: RopePath };
+    | { rope: Held[]; path: RopePath }
+    /** A game piece, in its own place until one of the sequences it's taken along is played. */
+    | { own: Held; paths: PiecePath[] };
+
+/** Where a sequence takes its game piece. */
+export interface PiecePath {
+    /** What says how far along it is: 1 at the first stop, 2 at the next. At 0 it isn't played. */
+    mover: number;
+    stops: PieceStop[];
+}
+
+export interface PieceStop {
+    at: Held;
+    /** What it goes around on its way here, by Z. Straight without. */
+    around?: Held;
+}
 
 /** Where an assembly has been moved to. */
 export interface Position {
@@ -375,6 +391,7 @@ function heldIn(place: Place): Held[] {
     if ("chain" in place) return [place.chain[1], place.chain[0]];
     if ("strip" in place) return [place.strip[1], place.strip[0]];
     if ("rope" in place) return place.rope;
+    if ("paths" in place) return [place.own];
     return "run" in place ? place.run : [place];
 }
 
@@ -406,7 +423,105 @@ export function framesOf(place: Place, position: Position): Frame[] {
         return [{ ...at, x: scale(at.x, (length + past) / drawn) }];
     }
     if ("run" in place) return [runFrame(place.run.map(whereIs))];
+    if ("paths" in place) {
+        const path = place.paths.find(
+            ({ mover }) => position.amounts[mover] > 0
+        );
+        if (!path) return [whereIs(place.own)];
+        return [pieceAt(path.stops, position.amounts[path.mover], position)];
+    }
     return [whereIs(place)];
+}
+
+/** Where a game piece is on its path, as far along as its mover says. */
+export function pieceAt(
+    stops: readonly PieceStop[],
+    along: number,
+    position: Position
+): Frame {
+    const last = stops.length - 1;
+    const i = Math.min(Math.max(Math.floor(along - 1), 0), last - 1);
+    const share = Math.min(Math.max(along - 1 - i, 0), 1);
+    const [from, to] = [stops[i], stops[i + 1]];
+    const start = heldAt(from.at, position);
+    if (share === 0 || from.at === to.at) return start;
+    const end = heldAt(to.at, position);
+    if (share === 1) return end;
+    const turned = turnedToward(start, end, share);
+    const around = to.around && heldAt(to.around, position);
+    return {
+        ...turned,
+        origin: around
+            ? roundTo(around, start.origin, end.origin, share)
+            : add(start.origin, scale(sub(end.origin, start.origin), share))
+    };
+}
+
+/** Some of the way from one point to another, around an axis the shorter way. */
+function roundTo(axis: Frame, from: Vec3, to: Vec3, share: number): Vec3 {
+    const back = inverse(axis);
+    const [a, b] = [from, to].map((each) => {
+        const [x, y, z] = pointFrom(back, each);
+        return { angle: Math.atan2(y, x), radius: Math.hypot(x, y), z };
+    });
+    const turn = Math.atan2(
+        Math.sin(b.angle - a.angle),
+        Math.cos(b.angle - a.angle)
+    );
+    const angle = a.angle + turn * share;
+    const radius = a.radius + (b.radius - a.radius) * share;
+    return pointFrom(axis, [
+        radius * Math.cos(angle),
+        radius * Math.sin(angle),
+        a.z + (b.z - a.z) * share
+    ]);
+}
+
+/** A frame turned some of the way to another, about the one axis that takes it there. */
+function turnedToward(from: Frame, to: Frame, share: number): Frame {
+    const axes = ["x", "y", "z"] as const;
+    const twice = axes.reduce(
+        (sum, axis) => add(sum, cross(from[axis], to[axis])),
+        [0, 0, 0] as Vec3
+    );
+    const same = axes.reduce(
+        (sum, axis) => sum + dot(from[axis], to[axis]),
+        -1
+    );
+    const angle = Math.atan2(norm(twice), same);
+    if (angle < 1e-6) return from;
+    // Half a turn has no cross products to say what it's about
+    const about =
+        norm(twice) > 1e-6
+            ? unit(twice)
+            : unit(
+                  axes
+                      .map((axis) => add(from[axis], to[axis]))
+                      .reduce((a, b) => (norm(b) > norm(a) ? b : a))
+              );
+    const turned = (direction: Vec3) =>
+        rotated(direction, [[0, 0, 0], about], angle * share);
+    return {
+        origin: from.origin,
+        x: turned(from.x),
+        y: turned(from.y),
+        z: turned(from.z)
+    };
+}
+
+/** How far each driver is some of the way from one place to another. */
+export function amountsBetween(
+    from: Readonly<Record<string, number>>,
+    to: Readonly<Record<string, number>>,
+    share: number
+): Record<string, number> {
+    const ids = new Set([...Object.keys(from), ...Object.keys(to)]);
+    return Object.fromEntries(
+        [...ids].map((id) => {
+            const [a, b] = [from[id] ?? 0, to[id] ?? 0];
+            return [id, a + (b - a) * share];
+        })
+    );
 }
 
 /** A run's own frame: in the middle of its first pulley, with X toward its second. */

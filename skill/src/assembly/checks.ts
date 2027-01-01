@@ -1,4 +1,4 @@
-import type { PartLibrary } from "../library.ts";
+import { type PartLibrary, PartsError } from "../library.ts";
 import type { AssemblyFile, Units } from "./file.ts";
 import {
     add,
@@ -49,6 +49,7 @@ import { isMockup, isSpringStrip, modificationOf } from "./category.ts";
 import type { Fastened } from "./fastened.ts";
 import {
     type Assembly,
+    movedIn,
     type Part,
     startingPoseOf,
     withoutPieces
@@ -101,9 +102,11 @@ import { checkAlone, checkScrewOverhang, checkSupport } from "./cantilever.ts";
 import { checkFloating } from "./floating.ts";
 import { depthOf } from "./depth.ts";
 import { gathered } from "./gather.ts";
+import { amountsBetween } from "./motion.ts";
 import { gearOf } from "./names.ts";
 import { checkGroundClearance } from "./ground-clearance.ts";
 import { checkHardStops } from "./hard-stop.ts";
+import { checkPiecePaths, pathReport } from "./piece-path.ts";
 import { checkPieces } from "./pieces.ts";
 import { checkLookalikes } from "./lookalikes.ts";
 import { checkStrength, strengthReport } from "./strength.ts";
@@ -115,6 +118,7 @@ import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
 import { checkSlideOverlap } from "./slide-overlap.ts";
+import { amountsAlong } from "./sequences.ts";
 import { Stages } from "./stage.ts";
 import { checkToolAccess } from "./tool-access.ts";
 import { isOnlyTurned } from "./turned.ts";
@@ -248,6 +252,7 @@ export function check(whole: Assembly): Report {
     checkOverlaps(assembly, worlds, settled, findings);
     checkFloating(assembly, worlds, findings);
     checkPieces(whole, assembly, worlds, findings);
+    checkPiecePaths(whole, findings);
     checkStage(assembly, stages, findings);
     if (assembly.stage === "block") checkOnTheWay(whole, findings);
     const sizeMm = checkSizes(assembly, findings);
@@ -402,60 +407,111 @@ function settleOthers(
 /** Two or more parts that meet on the way. */
 interface Hit {
     parts: string[];
-    /** The pose it's on the way to. */
+    /** The pose it's on the way from. */
+    from: string;
     pose: string;
     /** How far along it is when they first do. */
     atPercent: number;
     atMm?: Vec3;
 }
 
+/** One pose to go to from another: a step of a sequence, or from the start for a pose that none goes to. */
+interface Way {
+    from: string;
+    to: string;
+    amountsAt: (share: number) => Record<string, number>;
+}
+
 /** How many places between two poses to look for what's hit on the way. */
 const ON_THE_WAY = 8;
 
 /**
- * What hits something on the way from the start to each pose, with everything that moves going there at once. What it
- * hits at either end is for `check`.
+ * What hits something on the way to each pose, with everything that moves going there at once. What it hits at either end
+ * is for `check`.
  */
 export function sweep(whole: Assembly): {
     looked: string;
-    hits: { way: string; pairs: Omit<Hit, "pose">[] }[];
+    hits: { way: string; pairs: Omit<Hit, "from" | "pose">[] }[];
     about: string;
 } {
-    const poses = posesToGoTo(whole);
+    const ways = waysIn(whole);
     return {
-        looked: `At ${ON_THE_WAY - 1} places on the way from start to each of ${poses.length} poses`,
-        hits: [...Map.groupBy(hitsOnTheWay(whole), ({ pose }) => pose)].map(
-            ([pose, some]) => ({
-                way: `start to ${pose}`,
-                pairs: some.map(({ parts, atPercent, atMm }) => ({
-                    parts,
-                    atPercent,
-                    atMm
-                }))
-            })
-        ),
-        about: "Everything is taken to move at once, at an even speed. Where something hits, the robot has to move one part before another, so tell whoever writes its code, or change the design. Something thin can still be missed between two places."
+        looked: `At ${ON_THE_WAY - 1} places on each of ${ways.length} ways from one pose to another`,
+        hits: [
+            ...Map.groupBy(
+                hitsOnTheWay(whole),
+                ({ from, pose }) => `${from} to ${pose}`
+            )
+        ].map(([way, some]) => ({
+            way,
+            pairs: some.map(({ parts, atPercent, atMm }) => ({
+                parts,
+                atPercent,
+                atMm
+            }))
+        })),
+        about: "Everything is taken to move at once, at an even speed. Where something hits, the robot has to move one part before another, so tell whoever writes its code, or change the design. A sequence says which poses it goes through. Something thin can still be missed between two places."
     };
 }
 
-function posesToGoTo({ poses }: Assembly): string[] {
-    return poses.filter((pose) => pose !== "start");
+/** What a sequence's game piece goes through, by step. */
+export function paths(whole: Assembly) {
+    if (!whole.sequences.some(({ piece }) => piece)) {
+        throw new PartsError(
+            "No sequence in this file takes a game piece along. Add one under sequences, with a piece"
+        );
+    }
+    return {
+        sequences: pathReport(whole),
+        about: "A squeeze is how far a wheel's edge goes into the piece, and less than 0 is how far it misses by. Real ones change as the robot flexes, so try it with the real piece."
+    };
+}
+
+/** Each step of its sequences once, then from the start to each pose that no sequence goes to. */
+function waysIn(whole: Assembly): Way[] {
+    const { poses, file, sequences } = whole;
+    const ways = new Map<string, Way>();
+    for (const sequence of sequences) {
+        sequence.steps.slice(1).forEach(({ pose, holds }, i) => {
+            const from = sequence.steps[i].pose;
+            if (from === pose) return;
+            ways.set(JSON.stringify([from, pose, holds]), {
+                from,
+                to: pose,
+                amountsAt: (share) =>
+                    amountsAlong(whole, sequence, i + 1, share)
+            });
+        });
+    }
+    const reached = new Set([...ways.values()].map(({ to }) => to));
+    const others = poses.filter(
+        (pose) => pose !== "start" && !reached.has(pose)
+    );
+    return [
+        ...ways.values(),
+        ...others.map((to) => ({
+            from: "start",
+            to,
+            amountsAt: (share: number) =>
+                amountsBetween({}, movedIn(file, to), share)
+        }))
+    ];
 }
 
 /** What `sweep` finds, for block CAD, where how things get past each other is still to be settled. */
 function checkOnTheWay(whole: Assembly, findings: Finding[]): void {
     // Once for each two mechanisms, since one that hits another hits many of its parts
     const told = new Set<string>();
-    for (const { parts, pose, atMm } of hitsOnTheWay(whole)) {
+    for (const { parts, from, pose, atMm } of hitsOnTheWay(whole)) {
         const names = apart(parts);
-        const key = JSON.stringify([pose, [...names].sort()]);
+        const key = JSON.stringify([from, pose, [...names].sort()]);
         if (told.has(key)) continue;
         told.add(key);
         findings.push({
             check: "on-the-way",
             severity: "consideration",
             parts,
-            message: `${listed(names)} hit on the way to ${pose}.`,
+            message: `${listed(names)} hit on the way ${from === "start" ? "" : `from ${from} `}to ${pose}.`,
             fix: "Consider which has to move first, or how to make room.",
             atMm
         });
@@ -494,40 +550,30 @@ function checkStage(
 }
 
 function hitsOnTheWay(whole: Assembly): Hit[] {
-    const poses = posesToGoTo(whole);
     const between = new Map(
-        poses.flatMap((pose) =>
+        waysIn(whole).flatMap((way) =>
             Array.from({ length: ON_THE_WAY - 1 }, (_, i) => {
                 const share = (i + 1) / ON_THE_WAY;
-                const name = `${Math.round(share * 100)}% of the way to ${pose}`;
-                return [name, { pose, share }] as const;
+                const name = `${Math.round(share * 100)}% of the way from ${way.from} to ${way.to}`;
+                return [name, { way, share }] as const;
             })
         )
     );
     const frames = new Map(
-        [...between].map(([name, { pose, share }]) => {
-            const amounts = Object.fromEntries(
-                Object.entries(whole.file.poses?.[pose] ?? {}).flatMap(
-                    ([id, to]) => {
-                        const from = Number(whole.file.poses?.start?.[id]) || 0;
-                        return typeof to === "number"
-                            ? [[id, from + (to - from) * share]]
-                            : [];
-                    }
-                )
-            );
-            return [name, whole.movedTo(amounts) ?? whole.placed(pose)];
-        })
+        [...between].map(([name, { way, share }]) => [
+            name,
+            whole.movedTo(way.amountsAt(share)) ?? whole.placed(way.to)
+        ])
     );
     const along: Assembly = {
         ...whole,
         poses: [...whole.poses, ...between.keys()],
         placed: (pose) => frames.get(pose) ?? whole.placed(pose),
         isLeftOut: (part, pose) => {
-            const way = between.get(pose);
+            const { way } = between.get(pose) ?? {};
             return way
-                ? whole.isLeftOut(part, way.pose) ||
-                      whole.isLeftOut(part, "start")
+                ? whole.isLeftOut(part, way.to) ||
+                      whole.isLeftOut(part, way.from)
                 : whole.isLeftOut(part, pose);
         }
     };
@@ -546,13 +592,14 @@ function hitsOnTheWay(whole: Assembly): Hit[] {
     checkPieces(along, assembly, worlds, findings);
     const { kept } = accept(whole, findings);
     return kept.flatMap(({ parts, pose, atMm }) => {
-        const way = pose === undefined ? undefined : between.get(pose);
-        return way
+        const at = pose === undefined ? undefined : between.get(pose);
+        return at
             ? [
                   {
                       parts,
-                      pose: way.pose,
-                      atPercent: Math.round(way.share * 100),
+                      from: at.way.from,
+                      pose: at.way.to,
+                      atPercent: Math.round(at.share * 100),
                       atMm: atMm && (atMm.map(rounded) as Vec3)
                   }
               ]
