@@ -135,9 +135,9 @@ it.
 Staging merges through GitHub's merge queue, which tests a pull request with the
 newest `staging` and what's ahead of it, then merges it. Add one with
 "Merge when ready", or
-`gh api -X PUT repos/frcdesign/frcdesignapp/pulls/<n>/ccr/auto_merge -f merge_method=merge`,
-which waits for its checks first. One that fails there leaves the queue: merge `staging` in and
-fix it.
+`gh api -X PUT repos/frcdesign/frcdesignapp/pulls/<n>/ccr/auto_merge -f merge_method=squash`,
+which waits for its checks first. The queue makes a merge commit whatever the
+method says. One that fails there leaves the queue: merge `staging` in and fix it.
 
 - Before pushing to `main`, list what moves:
   `git log origin/main..origin/staging`. If it holds a feature, migration or soft release
