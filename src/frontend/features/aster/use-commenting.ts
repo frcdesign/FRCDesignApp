@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { showErrorToast, showSuccessToast } from "../../lib/notifications";
+import { showSuccessToast } from "../../lib/notifications";
 import { m } from "../../paraglide/messages";
 import { useCommentDraft } from "../assemblies/use-comment-draft";
 import {
@@ -23,6 +23,7 @@ export interface Commenting {
     setIsOpen: (isOpen: boolean) => void;
     comment: (on: ArticleQuote) => void;
     askToDelete: (on: ArticleQuote) => Promise<void>;
+    hasDeleteFailed: boolean;
 }
 
 /** Commenting on a page of the wiki, for whoever can. */
@@ -30,6 +31,7 @@ export function useCommenting(topic: string): Commenting | undefined {
     const store = useArticleComments(topic);
     const [draft, setDraft] = useCommentDraft<ArticleQuote | null>(topic, null);
     const [isOpen, setIsOpen] = useState(draft !== null);
+    const [hasDeleteFailed, setHasDeleteFailed] = useState(false);
     if (!store) return undefined;
     return {
         store,
@@ -42,7 +44,9 @@ export function useCommenting(topic: string): Commenting | undefined {
             setDraft(on);
             setIsOpen(true);
         },
+        hasDeleteFailed,
         askToDelete: async ({ section, quote }) => {
+            setHasDeleteFailed(false);
             try {
                 await store.add(section, {
                     text: m.asterArticleRemoveComment(),
@@ -53,7 +57,8 @@ export function useCommenting(topic: string): Commenting | undefined {
                 showSuccessToast(m.asterArticleRemoveAsked());
             } catch (error) {
                 console.error(error);
-                showErrorToast(m.assemblyViewerCommentFailed());
+                setHasDeleteFailed(true);
+                setIsOpen(true);
             }
         }
     };

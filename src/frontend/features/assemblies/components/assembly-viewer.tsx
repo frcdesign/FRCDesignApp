@@ -49,7 +49,6 @@ import {
 } from "../../../../../skill/src/assembly/scene.ts";
 import { useKeyboardShortensPage } from "../../../lib/keyboard";
 import { useIsNarrow, useIsPhone, useIsTouchscreen } from "../../../lib/layout";
-import { showErrorToast } from "../../../lib/notifications";
 import { STATUS_COLOR } from "../../../lib/status";
 import {
     FILLED_SHADE,
@@ -276,6 +275,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const canComment = comments !== undefined;
     const isCommenting = isCommentOpen && canComment;
     const [isTagging, setIsTagging] = useState(false);
+    const [hasStatusFailed, setHasStatusFailed] = useState(false);
     const [picks, setPicks] = useLocalStorage<Picks>({
         key: "assembly-viewer-picks",
         defaultValue: DEFAULT_PICKS,
@@ -679,11 +679,13 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         comment: PlacedComment,
         status: PlacedComment["status"]
     ) => {
+        setHasStatusFailed(false);
         try {
             await comments?.reply(comment, { status });
         } catch (error) {
             console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
+            setHasStatusFailed(true);
+            showSection("comments");
         }
     };
     const tag = (next: TaggedGeometry) => {
@@ -1251,6 +1253,7 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                         onMenu={openCommentMenu}
                                         menuItems={menuItems}
                                         versions={versions}
+                                        hasFailed={hasStatusFailed}
                                     />
                                 </Tabs.Panel>
                             )}

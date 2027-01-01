@@ -15,11 +15,13 @@ import {
     FRONT_PAGE,
     INTRO_ID
 } from "../../../../../skill/src/assembly/articles.ts";
+import { UnreadNotice } from "../../../features/assemblies/components/comment-failed";
 import { ArticleCommenting } from "../../../features/aster/components/article-comments";
 import {
     CommentButton,
     CommentsButton
 } from "../../../features/aster/components/comment-buttons";
+import { articleName } from "../../../features/aster/article-groups";
 import { useCommenting } from "../../../features/aster/use-commenting";
 import { ArticleSummary } from "../../../features/aster/components/article-page";
 import { ArticleSearch } from "../../../features/aster/components/article-nav";
@@ -31,7 +33,10 @@ import {
     useArticlesQuery,
     useDesignPushes
 } from "../../../features/aster/queries";
-import { useReviews } from "../../../features/aster/use-review";
+import {
+    useReviews,
+    useUnreadReviews
+} from "../../../features/aster/use-review";
 import { useArticleGroups } from "../../../features/aster/use-article-groups";
 import { useNeedsIdentity } from "../../../features/auth/access-level";
 import { useTeamContextQuery } from "../../../features/teams/queries";
@@ -54,6 +59,7 @@ function ArticleList(): ReactNode {
     const commenting = useCommenting(FRONT_PAGE);
     useDesignPushes(commentedIdOf(FRONT_PAGE));
     const reviews = useReviews();
+    const unreadReviews = useUnreadReviews();
     const pageRef = useRef<HTMLDivElement>(null);
     const groups = useArticleGroups().map(({ name, description, articles }) => (
         <Stack key={name} gap="sm">
@@ -84,7 +90,21 @@ function ArticleList(): ReactNode {
                             />
                         </Card.Section>
                         <Stack gap="xs" mt="md">
-                            <ArticleSummary topic={topic} article={article} />
+                            <ArticleSummary topic={topic} article={article}>
+                                {commenting && (
+                                    <CommentButton
+                                        onComment={() =>
+                                            commenting.comment({
+                                                section: INTRO_ID,
+                                                quote: articleName(
+                                                    topic,
+                                                    article
+                                                )
+                                            })
+                                        }
+                                    />
+                                )}
+                            </ArticleSummary>
                             <ReviewCounts pieces={reviews?.[topic]} />
                         </Stack>
                     </Card>
@@ -137,6 +157,12 @@ function ArticleList(): ReactNode {
                     <ReviewCounts
                         pieces={reviews && Object.values(reviews).flat()}
                     />
+                    {unreadReviews && (
+                        <UnreadNotice
+                            {...unreadReviews}
+                            text={m.asterMarksFailed()}
+                        />
+                    )}
                     {hasRoom ? (
                         groups
                     ) : (

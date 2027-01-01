@@ -49,6 +49,13 @@ const SPOKEN_KINDS: ApiErrorBody["kind"][] = [
     ApiErrorKind.FORBIDDEN
 ];
 
+/** The backend's own words where they're for the user, and otherwise `fallback`. */
+export function messageOf(error: Error, fallback: string): string {
+    return error instanceof AppError && SPOKEN_KINDS.includes(error.body.kind)
+        ? error.body.message
+        : fallback;
+}
+
 /** Builds an {@link AppError} from a failed /api response body. */
 export function fromApiErrorBody(
     body: unknown,
