@@ -1,5 +1,5 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Designing a gearbox",
     "intro": "A gearbox trades a motor's speed for strength. The gears are easy to choose. To make a gearbox last, hold the gears the right distance apart, on shafts that don't bend.",
     "picture": {
@@ -309,7 +309,9 @@
                             "Left Inner Gearbox Plate",
                             "Left Outer Gearbox Plate",
                             "Right Inner Gearbox Plate",
-                            "Right Outer Gearbox Plate"
+                            "Right Outer Gearbox Plate",
+                            "Left Motor Plate",
+                            "Right Motor Plate"
                         ]
                     },
                     "around": [
@@ -317,6 +319,18 @@
                         "Left 36t Gear",
                         "32t Gear 1",
                         "32t Gear 2"
+                    ],
+                    "faint": [
+                        "Pivot Kraken 1",
+                        "Pivot Kraken 2",
+                        "Pivot Kraken 3",
+                        "Extension Kraken 1",
+                        "Extension Kraken 2",
+                        "Extension Kraken 3",
+                        "Left Inner Swing Plate",
+                        "Left Outer Swing Plate",
+                        "Right Inner Swing Plate",
+                        "Right Outer Swing Plate"
                     ]
                 }
             ]

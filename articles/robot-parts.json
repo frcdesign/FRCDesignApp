@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "title": "The parts of a robot",
     "intro": "Most FRC robots are built from the same few things, whatever the game. Learn what they're called and what each one does, and you can look at any robot, or any other article here, and follow along.",
     "picture": {
@@ -476,17 +476,21 @@
                 },
                 {
                     "title": "FRC 2910, 2025: a gearbox between plates",
-                    "text": "Two plates hold every shaft at both ends, so the gears stay lined up.",
+                    "text": "Two plates hold every shaft at both ends, so the gears stay lined up. A third holds the motors.",
                     "model": {
                         "robot": "2910-2025",
                         "file": "Pivot.assembly.json",
                         "parts": [
                             "Left Inner Gearbox Plate",
                             "Left Outer Gearbox Plate",
+                            "Left Motor Plate",
                             "60t Gear 1",
                             "60t Gear 2",
                             "16t Gear",
-                            "Left 36t Gear"
+                            "Left 36t Gear",
+                            "Motor Pinion 2",
+                            "Motor Pinion 4",
+                            "Motor Pinion 5"
                         ]
                     },
                     "labels": [
@@ -494,7 +498,8 @@
                             "name": "Plates",
                             "parts": [
                                 "Left Inner Gearbox Plate",
-                                "Left Outer Gearbox Plate"
+                                "Left Outer Gearbox Plate",
+                                "Left Motor Plate"
                             ]
                         },
                         {
@@ -503,11 +508,23 @@
                                 "60t Gear 1",
                                 "60t Gear 2",
                                 "16t Gear",
-                                "Left 36t Gear"
+                                "Left 36t Gear",
+                                "Motor Pinion 2",
+                                "Motor Pinion 4",
+                                "Motor Pinion 5"
                             ]
                         }
                     ],
-                    "around": ["Pivot Output Shaft"]
+                    "around": [
+                        "Pivot Output Shaft",
+                        "Pivot Kraken 1",
+                        "Pivot Kraken 2",
+                        "Pivot Kraken 3"
+                    ],
+                    "faint": [
+                        "Left Inner Swing Plate",
+                        "Left Outer Swing Plate"
+                    ]
                 }
             ]
         },
