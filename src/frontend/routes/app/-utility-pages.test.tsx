@@ -9,6 +9,8 @@ import { apiPost } from "../../lib/api-client";
 import { Route as FrcShaperRoute } from "./frcshaper";
 import { Hint } from "@backend/features/hints/contract";
 import { Route as AboutAsterRoute } from "./aster";
+// Loaded here, so that the page's own lazy import is quick.
+import "../../features/aster/components/wiki-examples";
 import { Route as AutoAssemblyRoute } from "./auto-assembly";
 import { Route as MassAnalysisRoute } from "./mass-analysis";
 import { Route as VersionManagerRoute } from "./version-manager";
@@ -119,5 +121,23 @@ describe("Aster's page", () => {
         );
         expect(open).toHaveBeenCalledWith("/aster", "_blank");
         open.mockRestore();
+    });
+
+    it("shows two of the wiki's examples, and answers a question", async () => {
+        const Page = AboutAsterRoute.options.component as ComponentType;
+        renderWithProviders(<Page />);
+
+        // One for each section it names, so neither was renamed away.
+        expect(
+            await screen.findAllByRole("link", { name: "View on robot" })
+        ).toHaveLength(2);
+
+        await userEvent.click(screen.getByText("What does it cost?"));
+        expect(
+            screen.getByRole("button", {
+                name: "What does it cost?",
+                expanded: true
+            })
+        ).toBeDefined();
     });
 });

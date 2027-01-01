@@ -178,6 +178,8 @@ viewer. `skill/src/assembly/` holds the file format and checks,
   it or a team admin deletes it. Its sections can go, since no check names them. Each is
   commented on by itself, under its own id.
 - **An example is drawn live**, never from a picture, so every one looks the same.
+- **An example holds still until somebody plays it**, and opens already turned and fitted, as models that move while a page is
+  scrolled are hard to follow. Viewers in a page hand on one WebGL renderer, as starting another stops the scrolling.
   It shows what it's about, what that holds (`held`, which can be hidden) and what's
   behind it (`around`, or `faint` for what would hide it), and the camera fits only the first two.
   What holds a part, its screws and what it's mounted on are around it. Each can also be seen on
