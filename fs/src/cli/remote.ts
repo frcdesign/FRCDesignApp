@@ -16,6 +16,7 @@ import {
     getDocument,
     getDocumentContents,
     getDocumentElements,
+    getElementMetadata,
     getFeatureSpecs,
     getFeatures,
     getLatestStdVersion,
@@ -142,6 +143,8 @@ export interface Remote {
     uploadImage(instance: InstancePath, name: string, data: Uint8Array): Promise<RemoteImage>;
     /** Replaces an image tab's file, returning its new microversion. */
     updateImage(instance: InstancePath, elementId: string, name: string, data: Uint8Array): Promise<RemoteImage>;
+    /** A tab's name now, which the listings can lag behind (signed). */
+    tabName(instance: InstancePath, elementId: string): Promise<string | undefined>;
     /** Every tab in tab-bar order, with its folders (see frontend.ts). */
     frontendTabs(instance: InstancePath): Promise<FrontendTab[]>;
     /** A tab's thumbnail at a size (`WxH`), as Onshape renders it. */
@@ -152,14 +155,15 @@ export interface Remote {
     featureIdOf(instance: InstancePath, elementId: string, featureType: string): Promise<string | undefined>;
     /** Creates an empty Part Studio at the top level. */
     createPartStudio(instance: InstancePath, name: string): Promise<RemoteStudio>;
-    /** Makes a configured Part Studio in a workspace, from a Feature Studio there (4 or 5 calls). */
+    /** Makes a configured Part Studio in a workspace, from a Feature Studio there (4 or 5 calls), never in `except`. */
     buildStudio(
         instance: InstancePath,
         studio: ConfiguredStudio,
         featureStudioId: string,
         microversionId: string,
         elementId?: string | null,
-        byName?: boolean
+        byName?: boolean,
+        except?: ReadonlySet<string>
     ): Promise<Built>;
     /** Which part of a studio's configuration Onshape refuses (a call per stage, and 2 or 3 more). */
     diagnoseStudio(instance: InstancePath, studio: ConfiguredStudio, builtTab: string): Promise<Diagnosis>;
@@ -270,6 +274,11 @@ export class OnshapeRemote implements Remote {
         return new RemoteImage(response.id, response.name, response.microversionId, contentType);
     }
 
+    async tabName(instance: InstancePath, elementId: string): Promise<string | undefined> {
+        const { properties } = await getElementMetadata(this.api, ElementPath.fromInstance(instance, elementId));
+        return (properties ?? []).find((property: { name: string }) => property.name === "Name")?.value;
+    }
+
     async frontendTabs(instance: InstancePath): Promise<FrontendTab[]> {
         const { tabsInOrder } = await import("./frontend.ts");
         const tabs = await getDocumentElements(this.api, instance);
@@ -310,10 +319,11 @@ export class OnshapeRemote implements Remote {
         featureStudioId: string,
         microversionId: string,
         elementId: string | null = null,
-        byName = true
+        byName = true,
+        except?: ReadonlySet<string>
     ): Promise<Built> {
         const { build } = await import("./configured-studios.ts");
-        return build(this.api, instance, studio, featureStudioId, microversionId, elementId, byName);
+        return build(this.api, instance, studio, featureStudioId, microversionId, elementId, byName, except);
     }
 
     async diagnoseStudio(instance: InstancePath, studio: ConfiguredStudio, builtTab: string): Promise<Diagnosis> {

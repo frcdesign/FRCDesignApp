@@ -423,8 +423,11 @@ export async function findOrCreateFrontendStudio(
     log: Log,
     except: ReadonlySet<string> = new Set()
 ): Promise<RemoteStudio> {
-    const found = (await remote.listStudios(target)).find((each) => each.name === name && !except.has(each.elementId));
-    if (found !== undefined) return found;
+    for (const found of await remote.listStudios(target)) {
+        if (found.name !== name || except.has(found.elementId)) continue;
+        // Onshape's listing can give the name a deprecated studio had
+        if ((await remote.tabName(target, found.elementId)) === name) return found;
+    }
     log(`Creating ${name} in the ${label}...`);
     return remote.create(target, name);
 }
