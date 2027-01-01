@@ -5,10 +5,10 @@
     "kind": "mechanism",
     "parts": {
         "Base Stage": {
-            "assembly": "../elevator/Base Stage.assembly.json"
+            "assembly": "Base Stage.assembly.json"
         },
         "Second Stage": {
-            "assembly": "../elevator/Second Stage.assembly.json",
+            "assembly": "Second Stage.assembly.json",
             "moves": {
                 "type": "slide",
                 "axis": "z",
