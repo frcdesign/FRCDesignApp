@@ -220,7 +220,7 @@ export function toAgentTeam({
     const { setup } = rest;
     return {
         ...rest,
-        references: references.map(({ canDelete: _, ...each }) => each),
+        references,
         notSaid: ["tools" as const, ...Object.values(SetupField)].filter(
             (each) => setup[each] === undefined
         ),

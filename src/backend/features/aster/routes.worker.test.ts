@@ -2741,7 +2741,7 @@ describe("a team's setup", () => {
             const keyHash = await hashOf(bytesOf(userId));
             await send(userId, "POST", "/agents", { keyHash, name: "Laptop" });
         }
-        const use = async (key: string, name: string, given: object) => {
+        const ask = async (key: string, name: string, given: object) => {
             const response = await as("nobody").request(
                 "/api/agent/mcp",
                 {
@@ -2765,7 +2765,7 @@ describe("a team's setup", () => {
         };
         const answer = async (name: string, given: object) =>
             JSON.parse(
-                (await use("member", name, given)).content[0].text
+                (await ask("member", name, given)).content[0].text
             ) as unknown;
 
         expect(
@@ -2789,10 +2789,10 @@ describe("a team's setup", () => {
         expect(
             await answer("read_reference", { id, words: "elevator 8:1" })
         ).toMatchObject({ pages: 3, found: [{ page: 2 }] });
-        const page = await use("member", "read_reference", { id, page: 2 });
+        const page = await ask("member", "read_reference", { id, page: 2 });
         expect(page.content[0].text).toContain("runs 8:1");
         expect(page.content[0].text).not.toContain("Cover");
-        expect((await use("outsider", "read_reference", { id })).isError).toBe(
+        expect((await ask("outsider", "read_reference", { id })).isError).toBe(
             true
         );
     });

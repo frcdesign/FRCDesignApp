@@ -12,7 +12,6 @@ import {
     BooksIcon,
     CubeIcon,
     FilePdfIcon,
-    type Icon,
     ImageIcon,
     LinkIcon,
     NoteIcon,
@@ -92,7 +91,6 @@ function ReferenceCard(props: ReferenceCardProps): ReactNode {
     const { reference } = props;
     const { id, title, note, canDelete } = reference;
     const remove = useDeleteReferenceMutation();
-    const KindIcon = iconOf(reference);
     const confirmDelete = () =>
         openDeleteConfirm({
             title: m.asterReferenceDelete(),
@@ -103,7 +101,7 @@ function ReferenceCard(props: ReferenceCardProps): ReactNode {
     return (
         <Card p="sm">
             <Group wrap="nowrap">
-                <KindIcon size={IconSize.MEDIUM} className={styles.noShrink} />
+                <ReferenceIcon reference={reference} />
                 <Stack gap={0} flex={1} miw={0}>
                     <Anchor
                         href={referenceUrl(reference)}
@@ -129,8 +127,14 @@ function ReferenceCard(props: ReferenceCardProps): ReactNode {
     );
 }
 
-function iconOf({ url, file }: TeamReference): Icon {
-    if (url) return LinkIcon;
-    if (!file) return NoteIcon;
-    return file.type === "application/pdf" ? FilePdfIcon : ImageIcon;
+function ReferenceIcon(props: ReferenceCardProps): ReactNode {
+    const { url, file } = props.reference;
+    const shared = { size: IconSize.MEDIUM, className: styles.noShrink };
+    if (url) return <LinkIcon {...shared} />;
+    if (!file) return <NoteIcon {...shared} />;
+    return file.type === "application/pdf" ? (
+        <FilePdfIcon {...shared} />
+    ) : (
+        <ImageIcon {...shared} />
+    );
 }

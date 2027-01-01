@@ -122,8 +122,7 @@ export interface SetupSettings {
 }
 
 /** A team's setup as its agents are given it. */
-export interface AgentTeamOut extends Omit<TeamSetupOut, "references"> {
-    references: Omit<TeamReference, "canDelete">[];
+export interface AgentTeamOut extends TeamSetupOut {
     /** What nobody has said yet, to ask about. */
     notSaid: string[];
     settings: SetupSettings;

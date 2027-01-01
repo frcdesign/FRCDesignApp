@@ -174,7 +174,12 @@ teamSetupRoutes.get("/team-setups", requireViewerMiddleware, async (c) => {
     const userId = await c.var.getUserId();
     const setups = await listTeamSetups(getDb(c.env.DB), userId);
     return c.json({
-        setups: setups.map(({ settings: _, ...setup }) => setup)
+        setups: setups.map(({ teamId, team, setup, references }) => ({
+            teamId,
+            team,
+            setup,
+            references
+        }))
     } satisfies TeamSetupsOut);
 });
 
