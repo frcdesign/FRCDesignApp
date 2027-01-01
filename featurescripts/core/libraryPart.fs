@@ -47,6 +47,15 @@ export function revolvePolygons(context is Context, id is Id, polygons is array)
         });
 }
 
+/** `revolvePolygons` for one polygon, its edges named as `skNamedPolygon` names them: for one whose points differ by configuration. */
+export function revolvePolygon(context is Context, id is Id, points is array, names is array) returns Query
+{
+    return revolveAboutZ(context, id, function(sketch is Sketch)
+        {
+            skNamedPolygon(sketch, points, names);
+        });
+}
+
 /**
  * Subtracts `tools` from `targets` in one boolean, where there are any.
  */

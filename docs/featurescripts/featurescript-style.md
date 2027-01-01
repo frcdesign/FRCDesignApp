@@ -662,7 +662,8 @@ number after it, so a mate or a sketch on the outside face can land on the chamf
 configuration. So that references last:
 
 - Give each sketch entity its role (`"bore"`, `"outer"`, `"topChamfer"`), and leave out the ones a configuration doesn't
-  have. `wheels/flywheel.fs` does. `skPolyline` numbers its lines by their points, so use it only where every
+  have. `skNamedPolygon` (`core/sketchData.fs`) and `revolvePolygon` (`core/libraryPart.fs`) take a name for each edge, as
+  `bearings.fs` gives them. `skPolyline` numbers its lines by their points, so use it only where every
   configuration has the same points, as a hex does.
 - Build the same thing under the same id in every configuration and every branch. Number only what's really a count, as
   holes round a circle are. In `buildPiece`, which numbers its stages, solids and loops, put what only some
@@ -670,8 +671,8 @@ configuration. So that references last:
 - Give every mate connector a fixed id, and keep it at the same place and way round on the part. What fastens in
   FRCDesignApp uses those.
 
-**Ask before renaming a released part's**: mates to its faces break when a document updates. The bearings', bushings' and
-fasteners' profiles are numbered, and stay so until then.
+**Don't rename a released part's**: mates to its faces would break when a document updates. The fasteners' profiles are still
+numbered.
 
 Booleans are slow. To cut many holes, cut one (or one of each kind) and face pattern it with `opPattern`, rather than
 cutting a tool for each.
