@@ -1,5 +1,10 @@
 /** Separate so the component files export only components, which React Refresh needs. */
-import { InfoIcon, PlusIcon, ShareNetworkIcon } from "@phosphor-icons/react";
+import {
+    GitBranchIcon,
+    InfoIcon,
+    PlusIcon,
+    ShareNetworkIcon
+} from "@phosphor-icons/react";
 import type { MyTeam } from "@backend/features/teams/contract";
 import { AppTitle } from "../../components/app-title";
 import { openAppModal } from "../../components/open-app-modal";
@@ -13,6 +18,7 @@ import {
     type RobotStart,
     type RobotTransfer
 } from "./components/new-robot-form";
+import { NewWorkspaceForm } from "./components/new-workspace-form";
 import { SharePanel } from "./components/share-panel";
 import { MODAL_SIZE } from "./open-upload-key";
 
@@ -36,6 +42,19 @@ export function openNewRobot(
                 transfer={transfer}
             />
         )
+    });
+}
+
+export function openNewWorkspace(robotId: string): void {
+    openAppModal({
+        title: (
+            <AppTitle
+                title={m.asterNewWorkspace()}
+                icon={<GitBranchIcon size={IconSize.MEDIUM} />}
+            />
+        ),
+        size: MODAL_SIZE,
+        children: <NewWorkspaceForm robotId={robotId} />
     });
 }
 

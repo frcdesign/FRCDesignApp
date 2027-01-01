@@ -233,13 +233,24 @@ export interface DesignSummary {
     isPublic: boolean;
     /** Absent for one that hasn't played. */
     record?: DesignRecord;
+    /** Absent for a robot itself. */
+    workspace?: ListedWorkspace;
     /** Absent until it's first published. */
     published?: Omit<DesignManifest, "documents">;
 }
 
+/** What a list says of a workspace, so that nobody takes it for its robot. */
+export interface ListedWorkspace {
+    robot: { id: string; name: string };
+    /** Whether the robot has changed since. */
+    isBehind: boolean;
+    /** Whoever made it, or whose agent did, by name. */
+    author?: string;
+}
+
 /** `GET /api/designs`. */
 export interface DesignsOut {
-    /** The caller's teams', the last changed first. */
+    /** The caller's teams', the last changed first. A robot's open workspaces come after it. */
     mine: DesignSummary[];
     /** Robots to learn from, which come with the app. */
     examples: DesignSummary[];
@@ -256,9 +267,9 @@ export interface DesignOut extends DesignSummary {
     canComment: boolean;
     /** The number of the one that's shown, for its team alone. */
     version?: number;
-    /** Whether it changes only when a person merges a proposal, for its team alone. */
+    /** Whether it changes only when a person merges a workspace, for its team alone. */
     isProtected?: true;
-    /** What it proposes, if it's a proposal and not a robot. */
+    /** What it's for, if it's a workspace and not a robot. */
     proposal?: OpenedProposal;
     /** What its managers can change; absent for everybody else. */
     manage?: {
@@ -270,16 +281,20 @@ export interface DesignOut extends DesignSummary {
 export const PROPOSAL_STATUSES = ["open", "merged", "closed"] as const;
 export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
 
-/** A copy of a robot that an idea is modeled in, apart from it until it's merged. It's a design of its own, by the same id. */
+/** A workspace: a copy of a robot to work in, apart from it until it's merged. It's a design of its own, by the same id. */
 export interface DesignProposal {
     id: string;
     name: string;
-    /** What it's for, and what it gains and costs. It's the note of the version it becomes. */
+    /** What it's for, and what it gains and costs: the note of the version it becomes. Empty where nobody said. */
     description: string;
     status: ProposalStatus;
     /** When it was made, in ISO 8601. */
     at: string;
-    /** Whether anything has been published to it yet. */
+    /** Whoever made it, or whose agent did, by name. Only people are told. */
+    author?: string;
+    /** Whether the caller can delete it, as they can their own. */
+    canDelete: boolean;
+    /** Whether anything has changed in it yet. */
     isModeled: boolean;
     /** Whether it adds blocks that aren't designed yet. */
     isBlocks: boolean;
@@ -289,7 +304,7 @@ export interface DesignProposal {
     mergedVersion?: number;
 }
 
-/** A proposal on its own page. */
+/** A workspace on its own page. */
 export interface OpenedProposal extends DesignProposal {
     robot: { id: string; name: string };
     /** The robot's version it's made from. */
@@ -306,10 +321,11 @@ export interface DesignProposalsOut {
     proposals: DesignProposal[];
 }
 
-/** `POST /api/agent/robots/:designId/proposals`. */
+/** `POST /api/agent/robots/:designId/proposals`, and `POST /api/designs/:designId/proposals` for a person. */
 export interface NewProposalIn {
     name: string;
-    description: string;
+    /** An agent always says. */
+    description?: string;
     commentId?: string;
 }
 
@@ -417,7 +433,7 @@ export interface AgentRobot extends AgentProposal {
     /** Absent for an example, and for the robot of someone on their own. */
     team?: FirstTeam;
     isPublished: boolean;
-    /** Whether it changes only when a person merges a proposal. */
+    /** Whether it changes only when a person merges a workspace. */
     isProtected?: true;
     /** The open ones. */
     proposals: AgentProposal[];

@@ -15,7 +15,7 @@ interface HistoryListProps {
     shown?: number;
 }
 
-/** What waits for the team's decision, then every version of a robot. A proposal has only versions. */
+/** A robot's open workspaces, then its every version. A workspace has only versions. */
 export function HistoryList(props: HistoryListProps): ReactNode {
     const { design, shown } = props;
     const { id, proposal, manage, isProtected } = design;
@@ -45,14 +45,14 @@ export function HistoryList(props: HistoryListProps): ReactNode {
         <>
             {proposalsQuery.isError && (
                 <SectionError
-                    title={m.asterProposalsFailed()}
+                    title={m.asterWorkspacesFailed()}
                     error={proposalsQuery.error}
                 />
             )}
             {open.length > 0 && (
                 <>
-                    <Heading name={m.asterProposals()} />
-                    <ProposalList proposals={open} canManage={canManage} />
+                    <Heading name={m.asterWorkspaces()} />
+                    <ProposalList proposals={open} />
                 </>
             )}
             <Heading name={m.asterVersions()}>
@@ -71,8 +71,8 @@ export function HistoryList(props: HistoryListProps): ReactNode {
             />
             {closed.length > 0 && (
                 <>
-                    <Heading name={m.asterProposalsClosed()} />
-                    <ProposalList proposals={closed} canManage={canManage} />
+                    <Heading name={m.asterWorkspacesClosed()} />
+                    <ProposalList proposals={closed} />
                 </>
             )}
         </>

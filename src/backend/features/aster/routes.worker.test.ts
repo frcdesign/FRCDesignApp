@@ -1839,7 +1839,13 @@ describe("proposals", () => {
         return (await ask(path, jsonRequest("POST", publish))).status;
     };
     const see = async <T = DesignOut>(path: string, userId = "member") =>
-        (await as(userId).request(`/api/designs/${path}`, {}, env)).json<T>();
+        (
+            await as(userId).request(
+                `/api/designs/${path}`.replace(/\/$/, ""),
+                {},
+                env
+            )
+        ).json<T>();
     const merge = async (userId: string, id: string) =>
         (await post(userId, `/designs/${id}/proposal/merge`, {})).status;
     const decide = async (id: string, status: string) =>
@@ -1963,6 +1969,55 @@ describe("proposals", () => {
         expect(await model(robot.id, "two")).toBe(200);
     });
 
+    it("are made by anyone on the team, and listed beside their robot", async () => {
+        const { id: robot, uploadKey } = await setUp();
+        const make = async (userId: string) =>
+            post(userId, `/designs/${robot}/proposals`, { name: "Intake" });
+        expect((await make("outsider")).status).toBe(404);
+        const { id } = await (await make("member")).json<NewProposalOut>();
+        const list = async () =>
+            (await see<DesignsOut>("")).mine.map(({ id, workspace }) => [
+                id,
+                workspace?.isBehind
+            ]);
+        expect(await list()).toEqual([
+            [robot, undefined],
+            [id, false]
+        ]);
+
+        // Nobody has changed it, so main's newest goes in as it is
+        await publish(uploadKey, "two");
+        expect(await list()).toEqual([
+            [robot, undefined],
+            [id, true]
+        ]);
+        const update = async () =>
+            (await post("member", `/designs/${id}/proposal/update`, {})).status;
+        expect(await update()).toBe(204);
+        expect((await see(id)).documents).toEqual((await see(robot)).documents);
+        expect((await see(id)).proposal).toMatchObject({
+            isModeled: false,
+            isBehind: false,
+            base: 2
+        });
+        expect(await merge("maker", id)).toBe(409);
+        // Files pulled before that would undo it
+        expect(await model(id, "intake on one", { base: 1 })).toBe(409);
+
+        const note = "Lowered the rollers";
+        expect(await model(id, "intake on two", { base: 2, note })).toBe(200);
+        await publish(uploadKey, "three");
+        expect(await update()).toBe(409);
+        await model(id, "intake on three", { onto: 3, note: "Wider" });
+        expect(await merge("maker", id)).toBe(200);
+        const { versions } = await see<DesignVersionsOut>(`${robot}/versions`);
+        expect(versions[0]).toMatchObject({
+            name: "Intake",
+            note: `${note}\nWider`
+        });
+        expect(await list()).toEqual([[robot, undefined]]);
+    });
+
     it("never undo what the robot has changed since", async () => {
         const { id: robot, uploadKey } = await setUp();
         const id = await propose(robot);
@@ -1986,7 +2041,7 @@ describe("proposals", () => {
         }
     });
 
-    it("are their team's alone, and in no list of robots", async () => {
+    it("are their team's alone, even where the robot is public", async () => {
         const { id: robot } = await setUp();
         await settings("maker", robot, { isPublic: true });
         const id = await propose(robot);
@@ -2003,20 +2058,18 @@ describe("proposals", () => {
         for (const body of [{ isPublic: true }, { link: "new" }]) {
             expect((await settings("maker", id, body)).status).toBe(400);
         }
-        const lists: DesignsOut = await (
-            await as("member").request("/api/designs", {}, env)
-        ).json();
-        expect(lists.mine.map((each) => each.id)).toEqual([robot]);
+        const { shared } = await see<DesignsOut>("", "outsider");
+        expect(shared.map((each) => each.id)).toEqual([robot]);
         const agents = await ask("agent/robots");
         const { robots } = await agents.json<AgentRobotsOut>();
         expect(robots).toMatchObject([{ id: robot, proposals: [{ id }] }]);
-        expect(await decide(id, "closed")).toBe(200);
+        expect(await decide(id, "closed")).toBe(204);
         const later = await ask("agent/robots");
         expect(
             (await later.json<AgentRobotsOut>()).robots[0].proposals
         ).toEqual([]);
         expect(await model(id, "climber")).toBe(409);
-        expect(await decide(id, "open")).toBe(200);
+        expect(await decide(id, "open")).toBe(204);
         expect(await model(id, "climber")).toBe(200);
     });
 
@@ -2161,8 +2214,13 @@ describe("proposals", () => {
             ).status;
         // Past the time that an unfinished publish's files are kept for
         vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
-        expect(await remove("member", dropped)).toBe(403);
-        expect(await remove("maker", dropped)).toBe(204);
+        // Its own, which the robot's creator made none of
+        const made = await post("maker", `/designs/${robot}/proposals`, {
+            name: "Mine"
+        });
+        const { id: others } = await made.json<NewProposalOut>();
+        expect(await remove("member", others)).toBe(403);
+        expect(await remove("member", dropped)).toBe(204);
         const files = await listFiles(env.BLOB, robot);
         expect(files.has(droppedScene)).toBe(false);
         expect(files.has(keptScene)).toBe(true);

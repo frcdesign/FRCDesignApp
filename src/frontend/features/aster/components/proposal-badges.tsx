@@ -11,36 +11,37 @@ interface ProposalBadgesProps {
     proposal: DesignProposal;
 }
 
-/** Whether a proposal is decided on, and how finished it is. */
+/** Whether a workspace is merged or closed, and how finished it is. */
 export function ProposalBadges(props: ProposalBadgesProps): ReactNode {
     const { status, isBlocks } = props.proposal;
     return (
         <Group gap="xs" wrap="nowrap">
-            <Badge variant="light" color={STATUS_COLOR[status]}>
-                {statusName(status)}
-            </Badge>
+            {status !== "open" && (
+                <Badge variant="light" color={STATUS_COLOR[status]}>
+                    {statusName(status)}
+                </Badge>
+            )}
             {isBlocks && (
                 <Badge variant="light" color={StatusColor.WARNING}>
-                    {m.asterProposalBlocks()}
+                    {m.asterWorkspaceBlocks()}
                 </Badge>
             )}
         </Group>
     );
 }
 
-const STATUS_COLOR: Record<ProposalStatus, string> = {
-    open: StatusColor.SUCCESS,
+type DecidedStatus = Exclude<ProposalStatus, "open">;
+
+const STATUS_COLOR: Record<DecidedStatus, string> = {
     merged: CATEGORY_COLOR,
     closed: StatusColor.NEUTRAL
 };
 
-function statusName(status: ProposalStatus): string {
+function statusName(status: DecidedStatus): string {
     switch (status) {
-        case "open":
-            return m.asterProposalOpen();
         case "merged":
-            return m.asterProposalMerged();
+            return m.asterWorkspaceMerged();
         case "closed":
-            return m.asterProposalClosed();
+            return m.asterWorkspaceClosed();
     }
 }

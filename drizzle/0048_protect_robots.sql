@@ -1,1 +1,0 @@
-ALTER TABLE `teams` ADD `protects_robots` integer DEFAULT false NOT NULL;

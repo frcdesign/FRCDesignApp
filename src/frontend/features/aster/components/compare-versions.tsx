@@ -295,7 +295,7 @@ export function ProposalChanges(props: ProposalChangesProps): ReactNode {
         <Changes
             designId={designId}
             link={undefined}
-            title={m.asterProposalChangesTitle()}
+            title={m.asterWorkspaceChangesTitle()}
             comparedQuery={comparedQuery}
             onClose={onClose}
         >

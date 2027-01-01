@@ -1,6 +1,5 @@
 import { ActionIcon, Anchor, Button, Group, Text } from "@mantine/core";
 import {
-    ArrowLeftIcon,
     BookOpenIcon,
     CaretLeftIcon,
     CaretRightIcon,
@@ -19,10 +18,7 @@ import {
     useSearch
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-import {
-    ARTICLES_ID,
-    type OpenedProposal
-} from "@backend/features/aster/contract";
+import { ARTICLES_ID } from "@backend/features/aster/contract";
 import { teamLabel } from "@backend/features/teams/contract";
 import { ARTICLES } from "../../../../../skill/src/assembly/articles.ts";
 import { isArticleId } from "../../../../../skill/src/assembly/read-article.ts";
@@ -52,6 +48,7 @@ import { openRobotAbout, openShare } from "../open-modals";
 import { ARTICLES_URL } from "../navigation";
 import { useDesignQuery } from "../queries";
 import { AsterBrand } from "./aster-brand";
+import { WorkspaceMenu } from "./workspace-menu";
 
 /** The brand, then the robot that's open, and the robot's sharing for whoever can change it. */
 export function AsterNavbar(): ReactNode {
@@ -134,64 +131,50 @@ function RobotName(props: RobotProps): ReactNode {
     const { data: design } = useDesignQuery(designId, link);
     const isNarrow = useIsNarrow();
     if (!design) return null;
-    if (design.proposal) {
+    const { proposal } = design;
+    // Only its team is told a version, and can work in a workspace
+    const menu = design.version !== undefined && (
+        <WorkspaceMenu design={design} />
+    );
+    if (proposal) {
         return (
-            <ProposalName name={design.name} robot={design.proposal.robot} />
+            <>
+                {/* On a phone there's only room for the workspace's own */}
+                {!isNarrow && (
+                    <Anchor
+                        inherit
+                        truncate
+                        renderRoot={(others) => (
+                            <Link
+                                to="/aster/$designId"
+                                params={{ designId: proposal.robot.id }}
+                                {...others}
+                            />
+                        )}
+                    >
+                        {proposal.robot.name}
+                    </Anchor>
+                )}
+                {menu}
+            </>
         );
     }
     return (
-        <Text truncate>
-            {design.name}
-            {!isNarrow && (
-                <Text span inherit c={StatusColor.DIMMED}>
-                    {" "}
-                    {design.isExample
-                        ? (robotTeamLine(design.team, design.record) ??
-                          m.asterExample())
-                        : design.team && teamLabel(design.team)}
-                </Text>
-            )}
-        </Text>
-    );
-}
-
-interface ProposalNameProps {
-    name: string;
-    robot: OpenedProposal["robot"];
-}
-
-/** After the robot it would change, which is only an arrow back on a phone. */
-function ProposalName(props: ProposalNameProps): ReactNode {
-    const { name, robot } = props;
-    const isNarrow = useIsNarrow();
-    const toRobot = (others: object) => (
-        <Link
-            to="/aster/$designId"
-            params={{ designId: robot.id }}
-            {...others}
-        />
-    );
-    if (isNarrow) {
-        return (
-            <Group gap={4} wrap="nowrap" miw={0}>
-                <ActionIcon
-                    title={robot.name}
-                    variant="subtle"
-                    renderRoot={toRobot}
-                >
-                    <ArrowLeftIcon size={IconSize.CONTROL} />
-                </ActionIcon>
-                <Text truncate>{name}</Text>
-            </Group>
-        );
-    }
-    return (
-        <Text truncate>
-            <Anchor inherit renderRoot={toRobot}>
-                {robot.name}
-            </Anchor>
-            {` / ${name}`}
-        </Text>
+        <>
+            <Text truncate>
+                {design.name}
+                {!isNarrow && (
+                    <Text span inherit c={StatusColor.DIMMED}>
+                        {" "}
+                        {design.isExample
+                            ? (robotTeamLine(design.team, design.record) ??
+                              m.asterExample())
+                            : design.team && teamLabel(design.team)}
+                    </Text>
+                )}
+            </Text>
+            {menu}
+        </>
     );
 }
 

@@ -1,4 +1,4 @@
-# Publishing and proposals
+# Publishing and workspaces
 
 | Command                                            | Gives                                           |
 | -------------------------------------------------- | ----------------------------------------------- |
@@ -24,7 +24,7 @@ Its parts, checks and one picture are sent, and the files it's read from, which 
 ### Versions
 
 Aster keeps a robot's files, so a team needs no repository. Each publish makes a version, and every one is kept until
-someone deletes it. Major work goes in a [proposal](#proposals) first. For anything else on a robot that's there:
+someone deletes it. Major work goes in a [workspace](#workspaces) first. For anything else on a robot that's there:
 
 1. `robot pull <robot> --out <folder>` writes its files, and answers which `file` is the robot. Pull again before each new piece
    of work, since a teammate may have published.
@@ -45,8 +45,8 @@ someone deletes it. Major work goes in a [proposal](#proposals) first. For anyth
 | Command                                        | Does                                                                           |
 | ---------------------------------------------- | ------------------------------------------------------------------------------ |
 | `robot pull <robot> [--out DIR] [--version N]` | Writes the newest version's files, or an earlier one's                         |
-| `robot propose <robot> <title> --note TEXT`    | Copies the robot to model an idea in. `--for COMMENT` and `--out` too          |
-| `robot proposals <robot>`                      | Lists its proposals, and which are open, merged and closed                     |
+| `robot propose <robot> <title> --note TEXT`    | Makes a workspace from the robot. `--for COMMENT` and `--out` too              |
+| `robot proposals <robot>`                      | Lists its workspaces, and which are open, merged and closed                    |
 | `robot versions <robot>`                       | Lists them, the newest first, with what each says changed                      |
 | `robot diff <robot> [--from N] [--to N]`       | The parts added, removed, changed and moved, between the last two unless named |
 | `robot save <robot> <name>`                    | Saves the robot as it is now as a version with a name, such as for an event    |
@@ -57,18 +57,24 @@ someone deletes it. Major work goes in a [proposal](#proposals) first. For anyth
 
 `pull` refuses to replace a file with changes that aren't published. Ask the person before you use its `--force`.
 
-## Proposals
+## Workspaces
 
-A proposal is a copy of a robot that an idea is modeled in. The robot stays as it is while the team looks at the idea, comments
-on it and has it changed, until they merge it or close it. Make one when:
+A workspace is a copy of a robot to work in, as a branch is. The robot itself, which people see as **Main**, stays as it is until
+a person merges the workspace into it or closes it. The team makes them too, each listed beside its robot in Aster. The commands
+call one a proposal, but call it a workspace to people.
+
+**Stay in the workspace your person is in.** If they give you one's url, or say they're working in one, `pull`, change and publish
+that one by its id, and leave its robot alone. `robots` lists each robot's open ones under `proposals`.
+
+Make one when:
 
 - a comment's `type` is `proposal`, or someone asks for one;
 - the robot is protected, as `isProtected` in `robots` says: its team merges every change itself, and a publish or a `restore` to it
-  is refused. Small changes asked for together can share one proposal, whose `--note` lists them;
+  is refused. Small changes asked for together can share one, whose `--note` lists them;
 - the work is major, whoever thought of it: a redesign, a new or different mechanism, or another layout. An `idea` that's too
   big to weigh up in words is one too.
 
-Then wait for a person to approve it, and don't make the change on the robot meanwhile. Skip the proposal only for a robot at an
+Then wait for a person to approve it, and don't make the change on the robot meanwhile. Skip the workspace only for a robot at an
 early stage, or when they've said clearly what to build. Where the robot isn't protected, a small, clear change doesn't need one.
 
 1. `robot propose <robot> "Climber on the back" --note "<what it's for, what it gains and costs>"` makes it, and writes its files to
@@ -78,14 +84,14 @@ early stage, or when they've said clearly what to build. Where the robot isn't p
    and a `--note` of what changed. Nothing reaches the robot.
 3. Give the person the `url`, and say what to look at, what it gains and costs, and what you're unsure of. **See changes** there
    shows what's new in it, and `robot diff <proposal>` tells you the same.
-4. They comment on the proposal as on a robot. `robot comments`, `reply`, `listen`, `pull` and `versions` all take its id, and
-   listening to a robot hears its proposals too, with the one it's on as `robot`. Publish to it again for each round, and
+4. They comment on the workspace as on a robot. `robot comments`, `reply`, `listen`, `pull` and `versions` all take its id, and
+   listening to a robot hears its workspaces too, with the one it's on as `robot`. Publish to it again for each round, and
    with `--about TEXT` when what it's for, gains or costs isn't what its page says anymore.
 5. **Only a person merges or closes one**, on its page. Never publish it to the robot yourself instead. Once merged it's the
    robot's newest version, so `pull` the robot before you go on.
 
-If the robot changes meanwhile, the proposal can't be merged until it has those changes too. `robot diff <robot> --from <N>`,
-from the version the proposal was made on, says what they are. Make them in the proposal's files, `check` that the two still fit
+If the robot changes meanwhile, the workspace can't be merged until it has those changes too. `robot diff <robot> --from <N>`,
+from the version the workspace was made on, says what they are. Make them in the workspace's files, `check` that the two still fit
 together, and publish with `--onto <the robot's newest version>`.
 
 For an assembly on this computer alone, copy its folder to `proposals/<title>/`, leave out the comments, change the copy, and
@@ -107,9 +113,9 @@ comment's `detail` is then `full`), model it in blocks first:
 - **Keep it together.** Put the idea in an assembly file of its own, so that it reads as one thing in the list and in the changes.
   Name each block for what it'll be: `Climber Winch`, not `Box 3`.
 - **Take out what it replaces.** If a mechanism makes way for it, remove that, so the team sees the real trade.
-- **Show 2 or 3 ways when they differ.** Make each a proposal of its own, with the same `--for`, and say what sets them apart in
+- **Show 2 or 3 ways when they differ.** Make each a workspace of its own, with the same `--for`, and say what sets them apart in
   each `--note`. Which one is theirs to choose.
 
 Findings about a block's fit, reach and weight matter: they're the answer to whether the idea works. When the team likes it, ask
-whether to merge the blocks and design them on the robot, or to detail the proposal first. Then refine the
+whether to merge the blocks and design them on the robot, or to detail them in the workspace first. Then refine the
 same blocks into real parts, one at a time.

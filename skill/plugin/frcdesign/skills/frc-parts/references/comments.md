@@ -21,14 +21,14 @@ wait for you as `needReply`. After a person says they've left some, and before y
    minutes pass, so run it again if it takes longer.
 4. Answer it by its `type`, as below. Name the parts you mean with `--on <part>,<part>`, which shows them to whoever reads it.
 
-| `type`     | They want             | You                                                                                              |
-| ---------- | --------------------- | ------------------------------------------------------------------------------------------------ |
-| `auto`     | You to tell           | Answer what's asked. Make a clear, small change. Otherwise suggest, or propose                   |
-| `question` | To understand         | **Always answer.** Explain why, and change nothing. They resolve it, once it makes sense         |
-| `idea`     | To weigh something up | Say what it gains and costs, and give ways to go. Change nothing until they choose               |
-| `proposal` | To see an idea        | Model it apart from the design, as under [Proposals](publishing.md#proposals). They decide on it |
-| `change`   | It fixed              | Fix it without asking, and say what else you weighed. A redesign is still a proposal             |
-| `note`     | Nothing               | Leave it. It's the team's own, and never waits for you                                           |
+| `type`     | They want             | You                                                                                           |
+| ---------- | --------------------- | --------------------------------------------------------------------------------------------- |
+| `auto`     | You to tell           | Answer what's asked. Make a clear, small change. Otherwise suggest, or propose                |
+| `question` | To understand         | **Always answer.** Explain why, and change nothing. They resolve it, once it makes sense      |
+| `idea`     | To weigh something up | Say what it gains and costs, and give ways to go. Change nothing until they choose            |
+| `proposal` | To see an idea        | Model it apart from the design, in a [workspace](publishing.md#workspaces). They decide on it |
+| `change`   | It fixed              | Fix it without asking, and say what else you weighed. A redesign is still a proposal          |
+| `note`     | Nothing               | Leave it. It's the team's own, and never waits for you                                        |
 
 **Leave a comment open unless you're sure.** Resolve only a `change` or an `auto` that was clear, that you made, and that `check` agrees with:
 `assembly reply <file> <id> "<what you changed, by how much, and why that works>" --resolve`. Otherwise leave the design as it is

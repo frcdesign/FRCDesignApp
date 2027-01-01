@@ -1,4 +1,4 @@
-/** Ideas modeled in a copy of a robot, which its team reviews and merges into it or closes. */
+/** Workspaces: copies of a robot to work in, which its team merges into it or closes. The code calls one a proposal. */
 import { and, count, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { HttpStatus } from "http-status-ts";
 import type { Db } from "../../db/client";
@@ -15,9 +15,11 @@ import {
     type NewProposalIn,
     type OpenedProposal,
     type PublishIn,
-    type DesignProposal
+    type DesignProposal,
+    type DesignSummary
 } from "./contract";
 import {
+    designCommenters,
     designComments,
     designProposals,
     designs,
@@ -27,6 +29,7 @@ import {
     getDesign,
     getDesignAccess,
     randomToken,
+    toSummary,
     type DesignRow
 } from "./store";
 import {
@@ -34,6 +37,7 @@ import {
     findVersion,
     getVersion,
     newerThan,
+    notesSince,
     renamesSince,
     type VersionRow
 } from "./versions";
@@ -51,7 +55,7 @@ export async function propose(
 ): Promise<string> {
     if (robot.proposalFor !== null) {
         throw handledError(
-            "That's a proposal already. Publish your change to it.",
+            "That's a workspace already. Publish your change to it.",
             HttpStatus.CONFLICT
         );
     }
@@ -70,7 +74,7 @@ export async function propose(
         .get();
     if ((existing?.value ?? 0) >= MAX_DESIGN_PROPOSALS) {
         throw handledError(
-            `A robot can have ${MAX_DESIGN_PROPOSALS} proposals. Delete some first.`,
+            `A robot can have ${MAX_DESIGN_PROPOSALS} workspaces. Delete some first.`,
             HttpStatus.CONFLICT
         );
     }
@@ -93,9 +97,10 @@ export async function propose(
         }),
         db.insert(designProposals).values({
             id,
-            description,
+            description: description ?? "",
             status: "open",
             base: base.number,
+            start: FIRST,
             commentId
         }),
         db.insert(designVersions).values({
@@ -114,10 +119,24 @@ export async function propose(
 /** A robot's, the newest first. */
 export async function listProposals(
     db: Db,
-    robotId: string
+    robot: DesignRow,
+    asker: Asker
 ): Promise<DesignProposal[]> {
-    const rows = await selectProposals(db, eq(designs.proposalFor, robotId));
-    return rows.map(toProposal);
+    const { canManage } = await getDesignAccess(
+        db,
+        robot,
+        asker.userId,
+        undefined
+    );
+    const rows = await selectProposals(db, eq(designs.proposalFor, robot.id));
+    return rows.map((row) => toProposal(row, asker, canManage));
+}
+
+/** Who a workspace is shown to. */
+interface Asker {
+    userId: string;
+    /** Whether an agent asks for them, which isn't told anyone's name. */
+    isAgent?: boolean;
 }
 
 async function selectProposals(db: Db, where: SQL) {
@@ -125,6 +144,7 @@ async function selectProposals(db: Db, where: SQL) {
         .select({
             design: designs,
             proposal: designProposals,
+            author: designCommenters.name,
             newest: sql<number>`(select max(number) from design_versions where design_id = ${designs.id})`,
             mockupsBefore: sql<
                 number | null
@@ -132,23 +152,34 @@ async function selectProposals(db: Db, where: SQL) {
         })
         .from(designs)
         .innerJoin(designProposals, eq(designProposals.id, designs.id))
+        .leftJoin(
+            designCommenters,
+            eq(designCommenters.userId, designs.createdBy)
+        )
         .where(where)
         .orderBy(desc(designs.createdAt));
 }
 
-function toProposal({
-    design,
-    proposal,
-    newest,
-    mockupsBefore
-}: Awaited<ReturnType<typeof selectProposals>>[number]): DesignProposal {
-    const isModeled = newest > FIRST;
+function toProposal(
+    {
+        design,
+        proposal,
+        author,
+        newest,
+        mockupsBefore
+    }: Awaited<ReturnType<typeof selectProposals>>[number],
+    { userId, isAgent }: Asker,
+    canManageRobot: boolean
+): DesignProposal {
+    const isModeled = newest > proposal.start;
     return {
         id: design.id,
         name: design.name,
         description: proposal.description,
         status: proposal.status,
         at: design.createdAt.toISOString(),
+        author: isAgent ? undefined : (author ?? undefined),
+        canDelete: canManageRobot || design.createdBy === userId,
         isModeled,
         isBlocks:
             isModeled && (design.manifest?.mockups ?? 0) > (mockupsBefore ?? 0),
@@ -168,7 +199,7 @@ export async function openedProposal(
     const { robot, canMerge } = await robotOf(db, design, userId);
     const { base } = row.proposal;
     return {
-        ...toProposal(row),
+        ...toProposal(row, { userId }, canMerge),
         robot: { id: robot.id, name: robot.name },
         base,
         isBehind: (await newerThan(db, robot.id, base)) !== undefined,
@@ -188,18 +219,30 @@ async function robotOf(
 }
 
 /** The robot a proposal is for, if the caller can change that. */
-export async function requireRobotManager(
+async function requireRobotManager(
     db: Db,
     design: DesignRow,
     userId: string
 ): Promise<DesignRow> {
     const { robot, canMerge } = await robotOf(db, design, userId);
-    if (!canMerge) {
-        throw forbiddenError(
-            "Only the robot's creator and your team's admins can do that."
-        );
-    }
+    if (!canMerge) throw notRobotManagerError();
     return robot;
+}
+
+/** Whoever made a workspace can delete it, and whoever can change the robot. */
+export async function requireDeletable(
+    db: Db,
+    design: DesignRow,
+    userId: string
+): Promise<void> {
+    if (design.createdBy === userId) return;
+    await requireRobotManager(db, design, userId);
+}
+
+function notRobotManagerError(): ApiError {
+    return forbiddenError(
+        "Only the robot's creator and your team's admins can do that."
+    );
 }
 
 async function getProposal(db: Db, id: string): Promise<ProposalRow> {
@@ -213,7 +256,7 @@ async function getProposal(db: Db, id: string): Promise<ProposalRow> {
 }
 
 function notProposalError(): ApiError {
-    return handledError("That isn't a proposal.", HttpStatus.BAD_REQUEST);
+    return handledError("That isn't a workspace.", HttpStatus.BAD_REQUEST);
 }
 
 /** Refuses to change a proposal that's been decided on. A robot always can be. */
@@ -231,12 +274,12 @@ function requireOpen({ status }: ProposalRow): void {
             return;
         case "merged":
             throw handledError(
-                "This proposal is merged. Make a new one.",
+                "This workspace is merged. Make a new one.",
                 HttpStatus.CONFLICT
             );
         case "closed":
             throw handledError(
-                "This proposal is closed. Reopen it on its page first.",
+                "This workspace is closed. Reopen it on its page first.",
                 HttpStatus.CONFLICT
             );
     }
@@ -277,7 +320,7 @@ export async function requireUnprotected(
 ): Promise<void> {
     if (!(await isProtected(db, design))) return;
     throw forbiddenError(
-        "This robot is protected, so a person has to merge each change. Make a proposal and publish to that."
+        "This robot is protected, so a person has to merge each change. Make a workspace and publish to that."
     );
 }
 
@@ -291,9 +334,9 @@ export async function mergeProposal(
     const robot = await requireRobotManager(db, design, userId);
     requireOpen(proposal);
     const merged = await getVersion(db, design.id);
-    if (merged.number === FIRST) {
+    if (merged.number === proposal.start) {
         throw handledError(
-            "Nothing has changed in this proposal yet.",
+            "Nothing has changed in this workspace yet.",
             HttpStatus.CONFLICT
         );
     }
@@ -301,13 +344,15 @@ export async function mergeProposal(
         throw behindError();
     }
     const { manifest, source, files } = merged;
-    const renames = await renamesSince(db, design.id, FIRST);
+    const renames = await renamesSince(db, design.id, proposal.start);
     const mergedVersion = await addVersion(db, robot.id, {
         manifest,
         source,
         files,
         name: design.name,
-        note: proposal.description,
+        note:
+            proposal.description ||
+            (await notesSince(db, design.id, proposal.start)),
         userId,
         comments: proposal.commentId ? [proposal.commentId] : undefined,
         renames
@@ -333,9 +378,45 @@ export async function mergeProposal(
 
 function behindError(): ApiError {
     return handledError(
-        "The robot has changed since. Ask your AI agent to update this proposal.",
+        "Main has changed since. Ask your AI agent to update this workspace.",
         HttpStatus.CONFLICT
     );
+}
+
+/** Brings the robot's newest into a workspace nobody has changed yet. One that has been is its agent's to update, since only building both shows whether they fit. */
+export async function updateFromRobot(
+    db: Db,
+    design: DesignRow,
+    userId: string
+): Promise<void> {
+    const proposal = await getProposal(db, design.id);
+    requireOpen(proposal);
+    const { robot } = await robotOf(db, design, userId);
+    const mine = await getVersion(db, design.id);
+    if (mine.number !== proposal.start) throw behindError();
+    const newest = await getVersion(db, robot.id);
+    if (newest.number === proposal.base) return;
+    const { manifest, source, files } = newest;
+    const renames = await renamesSince(db, robot.id, proposal.base);
+    const start = await addVersion(
+        db,
+        design.id,
+        {
+            manifest,
+            source,
+            files,
+            name: undefined,
+            note: `Updated to version ${newest.number} of ${robot.name}.`,
+            userId,
+            renames
+        },
+        mine.number
+    );
+    await relinkComments(db, design.id, renames);
+    await db
+        .update(designProposals)
+        .set({ base: newest.number, start })
+        .where(eq(designProposals.id, design.id));
 }
 
 /** Closes a proposal, or reopens it. */
@@ -409,6 +490,54 @@ interface OpenProposal {
     robotId: string;
 }
 
+/** The open workspaces of some robots, as a list of robots shows them, by their robot's id. */
+export async function listWorkspaces(
+    db: Db,
+    robots: DesignSummary[]
+): Promise<Map<string, DesignSummary[]>> {
+    const byId = new Map(robots.map((robot) => [robot.id, robot]));
+    const rows = await db
+        .select({
+            design: designs,
+            base: designProposals.base,
+            newest: sql<number>`(select max(number) from design_versions where design_id = ${designs.proposalFor})`,
+            author: designCommenters.name
+        })
+        .from(designs)
+        .innerJoin(designProposals, eq(designProposals.id, designs.id))
+        .leftJoin(
+            designCommenters,
+            eq(designCommenters.userId, designs.createdBy)
+        )
+        .where(isOpenOf([...byId.keys()]))
+        .orderBy(desc(designs.publishedAt));
+    const listed = new Map<string, DesignSummary[]>();
+    for (const { design, base, newest, author } of rows) {
+        const robot = byId.get(design.proposalFor!)!;
+        const { id, name, team } = robot;
+        const isBehind =
+            newest !== base && (await newerThan(db, id, base)) !== undefined;
+        const summary = {
+            ...toSummary(design, team),
+            workspace: {
+                robot: { id, name },
+                isBehind,
+                author: author ?? undefined
+            }
+        };
+        listed.set(id, [...(listed.get(id) ?? []), summary]);
+    }
+    return listed;
+}
+
+function isOpenOf(robotIds: string[]): SQL | undefined {
+    return and(
+        // One parameter, since a statement takes at most 100
+        sql`${designs.proposalFor} in (select value from json_each(${JSON.stringify(robotIds)}))`,
+        eq(designProposals.status, "open")
+    );
+}
+
 /** The open ones of some robots. */
 export async function listOpenProposals(
     db: Db,
@@ -422,13 +551,7 @@ export async function listOpenProposals(
         })
         .from(designs)
         .innerJoin(designProposals, eq(designProposals.id, designs.id))
-        .where(
-            and(
-                // One parameter, since a statement takes at most 100
-                sql`${designs.proposalFor} in (select value from json_each(${JSON.stringify(robotIds)}))`,
-                eq(designProposals.status, "open")
-            )
-        )
+        .where(isOpenOf(robotIds))
         .orderBy(desc(designs.createdAt));
     return rows.map((row) => ({ ...row, robotId: row.robotId! }));
 }

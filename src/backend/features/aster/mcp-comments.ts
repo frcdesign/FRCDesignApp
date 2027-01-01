@@ -41,7 +41,7 @@ import { isProtected, propose } from "./proposals";
 const MAX_WAIT_MINUTES = 60;
 
 const PUBLISHING =
-    "Publish each change yourself once its check agrees, without asking, with publish_change and this comment's id. The comment then shows its team what changed, with a way to undo it. Then answer. Only a proposal's changes stay off the robot until a person merges them.";
+    "Publish each change yourself once its check agrees, without asking, with publish_change and this comment's id. The comment then shows its team what changed, with a way to undo it. Then answer. Only a workspace's changes stay off the robot until a person merges them.";
 
 const PUBLISHING_ARTICLES =
     "These are on an article, not a robot: file is the topic#section, or topic#intro for its introduction, and quote the words it's about, or the title of the example. Read the article with read_article and isForEditing, then publish each change yourself, without asking, with publish_article and this comment's id. Then answer. One on wiki#intro is about the page that lists the articles, which only its code can change: tell your person, and answer once it has. There are no proposals for articles, so where one is asked for, reply with the new words instead.";
@@ -102,7 +102,7 @@ export const COMMENT_TOOLS = {
     }),
     wait_for_comments: mcpTool({
         description:
-            "Waits until your person's team writes a comment or reply on a robot, or a proposal for it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code on your person's own computer, connected with a key, set minutes to 60: it moves to the background and wakes you. Anywhere else it answers within a minute, whatever you set, so leave minutes out.",
+            "Waits until your person's team writes a comment or reply on a robot, or a workspace of it, that wants something of an agent, and answers with it. Notes, and what agents write, don't count. You hear of a comment only while this is running. In Claude Code on your person's own computer, connected with a key, set minutes to 60: it moves to the background and wakes you. Anywhere else it answers within a minute, whatever you set, so leave minutes out.",
         input: z.object({
             robot,
             after: z.iso
@@ -229,7 +229,7 @@ export const COMMENT_TOOLS = {
     }),
     propose: mcpTool({
         description:
-            "Makes a proposal: a copy of the robot to model an idea in, for the team to look at and merge or close. Then read_robot, check_change and publish_change take its id. Its own url has to be open in a tab for those.",
+            "Makes a workspace: a copy of the robot to model a proposal or make changes in, for the team to look at and merge or close. People see it as a workspace, so call it that. Then read_robot, check_change and publish_change take its id. Its own url has to be open in a tab for those.",
         input: z.object({
             robot,
             name: z.string().trim().min(1).max(MAX_DESIGN_NAME_LENGTH),

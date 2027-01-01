@@ -19,33 +19,27 @@ import { ProposalBadges } from "./proposal-badges";
 
 interface ProposalListProps {
     proposals: DesignProposal[];
-    /** Whether the robot can be changed, and so its proposals deleted. */
-    canManage: boolean;
 }
 
-/** Some of a robot's proposals, in the order given. */
+/** Some of a robot's workspaces, in the order given. */
 export function ProposalList(props: ProposalListProps): ReactNode {
-    const { proposals, canManage } = props;
     return (
         <ItemTable>
-            {proposals.map((proposal) => (
-                <ProposalRow
-                    key={proposal.id}
-                    proposal={proposal}
-                    canManage={canManage}
-                />
+            {props.proposals.map((proposal) => (
+                <ProposalRow key={proposal.id} proposal={proposal} />
             ))}
         </ItemTable>
     );
 }
 
-interface ProposalRowProps extends Pick<ProposalListProps, "canManage"> {
+interface ProposalRowProps {
     proposal: DesignProposal;
 }
 
 function ProposalRow(props: ProposalRowProps): ReactNode {
-    const { proposal, canManage } = props;
-    const { id, name, description, at, isModeled } = proposal;
+    const { proposal } = props;
+    const { id, name, description, at, author } = proposal;
+    const { isModeled, canDelete } = proposal;
     const remove = useDeleteProposalMutation(id);
     const navigate = useNavigate();
     const open = (search: { changes?: true } = {}) => {
@@ -57,10 +51,10 @@ function ProposalRow(props: ProposalRowProps): ReactNode {
     };
     const confirmDelete = () =>
         modals.openConfirmModal({
-            title: m.asterProposalDelete(),
+            title: m.asterWorkspaceDelete(),
             children: <Text>{m.asterDeleteConfirm({ name })}</Text>,
             labels: {
-                confirm: m.asterProposalDelete(),
+                confirm: m.asterWorkspaceDelete(),
                 cancel: m.asterCancel()
             },
             confirmProps: { color: StatusColor.ERROR },
@@ -73,8 +67,10 @@ function ProposalRow(props: ProposalRowProps): ReactNode {
                 <HistoryEntry
                     title={name}
                     badge={<ProposalBadges proposal={proposal} />}
-                    about={formatTimeAgo(Date.parse(at))}
-                    note={description}
+                    about={[formatTimeAgo(Date.parse(at)), author]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    note={description || undefined}
                 />
             }
             menuItems={
@@ -83,23 +79,23 @@ function ProposalRow(props: ProposalRowProps): ReactNode {
                         leftSection={<CubeIcon />}
                         onClick={() => open()}
                     >
-                        {m.asterProposalView()}
+                        {m.asterWorkspaceView()}
                     </Menu.Item>
                     {isModeled && (
                         <Menu.Item
                             leftSection={<ArrowsLeftRightIcon />}
                             onClick={() => open({ changes: true })}
                         >
-                            {m.asterProposalChanges()}
+                            {m.asterWorkspaceChanges()}
                         </Menu.Item>
                     )}
-                    {canManage && (
+                    {canDelete && (
                         <Menu.Item
                             leftSection={<TrashIcon />}
                             color={StatusColor.ERROR}
                             onClick={confirmDelete}
                         >
-                            {m.asterProposalDelete()}
+                            {m.asterWorkspaceDelete()}
                         </Menu.Item>
                     )}
                 </>

@@ -115,6 +115,7 @@ const { WordsWithCards } = await import("./article-words");
 const { ArticleNav } = await import("./article-nav");
 const { agentsQueryKey } = await import("../../agents/queries");
 const { DesignList } = await import("./design-list");
+const { WorkspaceMenu } = await import("./workspace-menu");
 const { NewRobotForm } = await import("./new-robot-form");
 const { TeamSetupForm } = await import("./team-setup-form");
 const { AddReferenceForm } = await import("./add-reference-form");
@@ -231,6 +232,28 @@ describe("the robots listed", () => {
         });
         expect(screen.getAllByText("Public")).toHaveLength(1);
         screen.getByText("New robot");
+    });
+
+    it("sets a workspace apart from the robot it's from", () => {
+        const workspace = {
+            robot: { id: "a", name: "Robot a" },
+            isBehind: true,
+            author: "Sam Lee"
+        };
+        renderList({
+            mine: [robot("a"), robot("b", { workspace }), robot("c")],
+            examples: [],
+            library: [],
+            shared: []
+        });
+        const [main, apart, alone] = screen
+            .getAllByText(/^Robot [abc]$/)
+            .map((name) => name.closest("a")!.textContent);
+        expect(main).toContain("Main");
+        expect(apart).toContain("Workspace");
+        expect(apart).toContain("From Robot a · Sam Lee");
+        expect(apart).toContain("Behind main");
+        expect(alone).not.toMatch(/Main|Workspace/);
     });
 
     it("introduces one that played by its team and its best result", () => {
@@ -1115,6 +1138,7 @@ describe("proposals", () => {
         base: 1,
         isBehind: false,
         canMerge: true,
+        canDelete: true,
         ...over
     });
     const document = {
@@ -1186,13 +1210,13 @@ describe("proposals", () => {
 
     it("offer only what can be done with them", async () => {
         const cases: [Partial<OpenedProposal>, string[]][] = [
-            [{}, ["See changes", "Merge", "Close"]],
-            [{ canMerge: false }, ["See changes", "Close"]],
-            [{ isModeled: false }, ["Close"]],
+            [{}, ["See changes", "Merge", "Close workspace"]],
+            [{ canMerge: false }, ["See changes", "Close workspace"]],
+            [{ isModeled: false }, ["Close workspace"]],
             [{ status: "closed" }, ["See changes", "Reopen"]],
             [{ status: "merged" }, ["See changes"]]
         ];
-        const all = ["See changes", "Merge", "Close", "Reopen"];
+        const all = ["See changes", "Merge", "Close workspace", "Reopen"];
         for (const [over, offered] of cases) {
             const { unmount } = show(over);
             await screen.findByText("Hangs from the cage");
@@ -1200,7 +1224,7 @@ describe("proposals", () => {
             unmount();
         }
         show({ isBehind: true });
-        await screen.findByText(/The robot has changed since/);
+        await screen.findByText(/Main has changed since/);
         expect(button("Merge")).toHaveProperty("disabled", true);
     });
 
@@ -1214,8 +1238,8 @@ describe("proposals", () => {
         ).toEqual(["/designs/idea/compare", { query: {} }]);
     });
 
-    it("are listed with those to decide on first, and deleted only by a manager", async () => {
-        const proposals = [
+    it("are listed with those still open first, and deleted only by who can", async () => {
+        const all = [
             proposal({ id: "done", name: "Turret", status: "closed" }),
             // Its version says what it became
             proposal({
@@ -1227,15 +1251,15 @@ describe("proposals", () => {
             proposal()
         ];
         const versions = [{ number: 1, at: "2026-01-01T00:00:00Z" }];
-        for (const canManage of [false, true]) {
+        for (const canDelete of [false, true]) {
+            const proposals = all.map((each) => ({ ...each, canDelete }));
             answer({ proposals: { proposals }, versions: { versions } });
             const { unmount } = renderWithProviders(
                 <HistoryList
                     design={{
                         ...robot("one"),
                         documents: [],
-                        canComment: true,
-                        manage: canManage ? {} : undefined
+                        canComment: true
                     }}
                 />,
                 client()
@@ -1248,11 +1272,62 @@ describe("proposals", () => {
             ]);
             await userEvent.click(screen.getAllByTitle("View options")[0]);
             await screen.findByText("View");
-            expect(screen.queryByText("Delete proposal") !== null).toBe(
-                canManage
+            expect(screen.queryByText("Delete workspace") !== null).toBe(
+                canDelete
             );
             unmount();
         }
+    });
+
+    it("are brought up to main where nobody has changed them", async () => {
+        mocks.apiPost.mockResolvedValue(undefined);
+        show({ isBehind: true, isModeled: false });
+        await userEvent.click(
+            await screen.findByRole("button", { name: "Update" })
+        );
+        expect(mocks.apiPost).toHaveBeenCalledWith(
+            "/designs/idea/proposal/update"
+        );
+    });
+
+    it("are switched between and made from the navbar", async () => {
+        const design: DesignOut = {
+            ...robot("idea", { name: "Climber" }),
+            documents: [document],
+            canComment: true,
+            version: 1,
+            proposal: proposal()
+        };
+        answer({ proposals: { proposals: [proposal()] } });
+        mocks.apiPost.mockResolvedValue({ id: "new", url: "" });
+        renderWithProviders(
+            <ModalsProvider>
+                <WorkspaceMenu design={design} />
+            </ModalsProvider>,
+            client()
+        );
+        const goesTo = (designId: string) =>
+            expect(mocks.navigate).toHaveBeenLastCalledWith({
+                to: "/aster/$designId",
+                params: { designId }
+            });
+        const open = () =>
+            userEvent.click(screen.getByRole("button", { name: "Climber" }));
+        await open();
+        await userEvent.click(
+            await screen.findByRole("menuitem", { name: "Main" })
+        );
+        goesTo("one");
+        await open();
+        await userEvent.click(
+            await screen.findByRole("menuitem", { name: "New workspace" })
+        );
+        await userEvent.type(await screen.findByLabelText("Name"), "Intake");
+        await userEvent.click(screen.getByRole("button", { name: "Create" }));
+        expect(mocks.apiPost).toHaveBeenCalledWith("/designs/one/proposals", {
+            body: { name: "Intake" }
+        });
+        await vi.waitFor(() => goesTo("new"));
     });
 
     it("are opened from the comment that asked for them", async () => {

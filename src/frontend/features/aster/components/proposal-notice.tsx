@@ -2,6 +2,7 @@ import { Button, Card, Group, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import {
     ArrowsLeftRightIcon,
+    ArrowClockwiseIcon,
     ArrowCounterClockwiseIcon,
     GitMergeIcon,
     XIcon
@@ -9,37 +10,40 @@ import {
 import { useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { OpenedProposal } from "@backend/features/aster/contract";
-import { Callout } from "../../../components/callout";
+import { Callout, CalloutButton } from "../../../components/callout";
 import { Status } from "../../../lib/status";
 import { m } from "../../../paraglide/messages";
 import { ASTER_URL } from "../navigation";
 import {
     useMergeProposalMutation,
-    useProposalStatusMutation
+    useProposalStatusMutation,
+    useUpdateProposalMutation
 } from "../queries";
 import { ProposalBadges } from "./proposal-badges";
+import { WorkspaceBadge } from "./workspace-badge";
 
 interface ProposalNoticeProps {
     proposal: OpenedProposal;
     onSeeChanges: () => void;
 }
 
-/** What a proposal is for, and its team's decision on it. */
+/** Says that this isn't the robot itself but a workspace, what it's for, and what its team can do with it. */
 export function ProposalNotice(props: ProposalNoticeProps): ReactNode {
     const { proposal, onSeeChanges } = props;
     const { id, name, description, robot, status } = proposal;
     const { isModeled, isBlocks, isBehind, canMerge } = proposal;
     const merge = useMergeProposalMutation(id);
     const setStatus = useProposalStatusMutation(id);
+    const update = useUpdateProposalMutation(id);
     const navigate = useNavigate();
     const isOpen = status === "open";
     const confirmMerge = () =>
         modals.openConfirmModal({
-            title: m.asterProposalMerge(),
+            title: m.asterWorkspaceMerge(),
             children: (
                 <Stack gap="xs">
                     <Text>
-                        {m.asterProposalMergeConfirm({
+                        {m.asterWorkspaceMergeConfirm({
                             name,
                             robot: robot.name
                         })}
@@ -47,13 +51,13 @@ export function ProposalNotice(props: ProposalNoticeProps): ReactNode {
                     {isBlocks && (
                         <Callout
                             status={Status.WARNING}
-                            text={m.asterProposalMergeBlocks()}
+                            text={m.asterWorkspaceMergeBlocks()}
                         />
                     )}
                 </Stack>
             ),
             labels: {
-                confirm: m.asterProposalMerge(),
+                confirm: m.asterWorkspaceMerge(),
                 cancel: m.asterCancel()
             },
             onConfirm: () =>
@@ -69,21 +73,41 @@ export function ProposalNotice(props: ProposalNoticeProps): ReactNode {
     return (
         <Card withBorder p="sm">
             <Stack gap="xs">
-                <ProposalBadges proposal={proposal} />
-                <Text
-                    size="sm"
-                    mah="8rem"
-                    style={{ whiteSpace: "pre-wrap", overflowY: "auto" }}
-                >
-                    {description}
-                </Text>
+                <Group gap="xs">
+                    <WorkspaceBadge />
+                    <ProposalBadges proposal={proposal} />
+                </Group>
+                {description && (
+                    <Text
+                        size="sm"
+                        mah="8rem"
+                        style={{ whiteSpace: "pre-wrap", overflowY: "auto" }}
+                    >
+                        {description}
+                    </Text>
+                )}
                 {isOpen && isBehind && (
                     <Callout
                         status={Status.WARNING}
-                        text={m.asterProposalBehind()}
+                        text={
+                            isModeled
+                                ? m.asterWorkspaceStale()
+                                : m.asterWorkspaceOutdated()
+                        }
+                        action={
+                            !isModeled && (
+                                <CalloutButton
+                                    status={Status.WARNING}
+                                    icon={<ArrowClockwiseIcon />}
+                                    onClick={() => update.mutate()}
+                                >
+                                    {m.asterWorkspaceUpdate()}
+                                </CalloutButton>
+                            )
+                        }
                     />
                 )}
-                {!isModeled && <Callout text={m.asterProposalNotModeled()} />}
+                {!isModeled && <Callout text={m.asterWorkspaceNotModeled()} />}
                 <Group gap="xs" wrap="wrap">
                     {isModeled && (
                         <Button
@@ -92,7 +116,7 @@ export function ProposalNotice(props: ProposalNoticeProps): ReactNode {
                             leftSection={<ArrowsLeftRightIcon />}
                             onClick={onSeeChanges}
                         >
-                            {m.asterProposalChanges()}
+                            {m.asterWorkspaceChanges()}
                         </Button>
                     )}
                     {isOpen && isModeled && canMerge && (
@@ -103,7 +127,7 @@ export function ProposalNotice(props: ProposalNoticeProps): ReactNode {
                             loading={merge.isPending}
                             onClick={confirmMerge}
                         >
-                            {m.asterProposalMerge()}
+                            {m.asterWorkspaceMerge()}
                         </Button>
                     )}
                     {status !== "merged" && (
@@ -123,8 +147,8 @@ export function ProposalNotice(props: ProposalNoticeProps): ReactNode {
                             }
                         >
                             {isOpen
-                                ? m.asterProposalClose()
-                                : m.asterProposalReopen()}
+                                ? m.asterWorkspaceClose()
+                                : m.asterWorkspaceReopen()}
                         </Button>
                     )}
                 </Group>

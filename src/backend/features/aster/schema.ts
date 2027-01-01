@@ -25,7 +25,7 @@ import type { ProposalStatus, DesignManifest, DesignSource } from "./contract";
 import type { JobAnswer, JobRequest } from "./jobs-contract";
 import type { TeamReference, TeamSetup } from "./team-setup-contract";
 
-/** A robot hosted for a team, or a proposal for one. A robot's files, and its proposals', are in R2 under its id; see `files.ts`. */
+/** A robot hosted for a team, or a workspace off one, which the code calls a proposal. A robot's files, and its proposals', are in R2 under its id; see `files.ts`. */
 export const designs = sqliteTable(
     "designs",
     {
@@ -37,7 +37,7 @@ export const designs = sqliteTable(
             .notNull()
             .references(() => teams.id),
         name: text("name").notNull(),
-        // The robot it's a proposal for; null for a robot. No cascade, as for the team.
+        // The robot it's a workspace of; null for a robot. No cascade, as for the team.
         proposalFor: text("proposal_for").references(
             (): AnySQLiteColumn => designs.id
         ),
@@ -64,15 +64,18 @@ export const designs = sqliteTable(
     ]
 );
 
-/** What a proposal has besides what every design does. */
+/** What a workspace has besides what every design does. */
 export const designProposals = sqliteTable("design_proposals", {
     id: text("id")
         .primaryKey()
         .references(() => designs.id, { onDelete: "cascade" }),
+    // Empty where nobody said.
     description: text("description").notNull(),
     status: text("status").$type<ProposalStatus>().notNull(),
     // The robot's version it's made from.
     base: integer("base").notNull(),
+    // Its own version that's a copy of that one. What's newer is its own work.
+    start: integer("start").notNull().default(1),
     // The robot's comment that asked for it.
     commentId: text("comment_id"),
     // The robot's version it became.

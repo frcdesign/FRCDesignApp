@@ -176,7 +176,7 @@ function VersionRow(props: VersionRowProps): ReactNode {
                                 })
                             }
                         >
-                            {m.asterVersionProposal()}
+                            {m.asterVersionWorkspace()}
                         </Menu.Item>
                     )}
                     {!isCurrent && (

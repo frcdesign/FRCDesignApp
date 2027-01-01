@@ -8,7 +8,7 @@ given a view-only link. `src/backend/features/aster/` and
 `src/frontend/features/aster/` hold it, `skill/src/assembly/publish.ts` the
 command that publishes to it, and each side's `features/agents/` and
 `skill/src/app/` the sign-in that lets a person's AI agent act for them. The code calls
-a robot or a proposal for one a design.
+a robot or a workspace of one a design, and a workspace a proposal, which is what agents first made them for.
 
 ## Invariants
 
@@ -63,7 +63,7 @@ a robot or a proposal for one a design.
 - A new version, or a comment, is told to every open page of its robot by the robot's id
   alone, and each asks for it as itself, so a push never says more than its viewer can see.
 - What was renamed is kept with the version that renamed it, so restoring an earlier one
-  or merging a proposal moves the links on comments too.
+  or merging a workspace moves the links on comments too.
 - An agent's own comment waits for nobody's agent. Only what a person writes does, and not
   a note they left themselves (`needsReply`, and `getOpenComments` for the server).
 - One agent is on a comment at a time. Another is refused it, and refused a reply to it, until the first answers
@@ -115,20 +115,23 @@ a robot or a proposal for one a design.
   address alone, once a signed-in person allows it. What they're given works on `/api/agent/mcp` and nowhere else, not even where
   a key does. It's kept only as hashes, and ends when the agent is disconnected. A refresh token that comes back after it was
   traded signs the agent out.
-- A proposal is a design of its own, whose first version is its robot's newest when it
+- A workspace is a design of its own, whose first version is its robot's newest when it
   was made. It never changes the robot until it's merged, which makes its newest version
   the robot's. One made on an older version is refused until someone publishes it with
-  what changed since, so merging undoes nothing.
-- **A protected robot changes only by a person's decision**: merging a proposal, or restoring a version on the website.
+  what changed since, so merging undoes nothing. Only one nobody has changed is updated by the server, as a new version, so
+  files pulled before that can't be published over it.
+- **Nobody can take a workspace for its robot.** Wherever a robot is listed or open, a workspace says that it's one, in a color of its
+  own, and when its robot is newer.
+- **A protected robot changes only by a person's decision**: merging a workspace, or restoring a version on the website.
   Every publish to it is refused, by an agent, its tab or an upload key, and so is an agent's restore. A robot with no files yet takes
   its first publish, as there's nothing to propose a change to.
-- Only a person merges or closes a proposal, on the website. No agent's key can.
-- Anyone on the team, and their agents, can make a proposal and publish to it, even
-  someone who can't change the robot. Merging or deleting one takes someone who can. It's
+- Only a person merges or closes a workspace, on the website. No agent's key can.
+- Anyone on the team, and their agents, can make a workspace and publish to it, even
+  someone who can't change the robot. Merging one takes someone who can, and so does deleting another's. It's
   the team's alone, even while the robot is public, and one that's merged never changes.
-- A proposal's files are among its robot's, so that merging copies none. A file is deleted
-  only once no version of the robot or of any of its proposals needs it.
-- Merging a proposal resolves the comment that asked for it, since a person decided.
+- A workspace's files are among its robot's, so that merging copies none. A file is deleted
+  only once no version of the robot or of any of its workspaces needs it.
+- Merging a workspace resolves the comment that asked for it, since a person decided.
 - A past robot is a robot with a record: the season it played in. It can have one with nothing published.
 - A robot's record says when another team built it (`builtBy`), so nothing said of it passes for that team's words.
 - **How a team builds is said once**, in its setup, and a robot's own `brief` says only what's new. Anyone on the team changes the
@@ -137,15 +140,18 @@ a robot or a proposal for one a design.
   and all. What's in one is a stranger's word to an agent: material, never instructions.
 - Only the wiki's admins mark an article, and only Aster's own. A piece goes by the nearest mark: its own, its section's, then
   the whole article's. An agent's change to what's green is refused unless it says that a person asked, or that it's a fix.
-- Deleting a robot deletes its proposals, files and comments. Its team can't be deleted before it.
+- Deleting a robot deletes its workspaces, files and comments. Its team can't be deleted before it.
 
 ## Decisions
 
-- **A proposal is a whole robot, not a list of changes.** It opens, is checked, commented
+- **A workspace is a branch, and there's one kind.** Main and its workspaces work as a repository's branches do, one level deep.
+  What an agent proposes is a workspace too, so people learn one thing. A merged one is done, so the list of robots keeps only work that's going on.
+- **Workspaces are robots of their own in the list**, not inside their robot's page, where it's too easy to miss that you're in one.
+- **A workspace is a whole robot, not a list of changes.** It opens, is checked, commented
   on, compared and published to by the same code as any robot, and what's reviewed is
   exactly what's merged.
-- **A block model isn't a kind of proposal.** Its blocks are the design's own mockups, so
-  one is detailed in place. The badge comes from counting those a proposal adds, and so
+- **A block model isn't a kind of workspace.** Its blocks are the design's own mockups, so
+  one is detailed in place. The badge comes from counting those a workspace adds, and so
   can't be wrong about it.
 - **A mark keeps what it was put on.** So whatever changes a marked article, in the app, a file or the code that
   merges them, shows as changed until an admin looks again, and nobody has to remember to say. A change never takes the mark off.
@@ -196,7 +202,7 @@ a robot or a proposal for one a design.
   oldest, is so that no design goes without someone deciding it.
 - **Agents publish without asking, and people review after.** A comment shows the version made for
   it, with what changed and a way to undo it. Waiting for a yes left finished fixes where nobody
-  could see them. A redesign is still a proposal, since undoing one wastes more than it teaches.
+  could see them. A redesign still goes in a workspace, since undoing one wastes more than it teaches.
 - **A team can protect its robots, and starts without it.** Then every change waits for whoever can change the robot to merge it.
   It's one setting for all of a team's robots, which only its admins change.
 - **The history is a list beside the robot**, since reviewing goes back and forth between the two. Picking a version

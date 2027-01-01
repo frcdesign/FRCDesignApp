@@ -35,6 +35,9 @@ export enum StatusColor {
 /** For a badge naming a kind; not a status color, and not gray, which reads as disabled. */
 export const CATEGORY_COLOR = "violet";
 
+/** Only a workspace's in Aster, so that nobody takes one for its robot. */
+export const WORKSPACE_COLOR = "cyan";
+
 /** Mantine's filled shade in the light scheme; the dark scheme fills with 7. */
 export const FILLED_SHADE = 6;
 

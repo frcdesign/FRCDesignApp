@@ -12,7 +12,7 @@ interface HistoryEntryProps {
     note: string | undefined;
 }
 
-/** A version or a proposal in a robot's history. */
+/** A version or a workspace in a robot's history. */
 export function HistoryEntry(props: HistoryEntryProps): ReactNode {
     const { title, badge, about, note } = props;
     return (

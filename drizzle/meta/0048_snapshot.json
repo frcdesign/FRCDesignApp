@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "f920c392-46f2-48fe-b442-4b0483b4c8e1",
+    "id": "0910645f-ddd2-4699-83b4-94fbdf2ca56d",
     "prevId": "81df51ce-23a1-439b-b1c6-e88c0e16f61f",
     "tables": {
         "configurations": {
@@ -3518,6 +3518,14 @@
                     "primaryKey": false,
                     "notNull": true,
                     "autoincrement": false
+                },
+                "start": {
+                    "name": "start",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": 1
                 },
                 "comment_id": {
                     "name": "comment_id",

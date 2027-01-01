@@ -44,7 +44,7 @@ export interface DesignAccess {
     canView: boolean;
     /** On its team, who alone see its comments, versions and own files. */
     isMember: boolean;
-    /** Its creator, while on its team, and the team's admins. For a proposal, all its team. */
+    /** Its creator, while on its team, and the team's admins. For a workspace, all its team. */
     canManage: boolean;
 }
 
@@ -89,7 +89,11 @@ export async function listDesigns(
         .where(
             and(inArray(designs.teamId, teamIds), isNull(designs.proposalFor))
         )
-        .orderBy(desc(designs.publishedAt), desc(designs.createdAt))
+        .orderBy(
+            // A change to one of its workspaces counts
+            sql`(select max(published_at) from designs of_it where of_it.id = ${designs.id} or of_it.proposal_for = ${designs.id}) desc`,
+            desc(designs.createdAt)
+        )
         .limit(MAX_LISTED);
     const shared = await db
         .select()

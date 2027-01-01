@@ -60,7 +60,7 @@ import { asterMcpRoutes } from "./features/aster/mcp-routes";
 import { asterRecordRoutes } from "./features/aster/record-routes";
 import { asterRoutes } from "./features/aster/routes";
 import { asterUploadRoutes } from "./features/aster/upload-routes";
-import { asterProposalRoutes } from "./features/aster/proposal-routes";
+import { asterWorkspaceRoutes } from "./features/aster/proposal-routes";
 import { asterVersionRoutes } from "./features/aster/version-routes";
 import { logger } from "hono/logger";
 import { cacheMiddleware } from "./lib/cache";
@@ -121,7 +121,7 @@ const apiRoutes: [Feature, FeatureRoutes][] = [
     ["aster", teamSetupRoutes],
     ["aster", asterCommentRoutes],
     ["aster", asterVersionRoutes],
-    ["aster", asterProposalRoutes],
+    ["aster", asterWorkspaceRoutes],
     ["aster", asterRecordRoutes],
     ["aster", asterAgentRoutes],
     ["aster", asterJobRoutes],
