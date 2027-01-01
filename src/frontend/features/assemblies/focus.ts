@@ -90,7 +90,8 @@ function focusOnMovement(
     picked: string | undefined
 ): Focus | undefined {
     const mechanisms = mechanismsOf(scene);
-    const isPicked = ({ id }: Movement) => id === picked;
+    const isPicked = ({ id, lift = [] }: Movement) =>
+        id === picked || lift.some((stage) => stage.id === picked);
     const mechanism =
         mechanisms.find(({ movements }) => movements.some(isPicked)) ??
         mechanisms.at(0);
@@ -167,8 +168,9 @@ export function playFocus(
 ): Playing | undefined {
     if (sequence) return playSequence(sequence);
     if (rigging) return playRigging(scene, amounts);
-    if (!moving || !scene.motion) return undefined;
-    return playMovement(scene.motion, moving.movement, amounts);
+    const { motion } = scene;
+    if (!moving || !motion) return undefined;
+    return playMovement({ ...scene, motion }, moving.movement, amounts);
 }
 
 /** Where a view is best looked at from. Wherever it's looked at from already, without. */

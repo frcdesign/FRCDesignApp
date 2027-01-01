@@ -21,7 +21,7 @@ import type {
 } from "../../../../skill/src/assembly/scene.ts";
 import type { CommentView } from "../../../../skill/src/assembly/comment.ts";
 import type { Moved, Playing, Tint } from "./assembly-stage";
-import { extentOf, secondsFor } from "./mechanisms";
+import { endsOf, secondsFor } from "./mechanisms";
 
 /** Mantine's names for the colors of what moves as one, in turn. Blue is what's selected everywhere else. */
 const CARRIER_COLORS = ["teal", "violet", "lime", "pink", "cyan", "yellow"];
@@ -165,9 +165,10 @@ export function riggingOf(
 
 /** What moves the cords' wheels apart the most from a position, to the ends of how far it goes. */
 export function playRigging(
-    { parts, motion }: AssemblyScene,
+    scene: AssemblyScene,
     amounts: Moved
 ): Playing | undefined {
+    const { parts, motion } = scene;
     if (!motion) return undefined;
     const mechanism = new Mechanism(motion);
     const { position } = mechanism.moveTo(amounts);
@@ -179,9 +180,7 @@ export function playRigging(
     );
     let best: { travel: number; stops: Moved[] } | undefined;
     for (const mover of movers) {
-        const { id } = motion.movers[mover];
-        const range = extentOf(motion, mechanism, mover, position);
-        const stops = range.map((amount) => ({ ...amounts, [id]: amount }));
+        const stops = endsOf(scene, motion.movers[mover].id, amounts);
         const [from, to] = stops.map((stop) =>
             ropes.flatMap(({ place }) =>
                 gapsIn(place, mechanism.moveTo(stop, position).position)

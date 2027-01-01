@@ -64,6 +64,7 @@ import {
     showRest
 } from "../../assemblies/example-focus";
 import type { GuidesShown } from "../../assemblies/guides";
+import { liftsIn } from "../../assemblies/lifts";
 import { useMouseControls } from "../../assemblies/use-mouse-controls";
 import {
     useExampleDocumentQuery,
@@ -336,6 +337,7 @@ function Model(props: ModelProps): ReactNode {
         if (hasPlayed && !isFramedForAll) canvasRef.current?.fit(around);
     }, [hasPlayed, isFramedForAll, around]);
     const { playing } = focus.shown;
+    const lifts = useMemo(() => liftsIn(scene), [scene]);
     const slide = (moved: Parameters<CanvasHandle["slideTo"]>[0]) => {
         setHasPlayed(true);
         setIsPlaying(false);
@@ -432,6 +434,7 @@ function Model(props: ModelProps): ReactNode {
                     <PlayBar
                         ref={playBarRef}
                         stops={playing.stops}
+                        lifts={lifts}
                         isPlaying={isPlaying}
                         onPlay={(isOn) => {
                             setHasPlayed(true);
