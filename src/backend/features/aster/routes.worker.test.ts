@@ -1,8 +1,11 @@
+import type { ReviewedPiece } from "../../../../skill/src/assembly/article-marks.ts";
 import type { Article } from "../../../../skill/src/assembly/articles.ts";
 import type {
     ArticleChangesOut,
     ArticleHitsOut,
+    ArticleReviewsOut,
     ArticlesOut,
+    GreenPiecesOut,
     NewArticleOut
 } from "./articles-contract";
 import {
@@ -2388,6 +2391,118 @@ describe("an example", () => {
         expect((await undo(AccessLevel.USER)).status).toBe(403);
         expect((await undo(AccessLevel.ADMIN)).status).toBe(200);
         expect(await read()).toMatchObject({ version: version + 2, title });
+    });
+
+    it("has articles an admin marks, whose green no agent changes unasked", async () => {
+        const admin = createTestApp({
+            userId: "owner",
+            accessLevel: AccessLevel.ADMIN
+        });
+        const { version, intro }: Article = await (
+            await get("/articles/elevator")
+        ).json();
+        const put = async (path: string, body: object) => {
+            const url = `/api/articles/elevator/${path}`;
+            const response = await admin.request(
+                url,
+                jsonRequest("PUT", body),
+                env
+            );
+            return response.json<ReviewedPiece[]>();
+        };
+        const mark = (target: string, mark: string | null, at = version) =>
+            put("mark", { version: at, target, mark });
+        const on = (pieces: ReviewedPiece[], id: string) =>
+            pieces.find((piece) => piece.id === id);
+        const green = async () => {
+            const found: GreenPiecesOut = await (
+                await get("/articles/green")
+            ).json();
+            return found.green.elevator ?? [];
+        };
+
+        const user = createTestApp({
+            userId: "outsider",
+            accessLevel: AccessLevel.USER
+        });
+        const refused = await user.request(
+            "/api/articles/elevator/mark",
+            jsonRequest("PUT", { version, target: "intro", mark: "green" }),
+            env
+        );
+        expect(refused.status).toBe(403);
+        const hidden = await user.request("/api/articles/reviews", {}, env);
+        expect(hidden.status).toBe(403);
+
+        await mark("tension", "yellow");
+        const marked = await mark("*", "green");
+        expect(on(marked, "tension")).toMatchObject({
+            mark: "yellow",
+            isOwn: true
+        });
+        expect(on(marked, "intro")).toMatchObject({
+            mark: "green",
+            isOwn: false
+        });
+        expect(await green()).toContain("intro");
+        expect(await green()).not.toContain("tension");
+
+        const keyHash = await hashOf(bytesOf("owner"));
+        await post("owner", "/agents", { keyHash, name: "Laptop" });
+        const publish = async (given: object) => {
+            const params = {
+                name: "publish_article",
+                arguments: {
+                    topic: "elevator",
+                    base: version,
+                    edits: [{ old: intro, new: "Changed" }],
+                    note: "Shorter",
+                    ...given
+                }
+            };
+            const response = await as("nobody").request(
+                "/api/agent/mcp",
+                {
+                    ...jsonRequest("POST", {
+                        jsonrpc: "2.0",
+                        id: 1,
+                        method: "tools/call",
+                        params
+                    }),
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: "Bearer owner"
+                    }
+                },
+                { ...env, OWNER_USER_ID: "owner" }
+            );
+            return response.text();
+        };
+        expect(await publish({})).toContain("marked green: intro.");
+        expect(await publish({ green: "asked" })).not.toContain("isError");
+
+        const now = version + 1;
+        const { reviews }: ArticleReviewsOut = await (
+            await admin.request("/api/articles/reviews", {}, env)
+        ).json();
+        expect(on(reviews.elevator!, "intro")).toMatchObject({
+            mark: "green",
+            since: "changed"
+        });
+        const since = await admin.request(
+            "/api/articles/elevator/since?piece=intro",
+            {},
+            env
+        );
+        expect(await since.json()).toMatchObject({
+            before: { intro },
+            after: { intro: "Changed" }
+        });
+        const kept = await put("seen", { version: now, piece: "intro" });
+        expect(on(kept, "intro")).not.toHaveProperty("since");
+        const cleared = await mark("*", null, now);
+        expect(on(cleared, "intro")).toEqual({ id: "intro" });
+        expect(on(cleared, "tension")?.mark).toBe("yellow");
     });
 
     it("serves only the files it names", async () => {

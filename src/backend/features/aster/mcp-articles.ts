@@ -3,6 +3,7 @@ import { HttpStatus } from "http-status-ts";
 import z from "zod";
 import { articlePath } from "../../../../skill/src/assembly/articles.ts";
 import {
+    isArticleId,
     listArticles,
     readArticle
 } from "../../../../skill/src/assembly/read-article.ts";
@@ -17,9 +18,11 @@ import {
     changeArticle,
     listReadableArticles
 } from "./article-routes";
-import { getUnchangedArticle } from "./articles";
+import { describeMarks, requireGreenUntouched } from "./article-marks";
+import { getUnchangedArticle, readContent } from "./articles";
 import { MAX_ARTICLE_LENGTH } from "./articles-contract";
 import { ARTICLES_ID, MAX_VERSION_NOTE_LENGTH } from "./contract";
+import { canCommentOnExamples } from "./examples";
 import { requireChangeableArticle } from "./guards";
 
 const topic = z
@@ -55,9 +58,16 @@ export const ARTICLE_TOOLS = {
                     HttpStatus.NOT_FOUND
                 );
             }
-            return isForEditing
-                ? textOf(article)
-                : readArticle(topic, origin, article);
+            const marks =
+                isArticleId(topic) && (await canCommentOnExamples(c))
+                    ? await describeMarks(getDb(c.env.DB), topic, article)
+                    : undefined;
+            if (!isForEditing) {
+                return { ...readArticle(topic, origin, article), marks };
+            }
+            return marks
+                ? `${textOf(article)}\n\nNot part of the JSON, its marks: ${textOf(marks)}`
+                : textOf(article);
         }
     }),
     add_article: mcpTool({
@@ -106,16 +116,26 @@ export const ARTICLE_TOOLS = {
                 .string()
                 .max(100)
                 .optional()
-                .describe("The id of the comment it answers")
+                .describe("The id of the comment it answers"),
+            green: z
+                .enum(["asked", "fix"])
+                .optional()
+                .describe(
+                    "Only for a change to what an admin marked green: `asked` where a person asked for that very change, `fix` for a technical fix or formatting that leaves what it says and shows alone"
+                )
         }),
-        run: async (c, { topic, base, edits = [], content, note, comment }) => {
+        run: async (
+            c,
+            { topic, base, edits = [], content, note, comment, green }
+        ) => {
             const access = await requireChangeableArticle(c, topic);
-            const live = await getUnchangedArticle(
-                getDb(c.env.DB),
-                topic,
-                base
-            );
+            const db = getDb(c.env.DB);
+            const live = await getUnchangedArticle(db, topic, base);
             const changed = edits.reduce(edited, content ?? textOf(live));
+            if (isArticleId(topic) && !green) {
+                const after = readContent(changed, base + 1);
+                await requireGreenUntouched(db, topic, live, after);
+            }
             const { version } = await changeArticle(
                 c,
                 access,

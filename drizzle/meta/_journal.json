@@ -330,6 +330,13 @@
             "when": 1798766599710,
             "tag": "0046_team_setups",
             "breakpoints": true
+        },
+        {
+            "idx": 47,
+            "version": "6",
+            "when": 1798786429358,
+            "tag": "0047_article_marks",
+            "breakpoints": true
         }
     ]
 }

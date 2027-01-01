@@ -1,5 +1,4 @@
 import {
-    Box,
     Button,
     Card,
     Container,
@@ -24,6 +23,7 @@ import {
 import { useCommenting } from "../../../features/aster/use-commenting";
 import { ArticleSummary } from "../../../features/aster/components/article-page";
 import { ArticleSearch } from "../../../features/aster/components/article-nav";
+import { ReviewCounts } from "../../../features/aster/components/review-counts";
 import { CardPicture } from "../../../features/aster/components/card-picture";
 import { openNewArticle } from "../../../features/aster/open-modals";
 import {
@@ -31,6 +31,7 @@ import {
     useArticlesQuery,
     useDesignPushes
 } from "../../../features/aster/queries";
+import { useReviews } from "../../../features/aster/use-review";
 import { useArticleGroups } from "../../../features/aster/use-article-groups";
 import { useNeedsIdentity } from "../../../features/auth/access-level";
 import { useTeamContextQuery } from "../../../features/teams/queries";
@@ -52,6 +53,7 @@ function ArticleList(): ReactNode {
     const { isPlaceholderData } = useArticlesQuery();
     const commenting = useCommenting(FRONT_PAGE);
     useDesignPushes(commentedIdOf(FRONT_PAGE));
+    const reviews = useReviews();
     const pageRef = useRef<HTMLDivElement>(null);
     const groups = useArticleGroups().map(({ name, description, articles }) => (
         <Stack key={name} gap="sm">
@@ -81,9 +83,10 @@ function ArticleList(): ReactNode {
                                 icon={BookOpenIcon}
                             />
                         </Card.Section>
-                        <Box mt="md">
+                        <Stack gap="xs" mt="md">
                             <ArticleSummary topic={topic} article={article} />
-                        </Box>
+                            <ReviewCounts pieces={reviews?.[topic]} />
+                        </Stack>
                     </Card>
                 ))}
             </SimpleGrid>
@@ -131,6 +134,9 @@ function ArticleList(): ReactNode {
                             )}
                         </Group>
                     </Group>
+                    <ReviewCounts
+                        pieces={reviews && Object.values(reviews).flat()}
+                    />
                     {hasRoom ? (
                         groups
                     ) : (

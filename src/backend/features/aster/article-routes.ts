@@ -2,8 +2,10 @@
 import { bodyLimit } from "hono/body-limit";
 import { HttpStatus } from "http-status-ts";
 import z from "zod";
+import { MARKS } from "../../../../skill/src/assembly/article-marks.ts";
 import {
     type Articles,
+    isArticleId,
     searchArticles,
     summarizeArticle
 } from "../../../../skill/src/assembly/read-article.ts";
@@ -17,6 +19,13 @@ import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
+import {
+    getSinceMarked,
+    keepMark,
+    listGreenPieces,
+    markArticle,
+    reviewArticles
+} from "./article-marks";
 import { getArticlePictures } from "./article-pictures";
 import {
     getArticleChange,
@@ -28,14 +37,20 @@ import {
 import {
     type ArticleChangesOut,
     type ArticleHitsOut,
+    type ArticleReviewsOut,
     type ArticlesOut,
+    type GreenPiecesOut,
+    type MarkArticleIn,
     MAX_ARTICLE_LENGTH,
     type NewArticleIn,
     type NewArticleOut,
     type ReplaceArticleIn,
+    type SeenArticleIn,
     type UndoArticleIn
 } from "./articles-contract";
+import { ARTICLES_ID } from "./contract";
 import { deletePictures, type Writer } from "./comments";
+import { canCommentOnExamples } from "./examples";
 import {
     type ArticleAccess,
     getReaderId,
@@ -71,6 +86,17 @@ const articleLimit = bodyLimit({
             HttpStatus.PAYLOAD_TOO_LARGE
         );
     }
+});
+
+const markArticleIn: z.ZodType<MarkArticleIn> = z.object({
+    version: z.int().min(1),
+    target: z.string().max(300),
+    mark: z.enum(MARKS).nullable()
+});
+
+const seenArticleIn: z.ZodType<SeenArticleIn> = z.object({
+    version: z.int().min(1),
+    piece: z.string().max(300)
 });
 
 export const asterArticleRoutes = getApp();
@@ -177,6 +203,86 @@ asterArticleRoutes.get(
         return c.json({
             hits: searchArticles(all, q)
         } satisfies ArticleHitsOut);
+    }
+);
+
+asterArticleRoutes.get("/articles/green", async (c) =>
+    c.json({
+        green: await listGreenPieces(getDb(c.env.DB))
+    } satisfies GreenPiecesOut)
+);
+
+/** Aster's own alone are marked, by whoever may change them. */
+async function requireMarkable(c: AppContext, topic: string) {
+    await requireChangeableArticle(c, topic);
+    if (!isArticleId(topic)) {
+        throw forbiddenError("Only Aster's own articles are marked.");
+    }
+    return topic;
+}
+
+asterArticleRoutes.get(
+    "/articles/reviews",
+    requireViewerMiddleware,
+    async (c) => {
+        if (!(await canCommentOnExamples(c))) {
+            throw forbiddenError("Only admins can review articles.");
+        }
+        return c.json({
+            reviews: await reviewArticles(getDb(c.env.DB))
+        } satisfies ArticleReviewsOut);
+    }
+);
+
+asterArticleRoutes.put(
+    "/articles/:topic/mark",
+    requireViewerMiddleware,
+    validate("json", markArticleIn),
+    async (c) => {
+        const topic = await requireMarkable(c, topicOf(c));
+        const pieces = await markArticle(
+            getDb(c.env.DB),
+            topic,
+            c.req.valid("json"),
+            await c.var.getUserId()
+        );
+        await tellOfMark(c);
+        return c.json(pieces);
+    }
+);
+
+asterArticleRoutes.put(
+    "/articles/:topic/seen",
+    requireViewerMiddleware,
+    validate("json", seenArticleIn),
+    async (c) => {
+        const topic = await requireMarkable(c, topicOf(c));
+        const pieces = await keepMark(
+            getDb(c.env.DB),
+            topic,
+            c.req.valid("json")
+        );
+        await tellOfMark(c);
+        return c.json(pieces);
+    }
+);
+
+async function tellOfMark(c: AppContext) {
+    const userId = await c.var.getUserId();
+    await runInBackground(c, "tell of a marked article", async () => {
+        await pushDesignChanged(c.env, ARTICLES_ID);
+        await trackAster(c, EventType.ASTER_MARK, userId, undefined);
+    });
+}
+
+asterArticleRoutes.get(
+    "/articles/:topic/since",
+    requireViewerMiddleware,
+    validate("query", z.object({ piece: z.string().max(300) })),
+    async (c) => {
+        const topic = await requireMarkable(c, topicOf(c));
+        const { piece } = c.req.valid("query");
+        return c.json(await getSinceMarked(getDb(c.env.DB), topic, piece));
     }
 );
 

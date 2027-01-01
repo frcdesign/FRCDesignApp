@@ -17,12 +17,39 @@ jobs:
             actions: read
         uses: ./.github/workflows/checks.yml
 
+    # Not in the queue, where a mark made since would stop what was already looked at
+    green:
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: read
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  # Its history, for what it's compared with, but each file only once it's read
+                  fetch-depth: 0
+                  filter: blob:none
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            # Read again, so that a run again sees a description that was edited
+            - run: |
+                  PR_BODY=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.body // ""')
+                  export PR_BODY
+                  npm run wiki:green
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  NUMBER: ${{ github.event.pull_request.number }}
+                  BASE: origin/${{ github.base_ref }}
+
     # The one check staging's ruleset requires. A required check that's skipped passes, so this always runs.
     passed:
-        needs: checks
+        needs: [checks, green]
         if: always()
         runs-on: ubuntu-latest
         steps:
-            - run: '[ "$RESULT" = success ]'
+            - run: '[ "$RESULT" = success ] && [ "$GREEN" != failure ]'
               env:
                   RESULT: ${{ needs.checks.result }}
+                  GREEN: ${{ needs.green.result }}

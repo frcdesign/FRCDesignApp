@@ -61,6 +61,7 @@ export function featuresOf(event: LoggedEvent): AppFeature[] {
         event.type === EventType.ASTER_MERGE ||
         event.type === EventType.ASTER_RECORD ||
         event.type === EventType.ASTER_ARTICLE ||
+        event.type === EventType.ASTER_MARK ||
         event.type === EventType.ASTER_AGENT_CHECK ||
         event.type === EventType.ASTER_AGENT_PARTS
     ) {

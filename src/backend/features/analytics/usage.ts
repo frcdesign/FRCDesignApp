@@ -56,6 +56,8 @@ export enum EventType {
     ASTER_RECORD = "aster_record",
     /** One of Aster's own articles changed in the app, by an admin or their AI agent. Not a use. */
     ASTER_ARTICLE = "aster_article",
+    /** Some of one of Aster's own articles marked green, yellow or red by an admin. Not a use. */
+    ASTER_MARK = "aster_mark",
     /** A change checked in a person's tab for their AI agent, without what it was or what was found. Not a use. */
     ASTER_AGENT_CHECK = "aster_agent_check",
     /** Parts, or one's options, looked up in a person's tab for their AI agent, without which. Not a use. */
