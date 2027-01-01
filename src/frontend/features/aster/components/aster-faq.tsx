@@ -8,9 +8,10 @@ const QUESTIONS = [
     { question: m.asterFaqAccount, answer: m.asterFaqAccountAnswer },
     { question: m.asterFaqSeen, answer: m.asterFaqSeenAnswer },
     { question: m.asterFaqAgents, answer: m.asterFaqAgentsAnswer },
+    { question: m.asterFaqOnshape, answer: m.asterFaqOnshapeAnswer },
+    { question: m.asterFaqEdit, answer: m.asterFaqEditAnswer },
     { question: m.asterFaqDecisions, answer: m.asterFaqDecisionsAnswer },
-    { question: m.asterFaqTrust, answer: m.asterFaqTrustAnswer },
-    { question: m.asterFaqCad, answer: m.asterFaqCadAnswer }
+    { question: m.asterFaqTrust, answer: m.asterFaqTrustAnswer }
 ];
 
 /** What teams ask before they try Aster. */
