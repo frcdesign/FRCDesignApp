@@ -17,8 +17,6 @@ import { type Picks, PickSwitch } from "./pick-switch";
 export interface ViewShown extends GuidesShown {
     /** Whether open comments are marked on their parts. */
     hasComments: boolean;
-    /** Whether what's around something that's pointed out is. */
-    isSeeThrough: boolean;
 }
 
 interface ViewOptionsProps {
@@ -71,7 +69,6 @@ export function ViewOptions(props: ViewOptionsProps): ReactNode {
                         </Input.Wrapper>
                     )}
                     <DetailSwitch />
-                    {toggle("isSeeThrough", m.assemblyViewerSeeThrough())}
                     {toggle("hasOrigin", m.assemblyViewerOrigin())}
                     {canShowLimits &&
                         toggle("hasLimits", m.assemblyViewerLimits())}

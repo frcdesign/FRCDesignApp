@@ -51,11 +51,6 @@ export interface Focus {
     sequence?: SceneSequence;
 }
 
-export interface TintsShown {
-    isHighlighted: boolean;
-    isSeeThrough: boolean;
-}
-
 /** The views there's something to see in. */
 export function viewsOf(scene: AssemblyScene): ViewId[] {
     const views: ViewId[] = [];
@@ -143,22 +138,17 @@ function focusOnSequence(
     };
 }
 
-/** What's drawn of a view's tints, by whether its colors are shown and whether what's around is see-through. */
+/** What's drawn of a view's tints. Without its colors, what's faint is gray, and a sequence's robot is as it's made. */
 export function tintsOf(
-    { tints = new Map() }: Focus,
-    { isHighlighted, isSeeThrough }: TintsShown,
+    { tints, sequence }: Focus,
+    isHighlighted: boolean,
     colorOf: (name: string) => string
-): ReadonlyMap<string, Tint> {
-    const plain = colorOf(STILL_COLOR);
-    return new Map(
-        [...tints].flatMap(([id, tint]): [string, Tint][] => {
-            const color = isHighlighted ? tint.color : plain;
-            if (tint.isFaint && isSeeThrough) return [[id, { ...tint, color }]];
-            // Solid and with no color of its own, it's as it's made
-            if (!isHighlighted || color === plain) return [];
-            return [[id, { ...tint, isFaint: false, opacity: undefined }]];
-        })
-    );
+): ReadonlyMap<string, Tint> | undefined {
+    if (isHighlighted) return tints;
+    if (sequence || !tints) return undefined;
+    const faint = [...tints].filter(([, { isFaint }]) => isFaint);
+    const color = colorOf(STILL_COLOR);
+    return new Map(faint.map(([id, tint]) => [id, { ...tint, color }]));
 }
 
 /** What a view plays, with everything else at these amounts. */

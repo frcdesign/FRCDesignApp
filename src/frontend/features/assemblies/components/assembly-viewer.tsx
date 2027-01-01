@@ -102,6 +102,7 @@ import {
     sectionName,
     sectionOf
 } from "../section-name";
+import { GhostSwitch } from "./ghost-switch";
 import { ViewOptions, type ViewShown } from "./view-options";
 import { type LayoutHandle, ViewerLayout } from "./viewer-layout";
 import { ViewerMenu } from "./viewer-menu";
@@ -157,8 +158,7 @@ const NOTHING: readonly Measured[] = [];
 const DEFAULT_VIEW: ViewShown = {
     hasOrigin: true,
     hasLimits: false,
-    hasComments: true,
-    isSeeThrough: true
+    hasComments: true
 };
 
 /** What the menu is open for: some parts, a comment and any parts of its, or nothing. */
@@ -248,6 +248,8 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
     const [isPlaying, setIsPlaying] = useState(false);
     /** The one picked part that's played by itself, until it's let go of. */
     const [traveling, setTraveling] = useState<string>();
+    /** Whether what's hidden is drawn as ghosts. */
+    const [hasGhosts, setHasGhosts] = useState(false);
     const [isGhosted, setIsGhosted] = useState(
         !keptComment && selected.size > 0
     );
@@ -336,7 +338,6 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         () => ({ ...DEFAULT_VIEW, ...savedView }),
         [savedView]
     );
-    const { isSeeThrough } = view;
     // Once what it looks at is shown, and where its pose has it
     useEffect(() => {
         if (!look) return;
@@ -422,15 +423,13 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
         () => measuring.flatMap(({ tag }) => tag ?? []),
         [measuring]
     );
+    // A sequence hides only copies of its own game piece
+    const canGhost = hidden.size > 0 && !focus?.sequence;
     const tints = useMemo(
         () =>
             focus &&
-            tintsOf(
-                focus,
-                { isHighlighted, isSeeThrough },
-                (name) => colors[name][FILLED_SHADE]
-            ),
-        [isHighlighted, isSeeThrough, focus, colors]
+            tintsOf(focus, isHighlighted, (name) => colors[name][FILLED_SHADE]),
+        [isHighlighted, focus, colors]
     );
     const shown = useMemo(
         () => ({
@@ -438,7 +437,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             moved,
             selected: isMeasuring ? measuredParts : selected,
             hidden,
-            isGhosted: isGhosted && isSeeThrough,
+            isGhosted,
+            ghosts:
+                canGhost && hasGhosts ? colors.gray[FILLED_SHADE] : undefined,
             isFixed: isMeasuring,
             isMeasuring,
             isTagging: isMeasuring
@@ -458,7 +459,9 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
             selected,
             hidden,
             isGhosted,
-            isSeeThrough,
+            canGhost,
+            hasGhosts,
+            colors,
             isMeasuring,
             measuredParts,
             measurePicks,
@@ -1366,6 +1369,12 @@ function Viewer(props: AssemblyViewerProps): ReactNode {
                                                     ? setMeasurePicks
                                                     : setPicks
                                             }
+                                        />
+                                    )}
+                                    {canGhost && (
+                                        <GhostSwitch
+                                            hasGhosts={hasGhosts}
+                                            onChange={setHasGhosts}
                                         />
                                     )}
                                     {hidden.size > 0 &&
