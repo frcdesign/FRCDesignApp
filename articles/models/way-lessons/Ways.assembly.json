@@ -51,22 +51,6 @@
             "assembly": "Row Of Holes.assembly.json",
             "at": [12, 24, 0]
         },
-        "Many Spacers": {
-            "assembly": "Many Spacers.assembly.json",
-            "at": [24, 24, 0]
-        },
-        "One Long Spacer": {
-            "assembly": "One Long Spacer.assembly.json",
-            "at": [36, 24, 0]
-        },
-        "Same Both Ways": {
-            "assembly": "Same Both Ways.assembly.json",
-            "at": [48, 24, 0]
-        },
-        "Fits One Way": {
-            "assembly": "Fits One Way.assembly.json",
-            "at": [0, 36, 0]
-        },
         "Print On A Hub": {
             "assembly": "Print On A Hub.assembly.json",
             "at": [12, 36, 0]
@@ -102,6 +86,22 @@
         "Drill Guide": {
             "assembly": "Drill Guide.assembly.json",
             "at": [48, 48, 0]
+        },
+        "One Long Screw": {
+            "assembly": "One Long Screw.assembly.json",
+            "at": [24, 24, 0]
+        },
+        "Standoffs": {
+            "assembly": "Standoffs.assembly.json",
+            "at": [36, 24, 0]
+        },
+        "Shaft With Room": {
+            "assembly": "Shaft With Room.assembly.json",
+            "at": [48, 24, 0]
+        },
+        "Shaft Too Short": {
+            "assembly": "Shaft Too Short.assembly.json",
+            "at": [0, 36, 0]
         }
     }
 }

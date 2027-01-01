@@ -1,31 +1,28 @@
 {
-    "version": 5,
+    "version": 6,
     "title": "Making parts fit",
     "intro": "No part comes out exactly the size you drew. Most of the time the exact size doesn't matter. The skill is knowing the few places where it does, and leaving room everywhere else.",
     "sections": [
         {
             "id": "room",
-            "title": "How much is enough",
+            "title": "Choosing a fit",
             "text": [
-                "Two parts of the same size don't go together. One has to be a little smaller, and how much depends on what they should do. These are three standard fits to start from, for a shaft or tube from 7/16 to 4 in across.",
-                "Smaller sizes need less. At 3/8 in, close is 0.011 in bigger and free is 0.022 in. At 1/4 in, they're 0.007 and 0.016 in.",
-                "Something that turns or slides with no wobble needs less than close, about 0.002 to 0.005 in. This only works if both parts are made well, so buy a bearing or bushing where you can."
+                "Two parts of exactly the same size don't go together, so one has to be a little smaller. How much smaller is called the fit. Two standards organizations, ANSI in the US and ISO worldwide, publish standard fits for machines, from shafts that spin freely to parts pressed together for good.",
+                "Robots need only a few. These three cover nearly everything, for a shaft or tube from 7/16 to 4 in across. Smaller sizes need a little less.",
+                "Use a free fit unless you have a reason not to. Parts end up in the right place because you line them up and clamp them as you put the robot together, and not because the holes are tight. A close fit is rarely worth the hassle."
             ],
             "ways": [
                 {
                     "title": "Free: 1/32 in bigger",
-                    "goodFor": "What only has to go on, and holes in two parts that all have to line up",
-                    "costs": "The part shifts and rattles until something clamps it"
+                    "text": "The one to use for most things. Parts go together easily, even when they come out a little off, and all the holes in two parts line up."
                 },
                 {
                     "title": "Close: 1/64 in bigger",
-                    "goodFor": "Spacers, hubs and prints on a shaft, and parts that have to be in the right place",
-                    "costs": "Still wobbles a little, and holes made by hand won't all line up"
+                    "text": "For a part that shouldn't wobble but still has to slide on, such as a hub or a printed spacer on a shaft."
                 },
                 {
                     "title": "None: the same size",
-                    "goodFor": "Bearings and pins that push in and should stay",
-                    "costs": "A few thousandths decide if the part is loose, right or won't go in, so test first"
+                    "text": "For bearings and pins that push in and stay. A few thousandths of an inch decide if the part is loose, right or won't go in, so cut a test hole first."
                 }
             ]
         },
@@ -33,28 +30,20 @@
             "id": "holes",
             "title": "Holes for screws",
             "text": [
-                "A screw squeezes parts together, and that squeeze is what holds them. So the hole can be a little big, and should be, or the holes won't all line up.",
-                "For a 10-32 screw, draw 0.196 in for a close fit, or 0.201 in for a free one. For a 1/4-20, 0.257 or 0.266 in. A hole to tap for 10-32 is 0.159 in, and for 1/4-20 is 0.201 in. They look the same as clearance holes on the screen, so mark which is which."
+                "A screw holds by squeezing parts together, and not by filling the hole. So make the hole a little big, and the screws all line up.",
+                "The sizes come from a tap and drill chart, which hangs on the wall in most shops. Each row is a screw, named by size and threads per inch. A 10-32 is a #10 screw with 32 threads in every inch. Read across for the drill to use for a hole you'll tap, for a close fit, and for a free fit.",
+                "Small drills are named by a number or a letter, and the chart gives each one in inches too. For a 10-32, tap a #21 hole, which is 0.159 in, and use a #7 for a free fit, which is 0.201 in. Mark which holes are tapped, since they look just like the others in CAD."
             ]
         },
         {
             "id": "bearings",
             "title": "Holes for bearings",
             "text": [
-                "A bearing should push in by hand or with a light tap. Too loose, and the bearing wobbles and wears the hole. Too tight squeezes the bearing so that it drags.",
-                "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time. In a print, make the hole a little small and ream it, or print a few sizes and keep the best."
+                "A bearing should push in by hand or with a light tap. Too loose, and the bearing wobbles and wears the hole. Too tight, and the bearing is squeezed and drags.",
+                "Cut one test hole in the same plate, with the same cutter, before you cut a whole gearbox. Then change the size by 0.001 in at a time. FRC 2485 [draws bearing holes about a thousandth over](https://www.chiefdelphi.com/uploads/short-url/mmcLK2J9cJKjAQKPJp6MQleA3A7.pdf) on purpose, and gives each two finishing passes.",
+                "In a print, make the hole a little small and then ream it. A reamer looks like a drill with straight edges. It shaves a hole that's already there out to one exact size, and leaves the hole round and smooth."
             ],
             "examples": [
-                {
-                    "title": "FRC 2485: a thousandth over, on purpose",
-                    "text": "Their guide has the machine treat a 1/4 in cutter as 0.249 in. Bearing holes then come out slightly big, and each gets two finishing passes.",
-                    "links": [
-                        {
-                            "title": "2485's CAM standards",
-                            "url": "https://www.chiefdelphi.com/uploads/short-url/mmcLK2J9cJKjAQKPJp6MQleA3A7.pdf"
-                        }
-                    ]
-                },
                 {
                     "title": "FRC 1778, 2025: sanding a tube to fit",
                     "text": "The arm's pivot is a large tube bought off the shelf, and sanded down until the bearings went on. Sanding is slow, but needs no machine.",
@@ -96,110 +85,122 @@
         },
         {
             "id": "stack",
-            "title": "Small errors add up",
+            "title": "Lengths along a shaft",
             "text": [
-                "Ten parts on a shaft that are each 0.005 in too long are 0.050 in too long together. Then the last screw doesn't reach, or the bearings are squeezed and drag.",
-                "Leave about 1/32 in of play along a shaft. The shaft has to turn, and plates are never exactly as far apart as you drew. Measure every hole from the same edge or hole, not each from the last."
+                "Parts get made wrong. They come out a little too short or too long, and plates are never exactly as far apart as you drew. Choose lengths that still work when something is off.",
+                "Make a shaft a bit too long rather than a bit too short. A long one only needs an extra spacer. A short one has to be made again.",
+                "Leave about 1/32 in of play along the shaft, so that the bearings aren't squeezed. Stacks of standard spacers are fine, since a robot isn't precise enough for their small errors to matter."
             ],
-            "ways": [
+            "examples": [
                 {
-                    "title": "Leave a gap, and fill it with thin shims",
-                    "goodFor": "Shafts with several parts on them",
-                    "costs": "Somebody has to measure, and shims are easy to lose",
-                    "examples": [
+                    "title": "A shaft with room to spare",
+                    "text": "The shaft sticks out past the bearing, and one extra spacer fills the rest.",
+                    "verdict": "do",
+                    "model": {
+                        "robot": "way-lessons",
+                        "file": "Shaft With Room.assembly.json",
+                        "parts": ["Shaft", "Extra Spacer"]
+                    },
+                    "labels": [
                         {
-                            "title": "FRC 2910, 2025: shims beside the rollers",
-                            "text": "In their CAD, bought shims of 1/32 and 3/32 in sit beside the bearings that guide the arm's inner stage.",
-                            "model": {
-                                "robot": "2910-2025",
-                                "file": "Arm Inner Stage.assembly.json",
-                                "parts": [
-                                    "Shim 1",
-                                    "Shim 2",
-                                    "Shim 3",
-                                    "Shim 4",
-                                    "Shim 5",
-                                    "Shim 6",
-                                    "Shim 7",
-                                    "Shim 8"
-                                ]
-                            },
-                            "around": [
-                                "Rear Bearing Block",
-                                "Bearing 3",
-                                "Bearing 4",
-                                "Bearing 5",
-                                "Bearing 6",
-                                "Bearing 7",
-                                "Bearing 8"
-                            ]
-                        }
-                    ]
-                },
-                {
-                    "title": "Make one spacer last, to measure",
-                    "goodFor": "A printed spacer. Measure the room that's left, then print to that",
-                    "costs": "Fits only that robot"
-                },
-                {
-                    "title": "Use fewer, longer spacers",
-                    "goodFor": "Anything. Fewer parts have fewer errors",
-                    "costs": "Longer ones to make",
-                    "examples": [
-                        {
-                            "title": "One long spacer",
-                            "text": "One part between the bearings, so only one length can be off.",
-                            "model": {
-                                "robot": "way-lessons",
-                                "file": "One Long Spacer.assembly.json",
-                                "parts": ["Long Spacer"]
-                            },
-                            "around": ["Shaft", "Bearings"],
-                            "faint": ["Bottom Plate", "Top Plate"],
-                            "verdict": "do"
+                            "name": "Shaft",
+                            "parts": ["Shaft"]
                         },
                         {
-                            "title": "Six short spacers",
-                            "text": "Each one is a little off, and they add up.",
-                            "verdict": "dont",
-                            "model": {
-                                "robot": "way-lessons",
-                                "file": "Many Spacers.assembly.json",
-                                "parts": [
-                                    "Spacer 1",
-                                    "Spacer 2",
-                                    "Spacer 3",
-                                    "Spacer 4",
-                                    "Spacer 5",
-                                    "Spacer 6"
-                                ]
-                            },
-                            "around": ["Shaft", "Bearings"],
-                            "faint": ["Bottom Plate", "Top Plate"]
+                            "name": "Extra spacer",
+                            "names": ["spacer"],
+                            "parts": ["Extra Spacer"]
                         }
+                    ],
+                    "around": [
+                        "Top Washer",
+                        "Top Screw",
+                        "Bottom Washer",
+                        "Bottom Screw"
+                    ],
+                    "faint": [
+                        "Top Plate",
+                        "Bottom Plate",
+                        "Bearings",
+                        "Spacer"
+                    ],
+                    "from": [1, -1, 0.35]
+                },
+                {
+                    "title": "A shaft that's too short",
+                    "text": "The shaft ends inside the bearing. Tightening the screw pulls on the bearing, which then drags.",
+                    "verdict": "dont",
+                    "model": {
+                        "robot": "way-lessons",
+                        "file": "Shaft Too Short.assembly.json",
+                        "parts": ["Shaft"]
+                    },
+                    "labels": [
+                        {
+                            "name": "Shaft",
+                            "parts": ["Shaft"]
+                        }
+                    ],
+                    "around": [
+                        "Top Washer",
+                        "Top Screw",
+                        "Bottom Washer",
+                        "Bottom Screw"
+                    ],
+                    "faint": [
+                        "Top Plate",
+                        "Bottom Plate",
+                        "Bearings",
+                        "Spacer"
+                    ],
+                    "from": [1, -1, 0.35]
+                },
+                {
+                    "title": "FRC 2910, 2025: shims beside the rollers",
+                    "text": "Shims are thin metal rings. These are 1/32 and 3/32 in thick, and fill the space beside the bearings that guide the arm's inner stage.",
+                    "model": {
+                        "robot": "2910-2025",
+                        "file": "Arm Inner Stage.assembly.json",
+                        "parts": [
+                            "Shim 1",
+                            "Shim 2",
+                            "Shim 3",
+                            "Shim 4",
+                            "Shim 5",
+                            "Shim 6",
+                            "Shim 7",
+                            "Shim 8"
+                        ]
+                    },
+                    "around": [
+                        "Rear Bearing Block",
+                        "Bearing 3",
+                        "Bearing 4",
+                        "Bearing 5",
+                        "Bearing 6",
+                        "Bearing 7",
+                        "Bearing 8"
                     ]
                 }
             ]
         },
         {
             "id": "stock",
-            "title": "Stock isn't the size on the label",
+            "title": "Sheet and tube sizes",
             "text": [
-                "Plate and tube are sold by a name that's only close. Measure what's on your shelf, and draw that.",
-                "Polycarbonate is often metric: 1/8 in can be 0.118 in, and 1/4 in can be 6 mm, or 0.236 in. The inside corners of tube are often rounded, so round the corners of a block that goes inside."
+                "Polycarbonate sold as 1/4 in is often 6 mm, or 0.236 in. That matters where the sheet slides into a slot. The inside corners of tube are often rounded, so round the corners of a block that goes inside."
             ]
         },
         {
             "id": "adjust",
-            "title": "Let the part move",
+            "title": "Parts that adjust",
             "text": [
-                "Where you can't be sure of a size, let that size change. That's quicker than being right the first time."
+                "Where you can't be sure of a size, make it adjustable. That's quicker than being right the first time."
             ],
             "ways": [
                 {
                     "title": "Slots",
-                    "goodFor": "Sliding a motor, a sensor or a hard stop",
-                    "costs": "Only friction holds a slot, so a hit can make it slip",
+                    "text": "Slide a motor, a sensor or a hard stop to where it works, then tighten the screws. Only friction holds a slot, so a hard hit can make it slip.",
                     "examples": [
                         {
                             "title": "A hard stop in two slots",
@@ -215,8 +216,7 @@
                 },
                 {
                     "title": "A row of holes",
-                    "goodFor": "Positions that have to stay put",
-                    "costs": "Only fixed steps",
+                    "text": "The part moves in fixed steps, and can't slip.",
                     "examples": [
                         {
                             "title": "The same stop in a row of holes",
@@ -232,8 +232,7 @@
                 },
                 {
                     "title": "A cam",
-                    "goodFor": "Small, exact changes, such as a chain's tension",
-                    "costs": "One more part, which has to be locked",
+                    "text": "A cam makes small, exact changes, such as a chain's tension.",
                     "examples": [
                         {
                             "title": "FRC 1778, 2025: a cam for the chain",
@@ -291,8 +290,7 @@
                 },
                 {
                     "title": "A printed part, made again",
-                    "goodFor": "Angles and compression that you find by trying",
-                    "costs": "Hours for each try"
+                    "text": "Some angles and compression are best found by trying. Print the part, try it, change the number, and print again."
                 }
             ]
         }
@@ -309,6 +307,10 @@
         {
             "title": "NASA's Robotics Design Guide: Tolerancing",
             "url": "https://robotics.nasa.gov/downloads/nasarap-rdc-v101.pdf"
+        },
+        {
+            "title": "University of Florida: Tap and drill chart",
+            "url": "https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L%20Tap%20Drill%20Chart.pdf"
         }
     ]
 }
