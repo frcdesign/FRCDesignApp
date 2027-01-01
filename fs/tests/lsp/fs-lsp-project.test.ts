@@ -802,6 +802,29 @@ describe("project", () => {
         ]);
     });
 
+    it("manipulator change functions take three arguments", () => {
+        write(
+            "core/utils.fs",
+            "FeatureScript 2909;\nexport function sharedChange(definition is map, newManipulators is map) returns map\n" +
+                "{\n    return definition;\n}\n"
+        );
+        const reported = (change: string): string[] => {
+            const path = write(
+                "feature2.fs",
+                `FeatureScript 2909;\n${STD}\nimport(path : "${UTILS_ID}", version : "v");\n` +
+                    `annotation { "Feature Type Name" : "F", "Manipulator Change Function" : "${change}" }\n` +
+                    "export const f = defineFeature(function(context is Context, id is Id, definition is map)\n" +
+                    "    precondition\n    {\n        definition.flag is boolean;\n    }\n    {\n    });\n" +
+                    // A lambda's parameters aren't the function's
+                    "export function localChange(context is Context, definition is map, newManipulators is map) returns map\n" +
+                    "{\n    mapArray([], value => value);\n    return sharedChange(definition, newManipulators);\n}\n"
+            );
+            return codes(project.check(project.module(path)!), "manipulator-change-arguments").map((p) => p.message);
+        };
+        expect(reported("localChange")).toEqual([]);
+        expect(reported("sharedChange")).toEqual([expect.stringContaining("sharedChange takes 2 arguments")]);
+    });
+
     it("annotation strings resolve", () => {
         write(
             "core/utils.fs",

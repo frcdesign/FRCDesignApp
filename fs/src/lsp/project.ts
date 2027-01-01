@@ -935,6 +935,7 @@ export class Project {
         problems.push(...this.parameterEnumProblems(module, providers));
         problems.push(...this.preconditionPredicateProblems(module, providers));
         problems.push(...this.duplicateParameterProblems(module));
+        problems.push(...this.manipulatorChangeProblems(module));
         problems.push(...this.editingLogicKeyProblems(module));
         problems.push(...this.setByProblems(module));
         problems.push(...this.supportAnnotationProblems(module));
@@ -1304,6 +1305,38 @@ export class Project {
             }
         }
         return dedupeProblems(problems);
+    }
+
+    /**
+     * Manipulator change functions which don't take Onshape's three arguments, which it calls
+     * nonconforming. Overloads are fine where one takes three.
+     */
+    private manipulatorChangeProblems(module: Module): Problem[] {
+        const problems: Problem[] = [];
+        for (const feature of module.parsed.nodes) {
+            if (feature.type !== "FeatureDeclaration") continue;
+            const annotation = featureAnnotation(module, feature);
+            if (annotation === null) continue;
+            for (const token of module.index.tokens) {
+                if (!(annotation.start <= token.offset && token.offset < annotation.end)) continue;
+                if (annotationString(module, token)?.[0] !== "Manipulator Change Function") continue;
+                const counts = this.annotationFunction(module, token).map(
+                    ([owner, declaration]) => parameterTypesOf(owner, declaration).length
+                );
+                if (!counts.length || counts.includes(3)) continue;
+                problems.push(
+                    new Problem(
+                        token.offset,
+                        token.end,
+                        "error",
+                        `${token.value.slice(1, -1)} takes ${counts[0]} argument${counts[0] === 1 ? "" : "s"}, but Onshape ` +
+                            "calls a manipulator change function with three: context, definition, newManipulators.",
+                        "manipulator-change-arguments"
+                    )
+                );
+            }
+        }
+        return problems;
     }
 
     /**

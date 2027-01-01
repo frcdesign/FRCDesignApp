@@ -47,7 +47,7 @@ Its labels and descriptions are in [robotElectronics.strings.txt](robotElectroni
       where its table names no screw. The part nearest the plane (`nearestPartBehind`) owns the mate connector.
    4. The device's mate connector, carrying a `WiringDevice` attribute, and a point per port, carrying its `PortEnd`.
    5. With Include device model, the library's model (`libraryElectronicDevice`), moved into place (`placeDeviceModel`).
-3. **Manipulator change function**: `angleOffsetManipulatorChange`.
+3. **Manipulator change function**: `robotElectronicsManipulatorChange`.
 
 `deviceSpec` makes the ports from the table's terminals, by their ids (`terminalPorts`): two named for one connector's
 conductors (`channel0Positive`, `channel0Negative`) are one port, and a sensor's `wires` is a power port and a CAN port

@@ -23,7 +23,7 @@ const EMPTY_WIDTH = 0.25 * inch;
  */
 annotation { "Feature Type Name" : "Robot wire mount",
         "Feature Type Description" : "Mark points where wires are tied down to a part." ~ CREDIT,
-        "Manipulator Change Function" : "angleOffsetManipulatorChange",
+        "Manipulator Change Function" : "robotWireMountManipulatorChange",
         "Icon" : RobotIcon::BLOB_DATA
     }
 export const robotWireMount = defineFeature(function(context is Context, id is Id, definition is map)
@@ -85,3 +85,8 @@ export const robotWireMount = defineFeature(function(context is Context, id is I
         }
         setAttribute(context, { "entities" : definition.part, "name" : MOUNT_PART_ATTRIBUTE, "attribute" : true });
     });
+
+export function robotWireMountManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
+{
+    return angleOffsetManipulatorChange(definition, newManipulators);
+}

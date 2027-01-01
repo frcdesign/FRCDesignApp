@@ -38,7 +38,7 @@ predicate isBulkhead(definition is map)
 annotation { "Feature Type Name" : "Robot electronics",
         "Feature Type Description" : "Cut an electronics device's mounting holes, and mark its ports for wiring." ~ CREDIT,
         "Editing Logic Function" : "robotElectronicsEditLogic",
-        "Manipulator Change Function" : "angleOffsetManipulatorChange",
+        "Manipulator Change Function" : "robotElectronicsManipulatorChange",
         "Icon" : RobotIcon::BLOB_DATA
     }
 export const robotElectronics = defineFeature(function(context is Context, id is Id, definition is map)
@@ -306,4 +306,9 @@ export function robotElectronicsEditLogic(context is Context, id is Id, oldDefin
     specifiedParameters is map, hiddenBodies is Query) returns map
 {
     return mountingEditLogic(context, id, oldDefinition, definition, specifiedParameters, hiddenBodies);
+}
+
+export function robotElectronicsManipulatorChange(context is Context, definition is map, newManipulators is map) returns map
+{
+    return angleOffsetManipulatorChange(definition, newManipulators);
 }

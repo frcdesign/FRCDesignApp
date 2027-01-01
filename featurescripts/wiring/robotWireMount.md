@@ -30,7 +30,7 @@ Its labels and descriptions are in [robotWireMount.strings.txt](robotWireMount.s
    (`buildZipTie`, `zipTieLoop` with no wires, under the wall found by `wallDepth`): a black band 2.5 mm wide and
    1 mm thick, named "Zip tie", carrying a `ZipTie` attribute with the mount's key. The part is tagged
    `wiringMountPart`.
-2. **Manipulator change function**: `angleOffsetManipulatorChange`.
+2. **Manipulator change function**: `robotWireMountManipulatorChange`.
 
 No `try`s.
 

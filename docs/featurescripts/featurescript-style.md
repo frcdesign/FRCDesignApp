@@ -411,7 +411,8 @@ Otherwise, every `oldDefinition.x` is `undefined`: comparing it is fine (`oldDef
 true then), but don't use it as a value, e.g. `oldDefinition.flag ?? false` instead of `oldDefinition.flag`.
 
 When a shared function does everything a feature's manipulator change function would, name it in the feature's
-annotation (`"Manipulator Change Function" : "stockManipulatorChange"`) rather than wrapping it.
+annotation (`"Manipulator Change Function" : "stockManipulatorChange"`) rather than wrapping it. Onshape calls it with exactly `context, definition, newManipulators`, so
+wrap one that takes fewer, like `angleOffsetManipulatorChange`.
 
 ## Tolerances, not margins
 
