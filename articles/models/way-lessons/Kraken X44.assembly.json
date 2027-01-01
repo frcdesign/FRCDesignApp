@@ -1,0 +1,11 @@
+{
+    "format": 1,
+    "name": "Kraken X44",
+    "units": "in",
+    "kind": "mechanism",
+    "parts": {
+        "Motor": {
+            "part": "motors/krakenX44"
+        }
+    }
+}
