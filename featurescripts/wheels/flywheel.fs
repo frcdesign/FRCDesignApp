@@ -56,18 +56,22 @@ function flywheelDisc(context is Context, id is Id, model is map) returns Query
     const half = model.width / 2;
     const radius = model.diameter / 2;
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
-    var points = [vector(0 * meter, -half), vector(radius - model.chamfer, -half)];
+    const edge = function(name is string, start is Vector, end is Vector)
+        {
+            skLineSegment(sketch, name, { "start" : start, "end" : end });
+        };
+    edge("bottom", vector(0 * meter, -half), vector(radius - model.chamfer, -half));
     if (model.chamfer > 0 * meter)
     {
-        points = append(points, vector(radius, model.chamfer - half));
+        edge("bottomChamfer", vector(radius - model.chamfer, -half), vector(radius, model.chamfer - half));
     }
-    points = append(points, vector(radius, half - model.topChamfer));
+    edge("rim", vector(radius, model.chamfer - half), vector(radius, half - model.topChamfer));
     if (model.topChamfer > 0 * meter)
     {
-        points = append(points, vector(radius - model.topChamfer, half));
+        edge("topChamfer", vector(radius, half - model.topChamfer), vector(radius - model.topChamfer, half));
     }
-    points = append(points, vector(0 * meter, half));
-    skPolyline(sketch, "profile", { "points" : append(points, points[0]) });
+    edge("top", vector(radius - model.topChamfer, half), vector(0 * meter, half));
+    edge("axis", vector(0 * meter, half), vector(0 * meter, -half));
     skSolve(sketch);
     opRevolve(context, id + "revolve", {
                 "entities" : qSketchRegion(id + "sketch"),

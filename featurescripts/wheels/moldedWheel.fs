@@ -59,75 +59,83 @@ function moldedBody(context is Context, id is Id, model is map) returns Query
     const edge = model.edgeDiameter / 2;
     const rimHalf = model.rimWidth / 2;
     const seat = model.halfWidth - model.bearingDepth;
+    // Each with its edge's name, the one running to it
     var points = [
-        vector(0 * meter, seat),
-        vector(model.bearingDiameter / 2, seat),
-        vector(model.bearingDiameter / 2, model.halfWidth),
-        vector(model.hubDiameter / 2, model.halfWidth),
-        vector(model.hubDiameter / 2, model.faceWidth / 2),
-        vector(model.faceDiameter / 2, model.faceWidth / 2)
+        [vector(0 * meter, seat), "Axis"],
+        [vector(model.bearingDiameter / 2, seat), "Seat"],
+        [vector(model.bearingDiameter / 2, model.halfWidth), "SeatWall"],
+        [vector(model.hubDiameter / 2, model.halfWidth), "Hub"],
+        [vector(model.hubDiameter / 2, model.faceWidth / 2), "HubWall"],
+        [vector(model.faceDiameter / 2, model.faceWidth / 2), "Face"]
     ];
     if (model.waist != undefined)
     {
-        points = append(points, vector(model.waist.diameter / 2, model.waist.width / 2));
+        points = append(points, [vector(model.waist.diameter / 2, model.waist.width / 2), "Waist"]);
     }
     points = concatenateArrays([points, [
-                    vector(model.rimInnerDiameter / 2, rimHalf),
-                    vector(edge - model.chamfer, rimHalf),
-                    vector(edge, rimHalf - model.chamfer)
+                    [vector(model.rimInnerDiameter / 2, rimHalf), "RimInside"],
+                    [vector(edge - model.chamfer, rimHalf), "Rim"],
+                    [vector(edge, rimHalf - model.chamfer), "Chamfer"]
                 ]]);
     if (model.band == undefined || model.grooves != undefined)
     {
-        points = append(points, vector(outer, 0 * meter));
+        points = append(points, [vector(outer, 0 * meter), "Crown"]);
     }
     else
     {
         points = concatenateArrays([points, [
-                        vector(outer, model.band.width / 2),
-                        vector(model.band.diameter / 2, model.band.width / 2)
+                        [vector(outer, model.band.width / 2), "Crown"],
+                        [vector(model.band.diameter / 2, model.band.width / 2), "BandWall"]
                     ]]);
     }
 
     // The upper half, then the lower mirrored, each point once
     var loop = [];
+    var names = [];
     for (var point in points)
     {
-        if (size(loop) == 0 || !tolerantEquals(point, loop[size(loop) - 1]))
+        if (size(loop) == 0 || !tolerantEquals(point[0], loop[size(loop) - 1]))
         {
-            loop = append(loop, point);
+            loop = append(loop, point[0]);
+            names = append(names, "top" ~ point[1]);
         }
     }
-    for (var i = size(loop) - 1; i >= 0; i -= 1)
+    const last = size(loop) - 1;
+    const upper = names;
+    for (var i = last; i >= 0; i -= 1)
     {
         const mirrored = vector(loop[i][0], -loop[i][1]);
         if (!tolerantEquals(mirrored, loop[size(loop) - 1]))
         {
             loop = append(loop, mirrored);
+            names = append(names, i == last ? "band" : "bottom" ~ upper[i + 1]);
         }
     }
 
-    return revolveOutline(context, id, loop);
+    return revolveOutline(context, id, loop, names);
 }
 
 /**
  * Revolves a closed outline round the axis. Each of its `steps` is a point a line runs to, or an arc's `{ "mid", "end" }`,
- * as distances from the axis and heights; the first is a point.
+ * as distances from the axis and heights; the first is a point. `names` has each one's edge's, by what it is, so a mate to
+ * its face lasts when another configuration adds or drops an edge.
  */
-export function revolveOutline(context is Context, id is Id, steps is array) returns Query
+export function revolveOutline(context is Context, id is Id, steps is array, names is array) returns Query
 {
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
     var from = steps[0];
     for (var i = 1; i <= size(steps); i += 1)
     {
         const step = steps[i % size(steps)];
+        const name = names[i % size(steps)];
         if (step is Vector)
         {
-            skLineSegment(sketch, "edge" ~ i, { "start" : from, "end" : step });
+            skLineSegment(sketch, name, { "start" : from, "end" : step });
             from = step;
         }
         else
         {
-            skArc(sketch, "edge" ~ i, { "start" : from, "mid" : step.mid, "end" : step.end });
+            skArc(sketch, name, { "start" : from, "mid" : step.mid, "end" : step.end });
             from = step.end;
         }
     }

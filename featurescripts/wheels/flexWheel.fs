@@ -38,10 +38,14 @@ function flexBody(context is Context, id is Id, model is map) returns Query
         return extrudeSections(context, id, [finnedSection(model.diameter / 2, model.fins)], -model.width / 2, model.width / 2);
     }
     const profile = flexProfile(model);
+    // By what each is, so a mate to its face lasts when the hub changes
+    const names = model.hub == undefined ? ["bottom", "tread", "top", "axis"] :
+        (model.hub.drafted ? ["hubBottom", "bottom", "tread", "top", "hubTop", "axis"] :
+            ["hubBottom", "hubBottomWall", "bottom", "tread", "top", "hubTopWall", "hubTop", "axis"]);
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : PROFILE_PLANE });
     for (var i, point in profile)
     {
-        skLineSegment(sketch, "edge" ~ i, { "start" : point, "end" : profile[(i + 1) % size(profile)] });
+        skLineSegment(sketch, names[i], { "start" : point, "end" : profile[(i + 1) % size(profile)] });
     }
     skSolve(sketch);
     opRevolve(context, id + "revolve", {

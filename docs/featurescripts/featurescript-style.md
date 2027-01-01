@@ -656,6 +656,23 @@ Each id, and each of its parents, must cover one contiguous run of operations. I
 `id + ("holes" ~ i) + "cut"` (or `id + ("cut" ~ i)`), not `id + "cut" + i`, which fails on the second iteration if
 other operations come between. Ids may only use `a-z`, `A-Z`, `0-9`, `_`, `+`, `-`, and `/`.
 
+**Name what's built by what it is, not by where it comes in a list.** A face's identity in Onshape comes from its
+operation's id and the sketch entity it was made from. Number those, and an edge one configuration adds shifts every
+number after it, so a mate or a sketch on the outside face can land on the chamfer, or fail, when someone changes the
+configuration. So that references last:
+
+- Give each sketch entity its role (`"bore"`, `"outer"`, `"topChamfer"`), and leave out the ones a configuration doesn't
+  have. `wheels/flywheel.fs` does. `skPolyline` numbers its lines by their points, so use it only where every
+  configuration has the same points, as a hex does.
+- Build the same thing under the same id in every configuration and every branch. Number only what's really a count, as
+  holes round a circle are. In `buildPiece`, which numbers its stages, solids and loops, put what only some
+  configurations have last in its list.
+- Give every mate connector a fixed id, and keep it at the same place and way round on the part. What fastens in
+  FRCDesignApp uses those.
+
+**Ask before renaming a released part's**: mates to its faces break when a document updates. The bearings', bushings' and
+fasteners' profiles are numbered, and stay so until then.
+
 Booleans are slow. To cut many holes, cut one (or one of each kind) and face pattern it with `opPattern`, rather than
 cutting a tool for each.
 
