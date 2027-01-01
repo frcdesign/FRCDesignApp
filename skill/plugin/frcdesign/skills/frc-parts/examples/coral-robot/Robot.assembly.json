@@ -123,12 +123,6 @@
     ],
     "accept": [
         {
-            "check": "balance",
-            "parts": [],
-            "why": "It only goes up this far with its bumpers against the reef",
-            "state": "4f53cda1"
-        },
-        {
             "check": "no-mechanism",
             "parts": ["Energy Chain#1"],
             "why": "It joins the elevator and the outtake",

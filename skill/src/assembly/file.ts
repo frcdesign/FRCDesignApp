@@ -867,6 +867,13 @@ const assemblyFile = z.strictObject({
             /** The most it's ever past its frame perimeter, and tall. */
             reach: positive.optional(),
             height: positive.optional(),
+            /** The steepest ramp its robot drives over, in degrees, and how far it bends over the top: twice as far at a peak. */
+            ramp: z
+                .strictObject({
+                    slope: positive.max(45),
+                    crest: positive.max(80).optional()
+                })
+                .optional(),
             massLb: positive.optional(),
             massKg: positive.optional()
         })

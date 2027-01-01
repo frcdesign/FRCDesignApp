@@ -95,12 +95,15 @@ import {
     type Report
 } from "./report.ts";
 import { checkMotors, motorScrewsIn } from "./motors.ts";
+import { checkBatteryAccess } from "./battery-access.ts";
 import { checkBushings } from "./bushings.ts";
 import { checkAlone, checkScrewOverhang, checkSupport } from "./cantilever.ts";
 import { checkFloating } from "./floating.ts";
 import { depthOf } from "./depth.ts";
 import { gathered } from "./gather.ts";
 import { gearOf } from "./names.ts";
+import { checkGroundClearance } from "./ground-clearance.ts";
+import { checkHardStops } from "./hard-stop.ts";
 import { checkPieces } from "./pieces.ts";
 import { checkLookalikes } from "./lookalikes.ts";
 import { checkStrength, strengthReport } from "./strength.ts";
@@ -111,6 +114,7 @@ import { type RatioOptions, ratiosFor } from "./ratio.ts";
 import { checkRopes, checkRunFit, checkTensioners, checkWrap } from "./runs.ts";
 import { checkShafts, shaftsInBearings } from "./shaft-slide.ts";
 import { MM_IN } from "./shapes.ts";
+import { checkSlideOverlap } from "./slide-overlap.ts";
 import { Stages } from "./stage.ts";
 import { checkToolAccess } from "./tool-access.ts";
 import { isOnlyTurned } from "./turned.ts";
@@ -217,6 +221,10 @@ export function check(whole: Assembly): Report {
     checkWireRoom(assembly, worlds, findings);
     const outside = checkOutside(assembly, worlds, fastened, findings);
     checkStartingConfiguration(assembly, worlds, findings);
+    checkSlideOverlap(assembly, findings);
+    checkGroundClearance(assembly, worlds, findings);
+    checkBatteryAccess(assembly, worlds, findings);
+    if (assembly.stage !== "block") checkHardStops(assembly, worlds, findings);
     checkMechanisms(assembly, findings);
     checkShop(assembly, findings);
     checkTubes(assembly, findings);

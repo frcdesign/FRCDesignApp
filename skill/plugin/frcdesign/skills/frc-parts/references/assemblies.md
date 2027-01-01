@@ -126,7 +126,8 @@ always in millimeters and grams.
 
 - `limits`: `frame` (the parts whose outline is the frame perimeter), `perimeter`, `startSize` `[x, y, z]`,
   `startHeight`, `reach` (past the frame, in any pose), `height` (in any pose), `massLb` or `massKg`. Leave out any that
-  don't apply.
+  don't apply. Where the field has a ramp or bump to drive over, `ramp` is `{ "slope": 15, "crest": 30 }`: how steep it is, and
+  how far it bends at its top, which is twice the slope for a peak and without `crest` the same as it, for a flat top.
 - `folders`: parts listed together, only to keep a long list tidy, such as a shaft's spacers. What's built on its own is an
   assembly instead, as under [Dividing up a robot](#dividing-up-a-robot).
 - `poses`: how far each part with `moves` has gone. `start` always exists, with everything at 0. `false` leaves out a game
@@ -285,6 +286,7 @@ With `by`, two connectors meet face to face: `"on": "plate.axle", "by": "bottom"
 on it goes along. People drag these parts in `view`, so give each one its real limits:
 
 - `"range": [0, 27.5]`: how far it goes each way from the start. Without it, it's dragged only as far as the poses take it.
+  `check` looks for a hard stop at both ends of it, and for how much of a slide is still held there.
 - `"limits": [{ "while": { "part": "Elevator", "range": [0, 5] }, "range": [-20, 45] }]`: how far it goes while another part
   is in a range of its own, such as a wrist that would hit the arm it's pulled into. Neither can be dragged past it.
 - `"follows": { "part": "Second Stage", "ratio": 2 }`: it goes along with another part, as a cascade elevator's carriage
