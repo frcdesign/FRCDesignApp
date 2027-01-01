@@ -49,7 +49,7 @@
                 "Base Stage/Left Top Belt Block.belt",
                 "Second Stage/Left Bottom Belt Block.belt",
                 "Second Stage/Left Top Belt Block.belt",
-                "Carriage/Left Belt Guide.belt",
+                "Carriage/Left Belt Guide Front.belt",
                 "Carriage/Left Upper Toothed Clamp.entry",
                 "Carriage/Left Upper Toothed Clamp.end"
             ],
@@ -75,7 +75,8 @@
                 "Carriage/Left Lower Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
                 "Carriage/Left Upper Toothed Clamp",
-                "Carriage/Left Belt Guide"
+                "Carriage/Left Belt Guide Front",
+                "Carriage/Left Belt Guide Back"
             ],
             "buy": {
                 "name": "15 mm wide 5M open end belt, polyurethane with Kevlar cords",
@@ -97,7 +98,7 @@
                 "Base Stage/Right Top Belt Block.belt",
                 "Second Stage/Right Bottom Belt Block.belt",
                 "Second Stage/Right Top Belt Block.belt",
-                "Carriage/Right Belt Guide.belt",
+                "Carriage/Right Belt Guide Front.belt",
                 "Carriage/Right Upper Toothed Clamp.entry",
                 "Carriage/Right Upper Toothed Clamp.end"
             ],
@@ -123,7 +124,8 @@
                 "Carriage/Right Lower Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
                 "Carriage/Right Upper Toothed Clamp",
-                "Carriage/Right Belt Guide"
+                "Carriage/Right Belt Guide Front",
+                "Carriage/Right Belt Guide Back"
             ],
             "buy": {
                 "name": "15 mm wide 5M open end belt, polyurethane with Kevlar cords",
@@ -141,13 +143,12 @@
                 "Carriage/Left Upper Stop",
                 "Carriage/Right Upper Stop",
                 "Carriage/Left Upright",
-                "Carriage/Left Belt Guide",
+                "Carriage/Left Belt Guide Front",
+                "Carriage/Left Belt Guide Back",
                 "Carriage/Left Cam Slider",
                 "Carriage/Left Upper Toothed Clamp",
                 "Carriage/Left Upper Belt Clamp",
-                "Carriage/Left Lower Clamp Spacer 1",
-                "Carriage/Left Lower Clamp Spacer 2",
-                "Carriage/Left Lower Clamp Spacer 3",
+                "Carriage/Left Lower Clamp Spacer",
                 "Carriage/Left Lower Toothed Clamp",
                 "Carriage/Left Lower Belt Clamp",
                 "Carriage/Left Front Lower Nut Strip",
@@ -155,13 +156,12 @@
                 "Carriage/Left Back Lower Nut Strip",
                 "Carriage/Left Back Upper Nut Strip",
                 "Carriage/Right Upright",
-                "Carriage/Right Belt Guide",
+                "Carriage/Right Belt Guide Front",
+                "Carriage/Right Belt Guide Back",
                 "Carriage/Right Cam Slider",
                 "Carriage/Right Upper Toothed Clamp",
                 "Carriage/Right Upper Belt Clamp",
-                "Carriage/Right Lower Clamp Spacer 1",
-                "Carriage/Right Lower Clamp Spacer 2",
-                "Carriage/Right Lower Clamp Spacer 3",
+                "Carriage/Right Lower Clamp Spacer",
                 "Carriage/Right Lower Toothed Clamp",
                 "Carriage/Right Lower Belt Clamp",
                 "Carriage/Right Front Lower Nut Strip",
