@@ -1,11 +1,25 @@
 name: Aster's examples
 description: Builds the example robots that changed since the last build into public/, then draws articles' thumbnails
+inputs:
+    for:
+        description: >-
+            Whose build it is: a `branch`'s, a `deploy`, which compares nothing with what the checks found before, or `staging`'s own, which
+            every branch starts from
+        default: branch
 
 runs:
     using: composite
     steps:
+        - id: made-from
+          shell: bash
+          # Everything scripts/aster-examples.ts reads, and the folders of what it imports from the app
+          run: echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+          env:
+              HASH: ${{ hashFiles('scripts/aster-examples.ts', 'scripts/aster-kept.ts', 'scripts/aster-parts.ts', 'scripts/robot-checks.ts', 'skill/**', 'robots/**', 'articles/models/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'fs.toml', 'fs-studios.json', 'src/backend/features/aster/**', 'src/backend/features/search/**', 'src/backend/features/configurations/**', 'package-lock.json') }}
+
+        # A branch finds its own saves before staging's, however old, so the two have names of their own
         - uses: actions/cache/restore@v4
-          id: examples
+          id: staging
           with:
               path: |
                   public/assets/aster
@@ -14,10 +28,33 @@ runs:
                   public/aster-library.json
                   public/aster-parts.json
                   .aster-robots
-              # Everything scripts/aster-examples.ts reads, and the folders of what it imports from the app
-              key: aster-examples-${{ hashFiles('scripts/aster-examples.ts', 'scripts/aster-kept.ts', 'scripts/aster-parts.ts', 'scripts/robot-checks.ts', 'skill/**', 'robots/**', 'articles/models/**', 'featurescripts/**', 'fs/src/**', 'fs/std/**', 'fs.toml', 'fs-studios.json', 'src/backend/features/aster/**', 'src/backend/features/search/**', 'src/backend/features/configurations/**', 'package-lock.json') }}
+              key: aster-examples-staging-${{ steps.made-from.outputs.hash }}
               # The script tells itself which robots in an older one are still good
-              restore-keys: aster-examples-
+              restore-keys: aster-examples-staging-
+
+        - if: steps.staging.outputs.cache-hit != 'true' && inputs.for != 'staging'
+          shell: bash
+          run: |
+              rm -rf .aster-robots-staging
+              if [ -d .aster-robots ]; then mv .aster-robots .aster-robots-staging; fi
+
+        - uses: actions/cache/restore@v4
+          id: own
+          if: steps.staging.outputs.cache-hit != 'true' && inputs.for != 'staging'
+          with:
+              path: |
+                  public/assets/aster
+                  public/assets/aster-parts
+                  public/aster-examples.json
+                  public/aster-library.json
+                  public/aster-parts.json
+                  .aster-robots
+              key: aster-examples-${{ inputs.for }}-${{ steps.made-from.outputs.hash }}
+              restore-keys: aster-examples-${{ inputs.for }}-
+
+        - id: examples
+          shell: bash
+          run: echo "cache-hit=${{ steps.staging.outputs.cache-hit == 'true' || steps.own.outputs.cache-hit == 'true' }}" >> "$GITHUB_OUTPUT"
 
         # Good for as long as what makes parts is the same, which the script tells itself too
         - uses: actions/cache/restore@v4
@@ -34,6 +71,8 @@ runs:
           run: |
               npm run aster:examples
               echo "parts=aster-parts-$(ls -R .aster-parts | sha256sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
+          env:
+              ASTER_BUILD_FOR: ${{ inputs.for }}
 
         # Hundreds of megabytes, so only staging's, which every pull request can read, and only once it holds something new
         - uses: actions/cache/save@v4
@@ -44,7 +83,7 @@ runs:
 
         # A build that failed or was cancelled keeps the robots it finished for the next, under a key no build looks for whole
         - uses: actions/cache/save@v4
-          if: always() && steps.examples.outputs.cache-primary-key && steps.examples.outputs.cache-hit != 'true'
+          if: always() && steps.examples.outcome == 'success' && steps.examples.outputs.cache-hit != 'true'
           with:
               path: |
                   public/assets/aster
@@ -53,7 +92,7 @@ runs:
                   public/aster-library.json
                   public/aster-parts.json
                   .aster-robots
-              key: ${{ steps.examples.outputs.cache-primary-key }}${{ steps.build.outcome != 'success' && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
+              key: aster-examples-${{ inputs.for }}-${{ steps.made-from.outputs.hash }}${{ steps.build.outcome != 'success' && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
 
         # Articles change far more often than what they draw, and the script draws only what changed
         - uses: actions/cache@v4

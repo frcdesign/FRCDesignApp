@@ -1,0 +1,32 @@
+name: Staging examples
+
+# Builds and checks staging's example robots, so a pull request's build finds all but its own done. Apart from the deploy, which doesn't wait on it.
+
+on:
+    push:
+        branches: [staging]
+        paths-ignore:
+            - docs/**
+            - "*.md"
+
+permissions:
+    contents: read
+
+# One that's stopped saves what it finished, for the next to carry on from
+concurrency:
+    group: staging-examples
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: ./.github/actions/setup
+
+            - uses: ./.github/actions/aster-examples
+              with:
+                  for: staging
