@@ -532,6 +532,7 @@ export class AssemblyStage {
         });
         box.addEventListener("contextmenu", this.steerMenu, { capture: true });
         const { signal } = this.listening;
+        box.addEventListener("pointerleave", this.letWheelGo, { signal });
         canvas.addEventListener("pointerdown", this.press, { signal });
         canvas.addEventListener("pointermove", this.hover, { signal });
         canvas.addEventListener("pointerup", this.release, { signal });
@@ -1216,6 +1217,7 @@ export class AssemblyStage {
     /** Closer by this many times, or further away under 1. */
     zoomBy(times: number): void {
         const { controls, camera } = this;
+        this.hasWheel = true;
         const zoom = camera.zoom * times;
         this.look(this.direction(), controls.target.clone(), zoom, true);
     }
@@ -1620,6 +1622,13 @@ export class AssemblyStage {
         );
     }
 
+    /** Whether the wheel zooms in a page: once someone has used the viewer, until their pointer leaves it. */
+    private hasWheel = false;
+
+    private readonly letWheelGo = () => {
+        this.hasWheel = false;
+    };
+
     /** Has the controls do what this press does in the program chosen. */
     private readonly steer = (event: PointerEvent) => {
         const { controls, mouse } = this;
@@ -1628,12 +1637,13 @@ export class AssemblyStage {
         }
         controls.zoomSpeed = 1;
         controls.enabled = !this.takeHandle(event);
+        let action = dragAction(mouse.program, event);
         if (this.isInPage) {
+            this.hasWheel = true;
             controls.enableZoom = true;
-            controls.mouseButtons = { LEFT: MOUSE.ROTATE, RIGHT: MOUSE.PAN };
-            return;
+            // Nothing in a page is moved by it
+            if (event.button === 0) action = "rotate";
         }
-        const action = dragAction(mouse.program, event);
         // The controls swap rotating and panning while one of these is held
         const isSwapped = event.ctrlKey || event.metaKey || event.shiftKey;
         const button =
@@ -1655,7 +1665,8 @@ export class AssemblyStage {
         this.controls.zoomSpeed = isReversed ? -1 : 1;
         // Otherwise the wheel is the page's
         if (this.isInPage) {
-            this.controls.enableZoom = event.ctrlKey || event.metaKey;
+            this.controls.enableZoom =
+                this.hasWheel || event.ctrlKey || event.metaKey;
         }
     };
 
@@ -1907,7 +1918,7 @@ export class AssemblyStage {
 
     private readonly release = (event: PointerEvent) => {
         if (this.drag && event.isPrimary && event.button === 0) this.letGo();
-        if (event.button !== 2 || this.isInPage) return;
+        if (event.button !== 2) return;
         if (this.isClick(event)) this.openMenu(event);
     };
 
@@ -1918,7 +1929,7 @@ export class AssemblyStage {
     /** Waits for the button to be let go, since a Mac sends this as it's pressed, before it can be a drag. */
     private readonly steerMenu = (event: MouseEvent) => {
         // The one `openMenu` sends, or one on a pin, which has a menu of its own
-        if (event.target !== this.renderer.domElement || this.isInPage) return;
+        if (event.target !== this.renderer.domElement) return;
         event.preventDefault();
         event.stopPropagation();
         // A held finger, or Ctrl and a click on a Mac, which are no drag
