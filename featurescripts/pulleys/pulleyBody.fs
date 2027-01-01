@@ -155,7 +155,11 @@ function hubEdges(pulley is map) returns array
     var side = ["Side"];
     if (flange != undefined)
     {
-        side = concatenateArrays(mapArray(range(0, size(pulley.faces) - 1), i => ["Face" ~ i, "Step" ~ i]));
+        side = [];
+        for (var i, _ in pulley.faces)
+        {
+            side = concatenateArrays([side, ["Face" ~ i, "Step" ~ i]]);
+        }
         side = concatenateArrays([side, flange.flatDiameter == undefined ?
                         ["FlangeOutside", "Flange", "FlangeInside"] :
                         ["FlangeFlat", "FlangeOutside", "Flange", "FlangeInside", "FlangeInsideFlat"]]);
