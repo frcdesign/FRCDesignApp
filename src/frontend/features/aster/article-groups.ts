@@ -71,6 +71,11 @@ export function robotOf(id: string): LibraryRobot | undefined {
     return LIBRARY_ROBOTS.find((robot) => robot.id === id);
 }
 
+/** What a list of articles calls one. */
+export function articleName(topic: string, { title }: { title: string }) {
+    return robotOf(topic)?.name ?? title;
+}
+
 /** Those with any articles, in order. */
 export function groupArticles<T extends { topic: ArticleId }>(
     articles: T[]

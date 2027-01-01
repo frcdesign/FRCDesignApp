@@ -60,8 +60,9 @@ a robot or a workspace of one a design, and a workspace a proposal, which is wha
   one. A robot with too many, or too much in them, is refused a new one.
 - A publish by an agent names the version its files came from, and is refused if a
   newer one was made from other files, so nobody's work is replaced unseen.
-- A new version, or a comment, is told to every open page of its robot by the robot's id
-  alone, and each asks for it as itself, so a push never says more than its viewer can see.
+- Whatever changes what a team reads is told to its members' open pages as a new cache version
+  ([platform.md](./platform.md#decisions)), and to a visitor's by the robot's id alone. Each then asks for it as itself,
+  so a push never says more than its viewer can see.
 - What was renamed is kept with the version that renamed it, so restoring an earlier one
   or merging a workspace moves the links on comments too.
 - An agent's own comment waits for nobody's agent. Only what a person writes does, and not
@@ -202,13 +203,15 @@ a robot or a workspace of one a design, and a workspace a proposal, which is wha
   oldest, is so that no design goes without someone deciding it.
 - **Agents publish without asking, and people review after.** A comment shows the version made for
   it, with what changed and a way to undo it. Waiting for a yes left finished fixes where nobody
-  could see them. A redesign still goes in a workspace, since undoing one wastes more than it teaches.
+  could see them. A redesign nobody asked for still goes in a workspace, since undoing one wastes more than it teaches.
 - **A team can protect its robots, and starts without it.** Then every change waits for whoever can change the robot to merge it.
   It's one setting for all of a team's robots, which only its admins change.
 - **The history is a list beside the robot**, since reviewing goes back and forth between the two. Picking a version
   shows what it changed.
-- **What a comment is after says how far an agent goes.** `auto` leaves it to the agent, `change` asks
-  for the fix outright, `proposal` never touches the robot, and `note` asks for nothing.
+- **What a comment is after says how far an agent goes.** `auto` leaves it to the agent, `change` is a
+  small fix, `update` a large one on the robot itself, `proposal` never touches the robot, and `note` asks for nothing.
+- **A small fix never grows by itself.** Where it needs more, an agent changes nothing and says so, since a mechanism
+  redesigned for the sake of one screw is a decision taken from the team. Going larger is their choice.
 - **The command works out what was renamed**, since the server opens no files: only the same shape,
   in the same place or the only one like it. An agent says the rest.
 - **Someone who was away is told once they're back**, by the newest version their browser has seen.
@@ -237,7 +240,8 @@ a robot or a workspace of one a design, and a workspace a proposal, which is wha
 - **An agent says which comment it's on**, rather than being taken to be on all it
   was given, since it answers them one at a time. That ends when it replies, or by itself
   after `WORKING_MINUTES`, as one that's stopped says nothing.
-- **An opening is counted for the team only from its members**, as any use is.
+- **An opening is counted for the team only from its members**, as any use is. The page says it was opened, since a robot
+  that's kept in the browser isn't asked for.
 - **A PDF's words are read out in the browser that adds it**, and kept beside it. An agent with nothing installed can't open a PDF, and a
   Worker has too little memory for a long one.
 - **A reference is a document, and CAD is a robot.** A STEP file is no use to an agent until it's imported, and then it's a robot like any other.

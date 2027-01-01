@@ -60,6 +60,7 @@ import {
     requireOwnTeam,
     requireViewerMiddleware
 } from "./guards";
+import { articleCache, readerCache } from "./reader-cache";
 import {
     addTeamArticle,
     deleteTeamArticle,
@@ -158,7 +159,7 @@ export async function listReadableArticles(c: AppContext) {
 
 const topicOf = (c: AppContext) => getRequiredParam(c, "topic");
 
-asterArticleRoutes.get("/articles", async (c) => {
+asterArticleRoutes.get("/articles", readerCache, async (c) => {
     const { own, mine } = await listReadableArticles(c);
     const pictures = await getArticlePictures(c, own, mine);
     return c.json({
@@ -196,6 +197,7 @@ asterArticleRoutes.post(
 
 asterArticleRoutes.get(
     "/articles/search",
+    readerCache,
     validate("query", z.object({ q: z.string().max(200) })),
     async (c) => {
         const { all } = await listReadableArticles(c);
@@ -223,6 +225,7 @@ async function requireMarkable(c: AppContext, topic: string) {
 
 asterArticleRoutes.get(
     "/articles/reviews",
+    readerCache,
     requireViewerMiddleware,
     async (c) => {
         if (!(await canCommentOnExamples(c))) {
@@ -277,6 +280,7 @@ async function tellOfMark(c: AppContext) {
 
 asterArticleRoutes.get(
     "/articles/:topic/since",
+    readerCache,
     requireViewerMiddleware,
     validate("query", z.object({ piece: z.string().max(300) })),
     async (c) => {
@@ -286,7 +290,7 @@ asterArticleRoutes.get(
     }
 );
 
-asterArticleRoutes.get("/articles/:topic", async (c) => {
+asterArticleRoutes.get("/articles/:topic", articleCache, async (c) => {
     const { topic } = await requireArticle(c, topicOf(c));
     const article = await getLiveArticle(getDb(c.env.DB), topic);
     if (!article) throw noArticleError();
@@ -341,6 +345,7 @@ asterArticleRoutes.delete(
 
 asterArticleRoutes.get(
     "/articles/:topic/changes",
+    readerCache,
     requireViewerMiddleware,
     async (c) => {
         const { topic } = await requireChangeableArticle(c, topicOf(c));
@@ -352,6 +357,7 @@ asterArticleRoutes.get(
 
 asterArticleRoutes.get(
     "/articles/:topic/changes/:number",
+    readerCache,
     requireViewerMiddleware,
     async (c) => {
         const { topic } = await requireChangeableArticle(c, topicOf(c));

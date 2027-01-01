@@ -1,5 +1,5 @@
 {
-    "version": 8,
+    "version": 9,
     "title": "Driving an arm",
     "intro": "An arm is a long lever, so a small force at the end becomes a large twist at the pivot. Most of the work is getting that twist from the motors to the arm without parts bending, twisting or slipping.",
     "picture": {
@@ -24,7 +24,8 @@
                     "text": "The last sprocket is screwed to the arm's own plates, and the arm turns on bearings around a shaft that stays still. No shaft carries the arm's twist, and the motors can sit low on the robot. Leave a way to [tighten the chain](/aster/articles/arm-pivot#slack).",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: a sprocket on the arm's plate",
+                            "title": "A sprocket on the arm's plate",
+                            "source": "FRC 2910, 2025",
                             "text": "Three Kraken X60s and a low gearbox turn the arm through #35 chain. The sprocket is held off the plate by standoffs, and four 1/4-20 screws go through the sprocket and both of the arm's plates.",
                             "model": {
                                 "robot": "2910-2025",
@@ -86,7 +87,8 @@
                             "from": [-1, -0.9, 0.5]
                         },
                         {
-                            "title": "FRC 1678, 2023: a sprocket on each side",
+                            "title": "A sprocket on each side",
+                            "source": "FRC 1678, 2023",
                             "text": "A wide arm can have a gearbox, chain and sprocket on each side. Here each side has one Falcon 500, a MAXPlanetary, a pair of gears and a #35 chain from 12 teeth to 54. Each large sprocket is bolted to a plate, and the plate to the arm's 2x1 tube.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -284,7 +286,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2023: hex before the last reduction",
+                    "title": "Hex before the last reduction",
+                    "source": "FRC 1678, 2023",
                     "text": "A 1/2 in hex shaft joins the two gearboxes, so neither side gets ahead of the other. The gears and chain after the shaft are another 9.6:1, so the shaft carries only a small part of the arm's twist.",
                     "model": {
                         "robot": "citrus-2023",
@@ -351,7 +354,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: an arm that comes off with one bolt",
+                    "title": "An arm that comes off with one bolt",
+                    "source": "FRC 2910, 2025",
                     "text": "The axle is a wide pipe that stays still. A plug goes in each end, and one bolt runs through it all. They brought a complete spare arm, and could swap it in under 10 minutes.",
                     "model": {
                         "robot": "2910-2025",
@@ -398,7 +402,8 @@
                     "from": [1, -0.7, 0.4]
                 },
                 {
-                    "title": "FRC 1778, 2025: a large tube to turn on",
+                    "title": "A large tube to turn on",
+                    "source": "FRC 1778, 2025",
                     "text": "The pivot is a wide tube, sanded down to fit the bearings. They chose it wide because that's where a tube gets its strength for its weight.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -442,7 +447,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: 120.83:1 in three steps",
+                    "title": "120.83:1 in three steps",
+                    "source": "FRC 2910, 2025",
                     "text": "The motors' 12 tooth pinions turn a 60 tooth gear, through a 36 tooth one. Then 16 teeth turn 60, and the chain goes from 9 teeth to 58, the biggest step, right at the arm. The arm moves 90 degrees in 0.32 seconds at 14 A a motor. They aim for under 20 A, and 0.25 to 0.5 seconds for each joint's move.",
                     "model": {
                         "robot": "2910-2025",
@@ -579,7 +585,8 @@
                     "text": "A gas spring is a sealed cylinder that always pushes out, like the ones that hold up a car's trunk. How much of the arm's weight that cancels changes as the arm turns, so draw both ends of the swing before choosing where the spring goes.",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2022: gas springs on the climber",
+                            "title": "Gas springs on the climber",
+                            "source": "FRC 1678, 2022",
                             "text": "A gas spring on each of the climber's arms pushes the arm around its pivot.",
                             "model": {
                                 "robot": "citrus-2022",
@@ -601,7 +608,8 @@
                     "text": "Weight at the end counts the most, for holding the arm up and for how fast it moves. Put motors near the pivot and run chain or belt out to what they turn, and lighten what has to be at the end.",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: the wrist's motor, 19 in back",
+                            "title": "The wrist's motor, 19 in back",
+                            "source": "FRC 1678, 2023",
                             "text": "The wrist's motor is at the bottom end of the arm's innermost tubes, with a chain out to the wrist.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -656,7 +664,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2023 and 2025: a shaft that swings",
+                    "title": "A shaft that swings",
+                    "source": "FRC 2910, 2023 and 2025",
                     "text": "The shaft with the chain's small sprocket is on plates that swing around the shaft before it. That tightens the chain and leaves the gears' spacing alone.",
                     "model": {
                         "robot": "2910-2025",
@@ -727,7 +736,8 @@
                     "goodFor": "Knowing where the arm is as soon as the robot is on",
                     "examples": [
                         {
-                            "title": "FRC 1778, 2025: an encoder geared down",
+                            "title": "A geared encoder",
+                            "source": "FRC 1778, 2025",
                             "text": "The encoder is geared 2.22:1, so one turn covers 800 degrees of the arm. The arm moves 580, so no two places read the same. They read the encoder only at the start of a match.",
                             "model": {
                                 "robot": "chill-out-2025",

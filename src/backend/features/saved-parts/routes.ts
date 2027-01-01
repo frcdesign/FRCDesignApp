@@ -2,7 +2,6 @@ import { and, asc, count, eq, gte, max, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { handledError } from "../../lib/api-error";
 import { HttpStatus } from "http-status-ts";
-import { cacheMiddleware } from "../../lib/cache";
 import { getApp } from "../../lib/context";
 import {
     getLibraryParam,
@@ -31,6 +30,8 @@ import {
     type SavedPart,
     type SavedPartsData
 } from "./contract";
+import { ScopeKind } from "../cache-versions/contract";
+import { partsCache } from "../cache-versions/reader";
 import type { LibraryId } from "../library/library-id";
 import { z } from "zod";
 import { validate } from "../../lib/validate";
@@ -171,11 +172,11 @@ async function makeRoom(
     return (last?.highestOrder ?? -1) + 1;
 }
 
-/** GET /api/saved-parts/library/:libraryId */
+/** GET /api/saved-parts/library/:libraryId?v= */
 savedPartRoutes.get(
     "/saved-parts" + libraryRoute(),
     requireSignInMiddleware,
-    cacheMiddleware(),
+    partsCache(ScopeKind.SAVED),
     async (c) => {
         const userId = await c.var.getUserId();
         const libraryId = getLibraryParam(c);

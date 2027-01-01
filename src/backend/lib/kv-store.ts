@@ -13,6 +13,8 @@ export interface KvStore<T> {
 interface KvStoreOptions {
     /** Omitted, entries last until deleted. */
     ttlSeconds?: number;
+    /** A read KV fails throws, for a store where a miss means more than asking again. */
+    throwsOnFailedRead?: boolean;
 }
 
 export function kvStore<T>(
@@ -24,8 +26,14 @@ export function kvStore<T>(
         async get(kv, id) {
             try {
                 return (await kv.get<T>(key(id), "json")) ?? undefined;
-            } catch {
-                // Written in another shape; a miss is what to make of it.
+            } catch (error) {
+                // A SyntaxError was written in another shape; a miss is what to make of it.
+                if (
+                    options.throwsOnFailedRead &&
+                    !(error instanceof SyntaxError)
+                ) {
+                    throw error;
+                }
                 return undefined;
             }
         },

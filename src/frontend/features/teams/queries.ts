@@ -18,6 +18,11 @@ import {
     toVendorPreferences,
     type VendorPreferences
 } from "@backend/features/teams/contract";
+import {
+    readerVersion,
+    ScopeKind,
+    teamVersion
+} from "@backend/features/cache-versions/contract";
 import type { RecentsData } from "@backend/features/recents/contract";
 import type { InsertableOut } from "@backend/features/library/contract";
 import type {
@@ -32,6 +37,11 @@ import { useOnshapeLaunch } from "../../lib/onshape-params";
 import { recentsQueryKey, libraryQueryKey } from "../../lib/query-keys";
 import { handleAppError, showReportableErrorToast } from "../../lib/errors";
 import { showErrorToast, showSuccessToast } from "../../lib/notifications";
+import {
+    keptLibraryQuery,
+    keptQuery,
+    readKeptAgain
+} from "../../lib/reader-versions";
 import { useIsIdentified } from "../auth/access-level";
 import { m } from "../../paraglide/messages";
 
@@ -76,6 +86,8 @@ export function useTeamContextQuery() {
             apiGet<TeamContextOut>("/teams/context", {
                 query: documentId ? { documentId } : {}
             }),
+        // Not kept, as it's also read from what Onshape said of the document, but it changes with these
+        meta: { versionOf: readerVersion },
         enabled: isIdentified
     });
 }
@@ -102,7 +114,7 @@ export function useCanEditTeamFavorites(): boolean {
 
 function useInvalidateTeams() {
     const queryClient = useQueryClient();
-    return () => queryClient.invalidateQueries({ queryKey: [TEAMS_KEY] });
+    return () => readKeptAgain(queryClient, [TEAMS_KEY]);
 }
 
 export function useChooseTeamMutation() {
@@ -207,11 +219,25 @@ export function teamMembersQueryKey(teamId: string) {
     return [TEAMS_KEY, teamId, "members"];
 }
 
+function withoutEndedInvite(data: TeamMembersOut): TeamMembersOut {
+    return data.invite && data.invite.expiresAt <= Date.now()
+        ? { ...data, invite: undefined }
+        : data;
+}
+
 /** Those invited, for the team's admins. */
 export function useTeamMembersQuery(teamId: string) {
     return useQuery({
         queryKey: teamMembersQueryKey(teamId),
-        queryFn: () => apiGet<TeamMembersOut>(toTeamPath(teamId) + "/members")
+        ...keptQuery(
+            (cacheId) =>
+                apiGet<TeamMembersOut>(toTeamPath(teamId) + "/members", {
+                    cacheId
+                }),
+            (versions) => teamVersion(versions, ScopeKind.TEAM, teamId)
+        ),
+        // A link can end after the answer that has it was kept
+        select: withoutEndedInvite
     });
 }
 
@@ -256,7 +282,7 @@ export function useLeaveTeamMutation(teamId: string) {
         mutationFn: () => apiDelete(toTeamPath(teamId) + "/membership"),
         onError: (error) => handleAppError(error, m.teamLeaveFailed()),
         // Its robots go from Aster too
-        onSettled: () => queryClient.invalidateQueries()
+        onSettled: () => readKeptAgain(queryClient)
     });
 }
 
@@ -278,7 +304,7 @@ export function useJoinTeamMutation(token: string) {
     return useMutation({
         mutationFn: () => apiPut(`/invites/${encodeURIComponent(token)}`),
         onError: (error) => handleAppError(error, m.teamJoinMutationFailed()),
-        onSettled: () => queryClient.invalidateQueries()
+        onSettled: () => readKeptAgain(queryClient)
     });
 }
 
@@ -294,10 +320,12 @@ export function useTeamFavoritesQuery() {
     const teamId = useCurrentTeam()?.id;
     return useQuery({
         queryKey: teamFavoritesQueryKey(libraryId, teamId ?? ""),
-        queryFn: () =>
-            apiGet<TeamFavoritesData>(
-                `${toTeamPath(teamId!)}/favorites${toLibraryPath(libraryId)}`
-            ),
+        ...keptLibraryQuery<TeamFavoritesData>(
+            libraryId,
+            `${toTeamPath(teamId ?? "")}/favorites${toLibraryPath(libraryId)}`,
+            (versions) =>
+                teamVersion(versions, ScopeKind.TEAM_SAVED, teamId ?? "")
+        ),
         enabled: teamId !== undefined
     });
 }
@@ -322,7 +350,7 @@ export function useTeamFavoritesMutations() {
             })
         );
     };
-    const settle = () => queryClient.invalidateQueries({ queryKey });
+    const settle = () => readKeptAgain(queryClient, queryKey);
     const onError = (error: Error) =>
         showReportableErrorToast(m.teamFavoritesFailed(), error);
 
@@ -375,10 +403,12 @@ export function useTeamRecentsQuery(enabled: boolean) {
     const teamId = useCurrentTeam()?.id;
     return useQuery({
         queryKey: teamRecentsQueryKey(libraryId, teamId ?? ""),
-        queryFn: () =>
-            apiGet<RecentsData>(
-                `${toTeamPath(teamId!)}/recents${toLibraryPath(libraryId)}`
-            ),
+        ...keptLibraryQuery<RecentsData>(
+            libraryId,
+            `${toTeamPath(teamId ?? "")}/recents${toLibraryPath(libraryId)}`,
+            (versions) =>
+                teamVersion(versions, ScopeKind.TEAM_RECENTS, teamId ?? "")
+        ),
         enabled: enabled && teamId !== undefined
     });
 }

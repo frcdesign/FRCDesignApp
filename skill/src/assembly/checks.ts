@@ -235,7 +235,7 @@ export function check(whole: Assembly): Report {
     checkGroundClearance(assembly, worlds, findings);
     checkBatteryAccess(assembly, worlds, findings);
     if (assembly.stage !== "block") {
-        checkHardStops(assembly, worlds, findings);
+        checkHardStops(assembly, worlds, stageSlides, findings);
     }
     checkMechanisms(assembly, findings);
     checkShop(assembly, findings);
@@ -806,6 +806,20 @@ function checkFasteners(
                     .map((each) => each.radius * 2)
             );
             const room = across - widest;
+            const isSleeved = reached.some(
+                (each) =>
+                    each.world !== world &&
+                    each.hole.radius * 2 <= widest * LOOSE_HOLE &&
+                    each.from < from + 0.1 &&
+                    each.to > to - 0.1 &&
+                    holds(
+                        each.world.placed,
+                        add(
+                            add(origin, scale(axis, (from + to) / 2)),
+                            scale(frame(origin, axis).x, hole.radius * 0.9)
+                        )
+                    )
+            );
             // The chamfer or counterbore at a threaded hole's end isn't threaded
             const isMouth = world.holes.some((other) => {
                 const beside = besideAxis(other, origin, axis);
@@ -911,6 +925,7 @@ function checkFasteners(
                 );
             } else if (
                 across > widest * LOOSE_HOLE &&
+                !isSleeved &&
                 !isOnBearings(part) &&
                 part.model.fastener === undefined &&
                 part.model.part === undefined

@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Putting the robot together and fixing it",
     "intro": "Everything on a robot gets put together once, and much of it is taken apart again, sometimes with a match in ten minutes. Both are decided while you're still in CAD.",
     "picture": {
@@ -18,7 +18,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: a chain that's closed last",
+                    "title": "A chain that's closed last",
+                    "source": "FRC 2910, 2025",
                     "text": "Each chain that extends the arm is in two pieces, with a tensioner on top. The arm goes together with one piece already on, and the loop is closed from outside. In 2023, the last joint was a plate inside the arm, and they say this one was a lot easier.",
                     "model": {
                         "robot": "2910-2025",
@@ -188,7 +189,8 @@
                     ]
                 },
                 {
-                    "title": "FRC 2910, 2025: four screws in place of nine",
+                    "title": "Four screws in place of nine",
+                    "source": "FRC 2910, 2025",
                     "text": "Four 1/4-20 screws go through the arm's big sprocket and both of the arm's plates. In 2023, nine 10-32 screws held the sprocket to one plate, and one of them sheared.",
                     "model": {
                         "robot": "2910-2025",
@@ -232,7 +234,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2023: symmetric tube plugs",
+                    "title": "Symmetric tube plugs",
+                    "source": "FRC 1678, 2023",
                     "text": "A plug fills the end of each rail, so that screws don't crush the tube. The holes are in the same places from every side, so the plug can go in any way around.",
                     "model": {
                         "robot": "citrus-2023",
@@ -249,7 +252,8 @@
                     "from": [-1, -1, 0.8]
                 },
                 {
-                    "title": "FRC 2910, 2025: left and right camera mounts",
+                    "title": "Left and right camera mounts",
+                    "source": "FRC 2910, 2025",
                     "text": "Each side's mounts are the mirror image of the other's. Side by side on a bench they look nearly the same, and an L or an R on each tells them apart.",
                     "model": {
                         "robot": "2910-2025",
@@ -289,7 +293,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: an arm that comes off with one bolt",
+                    "title": "An arm that comes off with one bolt",
+                    "source": "FRC 2910, 2025",
                     "text": "The arm turns on a fixed axle, with a plug in each end and one bolt through it. They kept a complete spare, and could swap arms in under 10 minutes.",
                     "model": {
                         "robot": "2910-2025",
@@ -344,7 +349,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1778, 2025: inserts for wires",
+                    "title": "Inserts for wires",
+                    "source": "FRC 1778, 2025",
                     "text": "In their CAD, each hole for wires on the elevator's base is lined with an insert.",
                     "model": {
                         "robot": "chill-out-2025",

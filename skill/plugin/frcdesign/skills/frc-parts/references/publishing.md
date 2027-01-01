@@ -71,7 +71,8 @@ Make one when:
 - a comment's `type` is `proposal`, or someone asks for one;
 - the robot is protected, as `isProtected` in `robots` says: its team merges every change itself, and a publish or a `restore` to it
   is refused. Small changes asked for together can share one, whose `--note` lists them;
-- the work is major, whoever thought of it: a redesign, a new or different mechanism, or another layout. An `idea` that's too
+- the work is major, whoever thought of it, and no comment of type `update` asks for it: a redesign, a new or different mechanism,
+  or another layout. An `idea` that's too
   big to weigh up in words is one too.
 
 Then wait for a person to approve it, and don't make the change on the robot meanwhile. Skip the workspace only for a robot at an

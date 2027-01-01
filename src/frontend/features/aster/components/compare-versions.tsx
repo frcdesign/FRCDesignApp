@@ -38,7 +38,6 @@ import { massOf } from "../../../../../skill/src/assembly/scene-mass.ts";
 import type { AssemblyScene } from "../../../../../skill/src/assembly/scene.ts";
 import { PageError, PageLoading } from "../../../components/app-notice";
 import { Callout } from "../../../components/callout";
-import { showErrorToast } from "../../../lib/notifications";
 import { Status } from "../../../lib/status";
 import {
     FILLED_SHADE,
@@ -52,6 +51,7 @@ import {
     AssemblyCanvas,
     type CanvasHandle
 } from "../../assemblies/components/assembly-canvas";
+import { CommentFailed } from "../../assemblies/components/comment-failed";
 import { Thread } from "../../assemblies/components/comments-list";
 import { PosePicker } from "../../assemblies/components/pose-picker";
 import { ViewerLayout } from "../../assemblies/components/viewer-layout";
@@ -222,6 +222,7 @@ function AnsweredComments(props: AnsweredCommentsProps): ReactNode {
     const store = useHostedComments(design, sceneQuery.data);
     const restoreMutation = useRestoreVersionMutation(design.id);
     const sendMutation = useSendCommentMutation(design.id);
+    const [hasFailed, setHasFailed] = useState(false);
     const isPending = restoreMutation.isPending || sendMutation.isPending;
     const comments =
         store?.comments.filter(({ id }) => version.comments?.includes(id)) ??
@@ -243,7 +244,8 @@ function AnsweredComments(props: AnsweredCommentsProps): ReactNode {
             }
         } catch (error) {
             console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
+            setHasFailed(true);
+            return;
         }
         onUndone();
     };
@@ -265,6 +267,7 @@ function AnsweredComments(props: AnsweredCommentsProps): ReactNode {
                         />
                     </Card>
                 ))}
+            {hasFailed && <CommentFailed />}
             {isAnswer && isNewest && design.manage && (
                 <Button
                     variant="default"

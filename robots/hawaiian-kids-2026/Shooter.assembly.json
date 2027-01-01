@@ -1512,16 +1512,18 @@
       ]
     },
     "Wire Hose Screw": {
-      "shape": "box",
-      "size": [
-        0.3111,
-        0.3111,
-        1.337
-      ],
+      "part": "fasteners/screw",
+      "choices": {
+        "vendor": "MCMASTER",
+        "size": "NO_8_32",
+        "head": "BUTTON",
+        "finish": "BLACK",
+        "length": "IN_1_25"
+      },
       "at": [
         4.75,
         -0.000642,
-        0.0375
+        1.2875
       ]
     },
     "Wire Tray Screw": {

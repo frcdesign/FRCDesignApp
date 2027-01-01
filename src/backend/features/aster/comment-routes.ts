@@ -18,7 +18,7 @@ import { validate } from "../../lib/validate";
 import { trackAster } from "../analytics/tracking";
 import { EventType } from "../analytics/usage";
 import { getClientRelay } from "../push/client-relay";
-import { MAX_NEXT_CHECK_MINUTES } from "../push/contract";
+import { type AgentPresence, MAX_NEXT_CHECK_MINUTES } from "../push/contract";
 import { noteCommentsChecked, pushDesignChanged } from "../push/notify";
 import { getRequiredParam } from "../teams/guards";
 import {
@@ -48,6 +48,7 @@ import {
 } from "./guards";
 import { waitForAsked } from "./listening";
 import { isProtected } from "./proposals";
+import { readerCache } from "./reader-cache";
 import { noteRenames } from "./versions";
 
 /** All but its words and picture. */
@@ -159,13 +160,6 @@ export function commentRoutes(
     const list = async (c: AppContext, design: Commented) =>
         c.json({
             comments: await listComments(getDb(c.env.DB), design, by),
-            agents:
-                by === "team"
-                    ? await getClientRelay(c.env).presenceOf(
-                          design.id,
-                          design.proposalFor ?? undefined
-                      )
-                    : undefined,
             isProtected:
                 (by === "ai" && (await isProtected(getDb(c.env.DB), design))) ||
                 undefined
@@ -173,6 +167,7 @@ export function commentRoutes(
 
     routes.get(
         `${base}/comments`,
+        readerCache,
         guard,
         validate("query", checkQuery),
         async (c) => {
@@ -215,6 +210,19 @@ export function commentRoutes(
             return list(c, design);
         }
     );
+
+    if (by === "team") {
+        // Apart from the comments, which are kept: it changes with the time alone
+        routes.get(`${base}/comments/agents`, guard, async (c) => {
+            const { id, proposalFor } = await requireCommentedDesign(c);
+            return c.json(
+                (await getClientRelay(c.env).presenceOf(
+                    id,
+                    proposalFor ?? undefined
+                )) satisfies AgentPresence
+            );
+        });
+    }
 
     if (by === "ai") {
         routes.post(

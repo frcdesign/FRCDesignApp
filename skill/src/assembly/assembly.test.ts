@@ -323,6 +323,15 @@ it("has what each article points to, and an article for each check that names on
         expect(new Set(ids).size).toBe(ids.length);
         const examples = sections.flatMap(examplesOf);
         expect(articleSchema.safeParse(article).error).toBeUndefined();
+        for (const { title } of examples) {
+            expect(title, "its team and year go in source").not.toMatch(
+                /^FRC /
+            );
+        }
+        for (const section of sections) {
+            const titles = examplesOf(section).map(({ title }) => title);
+            expect(new Set(titles).size, section.title).toBe(titles.length);
+        }
         const shown = examples.flatMap((example) => {
             const drawn = example.model;
             if (!drawn) return [];
@@ -585,6 +594,31 @@ describe("checking a joint", () => {
         ]
     ])("finds %s", (_, changes, expected) => {
         expect(found({ ...JOINT, ...changes })).toContain(expected);
+    });
+
+    it("lets a screw through a big hole where a sleeve fills it", () => {
+        const parts = {
+            ...JOINT,
+            Top: plate({ on: "Bottom.m#1", by: "m#1.back" }, 0.323)
+        };
+        const sleeve = (across: number, hole: number) => ({
+            shape: "shaft",
+            profile: "round",
+            across,
+            bore: 0.196,
+            length: 0.25,
+            material: "steel",
+            at: [...HOLES[hole], 0.25]
+        });
+        const sleeved = (across: number) =>
+            found({
+                ...parts,
+                "First Sleeve": sleeve(across, 0),
+                "Second Sleeve": sleeve(across, 1)
+            });
+        const loose = "hole-size Screws Top";
+        expect(sleeved(0.3125)).not.toContain(loose);
+        expect(sleeved(0.25)).toContain(loose);
     });
 
     it("takes a tapped hole for a nut, if it's the screw's thread and deep enough", () => {
@@ -7491,6 +7525,52 @@ describe("a robot's layout", () => {
         expect(arm({ ...low, ...high })).toEqual([]);
     });
 
+    it("says when a mechanism's stage has no stop, or a stop has nothing to meet", () => {
+        const stops = (more: object) =>
+            of(
+                "hard-stop",
+                {
+                    Base: box([1, 1, 30], [0, 0, 0]),
+                    Foot: box([4, 1, 1], [1.5, 0, -1]),
+                    Stage: box([1, 1, 30], [1.25, 0, 0], {
+                        moves: { type: "slide", range: [0, 20] }
+                    }),
+                    ...more
+                },
+                { kind: "mechanism" }
+            );
+        // What stops it can be on another mechanism
+        const Arm = box([4, 1, 1], [20, 0, 0], {
+            moves: { type: "slide", range: [0, 20] }
+        });
+        expect(stops({ Arm })).toMatchObject([
+            { message: "Nothing solid stops Stage at 20 in." }
+        ]);
+        const plate = (z: number) => ({
+            "Hard Stop Plate": box([3, 1, 0.5], [1.5, 0, z])
+        });
+        expect(stops(plate(50.2))).toEqual([]);
+        expect(stops(plate(53))).toMatchObject([
+            { message: "Nothing solid stops Stage at 20 in." },
+            {
+                parts: ["Hard Stop Plate"],
+                message: "Hard Stop Plate never stops anything."
+            }
+        ]);
+        // A carriage tied to the stage stops both where it meets the stage's top
+        const tied = (ratio: number) => ({
+            moves: { type: "slide", follows: { part: "Stage", ratio } }
+        });
+        const carriage = (ratio: number) => ({
+            "Top Rail": box([1, 1, 1], [2.5, 0, 30], tied(1)),
+            Carriage: box([1, 1, 8], [2.5, 0, 1.9], tied(ratio))
+        });
+        expect(stops(carriage(2))).toEqual([]);
+        expect(stops(carriage(1.5))).toMatchObject([
+            { message: "Nothing solid stops Stage at 20 in." }
+        ]);
+    });
+
     it("says when the battery can't come out", () => {
         const battery = {
             ...wheels,
@@ -8934,6 +9014,23 @@ describe("comments", () => {
         expect(answered.howToAnswer).toBeUndefined();
     });
 
+    it("leave a large update to the team to resolve, and not a small fix", async () => {
+        const text = "Make it a four-bar";
+        for (const type of ["update", "change"]) {
+            await post("comments", { text, parts: [], type });
+        }
+        const idOf = async (type: string) =>
+            (await comments()).find((each) => each.type === type)!.id;
+        const resolve = async (type: string) =>
+            run("reply", robot, await idOf(type), "Done", "--resolve");
+        await expect(resolve("update")).rejects.toThrow("Only the team");
+        await resolve("change");
+        expect(await run("comments", robot)).toMatchObject({
+            needReply: 1,
+            howToAnswer: { update: expect.any(String) }
+        });
+    });
+
     it("show which one an agent is on, until it answers", async () => {
         const grip = "comments?file=grip.assembly.json";
         await post(grip, { text: "Wider", parts: ["Base"] });
@@ -10341,6 +10438,18 @@ describe("a STEP file of a whole assembly", () => {
         expect(
             swaps(loader, library, mounted, { isApplied: true }).left
         ).toEqual(["Bolt"]);
+    });
+
+    it("draws a rod end's ball no wider than the rod end", () => {
+        const name = "2440K55_High-Strength Fully Threaded Rod End Bolt.step";
+        writeFileSync(
+            join(folder, "Rod End.step"),
+            readFileSync(join(ROOT, "robots/2910-2025/step", name))
+        );
+        const [rod] = load({ Rod: { step: "Rod End.step" } }).parts;
+        const [low, high] = rod.model.geometry.bounds;
+        expect(high[0] - low[0]).toBeCloseTo(0.5 * 25.4, 1);
+        expect(high[1] - low[1]).toBeCloseTo((5 / 16) * 25.4, 1);
     });
 
     it("puts a roughly drawn motor where its bolt holes are", () => {

@@ -5,7 +5,6 @@ import type {
     PlacedComment
 } from "../../../../skill/src/assembly/comment.ts";
 import type { Rename } from "../../../../skill/src/assembly/relink.ts";
-import type { AgentPresence } from "../push/contract";
 import type { FirstTeam } from "../teams/contract";
 import type { DesignRecord } from "./records-contract";
 
@@ -397,12 +396,15 @@ export interface NewDesignComment extends NewComment {
     picture?: string;
 }
 
+export interface HostedComment extends PlacedComment {
+    /** Until when an AI that's on it counts as working, in Unix ms, for people. Agents get `isWorking` instead. */
+    workingUntil?: number;
+}
+
 /** Every comment on a robot, the oldest first; parts are named as in each one's own file. */
 export interface DesignCommentsOut {
-    comments: PlacedComment[];
-    /** What agents are doing about them. Only people are told. */
-    agents?: AgentPresence;
-    /** Whether the robot changes only when a person merges a proposal. Only agents are told. */
+    comments: HostedComment[];
+    /** Whether the robot changes only when a person merges a workspace. Only agents are told. */
     isProtected?: true;
 }
 

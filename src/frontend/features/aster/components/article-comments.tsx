@@ -6,7 +6,6 @@ import {
     Group,
     Paper,
     Portal,
-    Select,
     Stack,
     Text
 } from "@mantine/core";
@@ -24,22 +23,18 @@ import {
     INTRO_ID
 } from "../../../../../skill/src/assembly/articles.ts";
 import {
-    COMMENT_TYPES,
     type CommentType,
     type PlacedComment
 } from "../../../../../skill/src/assembly/comment.ts";
 import { MAX_QUOTE_LENGTH } from "../../../../../skill/src/assembly/comment-schema.ts";
 import { useHasRoom, useIsTouchscreen } from "../../../lib/layout";
-import { showErrorToast } from "../../../lib/notifications";
 import { FontWeight, StatusColor } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import {
-    commentPrompt,
-    responseHelp,
-    responseName
-} from "../../assemblies/comment-type-name";
+import { commentPrompt } from "../../assemblies/comment-type-name";
 import { useCommentDraft } from "../../assemblies/use-comment-draft";
+import { CommentFailed } from "../../assemblies/components/comment-failed";
 import { CommentInput } from "../../assemblies/components/comment-input";
+import { CommentTypeSelect } from "../../assemblies/components/comment-type-select";
 import { CommentsList } from "../../assemblies/components/comments-list";
 import {
     QUOTABLE,
@@ -87,12 +82,17 @@ export function ArticleCommenting(props: ArticleCommentingProps): ReactNode {
 function ArticleComments(props: ArticleCommentsProps): ReactNode {
     const { article, commenting } = props;
     const { store, draft, setDraft, onSent, setIsOpen } = commenting;
+    const { hasDeleteFailed } = commenting;
     const hasRoom = useHasRoom(1300);
     const isTouchscreen = useIsTouchscreen();
     const [active, setActive] = useState<string>();
+    // The wiki's front page is all introduction
+    const introTitle = article.sections.length
+        ? m.asterArticleIntro()
+        : article.title;
     const titleOf = (section: string) =>
         section === INTRO_ID
-            ? m.asterArticleIntro()
+            ? introTitle
             : article.sections.find(({ id }) => id === section)?.title;
     const show = (comment: PlacedComment | undefined) => {
         setActive(comment?.id);
@@ -127,6 +127,7 @@ function ArticleComments(props: ArticleCommentsProps): ReactNode {
                 onShow={show}
                 onShowParts={() => undefined}
                 aboutOf={(comment) => titleOf(sectionOf(comment))}
+                hasFailed={hasDeleteFailed}
             />
         </Stack>
     );
@@ -173,9 +174,11 @@ function NewComment(props: NewCommentProps): ReactNode {
     const [text, setText] = useCommentDraft(about, "");
     const [type, setType] = useState<CommentType>("auto");
     const [isSaving, setIsSaving] = useState(false);
+    const [hasFailed, setHasFailed] = useState(false);
     const save = async () => {
         if (!text.trim() || isSaving) return;
         setIsSaving(true);
+        setHasFailed(false);
         try {
             await store.add(section, {
                 text: text.trim(),
@@ -187,7 +190,7 @@ function NewComment(props: NewCommentProps): ReactNode {
             onSent();
         } catch (error) {
             console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
+            setHasFailed(true);
             setIsSaving(false);
         }
     };
@@ -214,15 +217,11 @@ function NewComment(props: NewCommentProps): ReactNode {
                 onSubmit={() => void save()}
                 onQuit={onClose}
             />
-            <Select
-                label={m.assemblyViewerResponse()}
-                description={responseHelp(type)}
+            {hasFailed && <CommentFailed />}
+            <CommentTypeSelect
                 value={type}
-                onChange={(value) => value !== null && setType(value)}
-                data={COMMENT_TYPES.filter((each) => each !== "proposal").map(
-                    (value) => ({ value, label: responseName(value) })
-                )}
-                allowDeselect={false}
+                onChange={setType}
+                canPropose={false}
             />
             <Group justify="flex-end">
                 <Button

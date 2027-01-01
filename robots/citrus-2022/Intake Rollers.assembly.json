@@ -33,7 +33,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -58,7 +58,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -83,7 +83,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -108,7 +108,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -133,7 +133,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -158,7 +158,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -183,7 +183,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -208,7 +208,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -233,7 +233,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -258,7 +258,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -283,7 +283,7 @@
       "choices": {
         "vendor": "AM",
         "wheelType": "FLEX",
-        "bore": "HEX_3_8",
+        "bore": "HEX_1_2",
         "size": "D3_W1",
         "durometer": "A60"
       },
@@ -1081,7 +1081,8 @@
         "flangeHeight": "0.1228 in",
         "flangeWidth": "0.123 in",
         "flangeAngle": "0 deg",
-        "boreType": "HEX_1_2_IN",
+        "boreType": "ROUND",
+        "boreDiameter": "1.065 in",
         "color": "4d4d4d"
       },
       "at": [
@@ -1110,7 +1111,8 @@
         "flangeHeight": "0.1228 in",
         "flangeWidth": "0.123 in",
         "flangeAngle": "0 deg",
-        "boreType": "HEX_1_2_IN",
+        "boreType": "ROUND",
+        "boreDiameter": "1.065 in",
         "color": "4d4d4d"
       },
       "at": [
@@ -1719,7 +1721,8 @@
         "flangeHeight": "0.1228 in",
         "flangeWidth": "0.123 in",
         "flangeAngle": "0 deg",
-        "boreType": "HEX_1_2_IN",
+        "boreType": "ROUND",
+        "boreDiameter": "1.065 in",
         "color": "4d4d4d"
       },
       "at": [
@@ -1748,7 +1751,8 @@
         "flangeHeight": "0.1228 in",
         "flangeWidth": "0.123 in",
         "flangeAngle": "0 deg",
-        "boreType": "HEX_1_2_IN",
+        "boreType": "ROUND",
+        "boreDiameter": "1.065 in",
         "color": "4d4d4d"
       },
       "at": [

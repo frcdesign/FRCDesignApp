@@ -58,32 +58,69 @@ class SessionlessApi extends OAuthApi {
     }
 }
 
-/** New tokens for a session, saved to it: from Onshape, or for a Preview's, from staging. */
+/** New tokens for a session: from Onshape, or for a Preview's, from staging. */
+async function requestTokens(session: Session): Promise<AuthTokens> {
+    if (session.stagingHandle) {
+        return {
+            ...(await tokenFromStaging(session.stagingHandle)),
+            refreshToken: ""
+        };
+    }
+    return makeAuthTokens(
+        await getOauthClient().refreshAccessToken(
+            TOKEN_ENDPOINT,
+            session.refreshToken,
+            []
+        )
+    );
+}
+
+/** The tokens a request side by side saved since `session` was read, if any. */
+async function findNewerTokens(
+    kv: KVNamespace,
+    sessionId: string,
+    session: Session
+): Promise<AuthTokens | undefined> {
+    const saved = await getSession(kv, sessionId);
+    return saved.accessToken !== session.accessToken &&
+        saved.expiresAt > Date.now()
+        ? saved
+        : undefined;
+}
+
+/** New tokens for a session, saved to it. */
 async function refreshSession(
     kv: KVNamespace,
     sessionId: string,
     session: Session
 ): Promise<AuthTokens> {
-    const newTokens = session.stagingHandle
-        ? {
-              ...(await tokenFromStaging(session.stagingHandle)),
-              refreshToken: ""
-          }
-        : makeAuthTokens(
-              await getOauthClient().refreshAccessToken(
-                  TOKEN_ENDPOINT,
-                  session.refreshToken,
-                  []
-              )
-          );
-    // Awaited: a cancelled write leaves the old token, so every request refreshes.
+    let newTokens: AuthTokens;
     try {
-        await saveSession(kv, sessionId, { ...session, ...newTokens });
+        newTokens = await requestTokens(session);
     } catch (error) {
-        // KV takes one write a second to a key, and requests side by side each refresh
-        console.warn("Failed to save refreshed tokens", describeError(error));
+        console.warn("Failed to refresh a session", describeError(error));
+        const newerTokens = await findNewerTokens(kv, sessionId, session);
+        if (!newerTokens) throw error;
+        return newerTokens;
     }
+    // Awaited: a cancelled write leaves the old token, so every request refreshes.
+    await updateSession(kv, sessionId, newTokens);
     return newTokens;
+}
+
+/** Read again just before, so that requests side by side don't undo each other's. */
+async function updateSession(
+    kv: KVNamespace,
+    sessionId: string,
+    changes: Partial<Session>
+): Promise<void> {
+    try {
+        const session = await getSession(kv, sessionId);
+        await saveSession(kv, sessionId, { ...session, ...changes });
+    } catch (error) {
+        // KV takes one write a second to a key, and requests side by side each save
+        console.warn("Failed to save a session", describeError(error));
+    }
 }
 
 export async function getOnshapeApiFromSessionId(
@@ -144,7 +181,7 @@ async function getUserIdFromSessionId(
     const userId = await getUserId(
         await getOnshapeApiFromSessionId(kv, sessionId)
     );
-    await saveSession(kv, sessionId, { ...session, userId });
+    await updateSession(kv, sessionId, { userId });
     return userId;
 }
 
@@ -157,10 +194,7 @@ async function getCachedUserName(c: AppContext): Promise<string | undefined> {
         const { id, name = "" } = await getSessionInfo(
             await c.var.getOnshapeApi()
         );
-        // Read again, since the call can have refreshed its tokens
-        const session = await getSession(c.env.KV, sessionId);
-        await saveSession(c.env.KV, sessionId, {
-            ...session,
+        await updateSession(c.env.KV, sessionId, {
             userId: id,
             userName: name
         });

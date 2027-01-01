@@ -31,6 +31,7 @@ const heldOnes = z.union([held, some(held)]).optional();
 const example = z
     .strictObject({
         title: line,
+        source: line.optional(),
         text: words,
         verdict: z.enum(VERDICTS).optional(),
         model: model.optional(),

@@ -442,7 +442,7 @@
       "belt": "5mm HTD",
       "beltWidth": 0.7087,
       "teeth": 20,
-      "flanges": "medium",
+      "flanges": "small",
       "bore": {
         "profile": "round",
         "across": 0.625
@@ -954,7 +954,7 @@
       "belt": "5mm HTD",
       "beltWidth": 0.7087,
       "teeth": 20,
-      "flanges": "medium",
+      "flanges": "small",
       "bore": {
         "profile": "round",
         "across": 0.625

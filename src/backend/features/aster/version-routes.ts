@@ -31,6 +31,7 @@ import {
     requireUnprotected,
     versionBefore
 } from "./proposals";
+import { readerCache } from "./reader-cache";
 import type { DesignRow } from "./store";
 import {
     addVersion,
@@ -77,11 +78,11 @@ export function versionRoutes(
     const named = (c: AppContext, { id }: DesignRow) =>
         getVersion(getDb(c.env.DB), id, Number(getRequiredParam(c, "number")));
 
-    routes.get(`${base}/versions`, guard, async (c) =>
+    routes.get(`${base}/versions`, readerCache, guard, async (c) =>
         list(c, await requireTeamDesign(c))
     );
 
-    routes.get(`${base}/versions/:number`, guard, async (c) =>
+    routes.get(`${base}/versions/:number`, readerCache, guard, async (c) =>
         c.json(toVersionOut(await named(c, await requireTeamDesign(c))))
     );
 

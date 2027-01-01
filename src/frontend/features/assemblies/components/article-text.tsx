@@ -11,13 +11,15 @@ interface ArticleTextProps {
     appUrl?: string;
     /** Draws the words between links, from where they start in the whole text. */
     renderWords?: (start: number, words: string) => ReactNode;
+    /** In another text, such as a title, whose size it takes. */
+    isInline?: boolean;
 }
 
 const LINK_OR_CODE = /\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`/g;
 
 /** An article's own words, with their links. */
 export function ArticleText(props: ArticleTextProps): ReactNode {
-    const { children, appUrl = "", renderOwnLink } = props;
+    const { children, appUrl = "", renderOwnLink, isInline } = props;
     const { renderWords = (_, words) => words } = props;
     const pieces: ReactNode[] = [];
     let from = 0;
@@ -42,7 +44,7 @@ export function ArticleText(props: ArticleTextProps): ReactNode {
     }
     pieces.push(renderWords(from, children.slice(from)));
     return (
-        <Text>
+        <Text inherit={isInline} span={isInline}>
             {pieces.map((piece, i) => (
                 <Fragment key={i}>{piece}</Fragment>
             ))}

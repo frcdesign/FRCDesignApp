@@ -27,6 +27,7 @@ import {
     propose,
     updateFromRobot
 } from "./proposals";
+import { readerCache } from "./reader-cache";
 import type { DesignRow } from "./store";
 
 export const asterWorkspaceRoutes = getApp();
@@ -49,6 +50,7 @@ const track = async (
 
 asterWorkspaceRoutes.get(
     `${designRoute()}/proposals`,
+    readerCache,
     requireViewerMiddleware,
     async (c) => list(c, await requireTeamDesign(c))
 );

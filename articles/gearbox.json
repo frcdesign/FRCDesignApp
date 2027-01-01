@@ -1,5 +1,5 @@
 {
-    "version": 6,
+    "version": 7,
     "title": "Designing a gearbox",
     "intro": "A gearbox trades a motor's speed for strength. The gears are easy to choose. To make a gearbox last, hold the gears the right distance apart, on shafts that don't bend.",
     "picture": {
@@ -26,7 +26,8 @@
                     "costs": "Plates to cut accurately, and shafts, bearings and spacers to make",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: 121:1 in three stages",
+                            "title": "121:1 in three stages",
+                            "source": "FRC 2910, 2025",
                             "text": "Two pairs of gears, then chain. The chain has the biggest reduction of the three.",
                             "model": {
                                 "robot": "2910-2025",
@@ -79,7 +80,8 @@
                     "costs": "Long, with more slop, and a load limit that depends on the ratio",
                     "examples": [
                         {
-                            "title": "FRC 1678, 2023: planetary first, then gears and chain",
+                            "title": "Planetary first, then gears and chain",
+                            "source": "FRC 1678, 2023",
                             "text": "A MAXPlanetary on the motor takes care of the fast part. Gears and a chain after it add 9.6:1.",
                             "model": {
                                 "robot": "citrus-2023",
@@ -153,7 +155,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 1678, 2022: 0.003 in extra",
+                    "title": "Gears spaced 0.003 in extra",
+                    "source": "FRC 1678, 2022",
                     "text": "The climber's gears have 0.003 in more between them than their teeth need, which leaves room for plates that are cut slightly off.",
                     "model": {
                         "robot": "citrus-2022",
@@ -183,7 +186,8 @@
                     ]
                 },
                 {
-                    "title": "FRC 1778 and 2910, 2025: little or none",
+                    "title": "Gears with little or no extra spacing",
+                    "source": "FRC 1778 and 2910, 2025",
                     "text": "1778's arm gears, shown here, have 0.001 in extra, and 2910's have none. Both worked well, as their plates were cut accurately.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -286,7 +290,8 @@
                     "around": ["Bearings", "Back Plate"]
                 },
                 {
-                    "title": "FRC 1778, 2025: smaller bearings, closer gears",
+                    "title": "Smaller bearings, closer gears",
+                    "source": "FRC 1778, 2025",
                     "text": "They turned the ends of hex shafts down round, to fit smaller bearings. The gears sit closer, and the step where the hex ends holds the shaft in place.",
                     "model": {
                         "robot": "chill-out-2025",
@@ -300,7 +305,8 @@
                     "around": ["Back Plate"]
                 },
                 {
-                    "title": "FRC 2910, 2025: one plate for two gearboxes",
+                    "title": "One plate for two gearboxes",
+                    "source": "FRC 2910, 2025",
                     "text": "The arm's two gearboxes have different ratios but the same plates. That's fewer kinds of part to cut, and one spare fits either side.",
                     "model": {
                         "robot": "2910-2025",
@@ -350,7 +356,8 @@
                     "costs": "About three times the weight of aluminum. Pocketed ones win some back",
                     "examples": [
                         {
-                            "title": "FRC 2910, 2025: steel where it counts",
+                            "title": "Steel gears where it counts",
+                            "source": "FRC 2910, 2025",
                             "text": "Three motors meet in this gearbox, so the pinions and both 60 tooth gears are steel. The big ones have pockets to save weight. The gear that only passes one motor's power along is aluminum.",
                             "model": {
                                 "robot": "2910-2025",
@@ -405,7 +412,8 @@
             ],
             "examples": [
                 {
-                    "title": "FRC 2910, 2025: three motors and an idler",
+                    "title": "Three motors and an idler",
+                    "source": "FRC 2910, 2025",
                     "text": "Two Krakens turn the first large gear directly. The third reaches that gear through an idler and the pinion beside it, so all three have the same ratio.",
                     "model": {
                         "robot": "2910-2025",

@@ -26,7 +26,9 @@ async function emptyD1(db: D1Database): Promise<void> {
     // One batch is one transaction, so foreign keys are checked only once every row is gone.
     await db.batch([
         db.prepare("PRAGMA defer_foreign_keys = on"),
-        ...results.map(({ name }) => db.prepare(`DELETE FROM "${name}"`))
+        ...results.map(({ name }) => db.prepare(`DELETE FROM "${name}"`)),
+        // Deleting the rest raised some versions
+        db.prepare("DELETE FROM cache_versions")
     ]);
 }
 

@@ -14,6 +14,7 @@ import {
     commentedIdOf,
     commentPictureUrl,
     useArticleChangesQuery,
+    useAgentPresenceQuery,
     useCommentsQuery,
     useSendCommentMutation,
     useUnread
@@ -38,6 +39,7 @@ export function useArticleComments(
     const commentedId = commentedIdOf(topic);
     const canComment = commentedId !== ARTICLES_ID || isAdmin;
     const commentsQuery = useCommentsQuery(commentedId, canComment);
+    useAgentPresenceQuery(commentedId, canComment);
     const unread = useUnread(commentsQuery);
     const { data: changed } = useArticleChangesQuery(
         topic,

@@ -22,6 +22,7 @@ import { m } from "../../paraglide/messages";
 import { useIsIdentified } from "../auth/access-level";
 import { toJpeg } from "./jpeg";
 import { readPdfText } from "./read-pdf";
+import { keptQuery, readVersionsAgain } from "../../lib/reader-versions";
 
 export const teamSetupsQueryKey = ["team-setups"];
 const SETUPS_PATH = "/team-setups";
@@ -32,7 +33,9 @@ const PDF = "application/pdf";
 export function useTeamSetupsQuery() {
     return useQuery({
         queryKey: teamSetupsQueryKey,
-        queryFn: () => apiGet<TeamSetupsOut>(SETUPS_PATH),
+        ...keptQuery((cacheId) =>
+            apiGet<TeamSetupsOut>(SETUPS_PATH, { cacheId })
+        ),
         enabled: useIsIdentified()
     });
 }
@@ -49,8 +52,7 @@ export function setupOf(
 
 function useReadSetupsAgain() {
     const queryClient = useQueryClient();
-    return () =>
-        queryClient.invalidateQueries({ queryKey: teamSetupsQueryKey });
+    return () => readVersionsAgain(queryClient);
 }
 
 export function useSaveSetupMutation() {

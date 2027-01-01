@@ -9,7 +9,7 @@ import { getDb } from "../../db/client";
 import { libraries } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import { LibraryId } from "../library/library-id";
-import { saveSession } from "./session";
+import { getSession, saveSession } from "./session";
 import * as Users from "../../lib/onshape/endpoints/users";
 import * as Documents from "../../lib/onshape/endpoints/documents";
 import { OnshapePermission } from "../../lib/onshape/endpoints/permissions";
@@ -177,8 +177,7 @@ describe("a session whose token has run out", () => {
         vi.restoreAllMocks();
     });
 
-    const askAccess = async () => {
-        const sessionId = crypto.randomUUID();
+    const askAccess = async (sessionId: string = crypto.randomUUID()) => {
         await saveSession(env.KV, sessionId, {
             accessToken: "token",
             refreshToken: "refresh",
@@ -235,6 +234,64 @@ describe("a session whose token has run out", () => {
         answer(503, {});
         expect((await ask()).ok).toBe(false);
         answer(400, { error: "invalid_grant" });
+        expect(await (await ask()).json()).toMatchObject({ signedIn: false });
+    });
+
+    // Onshape may take a refresh token once, and the other request's tokens are good
+    it("stays signed in when a request beside it refreshed first", async () => {
+        vi.spyOn(console, "warn").mockImplementation(() => undefined);
+        const sessionId = crypto.randomUUID();
+        const ask = await askAccess(sessionId);
+        vi.spyOn(globalThis, "fetch").mockImplementation(async () => {
+            await saveSession(env.KV, sessionId, {
+                accessToken: "theirs",
+                refreshToken: "next",
+                expiresAt: Date.now() + 60_000,
+                userId: "someone"
+            });
+            return Response.json({ error: "invalid_grant" }, { status: 400 });
+        });
+        expect(await (await ask()).json()).toMatchObject({ signedIn: true });
+        expect((await getSession(env.KV, sessionId)).refreshToken).toBe("next");
+    });
+
+    it("keeps the tokens saved while it learned who is calling", async () => {
+        const sessionId = crypto.randomUUID();
+        const old = { accessToken: "token", refreshToken: "refresh" };
+        const next = { accessToken: "new", refreshToken: "next" };
+        const expiresAt = Date.now() + 60_000;
+        await saveSession(env.KV, sessionId, { ...old, expiresAt });
+        vi.spyOn(Users, "getUserId").mockImplementation(async () => {
+            await saveSession(env.KV, sessionId, { ...next, expiresAt });
+            return "someone";
+        });
+        const probe = getApp();
+        probe.use(bindAuth(productionAuth));
+        probe.get("/", async (c) => c.text(await c.var.getUserId()));
+        const headers = {
+            Cookie: `__Host-frc-design-app-session=${sessionId}`
+        };
+        const res = await probe.request("/", { headers }, env);
+        expect(await res.text()).toBe("someone");
+        expect(await getSession(env.KV, sessionId)).toMatchObject({
+            ...next,
+            userId: "someone"
+        });
+    });
+
+    it("isn't signed out by a session that can't be read", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const ask = await askAccess();
+        const down = {
+            get: () => Promise.reject(new Error("KV GET failed: 500"))
+        } as unknown as KVNamespace;
+        expect((await ask(down)).status).toBe(503);
+    });
+
+    it("is signed out by a session saved in another shape", async () => {
+        const sessionId = crypto.randomUUID();
+        const ask = await askAccess(sessionId);
+        await env.KV.put(`session:${sessionId}`, "{");
         expect(await (await ask()).json()).toMatchObject({ signedIn: false });
     });
 

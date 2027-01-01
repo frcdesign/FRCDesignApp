@@ -26,13 +26,13 @@ export function ensureVersions(): Promise<VersionsOut> {
 }
 
 /** Never moves back, and refetches rather than racing a fetch in flight that could land older. */
-function applyPushedVersion(
+async function applyPushedVersion(
     update: (versions: VersionsOut) => VersionsOut
-): void {
+): Promise<void> {
     const queryKey = versionsQueryKey();
     const state = queryClient.getQueryState<VersionsOut>(queryKey);
     if (!state?.data || state.fetchStatus !== "idle") {
-        void queryClient.invalidateQueries({ queryKey });
+        await queryClient.invalidateQueries({ queryKey });
         return;
     }
     const next = update(state.data);
@@ -41,8 +41,12 @@ function applyPushedVersion(
     }
 }
 
-export function setLibraryVersion(libraryId: LibraryId, version: number): void {
-    applyPushedVersion((versions) =>
+/** Resolves once the versions are as new as it. */
+export function setLibraryVersion(
+    libraryId: LibraryId,
+    version: number
+): Promise<void> {
+    return applyPushedVersion((versions) =>
         version > versions.libraries[libraryId]
             ? {
                   ...versions,
@@ -53,7 +57,7 @@ export function setLibraryVersion(libraryId: LibraryId, version: number): void {
 }
 
 export function setFeatureScriptsVersion(version: number): void {
-    applyPushedVersion((versions) =>
+    void applyPushedVersion((versions) =>
         version > versions.featureScripts
             ? { ...versions, featureScripts: version }
             : versions

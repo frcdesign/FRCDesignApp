@@ -21,14 +21,19 @@ wait for you as `needReply`. After a person says they've left some, and before y
    minutes pass, so run it again if it takes longer.
 4. Answer it by its `type`, as below. Name the parts you mean with `--on <part>,<part>`, which shows them to whoever reads it.
 
-| `type`     | They want             | You                                                                                           |
-| ---------- | --------------------- | --------------------------------------------------------------------------------------------- |
-| `auto`     | You to tell           | Answer what's asked. Make a clear, small change. Otherwise suggest, or propose                |
-| `question` | To understand         | **Always answer.** Explain why, and change nothing. They resolve it, once it makes sense      |
-| `idea`     | To weigh something up | Say what it gains and costs, and give ways to go. Change nothing until they choose            |
-| `proposal` | To see an idea        | Model it apart from the design, in a [workspace](publishing.md#workspaces). They decide on it |
-| `change`   | It fixed              | Fix it without asking, and say what else you weighed. A redesign is still a proposal          |
-| `note`     | Nothing               | Leave it. It's the team's own, and never waits for you                                        |
+| `type`     | In the app   | You                                                                                                |
+| ---------- | ------------ | -------------------------------------------------------------------------------------------------- |
+| `auto`     | Auto         | Tell which of these they want, and go no further. Take a change as a small fix                     |
+| `change`   | Small fix    | Make it without asking. **Change only what they named**, and keep the rest as it is                |
+| `update`   | Large update | Rework it on the robot itself, through everything it touches. They resolve it, once they've looked |
+| `question` | Question     | **Always answer.** Explain why, and change nothing. They resolve it, once it makes sense           |
+| `idea`     | Options      | Give ways to go, with what each gains and costs. Change nothing until they choose                  |
+| `proposal` | Experiment   | Model it apart from the design, in a [workspace](publishing.md#workspaces). They decide on it      |
+| `note`     | Note         | Leave it. It's the team's own, and never waits for you                                             |
+
+**A small fix stays small.** Don't swap the mechanism, move other parts around or tidy up what's near it, even where you'd have done
+it another way: say what else you noticed, and leave it to them. If it can't be done that small, change nothing, and give the
+larger change and the closest small fix each as an `--option`.
 
 **Leave a comment open unless you're sure.** Resolve only a `change` or an `auto` that was clear, that you made, and that `check` agrees with:
 `assembly reply <file> <id> "<what you changed, by how much, and why that works>" --resolve`. Otherwise leave the design as it is
@@ -36,7 +41,7 @@ and reply without `--resolve`. For a `change`, do that only when you can't tell 
 
 - **More than one good way**: give each as an `--option`, 2 to 4 of them, with what it gains and costs. Say in the reply which
   you'd pick and why. They pick one in the viewer, and say why.
-- **It's major, and they haven't said clearly what to build**: make a proposal with `--for`, and reply with where to see it.
+- **It's major, and they haven't said clearly what to build**: for an `auto`, make a proposal with `--for`, and reply with where to see it.
 - **One way, but you're not sure**: suggest it. Say what you'd change, what it does to the rest, and what you're unsure of.
 - **You'd advise against it**: say why, and what you'd do instead.
 - **You can't tell what they want**: ask.

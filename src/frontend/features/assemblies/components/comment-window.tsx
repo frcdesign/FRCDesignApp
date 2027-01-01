@@ -4,14 +4,12 @@ import {
     Image,
     Pill,
     SegmentedControl,
-    Select,
     Stack,
     Text
 } from "@mantine/core";
 import { PencilSimpleIcon, PolygonIcon } from "@phosphor-icons/react";
 import { type ReactNode, useMemo, useState } from "react";
 import {
-    COMMENT_TYPES,
     type CommentType,
     type NewComment,
     PROPOSAL_DETAILS,
@@ -20,25 +18,21 @@ import {
 } from "../../../../../skill/src/assembly/comment.ts";
 import { labelOf } from "../../../../../skill/src/assembly/report.ts";
 import { useIsTouchscreen } from "../../../lib/layout";
-import { showErrorToast } from "../../../lib/notifications";
 import {
     FontWeight,
     IconSize,
     StatusColor
 } from "../../../lib/style-constants";
 import { m } from "../../../paraglide/messages";
-import {
-    commentPrompt,
-    proposalDetailName,
-    responseHelp,
-    responseName
-} from "../comment-type-name";
+import { commentPrompt, proposalDetailName } from "../comment-type-name";
 import { useHover } from "../hovering";
 import { tagName } from "../tag-name";
 import { paintOver, partsUnder, type Screenshot, type Shape } from "../drawing";
 import type { MouseControls } from "../mouse-controls";
 import { useCommentDraft } from "../use-comment-draft";
+import { CommentFailed } from "./comment-failed";
 import { CommentInput } from "./comment-input";
+import { CommentTypeSelect } from "./comment-type-select";
 import styles from "./comment-window.module.css";
 import { DrawingEditor } from "./drawing-editor";
 import { ViewerWindow } from "./viewer-window";
@@ -88,6 +82,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     /** What's being drawn on, which only goes with the comment once that's done. */
     const [drawnOn, setDrawnOn] = useState<Screenshot>();
     const [isSaving, setIsSaving] = useState(false);
+    const [hasFailed, setHasFailed] = useState(false);
     const isTouchscreen = useIsTouchscreen();
     const picture = useMemo(
         () => screenshot && toPng(screenshot, shapes),
@@ -97,6 +92,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
     const save = async () => {
         if (!text.trim() || isSaving) return;
         setIsSaving(true);
+        setHasFailed(false);
         try {
             await onSave({
                 text: text.trim(),
@@ -115,7 +111,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
             setType("auto");
         } catch (error) {
             console.error(error);
-            showErrorToast(m.assemblyViewerCommentFailed());
+            setHasFailed(true);
             setIsSaving(false);
         }
     };
@@ -143,18 +139,10 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                 onClose={close}
             >
                 <Stack gap="sm" p="sm" pt={0}>
-                    <Select
-                        label={m.assemblyViewerResponse()}
-                        description={responseHelp(type)}
+                    <CommentTypeSelect
                         value={type}
-                        onChange={(value) => value !== null && setType(value)}
-                        data={COMMENT_TYPES.filter(
-                            (value) => canPropose || value !== "proposal"
-                        ).map((value) => ({
-                            value,
-                            label: responseName(value)
-                        }))}
-                        allowDeselect={false}
+                        onChange={setType}
+                        canPropose={canPropose}
                     />
                     {type === "proposal" && (
                         <SegmentedControl
@@ -216,6 +204,7 @@ export function CommentWindow(props: CommentWindowProps): ReactNode {
                         onSubmit={() => void save()}
                         onQuit={close}
                     />
+                    {hasFailed && <CommentFailed />}
                     {picture && (
                         <Image
                             src={picture}

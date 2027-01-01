@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "sqlite",
-    "id": "0910645f-ddd2-4699-83b4-94fbdf2ca56d",
+    "id": "c7690bdc-660b-44d5-9822-edcdd222a8b4",
     "prevId": "81df51ce-23a1-439b-b1c6-e88c0e16f61f",
     "tables": {
         "configurations": {
@@ -1458,14 +1458,6 @@
                     "notNull": true,
                     "autoincrement": false,
                     "default": "'any'"
-                },
-                "protects_robots": {
-                    "name": "protects_robots",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": false
                 },
                 "admin_team_id": {
                     "name": "admin_team_id",
@@ -3519,14 +3511,6 @@
                     "notNull": true,
                     "autoincrement": false
                 },
-                "start": {
-                    "name": "start",
-                    "type": "integer",
-                    "primaryKey": false,
-                    "notNull": true,
-                    "autoincrement": false,
-                    "default": 1
-                },
                 "comment_id": {
                     "name": "comment_id",
                     "type": "text",
@@ -4044,6 +4028,46 @@
                     "onUpdate": "no action"
                 }
             },
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "checkConstraints": {}
+        },
+        "cache_versions": {
+            "name": "cache_versions",
+            "columns": {
+                "scope": {
+                    "name": "scope",
+                    "type": "text",
+                    "primaryKey": true,
+                    "notNull": true,
+                    "autoincrement": false
+                },
+                "version": {
+                    "name": "version",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": 1
+                },
+                "pushed": {
+                    "name": "pushed",
+                    "type": "integer",
+                    "primaryKey": false,
+                    "notNull": true,
+                    "autoincrement": false,
+                    "default": 0
+                }
+            },
+            "indexes": {
+                "cache_versions_unpushed_idx": {
+                    "name": "cache_versions_unpushed_idx",
+                    "columns": ["scope"],
+                    "isUnique": false,
+                    "where": "\"cache_versions\".\"pushed\" <> \"cache_versions\".\"version\""
+                }
+            },
+            "foreignKeys": {},
             "compositePrimaryKeys": {},
             "uniqueConstraints": {},
             "checkConstraints": {}

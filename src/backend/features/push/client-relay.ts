@@ -11,6 +11,10 @@ import {
     PUSH_DESIGN_PARAM,
     PUSH_LISTENING_PARAM,
     PUSH_LIBRARY_PARAM,
+    PUSH_PING,
+    PUSH_PONG,
+    PUSH_READER_PARAM,
+    PUSH_USER_PARAM,
     PUSH_WORKSPACE_PARAM,
     type PushMessage,
     PushType
@@ -33,11 +37,20 @@ export class ClientRelay extends DurableObject<AppBindings> {
         ReturnType<typeof setTimeout>
     >();
 
+    constructor(ctx: DurableObjectState, env: AppBindings) {
+        super(ctx, env);
+        // Answered without waking this up
+        ctx.setWebSocketAutoResponse(
+            new WebSocketRequestResponsePair(PUSH_PING, PUSH_PONG)
+        );
+    }
+
     fetch(request: Request): Response {
         const params = new URL(request.url).searchParams;
         const libraryId = params.get(PUSH_LIBRARY_PARAM);
         const workspaceKey = params.get(PUSH_WORKSPACE_PARAM);
         const designId = params.get(PUSH_DESIGN_PARAM);
+        const userId = params.get(PUSH_USER_PARAM);
         const listeningTo = params.getAll(PUSH_LISTENING_PARAM);
         const newlyHeard = listeningTo.filter((id) => !this.isListening(id));
         const [client, server] = Object.values(new WebSocketPair());
@@ -47,6 +60,8 @@ export class ClientRelay extends DurableObject<AppBindings> {
             // pull started there reaches the people in it and nobody else.
             ...(workspaceKey ? [workspaceKey] : []),
             ...(designId && DESIGN_ID.test(designId) ? [designId] : []),
+            ...(params.has(PUSH_READER_PARAM) ? [READERS_TAG] : []),
+            ...(userId ? [userTag(userId)] : []),
             ...listeningTo.map(listeningTag)
         ]);
         newlyHeard.forEach((id) => this.tellAgents(id));
@@ -55,20 +70,19 @@ export class ClientRelay extends DurableObject<AppBindings> {
 
     /** To the clients tagged with what the message is about, or to all. */
     broadcast(message: PushMessage): void {
-        const data = JSON.stringify(message);
         const sockets = this.ctx.getWebSockets(toTag(message));
         if (message.type === PushType.DESIGN) {
             sockets.push(
                 ...this.ctx.getWebSockets(listeningTag(message.designId))
             );
         }
-        for (const socket of sockets) {
-            try {
-                socket.send(data);
-            } catch {
-                // Closing already; its client reconnects and resyncs.
-            }
-        }
+        send(sockets, message);
+    }
+
+    /** To the clients with any of these tags, each once. */
+    tell(tags: string[], message: PushMessage): void {
+        const sockets = tags.flatMap((tag) => this.ctx.getWebSockets(tag));
+        send(new Set(sockets), message);
     }
 
     webSocketClose(socket: WebSocket): Promise<void> {
@@ -154,6 +168,25 @@ export class ClientRelay extends DurableObject<AppBindings> {
     }
 }
 
+function send(sockets: Iterable<WebSocket>, message: PushMessage): void {
+    const data = JSON.stringify(message);
+    for (const socket of sockets) {
+        try {
+            socket.send(data);
+        } catch {
+            // Closing already; its client reconnects and resyncs.
+        }
+    }
+}
+
+/** Every page of Aster's, whoever reads it. */
+export const READERS_TAG = "readers";
+
+/** The pages of Aster's someone is signed in to. */
+export function userTag(userId: string): string {
+    return `user:${userId}`;
+}
+
 const LISTENING = "listening:";
 
 /** Apart from who has the robot open, so that they can be told whether one is listening. */
@@ -184,6 +217,8 @@ function toTag(message: PushMessage): string | undefined {
         case PushType.THUMBNAIL:
         case PushType.FEATURESCRIPTS:
             return undefined;
+        case PushType.CACHE_VERSION:
+            return READERS_TAG;
         case PushType.VERSION_JOB:
         case PushType.ASSEMBLY_JOB:
             return message.workspaceKey;
