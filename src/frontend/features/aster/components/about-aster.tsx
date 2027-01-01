@@ -1,7 +1,6 @@
 import {
     Box,
     Button,
-    Card,
     Container,
     Group,
     List,
@@ -12,6 +11,7 @@ import {
 } from "@mantine/core";
 import {
     ArrowSquareOutIcon,
+    BookOpenIcon,
     CheckCircleIcon,
     GitBranchIcon,
     type Icon,
@@ -23,6 +23,7 @@ import {
     designPicturePath,
     type DesignSummary
 } from "@backend/features/aster/contract";
+import type { ArticleId } from "../../../../../skill/src/assembly/articles.ts";
 import { AppIcon } from "../../../components/app-icon";
 import {
     FontWeight,
@@ -32,10 +33,10 @@ import {
 } from "../../../lib/style-constants";
 import { openUrlInNewTab } from "../../../lib/url";
 import { m } from "../../../paraglide/messages";
-import { ASTER_URL } from "../navigation";
-import { useDesignsQuery } from "../queries";
+import { ARTICLES_URL, ASTER_URL } from "../navigation";
+import { useArticlesQuery, useDesignsQuery } from "../queries";
 import { robotTeamLine, seasonLine } from "../record-values";
-import { CardPicture } from "./card-picture";
+import { AboutCard } from "./about-card";
 import asterFilm from "../film/aster-film.mp4";
 import asterFilmStart from "../film/aster-film.webp";
 import { ExampleRobot } from "./example-robot";
@@ -44,7 +45,6 @@ import { MadeExamples } from "./made-examples";
 
 /** Wider than this and it takes the whole window. */
 const FILM_WIDTH = 540;
-const PAST_PICTURE_HEIGHT = 140;
 
 /** What Aster is, for somebody who hasn't met it. Aster needs a whole window, so everything opens in a new tab. */
 export function AboutAster(): ReactNode {
@@ -66,10 +66,6 @@ export function AboutAster(): ReactNode {
                         </Button>
                     </Group>
                 </Stack>
-                <SectionHeading
-                    title={m.asterMadeTitle()}
-                    description={m.asterMadeDescription()}
-                />
                 <MadeExamples />
                 <ExampleRobot />
                 <SimpleGrid cols={{ base: 1, sm: 3 }}>
@@ -89,6 +85,7 @@ export function AboutAster(): ReactNode {
                         description={m.asterAboutProposalsDescription()}
                     />
                 </SimpleGrid>
+                <Wiki />
                 <PastRobots />
                 <Stack align="flex-start">
                     <Title order={3}>{m.asterAboutStartTitle()}</Title>
@@ -208,30 +205,63 @@ interface PastRobotProps {
 function PastRobot(props: PastRobotProps): ReactNode {
     const { id, name, team, record, published } = props.robot;
     return (
-        <Card
-            component="a"
+        <AboutCard
             href={`${ASTER_URL}/${id}`}
-            target="_blank"
-            c="inherit"
-            td="none"
-            padding="sm"
+            picture={published && designPicturePath(id, published.picture)}
+            icon={RobotIcon}
+            title={name}
         >
-            <Card.Section>
-                <CardPicture
-                    src={published && designPicturePath(id, published.picture)}
-                    height={PAST_PICTURE_HEIGHT}
-                    icon={RobotIcon}
-                />
-            </Card.Section>
-            <Text fw={FontWeight.SEMI_BOLD} mt="sm">
-                {name}
-            </Text>
             {record && (
                 <>
                     <Text>{robotTeamLine(team, record)}</Text>
                     <Text c={StatusColor.DIMMED}>{seasonLine(record)}</Text>
                 </>
             )}
-        </Card>
+        </AboutCard>
+    );
+}
+
+/** Those most robots need, each with a model to draw. */
+const WIKI_TOPICS: readonly ArticleId[] = [
+    "elevator",
+    "arm-pivot",
+    "intake",
+    "gearbox"
+];
+
+function Wiki(): ReactNode {
+    const { data } = useArticlesQuery();
+    return (
+        <Stack align="flex-start">
+            <SectionHeading
+                title={m.asterAboutWikiTitle()}
+                description={m.asterAboutWikiDescription()}
+            />
+            <SimpleGrid cols={{ base: 2, sm: 4 }} w="100%">
+                {WIKI_TOPICS.map((topic) => {
+                    const article = data?.articles.find(
+                        (each) => each.topic === topic
+                    );
+                    return (
+                        article && (
+                            <AboutCard
+                                key={topic}
+                                href={`${ARTICLES_URL}/${topic}`}
+                                picture={article.picture}
+                                icon={BookOpenIcon}
+                                title={article.title}
+                            />
+                        )
+                    );
+                })}
+            </SimpleGrid>
+            <Button
+                variant="default"
+                leftSection={<BookOpenIcon />}
+                onClick={() => openUrlInNewTab(ARTICLES_URL)}
+            >
+                {m.asterAboutWikiOpen()}
+            </Button>
+        </Stack>
     );
 }

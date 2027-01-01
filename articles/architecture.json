@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 4,
     "title": "Architecture and block CAD",
     "intro": "A robot's architecture is what its mechanisms are, where each one sits, and how the game piece gets from one end to the other. The architecture decides more about how good a robot is than any part does, and is cheap to change for about a week. Block CAD is how you try a few in that time.",
     "sections": [
@@ -95,34 +95,8 @@
             "title": "Compare two or three",
             "text": [
                 "One idea always looks good alone. Take two or three as far as blocks, then put them side by side: what each scores, where each picks up, how many motors each needs, and the hardest part.",
-                "Here are three for a game we made up. A crate scores 2 points on the floor, 4 on a 30 in shelf and 7 on a 58 in one, and hanging from a bar at the end is 12. A 28 in tunnel under the middle of the field saves about 10 s on each round trip.",
-                "Which wins comes down to one number. If a round trip through the tunnel takes under 13 s, the 4 point shelf earns more each second than going around to the 7 point one. So time that first."
-            ],
-            "examples": [
-                {
-                    "title": "Tunnel Runner: the shortest trip",
-                    "text": "Low enough to fit under the tunnel with a crate, with one arm that swings over the top to score. This one gives up the high shelf and the bar.",
-                    "model": {
-                        "robot": "tunnel-runner",
-                        "pose": "Tunnel"
-                    }
-                },
-                {
-                    "title": "Bridge Lift: the most points for each crate",
-                    "text": "An elevator and an arm reach every shelf. This one is too tall for the tunnel, can't hang, and has the most to build.",
-                    "model": {
-                        "robot": "bridge-lift",
-                        "pose": "Score Bridge"
-                    }
-                },
-                {
-                    "title": "Anchor Chute: simple, with a big finish",
-                    "text": "A belt carries crates straight through, and two hooks lift the robot at the end. This one can't pick up from the floor, so it depends on people feeding crates in.",
-                    "model": {
-                        "robot": "anchor-chute",
-                        "pose": "Anchor Reach"
-                    }
-                }
+                "Take three of the 2025 robots above. The simple coral robot only loads at the station. FRC 1778's takes coral off the floor and hands them to an arm. FRC 2910's does everything with one arm, and climbs with it. Each does more than the one before, and is more to design, build and repair.",
+                "Then compare trips, not only points. In 2025 a coral was worth 3 points on L2 and 5 on L4, so five trips to L2 scored the same as three to L4. If reaching L4 makes each trip over two thirds longer, L2 earns more each second. So time a trip first."
             ]
         },
         {

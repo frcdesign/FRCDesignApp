@@ -1890,17 +1890,31 @@
     "asterAboutExample": "See an example",
     "asterAboutVideoNote": "Acted out with one of Aster's example robots.",
     "asterMadeTitle": "Made with Aster",
-    "asterMadeDescription": "A robot from one prompt, and block CAD for a made-up game from one prompt and two rounds of comments.",
-    "asterMadeRun": "{model} · {minutes} min",
-    "asterMadeRunHours": "{model} · {hours} hours",
-    "asterMadeCoralRobot": "Simple coral robot",
+    "asterMadeRun": [
+        {
+            "declarations": [
+                "input prompts",
+                "input hours",
+                "input model",
+                "local promptsPlural = prompts: plural",
+                "local hoursPlural = hours: plural",
+                "local promptsShown = prompts: number",
+                "local hoursShown = hours: number"
+            ],
+            "selectors": ["promptsPlural", "hoursPlural"],
+            "match": {
+                "promptsPlural=one, hoursPlural=one": "{promptsShown} prompt · {model} · {hoursShown} hour",
+                "promptsPlural=one, hoursPlural=other": "{promptsShown} prompt · {model} · {hoursShown} hours",
+                "promptsPlural=other, hoursPlural=one": "{promptsShown} prompts · {model} · {hoursShown} hour",
+                "promptsPlural=other, hoursPlural=other": "{promptsShown} prompts · {model} · {hoursShown} hours"
+            }
+        }
+    ],
     "asterMadeCoralRobotDescription": "Scores on L2, L3 and L4",
-    "asterMadeTunnelRunner": "Tunnel Runner",
-    "asterMadeTunnelRunnerDescription": "Low, with one swinging arm",
-    "asterMadeBridgeLift": "Bridge Lift",
-    "asterMadeBridgeLiftDescription": "An elevator that reaches every shelf",
-    "asterMadeAnchorChute": "Anchor Chute",
-    "asterMadeAnchorChuteDescription": "A simple belt, and hooks to climb",
+    "asterMadeElevatorDescription": "A two-stage cascade kit",
+    "asterAboutWikiTitle": "Learn how robots are built",
+    "asterAboutWikiDescription": "Aster's wiki compares ways to design each mechanism, with models from real robots.",
+    "asterAboutWikiOpen": "Open the wiki",
     "asterAboutSpin": "Spin it around",
     "asterAboutPoseDriving": "Driving",
     "asterAboutPoseIntaking": "Intaking",
@@ -1926,7 +1940,6 @@
     "asterYours": "Your robots",
     "asterExample": "Example",
     "asterExamples": "Examples",
-    "asterMadeUpGame": "For a made-up game",
     "asterLibraryRobots": "Library robots",
     "asterPublicRobots": "Public robots",
     "asterNoRobots": "No robots yet",
