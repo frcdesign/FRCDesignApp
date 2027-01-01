@@ -95,8 +95,7 @@ function focusOnMovement(
     picked: string | undefined
 ): Focus | undefined {
     const mechanisms = mechanismsOf(scene);
-    const isPicked = ({ id, lift = [] }: Movement) =>
-        id === picked || lift.some((stage) => stage.id === picked);
+    const isPicked = ({ id }: Movement) => id === picked;
     const mechanism =
         mechanisms.find(({ movements }) => movements.some(isPicked)) ??
         mechanisms.at(0);

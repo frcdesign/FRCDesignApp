@@ -52,7 +52,7 @@ export function MovementList(props: MovementListProps): ReactNode {
                                     {formatAmount(each.travel, each.driver)}
                                 </Text>
                             </UnstyledButton>
-                            {each.lift && (
+                            {each.lift?.[0].id === each.id && (
                                 <Text fz="xs" px={4} c={StatusColor.DIMMED}>
                                     {m.assemblyViewerLiftHelp()}
                                 </Text>
