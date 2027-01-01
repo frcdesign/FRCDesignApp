@@ -9,7 +9,7 @@ interface RobotAboutPanelProps {
     link: string | undefined;
 }
 
-/** When a robot played and what's written on it, over its drawing. */
+/** When a robot played, over its drawing. */
 export function RobotAboutPanel(props: RobotAboutPanelProps): ReactNode {
     const { designId, link } = props;
     const { data: design } = useDesignQuery(designId, link);
